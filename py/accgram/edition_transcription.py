@@ -76,9 +76,9 @@ there, and they license different lists:
   frequent enough to count as a fourth variant of the zaqef melody), methiga-zaqef (§223, with the
   differences between manuscripts at §224 -- metigah being in effect a special name for qadma used
   this way, hence the ``METHIGAZAQEF`` scanner token, whose middle span deliberately crosses a
-  maqaf), and the rare merkha and mahapakh on the word of a tevir (§§233, 241, about five cases
-  apiece).  Ben's rule and Yeivin's list agree, which is the useful part; the list is a little
-  longer than "metigah and a few munax".
+  maqaf), merkha in a tevir's chanted word (§253, in some hundred cases), and the rare merkha in a
+  tipexa's (§233, eight cases) and mahapakh in a pashta's (§241, five).  Ben's rule and Yeivin's
+  list agree, which is the useful part; the list is a little longer than "metigah and a few munax".
   (ITM romanizes several of these differently from this repo, so grep the OCR for ITS spellings,
   not ours -- the same trap as Breuer's "hyphen" below.)
 * **A MAQAF WRITTEN AFTER A WORD THAT KEEPS ITS OWN CONJUNCTIVE**, which is a manuscript habit and

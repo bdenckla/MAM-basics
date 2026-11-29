@@ -305,8 +305,9 @@ a consequence of the compound being a single chanted word: what turns up there i
 **secondary accents** — *munaḥ*-zaqef (ITM §221, frequent enough to count as a fourth variant of
 the zaqef melody), *metigah*-zaqef (§223, with the differences between manuscripts at §224;
 *metigah* is in effect a special name for *qadma* used this way, hence accgram's `METHIGAZAQEF`
-token, whose middle span deliberately crosses a maqaf), and rare *merkha*/*mahapakh* on the word of
-a *tevir* (§§233, 241, about five cases apiece). Ben's rule and Yeivin's inventory agree.
+token, whose middle span deliberately crosses a maqaf), *merkha* in a *tevir*'s chanted word (§253,
+in some hundred cases), and the rare *merkha* in a *tipeḥa*'s (§233, eight cases) and *mahapakh* in
+a *pashta*'s (§241, five). Ben's rule and Yeivin's inventory agree.
 
 **A separate prose case, not a grammatical category:** a maqaf written after a word that keeps
 its own conjunctive. Yeivin §293 — occasional, "in a number of MSS," commonest with penultimate
