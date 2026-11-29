@@ -224,13 +224,14 @@ and the Hebrew Ofer edition `Yeivin_המסורה למקרא_Ofer-edition_2003.pd
   otherwise easy to mistake for a conversion failure: Ch. 1 44, 2 75, 3 40, 4 20, 5 10, 6 34,
   7 24, 8 47, 9 40, 10 35, 11 80, 12 8, 13 7, 14 8, 15 50. Chapters 12–14 really are that short —
   they are the Eme"t counterparts of 4, 5 and 6–8, and Breuer says in each that the rules of the
-  21 books mostly carry over. Page anchors and the diacritics repair pass are later phases, and
-  each has its own issue in `masorah-books`: **#15** for the page anchors, which wants a
-  `page_section_map.json` derived from the 719 scans, and **#16** for the diacritics pass, modelled
-  on ITM's `books/itm/historical-docs-fix-diacritics/`. `breuer-cos` #1, which staged both, was
-  closed on 2026-08-02, the conversion its title names being done. Say which repo, and now which
-  CoS diacritics issue: `masorah-books` has an issue #1 of its own, closed, about **ITM's**
-  diacritics, and `masorah-books` #16 is the CoS one. **Do not start a later phase unasked.**
+  21 books mostly carry over. Page anchors are a later phase, with its own issue, `masorah-books`
+  **#15**, which wants a `page_section_map.json` derived from the 719 scans. The diacritics repair
+  pass, `masorah-books` **#16**, ran and was closed on 2026-08-03; what it could not decide is
+  `masorah-books` **#18**, a manual review, and filling in the pointed Hebrew, of which the export
+  has none, is `masorah-books` **#7**. `breuer-cos` #1, which staged both phases, was closed on
+  2026-08-02, the conversion its title names being done. Say which repo, and now which CoS
+  diacritics issue: `masorah-books` has an issue #1 of its own, closed, about **ITM's** diacritics,
+  and `masorah-books` #16 is the CoS one. **Do not start a later phase unasked.**
 - **Two checks run over the export, and a CoS claim should go through them.** Both are
   subcommands of `MAM-private/masorah-books/py/main_ocr.py`, run with the cwd at that tree's own
   root and on that tree's own `.venv`. It has since 2026-08-01 been the only runnable file
