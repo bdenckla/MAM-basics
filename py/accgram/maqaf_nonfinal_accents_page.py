@@ -2118,7 +2118,7 @@ def _scans_appendix_section() -> tuple[object, ...]:
 
 # The eight spreader pairs, split by which sections cover them.  ``_INVENTORIED_PAIRS`` are the
 # six the first paragraph after the table cites: ITM §210 the mayela before a silluq,
-# §216 the mayela before an etnaxta, §221 munax-zaqef, §224 metigah-zaqef, §233 the merkha before
+# §216 the mayela before an etnaxta, §221 munax-zaqef, §223 metigah-zaqef, §233 the merkha before
 # a tipexa, §241 the mahapakh before a pashta -- and CoS ch. 3 §§30, 20, 28, 38 and 40 with
 # ch. 5 §§4-6 over the same ground, per mafsik.  ``_MAQAF_AFTER_GAYA_ROWS`` are the two left
 # over, which both books cover elsewhere -- ITM §357 and CoS ch. 1 §43 -- and that is what the
@@ -2128,14 +2128,15 @@ def _scans_appendix_section() -> tuple[object, ...]:
 # what the two paragraphs say: that every cited pair and both named rows still have a spreader,
 # and that the cited pairs are "Most" of the table's.
 #
-# §224 IS THIS PAGE'S CITATION AND THE SIBLING SURVEY'S IS §223, which is a discrepancy this
-# comment reports rather than settles.  ``maqaf_nonfinal_accents``' ``_NAMED_CONFIGURATIONS``
-# has "metigah-zaqef (ITM §223)", and the block above it says metigah-zaqef is DEFINED at §223
-# while §224 is the retraction of metigah, which discusses the combination without being where
-# it is given.  The rendered paragraph below and the comment above ``H.para`` still cite §224.
-# Both are left as they stand: repointing a citation the page shows a reader is an editorial
-# call, and it is booked as finding 6 of ``doc/review-findings-2026-08-03.md`` (MAM-basics
-# #219).  Change all three together or none.
+# §223 IS THIS PAGE'S CITATION FOR METIGAH-ZAQEF, as it is the sibling survey's:
+# ``maqaf_nonfinal_accents``' ``_NAMED_CONFIGURATIONS`` has "metigah-zaqef (ITM §223)", and the
+# block above it says metigah-zaqef is DEFINED at §223 while §224 is the retraction of metigah,
+# which discusses the combination without being where it is given.  Until 2026-11-29 this
+# comment, the comment above ``H.para`` and the rendered paragraph cited §224, a discrepancy
+# booked as finding 6 of ``doc/review-findings-2026-08-03.md`` (MAM-basics #219) and left
+# standing because repointing a citation the page shows a reader is an editorial call.  Ben
+# made that call on 2026-11-29, after ITM's p. 185 was read: it numbers the paragraph that
+# defines metigah-zaqef 223.  The three still change together or not at all.
 _INVENTORIED_PAIRS = (
     ("qad", "zaq"),
     ("mun", "zaq"),
@@ -2277,7 +2278,7 @@ def _prose_section(survey: dict, rows: list[dict]) -> tuple[object, ...]:
         # to put Yeivin section numbers in the table, just mention most of these pairs are
         # covered in Yeivin ITM sections blah").  "Most", not all.  The count follows the rows
         # the sentence stands under: eight, of which the six cited sections cover six -- §210
-        # the mayela before a silluq, §216 the mayela before an etnaxta, §221 munax-zaqef, §224
+        # the mayela before a silluq, §216 the mayela before an etnaxta, §221 munax-zaqef, §223
         # metigah-zaqef, §233 the merkha before a tipexa, §241 the mahapakh before a pashta.
         # The two rows left over, merkha before pashta and merkha before silluq, are on no list
         # of his: §233 is tipexa-only, and §209 gives the silluq one conjunctive and no
@@ -2381,7 +2382,7 @@ def _prose_section(survey: dict, rows: list[dict]) -> tuple[object, ...]:
             (
                 "Most of these pairs are covered in Yeivin's ",
                 _itm(),
-                " §§210, 216, 221, 224, 233 and 241, and in Breuer's ",
+                " §§210, 216, 221, 223, 233 and 241, and in Breuer's ",
                 _cos(),
                 " ch. 3 §§20, 28, 30, 38 and 40 and ch. 5 §§4–6.",
             )
