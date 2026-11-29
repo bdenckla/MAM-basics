@@ -303,10 +303,10 @@ way, and do not treat a prose case as ordinary.
 a consequence of the compound being a single chanted word: what turns up there is what can be the
 **first of two accents on an atomic word**. That is also Yeivin's own short list of prose
 **secondary accents** — *munaḥ*-zaqef (ITM §221, frequent enough to count as a fourth variant of
-the zaqef melody), *metigah*-zaqef (§224; *metigah* is in effect a special name for *qadma* used
-this way, hence accgram's `METHIGAZAQEF` token, whose middle span deliberately crosses a maqaf),
-and rare *merkha*/*mahapakh* on the word of a *tevir* (§§233, 241, about five cases apiece). Ben's
-rule and Yeivin's inventory agree.
+the zaqef melody), *metigah*-zaqef (§223, with the differences between manuscripts at §224;
+*metigah* is in effect a special name for *qadma* used this way, hence accgram's `METHIGAZAQEF`
+token, whose middle span deliberately crosses a maqaf), and rare *merkha*/*mahapakh* on the word of
+a *tevir* (§§233, 241, about five cases apiece). Ben's rule and Yeivin's inventory agree.
 
 **A separate prose case, not a grammatical category:** a maqaf written after a word that keeps
 its own conjunctive. Yeivin §293 — occasional, "in a number of MSS," commonest with penultimate
