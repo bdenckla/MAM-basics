@@ -31,7 +31,7 @@ Every entry begins by loading the session tools with one ToolSearch query, repea
 resolving, and by calling `get_session` with "self" to note the commander's own id for briefs:
 
 ```text
-select:mcp__ccd_session__start_session,mcp__ccd_session__list_start_targets,mcp__ccd_session_mgmt__list_sessions,mcp__ccd_session_mgmt__get_session,mcp__ccd_session_mgmt__get_usage,mcp__ccd_session_mgmt__list_events,mcp__ccd_session_mgmt__archive_session,mcp__ccd_sidebar__set_pinned,SendMessage
+select:mcp__ccd_session__start_session,mcp__ccd_session__list_start_targets,mcp__ccd_session_mgmt__list_sessions,mcp__ccd_session_mgmt__get_session,mcp__ccd_session_mgmt__get_usage,mcp__ccd_session_mgmt__list_events,mcp__ccd_session_mgmt__archive_session,mcp__ccd_session_mgmt__set_session_title,mcp__ccd_sidebar__set_pinned,SendMessage
 ```
 
 - **start:** pin the session with `set_pinned` and "self" if it is not pinned. If its folder or
