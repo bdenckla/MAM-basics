@@ -122,6 +122,9 @@ words, to leave it alone, so that the act happens once, not twice and not never.
   spells out. A child never
   moves into a MAM-private clone: it works there by absolute paths from the MAM-basics clone it
   holds or, holding none, from the commander's folder, where it writes nothing (`app-limits.md`).
+- **Number:** every child's title begins with its number and a colon, the next in the commander's
+  sequence, which the current-state note records. A successor takes a number of its own. A session
+  that Ben starts himself takes its number when the commander adopts it, by `set_session_title`.
 - **Brief:** a file in the state folder, written as `briefs-and-reports.md` says. Ben's
   words reach it only by script, and after the start the commander checks every line of the brief
   and of Ben's words against the child's first prompt.

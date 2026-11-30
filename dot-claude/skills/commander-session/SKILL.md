@@ -87,6 +87,15 @@ including a child's release of its clone. The running record preserves the event
   you there" for anything it asks, with no detail from its report. Ben, 2026-10-30: "Maybe just
   more "see session X for details; answer there"-type text here?" A follow-up the child can do in
   its own session and clone is placed there by that line: "if you want it, tell it there".
+- **A child is a session, never a task,** in every report and on the decision page. Where a
+  session's title begins with its number, a report may name it by that number alone; otherwise it
+  names it by its title. Ben, 2026-11-29: "you are starting to refer to "tasks" not "sessions" (do
+  you mean different things by them? if not, please use only one word)" "Also, you are starting to
+  use numbers for tasks, e.g. "task 37". How am I supposed to know what "task 37" is? Is there an
+  index somewhere?", "Oh I guess there is an index of task numbers in the "work under way" section
+  of the "Forest Commander Decisions" document." and "Regarding D12, why not make it a rule that
+  sessions are named with their number starting first, e.g. "37: Foo Bar" and then you can identify
+  sessions by their number?".
 - **Every state report lists what is queued:** each piece of work waiting to start, where it will
   run and what it waits for, under a name Ben has been told, even when nothing about it changed.
   Ben, 2026-10-31: "when you report state like this, please say what's queued." Work waiting on an
