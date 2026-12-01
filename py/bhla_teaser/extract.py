@@ -12,16 +12,15 @@ MAM-private, every time it runs, and copies into this repository only:
 3. the short pages those entries link to that ``SUPPORT`` names, whole; and
 4. the reader's index, with its counts recomputed and its other discussions left out.
 
-The index and the three readers each begin with a sentence saying what Appendix A is,
-worked into the page's own first paragraph, and then a notice saying that the page is an
-extract. Their introductions are made to describe the extract: the MAM reader's summary of
-results is recounted, a count of all the appendix's entries is left out, and an example
-from outside Psalms is marked as such. The MAM reader's note on when its sources were last
-checked is left out. A link to an entry left out becomes plain text, and a link to a page
-left out is removed. A link to this site by its address becomes relative, and Appendix A's
-own wording is marked where the readers quote it. The pages link the site font's
-``SOURCE.txt``, so the font's support files are part of the output too, as
-``py_html.taamey_d_assets`` requires.
+The index and the three readers each open with a paragraph that begins with a sentence
+saying what Appendix A is. This module checks that they still do, and puts after that
+paragraph a notice saying that the page is an extract. Their introductions are made to
+describe the extract: the MAM reader's summary of results is recounted, a count of all the
+appendix's entries is left out, and an example from outside Psalms is marked as such. A
+link to an entry left out becomes plain text, and a link to a page left out is removed. A
+link to this site by its address becomes relative, and Appendix A's own wording is marked
+where the readers quote it. The pages link the site font's ``SOURCE.txt``, so the font's
+support files are part of the output too, as ``py_html.taamey_d_assets`` requires.
 
 Every page the reader generates is named below by its role, and an unknown page, an unknown
 book, an unexpected heading, or a link this module does not know how to treat raises, so a
@@ -35,7 +34,6 @@ teaser are the edits this module makes.
 import collections
 import json
 import re
-from html import escape
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -146,52 +144,15 @@ SOURCE_WORDING_MARK = "the literal wording of BHL Appendix A"
 # Ben asked on 2026-12-01 that the index and each page it links begin with a sentence
 # explaining BHL's Appendix A, worked into the page's own introduction. The appendix's title
 # and the words quoted from it are from its first page, BHL p. 1229; its editor, publisher
-# and year are from the edition's copyright page, p. iv.
+# and year are from the edition's copyright page, p. iv. By his decision the same day, the
+# reader itself now opens each of those pages with this sentence, and ``opening_paragraph``
+# checks that it still does.
 APPENDIX_A = (
     "Aron Dotan's <cite>Biblia Hebraica Leningradensia</cite> (BHL; Hendrickson, 2001)"
     " has an important appendix, &ldquo;Appendix A: Manuscript Variants&rdquo;, which"
     " lists &ldquo;readings or apparent readings found in the Leningrad Codex&rdquo; that"
     " BHL does not adopt."
 )
-BHLB_MEANS = (
-    "BHLB means \N{LEFT DOUBLE QUOTATION MARK}BHL body\N{RIGHT DOUBLE QUOTATION MARK}, by"
-    " which we mean the part of the book before Appendix A. BHLB includes the elyon"
-    " Decalogue cantillations on pages 1227\N{EN DASH}1228, just before Appendix A."
-)
-# The paragraph that follows each page's h1 in the reader, and the text that follows the
-# sentence on Appendix A in its place. A named group may fill the replacement, or be checked
-# by ``open_page`` against a count.
-OPENING = {
-    INDEX: (
-        re.escape("BHLA is BHL Appendix A; CBW are the corresponding BHL body words."),
-        "Here BHLA is Appendix A, and CBW are the corresponding words of BHL's body, the"
-        " part of the book before Appendix A.",
-    ),
-    BODY: (
-        re.escape(f"BHLA is BHL's Appendix A. {BHLB_MEANS}"),
-        "We call the appendix BHLA, and this page compares its entries with the"
-        f" corresponding words of BHL's body. {BHLB_MEANS}",
-    ),
-    UXLC: (
-        r"These comparisons use (?P<version>UXLC [^()]+ \([^()]+\)) and cover all"
-        r" (?P<total>\d+) Appendix A entries\. Each entry compares the corresponding UXLC"
-        r" word or phrase with Appendix A; the BHLA/BHLB comparison supplies the printed"
-        r" evidence\.",
-        "This page compares each entry with the corresponding word or phrase of {version},"
-        " a transcription of the Leningrad Codex. The comparison of Appendix A (BHLA) with"
-        " BHL's body (BHLB) supplies the printed evidence.",
-    ),
-    MAM: (
-        re.escape(
-            f"BHLA means BHL Appendix A. {BHLB_MEANS} IDL-MAM is the implied diplomatic"
-            " edition of Leningrad contained in MAM's notes. The primary comparison is"
-            " IDL-MAM versus Appendix A."
-        ),
-        "MAM's notes, too, often say what the Leningrad Codex has, and so contain an"
-        " implied diplomatic edition of Leningrad, IDL-MAM. This page's primary comparison"
-        f" is IDL-MAM versus Appendix A. BHLA means BHL Appendix A. {BHLB_MEANS}",
-    ),
-}
 # The notice that follows each page's opening paragraph.
 NOTICE = {
     INDEX: "These pages show only the {kept} entries for Psalms, numbered {first} to"
@@ -265,12 +226,7 @@ def run(check: bool) -> list[str]:
     marked = sum(mark_source_wording(docs[name]) for name in READERS)
     report.append(f"{marked} quotations of Appendix A's wording marked as such")
     values = {"first": min(ordinals), "last": max(ordinals)}
-    openings = {
-        INDEX: open_page(INDEX, docs[INDEX]),
-        BODY: open_page(BODY, docs[BODY]),
-        UXLC: open_page(UXLC, docs[UXLC], total=totals[UXLC]),
-        MAM: open_page(MAM, docs[MAM]),
-    }
+    openings = {name: opening_paragraph(name, docs[name]) for name in (INDEX, *READERS)}
     add_notice(INDEX, openings[INDEX], kept=counts[BODY], total=totals[BODY], **values)
     for name in READERS:
         add_notice(
@@ -627,11 +583,7 @@ def replace_once(name, element, old, new):
 
 
 def edit_index(doc, counts, totals):
-    """Recount the index's descriptions of the three readers; drop its other discussions.
-
-    The descriptions also lose the project's own words for its records, "accepted" and
-    "pinned", which say nothing to a reader of the extract.
-    """
+    """Recount the index's descriptions of the three readers; drop its other discussions."""
     body = doc.find("body")
     links = {}
     for anchor in body.iter("a"):
@@ -642,7 +594,7 @@ def edit_index(doc, counts, totals):
     replace_once(
         INDEX,
         links[BODY].getparent().getparent(),
-        f"{totals[BODY]} accepted comparison records",
+        f"{totals[BODY]} entries",
         f"{counts[BODY]} entries",
     )
     replace_once(
@@ -654,7 +606,7 @@ def edit_index(doc, counts, totals):
     replace_once(
         INDEX,
         links[UXLC].getparent(),
-        f"the pinned UXLC transcription with all {totals[UXLC]} Appendix entries",
+        f"the UXLC transcription with all {totals[UXLC]} Appendix entries",
         f"the UXLC transcription with the {counts[UXLC]} Psalms entries",
     )
     headings = [h for h in body.iter("h2") if h.text_content() == "Related discussions"]
@@ -788,30 +740,22 @@ def mark_source_wording(doc):
     return len(found)
 
 
-def open_page(name, doc, **expected):
-    """Begin the page with the sentence on Appendix A, in place of its first paragraph.
+def opening_paragraph(name, doc):
+    """The paragraph right after the page's ``h1``, which must begin with ``APPENDIX_A``.
 
-    The paragraph right after the page's ``h1`` must be the one ``OPENING`` names. Its
-    named groups fill the replacement, and those in ``expected`` must have the values
-    given there. Return the new paragraph.
+    The reader words the rest of the paragraph for each page.
     """
     heading = only(name, doc.xpath("//h1"), "h1")
     first = heading.getnext()
-    pattern, rest = OPENING[name]
-    text = ""
+    sentence = html.tostring(
+        html.fragment_fromstring(f"<p>{APPENDIX_A}</p>"), encoding="unicode"
+    ).removesuffix("</p>")
+    found = ""
     if first is not None and first.tag == "p":
-        text = " ".join(first.text_content().split())
-    match = re.fullmatch(pattern, text)
-    if not match:
-        raise ValueError(f"{name}: unexpected first paragraph {text[:60]!r}")
-    for key, value in expected.items():
-        if match[key] != str(value):
-            raise ValueError(f"{name}: the first paragraph has {key} {match[key]!r}")
-    rest = escape(rest.format(**match.groupdict()), quote=False)
-    opening = html.fragment_fromstring(f"<p>{APPENDIX_A} {rest}</p>")
-    opening.tail = first.tail
-    first.getparent().replace(first, opening)
-    return opening
+        found = html.tostring(first, encoding="unicode", with_tail=False)
+    if not found.startswith(f"{sentence} "):
+        raise ValueError(f"{name}: unexpected first paragraph {found[:60]!r}")
+    return first
 
 
 def add_notice(name, opening, **values):
@@ -825,19 +769,11 @@ def add_notice(name, opening, **values):
 
 
 def edit_mam_introduction(doc, entries):
-    """Leave out the MAM reader's count of all ``entries`` and its note on its sources.
-
-    The note says when the sources of MAM's notes were last compared with Hebrew
-    Wikisource. Ben, 2026-12-01, quoting it: "Get rid of self-talk junk like this".
-    """
+    """Leave out the MAM reader's count of all ``entries``."""
     header = only(MAM, doc.xpath("/html/body/header"), "header")
     replace_once(
         MAM, header, f"anchored to {entries} BHLA entries", "anchored to BHLA's entries"
     )
-    audit = only(MAM, doc.xpath("//p[@id='mam-source-currentness']"), "note on sources")
-    if not audit.text_content().startswith("Source audit: "):
-        raise ValueError(f"{MAM}: unexpected note on sources")
-    audit.drop_tree()
 
 
 def image_references(docs):
