@@ -170,7 +170,7 @@ def run(rev: str, check: bool) -> int:
 
 
 def _build(clone: Path, commit: str) -> dict[str, bytes]:
-    """Every file of the copy, by its path below gh-pages/cairo1980-trial/."""
+    """Every file of the copy, by its path below gh-pages/cairo1980/."""
     problems: list[str] = []
     records = _image_records(clone, commit)
     pages = {
