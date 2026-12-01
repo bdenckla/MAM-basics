@@ -87,7 +87,8 @@ _RSQM = "\N{RIGHT SINGLE QUOTATION MARK}"
 _MIDDLE_DOT = "\N{MIDDLE DOT}"
 
 # (pages, text, replacement): each text occurs exactly once in each page named and in no
-# other page.
+# other page.  By Ben's answer 6A of 2026-12-01, the comparison's footer carries the
+# reader's credit, so the license line's rewrite applies to both pages.
 _REWRITES = (
     (
         ("index.html",),
@@ -95,7 +96,7 @@ _REWRITES = (
         '<meta name="description" content="Ten-page trial transcription',
     ),
     (
-        ("index.html",),
+        ("index.html", "comparison.html"),
         f"This private trial{_RSQM}s transcription and presentation are adaptations"
         " under the same license.",
         f"This trial{_RSQM}s transcription and presentation are adaptations under the"
@@ -103,8 +104,8 @@ _REWRITES = (
     ),
     (
         ("comparison.html",),
-        f"<footer><p>Private comparison {_MIDDLE_DOT} no publication.</p></footer>",
-        "<footer><p>Published copy of a private comparison.</p></footer>",
+        f"<footer><p>Private comparison {_MIDDLE_DOT} no publication.</p>",
+        "<footer><p>Published copy of a private comparison.</p>",
     ),
 )
 
