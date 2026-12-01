@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark"><title>Annotated BHLA + CBW</title>
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:54rem;margin:2rem auto;padding:0 1rem;color:CanvasText;background:Canvas}h1{font-size:1.7rem}h2{font-size:1.2rem;margin-top:1.6rem}a{color:LinkText}li{margin:.65rem 0}@media print{body{max-width:none;margin:0}}</style>
+<style id="bhl-reader-style">/* Shared presentation of the Appendix A project index and its three reviews. */
+:root {
+    color-scheme: light dark;
+    --bhl-reader-rule: light-dark(#b9b9b9, #606060);
+    --bhl-difference-foreground: light-dark(#8f2015, #ffb4a8);
+    --bhl-difference-background: light-dark(#fff0eb, #40140d);
+}
+body {
+    box-sizing: border-box;
+    font: 16px/1.55 system-ui, sans-serif;
+    max-width: 1120px;
+    margin: 1.5rem auto;
+    padding: 0 1rem;
+    color: CanvasText;
+    background: Canvas;
+}
+h1 { font-size: 1.6rem; line-height: 1.3; margin: .5rem 0 1rem; }
+h2 { font-size: 1.2rem; line-height: 1.4; }
+h3 { font-size: 1rem; line-height: 1.4; }
+body > header { border-bottom: 0; }
+.project-navigation { margin: 0 0 .6rem; font-size: .9rem; }
+article, article.entry {
+    border: 0;
+    border-bottom: 1px solid var(--bhl-reader-rule);
+    border-radius: 0;
+    margin: 1rem 0;
+    padding: 1.2rem 0;
+}
+.bhl-reader-index main { max-width: 54rem; }
+button, input, select { font: inherit; max-width: 100%; }
+.controls, nav { gap: .7rem 1rem; }
+.size-control, label:has(input[type="range"]) {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem;
+}
+#hebrew-size, #size { width: 11rem; max-width: 45vw; }
+:is(a, button, input, select, [tabindex]):focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 3px;
+}
+.hebrew, .hebrew-note {
+    font-family: "Taamey D", "Ezra SIL", "Noto Serif Hebrew", "Noto Sans Hebrew", "David", "DejaVu Sans", serif;
+    line-height: 2.2;
+    word-spacing: normal;
+}
+.hebrew { letter-spacing: .2em; }
+table.readings {
+    direction: ltr;
+    border-collapse: collapse;
+    margin: .5rem 0 .8rem;
+}
+table.readings th, table.readings td {
+    border-bottom: 1px solid var(--bhl-reader-rule);
+    padding: .4rem .6rem;
+    vertical-align: middle;
+}
+.readings th, .paired-label {
+    font: 600 .9rem/1.4 system-ui, sans-serif;
+    text-align: left;
+    direction: ltr;
+}
+.readings th { white-space: normal; }
+.readings td[dir="rtl"] { text-align: right; }
+.difference-ink, .contrast-known {
+    color: var(--bhl-difference-foreground);
+    background-color: var(--bhl-difference-background);
+    border-radius: .12em;
+}
+@media (max-width: 650px) {
+    body { margin: 1rem auto; padding: 0 .75rem; }
+    table.readings th, table.readings td { padding: .3rem .35rem; }
+    table.primary-readings th, table.primary-readings td { padding: .3rem .35rem; }
+}
+@media print {
+    body { max-width: none; margin: 0; padding: 0; }
+}
+
+/* Compact controls stay available after scrolling past the filter menus. */
+#entry-navigation {
+    position: fixed;
+    inset: auto 1rem .6rem auto;
+    z-index: 10;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem;
+    max-width: calc(100vw - 2rem);
+    padding: .45rem .6rem;
+    border: 1px solid var(--bhl-reader-rule);
+    border-radius: .3rem;
+    background: Canvas;
+    color: CanvasText;
+    font-size: .9rem;
+}
+#entry-navigation label { white-space: nowrap; }
+#entry-navigation button { padding: .25rem .6rem; }
+.navigation-status {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+@media (max-width: 650px) { #entry-navigation { right: .5rem; max-width: calc(100vw - 1rem); } }
+@media print { #entry-navigation { display: none; } }
+</style><style>
+/* Reused from MAM-basics/py/near_aleppo/link_presentation.css. */
+/* Approved near-Aleppo link presentation, 2026-10-11.
+   Applied only to links marked by near_aleppo.link_presentation. */
+a[data-na-link] {
+    color: light-dark(#1a4fd6, #8ab4ff);
+    text-decoration: none;
+    border-radius: 0.15em;
+}
+a[data-na-link]:visited { color: light-dark(#663399, #c5a5f1); }
+a[data-na-link]:hover { background-color: light-dark(#edf3ff, #15243a); }
+a[data-na-link]:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+}
+
+/* Empty decorative pseudo-elements preserve accessible names and copied text.
+   These geometric SVGs are authored locally, with no remote assets. */
+a[data-na-link]::after {
+    content: "";
+    display: inline-block;
+    inline-size: 0.72em;
+    block-size: 0.72em;
+    margin-inline-start: 0.22em;
+    background-color: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 8h11M9 3l5 5-5 5' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+a[data-na-link="down"]::after,
+a[data-na-link="up"]::after {
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 2v11M3 9l5 5 5-5' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+a[data-na-link="up"]::after { transform: rotate(180deg); }
+a[data-na-link="external"]::after {
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M7 3H3v10h10V9M9 2h5v5M14 2 7 9' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+@media (forced-colors: active) {
+    a[data-na-link]::after {
+        forced-color-adjust: none;
+        background-color: LinkText;
+    }
+}
+@media print {
+    a[data-na-link]::after { display: none; }
+}
+</style>
+<style>.guillemet-word,.guillemet-word *{letter-spacing:normal!important}@font-face{font-family:"Taamey D";src:url("../woff2/Taamey_D.woff2") format("woff2");font-weight:normal;font-style:normal;font-display:block}</style></head><body class="bhl-reader-index"><main><h1>Annotated BHLA + CBW</h1>
+<p class="extract-notice"><strong>Psalms extract.</strong> These pages hold the 102 Psalms entries, 460 to 561, of the 776 entries of BHL Appendix A that the full reader covers.</p>
+<p>BHLA is BHL Appendix A; CBW are the corresponding BHL body words.
+</p>
+<p><strong><a href="body-review.html" data-na-link="page">BHL Appendix A and its corresponding body words</a></strong> —
+102 accepted comparison records, with readings, differences and source images.
+</p>
+<h2>Comparisons</h2><ul>
+<li><a href="mam-clause-review.html" data-na-link="page">MAM and Appendix A</a> — 12 entries with comparisons of MAM's assertions about Leningrad.
+</li>
+<li><a href="uxlc-review.html" data-na-link="page">UXLC and Appendix A</a> — comparisons of the pinned UXLC transcription with the 102 Psalms entries, with related historical change records.
+Unresolved targets and unequal pointing scopes are identified beside the affected entries.</li>
+</ul>
+</main><footer class="font-notice" style="font:small system-ui,sans-serif;margin-block:2rem 1rem"><a href="../woff2/SOURCE.txt" data-na-link="page">Taamey D: license and source</a></footer></body></html>

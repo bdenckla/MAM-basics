@@ -214,6 +214,13 @@ _MORPHHB_ON_MAM_ON_ICE = (
 # naming it otherwise, so a stale reason cannot outlive the step that ended it.
 # ---------------------------------------------------------------------------
 NOT_IN_MEGA: dict[str, str] = {
+    "py/main_bhla_teaser.py": (
+        "Claude-written proposal, not yet reviewed by Ben: each run publishes a new state"
+        " of MAM-private's BHLA reader, a Psalms extract of it, in gh-pages/bhla/, and Ben"
+        " asked on 2026-12-01 that work continue in MAM-private and be deployed here only"
+        " occasionally. Recorded in py/main_bhla_teaser.py's docstring and in AGENTS.md's"
+        " products section."
+    ),
     "py/main_intro_doc_audit.py": (
         "Manual research over a fixed source snapshot. Its review subcommand also"
         " writes the review page's orphan published copy,"

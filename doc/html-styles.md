@@ -106,9 +106,10 @@ Every page that sets Hebrew in Taamey D loads one file,
 `../woff2/Taamey_D.woff2` from a family directory such as `gh-pages/wlc/`, and
 `../../woff2/Taamey_D.woff2` from one level deeper. Like the root base, the font
 lives directly in the published tree, and no code writes it.
-`py/py_html/taamey_d_assets.py` pins its SHA-256. The Phonetic MAM and Yeivin ITM
-publishers write its `FONT-NOTICE.txt`, `GPL-2.0.txt` and `SOURCE.txt` beside it,
-and their landing pages link that `SOURCE.txt`. Pages under `doc/` that use the
+`py/py_html/taamey_d_assets.py` pins its SHA-256. The Phonetic MAM, Yeivin ITM and
+BHLA teaser publishers write its `FONT-NOTICE.txt`, `GPL-2.0.txt` and `SOURCE.txt`
+beside it. The Phonetic MAM and Yeivin ITM landing pages and every page of the BHLA
+teaser link that `SOURCE.txt`. Pages under `doc/` that use the
 font reach the same file by a relative path into `gh-pages/woff2/`.
 
 ## Caveats on AI-generated content

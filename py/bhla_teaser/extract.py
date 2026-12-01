@@ -1,0 +1,683 @@
+"""Extract the BHLA reader's Psalms entries into a public teaser under gh-pages/bhla/.
+
+The BHLA reader compares Appendix A of the Biblia Hebraica Leningradensia (BHLA) with the
+corresponding words of BHL's body (BHLB), with MAM and with the UXLC. It is generated, and
+its work continues, in MAM-private's ``masorah-books/bhla-publication/``, whose
+``gh-pages/bhl/`` holds the checked pages. This module reads those pages and nothing else of
+MAM-private, every time it runs, and copies into this repository only:
+
+1. the entries for the book of Psalms from the three readers, with the selection menus and
+   embedded data of each reader recomputed for those entries;
+2. the image crops those entries show;
+3. the short pages those entries link to that ``SUPPORT`` names, whole; and
+4. the reader's index, with its counts recomputed and its other discussions left out.
+
+The index and the three readers each get a notice saying that they are an extract. A link
+to an entry left out becomes plain text, and a link to a page left out is removed. A link to
+this site by its address becomes relative, and Appendix A's own wording is marked where the
+readers quote it. The pages link the site font's ``SOURCE.txt``, so the font's support
+files are part of the output too, as ``py_html.taamey_d_assets`` requires.
+
+Every page the reader generates is named below by its role, and an unknown page, an unknown
+book, an unexpected heading, or a link this module does not know how to treat raises, so a
+change to the reader is noticed here rather than copied blindly.
+
+Before changing anything, each source page is parsed and serialized again unchanged; the
+bytes must equal the source's, so that the only differences between the reader and the
+teaser are the edits this module makes.
+"""
+
+import collections
+import json
+import re
+from html.parser import HTMLParser
+from pathlib import Path
+
+from lxml import html
+
+from mb_cmn import paths
+from mb_cmn import site_links
+from py_html.taamey_d_assets import site_font_assets
+
+BOOK = "Psalms"
+SOURCE_PARTS = ("masorah-books", "bhla-publication", "gh-pages", "bhl")
+# Ben chose this directory on 2026-12-01, so that the full reader can replace the teaser at
+# the same addresses when it is released here.
+TEASER_NAME = "bhla"
+
+INDEX = "index.html"
+BODY = "body-review.html"
+UXLC = "uxlc-review.html"
+MAM = "mam-clause-review.html"
+READERS = (BODY, UXLC, MAM)
+SUPPORT = (
+    "null-notation.html",
+    "bhl-foreword-xiv-excerpt.html",
+    "breuer-cos-9-27-excerpt.html",
+    "mam-introduction-ps150-1.html",
+)
+LEFT_OUT = (
+    "accent-grammar.html",
+    "color-images.html",
+    "daniel-qere.html",
+    "immediately-pretonic-meteg.html",
+    "metigah-zaqef.html",
+    "xolam-before-vav.html",
+)
+PAGES = (INDEX, *READERS, *SUPPORT)
+
+# Where each reader keeps its entry articles.
+ENTRY_XPATH = {
+    BODY: "/html/body/article",
+    UXLC: "/html/body/main/article",
+    MAM: "/html/body/main/article",
+}
+# The books of the Hebrew Bible, as the readers' entry headings name them.
+BOOKS = frozenset(
+    (
+        "Genesis",
+        "Exodus",
+        "Leviticus",
+        "Numbers",
+        "Deuteronomy",
+        "Joshua",
+        "Judges",
+        "1 Samuel",
+        "2 Samuel",
+        "1 Kings",
+        "2 Kings",
+        "Isaiah",
+        "Jeremiah",
+        "Ezekiel",
+        "Hosea",
+        "Joel",
+        "Amos",
+        "Obadiah",
+        "Jonah",
+        "Micah",
+        "Nahum",
+        "Habakkuk",
+        "Zephaniah",
+        "Haggai",
+        "Zechariah",
+        "Malachi",
+        "Psalms",
+        "Proverbs",
+        "Job",
+        "Song of Songs",
+        "Ruth",
+        "Lamentations",
+        "Qoheleth",
+        "Esther",
+        "Daniel",
+        "Ezra",
+        "Nehemiah",
+        "1 Chronicles",
+        "2 Chronicles",
+    )
+)
+HEADING = re.compile(r"^\s*(\d+)\s*[·.]\s+(.+?)\s+(\d+):(\d+)")
+ENTRY_ID = re.compile(r"^p\d{4}-c\d-\d\d$")
+IMAGE = re.compile(r"^assets/images/[0-9a-f]{64}\.(?:webp|png|jpg)$")
+COUNT_SUFFIX = re.compile(r"^(.*) \((\d+)\)$")
+# Text that must not reach a public page: machine paths, private repositories and scratch
+# trees, local servers, privately shared files and e-mail addresses.
+PRIVATE = re.compile(
+    r"\bfile:|\b[a-z]:[/\\]users|onedrive|gitrepos|mam-private|\.novc\b|claude\.ai"
+    r"|localhost|127\.0\.0\.1|drive\.google\.com"
+    r"|[a-z0-9._%+-]+@[a-z0-9-]+(?:\.[a-z0-9-]+)*\.[a-z]{2,}",
+    re.IGNORECASE,
+)
+
+# Wording the readers quote from BHL Appendix A itself. MAM-basics' prose lints leave a
+# source's spelling alone inside an element marked as its literal wording
+# (py/tests/test_transliterations.py), and the readers do not mark it, so this does.
+SOURCE_WORDING = (
+    re.compile(r"An open parasha before the word \S+ \(and not after it\)"),
+)
+SOURCE_WORDING_MARK = "the literal wording of BHL Appendix A"
+
+NOTICE = {
+    INDEX: "These pages hold the {kept} Psalms entries, {first} to {last}, of the"
+    " {total} entries of BHL Appendix A that the full reader covers.",
+    BODY: "This page shows the {kept} Psalms entries, {first} to {last}, of the {total}"
+    " entries of Appendix A. Its introduction describes the full reader.",
+    UXLC: "This page shows the {kept} Psalms entries, {first} to {last}, of the {total}"
+    " entries of Appendix A. Its introduction describes the full reader.",
+    MAM: "This page shows the {kept} Psalms entries among the {total} with a primary"
+    " comparison. Its introduction describes the full reader.",
+}
+
+
+def source_dir() -> Path:
+    """The reader's checked pages in MAM-private, which this module requires."""
+    path = paths.sibling_repo("MAM-private").joinpath(*SOURCE_PARTS)
+    return paths.require_sibling("MAM-private", path)
+
+
+def teaser_dir() -> Path:
+    return paths.gh_pages_dir() / TEASER_NAME
+
+
+def run(check: bool) -> list[str]:
+    """Write the teaser, or with ``check`` compare it with what is written; return a report."""
+    source = source_dir()
+    found = {p.name for p in source.glob("*.html")}
+    expected = {*PAGES, *LEFT_OUT}
+    if found != expected:
+        raise ValueError(
+            "unknown or missing reader pages: "
+            f"unexpected {sorted(found - expected)}, missing {sorted(expected - found)}"
+        )
+    raw = {name: (source / name).read_bytes() for name in PAGES}
+    for name, payload in raw.items():
+        if serialize(parse(payload)) != payload:
+            raise ValueError(
+                f"{name}: serializing the unchanged page changes its bytes"
+            )
+    docs = {name: parse(payload) for name, payload in raw.items()}
+    check_hebrew_data(docs[BODY])
+    kept, totals, ordinals = select_entries(docs)
+    for name in READERS:
+        drop_entries(docs[name], ENTRY_XPATH[name], kept)
+    counts = {name: len(docs[name].xpath(ENTRY_XPATH[name])) for name in READERS}
+    recount_body(docs[BODY])
+    recount_uxlc(docs[UXLC])
+    edit_index(docs[INDEX], counts, totals)
+    report = []
+    ids = {name: set(doc.xpath("//@id")) for name, doc in docs.items()}
+    for name, doc in docs.items():
+        report.extend(edit_links(name, doc, ids, kept))
+    relative = sum(relative_site_links(doc) for doc in docs.values())
+    report.append(f"{relative} links to this site made relative")
+    marked = sum(mark_source_wording(docs[name]) for name in READERS)
+    report.append(f"{marked} quotations of Appendix A's wording marked as such")
+    values = {"first": min(ordinals), "last": max(ordinals)}
+    add_notice(INDEX, docs[INDEX], kept=counts[BODY], total=totals[BODY], **values)
+    for name in READERS:
+        add_notice(name, docs[name], kept=counts[name], total=totals[name], **values)
+    rebuild_hebrew_data(docs[BODY])
+    check_hebrew_data(docs[BODY])
+    files = {name: serialize(doc) for name, doc in docs.items()}
+    images = image_references(docs)
+    for image in sorted(images):
+        files[image] = (source / image).read_bytes()
+    for name in PAGES:
+        hit = PRIVATE.search(files[name].decode("utf-8"))
+        if hit:
+            raise ValueError(f"{name}: private text {hit[0]!r}")
+    for name in READERS:
+        report.append(f"{name}: {counts[name]} of {totals[name]} entries")
+    image_bytes = sum(len(files[image]) for image in images)
+    report.append(f"{len(images)} image crops, {image_bytes:,} bytes")
+    report.extend(write_or_check(files, site_font_assets(), check))
+    return report
+
+
+def parse(payload: bytes):
+    return html.document_fromstring(payload)
+
+
+def serialize(doc) -> bytes:
+    """Serialize as the reader does: lxml's HTML, then its spelling of control codes."""
+    text = html.tostring(
+        doc, encoding="utf-8", method="html", doctype="<!doctype html>"
+    )
+    return spell_controls(text + b"\n")
+
+
+class _ControlSpeller(HTMLParser):
+    """Spell CR, LF and TAB as character references where the reader quotes Hebrew.
+
+    The reader quotes its sources' control code points literally. Its serializer writes
+    them as references inside start tags and inside elements with a Hebrew-quotation class,
+    ``lang="he"`` or ``dir="rtl"``, and their descendants, so that a significant LF or CR
+    survives an HTML parser. Script and style contents stay as they are.
+    """
+
+    QUOTING_CLASSES = frozenset(
+        ("hebrew", "hebrew-note", "unpointed", "source-quotation", "source-clause")
+    )
+    VOID = frozenset(
+        (
+            "area",
+            "base",
+            "br",
+            "col",
+            "embed",
+            "hr",
+            "img",
+            "input",
+            "link",
+            "meta",
+            "param",
+            "source",
+            "track",
+            "wbr",
+        )
+    )
+
+    def __init__(self):
+        super().__init__(convert_charrefs=False)
+        self.out = []
+        self.open = []
+
+    @staticmethod
+    def spell(text):
+        return text.replace("\r", "&#13;").replace("\n", "&#10;").replace("\t", "&#9;")
+
+    def handle_starttag(self, tag, attrs):
+        self.out.append(self.spell(self.get_starttag_text()))
+        if tag in self.VOID:
+            return
+        values = dict(attrs)
+        quoting = (
+            (self.open[-1][1] if self.open else False)
+            or bool(set((values.get("class") or "").split()) & self.QUOTING_CLASSES)
+            or values.get("lang") == "he"
+            or values.get("dir") == "rtl"
+        )
+        self.open.append((tag, quoting))
+
+    def handle_startendtag(self, tag, attrs):
+        self.out.append(self.spell(self.get_starttag_text()))
+
+    def handle_endtag(self, tag):
+        self.out.append(f"</{tag}>")
+        for depth in range(len(self.open) - 1, -1, -1):
+            if self.open[depth][0] == tag:
+                del self.open[depth:]
+                break
+
+    def handle_data(self, data):
+        quoting = bool(self.open) and self.open[-1][1]
+        self.out.append(self.spell(data) if quoting else data)
+
+    def handle_entityref(self, name):
+        self.out.append(f"&{name};")
+
+    def handle_charref(self, name):
+        self.out.append(f"&#{name};")
+
+    def handle_comment(self, data):
+        self.out.append(f"<!--{data}-->")
+
+    def handle_decl(self, decl):
+        self.out.append(f"<!{decl}>")
+
+    def handle_pi(self, data):
+        self.out.append(f"<?{data}>")
+
+
+def spell_controls(payload: bytes) -> bytes:
+    speller = _ControlSpeller()
+    speller.feed(payload.decode("utf-8"))
+    speller.close()
+    return "".join(speller.out).encode("utf-8")
+
+
+def heading(article):
+    """``(ordinal, book)`` from an entry article's heading, which must name a known book."""
+    h2 = article.find(".//h2")
+    match = HEADING.match(h2.text_content() if h2 is not None else "")
+    if not match or match[2] not in BOOKS:
+        raise ValueError(f"entry {article.get('id')}: unexpected heading")
+    return int(match[1]), match[2]
+
+
+def select_entries(docs):
+    """The ids of the Psalms entries, each reader's entry count, and the entries' ordinals."""
+    totals = {}
+    by_reader = {}
+    ordinals = []
+    for name in READERS:
+        doc = docs[name]
+        articles = doc.xpath(ENTRY_XPATH[name])
+        if len(articles) != len(doc.xpath("//article")):
+            raise ValueError(f"{name}: an entry article is outside its expected place")
+        totals[name] = len(articles)
+        chosen = set()
+        for article in articles:
+            if not ENTRY_ID.match(article.get("id") or ""):
+                raise ValueError(f"{name}: unexpected entry id {article.get('id')!r}")
+            ordinal, book = heading(article)
+            if book == BOOK:
+                chosen.add(article.get("id"))
+                if name == BODY:
+                    ordinals.append(ordinal)
+        by_reader[name] = chosen
+    kept = by_reader[BODY]
+    if not kept or by_reader[UXLC] != kept or not by_reader[MAM] <= kept:
+        raise ValueError("the readers disagree about which entries are in Psalms")
+    return kept, totals, ordinals
+
+
+def drop_entries(doc, xpath, kept):
+    for article in doc.xpath(xpath):
+        if article.get("id") not in kept:
+            article.getparent().remove(article)
+
+
+def hebrew_texts(doc):
+    """The text of every ``.hebrew`` element in document order, as the reader's script reads it."""
+    return [node.text_content() for node in doc.find_class("hebrew")]
+
+
+def check_hebrew_data(doc):
+    """The body reader embeds its Hebrew texts and entry ids, and its script checks them."""
+    script = doc.get_element_by_id("source-data")
+    data = json.loads(script.text)
+    if set(data) != {"hebrew", "entry_ids"}:
+        raise ValueError(f"{BODY}: unexpected embedded data {sorted(data)}")
+    if data["hebrew"] != hebrew_texts(doc):
+        raise ValueError(f"{BODY}: embedded Hebrew differs from the page's")
+    ids = [article.get("id") for article in doc.xpath(ENTRY_XPATH[BODY])]
+    if data["entry_ids"] != ids:
+        raise ValueError(f"{BODY}: embedded entry ids differ from the page's")
+    if script.text != json_text(data):
+        raise ValueError(f"{BODY}: embedded data is not spelled as expected")
+
+
+def json_text(data):
+    return json.dumps(data, ensure_ascii=False, indent=2)
+
+
+def rebuild_hebrew_data(doc):
+    data = {
+        "hebrew": hebrew_texts(doc),
+        "entry_ids": [article.get("id") for article in doc.xpath(ENTRY_XPATH[BODY])],
+    }
+    doc.get_element_by_id("source-data").text = json_text(data)
+
+
+def recount(select, articles, count_keys):
+    """Recount a reader's static selection menu for the entries kept.
+
+    ``count_keys(article)`` names the options an article counts toward besides ``all``.
+    Options and option groups left with no entries are removed.
+    """
+    counts = collections.Counter()
+    for article in articles:
+        counts.update(count_keys(article))
+    values = {option.get("value") for option in select.iter("option")}
+    if not set(counts) <= values:
+        raise ValueError(f"menu {select.get('id')}: entries in no option")
+    for option in list(select.iter("option")):
+        match = COUNT_SUFFIX.match(option.text or "")
+        if not match or option.get("data-count") != match[2]:
+            raise ValueError(
+                f"menu {select.get('id')}: unexpected option {option.text!r}"
+            )
+        value = option.get("value")
+        n = len(articles) if value == "all" else counts[value]
+        if n == 0:
+            option.getparent().remove(option)
+            continue
+        option.text = f"{match[1]} ({n})"
+        option.set("data-count", str(n))
+    for group in list(select.iter("optgroup")):
+        if not len(group):
+            group.getparent().remove(group)
+
+
+def recount_body(doc):
+    def count_keys(article):
+        keys = [article.get("data-difference-category")]
+        flag = article.get("data-non-trivial")
+        if flag not in ("true", "false"):
+            raise ValueError(f"{BODY}: {article.get('id')} lacks data-non-trivial")
+        return keys + ["non-trivial"] if flag == "true" else keys
+
+    select = doc.get_element_by_id("difference-category")
+    recount(select, doc.xpath(ENTRY_XPATH[BODY]), count_keys)
+
+
+def recount_uxlc(doc):
+    def count_keys(article):
+        keys = [article.get("data-category")]
+        flag = article.get("data-has-prose")
+        if flag not in ("true", "false"):
+            raise ValueError(f"{UXLC}: {article.get('id')} lacks data-has-prose")
+        return keys + ["non-trivial"] if flag == "true" else keys
+
+    select = doc.get_element_by_id("uxlc-filter")
+    recount(select, doc.xpath(ENTRY_XPATH[UXLC]), count_keys)
+
+
+def replace_once(element, old, new):
+    """Replace ``old`` with ``new`` in the one text inside ``element`` that holds it."""
+    hits = []
+    for node in element.iter():
+        for slot in ("text",) if node is element else ("text", "tail"):
+            value = getattr(node, slot)
+            if value and old in value:
+                hits.append((node, slot, value))
+    if len(hits) != 1 or hits[0][2].count(old) != 1:
+        raise ValueError(f"{INDEX}: expected {old!r} exactly once")
+    node, slot, value = hits[0]
+    setattr(node, slot, value.replace(old, new))
+
+
+def edit_index(doc, counts, totals):
+    """Recount the index's descriptions of the three readers; drop its other discussions."""
+    body = doc.find("body")
+    links = {}
+    for anchor in body.iter("a"):
+        links.setdefault(anchor.get("href"), anchor)
+    for page in READERS:
+        if page not in links:
+            raise ValueError(f"{INDEX}: no link to {page}")
+    replace_once(
+        links[BODY].getparent().getparent(),
+        f"{totals[BODY]} accepted comparison records",
+        f"{counts[BODY]} accepted comparison records",
+    )
+    replace_once(
+        links[MAM].getparent(), f"{totals[MAM]} entries", f"{counts[MAM]} entries"
+    )
+    replace_once(
+        links[UXLC].getparent(),
+        f"with all {totals[UXLC]} Appendix entries",
+        f"with the {counts[UXLC]} Psalms entries",
+    )
+    headings = [h for h in body.iter("h2") if h.text_content() == "Related discussions"]
+    if len(headings) != 1:
+        raise ValueError(f"{INDEX}: expected one heading for related discussions")
+    doomed = [headings[0]]
+    for sibling in headings[0].itersiblings():
+        if sibling.tag == "h2":
+            break
+        doomed.append(sibling)
+    for element in doomed[1:]:
+        targets = {page_of(anchor.get("href")) for anchor in element.iter("a")}
+        if not targets or not targets <= set(LEFT_OUT):
+            raise ValueError(f"{INDEX}: a related discussion links to a page kept")
+    for element in doomed:
+        element.getparent().remove(element)
+
+
+def page_of(url):
+    return url.split("#", 1)[0]
+
+
+def local_target(url):
+    """``(page, fragment)`` for a link between the reader's pages, else ``None``."""
+    if re.match(r"^[a-z][a-z0-9+.-]*:", url, re.IGNORECASE):
+        return None
+    if IMAGE.match(url) or url.startswith("../woff2/"):
+        return None
+    page, _, fragment = url.partition("#")
+    if "/" in page:
+        raise ValueError(f"unexpected local link {url!r}")
+    return page, fragment
+
+
+def edit_links(name, doc, ids, kept):
+    """Unwrap links to entries left out, and remove links to pages left out.
+
+    Return a line for each, for the report.
+    """
+    report = []
+    for anchor in list(doc.iter("a")):
+        url = anchor.get("href")
+        target = None if url is None else local_target(url)
+        if target is None:
+            continue
+        page, fragment = target
+        page = page or name
+        label = re.sub(r"\s+", " ", anchor.text_content()).strip()
+        if page in PAGES:
+            if not fragment or fragment in ids[page]:
+                continue
+            if not (ENTRY_ID.match(fragment) and fragment not in kept):
+                raise ValueError(f"{name}: link {url!r} has no target")
+            anchor.drop_tag()
+            report.append(f"{name}: unlinked {label!r}, an entry left out")
+            continue
+        if page not in LEFT_OUT:
+            raise ValueError(f"{name}: link {url!r} to an unknown page")
+        remove_link(name, anchor)
+        report.append(f"{name}: removed the link {label!r} to {page}, a page left out")
+    return report
+
+
+def is_blank(text):
+    return not (text or "").strip()
+
+
+def remove_link(name, anchor):
+    """Remove a link to a page left out, where it stands alone or ends its paragraph."""
+    parent = anchor.getparent()
+    classes = (parent.get("class") or "").split()
+    if parent.tag == "p" and "topic-navigation" in classes:
+        if any(page_of(a.get("href")) not in LEFT_OUT for a in parent.iter("a")):
+            raise ValueError(f"{name}: a topic navigation also links to a page kept")
+        parent.drop_tree()
+        return
+    if parent.tag != "p" or anchor.getnext() is not None or not is_blank(anchor.tail):
+        raise ValueError(f"{name}: no rule removes the link to {anchor.get('href')!r}")
+    if len(parent) == 1 and is_blank(parent.text):
+        parent.drop_tree()
+        return
+    previous = anchor.getprevious()
+    if previous is not None:
+        previous.tail = (previous.tail or "").rstrip()
+    else:
+        parent.text = (parent.text or "").rstrip()
+    parent.remove(anchor)
+
+
+def relative_site_links(doc):
+    """Make relative every href and src that names this site by its address; count them.
+
+    The reader, published elsewhere, links MAM-basics' pages by their address. Within
+    this site such a link is relative, as ``mb_cmn.site_links`` explains.
+    """
+    count = 0
+    for element in doc.iter():
+        if not isinstance(element.tag, str):
+            continue
+        for attr in ("href", "src"):
+            url = element.get(attr) or ""
+            if url.startswith(site_links.SITE_URL):
+                element.set(attr, site_links.href_in_folder(TEASER_NAME, url))
+                count += 1
+    return count
+
+
+def mark_source_wording(doc):
+    """Wrap each quotation of ``SOURCE_WORDING`` in a span that marks it; count them."""
+    found = []
+    for element in doc.iter():
+        if not isinstance(element.tag, str) or element.tag in ("script", "style"):
+            continue
+        for slot in ("text", "tail"):
+            value = getattr(element, slot) or ""
+            matches = [m for pattern in SOURCE_WORDING for m in pattern.finditer(value)]
+            if len(matches) > 1:
+                raise ValueError("two quotations of Appendix A's wording in one text")
+            if matches:
+                found.append((element, slot, matches[0]))
+    for element, slot, match in found:
+        value = getattr(element, slot)
+        span = html.Element("span", {"data-hebrew-plural-ok": SOURCE_WORDING_MARK})
+        span.text = match[0]
+        span.tail = value[match.end() :]
+        setattr(element, slot, value[: match.start()])
+        if slot == "text":
+            element.insert(0, span)
+        else:
+            element.addnext(span)
+    return len(found)
+
+
+def add_notice(name, doc, **values):
+    """Put the extract notice right after the page's ``h1``."""
+    headings = doc.xpath("//h1")
+    if len(headings) != 1:
+        raise ValueError(f"{name}: expected one h1")
+    notice = html.fragment_fromstring(
+        '<p class="extract-notice"><strong>Psalms extract.</strong></p>'
+    )
+    notice[0].tail = " " + NOTICE[name].format(**values)
+    notice.tail = "\n"
+    headings[0].addnext(notice)
+
+
+def image_references(docs):
+    """Every image crop the teaser's pages refer to."""
+    found = set()
+    for doc in docs.values():
+        for element in doc.iter():
+            if not isinstance(element.tag, str):
+                continue
+            for attr in ("src", "href", "data-source"):
+                url = element.get(attr) or ""
+                if url.startswith("assets/"):
+                    if not IMAGE.match(url):
+                        raise ValueError(f"unexpected asset {url!r}")
+                    found.add(url)
+    return found
+
+
+def write_or_check(files, font_assets, check):
+    """Write the teaser's ``files``, removing any other file in its directory.
+
+    The pages link the site font's ``SOURCE.txt``, so the publication also carries the
+    complete set of the font's support files, ``font_assets``, as
+    ``py_html.taamey_d_assets`` requires; other publishers write the same bytes.
+    """
+    gh_pages = paths.gh_pages_dir()
+    root = teaser_dir()
+    wanted = {f"{TEASER_NAME}/{name}": payload for name, payload in files.items()}
+    if set(wanted) & set(font_assets):
+        raise ValueError("a teaser file has the path of a font support file")
+    wanted.update(font_assets)
+    present = set()
+    if root.is_dir():
+        present = {
+            p.relative_to(gh_pages).as_posix() for p in root.rglob("*") if p.is_file()
+        }
+    stale = sorted(present - set(wanted))
+    changed = sorted(
+        name
+        for name, payload in wanted.items()
+        if not (gh_pages / name).is_file() or (gh_pages / name).read_bytes() != payload
+    )
+    if check:
+        if stale or changed:
+            raise ValueError(
+                f"gh-pages/{TEASER_NAME}/ differs from the reader: {len(changed)} files"
+                f" to write, {len(stale)} to remove, first {(changed + stale)[:5]}"
+            )
+        return [f"gh-pages/{TEASER_NAME}/ matches the reader: {len(files)} files"]
+    for name in changed:
+        target = gh_pages / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(wanted[name])
+    for name in stale:
+        (gh_pages / name).unlink()
+    return [
+        f"gh-pages/{TEASER_NAME}/: {len(files)} files; {len(changed)} files written,"
+        f" {len(stale)} removed"
+    ]

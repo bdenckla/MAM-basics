@@ -147,7 +147,8 @@ SIBLINGS_REACHED: dict[str, str] = {
         "publishing the source repository's frozen redirect stubs."
     ),
     "MAM-private": (
-        "The Phonetic MAM exporter invokes its private source adapter read-only."
+        "The Phonetic MAM exporter invokes its private source adapter read-only, and"
+        " the BHLA teaser, py/main_bhla_teaser.py, reads the BHLA reader's checked pages."
         " Rendering, meteg surveys, Breuer analysis and final-stress checks consume"
         " the tracked public display release and do not reach a private checkout."
     ),
@@ -217,8 +218,9 @@ _INERT_RESOLVER_TESTS = frozenset({"py/tests/test_mb_cmn_paths.py"})
 # paths.py IS the resolver: its `repos_root() / name` is the mechanism rather than a
 # call site, and its `name` is a parameter no in-file lookup can resolve.  Only the
 # repos_root recognizer skips it.  paths.py has named no sibling since 9a67d51b deleted
-# its al_hatorah_phonetic_dir: MAM-private's one reach is the exporter's call in
-# py/phonetic_mam/exporter.py's _adapter_location, which the scan counts like any other.
+# its al_hatorah_phonetic_dir: MAM-private's reaches are the exporter's call in
+# py/phonetic_mam/exporter.py's _adapter_location and the BHLA teaser's in
+# py/bhla_teaser/extract.py's source_dir, which the scan counts like any other.
 _PATHS_MODULE = "py/mb_cmn/paths.py"
 
 _SELF = "py/tests/test_sibling_reach.py"

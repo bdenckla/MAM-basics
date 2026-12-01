@@ -521,7 +521,8 @@ def _check_stale_files(docs_dir: Path, *, recursive: bool) -> list[str]:
     issues = []
     # JSON is published as data, such as each FOI page's JSON output and the change log's
     # per-release diffs, and Markdown as a directory's provenance note or README.  Ben,
-    # 2026-11-10: "please update the check's extension list".
+    # 2026-11-10: "please update the check's extension list".  WebP is an image crop's
+    # lossless encoding, as in the BHLA teaser under gh-pages/bhla/.
     expected_exts = {
         ".html",
         ".css",
@@ -532,6 +533,7 @@ def _check_stale_files(docs_dir: Path, *, recursive: bool) -> list[str]:
         ".png",
         ".jpg",
         ".jpeg",
+        ".webp",
         ".woff2",
         ".svg",
     }

@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'; font-src 'self'">
+<title>IDL-MAM and Appendix A comparison</title><style>
+:root{color-scheme:light dark;--hebrew-size:40px}body{font:16px/1.55 system-ui,sans-serif;margin:auto;max-width:1120px;padding:1.2rem}header{border-bottom:2px solid #888}nav .menu-order{display:inline-flex;gap:.5rem;border:0;padding:0;margin:0;font-size:.9rem}nav .menu-order legend{float:left;margin-right:.4rem}nav{position:sticky;top:0;background:Canvas;padding:.75rem 0;z-index:2;display:flex;flex-wrap:wrap;gap:.7rem;align-items:center}input,select,button{font:inherit;padding:.3rem}article{border:1px solid #8888;border-radius:.5rem;padding:1rem;margin:1.2rem 0;scroll-margin-top:5rem}h1{font-size:1.6rem}h2{font-size:1.3rem}h3{font-size:1.05rem}.hebrew{font:var(--hebrew-size)/2 'Taamey D','Ezra SIL','Noto Serif Hebrew','Times New Roman',serif;letter-spacing:.2em;white-space:pre-wrap;unicode-bidi:isolate}.difference-ink{color:#b3261e;background:#ffd9d4;border-radius:.12em}.source-clause{line-height:1.9;white-space:pre-wrap;unicode-bidi:isolate;padding:.7rem;border-inline-start:3px solid #8888}table.totals{width:auto}table{border-collapse:collapse;width:100%;margin:.8rem 0}th,td{border-bottom:1px solid #8886;padding:.6rem;text-align:start;vertical-align:top}table.readings{width:auto;max-width:100%;table-layout:auto;direction:rtl}table.readings th{direction:ltr;text-align:left}table.readings th:first-child{width:auto;max-width:16rem}table.readings thead th:last-child{text-align:right}table.readings th,table.readings td{padding:.45rem .6rem;vertical-align:middle}table.readings .hebrew,table.readings .unpointed{overflow-wrap:anywhere}td[dir=rtl]{text-align:right}details{margin:.65rem 0}summary{cursor:pointer}.badge{font-weight:650}.agreement,.agree-to-disagree{color:#287c40}.disagreement{color:#b3261e}.acknowledgment-unclear,.uncertainty,.mixed,.qualified-agreement,.qualified-disagreement,.not-comparable{color:#846000}.coverage{font-size:.94rem}.muted{opacity:.8}.clause{border-top:1px solid #8886;padding-top:.6rem}.hidden{display:none!important}@media(prefers-color-scheme:dark){.difference-ink{color:#ffaaa1;background:#512725}.agreement,.agree-to-disagree{color:#8fdea0}.disagreement{color:#ffaaa1}.acknowledgment-unclear,.uncertainty,.mixed,.qualified-agreement,.qualified-disagreement,.not-comparable{color:#efcf7c}}@media(max-width:650px){nav{position:static}table.primary-readings,table.primary-readings tbody,table.primary-readings tr,table.primary-readings th,table.primary-readings td{display:block;width:100%;max-width:none}table.primary-readings th,table.primary-readings td{padding:.3rem 0;border-bottom:0}table.primary-readings tr{border-bottom:1px solid #8886}table.primary-readings .hebrew{white-space:pre;overflow-wrap:normal;max-width:100%;overflow-x:auto}}@media print{nav,.screen{display:none!important}details>*{display:block}article{break-inside:avoid;border-color:#999}.hidden{display:block!important}}
+.shared-atom-agreement{max-width:17rem;font-size:.9rem;white-space:normal}.attached-target{border-bottom:0}.source-target-notation{overflow-wrap:anywhere;white-space:normal}.source-target-notation code{font-size:.85em}
+.hebrew-note{font:var(--hebrew-size)/1.9 'Taamey D','Ezra SIL','Times New Roman',serif;unicode-bidi:isolate}.hebrew-note .hword{letter-spacing:.2em}.supplied-context{color:GrayText;white-space:normal}.supplied-context .difference-ink{color:inherit;background:light-dark(#eee,#333);text-decoration:underline dotted}.same-form{font-size:.9em}.source-clause .hebrew-note{font-size:calc(var(--hebrew-size)*.8)}.unpointed{white-space:pre-wrap;unicode-bidi:isolate}@media(max-width:600px){table.readings:not(.primary-readings) th:first-child{width:6rem;max-width:6rem}table.totals{width:100%;max-width:100%;table-layout:fixed}table.totals th,table.totals td{padding:.35rem .25rem;overflow-wrap:anywhere}table.totals thead th:first-child{width:30%}table.totals thead th:nth-child(2){width:5ch}}
+  .agreement-focus,.agreement-boundary{color:light-dark(#003f6b,#a9d9ff);background:light-dark(#dceeff,#173c56);text-decoration:none;border-radius:.12em}
+.mam-main-comparison{margin:.65rem 0 1rem}
+.mam-main-comparison h3{margin:.4rem 0}
+.mam-main-comparison p{margin:.45rem 0}
+.mam-main-comparison .projected-boundary{border-radius:.12em}
+.mam-main-comparison .difference-boundary{white-space:pre}
+.mam-main-comparison .hebrew,.mam-main-comparison .hebrew *{
+ text-decoration:none!important;border-bottom:0!important}
+.mam-main-heading{font-weight:400;line-height:1.6}.mam-main-heading strong{font-weight:700}</style><style>a.entry-permalink{font-size:.8em;font-weight:normal;margin-inline-start:.4em;white-space:nowrap}a.entry-permalink[data-na-link]::after{display:none}</style><style id="mark-position-style">.mark-position{display:block;font:.9rem/1.4 system-ui,sans-serif;letter-spacing:normal;white-space:normal;overflow-wrap:normal;text-align:left;max-width:16rem;unicode-bidi:isolate}.position-explanation{cursor:help;text-decoration:none}.position-explanation:focus{outline:1px solid GrayText;outline-offset:2px}.mark-position-guide{font-size:.9rem;margin:.6rem 0}.mark-position-guide p{max-width:55rem}.paired-transcriptions:has(.mark-position){grid-template-columns:max-content max-content minmax(10rem,16rem)}.comparison-annotation:has(.mark-position){white-space:normal}.readings .annotation:has(.mark-position){direction:ltr;white-space:normal;min-width:10rem;max-width:16rem}@media(max-width:650px){.paired-transcriptions:has(.mark-position){width:100%;grid-template-columns:max-content minmax(0,1fr)}.paired-transcriptions:has(.mark-position) .unicode-projection{overflow-x:auto}.paired-transcriptions:has(.mark-position) .comparison-annotation{grid-column:1/-1;padding:.2rem 0 .5rem}.paired-transcriptions:has(.mark-position) .comparison-annotation:empty{display:none}.readings:has(.mark-position),.readings:has(.mark-position) tbody,.readings:has(.mark-position) tr,.readings:has(.mark-position) th,.readings:has(.mark-position) td{display:block;width:100%;max-width:none}.readings:has(.mark-position) th,.readings:has(.mark-position) td{padding:.25rem 0;border-bottom:0}.readings:has(.mark-position) tr{border-bottom:1px solid #8886}.readings:has(.mark-position) .hebrew{white-space:pre;overflow-wrap:normal;max-width:100%;overflow-x:auto;padding-inline:.15em;box-sizing:border-box}.readings:has(.mark-position) td:empty{display:none}.readings:has(.mark-position) .mark-position{max-width:100%}}</style><style id="bhl-reader-style">/* Shared presentation of the Appendix A project index and its three reviews. */
+:root {
+    color-scheme: light dark;
+    --bhl-reader-rule: light-dark(#b9b9b9, #606060);
+    --bhl-difference-foreground: light-dark(#8f2015, #ffb4a8);
+    --bhl-difference-background: light-dark(#fff0eb, #40140d);
+}
+body {
+    box-sizing: border-box;
+    font: 16px/1.55 system-ui, sans-serif;
+    max-width: 1120px;
+    margin: 1.5rem auto;
+    padding: 0 1rem;
+    color: CanvasText;
+    background: Canvas;
+}
+h1 { font-size: 1.6rem; line-height: 1.3; margin: .5rem 0 1rem; }
+h2 { font-size: 1.2rem; line-height: 1.4; }
+h3 { font-size: 1rem; line-height: 1.4; }
+body > header { border-bottom: 0; }
+.project-navigation { margin: 0 0 .6rem; font-size: .9rem; }
+article, article.entry {
+    border: 0;
+    border-bottom: 1px solid var(--bhl-reader-rule);
+    border-radius: 0;
+    margin: 1rem 0;
+    padding: 1.2rem 0;
+}
+.bhl-reader-index main { max-width: 54rem; }
+button, input, select { font: inherit; max-width: 100%; }
+.controls, nav { gap: .7rem 1rem; }
+.size-control, label:has(input[type="range"]) {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem;
+}
+#hebrew-size, #size { width: 11rem; max-width: 45vw; }
+:is(a, button, input, select, [tabindex]):focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 3px;
+}
+.hebrew, .hebrew-note {
+    font-family: "Taamey D", "Ezra SIL", "Noto Serif Hebrew", "Noto Sans Hebrew", "David", "DejaVu Sans", serif;
+    line-height: 2.2;
+    word-spacing: normal;
+}
+.hebrew { letter-spacing: .2em; }
+table.readings {
+    direction: ltr;
+    border-collapse: collapse;
+    margin: .5rem 0 .8rem;
+}
+table.readings th, table.readings td {
+    border-bottom: 1px solid var(--bhl-reader-rule);
+    padding: .4rem .6rem;
+    vertical-align: middle;
+}
+.readings th, .paired-label {
+    font: 600 .9rem/1.4 system-ui, sans-serif;
+    text-align: left;
+    direction: ltr;
+}
+.readings th { white-space: normal; }
+.readings td[dir="rtl"] { text-align: right; }
+.difference-ink, .contrast-known {
+    color: var(--bhl-difference-foreground);
+    background-color: var(--bhl-difference-background);
+    border-radius: .12em;
+}
+@media (max-width: 650px) {
+    body { margin: 1rem auto; padding: 0 .75rem; }
+    table.readings th, table.readings td { padding: .3rem .35rem; }
+    table.primary-readings th, table.primary-readings td { padding: .3rem .35rem; }
+}
+@media print {
+    body { max-width: none; margin: 0; padding: 0; }
+}
+
+/* Compact controls stay available after scrolling past the filter menus. */
+#entry-navigation {
+    position: fixed;
+    inset: auto 1rem .6rem auto;
+    z-index: 10;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem;
+    max-width: calc(100vw - 2rem);
+    padding: .45rem .6rem;
+    border: 1px solid var(--bhl-reader-rule);
+    border-radius: .3rem;
+    background: Canvas;
+    color: CanvasText;
+    font-size: .9rem;
+}
+#entry-navigation label { white-space: nowrap; }
+#entry-navigation button { padding: .25rem .6rem; }
+.navigation-status {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+@media (max-width: 650px) { #entry-navigation { right: .5rem; max-width: calc(100vw - 1rem); } }
+@media print { #entry-navigation { display: none; } }
+</style><style id="bhl-reader-directory">.project-navigation[data-reader-directory]{display:flex;flex-wrap:wrap;gap:.4rem 1rem}.topic-navigation{font-size:.9rem;margin:.4rem 0 1rem}</style><style data-vo-lb-style="">.vo-lb-key{margin:1rem 0;padding:.65rem;border:1px solid #8886;border-radius:.4rem}.vo-lb-key summary{cursor:pointer}abbr.vo-lb{text-decoration-line:underline;text-decoration-style:dotted;text-underline-offset:.15em;cursor:help;white-space:nowrap}abbr.vo-lb:focus-visible{outline:2px solid currentColor;outline-offset:3px}</style><style id="bhl-pointed-hebrew">[data-pointed-hebrew]{text-decoration:none!important;border-bottom:0!important}
+.attached-target{border-bottom:0!important;background:light-dark(#eef1f4,#272d33);border-radius:.12em;cursor:help}</style><style>
+/* Reused from MAM-basics/py/near_aleppo/link_presentation.css. */
+/* Approved near-Aleppo link presentation, 2026-10-11.
+   Applied only to links marked by near_aleppo.link_presentation. */
+a[data-na-link] {
+    color: light-dark(#1a4fd6, #8ab4ff);
+    text-decoration: none;
+    border-radius: 0.15em;
+}
+a[data-na-link]:visited { color: light-dark(#663399, #c5a5f1); }
+a[data-na-link]:hover { background-color: light-dark(#edf3ff, #15243a); }
+a[data-na-link]:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+}
+
+/* Empty decorative pseudo-elements preserve accessible names and copied text.
+   These geometric SVGs are authored locally, with no remote assets. */
+a[data-na-link]::after {
+    content: "";
+    display: inline-block;
+    inline-size: 0.72em;
+    block-size: 0.72em;
+    margin-inline-start: 0.22em;
+    background-color: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 8h11M9 3l5 5-5 5' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+a[data-na-link="down"]::after,
+a[data-na-link="up"]::after {
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 2v11M3 9l5 5 5-5' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+a[data-na-link="up"]::after { transform: rotate(180deg); }
+a[data-na-link="external"]::after {
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M7 3H3v10h10V9M9 2h5v5M14 2 7 9' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+@media (forced-colors: active) {
+    a[data-na-link]::after {
+        forced-color-adjust: none;
+        background-color: LinkText;
+    }
+}
+@media print {
+    a[data-na-link]::after { display: none; }
+}
+</style>
+<style>.guillemet-word,.guillemet-word *{letter-spacing:normal!important}@font-face{font-family:"Taamey D";src:url("../woff2/Taamey_D.woff2") format("woff2");font-weight:normal;font-style:normal;font-display:block}</style></head><body><header><p class="project-navigation" role="navigation" aria-label="BHLA readers" data-reader-directory="true"><a href="index.html" data-na-link="page">BHLA Project Index</a><a href="body-review.html" data-na-link="page">BHLA/BHLB comparison</a><a href="uxlc-review.html" data-na-link="page">BHLA/UXLC comparison</a></p><h1>IDL-MAM and Appendix A comparison</h1>
+<p class="extract-notice"><strong>Psalms extract.</strong> This page shows the 12 Psalms entries among the 296 with a primary comparison. Its introduction describes the full reader.</p>
+<p>BHLA means BHL Appendix A. BHLB means “BHL body”, by which we mean the part of the book before Appendix A. BHLB includes the elyon Decalogue cantillations on pages 1227–1228, just before Appendix A. IDL-MAM is the implied diplomatic edition of Leningrad contained in MAM's notes. The primary comparison is IDL-MAM versus Appendix A.</p><p>This review is anchored to 776 BHLA entries, not all Leningrad assertions throughout MAM. Only entries with a primary comparison are listed. Gray text supplies BHLB context. Colored clusters mark displayed differences; the verdict concerns the stated feature.</p>
+<p id="source-target-key" class="muted">A shaded prefix in the exact clauses supplies the attached MAM doc-target; the following source clause is unchanged.</p>
+<p id="mam-source-currentness" class="muted">Source audit: all doc-notes on the source lines covering these 747 cited verses in 462 chapters were compared with Wikisource revisions captured and rechecked on 6 November 2026. Revision IDs and timestamps are retained. Later edits may differ; the historical inventories remain pinned.</p>
+<p><strong>296 entries with primary comparison results.</strong></p>
+<details id="primary-result-summary"><summary>Comparison results</summary><table class="totals" data-primary-total="300"><caption>Counts are entries; categories may overlap.</caption><thead><tr><th scope="col">Result</th><th scope="col">Count</th><th scope="col">Meaning</th></tr></thead><tbody>
+<tr data-category="agreement"><th scope="row">Agreement</th><td class="count">236</td><td>The asserted feature agrees with Appendix A.</td></tr>
+<tr data-category="qualified-agreement"><th scope="row">Agreement with doubt</th><td class="count">34</td><td>The transcriptions agree, with explicit doubt or a stated uncertain interpretation retained.</td></tr>
+<tr data-category="disagreement"><th scope="row">Disagreement</th><td class="count">2</td><td>A difference without a source doubt marker that MAM does not explicitly acknowledge as BHLA's transcription.</td></tr>
+<tr data-category="qualified-disagreement"><th scope="row">Disagreement with doubt</th><td class="count">1</td><td>A difference with source doubt retained, without MAM explicitly acknowledging BHLA's differing transcription.</td></tr>
+<tr data-category="uncertainty"><th scope="row">Uncertain</th><td class="count">16</td><td>The evidence does not resolve whether the asserted feature agrees with Appendix A.</td></tr>
+<tr data-category="agree-to-disagree"><th scope="row">Agree to disagree</th><td class="count">11</td><td>MAM differs from BHLA but explicitly cites BHLA's differing transcription of this feature. Any source doubt remains explicit.</td></tr>
+<tr><th scope="row">Total</th><td>300</td><td></td></tr></tbody></table></details>
+<p>Additional context: 3 related statements; 2 qere source contexts; 1 unattributed or collective contexts.</p>
+<p>Entries without a relevant MAM doc-note have no comparison result. Dotan’s parenthesized question mark, “(?)”, marks his doubt, distinct from MAM’s doubt or uncertainty about the meaning of MAM’s doc-note.</p>
+<p id="agreement-focus-key">Blue shading marks agreement focus on letters or word boundaries. Rust marks differing clusters; gray supplies context.</p></header><nav><label>Find <input id="find" type="search" placeholder="Entry, reference or note"></label><label>Show <select id="filter"><option value="all">All comparisons</option><optgroup label="Primary results"><option value="agreement">Agreement</option><option value="qualified-agreement">Agreement with doubt</option><option value="disagreement">Disagreement</option><option value="agree-to-disagree">Agree to disagree</option><option value="acknowledgment-unclear">Acknowledgment unclear</option><option value="qualified-disagreement">Disagreement with doubt</option><option value="uncertainty">Uncertain</option><option value="not-comparable">Not comparable</option></optgroup><optgroup label="Additional context"><option value="context">With source context</option><option value="bhlb-mam-main" title="MAM body text, i.e. MAM main text">BHLB/MAMB difference</option></optgroup></select></label><fieldset class="menu-order"><legend>Order</legend><label><input type="radio" name="mam-category-order" value="category" checked> Category</label><label><input type="radio" name="mam-category-order" value="frequency"> Frequency</label></fieldset><label><input type="checkbox" id="prose-only"> Non-trivial (with prose): <output id="prose-count"></output></label><label>Hebrew size <input id="size" type="range" min="20" max="48" value="40"></label><button id="reset">Reset size</button><span id="shown" role="status"></span></nav><main>
+<details id="meteg-printing-policy" class="reader-policy"><summary>Gaʿya placement in print</summary><p>We compare UXLC to BHLA ‘modulo meteg placement.’ By this we mean that we don't consider UXLC and BHLA to disagree when UXLC has an early (right-of-vowel) meteg but BHLA does not. In other words, in such cases we assume that BHLA lacks early meteg placement intentionally, as the result of editorial policy, rather than as an oversight.</p><p>BHL Foreword, p. xv:</p><blockquote>The ga‘ya (= meteg) is always printed to the left of the vowel sign, even though in the manuscript it is at times given—apparently quite arbitrarily—to the right of the vowel or below it.</blockquote><p>The Foreword does not explicitly say whether its meteg-placement policy applies to Appendix A.</p><p>We apply this comparison policy only to the reviewed initial-letter gaʿya placements. The following cases remain separate:</p><ul><li>143 · Deuteronomy 3:12: Noninitial right gaʿya; the rafeh comparison remains separate.</li><li><a href="uxlc-review.html#p1235-c1-14" data-na-link="page">526 · Psalms 79:5</a>: An explicit meteg/deḥi alternative.</li><li><a href="uxlc-review.html#p1234-c3-01" data-na-link="page">478 · Psalms 18:10</a>: Right silluq, explicitly described by MAM.</li></ul></details><details id="vo-lb-key" class="vo-lb-key"><summary>Vowel order and letter ownership (VO-LB)</summary><p>VO means vowel order; a below-accent is expected to follow its below-vowel in Hebrew reading order. LB means letter belonging (ownership). E means expected; U means unexpected. These describe visual placement and its interpretation, not Unicode storage order. In (VO-LB X-Y), X describes vowel order and Y describes letter ownership.</p><p>In a letter–below-vowel–accent–letter–below-vowel configuration (L–V–A–L–V), an accent can sometimes be read either before the second letter’s vowel, with expected ownership (VO-LB U-E), or after the first letter’s vowel, with unexpected ownership (VO-LB E-U). Neither interpretation removes the anomaly; it changes which property is unexpected. The expected owner must be established for the particular word; this is not a rule assigning every displaced accent.</p><p>Such ambiguity is particularly frequent when a narrow letter such as yod is involved, both in manuscripts and in typesetting such as BHLA. Typesetting does not necessarily settle ownership.</p></details><article id="p1234-c2-25" data-relevant="true" data-verdict="agreement" data-has-prose="false" data-prose-kinds="[]"><h2>473. Psalms 15:1 <a class="entry-permalink" href="#p1234-c2-25" title="Permalink to this entry" aria-label="Permalink to this entry" data-na-link="down">🔗</a></h2>
+<table class="readings primary-readings"><tr data-raw-reading="י֭הֹוָה"><th scope="row">IDL-MAM</th><td dir="rtl"><div class="hebrew" lang="he" dir="rtl" data-pointed-hebrew="true"><span class="source-quotation" data-pointed-hebrew="true"><span class="agreement-focus" aria-describedby="agreement-focus-key" data-pointed-hebrew="true">י֭</span><span class="agreement-focus" aria-describedby="agreement-focus-key" data-pointed-hebrew="true">הֹ</span>וָה</span></div></td></tr><tr data-raw-reading="י֭הֹוָה"><th scope="row">BHLA</th><td dir="rtl"><bdi class="same-form" dir="ltr" tabindex="0" data-same-as="IDL-MAM" title="y, (dex), h, o, v, a, h">[same as IDL-MAM]</bdi></td></tr></table>
+<p class="result"><strong>IDL-MAM versus BHLA: </strong><span class="badge agreement">Agreement</span></p>
+<div class="reader-discussion">
+</div>
+
+<details class="exact-mam-clauses"><summary>Exact MAM clauses and English translations</summary><blockquote class="source-clause" lang="he" dir="rtl"><span class="exact-source-clause" data-pointed-hebrew="true"><bdi lang="he" dir="rtl" data-pointed-hebrew="true">ל!=<span class="hebrew-note" lang="he" style="unicode-bidi:normal" data-pointed-hebrew="true">י֭הֹוָה</span> (חסר שווא באות יו"ד), ונכתבה נקודת חולם בשם הוי"ה.</bdi></span></blockquote><p class="clause-translation"><strong>English:</strong> Surprisingly, Leningrad has <span class="hebrew-note" lang="he" style="unicode-bidi:normal;display:inline" data-pointed-hebrew="true">י֭הֹוָה</span> (no sheva under yod), and a ḥolam dot is written in the Tetragrammaton.</p>
+</details><p class="related-reviews"><a href="../MAM-with-doc/D1-Psalms.html#c15v1" data-na-link="external">MAM with doc</a> · <a href="https://tanach.us/Changes/2023.07.04%20-%20Changes/2023.07.04%20-%20Changes.html?2023.03.25-12" data-na-link="external">UXLC 2023.03.25#12</a> · <a href="uxlc-review.html#p1234-c2-25" data-na-link="page">BHLA/UXLC comparison</a> · <a href="body-review.html#p1234-c2-25" data-na-link="page">BHLA/B comparison</a></p>
+</article>
+<article id="p1234-c2-26" data-relevant="true" data-verdict="agreement" data-has-prose="true" data-prose-kinds='["explanatory-paragraph"]'><h2>474. Psalms 15:2 <a class="entry-permalink" href="#p1234-c2-26" title="Permalink to this entry" aria-label="Permalink to this entry" data-na-link="down">🔗</a></h2>
+<table class="readings primary-readings"><tr data-raw-reading="בִּלְבָֽבוֹ"><th scope="row">IDL-MAM</th><td dir="rtl"><div class="hebrew" lang="he" dir="rtl" data-pointed-hebrew="true"><span class="source-quotation" data-pointed-hebrew="true">בִּלְ<span class="agreement-focus" aria-describedby="agreement-focus-key" data-pointed-hebrew="true">בָֽ</span><span class="agreement-focus" aria-describedby="agreement-focus-key">ב</span>וֹ</span></div></td></tr><tr data-raw-reading="בִּלְבָֽבוֹ"><th scope="row">BHLA</th><td dir="rtl"><bdi class="same-form" dir="ltr" tabindex="0" data-same-as="IDL-MAM" title="b, ·, i, l, :, b, a, (mos), b, v, o">[same as IDL-MAM]</bdi></td></tr></table>
+<p class="result"><strong>IDL-MAM versus BHLA: </strong><span class="badge agreement">Agreement</span></p>
+<div class="reader-discussion"><p class="reader-claim">MAM transcribes Leningrad as having silluq at the qamats-bearing bet.</p>
+</div>
+
+<details class="exact-mam-clauses"><summary>Exact MAM clauses and English translations</summary><blockquote class="source-clause" lang="he" dir="rtl"><span class="exact-source-clause" data-pointed-hebrew="true"><bdi lang="he" dir="rtl" data-pointed-hebrew="true">ל!=<span class="hebrew-note" lang="he" style="unicode-bidi:normal" data-pointed-hebrew="true">בִּלְבָֽבוֹ</span> (מקום הסילוק) והשוו "<span class="hebrew-note" lang="he" style="unicode-bidi:normal" data-pointed-hebrew="true">קְרֹבֽוֹ</span>" בפסוק הבא</bdi></span></blockquote><p class="clause-translation"><strong>English:</strong> Surprisingly, Leningrad has <span class="hebrew-note" lang="he" style="unicode-bidi:normal;display:inline" data-pointed-hebrew="true">בִּלְבָֽבוֹ</span> (the silluq’s position); compare “<span class="hebrew-note" lang="he" style="unicode-bidi:normal;display:inline" data-pointed-hebrew="true">קְרֹבֽוֹ</span>” in the following verse.</p>
+</details><p class="related-reviews"><a href="../MAM-with-doc/D1-Psalms.html#c15v2" data-na-link="external">MAM with doc</a> · <a href="https://tanach.us/Changes/2023.07.04%20-%20Changes/2023.07.04%20-%20Changes.html?2023.03.25-13" data-na-link="external">UXLC 2023.03.25#13</a> · <a href="uxlc-review.html#p1234-c2-26" data-na-link="page">BHLA/UXLC comparison</a> · <a href="body-review.html#p1234-c2-26" data-na-link="page">BHLA/B comparison</a></p>
+</article>
+<article id="p1234-c2-27" data-relevant="true" data-verdict="agreement" data-has-prose="true" data-prose-kinds='["explanatory-paragraph","shared-atom-scope"]'><h2>475. Psalms 15:3 <a class="entry-permalink" href="#p1234-c2-27" title="Permalink to this entry" aria-label="Permalink to this entry" data-na-link="down">🔗</a></h2>
+<table class="readings primary-readings"><tr data-raw-reading="עַל־קְרֹֽבוֹ"><th scope="row">IDL-MAM</th><td dir="rtl"><div class="hebrew" lang="he" dir="rtl" data-pointed-hebrew="true"><span class="source-quotation" data-pointed-hebrew="true">עַל־קְ<span class="agreement-focus" aria-describedby="agreement-focus-key" data-pointed-hebrew="true">רֹֽ</span><span class="agreement-focus" aria-describedby="agreement-focus-key">ב</span>וֹ</span></div></td><td class="shared-atom-agreement" dir="ltr"></td></tr><tr data-raw-reading="קְרֹֽבוֹ"><th scope="row">BHLA</th><td dir="rtl"><div class="hebrew" lang="he" dir="rtl" data-pointed-hebrew="true"><span class="supplied-context" title="Supplied BHLB context" data-pointed-hebrew="true">עַל־</span><span class="source-quotation" data-pointed-hebrew="true">קְ<span class="agreement-focus" aria-describedby="agreement-focus-key" data-pointed-hebrew="true">רֹֽ</span><span class="agreement-focus" aria-describedby="agreement-focus-key">ב</span>וֹ</span></div></td><td class="shared-atom-agreement" dir="ltr">Same as IDL-MAM for the atom in common.</td></tr></table>
+<p class="result"><strong>IDL-MAM versus BHLA: </strong><span class="badge agreement">Agreement</span></p>
+<div class="reader-discussion"><p class="reader-claim">MAM transcribes Leningrad as having silluq under resh.</p>
+</div>
+
+<details class="exact-mam-clauses"><summary>Exact MAM clauses and English translations</summary><blockquote class="source-clause" lang="he" dir="rtl"><span class="exact-source-clause" data-pointed-hebrew="true"><bdi lang="he" dir="rtl" data-pointed-hebrew="true">ל!=<span class="hebrew-note" lang="he" style="unicode-bidi:normal" data-pointed-hebrew="true">עַל־קְרֹֽבוֹ</span> (מקום הסילוק)</bdi></span></blockquote><p class="clause-translation"><strong>English:</strong> Surprisingly, Leningrad: <span class="hebrew-note" lang="he" style="unicode-bidi:normal;display:inline" data-pointed-hebrew="true">עַל־קְרֹֽבוֹ</span> (the position of silluq).</p>
+</details><p class="related-reviews"><a href="../MAM-with-doc/D1-Psalms.html#c15v3" data-na-link="external">MAM with doc</a> · <a href="body-review.html#p1234-c2-27" data-na-link="page">BHLA/B comparison</a></p>
+</article>
+<article id="p1234-c2-28" data-relevant="true" data-verdict="agreement" data-has-prose="true" data-prose-kinds='["explanatory-paragraph"]'><h2>476. Psalms 17:14 <a class="entry-permalink" href="#p1234-c2-28" title="Permalink to this entry" aria-label="Permalink to this entry" data-na-link="down">🔗</a></h2>
+<table class="readings primary-readings"><tr data-raw-reading="יִשְׂבּ֥עוּ"><th scope="row">IDL-MAM</th><td dir="rtl"><div class="hebrew" lang="he" dir="rtl" data-pointed-hebrew="true"><span class="source-quotation" data-pointed-hebrew="true">יִשְׂ<span class="agreement-focus" aria-describedby="agreement-focus-key" data-pointed-hebrew="true">בּ֥</span><span class="agreement-focus" aria-describedby="agreement-focus-key">ע</span>וּ</span></div></td></tr><tr data-raw-reading="יִשְׂבּ֥עוּ"><th scope="row">BHLA</th><td dir="rtl"><bdi class="same-form" dir="ltr" tabindex="0" data-same-as="IDL-MAM" title="y, i, $, ·si, :, b, ·, (mer), 3, v, ·">[same as IDL-MAM]</bdi></td></tr></table>
+<p class="result"><strong>IDL-MAM versus BHLA: </strong><span class="badge agreement">Agreement</span></p>
+<div class="reader-discussion"><p class="reader-claim">MAM transcribes Leningrad as having a bet without sheva.</p>
+</div>
+
+<details class="exact-mam-clauses"><summary>Exact MAM clauses and English translations</summary><blockquote class="source-clause" lang="he" dir="rtl"><span class="exact-source-clause" data-pointed-hebrew="true"><bdi lang="he" dir="rtl" data-pointed-hebrew="true">ל!=<span class="hebrew-note" lang="he" style="unicode-bidi:normal" data-pointed-hebrew="true">יִשְׂבּ֥עוּ</span> (חסר שווא באות בי"ת) אבל המקליד תיקן בלי להעיר</bdi></span></blockquote><p class="clause-translation" data-correction-sense="unspecified"><strong>English:</strong> Surprisingly, Leningrad: <span class="hebrew-note" lang="he" style="unicode-bidi:normal;display:inline" data-pointed-hebrew="true">יִשְׂבּ֥עוּ</span> (no sheva under bet). But the tanach.us site has a corrected transcription, without a note.</p><p class="translation-qualification">MAM does not identify a version-to-version change in the tanach.us transcription.</p>
+</details><p class="related-reviews"><a href="../MAM-with-doc/D1-Psalms.html#c17v14" data-na-link="external">MAM with doc</a> · <a href="https://tanach.us/Changes/2023.07.04%20-%20Changes/2023.07.04%20-%20Changes.html?2023.03.25-14" data-na-link="external">UXLC 2023.03.25#14</a> · <a href="uxlc-review.html#p1234-c2-28" data-na-link="page">BHLA/UXLC comparison</a> · <a href="body-review.html#p1234-c2-28" data-na-link="page">BHLA/B comparison</a></p>
+</article>
+<article id="p1234-c2-29" data-relevant="true" data-verdict="agreement" data-has-prose="true" data-prose-kinds='["explanatory-paragraph"]'><h2>477. Psalms 17:14 <a class="entry-permalink" href="#p1234-c2-29" title="Permalink to this entry" aria-label="Permalink to this entry" data-na-link="down">🔗</a></h2>
+<table class="readings primary-readings"><tr data-raw-reading="לְעוֹלְלֵֽיהֶם"><th scope="row">IDL-MAM</th><td dir="rtl"><div class="hebrew" lang="he" dir="rtl" data-pointed-hebrew="true"><span class="source-quotation" data-pointed-hebrew="true">לְעוֹלְ<span class="agreement-focus" aria-describedby="agreement-focus-key" data-pointed-hebrew="true">לֵֽ</span>י<span class="agreement-focus" aria-describedby="agreement-focus-key" data-pointed-hebrew="true">הֶ</span>ם</span></div></td></tr><tr data-raw-reading="לְעוֹלְלֵֽיהֶם"><th scope="row">BHLA</th><td dir="rtl"><bdi class="same-form" dir="ltr" tabindex="0" data-same-as="IDL-MAM" title="l, :, 3, v, o, l, :, l, ‥, (mos), y, h, ∵, m.">[same as IDL-MAM]</bdi></td></tr></table>
+<p class="result"><strong>IDL-MAM versus BHLA: </strong><span class="badge agreement">Agreement</span></p>
+<div class="reader-discussion"><p class="reader-claim">MAM transcribes Leningrad as having silluq at the tsere-bearing lamed.</p>
+</div>
+
+<details class="exact-mam-clauses"><summary>Exact MAM clauses and English translations</summary><blockquote class="source-clause" lang="he" dir="rtl"><span class="exact-source-clause" data-pointed-hebrew="true"><bdi lang="he" dir="rtl" data-pointed-hebrew="true">ל!=<span class="hebrew-note" lang="he" style="unicode-bidi:normal" data-pointed-hebrew="true">לְעוֹלְלֵֽיהֶם</span> (מקום הסילוק) אבל המקליד ציין סילוק ימני באות ה"א דווקא (!)</bdi></span></blockquote><p class="clause-translation"><strong>English:</strong> Surprisingly, Leningrad has <span class="hebrew-note" lang="he" style="unicode-bidi:normal;display:inline" data-pointed-hebrew="true">לְעוֹלְלֵֽיהֶם</span> (the position of the silluq), but tanach.us specifically represents a right-hand silluq under he, surprisingly.</p>
+</details><p class="related-reviews"><a href="../MAM-with-doc/D1-Psalms.html#c17v14" data-na-link="external">MAM with doc</a> · <a href="https://tanach.us/Changes/2023.07.04%20-%20Changes/2023.07.04%20-%20Changes.html?2023.03.25-15" data-na-link="external">UXLC 2023.03.25#15</a> · <a href="uxlc-review.html#p1234-c2-29" data-na-link="page">BHLA/UXLC comparison</a> · <a href="body-review.html#p1234-c2-29" data-na-link="page">BHLA/B comparison</a></p>
+</article>
+<article id="p1234-c3-01" data-relevant="true" data-verdict="agreement" data-has-prose="true" data-prose-kinds='["explanatory-paragraph"]'><h2>478. Psalms 18:10 <a class="entry-permalink" href="#p1234-c3-01" title="Permalink to this entry" aria-label="Permalink to this entry" data-na-link="down">🔗</a></h2>
+<table class="readings primary-readings"><tr data-raw-reading="רַגְלָֽיו"><th scope="row">IDL-MAM</th><td dir="rtl"><div class="hebrew" lang="he" dir="rtl" data-pointed-hebrew="true"><span class="source-quotation" data-pointed-hebrew="true">רַגְ<span class="agreement-focus" aria-describedby="agreement-focus-key" data-pointed-hebrew="true">לָֽ</span>יו</span></div></td></tr><tr data-raw-reading="רַגְלֽ͏ָיו"><th scope="row">BHLA</th><td dir="rtl"><div class="hebrew" lang="he" dir="rtl" data-pointed-hebrew="true"><span class="source-quotation" data-pointed-hebrew="true">רַגְ<span class="agreement-focus" aria-describedby="agreement-focus-key" data-pointed-hebrew="true">לֽ͏ָ</span>יו</span></div></td></tr></table>
+<p class="result"><strong>IDL-MAM versus BHLA: </strong><span class="badge agreement">Agreement</span></p>
+<div class="reader-discussion"><p class="reader-claim">MAM explicitly attributes right-side silluq to Leningrad.</p>
+</div>
+
+<details class="exact-mam-clauses"><summary>Exact MAM clauses and English translations</summary><blockquote class="source-clause" lang="he" dir="rtl"><span class="exact-source-clause" data-pointed-hebrew="true"><bdi lang="he" dir="rtl" data-pointed-hebrew="true">ל=<span class="hebrew-note" lang="he" style="unicode-bidi:normal" data-pointed-hebrew="true">רַגְלָֽיו</span> בסילוק ימני (!); בשאר כתבי־היד (ש1,ק13,גסטר1) נכתב הסילוק כרגיל.</bdi></span></blockquote><p class="clause-translation"><strong>English:</strong> Leningrad has <bdi lang="he" dir="rtl" data-pointed-hebrew="true"><span class="hebrew-note" lang="he" data-pointed-hebrew="true">רַגְלָֽיו</span></bdi>, with a silluq on the right(!). In the other manuscripts—<bdi lang="he" dir="rtl">ש1</bdi>, <bdi lang="he" dir="rtl">ק13</bdi> and <bdi lang="he" dir="rtl">גסטר1</bdi>—the silluq is written in its usual position.</p>
+</details><p class="related-reviews"><a href="../MAM-with-doc/D1-Psalms.html#c18v10" data-na-link="external">MAM with doc</a> · <a href="body-review.html#p1234-c3-01" data-na-link="page">BHLA/B comparison</a></p>
+</article>
+<article id="p1234-c3-02" data-relevant="true" data-verdict="bhlb-mam-main uncertainty" data-has-prose="true" data-prose-kinds='["explanatory-paragraph","main-text-comparison-explanation"]'><h2>479. Psalms 18:20 <a class="entry-permalink" href="#p1234-c3-02" title="Permalink to this entry" aria-label="Permalink to this entry" data-na-link="down">🔗</a></h2>
+<table class="readings primary-readings"><tr data-raw-reading="כִ֘י"><th scope="row"><abbr title="with doubt" tabindex="0">IDL-MAM-wd</abbr></th><td dir="rtl"><div class="hebrew" lang="he" dir="rtl" data-pointed-hebrew="true"><span class="source-quotation" data-pointed-hebrew="true">כִ֘י</span></div></td></tr><tr data-raw-reading="כִ֘י"><th scope="row">BHLA</th><td dir="rtl"><bdi class="same-form" dir="ltr" tabindex="0" data-same-as="IDL-MAM-wd" title="k, i, (zarshit), y">[same as IDL-MAM-wd]</bdi></td></tr></table>
+<p class="result"><strong>IDL-MAM versus BHLA: </strong><span class="badge uncertainty">Uncertain</span></p>
+<div class="reader-discussion"><p class="reader-claim">MAM questions a missing dagesh in kaf and also allows that a blurred dagesh may be discernible.</p>
+<p>MAM attributes the questioned absence of dagesh in kaf to Breuer and Dotan, but also allows a blurred dagesh under enlargement, as in the tanach.us transcription. Absence of dagesh would agree with BHLA and differ from BHLB; a blurred dagesh reverses those relations.</p>
+</div>
+<details class="exact-mam-clauses"><summary>Exact MAM clauses and English translations</summary><blockquote class="source-clause" lang="he" dir="rtl"><span class="exact-source-clause" data-pointed-hebrew="true"><bdi lang="he" dir="rtl" data-pointed-hebrew="true">ל?=<span class="hebrew-note" lang="he" style="unicode-bidi:normal" data-pointed-hebrew="true">כִ֘י</span> (חסר דגש באות כ"ף?) לפי ברויאר ודותן, אבל בהגדלה ייתכן שניתן להבחין בדגש מטושטש (וכן הוא בהקלדה).</bdi></span></blockquote><p class="clause-translation"><strong>English:</strong> Leningrad, with doubt: <span class="hebrew-note" lang="he" style="unicode-bidi:normal;display:inline" data-pointed-hebrew="true">כִ֘י</span> (is dagesh missing from kaf?), according to Breuer and Dotan. Under magnification, however, a blurred dagesh may be discernible (and it is present in the tanach.us transcription).</p>
+</details><section class="mam-main-comparison" data-comparison="bhlb-mam-main" aria-labelledby="p1234-c3-02-bhlb-mam-main-label"><h3 class="mam-main-heading" id="p1234-c3-02-bhlb-mam-main-label"><strong>BHLB and <abbr class="mamb-label" title="MAM body text, i.e. MAM main text" tabindex="0" aria-label="MAMB: MAM body text, i.e. MAM main text">MAMB</abbr></strong>: <span class="main-comparison-explanation" id="p1234-c3-02-bhlb-mam-main-explanation"><abbr class="mamb-label" title="MAM body text, i.e. MAM main text" tabindex="0" aria-label="MAMB: MAM body text, i.e. MAM main text">MAMB</abbr> marks an implicit maqaf where BHLB has a space.</span></h3><table class="readings primary-readings mam-main-readings" aria-labelledby="p1234-c3-02-bhlb-mam-main-label" aria-describedby="p1234-c3-02-bhlb-mam-main-explanation"><tbody><tr><th scope="row">BHLB</th><td dir="rtl"><div class="hebrew" dir="rtl" lang="hbo" data-pointed-hebrew="true"><span class="comparison-source" data-pointed-hebrew="true">כִּ֘י</span><span class="difference-ink difference-boundary" aria-label="Space in supplied BHLB context"> </span><span class="supplied-context" aria-label="Following BHLB context" data-context-source="BHLB" data-pointed-hebrew="true">חָ֥פֵֽץ בִּֽי</span></div></td></tr><tr data-raw-reading="כִּ֘י־"><th scope="row"><abbr class="mamb-label" title="MAM body text, i.e. MAM main text" tabindex="0" aria-label="MAMB: MAM body text, i.e. MAM main text">MAMB</abbr></th><td dir="rtl"><div class="hebrew" dir="rtl" lang="hbo" data-pointed-hebrew="true"><span class="comparison-source" data-pointed-hebrew="true">כִּ֘י<span class="difference-ink projected-boundary" data-source-kind="implicit-maqaf">־</span></span><span class="supplied-context" aria-label="Following MAM main text context" data-context-source="MAM main text" data-pointed-hebrew="true">חָ֥פֵֽץ<span class="projected-boundary" data-source-kind="implicit-maqaf">־</span>בִּֽי</span></div></td></tr></tbody></table><p>Gray following context comes from each edition; it is outside the selected target.</p><p>MAM's displayed maqaf marks project its implicit-maqaf structure; they are not literal Unicode maqaf characters in the native text. BHLB's context has a space after the selected atom.</p></section>
+
+<p class="related-reviews"><a href="../MAM-with-doc/D1-Psalms.html#c18v20" data-na-link="external">MAM with doc</a> · <a href="https://tanach.us/Changes/2023.07.04%20-%20Changes/2023.07.04%20-%20Changes.html?2023.03.25-20" data-na-link="external">UXLC 2023.03.25#20</a> · <a href="uxlc-review.html#p1234-c3-02" data-na-link="page">BHLA/UXLC comparison</a> · <a href="body-review.html#p1234-c3-02" data-na-link="page">BHLA/B comparison</a></p>
+</article>
+<article id="p1234-c3-03" data-relevant="true" data-verdict="agreement bhlb-mam-main" data-has-prose="true" data-prose-kinds='["explanatory-paragraph","main-text-comparison-explanation"]'><h2>480. Psalms 19:7 <a class="entry-permalink" href="#p1234-c3-03" title="Permalink to this entry" aria-label="Permalink to this entry" data-na-link="down">🔗</a></h2>
+<table class="readings primary-readings"><tr data-raw-reading="מֵֽחַמָּתוֹ"><th scope="row">IDL-MAM</th><td dir="rtl"><div class="hebrew" lang="he" dir="rtl" data-pointed-hebrew="true"><span class="source-quotation" data-pointed-hebrew="true">מֵֽחַמָּ<span class="agreement-focus" aria-describedby="agreement-focus-key">ת</span>וֹ</span></div></td></tr><tr data-raw-reading="מֵֽחַמָּתוֹ"><th scope="row">BHLA</th><td dir="rtl"><bdi class="same-form" dir="ltr" tabindex="0" data-same-as="IDL-MAM" title="m, ‥, (mos), x, _, m, ·, a, τ, v, o">[same as IDL-MAM]</bdi></td></tr></table>
+<p class="result"><strong>IDL-MAM versus BHLA: </strong><span class="badge agreement">Agreement</span></p>
+<div class="reader-discussion"><p class="reader-claim">MAM transcribes Leningrad as having an early stroke, described either as displaced silluq or as meteg with no following silluq.</p>
+</div>
+<details class="exact-mam-clauses"><summary>Exact MAM clauses and English translations</summary><blockquote class="source-clause" lang="he" dir="rtl"><span class="exact-source-clause" data-pointed-hebrew="true"><bdi lang="he" dir="rtl" data-pointed-hebrew="true">ל!=<span class="hebrew-note" lang="he" style="unicode-bidi:normal" data-pointed-hebrew="true">מֵֽחַמָּתוֹ</span> (מקום הסילוק, או געיה וחסר סילוק לאחריה)</bdi></span></blockquote><p class="clause-translation"><strong>English:</strong> Surprisingly, Leningrad: <span class="hebrew-note" lang="he" style="unicode-bidi:normal;display:inline" data-pointed-hebrew="true">מֵֽחַמָּתוֹ</span> (the location of the silluq, or a gaʿya with no silluq following it).</p>
+</details><section class="mam-main-comparison" data-comparison="bhlb-mam-main" aria-labelledby="p1234-c3-03-bhlb-mam-main-label"><h3 class="mam-main-heading" id="p1234-c3-03-bhlb-mam-main-label"><strong>BHLB and <abbr class="mamb-label" title="MAM body text, i.e. MAM main text" tabindex="0" aria-label="MAMB: MAM body text, i.e. MAM main text">MAMB</abbr></strong>: <span class="main-comparison-explanation" id="p1234-c3-03-bhlb-mam-main-explanation"><abbr class="mamb-label" title="MAM body text, i.e. MAM main text" tabindex="0" aria-label="MAMB: MAM body text, i.e. MAM main text">MAMB</abbr> has no meteg under first mem.</span></h3><table class="readings primary-readings mam-main-readings" aria-labelledby="p1234-c3-03-bhlb-mam-main-label" aria-describedby="p1234-c3-03-bhlb-mam-main-explanation"><tbody><tr><th scope="row">BHLB</th><td dir="rtl"><div class="hebrew" dir="rtl" lang="hbo" data-pointed-hebrew="true"><span class="comparison-source" data-pointed-hebrew="true"><span class="difference-ink" data-pointed-hebrew="true">מֵֽ</span>חַמָּתֽוֹ׃</span></div></td></tr><tr data-raw-reading="מֵחַמָּתֽוֹ"><th scope="row"><abbr class="mamb-label" title="MAM body text, i.e. MAM main text" tabindex="0" aria-label="MAMB: MAM body text, i.e. MAM main text">MAMB</abbr></th><td dir="rtl"><div class="hebrew" dir="rtl" lang="hbo" data-pointed-hebrew="true"><span class="comparison-source" data-pointed-hebrew="true"><span class="difference-ink" data-pointed-hebrew="true">מֵ</span>חַמָּתֽוֹ</span></div></td></tr></tbody></table><p>The BHLB excerpt includes sof pasuq; this MAM excerpt stops before it. The full MAM verse also has sof pasuq.</p></section>
+
+<p class="related-reviews"><a href="../MAM-with-doc/D1-Psalms.html#c19v7" data-na-link="external">MAM with doc</a> · <a href="body-review.html#p1234-c3-03" data-na-link="page">BHLA/B comparison</a></p>
+</article>
+<article id="p1234-c3-04" data-relevant="true" data-verdict="agreement" data-has-prose="true" data-prose-kinds='["explanatory-paragraph"]'><h2>481. Psalms 22:30 <a class="entry-permalink" href="#p1234-c3-04" title="Permalink to this entry" aria-label="Permalink to this entry" data-na-link="down">🔗</a></h2>
+<table class="readings primary-readings"><tr data-raw-reading="וַיִּֽשְׁתַּחֲוּ֨וּ ׀"><th scope="row">BHLA</th><td dir="rtl"><div class="hebrew" lang="he" dir="rtl" data-pointed-hebrew="true"><span class="source-quotation" data-pointed-hebrew="true">וַיִּֽשְׁתַּחֲ<span class="agreement-focus" aria-describedby="agreement-focus-key" data-pointed-hebrew="true">וּ֨</span><span class="agreement-focus" aria-describedby="agreement-focus-key" data-pointed-hebrew="true">וּ</span> ׀</span></div></td></tr></table>
+<p class="result"><strong>IDL-MAM versus BHLA: </strong><span class="badge agreement">Agreement</span></p>
+<div class="reader-discussion"><p class="reader-claim">MAM attributes dagesh to the consonantal vav in Leningrad.</p>
+</div>
+
+<details class="exact-mam-clauses"><summary>Exact MAM clauses and English translations</summary><blockquote class="source-clause" lang="he" dir="rtl"><span class="exact-source-clause" data-pointed-hebrew="true"><bdi lang="he" dir="rtl" data-pointed-hebrew="true">ל=&lt;<span class="hebrew-note" lang="he" style="unicode-bidi:normal" data-pointed-hebrew="true">וַיִּֽשְׁתַּחֲוּ֨וּ</span>{{מ:לגרמיה-2}}&gt; (נקודה בוי"ו עיצורית)</bdi></span></blockquote><p class="clause-translation"><strong>English:</strong> Leningrad has &lt;<span class="hebrew-note" lang="he" style="unicode-bidi:normal;display:inline" data-pointed-hebrew="true">וַיִּֽשְׁתַּחֲוּ֨וּ</span>{{מ:לגרמיה-2}}&gt; (dagesh in consonantal vav).</p>
+</details><p class="related-reviews"><a href="../MAM-with-doc/D1-Psalms.html#c22v30" data-na-link="external">MAM with doc</a> · <a href="body-review.html#p1234-c3-04" data-na-link="page">BHLA/B comparison</a></p>
+</article>
+<article id="p1234-c3-05" data-relevant="true" data-verdict="agreement" data-has-prose="true" data-prose-kinds='["explanatory-paragraph"]'><h2>482. Psalms 24:1 <a class="entry-permalink" href="#p1234-c3-05" title="Permalink to this entry" aria-label="Permalink to this entry" data-na-link="down">🔗</a></h2>
+<table class="readings primary-readings"><tr data-raw-reading="מזמור"><th scope="row">BHLA <span data-hebrew-plural-ok="the literal wording of BHL Appendix A">An open parasha before the word מזמור (and not after it)</span></th><td dir="rtl"><div class="unpointed" lang="he" dir="rtl"><span class="source-quotation"><span class="agreement-focus" aria-describedby="agreement-focus-key">מ</span><span class="agreement-focus" aria-describedby="agreement-focus-key">ז</span><span class="agreement-focus" aria-describedby="agreement-focus-key">מ</span><span class="agreement-focus" aria-describedby="agreement-focus-key">ו</span>ר</span></div></td></tr></table>
+<p class="result"><strong>IDL-MAM versus BHLA: </strong><span class="badge agreement">Agreement</span></p>
+<div class="reader-discussion"><p class="reader-claim">MAM attributes an open paragraph before מזמור, rather than after it, to Leningrad.</p>
+</div>
+
+<details class="exact-mam-clauses"><summary>Exact MAM clauses and English translations</summary><blockquote class="source-clause" lang="he" dir="rtl"><span class="exact-source-clause" data-pointed-hebrew="true"><bdi lang="he" dir="rtl" data-pointed-hebrew="true">ל=פרשה פתוחה לפני התיבה "<span class="hebrew-note" lang="he" style="unicode-bidi:normal" data-pointed-hebrew="true">מִ֫זְמ֥וֹר</span>" במקום לאחריה</bdi></span></blockquote><p class="clause-translation"><strong>English:</strong> Leningrad has an open paragraph break before “<span class="hebrew-note" lang="he" style="unicode-bidi:normal;display:inline" data-pointed-hebrew="true">מִ֫זְמ֥וֹר</span>”, rather than after it.</p>
+</details><p class="related-reviews"><a href="../MAM-with-doc/D1-Psalms.html#c24v1" data-na-link="external">MAM with doc</a> · <a href="body-review.html#p1234-c3-05" data-na-link="page">BHLA/B comparison</a></p>
+</article>
+<article id="p1234-c3-06" data-relevant="true" data-verdict="agree-to-disagree" data-has-prose="true" data-prose-kinds='["explanatory-paragraph"]'><h2>483. Psalms 25:3 <a class="entry-permalink" href="#p1234-c3-06" title="Permalink to this entry" aria-label="Permalink to this entry" data-na-link="down">🔗</a></h2>
+<table class="readings primary-readings"><tr data-raw-reading="כָּל־קֹ֭ויֶךָ"><th scope="row">IDL-MAM</th><td dir="rtl"><div class="hebrew" lang="he" dir="rtl" data-pointed-hebrew="true"><span class="source-quotation" data-pointed-hebrew="true">כָּל־<span class="difference-ink" data-pointed-hebrew="true">קֹ֭</span><span class="difference-ink">ו</span>יֶךָ</span></div></td></tr><tr data-raw-reading="ק֭וֹיֶךָ"><th scope="row"><abbr class="bhla-with-doubt" title='BHLA with doubt, i.e. BHL with "(?)"'>BHLA-wd</abbr></th><td dir="rtl"><div class="hebrew" lang="he" dir="rtl" data-pointed-hebrew="true"><span class="supplied-context" title="Supplied BHLB context" data-pointed-hebrew="true">כָּל־</span><span class="source-quotation" data-pointed-hebrew="true"><span class="difference-ink" data-pointed-hebrew="true">ק֭</span><span class="difference-ink" data-pointed-hebrew="true">וֹ</span>יֶךָ</span></div></td></tr></table>
+<p>IDL-MAM attaches ḥolam dot to qof; BHLA attaches it to vav.</p>
+<p class="result"><strong>IDL-MAM versus BHLA: </strong><span class="badge agree-to-disagree">Agree to disagree</span></p>
+<div class="reader-discussion"><p class="reader-claim">MAM says the segol in Leningrad is probably on yod.</p>
+<p>Both transcriptions have deḥi under qof and segol under yod. MAM’s transcription attaches the ḥolam dot to qof; Dotan’s transcription, cited by MAM, attaches the dot to vav.</p>
+<p>MAM explicitly attributes the ḥolam dot on vav to Dotan’s appendix, acknowledging BHLA’s differing transcription.</p>
+</div>
+
+<details class="exact-mam-clauses"><summary>Exact MAM clauses and English translations</summary><blockquote class="source-clause" lang="he" dir="rtl"><span class="exact-source-clause" data-pointed-hebrew="true"><bdi lang="he" dir="rtl" data-pointed-hebrew="true">ל!=<span class="hebrew-note" lang="he" style="unicode-bidi:normal" data-pointed-hebrew="true">כָּל־קֹ֭ויֶךָ</span> (הסגול כנראה באות יו"ד); לפי דותן בנספח למהדורתו יש לשייך את נקודת החולם לאות וי"ו, וכך ל!=<span class="hebrew-note" lang="he" style="unicode-bidi:normal" data-pointed-hebrew="true">כָּל־ק֭וֹיֶךָ</span>.</bdi></span></blockquote><p class="clause-translation"><strong>English:</strong> Surprisingly, Leningrad: <span class="hebrew-note" lang="he" style="unicode-bidi:normal;display:inline" data-pointed-hebrew="true">כָּל־קֹ֭ויֶךָ</span> (the segol is apparently in yod). According to Dotan in the appendix to his edition, the ḥolam dot belongs to vav, yielding ל!=<span class="hebrew-note" lang="he" style="unicode-bidi:normal;display:inline" data-pointed-hebrew="true">כָּל־ק֭וֹיֶךָ</span>.</p>
+<p class="current-mam-source"><a href="https://he.wikisource.org/w/index.php?diff=3101193&amp;oldid=3101155" data-na-link="external">Wikisource revision 3101193</a></p>
+</details><p class="related-reviews"><a href="../MAM-with-doc/D1-Psalms.html#c25v3" data-na-link="external">MAM with doc</a> · <a href="https://tanach.us/Changes/2023.07.04%20-%20Changes/2023.07.04%20-%20Changes.html?2023.03.25-22" data-na-link="external">UXLC 2023.03.25#22</a> · <a href="https://github.com/bdenckla/MAM-basics/issues/356" data-na-link="external">MAM-basics issue 356: ḥolam attribution</a> · <a href="uxlc-review.html#p1234-c3-06" data-na-link="page">BHLA/UXLC comparison</a> · <a href="body-review.html#p1234-c3-06" data-na-link="page">BHLA/B comparison</a></p>
+</article>
+<article id="p1234-c3-07" data-relevant="true" data-verdict="agreement bhlb-mam-main" data-has-prose="true" data-prose-kinds='["explanatory-paragraph","main-text-comparison-explanation"]'><h2>484. Psalms 25:22 <a class="entry-permalink" href="#p1234-c3-07" title="Permalink to this entry" aria-label="Permalink to this entry" data-na-link="down">🔗</a></h2>
+<table class="readings primary-readings"><tr data-raw-reading="צָֽרוֹתָיו"><th scope="row">IDL-MAM</th><td dir="rtl"><div class="hebrew" lang="he" dir="rtl" data-pointed-hebrew="true"><span class="source-quotation" data-pointed-hebrew="true">צָֽרוֹ<span class="agreement-focus" aria-describedby="agreement-focus-key" data-pointed-hebrew="true">תָ</span>יו</span></div></td></tr><tr data-raw-reading="צָֽרוֹתָיו"><th scope="row">BHLA</th><td dir="rtl"><bdi class="same-form" dir="ltr" tabindex="0" data-same-as="IDL-MAM" title="c, a, (mos), r, v, o, τ, a, y, v">[same as IDL-MAM]</bdi></td></tr></table>
+<p class="result"><strong>IDL-MAM versus BHLA: </strong><span class="badge agreement">Agreement</span></p>
+<div class="reader-discussion"><p class="reader-claim">MAM transcribes Leningrad as having meteg and no later silluq.</p>
+</div>
+<details class="exact-mam-clauses"><summary>Exact MAM clauses and English translations</summary><blockquote class="source-clause" lang="he" dir="rtl"><span class="exact-source-clause" data-pointed-hebrew="true"><bdi lang="he" dir="rtl" data-pointed-hebrew="true">ל!=<span class="hebrew-note" lang="he" style="unicode-bidi:normal" data-pointed-hebrew="true">צָֽרוֹתָיו</span> (געיה וחסר סילוק)</bdi></span></blockquote><p class="clause-translation"><strong>English:</strong> Surprisingly, Leningrad: <span class="hebrew-note" lang="he" style="unicode-bidi:normal;display:inline" data-pointed-hebrew="true">צָֽרוֹתָיו</span> (gaʿya and no silluq).</p>
+</details><section class="mam-main-comparison" data-comparison="bhlb-mam-main" aria-labelledby="p1234-c3-07-bhlb-mam-main-label"><h3 class="mam-main-heading" id="p1234-c3-07-bhlb-mam-main-label"><strong>BHLB and <abbr class="mamb-label" title="MAM body text, i.e. MAM main text" tabindex="0" aria-label="MAMB: MAM body text, i.e. MAM main text">MAMB</abbr></strong>: <span class="main-comparison-explanation" id="p1234-c3-07-bhlb-mam-main-explanation"><abbr class="mamb-label" title="MAM body text, i.e. MAM main text" tabindex="0" aria-label="MAMB: MAM body text, i.e. MAM main text">MAMB</abbr> has no meteg under tsadi.</span></h3><table class="readings primary-readings mam-main-readings" aria-labelledby="p1234-c3-07-bhlb-mam-main-label" aria-describedby="p1234-c3-07-bhlb-mam-main-explanation"><tbody><tr><th scope="row">BHLB</th><td dir="rtl"><div class="hebrew" dir="rtl" lang="hbo" data-pointed-hebrew="true"><span class="comparison-source" data-pointed-hebrew="true"><span class="difference-ink" data-pointed-hebrew="true">צָֽ</span>רוֹתָֽיו׃</span></div></td></tr><tr data-raw-reading="צָרוֹתָֽיו"><th scope="row"><abbr class="mamb-label" title="MAM body text, i.e. MAM main text" tabindex="0" aria-label="MAMB: MAM body text, i.e. MAM main text">MAMB</abbr></th><td dir="rtl"><div class="hebrew" dir="rtl" lang="hbo" data-pointed-hebrew="true"><span class="comparison-source" data-pointed-hebrew="true"><span class="difference-ink" data-pointed-hebrew="true">צָ</span>רוֹתָֽיו</span></div></td></tr></tbody></table><p>The BHLB excerpt includes sof pasuq; this MAM excerpt stops before it. The full MAM verse also has sof pasuq.</p></section>
+
+<p class="related-reviews"><a href="../MAM-with-doc/D1-Psalms.html#c25v22" data-na-link="external">MAM with doc</a> · <a href="body-review.html#p1234-c3-07" data-na-link="page">BHLA/B comparison</a></p>
+</article>
+</main><script>
+
+function reviewMenuOrder(select, radioName) {
+  const options = [...select.options];
+  const groups = options.map(option => ({option, group: option.parentElement.tagName === 'OPTGROUP' ? option.parentElement.label : ''}));
+  function order() {
+    const selected = select.value;
+    const mode = document.querySelector('input[name="' + radioName + '"]:checked').value;
+    const ordered = mode === 'frequency' ? [...groups].sort((a,b) => Number(b.option.dataset.count) - Number(a.option.dataset.count) || a.option.textContent.localeCompare(b.option.textContent)) : groups;
+    select.replaceChildren();
+    const containers = new Map();
+    for (const {option,group} of ordered) {
+      if (mode === 'frequency' || !group) select.append(option);
+      else {
+        if (!containers.has(group)) { const optgroup = document.createElement('optgroup'); optgroup.label = group; containers.set(group,optgroup); select.append(optgroup); }
+        containers.get(group).append(option);
+      }
+    }
+    select.value = selected;
+  }
+  document.querySelectorAll('input[name="' + radioName + '"]').forEach(radio => radio.addEventListener('change',order));
+  return order;
+}
+
+function reviewShowURL(select, apply) {
+  const options = [...select.options];
+  const key = option => option.dataset.showId || option.value || 'all';
+  function restore() {
+    const requested = new URL(window.location.href).searchParams.get('show');
+    const option = options.find(option => key(option) === requested) || options[0];
+    select.value = option.value;
+    apply();
+  }
+  select.addEventListener('change', () => {
+    const url = new URL(window.location.href);
+    url.hash = '';
+    const option = options.find(option => option.value === select.value) || options[0];
+    if (option === options[0]) url.searchParams.delete('show');
+    else url.searchParams.set('show', key(option));
+    if (url.href !== window.location.href) window.history.pushState(window.history.state, '', url);
+    apply();
+  });
+  window.addEventListener('popstate', restore);
+  restore();
+}
+
+function reviewFragmentTarget(select, apply, clearSearch = () => {}) {
+  function reveal() {
+    let id;
+    try { id = decodeURIComponent(window.location.hash.slice(1)); } catch { return; }
+    const target = document.getElementById(id);
+    if (!target || target.tagName !== 'ARTICLE') return;
+    if (target.hidden || target.classList.contains('hidden')) {
+      clearSearch();
+      select.value = 'all';
+      apply();
+      const option = [...select.options].find(option => option.value === select.value);
+      const url = new URL(window.location.href);
+      if (option === select.options[0]) url.searchParams.delete('show');
+      else url.searchParams.set('show', option.dataset.showId || option.value);
+      window.history.replaceState(window.history.state, '', url);
+    }
+    target.scrollIntoView();
+  }
+  reveal();
+  window.addEventListener('hashchange', reveal);
+}
+
+function mamFilterOptions(select, options, cards, eligible, matches) {
+  for (const {option,label} of options) {
+    const count = cards.filter(card => eligible.has(card) && matches(card,option.value)).length;
+    option.textContent = label + ' (' + count + ')';
+    option.dataset.count = count;
+    option.hidden = count === 0 && option.value !== 'all';
+  }
+  if ([...select.options].find(option => option.value === select.value).hidden) {
+    select.value = 'all';
+    const url = new URL(window.location.href);
+    url.searchParams.delete('show');
+    window.history.replaceState(window.history.state, '', url);
+  }
+}
+
+'use strict';const cards=[...document.querySelectorAll('article')],find=document.querySelector('#find'),filter=document.querySelector('#filter');
+const proseOnly=document.querySelector('#prose-only');proseOnly.checked=new URL(location.href).searchParams.get('prose')==='1';
+const options=[...filter.options].map(option=>({option,label:option.textContent}));const orderMenu=reviewMenuOrder(filter,'mam-category-order');
+function matches(card,value){const relevant=card.dataset.relevant==='true';return value==='all'||card.dataset.verdict.split(' ').includes(value);}
+function apply(){const q=find.value.toLocaleLowerCase(),searched=cards.filter(card=>!q||card.textContent.toLocaleLowerCase().includes(q)),eligible=new Set(searched.filter(card=>!proseOnly.checked||card.dataset.hasProse==='true'));document.querySelector('#prose-count').textContent=searched.filter(card=>matches(card,filter.value)&&card.dataset.hasProse==='true').length;mamFilterOptions(filter,options,cards,eligible,matches);orderMenu();let n=0;for(const card of cards){const hit=eligible.has(card)&&matches(card,filter.value);card.classList.toggle('hidden',!hit);n+=hit;}document.querySelector('#shown').textContent=n+' entries shown';}
+find.addEventListener('input',apply);proseOnly.addEventListener('change',()=>{const url=new URL(location.href);url.hash='';if(proseOnly.checked)url.searchParams.set('prose','1');else url.searchParams.delete('prose');history.pushState(history.state,'',url);apply();});window.addEventListener('popstate',()=>{proseOnly.checked=new URL(location.href).searchParams.get('prose')==='1';apply();});const size=document.querySelector('#size');size.addEventListener('input',()=>document.documentElement.style.setProperty('--hebrew-size',size.value+'px'));document.querySelector('#reset').addEventListener('click',()=>{size.value=40;document.documentElement.style.setProperty('--hebrew-size','40px');});reviewShowURL(filter,apply);reviewFragmentTarget(filter,apply,()=>{find.value='';proseOnly.checked=false;const url=new URL(location.href);url.searchParams.delete('prose');history.replaceState(history.state,'',url);});
+</script><div id="entry-navigation" role="group" aria-label="Entry navigation"><button type="button" id="entry-previous">Previous</button><button type="button" id="entry-next">Next</button><label><input type="checkbox" id="entry-shortcuts" checked> n/p shortcuts</label><span id="entry-navigation-status" class="navigation-status" role="status"></span></div><script id="entry-navigation-script">(() => {
+  'use strict';
+  const toolbar = document.getElementById('entry-navigation');
+  const previous = document.getElementById('entry-previous');
+  const next = document.getElementById('entry-next');
+  const shortcuts = document.getElementById('entry-shortcuts');
+  const status = document.getElementById('entry-navigation-status');
+  const preference = 'bhl-entry-shortcuts';
+  try { shortcuts.checked = localStorage.getItem(preference) !== 'off'; } catch (_) {}
+
+  function rendered(node) {
+    if (!node || !node.getClientRects().length || getComputedStyle(node).visibility === 'hidden') return false;
+    // Closed details can retain layout rectangles in Chromium.
+    for (let parent = node.parentElement; parent; parent = parent.parentElement) {
+      if (parent.matches('details:not([open])') && !parent.querySelector(':scope > summary')?.contains(node)) return false;
+    }
+    return true;
+  }
+  function visibleEntries() {
+    return [...document.querySelectorAll('article[id]')].filter(rendered)
+      .map(card => ({card, heading: card.querySelector('h2')}))
+      .filter(entry => rendered(entry.heading));
+  }
+  function topOffset() {
+    let bottom = 0;
+    for (const node of document.body.children) {
+      if (node === toolbar) continue;
+      const style = getComputedStyle(node);
+      if (!['fixed', 'sticky'].includes(style.position) || style.top === 'auto') continue;
+      const rect = node.getBoundingClientRect();
+      if (style.position === 'sticky') {
+        // The destination can move a currently unstuck menu onto the top edge.
+        bottom = Math.max(bottom, (parseFloat(style.top) || 0) + rect.height);
+      } else if (rect.top <= 1 && rect.bottom > 0) bottom = Math.max(bottom, rect.bottom);
+    }
+    return bottom + 12;
+  }
+  function state() {
+    const entries = visibleEntries();
+    const offset = topOffset();
+    let current = -1;
+    entries.forEach((entry, index) => {
+      if (entry.heading.getBoundingClientRect().top <= offset + 2) current = index;
+    });
+    if (entries.length && window.scrollY > 0 &&
+        window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) {
+      current = entries.length - 1;
+    }
+    return {entries, offset, current};
+  }
+  function update() {
+    const {entries, current} = state();
+    previous.disabled = current <= 0;
+    next.disabled = !entries.length || current >= entries.length - 1;
+    for (const [button, key] of [[previous, 'p'], [next, 'n']]) {
+      if (shortcuts.checked) button.setAttribute('aria-keyshortcuts', key);
+      else button.removeAttribute('aria-keyshortcuts');
+    }
+  }
+  function move(direction, focusHeading) {
+    const {entries, offset, current} = state();
+    const target = current < 0 ? (direction > 0 ? 0 : -1) : current + direction;
+    if (target < 0 || target >= entries.length) return false;
+    const {card, heading} = entries[target];
+    // Instant movement also respects reduced motion and repeated key presses.
+    window.scrollTo({top: Math.max(0, window.scrollY + heading.getBoundingClientRect().top - offset), behavior: 'instant'});
+    const address = new URL(window.location.href);
+    address.hash = card.id;
+    try { history.replaceState(null, '', address); } catch (_) {}
+    if (focusHeading) {
+      heading.tabIndex = -1;
+      heading.focus({preventScroll: true});
+    }
+    status.textContent = heading.textContent.replace(/🔗/g, '').trim();
+    update();
+    return true;
+  }
+  previous.addEventListener('click', () => move(-1, false));
+  next.addEventListener('click', () => move(1, false));
+  shortcuts.addEventListener('change', () => {
+    try { localStorage.setItem(preference, shortcuts.checked ? 'on' : 'off'); } catch (_) {}
+    update();
+  });
+  document.addEventListener('keydown', event => {
+    if (!shortcuts.checked || event.defaultPrevented || event.isComposing || event.keyCode === 229 ||
+        event.repeat || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+    if (event.composedPath().some(node => node instanceof Element &&
+        (node.matches('input, textarea, select, button, [role="textbox"], [role="combobox"]') || node.isContentEditable))) return;
+    const key = event.key.toLowerCase();
+    if ((key === 'n' || key === 'p') && move(key === 'n' ? 1 : -1, true)) event.preventDefault();
+  });
+  let queued = false;
+  function schedule() {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(() => { queued = false; update(); });
+  }
+  window.addEventListener('scroll', schedule, {passive: true});
+  window.addEventListener('resize', schedule);
+  document.addEventListener('input', schedule);
+  document.addEventListener('change', schedule);
+  new MutationObserver(schedule).observe(document.body, {subtree: true, attributes: true, attributeFilter: ['hidden', 'class', 'open']});
+  new ResizeObserver(schedule).observe(document.body);
+  new ResizeObserver(() => {
+    document.body.style.paddingBottom = (toolbar.getBoundingClientRect().height + 24) + 'px';
+    schedule();
+  }).observe(toolbar);
+  update();
+})();
+</script><footer class="font-notice" style="font:small system-ui,sans-serif;margin-block:2rem 1rem"><a href="../woff2/SOURCE.txt" data-na-link="page">Taamey D: license and source</a></footer></body></html>
