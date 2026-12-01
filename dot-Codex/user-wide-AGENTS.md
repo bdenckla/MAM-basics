@@ -416,7 +416,9 @@ learn what a question means. A decision about how something looks, such as where
 shows it on the page: the source's image beside the current rendering, cropped to the point in
 question; where an image cannot go on the page, the page links to both. Every message that asks
 for a decision links to the page and names
-each open decision by its number and its question. Organize the page for what Ben must do next:
+each open decision by its number and its question. The link stands wherever the message names
+the page or asks a decision, not only elsewhere in the message.
+Organize the page for what Ben must do next:
 open decisions first, in number order, under a heading of their own, then the work under way,
 with its status. Take a decision off the page once Ben answers it, and record his answer with
 the work it governs, such as its commit message or plan; the page is not a log of decisions
