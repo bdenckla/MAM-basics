@@ -516,6 +516,17 @@ than saying the manuscript has what the transcription has. A transcription's sil
 supplies little evidence about a fine mark. When a task needs a manuscript judgment and
 the manuscript cannot be consulted, state that limitation.
 
+## A transcription declares its character set
+
+A transcription declares its character set. Each transcription of page images, of a printed book
+or a manuscript, declares for each region of its pages, such as body text, apparatus and notes,
+the fixed set of characters that region may hold, and a check fails on any character outside it.
+A reading that seems to need a character outside its region's set is either a misreading, to be
+fixed, or a character to add to the set, which Ben approves; it is never adopted silently. Ben,
+2026-12-01, after a Greek lambda had replaced a gimel in the Cairo trial: “it should be pretty
+clear that a greek lambda is not part of the character set of any part of any page of this
+trial.”
+
 ## Hebrew accentuation prose uses the skill
 
 The `hebrew-prose` skill is the canonical source for atom versus chanted word, the one-scale
