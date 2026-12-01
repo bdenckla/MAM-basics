@@ -412,7 +412,10 @@ Put every decision Ben must make on a decision page before asking him about it: 
 keeps one URL while the task lasts, or, where no artifact can be published, a local page linked
 by its `file:///` URL. For each decision the page says what raises it, what each choice would
 do, and any recommendation with its reason, so that Ben never has to scroll back or search to
-learn what a question means. Every message that asks for a decision links to the page and names
+learn what a question means. A decision about how something looks, such as where a mark stands,
+shows it on the page: the source's image beside the current rendering, cropped to the point in
+question; where an image cannot go on the page, the page links to both. Every message that asks
+for a decision links to the page and names
 each open decision by its number and its question. Organize the page for what Ben must do next:
 open decisions first, in number order, under a heading of their own, then the work under way,
 with its status. Take a decision off the page once Ben answers it, and record his answer with
