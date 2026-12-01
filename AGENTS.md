@@ -184,7 +184,7 @@ rather than amending. Committing to or integrating into a local `main` needs no 
 that `main` is pushed. When the mega runs, a failing step or an unexplained tracked diff is a failure.
 The mega does not run the hand-run generators, so a hand-run generator can reach a product that
 no mega run checks. A change to a hand-run generator, or to any input it reads, requires
-rerunning every affected hand-run generator and inspecting its tracked outputs, with five
+rerunning every affected hand-run generator and inspecting its tracked outputs, with six
 exceptions that Ben decided. A refresh of MAM's text does not oblige rerunning
 `py/main_mam4sef.py` or `py/main_mam_osis.py` (his decision of 2026-09-30) or
 `py/main_mam_morphhb.py` (his decision of 2026-11-03), so MAM-for-Sefaria, MAM-OSIS and
@@ -200,6 +200,10 @@ exception to the next paragraph's rule.
 A change to the BHLA reader in MAM-private does not oblige rerunning `py/main_bhla_teaser.py`
 (his request of 2026-12-01 that work continue in MAM-private and reach this repository "only
 occasionally"), so the reader's Psalms teaser, `gh-pages/bhla/`, may lag the reader.
+A change to the Cairo trial in MAM-private does not oblige rerunning
+`py/main_cairo1980_copy.py` (his request of 2026-12-01 that work continue in MAM-private and
+be deployed here "only occasionally"), so the trial's copy, `gh-pages/cairo1980/`, may lag
+the trial.
 Product reach and whether an act is hard to undo are separate risk axes, as the user-level
 instructions explain.
 
@@ -226,8 +230,10 @@ their zone. `py/tests/test_explicit_time_zones.py` enforces the mechanical rule.
 A code path that depends on MAM-private reads it unconditionally. Every other code path must
 fail loudly if it unexpectedly needs MAM-private; it must not probe for the private tree only
 when particular data happens to require it. Use `py/mb_cmn/paths.py`'s required-sibling helpers.
-The Phonetic MAM exporter reads private inputs through a read-only subprocess, and the BHLA
-teaser's generator, `py/main_bhla_teaser.py`, reads the BHLA reader's checked pages.
+The Phonetic MAM exporter reads private inputs through a read-only subprocess; the BHLA
+teaser's generator, `py/main_bhla_teaser.py`, reads the BHLA reader's checked pages; and the
+Cairo trial's copier, `py/main_cairo1980_copy.py`, reads the trial's committed pages and its
+image cache.
 Rendering, public analyses and final-stress tests consume the tracked `Phonetic-MAM/`
 release, including in cloud sessions; they have no private-input fallback.
 
