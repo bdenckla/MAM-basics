@@ -61,9 +61,14 @@ section "Task prompts and handoffs" and carries, in this order:
    - **Codex's forests,** if the child may read them: `git --no-optional-locks status`, or files
      only.
    - **The commander's id,** for SendMessage.
-10. **The report:** it begins with `# Report: <subject>`, puts first what Ben must see, such as the
-    decision page's link and the commits pushed, then what waits on Ben, and says whether the child
-    holds a clone. A report of done releases it.
+10. **The report,** written for Ben: it begins with `# Report: <subject>`, puts first what Ben must
+    see, such as the decision page's link and what changed, then what waits on Ben, and ends with
+    one line saying whether the session can be archived, and if not, what remains and who must
+    act; the first sentence of its `wrap_up` recap, which the sidebar shows, says the same. The
+    user-wide section "Final messages begin with one H1 report heading" says when a session can be
+    archived. The clone the child holds or has released, the push word, push ranges, commit hashes
+    and what it told the commander stay out of the report: the commander gets them by SendMessage,
+    and the child's SendMessage saying it is done releases its clone.
 
 ## Briefs of particular kinds
 
@@ -125,10 +130,13 @@ section "Task prompts and handoffs" and carries, in this order:
   but that session's context is 53% full ...".
 - **Adopted sessions.** Ben, 2026-10-29: "Can you sort of take responsibility for the 3
   non-archived sessions that currently exist, even though they 'predated' you?"
-- **Archive questions come to the commander.** Ben, 2026-10-30, after asking a child itself: "maybe
-  I should be asking you such things because that is sort of a session-management question?" That
-  day a child said that another session could be archived, unaware that the other session still
-  had a follow-up to plan; a child vouches only for its own state.
+- **Each session says whether it can be archived; the commander answers for what depends on it.**
+  Ben, 2026-10-30, after asking a child itself: "maybe I should be asking you such things because
+  that is sort of a session-management question?" That day a child said that another session
+  could be archived, unaware that the other session still had a follow-up to plan; a child vouches
+  only for its own state. On 2026-12-01, of the seven sessions Ben had archived that day, only
+  one's own report had said whether it could be archived, though the commander's lines had said
+  so for most of them; Ben called it "the one piece of information i need".
 - **Place every plan.** Ben, 2026-10-30: "there is a plan proposed there, as usual with
   possibly-bad-idea in-planning-session execution proposed. That's something you need to decide on"
 - **A child past about half its context.** Ben, three times on 2026-10-30:
@@ -150,9 +158,10 @@ section "Task prompts and handoffs" and carries, in this order:
 
 ## Reporting rules and their grounds
 
-1. **Report by pointer.** Each changed session gets one line: its state, its commits, and "waits on
-   you there" for anything it asks, with no detail from the child's report. The fault this
-   corrected was copying a child's figures and examples into the commander's own decision lists.
+1. **Report by pointer.** Each changed session gets one line: whether it can be archived, and
+   "waits on you there" for anything it asks, with no detail from the child's report. The fault
+   this corrected was copying a child's figures and examples into the commander's own decision
+   lists.
    Ben, 2026-10-30: "I don't think we're striking the right balance in this session; maybe it is an
    impossible balance to strike because session-management questions cannot be separated from
    internal-to-the-session details. The result is I'm being asked detailed questions in this
@@ -194,3 +203,8 @@ section "Task prompts and handoffs" and carries, in this order:
     times that lay in the future.
 11. **Report a grant only once it is sent.** A message to a busy session waits for that session's
     turn to end, and a child may read the commander's transcript meanwhile.
+12. **Bookkeeping stays out of every report,** the commander's and its children's: a clone's grant
+    or release, a push word or range, and the commander's check of a push are reported only when
+    one fails. A turn that changes neither what Ben must do nor whether a session can be archived
+    ends with one line saying so. Ben, 2026-12-01, of a child's report line "The GitRepos2 clone is
+    clean, level with origin, and released to the commander.": "irrelevant-to-me self-talk".

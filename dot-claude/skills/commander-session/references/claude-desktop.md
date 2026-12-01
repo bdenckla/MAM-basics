@@ -99,8 +99,9 @@ Allocation rules:
    with the issue's URL.
 7. **Release while waiting.** A writer whose work is pushed, whose clone is clean and which waits
    only on Ben releases its clone: it tells the commander by SendMessage and asks the commander
-   before its next Git-impacting change there. The commander may give the clone to queued work.
-   Ben approved this on 2026-10-31: "Yes, fine, please implement." Every brief states the rule.
+   before its next Git-impacting change there. The release stays out of its report to Ben. The
+   commander may give the clone to queued work. Ben approved this on 2026-10-31: "Yes, fine,
+   please implement." Every brief states the rule.
 
 **One owner for each outward act.** When two children could take the same outward act, such as
 filing an issue, the commander names one of them as its owner and tells the other, in so many
@@ -142,11 +143,14 @@ words, to leave it alone, so that the act happens once, not twice and not never.
   outward act where it landed, by a request that the user-level section "Web requests obey
   robots.txt" allows. Since that section bars the commander's own requests to Wikisource's
   `api.php`, check a Wikisource save against the read-back that the child's tracked bot run
-  records. Then tell Ben and start the next queued task.
+  records. Then report the session to Ben by pointer, without the verification unless it failed,
+  and start the next queued task.
 - **Close:** once a child's work is pushed and its clone is clean, mark the task done, and archive
-  the child only on Ben's word. Whether a session can be archived is a question for the commander,
-  which also checks what is queued for that session or depends on it, since a child vouches only
-  for its own state.
+  the child only on Ben's word. Each child's report ends saying whether it can be archived for its
+  own part, and its sidebar status says the same; the commander's pointer line confirms that or
+  names what else keeps the child open, such as queued work that will go to it, since a child
+  vouches only for its own state. When the commander makes a child's archiving wait on something,
+  it tells the child by SendMessage, so that the child's own line says so.
 - **Place every plan:** the commander decides whether a plan executes in its planning session or in
   a fresh session from a frozen copy, first asking the planner to rewrite the plan for a fresh
   executor if one could not follow it. Ben, 2026-10-30: "That's something you need to decide on".
