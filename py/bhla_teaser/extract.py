@@ -12,11 +12,16 @@ MAM-private, every time it runs, and copies into this repository only:
 3. the short pages those entries link to that ``SUPPORT`` names, whole; and
 4. the reader's index, with its counts recomputed and its other discussions left out.
 
-The index and the three readers each get a notice saying that they are an extract. A link
-to an entry left out becomes plain text, and a link to a page left out is removed. A link to
-this site by its address becomes relative, and Appendix A's own wording is marked where the
-readers quote it. The pages link the site font's ``SOURCE.txt``, so the font's support
-files are part of the output too, as ``py_html.taamey_d_assets`` requires.
+The index and the three readers each begin with a sentence saying what Appendix A is,
+worked into the page's own first paragraph, and then a notice saying that the page is an
+extract. Their introductions are made to describe the extract: the MAM reader's summary of
+results is recounted, a count of all the appendix's entries is left out, and an example
+from outside Psalms is marked as such. The MAM reader's note on when its sources were last
+checked is left out. A link to an entry left out becomes plain text, and a link to a page
+left out is removed. A link to this site by its address becomes relative, and Appendix A's
+own wording is marked where the readers quote it. The pages link the site font's
+``SOURCE.txt``, so the font's support files are part of the output too, as
+``py_html.taamey_d_assets`` requires.
 
 Every page the reader generates is named below by its role, and an unknown page, an unknown
 book, an unexpected heading, or a link this module does not know how to treat raises, so a
@@ -30,6 +35,7 @@ teaser are the edits this module makes.
 import collections
 import json
 import re
+from html import escape
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -137,16 +143,81 @@ SOURCE_WORDING = (
 )
 SOURCE_WORDING_MARK = "the literal wording of BHL Appendix A"
 
-NOTICE = {
-    INDEX: "These pages hold the {kept} Psalms entries, {first} to {last}, of the"
-    " {total} entries of BHL Appendix A that the full reader covers.",
-    BODY: "This page shows the {kept} Psalms entries, {first} to {last}, of the {total}"
-    " entries of Appendix A. Its introduction describes the full reader.",
-    UXLC: "This page shows the {kept} Psalms entries, {first} to {last}, of the {total}"
-    " entries of Appendix A. Its introduction describes the full reader.",
-    MAM: "This page shows the {kept} Psalms entries among the {total} with a primary"
-    " comparison. Its introduction describes the full reader.",
+# Ben asked on 2026-12-01 that the index and each page it links begin with a sentence
+# explaining BHL's Appendix A, worked into the page's own introduction. The appendix's title
+# and the words quoted from it are from its first page, BHL p. 1229; its editor, publisher
+# and year are from the edition's copyright page, p. iv.
+APPENDIX_A = (
+    "Aron Dotan's <cite>Biblia Hebraica Leningradensia</cite> (BHL; Hendrickson, 2001)"
+    " has an important appendix, &ldquo;Appendix A: Manuscript Variants&rdquo;, which"
+    " lists &ldquo;readings or apparent readings found in the Leningrad Codex&rdquo; that"
+    " BHL does not adopt."
+)
+BHLB_MEANS = (
+    "BHLB means \N{LEFT DOUBLE QUOTATION MARK}BHL body\N{RIGHT DOUBLE QUOTATION MARK}, by"
+    " which we mean the part of the book before Appendix A. BHLB includes the elyon"
+    " Decalogue cantillations on pages 1227\N{EN DASH}1228, just before Appendix A."
+)
+# The paragraph that follows each page's h1 in the reader, and the text that follows the
+# sentence on Appendix A in its place. A named group may fill the replacement, or be checked
+# by ``open_page`` against a count.
+OPENING = {
+    INDEX: (
+        re.escape("BHLA is BHL Appendix A; CBW are the corresponding BHL body words."),
+        "Here BHLA is Appendix A, and CBW are the corresponding words of BHL's body, the"
+        " part of the book before Appendix A.",
+    ),
+    BODY: (
+        re.escape(f"BHLA is BHL's Appendix A. {BHLB_MEANS}"),
+        "We call the appendix BHLA, and this page compares its entries with the"
+        f" corresponding words of BHL's body. {BHLB_MEANS}",
+    ),
+    UXLC: (
+        r"These comparisons use (?P<version>UXLC [^()]+ \([^()]+\)) and cover all"
+        r" (?P<total>\d+) Appendix A entries\. Each entry compares the corresponding UXLC"
+        r" word or phrase with Appendix A; the BHLA/BHLB comparison supplies the printed"
+        r" evidence\.",
+        "This page compares each entry with the corresponding word or phrase of {version},"
+        " a transcription of the Leningrad Codex. The comparison of Appendix A (BHLA) with"
+        " BHL's body (BHLB) supplies the printed evidence.",
+    ),
+    MAM: (
+        re.escape(
+            f"BHLA means BHL Appendix A. {BHLB_MEANS} IDL-MAM is the implied diplomatic"
+            " edition of Leningrad contained in MAM's notes. The primary comparison is"
+            " IDL-MAM versus Appendix A."
+        ),
+        "MAM's notes, too, often say what the Leningrad Codex has, and so contain an"
+        " implied diplomatic edition of Leningrad, IDL-MAM. This page's primary comparison"
+        f" is IDL-MAM versus Appendix A. BHLA means BHL Appendix A. {BHLB_MEANS}",
+    ),
 }
+# The notice that follows each page's opening paragraph.
+NOTICE = {
+    INDEX: "These pages show only the {kept} entries for Psalms, numbered {first} to"
+    " {last} of Appendix A's {total}.",
+    BODY: "This page shows only the {kept} entries for Psalms, numbered {first} to {last}"
+    " of Appendix A's {total}.",
+    UXLC: "This page shows only the {kept} entries for Psalms, numbered {first} to {last}"
+    " of Appendix A's {total}.",
+    MAM: "This page shows only the entries for Psalms: {kept} of the {total} with a"
+    " primary comparison.",
+}
+# The body reader's introduction illustrates a kind of comparison with an entry in Genesis.
+BODY_EXAMPLE = "For example, at Genesis 43:28, only"
+BODY_EXAMPLE_OUTSIDE = (
+    "For example, at Genesis 43:28, which this Psalms extract leaves out, only"
+)
+# The MAM reader's summary of its results. Besides its primary results, an entry's
+# ``data-verdict`` can name a difference between BHL's body and MAM's own text, and the
+# additional context that the summary's last paragraph counts.
+MAM_PRIMARY_ENTRIES = re.compile(r"(\d+) entries with primary comparison results\.")
+MAM_UNCOUNTED = frozenset(("bhlb-mam-main", "context"))
+MAM_CONTEXT = re.compile(
+    r"Additional context: \d+ related statements; \d+ qere source contexts;"
+    r" \d+ unattributed or collective contexts\."
+)
+MAM_CONTEXT_CLASSES = ("source-context", "unattributed-context")
 
 
 def source_dir() -> Path:
@@ -178,6 +249,7 @@ def run(check: bool) -> list[str]:
     docs = {name: parse(payload) for name, payload in raw.items()}
     check_hebrew_data(docs[BODY])
     kept, totals, ordinals = select_entries(docs)
+    recount_mam_summary(docs[MAM], kept)
     for name in READERS:
         drop_entries(docs[name], ENTRY_XPATH[name], kept)
     counts = {name: len(docs[name].xpath(ENTRY_XPATH[name])) for name in READERS}
@@ -193,9 +265,19 @@ def run(check: bool) -> list[str]:
     marked = sum(mark_source_wording(docs[name]) for name in READERS)
     report.append(f"{marked} quotations of Appendix A's wording marked as such")
     values = {"first": min(ordinals), "last": max(ordinals)}
-    add_notice(INDEX, docs[INDEX], kept=counts[BODY], total=totals[BODY], **values)
+    openings = {
+        INDEX: open_page(INDEX, docs[INDEX]),
+        BODY: open_page(BODY, docs[BODY]),
+        UXLC: open_page(UXLC, docs[UXLC], total=totals[UXLC]),
+        MAM: open_page(MAM, docs[MAM]),
+    }
+    add_notice(INDEX, openings[INDEX], kept=counts[BODY], total=totals[BODY], **values)
     for name in READERS:
-        add_notice(name, docs[name], kept=counts[name], total=totals[name], **values)
+        add_notice(
+            name, openings[name], kept=counts[name], total=totals[name], **values
+        )
+    replace_once(BODY, docs[BODY].find("body"), BODY_EXAMPLE, BODY_EXAMPLE_OUTSIDE)
+    edit_mam_introduction(docs[MAM], totals[BODY])
     rebuild_hebrew_data(docs[BODY])
     check_hebrew_data(docs[BODY])
     files = {name: serialize(doc) for name, doc in docs.items()}
@@ -444,7 +526,93 @@ def recount_uxlc(doc):
     recount(select, doc.xpath(ENTRY_XPATH[UXLC]), count_keys)
 
 
-def replace_once(element, old, new):
+def only(name, found, what):
+    """The one element of ``found``, which must hold exactly one."""
+    if len(found) != 1:
+        raise ValueError(f"{name}: expected one {what}, found {len(found)}")
+    return found[0]
+
+
+def recount_mam_summary(doc, kept):
+    """Recount the MAM reader's summary of results for the entries ``kept``.
+
+    The summary's table counts each entry once under each primary result that the entry's
+    ``data-verdict`` names. That rule is checked against all the reader's entries before it
+    is applied to those kept. The kept entries must have none of the additional context
+    that the summary's last paragraph counts, and that paragraph is left out.
+    """
+    articles = doc.xpath(ENTRY_XPATH[MAM])
+    chosen = [article for article in articles if article.get("id") in kept]
+
+    def results(article):
+        return set((article.get("data-verdict") or "").split())
+
+    table = only(MAM, doc.xpath("//table[@class='totals']"), "summary table")
+    rows = table.xpath("./tbody/tr[@data-category]")
+    categories = {row.get("data-category") for row in rows}
+    unknown = set().union(*map(results, articles)) - categories - MAM_UNCOUNTED
+    if unknown:
+        raise ValueError(
+            f"{MAM}: results the summary does not count: {sorted(unknown)}"
+        )
+    whole = 0
+    part = 0
+    for row in rows:
+        category = row.get("data-category")
+        cell = only(MAM, row.xpath("./td[@class='count']"), f"count of {category}")
+        n = sum(category in results(article) for article in articles)
+        if cell.text != str(n):
+            raise ValueError(f"{MAM}: the summary's count of {category} is not {n}")
+        whole += n
+        n = sum(category in results(article) for article in chosen)
+        if n == 0 and category == "acknowledgment-unclear":
+            row.drop_tree()  # as the reader leaves this row out when it is empty
+            continue
+        cell.text = str(n)
+        part += n
+    total = only(MAM, table.xpath("./tbody/tr[not(@data-category)]"), "total row")
+    cells = total.xpath("./td")
+    if (
+        total.xpath("string(./th)") != "Total"
+        or not cells
+        or cells[0].text != str(whole)
+        or table.get("data-primary-total") != str(whole)
+    ):
+        raise ValueError(f"{MAM}: the summary's total is not {whole}")
+    cells[0].text = str(part)
+    table.set("data-primary-total", str(part))
+    header = only(MAM, doc.xpath("/html/body/header"), "header")
+    entries = only(
+        MAM,
+        [
+            p
+            for p in header.iter("p")
+            if MAM_PRIMARY_ENTRIES.fullmatch(" ".join(p.text_content().split()))
+        ],
+        "count of entries",
+    )
+    replace_once(MAM, entries, f"{len(articles)} entries", f"{len(chosen)} entries")
+    context = only(
+        MAM,
+        [
+            p
+            for p in header.iter("p")
+            if MAM_CONTEXT.fullmatch(" ".join(p.text_content().split()))
+        ],
+        "count of additional context",
+    )
+    for article in chosen:
+        marked = any(
+            set((element.get("class") or "").split()) & set(MAM_CONTEXT_CLASSES)
+            for element in article.iter()
+            if isinstance(element.tag, str)
+        )
+        if "context" in results(article) or marked:
+            raise ValueError(f"{MAM}: {article.get('id')} has additional context")
+    context.drop_tree()
+
+
+def replace_once(name, element, old, new):
     """Replace ``old`` with ``new`` in the one text inside ``element`` that holds it."""
     hits = []
     for node in element.iter():
@@ -453,13 +621,17 @@ def replace_once(element, old, new):
             if value and old in value:
                 hits.append((node, slot, value))
     if len(hits) != 1 or hits[0][2].count(old) != 1:
-        raise ValueError(f"{INDEX}: expected {old!r} exactly once")
+        raise ValueError(f"{name}: expected {old!r} exactly once")
     node, slot, value = hits[0]
     setattr(node, slot, value.replace(old, new))
 
 
 def edit_index(doc, counts, totals):
-    """Recount the index's descriptions of the three readers; drop its other discussions."""
+    """Recount the index's descriptions of the three readers; drop its other discussions.
+
+    The descriptions also lose the project's own words for its records, "accepted" and
+    "pinned", which say nothing to a reader of the extract.
+    """
     body = doc.find("body")
     links = {}
     for anchor in body.iter("a"):
@@ -468,17 +640,22 @@ def edit_index(doc, counts, totals):
         if page not in links:
             raise ValueError(f"{INDEX}: no link to {page}")
     replace_once(
+        INDEX,
         links[BODY].getparent().getparent(),
         f"{totals[BODY]} accepted comparison records",
-        f"{counts[BODY]} accepted comparison records",
+        f"{counts[BODY]} entries",
     )
     replace_once(
-        links[MAM].getparent(), f"{totals[MAM]} entries", f"{counts[MAM]} entries"
+        INDEX,
+        links[MAM].getparent(),
+        f"{totals[MAM]} entries",
+        f"{counts[MAM]} entries",
     )
     replace_once(
+        INDEX,
         links[UXLC].getparent(),
-        f"with all {totals[UXLC]} Appendix entries",
-        f"with the {counts[UXLC]} Psalms entries",
+        f"the pinned UXLC transcription with all {totals[UXLC]} Appendix entries",
+        f"the UXLC transcription with the {counts[UXLC]} Psalms entries",
     )
     headings = [h for h in body.iter("h2") if h.text_content() == "Related discussions"]
     if len(headings) != 1:
@@ -611,17 +788,56 @@ def mark_source_wording(doc):
     return len(found)
 
 
-def add_notice(name, doc, **values):
-    """Put the extract notice right after the page's ``h1``."""
-    headings = doc.xpath("//h1")
-    if len(headings) != 1:
-        raise ValueError(f"{name}: expected one h1")
+def open_page(name, doc, **expected):
+    """Begin the page with the sentence on Appendix A, in place of its first paragraph.
+
+    The paragraph right after the page's ``h1`` must be the one ``OPENING`` names. Its
+    named groups fill the replacement, and those in ``expected`` must have the values
+    given there. Return the new paragraph.
+    """
+    heading = only(name, doc.xpath("//h1"), "h1")
+    first = heading.getnext()
+    pattern, rest = OPENING[name]
+    text = ""
+    if first is not None and first.tag == "p":
+        text = " ".join(first.text_content().split())
+    match = re.fullmatch(pattern, text)
+    if not match:
+        raise ValueError(f"{name}: unexpected first paragraph {text[:60]!r}")
+    for key, value in expected.items():
+        if match[key] != str(value):
+            raise ValueError(f"{name}: the first paragraph has {key} {match[key]!r}")
+    rest = escape(rest.format(**match.groupdict()), quote=False)
+    opening = html.fragment_fromstring(f"<p>{APPENDIX_A} {rest}</p>")
+    opening.tail = first.tail
+    first.getparent().replace(first, opening)
+    return opening
+
+
+def add_notice(name, opening, **values):
+    """Put the extract notice right after the page's ``opening`` paragraph."""
     notice = html.fragment_fromstring(
         '<p class="extract-notice"><strong>Psalms extract.</strong></p>'
     )
     notice[0].tail = " " + NOTICE[name].format(**values)
     notice.tail = "\n"
-    headings[0].addnext(notice)
+    opening.addnext(notice)
+
+
+def edit_mam_introduction(doc, entries):
+    """Leave out the MAM reader's count of all ``entries`` and its note on its sources.
+
+    The note says when the sources of MAM's notes were last compared with Hebrew
+    Wikisource. Ben, 2026-12-01, quoting it: "Get rid of self-talk junk like this".
+    """
+    header = only(MAM, doc.xpath("/html/body/header"), "header")
+    replace_once(
+        MAM, header, f"anchored to {entries} BHLA entries", "anchored to BHLA's entries"
+    )
+    audit = only(MAM, doc.xpath("//p[@id='mam-source-currentness']"), "note on sources")
+    if not audit.text_content().startswith("Source audit: "):
+        raise ValueError(f"{MAM}: unexpected note on sources")
+    audit.drop_tree()
 
 
 def image_references(docs):
