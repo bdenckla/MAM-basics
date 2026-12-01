@@ -82,6 +82,9 @@ check flags singular forms and appended plural endings, with original file/line 
 its scope does not broaden the existing Python transliteration denylist. Five exact external
 work-title phrases in `_SOURCE_TITLES` and the imported UXLC Genesis Masora-circle note in
 `_QUOTATIONS` retain their source spellings without exempting other prose on those pages.
+`_SOURCE_TERMS` keeps "Masora Parva" and "Masora Magna", CSIC's expansions of the Cairo
+edition's abbreviations MP and MM, in `gh-pages/cairo1980/index.html` only, by Ben's answer of
+2026-12-01 that they are source vocabulary.
 The exact maintained Unicode name `HEBREW MARK MASORA CIRCLE` also remains literal vocabulary.
 
 All three retained `Ketib` uses in `urwotm_2_saying_the_quiet_part_out_loud.html` now have explicit

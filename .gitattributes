@@ -39,6 +39,7 @@ gh-pages/font-sources/taamey-d-1.2/*.zip binary
 aleppo/aleppo-wiki/precursors/*.docx binary
 aleppo/aleppo-wiki/precursors/*.xlsx binary
 gh-pages/MAM-with-doc/misc/img/*.gif binary
+gh-pages/cairo1980/**/*.jpeg binary
 in/Tanach-26.0--UXLC-1.0--2020-04-01/Images/Background binary
 
 # Faithful Wikisource captures retain source-significant trailing spaces.
