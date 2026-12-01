@@ -391,6 +391,21 @@ Begin every final message with `# Report: <subject>`, with nothing above it, and
 in the turn. Put the direct answer immediately below that heading. The heading names the report's
 subject rather than using a bare `# Report`.
 
+End every final message with one line saying whether the session can be archived: yes, or not
+yet, with what remains and who must act. A session can be archived when nothing of its own is
+left: no uncommitted or unpushed work, no command of its own still running, no open decision
+whose answer it must apply and nothing else it has promised to do. Work handed on in a standalone
+handoff does not keep it open, and neither does a look Ben still owes at finished work. A session
+that coordinates others, such as Ben's commander, ends instead with the sessions that can be
+archived. In Claude Code, the first sentence of the `wrap_up` recap, which the sidebar shows as
+the session's status, says the same. Leave out of a report what only the session's own
+bookkeeping needs: which checkout it holds or has released, a push's range or permission, commit
+hashes, and what it told a coordinating session. Ben, 2026-12-01: "the frustrating continued
+problem of sessions giving all sorts of irrelevant-to-me self-talk summary information like "The
+GitRepos2 clone is clean, level with origin, and released to the commander." but not giving me
+the one piece of information i need which is whether the session can be archived or not."; and
+2026-10-30: "I really don't care about hashes."
+
 ### Claude Code only: questions go on a decision page
 
 Put every decision Ben must make on a decision page before asking him about it: an artifact that

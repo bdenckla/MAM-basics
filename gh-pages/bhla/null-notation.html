@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src 'self'; base-uri 'none'"><title>The ∅ notation</title><style>
+:root{color-scheme:light dark;--hebrew-size:40px}*{box-sizing:border-box}body{font:16px/1.6 system-ui,sans-serif;max-width:55rem;margin:2rem auto;padding:0 1rem;color:CanvasText;background:Canvas}h1{font-size:1.6rem}a{color:LinkText}p{overflow-wrap:anywhere}.paired-transcriptions{display:grid;width:max-content;max-width:100%;overflow-x:auto;grid-template-columns:max-content max-content;gap:.1rem .6rem;margin:1rem auto}.paired-line{display:grid;grid-template-columns:subgrid;grid-column:1/-1;align-items:center}.paired-label{font-size:.9rem}.hebrew{font:var(--hebrew-size)/2.2 'Taamey D',serif;letter-spacing:.2em;white-space:pre;direction:rtl;unicode-bidi:isolate;margin:.2rem 0}.contrast-known{color:light-dark(#8f2015,#ffb4a8);background:light-dark(#fff0eb,#40140d)}span[title]:hover{outline:1px solid GrayText}.controls{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}.controls input{max-width:45vw}
+</style><style id="bhl-pointed-hebrew">[data-pointed-hebrew]{text-decoration:none!important;border-bottom:0!important}
+.attached-target{border-bottom:0!important;background:light-dark(#eef1f4,#272d33);border-radius:.12em;cursor:help}</style><style>
+/* Reused from MAM-basics/py/near_aleppo/link_presentation.css. */
+/* Approved near-Aleppo link presentation, 2026-10-11.
+   Applied only to links marked by near_aleppo.link_presentation. */
+a[data-na-link] {
+    color: light-dark(#1a4fd6, #8ab4ff);
+    text-decoration: none;
+    border-radius: 0.15em;
+}
+a[data-na-link]:visited { color: light-dark(#663399, #c5a5f1); }
+a[data-na-link]:hover { background-color: light-dark(#edf3ff, #15243a); }
+a[data-na-link]:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+}
+
+/* Empty decorative pseudo-elements preserve accessible names and copied text.
+   These geometric SVGs are authored locally, with no remote assets. */
+a[data-na-link]::after {
+    content: "";
+    display: inline-block;
+    inline-size: 0.72em;
+    block-size: 0.72em;
+    margin-inline-start: 0.22em;
+    background-color: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 8h11M9 3l5 5-5 5' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+a[data-na-link="down"]::after,
+a[data-na-link="up"]::after {
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 2v11M3 9l5 5 5-5' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+a[data-na-link="up"]::after { transform: rotate(180deg); }
+a[data-na-link="external"]::after {
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M7 3H3v10h10V9M9 2h5v5M14 2 7 9' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+@media (forced-colors: active) {
+    a[data-na-link]::after {
+        forced-color-adjust: none;
+        background-color: LinkText;
+    }
+}
+@media print {
+    a[data-na-link]::after { display: none; }
+}
+</style>
+<style>.guillemet-word,.guillemet-word *{letter-spacing:normal!important}@font-face{font-family:"Taamey D";src:url("../woff2/Taamey_D.woff2") format("woff2");font-weight:normal;font-style:normal;font-display:block}</style></head><body><p><a href="body-review.html" data-na-link="page">BHLA/BHLB comparisons</a> · <a href="mam-clause-review.html" data-na-link="page">MAM comparisons</a> · <a href="uxlc-review.html" data-na-link="page">UXLC comparisons</a></p><h1>The ∅ notation</h1><div class="controls"><label>Hebrew size <input id="hebrew-size" type="range" min="20" max="48" step="1" value="40"></label><output id="size-value">40</output> px <button id="reset" type="button">Reset</button></div><p>Here's how we use the empty set symbol ∅ in our descriptions of differences involving adjacent letters. Take a difference like the following:</p><div class="intro-example"><div class="paired-transcriptions"><div class="paired-line"><p class="paired-label">BHLA</p><div class="unicode-projection"><div class="hebrew hebrew-word" lang="he" dir="rtl" data-pointed-hebrew="true">וּמְחִ<span class="contrast-known" data-pointed-hebrew="true">יּ</span><span class="contrast-known" data-pointed-hebrew="true">יָ</span>אֵ֗ל</div></div></div><div class="paired-line"><p class="paired-label">BHLB</p><div class="unicode-projection"><div class="hebrew hebrew-word" lang="he" dir="rtl" data-pointed-hebrew="true">וּמְחִ<span class="contrast-known" data-pointed-hebrew="true">יָּ</span><span class="contrast-known">י</span>אֵ֗ל</div></div></div></div></div><p>We use ∅ to describe the difference like this: “on yod–yod, BHLA has ∅–qamats rather than the reverse”. So, ∅ means absence of the compared mark. It does not mean absence of all marks. For instance, in our example, the first yod of the pair has a dagesh, but that dagesh isn’t worth mentioning, because it is not what varies between BHLA and BHLB.</p><script>const s=document.getElementById('hebrew-size'),o=document.getElementById('size-value');function apply(){document.documentElement.style.setProperty('--hebrew-size',s.value+'px');o.textContent=s.value}s.addEventListener('input',apply);document.getElementById('reset').addEventListener('click',()=>{s.value=s.defaultValue;apply()});apply();</script><footer class="font-notice" style="font:small system-ui,sans-serif;margin-block:2rem 1rem"><a href="../woff2/SOURCE.txt" data-na-link="page">Taamey D: license and source</a></footer></body></html>

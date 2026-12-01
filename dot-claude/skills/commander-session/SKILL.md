@@ -83,10 +83,11 @@ including a child's release of its clone. The running record preserves the event
 
 ## Reporting to Ben
 
-- **By pointer:** each changed session gets one line, giving its state, its commits, and "waits on
-  you there" for anything it asks, with no detail from its report. Ben, 2026-10-30: "Maybe just
-  more "see session X for details; answer there"-type text here?" A follow-up the child can do in
-  its own session and clone is placed there by that line: "if you want it, tell it there".
+- **By pointer:** each changed session gets one line, saying whether it can be archived and
+  "waits on you there" for anything it asks, with no detail from its report. Ben, 2026-10-30:
+  "Maybe just more "see session X for details; answer there"-type text here?" A follow-up the
+  child can do in its own session and clone is placed there by that line: "if you want it, tell it
+  there".
 - **A child is a session, never a task,** in every report and on the decision page. Where a
   session's title begins with its number, a report may name it by that number alone; otherwise it
   names it by its title. Ben, 2026-11-29: "you are starting to refer to "tasks" not "sessions" (do
@@ -96,14 +97,19 @@ including a child's release of its clone. The running record preserves the event
   of the "Forest Commander Decisions" document." and "Regarding D12, why not make it a rule that
   sessions are named with their number starting first, e.g. "37: Foo Bar" and then you can identify
   sessions by their number?".
-- **Every state report lists what is queued:** each piece of work waiting to start, where it will
-  run and what it waits for, under a name Ben has been told, even when nothing about it changed.
-  Ben, 2026-10-31: "when you report state like this, please say what's queued." Work waiting on an
-  outside party with no date in view is named when it is queued and again only when it changes.
+- **Every state report lists what is queued:** each piece of work waiting to start and what it
+  waits for, such as Ben's answer or another session's push, never a clone, under a name Ben has
+  been told, even when nothing about it changed. Ben, 2026-10-31: "when you report state like
+  this, please say what's queued." Work waiting on an outside party with no date in view is named
+  when it is queued and again only when it changes.
 - **No commit hashes.** A hash that matters to a decision of Ben's goes in a `<details>` block,
   collapsed by default.
-- **The commander's own checks stay out:** a child's effort, its clone's state, where it writes and
-  what it pushed are reported only when a check fails.
+- **The commander's bookkeeping stays out:** a child's effort, its clone's state, a clone's grant
+  or release, where it writes, what it pushed and the commander's check of that push are reported
+  only when a check fails. A turn that changes neither what Ben must do nor whether a session can
+  be archived ends with one line saying so.
+- **The report ends with the sessions that can be archived now,** or "none", as the user-wide
+  section "Final messages begin with one H1 report heading" asks of a coordinating session.
 - **Don't hand Ben a step the commander can take:** check the runtime's available tools and
   their authorization requirements first.
 - **Put an open decision to Ben once,** using the current agent's decision workflow. Carry no

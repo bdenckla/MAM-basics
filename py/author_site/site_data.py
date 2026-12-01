@@ -309,6 +309,7 @@ _WLC_AND_UXLC = Section(
             "Goerwitz accent grammar checker run on WLC", "wlc/accgram/goerwitz.html"
         ),
         _entry("UXLC-utils web pages", "uxlc/index.html"),
+        _entry("Annotated BHL Appendix A (Psalms extract)", "bhla/index.html"),
         _entry(
             f"Daniel Holman{_RSQM}s change proposals for UXLC",
             "holman/uxlc_corrections.html",

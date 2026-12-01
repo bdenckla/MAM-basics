@@ -6,7 +6,7 @@ by a relative URL. That tracked file is the canonical font: no code writes it, a
 returns bytes and performs no writes: the notices and ``SOURCE.txt`` that stand beside the font
 in ``gh-pages/woff2/``, and the source package in ``gh-pages/font-sources/``. A publisher whose
 pages link that ``SOURCE.txt`` must include the complete returned mapping in the same
-publication; the Phonetic MAM and Yeivin ITM publishers both do. The source archive is the
+publication; the Phonetic MAM, Yeivin ITM and BHLA teaser publishers all do. The source archive is the
 release's immutable input: its members are copies of this repository's build files at the
 release's source commit, which this module neither runs nor rebuilds the font from.
 """
