@@ -576,6 +576,15 @@ NOT_IN_MEGA: dict[str, str] = {
         " hand-run rule's exceptions, and in MAM-morphhb/README.md, under"
         ' "How current this product is".'
     ),
+    "py/main_cairo1980_copy.py": (
+        "Ben's words of 2026-12-01, asking for a copy of the Cairo trial's pages in"
+        ' gh-pages: "work will continue here in MAM-private, i.e. we will only'
+        " occasionally deply to MAM-basics.\"  It copies the trial's full reader, its"
+        " comparison with MAM and the images they load from a pushed MAM-private commit"
+        " into gh-pages/cairo1980/ when he chooses to deploy, so the copy may lag the"
+        " trial.  Recorded in AGENTS.md, among the hand-run rule's exceptions, and in"
+        " py/cairo1980_copy/copy_trial.py's docstring."
+    ),
     "py/main_mam_simple.py all": (
         "The mega runs its two halves as two steps, mam-simple for the export and"
         " mam-simple-docs for the docs.  Recorded in item 1 of phase 5b of"

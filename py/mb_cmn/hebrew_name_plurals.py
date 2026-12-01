@@ -374,6 +374,14 @@ _SOURCE_TITLES = {
     ),
 }
 
+# Source vocabulary that one published page keeps in its source's spelling.  The Cairo trial's
+# full reader expands the edition's abbreviations MP and MM as "Masora Parva" and "Masora
+# Magna", CSIC's own terms in the Prefacio's glossary, which the trial copies.  Ben kept them
+# as source vocabulary on 2026-12-01, answering decision 5 of the copy's decision page: "5A".
+_SOURCE_TERMS = {
+    "gh-pages/cairo1980/index.html": ("Masora Parva", "Masora Magna"),
+}
+
 # Ben permits aliyot in this technical document only.
 _PAGE_TERM_EXCEPTIONS = {
     "gh-pages/MAM-with-doc/misc/notes_on_aliyot.html": {"aliyot"},
@@ -398,6 +406,7 @@ def authored_html_text(html: str, relative_path: str) -> tuple[str, list[int]]:
     for quotation in (
         *_QUOTATIONS.get(relative_path, ()),
         *_SOURCE_TITLES.get(relative_path, ()),
+        *_SOURCE_TERMS.get(relative_path, ()),
     ):
         text = text.replace(quotation, " " * len(quotation))
     return text, parser.lines
