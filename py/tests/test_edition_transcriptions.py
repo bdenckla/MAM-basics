@@ -1094,6 +1094,21 @@ def test_the_committed_txt_is_byte_for_byte_its_own_derived_body(stem: str) -> N
     assert tb.derived_text(stem) == committed
 
 
+@pytest.mark.parametrize("stem", _stems_with_exports() or ["(none committed)"])
+def test_every_export_holds_only_its_declared_characters(stem: str) -> None:
+    """The accents typed into each export hold only the characters of their declared set.
+
+    Ben's rule "A transcription declares its character set", a section of his common
+    instruction body (its canonical copy is ``dot-Codex/user-wide-AGENTS.md``), asks each
+    transcription of page images to declare the characters that each region of its pages may
+    hold, and a check to fail on any other.  ``build --check`` makes this check over every
+    stem; this graduates it into the suite, as the test above does for the derived body.
+    ``transcription_build``'s tables give every key of an export its region or none, and a key
+    they do not list raises here rather than escaping the check.
+    """
+    assert tb.character_set_failures([stem]) == []
+
+
 def test_a_trailing_empty_band_is_dropped_per_page_and_an_interior_one_kept() -> None:
     """The rule the two scratch copies disagreed about, pinned.
 

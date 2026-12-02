@@ -295,7 +295,9 @@ committed, not in style.
   that really carries no accent; dropping it would shift every line number after it).
 - `--check` re-derives every committed stem's body and reports any that would change. The suite
   runs it too (`test_the_committed_txt_is_byte_for_byte_its_own_derived_body`), so the mandatory
-  derive rule above is enforced by the tool that implements it rather than alongside it.
+  derive rule above is enforced by the tool that implements it rather than alongside it. It also
+  holds each export's typed accents to their declared character set, as
+  [The declared character set](#the-declared-character-set) below describes.
 
 Then pin the result in `py/tests/test_edition_transcriptions.py`: the divergence list (exactly,
 even when empty) and the chanted-verse count.
@@ -321,6 +323,38 @@ nobody has looked at it.
 For an authorized issue-tracked task, finish with its checklist and outcome update through
 `github-issues/references/reading-and-writing.md`, “Correcting a stale fact in an open issue's
 body”. Additions and closed-issue corrections follow that reference's comment procedure.
+
+## The declared character set
+
+Ben's rule “A transcription declares its character set”, a section of his common instruction
+body whose canonical copy is [`dot-Codex/user-wide-AGENTS.md`](../dot-Codex/user-wide-AGENTS.md),
+asks each transcription of page images to declare the characters that each region of its pages
+may hold, and a check to fail on any other.
+[`in/accgram/edition_transcriptions_character_sets.json`](../in/accgram/edition_transcriptions_character_sets.json)
+does so for these transcriptions. It stands beside `in/accgram/edition_transcriptions/` rather
+than in it, because the code and the tests read every JSON file there as an export.
+
+It declares one region, `accents`: the accents of each printed line as Ben typed them into the
+line editor, which are each band's `text` in an export and the `reading` of each
+uncertain-reading entry. Its set admits the 27 Hebrew letters, in which the accents' names and
+shorthands are typed, and six other characters: SPACE, between the accents of successive chanted
+words and around an aside; HEBREW PUNCTUATION MAQAF, PLUS SIGN and LOW LINE, the three joiners of
+§2 as they are typed (the `.txt` has `-` for the maqaf); and LEFT SQUARE BRACKET and RIGHT
+SQUARE BRACKET, around an aside. In no region are the `.txt` files, whose bodies `build` derives
+through a closed vocabulary and `build --check` compares with that derivation, and whose headers
+are written by hand; the superseded readings kept in `corrected_from`, a verbatim record of
+misreadings already fixed; the exports' metadata and identifiers; the locator words of an
+uncertain reading, `word` and `context`; and prose, `note`, `recovered` and `why`. Ben approved
+the region and its set on 2026-12-02, and the file records his answer.
+
+`build --check` prints an `OUTSIDE` line for each character outside the set, naming the stem,
+page and line and the character's code point and Unicode name, before it re-derives the bodies,
+and exits non-zero if it prints one; the suite's
+`test_every_export_holds_only_its_declared_characters` makes the same check of each export. Both
+raise on any key of an export that `transcription_build`'s tables give neither the region nor
+none, so a new kind of value is given one before anything passes. **A reading that seems to need
+another character is either a misreading, to be fixed, or a character that Ben approves for the
+set**, never one adopted silently; the file records each addition with his words.
 
 ## What the harness cannot tell you
 

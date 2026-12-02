@@ -42,7 +42,9 @@ Subcommands:
                 body beneath its hand-written header, which this never rewrites.
                 --derive-only re-derives that body from the already-committed JSON, and
                 --check writes nothing at all: it re-derives every committed stem and
-                exits non-zero if any .txt is not its own derived body.
+                exits non-zero if any .txt is not its own derived body, or if any
+                typed accent holds a character outside the set that
+                in/accgram/edition_transcriptions_character_sets.json declares.
     highlight-picker
                 Build a page for dragging highlight rectangles over a committed scan
                 under gh-pages/wlc/accgram/img/, to .novc/highlight-picker-<image>.html, and
@@ -174,7 +176,8 @@ def build_parser() -> argparse.ArgumentParser:
             "Wrap the editor's export(s) into the committed JSON and derive the .txt "
             "body under its hand-written header. --derive-only re-derives that body "
             "from the committed JSON; --check writes nothing and exits non-zero if any "
-            "committed .txt is not its own derived body."
+            "committed .txt is not its own derived body, or if any typed accent holds a "
+            "character outside its declared character set."
         ),
     )
     transcription_build.add_args(build_subparser, repo_root=_repo_root())

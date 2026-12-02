@@ -9,7 +9,8 @@
     .venv/Scripts/python.exe py/main_edition_transcription.py build simtan_ex_elyon \
         --derive-only
 
-    # idempotence: re-derive every committed stem and report any that would change
+    # idempotence: re-derive every committed stem and report any that would change, and any
+    # character typed outside the declared character set
     .venv/Scripts/python.exe py/main_edition_transcription.py build --check
 
 The two jobs of ``doc/edition-transcription-workflow.md`` section 4, which had been done by a
@@ -50,6 +51,7 @@ import json
 import re
 from pathlib import Path
 
+from mb_cmn import character_sets
 from mb_cmn import paths
 from accgram import edition_transcription as et
 
@@ -139,6 +141,15 @@ def txt_path(stem: str) -> Path:
 
 def json_path(stem: str) -> Path:
     return et.transcriptions_dir() / f"{stem}.json"
+
+
+def character_sets_path() -> Path:
+    """The declaration of the character set that the typed accents may hold.
+
+    It stands beside the transcriptions' directory rather than in it, because
+    ``_committed_stems`` and the tests read every JSON file in that directory as an export.
+    """
+    return et.transcriptions_dir().parent / "edition_transcriptions_character_sets.json"
 
 
 def rendered(header: list[str], record: dict) -> str:
@@ -257,8 +268,112 @@ def _report_uncertain(record: dict) -> None:
         )
 
 
+# THE TYPED ACCENTS HAVE A DECLARED CHARACTER SET.  Ben's rule "A transcription declares its
+# character set", a section of his common instruction body (its canonical copy is
+# ``dot-Codex/user-wide-AGENTS.md``), asks each transcription of page images to declare, for
+# each region of its pages, the fixed set of characters that the region may hold, and asks a
+# check to fail on any character outside it.  ``character_sets_path()`` declares one region,
+# the accents of each printed line as typed: each band's ``text`` and the ``reading`` of each
+# uncertain-reading entry.  Every other value of an export is in no region -- metadata,
+# identifiers, the superseded reading that a correction keeps verbatim in ``corrected_from``,
+# the locator words of an uncertain reading, and prose -- and so is the .txt, whose body is
+# derived through a closed vocabulary and held to that derivation by ``check``, and whose
+# header is written by hand.  A key that the tables below do not list raises, so that a new
+# kind of value cannot escape the check unnoticed.
+ACCENTS = "accents"
+# The keys of an audit trail's wrapper, a page's export, its scan and its rendering.  Each
+# value is in no region, or is a container whose own keys ``region_texts`` checks in turn:
+# the audit trail's pages, as ``pages_of`` reads them, and a page's source, render and lines.
+_AUDIT_TRAIL_KEYS = {"pages", "stem", "note"}
+_PAGE_KEYS = {"stem", "source", "render", "transcribed_utc", "line_count", "lines"}
+_SOURCE_KEYS = {"file", "book", "sha256", "size"}
+_RENDER_KEYS = {"crop", "detect_crop", "width", "size"}
+# The region of each key of a band and of an uncertain-reading entry, or None.  A band's
+# "uncertain" list is walked as ``et.uncertain_readings`` walks it.
+_LINE_KEYS = {
+    "n": None,
+    "px": None,
+    "px_source": None,
+    "text": ACCENTS,
+    "corrected_from": None,
+    "uncertain": None,
+    "recovered": None,
+}
+_UNCERTAIN_KEYS = {"word": None, "context": None, "reading": ACCENTS, "why": None}
+
+
+def _expect_keys(obj: dict, known: set | dict, where: str) -> None:
+    unknown = sorted(set(obj) - set(known))
+    if unknown:
+        raise KeyError(f"{where}: {unknown} given neither a character region nor none")
+
+
+def region_texts(record: dict):
+    """(where, region, text) for each string of a committed export that is in a region.
+
+    Raises KeyError on any key of the export that the tables above do not list.
+    """
+    if "pages" in record:
+        _expect_keys(record, _AUDIT_TRAIL_KEYS, "the audit trail")
+    pages = pages_of(record)
+    for page in pages:
+        label = page_label(page)
+        _expect_keys(page, _PAGE_KEYS, label)
+        _expect_keys(page["source"], _SOURCE_KEYS, f"{label} source")
+        _expect_keys(page["render"], _RENDER_KEYS, f"{label} render")
+        for line in page["lines"]:
+            where = f"{label} line {line['n']}"
+            _expect_keys(line, _LINE_KEYS, where)
+            for entry in line.get("uncertain", []):
+                _expect_keys(entry, _UNCERTAIN_KEYS, f"{where} uncertain")
+            for key, region in _LINE_KEYS.items():
+                if region and key in line:
+                    yield f"{where} {key}", region, line[key]
+    for entry in et.uncertain_readings(pages):
+        where = f"{entry['page']} line {entry['line']} uncertain"
+        for key, region in _UNCERTAIN_KEYS.items():
+            if region and key in entry:
+                yield f"{where} {key}", region, entry[key]
+
+
+def record_failures(record: dict, sets: dict, stem: str) -> list[str]:
+    """Every character of one export outside its region's set, one line each."""
+    failures = []
+    for where, region, text in region_texts(record):
+        if not isinstance(text, str):
+            raise TypeError(f"{stem} {where} is not a string")
+        for ch, count in sorted(character_sets.outside(text, sets[region]).items()):
+            failures.append(f"{stem} {where}: {character_sets.describe(ch)} x{count}")
+    return failures
+
+
+def character_set_failures(stems: list[str]) -> list[str]:
+    """Every character of the stems' committed exports outside its region's declared set."""
+    sets = character_sets.load(character_sets_path())
+    used = {region for region in {**_LINE_KEYS, **_UNCERTAIN_KEYS}.values() if region}
+    if used != set(sets):
+        raise ValueError(f"regions used {sorted(used)}, declared {sorted(sets)}")
+    failures = []
+    for stem in stems:
+        record = json.loads(json_path(stem).read_text(encoding="utf-8"))
+        failures += record_failures(record, sets, stem)
+    return failures
+
+
 def check(stems: list[str]) -> int:
-    """Re-derive each stem's .txt from its committed JSON and report any that would change."""
+    """Report any character outside its declared set, and any stem whose .txt would change.
+
+    Holds each export's typed accents to the character set that ``character_sets_path()``
+    declares, then re-derives each stem's .txt from its committed JSON.  The characters come
+    first because the derivation raises on a chunk outside its closed vocabulary without
+    naming the place or the character's code point, both of which an OUTSIDE line names.
+    Returns 1 if any character is outside its set or any .txt is stale.
+    """
+    failures = character_set_failures(stems)
+    for failure in failures:
+        print(f"  OUTSIDE {failure}")
+    declaration = character_sets_path().relative_to(paths.repo_root()).as_posix()
+    print(f"{len(failures)} OUTSIDE the character set that {declaration} declares")
     stale = 0
     for stem in stems:
         committed = txt_path(stem).read_text(encoding="utf-8")
@@ -280,7 +395,7 @@ def check(stems: list[str]) -> int:
     print(
         f"{len(stems) - stale}/{len(stems)} committed .txt bodies are the derived ones"
     )
-    return 1 if stale else 0
+    return 1 if failures or stale else 0
 
 
 def _committed_stems() -> list[str]:
@@ -322,7 +437,8 @@ def add_args(parser: argparse.ArgumentParser, repo_root: Path) -> None:
     parser.add_argument(
         "--check",
         action="store_true",
-        help="write nothing: report whether each committed .txt is its own derived body",
+        help="write nothing: report whether each committed .txt is its own derived body,"
+        " and any character typed outside the declared character set",
     )
 
 

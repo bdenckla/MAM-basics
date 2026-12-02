@@ -1,0 +1,54 @@
+{
+  "schema": "mb-character-sets-1",
+  "transcription": "Ben Denckla's hand transcriptions of the accents of printed Decalogues, in/accgram/edition_transcriptions/: for each Decalogue, <stem>.json holds the line editor's export of each printed page, with the accents of each printed line as he typed them, and <stem>.txt holds the same accents in the ASCII shorthand that py/main_edition_transcription.py build derives from that export, under a header written by hand. Only the accents as typed are in a region. In no region are the .txt files, whose bodies build derives through a closed vocabulary and build --check compares with that derivation, and whose headers' comments and fields are written by hand; the superseded reading that a correction keeps in corrected_from, a verbatim record of a misreading already fixed; the exports' metadata, such as the scan's file, hash and size, the rendering's crop, width and size, the time of typing, the line count and each band's rows; their identifiers, such as the stems, the scanned book's name and the band numbers; the locator words of an uncertain reading, word and context; and prose, note, recovered and why.",
+  "rule": "Ben's rule “A transcription declares its character set”, a section of his common instruction body, whose canonical copy is dot-Codex/user-wide-AGENTS.md: each transcription of page images declares, for each region of its pages, the fixed set of characters that the region may hold, and a check fails on any character outside it.",
+  "changing_a_set": "A reading that seems to need a character outside its region's set is either a misreading, to be fixed, or a character that Ben approves for the set, never one adopted silently; each addition is recorded here as a decision, with his words. py/main_edition_transcription.py build --check fails on any character of a region outside its set, and on any key of an export to which py/accgram/transcription_build.py gives neither a region nor none; test_every_export_holds_only_its_declared_characters in py/tests/test_edition_transcriptions.py, which py/main_test.py runs, makes the same check of each export.",
+  "decisions": [
+    {
+      "typed": "2026-12-02, 11:38 New York time, in session 87",
+      "timestamp_utc": "2026-12-02T16:38:51.795000+00:00",
+      "words": "Proceed with all 6 of your recommendations.",
+      "approved": {
+        "3A": "The accents typed for each printed line, each band's text and each uncertain reading, form one region, whose set admits the 27 Hebrew letters and the six characters listed below; the derived .txt files and the superseded readings kept in corrected_from are in no region."
+      },
+      "source": "Copied by script from session 87's transcript, line 1386 of its JSONL. It answers Decisions 1 to 6 of session 87's decision page, whose recommendations were 1A, 2A, 3A, 4A, 5A and 6A."
+    }
+  ],
+  "alphabets": {
+    "Hebrew letters": "HEBREW LETTER ALEF to HEBREW LETTER TAV, U+05D0 to U+05EA, the 27 letters with the final forms"
+  },
+  "regions": {
+    "accents": {
+      "what": "The accents of each printed line, as Ben typed them into the line editor: each band's text in <stem>.json, and the reading of each entry that flags a reading as uncertain. An accent is typed as a prefix of its Hebrew name or as an agreed shorthand, and SPACE stands between the accents of successive chanted words and around each aside. HEBREW PUNCTUATION MAQAF joins the accents of a maqaf compound whose atoms are separately accented, PLUS SIGN joins two accents on a chanted word of one atom, LOW LINE joins the two marks of a legarmeh, and a bracketed aside records a pasoleg mark: as a narrow-sense paseq, or, where the edition does not distinguish legarmeh from narrow-sense paseq, as a pasoleg of unstated kind.",
+      "alphabets": [
+        "Hebrew letters"
+      ],
+      "characters": [
+        {
+          "code_point": "U+0020",
+          "name": "SPACE"
+        },
+        {
+          "code_point": "U+002B",
+          "name": "PLUS SIGN"
+        },
+        {
+          "code_point": "U+005B",
+          "name": "LEFT SQUARE BRACKET"
+        },
+        {
+          "code_point": "U+005D",
+          "name": "RIGHT SQUARE BRACKET"
+        },
+        {
+          "code_point": "U+005F",
+          "name": "LOW LINE"
+        },
+        {
+          "code_point": "U+05BE",
+          "name": "HEBREW PUNCTUATION MAQAF"
+        }
+      ]
+    }
+  }
+}
