@@ -33,7 +33,10 @@ section "Task prompts and handoffs" and carries, in this order:
    `git commit`, with messages written to files that quote Ben's words; fetch and merge
    `origin/main` before each push; push `main` normally; on a merge conflict, stop and tell the
    commander. Every Git call gets `-c safe.directory=<that clone's exact path>`, and every command
-   uses that clone's own `.venv` interpreter, run from the clone's root.
+   uses that clone's own `.venv` interpreter, run from the clone's root. A child that carries a
+   plan item after item gets the push word in its brief, for as long as no other session needs it:
+   it reports each push's range and releases the word when it pauses, since a message to a session
+   in the middle of its turn waits until that turn ends.
 8. **Checks:** the verification cadence in `SKILL.md`, and the products section of `AGENTS.md` on
    what the last commit of a push says about the checks it skipped. Every tracked diff is read.
 9. **Rules:**

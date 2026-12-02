@@ -189,8 +189,8 @@ and the Hebrew Ofer edition `Yeivin_המסורה למקרא_Ofer-edition_2003.pd
   `masorah-books` for holding both. On 2026-08-10 the whole tree moved into `MAM-private`, and
   `bdenckla/masorah-books`
   kept a breadcrumb `README.md`, its history and its 19 issues, so a `masorah-books#NN` citation
-  still resolves there. The six chapter docx are at `books/cos/src/`. **Read the tree's `CLAUDE.md`
-  and
+  still resolves there. The six chapter docx are at `books/cos/src/`. **Read MAM-private's
+  `.claude/skills/mam-private-tree-rules/references/masorah-books.md` and the tree's
   `README.md` before doing anything with CoS**, and its `doc/migration-checklist.md` for what the
   merge did and did not finish.
 - **`bdenckla/breuer-cos` is emptied, and there is no local clone — there is nothing to grep
