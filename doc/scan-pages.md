@@ -24,6 +24,9 @@ local scan links. A verse across a page break returns both scans. To select
 a page by its text, add a phrase that locates a unique atom position.
 Append `t` or `e` to a Decalogue reference to select the named reading.
 
+To show Ben what a lookup finds, follow the `verse-links` skill's
+“Showing a verse or word in Ben's scanned editions”.
+
 ```powershell
 ./.venv/Scripts/python.exe py/main_scan_pages.py lookup Exodus 20:9
 ```
@@ -311,6 +314,15 @@ about a page's layout.
   scroll, which is thin at 5100×7100, where one page at a time is what fits. The
   `os.startfile` default went with it, against the standing rule that a link costs one
   click when the page is not already open and a duplicate window when it is.
+- **Ben's decision, 2026-12-02: a verse or word looked up across the scanned editions is shown
+  to him as one page of crops.** Of such a page for Exodus 39:11 he wrote: *"this was a very
+  useful presentation and it or something like it should be used in the future when I want to
+  look up a word across all my scanned editions. Except the unpointed Simanim Tiqqun lookups
+  (2 of them) are not relevant."* The page is a session's presentation of what `lookup`
+  returns, not a change to the program, which still prints only links and opens nothing.
+  Cropping a few lines from each page restores the one loss the previous bullet names, seeing
+  several editions side by side in one scroll. The `verse-links` skill's “Showing a verse or
+  word in Ben's scanned editions” gives the procedure.
 - **The program is cwd-independent.** Scans root and repo paths are anchored in code
   (`mb_cmn.paths.book_scans_root()`: `~/OneDrive/Documents/ScansOfBooks` unless
   `BOOK_SCANS_ROOT` overrides it; `mb_cmn/paths.py` for siblings), never cwd-relative, so it

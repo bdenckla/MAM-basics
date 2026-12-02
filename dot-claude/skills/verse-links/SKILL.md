@@ -1,6 +1,6 @@
 ---
 name: verse-links
-description: Build the links Ben asks for when he looks a verse or an atom up — mgketer.org and masoretica.org for the Aleppo Codex; tanach.us, masoretica.org and Sefaria's image of the Leningrad Codex page with the atom's estimated column and line; MAM-with-doc and MAM on Hebrew Wikisource; and the rarer mechon-mamre.org and Chabad CTR links — by running MAM-basics' py/main_verse_links.py, never by writing a URL by hand.
+description: Build the links Ben asks for when he looks a verse or an atom up — mgketer.org and masoretica.org for the Aleppo Codex; tanach.us, masoretica.org and Sefaria's image of the Leningrad Codex page with the atom's estimated column and line; MAM-with-doc and MAM on Hebrew Wikisource; and the rarer mechon-mamre.org and Chabad CTR links — by running MAM-basics' py/main_verse_links.py, never by writing a URL by hand. Also load before showing Ben a verse or word in his scanned printed editions, the ones MAM-basics' scan-pages index covers.
 when_to_use: Load when Ben asks for any of those links, or for where an atom is in the Leningrad Codex — "the masoretica and mgketer links for 2 Chronicles 28:23", "a sefaria link and the atom estimate" — and before any message that names a verse for Ben to look up in a manuscript or an edition. Not needed for links a generated page already has, such as the mgketer diff cards'. Also load before citing a UXLC change, whose tanach.us change link Ben wants.
 ---
 
@@ -117,6 +117,34 @@ One markdown link per line, in this order:
    `in/UXLC-misc/all_changes.json`, and compute the link by calling `expand_uxlc_change_ref`,
    in `py/accgram/rtms_report.py`, on the compact form `<release>/<changeset>-<n>`; never
    retype it. A path to the change record, or to the UXLC's XML, is no substitute.
+
+## Showing a verse or word in Ben's scanned editions
+
+Ben, 2026-12-02, of a page that showed Exodus 39:11 cropped from each scanned edition that
+MAM-basics' scan-pages index covers: *"this was a very useful presentation and it or something
+like it should be used in the future when I want to look up a word across all my scanned
+editions. Except the unpointed Simanim Tiqqun lookups (2 of them) are not relevant."* Of the
+report, which led with a link to each scan and named the page last: *"you sort of buried it so
+in practice I painstakingly opened all those individual links (it is a two-step process, they
+are not just clickable) and found each one on the page after zooming in to an appropriate
+level"*.
+
+1. **Find the pages with the scan-pages lookup**, `py/main_scan_pages.py lookup <book> <c:v>`,
+   as `doc/scan-pages.md` describes. A verse across a page break returns two pages: show both.
+2. **Open every page and find the verse on it.** Crop the lines that hold it, with a line of
+   context, at a scale where points and accents read. A position read off a downscaled
+   overview is approximate: crop generously, read the crop, then tighten. Show no page you
+   have not opened.
+3. **Make one local page.** At the top, MAM's form of the verse or word, lifted from MAM's data
+   and never retyped, in Taamey D. Below it, the crops stacked one above the other, each under
+   a Latin label naming the edition and its printed page. Last, a table with each scan's
+   `file:///` link, printed page, where on the page the verse is, and how it was found.
+4. **Leave out the Simanim Tiqqun's unpointed text**: its scroll-text column and its unpointed
+   D section. Its pointed column is the one to show.
+5. **Lead the report with the page's link.** Ben opens one link and sees every edition; the
+   links to the scans live on the page, not at the top of the report.
+6. **The crops are Ben's private copies.** Write the page and its crops in a gitignored scratch
+   directory or a session's notes folder, never in a tracked tree.
 
 ## Where each piece lives in MAM-basics
 
