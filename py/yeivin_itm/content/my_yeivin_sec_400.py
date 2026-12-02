@@ -61,7 +61,7 @@ def _num_1_mappiq_para_1():
             " Its final letter is said to be ",
             sub.mappiq(),
             " (",
-            hlp.hbo("מַפִיק"),
+            hlp.hbo("מַפִּיק"),
             "), meaning, “pronounced.”"
             " (Indeed, if that letter is ה, it may even bear the mark that goes by the name ",
             sub.mappiq(),
