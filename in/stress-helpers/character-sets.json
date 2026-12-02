@@ -1,0 +1,150 @@
+{
+  "schema": "mb-character-sets-1",
+  "transcription": "The printed forms of the stress-helper comparison, in/stress-helpers/: each record's chanted word as the Koren Classic Tanakh (koren.json) or the Simanim Tanakh (simanim-tanakh.json) prints it, read from the scan the record names, beside MAM's form of the same chanted word. Only the printed form is in a region, and py/tests/test_transcription_character_sets.py gives each key of the inputs its region or none. In no region are MAM's form, quoted for comparison; prose, such as the notes, a record's location and common.json's coverage; identifiers and references, such as the book, chapter, verse and atom, the page, the scan, the crops and the links; the renderer's vocabulary, such as a record's category, batch, strand and page section; and the two editions' credit lines, which are composed for the page rather than copied from it.",
+  "rule": "Ben's rule “A transcription declares its character set”, a section of his common instruction body, whose canonical copy is dot-Codex/user-wide-AGENTS.md: each transcription of page images declares, for each region of its pages, the fixed set of characters that the region may hold, and a check fails on any character outside it.",
+  "changing_a_set": "A printed form that seems to need a character outside its region's set is either a misreading, to be fixed, or a character that Ben approves for the set, never one adopted silently; each addition is recorded here as a decision, with his words. py/tests/test_transcription_character_sets.py, which py/main_test.py runs, fails on any character of a record's printed form outside the set, and on any key of the inputs to which it gives neither a region nor none.",
+  "decisions": [
+    {
+      "typed": "2026-12-02, 11:38 New York time, in session 87",
+      "timestamp_utc": "2026-12-02T16:38:51.795000+00:00",
+      "words": "Proceed with all 6 of your recommendations.",
+      "approved": {
+        "6A": "The printed forms of both editions, read from Koren's and the Simanim Tanakh's pages, form one region, printed, whose set admits the 27 Hebrew letters and lists 30 other characters: SPACE, COMBINING GRAPHEME JOINER, HEBREW PUNCTUATION MAQAF, and the 12 HEBREW ACCENT and 15 HEBREW POINT characters that the forms use. The two editions' credit lines, MAM's forms, quoted for comparison, notes, labels, coverage, identifiers, pages, scans, links and the renderer's vocabulary are in no region."
+      },
+      "source": "Copied by script from session 87's transcript, line 1386 of its JSONL. It answers Decisions 1 to 6 of session 87's decision page, whose recommendations were 1A, 2A, 3A, 4A, 5A and 6A."
+    }
+  ],
+  "alphabets": {
+    "Hebrew letters": "HEBREW LETTER ALEF to HEBREW LETTER TAV, U+05D0 to U+05EA, the 27 letters with the final forms"
+  },
+  "regions": {
+    "printed": {
+      "what": "The edition's printed form of the chanted word that the record compares (printed), read from the scan the record names: from the main text, from Koren's pointed qere in its margin, or from Koren's appendix Decalogues. A SPACE separates two of the edition's chanted words where MAM groups the same atoms differently, in a maqaf compound or as one atom. The COMBINING GRAPHEME JOINER between the pataḥ and the ḥiriq that stand together under the lamed of Jerusalem's ending keeps the ḥiriq after the pataḥ under Unicode normalization, the encoding that the SBL Hebrew Font User Manual gives on its page 10; MAM's form of the same chanted word has the joiner too.",
+      "alphabets": [
+        "Hebrew letters"
+      ],
+      "characters": [
+        {
+          "code_point": "U+0020",
+          "name": "SPACE"
+        },
+        {
+          "code_point": "U+034F",
+          "name": "COMBINING GRAPHEME JOINER"
+        },
+        {
+          "code_point": "U+0592",
+          "name": "HEBREW ACCENT SEGOL"
+        },
+        {
+          "code_point": "U+0594",
+          "name": "HEBREW ACCENT ZAQEF QATAN"
+        },
+        {
+          "code_point": "U+0596",
+          "name": "HEBREW ACCENT TIPEHA"
+        },
+        {
+          "code_point": "U+0599",
+          "name": "HEBREW ACCENT PASHTA"
+        },
+        {
+          "code_point": "U+059B",
+          "name": "HEBREW ACCENT TEVIR"
+        },
+        {
+          "code_point": "U+059C",
+          "name": "HEBREW ACCENT GERESH"
+        },
+        {
+          "code_point": "U+059E",
+          "name": "HEBREW ACCENT GERSHAYIM"
+        },
+        {
+          "code_point": "U+05A0",
+          "name": "HEBREW ACCENT TELISHA GEDOLA"
+        },
+        {
+          "code_point": "U+05A3",
+          "name": "HEBREW ACCENT MUNAH"
+        },
+        {
+          "code_point": "U+05A4",
+          "name": "HEBREW ACCENT MAHAPAKH"
+        },
+        {
+          "code_point": "U+05A8",
+          "name": "HEBREW ACCENT QADMA"
+        },
+        {
+          "code_point": "U+05A9",
+          "name": "HEBREW ACCENT TELISHA QETANA"
+        },
+        {
+          "code_point": "U+05B0",
+          "name": "HEBREW POINT SHEVA"
+        },
+        {
+          "code_point": "U+05B1",
+          "name": "HEBREW POINT HATAF SEGOL"
+        },
+        {
+          "code_point": "U+05B2",
+          "name": "HEBREW POINT HATAF PATAH"
+        },
+        {
+          "code_point": "U+05B4",
+          "name": "HEBREW POINT HIRIQ"
+        },
+        {
+          "code_point": "U+05B5",
+          "name": "HEBREW POINT TSERE"
+        },
+        {
+          "code_point": "U+05B6",
+          "name": "HEBREW POINT SEGOL"
+        },
+        {
+          "code_point": "U+05B7",
+          "name": "HEBREW POINT PATAH"
+        },
+        {
+          "code_point": "U+05B8",
+          "name": "HEBREW POINT QAMATS"
+        },
+        {
+          "code_point": "U+05B9",
+          "name": "HEBREW POINT HOLAM"
+        },
+        {
+          "code_point": "U+05BB",
+          "name": "HEBREW POINT QUBUTS"
+        },
+        {
+          "code_point": "U+05BC",
+          "name": "HEBREW POINT DAGESH OR MAPIQ"
+        },
+        {
+          "code_point": "U+05BD",
+          "name": "HEBREW POINT METEG"
+        },
+        {
+          "code_point": "U+05BE",
+          "name": "HEBREW PUNCTUATION MAQAF"
+        },
+        {
+          "code_point": "U+05C1",
+          "name": "HEBREW POINT SHIN DOT"
+        },
+        {
+          "code_point": "U+05C2",
+          "name": "HEBREW POINT SIN DOT"
+        },
+        {
+          "code_point": "U+05C7",
+          "name": "HEBREW POINT QAMATS QATAN"
+        }
+      ]
+    }
+  }
+}

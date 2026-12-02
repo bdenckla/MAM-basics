@@ -7,6 +7,25 @@ set of comparisons, and batch 2 has the differences that a census of five accent
 beyond batch 1.  Rows of different batches never merge, and the page's Batch control
 shows either batch or both.  Every record must have the printed word, page, scan and
 crops.
+
+in/stress-helpers/character-sets.json declares the printed forms' character set, as Ben's
+rule "A transcription declares its character set" asks of each transcription of page
+images; the rule is a section of his common instruction body, whose canonical copy is
+dot-Codex/user-wide-AGENTS.md.  It declares one region, printed: each record's printed
+form, read from the scan that the record names.  Its set admits the 27 Hebrew letters and
+lists 30 other characters by code point and Unicode name: SPACE, COMBINING GRAPHEME
+JOINER, HEBREW PUNCTUATION MAQAF, and the 12 HEBREW ACCENT and 15 HEBREW POINT characters
+that the printed forms use.  In no region are MAM's forms, quoted for comparison; the
+notes, locations and coverage; the identifiers, pages, scans, crops and links; this
+module's vocabulary; and the editions' credit lines.  Ben approved the region and its set
+on 2026-12-02, and the declaration records his answer.
+
+py/tests/test_transcription_character_sets.py, which py/main_test.py runs, reads the
+inputs through load_inputs, as render does, and fails on any character of a printed form
+outside the set, and on any key of the inputs to which it gives neither the region nor
+none.  A printed form that seems to need another character is either a misreading, to be
+fixed, or a character that Ben approves for the set; the declaration records each
+addition with his words.
 """
 
 from __future__ import annotations
@@ -504,13 +523,25 @@ def _check(edition_id, data, output_dir):
             raise ValueError(f"Batch 2 repeats batch 1: {edition_id} {identity}")
 
 
-def render(input_dir, output_dir, *, generated_comment):
-    """Write the combined report, with crops already in output_dir."""
+def load_inputs(input_dir):
+    """The comparison's inputs in input_dir: common.json, and each edition's file by its
+    edition id.
+
+    render reads them through this, and so does
+    py/tests/test_transcription_character_sets.py, which holds each record's printed form
+    to the set that in/stress-helpers/character-sets.json declares.
+    """
     common = json.loads((input_dir / "common.json").read_text(encoding="utf-8"))
     inputs = {
         key: json.loads((input_dir / f"{key}.json").read_text(encoding="utf-8"))
         for key in _EDITIONS
     }
+    return common, inputs
+
+
+def render(input_dir, output_dir, *, generated_comment):
+    """Write the combined report, with crops already in output_dir."""
+    common, inputs = load_inputs(input_dir)
     for edition_id, data in inputs.items():
         _check(edition_id, data, output_dir)
     target = output_dir / _FNAME
