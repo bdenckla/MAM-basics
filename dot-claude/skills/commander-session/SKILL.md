@@ -47,6 +47,12 @@ before acting; do not repeat entry side effects merely because this skill was re
   bring its unresolved decision here with enough context for Ben to answer.
 - Name one owner for every outward act. Keep new work within Ben's authorization; runtime tool
   restrictions still apply. A request to act as commander does not authorize every external act.
+- **Keep an approved project moving.** When a session finishes one item of a multi-item plan
+  that Ben has approved, put the next item in motion at once: start its session, or, where the
+  runtime allows only a proposal, propose it and say so in the report; better, brief one session
+  to carry the plan item after item. Never leave the project waiting for Ben to ask. Ben,
+  2026-12-02: "I expect you (the commander) to move that project forward, not just let it stall
+  when one document (one phase of the overall project) is completed."
 
 ## The state folder
 
