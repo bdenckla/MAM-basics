@@ -258,7 +258,13 @@ def _validate_missing_expected_images(
 
 
 def load_post_silluq_cases() -> list[dict]:
-    """Load and validate the curated cross-source case ledger."""
+    """Load and validate the curated cross-source case ledger.
+
+    No field copies characters from a page, so Ben's rule "A transcription declares its
+    character set" (canonical copy: ``dot-Codex/user-wide-AGENTS.md``) gives the ledger no
+    set to declare: each source's reading is a state from a closed vocabulary checked here,
+    and the rest is references, identifiers, names, paths and prose.
+    """
     path = paths.in_dir() / _POST_SILLUQ_CASES_JSON
     payload = json.loads(path.read_text(encoding="utf-8"))
     if not isinstance(payload, dict):
@@ -409,8 +415,12 @@ def load_post_silluq_koren_observations() -> list[dict]:
 
     Missing ``status`` is the backward-compatible spelling of ``complete``. A completed
     observation has a closed ``koren`` classification; an incomplete, deferred or skipped
-    observation must not have one. Additional marks and notes remain separate from that
-    classification.
+    observation must not have one. A note remains separate from that classification.
+
+    No field copies characters from a page, so Ben's rule "A transcription declares its
+    character set" (canonical copy: ``dot-Codex/user-wide-AGENTS.md``) gives the readings no
+    set to declare: ``status``, ``koren`` and ``sheva`` are values of closed vocabularies
+    checked here, and the rest is references, dates and prose.
     """
     path = paths.in_dir() / _POST_SILLUQ_KOREN_JSON
     payload = json.loads(path.read_text(encoding="utf-8"))
@@ -436,7 +446,6 @@ def load_post_silluq_koren_observations() -> list[dict]:
         "status",
         "koren",
         "sheva",
-        "additional_marks",
         "note",
         "date",
     }
@@ -474,10 +483,6 @@ def load_post_silluq_koren_observations() -> list[dict]:
 
         if "sheva" in raw and raw["sheva"] not in _KOREN_SHEVA_STATES:
             raise ValueError(f"{where}/sheva: unknown state {raw['sheva']!r}")
-        if "additional_marks" in raw:
-            _validate_string_list(
-                raw["additional_marks"], where=f"{where}/additional_marks"
-            )
         if "note" in raw:
             _require_nonempty_string(raw["note"], where=f"{where}/note")
         _validate_iso_date(raw["date"], where=f"{where}/date")
