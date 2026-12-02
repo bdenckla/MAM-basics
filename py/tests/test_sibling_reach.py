@@ -152,8 +152,8 @@ SIBLINGS_REACHED: dict[str, str] = {
         " Rendering, meteg surveys, Breuer analysis and final-stress checks consume"
         " the tracked public display release and do not reach a private checkout."
         " The hand-run Cairo trial copy, py/main_cairo1980_copy.py, reads the trial's"
-        " committed pages and image records and its local image cache, read-only, to"
-        " write gh-pages/cairo1980/."
+        " committed one-page pages, its transcription and manuscript wrap, and its local"
+        " image cache, read-only, to write gh-pages/cairo1980/."
     ),
     "codex-index-aleppo": (
         "redirect_stubs/stubs.py only -- the Aleppo Pages redirect host."

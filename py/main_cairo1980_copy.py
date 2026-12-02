@@ -1,9 +1,10 @@
-"""Copy the Cairo 1980 trial's reader and comparison from MAM-private into gh-pages/cairo1980/.
+"""Copy the Cairo 1980 trial's one-page reader and comparison from MAM-private into gh-pages/cairo1980/.
 
 A hand-run program: Ben deploys the copy only occasionally, while the trial's work goes on in
-MAM-private.  ``cairo1980_copy/copy_trial.py`` says what it copies, what it changes and what
-it refuses.  Fetch the MAM-private clone beside this checkout first, then run from the
-repository root:
+MAM-private.  The copy shows one of the trial's ten printed pages, page 13, by Ben's request
+and answer of 2026-12-02.  ``cairo1980_copy/copy_trial.py`` says what it copies, what it
+changes and what it refuses.  Fetch the MAM-private clone beside this checkout first, then
+run from the repository root:
 
     ./.venv/Scripts/python.exe py/main_cairo1980_copy.py
 
@@ -23,7 +24,9 @@ def main():
     sys.stdout.reconfigure(encoding="utf-8")
     sys.stderr.reconfigure(encoding="utf-8", errors="backslashreplace")
     parser = argparse.ArgumentParser(
-        description="Copy the Cairo 1980 trial's reader and comparison into gh-pages."
+        description=(
+            "Copy the Cairo 1980 trial's one-page reader and comparison into gh-pages."
+        )
     )
     parser.add_argument(
         "--rev",

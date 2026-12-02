@@ -375,7 +375,7 @@ _SOURCE_TITLES = {
 }
 
 # Source vocabulary that one published page keeps in its source's spelling.  The Cairo trial's
-# full reader expands the edition's abbreviations MP and MM as "Masora Parva" and "Masora
+# reader expands the edition's abbreviations MP and MM as "Masora Parva" and "Masora
 # Magna", CSIC's own terms in the Prefacio's glossary, which the trial copies.  Ben kept them
 # as source vocabulary on 2026-12-01, answering decision 5 of the copy's decision page: "5A".
 _SOURCE_TERMS = {

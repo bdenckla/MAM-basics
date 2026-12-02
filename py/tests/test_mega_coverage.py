@@ -586,10 +586,11 @@ NOT_IN_MEGA: dict[str, str] = {
     "py/main_cairo1980_copy.py": (
         "Ben's words of 2026-12-01, asking for a copy of the Cairo trial's pages in"
         ' gh-pages: "work will continue here in MAM-private, i.e. we will only'
-        " occasionally deply to MAM-basics.\"  It copies the trial's full reader, its"
-        " comparison with MAM and the images they load from a pushed MAM-private commit"
-        " into gh-pages/cairo1980/ when he chooses to deploy, so the copy may lag the"
-        " trial.  Recorded in AGENTS.md, among the hand-run rule's exceptions, and in"
+        " occasionally deply to MAM-basics.\"  It copies the trial's one-page reader, of"
+        " printed page 13 by his request and answer of 2026-12-02, its comparison with MAM"
+        " and the images they load from a pushed MAM-private commit into gh-pages/cairo1980/"
+        " when he chooses to deploy, so the copy may lag the trial.  Recorded in"
+        " AGENTS.md, among the hand-run rule's exceptions, and in"
         " py/cairo1980_copy/copy_trial.py's docstring."
     ),
     "py/main_mam_simple.py all": (
