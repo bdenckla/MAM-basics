@@ -1,0 +1,186 @@
+{
+  "schema": "mb-character-sets-1",
+  "transcription": "The quirk records of the BHQ Job review, py/author_boj_qr/: each record's transcription of a form on a page of the Leningrad codex (or, in two records, the Aleppo codex), set beside BHQ's form where it differs and the consensus form of the same atoms.",
+  "rule": "Ben's rule “A transcription declares its character set”, a section of his common instruction body, whose canonical copy is dot-Codex/user-wide-AGENTS.md: each transcription of page images declares, for each region of its pages, the fixed set of characters that the region may hold, and a check fails on any character outside it.",
+  "changing_a_set": "A form that seems to need a character outside its region's set is either a misreading, to be fixed, or a character that Ben approves for the set, never one adopted silently; each addition is recorded here as a decision, with his words. py/tests/test_transcription_character_sets.py, which py/main_test.py runs, fails on any character of a record's forms outside the set, and on any record key to which it gives neither a region nor none.",
+  "decisions": [
+    {
+      "typed": "2026-12-02, 11:38 New York time, in session 87",
+      "timestamp_utc": "2026-12-02T16:38:51.795000+00:00",
+      "words": "Proceed with all 6 of your recommendations.",
+      "approved": {
+        "1A": "The quirk records' pointed forms form one region, whose set admits the 27 Hebrew letters and the characters listed below, COMBINING GRAPHEME JOINER and ZERO WIDTH JOINER included."
+      },
+      "source": "Copied by script from session 87's transcript, line 1386 of its JSONL. It answers Decisions 1 to 6 of session 87's decision page, whose recommendations were 1A, 2A, 3A, 4A, 5A and 6A."
+    }
+  ],
+  "alphabets": {
+    "Hebrew letters": "HEBREW LETTER ALEF to HEBREW LETTER TAV, U+05D0 to U+05EA, the 27 letters with the final forms"
+  },
+  "regions": {
+    "forms": {
+      "what": "The pointed forms that the records compare: the form transcribed from the Leningrad codex's page (qr-lc-proposed) or the Aleppo codex's (qr-ac-proposed), BHQ's form (qr-bhq), and the consensus form, its ketiv and an intermediate form (qr-consensus, qr-consensus-ketiv, qr-intermediate). COMBINING GRAPHEME JOINER keeps a meteg, silluq or etnahta ahead of the vowel that it stands to the right of; ZERO WIDTH JOINER between a hataf vowel and a meteg places the meteg between the vowel's two parts. Both encodings are those of the SBL Hebrew Font User Manual, page 13.",
+      "alphabets": [
+        "Hebrew letters"
+      ],
+      "characters": [
+        {
+          "code_point": "U+0020",
+          "name": "SPACE"
+        },
+        {
+          "code_point": "U+034F",
+          "name": "COMBINING GRAPHEME JOINER"
+        },
+        {
+          "code_point": "U+0591",
+          "name": "HEBREW ACCENT ETNAHTA"
+        },
+        {
+          "code_point": "U+0594",
+          "name": "HEBREW ACCENT ZAQEF QATAN"
+        },
+        {
+          "code_point": "U+0596",
+          "name": "HEBREW ACCENT TIPEHA"
+        },
+        {
+          "code_point": "U+0597",
+          "name": "HEBREW ACCENT REVIA"
+        },
+        {
+          "code_point": "U+059A",
+          "name": "HEBREW ACCENT YETIV"
+        },
+        {
+          "code_point": "U+059C",
+          "name": "HEBREW ACCENT GERESH"
+        },
+        {
+          "code_point": "U+059D",
+          "name": "HEBREW ACCENT GERESH MUQDAM"
+        },
+        {
+          "code_point": "U+05A3",
+          "name": "HEBREW ACCENT MUNAH"
+        },
+        {
+          "code_point": "U+05A4",
+          "name": "HEBREW ACCENT MAHAPAKH"
+        },
+        {
+          "code_point": "U+05A5",
+          "name": "HEBREW ACCENT MERKHA"
+        },
+        {
+          "code_point": "U+05A7",
+          "name": "HEBREW ACCENT DARGA"
+        },
+        {
+          "code_point": "U+05A8",
+          "name": "HEBREW ACCENT QADMA"
+        },
+        {
+          "code_point": "U+05AA",
+          "name": "HEBREW ACCENT YERAH BEN YOMO"
+        },
+        {
+          "code_point": "U+05AB",
+          "name": "HEBREW ACCENT OLE"
+        },
+        {
+          "code_point": "U+05AC",
+          "name": "HEBREW ACCENT ILUY"
+        },
+        {
+          "code_point": "U+05AD",
+          "name": "HEBREW ACCENT DEHI"
+        },
+        {
+          "code_point": "U+05B0",
+          "name": "HEBREW POINT SHEVA"
+        },
+        {
+          "code_point": "U+05B1",
+          "name": "HEBREW POINT HATAF SEGOL"
+        },
+        {
+          "code_point": "U+05B2",
+          "name": "HEBREW POINT HATAF PATAH"
+        },
+        {
+          "code_point": "U+05B4",
+          "name": "HEBREW POINT HIRIQ"
+        },
+        {
+          "code_point": "U+05B5",
+          "name": "HEBREW POINT TSERE"
+        },
+        {
+          "code_point": "U+05B6",
+          "name": "HEBREW POINT SEGOL"
+        },
+        {
+          "code_point": "U+05B7",
+          "name": "HEBREW POINT PATAH"
+        },
+        {
+          "code_point": "U+05B8",
+          "name": "HEBREW POINT QAMATS"
+        },
+        {
+          "code_point": "U+05B9",
+          "name": "HEBREW POINT HOLAM"
+        },
+        {
+          "code_point": "U+05BA",
+          "name": "HEBREW POINT HOLAM HASER FOR VAV"
+        },
+        {
+          "code_point": "U+05BB",
+          "name": "HEBREW POINT QUBUTS"
+        },
+        {
+          "code_point": "U+05BC",
+          "name": "HEBREW POINT DAGESH OR MAPIQ"
+        },
+        {
+          "code_point": "U+05BD",
+          "name": "HEBREW POINT METEG"
+        },
+        {
+          "code_point": "U+05BE",
+          "name": "HEBREW PUNCTUATION MAQAF"
+        },
+        {
+          "code_point": "U+05BF",
+          "name": "HEBREW POINT RAFE"
+        },
+        {
+          "code_point": "U+05C0",
+          "name": "HEBREW PUNCTUATION PASEQ"
+        },
+        {
+          "code_point": "U+05C1",
+          "name": "HEBREW POINT SHIN DOT"
+        },
+        {
+          "code_point": "U+05C2",
+          "name": "HEBREW POINT SIN DOT"
+        },
+        {
+          "code_point": "U+05C3",
+          "name": "HEBREW PUNCTUATION SOF PASUQ"
+        },
+        {
+          "code_point": "U+05C7",
+          "name": "HEBREW POINT QAMATS QATAN"
+        },
+        {
+          "code_point": "U+200D",
+          "name": "ZERO WIDTH JOINER"
+        }
+      ]
+    }
+  }
+}
