@@ -55,7 +55,15 @@ body.expand-abbreviations .expanded { display: inline; }
 .unresolved-abbreviation { background: color-mix(in srgb, var(--focus) 10%, transparent); }
 .language-fragment { unicode-bidi: isolate; }
 .source-strip, .manuscript-trial { display: none; }
-body.interlinear .source-line { display: block; overflow-x: auto; margin-block: .6rem; }
+/* An image wrap's row scrolls sideways when a narrow window needs it, and never up and down,
+   since Ben's request of 2026-12-01 to find the source of "all these little useless scroll
+   bars". overflow-x: auto alone makes overflow-y auto too, and on Windows SBL Hebrew's font
+   box, from its usWinAscent and usWinDescent, is 1.5625 em tall, more than the line height of
+   1.5 that pointed Hebrew takes: in a line whose height its Hebrew sets, the box reaches 1/32
+   em past the line's top and foot, a pixel at 26 pt, and a row that ended in such a line could
+   scroll up and down by that much, beside a scroll bar. overflow-y: hidden clips that sliver,
+   which holds no ink, as the row's edge already did; .manuscript-row does the same. */
+body.interlinear .source-line { display: block; overflow-x: auto; overflow-y: hidden; margin-block: .6rem; }
 body.interlinear .line-reading, body.interlinear .source-strip { display: block; min-width: 46rem; }
 body.interlinear .source-strip { background-repeat: no-repeat; background-color: white; margin-bottom: .2rem; }
 body.interlinear .line-reading { padding-inline: .25rem; }
@@ -151,8 +159,9 @@ footer { border-top: 1px solid var(--rule); color: var(--muted); font-size: 1rem
 body.manuscript .edition-biblical { display: none; }
 body.manuscript .manuscript-biblical { display: block; }
 /* html's scroll-padding-top alone keeps a row clear of the controls; a scroll-margin-top here
-   would add the same amount again (Ben's answer 5A of 2026-12-01). */
-.manuscript-row { overflow-x: auto; margin-block: 1.4rem; }
+   would add the same amount again (Ben's answer 5A of 2026-12-01). A row scrolls only
+   sideways, as an edition row does (body.interlinear .source-line). */
+.manuscript-row { overflow-x: auto; overflow-y: hidden; margin-block: 1.4rem; }
 .manuscript-row:target, .manuscript-row.anchor-target { background: color-mix(in srgb, var(--focus) 15%, transparent); }
 .aligned-images { min-width: 46rem; }
 .manuscript-caption { min-width: 30rem; }
