@@ -770,8 +770,9 @@ _STEPS = [
     StepRecord(
         "yeivin-itm-render",
         _run_yeivin_itm_render,
-        "reads the approved tracked claims, the adaptation and"
-        " py/yeivin_itm/assets/style.css, the site's one font,"
+        "reads the approved tracked claims, the adaptation,"
+        " Yeivin-ITM/character-sets.json, the character sets that it holds the"
+        " adaptation to, py/yeivin_itm/assets/style.css, the site's one font,"
         " gh-pages/woff2/Taamey_D.woff2 (Taamey D 1.2), which it checks against its"
         " pin, and in/font-support/taamey-d-1.2/; writes the 17 public Yeivin pages,"
         " gh-pages/yeivin-itm/style.css, and the font's three notice and source files"

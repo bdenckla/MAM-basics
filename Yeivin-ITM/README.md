@@ -63,10 +63,11 @@ internal links, and anchors. The maintained entry point is `py/main_yeivin_itm.p
 
 - `survey-meteg-claims` reads only `out/accgram/meteg-before-stress.json` and writes
   `Yeivin-ITM/meteg-claims.json`
-- `render` reads the adaptation and tracked claim data and writes the pages,
-  the unchanged historical stylesheet, and the complete Taamey D font/source notices
+- `render` reads the adaptation, tracked claim data and `character-sets.json`,
+  holds the adaptation to its character sets, and writes the pages, the unchanged
+  historical stylesheet, and the complete Taamey D font/source notices
 - `check` verifies the claim projection, prose pins, quoted forms, source lint,
-  page bytes, and complete asset mapping without writing
+  character sets, page bytes, and complete asset mapping without writing
 - `review-claims` reports the pins, quoted forms, and page lines that the current
   analysis would change, without writing
 
@@ -110,6 +111,44 @@ and reversing only Ben's approved numerical and explanatory corrections in three
 pages and the landing page's font-source link, and it pinned every other adaptation
 module to its mechanically moved public source. No test reads it now.
 
+## The character sets
+
+Ben's rule "A transcription declares its character set", a section of his common
+instruction body whose canonical copy is
+[`../dot-Codex/user-wide-AGENTS.md`](../dot-Codex/user-wide-AGENTS.md), asks each
+transcription of page images to declare the characters that each region of its pages
+may hold. [`character-sets.json`](character-sets.json) does so for the adaptation. It
+declares two regions, each drawn from a distinction that the renderer already makes:
+
+- `text`, ITM's English text as the adaptation gives it: the part names, titles and
+  headings, and every string of a numbered section outside a Hebrew form and outside
+  Ben's footnotes. Its set admits the basic Latin letters, the digits, the 27 Hebrew
+  letters, for unpointed Hebrew in the English, and 51 other characters listed by code
+  point and Unicode name. It lists no Hebrew point, so pointed Hebrew in the English
+  text fails the check: it belongs in a Hebrew form.
+- `hebrew-forms`, ITM's Hebrew forms: every string in a `bdi` element whose `lang` is
+  `hbo`, which `hlp.hbo` and the helpers built on it make and the stylesheet sets in
+  Taamey D, and the copy of each form that the list of biblical references shows. Its
+  set admits the 27 Hebrew letters and 55 other characters.
+
+The sets admit the adapter's own notations: in `text`, GREEK SMALL LETTER ALPHA and
+BETA, which label the two words of a pair, GREEK SMALL LETTER MU, which prefixes a
+manuscript's siglum, UPWARDS ARROW, for the same entry as the table cell above, ALMOST
+EQUAL TO and MULTIPLICATION SIGN; in `hebrew-forms`, DOUBLE VERTICAL LINE, the
+adapter's mark for narrow-sense paseq, NO-BREAK SPACE, and the parentheses of §377.
+Ben's footnotes and the five huge-footnote pages, which are his own notes and analyses,
+the attribute values other than the copy of each form in the list of biblical
+references, the text that the renderer adds and the source's comments are in no region,
+so the `Yeivin Keter 5729 (1968)` comment block described above is outside the check. Ben approved the regions and sets on
+2026-12-02, and the file records his answer.
+
+[`../py/yeivin_itm/character_regions.py`](../py/yeivin_itm/character_regions.py), which
+`render` and `check` run before they write or compare anything, fails on any character
+of a region outside its set, and on any content key, element, `lang` or attribute to
+which it gives neither a region nor none. A character that seems to be needed outside
+its region's set is either a misreading, to be fixed, or a character that Ben approves
+for the set; the file records each addition with his words.
+
 ## Editing the adaptation
 
 The adaptation under `py/yeivin_itm/content/` is editable source, and Ben approves
@@ -132,6 +171,12 @@ biblical reference that a page's `data-bk-ch-vr` or `data-bk-ch-vr-2` attribute
 holds, or that a source string holds as its whole value, to name a verse in one of
 the three versifications that MAM-simple ships. Ben's numerical claims are not edited in the pages; they come
 from `meteg-claims.json` under the pins and quoted-form check described above.
+
+An edit is also held to the character sets above: a character outside its region's set,
+such as a Greek letter in a Hebrew form or a Hebrew point in the English text, makes
+`render` and `check` fail before they write or compare anything. Fix a misreading; a
+new character that Ben approves goes into `character-sets.json`, with his words, in the
+same commit as the edit that needs it.
 
 `in/yeivin_itm_published_anchors.json` lists the 345 fragment identifiers that the
 17 pages had at the end of the migration, the same identifiers as the pages

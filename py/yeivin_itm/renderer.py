@@ -43,7 +43,22 @@ def page_texts(claim_data=None):
     """
     claim_data = claims.read() if claim_data is None else claim_data
     claim_schema.validate_shape(claim_data)
-    tocsec_dic_1 = {
+    tocsec_dic_1 = tocsecs()
+    tocsec_dic_2 = _fill_in_ftnt_callouts(tocsec_dic_1)
+    _check_secnums(tocsec_dic_2)
+    pages = {}
+    _render_pages(tocsec_dic_2, pages)
+    resolved = {}
+    for name, (contents, write_ctx) in pages.items():
+        text = aht_html.html_text(_resolve_contents(contents, claim_data), write_ctx)
+        fpmg.refuse_forbidden_phonetic_marks(text, name)
+        resolved[name] = text
+    return resolved
+
+
+def tocsecs():
+    """Return each TOC section's dict, by its id, in the order the pages render them."""
+    return {
         "tocsec-id-131": tocsec_131.TOCSEC,
         "tocsec-id-192": tocsec_192.TOCSEC,
         "tocsec-id-207": tocsec_207.TOCSEC,
@@ -56,16 +71,17 @@ def page_texts(claim_data=None):
         "tocsec-id-376": tocsec_376.TOCSEC,
         "tocsec-id-394": tocsec_394.TOCSEC,
     }
-    tocsec_dic_2 = _fill_in_ftnt_callouts(tocsec_dic_1)
-    _check_secnums(tocsec_dic_2)
-    pages = {}
-    _render_pages(tocsec_dic_2, pages)
-    resolved = {}
-    for name, (contents, write_ctx) in pages.items():
-        text = aht_html.html_text(_resolve_contents(contents, claim_data), write_ctx)
-        fpmg.refuse_forbidden_phonetic_marks(text, name)
-        resolved[name] = text
-    return resolved
+
+
+def huge_footnote_records():
+    """Return the five huge-footnote records, each of which renders as its own page."""
+    return (
+        ftnts_320.HUGE_FTNT_REC_FOR_FEW_DOZEN,
+        ftnts_322.HUGE_FTNT_REC_FOR_SLIGHTLY,
+        ftnts_385.HUGE_FTNT_REC_FOR_THE_SIX,
+        ftnts_385.HUGE_FTNT_REC_FOR_D1_RARELY,
+        ftnts_385.HUGE_FTNT_REC_FOR_D1_OFTEN,
+    )
 
 
 def _resolve_contents(contents, claim_data):
@@ -134,11 +150,8 @@ def _render_pages(ts_dic, pages):
 
 
 def _render_huge_ftnt_pages(pages):
-    _render_huge_ftnt_page(ftnts_320.HUGE_FTNT_REC_FOR_FEW_DOZEN, pages)
-    _render_huge_ftnt_page(ftnts_322.HUGE_FTNT_REC_FOR_SLIGHTLY, pages)
-    _render_huge_ftnt_page(ftnts_385.HUGE_FTNT_REC_FOR_THE_SIX, pages)
-    _render_huge_ftnt_page(ftnts_385.HUGE_FTNT_REC_FOR_D1_RARELY, pages)
-    _render_huge_ftnt_page(ftnts_385.HUGE_FTNT_REC_FOR_D1_OFTEN, pages)
+    for huge_ftnt_rec in huge_footnote_records():
+        _render_huge_ftnt_page(huge_ftnt_rec, pages)
 
 
 def _render_html_files_for_tocsec(ts_dic, pages):

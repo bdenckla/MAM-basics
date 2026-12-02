@@ -1,0 +1,466 @@
+{
+  "schema": "mb-character-sets-1",
+  "transcription": "The Yeivin ITM adaptation, py/yeivin_itm/content/: Ben Denckla's loose adaptation of selected sections of Israel Yeivin's Introduction to the Tiberian Masorah, translated and edited by E. J. Revell (1980). The check walks the content that the renderer reads and never the source's comments, so the comment block in py/yeivin_itm/content/my_yeivin_sec_320.py that transcribes section 12.9, on page 99, of Yeivin's separate 1968 study of the Aleppo codex is outside it; no page shows that passage. Ben's footnotes and the five huge-footnote pages, which are his own notes and analyses, the attribute values other than the copy of each Hebrew form that the list of biblical references shows, and the text that the renderer adds are in no region either.",
+  "rule": "Ben's rule “A transcription declares its character set”, a section of his common instruction body, whose canonical copy is dot-Codex/user-wide-AGENTS.md: each transcription of page images declares, for each region of its pages, the fixed set of characters that the region may hold, and a check fails on any character outside it.",
+  "changing_a_set": "A character that seems to be needed outside its region's set is either a misreading, to be fixed, or a character that Ben approves for the set, never one adopted silently; each addition is recorded here as a decision, with his words. py/main_yeivin_itm.py check and render, through py/yeivin_itm/character_regions.py, fail before anything is written on any character of a region outside its set, and on any content key, element, lang or attribute to which the check gives neither a region nor none.",
+  "decisions": [
+    {
+      "typed": "2026-12-02, 11:38 New York time, in session 87",
+      "timestamp_utc": "2026-12-02T16:38:51.795000+00:00",
+      "words": "Proceed with all 6 of your recommendations.",
+      "approved": {
+        "2A": "The adaptation's English text and its Hebrew forms are two regions, text and hebrew-forms, whose sets admit the alphabets and characters listed below, the adapter's notations included: GREEK SMALL LETTER ALPHA, BETA and MU, UPWARDS ARROW, ALMOST EQUAL TO and MULTIPLICATION SIGN in text, and DOUBLE VERTICAL LINE, NO-BREAK SPACE and the two parentheses in hebrew-forms. The pointed Hebrew of seven strings of the English text is marked as Hebrew forms, so that the text set admits no Hebrew point."
+      },
+      "source": "Copied by script from session 87's transcript, line 1386 of its JSONL. It answers Decisions 1 to 6 of session 87's decision page, whose recommendations were 1A, 2A, 3A, 4A, 5A and 6A."
+    }
+  ],
+  "alphabets": {
+    "Hebrew letters": "HEBREW LETTER ALEF to HEBREW LETTER TAV, U+05D0 to U+05EA, the 27 letters with the final forms",
+    "basic Latin letters": "A to Z and a to z, U+0041 to U+005A and U+0061 to U+007A",
+    "digits": "DIGIT ZERO to DIGIT NINE, U+0030 to U+0039"
+  },
+  "regions": {
+    "text": {
+      "what": "ITM's English text as the adaptation gives it: the TOC sections' part names, titles and headings, the titled sections' headings, and every string of a numbered section outside a Hebrew form and outside Ben's footnotes: running text, lists, table cells and headers, captions, block quotations, romanized terms, manuscript sigla, cross-references and inline unpointed Hebrew. The adapter's own notations are admitted: GREEK SMALL LETTER ALPHA and BETA label the two words of a pair, GREEK SMALL LETTER MU prefixes a manuscript's siglum, UPWARDS ARROW marks the same entry as the table cell above, ALMOST EQUAL TO marks a form as close to one of the adaptation's patterns, and MULTIPLICATION SIGN follows the number of times that a form occurs in a verse. No Hebrew point is admitted: pointed Hebrew belongs in a Hebrew form.",
+      "alphabets": [
+        "Hebrew letters",
+        "basic Latin letters",
+        "digits"
+      ],
+      "characters": [
+        {
+          "code_point": "U+0020",
+          "name": "SPACE"
+        },
+        {
+          "code_point": "U+0021",
+          "name": "EXCLAMATION MARK"
+        },
+        {
+          "code_point": "U+0023",
+          "name": "NUMBER SIGN"
+        },
+        {
+          "code_point": "U+0025",
+          "name": "PERCENT SIGN"
+        },
+        {
+          "code_point": "U+0028",
+          "name": "LEFT PARENTHESIS"
+        },
+        {
+          "code_point": "U+0029",
+          "name": "RIGHT PARENTHESIS"
+        },
+        {
+          "code_point": "U+002C",
+          "name": "COMMA"
+        },
+        {
+          "code_point": "U+002D",
+          "name": "HYPHEN-MINUS"
+        },
+        {
+          "code_point": "U+002E",
+          "name": "FULL STOP"
+        },
+        {
+          "code_point": "U+002F",
+          "name": "SOLIDUS"
+        },
+        {
+          "code_point": "U+003A",
+          "name": "COLON"
+        },
+        {
+          "code_point": "U+003B",
+          "name": "SEMICOLON"
+        },
+        {
+          "code_point": "U+003F",
+          "name": "QUESTION MARK"
+        },
+        {
+          "code_point": "U+005B",
+          "name": "LEFT SQUARE BRACKET"
+        },
+        {
+          "code_point": "U+005D",
+          "name": "RIGHT SQUARE BRACKET"
+        },
+        {
+          "code_point": "U+00B7",
+          "name": "MIDDLE DOT"
+        },
+        {
+          "code_point": "U+00D7",
+          "name": "MULTIPLICATION SIGN"
+        },
+        {
+          "code_point": "U+00E4",
+          "name": "LATIN SMALL LETTER A WITH DIAERESIS"
+        },
+        {
+          "code_point": "U+00E9",
+          "name": "LATIN SMALL LETTER E WITH ACUTE"
+        },
+        {
+          "code_point": "U+00F3",
+          "name": "LATIN SMALL LETTER O WITH ACUTE"
+        },
+        {
+          "code_point": "U+00FA",
+          "name": "LATIN SMALL LETTER U WITH ACUTE"
+        },
+        {
+          "code_point": "U+0101",
+          "name": "LATIN SMALL LETTER A WITH MACRON"
+        },
+        {
+          "code_point": "U+012B",
+          "name": "LATIN SMALL LETTER I WITH MACRON"
+        },
+        {
+          "code_point": "U+012D",
+          "name": "LATIN SMALL LETTER I WITH BREVE"
+        },
+        {
+          "code_point": "U+015B",
+          "name": "LATIN SMALL LETTER S WITH ACUTE"
+        },
+        {
+          "code_point": "U+016D",
+          "name": "LATIN SMALL LETTER U WITH BREVE"
+        },
+        {
+          "code_point": "U+0254",
+          "name": "LATIN SMALL LETTER OPEN O"
+        },
+        {
+          "code_point": "U+0259",
+          "name": "LATIN SMALL LETTER SCHWA"
+        },
+        {
+          "code_point": "U+025B",
+          "name": "LATIN SMALL LETTER OPEN E"
+        },
+        {
+          "code_point": "U+02BE",
+          "name": "MODIFIER LETTER RIGHT HALF RING"
+        },
+        {
+          "code_point": "U+02BF",
+          "name": "MODIFIER LETTER LEFT HALF RING"
+        },
+        {
+          "code_point": "U+0307",
+          "name": "COMBINING DOT ABOVE"
+        },
+        {
+          "code_point": "U+03B1",
+          "name": "GREEK SMALL LETTER ALPHA"
+        },
+        {
+          "code_point": "U+03B2",
+          "name": "GREEK SMALL LETTER BETA"
+        },
+        {
+          "code_point": "U+03BC",
+          "name": "GREEK SMALL LETTER MU"
+        },
+        {
+          "code_point": "U+05F4",
+          "name": "HEBREW PUNCTUATION GERSHAYIM"
+        },
+        {
+          "code_point": "U+1E24",
+          "name": "LATIN CAPITAL LETTER H WITH DOT BELOW"
+        },
+        {
+          "code_point": "U+1E25",
+          "name": "LATIN SMALL LETTER H WITH DOT BELOW"
+        },
+        {
+          "code_point": "U+1E62",
+          "name": "LATIN CAPITAL LETTER S WITH DOT BELOW"
+        },
+        {
+          "code_point": "U+1E63",
+          "name": "LATIN SMALL LETTER S WITH DOT BELOW"
+        },
+        {
+          "code_point": "U+1E6C",
+          "name": "LATIN CAPITAL LETTER T WITH DOT BELOW"
+        },
+        {
+          "code_point": "U+1E6D",
+          "name": "LATIN SMALL LETTER T WITH DOT BELOW"
+        },
+        {
+          "code_point": "U+2009",
+          "name": "THIN SPACE"
+        },
+        {
+          "code_point": "U+200A",
+          "name": "HAIR SPACE"
+        },
+        {
+          "code_point": "U+2013",
+          "name": "EN DASH"
+        },
+        {
+          "code_point": "U+2014",
+          "name": "EM DASH"
+        },
+        {
+          "code_point": "U+2019",
+          "name": "RIGHT SINGLE QUOTATION MARK"
+        },
+        {
+          "code_point": "U+201C",
+          "name": "LEFT DOUBLE QUOTATION MARK"
+        },
+        {
+          "code_point": "U+201D",
+          "name": "RIGHT DOUBLE QUOTATION MARK"
+        },
+        {
+          "code_point": "U+2191",
+          "name": "UPWARDS ARROW"
+        },
+        {
+          "code_point": "U+2248",
+          "name": "ALMOST EQUAL TO"
+        }
+      ]
+    },
+    "hebrew-forms": {
+      "what": "ITM's Hebrew forms as the adaptation gives them: every string inside a bdi element whose lang is hbo (hlp.hbo and every helper built on it) and every data-contents-for-list-of-bibrefs value, outside Ben's footnotes. DOUBLE VERTICAL LINE is the adapter's mark for narrow-sense paseq, which the adaptation distinguishes from legarmeh. NO-BREAK SPACE stands beside it, between the syllables of a form shown syllable by syllable, and between two atoms kept on one line. The two parentheses bracket the alef that section 377 sets before two forms, showing a helping vowel that some sources describe. COMBINING GRAPHEME JOINER and ZERO WIDTH JOINER place a meteg as the SBL Hebrew Font User Manual describes on its page 13, and COMBINING GRAPHEME JOINER also keeps HEBREW POINT PATAH before HEBREW POINT HIRIQ under one letter, the order that canonical reordering would reverse.",
+      "alphabets": [
+        "Hebrew letters"
+      ],
+      "characters": [
+        {
+          "code_point": "U+0020",
+          "name": "SPACE"
+        },
+        {
+          "code_point": "U+0028",
+          "name": "LEFT PARENTHESIS"
+        },
+        {
+          "code_point": "U+0029",
+          "name": "RIGHT PARENTHESIS"
+        },
+        {
+          "code_point": "U+00A0",
+          "name": "NO-BREAK SPACE"
+        },
+        {
+          "code_point": "U+034F",
+          "name": "COMBINING GRAPHEME JOINER"
+        },
+        {
+          "code_point": "U+0591",
+          "name": "HEBREW ACCENT ETNAHTA"
+        },
+        {
+          "code_point": "U+0592",
+          "name": "HEBREW ACCENT SEGOL"
+        },
+        {
+          "code_point": "U+0594",
+          "name": "HEBREW ACCENT ZAQEF QATAN"
+        },
+        {
+          "code_point": "U+0595",
+          "name": "HEBREW ACCENT ZAQEF GADOL"
+        },
+        {
+          "code_point": "U+0596",
+          "name": "HEBREW ACCENT TIPEHA"
+        },
+        {
+          "code_point": "U+0597",
+          "name": "HEBREW ACCENT REVIA"
+        },
+        {
+          "code_point": "U+0598",
+          "name": "HEBREW ACCENT ZARQA"
+        },
+        {
+          "code_point": "U+0599",
+          "name": "HEBREW ACCENT PASHTA"
+        },
+        {
+          "code_point": "U+059A",
+          "name": "HEBREW ACCENT YETIV"
+        },
+        {
+          "code_point": "U+059B",
+          "name": "HEBREW ACCENT TEVIR"
+        },
+        {
+          "code_point": "U+059C",
+          "name": "HEBREW ACCENT GERESH"
+        },
+        {
+          "code_point": "U+059D",
+          "name": "HEBREW ACCENT GERESH MUQDAM"
+        },
+        {
+          "code_point": "U+059E",
+          "name": "HEBREW ACCENT GERSHAYIM"
+        },
+        {
+          "code_point": "U+05A0",
+          "name": "HEBREW ACCENT TELISHA GEDOLA"
+        },
+        {
+          "code_point": "U+05A1",
+          "name": "HEBREW ACCENT PAZER"
+        },
+        {
+          "code_point": "U+05A2",
+          "name": "HEBREW ACCENT ATNAH HAFUKH"
+        },
+        {
+          "code_point": "U+05A3",
+          "name": "HEBREW ACCENT MUNAH"
+        },
+        {
+          "code_point": "U+05A4",
+          "name": "HEBREW ACCENT MAHAPAKH"
+        },
+        {
+          "code_point": "U+05A5",
+          "name": "HEBREW ACCENT MERKHA"
+        },
+        {
+          "code_point": "U+05A7",
+          "name": "HEBREW ACCENT DARGA"
+        },
+        {
+          "code_point": "U+05A8",
+          "name": "HEBREW ACCENT QADMA"
+        },
+        {
+          "code_point": "U+05A9",
+          "name": "HEBREW ACCENT TELISHA QETANA"
+        },
+        {
+          "code_point": "U+05AA",
+          "name": "HEBREW ACCENT YERAH BEN YOMO"
+        },
+        {
+          "code_point": "U+05AB",
+          "name": "HEBREW ACCENT OLE"
+        },
+        {
+          "code_point": "U+05AC",
+          "name": "HEBREW ACCENT ILUY"
+        },
+        {
+          "code_point": "U+05AD",
+          "name": "HEBREW ACCENT DEHI"
+        },
+        {
+          "code_point": "U+05AE",
+          "name": "HEBREW ACCENT ZINOR"
+        },
+        {
+          "code_point": "U+05B0",
+          "name": "HEBREW POINT SHEVA"
+        },
+        {
+          "code_point": "U+05B1",
+          "name": "HEBREW POINT HATAF SEGOL"
+        },
+        {
+          "code_point": "U+05B2",
+          "name": "HEBREW POINT HATAF PATAH"
+        },
+        {
+          "code_point": "U+05B3",
+          "name": "HEBREW POINT HATAF QAMATS"
+        },
+        {
+          "code_point": "U+05B4",
+          "name": "HEBREW POINT HIRIQ"
+        },
+        {
+          "code_point": "U+05B5",
+          "name": "HEBREW POINT TSERE"
+        },
+        {
+          "code_point": "U+05B6",
+          "name": "HEBREW POINT SEGOL"
+        },
+        {
+          "code_point": "U+05B7",
+          "name": "HEBREW POINT PATAH"
+        },
+        {
+          "code_point": "U+05B8",
+          "name": "HEBREW POINT QAMATS"
+        },
+        {
+          "code_point": "U+05B9",
+          "name": "HEBREW POINT HOLAM"
+        },
+        {
+          "code_point": "U+05BA",
+          "name": "HEBREW POINT HOLAM HASER FOR VAV"
+        },
+        {
+          "code_point": "U+05BB",
+          "name": "HEBREW POINT QUBUTS"
+        },
+        {
+          "code_point": "U+05BC",
+          "name": "HEBREW POINT DAGESH OR MAPIQ"
+        },
+        {
+          "code_point": "U+05BD",
+          "name": "HEBREW POINT METEG"
+        },
+        {
+          "code_point": "U+05BE",
+          "name": "HEBREW PUNCTUATION MAQAF"
+        },
+        {
+          "code_point": "U+05BF",
+          "name": "HEBREW POINT RAFE"
+        },
+        {
+          "code_point": "U+05C0",
+          "name": "HEBREW PUNCTUATION PASEQ"
+        },
+        {
+          "code_point": "U+05C1",
+          "name": "HEBREW POINT SHIN DOT"
+        },
+        {
+          "code_point": "U+05C2",
+          "name": "HEBREW POINT SIN DOT"
+        },
+        {
+          "code_point": "U+05C3",
+          "name": "HEBREW PUNCTUATION SOF PASUQ"
+        },
+        {
+          "code_point": "U+05C7",
+          "name": "HEBREW POINT QAMATS QATAN"
+        },
+        {
+          "code_point": "U+200D",
+          "name": "ZERO WIDTH JOINER"
+        },
+        {
+          "code_point": "U+2016",
+          "name": "DOUBLE VERTICAL LINE"
+        }
+      ]
+    }
+  }
+}

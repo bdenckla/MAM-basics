@@ -8,10 +8,13 @@ _FTNT = sub.footnote(
 )
 _TABLE_1 = hlp.table_std_rtl(
     [
-        [hlp.span_ltr("Before שׁ"), hlp.lhbo("@Jud 5:12", "וּֽשְׁבֵ֥ה")],
+        [hlp.span_ltr(["Before ", hlp.hbo("שׁ")]), hlp.lhbo("@Jud 5:12", "וּֽשְׁבֵ֥ה")],
         [sub.saa(), hlp.lhbo(hlp.make_aeloc("@2K 19:16"), "וּֽשְׁמָ֔ע")],
         [sub.saa(), hlp.lhbo("@Qoh 9:7", "וּֽשְׁתֵ֥ה")],
-        [hlp.span_ltr("Before שׂ"), hlp.lhbo("@Lev 25:34", "וּֽשְׂדֵ֛ה")],
+        [
+            hlp.span_ltr(["Before ", hlp.hbo("שׂ")]),
+            hlp.lhbo("@Lev 25:34", "וּֽשְׂדֵ֛ה"),
+        ],
         [hlp.span_ltr("Before ס"), hlp.lhbo("@Is 26:20", "וּֽסְגֹ֥ר")],
         [sub.saa(), hlp.lhbo("@1K 13:7", "וּֽסְעָ֑דָה")],
         [hlp.span_ltr("Before ז"), hlp.lhbo("@Gen 2:12", "וּֽזְהַ֛ב")],

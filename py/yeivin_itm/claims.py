@@ -32,6 +32,7 @@ def read():
     allowed = {
         "LICENSE.md",
         "README.md",
+        "character-sets.json",
         "meteg-claims.json",
         "schema/meteg-claims-v2.schema.json",
     }

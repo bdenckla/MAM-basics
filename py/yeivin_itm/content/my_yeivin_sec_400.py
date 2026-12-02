@@ -60,7 +60,9 @@ def _num_1_mappiq_para_1():
             hlp.ftntjoin(".", ftnt_1),
             " Its final letter is said to be ",
             sub.mappiq(),
-            " (מַפִיק), meaning, “pronounced.”"
+            " (",
+            hlp.hbo("מַפִיק"),
+            "), meaning, “pronounced.”"
             " (Indeed, if that letter is ה, it may even bear the mark that goes by the name ",
             sub.mappiq(),
             ".) Though its final syllable may look open at first glance,"

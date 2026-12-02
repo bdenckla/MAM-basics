@@ -5,7 +5,14 @@ from pathlib import Path
 
 from mb_cmn import paths as repo_paths
 from py_html.taamey_d_assets import site_font_assets
-from yeivin_itm import claim_schema, claims, paths, renderer, source_lint
+from yeivin_itm import (
+    character_regions,
+    claim_schema,
+    claims,
+    paths,
+    renderer,
+    source_lint,
+)
 
 
 def assets():
@@ -24,6 +31,7 @@ def assets():
 def output_bytes():
     """Validate every complete page and asset before permitting any write."""
     source_lint.check()
+    character_regions.check()
     pages = renderer.page_texts()
     result = assets()
     result.update(

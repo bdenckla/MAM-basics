@@ -13,3 +13,8 @@ def pages_dir():
 def product_dir():
     """Return the adaptation's documentation and approved-claim directory."""
     return paths.repo_root() / "Yeivin-ITM"
+
+
+def character_sets_path():
+    """Return the declaration of the character sets of the adaptation's regions."""
+    return product_dir() / "character-sets.json"

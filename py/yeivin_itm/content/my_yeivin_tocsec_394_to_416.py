@@ -76,7 +76,13 @@ TITSEC_5 = {
     },
 }
 TITSEC_6 = {
-    "titsec-heading": [sub.dagesh(cap=True), " after מַה and זֶה"],
+    "titsec-heading": [
+        sub.dagesh(cap=True),
+        " after ",
+        hlp.hbo("מַה"),
+        " and ",
+        hlp.hbo("זֶה"),
+    ],
     "titsec-numsecs": {
         409: s409.SEC,
         410: s410.SEC,

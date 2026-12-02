@@ -6,6 +6,8 @@ root maps terms path by path; for this directory it records the following.
   by this migration. This aggregate data product contains no additional transcription of
   Yeivin's works".
 - `README.md`, `LICENSE.md` and `schema/`: MAM-basics' own work, so GPL-3.0.
+- `character-sets.json`: MAM-basics' own work, so GPL-3.0. It names characters and quotes no
+  text of Yeivin's or Revell's.
 
 The adaptation these claims serve is not in this directory. It is under
 `py/yeivin_itm/content/` and is rendered to `gh-pages/yeivin-itm/`. It is adapted, by

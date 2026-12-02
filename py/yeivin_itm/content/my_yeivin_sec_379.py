@@ -71,7 +71,7 @@ _TABLE_3 = hlp.table_std(
             hlp.some_hi(_NSL_PS_34_1),
         ],
     ],
-    arg_to_troh=["Rules for the root גרשׁ", "Example"],
+    arg_to_troh=[["Rules for the root ", hlp.hbo("גרשׁ")], "Example"],
 )
 _CONT_TABLE_4_EXCEPT = [
     sub.dol(["Except, in the following word, the $shewa is considered"]),
@@ -192,7 +192,9 @@ SEC = [
         [
             "Rules on $shewa on ",
             sub.resh(),
-            " in verb forms are given for the roots גרשׁ and ברך.",
+            " in verb forms are given for the roots ",
+            hlp.hbo("גרשׁ"),
+            " and ברך.",
         ]
     ),
     _TABLE_3,

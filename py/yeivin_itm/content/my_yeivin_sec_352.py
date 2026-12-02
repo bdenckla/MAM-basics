@@ -64,7 +64,7 @@ _CONT_FTNT_SUBSEC_1 = ["The root ירד is not mentioned in ", hlp.rtn(379), "."
 _FTNT_SUBSEC_1 = sub.footnote(_CONT_FTNT_SUBSEC_1)
 _CONT_PARA_SUBSEC_1 = [
     ["and so often in forms from the roots "],
-    [hlp.comma_list_of_bdis("ברך", "גרשׁ", "and ירד")],
+    [aht_html.bdi("ברך"), ", ", hlp.hbo("גרשׁ"), ", ", aht_html.bdi("and ירד")],
     [" ", hlp.rtn_p(379), hlp.ftntjoin(".", _FTNT_SUBSEC_1)],
 ]
 

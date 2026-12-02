@@ -6,7 +6,9 @@ Subcommands:
     survey-meteg-claims
         Project the independent public meteg analysis into the minimized claims.
     check
-        Check the claims, pages, and assets without writing.
+        Check the claims, pages, and assets without writing. It and render
+        both fail on any character of the adaptation outside the set that
+        Yeivin-ITM/character-sets.json declares for its region.
     review-claims
         Report the pins, quoted forms, and page lines that the current
         analysis would change, without writing.
