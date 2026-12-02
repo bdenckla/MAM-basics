@@ -1,0 +1,79 @@
+{
+  "schema": "mb-character-sets-1",
+  "transcription": "Ben Denckla's readings of the Aleppo Codex's page images at the nine places where MAM has a qere without a ketiv, in/near-aleppo/qere-without-ketiv-readings.json: the marks, if any, written in the body text, where neither the qere's letters nor a ketiv is written, and, at Jeremiah 31:37, the words of the marginal qere note. Only that page text is in a region, and _FIELD_REGIONS in py/near_aleppo/qere_without_ketiv.py gives each field of a record its region or none. In no region are MAM's qere and the reviewed MAM notes, which the records quote for comparison; template names, marks named in English and other vocabulary; prose, such as observations, assessments, hypotheses, decisions and explanations; flags; and identifiers and provenance, such as references, dates, attributions, crop files and screenshots.",
+  "rule": "Ben's rule “A transcription declares its character set”, a section of his common instruction body, whose canonical copy is dot-Codex/user-wide-AGENTS.md: each transcription of page images declares, for each region of its pages, the fixed set of characters that the region may hold, and a check fails on any character outside it.",
+  "changing_a_set": "A reading that seems to need a character outside its region's set is either a misreading, to be fixed, or a character that Ben approves for the set, never one adopted silently; each addition is recorded here as a decision, with his words. records() in py/near_aleppo/qere_without_ketiv.py fails on any character of a record's page text outside its region's set, and on any field of a record to which _FIELD_REGIONS gives neither a region nor none. So every build of py/main_near_aleppo.py fails on one, --check included, as do its note-review steps, --check-note-review and --refresh-note-review, and py/tests/test_near_aleppo.py, which py/main_test.py runs; records() in py/near_aleppo/foi_qere_without_ketiv.py, which loads the readings for the study page, makes the same check, so py/main_near_aleppo.py --html fails on one too.",
+  "decisions": [
+    {
+      "typed": "2026-12-02, 11:38 New York time, in session 87",
+      "timestamp_utc": "2026-12-02T16:38:51.795000+00:00",
+      "words": "Proceed with all 6 of your recommendations.",
+      "approved": {
+        "4A": "Two regions: the body text, the marks as the body template's payload and the historical review's mark groups and display text record them, whose set admits no alphabet and lists eleven characters, SPACE, eight marks, and HEBREW LETTER ALEF and HEBREW LETTER VAV as the carriers on which the encoding places a mark; and the marginal qere notes, whose set admits the 27 Hebrew letters and nothing else. MAM's qere and note, quoted for comparison, template names, English mark names and other vocabulary, prose, flags, identifiers and provenance are in no region."
+      },
+      "source": "Copied by script from session 87's transcript, line 1386 of its JSONL. It answers Decisions 1 to 6 of session 87's decision page, whose recommendations were 1A, 2A, 3A, 4A, 5A and 6A."
+    }
+  ],
+  "alphabets": {
+    "Hebrew letters": "HEBREW LETTER ALEF to HEBREW LETTER TAV, U+05D0 to U+05EA, the 27 letters with the final forms"
+  },
+  "regions": {
+    "body text": {
+      "what": "The body text at each of those places, where neither the qere's letters nor a ketiv is written: the points and accents that Ben read there, written without a letter, at four of the nine places. Its spacing and any masorah circle are recorded in words and flags, not as characters. The body template's payload, intended_encoding.template.tmpl_params.1, sets each group of marks on an artificial carrier, HEBREW LETTER ALEF, or HEBREW LETTER VAV for the orphan ḥolam dot of 2 Kings 19:31, as py/py_misc/orphan_marks.py requires. At Judges 20:13 the historical review's reading.mark_groups holds each group of marks with no carrier, and reading.display_text carries each group on a SPACE, as reading.display_convention declares. The carriers and the space are encodings: neither is a written letter or a measure of the codex's spacing.",
+      "alphabets": [],
+      "characters": [
+        {
+          "code_point": "U+0020",
+          "name": "SPACE"
+        },
+        {
+          "code_point": "U+0596",
+          "name": "HEBREW ACCENT TIPEHA"
+        },
+        {
+          "code_point": "U+0599",
+          "name": "HEBREW ACCENT PASHTA"
+        },
+        {
+          "code_point": "U+05A3",
+          "name": "HEBREW ACCENT MUNAH"
+        },
+        {
+          "code_point": "U+05A5",
+          "name": "HEBREW ACCENT MERKHA"
+        },
+        {
+          "code_point": "U+05B0",
+          "name": "HEBREW POINT SHEVA"
+        },
+        {
+          "code_point": "U+05B5",
+          "name": "HEBREW POINT TSERE"
+        },
+        {
+          "code_point": "U+05B8",
+          "name": "HEBREW POINT QAMATS"
+        },
+        {
+          "code_point": "U+05B9",
+          "name": "HEBREW POINT HOLAM"
+        },
+        {
+          "code_point": "U+05D0",
+          "name": "HEBREW LETTER ALEF"
+        },
+        {
+          "code_point": "U+05D5",
+          "name": "HEBREW LETTER VAV"
+        }
+      ]
+    },
+    "marginal qere notes": {
+      "what": "The note in the codex's margin beside such a place, which holds the qere's letters. The readings transcribe one, at Jeremiah 31:37: reading.marginal_qere_note.inferred_lines holds its words, one to a line, as Ben infers them where damage obscures letters.",
+      "alphabets": [
+        "Hebrew letters"
+      ],
+      "characters": []
+    }
+  }
+}

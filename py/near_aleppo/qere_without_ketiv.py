@@ -4,6 +4,13 @@ Each record names its whole qere and one body template. The walk selects only
 Scripture fields, excluding note bodies and apparatus alternatives. The additional
 template immediately precedes the original call in the same sequence, without an
 inserted separator. Artificial carriers describe marks, never ketiv letters.
+
+Loading the records also checks their characters, under Ben's rule "A transcription
+declares its character set" (a section of his common instruction body, whose
+canonical copy is dot-Codex/user-wide-AGENTS.md). `_FIELD_REGIONS` gives each field
+of a record the region of the Aleppo Codex's page that it transcribes, or None, and
+`records()` fails on any character of a region's text outside the set that
+in/near-aleppo/character-sets.json declares for that region.
 """
 
 import copy
@@ -11,6 +18,7 @@ import json
 from collections import Counter, defaultdict
 
 from mb_cmn import bib_locales as tbn
+from mb_cmn import character_sets
 from mb_cmn import mam_bknas_and_std_bknas
 from near_aleppo import build_paths
 from near_aleppo import phase2_templates as phase2
@@ -21,6 +29,93 @@ BODY_NAMES = {
     "marks-with-space": orphan_marks.MARKS_WITHOUT_LETTER,
     "marks-without-space": orphan_marks.MARKS_WITHOUT_LETTER_OR_SPACE,
     "space-without-marks": orphan_marks.SPACE_WITHOUT_MARKS,
+}
+
+# The two regions of the Aleppo Codex's page that the records transcribe, as
+# in/near-aleppo/character-sets.json names them.
+_BODY_TEXT = "body text"
+_MARGIN = "marginal qere notes"
+
+# The region of each field that a record may hold, or None for a value that no page
+# supplies. A list's items are named with "[]". Where a field is an object in one record
+# and null or a flag in another, both the field and its children are named. A field
+# missing here fails the check until it is given its region or None.
+_FIELD_REGIONS = {
+    # The marks that Ben read in the body text: the body template's payload, on
+    # artificial carriers, and at Judges 20:13 the historical review's mark groups,
+    # bare and carried by spaces for display.
+    "intended_encoding.template.tmpl_params.1": _BODY_TEXT,
+    "reading.mark_groups[]": _BODY_TEXT,
+    "reading.display_text": _BODY_TEXT,
+    # The marginal qere note's words, one to a line, some letters inferred.
+    "reading.marginal_qere_note.inferred_lines[]": _MARGIN,
+    # MAM's forms, quoted for comparison: the qere, which the build checks against
+    # the unchanged qere call, and a reviewed MAM note.
+    "reading.qere": None,
+    "reading.reviewed_mam_note.quotation": None,
+    # Names and categorical values: the template's name, and marks named in English.
+    "intended_encoding.kind": None,
+    "intended_encoding.template.tmpl_name": None,
+    "reading.line_position": None,
+    "reading.below_marks[]": None,
+    "reading.below_marks_present[]": None,
+    "reading.marks_present[]": None,
+    "reading.room_for_below_mark_names[]": None,
+    "reading.spacing_hypothesis.status": None,
+    "reading.room_for_qere_letters.status": None,
+    "reading.orphan_xolam_dot.status": None,
+    "romanized[]": None,
+    # Prose: explanations, observations, assessments, hypotheses and decisions.
+    "intended_encoding.explanation": None,
+    "observation": None,
+    "documentation_notes[]": None,
+    "reading.display_convention": None,
+    "reading.masorah_circle_position": None,
+    "reading.space_assessment": None,
+    "reading.below_mark_position": None,
+    "reading.spacing_hypothesis.text": None,
+    "reading.below_marks_omission_assessment.text": None,
+    "reading.source_note_assessment": None,
+    "reading.room_for_qere_letters.assessment": None,
+    "reading.orphan_xolam_dot.assessment": None,
+    "reading.orphan_xolam_dot.decision": None,
+    "reading.marginal_qere_note.damage_description": None,
+    # Flags.
+    "reading.letters_present": None,
+    "reading.qere_letters_present": None,
+    "reading.pointing_present": None,
+    "reading.dagesh_present": None,
+    "reading.space_above_marks": None,
+    "reading.masorah_circle_present": None,
+    "reading.room_for_qere_letters": None,
+    "reading.room_for_qere_below_marks": None,
+    "reading.agreement_with_mam_note": None,
+    "reading.maqaf_extends_into_space": None,
+    "reading.marginal_qere_note.partly_obscured_by_damage": None,
+    "reading.marginal_qere_note.some_letters_inferred": None,
+    "reading.marginal_qere_note.cause_unknown": None,
+    # Provenance, dates and identifiers.
+    "id": None,
+    "reference[]": None,
+    "reading.manuscript": None,
+    "reading.basis": None,
+    "reading.recorded_date": None,
+    "reading.line_position_basis": None,
+    "reading.space_assessment_basis": None,
+    "reading.masorah_circle_basis": None,
+    "reading.spacing_hypothesis.attribution": None,
+    "reading.below_marks_omission_assessment.attribution": None,
+    "reading.orphan_xolam_dot.attribution": None,
+    "reading.reviewed_mam_note.reviewed_date": None,
+    "crop.filename": None,
+    "crop.source_screenshot": None,
+    "crop.marginal_qere_note.filename": None,
+    "crop.marginal_qere_note.source_screenshot": None,
+    # A null where the record has no assessment, decision, reading or crop yet.
+    "intended_encoding": None,
+    "intended_encoding.template": None,
+    "reading": None,
+    "crop": None,
 }
 
 
@@ -67,7 +162,61 @@ def records():
         raise AssertionError(f"{path}: no body records")
     for row in rows:
         validate_encoding(row)
+    check_characters(rows)
     return rows
+
+
+def check_characters(rows):
+    """Fail on a character of the records' page text outside its region's set."""
+    path = build_paths.input_dir() / "character-sets.json"
+    sets = character_sets.load(path)
+    used = {region for region in _FIELD_REGIONS.values() if region is not None}
+    if used != set(sets):
+        raise AssertionError(
+            f"{path} declares the regions {sorted(sets)}; the fields use {sorted(used)}"
+        )
+    texts = list(region_texts(rows))
+    if not texts:
+        raise AssertionError("No record holds text of a region of the page")
+    failures = [
+        f"{row['id']} {field}: {character_sets.describe(char)} x{count}"
+        for row, field, region, text in texts
+        for char, count in sorted(character_sets.outside(text, sets[region]).items())
+    ]
+    if failures:
+        raise AssertionError(
+            f"Characters outside the sets that {path} declares:\n" + "\n".join(failures)
+        )
+
+
+def region_texts(rows):
+    """Each text of the records in a region of the page, as (row, field, region, text).
+
+    Raises AssertionError on a field that _FIELD_REGIONS does not name, and on a value of
+    a region that is not a string.
+    """
+    for row in rows:
+        for field, value in _leaves(row, ""):
+            if field not in _FIELD_REGIONS:
+                raise AssertionError(f"{row['id']}: {field} has no region or None")
+            region = _FIELD_REGIONS[field]
+            if region is None:
+                continue
+            if not isinstance(value, str):
+                raise AssertionError(f"{row['id']}: {field} is not a string")
+            yield row, field, region, value
+
+
+def _leaves(value, field):
+    """Each (field, value) of a record's values that is neither an object nor a list."""
+    if isinstance(value, dict):
+        for key, child in value.items():
+            yield from _leaves(child, f"{field}.{key}" if field else key)
+    elif isinstance(value, list):
+        for child in value:
+            yield from _leaves(child, field + "[]")
+    else:
+        yield field, value
 
 
 class BodyEncodings:

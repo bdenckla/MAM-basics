@@ -146,6 +146,7 @@ def records():
         if crop is not None:
             _validate_crop(crop, identity, allow_marginal_note=True)
         _inferred_marginal_lines(row)
+    qere_without_ketiv.check_characters(rows)
     return rows
 
 

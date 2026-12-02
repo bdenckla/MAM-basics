@@ -42,6 +42,21 @@ or case summary. Full structured image
 readings and provenance remain in `reading`; only displayed prose is trimmed.
 Cases with an attached MAM note display only additional manuscript remarks.
 
+Ben's rule “A transcription declares its character set”, a section of his common
+instruction body whose canonical copy is
+[`dot-Codex/user-wide-AGENTS.md`](../../dot-Codex/user-wide-AGENTS.md), asks each
+transcription of page images to declare the characters that each region of its pages
+may hold. [`in/near-aleppo/character-sets.json`](../../in/near-aleppo/character-sets.json)
+does so for these readings, with two regions: the body text, whose set lists SPACE, the
+eight marks that Ben read there and the carriers ALEF and VAV, and the marginal qere
+notes, whose set admits the 27 Hebrew letters. Ben approved the sets on 2026-12-02, and
+the file records his answer. `records()` in `py/near_aleppo/qere_without_ketiv.py`,
+which every build and `--check` runs, and in
+`py/near_aleppo/foi_qere_without_ketiv.py`, which `--html` runs, fails on any character
+outside its region's set, and on any field of a record to which `_FIELD_REGIONS` gives
+neither a region nor none. A reading that seems to need another character is either a
+misreading, to be fixed, or a character that Ben approves for the set.
+
 The linked case summary table replaces the numbered verse list. Its narrow
 columns use N for niqqud presence, H for horizontal space in the line
 of letters, and Pos. for position. Only the minority cases have entries: N for
