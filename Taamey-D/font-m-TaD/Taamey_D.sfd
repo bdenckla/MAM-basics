@@ -100,19 +100,19 @@ Lookup: 1 0 0 "'ss02' Style Set 2 in Hebrew lookup 43" { "'ss02' Style Set 2 in 
 Lookup: 1 0 0 "'ss03' Style Set 3 in Hebrew lookup 44" { "'ss03' Style Set 3 in Hebrew lookup 44 subtable"  } ['ss03' ('hebr' <'dflt' > ) ]
 Lookup: 1 0 0 "'ss04' Style Set 4 in Hebrew lookup 45" { "'ss04' Style Set 4 in Hebrew lookup 45 subtable"  } ['ss04' ('hebr' <'dflt' > ) ]
 Lookup: 1 0 0 "'ss05' Style Set 5 in Hebrew lookup 46" { "'ss05' Style Set 5 in Hebrew lookup 46 subtable"  } ['ss05' ('hebr' <'dflt' > ) ]
+Lookup: 257 0 0 "mark0SpaceYodDageshXazaq" { "mark0SpaceYodDageshXazaq subtable"  } ['mark' ('hebr' <'dflt' > ) ]
 Lookup: 264 393232 0 "kern1AddThin" { "kern1AddThin contextual 0"  "kern1AddThin contextual 1"  "kern1AddThin contextual 2"  "kern1AddThin contextual 3"  "kern1AddThin contextual 4"  } ['kern' ('hebr' <'dflt' > ) ]
-Lookup: 257 393232 0 "Single Positioning lookup 1" { "Single Positioning lookup 1 subtable"  } []
 Lookup: 257 393232 0 "Single Positioning lookup 2" { "Single Positioning lookup 2 subtable"  } []
 Lookup: 257 393232 0 "Single Positioning lookup 3" { "Single Positioning lookup 3 subtable"  } []
 Lookup: 257 393232 0 "Single Positioning lookup 4" { "Single Positioning lookup 4 subtable"  } []
 Lookup: 257 393232 0 "Single Positioning lookup 5" { "Single Positioning lookup 5 subtable"  } []
+Lookup: 257 393232 0 "Single Positioning lookup 6" { "Single Positioning lookup 6 subtable"  } []
 Lookup: 264 393232 0 "kern2AddThin" { "kern2AddThin contextual 0"  "kern2AddThin contextual 1"  } ['kern' ('hebr' <'dflt' > ) ]
-Lookup: 257 393232 0 "Single Positioning lookup 7" { "Single Positioning lookup 7 subtable"  } []
 Lookup: 257 393232 0 "Single Positioning lookup 8" { "Single Positioning lookup 8 subtable"  } []
+Lookup: 257 393232 0 "Single Positioning lookup 9" { "Single Positioning lookup 9 subtable"  } []
 Lookup: 260 0 0 "mark1BlwMarks" { "mark1BlwMarks subtable"  } ['mark' ('hebr' <'dflt' > ) ]
 Lookup: 260 0 0 "DexiRelBaseInWvohMtgCtxt" { "DexiRelBaseInWvohMtgCtxt subtable"  } []
 Lookup: 264 786448 0 "mark2BalanceVyingBlwMarks" { "mark2BalanceVyingBlwMarks contextual 0"  "mark2BalanceVyingBlwMarks contextual 1"  "mark2BalanceVyingBlwMarks contextual 2"  "mark2BalanceVyingBlwMarks contextual 3"  "mark2BalanceVyingBlwMarks contextual 4"  "mark2BalanceVyingBlwMarks contextual 5"  "mark2BalanceVyingBlwMarks contextual 6"  "mark2BalanceVyingBlwMarks contextual 7"  "mark2BalanceVyingBlwMarks contextual 8"  "mark2BalanceVyingBlwMarks contextual 9"  "mark2BalanceVyingBlwMarks contextual 10"  "mark2BalanceVyingBlwMarks contextual 11"  "mark2BalanceVyingBlwMarks contextual 12"  "mark2BalanceVyingBlwMarks contextual 13"  "mark2BalanceVyingBlwMarks contextual 14"  "mark2BalanceVyingBlwMarks contextual 15"  "mark2BalanceVyingBlwMarks contextual 16"  "mark2BalanceVyingBlwMarks contextual 17"  "mark2BalanceVyingBlwMarks contextual 18"  "mark2BalanceVyingBlwMarks contextual 19"  "mark2BalanceVyingBlwMarks contextual 20"  "mark2BalanceVyingBlwMarks contextual 21"  "mark2BalanceVyingBlwMarks contextual 22"  "mark2BalanceVyingBlwMarks contextual 23"  "mark2BalanceVyingBlwMarks contextual 24"  "mark2BalanceVyingBlwMarks contextual 25"  "mark2BalanceVyingBlwMarks contextual 26"  "mark2BalanceVyingBlwMarks contextual 27"  "mark2BalanceVyingBlwMarks contextual 28"  "mark2BalanceVyingBlwMarks contextual 29"  "mark2BalanceVyingBlwMarks contextual 30"  "mark2BalanceVyingBlwMarks contextual 31"  "mark2BalanceVyingBlwMarks contextual 32"  "mark2BalanceVyingBlwMarks contextual 33"  } ['mark' ('hebr' <'dflt' > ) ]
-Lookup: 257 786448 0 "Single Positioning lookup 12" { "Single Positioning lookup 12 subtable"  } []
 Lookup: 257 786448 0 "Single Positioning lookup 13" { "Single Positioning lookup 13 subtable"  } []
 Lookup: 257 786448 0 "Single Positioning lookup 14" { "Single Positioning lookup 14 subtable"  } []
 Lookup: 257 786448 0 "Single Positioning lookup 15" { "Single Positioning lookup 15 subtable"  } []
@@ -143,15 +143,15 @@ Lookup: 257 786448 0 "Single Positioning lookup 39" { "Single Positioning lookup
 Lookup: 257 786448 0 "Single Positioning lookup 40" { "Single Positioning lookup 40 subtable"  } []
 Lookup: 257 786448 0 "Single Positioning lookup 41" { "Single Positioning lookup 41 subtable"  } []
 Lookup: 257 786448 0 "Single Positioning lookup 42" { "Single Positioning lookup 42 subtable"  } []
+Lookup: 257 786448 0 "Single Positioning lookup 43" { "Single Positioning lookup 43 subtable"  } []
 Lookup: 264 0 0 "mark3BalanceVyingTsereAndLd" { "mark3BalanceVyingTsereAndLd subtable"  } ['mark' ('hebr' <'dflt' > ) ]
-Lookup: 257 0 0 "Single Positioning lookup 44" { "Single Positioning lookup 44 subtable"  } []
 Lookup: 257 0 0 "Single Positioning lookup 45" { "Single Positioning lookup 45 subtable"  } []
+Lookup: 257 0 0 "Single Positioning lookup 46" { "Single Positioning lookup 46 subtable"  } []
 Lookup: 260 0 0 "mark4AbvMarks" { "mark4AbvMarks subtable"  } ['mark' ('hebr' <'dflt' > ) ]
 Lookup: 264 327696 0 "mark4MoveXolamMaleOnVavWithDagesh" { "mark4MoveXolamMaleOnVavWithDagesh subtable"  } ['mark' ('hebr' <'dflt' > ) ]
-Lookup: 257 327696 0 "Single Positioning lookup 48" { "Single Positioning lookup 48 subtable"  } []
+Lookup: 257 327696 0 "Single Positioning lookup 49" { "Single Positioning lookup 49 subtable"  } []
 Lookup: 260 0 0 "XolamViesWithAbvAccOnNarLet" { "XolamViesWithAbvAccOnNarLet subtable"  } []
 Lookup: 264 851984 0 "mark5BalanceVyingAbvMarks" { "mark5BalanceVyingAbvMarks contextual 0"  "mark5BalanceVyingAbvMarks contextual 1"  "mark5BalanceVyingAbvMarks contextual 2"  "mark5BalanceVyingAbvMarks contextual 3"  "mark5BalanceVyingAbvMarks contextual 4"  "mark5BalanceVyingAbvMarks contextual 5"  "mark5BalanceVyingAbvMarks contextual 6"  "mark5BalanceVyingAbvMarks contextual 7"  "mark5BalanceVyingAbvMarks contextual 8"  "mark5BalanceVyingAbvMarks contextual 9"  } ['mark' ('hebr' <'dflt' > ) ]
-Lookup: 257 851984 0 "Single Positioning lookup 51" { "Single Positioning lookup 51 subtable"  } []
 Lookup: 257 851984 0 "Single Positioning lookup 52" { "Single Positioning lookup 52 subtable"  } []
 Lookup: 257 851984 0 "Single Positioning lookup 53" { "Single Positioning lookup 53 subtable"  } []
 Lookup: 257 851984 0 "Single Positioning lookup 54" { "Single Positioning lookup 54 subtable"  } []
@@ -161,12 +161,13 @@ Lookup: 257 851984 0 "Single Positioning lookup 57" { "Single Positioning lookup
 Lookup: 257 851984 0 "Single Positioning lookup 58" { "Single Positioning lookup 58 subtable"  } []
 Lookup: 257 851984 0 "Single Positioning lookup 59" { "Single Positioning lookup 59 subtable"  } []
 Lookup: 257 851984 0 "Single Positioning lookup 60" { "Single Positioning lookup 60 subtable"  } []
+Lookup: 257 851984 0 "Single Positioning lookup 61" { "Single Positioning lookup 61 subtable"  } []
 Lookup: 264 917520 0 "mark6LiftReviaAboveRafe" { "mark6LiftReviaAboveRafe subtable"  } ['mark' ('hebr' <'dflt' > ) ]
-Lookup: 257 917520 0 "Single Positioning lookup 62" { "Single Positioning lookup 62 subtable"  } []
+Lookup: 257 917520 0 "Single Positioning lookup 63" { "Single Positioning lookup 63 subtable"  } []
 Lookup: 264 196624 0 "mark7MoveDageshNextToFinalNun" { "mark7MoveDageshNextToFinalNun subtable"  } ['mark' ('hebr' <'dflt' > ) ]
-Lookup: 257 196624 0 "Single Positioning lookup 64" { "Single Positioning lookup 64 subtable"  } []
+Lookup: 257 196624 0 "Single Positioning lookup 65" { "Single Positioning lookup 65 subtable"  } []
 Lookup: 264 196624 0 "mark8MoveDageshIntoAyinCounter" { "mark8MoveDageshIntoAyinCounter subtable"  } ['mark' ('hebr' <'dflt' > ) ]
-Lookup: 257 196624 0 "Single Positioning lookup 66" { "Single Positioning lookup 66 subtable"  } []
+Lookup: 257 196624 0 "Single Positioning lookup 67" { "Single Positioning lookup 67 subtable"  } []
 Lookup: 262 0 0 "mkmk4AbvMarks" { "mkmk4AbvMarks subtable"  } ['mkmk' ('hebr' <'dflt' > ) ]
 Lookup: 262 393232 0 "mkmk0BlwChainGeneral" { "mkmk0BlwChainGeneral subtable"  } ['mkmk' ('hebr' <'dflt' > ) ]
 Lookup: 262 0 0 "mkmk1BlwMarks" { "mkmk1BlwMarks subtable"  } ['mkmk' ('hebr' <'dflt' > ) ]
@@ -195,44 +196,44 @@ ChainPos2: glyph "mark8MoveDageshIntoAyinCounter subtable" 0 0 0 1
  BString: 4 ayin
  FString: 0 
  1
-  SeqLookup: 0 "Single Positioning lookup 66"
+  SeqLookup: 0 "Single Positioning lookup 67"
 EndFPST
 ChainPos2: coverage "mark7MoveDageshNextToFinalNun subtable" 0 0 0 1
  1 1 0
   Coverage: 18 dagesh dageshxazaq
   BCoverage: 8 finalnun
  1
-  SeqLookup: 0 "Single Positioning lookup 64"
+  SeqLookup: 0 "Single Positioning lookup 65"
 EndFPST
 ChainPos2: glyph "mark6LiftReviaAboveRafe subtable" 0 0 0 1
  String: 5 revia
  BString: 4 rafe
  FString: 0 
  1
-  SeqLookup: 0 "Single Positioning lookup 62"
+  SeqLookup: 0 "Single Positioning lookup 63"
 EndFPST
 ChainPos2: coverage "mark5BalanceVyingAbvMarks contextual 9" 0 0 0 1
  1 0 1
   Coverage: 190 jsvarika telishagedola.hlp segolta.hlp telishaqetana.hlp pashta.hlp tsinor.hlp zarqahlp zaqefqatan zaqefgadol topmeteg gereshacc gershayimacc shalshelet revia qarneypara pazer qadma ole iluy
   FCoverage: 190 jsvarika telishagedola.hlp segolta.hlp telishaqetana.hlp pashta.hlp tsinor.hlp zarqahlp zaqefqatan zaqefgadol topmeteg gereshacc gershayimacc shalshelet revia qarneypara pazer qadma ole iluy
  1
-  SeqLookup: 0 "Single Positioning lookup 60"
+  SeqLookup: 0 "Single Positioning lookup 61"
 EndFPST
 ChainPos2: coverage "mark5BalanceVyingAbvMarks contextual 8" 0 0 0 1
  2 0 0
   Coverage: 190 jsvarika telishagedola.hlp segolta.hlp telishaqetana.hlp pashta.hlp tsinor.hlp zarqahlp zaqefqatan zaqefgadol topmeteg gereshacc gershayimacc shalshelet revia qarneypara pazer qadma ole iluy
   Coverage: 8 upperdot
  2
-  SeqLookup: 0 "Single Positioning lookup 58"
-  SeqLookup: 1 "Single Positioning lookup 59"
+  SeqLookup: 0 "Single Positioning lookup 59"
+  SeqLookup: 1 "Single Positioning lookup 60"
 EndFPST
 ChainPos2: coverage "mark5BalanceVyingAbvMarks contextual 7" 0 0 0 1
  2 0 0
   Coverage: 8 upperdot
   Coverage: 190 jsvarika telishagedola.hlp segolta.hlp telishaqetana.hlp pashta.hlp tsinor.hlp zarqahlp zaqefqatan zaqefgadol topmeteg gereshacc gershayimacc shalshelet revia qarneypara pazer qadma ole iluy
  2
-  SeqLookup: 0 "Single Positioning lookup 56"
-  SeqLookup: 1 "Single Positioning lookup 57"
+  SeqLookup: 0 "Single Positioning lookup 57"
+  SeqLookup: 1 "Single Positioning lookup 58"
 EndFPST
 ChainPos2: coverage "mark5BalanceVyingAbvMarks contextual 6" 0 0 0 1
  1 1 1
@@ -240,7 +241,7 @@ ChainPos2: coverage "mark5BalanceVyingAbvMarks contextual 6" 0 0 0 1
   BCoverage: 26 nun vavdou vavdagesh.xazaq
   FCoverage: 8 upperdot
  1
-  SeqLookup: 0 "Single Positioning lookup 55"
+  SeqLookup: 0 "Single Positioning lookup 56"
 EndFPST
 ChainPos2: coverage "mark5BalanceVyingAbvMarks contextual 5" 0 0 0 1
  1 2 0
@@ -248,21 +249,21 @@ ChainPos2: coverage "mark5BalanceVyingAbvMarks contextual 5" 0 0 0 1
   BCoverage: 8 upperdot
   BCoverage: 26 nun vavdou vavdagesh.xazaq
  1
-  SeqLookup: 0 "Single Positioning lookup 54"
+  SeqLookup: 0 "Single Positioning lookup 55"
 EndFPST
 ChainPos2: coverage "mark5BalanceVyingAbvMarks contextual 4" 0 0 0 1
  1 1 0
   Coverage: 10 qarneypara
   BCoverage: 35 lamed lameddagesh lameddagesh.xazaq
  1
-  SeqLookup: 0 "Single Positioning lookup 53"
+  SeqLookup: 0 "Single Positioning lookup 54"
 EndFPST
 ChainPos2: coverage "mark5BalanceVyingAbvMarks contextual 3" 0 0 0 1
  1 1 0
   Coverage: 6 pashta
   BCoverage: 29 sin sindagesh sindagesh.xazaq
  1
-  SeqLookup: 0 "Single Positioning lookup 52"
+  SeqLookup: 0 "Single Positioning lookup 53"
 EndFPST
 ChainPos2: coverage "mark5BalanceVyingAbvMarks contextual 2" 0 0 0 1
  1 1 1
@@ -270,7 +271,7 @@ ChainPos2: coverage "mark5BalanceVyingAbvMarks contextual 2" 0 0 0 1
   BCoverage: 131 gimel gimeldagesh gimeldagesh.xazaq zayin zayindagesh zayindagesh.xazaq yod yoddagesh yoddagesh.xazaq nun nundagesh nundagesh.xazaq
   FCoverage: 5 revia
  1
-  SeqLookup: 0 "Single Positioning lookup 51"
+  SeqLookup: 0 "Single Positioning lookup 52"
 EndFPST
 ChainPos2: coverage "mark5BalanceVyingAbvMarks contextual 1" 0 0 0 1
  1 1 1
@@ -293,22 +294,22 @@ ChainPos2: coverage "mark4MoveXolamMaleOnVavWithDagesh subtable" 0 0 0 1
   Coverage: 5 xolam
   BCoverage: 22 vavdou vavdagesh.xazaq
  1
-  SeqLookup: 0 "Single Positioning lookup 48"
+  SeqLookup: 0 "Single Positioning lookup 49"
 EndFPST
 ChainPos2: glyph "mark3BalanceVyingTsereAndLd subtable" 0 0 0 1
  String: 14 tsere lowerdot
  BString: 0 
  FString: 0 
  2
-  SeqLookup: 0 "Single Positioning lookup 44"
-  SeqLookup: 1 "Single Positioning lookup 45"
+  SeqLookup: 0 "Single Positioning lookup 45"
+  SeqLookup: 1 "Single Positioning lookup 46"
 EndFPST
 ChainPos2: coverage "mark2BalanceVyingBlwMarks contextual 33" 0 0 0 1
  1 0 1
   Coverage: 352 atnax tipxa tevir atnaxhafukh munax mahapakh merkha merkhakefula darga yeraxbenyomo tsere segol patax qamats qubuts qamatsqatan qamatsqatan.metegqatan qamatsqatan.hafukh qamatsqatan.metegqatanhafukh xatafsegol xatafpatax xatafqamats xatafqamats.qatan xatafqamats.qatanhafukh sheva shevana xiriq meteg xatafsegol_meteg xatafpatax_meteg xatafqamats_meteg
   FCoverage: 352 atnax tipxa tevir atnaxhafukh munax mahapakh merkha merkhakefula darga yeraxbenyomo tsere segol patax qamats qubuts qamatsqatan qamatsqatan.metegqatan qamatsqatan.hafukh qamatsqatan.metegqatanhafukh xatafsegol xatafpatax xatafqamats xatafqamats.qatan xatafqamats.qatanhafukh sheva shevana xiriq meteg xatafsegol_meteg xatafpatax_meteg xatafqamats_meteg
  1
-  SeqLookup: 0 "Single Positioning lookup 42"
+  SeqLookup: 0 "Single Positioning lookup 43"
 EndFPST
 ChainPos2: coverage "mark2BalanceVyingBlwMarks contextual 32" 0 0 0 1
  1 0 2
@@ -316,56 +317,56 @@ ChainPos2: coverage "mark2BalanceVyingBlwMarks contextual 32" 0 0 0 1
   FCoverage: 352 atnax tipxa tevir atnaxhafukh munax mahapakh merkha merkhakefula darga yeraxbenyomo tsere segol patax qamats qubuts qamatsqatan qamatsqatan.metegqatan qamatsqatan.hafukh qamatsqatan.metegqatanhafukh xatafsegol xatafpatax xatafqamats xatafqamats.qatan xatafqamats.qatanhafukh sheva shevana xiriq meteg xatafsegol_meteg xatafpatax_meteg xatafqamats_meteg
   FCoverage: 352 atnax tipxa tevir atnaxhafukh munax mahapakh merkha merkhakefula darga yeraxbenyomo tsere segol patax qamats qubuts qamatsqatan qamatsqatan.metegqatan qamatsqatan.hafukh qamatsqatan.metegqatanhafukh xatafsegol xatafpatax xatafqamats xatafqamats.qatan xatafqamats.qatanhafukh sheva shevana xiriq meteg xatafsegol_meteg xatafpatax_meteg xatafqamats_meteg
  1
-  SeqLookup: 0 "Single Positioning lookup 41"
+  SeqLookup: 0 "Single Positioning lookup 42"
 EndFPST
 ChainPos2: coverage "mark2BalanceVyingBlwMarks contextual 31" 0 0 0 1
  1 0 1
   Coverage: 5 meteg
   FCoverage: 352 atnax tipxa tevir atnaxhafukh munax mahapakh merkha merkhakefula darga yeraxbenyomo tsere segol patax qamats qubuts qamatsqatan qamatsqatan.metegqatan qamatsqatan.hafukh qamatsqatan.metegqatanhafukh xatafsegol xatafpatax xatafqamats xatafqamats.qatan xatafqamats.qatanhafukh sheva shevana xiriq meteg xatafsegol_meteg xatafpatax_meteg xatafqamats_meteg
  1
-  SeqLookup: 0 "Single Positioning lookup 40"
+  SeqLookup: 0 "Single Positioning lookup 41"
 EndFPST
 ChainPos2: coverage "mark2BalanceVyingBlwMarks contextual 30" 0 0 0 1
  1 0 1
   Coverage: 5 meteg
   FCoverage: 75 xatafsegol xatafpatax xatafqamats xatafqamats.qatan xatafqamats.qatanhafukh
  1
-  SeqLookup: 0 "Single Positioning lookup 39"
+  SeqLookup: 0 "Single Positioning lookup 40"
 EndFPST
 ChainPos2: coverage "mark2BalanceVyingBlwMarks contextual 29" 0 0 0 1
  1 0 1
   Coverage: 5 meteg
   FCoverage: 114 tsere segol patax qamats qubuts qamatsqatan qamatsqatan.metegqatan qamatsqatan.hafukh qamatsqatan.metegqatanhafukh
  1
-  SeqLookup: 0 "Single Positioning lookup 38"
+  SeqLookup: 0 "Single Positioning lookup 39"
 EndFPST
 ChainPos2: coverage "mark2BalanceVyingBlwMarks contextual 28" 0 0 0 1
  1 0 1
   Coverage: 5 meteg
   FCoverage: 11 sheva xiriq
  1
-  SeqLookup: 0 "Single Positioning lookup 37"
+  SeqLookup: 0 "Single Positioning lookup 38"
 EndFPST
 ChainPos2: glyph "mark2BalanceVyingBlwMarks contextual 27" 0 0 0 1
  String: 5 meteg
  BString: 0 
  FString: 7 shevana
  1
-  SeqLookup: 0 "Single Positioning lookup 36"
+  SeqLookup: 0 "Single Positioning lookup 37"
 EndFPST
 ChainPos2: coverage "mark2BalanceVyingBlwMarks contextual 26" 0 0 0 1
  1 0 1
   Coverage: 83 atnax tipxa tevir atnaxhafukh munax mahapakh merkha merkhakefula darga yeraxbenyomo
   FCoverage: 89 atnax tipxa tevir atnaxhafukh munax mahapakh merkha merkhakefula darga yeraxbenyomo meteg
  1
-  SeqLookup: 0 "Single Positioning lookup 35"
+  SeqLookup: 0 "Single Positioning lookup 36"
 EndFPST
 ChainPos2: coverage "mark2BalanceVyingBlwMarks contextual 25" 0 0 0 1
  1 0 1
   Coverage: 210 tsere segol patax qamats qubuts qamatsqatan qamatsqatan.metegqatan qamatsqatan.hafukh qamatsqatan.metegqatanhafukh xatafsegol xatafpatax xatafqamats xatafqamats.qatan xatafqamats.qatanhafukh sheva shevana xiriq
   FCoverage: 352 atnax tipxa tevir atnaxhafukh munax mahapakh merkha merkhakefula darga yeraxbenyomo tsere segol patax qamats qubuts qamatsqatan qamatsqatan.metegqatan qamatsqatan.hafukh qamatsqatan.metegqatanhafukh xatafsegol xatafpatax xatafqamats xatafqamats.qatan xatafqamats.qatanhafukh sheva shevana xiriq meteg xatafsegol_meteg xatafpatax_meteg xatafqamats_meteg
  1
-  SeqLookup: 0 "Single Positioning lookup 34"
+  SeqLookup: 0 "Single Positioning lookup 35"
 EndFPST
 ChainPos2: coverage "mark2BalanceVyingBlwMarks contextual 24" 0 0 0 1
  1 0 2
@@ -373,7 +374,7 @@ ChainPos2: coverage "mark2BalanceVyingBlwMarks contextual 24" 0 0 0 1
   FCoverage: 352 atnax tipxa tevir atnaxhafukh munax mahapakh merkha merkhakefula darga yeraxbenyomo tsere segol patax qamats qubuts qamatsqatan qamatsqatan.metegqatan qamatsqatan.hafukh qamatsqatan.metegqatanhafukh xatafsegol xatafpatax xatafqamats xatafqamats.qatan xatafqamats.qatanhafukh sheva shevana xiriq meteg xatafsegol_meteg xatafpatax_meteg xatafqamats_meteg
   FCoverage: 4 dexi
  1
-  SeqLookup: 0 "Single Positioning lookup 33"
+  SeqLookup: 0 "Single Positioning lookup 34"
 EndFPST
 ChainPos2: coverage "mark2BalanceVyingBlwMarks contextual 23" 0 0 0 1
  1 0 2
@@ -381,7 +382,7 @@ ChainPos2: coverage "mark2BalanceVyingBlwMarks contextual 23" 0 0 0 1
   FCoverage: 352 atnax tipxa tevir atnaxhafukh munax mahapakh merkha merkhakefula darga yeraxbenyomo tsere segol patax qamats qubuts qamatsqatan qamatsqatan.metegqatan qamatsqatan.hafukh qamatsqatan.metegqatanhafukh xatafsegol xatafpatax xatafqamats xatafqamats.qatan xatafqamats.qatanhafukh sheva shevana xiriq meteg xatafsegol_meteg xatafpatax_meteg xatafqamats_meteg
   FCoverage: 4 dexi
  1
-  SeqLookup: 0 "Single Positioning lookup 32"
+  SeqLookup: 0 "Single Positioning lookup 33"
 EndFPST
 ChainPos2: coverage "mark2BalanceVyingBlwMarks contextual 22" 0 0 0 1
  1 1 0
@@ -413,7 +414,7 @@ ChainPos2: coverage "mark2BalanceVyingBlwMarks contextual 19" 0 0 0 1
   FCoverage: 352 atnax tipxa tevir atnaxhafukh munax mahapakh merkha merkhakefula darga yeraxbenyomo tsere segol patax qamats qubuts qamatsqatan qamatsqatan.metegqatan qamatsqatan.hafukh qamatsqatan.metegqatanhafukh xatafsegol xatafpatax xatafqamats xatafqamats.qatan xatafqamats.qatanhafukh sheva shevana xiriq meteg xatafsegol_meteg xatafpatax_meteg xatafqamats_meteg
   FCoverage: 4 dexi
  1
-  SeqLookup: 0 "Single Positioning lookup 31"
+  SeqLookup: 0 "Single Positioning lookup 32"
 EndFPST
 ChainPos2: coverage "mark2BalanceVyingBlwMarks contextual 18" 0 0 0 1
  1 1 2
@@ -422,7 +423,7 @@ ChainPos2: coverage "mark2BalanceVyingBlwMarks contextual 18" 0 0 0 1
   FCoverage: 352 atnax tipxa tevir atnaxhafukh munax mahapakh merkha merkhakefula darga yeraxbenyomo tsere segol patax qamats qubuts qamatsqatan qamatsqatan.metegqatan qamatsqatan.hafukh qamatsqatan.metegqatanhafukh xatafsegol xatafpatax xatafqamats xatafqamats.qatan xatafqamats.qatanhafukh sheva shevana xiriq meteg xatafsegol_meteg xatafpatax_meteg xatafqamats_meteg
   FCoverage: 4 dexi
  1
-  SeqLookup: 0 "Single Positioning lookup 30"
+  SeqLookup: 0 "Single Positioning lookup 31"
 EndFPST
 ChainPos2: coverage "mark2BalanceVyingBlwMarks contextual 17" 0 0 0 1
  1 0 2
@@ -430,7 +431,7 @@ ChainPos2: coverage "mark2BalanceVyingBlwMarks contextual 17" 0 0 0 1
   FCoverage: 352 atnax tipxa tevir atnaxhafukh munax mahapakh merkha merkhakefula darga yeraxbenyomo tsere segol patax qamats qubuts qamatsqatan qamatsqatan.metegqatan qamatsqatan.hafukh qamatsqatan.metegqatanhafukh xatafsegol xatafpatax xatafqamats xatafqamats.qatan xatafqamats.qatanhafukh sheva shevana xiriq meteg xatafsegol_meteg xatafpatax_meteg xatafqamats_meteg
   FCoverage: 352 atnax tipxa tevir atnaxhafukh munax mahapakh merkha merkhakefula darga yeraxbenyomo tsere segol patax qamats qubuts qamatsqatan qamatsqatan.metegqatan qamatsqatan.hafukh qamatsqatan.metegqatanhafukh xatafsegol xatafpatax xatafqamats xatafqamats.qatan xatafqamats.qatanhafukh sheva shevana xiriq meteg xatafsegol_meteg xatafpatax_meteg xatafqamats_meteg
  1
-  SeqLookup: 0 "Single Positioning lookup 29"
+  SeqLookup: 0 "Single Positioning lookup 30"
 EndFPST
 ChainPos2: coverage "mark2BalanceVyingBlwMarks contextual 16" 0 0 0 1
  1 0 2
@@ -438,7 +439,7 @@ ChainPos2: coverage "mark2BalanceVyingBlwMarks contextual 16" 0 0 0 1
   FCoverage: 352 atnax tipxa tevir atnaxhafukh munax mahapakh merkha merkhakefula darga yeraxbenyomo tsere segol patax qamats qubuts qamatsqatan qamatsqatan.metegqatan qamatsqatan.hafukh qamatsqatan.metegqatanhafukh xatafsegol xatafpatax xatafqamats xatafqamats.qatan xatafqamats.qatanhafukh sheva shevana xiriq meteg xatafsegol_meteg xatafpatax_meteg xatafqamats_meteg
   FCoverage: 352 atnax tipxa tevir atnaxhafukh munax mahapakh merkha merkhakefula darga yeraxbenyomo tsere segol patax qamats qubuts qamatsqatan qamatsqatan.metegqatan qamatsqatan.hafukh qamatsqatan.metegqatanhafukh xatafsegol xatafpatax xatafqamats xatafqamats.qatan xatafqamats.qatanhafukh sheva shevana xiriq meteg xatafsegol_meteg xatafpatax_meteg xatafqamats_meteg
  1
-  SeqLookup: 0 "Single Positioning lookup 28"
+  SeqLookup: 0 "Single Positioning lookup 29"
 EndFPST
 ChainPos2: coverage "mark2BalanceVyingBlwMarks contextual 15" 0 0 0 1
  1 1 3
@@ -448,7 +449,7 @@ ChainPos2: coverage "mark2BalanceVyingBlwMarks contextual 15" 0 0 0 1
   FCoverage: 19 patax qamats qubuts
   FCoverage: 20 tevir mahapakh darga
  1
-  SeqLookup: 0 "Single Positioning lookup 27"
+  SeqLookup: 0 "Single Positioning lookup 28"
 EndFPST
 ChainPos2: coverage "mark2BalanceVyingBlwMarks contextual 14" 0 0 0 1
  1 1 1
@@ -456,7 +457,7 @@ ChainPos2: coverage "mark2BalanceVyingBlwMarks contextual 14" 0 0 0 1
   BCoverage: 29 qof qofdagesh qofdagesh.xazaq
   FCoverage: 352 atnax tipxa tevir atnaxhafukh munax mahapakh merkha merkhakefula darga yeraxbenyomo tsere segol patax qamats qubuts qamatsqatan qamatsqatan.metegqatan qamatsqatan.hafukh qamatsqatan.metegqatanhafukh xatafsegol xatafpatax xatafqamats xatafqamats.qatan xatafqamats.qatanhafukh sheva shevana xiriq meteg xatafsegol_meteg xatafpatax_meteg xatafqamats_meteg
  1
-  SeqLookup: 0 "Single Positioning lookup 26"
+  SeqLookup: 0 "Single Positioning lookup 27"
 EndFPST
 ChainPos2: coverage "mark2BalanceVyingBlwMarks contextual 13" 0 0 0 1
  1 1 1
@@ -464,7 +465,7 @@ ChainPos2: coverage "mark2BalanceVyingBlwMarks contextual 13" 0 0 0 1
   BCoverage: 29 qof qofdagesh qofdagesh.xazaq
   FCoverage: 24 meteg munax merkha tipxa
  1
-  SeqLookup: 0 "Single Positioning lookup 25"
+  SeqLookup: 0 "Single Positioning lookup 26"
 EndFPST
 ChainPos2: coverage "mark2BalanceVyingBlwMarks contextual 12" 0 0 0 1
  1 1 1
@@ -472,7 +473,7 @@ ChainPos2: coverage "mark2BalanceVyingBlwMarks contextual 12" 0 0 0 1
   BCoverage: 29 qof qofdagesh qofdagesh.xazaq
   FCoverage: 5 atnax
  1
-  SeqLookup: 0 "Single Positioning lookup 24"
+  SeqLookup: 0 "Single Positioning lookup 25"
 EndFPST
 ChainPos2: coverage "mark2BalanceVyingBlwMarks contextual 11" 0 0 0 1
  1 1 1
@@ -480,7 +481,7 @@ ChainPos2: coverage "mark2BalanceVyingBlwMarks contextual 11" 0 0 0 1
   BCoverage: 29 qof qofdagesh qofdagesh.xazaq
   FCoverage: 20 tevir mahapakh darga
  1
-  SeqLookup: 0 "Single Positioning lookup 23"
+  SeqLookup: 0 "Single Positioning lookup 24"
 EndFPST
 ChainPos2: coverage "mark2BalanceVyingBlwMarks contextual 10" 0 0 0 1
  1 1 1
@@ -488,7 +489,7 @@ ChainPos2: coverage "mark2BalanceVyingBlwMarks contextual 10" 0 0 0 1
   BCoverage: 29 qof qofdagesh qofdagesh.xazaq
   FCoverage: 24 meteg munax merkha tipxa
  1
-  SeqLookup: 0 "Single Positioning lookup 22"
+  SeqLookup: 0 "Single Positioning lookup 23"
 EndFPST
 ChainPos2: coverage "mark2BalanceVyingBlwMarks contextual 9" 0 0 0 1
  1 1 1
@@ -496,7 +497,7 @@ ChainPos2: coverage "mark2BalanceVyingBlwMarks contextual 9" 0 0 0 1
   BCoverage: 29 qof qofdagesh qofdagesh.xazaq
   FCoverage: 5 atnax
  1
-  SeqLookup: 0 "Single Positioning lookup 21"
+  SeqLookup: 0 "Single Positioning lookup 22"
 EndFPST
 ChainPos2: coverage "mark2BalanceVyingBlwMarks contextual 8" 0 0 0 1
  1 1 1
@@ -504,7 +505,7 @@ ChainPos2: coverage "mark2BalanceVyingBlwMarks contextual 8" 0 0 0 1
   BCoverage: 29 qof qofdagesh qofdagesh.xazaq
   FCoverage: 24 tipxa meteg munax merkha
  1
-  SeqLookup: 0 "Single Positioning lookup 20"
+  SeqLookup: 0 "Single Positioning lookup 21"
 EndFPST
 ChainPos2: coverage "mark2BalanceVyingBlwMarks contextual 7" 0 0 0 1
  1 1 1
@@ -512,7 +513,7 @@ ChainPos2: coverage "mark2BalanceVyingBlwMarks contextual 7" 0 0 0 1
   BCoverage: 29 qof qofdagesh qofdagesh.xazaq
   FCoverage: 5 atnax
  1
-  SeqLookup: 0 "Single Positioning lookup 19"
+  SeqLookup: 0 "Single Positioning lookup 20"
 EndFPST
 ChainPos2: coverage "mark2BalanceVyingBlwMarks contextual 6" 0 0 0 1
  1 1 1
@@ -520,7 +521,7 @@ ChainPos2: coverage "mark2BalanceVyingBlwMarks contextual 6" 0 0 0 1
   BCoverage: 29 qof qofdagesh qofdagesh.xazaq
   FCoverage: 14 mahapakh darga
  1
-  SeqLookup: 0 "Single Positioning lookup 18"
+  SeqLookup: 0 "Single Positioning lookup 19"
 EndFPST
 ChainPos2: coverage "mark2BalanceVyingBlwMarks contextual 5" 0 0 0 1
  1 1 1
@@ -528,7 +529,7 @@ ChainPos2: coverage "mark2BalanceVyingBlwMarks contextual 5" 0 0 0 1
   BCoverage: 29 qof qofdagesh qofdagesh.xazaq
   FCoverage: 5 tevir
  1
-  SeqLookup: 0 "Single Positioning lookup 17"
+  SeqLookup: 0 "Single Positioning lookup 18"
 EndFPST
 ChainPos2: coverage "mark2BalanceVyingBlwMarks contextual 4" 0 0 0 1
  1 1 1
@@ -536,7 +537,7 @@ ChainPos2: coverage "mark2BalanceVyingBlwMarks contextual 4" 0 0 0 1
   BCoverage: 29 qof qofdagesh qofdagesh.xazaq
   FCoverage: 18 meteg munax merkha
  1
-  SeqLookup: 0 "Single Positioning lookup 16"
+  SeqLookup: 0 "Single Positioning lookup 17"
 EndFPST
 ChainPos2: coverage "mark2BalanceVyingBlwMarks contextual 3" 0 0 0 1
  1 1 1
@@ -544,7 +545,7 @@ ChainPos2: coverage "mark2BalanceVyingBlwMarks contextual 3" 0 0 0 1
   BCoverage: 29 qof qofdagesh qofdagesh.xazaq
   FCoverage: 32 atnax tipxa mahapakh darga tevir
  1
-  SeqLookup: 0 "Single Positioning lookup 15"
+  SeqLookup: 0 "Single Positioning lookup 16"
 EndFPST
 ChainPos2: coverage "mark2BalanceVyingBlwMarks contextual 2" 0 0 0 1
  1 1 1
@@ -552,7 +553,7 @@ ChainPos2: coverage "mark2BalanceVyingBlwMarks contextual 2" 0 0 0 1
   BCoverage: 8 finalnun
   FCoverage: 352 atnax tipxa tevir atnaxhafukh munax mahapakh merkha merkhakefula darga yeraxbenyomo tsere segol patax qamats qubuts qamatsqatan qamatsqatan.metegqatan qamatsqatan.hafukh qamatsqatan.metegqatanhafukh xatafsegol xatafpatax xatafqamats xatafqamats.qatan xatafqamats.qatanhafukh sheva shevana xiriq meteg xatafsegol_meteg xatafpatax_meteg xatafqamats_meteg
  1
-  SeqLookup: 0 "Single Positioning lookup 14"
+  SeqLookup: 0 "Single Positioning lookup 15"
 EndFPST
 ChainPos2: coverage "mark2BalanceVyingBlwMarks contextual 1" 0 0 0 1
  1 1 1
@@ -560,14 +561,14 @@ ChainPos2: coverage "mark2BalanceVyingBlwMarks contextual 1" 0 0 0 1
   BCoverage: 14 finalkafqamats
   FCoverage: 89 atnax tipxa tevir atnaxhafukh munax mahapakh merkha merkhakefula darga yeraxbenyomo meteg
  1
-  SeqLookup: 0 "Single Positioning lookup 13"
+  SeqLookup: 0 "Single Positioning lookup 14"
 EndFPST
 ChainPos2: glyph "mark2BalanceVyingBlwMarks contextual 0" 0 0 0 1
  String: 5 meteg
  BString: 14 finalkafqamats
  FString: 5 munax
  1
-  SeqLookup: 0 "Single Positioning lookup 12"
+  SeqLookup: 0 "Single Positioning lookup 13"
 EndFPST
 ChainSub2: glyph "ccmp11SpecialCaseFixups contextual 5" 0 0 0 1
  String: 4 dexi
@@ -770,7 +771,7 @@ ChainPos2: coverage "kern2AddThin contextual 1" 0 0 0 1
   FCoverage: 326 atnax tipxa tevir atnaxhafukh munax mahapakh merkha merkhakefula darga yeraxbenyomo tsere segol patax qamats qubuts qamatsqatan qamatsqatan.metegqatan qamatsqatan.hafukh qamatsqatan.metegqatanhafukh xatafsegol xatafpatax xatafqamats xatafqamats.qatan xatafqamats.qatanhafukh xatafsegol_meteg xatafpatax_meteg xatafqamats_meteg
   FCoverage: 352 atnax tipxa tevir atnaxhafukh munax mahapakh merkha merkhakefula darga yeraxbenyomo tsere segol patax qamats qubuts qamatsqatan qamatsqatan.metegqatan qamatsqatan.hafukh qamatsqatan.metegqatanhafukh xatafsegol xatafpatax xatafqamats xatafqamats.qatan xatafqamats.qatanhafukh sheva shevana xiriq meteg xatafsegol_meteg xatafpatax_meteg xatafqamats_meteg
  1
-  SeqLookup: 0 "Single Positioning lookup 8"
+  SeqLookup: 0 "Single Positioning lookup 9"
 EndFPST
 ChainPos2: coverage "kern2AddThin contextual 0" 0 0 0 1
  1 0 6
@@ -782,7 +783,7 @@ ChainPos2: coverage "kern2AddThin contextual 0" 0 0 0 1
   FCoverage: 352 atnax tipxa tevir atnaxhafukh munax mahapakh merkha merkhakefula darga yeraxbenyomo tsere segol patax qamats qubuts qamatsqatan qamatsqatan.metegqatan qamatsqatan.hafukh qamatsqatan.metegqatanhafukh xatafsegol xatafpatax xatafqamats xatafqamats.qatan xatafqamats.qatanhafukh sheva shevana xiriq meteg xatafsegol_meteg xatafpatax_meteg xatafqamats_meteg
   FCoverage: 352 atnax tipxa tevir atnaxhafukh munax mahapakh merkha merkhakefula darga yeraxbenyomo tsere segol patax qamats qubuts qamatsqatan qamatsqatan.metegqatan qamatsqatan.hafukh qamatsqatan.metegqatanhafukh xatafsegol xatafpatax xatafqamats xatafqamats.qatan xatafqamats.qatanhafukh sheva shevana xiriq meteg xatafsegol_meteg xatafpatax_meteg xatafqamats_meteg
  1
-  SeqLookup: 0 "Single Positioning lookup 7"
+  SeqLookup: 0 "Single Positioning lookup 8"
 EndFPST
 ChainPos2: coverage "kern1AddThin contextual 4" 0 0 0 1
  1 0 5
@@ -793,7 +794,7 @@ ChainPos2: coverage "kern1AddThin contextual 4" 0 0 0 1
   FCoverage: 326 atnax tipxa tevir atnaxhafukh munax mahapakh merkha merkhakefula darga yeraxbenyomo tsere segol patax qamats qubuts qamatsqatan qamatsqatan.metegqatan qamatsqatan.hafukh qamatsqatan.metegqatanhafukh xatafsegol xatafpatax xatafqamats xatafqamats.qatan xatafqamats.qatanhafukh xatafsegol_meteg xatafpatax_meteg xatafqamats_meteg
   FCoverage: 352 atnax tipxa tevir atnaxhafukh munax mahapakh merkha merkhakefula darga yeraxbenyomo tsere segol patax qamats qubuts qamatsqatan qamatsqatan.metegqatan qamatsqatan.hafukh qamatsqatan.metegqatanhafukh xatafsegol xatafpatax xatafqamats xatafqamats.qatan xatafqamats.qatanhafukh sheva shevana xiriq meteg xatafsegol_meteg xatafpatax_meteg xatafqamats_meteg
  1
-  SeqLookup: 0 "Single Positioning lookup 5"
+  SeqLookup: 0 "Single Positioning lookup 6"
 EndFPST
 ChainPos2: coverage "kern1AddThin contextual 3" 0 0 0 1
  1 0 3
@@ -802,7 +803,7 @@ ChainPos2: coverage "kern1AddThin contextual 3" 0 0 0 1
   FCoverage: 326 atnax tipxa tevir atnaxhafukh munax mahapakh merkha merkhakefula darga yeraxbenyomo tsere segol patax qamats qubuts qamatsqatan qamatsqatan.metegqatan qamatsqatan.hafukh qamatsqatan.metegqatanhafukh xatafsegol xatafpatax xatafqamats xatafqamats.qatan xatafqamats.qatanhafukh xatafsegol_meteg xatafpatax_meteg xatafqamats_meteg
   FCoverage: 124 finalkaf finalkafdagesh finalkafdagesh.xazaq finalkafsheva finalkafqamats finalnun finalpe finalpedagesh finalpedagesh.xazaq
  1
-  SeqLookup: 0 "Single Positioning lookup 4"
+  SeqLookup: 0 "Single Positioning lookup 5"
 EndFPST
 ChainPos2: coverage "kern1AddThin contextual 2" 0 0 0 1
  1 0 4
@@ -812,7 +813,7 @@ ChainPos2: coverage "kern1AddThin contextual 2" 0 0 0 1
   FCoverage: 176 gimel gimeldagesh gimeldagesh.xazaq vav vavdou vavdagesh.xazaq vavxolam zayin zayindagesh zayindagesh.xazaq yod yoddagesh yoddagesh.xazaq finalnun nun nundagesh nundagesh.xazaq
   FCoverage: 352 atnax tipxa tevir atnaxhafukh munax mahapakh merkha merkhakefula darga yeraxbenyomo tsere segol patax qamats qubuts qamatsqatan qamatsqatan.metegqatan qamatsqatan.hafukh qamatsqatan.metegqatanhafukh xatafsegol xatafpatax xatafqamats xatafqamats.qatan xatafqamats.qatanhafukh sheva shevana xiriq meteg xatafsegol_meteg xatafpatax_meteg xatafqamats_meteg
  1
-  SeqLookup: 0 "Single Positioning lookup 3"
+  SeqLookup: 0 "Single Positioning lookup 4"
 EndFPST
 ChainPos2: coverage "kern1AddThin contextual 1" 0 0 0 1
  1 0 4
@@ -822,7 +823,7 @@ ChainPos2: coverage "kern1AddThin contextual 1" 0 0 0 1
   FCoverage: 352 atnax tipxa tevir atnaxhafukh munax mahapakh merkha merkhakefula darga yeraxbenyomo tsere segol patax qamats qubuts qamatsqatan qamatsqatan.metegqatan qamatsqatan.hafukh qamatsqatan.metegqatanhafukh xatafsegol xatafpatax xatafqamats xatafqamats.qatan xatafqamats.qatanhafukh sheva shevana xiriq meteg xatafsegol_meteg xatafpatax_meteg xatafqamats_meteg
   FCoverage: 326 atnax tipxa tevir atnaxhafukh munax mahapakh merkha merkhakefula darga yeraxbenyomo tsere segol patax qamats qubuts qamatsqatan qamatsqatan.metegqatan qamatsqatan.hafukh qamatsqatan.metegqatanhafukh xatafsegol xatafpatax xatafqamats xatafqamats.qatan xatafqamats.qatanhafukh xatafsegol_meteg xatafpatax_meteg xatafqamats_meteg
  1
-  SeqLookup: 0 "Single Positioning lookup 2"
+  SeqLookup: 0 "Single Positioning lookup 3"
 EndFPST
 ChainPos2: coverage "kern1AddThin contextual 0" 0 0 0 1
  1 0 4
@@ -832,7 +833,7 @@ ChainPos2: coverage "kern1AddThin contextual 0" 0 0 0 1
   FCoverage: 326 atnax tipxa tevir atnaxhafukh munax mahapakh merkha merkhakefula darga yeraxbenyomo tsere segol patax qamats qubuts qamatsqatan qamatsqatan.metegqatan qamatsqatan.hafukh qamatsqatan.metegqatanhafukh xatafsegol xatafpatax xatafqamats xatafqamats.qatan xatafqamats.qatanhafukh xatafsegol_meteg xatafpatax_meteg xatafqamats_meteg
   FCoverage: 352 atnax tipxa tevir atnaxhafukh munax mahapakh merkha merkhakefula darga yeraxbenyomo tsere segol patax qamats qubuts qamatsqatan qamatsqatan.metegqatan qamatsqatan.hafukh qamatsqatan.metegqatanhafukh xatafsegol xatafpatax xatafqamats xatafqamats.qatan xatafqamats.qatanhafukh sheva shevana xiriq meteg xatafsegol_meteg xatafpatax_meteg xatafqamats_meteg
  1
-  SeqLookup: 0 "Single Positioning lookup 1"
+  SeqLookup: 0 "Single Positioning lookup 2"
 EndFPST
 ChainSub2: glyph "ccmp05AlefXolam subtable" 0 0 0 1
  String: 10 xolam alef
@@ -1087,11 +1088,11 @@ SplineSet
  -152 -511 l 1xb8
 EndSplineSet
 Validated: 1
-Position2: "Single Positioning lookup 42 subtable" dx=150 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 41 subtable" dx=298 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 35 subtable" dx=150 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 43 subtable" dx=150 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 42 subtable" dx=298 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 36 subtable" dx=150 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 15 subtable" dx=0 dy=0 dh=0 dv=0
 Position2: "Single Positioning lookup 14 subtable" dx=0 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 13 subtable" dx=0 dy=0 dh=0 dv=0
 LCarets2: 1 0
 EndChar
 
@@ -1153,9 +1154,9 @@ SplineSet
  110 1475 l 1
 EndSplineSet
 Validated: 1
-Position2: "Single Positioning lookup 60 subtable" dx=225 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 61 subtable" dx=225 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 59 subtable" dx=100 dy=0 dh=0 dv=0
 Position2: "Single Positioning lookup 58 subtable" dx=100 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 57 subtable" dx=100 dy=0 dh=0 dv=0
 LCarets2: 1 0
 EndChar
 
@@ -1184,9 +1185,9 @@ SplineSet
  70 1509 39 1476 0 1476 c 256
 EndSplineSet
 Validated: 1
-Position2: "Single Positioning lookup 60 subtable" dx=225 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 61 subtable" dx=225 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 59 subtable" dx=100 dy=0 dh=0 dv=0
 Position2: "Single Positioning lookup 58 subtable" dx=100 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 57 subtable" dx=100 dy=0 dh=0 dv=0
 LCarets2: 1 0
 EndChar
 
@@ -1218,9 +1219,9 @@ SplineSet
  -68 1237 l 1
 EndSplineSet
 Validated: 1
-Position2: "Single Positioning lookup 60 subtable" dx=225 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 61 subtable" dx=225 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 59 subtable" dx=100 dy=0 dh=0 dv=0
 Position2: "Single Positioning lookup 58 subtable" dx=100 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 57 subtable" dx=100 dy=0 dh=0 dv=0
 LCarets2: 1 3
 EndChar
 
@@ -1250,11 +1251,11 @@ SplineSet
  0 -177 -12 -328 -12 -353 c 1
 EndSplineSet
 Validated: 1
-Position2: "Single Positioning lookup 42 subtable" dx=150 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 41 subtable" dx=298 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 35 subtable" dx=150 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 43 subtable" dx=150 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 42 subtable" dx=298 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 36 subtable" dx=150 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 15 subtable" dx=0 dy=0 dh=0 dv=0
 Position2: "Single Positioning lookup 14 subtable" dx=0 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 13 subtable" dx=0 dy=0 dh=0 dv=0
 LCarets2: 1 8
 EndChar
 
@@ -1278,10 +1279,10 @@ SplineSet
  -4 1501 l 1
 EndSplineSet
 Validated: 1
-Position2: "Single Positioning lookup 62 subtable" dx=0 dy=188 dh=0 dv=0
-Position2: "Single Positioning lookup 60 subtable" dx=225 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 63 subtable" dx=0 dy=188 dh=0 dv=0
+Position2: "Single Positioning lookup 61 subtable" dx=225 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 59 subtable" dx=100 dy=0 dh=0 dv=0
 Position2: "Single Positioning lookup 58 subtable" dx=100 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 57 subtable" dx=100 dy=0 dh=0 dv=0
 LCarets2: 1 0
 EndChar
 
@@ -1315,9 +1316,9 @@ SplineSet
  131 1329 154 1356 154 1394 c 0
 EndSplineSet
 Validated: 1
-Position2: "Single Positioning lookup 60 subtable" dx=225 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 61 subtable" dx=225 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 59 subtable" dx=100 dy=0 dh=0 dv=0
 Position2: "Single Positioning lookup 58 subtable" dx=100 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 57 subtable" dx=100 dy=0 dh=0 dv=0
 LCarets2: 1 0
 EndChar
 
@@ -1341,9 +1342,9 @@ SplineSet
  0 1232 12 1383 12 1408 c 1
 EndSplineSet
 Validated: 1
+Position2: "Single Positioning lookup 56 subtable" dx=-50 dy=-50 dh=0 dv=0
 Position2: "Single Positioning lookup 55 subtable" dx=-50 dy=-50 dh=0 dv=0
-Position2: "Single Positioning lookup 54 subtable" dx=-50 dy=-50 dh=0 dv=0
-Position2: "Single Positioning lookup 52 subtable" dx=-75 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 53 subtable" dx=-75 dy=0 dh=0 dv=0
 Substitution2: "Single Substitution lookup 39 subtable" pashta.hlp
 Substitution2: "Single Substitution lookup 21 subtable" pashta.hlp
 LCarets2: 1 -58
@@ -1402,11 +1403,11 @@ SplineSet
  -8 -379 -38 -411 -74 -411 c 0
 EndSplineSet
 Validated: 1
-Position2: "Single Positioning lookup 42 subtable" dx=150 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 41 subtable" dx=298 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 35 subtable" dx=150 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 43 subtable" dx=150 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 42 subtable" dx=298 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 36 subtable" dx=150 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 15 subtable" dx=0 dy=0 dh=0 dv=0
 Position2: "Single Positioning lookup 14 subtable" dx=0 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 13 subtable" dx=0 dy=0 dh=0 dv=0
 LCarets2: 1 -2
 EndChar
 
@@ -1432,9 +1433,9 @@ SplineSet
  24 1533 -12 1498 -12 1409 c 1
 EndSplineSet
 Validated: 1
-Position2: "Single Positioning lookup 60 subtable" dx=225 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 61 subtable" dx=225 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 59 subtable" dx=100 dy=0 dh=0 dv=0
 Position2: "Single Positioning lookup 58 subtable" dx=100 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 57 subtable" dx=100 dy=0 dh=0 dv=0
 Substitution2: "Single Substitution lookup 29 subtable" gereshacc.pre
 LCarets2: 1 7
 EndChar
@@ -1459,7 +1460,7 @@ SplineSet
  24 1531 -12 1496 -12 1407 c 1
 EndSplineSet
 Validated: 1
-Position2: "Single Positioning lookup 51 subtable" dx=100 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 52 subtable" dx=100 dy=0 dh=0 dv=0
 LCarets2: 1 57
 EndChar
 
@@ -1492,9 +1493,9 @@ SplineSet
  121 1532 85 1496 85 1408 c 1
 EndSplineSet
 Validated: 1
-Position2: "Single Positioning lookup 60 subtable" dx=225 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 61 subtable" dx=225 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 59 subtable" dx=100 dy=0 dh=0 dv=0
 Position2: "Single Positioning lookup 58 subtable" dx=100 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 57 subtable" dx=100 dy=0 dh=0 dv=0
 Substitution2: "Single Substitution lookup 28 subtable" gershayimacc.pre
 LCarets2: 1 8
 EndChar
@@ -1537,10 +1538,10 @@ SplineSet
  326 1568 287 1627 224 1627 c 0
 EndSplineSet
 Validated: 1
-Position2: "Single Positioning lookup 60 subtable" dx=225 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 61 subtable" dx=225 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 59 subtable" dx=100 dy=0 dh=0 dv=0
 Position2: "Single Positioning lookup 58 subtable" dx=100 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 57 subtable" dx=100 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 53 subtable" dx=50 dy=175 dh=0 dv=0
+Position2: "Single Positioning lookup 54 subtable" dx=50 dy=175 dh=0 dv=0
 LCarets2: 1 0
 EndChar
 
@@ -1605,9 +1606,9 @@ SplineSet
  124 1608 126 1580 126 1551 c 0
 EndSplineSet
 Validated: 1
-Position2: "Single Positioning lookup 60 subtable" dx=225 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 61 subtable" dx=225 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 59 subtable" dx=100 dy=0 dh=0 dv=0
 Position2: "Single Positioning lookup 58 subtable" dx=100 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 57 subtable" dx=100 dy=0 dh=0 dv=0
 LCarets2: 1 9
 EndChar
 
@@ -1641,11 +1642,11 @@ SplineSet
  152 -248 l 1xe8
 EndSplineSet
 Validated: 1
-Position2: "Single Positioning lookup 42 subtable" dx=150 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 41 subtable" dx=298 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 35 subtable" dx=150 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 43 subtable" dx=150 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 42 subtable" dx=298 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 36 subtable" dx=150 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 15 subtable" dx=0 dy=0 dh=0 dv=0
 Position2: "Single Positioning lookup 14 subtable" dx=0 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 13 subtable" dx=0 dy=0 dh=0 dv=0
 EndChar
 
 StartChar: munax
@@ -1673,11 +1674,11 @@ SplineSet
  121 -572 l 1
 EndSplineSet
 Validated: 1
-Position2: "Single Positioning lookup 42 subtable" dx=150 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 41 subtable" dx=298 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 35 subtable" dx=150 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 43 subtable" dx=150 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 42 subtable" dx=298 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 36 subtable" dx=150 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 15 subtable" dx=0 dy=0 dh=0 dv=0
 Position2: "Single Positioning lookup 14 subtable" dx=0 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 13 subtable" dx=0 dy=0 dh=0 dv=0
 LCarets2: 1 1
 EndChar
 
@@ -1706,11 +1707,11 @@ SplineSet
  138 -515 l 1
 EndSplineSet
 Validated: 1
-Position2: "Single Positioning lookup 42 subtable" dx=150 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 41 subtable" dx=298 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 35 subtable" dx=150 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 43 subtable" dx=150 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 42 subtable" dx=298 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 36 subtable" dx=150 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 15 subtable" dx=0 dy=0 dh=0 dv=0
 Position2: "Single Positioning lookup 14 subtable" dx=0 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 13 subtable" dx=0 dy=0 dh=0 dv=0
 LCarets2: 1 -1
 EndChar
 
@@ -1739,11 +1740,11 @@ SplineSet
  -24 -474 12 -440 12 -350 c 1
 EndSplineSet
 Validated: 1
-Position2: "Single Positioning lookup 42 subtable" dx=150 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 41 subtable" dx=298 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 35 subtable" dx=150 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 43 subtable" dx=150 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 42 subtable" dx=298 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 36 subtable" dx=150 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 15 subtable" dx=0 dy=0 dh=0 dv=0
 Position2: "Single Positioning lookup 14 subtable" dx=0 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 13 subtable" dx=0 dy=0 dh=0 dv=0
 LCarets2: 1 -7
 EndChar
 
@@ -1777,11 +1778,11 @@ SplineSet
  74 -478 110 -444 110 -354 c 1
 EndSplineSet
 Validated: 1
-Position2: "Single Positioning lookup 42 subtable" dx=150 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 41 subtable" dx=298 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 35 subtable" dx=150 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 43 subtable" dx=150 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 42 subtable" dx=298 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 36 subtable" dx=150 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 15 subtable" dx=0 dy=0 dh=0 dv=0
 Position2: "Single Positioning lookup 14 subtable" dx=0 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 13 subtable" dx=0 dy=0 dh=0 dv=0
 LCarets2: 1 -8
 EndChar
 
@@ -1814,11 +1815,11 @@ SplineSet
  62 -247 60 -247 58 -247 c 0
 EndSplineSet
 Validated: 1
-Position2: "Single Positioning lookup 42 subtable" dx=150 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 41 subtable" dx=298 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 35 subtable" dx=150 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 43 subtable" dx=150 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 42 subtable" dx=298 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 36 subtable" dx=150 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 15 subtable" dx=0 dy=0 dh=0 dv=0
 Position2: "Single Positioning lookup 14 subtable" dx=0 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 13 subtable" dx=0 dy=0 dh=0 dv=0
 LCarets2: 1 0
 EndChar
 
@@ -1842,9 +1843,9 @@ SplineSet
  0 1232 12 1381 12 1406 c 1
 EndSplineSet
 Validated: 1
-Position2: "Single Positioning lookup 60 subtable" dx=225 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 61 subtable" dx=225 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 59 subtable" dx=100 dy=0 dh=0 dv=0
 Position2: "Single Positioning lookup 58 subtable" dx=100 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 57 subtable" dx=100 dy=0 dh=0 dv=0
 LCarets2: 1 -8
 EndChar
 
@@ -1907,11 +1908,11 @@ SplineSet
  148 -175 l 1xe0
  152 -249 l 1xd0
 EndSplineSet
-Position2: "Single Positioning lookup 42 subtable" dx=150 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 41 subtable" dx=298 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 35 subtable" dx=150 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 43 subtable" dx=150 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 42 subtable" dx=298 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 36 subtable" dx=150 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 15 subtable" dx=0 dy=0 dh=0 dv=0
 Position2: "Single Positioning lookup 14 subtable" dx=0 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 13 subtable" dx=0 dy=0 dh=0 dv=0
 LCarets2: 1 0
 EndChar
 
@@ -1935,9 +1936,9 @@ SplineSet
  138 1295 l 1
 EndSplineSet
 Validated: 1
-Position2: "Single Positioning lookup 60 subtable" dx=225 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 61 subtable" dx=225 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 59 subtable" dx=100 dy=0 dh=0 dv=0
 Position2: "Single Positioning lookup 58 subtable" dx=100 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 57 subtable" dx=100 dy=0 dh=0 dv=0
 LCarets2: 1 8
 EndChar
 
@@ -1961,9 +1962,9 @@ SplineSet
  125 1203 l 1
 EndSplineSet
 Validated: 1
-Position2: "Single Positioning lookup 60 subtable" dx=225 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 61 subtable" dx=225 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 59 subtable" dx=100 dy=0 dh=0 dv=0
 Position2: "Single Positioning lookup 58 subtable" dx=100 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 57 subtable" dx=100 dy=0 dh=0 dv=0
 LCarets2: 1 1
 EndChar
 
@@ -2083,14 +2084,14 @@ SplineSet
  70 -300 39 -333 0 -333 c 256
 EndSplineSet
 Validated: 1
-Position2: "Single Positioning lookup 42 subtable" dx=150 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 41 subtable" dx=298 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 34 subtable" dx=150 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 32 subtable" dx=50 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 30 subtable" dx=127 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 28 subtable" dx=298 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 26 subtable" dx=350 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 14 subtable" dx=0 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 43 subtable" dx=150 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 42 subtable" dx=298 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 35 subtable" dx=150 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 33 subtable" dx=50 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 31 subtable" dx=127 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 29 subtable" dx=298 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 27 subtable" dx=350 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 15 subtable" dx=0 dy=0 dh=0 dv=0
 Substitution2: "Single Substitution lookup 15 subtable" sheva.orphan
 LCarets2: 1 0
 EndChar
@@ -2110,14 +2111,14 @@ LayerCount: 2
 Fore
 Refer: 44 1462 S 1 0 0 1 -116 0 2
 Refer: 38 1456 N 1 0 0 1 234 0 2
-Position2: "Single Positioning lookup 42 subtable" dx=150 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 41 subtable" dx=298 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 34 subtable" dx=150 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 32 subtable" dx=50 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 30 subtable" dx=127 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 28 subtable" dx=298 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 26 subtable" dx=350 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 14 subtable" dx=0 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 43 subtable" dx=150 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 42 subtable" dx=298 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 35 subtable" dx=150 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 33 subtable" dx=50 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 31 subtable" dx=127 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 29 subtable" dx=298 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 27 subtable" dx=350 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 15 subtable" dx=0 dy=0 dh=0 dv=0
 LCarets2: 1 0
 EndChar
 
@@ -2137,14 +2138,14 @@ LayerCount: 2
 Fore
 Refer: 45 1463 S 1 0 0 1 -118 0 2
 Refer: 38 1456 N 1 0 0 1 197 0 2
-Position2: "Single Positioning lookup 42 subtable" dx=150 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 41 subtable" dx=298 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 34 subtable" dx=150 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 32 subtable" dx=50 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 30 subtable" dx=127 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 28 subtable" dx=298 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 26 subtable" dx=350 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 14 subtable" dx=0 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 43 subtable" dx=150 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 42 subtable" dx=298 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 35 subtable" dx=150 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 33 subtable" dx=50 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 31 subtable" dx=127 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 29 subtable" dx=298 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 27 subtable" dx=350 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 15 subtable" dx=0 dy=0 dh=0 dv=0
 LCarets2: 1 1
 EndChar
 
@@ -2165,14 +2166,14 @@ Refer: 46 1464 S 1 0 0 1 -119 0 2
 Refer: 38 1456 N 1 0 0 1 197 0 2
 Substitution2: "'ss04' Style Set 4 in Hebrew lookup 45 subtable" xatafqamats.qatanhafukh
 Substitution2: "'ss01' Style Set 1 in Hebrew lookup 42 subtable" xatafqamats.qatan
-Position2: "Single Positioning lookup 42 subtable" dx=150 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 41 subtable" dx=298 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 34 subtable" dx=150 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 32 subtable" dx=50 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 30 subtable" dx=127 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 28 subtable" dx=298 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 26 subtable" dx=350 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 14 subtable" dx=0 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 43 subtable" dx=150 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 42 subtable" dx=298 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 35 subtable" dx=150 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 33 subtable" dx=50 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 31 subtable" dx=127 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 29 subtable" dx=298 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 27 subtable" dx=350 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 15 subtable" dx=0 dy=0 dh=0 dv=0
 LCarets2: 1 0
 EndChar
 
@@ -2198,16 +2199,16 @@ SplineSet
  70 -300 39 -333 0 -333 c 256
 EndSplineSet
 Validated: 1
-Position2: "Single Positioning lookup 42 subtable" dx=150 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 41 subtable" dx=298 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 34 subtable" dx=150 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 32 subtable" dx=50 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 30 subtable" dx=127 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 28 subtable" dx=298 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 26 subtable" dx=350 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 16 subtable" dx=75 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 15 subtable" dx=125 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 14 subtable" dx=0 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 43 subtable" dx=150 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 42 subtable" dx=298 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 35 subtable" dx=150 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 33 subtable" dx=50 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 31 subtable" dx=127 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 29 subtable" dx=298 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 27 subtable" dx=350 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 17 subtable" dx=75 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 16 subtable" dx=125 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 15 subtable" dx=0 dy=0 dh=0 dv=0
 Substitution2: "Single Substitution lookup 14 subtable" xiriq.orphan
 LCarets2: 1 -40
 EndChar
@@ -2240,20 +2241,20 @@ SplineSet
  -66 -169 -38 -205 -38 -251 c 256
 EndSplineSet
 Validated: 1
-Position2: "Single Positioning lookup 44 subtable" dx=200 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 42 subtable" dx=150 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 41 subtable" dx=298 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 34 subtable" dx=150 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 32 subtable" dx=50 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 30 subtable" dx=127 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 28 subtable" dx=298 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 27 subtable" dx=0 dy=225 dh=0 dv=0
-Position2: "Single Positioning lookup 26 subtable" dx=350 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 20 subtable" dx=125 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 19 subtable" dx=140 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 18 subtable" dx=200 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 17 subtable" dx=275 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 14 subtable" dx=0 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 45 subtable" dx=200 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 43 subtable" dx=150 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 42 subtable" dx=298 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 35 subtable" dx=150 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 33 subtable" dx=50 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 31 subtable" dx=127 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 29 subtable" dx=298 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 28 subtable" dx=0 dy=225 dh=0 dv=0
+Position2: "Single Positioning lookup 27 subtable" dx=350 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 21 subtable" dx=125 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 20 subtable" dx=140 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 19 subtable" dx=200 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 18 subtable" dx=275 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 15 subtable" dx=0 dy=0 dh=0 dv=0
 LCarets2: 1 0
 EndChar
 
@@ -2290,17 +2291,17 @@ SplineSet
  -188 -202 -157 -169 -118 -169 c 256
 EndSplineSet
 Validated: 1
-Position2: "Single Positioning lookup 42 subtable" dx=150 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 41 subtable" dx=298 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 34 subtable" dx=150 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 32 subtable" dx=50 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 30 subtable" dx=127 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 28 subtable" dx=298 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 27 subtable" dx=0 dy=225 dh=0 dv=0
-Position2: "Single Positioning lookup 26 subtable" dx=350 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 22 subtable" dx=125 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 21 subtable" dx=200 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 14 subtable" dx=0 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 43 subtable" dx=150 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 42 subtable" dx=298 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 35 subtable" dx=150 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 33 subtable" dx=50 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 31 subtable" dx=127 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 29 subtable" dx=298 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 28 subtable" dx=0 dy=225 dh=0 dv=0
+Position2: "Single Positioning lookup 27 subtable" dx=350 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 23 subtable" dx=125 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 22 subtable" dx=200 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 15 subtable" dx=0 dy=0 dh=0 dv=0
 LCarets2: 1 0
 EndChar
 
@@ -2327,19 +2328,19 @@ SplineSet
  150 -288 l 1
 EndSplineSet
 Validated: 1
-Position2: "Single Positioning lookup 42 subtable" dx=150 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 41 subtable" dx=298 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 34 subtable" dx=150 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 32 subtable" dx=50 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 30 subtable" dx=127 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 28 subtable" dx=298 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 27 subtable" dx=0 dy=225 dh=0 dv=0
-Position2: "Single Positioning lookup 26 subtable" dx=350 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 20 subtable" dx=125 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 19 subtable" dx=140 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 18 subtable" dx=200 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 17 subtable" dx=275 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 14 subtable" dx=0 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 43 subtable" dx=150 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 42 subtable" dx=298 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 35 subtable" dx=150 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 33 subtable" dx=50 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 31 subtable" dx=127 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 29 subtable" dx=298 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 28 subtable" dx=0 dy=225 dh=0 dv=0
+Position2: "Single Positioning lookup 27 subtable" dx=350 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 21 subtable" dx=125 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 20 subtable" dx=140 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 19 subtable" dx=200 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 18 subtable" dx=275 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 15 subtable" dx=0 dy=0 dh=0 dv=0
 Substitution2: "Single Substitution lookup 36 subtable" patax.furtive
 Substitution2: "Single Substitution lookup 35 subtable" patax.furtive
 LCarets2: 1 0
@@ -2380,19 +2381,19 @@ SplineSet
  -22 -323 -22 -301 -22 -288 c 1
 EndSplineSet
 Validated: 1
-Position2: "Single Positioning lookup 42 subtable" dx=150 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 41 subtable" dx=298 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 34 subtable" dx=150 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 32 subtable" dx=50 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 30 subtable" dx=127 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 28 subtable" dx=298 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 27 subtable" dx=0 dy=225 dh=0 dv=0
-Position2: "Single Positioning lookup 26 subtable" dx=350 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 20 subtable" dx=125 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 19 subtable" dx=140 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 18 subtable" dx=200 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 17 subtable" dx=275 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 14 subtable" dx=0 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 43 subtable" dx=150 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 42 subtable" dx=298 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 35 subtable" dx=150 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 33 subtable" dx=50 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 31 subtable" dx=127 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 29 subtable" dx=298 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 28 subtable" dx=0 dy=225 dh=0 dv=0
+Position2: "Single Positioning lookup 27 subtable" dx=350 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 21 subtable" dx=125 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 20 subtable" dx=140 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 19 subtable" dx=200 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 18 subtable" dx=275 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 15 subtable" dx=0 dy=0 dh=0 dv=0
 LCarets2: 1 0
 EndChar
 
@@ -2414,7 +2415,7 @@ SplineSet
  42 1386 70 1350 70 1304 c 256
  70 1255 39 1222 0 1222 c 256
 EndSplineSet
-Position2: "Single Positioning lookup 48 subtable" dx=275 dy=-15 dh=0 dv=0
+Position2: "Single Positioning lookup 49 subtable" dx=275 dy=-15 dh=0 dv=0
 Substitution2: "AlefXolam subtable" xolam.invis
 LCarets2: 1 -18
 EndChar
@@ -2472,18 +2473,18 @@ SplineSet
  64 -421 34 -453 -4 -453 c 256x5c
 EndSplineSet
 Validated: 1
-Position2: "Single Positioning lookup 42 subtable" dx=150 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 41 subtable" dx=298 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 34 subtable" dx=150 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 32 subtable" dx=50 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 30 subtable" dx=127 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 28 subtable" dx=298 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 27 subtable" dx=0 dy=225 dh=0 dv=0
-Position2: "Single Positioning lookup 26 subtable" dx=350 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 25 subtable" dx=125 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 24 subtable" dx=200 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 23 subtable" dx=300 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 14 subtable" dx=0 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 43 subtable" dx=150 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 42 subtable" dx=298 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 35 subtable" dx=150 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 33 subtable" dx=50 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 31 subtable" dx=127 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 29 subtable" dx=298 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 28 subtable" dx=0 dy=225 dh=0 dv=0
+Position2: "Single Positioning lookup 27 subtable" dx=350 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 26 subtable" dx=125 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 25 subtable" dx=200 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 24 subtable" dx=300 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 15 subtable" dx=0 dy=0 dh=0 dv=0
 LCarets2: 1 0
 EndChar
 
@@ -2505,8 +2506,8 @@ SplineSet
  70 470 39 437 0 437 c 256
 EndSplineSet
 Validated: 1
-Position2: "Single Positioning lookup 66 subtable" dx=60 dy=165 dh=0 dv=0
-Position2: "Single Positioning lookup 64 subtable" dx=76 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 67 subtable" dx=60 dy=165 dh=0 dv=0
+Position2: "Single Positioning lookup 65 subtable" dx=76 dy=0 dh=0 dv=0
 LCarets2: 1 0
 EndChar
 
@@ -2534,18 +2535,18 @@ SplineSet
  36 -572 l 1
 EndSplineSet
 Validated: 1
-Position2: "Single Positioning lookup 42 subtable" dx=150 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 41 subtable" dx=298 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 40 subtable" dx=170 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 39 subtable" dx=383 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 38 subtable" dx=272 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 37 subtable" dx=150 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 36 subtable" dx=176 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 33 subtable" dx=136 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 31 subtable" dx=213 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 29 subtable" dx=319 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 14 subtable" dx=0 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 12 subtable" dx=107 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 43 subtable" dx=150 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 42 subtable" dx=298 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 41 subtable" dx=170 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 40 subtable" dx=383 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 39 subtable" dx=272 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 38 subtable" dx=150 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 37 subtable" dx=176 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 34 subtable" dx=136 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 32 subtable" dx=213 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 30 subtable" dx=319 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 15 subtable" dx=0 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 13 subtable" dx=107 dy=0 dh=0 dv=0
 LCarets2: 1 0
 EndChar
 
@@ -2703,8 +2704,8 @@ SplineSet
  133 1622 l 1
 EndSplineSet
 Validated: 1
-Position2: "Single Positioning lookup 59 subtable" dx=-175 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 56 subtable" dx=-175 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 60 subtable" dx=-175 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 57 subtable" dx=-175 dy=0 dh=0 dv=0
 LCarets2: 1 0
 EndChar
 
@@ -2726,7 +2727,7 @@ SplineSet
  133 -738 l 1
 EndSplineSet
 Validated: 1
-Position2: "Single Positioning lookup 45 subtable" dx=-200 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 46 subtable" dx=-200 dy=0 dh=0 dv=0
 Substitution2: "Single Substitution lookup 6 subtable" lowerdot.no_xazaq
 LCarets2: 1 0
 EndChar
@@ -2801,14 +2802,14 @@ Validated: 1
 Substitution2: "'ss05' Style Set 5 in Hebrew lookup 46 subtable" qamatsqatan.metegqatanhafukh
 Substitution2: "'ss03' Style Set 3 in Hebrew lookup 44 subtable" qamatsqatan.hafukh
 Substitution2: "'ss02' Style Set 2 in Hebrew lookup 43 subtable" qamatsqatan.metegqatan
-Position2: "Single Positioning lookup 42 subtable" dx=150 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 41 subtable" dx=298 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 34 subtable" dx=150 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 32 subtable" dx=50 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 30 subtable" dx=127 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 28 subtable" dx=298 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 26 subtable" dx=350 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 14 subtable" dx=0 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 43 subtable" dx=150 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 42 subtable" dx=298 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 35 subtable" dx=150 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 33 subtable" dx=50 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 31 subtable" dx=127 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 29 subtable" dx=298 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 27 subtable" dx=350 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 15 subtable" dx=0 dy=0 dh=0 dv=0
 EndChar
 
 StartChar: alef
@@ -2864,8 +2865,8 @@ SplineSet
  672 1095 697 1069 738 1059 c 2
  824 1039 l 0xa8
 EndSplineSet
+Position2: "Single Positioning lookup 9 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 8 subtable" dx=100 dy=0 dh=100 dv=0
-Position2: "Single Positioning lookup 7 subtable" dx=100 dy=0 dh=100 dv=0
 Substitution2: "AlefXolam subtable" alef.xolam
 Substitution2: "Single Substitution lookup 10 subtable" alef.con
 LCarets2: 1 90
@@ -2907,8 +2908,8 @@ SplineSet
  714.5 648 703.5 730 683.5 772 c 1
  662.5 813 596.5 814 506.5 814 c 0xd0
 EndSplineSet
+Position2: "Single Positioning lookup 9 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 8 subtable" dx=100 dy=0 dh=100 dv=0
-Position2: "Single Positioning lookup 7 subtable" dx=100 dy=0 dh=100 dv=0
 LCarets2: 1 81
 EndChar
 
@@ -2950,12 +2951,12 @@ SplineSet
  422 1040 458 992 458 905 c 0xc0
  458 828 442 676 442 599 c 0xa0
 EndSplineSet
+Position2: "Single Positioning lookup 9 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 8 subtable" dx=100 dy=0 dh=100 dv=0
-Position2: "Single Positioning lookup 7 subtable" dx=100 dy=0 dh=100 dv=0
+Position2: "Single Positioning lookup 6 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 5 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 4 subtable" dx=100 dy=0 dh=100 dv=0
-Position2: "Single Positioning lookup 3 subtable" dx=100 dy=0 dh=100 dv=0
-Position2: "Single Positioning lookup 1 subtable" dx=100 dy=0 dh=100 dv=0
+Position2: "Single Positioning lookup 2 subtable" dx=100 dy=0 dh=100 dv=0
 LCarets2: 1 54
 EndChar
 
@@ -2993,8 +2994,8 @@ SplineSet
  801.5 808 747.5 844 683.5 736 c 0
  659.5 698 648.5 651 648.5 596 c 0xd0
 EndSplineSet
+Position2: "Single Positioning lookup 9 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 8 subtable" dx=100 dy=0 dh=100 dv=0
-Position2: "Single Positioning lookup 7 subtable" dx=100 dy=0 dh=100 dv=0
 LCarets2: 1 73
 EndChar
 
@@ -3041,8 +3042,8 @@ SplineSet
  352 461 l 5
  320 440 301 360 301 293 c 4
 EndSplineSet
+Position2: "Single Positioning lookup 9 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 8 subtable" dx=100 dy=0 dh=100 dv=0
-Position2: "Single Positioning lookup 7 subtable" dx=100 dy=0 dh=100 dv=0
 LCarets2: 1 88
 EndChar
 
@@ -3079,13 +3080,13 @@ SplineSet
  147 1110 157 1111 168 1112 c 1
  173 1072 214 1056 274 1056 c 1
 EndSplineSet
+Position2: "Single Positioning lookup 9 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 8 subtable" dx=100 dy=0 dh=100 dv=0
-Position2: "Single Positioning lookup 7 subtable" dx=100 dy=0 dh=100 dv=0
+Position2: "Single Positioning lookup 6 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 5 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 4 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 3 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 2 subtable" dx=100 dy=0 dh=100 dv=0
-Position2: "Single Positioning lookup 1 subtable" dx=100 dy=0 dh=100 dv=0
 LCarets2: 1 39
 EndChar
 
@@ -3125,12 +3126,12 @@ SplineSet
  522 992 539 948 539 895 c 0
  539 844 523 786 484 736 c 1xe0
 EndSplineSet
+Position2: "Single Positioning lookup 9 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 8 subtable" dx=100 dy=0 dh=100 dv=0
-Position2: "Single Positioning lookup 7 subtable" dx=100 dy=0 dh=100 dv=0
+Position2: "Single Positioning lookup 6 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 5 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 4 subtable" dx=100 dy=0 dh=100 dv=0
-Position2: "Single Positioning lookup 3 subtable" dx=100 dy=0 dh=100 dv=0
-Position2: "Single Positioning lookup 1 subtable" dx=100 dy=0 dh=100 dv=0
+Position2: "Single Positioning lookup 2 subtable" dx=100 dy=0 dh=100 dv=0
 LCarets2: 1 46
 EndChar
 
@@ -3176,8 +3177,8 @@ SplineSet
  932 939 932 938 932 937 c 1xe0
  932 782 855 806 855 607 c 0xc4
 EndSplineSet
+Position2: "Single Positioning lookup 9 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 8 subtable" dx=100 dy=0 dh=100 dv=0
-Position2: "Single Positioning lookup 7 subtable" dx=100 dy=0 dh=100 dv=0
 LCarets2: 1 91
 EndChar
 
@@ -3220,8 +3221,8 @@ SplineSet
  251.5 148 181.5 387 181.5 565 c 0
  181.5 651 196.5 724 231.5 814 c 1xce
 EndSplineSet
+Position2: "Single Positioning lookup 9 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 8 subtable" dx=100 dy=0 dh=100 dv=0
-Position2: "Single Positioning lookup 7 subtable" dx=100 dy=0 dh=100 dv=0
 LCarets2: 1 85
 EndChar
 
@@ -3258,13 +3259,13 @@ SplineSet
  399 795 l 2
  399 637 348 533 246 480 c 1xa0
 EndSplineSet
+Position2: "Single Positioning lookup 9 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 8 subtable" dx=100 dy=0 dh=100 dv=0
-Position2: "Single Positioning lookup 7 subtable" dx=100 dy=0 dh=100 dv=0
+Position2: "Single Positioning lookup 6 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 5 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 4 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 3 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 2 subtable" dx=100 dy=0 dh=100 dv=0
-Position2: "Single Positioning lookup 1 subtable" dx=100 dy=0 dh=100 dv=0
 LCarets2: 1 36
 EndChar
 
@@ -3301,8 +3302,8 @@ SplineSet
  764 887 757 864 743 848 c 1
  711 800 l 1xc0
 EndSplineSet
+Position2: "Single Positioning lookup 9 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 8 subtable" dx=100 dy=0 dh=100 dv=0
-Position2: "Single Positioning lookup 7 subtable" dx=100 dy=0 dh=100 dv=0
 LCarets2: 1 72
 EndChar
 
@@ -3339,8 +3340,8 @@ SplineSet
  524.5 240 l 1
  683.5 240 749.5 308 749.5 507 c 1
 EndSplineSet
+Position2: "Single Positioning lookup 9 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 8 subtable" dx=100 dy=0 dh=100 dv=0
-Position2: "Single Positioning lookup 7 subtable" dx=100 dy=0 dh=100 dv=0
 LCarets2: 1 74
 EndChar
 
@@ -3398,8 +3399,8 @@ SplineSet
  219 1215 l 2
  210 1180 205 1154 205 1137 c 0
 EndSplineSet
+Position2: "Single Positioning lookup 9 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 8 subtable" dx=100 dy=0 dh=100 dv=0
-Position2: "Single Positioning lookup 7 subtable" dx=100 dy=0 dh=100 dv=0
 LCarets2: 1 67
 EndChar
 
@@ -3441,8 +3442,8 @@ SplineSet
  737 810 678 813 590 814 c 2
  381 814 l 1
 EndSplineSet
+Position2: "Single Positioning lookup 9 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 8 subtable" dx=100 dy=0 dh=100 dv=0
-Position2: "Single Positioning lookup 7 subtable" dx=100 dy=0 dh=100 dv=0
 LCarets2: 1 83
 EndChar
 
@@ -3490,8 +3491,8 @@ SplineSet
  419.5 859 429.5 838 450.5 825 c 1
  561.5 887 621.5 968 631.5 1069 c 1x98
 EndSplineSet
+Position2: "Single Positioning lookup 9 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 8 subtable" dx=100 dy=0 dh=100 dv=0
-Position2: "Single Positioning lookup 7 subtable" dx=100 dy=0 dh=100 dv=0
 LCarets2: 1 89
 EndChar
 
@@ -3527,12 +3528,12 @@ SplineSet
  223 -345 l 1
  223 542 l 1xc4
 EndSplineSet
+Position2: "Single Positioning lookup 9 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 8 subtable" dx=100 dy=0 dh=100 dv=0
-Position2: "Single Positioning lookup 7 subtable" dx=100 dy=0 dh=100 dv=0
+Position2: "Single Positioning lookup 6 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 5 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 4 subtable" dx=100 dy=0 dh=100 dv=0
-Position2: "Single Positioning lookup 3 subtable" dx=100 dy=0 dh=100 dv=0
-Position2: "Single Positioning lookup 1 subtable" dx=100 dy=0 dh=100 dv=0
+Position2: "Single Positioning lookup 2 subtable" dx=100 dy=0 dh=100 dv=0
 LCarets2: 1 36
 EndChar
 
@@ -3573,12 +3574,12 @@ SplineSet
  475 1047 521 1003 521 919 c 0xc0
  521 820 485 658 485 559 c 0x88
 EndSplineSet
+Position2: "Single Positioning lookup 9 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 8 subtable" dx=100 dy=0 dh=100 dv=0
-Position2: "Single Positioning lookup 7 subtable" dx=100 dy=0 dh=100 dv=0
+Position2: "Single Positioning lookup 6 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 5 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 4 subtable" dx=100 dy=0 dh=100 dv=0
-Position2: "Single Positioning lookup 3 subtable" dx=100 dy=0 dh=100 dv=0
-Position2: "Single Positioning lookup 1 subtable" dx=100 dy=0 dh=100 dv=0
+Position2: "Single Positioning lookup 2 subtable" dx=100 dy=0 dh=100 dv=0
 LCarets2: 1 47
 EndChar
 
@@ -3617,8 +3618,8 @@ SplineSet
  576 204 l 2
  740 204 822 295 822 502 c 0
 EndSplineSet
+Position2: "Single Positioning lookup 9 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 8 subtable" dx=100 dy=0 dh=100 dv=0
-Position2: "Single Positioning lookup 7 subtable" dx=100 dy=0 dh=100 dv=0
 LCarets2: 1 87
 EndChar
 
@@ -3674,8 +3675,8 @@ EndSplineSet
 Substitution2: "Single Substitution lookup 33 subtable" ayin.alt
 Substitution2: "Single Substitution lookup 32 subtable" ayin.alt
 Substitution2: "Single Substitution lookup 31 subtable" ayin.alt
+Position2: "Single Positioning lookup 9 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 8 subtable" dx=100 dy=0 dh=100 dv=0
-Position2: "Single Positioning lookup 7 subtable" dx=100 dy=0 dh=100 dv=0
 LCarets2: 1 78
 EndChar
 
@@ -3720,8 +3721,8 @@ SplineSet
  393 428 l 2
  393 403 382 390 359 390 c 0
 EndSplineSet
+Position2: "Single Positioning lookup 9 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 8 subtable" dx=100 dy=0 dh=100 dv=0
-Position2: "Single Positioning lookup 7 subtable" dx=100 dy=0 dh=100 dv=0
 LCarets2: 1 73
 EndChar
 
@@ -3768,8 +3769,8 @@ SplineSet
  394 511 l 2
  394 490 392 459 369 459 c 0
 EndSplineSet
+Position2: "Single Positioning lookup 9 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 8 subtable" dx=100 dy=0 dh=100 dv=0
-Position2: "Single Positioning lookup 7 subtable" dx=100 dy=0 dh=100 dv=0
 LCarets2: 1 75
 EndChar
 
@@ -3819,8 +3820,8 @@ SplineSet
  906 1004 918 967 918 924 c 0
  918 869 898 805 858 754 c 1x50
 EndSplineSet
+Position2: "Single Positioning lookup 9 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 8 subtable" dx=100 dy=0 dh=100 dv=0
-Position2: "Single Positioning lookup 7 subtable" dx=100 dy=0 dh=100 dv=0
 LCarets2: 1 71
 EndChar
 
@@ -3875,8 +3876,8 @@ SplineSet
  321 729 321 732 321 734 c 0
  321 794 296 814 233 814 c 0xb0
 EndSplineSet
+Position2: "Single Positioning lookup 9 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 8 subtable" dx=100 dy=0 dh=100 dv=0
-Position2: "Single Positioning lookup 7 subtable" dx=100 dy=0 dh=100 dv=0
 LCarets2: 1 75
 EndChar
 
@@ -3924,8 +3925,8 @@ SplineSet
  259.5 -267 l 2
  259.5 -290 217.5 -318 172.5 -345 c 1
 EndSplineSet
+Position2: "Single Positioning lookup 9 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 8 subtable" dx=100 dy=0 dh=100 dv=0
-Position2: "Single Positioning lookup 7 subtable" dx=100 dy=0 dh=100 dv=0
 LCarets2: 1 88
 EndChar
 
@@ -3962,8 +3963,8 @@ SplineSet
  806 80 l 2
  806 39 783 6 736 -19 c 1
 EndSplineSet
+Position2: "Single Positioning lookup 9 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 8 subtable" dx=100 dy=0 dh=100 dv=0
-Position2: "Single Positioning lookup 7 subtable" dx=100 dy=0 dh=100 dv=0
 LCarets2: 1 72
 EndChar
 
@@ -4021,8 +4022,8 @@ SplineSet
  1172 1030 1204 984 1204 915 c 0
  1204 728 940 549 842 0 c 1xdc
 EndSplineSet
+Position2: "Single Positioning lookup 9 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 8 subtable" dx=100 dy=0 dh=100 dv=0
-Position2: "Single Positioning lookup 7 subtable" dx=100 dy=0 dh=100 dv=0
 LCarets2: 1 104
 EndChar
 
@@ -4072,8 +4073,8 @@ SplineSet
  953 107 l 2
  953 49 929 8 879 -17 c 1xe8
 EndSplineSet
+Position2: "Single Positioning lookup 9 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 8 subtable" dx=100 dy=0 dh=100 dv=0
-Position2: "Single Positioning lookup 7 subtable" dx=100 dy=0 dh=100 dv=0
 LCarets2: 1 91
 EndChar
 
@@ -4559,8 +4560,8 @@ SplineSet
  781 48 761 72 761 119 c 0
 EndSplineSet
 Validated: 1
+Position2: "Single Positioning lookup 9 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 8 subtable" dx=100 dy=0 dh=100 dv=0
-Position2: "Single Positioning lookup 7 subtable" dx=100 dy=0 dh=100 dv=0
 LCarets2: 1 93
 EndChar
 
@@ -4603,9 +4604,9 @@ SplineSet
  114 1307 37 1208 0 1188 c 1
 EndSplineSet
 Validated: 1
-Position2: "Single Positioning lookup 60 subtable" dx=225 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 61 subtable" dx=225 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 59 subtable" dx=100 dy=0 dh=0 dv=0
 Position2: "Single Positioning lookup 58 subtable" dx=100 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 57 subtable" dx=100 dy=0 dh=0 dv=0
 LCarets2: 1 0
 EndChar
 
@@ -4703,8 +4704,8 @@ SplineSet
  715 1032 858 1067 858 937 c 0
  858 792 685 643 685 282 c 0xb8
 EndSplineSet
+Position2: "Single Positioning lookup 9 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 8 subtable" dx=100 dy=0 dh=100 dv=0
-Position2: "Single Positioning lookup 7 subtable" dx=100 dy=0 dh=100 dv=0
 LCarets2: 1 77
 EndChar
 
@@ -5054,8 +5055,8 @@ Refer: 55 1473 N 1 0 0 1 679.5 0 2
 Fore
 Refer: 87 1513 N 1 0 0 1 -25.5 0 3
 Refer: 55 1473 S 1 0 0 1 1019.5 0 2
+Position2: "Single Positioning lookup 9 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 8 subtable" dx=100 dy=0 dh=100 dv=0
-Position2: "Single Positioning lookup 7 subtable" dx=100 dy=0 dh=100 dv=0
 Ligature2: "ccmp02ShinDotAndSinDot subtable" shin shindot
 LCarets2: 1 0
 EndChar
@@ -5080,8 +5081,8 @@ Refer: 56 1474 N 1 0 0 1 705 0 2
 Fore
 Refer: 87 1513 N 1 0 0 1 0 0 3
 Refer: 56 1474 N 1 0 0 1 318 3 2
+Position2: "Single Positioning lookup 9 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 8 subtable" dx=100 dy=0 dh=100 dv=0
-Position2: "Single Positioning lookup 7 subtable" dx=100 dy=0 dh=100 dv=0
 Ligature2: "ccmp02ShinDotAndSinDot subtable" shin sindot
 LCarets2: 1 0
 EndChar
@@ -5108,8 +5109,8 @@ Fore
 Refer: 55 1473 N 1 0 0 1 1009.5 0 2
 Refer: 50 1468 N 1 0 0 1 727.5 -9 2
 Refer: 87 1513 N 1 0 0 1 -25.5 0 3
+Position2: "Single Positioning lookup 9 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 8 subtable" dx=100 dy=0 dh=100 dv=0
-Position2: "Single Positioning lookup 7 subtable" dx=100 dy=0 dh=100 dv=0
 Ligature2: "ccmp03Dageshes subtable" trueshin dagesh
 Ligature2: "ccmp02ShinDotAndSinDot subtable" shindagesh shindot
 LCarets2: 1 0
@@ -5137,8 +5138,8 @@ Fore
 Refer: 56 1474 N 1 0 0 1 318 3 2
 Refer: 50 1468 S 1 0 0 1 743 -9 2
 Refer: 87 1513 N 1 0 0 1 0 0 3
+Position2: "Single Positioning lookup 9 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 8 subtable" dx=100 dy=0 dh=100 dv=0
-Position2: "Single Positioning lookup 7 subtable" dx=100 dy=0 dh=100 dv=0
 Ligature2: "ccmp03Dageshes subtable" sin dagesh
 Ligature2: "ccmp02ShinDotAndSinDot subtable" shindagesh sindot
 LCarets2: 1 0
@@ -5196,8 +5197,8 @@ Refer: 50 1468 N 1 0 0 1 695 -449 2
 Fore
 Refer: 62 1488 N 1 0 0 1 0 0 3
 Refer: 50 1468 S 1 0 0 1 588 -437 2
+Position2: "Single Positioning lookup 9 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 8 subtable" dx=100 dy=0 dh=100 dv=0
-Position2: "Single Positioning lookup 7 subtable" dx=100 dy=0 dh=100 dv=0
 Ligature2: "ccmp03Dageshes subtable" alef dagesh
 LCarets2: 1 0
 EndChar
@@ -5222,8 +5223,8 @@ Refer: 50 1468 N 1 0 0 1 479 0 2
 Fore
 Refer: 63 1489 N 1 0 0 1 0 0 3
 Refer: 50 1468 N 1 0 0 1 481 0 2
+Position2: "Single Positioning lookup 9 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 8 subtable" dx=100 dy=0 dh=100 dv=0
-Position2: "Single Positioning lookup 7 subtable" dx=100 dy=0 dh=100 dv=0
 Ligature2: "ccmp03Dageshes subtable" bet dagesh
 EndChar
 
@@ -5248,12 +5249,12 @@ Refer: 50 1468 N 1 0 0 1 242 0 2
 Fore
 Refer: 64 1490 N 1 0 0 1 0 0 3
 Refer: 50 1468 S 1 0 0 1 224 0 2
+Position2: "Single Positioning lookup 9 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 8 subtable" dx=100 dy=0 dh=100 dv=0
-Position2: "Single Positioning lookup 7 subtable" dx=100 dy=0 dh=100 dv=0
+Position2: "Single Positioning lookup 6 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 5 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 4 subtable" dx=100 dy=0 dh=100 dv=0
-Position2: "Single Positioning lookup 3 subtable" dx=100 dy=0 dh=100 dv=0
-Position2: "Single Positioning lookup 1 subtable" dx=100 dy=0 dh=100 dv=0
+Position2: "Single Positioning lookup 2 subtable" dx=100 dy=0 dh=100 dv=0
 Ligature2: "ccmp03Dageshes subtable" gimel dagesh
 LCarets2: 1 0
 EndChar
@@ -5279,8 +5280,8 @@ Refer: 50 1468 N 1 0 0 1 381 0 2
 Fore
 Refer: 65 1491 N 1 0 0 1 0 0 3
 Refer: 50 1468 N 1 0 0 1 347.5 0 2
+Position2: "Single Positioning lookup 9 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 8 subtable" dx=100 dy=0 dh=100 dv=0
-Position2: "Single Positioning lookup 7 subtable" dx=100 dy=0 dh=100 dv=0
 Ligature2: "ccmp03Dageshes subtable" dalet dagesh
 LCarets2: 1 0
 EndChar
@@ -5305,8 +5306,8 @@ Refer: 50 1468 N 1 0 0 1 588 0 2
 Fore
 Refer: 66 1492 N 1 0 0 1 0 0 2
 Refer: 50 1468 S 1 0 0 1 552 0 2
+Position2: "Single Positioning lookup 9 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 8 subtable" dx=100 dy=0 dh=100 dv=0
-Position2: "Single Positioning lookup 7 subtable" dx=100 dy=0 dh=100 dv=0
 Ligature2: "ccmp03Dageshes subtable" he dagesh
 EndChar
 
@@ -5333,13 +5334,13 @@ Refer: 50 1468 N 1 0 0 1 124 0 2
 Fore
 Refer: 67 1493 N 1 0 0 1 0 0 2
 Refer: 50 1468 N 1 0 0 1 162 0 2
+Position2: "Single Positioning lookup 9 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 8 subtable" dx=100 dy=0 dh=100 dv=0
-Position2: "Single Positioning lookup 7 subtable" dx=100 dy=0 dh=100 dv=0
+Position2: "Single Positioning lookup 6 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 5 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 4 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 3 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 2 subtable" dx=100 dy=0 dh=100 dv=0
-Position2: "Single Positioning lookup 1 subtable" dx=100 dy=0 dh=100 dv=0
 Ligature2: "ccmp03Dageshes subtable" vav dagesh
 LCarets2: 1 0
 EndChar
@@ -5366,12 +5367,12 @@ Refer: 50 1468 N 1 0 0 1 53 145 2
 Fore
 Refer: 68 1494 N 1 0 0 1 62 0 2
 Refer: 50 1468 N 1 0 0 1 125 25 2
+Position2: "Single Positioning lookup 9 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 8 subtable" dx=100 dy=0 dh=100 dv=0
-Position2: "Single Positioning lookup 7 subtable" dx=100 dy=0 dh=100 dv=0
+Position2: "Single Positioning lookup 6 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 5 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 4 subtable" dx=100 dy=0 dh=100 dv=0
-Position2: "Single Positioning lookup 3 subtable" dx=100 dy=0 dh=100 dv=0
-Position2: "Single Positioning lookup 1 subtable" dx=100 dy=0 dh=100 dv=0
+Position2: "Single Positioning lookup 2 subtable" dx=100 dy=0 dh=100 dv=0
 Ligature2: "ccmp03Dageshes subtable" zayin dagesh
 LCarets2: 1 0
 EndChar
@@ -5396,8 +5397,8 @@ Refer: 50 1468 N 1 0 0 1 626 30 2
 Fore
 Refer: 70 1496 N 1 0 0 1 0 0 3
 Refer: 50 1468 S 1 0 0 1 639 30 2
+Position2: "Single Positioning lookup 9 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 8 subtable" dx=100 dy=0 dh=100 dv=0
-Position2: "Single Positioning lookup 7 subtable" dx=100 dy=0 dh=100 dv=0
 Ligature2: "ccmp03Dageshes subtable" tet dagesh
 EndChar
 
@@ -5424,13 +5425,13 @@ Refer: 50 1468 N 1 0 0 1 115.667 137 2
 Fore
 Refer: 71 1497 N 1 0 0 1 -7.8125e-006 0 2
 Refer: 50 1468 S 1 0 0 1 133 132 2
+Position2: "Single Positioning lookup 9 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 8 subtable" dx=100 dy=0 dh=100 dv=0
-Position2: "Single Positioning lookup 7 subtable" dx=100 dy=0 dh=100 dv=0
+Position2: "Single Positioning lookup 6 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 5 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 4 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 3 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 2 subtable" dx=100 dy=0 dh=100 dv=0
-Position2: "Single Positioning lookup 1 subtable" dx=100 dy=0 dh=100 dv=0
 Ligature2: "ccmp03Dageshes subtable" yod dagesh
 LCarets2: 1 0
 EndChar
@@ -5453,8 +5454,8 @@ Refer: 50 1468 N 1 0 0 1 359 0 2
 Fore
 Refer: 72 1498 N 1 0 0 1 0 0 3
 Refer: 50 1468 N 1 0 0 1 371 0 2
+Position2: "Single Positioning lookup 9 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 8 subtable" dx=100 dy=0 dh=100 dv=0
-Position2: "Single Positioning lookup 7 subtable" dx=100 dy=0 dh=100 dv=0
 Ligature2: "ccmp03Dageshes subtable" finalkaf dagesh
 EndChar
 
@@ -5478,8 +5479,8 @@ Refer: 50 1468 N 1 0 0 1 478 0 2
 Fore
 Refer: 73 1499 N 1 0 0 1 0 0 3
 Refer: 50 1468 N 1 0 0 1 483 0 2
+Position2: "Single Positioning lookup 9 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 8 subtable" dx=100 dy=0 dh=100 dv=0
-Position2: "Single Positioning lookup 7 subtable" dx=100 dy=0 dh=100 dv=0
 Ligature2: "ccmp03Dageshes subtable" kaf dagesh
 EndChar
 
@@ -5507,8 +5508,8 @@ Refer: 50 1468 N 1 0 0 1 415 50 2
 Fore
 Refer: 74 1500 N 1 0 0 1 0 0 3
 Refer: 50 1468 N 1 0 0 1 482 50 2
+Position2: "Single Positioning lookup 9 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 8 subtable" dx=100 dy=0 dh=100 dv=0
-Position2: "Single Positioning lookup 7 subtable" dx=100 dy=0 dh=100 dv=0
 Ligature2: "ccmp03Dageshes subtable" lamed dagesh
 EndChar
 
@@ -5532,8 +5533,8 @@ Refer: 50 1468 N 1 0 0 1 625 0 2
 Fore
 Refer: 76 1502 N 1 0 0 1 0 0 3
 Refer: 50 1468 N 1 0 0 1 625 0 2
+Position2: "Single Positioning lookup 9 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 8 subtable" dx=100 dy=0 dh=100 dv=0
-Position2: "Single Positioning lookup 7 subtable" dx=100 dy=0 dh=100 dv=0
 Ligature2: "ccmp03Dageshes subtable" mem dagesh
 LCarets2: 1 0
 EndChar
@@ -5559,12 +5560,12 @@ Refer: 50 1468 N 1 0 0 1 237 0 2
 Fore
 Refer: 78 1504 N 1 0 0 1 0 0 3
 Refer: 50 1468 N 1 0 0 1 234 0 2
+Position2: "Single Positioning lookup 9 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 8 subtable" dx=100 dy=0 dh=100 dv=0
-Position2: "Single Positioning lookup 7 subtable" dx=100 dy=0 dh=100 dv=0
+Position2: "Single Positioning lookup 6 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 5 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 4 subtable" dx=100 dy=0 dh=100 dv=0
-Position2: "Single Positioning lookup 3 subtable" dx=100 dy=0 dh=100 dv=0
-Position2: "Single Positioning lookup 1 subtable" dx=100 dy=0 dh=100 dv=0
+Position2: "Single Positioning lookup 2 subtable" dx=100 dy=0 dh=100 dv=0
 Ligature2: "ccmp03Dageshes subtable" nun dagesh
 LCarets2: 1 0
 EndChar
@@ -5589,8 +5590,8 @@ Refer: 50 1468 N 1 0 0 1 603 30 2
 Fore
 Refer: 79 1505 N 1 0 0 1 0 0 3
 Refer: 50 1468 S 1 0 0 1 533 30 2
+Position2: "Single Positioning lookup 9 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 8 subtable" dx=100 dy=0 dh=100 dv=0
-Position2: "Single Positioning lookup 7 subtable" dx=100 dy=0 dh=100 dv=0
 Ligature2: "ccmp03Dageshes subtable" samekh dagesh
 LCarets2: 1 0
 EndChar
@@ -5613,8 +5614,8 @@ Refer: 50 1468 N 1 0 0 1 557 -49 2
 Fore
 Refer: 81 1507 N 1 0 0 1 0 0 3
 Refer: 50 1468 S 1 0 0 1 542 -49 2
+Position2: "Single Positioning lookup 9 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 8 subtable" dx=100 dy=0 dh=100 dv=0
-Position2: "Single Positioning lookup 7 subtable" dx=100 dy=0 dh=100 dv=0
 Ligature2: "ccmp03Dageshes subtable" finalpe dagesh
 EndChar
 
@@ -5639,8 +5640,8 @@ Refer: 50 1468 N 1 0 0 1 645 -14 2
 Fore
 Refer: 82 1508 N 1 0 0 1 0 0 3
 Refer: 50 1468 S 1 0 0 1 566 13 2
+Position2: "Single Positioning lookup 9 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 8 subtable" dx=100 dy=0 dh=100 dv=0
-Position2: "Single Positioning lookup 7 subtable" dx=100 dy=0 dh=100 dv=0
 Ligature2: "ccmp03Dageshes subtable" pe dagesh
 LCarets2: 1 0
 EndChar
@@ -5665,8 +5666,8 @@ Refer: 50 1468 S 1 0 0 1 244 -156 2
 Fore
 Refer: 84 1510 N 1 0 0 1 0 0 2
 Refer: 50 1468 S 1 0 0 1 201 -117 2
+Position2: "Single Positioning lookup 9 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 8 subtable" dx=100 dy=0 dh=100 dv=0
-Position2: "Single Positioning lookup 7 subtable" dx=100 dy=0 dh=100 dv=0
 Ligature2: "ccmp03Dageshes subtable" tsadi dagesh
 LCarets2: 1 0
 EndChar
@@ -5691,8 +5692,8 @@ Refer: 50 1468 N 1 0 0 1 560 25 2
 Fore
 Refer: 85 1511 N 1 0 0 1 0 0 3
 Refer: 50 1468 S 1 0 0 1 493 65 2
+Position2: "Single Positioning lookup 9 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 8 subtable" dx=100 dy=0 dh=100 dv=0
-Position2: "Single Positioning lookup 7 subtable" dx=100 dy=0 dh=100 dv=0
 Ligature2: "ccmp03Dageshes subtable" qof dagesh
 EndChar
 
@@ -5717,8 +5718,8 @@ Refer: 50 1468 N 1 0 0 1 424 0 2
 Fore
 Refer: 86 1512 N 1 0 0 1 0 0 3
 Refer: 50 1468 N 1 0 0 1 426 0 2
+Position2: "Single Positioning lookup 9 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 8 subtable" dx=100 dy=0 dh=100 dv=0
-Position2: "Single Positioning lookup 7 subtable" dx=100 dy=0 dh=100 dv=0
 Ligature2: "ccmp03Dageshes subtable" resh dagesh
 EndChar
 
@@ -5742,8 +5743,8 @@ Refer: 50 1468 N 1 0 0 1 882 0 2
 Fore
 Refer: 87 1513 N 1 0 0 1 0 0 3
 Refer: 50 1468 S 1 0 0 1 754 -9 2
+Position2: "Single Positioning lookup 9 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 8 subtable" dx=100 dy=0 dh=100 dv=0
-Position2: "Single Positioning lookup 7 subtable" dx=100 dy=0 dh=100 dv=0
 Ligature2: "ccmp03Dageshes subtable" shin dagesh
 LCarets2: 1 0
 EndChar
@@ -5768,8 +5769,8 @@ Refer: 50 1468 N 1 0 0 1 686 0 2
 Fore
 Refer: 88 1514 N 1 0 0 1 0 0 3
 Refer: 50 1468 S 1 0 0 1 614 0 2
+Position2: "Single Positioning lookup 9 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 8 subtable" dx=100 dy=0 dh=100 dv=0
-Position2: "Single Positioning lookup 7 subtable" dx=100 dy=0 dh=100 dv=0
 Ligature2: "ccmp03Dageshes subtable" tav dagesh
 LCarets2: 1 0
 EndChar
@@ -5795,13 +5796,13 @@ LayerCount: 2
 Fore
 Refer: 67 1493 N 1 0 0 1 -5.5 0 2
 Refer: 47 1465 N 1 0 0 1 363.5 -15 2
+Position2: "Single Positioning lookup 9 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 8 subtable" dx=100 dy=0 dh=100 dv=0
-Position2: "Single Positioning lookup 7 subtable" dx=100 dy=0 dh=100 dv=0
+Position2: "Single Positioning lookup 6 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 5 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 4 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 3 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 2 subtable" dx=100 dy=0 dh=100 dv=0
-Position2: "Single Positioning lookup 1 subtable" dx=100 dy=0 dh=100 dv=0
 Ligature2: "ccmp01Misc subtable" vav xolam
 LCarets2: 1 0
 EndChar
@@ -5978,8 +5979,8 @@ Refer: 38 1456 N 1 0 0 1 359 810 2
 Fore
 Refer: 72 1498 N 1 0 0 1 0 0 3
 Refer: 38 1456 S 1 0 0 1 391 810 2
+Position2: "Single Positioning lookup 9 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 8 subtable" dx=100 dy=0 dh=100 dv=0
-Position2: "Single Positioning lookup 7 subtable" dx=100 dy=0 dh=100 dv=0
 Ligature2: "ccmp01Misc subtable" finalkaf sheva
 LCarets2: 1 0
 EndChar
@@ -6002,8 +6003,8 @@ Refer: 46 1464 N 1 0 0 1 339 810 2
 Fore
 Refer: 72 1498 N 1 0 0 1 0 0 3
 Refer: 46 1464 N 1 0 0 1 351 810 2
+Position2: "Single Positioning lookup 9 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 8 subtable" dx=100 dy=0 dh=100 dv=0
-Position2: "Single Positioning lookup 7 subtable" dx=100 dy=0 dh=100 dv=0
 Ligature2: "ccmp01Misc subtable" finalkaf qamats
 LCarets2: 1 0
 EndChar
@@ -6039,9 +6040,9 @@ Fore
 Refer: 44 1462 N 1 0 0 1 -174 0 2
 Refer: 51 1469 N 1 0 0 1 118 -2 2
 Refer: 38 1456 N 1 0 0 1 291 0 2
-Position2: "Single Positioning lookup 42 subtable" dx=150 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 41 subtable" dx=298 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 14 subtable" dx=0 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 43 subtable" dx=150 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 42 subtable" dx=298 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 15 subtable" dx=0 dy=0 dh=0 dv=0
 Ligature2: "ccmp01Misc subtable" xatafsegol zerojoin meteg
 LCarets2: 1 0
 EndChar
@@ -6061,9 +6062,9 @@ Fore
 Refer: 45 1463 S 1 0 0 1 -176 2 2
 Refer: 51 1469 N 1 0 0 1 82 -2 2
 Refer: 38 1456 N 1 0 0 1 257 0 2
-Position2: "Single Positioning lookup 42 subtable" dx=150 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 41 subtable" dx=298 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 14 subtable" dx=0 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 43 subtable" dx=150 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 42 subtable" dx=298 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 15 subtable" dx=0 dy=0 dh=0 dv=0
 Ligature2: "ccmp01Misc subtable" xatafpatax zerojoin meteg
 LCarets2: 2 1 0
 EndChar
@@ -6083,9 +6084,9 @@ Fore
 Refer: 46 1464 N 1 0 0 1 -178 4 2
 Refer: 51 1469 S 1 0 0 1 82 -3 2
 Refer: 38 1456 N 1 0 0 1 257 0 2
-Position2: "Single Positioning lookup 42 subtable" dx=150 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 41 subtable" dx=298 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 14 subtable" dx=0 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 43 subtable" dx=150 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 42 subtable" dx=298 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 15 subtable" dx=0 dy=0 dh=0 dv=0
 Ligature2: "ccmp01Misc subtable" xatafqamats zerojoin meteg
 LCarets2: 1 0
 EndChar
@@ -9435,14 +9436,14 @@ LayerCount: 2
 Fore
 Refer: 38 1456 S 1 0 0 1 197 0 2
 Refer: 61 1479 N 1 0 0 1 -116 -10 2
-Position2: "Single Positioning lookup 42 subtable" dx=150 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 41 subtable" dx=298 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 34 subtable" dx=150 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 32 subtable" dx=50 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 30 subtable" dx=127 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 28 subtable" dx=298 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 26 subtable" dx=350 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 14 subtable" dx=0 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 43 subtable" dx=150 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 42 subtable" dx=298 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 35 subtable" dx=150 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 33 subtable" dx=50 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 31 subtable" dx=127 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 29 subtable" dx=298 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 27 subtable" dx=350 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 15 subtable" dx=0 dy=0 dh=0 dv=0
 EndChar
 
 StartChar: sheva.orphan
@@ -9479,9 +9480,9 @@ AnchorPoint: "A23_impo" 0 0 mark 0
 LayerCount: 2
 Fore
 Refer: 8 1426 N 1 0 0 1 0 0 2
-Position2: "Single Positioning lookup 60 subtable" dx=225 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 61 subtable" dx=225 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 59 subtable" dx=100 dy=0 dh=0 dv=0
 Position2: "Single Positioning lookup 58 subtable" dx=100 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 57 subtable" dx=100 dy=0 dh=0 dv=0
 EndChar
 
 StartChar: gereshacc.pre
@@ -9521,9 +9522,9 @@ AnchorPoint: "A23_impo" 0 0 mark 0
 LayerCount: 2
 Fore
 Refer: 22 1440 N 1 0 0 1 0 0 2
-Position2: "Single Positioning lookup 60 subtable" dx=225 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 61 subtable" dx=225 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 59 subtable" dx=100 dy=0 dh=0 dv=0
 Position2: "Single Positioning lookup 58 subtable" dx=100 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 57 subtable" dx=100 dy=0 dh=0 dv=0
 EndChar
 
 StartChar: telishaqetana.hlp
@@ -9536,9 +9537,9 @@ AnchorPoint: "A23_impo" 0 0 mark 0
 LayerCount: 2
 Fore
 Refer: 31 1449 N 1 0 0 1 0 0 2
-Position2: "Single Positioning lookup 60 subtable" dx=225 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 61 subtable" dx=225 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 59 subtable" dx=100 dy=0 dh=0 dv=0
 Position2: "Single Positioning lookup 58 subtable" dx=100 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 57 subtable" dx=100 dy=0 dh=0 dv=0
 EndChar
 
 StartChar: tsinor.hlp
@@ -9551,9 +9552,9 @@ AnchorPoint: "A23_impo" 0 0 mark 0
 LayerCount: 2
 Fore
 Refer: 36 1454 N 1 0 0 1 0 0 2
-Position2: "Single Positioning lookup 60 subtable" dx=225 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 61 subtable" dx=225 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 59 subtable" dx=100 dy=0 dh=0 dv=0
 Position2: "Single Positioning lookup 58 subtable" dx=100 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 57 subtable" dx=100 dy=0 dh=0 dv=0
 EndChar
 
 StartChar: alef.con
@@ -9571,8 +9572,8 @@ AnchorPoint: "A4_bvoms" 524 0 basechar 0
 LayerCount: 2
 Fore
 Refer: 62 1488 N 1 0 0 1 0 0 2
+Position2: "Single Positioning lookup 9 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 8 subtable" dx=100 dy=0 dh=100 dv=0
-Position2: "Single Positioning lookup 7 subtable" dx=100 dy=0 dh=100 dv=0
 EndChar
 
 StartChar: alef.xolam
@@ -9590,8 +9591,8 @@ LayerCount: 2
 Fore
 Refer: 47 1465 S 1 0 0 1 820 -20 2
 Refer: 62 1488 N 1 0 0 1 0 0 2
+Position2: "Single Positioning lookup 9 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 8 subtable" dx=100 dy=0 dh=100 dv=0
-Position2: "Single Positioning lookup 7 subtable" dx=100 dy=0 dh=100 dv=0
 EndChar
 
 StartChar: pashta.hlp
@@ -9604,9 +9605,9 @@ AnchorPoint: "A23_impo" 0 0 mark 0
 LayerCount: 2
 Fore
 Refer: 15 1433 N 1 0 0 1 0 0 2
-Position2: "Single Positioning lookup 60 subtable" dx=225 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 61 subtable" dx=225 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 59 subtable" dx=100 dy=0 dh=0 dv=0
 Position2: "Single Positioning lookup 58 subtable" dx=100 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 57 subtable" dx=100 dy=0 dh=0 dv=0
 EndChar
 
 StartChar: xolam.invis
@@ -9636,8 +9637,8 @@ Refer: 262 -1 N 1 0 0 1 1290 0 2
 Refer: 87 1513 N 1 0 0 1 -25.5 0 3
 Refer: 55 1473 S 1 0 0 1 1096.5 -105 2
 Ligature2: "Ligature Substitution lookup 27 subtable" trueshin gereshacc telishagedola
+Position2: "Single Positioning lookup 9 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 8 subtable" dx=100 dy=0 dh=100 dv=0
-Position2: "Single Positioning lookup 7 subtable" dx=100 dy=0 dh=100 dv=0
 EndChar
 
 StartChar: patax.furtive
@@ -9668,14 +9669,14 @@ LayerCount: 2
 Fore
 Refer: 51 1469 S 1 0 0 0.5 -281 -93 2
 Refer: 61 1479 N 1 0 0 1 0 0 2
-Position2: "Single Positioning lookup 42 subtable" dx=150 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 41 subtable" dx=298 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 34 subtable" dx=150 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 32 subtable" dx=50 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 30 subtable" dx=127 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 28 subtable" dx=298 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 26 subtable" dx=350 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 14 subtable" dx=0 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 43 subtable" dx=150 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 42 subtable" dx=298 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 35 subtable" dx=150 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 33 subtable" dx=50 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 31 subtable" dx=127 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 29 subtable" dx=298 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 27 subtable" dx=350 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 15 subtable" dx=0 dy=0 dh=0 dv=0
 EndChar
 
 StartChar: qamatsqatan.hafukh
@@ -9689,14 +9690,14 @@ AnchorPoint: "A4_bvoms" 0 0 mark 0
 LayerCount: 2
 Fore
 Refer: 61 1479 N 1 0 0 -1 0 -821.314 2
-Position2: "Single Positioning lookup 42 subtable" dx=150 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 41 subtable" dx=298 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 34 subtable" dx=150 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 32 subtable" dx=50 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 30 subtable" dx=127 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 28 subtable" dx=298 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 26 subtable" dx=350 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 14 subtable" dx=0 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 43 subtable" dx=150 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 42 subtable" dx=298 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 35 subtable" dx=150 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 33 subtable" dx=50 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 31 subtable" dx=127 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 29 subtable" dx=298 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 27 subtable" dx=350 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 15 subtable" dx=0 dy=0 dh=0 dv=0
 EndChar
 
 StartChar: xatafqamats.qatanhafukh
@@ -9710,14 +9711,14 @@ AnchorPoint: "A4_bvoms" 0 0 mark 0
 LayerCount: 2
 Fore
 Refer: 258 -1 N 1 0 0 -1 0 -816.314 2
-Position2: "Single Positioning lookup 42 subtable" dx=150 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 41 subtable" dx=298 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 34 subtable" dx=150 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 32 subtable" dx=50 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 30 subtable" dx=127 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 28 subtable" dx=298 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 26 subtable" dx=350 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 14 subtable" dx=0 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 43 subtable" dx=150 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 42 subtable" dx=298 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 35 subtable" dx=150 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 33 subtable" dx=50 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 31 subtable" dx=127 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 29 subtable" dx=298 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 27 subtable" dx=350 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 15 subtable" dx=0 dy=0 dh=0 dv=0
 EndChar
 
 StartChar: qamatsqatan.metegqatanhafukh
@@ -9731,14 +9732,14 @@ AnchorPoint: "A4_bvoms" 0 0 mark 0
 LayerCount: 2
 Fore
 Refer: 273 -1 N 1 0 0 -1 0 -821.314 2
-Position2: "Single Positioning lookup 42 subtable" dx=150 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 41 subtable" dx=298 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 34 subtable" dx=150 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 32 subtable" dx=50 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 30 subtable" dx=127 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 28 subtable" dx=298 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 26 subtable" dx=350 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 14 subtable" dx=0 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 43 subtable" dx=150 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 42 subtable" dx=298 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 35 subtable" dx=150 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 33 subtable" dx=50 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 31 subtable" dx=127 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 29 subtable" dx=298 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 27 subtable" dx=350 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 15 subtable" dx=0 dy=0 dh=0 dv=0
 EndChar
 
 StartChar: betdagesh.xazaq
@@ -9757,8 +9758,8 @@ LayerCount: 2
 Fore
 Refer: 63 1489 N 1 0 0 1 0 0 3
 Refer: 298 1481 N 1 0 0 1 481 0 2
+Position2: "Single Positioning lookup 9 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 8 subtable" dx=100 dy=0 dh=100 dv=0
-Position2: "Single Positioning lookup 7 subtable" dx=100 dy=0 dh=100 dv=0
 Ligature2: "ccmp03Dageshes subtable" bet dageshxazaq
 Ligature2: "ccmp03Dageshes subtable" bet dagesh lowerdot
 EndChar
@@ -9780,12 +9781,12 @@ LayerCount: 2
 Fore
 Refer: 64 1490 N 1 0 0 1 0 0 3
 Refer: 298 1481 S 1 0 0 1 201 67 2
+Position2: "Single Positioning lookup 9 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 8 subtable" dx=100 dy=0 dh=100 dv=0
-Position2: "Single Positioning lookup 7 subtable" dx=100 dy=0 dh=100 dv=0
+Position2: "Single Positioning lookup 6 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 5 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 4 subtable" dx=100 dy=0 dh=100 dv=0
-Position2: "Single Positioning lookup 3 subtable" dx=100 dy=0 dh=100 dv=0
-Position2: "Single Positioning lookup 1 subtable" dx=100 dy=0 dh=100 dv=0
+Position2: "Single Positioning lookup 2 subtable" dx=100 dy=0 dh=100 dv=0
 Ligature2: "ccmp03Dageshes subtable" gimel dageshxazaq
 Ligature2: "ccmp03Dageshes subtable" gimel dagesh lowerdot
 EndChar
@@ -9807,8 +9808,8 @@ LayerCount: 2
 Fore
 Refer: 65 1491 N 1 0 0 1 0 0 3
 Refer: 298 1481 S 1 0 0 1 321.5 0 2
+Position2: "Single Positioning lookup 9 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 8 subtable" dx=100 dy=0 dh=100 dv=0
-Position2: "Single Positioning lookup 7 subtable" dx=100 dy=0 dh=100 dv=0
 Ligature2: "ccmp03Dageshes subtable" dalet dageshxazaq
 Ligature2: "ccmp03Dageshes subtable" dalet dagesh lowerdot
 EndChar
@@ -9832,13 +9833,13 @@ LayerCount: 2
 Fore
 Refer: 67 1493 N 1 0 0 1 0 0 2
 Refer: 298 1481 N 1 0 0 1 162 0 2
+Position2: "Single Positioning lookup 9 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 8 subtable" dx=100 dy=0 dh=100 dv=0
-Position2: "Single Positioning lookup 7 subtable" dx=100 dy=0 dh=100 dv=0
+Position2: "Single Positioning lookup 6 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 5 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 4 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 3 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 2 subtable" dx=100 dy=0 dh=100 dv=0
-Position2: "Single Positioning lookup 1 subtable" dx=100 dy=0 dh=100 dv=0
 Ligature2: "ccmp03Dageshes subtable" vav dageshxazaq
 Ligature2: "ccmp03Dageshes subtable" vav dagesh lowerdot
 EndChar
@@ -9861,12 +9862,12 @@ LayerCount: 2
 Fore
 Refer: 68 1494 N 1 0 0 1 62 0 2
 Refer: 298 1481 N 1 0 0 1 125 25 2
+Position2: "Single Positioning lookup 9 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 8 subtable" dx=100 dy=0 dh=100 dv=0
-Position2: "Single Positioning lookup 7 subtable" dx=100 dy=0 dh=100 dv=0
+Position2: "Single Positioning lookup 6 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 5 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 4 subtable" dx=100 dy=0 dh=100 dv=0
-Position2: "Single Positioning lookup 3 subtable" dx=100 dy=0 dh=100 dv=0
-Position2: "Single Positioning lookup 1 subtable" dx=100 dy=0 dh=100 dv=0
+Position2: "Single Positioning lookup 2 subtable" dx=100 dy=0 dh=100 dv=0
 Ligature2: "ccmp03Dageshes subtable" zayin dageshxazaq
 Ligature2: "ccmp03Dageshes subtable" zayin dagesh lowerdot
 EndChar
@@ -9887,8 +9888,8 @@ LayerCount: 2
 Fore
 Refer: 70 1496 N 1 0 0 1 0 0 3
 Refer: 298 1481 S 1 0 0 1 561 -65 2
+Position2: "Single Positioning lookup 9 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 8 subtable" dx=100 dy=0 dh=100 dv=0
-Position2: "Single Positioning lookup 7 subtable" dx=100 dy=0 dh=100 dv=0
 Ligature2: "ccmp03Dageshes subtable" tet dageshxazaq
 Ligature2: "ccmp03Dageshes subtable" tet dagesh lowerdot
 EndChar
@@ -9897,8 +9898,8 @@ StartChar: yoddagesh.xazaq
 Encoding: 283 -1 283
 Width: 464
 Flags: HW
-HStem: 480 655 569 164<70.037 195.963>
-VStem: 63 140<574.219 727.781> 65 334<858.393 1016.53> 311 88<588.458 808.291>
+HStem: 480 655 569 164<15.037 140.963>
+VStem: 8 140<574.219 727.781> 65 334<858.393 1016.53> 311 88<588.458 808.291>
 AnchorPoint: "A22_xolam" -298 0 basechar 0
 AnchorPoint: "A23_impo" 232 0 basechar 0
 AnchorPoint: "A27_prepo" 464 0 basechar 0
@@ -9911,14 +9912,15 @@ AnchorPoint: "A4_bvoms" 232 0 basechar 0
 LayerCount: 2
 Fore
 Refer: 71 1497 N 1 0 0 1 -7.8125e-006 0 2
-Refer: 298 1481 S 1 0 0 1 78 132 2
+Refer: 298 1481 S 1 0 0 1 23 132 2
+Position2: "Single Positioning lookup 9 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 8 subtable" dx=100 dy=0 dh=100 dv=0
-Position2: "Single Positioning lookup 7 subtable" dx=100 dy=0 dh=100 dv=0
+Position2: "Single Positioning lookup 6 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 5 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 4 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 3 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 2 subtable" dx=100 dy=0 dh=100 dv=0
-Position2: "Single Positioning lookup 1 subtable" dx=100 dy=0 dh=100 dv=0
+Position2: "mark0SpaceYodDageshXazaq subtable" dx=125 dy=0 dh=125 dv=0
 Ligature2: "ccmp03Dageshes subtable" yod dageshxazaq
 Ligature2: "ccmp03Dageshes subtable" yod dagesh lowerdot
 EndChar
@@ -9937,8 +9939,8 @@ LayerCount: 2
 Fore
 Refer: 72 1498 N 1 0 0 1 0 0 3
 Refer: 298 1481 N 1 0 0 1 371 0 2
+Position2: "Single Positioning lookup 9 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 8 subtable" dx=100 dy=0 dh=100 dv=0
-Position2: "Single Positioning lookup 7 subtable" dx=100 dy=0 dh=100 dv=0
 Ligature2: "ccmp03Dageshes subtable" finalkaf dageshxazaq
 Ligature2: "ccmp03Dageshes subtable" finalkaf dagesh lowerdot
 EndChar
@@ -9959,8 +9961,8 @@ LayerCount: 2
 Fore
 Refer: 73 1499 N 1 0 0 1 0 0 3
 Refer: 298 1481 N 1 0 0 1 483 0 2
+Position2: "Single Positioning lookup 9 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 8 subtable" dx=100 dy=0 dh=100 dv=0
-Position2: "Single Positioning lookup 7 subtable" dx=100 dy=0 dh=100 dv=0
 Ligature2: "ccmp03Dageshes subtable" kaf dageshxazaq
 Ligature2: "ccmp03Dageshes subtable" kaf dagesh lowerdot
 EndChar
@@ -9985,8 +9987,8 @@ LayerCount: 2
 Fore
 Refer: 74 1500 N 1 0 0 1 0 0 3
 Refer: 298 1481 S 1 0 0 1 436 56 2
+Position2: "Single Positioning lookup 9 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 8 subtable" dx=100 dy=0 dh=100 dv=0
-Position2: "Single Positioning lookup 7 subtable" dx=100 dy=0 dh=100 dv=0
 Ligature2: "ccmp03Dageshes subtable" lamed dageshxazaq
 Ligature2: "ccmp03Dageshes subtable" lamed dagesh lowerdot
 EndChar
@@ -10007,8 +10009,8 @@ LayerCount: 2
 Fore
 Refer: 76 1502 N 1 0 0 1 0 0 3
 Refer: 298 1481 S 1 0 0 1 625 -44 2
+Position2: "Single Positioning lookup 9 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 8 subtable" dx=100 dy=0 dh=100 dv=0
-Position2: "Single Positioning lookup 7 subtable" dx=100 dy=0 dh=100 dv=0
 Ligature2: "ccmp03Dageshes subtable" mem dageshxazaq
 Ligature2: "ccmp03Dageshes subtable" mem dagesh lowerdot
 EndChar
@@ -10030,12 +10032,12 @@ LayerCount: 2
 Fore
 Refer: 78 1504 N 1 0 0 1 0 0 3
 Refer: 298 1481 S 1 0 0 1 220 0 2
+Position2: "Single Positioning lookup 9 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 8 subtable" dx=100 dy=0 dh=100 dv=0
-Position2: "Single Positioning lookup 7 subtable" dx=100 dy=0 dh=100 dv=0
+Position2: "Single Positioning lookup 6 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 5 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 4 subtable" dx=100 dy=0 dh=100 dv=0
-Position2: "Single Positioning lookup 3 subtable" dx=100 dy=0 dh=100 dv=0
-Position2: "Single Positioning lookup 1 subtable" dx=100 dy=0 dh=100 dv=0
+Position2: "Single Positioning lookup 2 subtable" dx=100 dy=0 dh=100 dv=0
 Ligature2: "ccmp03Dageshes subtable" nun dageshxazaq
 Ligature2: "ccmp03Dageshes subtable" nun dagesh lowerdot
 EndChar
@@ -10056,8 +10058,8 @@ LayerCount: 2
 Fore
 Refer: 79 1505 N 1 0 0 1 0 0 3
 Refer: 298 1481 S 1 0 0 1 533 30 2
+Position2: "Single Positioning lookup 9 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 8 subtable" dx=100 dy=0 dh=100 dv=0
-Position2: "Single Positioning lookup 7 subtable" dx=100 dy=0 dh=100 dv=0
 Ligature2: "ccmp03Dageshes subtable" samekh dageshxazaq
 Ligature2: "ccmp03Dageshes subtable" samekh dagesh lowerdot
 EndChar
@@ -10076,8 +10078,8 @@ LayerCount: 2
 Fore
 Refer: 81 1507 N 1 0 0 1 0 0 3
 Refer: 298 1481 S 1 0 0 1 482 -335 2
+Position2: "Single Positioning lookup 9 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 8 subtable" dx=100 dy=0 dh=100 dv=0
-Position2: "Single Positioning lookup 7 subtable" dx=100 dy=0 dh=100 dv=0
 Ligature2: "ccmp03Dageshes subtable" finalpe dageshxazaq
 Ligature2: "ccmp03Dageshes subtable" finalpe dagesh lowerdot
 EndChar
@@ -10099,8 +10101,8 @@ LayerCount: 2
 Fore
 Refer: 82 1508 N 1 0 0 1 0 0 3
 Refer: 298 1481 S 1 0 0 1 566 13 2
+Position2: "Single Positioning lookup 9 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 8 subtable" dx=100 dy=0 dh=100 dv=0
-Position2: "Single Positioning lookup 7 subtable" dx=100 dy=0 dh=100 dv=0
 Ligature2: "ccmp03Dageshes subtable" pe dageshxazaq
 Ligature2: "ccmp03Dageshes subtable" pe dagesh lowerdot
 EndChar
@@ -10121,8 +10123,8 @@ LayerCount: 2
 Fore
 Refer: 84 1510 N 1 0 0 1 0 0 2
 Refer: 298 1481 S 1 0 0 1 201 -117 2
+Position2: "Single Positioning lookup 9 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 8 subtable" dx=100 dy=0 dh=100 dv=0
-Position2: "Single Positioning lookup 7 subtable" dx=100 dy=0 dh=100 dv=0
 Ligature2: "ccmp03Dageshes subtable" tsadi dageshxazaq
 Ligature2: "ccmp03Dageshes subtable" tsadi dagesh lowerdot
 EndChar
@@ -10143,8 +10145,8 @@ LayerCount: 2
 Fore
 Refer: 85 1511 N 1 0 0 1 0 0 3
 Refer: 298 1481 S 1 0 0 1 493 65 2
+Position2: "Single Positioning lookup 9 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 8 subtable" dx=100 dy=0 dh=100 dv=0
-Position2: "Single Positioning lookup 7 subtable" dx=100 dy=0 dh=100 dv=0
 Ligature2: "ccmp03Dageshes subtable" qof dageshxazaq
 Ligature2: "ccmp03Dageshes subtable" qof dagesh lowerdot
 EndChar
@@ -10165,8 +10167,8 @@ LayerCount: 2
 Fore
 Refer: 87 1513 N 1 0 0 1 0 0 3
 Refer: 298 1481 S 0.866025 -0.5 0.5 0.866025 493.366 60.3008 2
+Position2: "Single Positioning lookup 9 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 8 subtable" dx=100 dy=0 dh=100 dv=0
-Position2: "Single Positioning lookup 7 subtable" dx=100 dy=0 dh=100 dv=0
 Ligature2: "ccmp03Dageshes subtable" shin dageshxazaq
 Ligature2: "ccmp03Dageshes subtable" shin dagesh lowerdot
 EndChar
@@ -10188,8 +10190,8 @@ Fore
 Refer: 55 1473 N 1 0 0 1 1009.5 0 2
 Refer: 298 1481 S 0.866025 -0.5 0.5 0.866025 466.866 60.3008 2
 Refer: 87 1513 N 1 0 0 1 -25.5 0 3
+Position2: "Single Positioning lookup 9 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 8 subtable" dx=100 dy=0 dh=100 dv=0
-Position2: "Single Positioning lookup 7 subtable" dx=100 dy=0 dh=100 dv=0
 Ligature2: "ccmp03Dageshes subtable" trueshin dageshxazaq
 Ligature2: "ccmp03Dageshes subtable" trueshin dagesh lowerdot
 Ligature2: "ccmp02ShinDotAndSinDot subtable" shindagesh.xazaq shindot
@@ -10212,8 +10214,8 @@ Fore
 Refer: 56 1474 N 1 0 0 1 318 3 2
 Refer: 298 1481 S 0.866025 -0.5 0.5 0.866025 482.366 60.3008 2
 Refer: 87 1513 N 1 0 0 1 0 0 3
+Position2: "Single Positioning lookup 9 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 8 subtable" dx=100 dy=0 dh=100 dv=0
-Position2: "Single Positioning lookup 7 subtable" dx=100 dy=0 dh=100 dv=0
 Ligature2: "ccmp03Dageshes subtable" sin dageshxazaq
 Ligature2: "ccmp03Dageshes subtable" sin dagesh lowerdot
 Ligature2: "ccmp02ShinDotAndSinDot subtable" shindagesh.xazaq sindot
@@ -10235,8 +10237,8 @@ LayerCount: 2
 Fore
 Refer: 88 1514 N 1 0 0 1 0 0 3
 Refer: 298 1481 S 1 0 0 1 604 -39 2
+Position2: "Single Positioning lookup 9 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 8 subtable" dx=100 dy=0 dh=100 dv=0
-Position2: "Single Positioning lookup 7 subtable" dx=100 dy=0 dh=100 dv=0
 Ligature2: "ccmp03Dageshes subtable" tav dageshxazaq
 Ligature2: "ccmp03Dageshes subtable" tav dagesh lowerdot
 EndChar
@@ -10258,7 +10260,7 @@ SplineSet
  -97 400 l 1
  -97 642 l 1
 EndSplineSet
-Position2: "Single Positioning lookup 64 subtable" dx=76 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 65 subtable" dx=76 dy=0 dh=0 dv=0
 Ligature2: "ccmp03Dageshes subtable" dagesh lowerdot
 EndChar
 
@@ -10279,8 +10281,8 @@ LayerCount: 2
 Fore
 Refer: 86 1512 N 1 0 0 1 0 0 3
 Refer: 298 1481 S 1 0 0 1 426 -39 2
+Position2: "Single Positioning lookup 9 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 8 subtable" dx=100 dy=0 dh=100 dv=0
-Position2: "Single Positioning lookup 7 subtable" dx=100 dy=0 dh=100 dv=0
 Ligature2: "ccmp03Dageshes subtable" resh dageshxazaq
 Ligature2: "ccmp03Dageshes subtable" resh dagesh lowerdot
 EndChar
@@ -10300,14 +10302,14 @@ LayerCount: 2
 Fore
 Refer: 302 -1 N 1 0 0 1 0 -626 2
 Refer: 302 -1 N 1 0 0 1 0 -333 2
-Position2: "Single Positioning lookup 42 subtable" dx=150 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 41 subtable" dx=298 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 34 subtable" dx=150 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 32 subtable" dx=50 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 30 subtable" dx=127 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 28 subtable" dx=298 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 26 subtable" dx=350 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 14 subtable" dx=0 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 43 subtable" dx=150 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 42 subtable" dx=298 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 35 subtable" dx=150 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 33 subtable" dx=50 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 31 subtable" dx=127 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 29 subtable" dx=298 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 27 subtable" dx=350 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 15 subtable" dx=0 dy=0 dh=0 dv=0
 Ligature2: "ccmp03ShevaNaCompatibility subtable" sheva lowerdot
 Ligature2: "ccmpShevaNaAccent subtable" sheva merkhakefula
 EndChar
@@ -10356,9 +10358,9 @@ SplineSet
  36 1635 l 1
  36 1237 l 1
 EndSplineSet
-Position2: "Single Positioning lookup 60 subtable" dx=225 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 61 subtable" dx=225 dy=0 dh=0 dv=0
+Position2: "Single Positioning lookup 59 subtable" dx=100 dy=0 dh=0 dv=0
 Position2: "Single Positioning lookup 58 subtable" dx=100 dy=0 dh=0 dv=0
-Position2: "Single Positioning lookup 57 subtable" dx=100 dy=0 dh=0 dv=0
 EndChar
 EndChars
 EndSplineFont
