@@ -6,7 +6,9 @@ Subcommands:
     render
         Render the tracked public display release, without private inputs.
     check
-        Validate the complete public release without writing.
+        Validate the complete public release and sidecar shape without writing.
+    import-sidecar
+        Bootstrap the maintained sidecar through the private marks adapter.
     compute
         Serve transient, versioned NDJSON computations on stdin and stdout.
 """
@@ -22,6 +24,14 @@ def build_parser():
     commands.add_parser("export", help="Export the public display release")
     commands.add_parser("render", help="Render only the tracked public display release")
     commands.add_parser("check", help="Validate the tracked release without writing")
+    importer = commands.add_parser(
+        "import-sidecar", help="Import the maintained shewa/dagesh sidecar"
+    )
+    importer.add_argument(
+        "--replace-existing",
+        action="store_true",
+        help="Explicitly replace differing maintained entries with current source marks",
+    )
     commands.add_parser(
         "compute", help="Serve transient NDJSON computations on stdin/stdout"
     )
@@ -45,8 +55,14 @@ def almost_main(argv=None):
         return render()
     if args.command == "check":
         from phonetic_mam.release import validate_complete_release
+        from phonetic_mam.sheva_dagesh_sidecar import validate_complete_sidecar
 
-        return validate_complete_release()
+        validate_complete_release()
+        return validate_complete_sidecar()
+    if args.command == "import-sidecar":
+        from phonetic_mam.sheva_dagesh_sidecar import import_sidecar
+
+        return import_sidecar(replace_existing=args.replace_existing)
     raise ValueError("unknown Phonetic MAM operation")
 
 

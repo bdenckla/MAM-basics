@@ -54,6 +54,7 @@ away:**
 
 | Path | Content | Terms |
 |---|---|---|
+| `in/sheva-dagesh-sidecar/` | MAM atom forms recording shewa and dagesh distinctions based on Al-Hatorah Mikraot Gedolot | The MAM text retains MAM's CC-BY-SA 4.0 terms and Hebrew Wikisource attribution below. Credit Al-Hatorah Mikraot Gedolot for the distinctions. No additional rights over third-party material are granted. |
 | `Yeivin-ITM/meteg-claims.json` | Ben-added claim populations, exact fractions and public-analysis input identity | Ben Denckla's analysis; no new dedication or additional grant is made by this migration. This aggregate data product contains no additional transcription of Yeivin's works |
 | `Yeivin-ITM/README.md`, `Yeivin-ITM/LICENSE.md`, `Yeivin-ITM/schema/` | the product's README, with the adaptation's permission notice and bibliographic scope, its licence statement, and the closed JSON Schema of its claim data | MAM-basics' own work, so GPL-3.0. The adaptation the README describes keeps the terms of the `py/yeivin_itm/content/` row below |
 | `Yeivin-ITM/character-sets.json` | the declared character sets of the adaptation's English text and Hebrew forms, with Ben Denckla's approval in his words | MAM-basics' own work, so GPL-3.0. It names characters and quotes no text of Yeivin's or Revell's |

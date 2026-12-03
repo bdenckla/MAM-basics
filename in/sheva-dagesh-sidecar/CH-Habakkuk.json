@@ -1,0 +1,24 @@
+{
+  "schema": "mam-sheva-dagesh-sidecar-v1",
+  "book": "Habakkuk",
+  "entries": [
+    {"chapter": 1, "verse": 2, "reading": "edition", "atom": 4, "form": "שִׁו׉ַעְתִּי"},
+    {"chapter": 1, "verse": 6, "reading": "edition", "atom": 2, "form": "הִנ׈נִי"},
+    {"chapter": 1, "verse": 10, "reading": "edition", "atom": 4, "form": "ו׈רֹז׈נִים"},
+    {"chapter": 1, "verse": 13, "reading": "edition", "atom": 3, "form": "מֵר׈אוֹת"},
+    {"chapter": 1, "verse": 13, "reading": "edition", "atom": 12, "form": "בּֽוֹג׈דִים"},
+    {"chapter": 2, "verse": 4, "reading": "edition", "atom": 4, "form": "יָשׁ׈רָה"},
+    {"chapter": 2, "verse": 7, "reading": "edition", "atom": 4, "form": "נֹֽשׁ׈כֶיךָ"},
+    {"chapter": 2, "verse": 8, "reading": "edition", "atom": 16, "form": "יֹשׁ׈בֵי"},
+    {"chapter": 2, "verse": 13, "reading": "edition", "atom": 6, "form": "ו׈יִֽיג׈עוּ"},
+    {"chapter": 2, "verse": 15, "reading": "edition", "atom": 5, "form": "חֲמָת׈ךָ"},
+    {"chapter": 2, "verse": 17, "reading": "edition", "atom": 14, "form": "יֹשׁ׈בֵי"},
+    {"chapter": 2, "verse": 18, "reading": "edition", "atom": 6, "form": "יֹֽצ׈רוֹ"},
+    {"chapter": 3, "verse": 3, "reading": "edition", "atom": 12, "form": "מָל׈אָה"},
+    {"chapter": 3, "verse": 6, "reading": "edition", "atom": 7, "form": "וַי׉ִתְפֹּֽצ׈ﬞצוּ"},
+    {"chapter": 3, "verse": 6, "reading": "edition", "atom": 8, "form": "הַר׈רֵי"},
+    {"chapter": 3, "verse": 13, "reading": "edition", "atom": 14, "form": "צַו׉ָאר"},
+    {"chapter": 3, "verse": 16, "reading": "edition", "atom": 5, "form": "צָל׈ﬞלוּ"},
+    {"chapter": 3, "verse": 17, "reading": "edition", "atom": 20, "form": "בָּר׈פָתִֽים"}
+  ]
+}

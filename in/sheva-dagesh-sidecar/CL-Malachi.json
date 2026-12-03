@@ -1,0 +1,29 @@
+{
+  "schema": "mam-sheva-dagesh-sidecar-v1",
+  "book": "Malachi",
+  "entries": [
+    {"chapter": 1, "verse": 4, "reading": "edition", "atom": 16, "form": "ו׈קָר׈אוּ"},
+    {"chapter": 1, "verse": 5, "reading": "edition", "atom": 4, "form": "תֹּֽאמ׈רוּ"},
+    {"chapter": 1, "verse": 8, "reading": "edition", "atom": 3, "form": "עִו׉ֵר"},
+    {"chapter": 1, "verse": 9, "reading": "edition", "atom": 8, "form": "הָי׈תָה"},
+    {"chapter": 2, "verse": 2, "reading": "edition", "atom": 25, "form": "אֵינ׈כֶם"},
+    {"chapter": 2, "verse": 3, "reading": "edition", "atom": 1, "form": "הִנ׈נִי"},
+    {"chapter": 2, "verse": 5, "reading": "edition", "atom": 2, "form": "הָי׈תָה"},
+    {"chapter": 2, "verse": 6, "reading": "edition", "atom": 3, "form": "הָי׈תָה"},
+    {"chapter": 2, "verse": 9, "reading": "edition", "atom": 11, "form": "אֵֽינ׈כֶם"},
+    {"chapter": 2, "verse": 9, "reading": "edition", "atom": 12, "form": "שֹׁמ׈רִים"},
+    {"chapter": 2, "verse": 9, "reading": "edition", "atom": 15, "form": "ו׈נֹשׂ׈אִים"},
+    {"chapter": 2, "verse": 11, "reading": "edition", "atom": 1, "form": "בָּג׈דָה"},
+    {"chapter": 2, "verse": 14, "reading": "edition", "atom": 8, "form": "בֵּינ׈ךָ"},
+    {"chapter": 3, "verse": 1, "reading": "edition", "atom": 1, "form": "הִנ׈נִי"},
+    {"chapter": 3, "verse": 4, "reading": "edition", "atom": 1, "form": "ו׈עָֽר׈בָה"},
+    {"chapter": 3, "verse": 5, "reading": "edition", "atom": 11, "form": "וּבְעֹשׁ׈קֵי"},
+    {"chapter": 3, "verse": 8, "reading": "edition", "atom": 6, "form": "קֹב׈עִים"},
+    {"chapter": 3, "verse": 9, "reading": "edition", "atom": 6, "form": "קֹב׈עִים"},
+    {"chapter": 3, "verse": 13, "reading": "edition", "atom": 1, "form": "חָז׈קוּ"},
+    {"chapter": 3, "verse": 14, "reading": "edition", "atom": 6, "form": "ב׉ֶצַע"},
+    {"chapter": 3, "verse": 16, "reading": "edition", "atom": 17, "form": "וּלְחֹשׁ׈בֵי"},
+    {"chapter": 3, "verse": 20, "reading": "edition", "atom": 1, "form": "ו׈זָר׈חָה"},
+    {"chapter": 3, "verse": 22, "reading": "edition", "atom": 6, "form": "צִו׉ִיתִי"}
+  ]
+}

@@ -95,7 +95,10 @@ Run the repository's `py/main_phonetic_mam.py` entry point from MAM-basics:
   with its source support in `in/font-support/`; it writes
   `gh-pages/phonetic-mam/`, the font's notices beside it in `gh-pages/woff2/`
   and the shared font-source package in `gh-pages/font-sources/`
-- `check` validates all of Phonetic MAM without writing
+- `check` validates all of Phonetic MAM and the sidecar's closed shape without writing
+- `import-sidecar` bootstraps the maintained shewa/dagesh input in
+  `in/sheva-dagesh-sidecar/` through the private marks adapter; differing
+  maintained entries require the explicit `--replace-existing` option
 - `compute` serves explicitly versioned, read-only computations over stdin/stdout;
   this local transport is not a Phonetic MAM data format and saves no inputs or results
 

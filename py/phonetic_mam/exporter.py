@@ -238,15 +238,9 @@ def _adapter_command(operation):
     return root, command, environment
 
 
-def iter_source_books(book_ids=None):
-    """Read source inputs unconditionally and project each book immediately.
-
-    A subset is useful for differential checks. A production export always uses
-    the complete canonical set. Neither this reader nor its adapter writes data.
-    The strand of a layout marker that one strand of a dual-cantillation template
-    has alone comes from public MAM-parsed, and the approved corrections of a
-    marker's label from in/phonetic_mam_display_corrections.json.
-    """
+def iter_adapter_books(operation, book_ids=None):
+    """Stream the closed book or marks operation through the bounded subprocess."""
+    display_schema.require(operation in ("books", "marks"), "unknown book operation")
     expected = tuple(bib_locales.ALL_BK39_IDS if book_ids is None else book_ids)
     display_schema.require(
         bool(expected)
@@ -254,9 +248,7 @@ def iter_source_books(book_ids=None):
         and all(book in bib_locales.ALL_BK39_IDS for book in expected),
         "unknown or duplicate requested book",
     )
-    layouts = strand_layouts.read(paths.mam_parsed_plus_dir())
-    marker_labels = display_corrections.read()["marker_labels"]
-    root, command, environment = _adapter_command("books")
+    root, command, environment = _adapter_command(operation)
     for book in expected:
         command.extend(("--book39", book))
     with subprocess.Popen(
@@ -287,14 +279,11 @@ def iter_source_books(book_ids=None):
                     object_pairs_hook=_unique_object,
                     parse_constant=_reject_constant,
                 )
-                book = display_projection.project_book(
-                    value, strand_layouts=layouts, marker_labels=marker_labels
-                )
-                del value
                 display_schema.require(
-                    book["book"] == book_id, "adapter book sequence differs"
+                    isinstance(value, dict) and value.get("book") == book_id,
+                    "adapter book sequence differs",
                 )
-                yield book
+                yield value
             # A read past the deadline returns None and passes this check: the
             # watchdog has fired by then, and the next check names the limit.
             display_schema.require(
@@ -304,6 +293,21 @@ def iter_source_books(book_ids=None):
                 raise _adapter_error(process, watchdog, stderr, "source adapter failed")
         finally:
             _stop(process, watchdog, stdout, stderr)
+
+
+def iter_source_books(book_ids=None):
+    """Read private inputs each run and immediately project closed display books.
+
+    A subset is useful for differential checks. The production export uses the
+    complete canonical set. Public MAM-parsed supplies strand-specific layout;
+    the approved display-corrections input supplies corrected marker labels.
+    """
+    layouts = strand_layouts.read(paths.mam_parsed_plus_dir())
+    marker_labels = display_corrections.read()["marker_labels"]
+    for value in iter_adapter_books("books", book_ids):
+        yield display_projection.project_book(
+            value, strand_layouts=layouts, marker_labels=marker_labels
+        )
 
 
 def source_test_pages():
