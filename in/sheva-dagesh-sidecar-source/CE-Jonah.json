@@ -1,0 +1,31 @@
+{
+  "schema": "mam-sheva-dagesh-sidecar-v2",
+  "book": "Jonah",
+  "entries": [
+    {"chapter": 1, "verse": 2, "path": [2, 0], "offset": 16, "form": "נִֽינ׈וֵה"},
+    {"chapter": 1, "verse": 2, "path": [2, 0], "offset": 72, "form": "עָל׈תָה"},
+    {"chapter": 1, "verse": 5, "path": [2, 0], "offset": 0, "form": "וַי׉ִֽיר׈אוּ"},
+    {"chapter": 1, "verse": 7, "path": [2, 0], "offset": 0, "form": "וַי׉ֹאמ׈רוּ"},
+    {"chapter": 1, "verse": 7, "path": [2, 0], "offset": 65, "form": "ו׈נֵד׈עָה"},
+    {"chapter": 1, "verse": 8, "path": [2, 0], "offset": 0, "form": "וַי׉ֹאמ׈רוּ"},
+    {"chapter": 1, "verse": 10, "path": [2, 0], "offset": 0, "form": "וַי׉ִֽיר׈אוּ"},
+    {"chapter": 1, "verse": 10, "path": [2, 0], "offset": 47, "form": "וַי׉ֹאמ׈רוּ"},
+    {"chapter": 1, "verse": 10, "path": [2, 0], "offset": 95, "form": "יָד׈עוּ"},
+    {"chapter": 1, "verse": 11, "path": [2, 0], "offset": 0, "form": "וַי׉ֹאמ׈רוּ"},
+    {"chapter": 1, "verse": 14, "path": [2, 0], "offset": 27, "form": "וַי׉ֹאמ׈רוּ"},
+    {"chapter": 1, "verse": 14, "path": [2, 0], "offset": 66, "form": "נֹאב׈דָה"},
+    {"chapter": 1, "verse": 16, "path": [2, 0], "offset": 0, "form": "וַי׉ִֽיר׈אוּ"},
+    {"chapter": 2, "verse": 3, "path": [2, 0], "offset": 84, "form": "שִׁו׉ַעְתִּי"},
+    {"chapter": 2, "verse": 4, "path": [2, 0], "offset": 56, "form": "י׈סֹב׈בֵנִי"},
+    {"chapter": 2, "verse": 6, "path": [2, 0], "offset": 41, "form": "י׈סֹב׈בֵנִי"},
+    {"chapter": 3, "verse": 2, "path": [2, 0], "offset": 16, "form": "נִֽינ׈וֵה"},
+    {"chapter": 3, "verse": 3, "path": [2, 1, "tmpl_params", "1"], "offset": 4, "form": "נִֽינ׈וֵה"},
+    {"chapter": 3, "verse": 3, "path": [2, 2], "offset": 20, "form": "ו׈נִֽינ׈וֵה"},
+    {"chapter": 3, "verse": 3, "path": [2, 2], "offset": 33, "form": "הָי׈תָה"},
+    {"chapter": 3, "verse": 4, "path": [2, 0], "offset": 105, "form": "ו׈נִֽינ׈וֵה"},
+    {"chapter": 3, "verse": 5, "path": [2, 0], "offset": 26, "form": "נִֽינ׈וֵה"},
+    {"chapter": 3, "verse": 6, "path": [2, 2], "offset": 1, "form": "נִֽינ׈וֵה"},
+    {"chapter": 3, "verse": 7, "path": [2, 0], "offset": 24, "form": "בּ׈נִֽינ׈וֵה"},
+    {"chapter": 4, "verse": 11, "path": [2, 0], "offset": 27, "form": "נִינ׈וֵה"}
+  ]
+}

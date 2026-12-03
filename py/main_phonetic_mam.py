@@ -6,7 +6,7 @@ Subcommands:
     render
         Render the tracked public display release, without private inputs.
     check
-        Validate the complete public release and match the sidecar to MAM.
+        Validate the public release and match both sidecars to MAM.
     sds-golden
         Generate disposable SDS golden cases for public inputs.
     import-sidecar
@@ -24,11 +24,13 @@ import sys
 
 def _golden_arguments(commands):
     from mb_cmn.bib_locales import ALL_BK39_IDS
+    from phonetic_mam.sds_golden import FORMATS
 
     golden = commands.add_parser("sds-golden", help="Write SDS golden cases as NDJSON")
     selection = golden.add_mutually_exclusive_group(required=True)
     selection.add_argument("--book", choices=ALL_BK39_IDS, help="Select one MAM book")
     selection.add_argument("--all-books", action="store_true", help="Select the corpus")
+    golden.add_argument("--format", choices=FORMATS, default="source-v2")
     golden.add_argument("--output-dir", type=Path, required=True)
     golden.add_argument(
         "--source-revision", required=True, help="Public revision of MAM-parsed plus"
@@ -50,7 +52,7 @@ def build_parser():
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("export", help="Export the public display release")
     commands.add_parser("render", help="Render only the tracked public display release")
-    commands.add_parser("check", help="Validate the tracked release and sidecar")
+    commands.add_parser("check", help="Validate the tracked release and both sidecars")
     _golden_arguments(commands)
     importer = commands.add_parser(
         "import-sidecar", help="Import the maintained shewa/dagesh sidecar"
@@ -85,8 +87,12 @@ def almost_main(argv=None):
     if args.command == "check":
         from phonetic_mam.release import validate_complete_release
         from phonetic_mam.sheva_dagesh_sidecar import validate_complete_sidecar
+        from phonetic_mam.source_sidecar import (
+            validate_complete_sidecar as validate_source_sidecar,
+        )
 
         validate_complete_sidecar()
+        validate_source_sidecar()
         return validate_complete_release()
     if args.command == "sds-golden":
         from phonetic_mam.sds_golden import generate
@@ -99,6 +105,7 @@ def almost_main(argv=None):
             sidecar_revision=args.sidecar_revision,
             mam_parsed_dir=args.mam_parsed_dir,
             sidecar_dir=args.sidecar_dir,
+            format_name=args.format,
         )
         print(output)
         return output

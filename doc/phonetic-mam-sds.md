@@ -1,72 +1,102 @@
 # Shewa-and-dagesh supplying (SDS)
 
-Copy [sds.py](../py/phonetic_mam/sds.py) into a Python project to use the same SDS
-implementation as the Phonetic MAM exporter. The module supports Python 3.10 and
-later and uses only the standard library. Supply the projected verse and its
-entries from the [compact sidecar](../in/sheva-dagesh-sidecar/README.md).
+Copy [sds.py](../py/phonetic_mam/sds.py) into a Python project. It supports
+Python 3.10 and later and uses only the standard library. Supply a complete
+MAM-parsed-plus verse and its entries from the
+[source-shaped sidecar](../in/sheva-dagesh-sidecar-source/README.md).
 
 ## Python interface
 
 ```python
 from sds import apply_sds
 
-marked_verse = apply_sds(projected_verse, entries, edition_reading=edition_reading)
+marked_verse = apply_sds(verse, sidecar)
 ```
 
-A projected verse is a dictionary with positive integer `chapter` and `number`
-fields and a nonempty `elements` list. The elements have these shapes.
+The verse is a dictionary with exactly `book`, `chapter`, `verse` and `row`.
+Book uses the MAM 39-book identifier, such as `Genesis` or `1Samuel`. Chapter
+and verse are positive integers in MAM versification. Supply an actual verse's
+three cell arrays from MAM-parsed plus in `row`, in their original order C,
+D and E. The [MAM-parsed-plus navigation guide](mpplus-navigation.md) shows
+where to find the row.
 
-| `kind` | Other fields | Meaning |
-| --- | --- | --- |
-| `text` | `text` | Text shared by the verse's readings |
-| `layout` | `label` | A layout marker, preserved in the result and skipped in atom numbering |
-| `qamats` | `first`, `second` | The theoretical and Sephardic parameters, respectively |
+The result keeps the verse envelope and complete template tree. SDS preserves
+all unrelated code points and their order, including accents, vowels,
+whitespace and punctuation. The input dictionaries and lists stay intact.
+Supply generic shewa and dot code points in Scripture. SDS writes vocal
+shewa as HEBREW POINT SHEVA NA MUDGASH (U+05C8) and dagesh ḥazaq as HEBREW POINT
+DAGESH HAZAQ MUDGASH (U+05C9). Resting shewa and the ordinary dot retain their
+generic code points.
 
-Supply the qere and the form with the stress helper. In a dual-cantillation verse,
-supply the combined text and use `cant-combined` as `edition_reading`. Elsewhere
-use `edition`. A verse with a qamats element also has a `qamats-sam` reading.
-The returned dictionary has the same shape, with both distinctions supplied in
-shared text and in both qamats parameters. The input dictionaries stay intact.
+SDS supplies distinctions in the body Scripture in column E. Inline Scripture
+fragments are joined for processing, so a template may divide an atom across
+several strings. An **atom** is one written form between spaces or maqaf
+marks. The layout and punctuation templates determine additional boundaries
+in the stored tree. The table gives the annotatable fields of the templates
+that carry Scripture.
 
-An **atom** is one written form between spaces or maqaf marks. Atom positions are
-1-based within each reading. Split each text element or selected qamats parameter
-at an ASCII space, a maqaf or the gray maqaf sentinel (`~`). Count only pieces that
-contain a Hebrew letter (alef through tav, including final letters). For
-`qamats-sam`, count atoms in the whole reading using each `second` parameter.
-Entries with that reading can address atoms in `second` only. The shared text uses
-the primary reading's entries and rules in both readings.
+| Template | Annotatable fields |
+| --- | --- |
+| Dual cantillation | Both strands, parameters `א` and `ב` |
+| Qamats variants | Both variants, parameters `ד` and `ס` |
+| Poetic stress-helper choices | Both stored parameters |
+| Ordinary ketiv/qere, including the special wrapper | Pointed qere, parameter `2` |
+| Trivial ketiv/qere | Pointed ketiv and pointed qere, parameters `1` and `3` |
+| Qere without ketiv | Plain and bracketed copies of the qere |
+| Special-letter template | Interrupted and continuous copies of the same text |
+| Documentation and targeted notes | The Scripture target, parameter `1` |
+| Explicit silluq position | The full atom, parameter `1` |
+| Bold, large, small and suspended-letter wrappers | The inline text, parameter `1` |
 
-Pass an iterable of the verse's complete sidecar entry dictionaries, including
-entries for its `qamats-sam` reading if present. Pass an empty iterable for a verse
-with no entries. Each entry has `chapter`, `verse`, `reading`, `atom` and
-`form` fields. An entry supplies both distinctions for the whole atom. The rules
-supply both distinctions for an atom without an entry.
+The same policy applies within eligible branches and targets. Columns C and D,
+note bodies, metadata, ordinary ketiv, the combined cantillation form and
+the unpointed trivial ketiv pass through verbatim. The recognized template
+names and parameter keys follow the current MAM-parsed-plus schema.
 
-Supply text in MAM-normal order, with ordinary shewa and the ordinary dot.
-SDS makes vocal shewa explicit with HEBREW POINT SHEVA NA MUDGASH (U+05C8)
-and dagesh ḥazaq with HEBREW POINT DAGESH HAZAQ MUDGASH (U+05C9). It preserves
-all other code points in place. In sidecar forms, MAM-normal order places the
-shin dot, sin dot, and the two dagesh code points (equal priority) first, with
-the remaining marks in their original relative order. The sidecar omits rafe
-and other code points outside its dependency set. Keep the original code-point
-order through serialization and comparison.
+### Sidecar input
 
-`SDSError`, a subclass of `ValueError`, reports unknown fields, element kinds
-or layout markers, empty projected text, premarked projected text, unclassified
-characters, and invalid sidecar entries. This includes duplicate positions,
-duplicate shewa or dots on a letter in an entry, forms outside the dependency
-set or MAM-normal order, redundant entries, entries with a missing reading or
-atom, entries outside the Sephardic parameter in `qamats-sam`, and entries for
-a different verse. The generic form of a sidecar entry must match the atom after
-reduction to the declared dependencies. Use the repository reader to validate
-book identity and canonical sidecar JSON.
+Pass exactly `schema`, `book`, `chapter`, `verse` and `entries`. The schema
+is `mam-sheva-dagesh-sidecar-v2` and the identity is the same as the verse's.
+Entries is an array, empty when the rules supply every distinction for the
+verse. Build it from the book file by selecting entries at this chapter and
+verse and removing their `chapter` and `verse` fields.
+
+Each entry contains `path`, `offset` and `form`. The path starts at the
+`row` array and reaches the string containing the first Hebrew letter of
+the atom. The offset is that letter's position in the string. List indices
+and offsets are zero-based. Offsets count Unicode code points. When descending
+into a parameter, include the dictionary key `tmpl_params` and the literal
+parameter key. A singleton array supplies its own index. For example, the
+path `[2, 0, "tmpl_params", "2"]` addresses parameter 2 when it is
+stored as a string on column E's first element.
+
+With duplicated text, locate the atom in the plain qere or in the interrupted
+special-letter text, as applicable. The decoder validates the duplicate before
+applying its marks. Qere parameter 1 must be parameter 2 enclosed in square
+brackets. The two special-letter copies must agree when the interrupted copy
+is flattened by the template's rules. An atom can extend into a neighboring
+string or template.
+
+The form is the complete reduced atom with both distinctions supplied. Its
+folded form must match the source atom's dependencies in MAM-normal order.
+The rules apply to each atom without an entry. The
+[rule and dependency definitions](../in/sheva-dagesh-sidecar/README.md#rules)
+are shared with the projected sidecar.
+
+`SDSError`, a subclass of `ValueError`, reports invalid verse or sidecar
+shapes, unknown templates, duplicate-text mismatches, unexpected Scripture
+code points, premarked Scripture, and invalid or redundant entries. Entries
+for a different verse, duplicate or ineligible locations and mismatched forms
+raise. Conflicting distinctions in two alternatives that share a stored site
+also raise.
 
 ## Generate golden cases
 
-From the MAM-basics repository root, use `--book` with a MAM book ID such as
-`Genesis` or use `--all-books` for all 39 books. The command writes
-`sds-golden-v1.ndjson` to the chosen scratch directory under `.novc/` or outside
-the checkout. Keep the generated file as scratch data.
+Run from the MAM-basics root. Supply the public MAM-parsed-plus revision with
+`--source-revision` and use `--sidecar-revision` if the source-shaped sidecar
+comes from a different revision. Use `--mam-parsed-dir` for another
+MAM-parsed directory containing `plus/` and `--sidecar-dir` for another
+directory of source-shaped sidecar book files.
 
 ```powershell
 ./.venv/Scripts/python.exe py/main_phonetic_mam.py sds-golden --book Genesis --source-revision (git rev-parse HEAD) --output-dir .novc/sds-genesis
@@ -76,44 +106,39 @@ the checkout. Keep the generated file as scratch data.
 ./.venv/Scripts/python.exe py/main_phonetic_mam.py sds-golden --all-books --source-revision (git rev-parse HEAD) --output-dir .novc/sds-all
 ```
 
-These examples use the public commit checked out at `HEAD` and its unmodified
-`MAM-parsed/plus/` and `in/sheva-dagesh-sidecar/` inputs. Use `--mam-parsed-dir`
-to select another public `MAM-parsed/` directory containing `plus/`. Use
-`--sidecar-dir` to select another public sidecar directory. Supply the actual
-public commit or tag for those inputs with `--source-revision` and, if the
-sidecar is from a different revision, `--sidecar-revision`. The command records
-the supplied revision identifiers. Identical inputs, selection and identifiers
-give identical bytes.
+The command writes `sds-golden-v2.ndjson`. The caller chooses a scratch
+directory in `.novc/` or outside the checkout. Identical inputs, selection
+and revision identifiers produce identical bytes.
 
-## NDJSON v1
+### NDJSON v2
 
-Each line is one UTF-8 JSON object. The file uses LF line endings and ends in
-LF. The first object has `record: "manifest"`, `schema: "mam-sds-golden-v1"`,
-`mam_parsed_revision`, `sidecar_revision`, the ordered list of `books`, and an
-`attribution` object. Each remaining object has `record: "case"` and these fields.
+The file is UTF-8, with one object per line, LF separators and a final LF.
+The first object has `record: "manifest"`, `schema: "mam-sds-golden-v2"`,
+`mam_parsed_revision`, `sidecar_revision`, `books` and `attribution`. A case
+has exactly `record: "case"`, `input` and `expected`. The latter two fields
+hold the complete generic and marked verse envelopes with their verse identity.
+There is one case per real verse in the selected books.
 
-| Field | Meaning |
-| --- | --- |
-| `book`, `chapter`, `verse`, `reading` | The unique identity, using the MAM book ID and MAM versification |
-| `edition_reading` | The primary reading ID, also supplied on a `qamats-sam` case |
-| `projected` | The complete generic element list, including layout and both qamats parameters |
-| `expected` | Exact marked text strings in element order, with the case's qamats parameter selected and layout omitted |
+To check a client, load the manifest's sidecar revision and construct the
+sidecar bundle for each case's `input`. Compare the decoded envelope with
+`expected` recursively. Compare object keys, array lengths and positions,
+and exact code points in every string, including ineligible fields. Preserve
+combining-mark order through decoding, serialization and comparison. Report
+a difference with the verse identity, the path to the field and its
+code-point offset.
 
-Each verse has a primary case for `edition` or `cant-combined`. A verse with a
-qamats element also has a `qamats-sam` case immediately after its primary case.
-The file covers all projected verses in the selected books.
+### Projected NDJSON v1
 
-For a client check, read the manifest and load the book's sidecar at
-`sidecar_revision`. For each case, select the entries at its chapter and verse.
-Supply the distinctions independently on the `projected` elements, with
-`edition_reading` identifying the primary reading. Collect the output text strings
-in element order, skipping layout and choosing `first` for the primary case
-or `second` for the `qamats-sam` case. Compare the length of the resulting array
-and every code point in each string against `expected`. Preserve whitespace,
-punctuation and combining-mark order. Report a difference with book, chapter,
-verse, reading and element position.
+Use `--format projected-v1` to generate `sds-golden-v1.ndjson` and select a
+projected sidecar with `--sidecar-dir` if needed. This output uses the
+`mam-sds-golden-v1` schema and verse cases keyed by book, chapter, verse and
+reading. Each case carries `edition_reading`, the generic `projected`
+elements, and `expected` text strings. The legacy Python function is
+`apply_projected_sds(projected_verse, entries, edition_reading=...)`.
+The [projected sidecar](../in/sheva-dagesh-sidecar/README.md) defines the
+edition, combined and Sephardic qamats positions.
 
-The generic and marked text are derivatives of MAM. Keep the manifest's
-attribution with the data. MAM's CC-BY-SA 4.0 and Hebrew Wikisource attribution
-apply, and the distinctions are based on Al-Hatorah Mikraot Gedolot.
-[Data licenses](../DATA-LICENSES.md#the-mam-statement-repeated-verbatim)
+Keep the manifest's attribution with the data. The generic and annotated forms
+are derivatives of MAM. MAM's CC-BY-SA 4.0 and Hebrew Wikisource attribution
+apply. The shewa and dagesh distinctions are based on Al-Hatorah Mikraot
+Gedolot. [Data licenses](../DATA-LICENSES.md#the-mam-statement-repeated-verbatim)

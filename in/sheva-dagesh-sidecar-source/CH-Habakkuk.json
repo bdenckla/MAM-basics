@@ -1,0 +1,24 @@
+{
+  "schema": "mam-sheva-dagesh-sidecar-v2",
+  "book": "Habakkuk",
+  "entries": [
+    {"chapter": 1, "verse": 2, "path": [2, 0], "offset": 20, "form": "שִׁו׉ַעְתִּי"},
+    {"chapter": 1, "verse": 6, "path": [2, 0], "offset": 6, "form": "הִנ׈נִי"},
+    {"chapter": 1, "verse": 10, "path": [2, 0], "offset": 34, "form": "ו׈רֹז׈נִים"},
+    {"chapter": 1, "verse": 13, "path": [2, 0], "offset": 19, "form": "מֵר׈אוֹת"},
+    {"chapter": 1, "verse": 13, "path": [2, 0], "offset": 86, "form": "בּֽוֹג׈דִים"},
+    {"chapter": 2, "verse": 4, "path": [2, 0], "offset": 22, "form": "יָשׁ׈רָה"},
+    {"chapter": 2, "verse": 7, "path": [2, 0], "offset": 26, "form": "נֹֽשׁ׈כֶיךָ"},
+    {"chapter": 2, "verse": 8, "path": [2, 0], "offset": 126, "form": "יֹשׁ׈בֵי"},
+    {"chapter": 2, "verse": 13, "path": [2, 0], "offset": 42, "form": "ו׈יִֽיג׈עוּ"},
+    {"chapter": 2, "verse": 15, "path": [2, 0], "offset": 36, "form": "חֲמָת׈ךָ"},
+    {"chapter": 2, "verse": 17, "path": [2, 0], "offset": 111, "form": "יֹשׁ׈בֵי"},
+    {"chapter": 2, "verse": 18, "path": [2, 0], "offset": 36, "form": "יֹֽצ׈רוֹ"},
+    {"chapter": 3, "verse": 3, "path": [2, 0], "offset": 105, "form": "מָל׈אָה"},
+    {"chapter": 3, "verse": 6, "path": [2, 3, "tmpl_params", "1"], "offset": 0, "form": "וַי׉ִתְפֹּֽצ׈ﬞצוּ"},
+    {"chapter": 3, "verse": 6, "path": [2, 4], "offset": 1, "form": "הַר׈רֵי"},
+    {"chapter": 3, "verse": 13, "path": [2, 0], "offset": 111, "form": "צַו׉ָאר"},
+    {"chapter": 3, "verse": 16, "path": [2, 3, "tmpl_params", "1"], "offset": 0, "form": "צָל׈ﬞלוּ"},
+    {"chapter": 3, "verse": 17, "path": [2, 0], "offset": 159, "form": "בָּר׈פָתִֽים"}
+  ]
+}

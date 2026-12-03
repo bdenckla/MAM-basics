@@ -1,0 +1,21 @@
+{
+  "schema": "mam-sheva-dagesh-sidecar-v2",
+  "book": "Obadiah",
+  "entries": [
+    {"chapter": 1, "verse": 3, "path": [2, 0], "offset": 30, "form": "שֹׁכ׈נִי"},
+    {"chapter": 1, "verse": 4, "path": [2, 0], "offset": 81, "form": "אוֹרִֽיד׈ךָ"},
+    {"chapter": 1, "verse": 5, "path": [2, 0], "offset": 34, "form": "שׁוֹד׈דֵי"},
+    {"chapter": 1, "verse": 5, "path": [2, 0], "offset": 105, "form": "בֹּֽצ׈רִים"},
+    {"chapter": 1, "verse": 7, "path": [2, 0], "offset": 70, "form": "יָכ׈לוּ"},
+    {"chapter": 1, "verse": 11, "path": [2, 1, "tmpl_params", "1", "tmpl_params", "ס"], "offset": 0, "form": "עֲמָֽד׈ךָ"},
+    {"chapter": 1, "verse": 15, "path": [2, 0], "offset": 87, "form": "גּ׈מֻל׈ךָ"},
+    {"chapter": 1, "verse": 17, "path": [2, 1, "tmpl_params", "1"], "offset": 0, "form": "ו׈יָֽר׈שׁוּ"},
+    {"chapter": 1, "verse": 18, "path": [2, 1], "offset": 70, "form": "ו׈דָל׈קוּ"},
+    {"chapter": 1, "verse": 19, "path": [2, 0], "offset": 0, "form": "ו׈יָר׈שׁוּ"},
+    {"chapter": 1, "verse": 19, "path": [2, 0], "offset": 73, "form": "ו׈יָר׈שׁוּ"},
+    {"chapter": 1, "verse": 19, "path": [2, 0], "offset": 123, "form": "שֹׁמ׈רוֹן"},
+    {"chapter": 1, "verse": 20, "path": [2, 0], "offset": 71, "form": "צָר׈פַת"},
+    {"chapter": 1, "verse": 20, "path": [2, 0], "offset": 125, "form": "יִֽר׈שׁוּ"},
+    {"chapter": 1, "verse": 21, "path": [2, 0], "offset": 67, "form": "ו׈הָי׈תָה"}
+  ]
+}

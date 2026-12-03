@@ -1,9 +1,11 @@
-"""Supply both shewa and dagesh distinctions in a projected MAM verse.
+"""Supply shewa and dagesh distinctions in a MAM-parsed-plus verse.
 
 Copy this module by itself. See doc/phonetic-mam-sds.md for the interface.
 SPDX-License-Identifier: GPL-3.0-only
 """
 
+from collections import defaultdict
+from copy import deepcopy
 from dataclasses import dataclass
 import re
 import unicodedata
@@ -56,7 +58,7 @@ _MARK_PRIORITY = {
 
 
 class SDSError(ValueError):
-    """A projected verse or sidecar entry is incompatible with SDS."""
+    """A verse or sidecar entry is incompatible with SDS."""
 
 
 def _require(condition, message):
@@ -100,7 +102,10 @@ def validate_entry(entry, *, book=None):
     )
     _require(entry["reading"] in READINGS, "unknown sidecar reading")
     where = entry_place(book, entry)
-    form = entry["form"]
+    _validate_marked_form(entry["form"], where)
+
+
+def _validate_marked_form(form, where):
     _require(isinstance(form, str) and bool(form), f"{where}: missing sidecar form")
     _require(
         is_letter(form[0]) and reduce_form(form) == form,
@@ -377,7 +382,7 @@ def apply_to_readings(verse, readings, entries):
     return output
 
 
-def apply_sds(verse, entries, *, edition_reading):
+def apply_projected_sds(verse, entries, *, edition_reading):
     """Return a marked copy of a generic projected verse and both qamats parameters.
 
     Pass the complete sidecar entries for this verse. Use edition_reading to
@@ -396,3 +401,522 @@ def apply_sds(verse, entries, *, edition_reading):
     readings, failures = match_verse(verse, entries, edition_reading=edition_reading)
     _require(not failures, "sidecar mismatch:\n" + "\n".join(failures))
     return apply_to_readings(verse, readings, entries)
+
+
+SOURCE_SIDECAR_SCHEMA = "mam-sheva-dagesh-sidecar-v2"
+_SOURCE_BOOKS = frozenset(
+    (
+        "Genesis",
+        "Exodus",
+        "Levit",
+        "Numbers",
+        "Deuter",
+        "Joshua",
+        "Judges",
+        "1Samuel",
+        "2Samuel",
+        "1Kings",
+        "2Kings",
+        "Isaiah",
+        "Jeremiah",
+        "Ezekiel",
+        "Hosea",
+        "Joel",
+        "Amos",
+        "Obadiah",
+        "Jonah",
+        "Micah",
+        "Nahum",
+        "Habakkuk",
+        "Tsefaniah",
+        "Haggai",
+        "Zechariah",
+        "Malachi",
+        "Psalms",
+        "Proverbs",
+        "Job",
+        "Song of Songs",
+        "Ruth",
+        "Lamentations",
+        "Ecclesiastes",
+        "Esther",
+        "Daniel",
+        "Ezra",
+        "Nehemiah",
+        "1Chronicles",
+        "2Chronicles",
+    )
+)
+_SILLUQ = "מ:סילוק לפני געיה"
+_QERE_ONLY = "קרי ולא כתיב"
+_KETIV_ONLY = "כתיב ולא קרי"
+_SPECIAL_LETTER = "מ:אות-מיוחדת-במילה"
+_LEGARMEH = "מ:לגרמיה-2"
+_PASEQ = "מ:פסק"
+_LETTER_TEMPLATES = ("מ:אות-ג", "מ:אות-ק", "מ:אות תלויה")
+_PARASHAH_LAYOUT = (
+    "מ:אין פרשה בתחילת פרק",
+    "מ:אין פרשה בתחילת פרק בספרי אמ״ת",
+    "מ:אין רווח של פרשה בתחילת פרשת השבוע",
+)
+_LAYOUT_WITH_OPTION = ("סס", "ססס", "פפ", "פפפ")
+_SOURCE_BOUNDARIES = frozenset(
+    (
+        *_PARASHAH_LAYOUT,
+        *_LAYOUT_WITH_OPTION,
+        "מ:ששש",
+        "ר0",
+        "ר1",
+        "ר2",
+        "ר3",
+        "ר4",
+        _PASEQ,
+        "מ:מקף אפור",
+        _KETIV_ONLY,
+    )
+)
+_SOURCE_COPIES = (
+    "מ:נו״ן הפוכה",
+    "מ:פסוק",
+    "מ:עלייה",
+    "מ:ספר חדש",
+    "מ:רווח בתרי עשר בפסוק הראשון",
+    "מ:רווח לספר בתהלים בפסוק הראשון",
+    "מ:קישור בהערה",
+    "מ:קישור פנימי בהערה",
+    "ש",
+    _LEGARMEH,
+)
+_SOURCE_TEXT_FIELDS = {
+    **dict.fromkeys(_LETTER_TEMPLATES, ("1",)),
+    "מודגש": ("1",),
+    "מ:סיום בטוב": ("1",),
+    "נוסח": ("1",),
+    "מ:הערה-2": ("1",),
+    _SILLUQ: ("1",),
+    "כו״ק": ("2",),
+    "קו״כ": ("2",),
+    "מ:כו״ק מיוחד": ("2",),
+    "מ:קו״כ-אם-2": ("1", "3"),
+    "מ:דחי": ("1", "2"),
+    "מ:צינור": ("1", "2"),
+    "מ:קמץ": ("ד", "ס"),
+    "מ:כפול": ("א", "ב"),
+}
+
+# This table is checked against the repository's current-plus schema. It lives
+# here so the copyable decoder has no imports from MAM-basics.
+_SOURCE_REQUIRED_PARAMS = {
+    **dict.fromkeys(
+        (
+            *_PARASHAH_LAYOUT,
+            *_LAYOUT_WITH_OPTION,
+            "מ:ששש",
+            "ר0",
+            "ר1",
+            "ר2",
+            "ר3",
+            "ר4",
+            _PASEQ,
+            "מ:מקף אפור",
+            "ש",
+            _LEGARMEH,
+        ),
+        (),
+    ),
+    **dict.fromkeys(
+        (
+            *_LETTER_TEMPLATES,
+            "מ:סיום בטוב",
+            "מודגש",
+            "מ:נו״ן הפוכה",
+            "מ:ספר חדש",
+            "מ:רווח בתרי עשר בפסוק הראשון",
+            "מ:רווח לספר בתהלים בפסוק הראשון",
+        ),
+        ("1",),
+    ),
+    **dict.fromkeys(
+        (
+            "כו״ק",
+            "קו״כ",
+            _KETIV_ONLY,
+            _QERE_ONLY,
+            _SILLUQ,
+            "מ:דחי",
+            "מ:צינור",
+            "נוסח",
+            "מ:קישור בהערה",
+            "מ:קישור פנימי בהערה",
+        ),
+        ("1", "2"),
+    ),
+    "מ:כו״ק מיוחד": ("1", "2", "סוג"),
+    "מ:קו״כ-אם-2": ("1", "2", "3"),
+    "מ:הערה-2": ("1", "2", "3"),
+    "מ:פסוק": ("1", "2", "3"),
+    _SPECIAL_LETTER: ("1", "2", "3", "4", "5"),
+    "מ:עלייה": ("א", "ב0"),
+    "מ:כפול": ("כפול", "א", "ב"),
+    "מ:קמץ": ("ד", "ס"),
+}
+_SOURCE_OPTIONAL_PARAMS = {
+    **dict.fromkeys(_LAYOUT_WITH_OPTION, ("1",)),
+    _KETIV_ONLY: ("3",),
+    "מ:קו״כ-אם-2": ("מקורות", "סוג"),
+    "מ:פסוק": ("סדר", "עלייה"),
+    "מ:עלייה": ("ב1", "ב2", "ב3", "ג0", "ג1", "ג2", "ג3"),
+}
+_METEG_POINT = "\N{HEBREW POINT METEG}"
+_SLH_PUNCTUATION = {
+    _LEGARMEH: "\N{HEBREW PUNCTUATION PASEQ}",
+    _PASEQ: "\N{DOUBLE VERTICAL LINE}",
+}
+_NUN_HAFUKHA = "\N{HEBREW PUNCTUATION NUN HAFUKHA}"
+_SOURCE_POINTS = frozenset((SHEVA, DAGESH))
+
+
+def _source_identity(record):
+    book, chapter, verse = (record[key] for key in ("book", "chapter", "verse"))
+    _require(isinstance(book, str) and book in _SOURCE_BOOKS, "unknown SDS book")
+    _require(_positive(chapter) and _positive(verse), "invalid SDS verse identity")
+    return book, chapter, verse
+
+
+def validate_source_entry(entry):
+    """Return the string address of a validated source-shaped exception."""
+    _keys(entry, ("path", "offset", "form"), "source sidecar entry")
+    path, offset = entry["path"], entry["offset"]
+    _require(
+        isinstance(path, list)
+        and len(path) >= 2
+        and type(path[0]) is int
+        and path[0] == 2
+        and all(
+            (type(part) is int and part >= 0) or isinstance(part, str)
+            for part in path[1:]
+        )
+        and type(offset) is int
+        and offset >= 0,
+        "invalid source sidecar address",
+    )
+    _validate_marked_form(entry["form"], f"source sidecar {path!r} offset {offset}")
+    return tuple(path), offset
+
+
+def _source_template(node, path):
+    _require(
+        isinstance(node, dict)
+        and isinstance(node.get("tmpl_name"), str)
+        and set(node) <= {"tmpl_name", "tmpl_params"},
+        f"invalid source template at {path!r}",
+    )
+    name = node["tmpl_name"].replace('"', "\N{HEBREW PUNCTUATION GERSHAYIM}")
+    required = _SOURCE_REQUIRED_PARAMS.get(name)
+    _require(required is not None, f"unknown source template {name!r} at {path!r}")
+    params = node.get("tmpl_params", {})
+    _require(isinstance(params, dict), f"invalid parameter mapping at {path!r}")
+    allowed = {*required, *_SOURCE_OPTIONAL_PARAMS.get(name, ())}
+    _require(
+        set(required) <= params.keys() <= allowed,
+        f"invalid parameters for {name!r} at {path!r}",
+    )
+    return name, params
+
+
+def _singleton_source_text(node, path):
+    if isinstance(node, list) and len(node) == 1:
+        node, path = node[0], (*path, 0)
+    _require(isinstance(node, str), f"expected a single string at {path!r}")
+    return node, path
+
+
+def _validate_silluq_source(params, path):
+    text, _ = _singleton_source_text(params["1"], (*path, "1"))
+    position, _ = _singleton_source_text(params["2"], (*path, "2"))
+    letters = "".join(char for char in text if is_letter(char))
+    _require(
+        bool(letters)
+        and is_letter(text[:1])
+        and position.count(_METEG_POINT) == 1
+        and position.replace(_METEG_POINT, "") == letters
+        and position.index(_METEG_POINT) > 0
+        and all(
+            is_letter(char)
+            or (
+                (0x0591 <= ord(char) <= 0x05C9 or ord(char) == 0xFB1E)
+                and (
+                    unicodedata.category(char) == "Mn"
+                    or char in (SHEVA_NA, DAGESH_XAZAQ)
+                )
+            )
+            for char in text
+        ),
+        f"invalid silluq position at {path!r}",
+    )
+    letter_marks = [cluster.count(_METEG_POINT) for cluster in clusters(text)]
+    silluq_index = position.index(_METEG_POINT) - 1
+    _require(
+        max(letter_marks) == 1
+        and letter_marks[silluq_index] == 1
+        and any(letter_marks[silluq_index + 1 :]),
+        f"silluq scaffold disagrees with text at {path!r}",
+    )
+
+
+def _validate_source_tree(node, path):
+    if isinstance(node, str):
+        return
+    if isinstance(node, list):
+        for index, child in enumerate(node):
+            _validate_source_tree(child, (*path, index))
+        return
+    name, params = _source_template(node, path)
+    param_path = (*path, "tmpl_params")
+    if name == _SILLUQ:
+        _validate_silluq_source(params, param_path)
+    elif name == _QERE_ONLY:
+        _qere_copies(params, param_path)
+    elif name == _SPECIAL_LETTER:
+        _special_letter_copies(params, param_path)
+    # All parameters have a closed shape, including copied apparatus. The
+    # Scripture traversal separately selects fields by their roles.
+    for key, child in params.items():
+        _validate_source_tree(child, (*param_path, key))
+
+
+def _qere_copies(params, path):
+    bracketed, bracketed_path = _singleton_source_text(params["1"], (*path, "1"))
+    plain, plain_path = _singleton_source_text(params["2"], (*path, "2"))
+    _require(bracketed == f"[{plain}]", f"bracketed qere differs at {path!r}")
+    return plain, plain_path, bracketed_path
+
+
+def _special_letter_copies(params, path):
+    target, target_path = params["1"], (*path, "1")
+    continuous, continuous_path = _singleton_source_text(params["2"], (*path, "2"))
+    pieces = (
+        [(child, (*target_path, index)) for index, child in enumerate(target)]
+        if isinstance(target, list)
+        else [(target, target_path)]
+    )
+    flattened = []
+    for child, child_path in pieces:
+        if isinstance(child, str):
+            flattened.append((child, child_path))
+            continue
+        name, child_params = _source_template(child, child_path)
+        if name in _LETTER_TEMPLATES:
+            flattened.append(
+                _singleton_source_text(
+                    child_params["1"], (*child_path, "tmpl_params", "1")
+                )
+            )
+        else:
+            _require(
+                name in _SLH_PUNCTUATION,
+                f"unknown special-letter content at {child_path!r}",
+            )
+            flattened.append((_SLH_PUNCTUATION[name], None))
+    _require(
+        "".join(piece for piece, _ in flattened) == continuous,
+        f"special-letter copies differ at {path!r}",
+    )
+    return flattened, continuous_path
+
+
+@dataclass(frozen=True, slots=True)
+class _Fragment:
+    text: str
+    path: tuple
+    offset: int = 0
+
+
+def _source_events(node, path, aliases):
+    if isinstance(node, str):
+        if node == _NUN_HAFUKHA + "__":
+            yield None
+        elif node != "__":
+            yield from _fragment_events(node, path)
+        return
+    if isinstance(node, list):
+        for index, child in enumerate(node):
+            yield from _source_events(child, (*path, index), aliases)
+        return
+    name, params = _source_template(node, path)
+    param_path = (*path, "tmpl_params")
+    if name == _QERE_ONLY:
+        plain, plain_path, bracketed_path = _qere_copies(params, param_path)
+        _add_aliases(aliases, plain, plain_path, bracketed_path, 1)
+        yield from _fragment_events(plain, plain_path)
+    elif name == _SPECIAL_LETTER:
+        pieces, continuous_path = _special_letter_copies(params, param_path)
+        offset = 0
+        for piece, piece_path in pieces:
+            if piece_path is not None:
+                _add_aliases(aliases, piece, piece_path, continuous_path, offset)
+            offset += len(piece)
+        yield from _source_events(params["1"], (*param_path, "1"), aliases)
+    elif name in _SOURCE_TEXT_FIELDS:
+        fields = _SOURCE_TEXT_FIELDS[name]
+        if len(fields) == 1:
+            (key,) = fields
+            yield from _source_events(params[key], (*param_path, key), aliases)
+        else:
+            yield tuple(
+                tuple(_source_events(params[key], (*param_path, key), aliases))
+                for key in fields
+            )
+    elif name in _SOURCE_BOUNDARIES:
+        yield None
+    elif name not in _SOURCE_COPIES:
+        raise SDSError(f"unclassified source template {name!r} at {path!r}")
+
+
+def _add_aliases(aliases, text, path, duplicate, start):
+    for offset, char in enumerate(text):
+        if char in _SOURCE_POINTS:
+            aliases[path, offset].append((duplicate, start + offset))
+
+
+def _fragment_events(text, path):
+    _require(text == fold(text), f"expected generic Scripture at {path!r}")
+    _check_text(text)
+    offset = 0
+    for index, part in enumerate(_SPLIT.split(text)):
+        if index % 2:
+            yield None
+        elif part:
+            yield _Fragment(part, path, offset)
+        offset += len(part)
+
+
+def _source_atom_fragments(events, pending, atoms):
+    """Share closed atoms and keep only the open atom across a branch join."""
+    for event in events:
+        if event is None:
+            atoms.update(pending - {()})
+            pending = {()}
+        elif isinstance(event, _Fragment):
+            pending = {(*candidate, event) for candidate in pending}
+        else:
+            pending = {
+                suffix
+                for branch in event
+                for suffix in _source_atom_fragments(branch, pending, atoms)
+            }
+    return pending
+
+
+def _source_atoms(row):
+    aliases = defaultdict(list)
+    completed = set()
+    pending = _source_atom_fragments(
+        _source_events(row[2], (2,), aliases), {()}, completed
+    )
+    completed.update(pending - {()})
+    atoms = []
+    for fragments in completed:
+        text = "".join(fragment.text for fragment in fragments)
+        anchor = next(
+            (
+                (fragment.path, fragment.offset + index)
+                for fragment in fragments
+                for index, char in enumerate(fragment.text)
+                if is_letter(char)
+            ),
+            None,
+        )
+        if anchor is not None:
+            atoms.append((anchor, fragments, text))
+        elif any(char in _SOURCE_POINTS for char in text):
+            raise SDSError("source shewa or dot outside a Hebrew atom")
+    return atoms, aliases
+
+
+def _record_source_marks(votes, fragments, marked, identity):
+    cursor = 0
+    for fragment in fragments:
+        for index, char in enumerate(fragment.text):
+            if char in _SOURCE_POINTS:
+                address = fragment.path, fragment.offset + index
+                supplied = marked[cursor + index]
+                prior = votes.setdefault(address, (supplied, fragments))
+                if prior[0] != supplied:
+                    paths = [
+                        tuple((part.path, part.offset) for part in candidate)
+                        for candidate in (prior[1], fragments)
+                    ]
+                    raise SDSError(
+                        f"{identity!r}: competing distinctions at {address!r} "
+                        f"from atom paths {paths[0]!r} and {paths[1]!r}"
+                    )
+        cursor += len(fragment.text)
+
+
+def _source_replacements(result, votes, aliases):
+    replacements = defaultdict(dict)
+    for (path, offset), (char, _) in votes.items():
+        if char in (SHEVA_NA, DAGESH_XAZAQ):
+            replacements[path][offset] = char
+            for duplicate_path, duplicate_offset in aliases.get((path, offset), ()):
+                replacements[duplicate_path][duplicate_offset] = char
+    for path, offsets in replacements.items():
+        parent = result
+        for part in path[:-1]:
+            parent = parent[part]
+        key = path[-1]
+        text = list(parent[key])
+        for offset, char in offsets.items():
+            text[offset] = char
+        parent[key] = "".join(text)
+
+
+def apply_sds(verse, sidecar):
+    """Return a marked copy of a complete MAM-parsed-plus verse and its templates."""
+    _keys(verse, ("book", "chapter", "verse", "row"), "source verse")
+    _keys(sidecar, ("schema", "book", "chapter", "verse", "entries"), "verse sidecar")
+    identity = _source_identity(verse)
+    _require(
+        sidecar["schema"] == SOURCE_SIDECAR_SCHEMA, "unknown source sidecar schema"
+    )
+    _require(
+        _source_identity(sidecar) == identity, "sidecar belongs to a different verse"
+    )
+    _require(
+        isinstance(sidecar["entries"], list), "source sidecar entries must be an array"
+    )
+    entries = {}
+    for entry in sidecar["entries"]:
+        address = validate_source_entry(entry)
+        _require(address not in entries, f"duplicate source sidecar entry {address!r}")
+        entries[address] = entry["form"]
+    row = verse["row"]
+    _require(
+        isinstance(row, list)
+        and len(row) == 3
+        and all(isinstance(cell, list) for cell in row),
+        "source row must contain three cell arrays",
+    )
+    _validate_source_tree(row, ())
+    atoms, aliases = _source_atoms(row)
+    missing = entries.keys() - {anchor for anchor, _, _ in atoms}
+    _require(
+        not missing,
+        f"{identity!r}: absent or ineligible source sidecar addresses {missing!r}",
+    )
+    votes = {}
+    for anchor, fragments, text in atoms:
+        expected = entries.get(anchor)
+        if expected is not None:
+            _require(
+                reduce_form(text) == fold(expected),
+                f"{identity!r}: source sidecar form mismatch at {anchor!r}",
+            )
+            marked = _marked_atom(text, expected)
+        else:
+            marked = apply_rules(text)
+        _record_source_marks(votes, fragments, marked, identity)
+    result = deepcopy(verse)
+    _source_replacements(result["row"], votes, aliases)
+    return result

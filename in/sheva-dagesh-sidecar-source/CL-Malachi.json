@@ -1,0 +1,29 @@
+{
+  "schema": "mam-sheva-dagesh-sidecar-v2",
+  "book": "Malachi",
+  "entries": [
+    {"chapter": 1, "verse": 4, "path": [2, 0], "offset": 135, "form": "ו׈קָר׈אוּ"},
+    {"chapter": 1, "verse": 5, "path": [2, 0], "offset": 36, "form": "תֹּֽאמ׈רוּ"},
+    {"chapter": 1, "verse": 8, "path": [2, 0], "offset": 19, "form": "עִו׉ֵר"},
+    {"chapter": 1, "verse": 9, "path": [2, 0], "offset": 59, "form": "הָי׈תָה"},
+    {"chapter": 2, "verse": 2, "path": [2, 0], "offset": 200, "form": "אֵינ׈כֶם"},
+    {"chapter": 2, "verse": 3, "path": [2, 0], "offset": 0, "form": "הִנ׈נִי"},
+    {"chapter": 2, "verse": 5, "path": [2, 2], "offset": 1, "form": "הָי׈תָה"},
+    {"chapter": 2, "verse": 6, "path": [2, 0], "offset": 16, "form": "הָי׈תָה"},
+    {"chapter": 2, "verse": 9, "path": [2, 0], "offset": 84, "form": "אֵֽינ׈כֶם"},
+    {"chapter": 2, "verse": 9, "path": [2, 0], "offset": 95, "form": "שֹׁמ׈רִים"},
+    {"chapter": 2, "verse": 9, "path": [2, 0], "offset": 120, "form": "ו׈נֹשׂ׈אִים"},
+    {"chapter": 2, "verse": 11, "path": [2, 0], "offset": 0, "form": "בָּג׈דָה"},
+    {"chapter": 2, "verse": 14, "path": [2, 0], "offset": 51, "form": "בֵּינ׈ךָ"},
+    {"chapter": 3, "verse": 1, "path": [2, 0], "offset": 0, "form": "הִנ׈נִי"},
+    {"chapter": 3, "verse": 4, "path": [2, 0], "offset": 0, "form": "ו׈עָֽר׈בָה"},
+    {"chapter": 3, "verse": 5, "path": [2, 2], "offset": 80, "form": "וּבְעֹשׁ׈קֵי"},
+    {"chapter": 3, "verse": 8, "path": [2, 0], "offset": 43, "form": "קֹב׈עִים"},
+    {"chapter": 3, "verse": 9, "path": [2, 0], "offset": 49, "form": "קֹב׈עִים"},
+    {"chapter": 3, "verse": 13, "path": [2, 0], "offset": 0, "form": "חָז׈קוּ"},
+    {"chapter": 3, "verse": 14, "path": [2, 0], "offset": 43, "form": "ב׉ֶצַע"},
+    {"chapter": 3, "verse": 16, "path": [2, 0], "offset": 152, "form": "וּלְחֹשׁ׈בֵי"},
+    {"chapter": 3, "verse": 20, "path": [2, 0], "offset": 0, "form": "ו׈זָר׈חָה"},
+    {"chapter": 3, "verse": 22, "path": [2, 1], "offset": 36, "form": "צִו׉ִיתִי"}
+  ]
+}
