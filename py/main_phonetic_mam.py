@@ -2,13 +2,15 @@
 
 Subcommands:
     export
-        Regenerate the public display release through the private source adapter.
+        Regenerate the public display books from MAM and the sidecar.
     render
         Render the tracked public display release, without private inputs.
     check
-        Validate the complete public release and sidecar shape without writing.
+        Validate the complete public release and match the sidecar to MAM.
     import-sidecar
         Bootstrap the maintained sidecar through the private marks adapter.
+    export-examples
+        Regenerate the example display from the private test-page fixtures.
     compute
         Serve transient, versioned NDJSON computations on stdin and stdout.
 """
@@ -23,7 +25,7 @@ def build_parser():
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("export", help="Export the public display release")
     commands.add_parser("render", help="Render only the tracked public display release")
-    commands.add_parser("check", help="Validate the tracked release without writing")
+    commands.add_parser("check", help="Validate the tracked release and sidecar")
     importer = commands.add_parser(
         "import-sidecar", help="Import the maintained shewa/dagesh sidecar"
     )
@@ -32,6 +34,7 @@ def build_parser():
         action="store_true",
         help="Explicitly replace differing maintained entries with current source marks",
     )
+    commands.add_parser("export-examples", help="Export the maintained example display")
     commands.add_parser(
         "compute", help="Serve transient NDJSON computations on stdin/stdout"
     )
@@ -57,12 +60,16 @@ def almost_main(argv=None):
         from phonetic_mam.release import validate_complete_release
         from phonetic_mam.sheva_dagesh_sidecar import validate_complete_sidecar
 
-        validate_complete_release()
-        return validate_complete_sidecar()
+        validate_complete_sidecar()
+        return validate_complete_release()
     if args.command == "import-sidecar":
         from phonetic_mam.sheva_dagesh_sidecar import import_sidecar
 
         return import_sidecar(replace_existing=args.replace_existing)
+    if args.command == "export-examples":
+        from phonetic_mam.private_source import export_examples
+
+        return export_examples()
     raise ValueError("unknown Phonetic MAM operation")
 
 

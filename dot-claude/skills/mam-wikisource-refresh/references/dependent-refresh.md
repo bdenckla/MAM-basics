@@ -11,14 +11,13 @@ checkout. Coordinate the existing entry points under the surrounding authorizati
   NUL-delimited status. Recheck HEAD and task-owned status before each commit.
 - Use each full clone's own environment, or the development worktree's home-clone environment.
   Run each command from the root whose files it changes.
-- Assign a clean, current MAM-private development checkout before the first public mega,
-  which reads its adapter, and recheck that assignment before every private write.
+- Assign a clean, current MAM-private development checkout for its retained regeneration
+  before starting the sequence, and recheck that assignment before every private write.
   A known active writer or ambiguous ownership requires a handoff. A linked private worktree
   is supported: all retained private generators write within MAM-private.
 - Select the public input checkout through `REPO_MAM_BASICS_DIR` for private commands.
-  The public exporter selects the corresponding private checkout through
-  `REPO_MAM_PRIVATE_DIR`. Required sources and owning interpreters must exist.
-- Do not push either repository until the local dependency loop and its gates pass.
+  Required sources and owning interpreters must exist.
+- Do not push either repository until the local refresh sequence and its gates pass.
   phonetic-hbo is a frozen redirect and historical issue host; this refresh never reads,
   preflights, writes or restores its clone.
 
@@ -41,8 +40,8 @@ checkout. Coordinate the existing entry points under the surrounding authorizati
    ./.venv/Scripts/python.exe py/main_0_mega.py
    ```
 
-   The public mega exports `Phonetic-MAM/` through the retained read-only private source
-   adapter, then renders and analyzes the tracked public release. Judge every diff against the
+   The public mega exports `Phonetic-MAM/` from MAM-parsed plus and the maintained shewa
+   and dagesh sidecar, then renders and analyzes the tracked public release. Judge every diff against the
    prediction, run whitespace checks, verify the recorded HEAD and commit the explained products
    as `Regenerate MAM products from the Wikisource refresh`, with the prediction and its
    confirmation in the message. If the mega stops at a check, "Checks that a text change can
@@ -70,15 +69,14 @@ checkout. Coordinate the existing entry points under the surrounding authorizati
    repository's required checks. Commit explained changes locally; a legitimate no-op
    needs no empty commit. The profile has no publication ownership in phonetic-hbo.
 
-4. **Close the public dependency loop.** From the MAM-basics development root, run its mega
-   again with `REPO_MAM_PRIVATE_DIR` selecting the verified private development checkout:
+4. **Rerun the public mega.** From the MAM-basics development root, run:
 
    ```powershell
    ./.venv/Scripts/python.exe py/main_0_mega.py
    ```
 
-   The exporter is the routine public pipeline's only private dependency. Phonetic rendering,
-   both meteg surveys, the Breuer survey and the Yeivin claims/rendering consume public data.
+   The exporter uses public inputs. Phonetic rendering, both meteg surveys, the Breuer
+   survey and the Yeivin claims/rendering consume public data.
    The mega's `diff-mpplus` step rewrites the MAM change log under
    `gh-pages/MAM-with-doc/change-log/` from committed `HEAD`, which now includes step 1's
    commit, so this run leaves the change-log diff that step 5 audits and commits. Judge every
@@ -131,13 +129,7 @@ them. Approval of the refresh approves nothing that they protect.
    `py/ws/ws_get_bk_in_fmt_2.py`'s header or category assertion, a chapter page no longer names
    the chapter it was fetched as: inspect the page, then record a deliberate layout change in a
    reviewed commit of its own, or report the page on Wikisource and download again once it is
-   fixed; commit nothing from the stopped run. If `phonetic-mam-export` stops on an
-   "unreconciled source verse", MAM-private's display source adapter cannot reconcile that
-   verse of MAM with its private source. Until 2026-10-13 it silently showed the source's form
-   there instead, which cost Phonetic MAM MAM's qamats alternative at 2 Kings 22:1 and MAM's
-   qere at 2 Chronicles 25:17. The repair is in MAM-private, a source override or an adapter
-   change: commit it there, then resume with
-   `./.venv/Scripts/python.exe py/main_0_mega.py --resume-from phonetic-mam-export`.
+   fixed; commit nothing from the stopped run.
 2. **The two grammar locks**, closed dispatch over template nesting: the parser-stage lock
    (`py/verify_mp/expanded_stack_grammar_parser_stage.lock.json`, Ben, 2026-09-30) and the
    plus-survey lock (`py/tmpl_survey/expanded_stack_grammar_plus.lock.json`, accepted
@@ -195,15 +187,23 @@ them. Approval of the refresh approves nothing that they protect.
    Show Ben the record and the entry's new forms; change the record as he says, in a commit
    of its own that quotes him, then resume. A change to the credits file legitimately
    changes the named releases that hold its entries; an ordinary refresh changes no record.
+8. **Shewa and dagesh sidecar entries.** `phonetic-mam-export` reports entries that no longer
+   match MAM's projection, with the recorded form, MAM's current form and a suggested atom
+   position when the match is unique. Repair entries under `in/sheva-dagesh-sidecar/`. Move an
+   entry if only its position changed, or update it if its judgment plainly carries over. Ask
+   Ben when the judgment may change, for example when a vowel or varika next to the shewa changed.
+   Run `./.venv/Scripts/python.exe py/main_phonetic_mam.py check`, commit the explained repair in
+   MAM-basics and resume with
+   `./.venv/Scripts/python.exe py/main_0_mega.py --resume-from phonetic-mam-export`.
 
 ## Required scenario behavior
 
 1. Unchanged Wikisource data stops after the download, without downstream writes.
-2. Changed chapter data requires the complete two-repository loop before any push.
-3. A dirty or actively owned private checkout stops before the first public mega reads it.
+2. Changed chapter data requires the complete two-repository refresh before any push.
+3. A dirty or actively owned private checkout blocks the retained private regeneration.
 4. A legitimate generator no-op continues without an empty commit.
-5. A one-repository cloud checkout still lacks the private adapter and regeneration inputs;
-   cloud-skipped mega steps do not establish completion of a changed-data refresh.
+5. A one-repository cloud checkout lacks the inputs for retained private regeneration.
+   A public mega run alone does not complete a changed-data refresh.
 6. A moved Yeivin fraction, a broken quoted form in Ben's footnotes, or a changed ketiv or
    qere at a stored near-Aleppo pointed ketiv waits for Ben's approval before the push; the
    rest of the refresh proceeds.

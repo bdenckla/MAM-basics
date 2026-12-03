@@ -29,10 +29,10 @@ generator and integration capability needed for its complete dependency loop. Th
 command also reparses affected books and can write products. A successful public API request
 does not establish that the full refresh can finish.
 
-The ordinary one-repository cloud checkout lacks the private adapter and regeneration inputs,
-so stop before the download and report the unavailable dependency loop. Installing this skill supplies its
-rules without enabling a partial refresh. A mega run with declared cloud skips does not
-verify the missing private regeneration or satisfy the complete refresh procedure. Keep
+The ordinary one-repository cloud checkout lacks the inputs for the retained MAM-private
+regeneration, so stop before the download and report the missing inputs. Installing this skill
+supplies its rules without enabling a partial refresh. A public mega run alone does not satisfy
+the complete refresh procedure. Keep
 pywikibot account configuration and authorization separate from this public download workflow.
 
 ## Verify the checkout
@@ -145,8 +145,8 @@ say so to Ben with the report's link, and record nothing until he answers.
 
 When chapter data or chapter metadata changed, read and follow
 [references/dependent-refresh.md](references/dependent-refresh.md) before running a generator.
-That reference governs the complete MAM-basics → MAM-private → MAM-basics dependency
-loop, the public Phonetic-MAM release, the separate change-log commit, final gates, push
+That reference governs the coordinated MAM-basics and MAM-private refresh, the public
+Phonetic-MAM release, the separate change-log commit, final gates, push
 order and clean remote-state check. phonetic-hbo remains a frozen redirect and historical
 issue host; dependent refresh does not restore or write its clone.
 
@@ -159,8 +159,8 @@ read `decalogue-base.mediawiki`. When that page changed, run
 judge their diffs as "Judge every diff: the expected changes, and only them" says, and commit the
 explained products in a commit of their own.
 
-The downstream preflight happens before the first public exporter read and before every private
-write. A clean checkout is necessary but does not prove that the checkout is unowned: if MAM-private is dirty, is attached
+Preflight the private refresh before starting the sequence and before every private write.
+A clean checkout is necessary but does not prove that the checkout is unowned: if MAM-private is dirty, is attached
 to another active task, or cannot be assigned unambiguously to this refresh, stop and require a
 handoff. Expected dependent regeneration is regeneration, not a failed census. A dependent
 generator that legitimately produces no diff needs no commit; never create an empty commit.

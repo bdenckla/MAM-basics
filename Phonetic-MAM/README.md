@@ -88,23 +88,27 @@ the ordinary final-U+05BD interpretation.
 
 Run the repository's `py/main_phonetic_mam.py` entry point from MAM-basics:
 
-- `export` regenerates the public display product through its private input adapter
+- `export` regenerates the public display books from MAM-parsed plus and the
+  [maintained shewa and dagesh sidecar](../in/sheva-dagesh-sidecar/README.md).
+  It validates the tracked examples.
 - `render` reads this public product, its stylesheet and script in
   `py/phonetic_mam/assets/`, the five example images in
   `in/phonetic-mam-images/`, and the site's Taamey D font in `gh-pages/woff2/`
   with its source support in `in/font-support/`; it writes
   `gh-pages/phonetic-mam/`, the font's notices beside it in `gh-pages/woff2/`
   and the shared font-source package in `gh-pages/font-sources/`
-- `check` validates all of Phonetic MAM and the sidecar's closed shape without writing
+- `check` validates all of Phonetic MAM and matches the sidecar entries against MAM
+  without writing
 - `import-sidecar` bootstraps the maintained shewa/dagesh input in
   `in/sheva-dagesh-sidecar/` through the private marks adapter; differing
   maintained entries require the explicit `--replace-existing` option
+- `export-examples` regenerates `examples/display.json` from the private test-page fixtures
 - `compute` serves explicitly versioned, read-only computations over stdin/stdout;
   this local transport is not a Phonetic MAM data format and saves no inputs or results
 
-The exporter needs the configured MAM-private checkout and its corresponding
-interpreter. All rendering and ordinary public analyses run without MAM-private.
-The exporter is the only routine public-pipeline step with that private dependency.
+The hand-run `import-sidecar` and `export-examples` commands use the configured MAM-private
+checkout and its corresponding interpreter. Export, validation, rendering and public analyses
+use the inputs tracked in MAM-basics.
 
 ## Attribution and terms
 

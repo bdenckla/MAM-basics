@@ -4,14 +4,14 @@ Only letters and the declared vocalization dependencies survive in an entry.
 Projection elements have three closed kinds: text, layout and paired qamats.
 """
 
-from collections import Counter
+from collections import Counter, defaultdict
 from dataclasses import dataclass
 import json
 import re
 import unicodedata
 
 from mb_cmn import bib_locales, hebrew_punctuation as hpu, paths, uni_denorm
-from phonetic_mam import display_schema, sheva_dagesh_rules as rules
+from phonetic_mam import display_schema, mam_projection, sheva_dagesh_rules as rules
 
 SCHEMA = "mam-sheva-dagesh-sidecar-v1"
 MARKS_SCHEMA = "phonetic-mam-sidecar-marks-v1"
@@ -84,22 +84,18 @@ def validate_book(book):
             "invalid sidecar position",
         )
         _require(entry["reading"] in READINGS, "unknown sidecar reading")
-        combined = _combined(book["book"], entry["chapter"], entry["verse"])
-        _require(
-            entry["reading"] == "qamats-sam"
-            or entry["reading"] == ("cant-combined" if combined else "edition"),
-            "sidecar reading differs from the verse's cantillation projection",
-        )
+        where = _entry_place(book["book"], entry)
         key = _entry_key(entry)
         _require(
-            previous is None or previous < key, "unsorted or duplicate sidecar key"
+            previous is None or previous < key,
+            f"{where}: unsorted or duplicate sidecar key",
         )
         previous = key
         form = entry["form"]
-        _require(isinstance(form, str) and bool(form), "missing sidecar form")
+        _require(isinstance(form, str) and bool(form), f"{where}: missing sidecar form")
         _require(
             rules.is_letter(form[0]) and reduce_form(form) == form,
-            "sidecar form is outside the dependency set or MAM-normal order",
+            f"{where}: sidecar form {form!r} is outside the dependency set or MAM-normal order",
         )
         _require(
             all(
@@ -108,9 +104,12 @@ def validate_book(book):
                 <= 1
                 for cluster in rules.clusters(form)
             ),
-            "duplicate shewa or dot in sidecar form",
+            f"{where}: duplicate shewa or dot in sidecar form {form!r}",
         )
-        _require(bool(rules.exception_reasons(form)), "redundant sidecar entry")
+        _require(
+            bool(rules.exception_reasons(form)),
+            f"{where}: redundant sidecar entry {form!r}",
+        )
     return book
 
 
@@ -162,16 +161,13 @@ def read_book(book_id):
     return book
 
 
-def validate_complete_sidecar():
-    """Validate the complete maintained input without private data or writes."""
+def _require_complete_book_set():
     directory = data_path(bib_locales.ALL_BK39_IDS[0]).parent
     _require(
         {path.name for path in directory.iterdir()}
         == {"README.md", *(data_path(book).name for book in bib_locales.ALL_BK39_IDS)},
         "sidecar book set is incomplete or extended",
     )
-    for book in bib_locales.ALL_BK39_IDS:
-        read_book(book)
 
 
 def _validate_elements(elements):
@@ -257,8 +253,8 @@ def _marked_atom(generic, marked_form):
     return "".join(marked)
 
 
-def check_verse(book, verse, entries):
-    """Match every entry to its projected atom, collecting every mismatch."""
+def _match_verse(book, verse, entries):
+    """Return projected readings and every entry mismatch in this verse."""
     readings = projected_readings(book, verse)
     failures = []
     for entry in entries:
@@ -266,16 +262,19 @@ def check_verse(book, verse, entries):
             (entry["chapter"], entry["verse"]) == (verse["chapter"], verse["number"]),
             "sidecar entry belongs to a different verse",
         )
-        atoms = readings.get(entry["reading"], [])
+        atoms = readings.get(entry["reading"], ())
         index = entry["atom"] - 1
         atom = atoms[index] if index < len(atoms) else None
         actual = reduce_form(rules.fold(atom.text)) if atom else None
         expected = rules.fold(entry["form"])
-        eligible = atom is not None and (
-            entry["reading"] != "qamats-sam" or atom.parameter == "second"
-        )
-        if not eligible or actual != expected:
-            where = f"{book} {entry['chapter']}:{entry['verse']} {entry['reading']} atom {entry['atom']}"
+        reason = None
+        if entry["reading"] not in readings:
+            reason = "reading absent in MAM"
+        elif atom is None:
+            reason = "atom position absent in reading"
+        elif entry["reading"] == "qamats-sam" and atom.parameter != "second":
+            reason = "atom outside a Sephardic qamats parameter"
+        if reason or actual != expected:
             matches = [
                 i + 1
                 for i, candidate in enumerate(atoms)
@@ -284,17 +283,28 @@ def check_verse(book, verse, entries):
                     entry["reading"] != "qamats-sam" or candidate.parameter == "second"
                 )
             ]
-            suggestion = (
-                f"; possible position {matches[0]}" if len(matches) == 1 else ""
-            )
-            failures.append(f"{where}: entry {expected!r}; MAM {actual!r}{suggestion}")
+            suggestion = matches[0] if len(matches) == 1 else None
+            failures.append(_mismatch(book, entry, actual, reason, suggestion))
+    return readings, failures
+
+
+def _entry_place(book, entry):
+    return f"{book} {entry['chapter']}:{entry['verse']} {entry['reading']} atom {entry['atom']}"
+
+
+def _mismatch(book, entry, actual, reason=None, suggestion=None):
+    current = "<missing>" if actual is None else f"«{actual}»"
+    detail = f"; {reason}" if reason else ""
+    possible = f"; possible position {suggestion}" if suggestion is not None else ""
+    return f"{_entry_place(book, entry)}: entry «{entry['form']}»; MAM {current}{detail}{possible}"
+
+
+def _require_no_mismatches(failures):
     _require(not failures, "sidecar mismatch:\n" + "\n".join(failures))
-    return readings
 
 
-def apply_to_verse(book, verse, entries):
+def _apply_to_readings(verse, readings, entries):
     """Apply complete entries or the rules to each atom of a projected verse."""
-    readings = check_verse(book, verse, entries)
     selected = {(entry["reading"], entry["atom"]): entry["form"] for entry in entries}
     output = {**verse, "elements": [dict(element) for element in verse["elements"]]}
     texts = {}
@@ -318,6 +328,39 @@ def apply_to_verse(book, verse, entries):
     for (element, parameter), pieces in texts.items():
         output["elements"][element][parameter] = "".join(pieces)
     return output
+
+
+def validate_complete_sidecar(*, apply_marks=False):
+    """Check all sidecar entries against MAM, optionally retaining marked verses."""
+    _require_complete_book_set()
+    failures, marked_books = [], []
+    for book, rows in mam_projection.iter_books():
+        by_verse = defaultdict(list)
+        for entry in read_book(book)["entries"]:
+            by_verse[entry["chapter"], entry["verse"]].append(entry)
+        marked = []
+        for bcvt, row in rows.items():
+            verse, annotations = mam_projection.project_verse(bcvt, row)
+            entries = by_verse.pop((verse["chapter"], verse["number"]), ())
+            readings, mismatches = _match_verse(book, verse, entries)
+            failures.extend(mismatches)
+            if apply_marks and not failures:
+                marked.append(
+                    (bcvt, _apply_to_readings(verse, readings, entries), annotations)
+                )
+        for entries in by_verse.values():
+            failures.extend(
+                _mismatch(book, entry, None, "verse absent in MAM") for entry in entries
+            )
+        if apply_marks and not failures:
+            dual_source = (
+                [row.EP for row in rows.values()]
+                if book in bib_locales.BK39IDS_OF_BOOKS_WITH_DUALCANT
+                else []
+            )
+            marked_books.append((book, marked, dual_source))
+    _require_no_mismatches(failures)
+    return marked_books
 
 
 def from_marks_book(book):
@@ -372,10 +415,11 @@ def import_sidecar(*, replace_existing=False):
     """Bootstrap from current marks; protect later maintained changes by default."""
     # This hand-run path reads the private source every time. Ordinary sidecar
     # validation and application have no private-input import or fallback.
-    from phonetic_mam import exporter
+    from phonetic_mam import private_source
+    from phonetic_mam.exporter import replace_bytes
 
     payloads, counts, following_qatan = {}, {}, []
-    for source in exporter.iter_adapter_books("marks"):
+    for source in private_source.iter_adapter_books("marks"):
         book, book_counts, qatan = from_marks_book(source)
         payloads[data_path(book["book"])] = canonical_bytes(book)
         for reading, counter in book_counts.items():
@@ -406,7 +450,7 @@ def import_sidecar(*, replace_existing=False):
     directory.mkdir(parents=True, exist_ok=True)
     for path, payload in payloads.items():
         if not path.exists() or path.read_bytes() != payload:
-            exporter._replace(path, payload)
+            replace_bytes(path, payload)
     summary = {
         "books": len(payloads),
         "readings": {

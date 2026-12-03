@@ -58,8 +58,8 @@ deliberately not called incomplete -- Ben's wording, 2026-09-09. Since 2026-09-1
 the mega also skips a whole step in a cloud session, and ``py/main_0_mega.py``'s
 ``_report_cloud_skips`` reports both kinds of skip. The skipped step was the
 post-stress-meteg survey until 2026-10-01, when ``9a67d51b`` moved the survey
-onto the tracked ``Phonetic-MAM/`` release; since then it is
-``phonetic-mam-export``, the one step that reads private source inputs. The mega
+onto the tracked ``Phonetic-MAM/`` release. The replacement skip for
+``phonetic-mam-export`` ended when the exporter moved to the public sidecar. The mega
 skipped MAM-private's near-Aleppo census too, until that step was deleted on
 2026-09-11; the step that has had its name since 2026-10-05 runs this repository's
 local census, which a cloud session does not skip.

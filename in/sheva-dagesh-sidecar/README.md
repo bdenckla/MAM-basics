@@ -3,8 +3,7 @@
 This maintained input records the shewa and dagesh distinctions that the public
 rules do not supply. It is one JSON file per book, under
 `mam-sheva-dagesh-sidecar-v1`, with filenames matching `Phonetic-MAM/data/`.
-It is not a distributed data product. The Phonetic MAM export currently retains
-its existing source adapter.
+The Phonetic MAM exporter reads these files alongside MAM-parsed plus.
 
 The shewa and dagesh distinctions are based on [Al-Hatorah Mikraot Gedolot](https://mg.alhatorah.org).
 
@@ -75,8 +74,8 @@ compare with the reduced MAM atom. The application helper refuses mismatches,
 names each failing entry and both forms, and suggests a new atom position
 when exactly one atom in the same verse and reading matches. The reader also
 rejects redundant entries that agree with the rules, unknown fields, unknown
-readings, duplicate keys and noncanonical order. `check` validates the complete
-sidecar's closed shape without private data or writes.
+readings, duplicate keys and noncanonical order. `check` applies the same
+validation and matching as `export` without writing.
 
 An initial dagesh ḥazaq can depend on the preceding atom. An entry does not
 retain that preceding atom; its own dot remains part of the checked form.

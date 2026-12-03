@@ -94,7 +94,8 @@ def _transcription(sas):
     }
 
 
-def _transcription_of_sod(sod):
+def transcription_of_sod(sod):
+    """Transcribe a chanted word or both strands of a paired calculation."""
     if sod is None:
         return None
     if sas_from_phrase.is_sas(sod):
@@ -172,7 +173,7 @@ def _phrase(args):
             )
     return {
         "sods": sods,
-        "transcriptions": [_transcription_of_sod(sod) for sod in sods],
+        "transcriptions": [transcription_of_sod(sod) for sod in sods],
         "census": census,
         "untangler-use-counts": dtx["dtx-out-dualcant-untanglers-use-counts"],
     }

@@ -56,9 +56,10 @@ post-stress-meteg work lives**, so do not go looking for those pages under `accg
    all** — it is a measurement, so it touches neither `out/` nor `gh-pages/`.
 
 `Phonetic-MAM/README.md` and `Yeivin-ITM/README.md` own their current command
-contracts. The Phonetic exporter and hand-run sidecar import require the private
-source adapter; rendering, the independent pre-stress analysis and the Yeivin claim/render/check
-commands consume public data. The full Yeivin OCR remains a private research
+contracts. The hand-run Phonetic MAM sidecar import and example export require the private
+source adapter. The Phonetic MAM exporter uses MAM-parsed plus and the maintained sidecar.
+Rendering, the independent pre-stress analysis and the Yeivin claim/render/check commands
+consume public data. The full Yeivin OCR remains a private research
 source, distinct from the selected public adaptation.
 
 The pages in `gh-pages/post-stress-meteg/`, those nine and the case pages alike, are also the

@@ -4,14 +4,10 @@ The sequence combines this repository's processing steps with the wlc steps
 that write into this repository's ``out/`` and ``gh-pages/wlc/`` trees. The
 ordinary sequence begins by deriving MAM-parsed plus from committed Wikisource
 input. The five downstream MAM product generators write into this
-repository after the fourth-stage Repoint steps completed on 2026-09-10. One
-step uses the MAM-private sibling through a read-only source adapter: the
-Phonetic MAM exporter. That step is cloud-skipped; the renderer and both meteg
-surveys consume the tracked public release in every environment. The exporter
-finds the sibling through
-``mb_cmn.paths.repos_root()``, which in a worktree looks beside the worktree's
-home clone, so a worktree run needs no ``REPOS_ROOT``. Until 2026-09-11 a
-second step, ``near-aleppo-census``, ran MAM-private's near-Aleppo census and
+repository after the fourth-stage Repoint steps completed on 2026-09-10. The
+Phonetic MAM exporter reads MAM-parsed plus and the maintained sidecar. The
+renderer and both meteg surveys consume the tracked public release. Until
+2026-09-11, ``near-aleppo-census`` ran MAM-private's near-Aleppo census and
 rewrote that clone's tracked goldens. Ben had it deleted that day, so that this
 run writes nothing outside this repository; MAM-private's own mega then ran the
 census until near-Aleppo's census moved into this repository, and it no longer
@@ -202,14 +198,6 @@ def _run_accgram_survey_chanted_word_accents():
 
 
 def _run_phonetic_mam_export():
-    if graphviz_pin.in_cloud_session():
-        step_id = "phonetic-mam-export"
-        reason = "it reads private source inputs; public renderers and surveys use the tracked release"
-        _CLOUD_SKIPPED_STEPS.append((step_id, reason))
-        print(
-            f"STEP SKIPPED in this cloud session: {step_id}: {reason}", file=sys.stderr
-        )
-        return
     main_phonetic_mam.almost_main(["export"])
 
 
@@ -744,7 +732,8 @@ _STEPS = [
     StepRecord(
         "phonetic-mam-export",
         _run_phonetic_mam_export,
-        "reads private sources through a read-only adapter; writes only Phonetic-MAM; cloud-skipped",
+        "reads MAM-parsed plus and the shewa/dagesh sidecar, validates the tracked"
+        " examples and writes the Phonetic-MAM books",
     ),
     StepRecord(
         "phonetic-mam-render",
@@ -785,7 +774,7 @@ _STEPS = [
     # out/accgram/post-stress-meteg.json; the survey was run by hand from main_accgram.py when
     # the corpus moved.  Since 9a67d51b (2026-10-01) the survey reads the tracked Phonetic-MAM
     # release rather than MAM-private, so neither condition concerns it any more: it runs in a
-    # cloud session too, and the cloud skip belongs to phonetic-mam-export.  Placed immediately
+    # cloud session too. Placed immediately
     # before gen-site, which renders from the JSON it writes, and so after every step that
     # writes MAM-simple, whose json-vtrad-mam it reads (paths.mam_simple_vtrad_mam_dir).  It
     # also reads MAM-parsed's plus/ tree, which parse-ws writes far earlier
@@ -958,11 +947,8 @@ def _report_cloud_skips():
     Two kinds of thing are skipped in a cloud session, which
     graphviz_pin.in_cloud_session detects. A cloud container has no Graphviz, so
     the tmpl-survey step skips its renders rather than killing the run -- Ben's
-    decision, 2026-09-09; graphviz_pin's docstring has the reasoning. And the one
-    step that uses private source inputs, phonetic-mam-export, is skipped
-    altogether. Rendering and both meteg surveys run from the tracked public
-    release, so gen-site receives the regenerated public survey in the cloud too.
-    Since 2026-10-29 taamey-d-release-check is skipped too, but only when the cloud
+    decision, 2026-09-09. The graphviz_pin docstring gives the reasoning. Since
+    2026-10-29 taamey-d-release-check is skipped when the cloud
     session's shallow checkout lacks the source commit of a Taamey D snapshot, against
     which the step checks that snapshot's archives.
 
