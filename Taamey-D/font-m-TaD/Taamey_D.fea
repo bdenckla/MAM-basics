@@ -4,6 +4,17 @@ lookup ccmp00DeleteCgj {  # See "Note on joiner removal"
   sub cgj by NULL;
 } ccmp00DeleteCgj;
 
+# Word-compatible sheva na uses sheva followed by merkha kefula. HarfBuzz
+# can put a lower dot between them. The mark filtering set skips that dot
+# so the existing dagesh lookup can still consume it.
+@ShevaNaAccentCandidates = [merkhakefula];
+@ShevaNaAccentMatch = [sheva @ShevaNaAccentCandidates];
+
+lookup ccmpShevaNaAccent {
+  lookupflag UseMarkFilteringSet @ShevaNaAccentMatch;
+  sub sheva @ShevaNaAccentCandidates by shevana;
+} ccmpShevaNaAccent;
+
 lookup ccmp01Misc {
   sub xatafsegol zerojoin meteg by xatafsegol_meteg;
   sub xatafpatax zerojoin meteg by xatafpatax_meteg;
@@ -800,6 +811,7 @@ feature ss05 {
 
 feature ccmp {
   lookup ccmp00DeleteCgj;
+  lookup ccmpShevaNaAccent;
   lookup ccmp01Misc;
   lookup ccmp02ShinDotAndSinDot;
   lookup ccmp03ShevaNaCompatibility;

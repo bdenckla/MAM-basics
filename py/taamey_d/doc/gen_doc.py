@@ -305,6 +305,7 @@ _ROMANIZATIONS_K = [
     "al8bomotey",
     #
     "mer9a",
+    "mer9a_kefula",
     "atnax_hafu9",
     "yissa9ar",
     "roshe9",

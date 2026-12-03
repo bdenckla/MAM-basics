@@ -9,7 +9,7 @@
 <body>
 <h1>The Taamey D font for Biblical Hebrew</h1>
 <p>Author: Ben Denckla</p>
-<p>Font version: 1.2</p>
+<p>Font version: 1.21</p>
 <!-- Hebrew date below can be gotten from https://www.hebcal.com/converter -->
 <p>Document version: 2026-10-27 / ט״ז בְּחֶשְׁוָן תשפ״ז</p>
 
@@ -105,6 +105,9 @@ During a transition that may last months or years, text-entry and text-processin
     <td><span class="romanized">dagesh ḥazaq</span></td><td><code>U+05C9</code></td><td dir="rtl" class="font-family-taamey-d">ב׉</td><td><code>U+05BC U+05C5</code></td><td dir="rtl" class="font-family-taamey-d">בּׅ</td></tr>
 </table><p>
 In the examples, bet merely anchors the combining marks.
+</p>
+<p>
+For compatibility with Microsoft Word, Taamey&nbsp;D 1.21 also draws ordinary <span class="romanized">sheva</span> followed by <span class="romanized">merkha kefula</span> (U+05A6) as <span class="romanized">sheva na</span>. To draw both <span class="romanized">dagesh ḥazaq</span> and <span class="romanized">sheva na</span> on one letter, enter ordinary <span class="romanized">dagesh</span>, lower dot, ordinary <span class="romanized">sheva</span>, and <span class="romanized">merkha kefula</span>, in that order. The lower dot still marks <span class="romanized">dagesh ḥazaq</span>. Text using this spelling needs a font that supports it.
 </p>
 <p>
 The <code>lodot</code> hack collides with the plain meaning of one <span class="small-caps">mam</span> atom, the word <span dir="rtl" class="font-family-taamey-d">לׅׄ<span class="attention">וּׅ</span>ׄלֵׅ֗ׄאׅׄ</span> at Psa. 27:13. The vav has U+05BC <span class="unicode-code-point-name">HEBREW POINT DAGESH OR MAPIQ</span> followed by U+05C5 <span class="unicode-code-point-name">HEBREW MARK LOWER DOT</span>. On that vav before <span class="romanized">lamed</span>, Taamey&nbsp;D preserves the lower dot rather than interpreting the sequence as <span class="romanized">dagesh ḥazaq</span>. This is a hack undoing a hack.

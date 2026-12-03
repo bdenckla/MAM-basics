@@ -47,6 +47,14 @@ def _unicode_18_mudgash_points():
         + _unicode_18_access_table()
         + para("In the examples, bet merely anchors the combining marks.")
         + para(
+            "For compatibility with Microsoft Word, $Taamey_D 1.21 also draws "
+            "ordinary $sheva followed by $mer9a_kefula (U+05A6) as $sheva_na. "
+            "To draw both $dagesh_xazaq and $sheva_na on one letter, enter "
+            "ordinary $dagesh, lower dot, ordinary $sheva, and $mer9a_kefula, "
+            "in that order. The lower dot still marks $dagesh_xazaq. Text using "
+            "this spelling needs a font that supports it."
+        )
+        + para(
             "The <code>lodot</code> hack collides with the plain meaning of one "
             "$MAM atom, the word "
             + '<span dir="rtl" class="font-family-taamey-d">'
