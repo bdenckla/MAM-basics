@@ -13,6 +13,7 @@ of a dual-cantillation template has alone carries that strand's label.
 import re
 
 from mb_cmn import bib_locales
+from phonetic_mam.sds import LAYOUT_MARKERS
 
 SCHEMA_ID = "phonetic-mam-public-v1"
 PRONUNCIATIONS = ("sephardic", "ashkenazic")
@@ -30,7 +31,6 @@ READING_LABELS = (
 )
 # The reading labels that name a strand alone, the labels a layout marker may carry.
 CANTILLATION_LABELS = ("טעם פשוטה", "טעם מדרשית", "טעם תחתון", "טעם עליון")
-LAYOUT_MARKERS = ("מ:פסק", "סס", "פפ", "ססס", "פפפ")
 # A marker row's cell: the marker alone, or labelled with the one strand that has it.
 _MARKER_CELLS = [[marker] for marker in LAYOUT_MARKERS] + [
     [{"kind": "reading", "label": label, "content": [marker]}]

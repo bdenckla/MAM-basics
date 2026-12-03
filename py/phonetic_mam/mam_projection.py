@@ -40,13 +40,14 @@ _QERE_ONLY = "קרי ולא כתיב"
 _QAMATS_WITH_CGJ = "כׇּ֥ל" + hpu.NU_GMAQ
 
 
-def iter_books():
+def iter_books(book_ids=None, mam_parsed_dir=None):
     """Yield one book number and its plus verses, grouped by source file."""
+    directory = paths.mam_parsed_dir() if mam_parsed_dir is None else mam_parsed_dir
     books = {}
-    for book in bib_locales.ALL_BK39_IDS:
+    for book in bib_locales.ALL_BK39_IDS if book_ids is None else book_ids:
         if book not in books:
             books = parsed_plus.read_parsed_plus_bk24(
-                bib_locales.bk24id(book), str(paths.mam_parsed_dir())
+                bib_locales.bk24id(book), str(directory)
             )
         yield book, books.pop(book)["verses_plus"]
 

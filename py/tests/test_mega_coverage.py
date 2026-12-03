@@ -247,6 +247,18 @@ NOT_IN_MEGA: dict[str, str] = {
     ),
     "py/main_phonetic_mam.py check": "Read-only release validation; py/tests/test_phonetic_display_release.py exercises the same closed validator.",
     "py/main_phonetic_mam.py compute": "Ben approved this transient stdin/stdout calculation interface on 2026-10-01; it is a caller-driven service, not a product regeneration step. See doc/phonetic-mam-compute.md.",
+    "py/main_phonetic_mam.py export-examples": (
+        "An explicit rebuild of the maintained display examples from their source fixtures."
+        " See Phonetic-MAM/README.md, Commands."
+    ),
+    "py/main_phonetic_mam.py import-sidecar": (
+        "An explicit bootstrap or replacement of maintained exceptions from the marks adapter."
+        " See in/sheva-dagesh-sidecar/README.md, Import and maintenance."
+    ),
+    "py/main_phonetic_mam.py sds-golden": (
+        "An on-demand client oracle that writes disposable cases to caller-selected scratch."
+        " See doc/phonetic-mam-sds.md."
+    ),
     # --- Section 3 of doc/mega-coverage-2026-09-10.md: reasons already recorded.
     "py/main_accgram.py survey-breuer-zaqef-units": (
         "A measurement written only to .novc/, which reads the tracked public"
