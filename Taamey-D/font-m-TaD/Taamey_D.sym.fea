@@ -4,6 +4,17 @@ lookup ccmp00DeleteCgj {  # See "Note on joiner removal"
   sub cgj by NULL;
 } ccmp00DeleteCgj;
 
+# Word-compatible sheva na uses sheva followed by merkha kefula. HarfBuzz
+# can put a lower dot between them. The mark filtering set skips that dot
+# so the existing dagesh lookup can still consume it.
+@ShevaNaAccentCandidates = [merkhakefula];
+@ShevaNaAccentMatch = [sheva @ShevaNaAccentCandidates];
+
+lookup ccmpShevaNaAccent {
+  lookupflag UseMarkFilteringSet @ShevaNaAccentMatch;
+  sub sheva @ShevaNaAccentCandidates by shevana;
+} ccmpShevaNaAccent;
+
 lookup ccmp01Misc {
   sub xatafsegol zerojoin meteg by xatafsegol_meteg;
   sub xatafpatax zerojoin meteg by xatafpatax_meteg;
@@ -196,6 +207,12 @@ lookup ccmp05AlefXolam {
 @narlets = [gimel gimeldagesh gimeldagesh.xazaq vav vavdou vavdagesh.xazaq vavxolam zayin zayindagesh zayindagesh.xazaq yod yoddagesh yoddagesh.xazaq finalnun nun nundagesh nundagesh.xazaq];
 @unarlets = [vav vavdou vavdagesh.xazaq vavxolam yod yoddagesh yoddagesh.xazaq];  # ultra-narrow letters (subset of narrows)
 @rtdesc_finals = [@finalkaffamily finalnun finalpe finalpedagesh finalpedagesh.xazaq];
+
+lookup mark0SpaceYodDageshXazaq {
+  # The dot extends left of yod. In RTL, matching placement and advance opens space
+  # to the left of the cluster. Apply before attaching marks, including with kern off.
+  pos yoddagesh.xazaq <125 0 125 0>;
+} mark0SpaceYodDageshXazaq;
 
 lookup kern1AddThin {  # XXX Symbolize the various integer literals in this lookup.
   lookupflag UseMarkFilteringSet @blws;
@@ -800,6 +817,7 @@ feature ss05 {
 
 feature ccmp {
   lookup ccmp00DeleteCgj;
+  lookup ccmpShevaNaAccent;
   lookup ccmp01Misc;
   lookup ccmp02ShinDotAndSinDot;
   lookup ccmp03ShevaNaCompatibility;
@@ -819,6 +837,7 @@ feature ccmp {
 
 feature mark {
   # Note that order doesn't matter here. I.e. order of lookup reference within a feature doesn't matter. Only order of lookup DEFINITION matters.
+  lookup mark0SpaceYodDageshXazaq;
   lookup mark1BlwMarks;
   lookup mark2BalanceVyingBlwMarks;
   lookup mark3BalanceVyingTsereAndLd;

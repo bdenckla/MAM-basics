@@ -7889,12 +7889,12 @@ StartChar: yoddagesh.xazaq
 Encoding: 283 -1 283
 Width: 464
 Flags: HW
-HStem: 480 655 569 164<70.037 195.963>
-VStem: 63 140<574.219 727.781> 65 334<858.393 1016.53> 311 88<588.458 808.291>
+HStem: 480 655 569 164<15.037 140.963>
+VStem: 8 140<574.219 727.781> 65 334<858.393 1016.53> 311 88<588.458 808.291>
 LayerCount: 2
 Fore
 Refer: 71 1497 N 1 0 0 1 -7.8125e-06 0 2
-Refer: 298 1481 S 1 0 0 1 78 132 2
+Refer: 298 1481 S 1 0 0 1 23 132 2
 EndChar
 
 StartChar: finalkafdagesh.xazaq
