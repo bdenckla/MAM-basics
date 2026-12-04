@@ -146,7 +146,7 @@ def test_every_deploy_root_page_is_named_by_an_entry_or_excluded_by_name():
 def test_the_translated_introduction_titles_match_the_source_pages():
     """Each translated excerpt still copies the title of the module that renders it."""
     modules = site_data.INTRO_MAM_SOURCE_MODULES
-    assert len(modules) == 3, modules
+    assert len(modules) == 4, modules
     entries = site_data.INTRO_MAM_MWD_ENTRIES
     assert len(entries) == len(modules)
     excerpts = next(

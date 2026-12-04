@@ -13,7 +13,8 @@ production images traced from it in `doc/concrete-transcription-2026-11-03/produ
 the copy of the Taamey D 0.921 font embedded as a data URL in `doc/yod-holam-review-20261007.html`,
 the capture and translation of a Hebrew Wikisource Village Pump discussion,
 `doc/wikisource-dagesh-discussion-2026-10-01.mediawiki` and
-`doc/wikisource-dagesh-discussion-translation.md`, and the patch to OpenScriptorium's importer,
+`doc/wikisource-dagesh-discussion-translation.md`, the English translation in
+`py/author_misc/he_ws_intro_to_mam_qamats_qatan.py`, and the patch to OpenScriptorium's importer,
 `doc/mam-morphhb-pull-requests/oshb_features_importer.rb.diff`, excepted, since the table below
 covers them — and the generated indexes and reports under `out/` that carry no corpus text.
 
@@ -74,6 +75,7 @@ away:**
 | `in/mam-ws-special/` | byte-verbatim wikitext for MAM's 36 declared Decalogue, song-form, and corresponding chapter pages, downloaded from Hebrew Wikisource | CC-BY-SA 4.0 — the statement below. `manifest.json` records the requested and resolved title, exact revision, byte size, and SHA-256 for each mirrored page |
 | `in/mam-ws-intro/` | the MAM introduction's thirteen pages, downloaded from Hebrew Wikisource | CC-BY-SA 4.0 — the statement below. This is the same publication as `in/mam-ws/`, which is why it takes the same terms: the introduction is what the Wikisource edition says about itself, and `manifest.json` beside the pages records the revision of each one mirrored |
 | `in/mam-ws-intro-en/` | the partial English translation of the MAM introduction, downloaded from English Wikisource: byte-verbatim wikitext of the eight pages under `User:Dovi/Miqra according to the Masorah/Introduction`, seven with text and one redirect | CC-BY-SA 4.0, English Wikisource's terms for its text. The translator's note on the root page also releases the English under the CC BY-SA license. Each page's history on English Wikisource names its contributors. `manifest.json` beside the pages records the revision of each one mirrored, and `README.md` there names the translator |
+| `gh-pages/MAM-with-doc/misc/he_ws_intro_to_mam_qamats_qatan.html` and the English translation in `py/author_misc/he_ws_intro_to_mam_qamats_qatan.py` | “Qamats qatan,” from chapter 2 of the Hebrew Wikisource introduction, with an English translation of revision 3101872 | CC BY-SA 4.0 for the Hebrew excerpt and the English translation, with Hebrew Wikisource attribution and revision links on the page. The Python implementation is GPL-3.0. |
 | `in/mam-ws-intro-en-section-map.json` | the section map of the English introduction: the headings of the sections of `in/mam-ws-intro-en/` and `in/mam-ws-intro/`, copied from them, with each English section's Hebrew counterparts, its coverage of them and notes | The headings keep their sources' terms, CC-BY-SA 4.0, as the rows for those two directories give them. The pairings, coverage and notes are MAM-basics' own work, so GPL-3.0, like the code that reads them |
 | `in/mam-from-Sefaria-2021-11-23/` | MAM, downloaded from Sefaria | CC-BY-SA 4.0 — the statement below |
 | `in/mam-ws-bot-edits/` | edits this repository's bot makes to MAM on Hebrew Wikisource | CC-BY-SA 4.0 — the statement below |

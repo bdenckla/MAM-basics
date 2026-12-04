@@ -120,6 +120,7 @@ from author_misc import morphhb_corrections_index as mc_page
 from author_misc import he_ws_intro_to_mam_gray_maqaf_1 as gray_maqaf
 from author_misc import he_ws_intro_to_mam_pasleg as pasleg
 from author_misc import he_ws_intro_to_mam_gaya_text as gaya_text
+from author_misc import he_ws_intro_to_mam_qamats_qatan as qamats_qatan
 from author_misc import mam_parsed_docs_build
 from author_misc import mam4sef_ajf_index
 from author_misc import mam4sef_index
@@ -142,7 +143,7 @@ def almost_main():
     #
     css_href = "style.css"
     styles_authored.make_css_file_for_authored(f"{top_dir_misc}/{css_href}")
-    # The script of the three side-by-side pages below, which load it from beside them.
+    # The script of the side-by-side pages below, which load it from beside them.
     js_name = styles_authored.HE_EN_VIEW_JS
     styles_authored.make_js_file_for_he_en_view(f"{top_dir_misc}/{js_name}")
     #
@@ -173,6 +174,7 @@ def almost_main():
     gray_maqaf.gen_html_file(tdm_ch, body_class="wide")
     pasleg.gen_html_file(tdm_ch, body_class="wide")
     gaya_text.gen_html_file(tdm_ch, body_class="wide")
+    qamats_qatan.gen_html_file(tdm_ch, body_class="wide")
 
 
 def cmd_gen_misc(_args):

@@ -208,6 +208,7 @@ _INTRODUCTION_EXCERPTS = Section(
         # Remove this comment together with the page's caveat, once a human has
         # reviewed the translation.
         _mwd_misc("The געיה marks in MAM", "he_ws_intro_to_mam_gaya_text.html"),
+        _mwd_misc("Qamats qatan", "he_ws_intro_to_mam_qamats_qatan.html"),
         _entry(f"Aleppo Codex {_EM_DASH} Missing Sections", "aleppo/index.html"),
     ),
 )
@@ -340,7 +341,7 @@ SECTIONS = (
     _TAAMEY,
 )
 
-# The three translated Introduction-to-MAM entries and the source modules whose titles
+# The translated Introduction-to-MAM entries and the source modules whose titles
 # they copy.  Keeping both ordered tuples lets the lint compare each entry with its own
 # source.
 INTRO_MAM_MWD_ENTRIES = tuple(

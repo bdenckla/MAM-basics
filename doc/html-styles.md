@@ -123,7 +123,7 @@ the existing qualification if and when the reader gets to the document is fine".
 
 ## Side-by-side pages of the Introduction to MAM
 
-The three pages under `gh-pages/MAM-with-doc/misc/` that set a section of the
+The pages under `gh-pages/MAM-with-doc/misc/` that set a section of the
 Introduction to MAM in Hebrew and English side by side show Hebrew, English or both,
 by Ben's Decision 2A of `doc/PLAN-english-intro.md`. `he_en_gen_html_file` in
 `py/mb_author/author.py` writes each with the viewport tag and a view control, and
