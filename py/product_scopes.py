@@ -20,8 +20,8 @@ THE THREE TIERS
    outward-facing in the ordinary sense.
 2. DISTRIBUTED DATA.  ``MAM-parsed/`` (whose current parsed payload is
    ``MAM-parsed/plus/``), ``MAM-simple/``, ``MAM-for-Sefaria/``, ``MAM-with-doc/``,
-   ``MAM-OSIS/``, ``MAM-morphhb/``, ``Phonetic-MAM/``, ``Taamey-D/``, ``Yeivin-ITM/``
-   and ``out/near-aleppo/``. These are consumed by git URL whether or not Pages serves
+   ``MAM-OSIS/``, ``MAM-morphhb/``, ``Phonetic-MAM/``, ``Taamey-D/``, ``Torah-breaks/``,
+   ``Yeivin-ITM/`` and ``out/near-aleppo/``. These are consumed by git URL whether or not Pages serves
    them, so "not published" is not the same as "not distributed": a consumer pinning a
    path in one of these trees sees a change here without any deploy at all.
 3. GENERATORS.  The entry points listed in ``_GENERATOR_ENTRY_POINTS`` below.  This
@@ -82,6 +82,7 @@ _PRODUCT_DIR_NAMES = (
     "MAM-morphhb",
     "Phonetic-MAM",
     "Taamey-D",
+    "Torah-breaks",
     "Yeivin-ITM",
     "out/near-aleppo",
 )

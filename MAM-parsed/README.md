@@ -35,6 +35,8 @@ For detailed documentation of the file structures, see:
 
 The [JavaScript and Python SDS clients](../doc/phonetic-mam-sds.md) supply
 shewa and dagesh distinctions while preserving the MAM-parsed-plus verse tree.
+The [Torah break sidecar](../Torah-breaks/README.md) locates scroll column and line breaks
+in the five Torah books and supplies both layouts at Leviticus 7:22.
 
 The [consumer cautions](#consumer-cautions) below cover whitespace templates, text
 spacing around narpas (narrow-sense paseq, מ:פסק), and MAM's gray maqaf.
