@@ -1,4 +1,4 @@
-"""Resolve the two scroll layouts against the MAM Torah streams."""
+"""Resolve the scroll layouts against the MAM Torah streams."""
 
 from dataclasses import dataclass, replace
 from itertools import chain
@@ -8,14 +8,17 @@ from pathlib import Path
 from mb_cmn import paths
 from torah_breaks.projection import Address, Gap, Token, read_torah
 
-SCHEMA = "mam-torah-breaks-v2"
+SCHEMA = "mam-torah-breaks-v3"
+_SCHEMA_V2 = "mam-torah-breaks-v2"
 SEPHARDIC_ASHKENAZIC = "sephardic-ashkenazic"
 YEMENITE = "yemenite"
+MAM_PETUHAH = "mam-petuhah"
 _PETUHAH_22 = (3, 7, 22, 1)
 _PETUHAH_28 = (3, 7, 28, 1)
 _OMITTED_PETUHAH = {
     SEPHARDIC_ASHKENAZIC: _PETUHAH_22,
     YEMENITE: _PETUHAH_28,
+    MAM_PETUHAH: None,
 }
 
 
@@ -102,15 +105,18 @@ def _read_columns(file):
     if (
         not isinstance(data, dict)
         or data.keys() != {"schema", "columns", "variants"}
-        or data["schema"] != SCHEMA
+        or data["schema"] not in (SCHEMA, _SCHEMA_V2)
         or not isinstance(data["columns"], list)
         or len(data["columns"]) != 245
     ):
         raise ValueError("Invalid Torah break sidecar header")
     columns = tuple(map(_rows, data["columns"]))
     variants = data["variants"]
-    if not isinstance(variants, dict) or variants.keys() != _OMITTED_PETUHAH.keys():
-        raise ValueError("The Torah break sidecar requires both Leviticus variants")
+    names = _OMITTED_PETUHAH.keys()
+    if data["schema"] == _SCHEMA_V2:
+        names = names - {MAM_PETUHAH}
+    if not isinstance(variants, dict) or variants.keys() != names:
+        raise ValueError(f"Incorrect Leviticus variants for {data['schema']}")
     return columns, variants
 
 
@@ -118,8 +124,9 @@ def _variant_columns(columns, data, omitted, variant):
     if (
         not isinstance(data, dict)
         or data.keys() != {"omit_petuhah_before", "replacements"}
-        or data["omit_petuhah_before"] != list(omitted)
-        or _anchor(data["omit_petuhah_before"]) != (omitted, omitted)
+        or data["omit_petuhah_before"] != (None if omitted is None else list(omitted))
+        or _anchor(data["omit_petuhah_before"])
+        != (None if omitted is None else (omitted, omitted))
         or not isinstance(data["replacements"], list)
     ):
         raise ValueError(f"Invalid Leviticus variant {variant}")
@@ -208,20 +215,25 @@ def _resolve(columns, streams):
 def _layout_streams(streams, omitted):
     adjusted = {}
     for reading, stream in streams.items():
-        for address in _OMITTED_PETUHAH.values():
+        for address in (_PETUHAH_22, _PETUHAH_28):
             (token,) = (token for token in stream if token.address == address)
             if token.before.count(Gap.PETUHAH) != 1:
                 raise ValueError(f"MAM petuḥah missing at {address} in {reading}")
-        adjusted[reading] = [
-            (
-                replace(
-                    token, before=tuple(p for p in token.before if p is not Gap.PETUHAH)
+        adjusted[reading] = (
+            stream
+            if omitted is None
+            else [
+                (
+                    replace(
+                        token,
+                        before=tuple(p for p in token.before if p is not Gap.PETUHAH),
+                    )
+                    if token.address == omitted
+                    else token
                 )
-                if token.address == omitted
-                else token
-            )
-            for token in stream
-        ]
+                for token in stream
+            ]
+        )
     return adjusted
 
 
@@ -232,7 +244,7 @@ def _check_leviticus(lines, omitted, variant):
                 continue
             for frag_index, fragment in enumerate(chain.from_iterable(line.groups)):
                 for token_index, token in enumerate(getattr(fragment, reading)):
-                    if token.address in _OMITTED_PETUHAH.values():
+                    if token.address in (_PETUHAH_22, _PETUHAH_28):
                         begins_line = (frag_index, token_index) == (0, 0)
                         yield token.address, (
                             token_index > 0,
@@ -240,8 +252,10 @@ def _check_leviticus(lines, omitted, variant):
                             Gap.PETUHAH in token.before,
                         )
 
-    retained = _PETUHAH_28 if omitted == _PETUHAH_22 else _PETUHAH_22
-    expected = {omitted: (True, False, False), retained: (False, True, True)}
+    expected = {
+        address: (True, False, False) if address == omitted else (False, True, True)
+        for address in (_PETUHAH_22, _PETUHAH_28)
+    }
     for reading in ("ketiv", "qere"):
         if dict(sites(reading)) != expected:
             raise ValueError(
@@ -250,7 +264,7 @@ def _check_leviticus(lines, omitted, variant):
 
 
 def load_layouts(mam_parsed_dir=None, sidecar_file=None):
-    """Return both checked layouts. The only inputs are MAM and the sidecar."""
+    """Return the checked layouts from the sidecar and MAM."""
     file = (
         paths.repo_root() / "Torah-breaks" / "breaks.json"
         if sidecar_file is None
@@ -260,6 +274,8 @@ def load_layouts(mam_parsed_dir=None, sidecar_file=None):
     streams = read_torah(mam_parsed_dir)
     layouts = {}
     for name, omitted in _OMITTED_PETUHAH.items():
+        if name not in variants:
+            continue
         rows = _variant_columns(columns, variants[name], omitted, name)
         lines = _resolve(rows, _layout_streams(streams, omitted))
         _check_leviticus(lines, omitted, name)

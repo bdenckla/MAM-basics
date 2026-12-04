@@ -5,7 +5,12 @@ from functools import cache
 from itertools import chain
 
 from torah_breaks.projection import Gap, read_torah
-from torah_breaks.sidecar import SEPHARDIC_ASHKENAZIC, YEMENITE, load_layouts
+from torah_breaks.sidecar import (
+    MAM_PETUHAH,
+    SEPHARDIC_ASHKENAZIC,
+    YEMENITE,
+    load_layouts,
+)
 
 
 @cache
@@ -15,8 +20,14 @@ def _layouts():
 
 def test_layouts_reconstruct_mam_in_order():
     mam = read_torah()
-    exclusions = {SEPHARDIC_ASHKENAZIC: (3, 7, 22, 1), YEMENITE: (3, 7, 28, 1)}
-    for name, lines in _layouts().items():
+    exclusions = {
+        SEPHARDIC_ASHKENAZIC: (3, 7, 22, 1),
+        YEMENITE: (3, 7, 28, 1),
+        MAM_PETUHAH: None,
+    }
+    layouts = _layouts()
+    assert layouts.keys() == exclusions.keys()
+    for name, lines in layouts.items():
         assert lines, name
         for reading, expected in mam.items():
             rows = [
@@ -56,6 +67,7 @@ def test_leviticus_reflow_stays_within_its_line_ranges():
     layouts = _layouts()
     sephardic_ashkenazic = layouts[SEPHARDIC_ASHKENAZIC]
     yemenite = layouts[YEMENITE]
+    mam = layouts[MAM_PETUHAH]
 
     def common_lines(lines):
         return tuple(
@@ -65,7 +77,15 @@ def test_leviticus_reflow_stays_within_its_line_ranges():
             and not (line.column == 119 and 2 <= line.number <= 5)
         )
 
-    assert common_lines(sephardic_ashkenazic) == common_lines(yemenite)
+    assert (
+        common_lines(sephardic_ashkenazic)
+        == common_lines(yemenite)
+        == common_lines(mam)
+    )
+    for column, tradition in ((118, yemenite), (119, sephardic_ashkenazic)):
+        assert [line for line in mam if line.column == column] == [
+            line for line in tradition if line.column == column
+        ]
     for reading in ("ketiv", "qere"):
         starts = [
             tuple(
@@ -73,6 +93,6 @@ def test_leviticus_reflow_stays_within_its_line_ranges():
                 for line in layout
                 if line.number == 1
             )
-            for layout in (sephardic_ashkenazic, yemenite)
+            for layout in (sephardic_ashkenazic, yemenite, mam)
         ]
-        assert starts[0] == starts[1], reading
+        assert starts[0] == starts[1] == starts[2], reading

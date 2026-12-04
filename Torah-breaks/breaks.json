@@ -1,5 +1,5 @@
 {
-  "schema": "mam-torah-breaks-v2",
+  "schema": "mam-torah-breaks-v3",
   "columns": [
     [
       {"groups":[[[1,1,1,1]]]},
@@ -10812,6 +10812,24 @@
             {"groups":[[[3,7,28,5]]]},
             {"groups":[[[3,7,29,7]]]},
             {"groups":[[[3,7,29,14]]]}
+          ]
+        }
+      ]
+    },
+    "mam-petuhah": {
+      "omit_petuhah_before": null,
+      "replacements": [
+        {
+          "column": 118, "from_line": 36, "through_line": 42,
+          "lines": [
+            {"groups":[[[3,7,21,21]]],"petuhah":true},
+            {"groups":[[[3,7,22,1]]]},
+            {"groups":[[[3,7,23,4]]]},
+            {"groups":[[[3,7,23,11]]]},
+            {"groups":[[[3,7,24,6]]]},
+            {"groups":[[[3,7,25,4]]]},
+            {"groups":[[[3,7,25,11]]]},
+            {"groups":[[[3,7,26,1]]]}
           ]
         }
       ]
