@@ -1,16 +1,22 @@
 """Resolve the two scroll layouts against the MAM Torah streams."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
+from itertools import chain
 import json
 from pathlib import Path
 
 from mb_cmn import paths
 from torah_breaks.projection import Address, Gap, Token, read_torah
 
-SCHEMA = "mam-torah-breaks-v1"
-SOURCE_LAYOUT = "tikkun-io"
-MAM_PETUHAH_LAYOUT = "mam-petuhah"
-_REFLOW_COLUMN = 118
+SCHEMA = "mam-torah-breaks-v2"
+SEPHARDIC_ASHKENAZIC = "sephardic-ashkenazic"
+YEMENITE = "yemenite"
+_PETUHAH_22 = (3, 7, 22, 1)
+_PETUHAH_28 = (3, 7, 28, 1)
+_OMITTED_PETUHAH = {
+    SEPHARDIC_ASHKENAZIC: _PETUHAH_22,
+    YEMENITE: _PETUHAH_28,
+}
 
 
 @dataclass(frozen=True)
@@ -95,23 +101,52 @@ def _read_columns(file):
     )
     if (
         not isinstance(data, dict)
-        or data.keys() != {"schema", "columns", "lev_7_22"}
+        or data.keys() != {"schema", "columns", "variants"}
         or data["schema"] != SCHEMA
         or not isinstance(data["columns"], list)
         or len(data["columns"]) != 245
     ):
         raise ValueError("Invalid Torah break sidecar header")
     columns = tuple(map(_rows, data["columns"]))
-    original = columns[_REFLOW_COLUMN - 1]
-    change = data["lev_7_22"]
-    if not isinstance(change, dict) or change.keys() != {"from_line", "lines"}:
-        raise ValueError("Invalid Leviticus 7:22 replacement")
-    first = change["from_line"]
-    if type(first) is not int or not 1 <= first <= len(original):
-        raise ValueError("Leviticus 7:22 replacement starts outside column 118")
-    revised = original[: first - 1] + _rows(change["lines"])
-    alternate = columns[: _REFLOW_COLUMN - 1] + (revised,) + columns[_REFLOW_COLUMN:]
-    return columns, alternate
+    variants = data["variants"]
+    if not isinstance(variants, dict) or variants.keys() != _OMITTED_PETUHAH.keys():
+        raise ValueError("The Torah break sidecar requires both Leviticus variants")
+    return columns, variants
+
+
+def _variant_columns(columns, data, omitted, variant):
+    if (
+        not isinstance(data, dict)
+        or data.keys() != {"omit_petuhah_before", "replacements"}
+        or data["omit_petuhah_before"] != list(omitted)
+        or _anchor(data["omit_petuhah_before"]) != (omitted, omitted)
+        or not isinstance(data["replacements"], list)
+    ):
+        raise ValueError(f"Invalid Leviticus variant {variant}")
+
+    revised = list(columns)
+    previous_column = 0
+    for patch in data["replacements"]:
+        if not isinstance(patch, dict) or patch.keys() != {
+            "column",
+            "from_line",
+            "through_line",
+            "lines",
+        }:
+            raise ValueError(f"Invalid line replacement in {variant}")
+        column, first, last = patch["column"], patch["from_line"], patch["through_line"]
+        if (
+            type(column) is not int
+            or not previous_column < column <= len(columns)
+            or type(first) is not int
+            or type(last) is not int
+            or not 1 <= first <= last <= len(columns[column - 1])
+        ):
+            raise ValueError(f"Invalid line replacement range in {variant}: {patch!r}")
+        rows = columns[column - 1]
+        revised[column - 1] = rows[: first - 1] + _rows(patch["lines"]) + rows[last:]
+        previous_column = column
+    return revised
 
 
 def _ranges(columns, stream, side):
@@ -170,33 +205,48 @@ def _resolve(columns, streams):
     )
 
 
-def _check_leviticus(baseline, alternate):
-    def rows(lines, column):
-        return tuple(line for line in lines if line.column == column)
+def _layout_streams(streams, omitted):
+    adjusted = {}
+    for reading, stream in streams.items():
+        for address in _OMITTED_PETUHAH.values():
+            (token,) = (token for token in stream if token.address == address)
+            if token.before.count(Gap.PETUHAH) != 1:
+                raise ValueError(f"MAM petuḥah missing at {address} in {reading}")
+        adjusted[reading] = [
+            (
+                replace(
+                    token, before=tuple(p for p in token.before if p is not Gap.PETUHAH)
+                )
+                if token.address == omitted
+                else token
+            )
+            for token in stream
+        ]
+    return adjusted
 
-    def qere(line):
-        return tuple(
-            token for group in line.groups for frag in group for token in frag.qere
-        )
 
-    source = rows(baseline, _REFLOW_COLUMN)
-    reflow = rows(alternate, _REFLOW_COLUMN)
-    address = (3, 7, 22, 1)
-    # The MAM marker sits inside source line 36 and starts the reflow's line 37.
-    if (
-        len(source) != 42
-        or len(reflow) != 43
-        or source[:35] != reflow[:35]
-        or not any(token.address == address for token in qere(source[35])[1:])
-        or not reflow[35].petuhah
-        or not qere(reflow[36])
-        or qere(reflow[36])[0].address != address
-        or Gap.PETUHAH not in qere(reflow[36])[0].before
-        or rows(baseline, 119) != rows(alternate, 119)
-    ):
-        raise ValueError(
-            "Leviticus 7:22 layouts do not satisfy the column 118–119 reflow"
-        )
+def _check_leviticus(lines, omitted, variant):
+    def sites(reading):
+        for index, line in enumerate(lines):
+            if line.column not in (118, 119):
+                continue
+            for frag_index, fragment in enumerate(chain.from_iterable(line.groups)):
+                for token_index, token in enumerate(getattr(fragment, reading)):
+                    if token.address in _OMITTED_PETUHAH.values():
+                        begins_line = (frag_index, token_index) == (0, 0)
+                        yield token.address, (
+                            token_index > 0,
+                            begins_line and lines[index - 1].petuhah,
+                            Gap.PETUHAH in token.before,
+                        )
+
+    retained = _PETUHAH_28 if omitted == _PETUHAH_22 else _PETUHAH_22
+    expected = {omitted: (True, False, False), retained: (False, True, True)}
+    for reading in ("ketiv", "qere"):
+        if dict(sites(reading)) != expected:
+            raise ValueError(
+                f"Leviticus 7 breaks in {variant} do not match its {reading}"
+            )
 
 
 def load_layouts(mam_parsed_dir=None, sidecar_file=None):
@@ -206,9 +256,12 @@ def load_layouts(mam_parsed_dir=None, sidecar_file=None):
         if sidecar_file is None
         else Path(sidecar_file)
     )
-    original, alternate = _read_columns(file)
+    columns, variants = _read_columns(file)
     streams = read_torah(mam_parsed_dir)
-    baseline = _resolve(original, streams)
-    reflow = _resolve(alternate, streams)
-    _check_leviticus(baseline, reflow)
-    return {SOURCE_LAYOUT: baseline, MAM_PETUHAH_LAYOUT: reflow}
+    layouts = {}
+    for name, omitted in _OMITTED_PETUHAH.items():
+        rows = _variant_columns(columns, variants[name], omitted, name)
+        lines = _resolve(rows, _layout_streams(streams, omitted))
+        _check_leviticus(lines, omitted, name)
+        layouts[name] = lines
+    return layouts

@@ -1,19 +1,37 @@
 # Torah break sidecar
 
-[`breaks.json`](breaks.json) gives two Torah scroll layouts for the five books of
-[MAM-parsed plus](../MAM-parsed/README.md). The `tikkun-io` layout follows the
-frozen tikkun.io arrangement. The `mam-petuhah` layout starts Leviticus 7:22
-on a new line for the petuḥah in MAM. Column 118 has 42 lines in `tikkun-io`
-and 43 in `mam-petuhah`. Both layouts resume at Leviticus 7:26, atom 8, on
-column 119, line 1.
+[`breaks.json`](breaks.json) gives Torah scroll layouts for the five books of
+[MAM-parsed plus](../MAM-parsed/README.md). MAM’s main text has a petuḥah
+before both Leviticus 7:22 and 7:28. MAM’s notes describe a single break in
+each tradition. The sidecar chooses the two locations together.
+
+- **`yemenite`** keeps the petuḥah before 7:22, which starts on column 118,
+  line 37. Verse 7:28 continues within column 119, line 2. Column 118 has
+  43 lines.
+- **`sephardic-ashkenazic`** follows the frozen tikkun.io arrangement.
+  Verse 7:22 continues within column 118, line 36. Verse 7:28 starts
+  column 119, line 3, after a petuḥah. Column 118 has 42 lines.
+
+Both layouts start column 119 at Leviticus 7:26, atom 8. The Yemenite
+reflow redistributes lines 2–5 in that column while keeping the line count.
+The layouts agree again from column 119, line 6, at Leviticus 7:30, atom 4.
+The two variant names refer to the choice at these verses.
 
 ## Format
 
-The UTF-8 JSON object has three fields. `schema` is `mam-torah-breaks-v1`.
-`columns` holds the `tikkun-io` lines in scroll order. Column and line numbers
-are their 1-based positions in the arrays. For `mam-petuhah`, replace the
-suffix of column 118 beginning at `lev_7_22.from_line` with `lev_7_22.lines`,
-numbering the replacement from `from_line`.
+The UTF-8 JSON object has three fields. `schema` is `mam-torah-breaks-v2`.
+`columns` holds the frozen tikkun.io lines in scroll order. Column and line
+numbers are their 1-based positions in the arrays. `variants` holds the two
+named choices. Apply the selected choice’s `replacements`, in ascending
+column order. Each replacement substitutes `lines` for the inclusive
+`from_line` through `through_line` span in the indicated `column`. Number
+the resulting column’s lines consecutively. The Sephardic/Ashkenazic choice
+uses the base columns directly.
+
+In each stream, omit MAM’s petuḥah before the token at the selected choice’s
+`omit_petuhah_before` address. Keep the other petuḥah and all other MAM
+markers. The version 2 variant names and replacements supersede the
+version 1 names and the single `lev_7_22` patch.
 
 Every line has `groups`, an array of groups in reading order. Each group lists
 its fragments in reading order. A group boundary preserves a parallel song
@@ -51,7 +69,8 @@ template dispatch and how punctuation and MAM gaps accompany each token.
 ## Reading and checking
 
 The [Python reader](../py/torah_breaks/sidecar.py) exposes `load_layouts()`.
-It returns both layouts by name. Each line has its scroll column and local
+It applies the selected layout’s omission in each reading and returns both
+layouts by name. Each line has its scroll column and local
 line number, flags, and groups of fragments. Each fragment exposes a ketiv
 and a qere token sequence. A token has its address, text, and the punctuation,
 whitespace and MAM gap markers attached before and after it.
@@ -59,9 +78,10 @@ whitespace and MAM gap markers attached before and after it.
 Read the five plus files and the sidecar from the same MAM-basics revision.
 The reader requires each stream's first anchor to start at the first token,
 every later anchor to resolve in strict forward order, and the spans to reach
-the end of the Torah. It also checks the Leviticus 7:22 break and the start
-of column 119. The repository check additionally reconstructs both token
-streams and checks their order and coverage.
+the end of the Torah. It checks that the retained petuḥah starts a line and
+the omitted petuḥah falls within a continuous fragment in both readings.
+The repository check reconstructs both token streams and checks their order,
+coverage and shared column starts.
 
 ```powershell
 ./.venv/Scripts/python.exe py/main_test.py py/tests/test_torah_breaks.py

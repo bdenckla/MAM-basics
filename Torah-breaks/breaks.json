@@ -1,5 +1,5 @@
 {
-  "schema": "mam-torah-breaks-v1",
+  "schema": "mam-torah-breaks-v2",
   "columns": [
     [
       {"groups":[[[1,1,1,1]]]},
@@ -10784,17 +10784,37 @@
       {"groups":[[[5,34,12,10],null]]}
     ]
   ],
-  "lev_7_22": {
-    "from_line": 36,
-    "lines": [
-      {"groups":[[[3,7,21,21]]],"petuhah":true},
-      {"groups":[[[3,7,22,1]]]},
-      {"groups":[[[3,7,23,4]]]},
-      {"groups":[[[3,7,23,11]]]},
-      {"groups":[[[3,7,24,6]]]},
-      {"groups":[[[3,7,25,4]]]},
-      {"groups":[[[3,7,25,11]]]},
-      {"groups":[[[3,7,26,1]]]}
-    ]
+  "variants": {
+    "sephardic-ashkenazic": {
+      "omit_petuhah_before": [3,7,22,1],
+      "replacements": []
+    },
+    "yemenite": {
+      "omit_petuhah_before": [3,7,28,1],
+      "replacements": [
+        {
+          "column": 118, "from_line": 36, "through_line": 42,
+          "lines": [
+            {"groups":[[[3,7,21,21]]],"petuhah":true},
+            {"groups":[[[3,7,22,1]]]},
+            {"groups":[[[3,7,23,4]]]},
+            {"groups":[[[3,7,23,11]]]},
+            {"groups":[[[3,7,24,6]]]},
+            {"groups":[[[3,7,25,4]]]},
+            {"groups":[[[3,7,25,11]]]},
+            {"groups":[[[3,7,26,1]]]}
+          ]
+        },
+        {
+          "column": 119, "from_line": 2, "through_line": 5,
+          "lines": [
+            {"groups":[[[3,7,27,8]]]},
+            {"groups":[[[3,7,28,5]]]},
+            {"groups":[[[3,7,29,7]]]},
+            {"groups":[[[3,7,29,14]]]}
+          ]
+        }
+      ]
+    }
   }
 }

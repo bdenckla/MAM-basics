@@ -1,14 +1,22 @@
 """Check the tracked sidecar against the current MAM Torah."""
 
+from dataclasses import replace
+from functools import cache
 from itertools import chain
 
-from torah_breaks.projection import read_torah
-from torah_breaks.sidecar import load_layouts
+from torah_breaks.projection import Gap, read_torah
+from torah_breaks.sidecar import SEPHARDIC_ASHKENAZIC, YEMENITE, load_layouts
+
+
+@cache
+def _layouts():
+    return load_layouts()
 
 
 def test_layouts_reconstruct_mam_in_order():
     mam = read_torah()
-    for name, lines in load_layouts().items():
+    exclusions = {SEPHARDIC_ASHKENAZIC: (3, 7, 22, 1), YEMENITE: (3, 7, 28, 1)}
+    for name, lines in _layouts().items():
         assert lines, name
         for reading, expected in mam.items():
             rows = [
@@ -20,7 +28,20 @@ def test_layouts_reconstruct_mam_in_order():
                 )
                 for line in lines
             ]
-            assert list(chain.from_iterable(rows)) == expected, (name, reading)
+            adjusted = [
+                (
+                    replace(
+                        token,
+                        before=tuple(
+                            piece for piece in token.before if piece is not Gap.PETUHAH
+                        ),
+                    )
+                    if token.address == exclusions[name]
+                    else token
+                )
+                for token in expected
+            ]
+            assert list(chain.from_iterable(rows)) == adjusted, (name, reading)
             for line, tokens in zip(lines, rows, strict=True):
                 if tokens:
                     assert tokens[0].address[0] == tokens[-1].address[0], (
@@ -29,3 +50,29 @@ def test_layouts_reconstruct_mam_in_order():
                         line.column,
                         line.number,
                     )
+
+
+def test_leviticus_reflow_stays_within_its_line_ranges():
+    layouts = _layouts()
+    sephardic_ashkenazic = layouts[SEPHARDIC_ASHKENAZIC]
+    yemenite = layouts[YEMENITE]
+
+    def common_lines(lines):
+        return tuple(
+            line
+            for line in lines
+            if not (line.column == 118 and line.number >= 36)
+            and not (line.column == 119 and 2 <= line.number <= 5)
+        )
+
+    assert common_lines(sephardic_ashkenazic) == common_lines(yemenite)
+    for reading in ("ketiv", "qere"):
+        starts = [
+            tuple(
+                getattr(line.groups[0][0], reading)[0].address
+                for line in layout
+                if line.number == 1
+            )
+            for layout in (sephardic_ashkenazic, yemenite)
+        ]
+        assert starts[0] == starts[1], reading
