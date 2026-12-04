@@ -27,17 +27,17 @@
 
     <h2>Current Taamey D snapshot</h2>
     <p>
-      Snapshot <code>1.2-MAM-basics-1f1be97138d5</code> is immutable. The stable
+      Snapshot <code>1.22-MAM-basics-246f9517ccf0</code> is immutable. The stable
       <code>latest</code> paths below are byte-identical copies and may advance
       with a later Taamey D release.
     </p>
     <ul>
       <li>
-        <a href="snapshots/1.2-MAM-basics-1f1be97138d5/Taamey_D.zip">Snapshot binary archive</a>
+        <a href="snapshots/1.22-MAM-basics-246f9517ccf0/Taamey_D.zip">Snapshot binary archive</a>
         <ul>
-          <li><a href="snapshots/1.2-MAM-basics-1f1be97138d5/Taamey_D-sources.zip">Snapshot corresponding-source archive</a></li>
-          <li><a href="snapshots/1.2-MAM-basics-1f1be97138d5/SHA256SUMS.txt">Snapshot checksums</a></li>
-          <li><a href="snapshots/1.2-MAM-basics-1f1be97138d5/provenance.json">Snapshot provenance</a></li>
+          <li><a href="snapshots/1.22-MAM-basics-246f9517ccf0/Taamey_D-sources.zip">Snapshot corresponding-source archive</a></li>
+          <li><a href="snapshots/1.22-MAM-basics-246f9517ccf0/SHA256SUMS.txt">Snapshot checksums</a></li>
+          <li><a href="snapshots/1.22-MAM-basics-246f9517ccf0/provenance.json">Snapshot provenance</a></li>
         </ul>
       </li>
       <li>
@@ -52,34 +52,50 @@
 
     <h2>Release notes</h2>
     <pre>
-Taamey D 1.2
+Taamey D 1.22
 
-These notes list the changes since Taamey D 1.1, published on
-2026-10-27. Each release replaces this file with its own notes.
+Changes since Taamey D 1.2
 
-This is the first release of Taamey D built and published from the
-MAM-basics repository. Taamey D's sources, build, shaping checks and
-release tool moved there from the hbofonts repository on 2026-10-28
-and 2026-10-29.
+Microsoft Word compatibility
 
-Changes
+- Ordinary sheva followed by merkha kefula (U+05A6) draws as sheva na.
+  To draw dagesh ḥazaq and sheva na on the same letter in Word, enter
+  ordinary dagesh, lower dot, ordinary sheva, and merkha kefula, in that
+  order. The lower dot selects dagesh ḥazaq.
+- The dedicated Unicode characters and existing lower-dot spellings
+  also work.
 
-- The version number is now 1.2, and the font's unique-ID name ends
-  with it.
-- Nothing else in the font changes: no glyph, character, outline,
-  advance width, vertical metric or OpenType feature differs from
-  1.1, so text is shaped and rendered as it was in 1.1.
-- The corresponding-source archive holds the font's sources and its
-  build at their paths in MAM-basics. From the directory into which
-  it is extracted, the build is:
-    python py/main_taamey_d_build.py
-  It needs FontForge, with its Python module and WOFF2 support.
+Spacing and alignment
+
+- The advance increases by 125 font units for yod with dagesh ḥazaq,
+  62 for zayin with ordinary dagesh, and 102 for zayin with dagesh ḥazaq.
+  For each zayin variant, 62 units of advance preserve the spacing
+  provided by the old outline offset.
+- Relative to the letter outline, the dagesh ḥazaq dot moves 55 font
+  units left and 50 down on yod, 20 left on zayin, and 40 left and
+  20 up on tsadi.
+- Shin and sin place their shared letter outline at the same origin.
+- Vav in ḥolam male shares the plain vav's outline origin. Both zayin
+  dagesh variants share the plain zayin's outline origin.
 
 Documentation:
 https://bdenckla.github.io/MAM-basics/taamey-d/Taamey_D.html
 Downloads and corresponding source:
 https://bdenckla.github.io/MAM-basics/taamey-d/downloads/
 </pre>
+
+    <h2>Earlier Taamey D snapshots</h2>
+    <h3>Taamey D 1.2</h3>
+    <ul>
+      <li>
+        <a href="snapshots/1.2-MAM-basics-1f1be97138d5/Taamey_D.zip">1.2 binary archive</a>
+        <ul>
+          <li><a href="snapshots/1.2-MAM-basics-1f1be97138d5/Taamey_D-sources.zip">1.2 corresponding-source archive</a></li>
+          <li><a href="snapshots/1.2-MAM-basics-1f1be97138d5/SHA256SUMS.txt">1.2 checksums</a></li>
+          <li><a href="snapshots/1.2-MAM-basics-1f1be97138d5/provenance.json">1.2 provenance</a></li>
+        </ul>
+      </li>
+    </ul>
 
     <h2>Taamey D snapshots published from hbofonts</h2>
     <p>
