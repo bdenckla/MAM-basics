@@ -208,11 +208,12 @@ lookup ccmp05AlefXolam {
 @unarlets = [vav vavdou vavdagesh.xazaq vavxolam yod yoddagesh yoddagesh.xazaq];  # ultra-narrow letters (subset of narrows)
 @rtdesc_finals = [@finalkaffamily finalnun finalpe finalpedagesh finalpedagesh.xazaq];
 
-lookup mark0SpaceYodDageshXazaq {
-  # The dot extends left of yod. In RTL, matching placement and advance opens space
-  # to the left of the cluster. Apply before attaching marks, including with kern off.
+lookup mark0SpaceDageshXazaq {
+  # Matching placement and advance opens space to the left of these RTL clusters.
+  # Apply before attaching marks, including with kern off.
   pos yoddagesh.xazaq <125 0 125 0>;
-} mark0SpaceYodDageshXazaq;
+  pos zayindagesh.xazaq <40 0 40 0>;
+} mark0SpaceDageshXazaq;
 
 lookup kern1AddThin {  # XXX Symbolize the various integer literals in this lookup.
   lookupflag UseMarkFilteringSet @blws;
@@ -837,7 +838,7 @@ feature ccmp {
 
 feature mark {
   # Note that order doesn't matter here. I.e. order of lookup reference within a feature doesn't matter. Only order of lookup DEFINITION matters.
-  lookup mark0SpaceYodDageshXazaq;
+  lookup mark0SpaceDageshXazaq;
   lookup mark1BlwMarks;
   lookup mark2BalanceVyingBlwMarks;
   lookup mark3BalanceVyingTsereAndLd;

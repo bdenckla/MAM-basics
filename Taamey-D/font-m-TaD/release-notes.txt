@@ -1,6 +1,13 @@
-Taamey D 1.21
+Taamey D 1.22
 
-Changes
+Spacing and alignment
+
+- Yod has more space around the dot and a wider advance.
+- Zayin has more space around the dot, including before lamed.
+- The dot on tsadi sits farther from the letter.
+- Shin and sin place their shared letter outline at the same origin.
+
+Word compatibility introduced in 1.21
 
 - For compatibility with Microsoft Word, ordinary sheva followed by
   merkha kefula (U+05A6) draws as sheva na. A letter with both dagesh

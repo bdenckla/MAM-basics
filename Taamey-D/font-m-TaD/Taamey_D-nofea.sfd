@@ -4,7 +4,7 @@ FullName: Taamey D
 FamilyName: Taamey D
 Weight: Medium
 Copyright: COPYRIGHT\n\n    Copyright (c) 2021, Ben Denckla (<bdenckla@alum.mit.edu>),\n    with Reserved Font Name 'Taamey D'.\n    \n    Taamey D's glyphs are derived from those of Taamey Frank CLM Medium.\n    Taamey D's OpenType mark positioning logic is original, i.e. *not* derived from that of Taamey Frank CLM Medium.\n    Below are the relevant parts of the copyright of Taamey Frank CLM Medium, with minor edits for clarity.\n    \n    Hebrew glyphs (letters, vowels, & cantillation marks)\n    copyright (c) 2009-2010, Yoram Gnat (<yoram.gnat@gmail.com>).\n    \n    Latin glyphs (letters and part of punctuation) taken from Century Schoolbook L font,\n    copyright (c) 1999 by (URW)++ Design & Development.\n\nLICENSE\n\n    This Font Software is licensed under the GNU Public License Version 2.\n    The license is available at http://www.gnu.org/licenses/old-licenses/gpl-2.0.html.\n    \n    As a special exception,\n    if you create a document which uses this font, and embed this font or unaltered portions of this font into the document,\n    this font does not by itself cause the resulting document to be covered by the GNU General Public License.\n    This exception does not however invalidate any other reasons why the document might be covered by the GNU General Public License.\n    If you modify this font, you may extend this exception to your version of the font, but you are not obligated to do so.\n    If you do not wish to do so, delete this exception statement from your version.
-Version: 1.21
+Version: 1.22
 ItalicAngle: 0
 UnderlinePosition: -170
 UnderlineWidth: 70
@@ -90,7 +90,7 @@ MacName: 0 0 7 "Cursive"
 MacName: 0 1 20 "Pleinement connectes"
 MacName: 0 4 7 "Cursief"
 EndMacFeatures
-LangName: 1033 "" "" "" "FontForge 2.0 : Taamey D : 1.21"
+LangName: 1033 "" "" "" "FontForge 2.0 : Taamey D : 1.22"
 GaspTable: 3 8 2 16 1 65535 3 0
 Encoding: Custom
 UnicodeInterp: none
@@ -3549,15 +3549,15 @@ Encoding: 215 64298 122
 Width: 1292
 GlyphClass: 2
 Flags: W
-HStem: 0 21G<230.5 865.5> 754 300<230.17 324.186 681.921 731.915> 1222 164<956.537 1082.46>
-VStem: 62.5 293<849.792 1025.57> 146.5 65<410.832 793.815> 474.5 297<866.012 1028.75> 949.5 140<1227.22 1380.78> 1047.5 131<718 949.5>
+HStem: 0 21G<256 891> 754 300<255.67 349.686 707.421 757.415> 1222 164<982.037 1107.96>
+VStem: 88 293<849.792 1025.57> 172 65<410.832 793.815> 500 297<866.012 1028.75> 975 140<1227.22 1380.78> 1073 131<718 949.5>
 LayerCount: 2
 Back
-Refer: 87 1513 N 1 0 0 1 -25.5 0 3
-Refer: 55 1473 N 1 0 0 1 679.5 0 2
+Refer: 87 1513 N 1 0 0 1 0 0 3
+Refer: 55 1473 N 1 0 0 1 705 0 2
 Fore
-Refer: 87 1513 N 1 0 0 1 -25.5 0 3
-Refer: 55 1473 S 1 0 0 1 1019.5 0 2
+Refer: 87 1513 N 1 0 0 1 0 0 3
+Refer: 55 1473 S 1 0 0 1 1045.5 0 2
 LCarets2: 1 0
 EndChar
 
@@ -3583,17 +3583,17 @@ Encoding: 217 64300 124
 Width: 1292
 GlyphClass: 2
 Flags: W
-HStem: 0 21G<230.5 865.5> 428 164<664.537 790.463> 754 300<230.17 324.186 681.921 731.915> 1222 164<946.537 1072.46>
-VStem: 62.5 293<849.792 1025.57> 146.5 65<410.832 793.815> 474.5 297<866.012 1028.75> 657.5 140<433.219 586.781> 939.5 140<1227.22 1380.78> 1047.5 131<718 949.5>
+HStem: 0 21G<256 891> 428 164<690.037 815.963> 754 300<255.67 349.686 707.421 757.415> 1222 164<972.037 1097.96>
+VStem: 88 293<849.792 1025.57> 172 65<410.832 793.815> 500 297<866.012 1028.75> 683 140<433.219 586.781> 965 140<1227.22 1380.78> 1073 131<718 949.5>
 LayerCount: 2
 Back
-Refer: 87 1513 N 1 0 0 1 -25.5 0 3
-Refer: 55 1473 N 1 0 0 1 679.5 0 2
-Refer: 50 1468 N 1 0 0 1 856.5 0 2
+Refer: 87 1513 N 1 0 0 1 0 0 3
+Refer: 55 1473 N 1 0 0 1 705 0 2
+Refer: 50 1468 N 1 0 0 1 882 0 2
 Fore
-Refer: 55 1473 N 1 0 0 1 1009.5 0 2
-Refer: 50 1468 N 1 0 0 1 727.5 -9 2
-Refer: 87 1513 N 1 0 0 1 -25.5 0 3
+Refer: 55 1473 N 1 0 0 1 1035.5 0 2
+Refer: 50 1468 N 1 0 0 1 753.5 -9 2
+Refer: 87 1513 N 1 0 0 1 0 0 3
 LCarets2: 1 0
 EndChar
 
@@ -7753,14 +7753,14 @@ StartChar: trueshingereshtg
 Encoding: 271 -1 271
 Width: 1292
 Flags: W
-HStem: 0 21G<230.5 865.5> 754 300<230.17 324.186 681.921 731.915> 1117 164<1033.54 1159.46> 1236 407 1311 68<904.704 1039.15> 1627 69<896.846 1039.58>
-VStem: 62.5 293<849.792 1025.57> 146.5 65<410.832 793.815> 474.5 297<866.012 1028.75> 804 62<1412.32 1593.93> 1026.5 140<1122.22 1275.78> 1047.5 131<718 949.5> 1070 62<1412.63 1592.82> 1202 76<1236.5 1519.25>
+HStem: 0 21G<256 891> 754 300<255.67 349.686 707.421 757.415> 1117 164<1059.04 1184.96> 1236 407 1311 68<930.204 1064.65> 1627 69<922.346 1065.08>
+VStem: 88 293<849.792 1025.57> 172 65<410.832 793.815> 500 297<866.012 1028.75> 829.5 62<1412.32 1593.93> 1052 140<1122.22 1275.78> 1073 131<718 949.5> 1095.5 62<1412.63 1592.82> 1227.5 76<1236.5 1519.25>
 LayerCount: 2
 Fore
-Refer: 22 1440 N 1 0 0 1 960 0 2
-Refer: 262 -1 N 1 0 0 1 1290 0 2
-Refer: 87 1513 N 1 0 0 1 -25.5 0 3
-Refer: 55 1473 S 1 0 0 1 1096.5 -105 2
+Refer: 22 1440 N 1 0 0 1 986 0 2
+Refer: 262 -1 N 1 0 0 1 1316 0 2
+Refer: 87 1513 N 1 0 0 1 0 0 3
+Refer: 55 1473 S 1 0 0 1 1122.5 -105 2
 EndChar
 
 StartChar: patax.furtive
@@ -7865,12 +7865,12 @@ StartChar: zayindagesh.xazaq
 Encoding: 281 -1 281
 Width: 656
 Flags: W
-HStem: -25 21G<308 374.5> 462 164<62.037 187.963> 808 258<269.008 382>
-VStem: 55 140<467.219 620.781> 179 422<859.427 1007.23> 308 99<352.119 737.264> 340 129<28.4895 475.245>
+HStem: -25 21G<308 374.5> 462 164<42.037 167.963> 808 258<269.008 382>
+VStem: 35 140<467.219 620.781> 179 422<859.427 1007.23> 308 99<352.119 737.264> 340 129<28.4895 475.245>
 LayerCount: 2
 Fore
 Refer: 68 1494 N 1 0 0 1 62 0 2
-Refer: 298 1481 N 1 0 0 1 125 25 2
+Refer: 298 1481 N 1 0 0 1 105 25 2
 EndChar
 
 StartChar: tetdagesh.xazaq
@@ -7889,12 +7889,12 @@ StartChar: yoddagesh.xazaq
 Encoding: 283 -1 283
 Width: 464
 Flags: HW
-HStem: 480 655 569 164<15.037 140.963>
-VStem: 8 140<574.219 727.781> 65 334<858.393 1016.53> 311 88<588.458 808.291>
+HStem: 480 655 519 164<15.037 140.963>
+VStem: 8 140<524.219 677.781> 65 334<858.393 1016.53> 311 88<588.458 808.291>
 LayerCount: 2
 Fore
 Refer: 71 1497 N 1 0 0 1 -7.8125e-06 0 2
-Refer: 298 1481 S 1 0 0 1 23 132 2
+Refer: 298 1481 S 1 0 0 1 23 82 2
 EndChar
 
 StartChar: finalkafdagesh.xazaq
@@ -7997,12 +7997,12 @@ StartChar: tsadidagesh.xazaq
 Encoding: 292 -1 292
 Width: 968
 Flags: W
-HStem: 0 21G<165 794.368> 320 164<138.037 263.963>
-VStem: 86 309<850.812 1037.65> 131 140<325.219 478.781> 321 58<631.73 800.501> 566 316<842.543 1027.54>
+HStem: 0 21G<165 794.368> 340 164<98.037 223.963>
+VStem: 86 309<850.812 1037.65> 91 140<345.219 498.781> 321 58<631.73 800.501> 566 316<842.543 1027.54>
 LayerCount: 2
 Fore
 Refer: 84 1510 N 1 0 0 1 0 0 2
-Refer: 298 1481 S 1 0 0 1 201 -117 2
+Refer: 298 1481 S 1 0 0 1 161 -97 2
 EndChar
 
 StartChar: qofdagesh.xazaq
@@ -8033,13 +8033,13 @@ StartChar: trueshindagesh.xazaq
 Encoding: 295 -1 295
 Width: 1292
 Flags: HW
-HStem: 0 21G<230.5 865.5> 428 164<664.537 790.463> 754 300<230.17 324.186 681.921 731.915> 1222 164<946.537 1072.46>
-VStem: 62.5 293<849.792 1025.57> 146.5 65<410.832 793.815> 474.5 297<866.012 1028.75> 657.5 140<433.219 586.781> 939.5 140<1227.22 1380.78> 1047.5 131<718 949.5>
+HStem: 0 21G<256 891> 428 164<690.037 815.963> 754 300<255.67 349.686 707.421 757.415> 1222 164<972.037 1097.96>
+VStem: 88 293<849.792 1025.57> 172 65<410.832 793.815> 500 297<866.012 1028.75> 683 140<433.219 586.781> 965 140<1227.22 1380.78> 1073 131<718 949.5>
 LayerCount: 2
 Fore
-Refer: 55 1473 N 1 0 0 1 1009.5 0 2
-Refer: 298 1481 S 0.866025 -0.5 0.5 0.866025 466.866 60.3008 2
-Refer: 87 1513 N 1 0 0 1 -25.5 0 3
+Refer: 55 1473 N 1 0 0 1 1035.5 0 2
+Refer: 298 1481 S 0.866025 -0.5 0.5 0.866025 492.866 60.3008 2
+Refer: 87 1513 N 1 0 0 1 0 0 3
 EndChar
 
 StartChar: sindagesh.xazaq
