@@ -391,10 +391,13 @@ Begin every final message with `# Report: <subject>`, with nothing above it, and
 in the turn. Put the direct answer immediately below that heading. The heading names the report's
 subject rather than using a bare `# Report`.
 
-End every final message with one line saying whether the session can be archived: yes, or not
-yet, with what remains and who must act. A session can be archived when nothing of its own is
-left: no uncommitted or unpushed work, no command of its own still running, no open decision
-whose answer it must apply and nothing else it has promised to do. Work handed on in a standalone
+End every final message with one line giving the archive status. If the session is ready, write
+"This session can be archived." If work remains, start with "Keep this session open." and say
+what remains and who must act. Use the affirmative wording only when the session is ready.
+
+A session can be archived when nothing of its own is left: no uncommitted or unpushed work,
+no command of its own still running, no open decision whose answer it must apply and nothing
+else it has promised to do. Work handed on in a standalone
 handoff does not keep it open, and neither does a look Ben still owes at finished work. A session
 that coordinates others, such as Ben's commander, ends instead with the sessions that can be
 archived. In Claude Code, the first sentence of the `wrap_up` recap, which the sidebar shows as
