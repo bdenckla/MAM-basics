@@ -100,7 +100,7 @@ Lookup: 1 0 0 "'ss02' Style Set 2 in Hebrew lookup 43" { "'ss02' Style Set 2 in 
 Lookup: 1 0 0 "'ss03' Style Set 3 in Hebrew lookup 44" { "'ss03' Style Set 3 in Hebrew lookup 44 subtable"  } ['ss03' ('hebr' <'dflt' > ) ]
 Lookup: 1 0 0 "'ss04' Style Set 4 in Hebrew lookup 45" { "'ss04' Style Set 4 in Hebrew lookup 45 subtable"  } ['ss04' ('hebr' <'dflt' > ) ]
 Lookup: 1 0 0 "'ss05' Style Set 5 in Hebrew lookup 46" { "'ss05' Style Set 5 in Hebrew lookup 46 subtable"  } ['ss05' ('hebr' <'dflt' > ) ]
-Lookup: 257 0 0 "mark0SpaceDageshXazaq" { "mark0SpaceDageshXazaq subtable"  } ['mark' ('hebr' <'dflt' > ) ]
+Lookup: 257 0 0 "mark0SpaceDagesh" { "mark0SpaceDagesh subtable"  } ['mark' ('hebr' <'dflt' > ) ]
 Lookup: 264 393232 0 "kern1AddThin" { "kern1AddThin contextual 0"  "kern1AddThin contextual 1"  "kern1AddThin contextual 2"  "kern1AddThin contextual 3"  "kern1AddThin contextual 4"  } ['kern' ('hebr' <'dflt' > ) ]
 Lookup: 257 393232 0 "Single Positioning lookup 2" { "Single Positioning lookup 2 subtable"  } []
 Lookup: 257 393232 0 "Single Positioning lookup 3" { "Single Positioning lookup 3 subtable"  } []
@@ -5373,6 +5373,7 @@ Position2: "Single Positioning lookup 6 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 5 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 4 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 2 subtable" dx=100 dy=0 dh=100 dv=0
+Position2: "mark0SpaceDagesh subtable" dx=62 dy=0 dh=62 dv=0
 Ligature2: "ccmp03Dageshes subtable" zayin dagesh
 LCarets2: 1 0
 EndChar
@@ -9868,7 +9869,7 @@ Position2: "Single Positioning lookup 6 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 5 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 4 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 2 subtable" dx=100 dy=0 dh=100 dv=0
-Position2: "mark0SpaceDageshXazaq subtable" dx=40 dy=0 dh=40 dv=0
+Position2: "mark0SpaceDagesh subtable" dx=102 dy=0 dh=102 dv=0
 Ligature2: "ccmp03Dageshes subtable" zayin dageshxazaq
 Ligature2: "ccmp03Dageshes subtable" zayin dagesh lowerdot
 EndChar
@@ -9921,7 +9922,7 @@ Position2: "Single Positioning lookup 5 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 4 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 3 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 2 subtable" dx=100 dy=0 dh=100 dv=0
-Position2: "mark0SpaceDageshXazaq subtable" dx=125 dy=0 dh=125 dv=0
+Position2: "mark0SpaceDagesh subtable" dx=125 dy=0 dh=125 dv=0
 Ligature2: "ccmp03Dageshes subtable" yod dageshxazaq
 Ligature2: "ccmp03Dageshes subtable" yod dagesh lowerdot
 EndChar

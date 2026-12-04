@@ -4155,7 +4155,7 @@
 {
 "input": "יָבֹ֣זּוּ",
 "expected": {
-"Taamey_D.ttf": "vavdou=7+510|zayindagesh=5+656|munax=2@483,0+0|xolam=2@162,0+0|bet=2+967|qamats=0@232,0+0|yod=0+464"
+"Taamey_D.ttf": "vavdou=7+510|zayindagesh=5@62,0+718|munax=2@483,0+0|xolam=2@162,0+0|bet=2+967|qamats=0@232,0+0|yod=0+464"
 },
 "provenance": "MU"
 },
@@ -4232,7 +4232,7 @@
 {
 "input": "יָבֹֽזּוּ",
 "expected": {
-"Taamey_D.ttf": "vavdou=7+510|zayindagesh=5+656|meteg=2@483,0+0|xolam=2@162,0+0|bet=2+967|qamats=0@232,0+0|yod=0+464"
+"Taamey_D.ttf": "vavdou=7+510|zayindagesh=5@62,0+718|meteg=2@483,0+0|xolam=2@162,0+0|bet=2+967|qamats=0@232,0+0|yod=0+464"
 },
 "provenance": "MU"
 },
@@ -20731,7 +20731,7 @@
 {
 "input": "כַזַּ֖יִת",
 "expected": {
-"Taamey_D.ttf": "tav=8+1026|xiriq=6@232,0+0|yod=6+464|tipxa=2@330,0+0|patax=2@578,0+0|zayindagesh=2@100,0+756|patax=0@471,0+0|kaf=0+942"
+"Taamey_D.ttf": "tav=8+1026|xiriq=6@232,0+0|yod=6+464|tipxa=2@392,0+0|patax=2@640,0+0|zayindagesh=2@162,0+818|patax=0@471,0+0|kaf=0+942"
 },
 "provenance": "MU"
 },
@@ -31476,7 +31476,7 @@
 {
 "input": "כִּזֵּ֔ב",
 "expected": {
-"Taamey_D.ttf": "bet=7+967|zaqefqatan=3@328,0+0|tsere=3@328,0+0|zayindagesh=3+656|xiriq=0@471,0+0|kafdagesh=0+942"
+"Taamey_D.ttf": "bet=7+967|zaqefqatan=3@390,0+0|tsere=3@390,0+0|zayindagesh=3@62,0+718|xiriq=0@471,0+0|kafdagesh=0+942"
 },
 "provenance": "MU"
 },
@@ -34640,7 +34640,7 @@
 {
 "input": "כַּ֝זַּ֗יִת",
 "expected": {
-"Taamey_D.ttf": "tav=10+1026|xiriq=8@232,0+0|yod=8+464|revia=4@328,0+0|patax=4@328,0+0|zayindagesh=4+656|gereshmuqdam=0@867,0+0|patax=0@471,0+0|kafdagesh=0+942"
+"Taamey_D.ttf": "tav=10+1026|xiriq=8@232,0+0|yod=8+464|revia=4@390,0+0|patax=4@390,0+0|zayindagesh=4@62,0+718|gereshmuqdam=0@867,0+0|patax=0@471,0+0|kafdagesh=0+942"
 },
 "provenance": "MU"
 },
@@ -35690,28 +35690,28 @@
 {
 "input": "כַּזָּהָ֖ב",
 "expected": {
-"Taamey_D.ttf": "bet=9+967|tipxa=6@439,0+0|qamats=6@685,0+0|he=6+1071|qamats=3@328,0+0|zayindagesh=3+656|patax=0@471,0+0|kafdagesh=0+942"
+"Taamey_D.ttf": "bet=9+967|tipxa=6@439,0+0|qamats=6@685,0+0|he=6+1071|qamats=3@390,0+0|zayindagesh=3@62,0+718|patax=0@471,0+0|kafdagesh=0+942"
 },
 "provenance": "MU"
 },
 {
 "input": "כַּזָּהָ֥ב",
 "expected": {
-"Taamey_D.ttf": "bet=9+967|merkha=6@348,0+0|qamats=6@685,0+0|he=6+1071|qamats=3@328,0+0|zayindagesh=3+656|patax=0@471,0+0|kafdagesh=0+942"
+"Taamey_D.ttf": "bet=9+967|merkha=6@348,0+0|qamats=6@685,0+0|he=6+1071|qamats=3@390,0+0|zayindagesh=3@62,0+718|patax=0@471,0+0|kafdagesh=0+942"
 },
 "provenance": "MU"
 },
 {
 "input": "כַּזָּהָֽב",
 "expected": {
-"Taamey_D.ttf": "bet=9+967|meteg=6@399,0+0|qamats=6@685,0+0|he=6+1071|qamats=3@328,0+0|zayindagesh=3+656|patax=0@471,0+0|kafdagesh=0+942"
+"Taamey_D.ttf": "bet=9+967|meteg=6@399,0+0|qamats=6@685,0+0|he=6+1071|qamats=3@390,0+0|zayindagesh=3@62,0+718|patax=0@471,0+0|kafdagesh=0+942"
 },
 "provenance": "MU"
 },
 {
 "input": "כַּזּוֹנָ֖ה",
 "expected": {
-"Taamey_D.ttf": "he=10+1071|tipxa=7@211,0+0|qamats=7@457,0+0|nun=7+614|vavxolam=5+510|zayindagesh=3+656|patax=0@471,0+0|kafdagesh=0+942"
+"Taamey_D.ttf": "he=10+1071|tipxa=7@211,0+0|qamats=7@457,0+0|nun=7+614|vavxolam=5+510|zayindagesh=3@62,0+718|patax=0@471,0+0|kafdagesh=0+942"
 },
 "provenance": "MU"
 },
@@ -44041,14 +44041,14 @@
 {
 "input": "לְ֠הִתְחַזֵּ֠ק",
 "expected": {
-"Taamey_D.ttf": "qof=13+997|telishagedola.hlp=9@328,0+0|tsere=9@328,0+0|zayindagesh=9+656|patax=7@532,0+0|xet=7+1065|sheva=5@513,0+0|tav=5+1026|xiriq=3@535,0+0|he=3+1071|telishagedola=0@876,0+0|sheva=0@450,0+0|lamed=0+901"
+"Taamey_D.ttf": "qof=13+997|telishagedola.hlp=9@390,0+0|tsere=9@390,0+0|zayindagesh=9@62,0+718|patax=7@532,0+0|xet=7+1065|sheva=5@513,0+0|tav=5+1026|xiriq=3@535,0+0|he=3+1071|telishagedola=0@876,0+0|sheva=0@450,0+0|lamed=0+901"
 },
 "provenance": "M"
 },
 {
 "input": "לְ֠הִתְחַזֵּק",
 "expected": {
-"Taamey_D.ttf": "qof=12+997|tsere=9@328,0+0|zayindagesh=9+656|patax=7@532,0+0|xet=7+1065|sheva=5@513,0+0|tav=5+1026|xiriq=3@535,0+0|he=3+1071|telishagedola=0@876,0+0|sheva=0@450,0+0|lamed=0+901"
+"Taamey_D.ttf": "qof=12+997|tsere=9@390,0+0|zayindagesh=9@62,0+718|patax=7@532,0+0|xet=7+1065|sheva=5@513,0+0|tav=5+1026|xiriq=3@535,0+0|he=3+1071|telishagedola=0@876,0+0|sheva=0@450,0+0|lamed=0+901"
 },
 "provenance": "U"
 },
@@ -48094,7 +48094,7 @@
 {
 "input": "לְבִזָּ֖ה",
 "expected": {
-"Taamey_D.ttf": "he=8+1071|tipxa=4@232,0+0|qamats=4@478,0+0|zayindagesh=4+656|xiriq=2@483,0+0|bet=2+967|sheva=0@450,0+0|lamed=0+901"
+"Taamey_D.ttf": "he=8+1071|tipxa=4@294,0+0|qamats=4@540,0+0|zayindagesh=4@62,0+718|xiriq=2@483,0+0|bet=2+967|sheva=0@450,0+0|lamed=0+901"
 },
 "provenance": "MU"
 },
@@ -52098,7 +52098,7 @@
 {
 "input": "לְהִזָּהֵ֖ר",
 "expected": {
-"Taamey_D.ttf": "resh=10+883|tipxa=7@409,0+0|tsere=7@685,0+0|he=7+1071|qamats=4@328,0+0|zayindagesh=4+656|xiriq=2@535,0+0|he=2+1071|sheva=0@450,0+0|lamed=0+901"
+"Taamey_D.ttf": "resh=10+883|tipxa=7@409,0+0|tsere=7@685,0+0|he=7+1071|qamats=4@390,0+0|zayindagesh=4@62,0+718|xiriq=2@535,0+0|he=2+1071|sheva=0@450,0+0|lamed=0+901"
 },
 "provenance": "MU"
 },
@@ -52441,7 +52441,7 @@
 {
 "input": "לְהִתְחַזֵּק֙",
 "expected": {
-"Taamey_D.ttf": "pashta=11@191,0+0|qof=11+997|tsere=8@328,0+0|zayindagesh=8+656|patax=6@532,0+0|xet=6+1065|sheva=4@513,0+0|tav=4+1026|xiriq=2@535,0+0|he=2+1071|sheva=0@450,0+0|lamed=0+901"
+"Taamey_D.ttf": "pashta=11@191,0+0|qof=11+997|tsere=8@390,0+0|zayindagesh=8@62,0+718|patax=6@532,0+0|xet=6+1065|sheva=4@513,0+0|tav=4+1026|xiriq=2@535,0+0|he=2+1071|sheva=0@450,0+0|lamed=0+901"
 },
 "provenance": "MU"
 },
@@ -53183,7 +53183,7 @@
 {
 "input": "לְהַזִּ֖יר",
 "expected": {
-"Taamey_D.ttf": "resh=9+883|yod=8+464|tipxa=4@220,0+0|xiriq=4@478,0+0|zayindagesh=4+656|patax=2@535,0+0|he=2+1071|sheva=0@450,0+0|lamed=0+901"
+"Taamey_D.ttf": "resh=9+883|yod=8+464|tipxa=4@282,0+0|xiriq=4@540,0+0|zayindagesh=4@62,0+718|patax=2@535,0+0|he=2+1071|sheva=0@450,0+0|lamed=0+901"
 },
 "provenance": "MU"
 },
@@ -56641,21 +56641,21 @@
 {
 "input": "לְחַזֵּ֕ק",
 "expected": {
-"Taamey_D.ttf": "qof=8+997|zaqefgadol=4@328,0+0|tsere=4@328,0+0|zayindagesh=4+656|patax=2@532,0+0|xet=2+1065|sheva=0@450,0+0|lamed=0+901"
+"Taamey_D.ttf": "qof=8+997|zaqefgadol=4@390,0+0|tsere=4@390,0+0|zayindagesh=4@62,0+718|patax=2@532,0+0|xet=2+1065|sheva=0@450,0+0|lamed=0+901"
 },
 "provenance": "MU"
 },
 {
 "input": "לְחַזֵּ֖ק",
 "expected": {
-"Taamey_D.ttf": "qof=8+997|tipxa=4@202,0+0|tsere=4@478,0+0|zayindagesh=4+656|patax=2@532,0+0|xet=2+1065|sheva=0@450,0+0|lamed=0+901"
+"Taamey_D.ttf": "qof=8+997|tipxa=4@264,0+0|tsere=4@540,0+0|zayindagesh=4@62,0+718|patax=2@532,0+0|xet=2+1065|sheva=0@450,0+0|lamed=0+901"
 },
 "provenance": "MU"
 },
 {
 "input": "לְחַזֵּ֣ק",
 "expected": {
-"Taamey_D.ttf": "qof=8+997|munax=4@79,0+0|tsere=4@478,0+0|zayindagesh=4+656|patax=2@532,0+0|xet=2+1065|sheva=0@450,0+0|lamed=0+901"
+"Taamey_D.ttf": "qof=8+997|munax=4@141,0+0|tsere=4@540,0+0|zayindagesh=4@62,0+718|patax=2@532,0+0|xet=2+1065|sheva=0@450,0+0|lamed=0+901"
 },
 "provenance": "MU"
 },
@@ -63368,7 +63368,7 @@
 {
 "input": "לְמָעוּזֵּ֖י",
 "expected": {
-"Taamey_D.ttf": "yod=11+464|tipxa=7@202,0+0|tsere=7@478,0+0|zayindagesh=7+656|vavdou=5+510|ayin=4+920|qamats=2@547,0+0|mem=2+1094|sheva=0@450,0+0|lamed=0+901"
+"Taamey_D.ttf": "yod=11+464|tipxa=7@264,0+0|tsere=7@540,0+0|zayindagesh=7@62,0+718|vavdou=5+510|ayin=4+920|qamats=2@547,0+0|mem=2+1094|sheva=0@450,0+0|lamed=0+901"
 },
 "provenance": "MU"
 },
@@ -66182,7 +66182,7 @@
 {
 "input": "לְעַזָּ֤ה",
 "expected": {
-"Taamey_D.ttf": "he=8+1071|mahapakh=4@90,0+0|qamats=4@478,0+0|zayindagesh=4+656|patax=2@460,0+0|ayin.alt=2+920|sheva=0@450,0+0|lamed=0+901"
+"Taamey_D.ttf": "he=8+1071|mahapakh=4@152,0+0|qamats=4@540,0+0|zayindagesh=4@62,0+718|patax=2@460,0+0|ayin.alt=2+920|sheva=0@450,0+0|lamed=0+901"
 },
 "provenance": "MU"
 },
@@ -67022,21 +67022,21 @@
 {
 "input": "לְעֻזִּיָּ֑הוּ",
 "expected": {
-"Taamey_D.ttf": "vavdou=12+510|he=11+1071|atnax=7@72,0+0|qamats=7@382,0+0|yoddagesh=7+464|xiriq=4@328,0+0|zayindagesh=4+656|qubuts=2@460,0+0|ayin=2+920|sheva=0@450,0+0|lamed=0+901"
+"Taamey_D.ttf": "vavdou=12+510|he=11+1071|atnax=7@72,0+0|qamats=7@382,0+0|yoddagesh=7+464|xiriq=4@390,0+0|zayindagesh=4@62,0+718|qubuts=2@460,0+0|ayin=2+920|sheva=0@450,0+0|lamed=0+901"
 },
 "provenance": "MU"
 },
 {
 "input": "לְעֻזִּיָּ֖ה",
 "expected": {
-"Taamey_D.ttf": "he=11+1071|tipxa=7@136,0+0|qamats=7@382,0+0|yoddagesh=7+464|xiriq=4@328,0+0|zayindagesh=4+656|qubuts=2@460,0+0|ayin=2+920|sheva=0@450,0+0|lamed=0+901"
+"Taamey_D.ttf": "he=11+1071|tipxa=7@136,0+0|qamats=7@382,0+0|yoddagesh=7+464|xiriq=4@390,0+0|zayindagesh=4@62,0+718|qubuts=2@460,0+0|ayin=2+920|sheva=0@450,0+0|lamed=0+901"
 },
 "provenance": "M"
 },
 {
 "input": "לְעֻזִּיָּ֡הוּ",
 "expected": {
-"Taamey_D.ttf": "vavdou=12+510|he=11+1071|pazer=7@232,0+0|qamats=7@232,0+0|yoddagesh=7+464|xiriq=4@328,0+0|zayindagesh=4+656|qubuts=2@460,0+0|ayin=2+920|sheva=0@450,0+0|lamed=0+901"
+"Taamey_D.ttf": "vavdou=12+510|he=11+1071|pazer=7@232,0+0|qamats=7@232,0+0|yoddagesh=7+464|xiriq=4@390,0+0|zayindagesh=4@62,0+718|qubuts=2@460,0+0|ayin=2+920|sheva=0@450,0+0|lamed=0+901"
 },
 "provenance": "MU"
 },
