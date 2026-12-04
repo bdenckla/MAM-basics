@@ -1,22 +1,28 @@
 Taamey D 1.22
 
+Changes since Taamey D 1.2
+
+Microsoft Word compatibility
+
+- Ordinary sheva followed by merkha kefula (U+05A6) draws as sheva na.
+  To draw dagesh ḥazaq and sheva na on the same letter in Word, enter
+  ordinary dagesh, lower dot, ordinary sheva, and merkha kefula, in that
+  order. The lower dot selects dagesh ḥazaq.
+- The dedicated Unicode characters and existing lower-dot spellings
+  also work.
+
 Spacing and alignment
 
-- Yod has more space around the dot and a wider advance.
-- Both zayin dagesh variants use a wider advance toward the following letter.
-- The dagesh ḥazaq dot on zayin sits farther from its own letter.
-- The dot on tsadi sits farther from the letter.
+- The advance increases by 125 font units for yod with dagesh ḥazaq,
+  62 for zayin with ordinary dagesh, and 102 for zayin with dagesh ḥazaq.
+  For each zayin variant, 62 units of advance preserve the spacing
+  provided by the old outline offset.
+- Relative to the letter outline, the dagesh ḥazaq dot moves 55 font
+  units left and 50 down on yod, 20 left on zayin, and 40 left and
+  20 up on tsadi.
 - Shin and sin place their shared letter outline at the same origin.
-- Vav and zayin variants align their base outlines with the plain letters.
-
-Word compatibility introduced in 1.21
-
-- For compatibility with Microsoft Word, ordinary sheva followed by
-  merkha kefula (U+05A6) draws as sheva na. A letter with both dagesh
-  ḥazaq and sheva na can use ordinary dagesh, lower dot, ordinary
-  sheva, and merkha kefula, in that order.
-- The dedicated Unicode characters and the existing lower-dot
-  spellings remain supported.
+- Vav in ḥolam male shares the plain vav's outline origin. Both zayin
+  dagesh variants share the plain zayin's outline origin.
 
 Documentation:
 https://bdenckla.github.io/MAM-basics/taamey-d/Taamey_D.html
