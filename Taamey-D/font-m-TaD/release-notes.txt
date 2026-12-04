@@ -3,9 +3,10 @@ Taamey D 1.22
 Spacing and alignment
 
 - Yod has more space around the dot and a wider advance.
-- Zayin has more space around the dot, including before lamed.
+- The dagesh ḥazaq dot on zayin sits farther from its own letter.
 - The dot on tsadi sits farther from the letter.
 - Shin and sin place their shared letter outline at the same origin.
+- Vav and zayin variants align their base outlines with the plain letters.
 
 Word compatibility introduced in 1.21
 

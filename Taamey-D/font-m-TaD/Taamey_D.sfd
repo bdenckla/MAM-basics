@@ -5350,8 +5350,8 @@ Encoding: 227 64310 134
 Width: 656
 GlyphClass: 2
 Flags: W
-HStem: -25 21G<308 374.5> 462 164<62.037 187.963> 808 258<269.008 382>
-VStem: 55 140<467.219 620.781> 179 422<859.427 1007.23> 308 99<352.119 737.264> 340 129<28.4895 475.245>
+HStem: -25 21G<246 312.5> 462 164<0.037 125.963> 808 258<207.008 320>
+VStem: -7 140<467.219 620.781> 117 422<859.427 1007.23> 246 99<352.119 737.264> 278 129<28.4895 475.245>
 AnchorPoint: "A22_xolam" -202 0 basechar 0
 AnchorPoint: "A23_impo" 328 0 basechar 0
 AnchorPoint: "A27_prepo" 656 0 basechar 0
@@ -5365,8 +5365,8 @@ Back
 Refer: 68 1494 N 1 0 0 1 -10 0 2
 Refer: 50 1468 N 1 0 0 1 53 145 2
 Fore
-Refer: 68 1494 N 1 0 0 1 62 0 2
-Refer: 50 1468 N 1 0 0 1 125 25 2
+Refer: 68 1494 N 1 0 0 1 0 0 2
+Refer: 50 1468 N 1 0 0 1 63 25 2
 Position2: "Single Positioning lookup 9 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 8 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 6 subtable" dx=100 dy=0 dh=100 dv=0
@@ -5780,8 +5780,8 @@ Encoding: 243 64331 150
 Width: 510
 GlyphClass: 2
 Flags: W
-HStem: -17 21G<332.5 377> 1207 164<300.537 426.463>
-VStem: 293.5 140<1212.22 1365.78> 332.5 90<-0.64933 768.585>
+HStem: -17 21G<338 382.5> 1207 164<306.537 432.463>
+VStem: 299.5 140<1212.22 1365.78> 338 90<-0.64933 768.585>
 AnchorPoint: "A22_xolam" -275 0 basechar 0
 AnchorPoint: "A23_impo" 255 0 basechar 0
 AnchorPoint: "A27_prepo" 510 0 basechar 0
@@ -5794,8 +5794,8 @@ AnchorPoint: "A41_yetiv_dexi" 610 0 basechar 0
 AnchorPoint: "A4_bvoms" 255 0 basechar 0
 LayerCount: 2
 Fore
-Refer: 67 1493 N 1 0 0 1 -5.5 0 2
-Refer: 47 1465 N 1 0 0 1 363.5 -15 2
+Refer: 67 1493 N 1 0 0 1 0 0 2
+Refer: 47 1465 N 1 0 0 1 369.5 -15 2
 Position2: "Single Positioning lookup 9 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 8 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 6 subtable" dx=100 dy=0 dh=100 dv=0
@@ -9848,8 +9848,8 @@ StartChar: zayindagesh.xazaq
 Encoding: 281 -1 281
 Width: 656
 Flags: W
-HStem: -25 21G<308 374.5> 462 164<42.037 167.963> 808 258<269.008 382>
-VStem: 35 140<467.219 620.781> 179 422<859.427 1007.23> 308 99<352.119 737.264> 340 129<28.4895 475.245>
+HStem: -25 21G<246 312.5> 462 164<-19.963 105.963> 808 258<207.008 320>
+VStem: -27 140<467.219 620.781> 117 422<859.427 1007.23> 246 99<352.119 737.264> 278 129<28.4895 475.245>
 AnchorPoint: "A22_xolam" -202 0 basechar 0
 AnchorPoint: "A23_impo" 328 0 basechar 0
 AnchorPoint: "A27_prepo" 656 0 basechar 0
@@ -9860,8 +9860,8 @@ AnchorPoint: "A41_yetiv_dexi" 756 0 basechar 0
 AnchorPoint: "A4_bvoms" 328 0 basechar 0
 LayerCount: 2
 Fore
-Refer: 68 1494 N 1 0 0 1 62 0 2
-Refer: 298 1481 N 1 0 0 1 105 25 2
+Refer: 68 1494 N 1 0 0 1 0 0 2
+Refer: 298 1481 N 1 0 0 1 43 25 2
 Position2: "Single Positioning lookup 9 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 8 subtable" dx=100 dy=0 dh=100 dv=0
 Position2: "Single Positioning lookup 6 subtable" dx=100 dy=0 dh=100 dv=0

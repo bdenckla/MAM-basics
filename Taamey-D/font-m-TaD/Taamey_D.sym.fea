@@ -538,8 +538,8 @@ lookup mark4MoveXolamMaleOnVavWithDagesh {
   # HarfBuzz puts a dagesh before a xolam, whatever the encoded order, so on a vav with a
   # dagesh (vavdou) or a dagesh xazaq (vavdagesh.xazaq) the xolam stays a mark, and
   # mark4AbvMarks gives it xolamxfv's place, centred 94 units right of the vav's origin.
-  # Move it right by 275 and down by 15, to match vavxolam, which shifts its vav 5.5 left and
-  # centres its dot at 363.5, 15 units lower: 369 units right of its vav's origin.
+  # Move it right by 275 and down by 15 so its centre is 369 units right of the vav's
+  # origin, within one font unit of the dot in vavxolam.
   # Defined before mark5BalanceVyingAbvMarks, so with an above accent on the same vav,
   # that lookup attaches the xolam anew, where it attaches xolamxfv.
   # BHL has such a vav, as transcribed: in its Appendix A at Proverbs 24:25, and in its
