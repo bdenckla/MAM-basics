@@ -1,11 +1,42 @@
 # Shewa-and-dagesh supplying (SDS)
 
-Copy [sds.py](../py/phonetic_mam/sds.py) into a Python project. It supports
-Python 3.10 and later and uses only the standard library. Supply a complete
-MAM-parsed-plus verse and its entries from the
+The Python and JavaScript clients supply shewa and dagesh distinctions in a
+complete MAM-parsed-plus verse using its entries from the
 [source-shaped sidecar](../in/sheva-dagesh-sidecar-source/README.md).
 
+## JavaScript interface
+
+Copy [sds.mjs](../js/sds.mjs) into your project and import it as an ES module
+in Node.js or a browser with `structuredClone`. The module has no third-party
+dependencies. Start with MAM-parsed-plus and sidecar JSON from the same revision.
+In this example, `parsedBook` is the parsed
+[Genesis JSON](../MAM-parsed/plus/A1-Genesis.json) and `sidecarBook` is the parsed
+[Genesis sidecar](../in/sheva-dagesh-sidecar-source/A1-Genesis.json).
+
+```js
+import {applySds} from "./sds.mjs";
+
+const identity = {book: "Genesis", chapter: 1, verse: 1};
+const row = parsedBook.book39s[0].chapters[identity.chapter][identity.verse];
+const entries = sidecarBook.entries
+  .filter(({chapter, verse}) => chapter === identity.chapter && verse === identity.verse)
+  .map(({path, offset, form}) => ({path, offset, form}));
+
+const markedVerse = applySds(
+  {...identity, row},
+  {schema: sidecarBook.schema, ...identity, entries},
+);
+```
+
+`applySds` returns a new verse tree and takes the same JSON-shaped inputs as
+the Python client. Catch the exported `SDSError` for input errors. The module
+and [Node golden-case checker](../js/check-sds-golden.mjs) are licensed under
+[GPL-3.0-only](../LICENSE).
+
 ## Python interface
+
+Copy [sds.py](../py/phonetic_mam/sds.py) into a Python project. It supports
+Python 3.10 and later and uses only the standard library.
 
 ```python
 from sds import apply_sds
@@ -13,7 +44,9 @@ from sds import apply_sds
 marked_verse = apply_sds(verse, sidecar)
 ```
 
-The verse is a dictionary with exactly `book`, `chapter`, `verse` and `row`.
+## Verse and sidecar inputs
+
+The verse is an object with exactly `book`, `chapter`, `verse` and `row`.
 Book uses the MAM 39-book identifier, such as `Genesis` or `1Samuel`. Chapter
 and verse are positive integers in MAM versification. Supply an actual verse's
 three cell arrays from MAM-parsed plus in `row`, in their original order C,
@@ -22,7 +55,7 @@ where to find the row.
 
 The result keeps the verse envelope and complete template tree. SDS preserves
 all unrelated code points and their order, including accents, vowels,
-whitespace and punctuation. The input dictionaries and lists stay intact.
+whitespace and punctuation. The inputs stay intact.
 Supply generic shewa and dot code points in Scripture. SDS writes vocal
 shewa as HEBREW POINT SHEVA NA MUDGASH (U+05C8) and dagesh ḥazaq as HEBREW POINT
 DAGESH HAZAQ MUDGASH (U+05C9). Resting shewa and the ordinary dot retain their
@@ -83,9 +116,9 @@ The rules apply to each atom without an entry. The
 [rule and dependency definitions](../in/sheva-dagesh-sidecar/README.md#rules)
 are shared with the projected sidecar.
 
-`SDSError`, a subclass of `ValueError`, reports invalid verse or sidecar
-shapes, unknown templates, duplicate-text mismatches, unexpected Scripture
-code points, premarked Scripture, and invalid or redundant entries. Entries
+`SDSError` (a `ValueError` in Python and an `Error` in JavaScript) reports
+invalid verse or sidecar shapes, unknown templates, duplicate-text mismatches,
+unexpected Scripture code points, premarked Scripture, and invalid or redundant entries. Entries
 for a different verse, duplicate or ineligible locations and mismatched forms
 raise. Conflicting distinctions in two alternatives that share a stored site
 also raise.
@@ -109,6 +142,19 @@ directory of source-shaped sidecar book files.
 The command writes `sds-golden-v2.ndjson`. The caller chooses a scratch
 directory in `.novc/` or outside the checkout. Identical inputs, selection
 and revision identifiers produce identical bytes.
+
+### Check golden cases in Node.js
+
+Pass the NDJSON file and the directory of book sidecars for the manifest's
+sidecar revision. The checker uses the same JavaScript import as your application.
+
+```powershell
+node js/check-sds-golden.mjs .novc/sds-all/sds-golden-v2.ndjson in/sheva-dagesh-sidecar-source
+```
+
+The checker reports the verse count when every case matches. On a difference
+it exits with a nonzero status and identifies the verse, field path and code-point
+offset for a string mismatch.
 
 ### NDJSON v2
 

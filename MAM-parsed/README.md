@@ -33,6 +33,9 @@ For detailed documentation of the file structures, see:
 
 * [Reading MAM-parsed plus](https://bdenckla.github.io/MAM-basics/MAM-parsed/plus/html/mpplus.html) — structure reference for the "plus" format
 
+The [JavaScript and Python SDS clients](../doc/phonetic-mam-sds.md) supply
+shewa and dagesh distinctions while preserving the MAM-parsed-plus verse tree.
+
 The [consumer cautions](#consumer-cautions) below cover whitespace templates, text
 spacing around narpas (narrow-sense paseq, מ:פסק), and MAM's gray maqaf.
 
