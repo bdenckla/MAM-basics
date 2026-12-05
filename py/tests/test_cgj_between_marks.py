@@ -8,9 +8,9 @@ its line.
 
 The scan reads every file Git tracks under the three Wikisource mirrors, in/mam-ws/,
 in/mam-ws-intro/ and in/mam-ws-special/, and under each product directory that
-py/product_scopes.py declares, except Taamey-D/. Each product directory is named below
-as scanned or skipped, and one named as neither fails, so that a new product gets a
-decision. Each file is text, read as strict UTF-8, or one of MAM-parsed's frozen
+py/product_scopes.py declares, except Taamey-D/ and Torah-breaks/. Each product
+directory is named below as scanned or skipped, and one named as neither fails, so
+that a new product gets a decision. Each file is text, read as strict UTF-8, or one of MAM-parsed's frozen
 releases, the .zip files under MAM-parsed/historical/, which are skipped; any other
 file fails. One test asserts that the scan read files and another that it found a CGJ,
 so that neither an empty scan nor an encoding change such as escaped JSON can make this
@@ -56,6 +56,8 @@ _SKIPPED_PRODUCT_DIRS = (
     # though drawn partly from MAM's words, are samples, any of which may hold an
     # unusual sequence on purpose.
     "Taamey-D",
+    # Coordinates and layout flags only; Scripture comes from MAM-parsed, which is scanned.
+    "Torah-breaks",
 )
 
 # What the scanned directories held on 2026-10-29: text files with these suffixes,
