@@ -7,16 +7,18 @@ each tradition. The sidecar supplies the three combinations.
 
 - **`sephardic-ashkenazic`** follows the frozen tikkun.io arrangement.
   Verse 7:22 continues within column 118, line 36. Verse 7:28 starts
-  column 119, line 3, after a petuḥah. Column 118 has 42 lines.
+  column 119, line 3, after a petuḥah.
 
 - **`yemenite`** keeps the petuḥah before 7:22, which starts on column 118,
-  line 37. Verse 7:28 continues within column 119, line 2. Column 118 has
-  43 lines.
+  line 37. Verse 7:28 continues within column 119, line 2.
 - **`mam-petuhah`** keeps both petuḥot. It uses the Yemenite line breaks
   in column 118 and the frozen tikkun.io line breaks in column 119.
 
-All three layouts start column 119 at Leviticus 7:26, atom 8. The Yemenite
-reflow redistributes lines 2–5 in that column while keeping the line count.
+All three layouts have 42 lines in columns 118 and 119. In column 118 the
+layouts with the break before 7:22 reflow lines 37–41 and share the full
+final line with the continuous layout. All three start column 119 at
+Leviticus 7:26, atom 8. The Yemenite reflow redistributes lines 2–5 in
+that column.
 All three agree from column 119, line 6, at Leviticus 7:30, atom 4. The
 variant names refer to the choice at these verses.
 
