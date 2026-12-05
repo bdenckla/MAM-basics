@@ -56,7 +56,8 @@ _SKIPPED_PRODUCT_DIRS = (
     # though drawn partly from MAM's words, are samples, any of which may hold an
     # unusual sequence on purpose.
     "Taamey-D",
-    # Coordinates and layout flags only; Scripture comes from MAM-parsed, which is scanned.
+    # Coordinates, layout flags and unpointed letters; Scripture comes from MAM-parsed, which is
+    # scanned.
     "Torah-breaks",
 )
 

@@ -4,11 +4,13 @@ from dataclasses import dataclass, replace
 from itertools import chain
 import json
 from pathlib import Path
+import re
+from typing import NamedTuple
 
 from mb_cmn import paths
 from torah_breaks.projection import Address, Gap, Token, read_torah
 
-SCHEMA = "mam-torah-breaks-v4"
+SCHEMA = "mam-torah-breaks-v5"
 SEPHARDIC_ASHKENAZIC = "sephardic-ashkenazic"
 YEMENITE = "yemenite"
 MAM_PETUHAH = "mam-petuhah"
@@ -21,6 +23,12 @@ _OMITTED_PETUHAH = {
     YEMENITE: _PETUHAH_28,
     MAM_PETUHAH: None,
 }
+_INVERTED_NUN = "\N{HEBREW PUNCTUATION NUN HAFUKHA}"
+_NOT_LETTER = re.compile("[^\N{HEBREW LETTER ALEF}-\N{HEBREW LETTER TAV}]")
+_STORED_LETTERS = re.compile(
+    "[\N{HEBREW LETTER ALEF}-\N{HEBREW LETTER TAV}]+|\N{HEBREW PUNCTUATION NUN HAFUKHA}"
+)
+_BASE = "columns"
 
 
 @dataclass(frozen=True)
@@ -41,11 +49,21 @@ class Line:
     wide: bool
 
 
+class _Anchor(NamedTuple):
+    """A fragment's start address in each reading, with each start's stored letters."""
+
+    ketiv: Address
+    qere: Address
+    ketiv_letters: str
+    qere_letters: str
+
+
 @dataclass(frozen=True)
 class _Row:
-    groups: tuple[tuple[tuple[Address, Address] | None, ...], ...]
+    groups: tuple[tuple[_Anchor | None, ...], ...]
     petuhah: bool
     song: bool
+    source: str
 
 
 def _unique_fields(pairs):
@@ -57,21 +75,58 @@ def _unique_fields(pairs):
     return fields
 
 
-def _anchor(value):
+def _address(value):
     if value is None:
         return None
     if (
         not isinstance(value, list)
-        or len(value) not in (4, 5)
+        or len(value) != 4
         or any(type(part) is not int or part < 1 for part in value)
     ):
+        raise ValueError(f"Invalid Torah break address {value!r}")
+    return tuple(value)
+
+
+def _anchor(value):
+    """Parse a fragment: null, or four or five positive numbers and one or two strings.
+
+    The numbers are the ketiv address and, when it differs, the qere token number. The
+    first string holds the ketiv token's letters; a second, present only when they
+    differ, holds the qere token's.
+    """
+    if value is None:
+        return None
+    if not isinstance(value, list):
         raise ValueError(f"Invalid Torah break anchor {value!r}")
-    ketiv = tuple(value[:4])
-    qere = (*ketiv[:3], value[-1])
-    return ketiv, qere
+    count = next(
+        (index for index, part in enumerate(value) if type(part) is not int),
+        len(value),
+    )
+    numbers, letters = value[:count], value[count:]
+    if (
+        count not in (4, 5)
+        or any(part < 1 for part in numbers)
+        or (count == 5 and numbers[3] == numbers[4])
+        or len(letters) not in (1, 2)
+        or any(
+            type(part) is not str or not _STORED_LETTERS.fullmatch(part)
+            for part in letters
+        )
+        or (len(letters) == 2 and letters[0] == letters[1])
+    ):
+        raise ValueError(f"Invalid Torah break anchor {value!r}")
+    ketiv = tuple(numbers[:4])
+    return _Anchor(ketiv, (*ketiv[:3], numbers[-1]), letters[0], letters[-1])
 
 
-def _rows(value):
+def _letters(token):
+    """A token's letters alef to tav in order, or a standalone inverted nun itself."""
+    if token.text == _INVERTED_NUN:
+        return token.text
+    return _NOT_LETTER.sub("", token.text)
+
+
+def _rows(value, source):
     if not isinstance(value, list) or not value:
         raise ValueError("Empty or invalid Torah break column")
     rows = []
@@ -95,6 +150,7 @@ def _rows(value):
                 tuple(tuple(_anchor(anchor) for anchor in group) for group in groups),
                 row.get("petuhah", False),
                 row.get("song", False),
+                source,
             )
         )
     return tuple(rows)
@@ -113,7 +169,7 @@ def _read_columns(file):
         or len(data["columns"]) != 245
     ):
         raise ValueError("Invalid Torah break sidecar header")
-    columns = tuple(map(_rows, data["columns"]))
+    columns = tuple(_rows(column, _BASE) for column in data["columns"])
     if any(len(column) != 42 for column in columns):
         raise ValueError("Every Torah break column must have 42 lines")
     variants = data["variants"]
@@ -143,8 +199,7 @@ def _variant_columns(columns, data, omitted, variant):
         not isinstance(data, dict)
         or data.keys() != {"omit_petuhah_before", "replacements"}
         or data["omit_petuhah_before"] != (None if omitted is None else list(omitted))
-        or _anchor(data["omit_petuhah_before"])
-        != (None if omitted is None else (omitted, omitted))
+        or _address(data["omit_petuhah_before"]) != omitted
     ):
         raise ValueError(f"Invalid Leviticus variant {variant}")
     return _replace_rows(columns, data["replacements"], variant)
@@ -172,7 +227,7 @@ def _replace_rows(columns, replacements, variant):
             or not 1 <= first <= last <= len(columns[column - 1])
         ):
             raise ValueError(f"Invalid line replacement range in {variant}: {patch!r}")
-        replacement = _rows(patch["lines"])
+        replacement = _rows(patch["lines"], variant)
         if len(replacement) != last - first + 1:
             raise ValueError(f"Line replacement changes column length in {variant}")
         rows = columns[column - 1]
@@ -213,28 +268,65 @@ def _ranges(columns, stream, side):
 
 
 def _resolve(columns, streams, wide_columns):
+    """Return the lines and every anchor reading whose token lacks the stored letters."""
     ketiv, qere = streams["ketiv"], streams["qere"]
     ketiv_ranges = _ranges(columns, ketiv, 0)
     qere_ranges = _ranges(columns, qere, 1)
+    mismatches = []
 
-    def fragment(anchor):
+    def fragment(anchor, row, column, number):
         if anchor is None:
             return Fragment((), ())
         kstart, kstop = next(ketiv_ranges)
         qstart, qstop = next(qere_ranges)
+        for reading, token, stored in (
+            ("ketiv", ketiv[kstart], anchor.ketiv_letters),
+            ("qere", qere[qstart], anchor.qere_letters),
+        ):
+            current = _letters(token)
+            if current != stored:
+                mismatches.append(
+                    (
+                        column,
+                        number,
+                        row.source,
+                        reading,
+                        token.address,
+                        stored,
+                        current,
+                    )
+                )
         return Fragment(tuple(ketiv[kstart:kstop]), tuple(qere[qstart:qstop]))
 
-    return tuple(
+    lines = tuple(
         Line(
             column,
             number,
-            tuple(tuple(fragment(anchor) for anchor in group) for group in row.groups),
+            tuple(
+                tuple(fragment(anchor, row, column, number) for anchor in group)
+                for group in row.groups
+            ),
             row.petuhah,
             row.song,
             column in wide_columns,
         )
         for column, rows in enumerate(columns, 1)
         for number, row in enumerate(rows, 1)
+    )
+    return lines, mismatches
+
+
+def _letter_mismatch_error(mismatches):
+    listing = "".join(
+        f"\n  {source}: column {column}, line {number}, {reading} {address}:"
+        f" stored {stored}, current {current}"
+        for column, number, source, reading, address, stored, current in sorted(
+            mismatches, key=lambda mismatch: mismatch[:2]
+        )
+    )
+    return ValueError(
+        "Torah break anchors whose token no longer has the stored letters; repair"
+        ' them as Torah-breaks/README.md, "Reading and checking", says:' + listing
     )
 
 
@@ -301,12 +393,18 @@ def load_layouts(
     columns, variants, song, wide_columns = _read_columns(file)
     if not isinstance(song_of_the_sea, str) or song_of_the_sea not in song:
         raise ValueError(f"Unknown Song of the Sea choice {song_of_the_sea!r}")
-    columns = _replace_rows(columns, song[song_of_the_sea], song_of_the_sea)
+    choices = {name: _replace_rows(columns, song[name], name) for name in song}
+    columns = choices[song_of_the_sea]
     streams = read_torah(mam_parsed_dir)
-    layouts = {}
+    layouts, mismatches = {}, {}
     for name, omitted in _OMITTED_PETUHAH.items():
         rows = _variant_columns(columns, variants[name], omitted, name)
-        lines = _resolve(rows, _layout_streams(streams, omitted), wide_columns)
-        _check_leviticus(lines, omitted, name)
-        layouts[name] = lines
+        layouts[name], found = _resolve(
+            rows, _layout_streams(streams, omitted), wide_columns
+        )
+        mismatches.update(dict.fromkeys(found))
+    if mismatches:
+        raise _letter_mismatch_error(mismatches)
+    for name, omitted in _OMITTED_PETUHAH.items():
+        _check_leviticus(layouts[name], omitted, name)
     return layouts

@@ -38,7 +38,7 @@ before Exodus 15:22. Line 42 starts at Exodus 15:23, atom 3.
 
 ## Format
 
-The UTF-8 JSON object has five fields. `schema` is `mam-torah-breaks-v4`.
+The UTF-8 JSON object has five fields. `schema` is `mam-torah-breaks-v5`.
 `columns` holds the base layout in scroll order, with 42 lines in each of
 245 columns. Columns 61, 111, 148 and 200 have four blank lines between
 books. Column 78 has a blank line on either side of the Song of the Sea.
@@ -68,13 +68,22 @@ portion, and a fragment boundary within a group preserves an inline gap.
 Omit a flag when it is false. These flags and fragment boundaries record the
 chosen layout. MAM's own gap markers are available separately in the text stream.
 
-A fragment is `null` if empty, or an inclusive start address
-`[book, chapter, verse, ketiv]`. The optional fifth number is the qere token
-number when it differs from ketiv. For each reading, a fragment runs up to
-the next nonempty fragment's start, excluding that start, or to the end of
-Deuteronomy for the final fragment. Search across blank lines and column
-boundaries when looking for the next start. Keep empty fragments and blank
-lines in place, including the blanks between books in a shared column.
+A fragment is `null` if empty. Otherwise it is an anchor: four or five
+positive numbers followed by one or two strings. The numbers are the
+inclusive start address `[book, chapter, verse, ketiv]`, then, only when it
+differs from ketiv, the qere token number. The first string holds the letters
+of the ketiv token at the start. A second string, present only when the qere
+token at the start has different letters, holds that token's letters. Letters
+are the Hebrew letters alef to tav, final forms included, in the token's order
+and nothing else. A token that is a standalone inverted nun has the inverted
+nun itself as its letters. An `omit_petuhah_before` address is four numbers
+with no letters.
+
+For each reading, a fragment runs up to the next nonempty fragment's start,
+excluding that start, or to the end of Deuteronomy for the final fragment.
+Search across blank lines and column boundaries when looking for the next
+start. Keep empty fragments and blank lines in place, including the blanks
+between books in a shared column.
 
 ## MAM coordinates
 
@@ -92,6 +101,12 @@ Choose the ketiv or qere branch for the respective stream, including parameter
 parameter and parameter 1 of a stress-helper template. The
 [reference projection](../py/torah_breaks/projection.py) specifies the closed
 template dispatch and how punctuation and MAM gaps accompany each token.
+
+When the qere parameter of an explicit or implicit ketiv/qere template ends
+in a maqaf, the ketiv ends an atom at the end of the template as well, as the
+scroll does, so the text that follows starts a new ketiv atom. In the Torah
+this applies only at Numbers 23:13, whose ketiv and qere therefore have the
+same number of tokens.
 
 ## Reading and checking
 
@@ -117,8 +132,15 @@ coverage and shared column starts.
 ```
 
 If the MAM text changes, compare the affected lines with the layout before
-updating their anchors. A valid address can still point to a different atom
-if the verse's tokenization changes.
+updating their anchors. An address can still resolve after the verse's
+tokenization changes, but to a different token, so the reader compares each
+anchor's stored letters with the token that the anchor resolves to in each
+reading. If any differ, it raises once, naming for each difference the
+anchor's source (`columns`, or the choice whose replacement holds it), its
+column and line, the reading and address, and the stored and current letters.
+Repair such an anchor by moving its address to the token that now holds the
+stored letters. Change the stored letters only when MAM's text changed the
+letters of the anchored token itself.
 
 The layout source and the attribution for the Scripture are recorded in
 [LICENSE.md](LICENSE.md).

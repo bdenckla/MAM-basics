@@ -195,6 +195,16 @@ them. Approval of the refresh approves nothing that they protect.
    Run `./.venv/Scripts/python.exe py/main_phonetic_mam.py check`, commit the explained repair in
    MAM-basics and resume with
    `./.venv/Scripts/python.exe py/main_0_mega.py --resume-from phonetic-mam-export`.
+9. **Torah break anchors.** `Torah-breaks/breaks.json` stores, with each anchor, the letters of
+   the token at which the anchor starts in each reading. The mega does not read the sidecar, so
+   after a refresh run `./.venv/Scripts/python.exe py/main_test.py py/tests/test_torah_breaks.py`.
+   The sidecar's reader raises when a text change leaves an anchor on a token without the stored
+   letters, naming each such anchor's column, line, address, and stored and current letters.
+   For each anchor it names, compare the affected lines with the layout, move the address to the
+   token that now holds the stored letters, and change the stored letters only when MAM's text
+   changed the letters of the anchored token itself. Commit the explained repair in MAM-basics
+   on its own, naming in the message the change in MAM's text that moved each anchor, and rerun
+   the test.
 
 ## Required scenario behavior
 

@@ -87,6 +87,21 @@ def _division(element):
         raise ValueError(f"Unclassified Torah division {name!r}")
 
 
+def _qere_maqaf_ends_ketiv_atom(qere):
+    """Say whether the qere-maqaf rule applies to a ketiv/qere template.
+
+    The rule: when a ketiv/qere template's qere parameter ends in a maqaf, the ketiv
+    reading also ends an atom at the end of the template. Such a qere joins the text
+    that follows the template, but the ketiv parameter has no maqaf to divide it from
+    that text, so without the rule the ketiv would join two of the scroll's atoms into
+    one token. The ketiv gets a space after the template, so the text that follows
+    starts a new ketiv atom, as it does in the scroll. In the Torah the rule applies
+    only at Numbers 23:13.
+    """
+    *_, last = _body(qere, "qere")
+    return isinstance(last, str) and last.endswith(_MAQAF)
+
+
 def _body(value, reading):
     if isinstance(value, str):
         yield value
@@ -100,12 +115,15 @@ def _body(value, reading):
             continue
         params = template_names.validate_current_plus_template(element)
         name = element["tmpl_name"]
+        atom_end = False
         if name in _BODY_PARAM_1:
             key = "1"
         elif name in _TRUE_PAIR:
             key = "1" if reading == "ketiv" else "2"
+            atom_end = reading == "ketiv" and _qere_maqaf_ends_ketiv_atom(params["2"])
         elif name == template_names.TRIVIAL_QERE:
             key = "2" if reading == "ketiv" else "3"
+            atom_end = reading == "ketiv" and _qere_maqaf_ends_ketiv_atom(params["3"])
         elif name == template_names.DUAL_CANTILLATION:
             key = "ב"
         elif name == template_names.QAMATS_VARIANT:
@@ -126,6 +144,8 @@ def _body(value, reading):
         else:
             raise ValueError(f"Unclassified Torah Scripture template {name!r}")
         yield from _body(params[key], reading)
+        if atom_end:
+            yield " "
 
 
 def _units(pieces, reading):
