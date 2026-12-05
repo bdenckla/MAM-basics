@@ -6,6 +6,7 @@ from urllib.parse import unquote, urlsplit
 
 from mb_cmn import paths
 from py_html import taamey_d_assets
+from taamey_d.doc import webfont
 
 _PROSE_SHEETS = (
     "style.css",
@@ -74,10 +75,17 @@ def _css_references(css):
 
 
 def _check_css_asset(source, reference, root, font):
-    """Require the asset to exist, and a font to be the site's one copy of Taamey D."""
+    """Require the shared font, except for the docs stylesheet's explicit pin."""
     target = _local_target(source, reference, root)
     if target is not None and target.suffix == ".woff2":
-        assert target == font, f"{source} loads a font other than {font}: {reference}"
+        expected = (
+            root / webfont.FONT
+            if source == root / "taamey-d/Taamey-doc-styles.css"
+            else font
+        )
+        assert (
+            target == expected
+        ), f"{source} loads a font other than {expected}: {reference}"
 
 
 def test_published_stylesheet_and_font_dependencies():
@@ -119,7 +127,29 @@ def test_published_stylesheet_and_font_dependencies():
             _check_css_asset(sheet, reference, root, font)
 
 
-def test_published_tree_holds_one_font_file():
-    """The pages share one copy of Taamey D; no family keeps a copy of its own."""
+def test_published_tree_holds_only_declared_font_files():
+    """Only the shared font and documentation's separately pinned font are present."""
     root = paths.gh_pages_dir().resolve()
-    assert sorted(root.rglob("*.woff2")) == [taamey_d_assets.font_path().resolve()]
+    assert sorted(root.rglob("*.woff2")) == sorted(
+        [taamey_d_assets.font_path().resolve(), webfont.font_path().resolve()]
+    )
+
+
+def test_docs_font_exception_is_confined_to_its_stylesheet(tmp_path):
+    """A second font elsewhere, or the old shared font in docs, still fails."""
+    shared = tmp_path / taamey_d_assets.FONT
+    docs = tmp_path / webfont.FONT
+    for target in (shared, docs):
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(b"synthetic font")
+    stylesheet = tmp_path / "taamey-d/Taamey-doc-styles.css"
+    _check_css_asset(
+        stylesheet, f"webfont/{webfont.VERSION}/Taamey_D.woff2", tmp_path, shared
+    )
+    import pytest
+
+    with pytest.raises(AssertionError, match="loads a font other than"):
+        _check_css_asset(stylesheet, "../woff2/Taamey_D.woff2", tmp_path, shared)
+    with pytest.raises(AssertionError, match="loads a font other than"):
+        _check_css_asset(tmp_path / "another.css", webfont.FONT, tmp_path, shared)
+    _check_css_asset(tmp_path / "another.css", taamey_d_assets.FONT, tmp_path, shared)

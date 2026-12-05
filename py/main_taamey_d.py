@@ -4,6 +4,9 @@ Subcommands:
     doc
         Write Taamey_D.html and Xolam_xaser_for_alef.html under gh-pages/taamey-d/,
         refusing if a comparison cell no longer matches its frozen image's record.
+    doc-webfont
+        Write the documentation's pinned webfont and notices only. --check checks
+        their exact bytes without writes. Neither mode reads comparison images.
     qa
         Run the anchor-family lint and the four shaping checks of py/taamey_d/qa/ on
         the tracked Taamey-D/font-m-TaD/Taamey_D.ttf and the corpus in
@@ -53,6 +56,12 @@ def build_parser():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("doc", help="Write Taamey D's documentation pages")
+    doc_webfont = commands.add_parser(
+        "doc-webfont", help="Write or check the documentation's pinned webfont assets"
+    )
+    doc_webfont.add_argument(
+        "--check", action="store_true", help="check without writes"
+    )
     qa = commands.add_parser(
         "qa", help="Run Taamey D's shaping checks and rewrite their reports"
     )
@@ -103,6 +112,10 @@ def almost_main(argv=None):
         from taamey_d.doc.gen_doc import write_pages
 
         return write_pages()
+    if args.command == "doc-webfont":
+        from taamey_d.doc.webfont import write_assets
+
+        return write_assets(check=args.check)
     if args.command == "qa":
         from taamey_d.qa.run_checks import run_checks
 

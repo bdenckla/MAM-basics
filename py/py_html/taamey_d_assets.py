@@ -1,7 +1,8 @@
 """The site's one Taamey D font, checked against its pin, and its same-host support files.
 
-Every published stylesheet that sets Hebrew in Taamey D loads ``gh-pages/woff2/Taamey_D.woff2``
-by a relative URL. That tracked file is the canonical font: no code writes it, and
+The shared published text stylesheets load ``gh-pages/woff2/Taamey_D.woff2``
+by a relative URL; Taamey D documentation has a separate versioned pin in
+taamey_d.doc.webfont. This tracked file remains the shared font: no code writes it, and
 ``font_bytes`` refuses it unless it is the pinned binary, Taamey D 1.2. ``site_font_assets``
 returns bytes and performs no writes: the notices and ``SOURCE.txt`` that stand beside the font
 in ``gh-pages/woff2/``, and the source package in ``gh-pages/font-sources/``. A publisher whose

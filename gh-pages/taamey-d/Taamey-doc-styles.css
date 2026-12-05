@@ -31,7 +31,7 @@ body {
 }
 @font-face {
     font-family: "Taamey D WOFF2";
-    src: url("../woff2/Taamey_D.woff2");
+    src: url("webfont/1.22/Taamey_D.woff2");
 }
 *.font-family-taamey-d {
     font-family: "Taamey D WOFF2";

@@ -1,4 +1,5 @@
 from taamey_d.doc.book_codes import *
+from taamey_d.doc import webfont
 
 
 def att(full_str, att_substr):
@@ -192,5 +193,11 @@ def headfun(
         + """ / """
         + hebrew_document_version
         + """</p>
+<p>Documentation webfont: """
+        + webfont.VERSION
+        + '. <a href="'
+        + webfont.SOURCE_HREF
+        + '">Font notices, license and corresponding source</a>.</p>\n'
+        + """
 """
     )

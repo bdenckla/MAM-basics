@@ -2,7 +2,7 @@ from taamey_d.doc import tad_distinctive
 from taamey_d.doc import tad_challenging
 from taamey_d.doc import tad_floating_xolam_xaser
 from taamey_d.doc import tad_corpus
-from taamey_d_build.font_version import VERSION
+from taamey_d.doc.webfont import VERSION
 from mb_cmn.he_wikisource_url import he_page_url
 from mb_cmn import site_links
 from taamey_d.doc.html_helpers import *
