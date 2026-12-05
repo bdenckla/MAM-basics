@@ -101,7 +101,7 @@ base across directories.
 
 ## Hebrew font
 
-Every page that sets Hebrew in Taamey D loads one file,
+The shared Taamey D font for published text is one file,
 `gh-pages/woff2/Taamey_D.woff2`, through a relative URL from its stylesheet:
 `../woff2/Taamey_D.woff2` from a family directory such as `gh-pages/wlc/`, and
 `../../woff2/Taamey_D.woff2` from one level deeper. Like the root base, the font
@@ -111,6 +111,12 @@ BHLA teaser publishers write its `FONT-NOTICE.txt`, `GPL-2.0.txt` and `SOURCE.tx
 beside it. The Phonetic MAM and Yeivin ITM landing pages and every page of the BHLA
 teaser link that `SOURCE.txt`. Pages under `doc/` that use the
 font reach the same file by a relative path into `gh-pages/woff2/`.
+
+The two Taamey D documentation pages are the explicit exception. Their authored
+`Taamey-doc-styles.css` loads `webfont/1.22/Taamey_D.woff2` relative to their own
+folder, copied from the immutable 1.22 release. Each page exposes the adjacent
+`SOURCE.txt`, with notices and corresponding source on the same host. This pin
+is maintained by `py/taamey_d/doc/webfont.py`; it leaves the shared 1.2 URL intact.
 
 ## Caveats on AI-generated content
 
@@ -139,6 +145,6 @@ script does not run, or whose address asks for `?view=both`, shows both sides;
 Run the affected generators, then the mega and suite required by `AGENTS.md`.
 Changes to the hand-run OSIS generator also require `py/main_mam_osis.py`.
 `py/tests/test_shared_html_styles.py` checks local stylesheet and font references,
-requires every published font reference and file to be the one Taamey D copy,
+requires the shared font everywhere except the declared docs stylesheet and its versioned pin,
 and requires each shared base to load before its registered family extensions.
 Report differential checks also cover complete standalone asset bundles.

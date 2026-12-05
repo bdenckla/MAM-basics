@@ -249,15 +249,22 @@ manual's guidance and SBL Hebrew's own drawing of the circle.
 
 ## Publication
 
-The site's pages that set Hebrew in Taamey D, `gh-pages/taamey-d/Taamey_D.html` among them, load
-the site's one copy of the font, `gh-pages/woff2/Taamey_D.woff2`. By Ben's decision of
-2026-10-28, MAM-basics' pages take the font by pinning a released snapshot into
-`in/font-support/taamey-d-<version>/`; the pin is now Taamey D 1.2, the first release published
-from here, in [`in/font-support/taamey-d-1.2/`](../in/font-support/taamey-d-1.2/README.md). So
-the build never writes that copy, and a new release reaches the pages only through a new pin,
-which `py/py_html/taamey_d_assets.py` checks. `git log --stat --full-diff -- in/font-support/`
-lists the commits that made each pin, with every file each one changed, and so every file a new
-pin must change.
+The site's shared Taamey D font remains `gh-pages/woff2/Taamey_D.woff2`, pinned to
+version 1.2 through `in/font-support/taamey-d-1.2/` and checked by
+`py/py_html/taamey_d_assets.py`. The build never writes that shared copy.
+
+The two documentation pages use their own versioned release pin instead:
+`gh-pages/taamey-d/webfont/1.22/Taamey_D.woff2`. It is byte-identical to the WOFF2
+member of the immutable `1.22-MAM-basics-246f9517ccf0` release. Each page links the
+adjacent `SOURCE.txt`, which gives the matching same-host source archive, provenance
+and checksums; `FONT-NOTICE.txt` and `GPL-2.0.txt` accompany the font. This docs pin
+does not change other consumers or the shared font.
+
+`py/main_taamey_d.py doc-webfont` reproduces only these four assets from the release
+and the existing GPL text. `doc-webfont --check` checks their bytes without writing.
+Neither command reads comparison images or rebuilds a font. `doc` also writes the
+assets after its comparison check; `render_pages()` renders just the text in memory.
+Changing this pin requires checking its font and corresponding source together.
 
 New releases come from MAM-basics: "Yes, new releases should come from MAM-basics." (Ben,
 2026-10-28). "Publishing a release" above says how. Publishing a release is an outward-facing

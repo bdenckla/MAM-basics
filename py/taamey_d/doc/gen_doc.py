@@ -10,11 +10,12 @@ if a comparison cell's text, highlight or spacing no longer matches its image's
 record in that directory's PROVENANCE.json.
 """
 
+import io
 import json
 import string
 
 from mb_cmn import file_io, paths
-from taamey_d.doc import taamey_d_page, xx_for_alef_page
+from taamey_d.doc import taamey_d_page, webfont, xx_for_alef_page
 from taamey_d.doc.html_helpers import att, span, xtable_rtl, xtable_row
 from taamey_d.doc.html_helpers import xtable_data_cell, to_str
 
@@ -442,8 +443,8 @@ _SYMDEFS = {
 }
 
 
-def write_pages():
-    """Write both pages, after checking the comparison images against their records."""
+def render_pages():
+    """Render both text pages without reading comparison images or their records."""
     variant_d = dict(
         title_in_head_title="The Taamey D font for Biblical Hebrew",
         table_header_label="Taamey D",
@@ -459,8 +460,7 @@ def write_pages():
         inlines=xx_for_alef_page.BIG_STR,
     )
     variants = (variant_d, variant_xx_for_alef)
-    _check_comparison_images()
-    #
+    pages = {}
     for variant in variants:
         if "title_in_h1" not in variant:
             variant["title_in_h1"] = variant["title_in_head_title"]
@@ -468,13 +468,19 @@ def write_pages():
         if variant.get("provide_display_symbols"):
             displays = _displays(variant)
         symdefs = {**_SYMDEFS, **variant, **displays}
-        file_io.with_tmp_openw(
-            variant["outpath"],
-            {"newline": ""},
-            _write_page,
-            variant["inlines"],
-            symdefs,
-        )
+        out = io.StringIO()
+        _write_page(variant["inlines"], symdefs, out)
+        pages[variant["outpath"]] = out.getvalue()
+    return pages
+
+
+def write_pages():
+    """Write both pages and font assets after the frozen-comparison check."""
+    _check_comparison_images()
+    pages = render_pages()
+    webfont.write_assets()
+    for target, text in pages.items():
+        file_io.with_tmp_openw(target, {"newline": ""}, lambda out: out.write(text))
 
 
 def _write_page(inlines, symdefs, outfp):
