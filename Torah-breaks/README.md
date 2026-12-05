@@ -65,6 +65,9 @@ its fragments in reading order. A group boundary preserves a parallel song
 portion, and a fragment boundary within a group preserves an inline gap.
 `song: true` identifies rows in the Song of the Sea or Ha'azinu.
 `petuhah: true` means the layout leaves open space at the end of the line.
+Column 78, line 36, and column 243, line 35, which end the two songs, have no
+`petuhah` flag, although MAM has a petuḥah after each song: the blank line
+after each song stands for it.
 Omit a flag when it is false. These flags and fragment boundaries record the
 chosen layout. MAM's own gap markers are available separately in the text stream.
 
@@ -117,13 +120,19 @@ omission in each reading and returns the layouts by name. Each line has its
 scroll column and local line number, `petuhah`, `song` and `wide` flags,
 and groups of fragments. Each fragment exposes a ketiv
 and a qere token sequence. A token has its address, text, and the punctuation,
-whitespace and MAM gap markers attached before and after it.
+whitespace and MAM gap markers attached before and after it. In the qere
+stream the reader writes MAM's narrow-sense paseq template as Unicode DOUBLE
+VERTICAL LINE (U+2016) and its legarmeh template as Unicode PASEQ followed by
+a space, both in the punctuation after a token. The ketiv stream has neither,
+and no points or accents.
 
 Read the five plus files and the sidecar from the same MAM-basics revision.
 The reader requires each stream's first anchor to start at the first token,
 every later anchor to resolve in strict forward order, and the spans to reach
-the end of the Torah. It checks that each retained petuḥah starts a line and
-that an omitted petuḥah falls within a continuous fragment in both readings.
+the end of the Torah. For the petuḥah before Leviticus 7:22 and the one before
+7:28, and for no other, it checks in both readings that a retained petuḥah
+starts a line after a line flagged `petuhah` and that an omitted petuḥah falls
+within a continuous fragment.
 The repository check reconstructs both token streams and checks their order,
 coverage and shared column starts.
 

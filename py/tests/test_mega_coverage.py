@@ -245,7 +245,12 @@ NOT_IN_MEGA: dict[str, str] = {
         " Recorded in dot-claude/skills/mam-wikisource-refresh/references/dependent-refresh.md,"
         ' "Checks that a text change can trip".'
     ),
-    "py/main_phonetic_mam.py check": "Read-only release validation; py/tests/test_phonetic_display_release.py exercises the same closed validator.",
+    "py/main_phonetic_mam.py check": (
+        "Read-only validation of the release and of both shewa/dagesh sidecars."
+        " py/tests/test_phonetic_display_release.py exercises the same closed release"
+        " validator, py/tests/test_sds_source.py applies both sidecars to every verse,"
+        " and the mega's phonetic-mam-export step validates the projected sidecar."
+    ),
     "py/main_phonetic_mam.py compute": "Ben approved this transient stdin/stdout calculation interface on 2026-10-01; it is a caller-driven service, not a product regeneration step. See doc/phonetic-mam-compute.md.",
     "py/main_phonetic_mam.py export-examples": (
         "An explicit rebuild of the maintained display examples from their source fixtures."

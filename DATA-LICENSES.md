@@ -3,7 +3,7 @@
 MAM-basics holds code and data under different terms, so it takes two license declarations.
 
 **The code is GPL-3.0**, declared in [`LICENSE`](LICENSE) at the repository root. That is the
-license of MAM-basics' work in code and prose: everything under `py/` except the adaptation and
+license of MAM-basics' work in code and prose: everything under `py/` and `js/` except the adaptation and
 remark modules of `py/yeivin_itm/content/` and Taamey D's build, `py/main_taamey_d_build.py` and
 `py/taamey_d_build/`, the Pages workflow under `.github/`, the plans and notes
 under `doc/` — the page crops in `doc/meteg-after-silluq-snips/` and `doc/lam-2-3-akhla-snips/`,
@@ -17,6 +17,8 @@ the capture and translation of a Hebrew Wikisource Village Pump discussion,
 `py/author_misc/he_ws_intro_to_mam_qamats_qatan.py`, and the patch to OpenScriptorium's importer,
 `doc/mam-morphhb-pull-requests/oshb_features_importer.rb.diff`, excepted, since the table below
 covers them — and the generated indexes and reports under `out/` that carry no corpus text.
+The SDS client files `py/phonetic_mam/sds.py` and `js/sds.mjs`, and the golden-case checker
+`js/check-sds-golden.mjs`, are GPL-3.0-only, as their SPDX lines say.
 
 **Most of the data is not MAM-basics' to license.** Nearly every corpus here was prepared
 elsewhere and is reproduced under the terms its preparers set. This file states those terms; over
@@ -125,7 +127,7 @@ away:**
 | `MAM-for-Sefaria/` | MAM-for-Sefaria's standard and AJF CSV exports, Unicode-name listings, license, README, and source metadata | MAM's CC-BY-SA 4.0, as `MAM-for-Sefaria/LICENSE.md` states. The product moved here from its source repository on 2026-09-06 |
 | `gh-pages/MAM-for-Sefaria/` | MAM-for-Sefaria's three generated documentation pages, `index.html`, `unicode-names/index.html` and `ajf/index.html`, and their stylesheet | MAM's CC-BY-SA 4.0, inherited from the MAM-for-Sefaria product |
 | `MAM-parsed/` | MAM-parsed's plus JSON, historical release snapshots, documentation, license, and example program | MAM's CC-BY-SA 4.0, as `MAM-parsed/LICENSE.md` states. The product moved here from its source repository on 2026-09-06 |
-| `Torah-breaks/` | Torah scroll column and line breaks in MAM coordinates, with paired variants at Leviticus 7:22 and 7:28 | The [sidecar attribution](Torah-breaks/LICENSE.md) credits tikkun.io and includes Akiva Gordon's MIT notice. Scripture supplied by MAM retains its Hebrew Wikisource attribution and CC BY-SA 4.0 terms |
+| `Torah-breaks/` | Torah scroll column and line breaks in MAM coordinates, with three layouts of Leviticus 7:22 and 7:28 (Sephardic and Ashkenazic, Yemenite, and MAM's, with a petuḥah before each verse), two choices for the last line of the Song of the Sea (tikkun.io's and MAM's alternate), and, with each anchor, the letters of the MAM token at which it starts | The [sidecar attribution](Torah-breaks/LICENSE.md) credits tikkun.io and includes Akiva Gordon's MIT notice. Scripture supplied by MAM retains its Hebrew Wikisource attribution and CC BY-SA 4.0 terms |
 | `gh-pages/MAM-parsed/` | MAM-parsed's generated documentation, call graphs, and stylesheet | MAM's CC-BY-SA 4.0, inherited from the MAM-parsed product |
 | `MAM-with-doc/` | the MAM-with-doc product README, license, repository attributes, and ignore rules | MAM's CC-BY-SA 4.0, as `MAM-with-doc/LICENSE.md` states. The product moved here from its source repository on 2026-09-06 |
 | `gh-pages/MAM-with-doc/`, except `misc/img/` | MAM-with-doc's generated edition and documentation pages, stylesheets, scripts, and release-difference reports | MAM's CC-BY-SA 4.0, inherited from the MAM-with-doc product |

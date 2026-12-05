@@ -7,7 +7,8 @@ complete MAM-parsed-plus verse using its entries from the
 ## JavaScript interface
 
 Copy [sds.mjs](../js/sds.mjs) into your project and import it as an ES module
-in Node.js or a browser with `structuredClone`. The module has no third-party
+in Node.js 17 or later, the first version with `structuredClone`, or in a
+browser with `structuredClone`. The module has no third-party
 dependencies. Start with MAM-parsed-plus and sidecar JSON from the same revision.
 In this example, `parsedBook` is the parsed
 [Genesis JSON](../MAM-parsed/plus/A1-Genesis.json) and `sidecarBook` is the parsed
@@ -64,9 +65,14 @@ generic code points.
 SDS supplies distinctions in the body Scripture in column E. Inline Scripture
 fragments are joined for processing, so a template may divide an atom across
 several strings. An **atom** is one written form between spaces or maqaf
-marks. The layout and punctuation templates determine additional boundaries
-in the stored tree. The table gives the annotatable fields of the templates
-that carry Scripture.
+marks. In the stored tree an atom also ends at the setumah and petuḥah
+templates, the song-section divider, the poetic spacing templates, the three
+templates for an absent parashah break, narrow-sense paseq, gray maqaf, and
+ketiv without qere, whose text passes through verbatim. The other templates
+without annotatable Scripture end no atom: legarmeh, the inverted nun, the
+verse and aliyah markers, the new-book template, the two first-verse spacing
+templates, the two note-link templates and the doc-part separator. The table
+gives the annotatable fields of the templates that carry Scripture.
 
 | Template | Annotatable fields |
 | --- | --- |
@@ -80,6 +86,7 @@ that carry Scripture.
 | Documentation and targeted notes | The Scripture target, parameter `1` |
 | Explicit silluq position | The full atom, parameter `1` |
 | Bold, large, small and suspended-letter wrappers | The inline text, parameter `1` |
+| Good ending, found only in a book's `good_ending_plus`, outside the verses | The text, parameter `1` |
 
 The same policy applies within eligible branches and targets. Columns C and D,
 note bodies, metadata, ordinary ketiv, the combined cantillation form and
@@ -112,16 +119,23 @@ string or template.
 
 The form is the complete reduced atom with both distinctions supplied. Its
 folded form must match the source atom's dependencies in MAM-normal order.
+An entry is keyed by its location alone. An atom that starts before a
+template with alternatives (dual cantillation, qamats variants, stress-helper
+choices or trivial ketiv/qere) and continues into it has one version for each
+branch, all at that location, so the entry's form must match every version.
 The rules apply to each atom without an entry. The
 [rule and dependency definitions](../in/sheva-dagesh-sidecar/README.md#rules)
 are shared with the projected sidecar.
 
 `SDSError` (a `ValueError` in Python and an `Error` in JavaScript) reports
-invalid verse or sidecar shapes, unknown templates, duplicate-text mismatches,
-unexpected Scripture code points, premarked Scripture, and invalid or redundant entries. Entries
-for a different verse, duplicate or ineligible locations and mismatched forms
-raise. Conflicting distinctions in two alternatives that share a stored site
-also raise.
+invalid verse or sidecar shapes, a sidecar for a different verse, unknown
+templates, duplicate-text mismatches, unexpected Scripture code points,
+premarked Scripture, and invalid or redundant entries. Duplicate, absent or
+ineligible locations and mismatched forms raise. An entry carries no verse, so
+SDS matches it by its location and form only: an entry that belongs to another
+verse raises only when its location or form does not fit this one, and is
+otherwise applied without error. Conflicting distinctions in two alternatives
+that share a stored site also raise.
 
 ## Generate golden cases
 
@@ -146,7 +160,9 @@ and revision identifiers produce identical bytes.
 ### Check golden cases in Node.js
 
 Pass the NDJSON file and the directory of book sidecars for the manifest's
-sidecar revision. The checker uses the same JavaScript import as your application.
+sidecar revision. The checker imports the `sds.mjs` in its own directory, so
+the command below checks the copy in `js/`; to check your application's copy,
+put the checker beside it.
 
 ```powershell
 node js/check-sds-golden.mjs .novc/sds-all/sds-golden-v2.ndjson in/sheva-dagesh-sidecar-source
@@ -154,7 +170,9 @@ node js/check-sds-golden.mjs .novc/sds-all/sds-golden-v2.ndjson in/sheva-dagesh-
 
 The checker reports the verse count when every case matches. On a difference
 it exits with a nonzero status and identifies the verse, field path and code-point
-offset for a string mismatch.
+offset for a string mismatch. It checks only the cases that the file holds: it
+fails when an entry of one of the manifest's books has no case for its verse,
+but not when the file lacks the case of a verse that has no entries.
 
 ### NDJSON v2
 
