@@ -13,7 +13,8 @@ permissions; it does not change approval modes, trust settings, models or Ben's 
 
 Discover the app tools by filtering `ALL_TOOLS` for `mcp__codex_app__` names and descriptions:
 `list_threads`, `read_thread`, `wait_threads`, `list_projects`, `create_thread`,
-`send_message_to_thread`, `move_thread_to_sidebar_section` and `set_thread_archived` when needed.
+`send_message_to_thread`, `move_thread_to_sidebar_section`, `set_thread_title` and
+`set_thread_archived` when needed.
 Use the separate `collaboration` tools for subagents. Discover the tools that exist in the current
 runtime; do not substitute Claude's session APIs or invent a `self` thread id.
 
@@ -38,6 +39,14 @@ runtime; do not substitute Claude's session APIs or invent a `self` thread id.
   commander as occupied until its writer releases it.
   Message an existing chat only under the authorization rule below. Archive the previous
   commander only when Ben asks and its outstanding work has been accounted for.
+
+**Commander titles.** Start the numbering at `Commander 1`. Keep the number on a verified resume
+in the same chat. After a verified handover to a different chat, use the predecessor's saved
+number plus one. Set the new chat's title to `Commander <number>` with `set_thread_title` and
+verify it with `read_thread`. Record the commander number with the verified chat id in
+`restart-prompt.md`. Preserve the predecessor's number, verified title and chat id in the handover
+record. Use the numbered title in archive-readiness reports so Ben can identify the chat in the
+sidebar.
 
 ## The ledger and placement
 
