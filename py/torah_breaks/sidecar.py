@@ -8,11 +8,12 @@ from pathlib import Path
 from mb_cmn import paths
 from torah_breaks.projection import Address, Gap, Token, read_torah
 
-SCHEMA = "mam-torah-breaks-v3"
-_SCHEMA_V2 = "mam-torah-breaks-v2"
+SCHEMA = "mam-torah-breaks-v4"
 SEPHARDIC_ASHKENAZIC = "sephardic-ashkenazic"
 YEMENITE = "yemenite"
 MAM_PETUHAH = "mam-petuhah"
+SONG_TIKKUN_IO = "tikkun-io"
+SONG_MAM_ALTERNATE = "mam-alternate"
 _PETUHAH_22 = (3, 7, 22, 1)
 _PETUHAH_28 = (3, 7, 28, 1)
 _OMITTED_PETUHAH = {
@@ -37,6 +38,7 @@ class Line:
     groups: tuple[tuple[Fragment, ...], ...]
     petuhah: bool
     song: bool
+    wide: bool
 
 
 @dataclass(frozen=True)
@@ -104,20 +106,36 @@ def _read_columns(file):
     )
     if (
         not isinstance(data, dict)
-        or data.keys() != {"schema", "columns", "variants"}
-        or data["schema"] not in (SCHEMA, _SCHEMA_V2)
+        or data.keys()
+        != {"schema", "columns", "variants", "song_of_the_sea", "wide_columns"}
+        or data["schema"] != SCHEMA
         or not isinstance(data["columns"], list)
         or len(data["columns"]) != 245
     ):
         raise ValueError("Invalid Torah break sidecar header")
     columns = tuple(map(_rows, data["columns"]))
+    if any(len(column) != 42 for column in columns):
+        raise ValueError("Every Torah break column must have 42 lines")
     variants = data["variants"]
-    names = _OMITTED_PETUHAH.keys()
-    if data["schema"] == _SCHEMA_V2:
-        names = names - {MAM_PETUHAH}
-    if not isinstance(variants, dict) or variants.keys() != names:
-        raise ValueError(f"Incorrect Leviticus variants for {data['schema']}")
-    return columns, variants
+    if not isinstance(variants, dict) or variants.keys() != _OMITTED_PETUHAH.keys():
+        raise ValueError("Incorrect Leviticus variants")
+    song = data["song_of_the_sea"]
+    if (
+        not isinstance(song, dict)
+        or song.keys() != {SONG_TIKKUN_IO, SONG_MAM_ALTERNATE}
+        or song[SONG_TIKKUN_IO] != []
+    ):
+        raise ValueError("Incorrect Song of the Sea choices")
+    wide_columns = data["wide_columns"]
+    if (
+        not isinstance(wide_columns, list)
+        or any(
+            type(col) is not int or not 1 <= col <= len(columns) for col in wide_columns
+        )
+        or wide_columns != sorted(set(wide_columns))
+    ):
+        raise ValueError("Invalid wide Torah break columns")
+    return columns, variants, song, frozenset(wide_columns)
 
 
 def _variant_columns(columns, data, omitted, variant):
@@ -127,13 +145,17 @@ def _variant_columns(columns, data, omitted, variant):
         or data["omit_petuhah_before"] != (None if omitted is None else list(omitted))
         or _anchor(data["omit_petuhah_before"])
         != (None if omitted is None else (omitted, omitted))
-        or not isinstance(data["replacements"], list)
     ):
         raise ValueError(f"Invalid Leviticus variant {variant}")
+    return _replace_rows(columns, data["replacements"], variant)
 
+
+def _replace_rows(columns, replacements, variant):
+    if not isinstance(replacements, list):
+        raise ValueError(f"Invalid line replacements in {variant}")
     revised = list(columns)
     previous_column = 0
-    for patch in data["replacements"]:
+    for patch in replacements:
         if not isinstance(patch, dict) or patch.keys() != {
             "column",
             "from_line",
@@ -150,8 +172,11 @@ def _variant_columns(columns, data, omitted, variant):
             or not 1 <= first <= last <= len(columns[column - 1])
         ):
             raise ValueError(f"Invalid line replacement range in {variant}: {patch!r}")
+        replacement = _rows(patch["lines"])
+        if len(replacement) != last - first + 1:
+            raise ValueError(f"Line replacement changes column length in {variant}")
         rows = columns[column - 1]
-        revised[column - 1] = rows[: first - 1] + _rows(patch["lines"]) + rows[last:]
+        revised[column - 1] = rows[: first - 1] + replacement + rows[last:]
         previous_column = column
     return revised
 
@@ -187,7 +212,7 @@ def _ranges(columns, stream, side):
     return iter(zip(starts, (*starts[1:], len(stream)), strict=True))
 
 
-def _resolve(columns, streams):
+def _resolve(columns, streams, wide_columns):
     ketiv, qere = streams["ketiv"], streams["qere"]
     ketiv_ranges = _ranges(columns, ketiv, 0)
     qere_ranges = _ranges(columns, qere, 1)
@@ -206,6 +231,7 @@ def _resolve(columns, streams):
             tuple(tuple(fragment(anchor) for anchor in group) for group in row.groups),
             row.petuhah,
             row.song,
+            column in wide_columns,
         )
         for column, rows in enumerate(columns, 1)
         for number, row in enumerate(rows, 1)
@@ -263,21 +289,24 @@ def _check_leviticus(lines, omitted, variant):
             )
 
 
-def load_layouts(mam_parsed_dir=None, sidecar_file=None):
+def load_layouts(
+    mam_parsed_dir=None, sidecar_file=None, *, song_of_the_sea=SONG_TIKKUN_IO
+):
     """Return the checked layouts from the sidecar and MAM."""
     file = (
         paths.repo_root() / "Torah-breaks" / "breaks.json"
         if sidecar_file is None
         else Path(sidecar_file)
     )
-    columns, variants = _read_columns(file)
+    columns, variants, song, wide_columns = _read_columns(file)
+    if not isinstance(song_of_the_sea, str) or song_of_the_sea not in song:
+        raise ValueError(f"Unknown Song of the Sea choice {song_of_the_sea!r}")
+    columns = _replace_rows(columns, song[song_of_the_sea], song_of_the_sea)
     streams = read_torah(mam_parsed_dir)
     layouts = {}
     for name, omitted in _OMITTED_PETUHAH.items():
-        if name not in variants:
-            continue
         rows = _variant_columns(columns, variants[name], omitted, name)
-        lines = _resolve(rows, _layout_streams(streams, omitted))
+        lines = _resolve(rows, _layout_streams(streams, omitted), wide_columns)
         _check_leviticus(lines, omitted, name)
         layouts[name] = lines
     return layouts

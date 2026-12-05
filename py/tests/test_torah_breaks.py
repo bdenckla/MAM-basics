@@ -3,19 +3,23 @@
 from dataclasses import replace
 from functools import cache
 from itertools import chain
+import re
 
+from mb_cmn import paths
 from torah_breaks.projection import Gap, read_torah
 from torah_breaks.sidecar import (
     MAM_PETUHAH,
     SEPHARDIC_ASHKENAZIC,
+    SONG_MAM_ALTERNATE,
+    SONG_TIKKUN_IO,
     YEMENITE,
     load_layouts,
 )
 
 
 @cache
-def _layouts():
-    return load_layouts()
+def _layouts(song=SONG_TIKKUN_IO):
+    return load_layouts(song_of_the_sea=song)
 
 
 def test_layouts_reconstruct_mam_in_order():
@@ -96,3 +100,52 @@ def test_leviticus_reflow_stays_within_its_line_ranges():
             for layout in (sephardic_ashkenazic, yemenite, mam)
         ]
         assert starts[0] == starts[1] == starts[2], reading
+
+
+def _mirrored_final_song_fragments():
+    mirrors = paths.in_dir() / "mam-ws-special"
+    alternate = (mirrors / "song-sea-alternates.mediawiki").read_text(encoding="utf-8")
+    _, section = alternate.split("<קטע התחלה=ספרי ספרד ואשכנז/>")
+    table, _, _ = section.partition("|}")
+    _, row = table.rsplit("|-", 1)
+    source = (mirrors / "song-sea-layout.mediawiki").read_text(encoding="utf-8")
+    fragments = []
+    for cell in row.strip().splitlines():
+        assert cell.startswith("|align=")
+        transclusion = cell.split("|", 2)[2].strip()
+        match = re.fullmatch(
+            r"\{\{#קטע:שירת הים/צורת השיר\|([^{}|]+)\}\}", transclusion
+        )
+        assert match, transclusion
+        label = re.escape(match[1])
+        (text,) = re.findall(rf"<קטע התחלה={label}/>([^<>]+)<קטע סוף={label}/>", source)
+        fragments.append(tuple(re.findall("[א-ת]", text)))
+    return tuple(fragments)
+
+
+def test_song_choice_matches_mirrored_final_line():
+    expected = _mirrored_final_song_fragments()
+    assert expected and all(expected)
+    alternate_layouts = _layouts(SONG_MAM_ALTERNATE)
+    for name, base in _layouts().items():
+        alternate = alternate_layouts[name]
+        ((before, after),) = (
+            (a, b) for a, b in zip(base, alternate, strict=True) if a != b
+        )
+        assert before == [line for line in base if line.column == 78 and line.song][-1]
+        for reading in ("ketiv", "qere"):
+            original = tuple(
+                chain.from_iterable(
+                    getattr(fragment, reading)
+                    for fragment in chain.from_iterable(before.groups)
+                )
+            )
+            revised = tuple(
+                getattr(fragment, reading)
+                for fragment in chain.from_iterable(after.groups)
+            )
+            assert original == tuple(chain.from_iterable(revised))
+            assert expected == tuple(
+                tuple(re.findall("[א-ת]", "".join(token.text for token in fragment)))
+                for fragment in revised
+            )

@@ -3,9 +3,10 @@
 [`breaks.json`](breaks.json) gives Torah scroll layouts for the five books of
 [MAM-parsed plus](../MAM-parsed/README.md). MAM’s main text has a petuḥah
 before both Leviticus 7:22 and 7:28. MAM’s notes describe a single break in
-each tradition. The sidecar supplies the three combinations.
+each tradition. The sidecar supplies the three combinations and an independent
+choice for the final line of the Song of the Sea.
 
-- **`sephardic-ashkenazic`** follows the frozen tikkun.io arrangement.
+- **`sephardic-ashkenazic`** follows the frozen tikkun.io arrangement in Leviticus.
   Verse 7:22 continues within column 118, line 36. Verse 7:28 starts
   column 119, line 3, after a petuḥah.
 
@@ -22,21 +23,38 @@ that column.
 All three agree from column 119, line 6, at Leviticus 7:30, atom 4. The
 variant names refer to the choice at these verses.
 
+## Song of the Sea
+
+Column 78 has 40 Scripture lines and two blank lines, line 6 before
+Exodus 15:1 and line 37 before Exodus 15:20. The song occupies lines 7–36.
+Choose `tikkun-io` for the frozen final line or `mam-alternate` for the
+[MAM alternate layout](../in/mam-ws-special/song-sea-alternates.mediawiki),
+which has an extra gap before the final הים. Either choice can be used with
+any of the three Leviticus layouts.
+
 ## Format
 
-The UTF-8 JSON object has three fields. `schema` is `mam-torah-breaks-v3`.
-`columns` holds the frozen tikkun.io lines in scroll order. Column and line
-numbers are their 1-based positions in the arrays. `variants` holds the three
-named choices. Apply the selected choice’s `replacements`, in ascending
-column order. Each replacement substitutes `lines` for the inclusive
-`from_line` through `through_line` span in the indicated `column`. Number
-the resulting column’s lines consecutively. The Sephardic/Ashkenazic choice
-uses the base columns directly.
+The UTF-8 JSON object has five fields. `schema` is `mam-torah-breaks-v4`.
+`columns` holds the base layout in scroll order, with 42 lines in each of
+245 columns. Columns 61, 111, 148 and 200 have four blank lines between
+books. Column 78 has a blank line on either side of the Song of the Sea.
+Column and line numbers are their 1-based positions in the arrays.
+
+`variants` holds the three Leviticus choices. `song_of_the_sea` holds the
+two Song of the Sea choices, each as a list of replacements. Apply the
+selected song replacements, then the selected Leviticus choice’s
+`replacements`. Within each list, apply replacements in ascending column
+order. Each replacement substitutes `lines` for the inclusive `from_line`
+through `through_line` span in the indicated `column` and keeps the same
+line count. The Sephardic/Ashkenazic choice uses the base Leviticus lines.
+
+`wide_columns` lists the columns that need a wider Hebrew text measure, in
+ascending order. It applies to every line of each listed column. The
+publication chooses the measure and checks fit at its chosen type size.
 
 In each stream, omit MAM’s petuḥah before the token at the selected choice’s
 `omit_petuhah_before` address. A value of `null` retains both breaks. Keep
-all other MAM markers. The reader also accepts version 2 files, which
-contain just the two scroll traditions.
+all other MAM markers.
 
 Every line has `groups`, an array of groups in reading order. Each group lists
 its fragments in reading order. A group boundary preserves a parallel song
@@ -74,9 +92,11 @@ template dispatch and how punctuation and MAM gaps accompany each token.
 ## Reading and checking
 
 The [Python reader](../py/torah_breaks/sidecar.py) exposes `load_layouts()`.
-It applies the selected layout’s omission in each reading and returns the
-layouts by name. Each line has its scroll column and local
-line number, flags, and groups of fragments. Each fragment exposes a ketiv
+Pass `song_of_the_sea="mam-alternate"` to select the MAM alternate line.
+The default is `tikkun-io`. The reader applies each Leviticus layout’s
+omission in each reading and returns the layouts by name. Each line has its
+scroll column and local line number, `petuhah`, `song` and `wide` flags,
+and groups of fragments. Each fragment exposes a ketiv
 and a qere token sequence. A token has its address, text, and the punctuation,
 whitespace and MAM gap markers attached before and after it.
 
