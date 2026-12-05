@@ -32,6 +32,10 @@ Choose `tikkun-io` for the frozen final line or `mam-alternate` for the
 which has an extra gap before the final הים. Either choice can be used with
 any of the three Leviticus layouts.
 
+The closing lines of column 78 distribute the text to ease width pressure.
+Line 40 starts at Exodus 15:21, atom 9, and preserves the inline setumah
+before Exodus 15:22. Line 42 starts at Exodus 15:23, atom 3.
+
 ## Format
 
 The UTF-8 JSON object has five fields. `schema` is `mam-torah-breaks-v4`.
