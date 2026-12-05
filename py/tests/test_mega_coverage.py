@@ -677,6 +677,14 @@ NOT_IN_MEGA: dict[str, str] = {
         " expected outputs, so a baseline acceptance follows it, and that needs Ben's"
         ' approval.  Recorded in Taamey-D/README.md, under "Refreshing the corpus".'
     ),
+    "py/main_taamey_d.py doc-webfont": (
+        "The docs-only asset helper is an on-demand subset of doc, whose existing"
+        " taamey-d-doc mega step already writes these four pinned font/source/notice"
+        " assets through webfont.write_assets(). The standalone command also offers"
+        " a source-free --check without the frozen comparison-image check. Recorded"
+        ' in Taamey-D/README.md, under "Generating the pages", and in'
+        " py/taamey_d/doc/webfont.py's module docstring."
+    ),
     "py/main_taamey_d.py accept-baseline": (
         "Ben's decision, 2026-10-28, in approving the same plan: accepting observed"
         " Taamey D output as the shaping checks' expected output is an explicit baseline"
