@@ -1,6 +1,9 @@
 """
 Classify MAM-parsed-plus EP column diffs by analyzing Unicode character differences.
 
+A division-label entry, one with a ``label_change`` field (``mpplus_labels``), is
+``division-label`` whatever it changed.
+
 Exports:
     classify_diffs  — add a 'category' field to each diff dict
 """
@@ -184,9 +187,15 @@ def _classify_structural_change(diff):
 
 
 def classify_diffs(diffs):
-    """Add a 'category' field to each diff dict."""
+    """Add a 'category' field to each diff dict.
+
+    A division-label entry is ``division-label``; a body diff is classified by its text
+    when its text changed, and otherwise by its structure.
+    """
     for diff in diffs:
-        if diff["text_changed"]:
+        if "label_change" in diff:
+            diff["category"] = "division-label"
+        elif diff["text_changed"]:
             diff["category"] = _classify_text_change(diff)
         else:
             diff["category"] = _classify_structural_change(diff)

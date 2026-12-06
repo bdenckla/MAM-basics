@@ -20,7 +20,9 @@ paseq code point, which its card marks as a legarmeh with a ruby, so that the re
 forms drawn with ``char_diff_spans`` would have shown the bare code point. Reading the card
 back also checks the page's links: generation stops unless the report has a card with the id
 that the page links, and that card carries the record's credit line. A change credited by its
-templates has no forms on its card, and the page shows the templates added and removed.
+templates has no forms on its card, and the page shows the templates added and removed. A
+change to a division label, credited by its ``label_change``, is shown in words, as its
+card's description says it, such as "Aliyah label moved here from 27:31".
 
 Like its siblings mpplus_html.py and mpplus_index.py, this builds HTML by string assembly;
 mpplus_html.py's module docstring gives the reason.
@@ -29,7 +31,7 @@ mpplus_html.py's module docstring gives the reason.
 from collections import Counter
 from pathlib import Path
 
-from mb_diff_mpu import mpplus_credits, mpplus_html
+from mb_diff_mpu import mpplus_credits, mpplus_html, mpplus_labels
 
 _TITLE = "Contributors Credited in the MAM Change Logs"
 # The lines of a card that mpplus_html._render_card writes, up to its credit lines.
@@ -44,8 +46,8 @@ def _read_card(lines, report, credit):
 
     Return the card's line number and its change-display line, or None for a card that
     has none. The card's lines are its opening tag, which holds its id; its verse-ref line;
-    its change-display line, when its text changed; and then a credit line for each of its
-    credits, which must include this record's.
+    its change-display line, when its text changed or it shows a division label; and then
+    a credit line for each of its credits, which must include this record's.
     """
     card_id = mpplus_credits.card_id(credit)
     opening = f'{_CARD_OPENING}{card_id}" '
@@ -89,7 +91,8 @@ def _template_names(names):
 
 
 def _shown(credit, forms, report):
-    """What the page shows of a credited change: its card's forms, or its templates."""
+    """What the page shows of a credited change: its card's forms, its templates, or the
+    words of its division-label card's description."""
     if credit.change is not None:
         if forms is None:
             raise mpplus_credits.CreditError(
@@ -105,7 +108,10 @@ def _shown(credit, forms, report):
         if removed:
             parts.append(f"removed: {_template_names(removed)}")
         return f'<p class="change-desc">Template change ({"; ".join(parts)})</p>'
-    raise AssertionError(f"record {credit.number} has neither change nor templates")
+    if credit.label_change is not None:
+        words = mpplus_labels.describe(credit.label_change_json())
+        return f'<p class="change-desc">{mpplus_html._esc(words)}</p>'
+    raise AssertionError(f"record {credit.number} has no selector")
 
 
 def _change_lines(match, forms):

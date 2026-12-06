@@ -7,6 +7,7 @@ pointed Hebrew (vocalized/cantillated text) in spans for CSS sizing.
 
 Exports:
     docnote_body_to_html  — convert a param-2 value to displayable HTML
+    is_pointed            — whether text takes the change log's pointed-Hebrew class
 """
 
 import re
@@ -51,6 +52,16 @@ def docnote_body_to_html(body):
     """
     raw = _to_raw_html(body)
     return _wrap_pointed_hebrew(raw)
+
+
+def is_pointed(text):
+    """Whether text has a Hebrew point or accent, which puts it in the change log's
+    pointed-Hebrew class, ``pointed-heb``.
+
+    Hebrew with neither keeps the surrounding font: the hebrew-prose skill's
+    ``references/rendered-prose.md``, "Unpointed Hebrew keeps the surrounding font".
+    """
+    return bool(_HAS_DIAC_RE.search(text))
 
 
 # ── Internal helpers ──────────────────────────────────────────────

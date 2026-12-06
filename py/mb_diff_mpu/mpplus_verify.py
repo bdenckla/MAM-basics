@@ -5,6 +5,10 @@ For each diff, extract ChangeOps, apply them to normalize(old), and
 assert the result equals normalize(new).  This runs inline during
 report generation so incomplete descriptions fail loudly.
 
+It verifies body diffs only.  A division-label entry, one with a ``label_change``
+field, has its own check: ``mpplus_labels.label_entries`` applies a book39's label
+entries to its old labels and raises unless that gives its new labels exactly.
+
 Exports:
     verify_all  — verify a list of classified diffs
     verify_diff — verify one diff (raises on failure)
@@ -37,7 +41,11 @@ def _ref(diff):
 
 
 def verify_diff(diff):
-    """Verify one classified diff.  Raises VerificationError on failure."""
+    """Verify one classified body diff.  Raises VerificationError on failure."""
+    if "label_change" in diff:
+        raise ValueError(
+            f"{_ref(diff)} is a division-label entry, which mpplus_labels checks"
+        )
     old_text = diff["old_text"]
     new_text = diff["new_text"]
     old_ep = diff["old_ep"]
@@ -111,13 +119,20 @@ def verify_diff(diff):
 
 
 def verify_all(diffs, *, quiet=False):
-    """Verify all classified diffs.  Returns a list of VerificationErrors.
+    """Verify all classified body diffs.  Returns a list of VerificationErrors.
+
+    Skips each division-label entry: ``mpplus_labels.label_entries`` checked it
+    when it made it, as the module docstring says.
 
     Does not raise — collects all failures so the pipeline can report
     them together rather than stopping at the first.
     """
     errors = []
+    checked = 0
     for diff in diffs:
+        if "label_change" in diff:
+            continue
+        checked += 1
         try:
             verify_diff(diff)
         except VerificationError as e:
@@ -126,7 +141,7 @@ def verify_all(diffs, *, quiet=False):
         print(
             f"\n{'=' * 60}\n"
             f"VERIFICATION: {len(errors)} diff(s) failed roundtrip check "
-            f"out of {len(diffs)} total\n"
+            f"out of {checked} total\n"
             f"{'=' * 60}",
             file=sys.stderr,
         )

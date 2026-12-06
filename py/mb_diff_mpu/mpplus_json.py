@@ -1,5 +1,6 @@
 """
-Serialize classified MAM-parsed-plus diffs to JSON (pre-expansion form).
+Serialize classified MAM-parsed-plus diffs to JSON (pre-expansion form): the body
+diffs and the division-label entries of ``mpplus_labels``.
 
 Exports:
     write_json  — write the JSON diff file
@@ -42,8 +43,25 @@ def _narrow_to_changed_words(old_text, new_text):
     return pairs
 
 
+def _serialize_label_entry(d):
+    """Build the JSON-serializable dict for one division-label entry."""
+    out = {
+        "book": d["book"],
+        "chapter": d["chapter"],
+        "verse": d["verse"],
+        "category": d["category"],
+        "label_change": d["label_change"],
+    }
+    credited = mpplus_credits.entry_records(d.get("credit_records", ()), out)
+    if credited:
+        out["credits"] = [mpplus_credits.serialize(credit) for credit in credited]
+    return out
+
+
 def _serialize_diff(d):
     """Build the JSON-serializable dict for one diff."""
+    if "label_change" in d:
+        return _serialize_label_entry(d)
     out = {
         "book": d["book"],
         "chapter": d["chapter"],
@@ -110,9 +128,23 @@ def write_json(diffs, old_label, new_label, out_path):
     changes to these alternatives use ``content``. An optional ``credits`` array
     lists the records of ``in/mam-change-log-credits.json`` that credit the entry,
     each as ``mpplus_credits.serialize`` writes it.
+
+    A division-label entry, one per change to a verse's aliyah label or seder label,
+    has the category ``division-label`` and, in place of the body fields, a
+    ``label_change`` object: ``label``, ``aliyah`` or ``seder``; ``kind``,
+    ``added``, ``removed``, ``changed`` or ``moved``; ``from``, the chapter and
+    verse that a moved label left, for a moved label only; and ``old`` and
+    ``new``, the label before and after, each null where the kind has none. A
+    label is an aliyah label's ``מ:עלייה`` fields, as an object in the order
+    ``mpplus_labels.ALIYAH_FIELD_KEYS`` gives, or a seder label's string. ``old``
+    is null for an added label and ``new`` for a removed one, and a moved label's
+    two are equal. It can have ``credits`` too.
     """
     expanded = []
     for diff in diffs:
+        if "label_change" in diff:
+            expanded.append(diff)
+            continue
         if diff["text_changed"]:
             expanded.append(diff)
             continue

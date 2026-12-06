@@ -24,11 +24,11 @@ from collections import Counter
 import unicodedata
 
 from mb_cmn.new_york_time import labelled
-from mb_diff_mpu import mpplus_credits, mpplus_json
+from mb_diff_mpu import mpplus_credits, mpplus_json, mpplus_labels
 from mb_diff_mpu.grapheme_diff import char_diff_spans
 from mb_diff_mpu.mpplus_structure import template_name_multiset_delta
 from mb_diff_mpu.describe_diff import describe_change, add_name_tooltips
-from mb_diff_mpu.mpplus_docnote import docnote_body_to_html
+from mb_diff_mpu.mpplus_docnote import docnote_body_to_html, is_pointed
 from mb_diff_mpu.mpplus_assets import CATEGORY_INFO, write_shared_assets
 from mb_diff_mpu.mpplus_expand import split_structural_diff
 from mb_diff_mpu.mpplus_template_change_desc import kq_if_template_addition_parts
@@ -166,6 +166,16 @@ def _structural_credits(diff):
     return mpplus_credits.entry_records(records, mpplus_json._serialize_diff(diff))
 
 
+def _label_credits(diff):
+    """The credit records of a division-label card: those its JSON entry holds."""
+    records = diff.get("credit_records", ())
+    if not records:
+        return []
+    return mpplus_credits.entry_records(
+        records, mpplus_json._serialize_label_entry(diff)
+    )
+
+
 def _format_template_name_changes(names):
     """Format template-name deltas, collapsing duplicates as xN counts."""
     counts = Counter(names)
@@ -184,9 +194,17 @@ def _note_bodies(notes):
 
 
 def _expand_diffs(diffs):
-    """Expand multi-change verse diffs into one diff per contiguous change group."""
+    """Expand multi-change verse diffs into one diff per contiguous change group.
+
+    A division-label entry is one card as it stands.
+    """
     expanded = []
     for diff in diffs:
+        if "label_change" in diff:
+            out = dict(diff)
+            out["card_credits"] = _label_credits(diff)
+            expanded.append(out)
+            continue
         if not diff["text_changed"]:
             split = split_structural_diff(diff)
             if split is not None:
@@ -347,7 +365,117 @@ def _card_ids(diffs):
     return ids
 
 
+def _label_value_html(value):
+    """A label's Hebrew value, isolated with a ``<bdi>``.
+
+    A pointed value, such as a parashah name with its points, takes the change log's
+    pointed-Hebrew class; an unpointed one keeps the surrounding font, as the hebrew-prose
+    skill's ``references/rendered-prose.md``, "Unpointed Hebrew keeps the surrounding
+    font", requires.
+    """
+    class_attr = ' class="pointed-heb"' if is_pointed(value) else ""
+    return f"<bdi{class_attr}>{_esc(value)}</bdi>"
+
+
+def _aliyah_label_html(fields):
+    """An aliyah label's fields in English names, group by group.
+
+    ``א``, the displayed label, is "shown"; ``ב0`` names the single parashah, and ``ב1`` to
+    ``ב3`` are its aliyah, teaser and maftir; ``ג0`` names the dual parashah, and ``ג1`` to
+    ``ג3`` are the same three for it.
+    """
+    shown = []
+    single = []
+    dual = []
+    for key, value in fields.items():
+        value_html = _label_value_html(value)
+        if key == "א":
+            shown.append(f"shown: {value_html}")
+        elif key == "ב0":
+            single.append(f"single parashah: {value_html}")
+        elif key == "ב1":
+            single.append(f"aliyah: {value_html}")
+        elif key == "ב2":
+            single.append(f"teaser: {value_html}")
+        elif key == "ב3":
+            single.append(f"maftir: {value_html}")
+        elif key == "ג0":
+            dual.append(f"dual parashah: {value_html}")
+        elif key == "ג1":
+            dual.append(f"aliyah: {value_html}")
+        elif key == "ג2":
+            dual.append(f"teaser: {value_html}")
+        elif key == "ג3":
+            dual.append(f"maftir: {value_html}")
+        else:
+            raise ValueError(f"unclassified aliyah label field {key!r}")
+    return "; ".join(", ".join(group) for group in (shown, single, dual) if group)
+
+
+def _division_label_html(label, content):
+    """One side of a division-label card: the label in English names, or none."""
+    if content is None:
+        return "none"
+    if label == "aliyah":
+        return _aliyah_label_html(content)
+    if label == "seder":
+        return f"seder: {_label_value_html(content)}"
+    raise ValueError(f"unclassified division label {label!r}")
+
+
+def _render_label_card(diff, card_id=None):
+    """A division-label entry's card: the verse, the change in words, and the label.
+
+    A moved label is shown once, as it now stands; any other change shows the label's old
+    side and new side, as a body card shows its forms.
+    """
+    cat = diff["category"]
+    label, _ = CATEGORY_INFO.get(cat, (cat, "#888"))
+    ref = ref_str(diff)
+    mwd_href = mam_with_doc_href(diff["book"], diff["chapter"], diff["verse"])
+    ws_url = wikisource_url(diff["book"], diff["chapter"])
+    change = diff["label_change"]
+    desc_html = (
+        f' <span class="change-desc">&mdash;'
+        f" {_esc(mpplus_labels.describe(change))}</span>"
+    )
+    id_attr = "" if card_id is None else f' id="{_esc(card_id)}"'
+    lines = [f'<div class="diff-card"{id_attr} data-categories="{_esc(cat)}">']
+    lines.append(
+        f'<div class="verse-ref"><span class="ref-text">{_esc(ref)}'
+        f' <a class="ref-link" href="{_esc(mwd_href)}" target="_blank" rel="noopener">MwD</a>'
+        f' <a class="ref-link" href="{_esc(ws_url)}" target="_blank" rel="noopener">WS</a>'
+        f"</span>"
+        f'<span class="cat-badge cat-{cat}">{_esc(label)}</span>'
+        f"{desc_html}</div>"
+    )
+    kind = change["kind"]
+    new_html = _division_label_html(change["label"], change["new"])
+    if kind == "moved":
+        lines.append(
+            '<div class="change-display">'
+            f'<span class="new-side">{new_html}</span>'
+            "</div>"
+        )
+    elif kind in ("added", "removed", "changed"):
+        old_html = _division_label_html(change["label"], change["old"])
+        lines.append(
+            '<div class="change-display">'
+            f'<span class="old-side">{old_html}</span>'
+            '<span class="arrow">&rarr;</span>'
+            f'<span class="new-side">{new_html}</span>'
+            "</div>"
+        )
+    else:
+        raise ValueError(f"unclassified kind of label change {kind!r}")
+    lines.extend(credit_line_html(credit) for credit in diff.get("card_credits", ()))
+    lines.append("</div>")
+    return "\n".join(lines)
+
+
 def _render_card(diff, card_id=None):
+    if "label_change" in diff:
+        return _render_label_card(diff, card_id)
     cat = diff["category"]
     label, _ = CATEGORY_INFO.get(cat, (cat, "#888"))
     ref = ref_str(diff)
@@ -542,7 +670,8 @@ def write_report(
         '<p class="subtitle"><a href="index.html">Up to MAM Change Logs</a></p>',
         subtitle_table,
         '<p class="subtitle">Includes changes to the selected body text, template '
-        "structure, qere alternatives, and alternatives with the stress helper.</p>",
+        "structure, qere alternatives, alternatives with the stress helper, aliyah "
+        "labels with their parashah names, and seder labels.</p>",
         '<h2 id="summary">Summary by category</h2>',
         _render_summary_table(counts, total),
         '<h2 id="diffs">Changes (reading order)</h2>',

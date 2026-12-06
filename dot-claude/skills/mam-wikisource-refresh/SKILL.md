@@ -112,8 +112,9 @@ not-quite-reasoning".
    <starting HEAD> --new HEAD --output <scratch path>`. Write down what it should cause:
    which verses, in which products, of what kind (a renamed template, a reordered
    ketiv/qere pair, a changed accent), and which counts move, by how much. The report
-   compares verse text, template names, structure and alternatives, not documentation
-   notes, so a change confined to a note appears in neither the report nor the change
+   compares verse text, template names, structure and alternatives, and each verse's
+   aliyah and seder labels, but no documentation note, not even one on a label, so a
+   change confined to a note appears in neither the report nor the change
    log: predict it from `git diff`. A change to a note's unpointed prose also moves the
    prose-token counts of `out/sigil-inventory.json`, by the sigil-like tokens in the text
    it adds and removes, counting a single letter only where it stands alone.

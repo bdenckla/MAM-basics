@@ -5,8 +5,10 @@ Credits in the MAM change logs for contributors other than Ben Denckla and Avi K
 Ben's word: his decisions of 2026-11-19, which ``doc/PLAN-change-log-credits.md`` records. A
 record names a contributor, a verse, exactly one selector of the change it credits, its
 evidence, and when and on what basis it was recorded. The selectors are ``change``, equal to
-one of a change-log entry's ``changes`` pairs, and ``templates``, equal to a structural entry's
-``templates_added`` and ``templates_removed``. The keys, the selectors and the evidence kinds
+one of a change-log entry's ``changes`` pairs; ``templates``, equal to a structural entry's
+``templates_added`` and ``templates_removed``; and ``label_change``, equal, compared as JSON
+values, to a division-label entry's ``label_change``, which ``mpplus_labels`` describes. The
+keys, the selectors, a ``label_change``'s labels, kinds and fields, and the evidence kinds
 are closed: anything else raises.
 
 ``generate_report`` gives each diff the records at its verse, whatever the entry point, so
@@ -45,6 +47,7 @@ from mb_cmn.he_wikisource_url import (
     he_permanent_section_url,
 )
 from mb_cmn.mam_google_sheet_url import changes_tab_row_url
+from mb_diff_mpu import mpplus_labels
 
 CREDITS_JSON = paths.repo_root() / "in" / "mam-change-log-credits.json"
 
@@ -53,7 +56,8 @@ _CONTRIBUTOR_KEYS = frozenset({"name", "user_page"})
 _RECORD_KEYS = frozenset(
     {"contributor", "book", "chapter", "verse", "evidence", "recorded"}
 )
-_SELECTORS = frozenset({"change", "templates"})
+_SELECTORS = frozenset({"change", "templates", "label_change"})
+_LABEL_CHANGE_KEYS = frozenset({"label", "kind", "old", "new"})
 _RECORDED_KEYS = frozenset({"on", "basis"})
 _EVIDENCE_KEYS = {
     "he-wikisource-section": frozenset({"kind", "page", "oldid", "section"}),
@@ -76,7 +80,13 @@ class Credit:
     """One record of the credits file, validated, with its contributor's name and user page.
 
     ``number`` is the record's one-based position in the file. ``evidence`` holds, for each
-    piece of evidence, its kind, the label of its link on a card, and its URL.
+    piece of evidence, its kind, the label of its link on a card, and its URL. Exactly one
+    of ``change``, ``templates`` and ``label_change`` is not None. ``label_change`` is held
+    hashable, for the duplicate check of ``load_credits``, as ``(label, kind, from, old,
+    new)``: ``from`` is a moved label's ``(chapter, verse)`` and otherwise None, and ``old``
+    and ``new`` are each None, a seder label's string, or an aliyah label's fields as
+    ``(key, value)`` pairs in ``mpplus_labels.ALIYAH_FIELD_KEYS`` order.
+    ``label_change_json`` gives it as a change log's JSON writes it.
     """
 
     number: int
@@ -88,19 +98,50 @@ class Credit:
     verse: int
     change: tuple[str, str] | None
     templates: tuple[tuple[str, ...], tuple[str, ...]] | None
+    label_change: tuple | None
     evidence: tuple[tuple[str, str, str], ...]
+
+    def label_change_json(self):
+        """The record's ``label_change`` as a division-label entry holds it, or None."""
+        if self.label_change is None:
+            return None
+        label, kind, source, old, new = self.label_change
+        out = {"label": label, "kind": kind}
+        if source is not None:
+            out["from"] = {"chapter": source[0], "verse": source[1]}
+        out["old"] = _label_content_json(label, old)
+        out["new"] = _label_content_json(label, new)
+        return out
 
     def describe(self):
         """Name the record for a message."""
         if self.change is not None:
             selector = f"change {self.change[0]} to {self.change[1]}"
-        else:
+        elif self.templates is not None:
             added, removed = self.templates
             selector = f"templates added {list(added)}, removed {list(removed)}"
+        elif self.label_change is not None:
+            label, kind, source, _old, _new = self.label_change
+            selector = f"{label} label {kind}"
+            if source is not None:
+                selector += f" from {source[0]}:{source[1]}"
+        else:
+            raise AssertionError(f"record {self.number} has no selector")
         return (
             f"record {self.number} ({self.contributor}, {self.book}"
             f" {self.chapter}:{self.verse}, {selector})"
         )
+
+
+def _label_content_json(label, content):
+    """A held label content as a division-label entry holds it."""
+    if content is None:
+        return None
+    if label == "aliyah":
+        return dict(content)
+    if label == "seder":
+        return content
+    raise AssertionError(f"no handler for the division label {label!r}")
 
 
 @dataclass(frozen=True)
@@ -171,12 +212,85 @@ def _string_list(value):
     return isinstance(value, list) and all(_is_text(name) for name in value)
 
 
+def _is_label_text(value):
+    """A label or field as the data has it: any nonempty string, compared exactly."""
+    return isinstance(value, str) and bool(value)
+
+
+def _label_content(label, content, where):
+    """One side of a ``label_change``, held hashable: None, a string or field pairs."""
+    if content is None:
+        return None
+    if label == "seder":
+        _require(_is_label_text(content), f"{where} is not a seder label's string")
+        return content
+    if label == "aliyah":
+        _require(
+            isinstance(content, dict) and content,
+            f"{where} is not a nonempty object of an aliyah label's fields",
+        )
+        unknown = set(content) - set(mpplus_labels.ALIYAH_FIELD_KEYS)
+        _require(not unknown, f"{where} has the unknown fields {sorted(unknown)}")
+        _require(
+            all(_is_label_text(field) for field in content.values()),
+            f"{where} has a field that is not a nonempty string",
+        )
+        return tuple(
+            (key, content[key])
+            for key in mpplus_labels.ALIYAH_FIELD_KEYS
+            if key in content
+        )
+    raise AssertionError(f"no handler for the division label {label!r}")
+
+
+def _label_change(value, where):
+    """A record's ``label_change``, validated and held as ``Credit.label_change`` says."""
+    _require(isinstance(value, dict), f"{where} is not an object")
+    label = value.get("label")
+    kind = value.get("kind")
+    _require(
+        label in mpplus_labels.LABELS,
+        f"{where} has the label {label!r}, not one of {list(mpplus_labels.LABELS)}",
+    )
+    _require(
+        kind in mpplus_labels.KINDS,
+        f"{where} has the kind {kind!r}, not one of {list(mpplus_labels.KINDS)}",
+    )
+    moved = kind == "moved"
+    _require_keys(value, _LABEL_CHANGE_KEYS | ({"from"} if moved else set()), where)
+    source = None
+    if moved:
+        place = value["from"]
+        _require_keys(place, ("chapter", "verse"), f"{where}'s from")
+        _require(
+            _is_positive_int(place["chapter"]) and _is_positive_int(place["verse"]),
+            f"{where}'s from needs a chapter number and a verse number",
+        )
+        source = (place["chapter"], place["verse"])
+    old = _label_content(label, value["old"], f"{where}'s old")
+    new = _label_content(label, value["new"], f"{where}'s new")
+    _require(
+        (old is None) == (kind == "added"),
+        f"{where}'s old must be null exactly when its kind is added",
+    )
+    _require(
+        (new is None) == (kind == "removed"),
+        f"{where}'s new must be null exactly when its kind is removed",
+    )
+    if kind == "changed":
+        _require(old != new, f"{where} changes nothing")
+    if moved:
+        _require(old == new, f"{where} moves a label, so its old and new must be equal")
+    return label, kind, source, old, new
+
+
 def _credit(number, record, contributors):
     where = f"credit {number}"
     _require(isinstance(record, dict), f"{where} is not an object")
     selectors = _SELECTORS & set(record)
     _require(
-        len(selectors) == 1, f"{where} must have exactly one of change and templates"
+        len(selectors) == 1,
+        f"{where} must have exactly one of change, templates and label_change",
     )
     _require_keys(record, _RECORD_KEYS | selectors, where)
     ident = record["contributor"]
@@ -188,6 +302,7 @@ def _credit(number, record, contributors):
     )
     change = None
     templates = None
+    label_change = None
     if "change" in record:
         pair = record["change"]
         _require_keys(pair, ("old", "new"), f"{where}'s change")
@@ -197,7 +312,7 @@ def _credit(number, record, contributors):
         )
         _require(pair["old"] != pair["new"], f"{where}'s change changes nothing")
         change = (pair["old"], pair["new"])
-    else:
+    elif "templates" in record:
         named = record["templates"]
         _require_keys(named, ("added", "removed"), f"{where}'s templates")
         _require(
@@ -206,6 +321,10 @@ def _credit(number, record, contributors):
         )
         _require(named["added"] or named["removed"], f"{where}'s templates name none")
         templates = (tuple(named["added"]), tuple(named["removed"]))
+    elif "label_change" in record:
+        label_change = _label_change(record["label_change"], f"{where}'s label_change")
+    else:
+        raise AssertionError(f"{where} has no selector")
     evidence = record["evidence"]
     _require(isinstance(evidence, list) and evidence, f"{where} has no evidence")
     links = tuple(
@@ -230,6 +349,7 @@ def _credit(number, record, contributors):
         verse=record["verse"],
         change=change,
         templates=templates,
+        label_change=label_change,
         evidence=links,
     )
 
@@ -273,6 +393,7 @@ def load_credits():
             credit.verse,
             credit.change,
             credit.templates,
+            credit.label_change,
         )
         _require(
             key not in seen,
@@ -309,11 +430,19 @@ def _at_verse(credit, entry):
 def entry_records(records, entry):
     """The records whose selector this serialized change-log entry holds.
 
-    A ``change`` record is held by an entry with a pair equal to its change, and a
-    ``templates`` record by a structural entry, one without ``changes``, whose
-    ``templates_added`` and ``templates_removed`` equal its templates.
+    A ``label_change`` record is held by a division-label entry whose ``label_change``
+    equals its own, compared as JSON values. A ``change`` record is held by an entry with a
+    pair equal to its change, and a ``templates`` record by a structural entry, one without
+    ``changes``, whose ``templates_added`` and ``templates_removed`` equal its templates.
     """
     records = [credit for credit in records if _at_verse(credit, entry)]
+    if "label_change" in entry:
+        return [
+            credit
+            for credit in records
+            if credit.label_change is not None
+            and credit.label_change_json() == entry["label_change"]
+        ]
     if "changes" in entry:
         pairs = {(pair["old"], pair["new"]) for pair in entry["changes"]}
         return [credit for credit in records if credit.change in pairs]
@@ -329,9 +458,13 @@ def serialize(credit):
     out = {"contributor": credit.contributor, "name": credit.name}
     if credit.change is not None:
         out["change"] = {"old": credit.change[0], "new": credit.change[1]}
-    else:
+    elif credit.templates is not None:
         added, removed = credit.templates
         out["templates"] = {"added": list(added), "removed": list(removed)}
+    elif credit.label_change is not None:
+        out["label_change"] = credit.label_change_json()
+    else:
+        raise AssertionError(f"record {credit.number} has no selector")
     out["evidence"] = [{"kind": kind, "url": url} for kind, _, url in credit.evidence]
     return out
 
@@ -340,22 +473,24 @@ def card_id(credit):
     """The HTML id of the card that shows the change a record credits.
 
     The id is ``credit-<book>-<chapter>-<verse>-<digest>``, the digest being the first 8 hex
-    digits of the SHA-256 of the record's selector, ``{"change": ...}`` or
-    ``{"templates": ...}`` as the file has it, written as compact JSON with sorted keys and
-    encoded in UTF-8. It depends on the record's verse and selector alone, so adding records
-    or reordering them changes no other card's id, and the records that credit one change
-    give its card one id. A book's spaces become hyphens, since an id holds no space; Song of
-    Songs is the one book whose name has any. ``mpplus_html`` gives a credited card the id of
-    its first credit; a later card of the same report whose id would repeat an earlier
-    card's gets -2, -3 and so on after it.
+    digits of the SHA-256 of the record's selector, ``{"change": ...}``,
+    ``{"templates": ...}`` or ``{"label_change": ...}`` as the file has it, written as
+    compact JSON with sorted keys and encoded in UTF-8. It depends on the record's verse and
+    selector alone, so adding records or reordering them changes no other card's id, and the
+    records that credit one change give its card one id. A book's spaces become hyphens,
+    since an id holds no space; Song of Songs is the one book whose name has any.
+    ``mpplus_html`` gives a credited card the id of its first credit; a later card of the
+    same report whose id would repeat an earlier card's gets -2, -3 and so on after it.
     """
     if credit.change is not None:
         selector = {"change": {"old": credit.change[0], "new": credit.change[1]}}
     elif credit.templates is not None:
         added, removed = credit.templates
         selector = {"templates": {"added": list(added), "removed": list(removed)}}
+    elif credit.label_change is not None:
+        selector = {"label_change": credit.label_change_json()}
     else:
-        raise AssertionError(f"record {credit.number} has neither change nor templates")
+        raise AssertionError(f"record {credit.number} has no selector")
     encoded = json.dumps(
         selector, ensure_ascii=False, sort_keys=True, separators=(",", ":")
     ).encode("utf-8")

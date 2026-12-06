@@ -28,6 +28,7 @@ CATEGORY_INFO = {
     "tsinnor-removal": ("Tsinnor removal", "#0097a7"),
     "template-change": ("Template change", "#795548"),
     "misc": ("Miscellaneous", "#37474f"),
+    "division-label": ("Division label", "#827717"),
 }
 
 
