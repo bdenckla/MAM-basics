@@ -397,8 +397,13 @@ what remains and who must act. Use the affirmative wording only when the session
 
 A session can be archived when nothing of its own is left: no uncommitted or unpushed work,
 no command of its own still running, no open decision whose answer it must apply and nothing
-else it has promised to do. Work handed on in a standalone
-handoff does not keep it open, and neither does a look Ben still owes at finished work. A session
+else it has promised to do. Work it hands on keeps it open until the follow-up is in place: the
+follow-up session has started, the session has sent its commander a request to start or queue that
+session, or, for a plan meant for execution at some indefinite future time, a thin GitHub issue
+records the plan. A look Ben still owes at finished work does not keep it open. Ben, 2026-12-05:
+"Don't say a session can be archived until its follow-up has been started, or at least a request for
+its follow-up has been sent to the commander."; and: "Usually plans made for some indefinite time in
+the future have a thin github issue associated with them." A session
 that coordinates others, such as Ben's commander, ends instead with the sessions that can be
 archived. In Claude Code, the first sentence of the `wrap_up` recap, which the sidebar shows as
 the session's status, says the same. Leave out of a report what only the session's own
