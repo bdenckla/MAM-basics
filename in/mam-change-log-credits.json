@@ -5,7 +5,7 @@
     "py/main_diff.py mpplus puts each record on the change-log entry at its book, chapter and verse that holds its change, one of the entry's changes pairs; its templates, equal to a structural entry's templates_added and templates_removed; or its label_change, equal to a division-label entry's label_change. py/mb_diff_mpu/mpplus_credits.py validates the file and names the keys and evidence kinds it takes.",
     "Every run that regenerates the whole change log, as --all, --check, --pin and the mega's diff-mpplus step do, stops unless each record matches exactly one entry.",
     "Copy a record's Hebrew forms from the change log's JSON by script, never by typing them: an editor can reorder marks, and the match is exact.",
-    "The records whose evidence is a Sheet row (kind mam-sheet-changes-row) were ported on 2026-11-19 from the frozen changes tab of MAM's old Google Sheet, captured in in/mam-go-changes-tab/, as doc/change-log-credits-sheet-port-2026-11-19.md records."
+    "The records whose evidence is a Sheet row (kind mam-sheet-changes-row) were ported on 2026-11-19 from the frozen changes tab of MAM's old Google Sheet, captured in in/mam-go-changes-tab/, as doc/change-log-credits-sheet-port-2026-11-19.md records, except row 79's three, recorded on 2026-12-06 by Ben's decision of that day, once the change log showed changes to seder labels."
   ],
   "contributors": {
     "asael-reiter": {
@@ -42,6 +42,10 @@
     },
     "david-freidenreich": {
       "name": "David Freidenreich",
+      "user_page": null
+    },
+    "anonymous-wikisource-contributor": {
+      "name": "anonymous Wikisource contributor",
       "user_page": null
     }
   },
@@ -1336,6 +1340,80 @@
       "recorded": {
         "on": "2026-12-06",
         "basis": "Ben's decision of 2026-12-06 on Avi's report"
+      }
+    },
+    {
+      "contributor": "anonymous-wikisource-contributor",
+      "book": "1Samuel",
+      "chapter": 3,
+      "verse": 20,
+      "label_change": {
+        "label": "seder",
+        "kind": "moved",
+        "from": {
+          "chapter": 3,
+          "verse": 19
+        },
+        "old": "ג",
+        "new": "ג"
+      },
+      "evidence": [
+        {
+          "kind": "mam-sheet-changes-row",
+          "row": 79
+        }
+      ],
+      "recorded": {
+        "on": "2026-12-06",
+        "basis": "Ben's decision of 2026-12-06 on Sheet row 79"
+      }
+    },
+    {
+      "contributor": "anonymous-wikisource-contributor",
+      "book": "2Samuel",
+      "chapter": 2,
+      "verse": 7,
+      "label_change": {
+        "label": "seder",
+        "kind": "moved",
+        "from": {
+          "chapter": 2,
+          "verse": 6
+        },
+        "old": "כא",
+        "new": "כא"
+      },
+      "evidence": [
+        {
+          "kind": "mam-sheet-changes-row",
+          "row": 79
+        }
+      ],
+      "recorded": {
+        "on": "2026-12-06",
+        "basis": "Ben's decision of 2026-12-06 on Sheet row 79"
+      }
+    },
+    {
+      "contributor": "anonymous-wikisource-contributor",
+      "book": "Isaiah",
+      "chapter": 65,
+      "verse": 9,
+      "label_change": {
+        "label": "seder",
+        "kind": "added",
+        "old": null,
+        "new": "כו"
+      },
+      "evidence": [
+        {
+          "kind": "mam-sheet-changes-row",
+          "row": 79
+        }
+      ],
+      "recorded": {
+        "on": "2026-12-06",
+        "basis": "Ben's decision of 2026-12-06 on Sheet row 79"
       }
     }
   ]

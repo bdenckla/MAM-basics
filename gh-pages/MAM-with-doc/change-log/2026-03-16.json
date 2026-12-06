@@ -940,7 +940,29 @@
         },
         "old": "ג",
         "new": "ג"
-      }
+      },
+      "credits": [
+        {
+          "contributor": "anonymous-wikisource-contributor",
+          "name": "anonymous Wikisource contributor",
+          "label_change": {
+            "label": "seder",
+            "kind": "moved",
+            "from": {
+              "chapter": 3,
+              "verse": 19
+            },
+            "old": "ג",
+            "new": "ג"
+          },
+          "evidence": [
+            {
+              "kind": "mam-sheet-changes-row",
+              "url": "https://docs.google.com/spreadsheets/d/1mkQyj6by1AtBUabpbaxaZq9Z2X3pX8ZpwG91ZCSOEYs/edit?gid=953964633#gid=953964633&range=A79"
+            }
+          ]
+        }
+      ]
     },
     {
       "book": "1Samuel",
@@ -968,7 +990,29 @@
         },
         "old": "כא",
         "new": "כא"
-      }
+      },
+      "credits": [
+        {
+          "contributor": "anonymous-wikisource-contributor",
+          "name": "anonymous Wikisource contributor",
+          "label_change": {
+            "label": "seder",
+            "kind": "moved",
+            "from": {
+              "chapter": 2,
+              "verse": 6
+            },
+            "old": "כא",
+            "new": "כא"
+          },
+          "evidence": [
+            {
+              "kind": "mam-sheet-changes-row",
+              "url": "https://docs.google.com/spreadsheets/d/1mkQyj6by1AtBUabpbaxaZq9Z2X3pX8ZpwG91ZCSOEYs/edit?gid=953964633#gid=953964633&range=A79"
+            }
+          ]
+        }
+      ]
     },
     {
       "book": "2Kings",
@@ -1020,7 +1064,25 @@
         "kind": "added",
         "old": null,
         "new": "כו"
-      }
+      },
+      "credits": [
+        {
+          "contributor": "anonymous-wikisource-contributor",
+          "name": "anonymous Wikisource contributor",
+          "label_change": {
+            "label": "seder",
+            "kind": "added",
+            "old": null,
+            "new": "כו"
+          },
+          "evidence": [
+            {
+              "kind": "mam-sheet-changes-row",
+              "url": "https://docs.google.com/spreadsheets/d/1mkQyj6by1AtBUabpbaxaZq9Z2X3pX8ZpwG91ZCSOEYs/edit?gid=953964633#gid=953964633&range=A79"
+            }
+          ]
+        }
+      ]
     },
     {
       "book": "Psalms",
