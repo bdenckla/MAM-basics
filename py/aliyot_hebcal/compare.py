@@ -35,11 +35,11 @@ NUMBERING = {
     (4, 5, 19): (4, 5, 18),  # Vaetchanan, aliyah 5
 }
 # (kind, parashah, item) -> (MAM's start, hebcal's start, where the question is asked).
-_TO_ASK = "to be asked of Avi in a MAM-basics issue, at Ben's request of 2026-12-06"
+_ASKED = "asked of Avi on 2026-12-06 in MAM-basics issue "
 QUESTIONS_FOR_AVI = {
-    ("aliyah", "Bereshit", 6): ((0, 5, 1), (0, 4, 23), _TO_ASK),
-    ("maftir", "Mishpatim", "maftir"): ((1, 24, 16), (1, 24, 15), _TO_ASK),
-    ("maftir", "Matot", "maftir"): ((3, 32, 40), (3, 32, 39), _TO_ASK),
+    ("aliyah", "Bereshit", 6): ((0, 5, 1), (0, 4, 23), _ASKED + "379"),
+    ("maftir", "Mishpatim", "maftir"): ((1, 24, 16), (1, 24, 15), _ASKED + "380"),
+    ("maftir", "Matot", "maftir"): ((3, 32, 40), (3, 32, 39), _ASKED + "381"),
 }
 _NOT_COMPARED_KIND = "combined weekday"
 
