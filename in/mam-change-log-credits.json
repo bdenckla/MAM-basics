@@ -39,6 +39,10 @@
     "anonymous-editor-at-hebrew-wikisource": {
       "name": "anonymous editor at Hebrew Wikisource",
       "user_page": null
+    },
+    "david-freidenreich": {
+      "name": "David Freidenreich",
+      "user_page": null
     }
   },
   "credits": [
@@ -1292,6 +1296,46 @@
       "recorded": {
         "on": "2026-11-19",
         "basis": "Ben's decisions of 2026-11-19 on the Sheet port (doc/change-log-credits-sheet-port-2026-11-19.md)"
+      }
+    },
+    {
+      "contributor": "david-freidenreich",
+      "book": "Levit",
+      "chapter": 27,
+      "verse": 32,
+      "label_change": {
+        "label": "aliyah",
+        "kind": "moved",
+        "from": {
+          "chapter": 27,
+          "verse": 31
+        },
+        "old": {
+          "א": "מפטיר",
+          "ב0": "בחֻקֹתי",
+          "ב3": "מפטיר",
+          "ג0": "בהר–בחֻקֹתי",
+          "ג3": "מפטיר"
+        },
+        "new": {
+          "א": "מפטיר",
+          "ב0": "בחֻקֹתי",
+          "ב3": "מפטיר",
+          "ג0": "בהר–בחֻקֹתי",
+          "ג3": "מפטיר"
+        }
+      },
+      "evidence": [
+        {
+          "kind": "he-wikisource-diff",
+          "page": "ויקרא כז/טעמים",
+          "diff": 3105708,
+          "oldid": 2987703
+        }
+      ],
+      "recorded": {
+        "on": "2026-12-06",
+        "basis": "Ben's decision of 2026-12-06 on Avi's report"
       }
     }
   ]

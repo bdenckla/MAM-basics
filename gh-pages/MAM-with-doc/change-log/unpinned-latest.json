@@ -30,7 +30,41 @@
           "ג0": "בהר–בחֻקֹתי",
           "ג3": "מפטיר"
         }
-      }
+      },
+      "credits": [
+        {
+          "contributor": "david-freidenreich",
+          "name": "David Freidenreich",
+          "label_change": {
+            "label": "aliyah",
+            "kind": "moved",
+            "from": {
+              "chapter": 27,
+              "verse": 31
+            },
+            "old": {
+              "א": "מפטיר",
+              "ב0": "בחֻקֹתי",
+              "ב3": "מפטיר",
+              "ג0": "בהר–בחֻקֹתי",
+              "ג3": "מפטיר"
+            },
+            "new": {
+              "א": "מפטיר",
+              "ב0": "בחֻקֹתי",
+              "ב3": "מפטיר",
+              "ג0": "בהר–בחֻקֹתי",
+              "ג3": "מפטיר"
+            }
+          },
+          "evidence": [
+            {
+              "kind": "he-wikisource-diff",
+              "url": "https://he.wikisource.org/w/index.php?title=%D7%95%D7%99%D7%A7%D7%A8%D7%90%20%D7%9B%D7%96%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3105708&oldid=2987703"
+            }
+          ]
+        }
+      ]
     },
     {
       "book": "Deuter",
