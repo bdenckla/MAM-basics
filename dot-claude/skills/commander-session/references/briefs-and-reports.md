@@ -44,6 +44,9 @@ section "Task prompts and handoffs" and carries, in this order:
      final message, by number and question, and Ben can talk to it directly. The child asks Ben
      itself about a follow-up it could do in its own clone, and sends the commander by SendMessage
      anything it wants scheduled, not only in its report.
+   - **Another session's need:** the child sends what another Claude session needs to that session
+     by SendMessage, or to the commander when its brief bars messaging that session; it never asks
+     Ben to pass anything on to a Claude session.
    - **An open decision** is put to Ben once, not carried from report to report.
    - **Release while waiting,** allocation rule 7 in `claude-desktop.md`, in full.
    - **Context:** past about 30% of its context with much left, the child carries on through
