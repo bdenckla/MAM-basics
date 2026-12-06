@@ -390,6 +390,12 @@ and Psalms 17:14 notes, `doc/sigil-decoding.md`, `doc/near-aleppo-avi-ketiv-inve
 and the intro-doc audit's translations. Other live spellings change when their text is next
 touched; dated records, receipts and executed plans keep their words.
 
+## "Song at the Sea," not "Song of the Sea"
+
+Ben, 2026-12-06, about df-tiqqun's design document: "I prefer "Song at the Sea" (note "at") or אז ישיר". Authored prose names the song
+of Exodus 15 "the Song at the Sea", or in Hebrew אז ישיר. Quotations, frozen inputs and code
+identifiers keep the name they have; other existing text changes when it is next edited.
+
 ## A doc-note's parts are doc-parts or clauses, never lines
 
 Ben's decision, 2026-10-30, about the parts of a MAM documentation note, a **doc-note**, that the
