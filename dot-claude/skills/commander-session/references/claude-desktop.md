@@ -77,10 +77,10 @@ something, never from memory:
 
 Allocation rules:
 
-1. A read-only task (research, a plan, a review) holds no clone. It runs as a subagent inside the
-   commander or, when Ben wants to talk to it, as a child in plan mode or under a two-phase brief,
-   which has the child assess holding no clone and ask the commander for one before its first
-   Git-impacting change. A plan is given a clone when it executes, not when it plans.
+1. A read-only task (research, a plan, a review) holds no clone. It runs as a child session, never
+   inside the commander: in plan mode or under a two-phase brief, which has the child assess
+   holding no clone and ask the commander for one before its first Git-impacting change. A plan is
+   given a clone when it executes, not when it plans.
 2. A writing task on one repository goes to the first free clone of it in the order GitRepos2,
    GitRepos5, GitRepos6, GitRepos. GitRepos still comes first when the task needs inputs that
    exist only there, such as untracked generators under `$HOME/GitRepos/MAM-basics/.novc/`. This
@@ -115,14 +115,14 @@ words, to leave it alone, so that the act happens once, not twice and not never.
   child's work.
 - **Start** with `start_session`. `initiation` is "user_asked" only for Ben's own words typed in
   the commander; a request relayed by a child, or one on a turn that another session's message or
-  an app event started, becomes an "own_initiative" card. `context` "fresh"; `effort` "max", read
-  back with `get_session` and mentioned to Ben only when it is not max; no `model`, and no cheaper
-  model for a subagent either; `use_worktree` false; the commander's permission mode, or "plan".
-  The clone's folder is the `cwd`. A child bound for GitRepos2, GitRepos5 or GitRepos6 starts in
-  the commander's folder and moves there with `change_directory` after the guard checks its brief
-  spells out. A child never
-  moves into a MAM-private clone: it works there by absolute paths from the MAM-basics clone it
-  holds or, holding none, from the commander's folder, where it writes nothing (`app-limits.md`).
+  an app event started, becomes an "own_initiative" card. `context` "fresh"; `effort` "xhigh", read
+  back with `get_session` and mentioned to Ben only when it is not xhigh; no `model`, and no
+  cheaper model for a subagent either; `use_worktree` false; the commander's permission mode, or
+  "plan". The clone's folder is the `cwd`. A child bound for GitRepos2, GitRepos5 or GitRepos6
+  starts in the commander's folder and moves there with `change_directory` after the guard checks
+  its brief spells out. A child never moves into a MAM-private clone: it works there by absolute
+  paths from the MAM-basics clone it holds or, holding none, from the commander's folder, where it
+  writes nothing (`app-limits.md`).
 - **Number:** every child's title begins with its number and a colon, the next in the commander's
   sequence, which the current-state note records. A successor takes a number of its own. A session
   that Ben starts himself takes its number when the commander adopts it, by `set_session_title`.

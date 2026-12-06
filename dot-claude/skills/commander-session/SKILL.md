@@ -38,6 +38,12 @@ before acting; do not repeat entry side effects merely because this skill was re
 - Delegate implementation; the commander's own writes go only to scratch space and its private
   state folder. A script worth keeping goes in that folder's `tools/`. Executors own changes,
   checks, commits and pushes in their assigned clones.
+- **Every task Ben asks for runs in a session,** a read-only one included, such as a check, a
+  search or a piece of research, however short: the commander starts a child for it and does none
+  of it itself, unless Ben says to. The commander's own work is coordination: placement, briefs,
+  checking children's work and keeping its records. Ben, 2026-12-06, after the commander checked
+  df-tiqqun's wording itself: "I certainly didn't mean for you to do that check in the commander"
+  and "although I didn't explicitly ask for a session, that should have been implicit".
 - Give each clone one writer at a time. Verify the live workers and Git state before placement
   and release; dirty files or unpushed work keep a clone occupied. A read-only task holds no clone.
 - Do not stop a child's turn, archive without Ben's request, dispatch Pages, or expose a link

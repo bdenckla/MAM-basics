@@ -119,9 +119,11 @@ section "Task prompts and handoffs" and carries, in this order:
 
 ## Grounds of the rules for starting and placing a child
 
-- **Effort max.** Ben, 2026-10-30: "I think you are launching sessions with only "high" effort but
-  I prefer "max"?" The same day, of a report line saying that a session had started at max effort:
-  "I consider that self-talk. Great that you took my instructions to heart, but you don't have to
+- **Effort xhigh,** one notch below max. Ben, 2026-12-06: "switch back to leaving new sessions at
+  opus, at our new 1-notch-lower-than-before effort of extra instead of max". Before that, effort
+  max: Ben, 2026-10-30: "I think you are launching sessions with only "high" effort but I prefer
+  "max"?" The same day, of a report line saying that a session had started at max effort: "I
+  consider that self-talk. Great that you took my instructions to heart, but you don't have to
   reassure me."
 - **No cheaper model.** Ben, 2026-10-30: "for someone with a subscription model (as opposed to API
   pricing) I don't see why one would ever use Haiku."
