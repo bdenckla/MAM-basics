@@ -45,10 +45,19 @@ lookup ccmp03ShevaNaCompatibility {
   sub sheva lowerdot by shevana;
 } ccmp03ShevaNaCompatibility;
 
-@legacy_vav_dagesh_lowerdot = [dagesh lowerdot];
+@qamats_qatans = [qamatsqatan qamatsqatan.metegqatan qamatsqatan.hafukh qamatsqatan.metegqatanhafukh];
+@xataf_qamats_marks = [xatafqamats xatafqamats.qatan xatafqamats.qatanhafukh];
+@wide_vows = [tsere segol patax qamats qubuts @qamats_qatans];  # wide but not xataf
+@xatafs = [xatafsegol xatafpatax @xataf_qamats_marks];
+@blw_vows = [@wide_vows @xatafs sheva shevana xiriq];
+@xolam_star = [xolam xolamxfv];
+@vows = [@blw_vows @xolam_star];
+@mics = [xatafsegol_meteg xatafpatax_meteg xatafqamats_meteg];  # mic = meteg inside [of] xataf [vowel]
+@vows_n_mics = [@vows @mics];
+@dagesh_lowerdot_n_vows_n_mics = [dagesh lowerdot @vows_n_mics];
 
-lookup ccmp03ProtectMamLowerDot {
-  lookupflag UseMarkFilteringSet @legacy_vav_dagesh_lowerdot;
+lookup ccmp03ProtectMamLowerDot {  # See "Note on the lower dot of Psalm 27:13"
+  lookupflag UseMarkFilteringSet @dagesh_lowerdot_n_vows_n_mics;
   sub vav dagesh lowerdot' lamed by lowerdot.no_xazaq;
 } ccmp03ProtectMamLowerDot;
 
@@ -141,15 +150,6 @@ lookup ccmp03RestoreMamLowerDot {
   topmeteg
   gereshacc gershayimacc
   shalshelet revia qarneypara pazer qadma ole iluy];
-@qamats_qatans = [qamatsqatan qamatsqatan.metegqatan qamatsqatan.hafukh qamatsqatan.metegqatanhafukh];
-@xataf_qamats_marks = [xatafqamats xatafqamats.qatan xatafqamats.qatanhafukh];
-@wide_vows = [tsere segol patax qamats qubuts @qamats_qatans];  # wide but not xataf
-@xatafs = [xatafsegol xatafpatax @xataf_qamats_marks];
-@blw_vows = [@wide_vows @xatafs sheva shevana xiriq];
-@xolam_star = [xolam xolamxfv];
-@vows = [@blw_vows @xolam_star];
-@mics = [xatafsegol_meteg xatafpatax_meteg xatafqamats_meteg];  # mic = meteg inside [of] xataf [vowel]
-@vows_n_mics = [@vows @mics];
 @shinfamily = [shin shindagesh shindagesh.xazaq trueshin trueshindagesh trueshindagesh.xazaq trueshingereshtg sin sindagesh sindagesh.xazaq];
 @finalkaffamily = [finalkaf finalkafdagesh finalkafdagesh.xazaq finalkafsheva finalkafqamats];
 @letters = [
@@ -897,6 +897,31 @@ feature kern {
 #    3: QUcPO, in mitachat & panay, giving QUPO
 #    4: UcM, an under-accent, CGJ, meteg, giving UM
 #    5: McV, meteg, CGJ, vowel, the "early meteg", giving MV
+
+########
+# Note on the lower dot of Psalm 27:13
+########
+# In lodot access, a lower dot (U+05C5) on a letter with a dagesh (U+05BC) selects dagesh
+# xazaq: ccmp03Dageshes joins the letter, the dagesh and the lower dot into the letter's
+# dagesh xazaq glyph. One MAM atom has that sequence with its plain meaning, the first atom
+# of Psalm 27:13: its vav has a shuruq dot, which is also U+05BC, a lower dot and an upper
+# dot (U+05C4), and its next letter is lamed. ccmp03ProtectMamLowerDot keeps that lower dot
+# from ccmp03Dageshes by renaming it lowerdot.no_xazaq, and ccmp03RestoreMamLowerDot gives
+# it its name back.
+# The rule's mark filtering set holds dagesh, lower dot and every vowel, so the rule looks
+# past the upper dot that stands between the lower dot and the lamed, as it would look past
+# an accent, and stops at a vowel. In MAM, every vav with dagesh xazaq before lamed has a
+# vowel of its own, which the shaper gives the font either before the lower dot (HarfBuzz's
+# order) or after it (the typed order, which Microsoft Word keeps).
+# Through 1.22 the set held only dagesh and lower dot, so the rule looked past that vowel
+# too, and such a vav kept an ordinary dagesh and a separate lower dot. The Torah has nine
+# atoms with such a vav, the first at Genesis 4:18, where the lower-dot spelling has vav,
+# dagesh, lower dot, qamats and then lamed.
+# Measured with HarfBuzz 15.0 on 2026-12-06, on the 59,400 distinct atoms to which MAM's
+# sheva-and-dagesh sidecar gives a sheva na or a dagesh xazaq: 39 of them have a vav with
+# dagesh xazaq before lamed, and since 1.23 the lower-dot spelling of all 39 shapes as
+# their Unicode 18 spelling does, in either order of the lower dot and the vowel; no other
+# atom's shaping changed from 1.22 to 1.23, in either spelling.
 
 ########
 # Note on the general below-mark chain
