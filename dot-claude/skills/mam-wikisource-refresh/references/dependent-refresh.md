@@ -189,7 +189,7 @@ them. Approval of the refresh approves nothing that they protect.
    changes the named releases that hold its entries; an ordinary refresh changes no record.
 8. **Shewa and dagesh sidecar entries.** `phonetic-mam-export` matches both sidecars to MAM:
    first the projected sidecar, `in/sheva-dagesh-sidecar/`, against MAM's projection, then the
-   source-shaped sidecar, `in/sheva-dagesh-sidecar-source/`, against MAM-parsed plus. It stops
+   source-shaped sidecar, `Sheva-dagesh-sidecar/`, against MAM-parsed plus. It stops
    at the first sidecar with entries that no longer match, and lists each such entry with its
    verse, its position, the recorded form, MAM's current form and a suggested position when the
    match is unique: an atom position in the projected sidecar, a path and offset in the

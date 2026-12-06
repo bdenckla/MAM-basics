@@ -2,7 +2,7 @@
 
 The Python and JavaScript clients supply shewa and dagesh distinctions in a
 complete MAM-parsed-plus verse using its entries from the
-[source-shaped sidecar](../in/sheva-dagesh-sidecar-source/README.md).
+[source-shaped sidecar](../Sheva-dagesh-sidecar/README.md).
 
 ## JavaScript interface
 
@@ -12,7 +12,7 @@ browser with `structuredClone`. The module has no third-party
 dependencies. Start with MAM-parsed-plus and sidecar JSON from the same revision.
 In this example, `parsedBook` is the parsed
 [Genesis JSON](../MAM-parsed/plus/A1-Genesis.json) and `sidecarBook` is the parsed
-[Genesis sidecar](../in/sheva-dagesh-sidecar-source/A1-Genesis.json).
+[Genesis sidecar](../Sheva-dagesh-sidecar/A1-Genesis.json).
 
 ```js
 import {applySds} from "./sds.mjs";
@@ -165,7 +165,7 @@ the command below checks the copy in `js/`; to check your application's copy,
 put the checker beside it.
 
 ```powershell
-node js/check-sds-golden.mjs .novc/sds-all/sds-golden-v2.ndjson in/sheva-dagesh-sidecar-source
+node js/check-sds-golden.mjs .novc/sds-all/sds-golden-v2.ndjson Sheva-dagesh-sidecar
 ```
 
 The checker reports the verse count when every case matches. On a difference

@@ -68,7 +68,7 @@ def _unique_object(pairs):
 
 
 def source_directory():
-    return paths.repo_root() / "in/sheva-dagesh-sidecar-source"
+    return paths.repo_root() / "Sheva-dagesh-sidecar"
 
 
 def read_book(book, directory=None):

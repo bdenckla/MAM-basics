@@ -91,7 +91,7 @@ Run the repository's `py/main_phonetic_mam.py` entry point from MAM-basics:
 - `export` regenerates the public display books from MAM-parsed plus and the
   [maintained shewa and dagesh sidecar](../in/sheva-dagesh-sidecar/README.md).
   It validates the tracked examples, and matches that sidecar and the
-  [source-shaped sidecar](../in/sheva-dagesh-sidecar-source/README.md) against MAM.
+  [source-shaped sidecar](../Sheva-dagesh-sidecar/README.md) against MAM.
 - `render` reads this public product, its stylesheet and script in
   `py/phonetic_mam/assets/`, the five example images in
   `in/phonetic-mam-images/`, and the site's Taamey D font in `gh-pages/woff2/`

@@ -48,6 +48,7 @@ _SCANNED_PRODUCT_DIRS = (
     "MAM-OSIS",
     "MAM-morphhb",
     "Phonetic-MAM",
+    "Sheva-dagesh-sidecar",
     "Yeivin-ITM",
     "out/near-aleppo",
 )
