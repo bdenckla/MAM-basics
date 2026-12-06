@@ -29,6 +29,11 @@ MAM-parsed plus and checks the Phonetic MAM release.
 ./.venv/Scripts/python.exe py/main_phonetic_mam.py check
 ~~~
 
+The Phonetic MAM `export`, which the mega runs, validates the entries in the
+same way before it writes. Both commands list every entry that no longer
+matches, with its verse, path, offset, stored form and MAM's current form, and
+suggest a new address when exactly one other atom in the verse matches.
+
 If a verse changes, compare its stored form and location with MAM. Move an
 entry when only its location changes. Preserve its distinctions when the
 correspondence is unambiguous, and review any newly changed dependency or

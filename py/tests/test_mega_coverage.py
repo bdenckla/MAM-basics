@@ -249,7 +249,7 @@ NOT_IN_MEGA: dict[str, str] = {
         "Read-only validation of the release and of both shewa/dagesh sidecars."
         " py/tests/test_phonetic_display_release.py exercises the same closed release"
         " validator, py/tests/test_sds_source.py applies both sidecars to every verse,"
-        " and the mega's phonetic-mam-export step validates the projected sidecar."
+        " and the mega's phonetic-mam-export step validates both sidecars."
     ),
     "py/main_phonetic_mam.py compute": "Ben approved this transient stdin/stdout calculation interface on 2026-10-01; it is a caller-driven service, not a product regeneration step. See doc/phonetic-mam-compute.md.",
     "py/main_phonetic_mam.py export-examples": (

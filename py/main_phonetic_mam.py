@@ -2,7 +2,7 @@
 
 Subcommands:
     export
-        Regenerate the public display books from MAM and the sidecar.
+        Match both sidecars to MAM and regenerate the public display books.
     render
         Render the tracked public display release, without private inputs.
     check
