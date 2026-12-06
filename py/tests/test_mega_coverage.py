@@ -214,6 +214,12 @@ _MORPHHB_ON_MAM_ON_ICE = (
 # naming it otherwise, so a stale reason cannot outlive the step that ended it.
 # ---------------------------------------------------------------------------
 NOT_IN_MEGA: dict[str, str] = {
+    "py/main_aliyot_hebcal.py": (
+        "An on-demand check that fetches hebcal's leyning data from the network on every"
+        " run and writes nothing.  Ben's decision of 2026-12-06: '1C vendor nothing; only"
+        " run the check on demand; if I accepted a proposal for a regular check, I did not"
+        " mean to.'  Recorded in py/main_aliyot_hebcal.py's docstring."
+    ),
     "py/main_bhla_teaser.py": (
         "Claude-written proposal, not yet reviewed by Ben: each run publishes a new state"
         " of MAM-private's BHLA reader, a Psalms extract of it, in gh-pages/bhla/, and Ben"
