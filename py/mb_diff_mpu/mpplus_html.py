@@ -24,7 +24,7 @@ from collections import Counter
 import unicodedata
 
 from mb_cmn.new_york_time import labelled
-from mb_diff_mpu import mpplus_credits, mpplus_json, mpplus_labels
+from mb_diff_mpu import mpplus_breaks, mpplus_credits, mpplus_json, mpplus_labels
 from mb_diff_mpu.grapheme_diff import char_diff_spans
 from mb_diff_mpu.mpplus_structure import template_name_multiset_delta
 from mb_diff_mpu.describe_diff import describe_change, add_name_tooltips
@@ -176,6 +176,16 @@ def _label_credits(diff):
     )
 
 
+def _break_credits(diff):
+    """The credit records of a break card: those its JSON entry holds."""
+    records = diff.get("credit_records", ())
+    if not records:
+        return []
+    return mpplus_credits.entry_records(
+        records, mpplus_json._serialize_break_entry(diff)
+    )
+
+
 def _format_template_name_changes(names):
     """Format template-name deltas, collapsing duplicates as xN counts."""
     counts = Counter(names)
@@ -196,13 +206,18 @@ def _note_bodies(notes):
 def _expand_diffs(diffs):
     """Expand multi-change verse diffs into one diff per contiguous change group.
 
-    A division-label entry is one card as it stands.
+    A division-label entry or a break entry is one card as it stands.
     """
     expanded = []
     for diff in diffs:
         if "label_change" in diff:
             out = dict(diff)
             out["card_credits"] = _label_credits(diff)
+            expanded.append(out)
+            continue
+        if "break_change" in diff:
+            out = dict(diff)
+            out["card_credits"] = _break_credits(diff)
             expanded.append(out)
             continue
         if not diff["text_changed"]:
@@ -423,32 +438,35 @@ def _division_label_html(label, content):
     raise ValueError(f"unclassified division label {label!r}")
 
 
+def _entry_card_opening(diff, words, card_id):
+    """The first two lines of a division-label or break card: its opening tag, and its
+    verse-ref line, which ends with the change in words."""
+    cat = diff["category"]
+    label, _ = CATEGORY_INFO.get(cat, (cat, "#888"))
+    ref = ref_str(diff)
+    mwd_href = mam_with_doc_href(diff["book"], diff["chapter"], diff["verse"])
+    ws_url = wikisource_url(diff["book"], diff["chapter"])
+    desc_html = f' <span class="change-desc">&mdash; {_esc(words)}</span>'
+    id_attr = "" if card_id is None else f' id="{_esc(card_id)}"'
+    return [
+        f'<div class="diff-card"{id_attr} data-categories="{_esc(cat)}">',
+        f'<div class="verse-ref"><span class="ref-text">{_esc(ref)}'
+        f' <a class="ref-link" href="{_esc(mwd_href)}" target="_blank" rel="noopener">MwD</a>'
+        f' <a class="ref-link" href="{_esc(ws_url)}" target="_blank" rel="noopener">WS</a>'
+        f"</span>"
+        f'<span class="cat-badge cat-{cat}">{_esc(label)}</span>'
+        f"{desc_html}</div>",
+    ]
+
+
 def _render_label_card(diff, card_id=None):
     """A division-label entry's card: the verse, the change in words, and the label.
 
     A moved label is shown once, as it now stands; any other change shows the label's old
     side and new side, as a body card shows its forms.
     """
-    cat = diff["category"]
-    label, _ = CATEGORY_INFO.get(cat, (cat, "#888"))
-    ref = ref_str(diff)
-    mwd_href = mam_with_doc_href(diff["book"], diff["chapter"], diff["verse"])
-    ws_url = wikisource_url(diff["book"], diff["chapter"])
     change = diff["label_change"]
-    desc_html = (
-        f' <span class="change-desc">&mdash;'
-        f" {_esc(mpplus_labels.describe(change))}</span>"
-    )
-    id_attr = "" if card_id is None else f' id="{_esc(card_id)}"'
-    lines = [f'<div class="diff-card"{id_attr} data-categories="{_esc(cat)}">']
-    lines.append(
-        f'<div class="verse-ref"><span class="ref-text">{_esc(ref)}'
-        f' <a class="ref-link" href="{_esc(mwd_href)}" target="_blank" rel="noopener">MwD</a>'
-        f' <a class="ref-link" href="{_esc(ws_url)}" target="_blank" rel="noopener">WS</a>'
-        f"</span>"
-        f'<span class="cat-badge cat-{cat}">{_esc(label)}</span>'
-        f"{desc_html}</div>"
-    )
+    lines = _entry_card_opening(diff, mpplus_labels.describe(change), card_id)
     kind = change["kind"]
     new_html = _division_label_html(change["label"], change["new"])
     if kind == "moved":
@@ -473,9 +491,49 @@ def _render_label_card(diff, card_id=None):
     return "\n".join(lines)
 
 
+def _marker_html(marker):
+    """One marker of a section break: its words, then its template's name, which keeps the
+    surrounding font in a ``<bdi>``, as unpointed Hebrew does; a titled marker's title
+    comes between them, as ``_label_value_html`` gives it."""
+    words = _esc(mpplus_breaks.marker_words(marker))
+    if marker == mpplus_breaks.PLAIN_SPACE:
+        return words
+    name_html = f"<bdi>{_esc(marker[0])}</bdi>"
+    if len(marker) == 1:
+        return f"{words} ({name_html})"
+    return f"{words}, {_label_value_html(marker[1])} ({name_html})"
+
+
+def _break_html(side):
+    """One side of a break card: the break's markers, or the verse's absence."""
+    if side is None:
+        return "no such verse"
+    held = mpplus_breaks.break_from_json(side, "a side of a break card")
+    return "; ".join(_marker_html(marker) for marker in held)
+
+
+def _render_break_card(diff, card_id=None):
+    """A break entry's card: the verse, the change in words, and the break's old side and
+    new side, as a body card shows its forms."""
+    change = diff["break_change"]
+    lines = _entry_card_opening(diff, mpplus_breaks.describe(change), card_id)
+    lines.append(
+        '<div class="change-display">'
+        f'<span class="old-side">{_break_html(change["old"])}</span>'
+        '<span class="arrow">&rarr;</span>'
+        f'<span class="new-side">{_break_html(change["new"])}</span>'
+        "</div>"
+    )
+    lines.extend(credit_line_html(credit) for credit in diff.get("card_credits", ()))
+    lines.append("</div>")
+    return "\n".join(lines)
+
+
 def _render_card(diff, card_id=None):
     if "label_change" in diff:
         return _render_label_card(diff, card_id)
+    if "break_change" in diff:
+        return _render_break_card(diff, card_id)
     cat = diff["category"]
     label, _ = CATEGORY_INFO.get(cat, (cat, "#888"))
     ref = ref_str(diff)
@@ -671,7 +729,7 @@ def write_report(
         subtitle_table,
         '<p class="subtitle">Includes changes to the selected body text, template '
         "structure, qere alternatives, alternatives with the stress helper, aliyah "
-        "labels with their parashah names, and seder labels.</p>",
+        "labels with their parashah names, seder labels, and section breaks.</p>",
         '<h2 id="summary">Summary by category</h2>',
         _render_summary_table(counts, total),
         '<h2 id="diffs">Changes (reading order)</h2>',

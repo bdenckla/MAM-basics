@@ -7,7 +7,9 @@ report generation so incomplete descriptions fail loudly.
 
 It verifies body diffs only.  A division-label entry, one with a ``label_change``
 field, has its own check: ``mpplus_labels.label_entries`` applies a book39's label
-entries to its old labels and raises unless that gives its new labels exactly.
+entries to its old labels and raises unless that gives its new labels exactly.  A
+break entry, one with a ``break_change`` field, has the like check of
+``mpplus_breaks.break_entries``.
 
 Exports:
     verify_all  — verify a list of classified diffs
@@ -46,6 +48,8 @@ def verify_diff(diff):
         raise ValueError(
             f"{_ref(diff)} is a division-label entry, which mpplus_labels checks"
         )
+    if "break_change" in diff:
+        raise ValueError(f"{_ref(diff)} is a break entry, which mpplus_breaks checks")
     old_text = diff["old_text"]
     new_text = diff["new_text"]
     old_ep = diff["old_ep"]
@@ -121,8 +125,9 @@ def verify_diff(diff):
 def verify_all(diffs, *, quiet=False):
     """Verify all classified body diffs.  Returns a list of VerificationErrors.
 
-    Skips each division-label entry: ``mpplus_labels.label_entries`` checked it
-    when it made it, as the module docstring says.
+    Skips each division-label entry and each break entry: ``mpplus_labels.label_entries``
+    or ``mpplus_breaks.break_entries`` checked it when it made it, as the module
+    docstring says.
 
     Does not raise — collects all failures so the pipeline can report
     them together rather than stopping at the first.
@@ -130,7 +135,7 @@ def verify_all(diffs, *, quiet=False):
     errors = []
     checked = 0
     for diff in diffs:
-        if "label_change" in diff:
+        if "label_change" in diff or "break_change" in diff:
             continue
         checked += 1
         try:

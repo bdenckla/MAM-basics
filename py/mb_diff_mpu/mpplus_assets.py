@@ -29,6 +29,7 @@ CATEGORY_INFO = {
     "template-change": ("Template change", "#795548"),
     "misc": ("Miscellaneous", "#37474f"),
     "division-label": ("Division label", "#827717"),
+    "section-break": ("Section break", "#3949ab"),
 }
 
 

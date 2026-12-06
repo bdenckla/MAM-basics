@@ -22,7 +22,9 @@ back also checks the page's links: generation stops unless the report has a card
 that the page links, and that card carries the record's credit line. A change credited by its
 templates has no forms on its card, and the page shows the templates added and removed. A
 change to a division label, credited by its ``label_change``, is shown in words, as its
-card's description says it, such as "Aliyah label moved here from 27:31".
+card's description says it, such as "Aliyah label moved here from 27:31". A change to a
+section break, credited by its ``break_change``, is shown as its card's change-display line
+shows it, the break's old side and new side in words.
 
 Like its siblings mpplus_html.py and mpplus_index.py, this builds HTML by string assembly;
 mpplus_html.py's module docstring gives the reason.
@@ -46,8 +48,9 @@ def _read_card(lines, report, credit):
 
     Return the card's line number and its change-display line, or None for a card that
     has none. The card's lines are its opening tag, which holds its id; its verse-ref line;
-    its change-display line, when its text changed or it shows a division label; and then
-    a credit line for each of its credits, which must include this record's.
+    its change-display line, when its text changed or it shows a division label or a
+    section break; and then a credit line for each of its credits, which must include this
+    record's.
     """
     card_id = mpplus_credits.card_id(credit)
     opening = f'{_CARD_OPENING}{card_id}" '
@@ -91,9 +94,9 @@ def _template_names(names):
 
 
 def _shown(credit, forms, report):
-    """What the page shows of a credited change: its card's forms, its templates, or the
-    words of its division-label card's description."""
-    if credit.change is not None:
+    """What the page shows of a credited change: its card's forms, its templates, the
+    words of its division-label card's description, or its break card's two sides."""
+    if credit.change is not None or credit.break_change is not None:
         if forms is None:
             raise mpplus_credits.CreditError(
                 f"contributors.html: the card of {credit.describe()} in {report}.html"

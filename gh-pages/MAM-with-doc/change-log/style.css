@@ -29,6 +29,7 @@
   --cat-template-change: #795548;
   --cat-misc: #37474f;
   --cat-division-label: #827717;
+  --cat-section-break: #3949ab;
 }
 .subtitle { color: var(--muted-text); font-size: .9rem; margin-bottom: 1.5rem; }
 table.subtitle {
@@ -158,6 +159,7 @@ ruby.kq-pair rt {
 .cat-template-change { background: var(--cat-template-change); }
 .cat-misc { background: var(--cat-misc); }
 .cat-division-label { background: var(--cat-division-label); }
+.cat-section-break { background: var(--cat-section-break); }
 @font-face {
     font-family: "Taamey D WOFF2";
     src: url("../../woff2/Taamey_D.woff2");

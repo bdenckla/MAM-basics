@@ -1,11 +1,12 @@
 """
-Load MAM-parsed-plus JSON from git revisions and compare each verse's body and its
-division labels.
+Load MAM-parsed-plus JSON from git revisions and compare each verse's body, its division
+labels and its section break.
 
 A verse is ``[column 0, column 1, column 2]``. Column 2, the EP column, is the body, whose
 flattened text, template structure and alternatives ``_diff_ep`` compares. Column 1, the
 location column, holds the verse's aliyah and seder labels, which ``mpplus_labels``
-compares. Column 0 is not compared.
+compares. Column 0, the verse separator, holds the verse's section break, which
+``mpplus_breaks`` compares.
 
 Exports:
     diff_all_books — compare all books between two revisions
@@ -13,7 +14,7 @@ Exports:
 
 import json
 
-from mb_diff_mpu import mpplus_labels, mpplus_revisions
+from mb_diff_mpu import mpplus_breaks, mpplus_labels, mpplus_revisions
 from mb_cmn import template_names as tmpln
 from mb_cmn import ws_tmpl2
 from mb_diff_mpu.mpplus_file_matching import (
@@ -35,7 +36,7 @@ from mb_diff_mpu.mpplus_structure import (
 )
 
 _DROP = object()
-# Keys of the pseudo-verses, which neither the body nor the label comparison reads.
+# Keys of the pseudo-verses, which no comparison reads.
 _PSEUDO_VERSE_KEYS = ("0", "תתת")
 
 
@@ -153,11 +154,12 @@ def _diff_one_file(old_json, new_json, canonical_stem, old_rev, new_rev):
     Handles both old format (Hebrew numeral keys) and new format (numeric keys),
     including chapters and verses present at only one revision.
 
-    Each verse's column 2, its body, goes to ``_diff_ep``, and its column 1, the location
-    column, to ``mpplus_labels.verse_labels``; ``mpplus_labels.label_entries`` then
-    compares each book39's division labels. Column 0 is not compared. Returns each book39's
-    body diffs and label entries in reading order: within a verse, the body diff first,
-    then the label entries.
+    Each verse's column 2, its body, goes to ``_diff_ep``; its column 1, the location
+    column, to ``mpplus_labels.verse_labels``; and its column 0, the verse separator, to
+    ``mpplus_breaks.verse_break``. ``mpplus_labels.label_entries`` then compares each
+    book39's division labels, and ``mpplus_breaks.break_entries`` its section breaks.
+    Returns each book39's body diffs, break entries and label entries in reading order, as
+    ``_in_reading_order`` says.
     """
     diffs = []
     book39_ids = book39_ids_for_stem(canonical_stem)
@@ -181,13 +183,15 @@ def _diff_one_file(old_json, new_json, canonical_stem, old_rev, new_rev):
         body_diffs = []
         old_labels = {}
         new_labels = {}
+        old_breaks = {}
+        new_breaks = {}
         for chapter in sorted(old_chapters.keys() | new_chapters.keys()):
             old_verses_raw = old_chapters.get(chapter, {})
             new_verses_raw = new_chapters.get(chapter, {})
-            _require_no_pseudo_verse_labels(
+            _require_no_pseudo_verse_columns(
                 old_verses_raw, f"{old_rev} {book39id} {chapter}"
             )
-            _require_no_pseudo_verse_labels(
+            _require_no_pseudo_verse_columns(
                 new_verses_raw, f"{new_rev} {book39id} {chapter}"
             )
             old_verses = _normalized_key_mapping(
@@ -209,44 +213,60 @@ def _diff_one_file(old_json, new_json, canonical_stem, old_rev, new_rev):
                 if diff is not None:
                     body_diffs.append(diff)
                 if old_verse is not None:
+                    where = f"{old_rev} {book39id} {chapter}:{verse}"
                     old_labels[(chapter, verse)] = mpplus_labels.verse_labels(
-                        old_verse[1], f"{old_rev} {book39id} {chapter}:{verse}"
+                        old_verse[1], where
+                    )
+                    old_breaks[(chapter, verse)] = mpplus_breaks.verse_break(
+                        old_verse[0], where
                     )
                 if new_verse is not None:
+                    where = f"{new_rev} {book39id} {chapter}:{verse}"
                     new_labels[(chapter, verse)] = mpplus_labels.verse_labels(
-                        new_verse[1], f"{new_rev} {book39id} {chapter}:{verse}"
+                        new_verse[1], where
+                    )
+                    new_breaks[(chapter, verse)] = mpplus_breaks.verse_break(
+                        new_verse[0], where
                     )
         label_entries = mpplus_labels.label_entries(book39id, old_labels, new_labels)
-        diffs.extend(_in_reading_order(body_diffs, label_entries))
+        break_entries = mpplus_breaks.break_entries(book39id, old_breaks, new_breaks)
+        diffs.extend(_in_reading_order(body_diffs, break_entries, label_entries))
     return diffs
 
 
-def _require_no_pseudo_verse_labels(verses_raw, context):
-    """Raise if a pseudo-verse of a chapter has anything in its location column.
+def _require_no_pseudo_verse_columns(verses_raw, context):
+    """Raise if a pseudo-verse of a chapter has anything in its column 0 or its location
+    column.
 
     The body comparison skips the pseudo-verses ``0`` and ``תתת``
-    (``_normalize_key_to_int``), and so does the label comparison, so a division label
-    there would go unreported. Measured on 2026-12-06, none of the eight states that the
-    change log compares, its seven release boundaries and HEAD, has a pseudo-verse at all.
+    (``_normalize_key_to_int``), and so do the label and break comparisons, so a division
+    label or a section break there would go unreported. Measured on 2026-12-06, none of the
+    eight states that the change log compares, its seven release boundaries and HEAD, has a
+    pseudo-verse at all.
     """
     for key in _PSEUDO_VERSE_KEYS:
         verse = verses_raw.get(key)
-        if verse is not None and verse[1]:
-            raise ValueError(
-                f"{context}: the pseudo-verse {key!r} has a location column, which no"
-                f" comparison reads: {verse[1]!r}"
-            )
+        if verse is None:
+            continue
+        for column, name in ((0, "column 0"), (1, "location column")):
+            if verse[column]:
+                raise ValueError(
+                    f"{context}: the pseudo-verse {key!r} has a {name}, which no"
+                    f" comparison reads: {verse[column]!r}"
+                )
 
 
-def _in_reading_order(body_diffs, label_entries):
-    """A book39's body diffs and label entries, merged in reading order.
+def _in_reading_order(body_diffs, break_entries, label_entries):
+    """A book39's body diffs, break entries and label entries, merged in reading order.
 
-    Both come in reading order. Within a verse the body diff goes first, then the label
+    Each comes in reading order. Within a verse the break entry goes first, since column 0
+    separates the verse from the one before it; then the body diff; then the label
     entries, in the order ``mpplus_labels.label_entries`` gives them.
     """
-    keyed = [((diff["chapter"], diff["verse"], 0), diff) for diff in body_diffs]
+    keyed = [((entry["chapter"], entry["verse"], 0), entry) for entry in break_entries]
+    keyed.extend(((diff["chapter"], diff["verse"], 1), diff) for diff in body_diffs)
     keyed.extend(
-        ((entry["chapter"], entry["verse"], 1), entry) for entry in label_entries
+        ((entry["chapter"], entry["verse"], 2), entry) for entry in label_entries
     )
     keyed.sort(key=lambda item: item[0])
     return [item for _, item in keyed]
@@ -360,8 +380,9 @@ def diff_all_books(old_rev, new_rev):
     to its canonical OSDF-24 stem before pairing.
 
     Returns a list of diff dicts, sorted in reading order: the body diffs of
-    ``_diff_ep`` and the division-label entries of ``mpplus_labels``, which a
-    ``label_change`` field tells apart.
+    ``_diff_ep``, the division-label entries of ``mpplus_labels``, which a
+    ``label_change`` field tells apart, and the break entries of ``mpplus_breaks``, which a
+    ``break_change`` field tells apart.
     """
     old_files = _list_plus_files(old_rev)
     new_files = _list_plus_files(new_rev)

@@ -1,6 +1,7 @@
 """
 Serialize classified MAM-parsed-plus diffs to JSON (pre-expansion form): the body
-diffs and the division-label entries of ``mpplus_labels``.
+diffs, the division-label entries of ``mpplus_labels`` and the break entries of
+``mpplus_breaks``.
 
 Exports:
     write_json  — write the JSON diff file
@@ -58,10 +59,27 @@ def _serialize_label_entry(d):
     return out
 
 
+def _serialize_break_entry(d):
+    """Build the JSON-serializable dict for one break entry."""
+    out = {
+        "book": d["book"],
+        "chapter": d["chapter"],
+        "verse": d["verse"],
+        "category": d["category"],
+        "break_change": d["break_change"],
+    }
+    credited = mpplus_credits.entry_records(d.get("credit_records", ()), out)
+    if credited:
+        out["credits"] = [mpplus_credits.serialize(credit) for credit in credited]
+    return out
+
+
 def _serialize_diff(d):
     """Build the JSON-serializable dict for one diff."""
     if "label_change" in d:
         return _serialize_label_entry(d)
+    if "break_change" in d:
+        return _serialize_break_entry(d)
     out = {
         "book": d["book"],
         "chapter": d["chapter"],
@@ -139,10 +157,19 @@ def write_json(diffs, old_label, new_label, out_path):
     ``mpplus_labels.ALIYAH_FIELD_KEYS`` gives, or a seder label's string. ``old``
     is null for an added label and ``new`` for a removed one, and a moved label's
     two are equal. It can have ``credits`` too.
+
+    A break entry, one per verse whose section break, its column 0 without notes,
+    changed, has the category ``section-break`` and, in place of the body fields, a
+    ``break_change`` object: ``old`` and ``new``, the break before and after, each a
+    list written as the current format of MAM-parsed/plus writes column 0, of
+    ``"__"``, a plain space, and of templates, each with its ``tmpl_name`` and,
+    for a template whose parameter 1 is a title, ``tmpl_params``; or null for a
+    verse absent at that revision. ``mpplus_breaks`` says which templates a break
+    holds. It can have ``credits`` too.
     """
     expanded = []
     for diff in diffs:
-        if "label_change" in diff:
+        if "label_change" in diff or "break_change" in diff:
             expanded.append(diff)
             continue
         if diff["text_changed"]:

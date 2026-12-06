@@ -2,10 +2,11 @@
 """Compare two git revisions of MAM-parsed-plus/ JSON and generate an HTML
 diff report with category filtering.
 
-The report compares each verse's body, its EP column, and its division labels, the
-aliyah and seder labels of its location column. mb_diff_mpu/mpplus_extract.py
-compares the body; mb_diff_mpu/mpplus_labels.py compares the labels, and says why
-it compares no note on a label. Column 0 of a verse is not compared.
+The report compares each verse's body, its EP column; its division labels, the
+aliyah and seder labels of its location column; and its section break, its column
+0. mb_diff_mpu/mpplus_extract.py compares the body; mb_diff_mpu/mpplus_labels.py
+compares the labels and mb_diff_mpu/mpplus_breaks.py the breaks, and each of the two
+says that it compares no note.
 
 Usage:
     .venv/Scripts/python.exe py/main_diff.py mpplus

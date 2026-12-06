@@ -6,10 +6,12 @@ Ben's word: his decisions of 2026-11-19, which ``doc/PLAN-change-log-credits.md`
 record names a contributor, a verse, exactly one selector of the change it credits, its
 evidence, and when and on what basis it was recorded. The selectors are ``change``, equal to
 one of a change-log entry's ``changes`` pairs; ``templates``, equal to a structural entry's
-``templates_added`` and ``templates_removed``; and ``label_change``, equal, compared as JSON
-values, to a division-label entry's ``label_change``, which ``mpplus_labels`` describes. The
-keys, the selectors, a ``label_change``'s labels, kinds and fields, and the evidence kinds
-are closed: anything else raises.
+``templates_added`` and ``templates_removed``; ``label_change``, equal, compared as JSON
+values, to a division-label entry's ``label_change``, which ``mpplus_labels`` describes; and
+``break_change``, equal, compared as JSON values, to a break entry's ``break_change``, which
+``mpplus_breaks`` describes. The keys, the selectors, a ``label_change``'s labels, kinds and
+fields, a ``break_change``'s markers, and the evidence kinds are closed: anything else
+raises.
 
 ``generate_report`` gives each diff the records at its verse, whatever the entry point, so
 that a standalone report and the published one agree. ``mpplus_json`` then lists on an entry
@@ -47,7 +49,7 @@ from mb_cmn.he_wikisource_url import (
     he_permanent_section_url,
 )
 from mb_cmn.mam_google_sheet_url import changes_tab_row_url
-from mb_diff_mpu import mpplus_labels
+from mb_diff_mpu import mpplus_breaks, mpplus_labels
 
 CREDITS_JSON = paths.repo_root() / "in" / "mam-change-log-credits.json"
 
@@ -56,8 +58,9 @@ _CONTRIBUTOR_KEYS = frozenset({"name", "user_page"})
 _RECORD_KEYS = frozenset(
     {"contributor", "book", "chapter", "verse", "evidence", "recorded"}
 )
-_SELECTORS = frozenset({"change", "templates", "label_change"})
+_SELECTORS = frozenset({"change", "templates", "label_change", "break_change"})
 _LABEL_CHANGE_KEYS = frozenset({"label", "kind", "old", "new"})
+_BREAK_CHANGE_KEYS = frozenset({"old", "new"})
 _RECORDED_KEYS = frozenset({"on", "basis"})
 _EVIDENCE_KEYS = {
     "he-wikisource-section": frozenset({"kind", "page", "oldid", "section"}),
@@ -81,12 +84,14 @@ class Credit:
 
     ``number`` is the record's one-based position in the file. ``evidence`` holds, for each
     piece of evidence, its kind, the label of its link on a card, and its URL. Exactly one
-    of ``change``, ``templates`` and ``label_change`` is not None. ``label_change`` is held
-    hashable, for the duplicate check of ``load_credits``, as ``(label, kind, from, old,
-    new)``: ``from`` is a moved label's ``(chapter, verse)`` and otherwise None, and ``old``
-    and ``new`` are each None, a seder label's string, or an aliyah label's fields as
-    ``(key, value)`` pairs in ``mpplus_labels.ALIYAH_FIELD_KEYS`` order.
-    ``label_change_json`` gives it as a change log's JSON writes it.
+    of ``change``, ``templates``, ``label_change`` and ``break_change`` is not None.
+    ``label_change`` is held hashable, for the duplicate check of ``load_credits``, as
+    ``(label, kind, from, old, new)``: ``from`` is a moved label's ``(chapter, verse)`` and
+    otherwise None, and ``old`` and ``new`` are each None, a seder label's string, or an
+    aliyah label's fields as ``(key, value)`` pairs in ``mpplus_labels.ALIYAH_FIELD_KEYS``
+    order. ``break_change`` is held as ``(old, new)``, each None or a break as
+    ``mpplus_breaks`` holds it. ``label_change_json`` and ``break_change_json`` give them
+    as a change log's JSON writes them.
     """
 
     number: int
@@ -99,6 +104,7 @@ class Credit:
     change: tuple[str, str] | None
     templates: tuple[tuple[str, ...], tuple[str, ...]] | None
     label_change: tuple | None
+    break_change: tuple | None
     evidence: tuple[tuple[str, str, str], ...]
 
     def label_change_json(self):
@@ -113,6 +119,16 @@ class Credit:
         out["new"] = _label_content_json(label, new)
         return out
 
+    def break_change_json(self):
+        """The record's ``break_change`` as a break entry holds it, or None."""
+        if self.break_change is None:
+            return None
+        old, new = self.break_change
+        return {
+            "old": mpplus_breaks.break_json(old),
+            "new": mpplus_breaks.break_json(new),
+        }
+
     def describe(self):
         """Name the record for a message."""
         if self.change is not None:
@@ -125,6 +141,9 @@ class Credit:
             selector = f"{label} label {kind}"
             if source is not None:
                 selector += f" from {source[0]}:{source[1]}"
+        elif self.break_change is not None:
+            old, new = self.break_change
+            selector = f"section break {old} to {new}"
         else:
             raise AssertionError(f"record {self.number} has no selector")
         return (
@@ -284,13 +303,32 @@ def _label_change(value, where):
     return label, kind, source, old, new
 
 
+def _break_side(value, where):
+    """One side of a ``break_change``, held: None, or a break as ``mpplus_breaks`` holds
+    it."""
+    try:
+        return mpplus_breaks.break_from_json(value, where)
+    except ValueError as error:
+        raise CreditError(f"{CREDITS_JSON.name}: {error}") from error
+
+
+def _break_change(value, where):
+    """A record's ``break_change``, validated and held as ``Credit.break_change`` says."""
+    _require_keys(value, _BREAK_CHANGE_KEYS, where)
+    old = _break_side(value["old"], f"{where}'s old")
+    new = _break_side(value["new"], f"{where}'s new")
+    _require(old != new, f"{where} changes nothing")
+    return old, new
+
+
 def _credit(number, record, contributors):
     where = f"credit {number}"
     _require(isinstance(record, dict), f"{where} is not an object")
     selectors = _SELECTORS & set(record)
     _require(
         len(selectors) == 1,
-        f"{where} must have exactly one of change, templates and label_change",
+        f"{where} must have exactly one of change, templates, label_change and"
+        " break_change",
     )
     _require_keys(record, _RECORD_KEYS | selectors, where)
     ident = record["contributor"]
@@ -303,6 +341,7 @@ def _credit(number, record, contributors):
     change = None
     templates = None
     label_change = None
+    break_change = None
     if "change" in record:
         pair = record["change"]
         _require_keys(pair, ("old", "new"), f"{where}'s change")
@@ -323,6 +362,8 @@ def _credit(number, record, contributors):
         templates = (tuple(named["added"]), tuple(named["removed"]))
     elif "label_change" in record:
         label_change = _label_change(record["label_change"], f"{where}'s label_change")
+    elif "break_change" in record:
+        break_change = _break_change(record["break_change"], f"{where}'s break_change")
     else:
         raise AssertionError(f"{where} has no selector")
     evidence = record["evidence"]
@@ -350,6 +391,7 @@ def _credit(number, record, contributors):
         change=change,
         templates=templates,
         label_change=label_change,
+        break_change=break_change,
         evidence=links,
     )
 
@@ -394,6 +436,7 @@ def load_credits():
             credit.change,
             credit.templates,
             credit.label_change,
+            credit.break_change,
         )
         _require(
             key not in seen,
@@ -431,9 +474,10 @@ def entry_records(records, entry):
     """The records whose selector this serialized change-log entry holds.
 
     A ``label_change`` record is held by a division-label entry whose ``label_change``
-    equals its own, compared as JSON values. A ``change`` record is held by an entry with a
-    pair equal to its change, and a ``templates`` record by a structural entry, one without
-    ``changes``, whose ``templates_added`` and ``templates_removed`` equal its templates.
+    equals its own, compared as JSON values, and a ``break_change`` record likewise by a
+    break entry. A ``change`` record is held by an entry with a pair equal to its change,
+    and a ``templates`` record by a structural entry, one without ``changes``, whose
+    ``templates_added`` and ``templates_removed`` equal its templates.
     """
     records = [credit for credit in records if _at_verse(credit, entry)]
     if "label_change" in entry:
@@ -442,6 +486,13 @@ def entry_records(records, entry):
             for credit in records
             if credit.label_change is not None
             and credit.label_change_json() == entry["label_change"]
+        ]
+    if "break_change" in entry:
+        return [
+            credit
+            for credit in records
+            if credit.break_change is not None
+            and credit.break_change_json() == entry["break_change"]
         ]
     if "changes" in entry:
         pairs = {(pair["old"], pair["new"]) for pair in entry["changes"]}
@@ -463,6 +514,8 @@ def serialize(credit):
         out["templates"] = {"added": list(added), "removed": list(removed)}
     elif credit.label_change is not None:
         out["label_change"] = credit.label_change_json()
+    elif credit.break_change is not None:
+        out["break_change"] = credit.break_change_json()
     else:
         raise AssertionError(f"record {credit.number} has no selector")
     out["evidence"] = [{"kind": kind, "url": url} for kind, _, url in credit.evidence]
@@ -474,8 +527,8 @@ def card_id(credit):
 
     The id is ``credit-<book>-<chapter>-<verse>-<digest>``, the digest being the first 8 hex
     digits of the SHA-256 of the record's selector, ``{"change": ...}``,
-    ``{"templates": ...}`` or ``{"label_change": ...}`` as the file has it, written as
-    compact JSON with sorted keys and encoded in UTF-8. It depends on the record's verse and
+    ``{"templates": ...}``, ``{"label_change": ...}`` or ``{"break_change": ...}`` as the
+    file has it, written as compact JSON with sorted keys and encoded in UTF-8. It depends on the record's verse and
     selector alone, so adding records or reordering them changes no other card's id, and the
     records that credit one change give its card one id. A book's spaces become hyphens,
     since an id holds no space; Song of Songs is the one book whose name has any.
@@ -489,6 +542,8 @@ def card_id(credit):
         selector = {"templates": {"added": list(added), "removed": list(removed)}}
     elif credit.label_change is not None:
         selector = {"label_change": credit.label_change_json()}
+    elif credit.break_change is not None:
+        selector = {"break_change": credit.break_change_json()}
     else:
         raise AssertionError(f"record {credit.number} has no selector")
     encoded = json.dumps(
