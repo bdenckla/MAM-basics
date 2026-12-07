@@ -57,7 +57,7 @@ Lookup: 2 0 0 "ccmp00DeleteCgj" { "ccmp00DeleteCgj subtable"  } ['ccmp' ('hebr' 
 Lookup: 4 16 0 "ccmpShevaNaAccent" { "ccmpShevaNaAccent subtable"  } ['ccmp' ('hebr' <'dflt' > ) ]
 Lookup: 4 0 0 "ccmp01Misc" { "ccmp01Misc subtable"  } ['ccmp' ('hebr' <'dflt' > ) ]
 Lookup: 4 65552 0 "ccmp02ShinDotAndSinDot" { "ccmp02ShinDotAndSinDot subtable"  } ['ccmp' ('hebr' <'dflt' > ) ]
-Lookup: 4 0 0 "ccmp03ShevaNaCompatibility" { "ccmp03ShevaNaCompatibility subtable"  } ['ccmp' ('hebr' <'dflt' > ) ]
+Lookup: 4 131088 0 "ccmp03ShevaNaCompatibility" { "ccmp03ShevaNaCompatibility subtable"  } ['ccmp' ('hebr' <'dflt' > ) ]
 Lookup: 6 131088 0 "ccmp03ProtectMamLowerDot" { "ccmp03ProtectMamLowerDot subtable"  } ['ccmp' ('hebr' <'dflt' > ) ]
 Lookup: 1 131088 0 "Single Substitution lookup 6" { "Single Substitution lookup 6 subtable"  } []
 Lookup: 4 196624 0 "ccmp03Dageshes" { "ccmp03Dageshes subtable"  } ['ccmp' ('hebr' <'dflt' > ) ]

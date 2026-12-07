@@ -11,7 +11,19 @@ Lower-dot spelling of dagesh ḥazaq
 - The lower dot on the vav at the start of Psalm 27:13 remains a lower
   dot. That vav is a shuruq with a lower dot and an upper dot, before
   lamed.
-- The dedicated Unicode characters draw as before.
+
+Lower-dot spelling of sheva na
+
+- Ordinary sheva and lower dot draw as sheva na on a letter that also
+  has a meteg or a varika, in applications that put the meteg or
+  varika between the sheva and the lower dot, as HarfBuzz does.
+  Genesis 10:12 has a meteg on a letter with sheva na, and
+  Genesis 1:18 a varika. In those applications Taamey D 1.22 drew
+  such a letter with an ordinary sheva, and its lower dot either as a
+  separate dot or, on a letter with an ordinary dagesh, joined to the
+  dagesh as dagesh ḥazaq.
+
+The dedicated Unicode characters draw as before.
 
 Documentation:
 https://bdenckla.github.io/MAM-basics/taamey-d/Taamey_D.html

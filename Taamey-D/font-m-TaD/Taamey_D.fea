@@ -41,10 +41,6 @@ lookup ccmp02ShinDotAndSinDot {
 
 @dagesh_n_dageshxazaq = [dagesh dageshxazaq lowerdot];
 
-lookup ccmp03ShevaNaCompatibility {
-  sub sheva lowerdot by shevana;
-} ccmp03ShevaNaCompatibility;
-
 @qamats_qatans = [qamatsqatan qamatsqatan.metegqatan qamatsqatan.hafukh qamatsqatan.metegqatanhafukh];
 @xataf_qamats_marks = [xatafqamats xatafqamats.qatan xatafqamats.qatanhafukh];
 @wide_vows = [tsere segol patax qamats qubuts @qamats_qatans];  # wide but not xataf
@@ -55,6 +51,11 @@ lookup ccmp03ShevaNaCompatibility {
 @mics = [xatafsegol_meteg xatafpatax_meteg xatafqamats_meteg];  # mic = meteg inside [of] xataf [vowel]
 @vows_n_mics = [@vows @mics];
 @dagesh_lowerdot_n_vows_n_mics = [dagesh lowerdot @vows_n_mics];
+
+lookup ccmp03ShevaNaCompatibility {  # See "Note on the lower dot of sheva na"
+  lookupflag UseMarkFilteringSet @dagesh_lowerdot_n_vows_n_mics;
+  sub sheva lowerdot by shevana;
+} ccmp03ShevaNaCompatibility;
 
 lookup ccmp03ProtectMamLowerDot {  # See "Note on the lower dot of Psalm 27:13"
   lookupflag UseMarkFilteringSet @dagesh_lowerdot_n_vows_n_mics;
@@ -920,8 +921,40 @@ feature kern {
 # Measured with HarfBuzz 15.0 on 2026-12-06, on the 59,400 distinct atoms to which MAM's
 # sheva-and-dagesh sidecar gives a sheva na or a dagesh xazaq: 39 of them have a vav with
 # dagesh xazaq before lamed, and since 1.23 the lower-dot spelling of all 39 shapes as
-# their Unicode 18 spelling does, in either order of the lower dot and the vowel; no other
-# atom's shaping changed from 1.22 to 1.23, in either spelling.
+# their Unicode 18 spelling does, in either order of the lower dot and the vowel; the
+# change of this rule left every other atom's shaping as it was, in either spelling.
+
+########
+# Note on the lower dot of sheva na
+########
+# In lodot access, a sheva (U+05B0) followed by a lower dot (U+05C5) selects sheva na:
+# ccmp03ShevaNaCompatibility joins the two into shevana. HarfBuzz orders a letter's marks by
+# combining class before any lookup runs, and the lower dot's class is higher than any
+# point's, so a meteg (U+05BD) or a varika (U+FB1E) on the same letter comes to stand between
+# the sheva and the lower dot. The rule's mark filtering set is ccmp03ProtectMamLowerDot's,
+# dagesh, lower dot and every vowel, so the rule looks past a meteg or a varika, as it would
+# look past an accent, and stops at a dagesh or another vowel. In the typed order, which
+# Microsoft Word keeps, the lower dot directly follows the sheva, and the rule applies there
+# as it always did.
+# Through 1.22 the rule had no mark filtering set, so in HarfBuzz's order a letter with a
+# meteg or a varika kept an ordinary sheva, and its lower dot was left over: drawn as a dot
+# below the letter, or, on a letter with a dagesh, joined to the dagesh by ccmp03Dageshes as
+# dagesh xazaq. Genesis 10:12 has a meteg on a letter with sheva na, Genesis 1:18 a varika,
+# and Genesis 10:3 a varika on a kaf with sheva na and a dagesh.
+# In HarfBuzz's order the lower dot of dagesh xazaq also follows every vowel, so on a letter
+# with a dagesh, a sheva and one lower dot the rule reads an ordinary dagesh with sheva na,
+# not dagesh xazaq with an ordinary sheva, whether or not a meteg or a varika stands between
+# the sheva and the lower dot. MAM's sheva-and-dagesh sidecar gives no letter dagesh xazaq
+# with an ordinary sheva.
+# Measured with HarfBuzz 15.0 on 2026-12-06, on the 59,400 distinct atoms to which MAM's
+# sheva-and-dagesh sidecar gives a sheva na or a dagesh xazaq: in HarfBuzz's order, a varika
+# stands between a sheva and its lower dot on 573 letters, a meteg on 407 and no other mark
+# on any. Without the set, in that order, the lower-dot spelling of 971 atoms shaped unlike
+# their Unicode 18 spelling, 398 with a sheva na and a meteg on one letter and 573 with a
+# varika. Since 1.23, the lower-dot spelling of every one of the 59,400 atoms shapes as its
+# Unicode 18 spelling does, in HarfBuzz's order and in the typed order, and the change of
+# this rule left the shaping of every atom's Unicode 18 spelling and of every typed-order
+# spelling as it was.
 
 ########
 # Note on the general below-mark chain
