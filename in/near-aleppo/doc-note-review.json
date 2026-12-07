@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "inventory_sha256": "80440c641c186f21954081aa9e30b1f5c360d6708618fcfa8503b527fbf81143",
+  "inventory_sha256": "ac9e9e76e23994427ead96b9688911530671ba08cf89a54ac059eb5596b3a876",
   "notes": [
     {
       "id": "A1-Genesis 1:1 note 1 נוסח",
@@ -1216,7 +1216,7 @@
       ],
       "note_ordinal": 1,
       "source_template": "נוסח",
-      "source_note_sha256": "5e26ad545b4c24d37d39a7620cfe09adbad901d5466cb966997632f97ad4eb96",
+      "source_note_sha256": "09b3518f34c575912839a02474e372cf9e2e7aea19d27212bd3f5ced805568ee",
       "original_target": {
         "tmpl_name": "מ:קו״כ-אם-2",
         "tmpl_params": {
@@ -1231,8 +1231,8 @@
           "3": {
             "tmpl_name": "מ:קמץ",
             "tmpl_params": {
-              "ד": "אׇֽהֳלֹוֹ֙",
-              "ס": "אָֽהֳלֹוֹ֙"
+              "ד": "אׇֽהֳלוֹ֙",
+              "ס": "אָֽהֳלוֹ֙"
             }
           },
           "מקורות": "ל-קרי",
@@ -1244,7 +1244,7 @@
         "tmpl_params": {
           "1": "אָֽהֳלֹה֙",
           "2": "אהלה",
-          "3": "אָֽהֳלֹוֹ֙",
+          "3": "אָֽהֳלוֹ֙",
           "מקורות": "ל-קרי",
           "סוג": "כתיב ה\"א בסיומת של חולם"
         }
@@ -1264,7 +1264,7 @@
       },
       "candidate_clause": null,
       "proposal_reason": "Structured or whitespace target; preserve explicit MAM context.",
-      "evidence_sha256": "2ef170a1cff868de9ad1e5d01a23ca68046f04d5707fe69fbd7ebfeec53340b5",
+      "evidence_sha256": "d09c0cef01d60b592a20e267a4f05bcb27c30b2c75fccd60519ee72725c88eb0",
       "review": {
         "status": "reviewed",
         "presentation": "framed-mam",
