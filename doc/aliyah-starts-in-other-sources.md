@@ -2,7 +2,7 @@
 
 State: live
 
-Written by Claude sessions on 2026-12-06 and 2026-12-07 and still being extended. It records
+Written by Claude sessions on 2026-12-06 and 2026-12-07. It records
 where other sources start the aliyot at which MAM and hebcal differ. It began so that the
 questions put to Avi in #379, #380 and #381 could be answered from evidence; Avi answered all
 three on 2026-12-06, keeping MAM's starts, as "What Avi answered" says. Ben decided on
@@ -52,6 +52,21 @@ Bechukotai does not tell Leviticus 27:31 from 27:32. The Simanim Tanakh has MAM'
 four places. The Simanim Tiqqun has hebcal's start at Bereshit and Mishpatim and MAM's at Matot,
 and at Bechukotai, where MAM and hebcal now agree, it has their start too. So the two Simanim
 editions differ at Bereshit and at Mishpatim.
+
+Etz Hayim was looked up by another Claude session, session 160, on 2026-12-07, in the
+Rabbinical Assembly's files of its printed pages. Ben had asked on 2026-12-06 that it be read
+in a session of its own and its results put "in a common, git-tracked location". Its readings
+are the session's, and Ben has not checked them.
+
+| Reading | Etz Hayim |
+| --- | --- |
+| Bereshit, aliyah 6 (#379) | Genesis 5:1 |
+| Mishpatim, maftir (#380) | Exodus 24:16 |
+| Matot, maftir, when Matot is read alone (#381) | Numbers 32:40 |
+| Bechukotai, maftir | Leviticus 27:32 |
+
+Etz Hayim has MAM's start at all four places, as the Simanim Tanakh does. At Bechukotai, where
+TAMC has Leviticus 27:31, Etz Hayim has 27:32.
 
 ## What Avi answered
 
@@ -227,6 +242,50 @@ above /שביעי/.
    and no other verse starts there; 27:31 starts on the line above. The one plain word does not
    tell Bechukotai read alone from Behar-Bechukotai.
 
+### Etz Hayim
+
+The book is Etz Hayim: Torah and Commentary, published in 2001 by the Rabbinical Assembly and
+the United Synagogue of Conservative Judaism, whose senior editor is David L. Lieber. The copy
+read is the Rabbinical Assembly's file of each portion's printed pages: one for Bereshit, one
+for Mishpatim, one for Mattot with Mas'ei and one for Behar with Behukkotai, as the files spell
+the portions. Each page carries the book's printed page number and its copyright line of 2001.
+Bereshit's pages are typeset, and the other three files' are scanned.
+
+Session 160 rendered the pages, found each place by its running heads, and cut crops of the
+lines around each mark and read them. It checked them as session 149 checked its own: for each
+marked line, and for each line where the other candidate verse starts, the line's words,
+letters only, occur at exactly one place in MAM's Torah, the place named, and the verses that
+start on the line were taken from that check, not judged by eye. It also measured which line
+each mark stands beside: on each page it found the Hebrew column's justified right edge from
+the ink, and matched every bit of ink beyond that edge to the text line whose rows it overlaps.
+The files and the crops are not in this repository.
+
+Etz Hayim has each aliyah's ordinal, or מפטיר, as a small word in the margin to the right of the
+Hebrew column, beside a text line, with nothing inside the line; so a word names a line, and it
+tells a verse only when one verse starts on that line. The English column has no aliyah marks.
+A combined pair's ordinal stands in square brackets under the parashah's own: on printed page
+755, beside the line where Leviticus 27:16 starts, חמישי stands above [שביעי], and on printed
+page 951, beside the line where Numbers 32:20 starts, שביעי stands above [רביעי].
+
+1. **Bereshit, printed pages 28 to 30:** חמישי stands beside the line on which Genesis 4:19
+   starts, on printed page 28, and no other verse starts there. ששי stands twice, on the two
+   sides of the page break between 4:26 and 5:1: beside the last line of printed page 29,
+   which ends 4:26 and on which no verse starts, and beside the first line of printed page 30,
+   on which 5:1 starts, after the chapter's large ה, and no other verse starts. The line on
+   which 4:23 starts, the first of printed page 29, has none.
+2. **Mishpatim, printed pages 479 and 480:** מפטיר stands beside the first line of printed
+   page 480, which opens with the last word of Exodus 24:15 and on which 24:16 starts; no
+   other verse starts there. Exodus 24:15 starts on the last line of printed page 479, whose
+   Hebrew column has no mark.
+3. **Matot, printed page 953:** a plain מפטיר, with nothing in brackets, stands beside the
+   line on which Numbers 32:40 starts, and no other verse starts there. The line on which
+   32:39 starts has none. The maftir of Mattot with Mas'ei is at the end of Mas'ei: on
+   printed page 967 a plain מפטיר stands beside the line on which Numbers 36:11 starts.
+4. **Bechukotai, printed page 756:** מפטיר stands beside the page's last Hebrew line, on which
+   Leviticus 27:32 starts, and no other verse starts there; 27:31 starts two lines above, and
+   its line has none. The one plain word does not tell Bechukotai read alone from
+   Behar-Bechukotai.
+
 ## Avi's account of Koren
 
 Ben relayed on 2026-12-06 Avi's explanation of MAM's old maftir of Bechukotai. In Koren,
@@ -236,11 +295,6 @@ the source of the other. A lookup in Koren therefore records the line that a mar
 and every verse that starts on that line, as the Koren lookup under "How each source was read"
 does; it finds Koren's maftir mark ambiguous between Leviticus 27:31 and 27:32.
 
-## Sources still to read
-
-Etz Hayim, at the four places. Ben asked for it on 2026-12-06, in another session, to be read in
-a session of its own whose results stand in this file.
-
 ## Limits
 
 - Ben's 2015 copy of TAMC has not been compared with the 2005 printing.
@@ -248,6 +302,8 @@ a session of its own whose results stand in this file.
   has a second label near Leviticus 27:32, and nothing in it tells Bechukotai read alone from
   Behar-Bechukotai.
 - What TAMC and Trope Trainer mark at any other place was not read.
-- The lookups in Ben's scans are a Claude session's, and Ben has not checked them.
+- The lookups in Ben's scans and in Etz Hayim are Claude sessions', and Ben has not checked
+  them.
+- The Etz Hayim files were not compared with a printed copy of the book.
 - The Simanim Tanakh's maftir at Matot rests on the word's height beside a margin that a heading
   also fills, as "How each source was read" says.
