@@ -3,16 +3,17 @@
 State: live
 
 Written by a Claude session on 2026-12-06 and still being extended. It records where other
-sources start the aliyot at which MAM and hebcal differ, so that the questions put to Avi in
-#379, #380 and #381 can be answered from evidence. Ben decided on 2026-12-06 that this record
-may be tracked here: "I consider 4 aliyah locations to be well within fair use".
+sources start the aliyot at which MAM and hebcal differ. It began so that the questions put to
+Avi in #379, #380 and #381 could be answered from evidence; Avi answered all three on
+2026-12-06, keeping MAM's starts, as "What Avi answered" says. Ben decided on 2026-12-06 that
+this record may be tracked here: "I consider 4 aliyah locations to be well within fair use".
 
 ## The four places
 
 MAM-basics' on-demand check, `py/main_aliyot_hebcal.py`, compares where MAM starts each aliyah,
 maftir and weekday reading of the Torah with where hebcal's leyning data starts it. On
 2026-12-06, at MAM-basics commit 49c758e0, it found three differences, verse numbering around
-the Decalogues aside, and each has an issue that asks Avi about it. A fourth place began the
+the Decalogues aside, and each got an issue that asked Avi about it. A fourth place began the
 comparison: Avi moved MAM's maftir of Bechukotai from Leviticus 27:31 to 27:32 that day, and
 the check now finds MAM and hebcal agreeing there.
 
@@ -24,9 +25,31 @@ the check now finds MAM and hebcal agreeing there.
 | Bechukotai, maftir | Leviticus 27:32; 27:31 until 2026-12-06 | Leviticus 27:32 | Leviticus 27:31 | Leviticus 27:31 | Leviticus 27:32 |
 
 At every one of the four places TAMC has the start that MAM had before 2026-12-06. So TAMC
-agrees with MAM at the three places the issues question, and TAMC differs from MAM at
+agrees with MAM at the three places the issues asked about, and TAMC differs from MAM at
 Bechukotai's maftir since that day's fix. Trope Trainer has hebcal's start at every one of the
 four places.
+
+## What Avi answered
+
+Avi answered each of the three issues on 2026-12-06, and all three were closed that day with
+MAM's labels unchanged. What follows is his account, as his comments on the issues give it,
+with his names for his sources. No session has read Heidenheim, Breuer or the two tiqqunim he
+names for this record.
+
+1. **Bereshit, aliyah 6 (#379):** MAM's Genesis 5:1 is deliberate, following Heidenheim, Koren,
+   Simanim, Breuer and MGH. He notes that a printed tiqqun on Commons starts aliyah 6 at
+   Genesis 4:23.
+2. **Mishpatim, maftir (#380):** not a slip but a difference among sources. Koren, mgketer.org
+   and an online tiqqun start the maftir at Exodus 24:15; Heidenheim, Breuer and Simanim start
+   it at 24:16. He generally followed Koren when he made MAM's labels, but now takes Heidenheim,
+   the main basis of Koren's Torah, as the starting point, so MAM keeps 24:16.
+3. **Matot, maftir (#381):** MAM keeps Numbers 32:40, following Heidenheim, Koren, Breuer, MGK
+   and Simanim. The online tiqqun has 32:39.
+
+Heidenheim is Wolf Heidenheim's Torah, 'Ein ha-Sofer (Rödelheim, 1818 to 1821), whose pages Avi
+links on archive.org. MGK, and very probably MGH, is the Miqraot Gedolot HaKeter of
+mgketer.org: in #380 Avi writes MGK where the issue cited mgketer.org. His "Simanim" does not
+say which of Feldheim's two Simanim editions he means.
 
 ## How each source was read
 
@@ -110,7 +133,7 @@ beside and every verse that starts on that line.
 
 ## Sources still to read
 
-Ben asked for these on 2026-12-06, before anything is posted to #379, #380 or #381: "let's try
+Ben asked for these on 2026-12-06, before anything was posted to #379, #380 or #381: "let's try
 to, with a fresh session, collect data on these 3 aliyah boundaries (and the fourth one not
 represented by a github issue) in two other sources we have available to us", and "you might as
 well check to see if the simanim tanakh has aliyah boundary markings".
