@@ -11,13 +11,14 @@ import zipfile
 
 from mb_cmn import paths
 
-VERSION = "1.22"
+VERSION = "1.23"
 FONT = f"taamey-d/webfont/{VERSION}/Taamey_D.woff2"
 SOURCE_HREF = f"webfont/{VERSION}/SOURCE.txt"
-FONT_SHA256 = "16c38a4d8f0ab261c7ab55d36c08512b227800ac47d498ce362ecd9897b839da"
-_SNAPSHOT = "1.22-MAM-basics-246f9517ccf0"
-_BINARY_HASH = "993ab71d96a882b36e44b832fb667cfcebf1121a82b9396e75aa9922422605bf"
-_SOURCE_HASH = "b484189f94cf0194b7cf36669316c8fe4ef752ec863205dc68874ae3cc12c0bb"
+FONT_SHA256 = "a0c5acd0ec272984de91e30e00564a12c36de8ddf76ef8d6ffef136eec9573d2"
+_SNAPSHOT = "1.23-MAM-basics-c8bf5ab67dc0"
+_SOURCE_COMMIT = "c8bf5ab67dc04e04444b152e6bae123278d4fbf3"
+_BINARY_HASH = "ab8ee0de5d3f697e7e98c4000cd94134058c23895437c83309ff6b489bbd37cf"
+_SOURCE_HASH = "5ea91d98b874f3ec3503c86df85f1244fe78003e69ae937db228988e3259a188"
 _NOTICE_HASH = "25f37bd8a9785e2112994bb0583e6068aab610546b195dfbeb8b93c4ef79b9e1"
 _GPL_HASH = "edaef632cbb643e4e7a221717a6c441a4c1a7c918e6e4d56debc3d8739b233f6"
 
@@ -75,7 +76,7 @@ GPL-2.0.txt for the full license. No additional font license is granted here.
 Download the corresponding source from this same website:
   ../../downloads/snapshots/{_SNAPSHOT}/Taamey_D-sources.zip
 Source archive SHA-256: {_SOURCE_HASH}
-Source commit: 246f9517ccf0cfaf3b1de108ee7c349405e6b784
+Source commit: {_SOURCE_COMMIT}
 Release provenance, archive members and checksums:
   ../../downloads/snapshots/{_SNAPSHOT}/provenance.json
   ../../downloads/snapshots/{_SNAPSHOT}/SHA256SUMS.txt

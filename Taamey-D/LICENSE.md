@@ -43,7 +43,7 @@ Taamey D's files elsewhere in this repository:
   GPL-2.0-or-later. The index, checksum files and provenance manifests, which the release tool
   generates, are GPL-3.0, as Ben confirmed on 2026-10-29; the release notes that the index shows
   keep the terms of `Taamey-D/font-m-TaD/`.
-- `gh-pages/taamey-d/webfont/1.22/`: the unmodified release WOFF2, its copyright and
+- `gh-pages/taamey-d/webfont/1.23/`: the unmodified release WOFF2, its copyright and
   font-embedding-exception notice and GPL version 2 text. `SOURCE.txt` points to the
   matching immutable same-host source release. The font's existing GPL v2 and
   embedding-exception terms apply; no GPL v3 or CC0 grant is made over font material.

@@ -113,8 +113,8 @@ teaser link that `SOURCE.txt`. Pages under `doc/` that use the
 font reach the same file by a relative path into `gh-pages/woff2/`.
 
 The two Taamey D documentation pages are the explicit exception. Their authored
-`Taamey-doc-styles.css` loads `webfont/1.22/Taamey_D.woff2` relative to their own
-folder, copied from the immutable 1.22 release. Each page exposes the adjacent
+`Taamey-doc-styles.css` loads `webfont/1.23/Taamey_D.woff2` relative to their own
+folder, copied from the immutable 1.23 release. Each page exposes the adjacent
 `SOURCE.txt`, with notices and corresponding source on the same host. This pin
 is maintained by `py/taamey_d/doc/webfont.py`; it leaves the shared 1.2 URL intact.
 

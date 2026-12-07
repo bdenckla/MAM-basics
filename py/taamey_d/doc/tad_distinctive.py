@@ -64,7 +64,8 @@ def _unicode_18_mudgash_points():
             + ". The vav has U+05BC $unicode_name_dagesh_or_mapiq followed by "
             "U+05C5 $unicode_name_lower_dot. On that vav before $lamed, "
             "$Taamey_D preserves the lower dot rather than interpreting the "
-            "sequence as $dagesh_xazaq. This is a hack undoing a hack."
+            "sequence as $dagesh_xazaq, unless the vav also has a vowel point, "
+            "such as $qamats. This is a hack undoing a hack."
         )
         + para(
             "No atom is expected ever to need $sheva followed by lower dot with "

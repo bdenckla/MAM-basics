@@ -254,8 +254,8 @@ version 1.2 through `in/font-support/taamey-d-1.2/` and checked by
 `py/py_html/taamey_d_assets.py`. The build never writes that shared copy.
 
 The two documentation pages use their own versioned release pin instead:
-`gh-pages/taamey-d/webfont/1.22/Taamey_D.woff2`. It is byte-identical to the WOFF2
-member of the immutable `1.22-MAM-basics-246f9517ccf0` release. Each page links the
+`gh-pages/taamey-d/webfont/1.23/Taamey_D.woff2`. It is byte-identical to the WOFF2
+member of the immutable `1.23-MAM-basics-c8bf5ab67dc0` release. Each page links the
 adjacent `SOURCE.txt`, which gives the matching same-host source archive, provenance
 and checksums; `FONT-NOTICE.txt` and `GPL-2.0.txt` accompany the font. This docs pin
 does not change other consumers or the shared font.
