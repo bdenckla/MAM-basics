@@ -49,12 +49,10 @@ section "Task prompts and handoffs" and carries, in this order:
      Ben to pass anything on to a Claude session.
    - **An open decision** is put to Ben once, not carried from report to report.
    - **Release while waiting,** allocation rule 7 in `claude-desktop.md`, in full.
-   - **Context:** past about 30% of its context with much left, the child carries on through
-     subagents, one bounded slice each, with one writer in the clone at a time; past about 50% with
-     substantial work left, it writes a standalone handoff into the shared notes folder the app
-     names in each child's prompt, stops, and asks the commander by SendMessage for a fresh
-     session, as the user-wide instructions' section "Delegate bounded work when it helps" has said
-     since 2026-11-22.
+   - **Context:** past the context threshold (`claude-desktop.md`, "Context") with substantial work
+     left, the child writes a standalone handoff into the shared notes folder the app names in each
+     child's prompt, stops, and asks the commander by SendMessage for a fresh session, as the
+     user-wide section "Delegate bounded work when it helps" says.
    - **Credentials:** Git and `gh` get no chance to ask for them: `GIT_TERMINAL_PROMPT=0`,
      `GCM_INTERACTIVE=never`, `GIT_SSH_COMMAND=ssh -o BatchMode=yes` and `GH_PROMPT_DISABLED=1`.
    - **Standing rules:** no history rewrite, no force-push, no amend; PowerShell 7, with no `sed`
@@ -147,6 +145,10 @@ section "Task prompts and handoffs" and carries, in this order:
   so for most of them; Ben called it "the one piece of information i need".
 - **Place every plan.** Ben, 2026-10-30: "there is a plan proposed there, as usual with
   possibly-bad-idea in-planning-session execution proposed. That's something you need to decide on"
+- **One context threshold.** Ben, 2026-12-07: "The new default autocompact thresholds of 400k make
+  our two session-management percentages (one for the commander (30%) and one for its child
+  sessions (50%)) no longer appropriate. Let's (1) consolidate on a single threshold for both (2)
+  change that threshold to 80%." The next two grounds are those of the 50% that it replaced.
 - **A child past about half its context.** Ben, three times on 2026-10-30:
   - "My answer is, yes, go ahead, but not necessarily in this (>50% context full) session";
   - "Yes, but I advise a fresh session for this and any other follow-up work";

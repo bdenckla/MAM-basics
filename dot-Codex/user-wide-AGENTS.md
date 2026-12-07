@@ -373,17 +373,21 @@ checkouts as well. Delegate read-only investigation freely; if concurrent agents
 the agents separate verified checkouts. A sub-agent never stages or commits another agent's
 unfinished files.
 
-Before giving more work to a session that already exists, read how full its context window is. A
-session past about 30% takes the new work through a sub-agent, unless Ben starts a fresh session
-for it. Ben, 2026-11-11, to a session at 30%: "Please try to do so via sub-agent or a fresh
-session since you are already at 30% context"; 2026-11-12: "why would you do that to a session
-already 63% context full?"
+Sessions have one context threshold, about 80% of the context window. Before giving more work to a
+session that already exists, read how full its context window is: past the threshold, the work goes
+to a fresh session instead. A session that finds itself past the threshold with substantial work
+left does not wait to be told: it writes a standalone handoff and asks for a fresh session to
+continue, through its commander when it has one. Ben, 2026-12-07: "The new default autocompact
+thresholds of 400k make our two session-management percentages (one for the commander (30%) and one
+for its child sessions (50%)) no longer appropriate. Let's (1) consolidate on a single threshold
+for both (2) change that threshold to 80%."
 
-A session that finds itself past about 50% of its context with substantial work left does not wait
-to be told: it writes a standalone handoff and asks for a fresh session to continue, through its
-commander when it has one. Ben, 2026-11-22, to a session at 59% that had planned to carry on
-through sub-agents: "Why do I keep on having to manage this, i.e. why didn't you come up with this
-yourself, at this obvious (to me) juncture?"
+Until that decision a session past about 30% took new work through a sub-agent, and one past about
+50% with substantial work left handed off. Ben, 2026-11-11, to a session at 30%: "Please try to do
+so via sub-agent or a fresh session since you are already at 30% context"; 2026-11-12: "why would
+you do that to a session already 63% context full?"; 2026-11-22, to a session at 59% that had
+planned to carry on through sub-agents: "Why do I keep on having to manage this, i.e. why didn't
+you come up with this yourself, at this obvious (to me) juncture?"
 
 ## Final messages begin with one H1 report heading
 

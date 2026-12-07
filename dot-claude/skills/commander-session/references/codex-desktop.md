@@ -81,10 +81,12 @@ name the merged work in the report. Assign one owner for an outward act shared b
 
 ## Delegate or create a chat
 
-For assigned work within this chat, use `collaboration.spawn_agent` for bounded execution or
-review. Inherit the model and effort by default; do not choose a cheaper model. The current
-user-level instructions authorize delegation; they do not authorize creating sidebar chats for
-every subtask. Tell Ben when delegation starts and what each subagent owns.
+A task Ben asks for gets a chat of its own, under the shared `SKILL.md`'s rule that every task he
+asks for runs in a session. Unless his message already asks for that chat, ask him for it in one
+line, since `create_thread` needs his explicit request. Use `collaboration.spawn_agent` for a task
+only when Ben says to; inherit the model and effort by default, and do not choose a cheaper model.
+The current user-level instructions authorize delegation; they do not authorize creating sidebar
+chats for every subtask. Tell Ben when delegation starts and what each subagent owns.
 
 `create_thread` requires Ben to explicitly ask for a new chat. General commander delegation is
 not a substitute. When authorized, call `list_projects`, use the returned project matching the
@@ -105,9 +107,10 @@ Before adding work to an existing agent or chat, check any reliable context sign
 available. The tool descriptions of `list_threads`, `read_thread` and `get_usage_limits` expose
 no per-chat context-window percentage. `get_usage_limits` reports account quota. Never use it,
 turn counts, transcript size or a compacted summary to claim a context percentage. If no reliable
-signal exists, record context as unavailable; use a fresh bounded subagent for new work rather
-than assuming an old agent is below Ben's roughly 30% threshold. If Ben supplies a figure, record
-its source and whether compaction has happened since it was observed.
+signal exists, record context as unavailable; give new work a fresh chat, or a fresh bounded
+subagent where Ben has said to use one, rather than assuming an old agent or chat is below the
+context threshold that the user-wide section "Delegate bounded work when it helps" sets. If Ben
+supplies a figure, record its source and whether compaction has happened since it was observed.
 
 ## Briefs, integration and questions
 
@@ -147,10 +150,10 @@ request, after checking dependencies and queued follow-ups.
 
 At each report, keep `restart-prompt.md` sufficient for a fresh commander: its role, state-folder
 path, active writers, chat ids/hosts/cursors, queue, open decisions, integration owners and exact
-required commits. Use available context evidence to suggest a restart around Ben's 30%
-threshold; if context is unavailable, say so only when it affects placement or a restart
-decision. Do not assert a Codex equivalent of Claude's `/clear`, `clear_session` or automatic
-skill restoration. When a fresh commander is needed, prepare a standalone resumption prompt
-pointing to the state and `$commander-session resume`; create a new chat only if Ben asks.
-After compaction or a user-started fresh chat, reread the skill, adapter and current-state note
-and verify all live work before continuing.
+required commits. Use available context evidence to suggest a restart around the context threshold;
+if context is unavailable, say so only when it affects placement or a restart decision. Do not
+assert a Codex equivalent of Claude's `/clear`, `clear_session` or automatic skill restoration.
+When a fresh commander is needed, prepare a standalone resumption prompt pointing to the state and
+`$commander-session resume`; create a new chat only if Ben asks. After compaction or a user-started
+fresh chat, reread the skill, adapter and current-state note and verify all live work before
+continuing.

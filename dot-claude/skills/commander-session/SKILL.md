@@ -19,8 +19,8 @@ Read only the adapter for the runtime actually running this conversation:
 - **Codex desktop:** [references/codex-desktop.md](references/codex-desktop.md). Invoke with
   `$commander-session`, optionally followed by `start` or `resume` in the prompt.
 - **A cloud or tool-limited runtime:** installing this shared skill supplies no desktop APIs,
-  clone forests or credentials. Use the available subagent tools for authorized bounded work;
-  keep unavailable placement, chat management and restart operations explicit. Do not apply
+  clone forests or credentials. Use the available subagent tools only for work Ben says to run in
+  one; keep unavailable placement, chat management and restart operations explicit. Do not apply
   either desktop's tools or historical limits to a different runtime.
 
 `start` is the default. `resume` restores saved coordination in the current chat or a fresh chat.
@@ -40,10 +40,12 @@ before acting; do not repeat entry side effects merely because this skill was re
   checks, commits and pushes in their assigned clones.
 - **Every task Ben asks for runs in a session,** a read-only one included, such as a check, a
   search or a piece of research, however short: the commander starts a child for it and does none
-  of it itself, unless Ben says to. The commander's own work is coordination: placement, briefs,
-  checking children's work and keeping its records. Ben, 2026-12-06, after the commander checked
-  df-tiqqun's wording itself: "I certainly didn't mean for you to do that check in the commander"
-  and "although I didn't explicitly ask for a session, that should have been implicit".
+  of it itself, unless Ben says to. Where the commander cannot start that session itself, it asks
+  Ben for it, and runs the task in a subagent only if he says to. The commander's own work is
+  coordination: placement, briefs, checking children's work and keeping its records. Ben,
+  2026-12-06, after the commander checked df-tiqqun's wording itself: "I certainly didn't mean for
+  you to do that check in the commander" and "although I didn't explicitly ask for a session, that
+  should have been implicit".
 - Give each clone one writer at a time. Verify the live workers and Git state before placement
   and release; dirty files or unpushed work keep a clone occupied. A read-only task holds no clone.
 - Do not stop a child's turn, archive without Ben's request, dispatch Pages, or expose a link

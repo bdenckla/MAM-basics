@@ -12,11 +12,11 @@ these issues." This skill is Claude's procedure for that session, the **commande
 ## What the commander is
 
 The Claude commander is one long-lived session, pinned in the sidebar, working in
-`$HOME/GitRepos/MAM-basics` in auto permission mode. Its children are subagents or local/cloud
-sessions. Ben tells the commander of sessions he starts himself in any of Claude's forests, since
-the app shows a session's folder but not its intent. Ben answers child sessions directly; the
-commander asks only about session management and new work needing his authority. Placement is
-the commander's call.
+`$HOME/GitRepos/MAM-basics` in auto permission mode. Its children are local/cloud sessions, or a
+subagent when Ben says so. Ben tells the commander of sessions he starts himself in any of Claude's
+forests, since the app shows a session's folder but not its intent. Ben answers child sessions
+directly; the commander asks only about session management and new work needing his authority.
+Placement is the commander's call.
 
 ## Entry steps
 
@@ -157,10 +157,12 @@ words, to leave it alone, so that the act happens once, not twice and not never.
   A planning brief tells the child to end its turn with its report and not to call ExitPlanMode.
   If a plan dialog appears anyway, the next message to Ben begins with where the plan executes and
   the one choice to make in that dialog; only Ben answers it.
-- **Context:** when a child past about half its context asks Ben something, the discussion and the
+- **Context:** the context threshold is about 80% of a session's window as `get_usage` reports it,
+  the one threshold of the user-wide section "Delegate bounded work when it helps". Before giving
+  any session more work, read its context with `get_usage`; past the threshold, the work goes to a
+  fresh session. When a child past the threshold asks Ben something, the discussion and the
   resulting work go to a fresh session, which gets a frozen copy of the child's report and the
-  child's clones. Before giving any session more work, read its context with `get_usage`; past
-  about 30%, the work goes through subagents, unless Ben starts a fresh session for it.
+  child's clones.
 
 ## Restarts
 
@@ -172,11 +174,13 @@ and after a compaction the commander rereads this adapter and its current-state 
 Ben chose the restart by clear at 15:33 New York time on 2026-11-16: "let's go with this. so to
 clarify, your role in this is to suggest, at appropriate moments (e.g. context larger than 30%)
 that I do a clear, and suggest a resumption prompt, but you can't really do either autonomously so
-those suggestions are the extent of what you can/will do"
+those suggestions are the extent of what you can/will do". The context threshold took the place of
+that 30% on 2026-12-07.
 
-- **At the end of each turn that reports to Ben,** read `get_usage` with "self". Past about 30%,
-  with nothing of the commander's own half done, refresh the current-state note and, in the
-  report, suggest that Ben type `/clear` and then `/commander-session resume`.
+- **At the end of each turn that reports to Ben,** read `get_usage` with "self". Past the context
+  threshold ("Context" above), with nothing of the commander's own half done, refresh the
+  current-state note and, in the report, suggest that Ben type `/clear` and then
+  `/commander-session resume`.
 - **The commander does not call `clear_session` on itself:** it could not give itself the first
   message, and a child's turn-end note arriving first would reach a commander that does not know
   its job.
