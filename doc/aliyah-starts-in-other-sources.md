@@ -2,11 +2,12 @@
 
 State: live
 
-Written by a Claude session on 2026-12-06 and still being extended. It records where other
-sources start the aliyot at which MAM and hebcal differ. It began so that the questions put to
-Avi in #379, #380 and #381 could be answered from evidence; Avi answered all three on
-2026-12-06, keeping MAM's starts, as "What Avi answered" says. Ben decided on 2026-12-06 that
-this record may be tracked here: "I consider 4 aliyah locations to be well within fair use".
+Written by Claude sessions on 2026-12-06 and 2026-12-07 and still being extended. It records
+where other sources start the aliyot at which MAM and hebcal differ. It began so that the
+questions put to Avi in #379, #380 and #381 could be answered from evidence; Avi answered all
+three on 2026-12-06, keeping MAM's starts, as "What Avi answered" says. Ben decided on
+2026-12-06 that this record may be tracked here: "I consider 4 aliyah locations to be well
+within fair use".
 
 ## The four places
 
@@ -29,6 +30,29 @@ agrees with MAM at the three places the issues asked about, and TAMC differs fro
 Bechukotai's maftir since that day's fix. Trope Trainer has hebcal's start at every one of the
 four places.
 
+Three printed editions in Ben's scans were looked up by a Claude session, session 149, on
+2026-12-06 and 2026-12-07. Ben had asked for them on 2026-12-06, before anything was posted
+to #379, #380 or #381: "let's try to, with a fresh session, collect data on these 3 aliyah
+boundaries (and the fourth one not represented by a github issue) in two other sources we have
+available to us", naming the Simanim Tiqqun and the Koren Tanakh, and "you might as well check
+to see if the simanim tanakh has aliyah boundary markings". On 2026-12-07 he neither confirmed
+nor denied the session's lookups ("I don't confirm the twelve lookups. Neither do I deny
+them.") and asked that they be recorded as the session's, not his. So this table has the
+session's lookups, and "How each source was read" says how they were made.
+
+| Reading | Koren | Simanim Tiqqun | Simanim Tanakh |
+| --- | --- | --- | --- |
+| Bereshit, aliyah 6 (#379) | Genesis 5:1 | Genesis 4:23 | Genesis 5:1 |
+| Mishpatim, maftir (#380) | Exodus 24:15 | Exodus 24:15 | Exodus 24:16 |
+| Matot, maftir, when Matot is read alone (#381) | Numbers 32:40 | Numbers 32:40 | Numbers 32:40, very probably |
+| Bechukotai, maftir | ambiguous: Leviticus 27:31 or 27:32 | Leviticus 27:32 | Leviticus 27:32 |
+
+Koren has MAM's start at Bereshit and Matot and hebcal's at Mishpatim, and its maftir mark at
+Bechukotai does not tell Leviticus 27:31 from 27:32. The Simanim Tanakh has MAM's start at all
+four places. The Simanim Tiqqun has hebcal's start at Bereshit and Mishpatim and MAM's at Matot,
+and at Bechukotai, where MAM and hebcal now agree, it has their start too. So the two Simanim
+editions differ at Bereshit and at Mishpatim.
+
 ## What Avi answered
 
 Avi answered each of the three issues on 2026-12-06, and all three were closed that day with
@@ -49,7 +73,8 @@ names for this record.
 Heidenheim is Wolf Heidenheim's Torah, 'Ein ha-Sofer (Rödelheim, 1818 to 1821), whose pages Avi
 links on archive.org. MGK, and very probably MGH, is the Miqraot Gedolot HaKeter of
 mgketer.org: in #380 Avi writes MGK where the issue cited mgketer.org. His "Simanim" does not
-say which of Feldheim's two Simanim editions he means.
+say which of Feldheim's two Simanim editions he means; at Bereshit and Mishpatim it fits the
+Simanim Tanakh and not the Simanim Tiqqun, as "The four places" shows.
 
 ## How each source was read
 
@@ -123,30 +148,98 @@ of hebcal. That is the session's inference from the matching notes; its code was
 Its settings offer no other division of the annual reading, and its triennial readings were
 not read.
 
+### The three scanned editions
+
+A Claude session, session 149, read Koren and the two Feldheim Simanim editions in Ben's scans,
+which MAM-basics' scan-pages index covers (`doc/scan-pages.md`, "Using the index"). The index's
+lookup found the page of each edition that holds each place, and the session cut crops of the
+lines around each mark and read them. For each marked line, and for each line where the other
+candidate verse starts, it typed the line's words, letters only, and checked them against MAM's
+text: each line's words occur at exactly one place in MAM's Torah, the place named, and the
+verses that start on the line were taken from that check, not judged by eye. Two sub-agents of
+the session first read the two Simanim editions; the session then looked at every crop itself.
+The scans and the crops are Ben's private copies and are not in this repository.
+
+#### Koren Classic Tanakh
+
+Printed pages 6, 120, 199, 200 and 263. Koren has each aliyah's name as a small word in one
+margin beside a text line, the verse numerals in the other margin, and nothing inside the line,
+so an aliyah word names a line, and it tells a verse only when one verse starts on that line. A
+combined pair's aliyah stands between slashes under the parashah's own: on printed page 199,
+beside the line where Leviticus 27:16 starts, חמישי stands above שביעי between slashes.
+
+1. **Bereshit, printed page 6:** חמישי stands beside the line on which Genesis 4:19 starts, and
+   ששי beside the line on which 5:1 starts, after the end of 4:26 and a gap; no other verse
+   starts on either line. The line on which 4:23 starts has no aliyah word.
+2. **Mishpatim, printed page 120:** מפטיר stands beside the line on which Exodus 24:15 starts,
+   and no other verse starts there. Exodus 24:16 starts on the next line, which has none.
+3. **Matot, printed page 263:** a plain מפטיר, with no slashes, stands beside the line on which
+   Numbers 32:40 starts, and no other verse starts there. The line on which 32:39 starts has
+   none.
+4. **Bechukotai, printed page 200:** מפטיר stands beside a line on which two verses start,
+   Leviticus 27:31 at its first word and 27:32 at its last, and nothing tells which of the two
+   the word belongs to. Such a word need not belong to the first verse on its line: on printed
+   page 263, שני stands beside a line on which Numbers 33:10 and 33:11 both start, and MAM and
+   hebcal both start Masei's second aliyah at 33:11. The one plain מפטיר does not tell
+   Bechukotai read alone from Behar-Bechukotai.
+
+#### The Simanim Tiqqun
+
+Printed pages 5, 89, 147, 148 and 196 of the Feldheim Simanim Tiqqun. Its pages have the text
+twice, pointed and unpointed, and only the pointed column was read. Its aliyah mark is a small
+tinted box holding the ordinal or מפטיר, set inside the text line right before the reading's
+first word, so a box tells its verse even when two verses start on one line. A combined pair's
+ordinal shares the box, after a comma: on printed page 147, before Leviticus 27:16, the box
+holds חמישי, שביעי.
+
+1. **Bereshit, printed page 5:** a box holding חמישי stands before ויקח, the first word of
+   Genesis 4:19, and one holding ששי before ויאמר, the first word of 4:23. Genesis 5:1 starts
+   after the end of 4:26 and a gap, with no box.
+2. **Mishpatim, printed page 89:** a box holding מפטיר opens a line, before ויעל, the first word
+   of Exodus 24:15. Exodus 24:16 starts later in the same line, at וישכן, with no box.
+3. **Matot, printed page 196:** a box holding מפטיר stands before ויתן, the first word of
+   Numbers 32:40. Numbers 32:39 starts on the line above, with no box.
+4. **Bechukotai, printed page 148:** a box holding מפטיר stands before וכל, the first word of
+   Leviticus 27:32. Leviticus 27:31 starts on the line above, with no box. The box holds one
+   word, so it does not tell Bechukotai read alone from Behar-Bechukotai.
+
+#### The Simanim Tanakh
+
+Printed pages 6, 126, 209, 210 and 277 of the Feldheim Simanim Tanakh, the edition that
+`doc/simanim-tanakh-signs.md` describes. It does mark aliyot: each aliyah's ordinal, or מפטיר,
+is a small unpointed word in the outer margin beside the line on which the reading's first
+verse starts, with nothing inside the line. The same margin has the edition's topical headings,
+pointed and ending in a colon. A combined pair's ordinal stands between slashes under the
+parashah's own: on printed page 209, beside the line where Leviticus 27:16 starts, חמישי stands
+above /שביעי/.
+
+1. **Bereshit, printed page 6:** חמישי stands beside the line on which Genesis 4:19 starts, and
+   ששי beside the line on which 5:1 starts, after the end of 4:26 and a gap; no other verse
+   starts on either line. The line on which 4:23 starts has nothing in its margin.
+2. **Mishpatim, printed page 126:** מפטיר stands beside the line on which Exodus 24:16 starts,
+   and no other verse starts there. The line on which 24:15 starts has nothing in its margin.
+3. **Matot, printed page 277:** a plain מפטיר stands level with the line on which Numbers 32:40
+   starts, and no other verse starts there. The margin beside the line on which 32:39 starts
+   holds a topical heading, so a mark of 32:39 set below the heading cannot be ruled out from
+   position alone. Against it: the word is level with the 32:40 line, and on printed page 6 the
+   edition sets a mark above the heading that shares its line.
+4. **Bechukotai, printed page 210:** מפטיר stands beside the line that Leviticus 27:32 opens,
+   and no other verse starts there; 27:31 starts on the line above. The one plain word does not
+   tell Bechukotai read alone from Behar-Bechukotai.
+
 ## Avi's account of Koren
 
 Ben relayed on 2026-12-06 Avi's explanation of MAM's old maftir of Bechukotai. In Koren,
 Leviticus 27:31 and 27:32 start on the same line, so Koren's mark does not tell the two verses
 apart; and Avi did not take such starts from mgketer.org, so neither MAM nor mgketer.org was
-the source of the other. A reading of Koren therefore records the line that a mark stands
-beside and every verse that starts on that line.
+the source of the other. A lookup in Koren therefore records the line that a mark stands beside
+and every verse that starts on that line, as the Koren lookup under "How each source was read"
+does; it finds Koren's maftir mark ambiguous between Leviticus 27:31 and 27:32.
 
 ## Sources still to read
 
-Ben asked for these on 2026-12-06, before anything was posted to #379, #380 or #381: "let's try
-to, with a fresh session, collect data on these 3 aliyah boundaries (and the fourth one not
-represented by a github issue) in two other sources we have available to us", and "you might as
-well check to see if the simanim tanakh has aliyah boundary markings".
-
-1. The Koren Classic Tanakh, at the four places.
-2. The Feldheim Simanim Tiqqun, at the four places.
-3. The Feldheim Simanim Tanakh: whether it marks aliyot at all, and, if it does, the four
-   places.
-4. Etz Hayim, at the four places. Ben asked for it the same day, in another session, to be
-   read in a session of its own whose results stand in this file.
-
-`doc/scan-pages.md`, "Using the index", gives the lookup that finds each place in Ben's scans
-of those editions.
+Etz Hayim, at the four places. Ben asked for it on 2026-12-06, in another session, to be read in
+a session of its own whose results stand in this file.
 
 ## Limits
 
@@ -155,3 +248,6 @@ of those editions.
   has a second label near Leviticus 27:32, and nothing in it tells Bechukotai read alone from
   Behar-Bechukotai.
 - What TAMC and Trope Trainer mark at any other place was not read.
+- The lookups in Ben's scans are a Claude session's, and Ben has not checked them.
+- The Simanim Tanakh's maftir at Matot rests on the word's height beside a margin that a heading
+  also fills, as "How each source was read" says.
