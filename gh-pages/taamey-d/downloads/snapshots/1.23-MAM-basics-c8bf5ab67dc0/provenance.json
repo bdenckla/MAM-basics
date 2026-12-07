@@ -1,0 +1,97 @@
+{
+  "files": {
+    "Taamey_D-sources.zip": {
+      "member_count": 9,
+      "members": [
+        {
+          "path": "Taamey-D/font-m-TaD/Taamey_D-nofea.sym.sfd",
+          "sha256": "5bbf20636009ddd3dcfef6695917ca1823aaed20946f4c6c10e8f98fd79f4e56",
+          "size": 181413
+        },
+        {
+          "path": "Taamey-D/font-m-TaD/Taamey_D.sym.fea",
+          "sha256": "8b64b017ad5f486e8e7cec0ca1aaad2e62613d1e4a357e9220e2fc09c2d5185c",
+          "size": 57318
+        },
+        {
+          "path": "Taamey-D/font-m-TaD/ffscript_generate_sfd_n_ttf.py",
+          "sha256": "aa8aead27d8ea69c23f98e237c6ceca73e2d02159703cdc1a6d7192d3e38791d",
+          "size": 726
+        },
+        {
+          "path": "Taamey-D/font-m-TaD/license.sym.txt",
+          "sha256": "4da1233fb44bd05cfe777e363620563bc32c665611d824958b4fe55553c41d11",
+          "size": 37
+        },
+        {
+          "path": "Taamey-D/font-m-TaD/license.txt",
+          "sha256": "8ebfda3e92cfc3bbf20d8ef1ba12dd050aa04842f003fb321560835d01d1e58c",
+          "size": 1479
+        },
+        {
+          "path": "py/main_taamey_d_build.py",
+          "sha256": "79c69b90c6c8e5ed63c173c42b1022a7b44514b871cfaf25769a6db554488dff",
+          "size": 5119
+        },
+        {
+          "path": "py/taamey_d_build/fill_in_template.py",
+          "sha256": "2713decbe7b2be4879226be92c36b0626204f54fcd7598d7a8ea2a073219f577",
+          "size": 15833
+        },
+        {
+          "path": "py/taamey_d_build/font_version.py",
+          "sha256": "c001db634c6dd7762e47994d21ccc528938c4115c177fcc36f71ff5ed4a7c094",
+          "size": 315
+        },
+        {
+          "path": "py/taamey_d_build/my_open.py",
+          "sha256": "2d07f7a60d11866922e0d888fd8d10d9d69159a5cebd834641693e135f68d720",
+          "size": 1974
+        }
+      ],
+      "sha256": "5ea91d98b874f3ec3503c86df85f1244fe78003e69ae937db228988e3259a188",
+      "size": 77742
+    },
+    "Taamey_D.zip": {
+      "member_count": 5,
+      "members": [
+        {
+          "path": "Taamey_D/Taamey_D.ttf",
+          "sha256": "898a2952ae547ed90bb37077161e5b968de9f4a708989bed499d11b4ef60fa12",
+          "size": 55704
+        },
+        {
+          "path": "Taamey_D/Taamey_D.woff",
+          "sha256": "6f239102e90dee78186191f9c08539688a9f8114620844e873b53590b1a798b5",
+          "size": 28360
+        },
+        {
+          "path": "Taamey_D/Taamey_D.woff2",
+          "sha256": "a0c5acd0ec272984de91e30e00564a12c36de8ddf76ef8d6ffef136eec9573d2",
+          "size": 22552
+        },
+        {
+          "path": "Taamey_D/license.txt",
+          "sha256": "8ebfda3e92cfc3bbf20d8ef1ba12dd050aa04842f003fb321560835d01d1e58c",
+          "size": 1479
+        },
+        {
+          "path": "Taamey_D/release-notes.txt",
+          "sha256": "2e53ac65238d53bc3f0e300d15e54f81458dcc3aaaaa381d310bcecafd407eb9",
+          "size": 1223
+        }
+      ],
+      "sha256": "ab8ee0de5d3f697e7e98c4000cd94134058c23895437c83309ff6b489bbd37cf",
+      "size": 80878
+    }
+  },
+  "identifier": "1.23-MAM-basics-c8bf5ab67dc0",
+  "kind": "current-snapshot",
+  "projection": "taamey-d-only",
+  "published_date": "2026-12-06",
+  "schema_version": 2,
+  "source": {
+    "commit": "c8bf5ab67dc04e04444b152e6bae123278d4fbf3",
+    "repository": "https://github.com/bdenckla/MAM-basics"
+  }
+}

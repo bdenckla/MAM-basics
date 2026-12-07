@@ -27,17 +27,17 @@
 
     <h2>Current Taamey D snapshot</h2>
     <p>
-      Snapshot <code>1.22-MAM-basics-246f9517ccf0</code> is immutable. The stable
+      Snapshot <code>1.23-MAM-basics-c8bf5ab67dc0</code> is immutable. The stable
       <code>latest</code> paths below are byte-identical copies and may advance
       with a later Taamey D release.
     </p>
     <ul>
       <li>
-        <a href="snapshots/1.22-MAM-basics-246f9517ccf0/Taamey_D.zip">Snapshot binary archive</a>
+        <a href="snapshots/1.23-MAM-basics-c8bf5ab67dc0/Taamey_D.zip">Snapshot binary archive</a>
         <ul>
-          <li><a href="snapshots/1.22-MAM-basics-246f9517ccf0/Taamey_D-sources.zip">Snapshot corresponding-source archive</a></li>
-          <li><a href="snapshots/1.22-MAM-basics-246f9517ccf0/SHA256SUMS.txt">Snapshot checksums</a></li>
-          <li><a href="snapshots/1.22-MAM-basics-246f9517ccf0/provenance.json">Snapshot provenance</a></li>
+          <li><a href="snapshots/1.23-MAM-basics-c8bf5ab67dc0/Taamey_D-sources.zip">Snapshot corresponding-source archive</a></li>
+          <li><a href="snapshots/1.23-MAM-basics-c8bf5ab67dc0/SHA256SUMS.txt">Snapshot checksums</a></li>
+          <li><a href="snapshots/1.23-MAM-basics-c8bf5ab67dc0/provenance.json">Snapshot provenance</a></li>
         </ul>
       </li>
       <li>
@@ -52,31 +52,32 @@
 
     <h2>Release notes</h2>
     <pre>
-Taamey D 1.22
+Taamey D 1.23
 
-Changes since Taamey D 1.2
+Changes since Taamey D 1.22
 
-Microsoft Word compatibility
+Lower-dot spelling of dagesh ḥazaq
 
-- Ordinary sheva followed by merkha kefula (U+05A6) draws as sheva na.
-  To draw dagesh ḥazaq and sheva na on the same letter in Word, enter
-  ordinary dagesh, lower dot, ordinary sheva, and merkha kefula, in that
-  order. The lower dot selects dagesh ḥazaq.
-- The dedicated Unicode characters and existing lower-dot spellings
-  also work.
+- Vav with ordinary dagesh, lower dot and a vowel draws as vav with
+  dagesh ḥazaq before lamed too, as it did before every other letter.
+  Genesis 4:18 has such a vav. Taamey D 1.22 drew it with an ordinary
+  dagesh and a separate lower dot.
+- The lower dot on the vav at the start of Psalm 27:13 remains a lower
+  dot. That vav is a shuruq with a lower dot and an upper dot, before
+  lamed.
 
-Spacing and alignment
+Lower-dot spelling of sheva na
 
-- The advance increases by 125 font units for yod with dagesh ḥazaq,
-  62 for zayin with ordinary dagesh, and 102 for zayin with dagesh ḥazaq.
-  For each zayin variant, 62 units of advance preserve the spacing
-  provided by the old outline offset.
-- Relative to the letter outline, the dagesh ḥazaq dot moves 55 font
-  units left and 50 down on yod, 20 left on zayin, and 40 left and
-  20 up on tsadi.
-- Shin and sin place their shared letter outline at the same origin.
-- Vav in ḥolam male shares the plain vav's outline origin. Both zayin
-  dagesh variants share the plain zayin's outline origin.
+- Ordinary sheva and lower dot draw as sheva na on a letter that also
+  has a meteg or a varika, in applications that put the meteg or
+  varika between the sheva and the lower dot, as HarfBuzz does.
+  Genesis 10:12 has a meteg on a letter with sheva na, and
+  Genesis 1:18 a varika. In those applications Taamey D 1.22 drew
+  such a letter with an ordinary sheva, and its lower dot either as a
+  separate dot or, on a letter with an ordinary dagesh, joined to the
+  dagesh as dagesh ḥazaq.
+
+The dedicated Unicode characters draw as before.
 
 Documentation:
 https://bdenckla.github.io/MAM-basics/taamey-d/Taamey_D.html
@@ -85,6 +86,17 @@ https://bdenckla.github.io/MAM-basics/taamey-d/downloads/
 </pre>
 
     <h2>Earlier Taamey D snapshots</h2>
+    <h3>Taamey D 1.22</h3>
+    <ul>
+      <li>
+        <a href="snapshots/1.22-MAM-basics-246f9517ccf0/Taamey_D.zip">1.22 binary archive</a>
+        <ul>
+          <li><a href="snapshots/1.22-MAM-basics-246f9517ccf0/Taamey_D-sources.zip">1.22 corresponding-source archive</a></li>
+          <li><a href="snapshots/1.22-MAM-basics-246f9517ccf0/SHA256SUMS.txt">1.22 checksums</a></li>
+          <li><a href="snapshots/1.22-MAM-basics-246f9517ccf0/provenance.json">1.22 provenance</a></li>
+        </ul>
+      </li>
+    </ul>
     <h3>Taamey D 1.2</h3>
     <ul>
       <li>
