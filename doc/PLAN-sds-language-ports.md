@@ -1,13 +1,44 @@
 # SDS ports for five additional language targets
 
-State: live; research complete, implementation awaiting Ben's explicit authorization
+State: executed 2026-12-08; all five ports and TypeScript consumer implemented and verified
 
 The five planned targets are **Java, C usable from both C and C++, Ruby, Lua, and
 Haskell**. The existing **JavaScript implementation also serves TypeScript** through
-normal ESM imports; proposed TypeScript declarations add types, not another algorithm.
-Python remains the other existing reference. This is research and planning only.
-Codex owns this plan's checks, commit and normal push. No ports, corpus changes,
-releases, deployment or issue filing are authorized.
+normal ESM imports; TypeScript declarations add types, not another algorithm.
+Python remains the other existing reference. Ben explicitly authorized implementation,
+checks, commit, integration and normal push on 2026-12-08; that instruction supersedes
+the earlier awaiting-authorization status. Codex owns execution in the cloud. Corpus
+changes, package releases, deployment and issue filing remain outside scope.
+
+## Authorized execution snapshot, 2026-12-08
+
+Source, development and integration checkout: `/workspace/MAM-basics`, a cloud full
+clone, origin `https://github.com/bdenckla/MAM-basics.git`. Discovery found branch `work`,
+HEAD `cb878aef91e692d5561435f00021f73b75868e45`, clean status. After fetching
+`origin/main`, the clean branch fast-forwarded to
+`12eb6bec6fd7bc0131463e4c2155f9e32e2e7d1b`. Both that revised-plan commit and source
+baseline `0641e88deba4a04447fe392d2f63dc7b60d07336` passed ancestor checks. This is the
+frozen code/input baseline for regenerated scratch goldens. Codex is the sole writer
+and final integrator. No local-machine access is involved.
+
+The five targets, APIs, source layouts, dependencies and acceptance below are approved;
+TypeScript uses the existing JavaScript algorithm. No unresolved scope decisions remain.
+Expected changes are the new clients, vendored dependencies/notices, build/check tooling,
+declarations, interface documentation and this plan's phase record. Existing Python/JS
+algorithms, corpus, sidecars and all generated products must remain unchanged. Verification
+is focused; mega/full suite remain nightly. Completion evidence is maintained here.
+
+| Execution requirement | Current disposition |
+| --- | --- |
+| Authorization, checkout and baseline discovery | Implemented as recorded above |
+| Java A–D | Implemented; execution receipt below |
+| Shared C/C++ A–D | Implemented; execution receipt below |
+| Ruby A–D | Implemented; execution receipt below |
+| Lua A–D | Implemented; execution receipt below |
+| Haskell A–D | Implemented; execution receipt below |
+| TypeScript declarations and consumer verification | Implemented; execution receipt below |
+| Full corpus, rejection campaign, inventories and ownership checks | Implemented; execution receipt below |
+| Focused checks, commit, integration and push | Implemented checks; normal integration/push identified by delivery Git receipt |
 
 ## Decisions and scope
 
@@ -29,7 +60,8 @@ These refinements replace a literal "five highest-ranked preinstalled languages"
 interpretation with ranked research, explicit exclusions/preferences, and verified
 cloud-only Linux availability. Ruby and Haskell were checked in prebuilt cloud
 containers, not claimed to have been installed on the original host. Nothing was
-installed or accessed on Ben's local machine. Implementation still needs authorization.
+installed or accessed on Ben's local machine. The planning-stage authorization gate
+was superseded by Ben's execution instruction recorded above.
 
 ## Checkout, ownership and required inputs
 
@@ -44,7 +76,7 @@ clean status before editing. The source commit remains an ancestor; that check p
 again during revision. The supplied Windows checkout path was context only and was
 never accessed. Only this live plan is being revised.
 
-A fresh executor owns implementation and integration after authorization. Use an
+Codex owns this authorized implementation and integration. For later continuation, use an
 agent-owned cloud full clone at `/workspace/MAM-basics`, or record its actual replacement
 path, HEAD, branch and status before work. A linked worktree is supported: record its
 absolute development path, home clone's absolute integration path and interpreter, and
@@ -79,7 +111,7 @@ not a second plan for this undertaking.
 
 No private inputs or online Bible fetches are needed. Keep algorithm sources, corpus,
 sidecars, `Phonetic-MAM/`, `gh-pages/` and all generated products unchanged during this
-planning session. An unexpected tracked output diff is a finding, not an output to accept.
+implementation. An unexpected tracked output diff is a finding, not an output to accept.
 
 ## Popularity evidence, exclusions and preferences
 
@@ -212,10 +244,10 @@ Use ESM (`.mts` or an ESM project) and NodeNext-compatible resolution for static
 
 A scratch `.mts` consumer actually imported unchanged `js/sds.mjs`, called `applySds`
 on Genesis 1:1 using tracked inputs, and checked a fresh result and unchanged input.
-Node 24.19.0 executed it successfully. No declaration file was implemented; `tsc` is
-absent, so this is runtime interoperability evidence, not static type-check evidence.
-After authorization, check declarations with an actual cloud TypeScript compiler and
-compare the typed consumer's corpus results with direct JS calls; this is interface
+Node 24.19.0 executed it successfully during planning. At that stage no declaration
+file was implemented and `tsc` was absent, so that observation established runtime
+interoperability only. The authorized execution adds actual static checking and
+compares the typed consumer's corpus results with direct JS calls; this is interface
 verification, not a sixth algorithm port or independent correctness evidence.
 
 ## Actual cloud toolchains and dependency boundaries
@@ -244,7 +276,8 @@ build failed trying to create `/home/agent/.dotnet` on a read-only filesystem. T
 setup obstacles, not a statement that .NET cannot run on Linux. Ben preferred skipping
 it; no successful C# compilation is claimed and no .NET dependency remains in the plan.
 
-Future implementation dependencies (not installed or exercised as SDS ports here):
+The planning-time dependency selection follows. These were not yet installed or
+exercised as SDS ports during planning; the execution receipt records actual resolution:
 
 - C: vendor `yyjson.c`, `yyjson.h` and MIT license from [yyjson 0.12.0](https://github.com/ibireme/yyjson/tree/8b4a38dc994a110abaec8a400615567bd996105f).
   Its length-aware JSON/deep-copy APIs and license were inspected. `json-c` and
@@ -261,7 +294,7 @@ Future implementation dependencies (not installed or exercised as SDS ports here
   with MIT notices. The launcher contains no SDS decisions.
 - Haskell: `base`, `aeson`, `text`, `containers`, `vector`, `scientific`; resolve and record
   dependency versions in a cloud-only Cabal project during implementation. GHC execution
-  is verified; building this dependency closure is future work, not a claimed result.
+  was verified during planning; dependency-closure execution is recorded below.
 - Ruby: standard-library JSON and core Unicode string operations; no extra gem required.
 
 If a toolchain or dependency cannot be obtained in a future cloud session, report the
@@ -276,7 +309,7 @@ They validate source verse/sidecar shapes, collect eligible atom fragments throu
 templates and alternatives, apply rule/exception distinctions, reconcile shared-site
 votes and duplicate aliases, then modify a deep copy (`deepcopy`/`structuredClone`).
 The interface document agrees with those entrypoints. Python also exposes the legacy
-`apply_projected_sds`; the proposed ports cover the current **source-v2** interface,
+`apply_projected_sds`; these ports cover the current **source-v2** interface,
 not a new projected-v1 public API.
 
 Runtime validation, separately performed at `0641e88deba4a04447fe392d2f63dc7b60d07336`
@@ -385,7 +418,7 @@ with the output, or silently recover by skipping a branch or exception.
 
 ## Per-language APIs, representation and implementation stages
 
-All paths below are proposed, not implementations created by this session. Use
+The implementation follows the paths below; the execution receipt records completion. Use
 GPL-3.0-only SPDX notices for clients/checkers/declarations, following existing SDS.
 Retain yyjson/Lunajson/Lua-header MIT notices, Gson Apache-2.0 notices and upstream
 notices for resolved Haskell/Ruby dependencies. Do not relicense dependencies as SDS.
@@ -532,8 +565,8 @@ do not assume the host's proxy DNS or trust store exists inside a container. Fol
 Cloud Runtime Docker/network guidance and report an actual failure instead of bypassing
 TLS or destination controls.
 
-After implementation only, the following are the proposed exact interfaces. Stage D
-implements them; they do not exist at the research baseline. The Lua build includes the
+The following are the implementation/check interfaces, absent at the research baseline.
+The Lua build includes the
 tiny runtime launcher, C uses the common source in both modes, and the Haskell build
 runs inside the verified GHC image with `haskell/` as the Cabal project. A launcher
 `haskell/run-cloud.sh` may handle container/mount/cache arguments and build/run the
@@ -621,11 +654,101 @@ receipt, and the revision commit records the broad-check skip decision.
 | Cross-check three multi-language libraries | Implemented from pinned primary support inventories |
 | C/C++ and JS/TS share implementations | Implemented in plan; C dual-mode design and actual JS call from TS verified |
 | APIs, JSON/errors, Unicode/templates/sidecars, dependencies/licensing | Implemented in this standalone five-target plan |
-| Five-port differential/lint-shaped acceptance | Deferred execution; workflow fully specified |
+| Five-port differential/lint-shaped acceptance | Authorized execution tracked in the execution ledger above |
 | Plan checks, commit and normal push | Revision receipt and delivery commit/final Git receipt identify completion |
-| Implement ports or declarations; change policy/data; publish | Deferred; no implementation authorization given |
+| Implement ports and declarations | Authorized execution tracked above; policy/data changes and publication remain excluded |
 
-Next implementation action requires Ben's explicit authorization of this revised
-five-target scope. Freeze that authorization and any new decisions here before stage A.
+Ben's explicit authorization of this revised five-target scope is frozen above.
 This live plan is maintained in place; once executed, apply the skill's finished-receipt
 single-update rule. No approval is needed merely to deliver this requested plan revision.
+
+
+## Authorized execution receipt, Codex, 2026-12-08
+
+Stages A–D are complete for all five targets. TypeScript declarations and its strict
+NodeNext consumer reuse the unchanged JavaScript algorithm. The source/development/
+integration checkout and frozen input revision are recorded in the authorization
+snapshot above. All execution, dependency acquisition, caches and containers stayed
+in the cloud; no local computer was accessed. No packages, site or issues were published.
+
+Actual toolchains and dependencies:
+
+| Surface | Verified version |
+| --- | --- |
+| Python reference | Python 3.13.15, checkout `.venv/bin/python`, hydrated with tracked requirements/constraints |
+| JavaScript / TypeScript | Node 24.19.0; TypeScript 5.9.3; `@types/node` 24.19.4 |
+| Java | Temurin javac 21.0.13.1 (`--release 21 -Xlint:all -Werror`), cloud scratch `/workspace/MAM-basics/.novc/sds-deps/jdk/jdk-21.0.13.1+2`; runtime OpenJDK 21.0.12.1; Gson 2.13.1; build-only Error Prone annotations 2.38.0 |
+| C and C++ | GCC/G++ 14.2.0 (Debian 14.2.0-19), C17/C++20; yyjson 0.12.0 |
+| Ruby | Ruby 3.4.13 (revision `48857d6f2e`), JSON 2.9.1; pinned image digest recorded above |
+| Lua | Lua 5.4.7, installed package `5.4.7-1+b2`, linked `liblua5.4.so.0`; Lunajson 1.2.4 and upstream Lua 5.4.7 headers |
+| Haskell | GHC 9.6.7, cabal-install 3.14.1.1; base 4.18.3.0, aeson 2.2.3.0, text 2.0.2, containers 0.6.7, vector 0.13.2.0, scientific 0.3.10.0, bytestring 0.11.5.4; full resolved closure in `haskell/cabal.project.freeze` |
+| Container infrastructure | Docker daemon 28.4.0, managed cloud Unix socket; Ruby/Haskell runtime containers use read-only mounts and no network |
+
+The stripped host Java installation lacked `ct.sym`; the complete cloud JDK above
+resolved that concrete build limitation. Gson's declared annotation dependency was
+needed for warning-free compilation. Haskell built its dependency closure with the
+cloud proxy/CA trust retained. No remaining toolchain blocker exists.
+
+Fresh source-v2 goldens at `12eb6bec6fd7bc0131463e4c2155f9e32e2e7d1b` and the maintained
+Node checker matched **23,202 verses in 39 books**. Every target/mode below also
+matched direct Python and JavaScript results over that complete current corpus.
+Raw identity and row equality, unused-sidecar detection, complete book/template/
+parameter/role inventories, finite character classifications, input immutability,
+fresh-result ownership and the fold/substitution census passed. The census allowed
+only U+05B0 → U+05C8 and U+05BC → U+05C9, including duplicate aliases.
+
+The final expanded differential campaign passed **717 probes** for every target/mode:
+**574 rejections and 143 acceptances**, including **five shared-site vote conflicts**.
+Each also passed three malformed-transport comparisons against Node. Lua passed four
+adapter round trips covering null, empty arrays/objects, NUL and supplementary text.
+Its structured error paths are independently owned; disturbing error descendants also
+left both inputs unchanged across the rejection campaign.
+Ruby separately rejected nine mechanically symbol-keyed real input envelopes with
+`SDSError` and unchanged inputs. Both native modes passed ASan/UBSan, leak detection,
+success/error cleanup and result use after freeing both inputs. The C++ ABI consumer
+linked to the C-built object and executed in ordinary and sanitizer builds.
+
+Full corpus execution preceded the last probe-only campaign. The latter re-ran both
+references on mutations and retained Node golden/raw-inventory validation, but made
+zero port/Python corpus calls; separate receipts preserve that distinction. Timings
+are measured wall seconds, including checker/setup overhead and container startups:
+
+| Target / mode | Latest full run, seconds | Final probe-only run, seconds |
+| --- | ---: | ---: |
+| Java | 38.112 | 6.648 |
+| C17 | 35.502 | 6.371 |
+| C++20, same C source | 33.055 | 6.369 |
+| Ruby | 65.464 | 17.760 |
+| Lua | 50.097 | 5.807 |
+| Haskell | 106.625 | 65.874 |
+| TypeScript consumer | 38.523 | 7.471 |
+| C17 + ASan/UBSan | 40.738 | 6.379 |
+| C++20 + ASan/UBSan | 40.449 | 5.999 |
+
+Focused suite: **7 passed in 21.23s**, through `py/main_test.py` for the SDS source,
+new port tables, prose mark order and tracked-filename lints. The standalone new
+default-suite lint reported **1 passed in 0.05s**, its call 0.02 seconds.
+Black, Ruff, shell syntax, strict Java/TypeScript compilation and `git diff --check`
+passed. Vendored Lua header EOF blanks remain verbatim under scoped attributes.
+The cloud build script completed. Scope/ancestry audit confirmed both required
+ancestors and unchanged Python/JS algorithms, golden tooling, corpus, both sidecars
+and generated products. No unowned changes or unexplained product diffs remain.
+
+Review corrected Haskell's over-unwrapping of singleton arrays, Java transport
+strictness and Ruby mixed string/symbol-key rejection; the focused checks above cover
+those boundaries. A native optimization-level warning was resolved without disabling
+warnings. These are implementation findings, not historical product defects attributed
+to the new recurring lint. Check recurrence and diagnostic limits are documented in
+`doc/sds-language-ports.md`: the cheap source-table lint is default-suite work; whole
+corpus checks are change-triggered. No new nightly schedule was created.
+
+Full mega and full suite were deliberately skipped under `doc/review-trial.md`: focused
+checks cover the changed clients/transport/schema, while existing generators, inputs
+and products remain unchanged and no specific consequence overrides nightly broad
+verification. No nightly execution is claimed. Port agreement demonstrates faithful
+policy translation, not independent linguistic correctness or validation of the
+sidecar's judgments. No data or interpretation was changed.
+
+Codex owns normal fast-forward integration and `git push origin HEAD:main`; the delivery
+Git receipt identifies the resulting commit and confirms push status. No implementation
+or verification blockers remain.

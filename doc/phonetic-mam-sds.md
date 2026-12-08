@@ -45,6 +45,14 @@ from sds import apply_sds
 marked_verse = apply_sds(verse, sidecar)
 ```
 
+## Additional language clients
+
+Java, C (shared with C++), Ruby, Lua and Haskell expose the same source-v2 operation.
+[Client APIs, cloud builds and differential verification](sds-language-ports.md)
+describe their source layouts, dependencies, errors and ownership. TypeScript uses
+the JavaScript module above with `sds.d.mts`; `js/sds-consumer.mts` is a strictly
+checked NodeNext consumer, with no additional SDS algorithm.
+
 ## Verse and sidecar inputs
 
 The verse is an object with exactly `book`, `chapter`, `verse` and `row`.

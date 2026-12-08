@@ -1,0 +1,20 @@
+cabal-version: 2.4
+name: mam-sds
+version: 0.1.0.0
+license: GPL-3.0-only
+build-type: Simple
+
+library
+  exposed-modules: MAM.SDS
+  other-modules: MAM.Tables
+  hs-source-dirs: src
+  build-depends: base >=4.18 && <4.19, aeson ==2.2.3.0, text, containers, vector, scientific, bytestring
+  default-language: Haskell2010
+  ghc-options: -Wall -Werror
+
+executable sds-haskell-cli
+  main-is: Main.hs
+  hs-source-dirs: app
+  build-depends: base, mam-sds, aeson, bytestring, text, containers, vector
+  default-language: Haskell2010
+  ghc-options: -Wall -Werror

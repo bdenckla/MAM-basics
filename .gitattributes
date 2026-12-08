@@ -1,6 +1,10 @@
 # Auto detect text files and perform LF normalization
 * text=auto eol=lf
 
+# Vendored Lua 5.4.7 headers retain their upstream blank final lines verbatim.
+lua/vendor/lua/lauxlib.h whitespace=-blank-at-eof
+lua/vendor/lua/luaconf.h whitespace=-blank-at-eof
+
 # For any CSV file, force Git to:
 #
 #    1. normalize line endings for this file on checkin
