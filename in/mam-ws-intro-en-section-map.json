@@ -29,7 +29,7 @@
         "evaluation_slices": [
           "root-abstract"
         ],
-        "note": "Its entries for the spreadsheet and its guide lack the Hebrew's archive label and freeze (root-abstract-5)."
+        "note": "The English contents omit the Hebrew contents' archive entries for the frozen spreadsheet and its guides. (Codex, 2026-12-07.)"
       }
     ],
     "summary": [
@@ -47,7 +47,7 @@
         ]
       },
       {
-        "english": "A Concise Explanation of this Edition",
+        "english": "A Concise Explanation of This Edition",
         "hebrew": [
           {
             "page": "summary",
@@ -109,7 +109,50 @@
         "coverage": "partial",
         "evaluation_slices": [
           "root-abstract"
-        ]
+        ],
+        "note": "The English heading's own text covers the editorial approach and the two sources of documentation. Three English subsections give the details on the introduction, the notes, and the record of changes. (Codex, 2026-12-07.)"
+      },
+      {
+        "english": "General Documentation (Introduction)",
+        "hebrew": [
+          {
+            "page": "summary",
+            "heading": "3. תיעוד מלא ושקוף לקביעת הנוסח ושיטת העריכה"
+          }
+        ],
+        "coverage": "partial",
+        "evaluation_slices": [
+          "root-abstract"
+        ],
+        "note": "This subsection covers the Hebrew paragraph on where the introduction describes how the text was established. (Codex, 2026-12-07.)"
+      },
+      {
+        "english": "Local Documentation (Notes)",
+        "hebrew": [
+          {
+            "page": "summary",
+            "heading": "3. תיעוד מלא ושקוף לקביעת הנוסח ושיטת העריכה"
+          }
+        ],
+        "coverage": "partial",
+        "evaluation_slices": [
+          "root-abstract"
+        ],
+        "note": "This subsection covers the Hebrew paragraph on the documentation notes and the three ways to view them. (Codex, 2026-12-07.)"
+      },
+      {
+        "english": "Changes and Corrections",
+        "hebrew": [
+          {
+            "page": "summary",
+            "heading": "3. תיעוד מלא ושקוף לקביעת הנוסח ושיטת העריכה"
+          }
+        ],
+        "coverage": "partial",
+        "evaluation_slices": [
+          "root-abstract"
+        ],
+        "note": "This subsection covers the Hebrew paragraph on where to find changes and when the spreadsheet stopped recording them. (Codex, 2026-12-07.)"
       },
       {
         "english": "Contents of the Full Introduction",
@@ -126,45 +169,18 @@
         "note": "It transcludes the English root's Contents, as the Hebrew transcludes the Hebrew root's, so drift in that list is the root's entry (root-abstract-2 to root-abstract-5)."
       },
       {
-        "english": "Original Announcements in English",
+        "english": "List of Project Participants",
         "hebrew": [
           {
-            "page": "summary",
-            "heading": "ההודעות המקוריות בתקשורת"
+            "page": "appendices",
+            "heading": "רשימת המשתתפים בפרויקט \"מקרא על פי המסורה\""
           }
         ],
         "coverage": "full",
         "evaluation_slices": [
           "root-abstract"
-        ]
-      },
-      {
-        "english": "Related projects",
-        "hebrew": [
-          {
-            "page": "summary",
-            "heading": "פרויקטים נלווים"
-          }
         ],
-        "coverage": "partial",
-        "evaluation_slices": [
-          "root-abstract"
-        ],
-        "note": "The Hebrew section also shows the list of participants, transcluded from the Appendices, which the English leaves out (root-abstract-26)."
-      },
-      {
-        "english": "External Applications",
-        "hebrew": [
-          {
-            "page": "appendices",
-            "heading": "יישומים חיצוניים"
-          }
-        ],
-        "coverage": "partial",
-        "evaluation_slices": [
-          "root-abstract"
-        ],
-        "note": "Its Hebrew counterpart is in the Appendices, outside the part that the Hebrew summary transcludes."
+        "note": "The Hebrew summary transcludes this list from the Appendices. The five entries correspond. (Codex, 2026-12-07.)"
       },
       {
         "english": "Dedication",
@@ -181,11 +197,52 @@
         "note": "The Hebrew summary transcludes this section of the Appendices."
       },
       {
-        "english": "\"Miqra as Oral Torah, Written Torah and Digital Torah\"",
+        "english": "Related Projects",
+        "hebrew": [
+          {
+            "page": "summary",
+            "heading": "פרויקטים נלווים"
+          }
+        ],
+        "coverage": "partial",
+        "evaluation_slices": [
+          "root-abstract"
+        ],
+        "note": "The English list covers the related works in the Hebrew section. The English abstract gives the participants and the dedication their own sections. (Codex, 2026-12-07.)"
+      },
+      {
+        "english": "External Applications",
+        "hebrew": [
+          {
+            "page": "appendices",
+            "heading": "יישומים חיצוניים"
+          }
+        ],
+        "coverage": "partial",
+        "evaluation_slices": [
+          "root-abstract"
+        ],
+        "note": "Its Hebrew counterpart is in the Appendices, outside the part that the Hebrew summary transcludes."
+      },
+      {
+        "english": "Article in English: \"Miqra as Oral Torah, Written Torah and Digital Torah\"",
         "hebrew": [
           {
             "page": "summary",
             "heading": "\"מקרא כתורה שבעל־פה, תורה שבכתב ותורה דיגיטלית\""
+          }
+        ],
+        "coverage": "full",
+        "evaluation_slices": [
+          "root-abstract"
+        ]
+      },
+      {
+        "english": "Original Announcements in English",
+        "hebrew": [
+          {
+            "page": "summary",
+            "heading": "ההודעות המקוריות בתקשורת"
           }
         ],
         "coverage": "full",
@@ -205,7 +262,7 @@
         "evaluation_slices": [
           "root-abstract"
         ],
-        "note": "The evaluation judged notes 1 to 5 together; note 4 has no Hebrew counterpart."
+        "note": "The English notes on the Phonetic Tanakh and the format of Psalms, Proverbs and Job have no corresponding notes in the Hebrew summary. (Codex, 2026-12-07.)"
       }
     ],
     "ch1": [
