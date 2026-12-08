@@ -1,135 +1,153 @@
-# SDS ports to five cloud-available language targets
+# SDS ports for five additional language targets
 
 State: live; research complete, implementation awaiting Ben's explicit authorization
 
-Ben requested research and a plan on 2026-12-08, excluding Python and JavaScript and
-requiring cloud work without installations on his local machine. Codex owns this plan's
-focused checks, commit and normal push. Writing and pushing this document authorizes no
-port implementation, package release, deployment, issue filing or corpus change. The
-five targets selected below are **TypeScript, Shell (Bash), Java, C++ and C**.
-Shell is a publisher language family; Bash is the selected implementation profile,
-not a separately measured language ranking.
+The five planned targets are **Java, C usable from both C and C++, Ruby, Lua, and
+Haskell**. The existing **JavaScript implementation also serves TypeScript** through
+normal ESM imports; proposed TypeScript declarations add types, not another algorithm.
+Python remains the other existing reference. This is research and planning only.
+Codex owns this plan's checks, commit and normal push. No ports, corpus changes,
+releases, deployment or issue filing are authorized.
 
-## Checkout, ownership and inputs
+## Decisions and scope
 
-The actual source, development and integration checkout for this planning session is the
-cloud full clone `/workspace/MAM-basics`, origin `https://github.com/bdenckla/MAM-basics.git`.
-It started clean on branch `work` at `cb878aef91e692d5561435f00021f73b75868e45`.
-Fetching `origin/main` and fast-forwarding the clean branch brought HEAD to
-`0641e88deba4a04447fe392d2f63dc7b60d07336`, also the commander-supplied source commit.
-`git merge-base --is-ancestor 0641e88deba4a04447fe392d2f63dc7b60d07336 HEAD` passed;
-HEAD equalled that commit and status was clean immediately before this plan was written.
-The Windows path supplied as commander context was never accessed.
+Ben requested the undertaking on 2026-12-08 and refined it in this chat that day:
 
-One fresh cloud executor owns implementation and integration after authorization. Use an
-agent-owned full clone at `/workspace/MAM-basics`, or record its actual replacement path
-before work. A linked development worktree is supported: record its absolute path and its
-home clone's absolute integration path and interpreter, and follow the canonical
-`dot-claude/skills/linked-worktrees/` skill and `references/integration.md`. Never infer
-that this session's `/tmp` files, installed binaries, environment or checkout survive a
-handoff. Re-probe them. No task in this plan requires Ben's personal computer.
+- Exclude Shell/Bash; do not count C++ separately from C. Write one C implementation
+  that works for both C and C++ callers and compilers.
+- Exclude Assembly, Perl and Awk; explicitly include Lua. Keep PHP and Perl on an
+  "almost made it" list. Ben perceives PHP/Perl as declining; this plan records his
+  preference rather than claiming that a one-quarter measurement establishes a trend.
+- Include Haskell because Ben likes it, independently of popularity.
+- Reuse plain JavaScript from TypeScript if convenient; the verified import below is
+  convenient, so no separate TypeScript algorithm is planned.
+- Skip Microsoft if it is troublesome; easily Linux-available languages are acceptable.
+  .NET hit two setup obstacles, so it is not a selected target. Ruby supplies the fifth
+  slot, with an ordinary Linux image and support in all three library inventories.
 
-Before editing, read `AGENTS.md`, `doc/review-trial.md` ("Focused work and nightly checks"),
-`doc/agent-planning-principles.md` ("Generated Outputs Are the Tests"), and the canonical
-`dot-claude/skills/iterative-document-editing/SKILL.md` and
-`dot-claude/skills/hebrew-prose/SKILL.md`, including its `references/mam-basics.md`,
-`references/core-rules.md` and `references/verifying.md`. These were read for this plan.
-Read `doc/phonetic-mam-sds.md`, `Sheva-dagesh-sidecar/README.md`,
-`in/sheva-dagesh-sidecar/README.md` ("Rules"), `DATA-LICENSES.md`, and `LICENSE`.
-The existing `doc/PLAN-pip-installable-mam.md` concerns a Python reader/package; it is
-related context, not a suitable home for this distinct five-port undertaking.
+These refinements replace a literal "five highest-ranked preinstalled languages"
+interpretation with ranked research, explicit exclusions/preferences, and verified
+cloud-only Linux availability. Ruby and Haskell were checked in prebuilt cloud
+containers, not claimed to have been installed on the original host. Nothing was
+installed or accessed on Ben's local machine. Implementation still needs authorization.
 
-The required code/data baseline is `0641e88deba4a04447fe392d2f63dc7b60d07336` plus the
-commit introducing this plan (find it with `git log --diff-filter=A --format=%H --
-doc/PLAN-sds-language-ports.md`). Verify both are ancestors before implementing.
-If newer main changes the contract or data, inspect those changes and record the actual
-implementation baseline. Revision arguments to the golden generator are provenance
-labels supplied by the caller, not automatic verification of checkout contents.
+## Checkout, ownership and required inputs
 
-| Input | Provenance and use | Disposition |
-| --- | --- | --- |
-| Python `py/phonetic_mam/sds.py`, `apply_sds` | Source-shaped SDS reference, including local closed schema tables | Inspected at required baseline |
-| JavaScript `js/sds.mjs`, `applySds` | Second executable reference, its own traversal and schema tables | Inspected and executed |
-| `doc/phonetic-mam-sds.md` | Public source-v2 API, sidecar addresses and golden formats | Contract for all five ports |
-| `MAM-parsed/plus/*.json` | Tracked public generic source, all 39 books in 24 files | Read only |
-| `Sheva-dagesh-sidecar/*.json` | Tracked source-v2 exception forms and addresses | Read only, same recorded revision |
-| `py/phonetic_mam/sds_golden.py`, `source_sidecar.py`; `js/check-sds-golden.mjs` | Maintained whole-corpus differential tooling | Reuse; scratch outputs only |
-| GitHub Innovation Graph and Linguist, pinned below | Popularity measurements and category definitions | Primary research sources |
+The actual cloud source/development/integration full clone is `/workspace/MAM-basics`,
+origin `https://github.com/bdenckla/MAM-basics.git`, branch `work`. The original planning
+session started clean at `cb878aef91e692d5561435f00021f73b75868e45`, fetched main and
+fast-forwarded to the commander-supplied source commit
+`0641e88deba4a04447fe392d2f63dc7b60d07336`. That was HEAD during SDS validation.
+The original plan was committed/pushed as
+`92d8759d14cfc55f8f53f9cabd7a1a5dd08f2e6a`. This scope revision resumed there, with
+clean status before editing. The source commit remains an ancestor; that check passed
+again during revision. The supplied Windows checkout path was context only and was
+never accessed. Only this live plan is being revised.
 
-No private input or online Bible fetch is needed. Keep `py/phonetic_mam/sds.py`,
-`js/sds.mjs`, all corpus/sidecar files, `Phonetic-MAM/`, `gh-pages/` and other generated
-products unchanged. An unexpected tracked diff is a finding, not an output to accept.
+A fresh executor owns implementation and integration after authorization. Use an
+agent-owned cloud full clone at `/workspace/MAM-basics`, or record its actual replacement
+path, HEAD, branch and status before work. A linked worktree is supported: record its
+absolute development path, home clone's absolute integration path and interpreter, and
+follow `dot-claude/skills/linked-worktrees/` and `references/integration.md`. Use one
+writer. Never assume this session's `/tmp` files, images, SDKs or environment survive.
 
-## Popularity decision and reproducible evidence
+Require source commit `0641e88deba4a04447fe392d2f63dc7b60d07336`, original plan commit
+`92d8759d14cfc55f8f53f9cabd7a1a5dd08f2e6a`, and the revision commit delivering this
+scope as ancestors. The latter is the latest plan commit delivered with this document;
+locate it with `git log -1 --format=%H -- doc/PLAN-sds-language-ports.md`. Inspect newer
+main changes before adopting a newer code/data baseline. Golden revision arguments are
+caller-supplied provenance labels, not automatic checks of checkout contents.
 
-Codex's selection decision, 2026-12-08: use the newest quarter present in the primary
-[GitHub Innovation Graph CSV](https://github.com/github/innovationgraph/blob/8d31adc0dd85e8580c2e4659a3c5ddc888abdc44/data/languages.csv)
-at repository commit `8d31adc0dd85e8580c2e4659a3c5ddc888abdc44`
-(commit date `2026-11-23T21:28:34-08:00`). The newest period is **2026 Q2,
-April 1 through June 30**. This is a current available publication, with reporting lag;
-it is not a claim about live December usage. The
-[publisher's datasheet](https://github.com/github/innovationgraph/blob/8d31adc0dd85e8580c2e4659a3c5ddc888abdc44/docs/datasheet.md),
-"Programming languages" and "Representativeness", defines `num_pushers` as unique
-developers in each economy making at least one push to a public repository containing
-the language during the quarter. A push to a multilingual repository can count for
-several languages; this does not measure authorship of a particular language's code.
+Read `AGENTS.md`, `doc/review-trial.md` ("Focused work and nightly checks"),
+`doc/agent-planning-principles.md` ("Generated Outputs Are the Tests"), the canonical
+`dot-claude/skills/iterative-document-editing/SKILL.md`, and
+`dot-claude/skills/hebrew-prose/SKILL.md` with `references/mam-basics.md`,
+`references/core-rules.md` and `references/verifying.md`. These were read for this work.
+Also read `doc/phonetic-mam-sds.md`, both sidecar READMEs, `DATA-LICENSES.md` and `LICENSE`.
+`doc/PLAN-pip-installable-mam.md` concerns a Python reader/package and is related context,
+not a second plan for this undertaking.
 
-Rank by **the sum of published `num_pushers` across non-EU economy rows** for that
-quarter, filtering to `language_type == "programming"`. Exclude the EU regional row
-to avoid combining it with constituent economies. There are 186 reporting non-EU
-economies across the selected quarter's language data. The result is an aggregate of
-published counts, subject to the publisher's 100-developer reporting threshold, mode
-IP-location assignment, and exclusion of inauthentic/automated activity. It is not an
-unsuppressed global census, a survey of all programmers, a count of jobs, or market share.
-It favors public GitHub activity, including repositories with incidental support files.
-No percentages are inferred from these overlapping language populations.
+| Input | Use and provenance |
+| --- | --- |
+| `py/phonetic_mam/sds.py`, `apply_sds` | Inspected Python source-v2 reference at source baseline |
+| `js/sds.mjs`, `applySds` | Inspected/executed JS reference, also the implementation called from TypeScript |
+| `doc/phonetic-mam-sds.md` | Public verse/sidecar API and golden formats |
+| `MAM-parsed/plus/*.json` | Tracked public generic source, 39 books in 24 files |
+| `Sheva-dagesh-sidecar/*.json` | Tracked source-v2 exception forms/addresses from the same recorded revision |
+| `py/phonetic_mam/sds_golden.py`, `source_sidecar.py`; `js/check-sds-golden.mjs` | Maintained whole-corpus differential tooling; scratch outputs only |
+| Primary research sources below | Pinned popularity data, language-support inventories and interoperability documentation |
 
-The Stack Overflow 2025/2026 technology endpoints and GitHub Blog Octoverse 2025 endpoint
-returned cloud proxy CONNECT 403 during research. No claim below relies on their unread
-contents. Innovation Graph's publisher-owned repository was accessible instead.
+No private inputs or online Bible fetches are needed. Keep algorithm sources, corpus,
+sidecars, `Phonetic-MAM/`, `gh-pages/` and all generated products unchanged during this
+planning session. An unexpected tracked output diff is a finding, not an output to accept.
 
-Category policy: count TypeScript separately because the publisher does and Ben excluded
-JavaScript by name. Its shared JavaScript runtime is disclosed below. HTML and CSS are
-`markup`, and plain SQL is `data` in the
-[primary Linguist definitions](https://github.com/github-linguist/linguist/blob/a222cb962aa0ee107021a2a5f612e37b2dca8383/lib/linguist/languages.yml),
-so they are outside this metric. PLpgSQL is a separate procedural language, shown below.
-Keep the publisher's Shell programming family eligible and implement Bash.
-This does not assert Bash-only popularity. Assembly is also a programming family,
-but ranks below the five selected available targets.
-PowerShell and Batchfile remain separate categories. Exclude build/configuration and
-template DSLs as port host targets: Dockerfile, Makefile, CMake, Procfile, HCL, Nix and
-Mako. They can invoke general-purpose programs but are not the intended host-language
-population for this reusable tree-processing algorithm. This is an explicit scope
-decision on top of the publisher's broader `programming` label.
+## Popularity evidence, exclusions and preferences
 
-Every programming-category row down to the fifth eligible, available target is shown;
-the rank retains Python, JavaScript and all exclusions rather than renumbering them away.
+Use [GitHub Innovation Graph's language CSV](https://github.com/github/innovationgraph/blob/8d31adc0dd85e8580c2e4659a3c5ddc888abdc44/data/languages.csv)
+at `8d31adc0dd85e8580c2e4659a3c5ddc888abdc44` (commit date
+`2026-11-23T21:28:34-08:00`). Its newest quarter is **2026 Q2, April 1–June 30**.
+This is a current available publication with reporting lag, not live December usage.
+The [publisher's datasheet](https://github.com/github/innovationgraph/blob/8d31adc0dd85e8580c2e4659a3c5ddc888abdc44/docs/datasheet.md)
+defines `num_pushers` as unique developers per economy pushing to a public repository
+containing the language during the quarter. It does not establish which language a
+person edited in a multilingual repository.
 
-| Rank | Category | Aggregate pushers | Selection or exclusion |
+Rank by summing published `num_pushers` across non-EU economy rows, filtering to
+`language_type == "programming"`. Omit the EU regional row to avoid combining it with
+constituent economies. There are 186 reporting non-EU economies across this quarter's
+language data. Counts are subject to the publisher's 100-developer reporting threshold,
+mode IP location and automated/inauthentic activity exclusions. Languages overlap;
+these are not market shares, job counts or an unsuppressed census of all programmers.
+The original Stack Overflow/Octoverse web endpoints returned cloud proxy CONNECT 403;
+no finding relies on their unread contents.
+
+Keep publisher rows distinct as evidence. For selection, count C/C++ once at the earlier
+of their two ranks, without adding overlapping counts or claiming a measured union.
+TypeScript is separately ranked by the publisher but needs no new implementation because
+JavaScript is already implemented. HTML/CSS are markup and plain SQL is data in the
+[primary Linguist definitions](https://github.com/github-linguist/linguist/blob/a222cb962aa0ee107021a2a5f612e37b2dca8383/lib/linguist/languages.yml).
+PLpgSQL is a separate procedural language. Build/configuration/template DSLs such as
+Dockerfile, Makefile, CMake, Procfile, HCL, Nix and Mako are outside this reusable-library
+host-language population. Ben's exclusions and Haskell preference are explicit
+overrides, so the final five are not represented as an unqualified numerical top five.
+
+| Raw rank | Category | Aggregate pushers | Disposition |
 | --- | --- | ---: | --- |
-| 1 | JavaScript | 6,162,445 | Excluded by Ben; existing reference |
-| 2 | Python | 4,509,915 | Excluded by Ben; existing reference |
-| 3 | TypeScript | 3,025,534 | Selected; Node executes erasable TypeScript |
-| 4 | Shell | 2,353,843 | Selected; Bash profile with jq for JSON transport |
+| 1 | JavaScript | 6,162,445 | Existing implementation; also serves TypeScript |
+| 2 | Python | 4,509,915 | Existing implementation |
+| 3 | TypeScript | 3,025,534 | Existing JS reused; declarations only |
+| 4 | Shell | 2,353,843 | Excluded by Ben |
 | 5 | Dockerfile | 1,819,686 | Build/configuration DSL |
-| 6 | Java | 1,062,585 | Selected; the installed `jdk.compiler` module compiles through `java -m` despite absent `javac` launcher |
-| 7 | C++ | 930,908 | Selected; compiled and ran with G++ |
-| 8 | C | 874,642 | Selected; compiled and ran with GCC |
+| 6 | Java | 1,062,585 | Selected; compiler module verified |
+| 7 | C++ | 930,908 | One shared C/C++ target, implemented in C |
+| 8 | C | 874,642 | Same target as preceding row; no extra slot |
+| 9 | Makefile | 791,943 | Build DSL |
+| 10 | Batchfile | 706,986 | No Windows batch runtime verified; no shell target planned |
+| 11 | PowerShell | 668,825 | No `pwsh`; no shell target planned |
+| 12 | PHP | 547,998 | Almost made it; excluded by Ben |
+| 13 | C# | 525,956 | Almost made it; skipped after setup obstacles under Ben's Linux-ease preference |
+| 14 | CMake | 514,044 | Build DSL |
+| 15 | Kotlin | 463,932 | No installed compiler verified; not provisioned as an additional SDK |
+| 16 | PLpgSQL | 420,979 | No PostgreSQL/`psql` runtime verified |
+| 17 | Swift | 395,788 | No installed compiler/runtime verified |
+| 18 | Ruby | 378,267 | Selected; standard Linux cloud image and three-library support |
+| 19 | Go | 369,814 | Host `/usr/bin/go` is the GNU Go board game, not a Go compiler |
+| 20 | Rust | 332,146 | No host compiler verified; no need to provision another target |
+| 21 | Objective-C | 283,704 | GCC Objective-C backend/runtime not found |
+| 22 | Dart | 235,583 | No installed compiler/runtime verified |
+| 23 | Lua | 219,502 | Selected explicitly; installed shared runtime executed |
+| 26 | Assembly | 153,572 | Explicitly excluded by Ben despite available GNU assembler |
+| 29 | Perl | 116,422 | Almost made it; excluded by Ben despite a working interpreter |
+| 50 | Awk | 40,155 | Explicitly excluded by Ben as an inappropriate target |
+| 71 | Haskell | 17,891 | Selected by Ben's preference, not numerical popularity |
 
-Later rows do not affect this cutoff. C# is rank 13 (525,956) and PHP rank 12
-(547,998); neither has an interpreter/compiler found in this image. No `dotnet`,
-`csc`, `mcs`, `mono` or `php` command was found. Go is rank 19 (369,814), but the installed
-`/usr/bin/go` is the GNU Go board game, not a Go compiler. GNU Assembly compiled and
-executed, but its family ranks 26 (153,572), below C. Those availability observations
-do not justify substituting lower-ranked languages. For context,
-HTML's aggregate is 7,364,648 and CSS's is 5,815,667 before the programming-type filter.
-These are dated observations at the pinned research revision, not maintained corpus gates.
-A different popularity metric, exclusion of families, or another cloud image can change
-the answer; this plan does not claim a universal top five.
+The "almost made it" list is **PHP, Perl and C#/.NET**. Keep it as research context,
+not deferred implementation. No claim of a measured popularity decline is made.
+These are dated observations at a pinned research revision, not corpus gates.
 
-To reproduce in cloud scratch space, fetch the pinned CSV and save the following small
-research program as `.novc/sds-rank.py` (a real file, not an inline interpreter command).
-Use the latest published quarter only when deliberately revisiting the dated selection.
+To reproduce, save the Python block as `.novc/sds-rank.py`, fetch the pinned CSV and run
+it from the development root. Revisit the quarter only when deliberately revising the
+dated research, not as an automatic replacement for Ben's decisions.
 
 ```sh
 mkdir -p .novc/sds-research
@@ -144,7 +162,7 @@ from pathlib import Path
 
 with Path(".novc/sds-research/languages.csv").open(encoding="utf-8") as stream:
     rows = list(csv.DictReader(stream))
-quarter = max((int(r["year"]), int(r["quarter"])) for r in rows)
+quarter = max((int(row["year"]), int(row["quarter"])) for row in rows)
 counts = collections.Counter()
 for row in rows:
     if ((int(row["year"]), int(row["quarter"])) == quarter
@@ -153,53 +171,102 @@ for row in rows:
         counts[row["language"]] += int(row["num_pushers"])
 print("Quarter:", quarter)
 for rank, (name, count) in enumerate(counts.most_common(), 1):
-    if rank <= 29:
+    if rank <= 23 or name in {"Assembly", "Perl", "Awk", "Haskell"}:
         print(rank, name, count)
 ```
 
-## Actual cloud toolchain probes
+## Cross-check: established multi-language libraries
 
-On this cloud instance, `command -v`, version commands, directory inspection and scratch
-program execution established the following. No package manager installation was run.
-The scratch probes contain no SDS logic. A version string alone was not used as execution
-proof for the five targets.
+Ben requested this check on 2026-12-08. These publisher-owned inventories are practical
+ecosystem evidence, not another popularity index or a representative sample of every
+library. Bindings, shared implementations and independent implementations differ; full
+feature parity is not implied. No library was installed or executed for this check.
 
-| Purpose | Executable and observed version | Execution evidence |
+| Project and pinned primary source | Languages stated in the inspected inventory |
+| --- | --- |
+| [Protocol Buffers runtime table](https://github.com/protocolbuffers/protobuf/blob/6aabaa5c68fae620ad738f5cccdf1fc92e8f26b4/README.md#protobuf-runtime-installation) | C++, Java, Python, Objective-C, C#, Ruby, Go, PHP, Dart, JavaScript |
+| [Apache Arrow README](https://github.com/apache/arrow/blob/5cc4952f2af8b5cdf2fdedf3955426ef809182f2/README.md) | C++, C through GLib, .NET, Go, Java, JavaScript, Julia, Python, R, Ruby, Rust, Swift. Its [JS project's README](https://github.com/apache/arrow-js/blob/7a34e6812fba49fb732b78cc7aefbb0d2d38b274/README.md#packaging) states that it is written in TypeScript and offers a TypeScript package. |
+| [Apache Thrift language matrix](https://github.com/apache/thrift/blob/42c2301cc441d626571f1f25cd7e3e5b5318f3af/LANGUAGES.md) | C (GLib), C++, Common Lisp, D, Dart, Delphi, .NET, Erlang, Go, Haxe, Java SE, Java ME, JavaScript, Kotlin, Lua, Node.js, Node.ts (TypeScript), OCaml, Perl, PHP, Python, Ruby, Rust, Smalltalk |
+
+Java, C/C++ and Ruby recur in all three inventories. TypeScript has direct support in
+Arrow/Thrift and Lua is explicitly listed by Thrift. Haskell is not listed in these
+surveyed inventories and remains a preference choice. Shell/Bash, Assembly and Awk are
+also not listed there. Absence from a surveyed table is not proof that no bindings exist.
+Perl/PHP support does not override Ben's exclusions. This check supports the practicality
+of the conventional library targets without pretending to select Haskell numerically.
+
+## JavaScript reuse from TypeScript
+
+TypeScript imports and calls the existing ES module directly:
+
+```typescript
+import {applySds, SDSError} from "./sds.mjs";
+const marked = applySds(verse, sidecar);
+```
+
+The [official TypeScript module reference](https://github.com/microsoft/TypeScript-Website/blob/4d5141c3fdf9c241ee2f1a8cf9042c7334778924/packages/documentation/copy/en/modules-reference/Reference.md#file-extension-substitution)
+states that `.mjs` is ESM and TypeScript looks for a matching `.d.mts` declaration.
+Propose `js/sds.d.mts` for the recursive JSON/verse/sidecar types and exported `SDSError`,
+plus a small documented consumer. No wrapper, second rule kernel or `ts/sds.ts` is needed.
+Use ESM (`.mts` or an ESM project) and NodeNext-compatible resolution for static checking.
+
+A scratch `.mts` consumer actually imported unchanged `js/sds.mjs`, called `applySds`
+on Genesis 1:1 using tracked inputs, and checked a fresh result and unchanged input.
+Node 24.19.0 executed it successfully. No declaration file was implemented; `tsc` is
+absent, so this is runtime interoperability evidence, not static type-check evidence.
+After authorization, check declarations with an actual cloud TypeScript compiler and
+compare the typed consumer's corpus results with direct JS calls; this is interface
+verification, not a sixth algorithm port or independent correctness evidence.
+
+## Actual cloud toolchains and dependency boundaries
+
+| Target/purpose | Observed toolchain | Execution evidence |
 | --- | --- | --- |
-| Python reference/checks | `/workspace/MAM-basics/.venv/bin/python`, Python 3.13.15 | Golden generation and existing focused tests ran |
-| JavaScript reference and TypeScript runtime | `/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node`, v24.19.0 | JS corpus check; a `.ts` file with a typed binding executed |
-| Shell | `/usr/bin/bash`, 5.2.37(1)-release | Scratch script ran under `LC_ALL=C.utf8` |
-| JSON transport | `/usr/bin/jq`, jq-1.7 | Round-tripped JSON types and supplementary Unicode; `explode`/`length` counted code points |
-| Java | `/usr/bin/java`, OpenJDK 21.0.12.1; `java -m jdk.compiler/com.sun.tools.javac.Main -version`: javac 21.0.12.1 | Compiled a `.java` file to a class, ran the class, and ran the source-file launcher |
-| C | `/usr/bin/gcc`, Debian 14.2.0-19, GCC 14.2.0 | C17 program compiled with warnings as errors and ran |
-| C++ | `/usr/bin/g++`, Debian 14.2.0-19, GCC 14.2.0 | C++20 program compiled with warnings as errors and ran |
+| Python reference | `/workspace/MAM-basics/.venv/bin/python`, Python 3.13.15 | Golden generation and existing focused tests |
+| JS/TS existing implementation | Node v24.19.0 at `/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node` | Whole-corpus JS check and typed ESM consumer |
+| Java | `/usr/bin/java`, OpenJDK 21.0.12.1; `java -m jdk.compiler/com.sun.tools.javac.Main`: javac 21.0.12.1 | Compiled and ran a class and source-file launcher; `javac` executable itself is absent |
+| C with C++ compatibility | `/usr/bin/gcc` and `/usr/bin/g++`, GCC 14.2.0 (Debian 14.2.0-19) | C17/C++20 probes; one C source linked to a C++ caller both as C and as C++ |
+| Lua | `/lib/x86_64-linux-gnu/liblua5.4.so.0`, package 5.4.7-1+b2 | Compiled scratch C loader executed Lua and checked supplementary-character `utf8.len`; no Lua CLI/development headers present |
+| Haskell | GHC 9.6.7, cabal-install 3.14.1.1 in official `haskell:9.6.7-slim` cloud container | Compiled with `-Wall -Werror`, ran a program and checked Unicode `Char` counting |
+| Ruby | Ruby 3.4.13, JSON 2.9.1 in official `ruby:3.4-slim` cloud image | Ran a JSON round trip and supplementary-character code-point check |
 
-`tsc` is absent. Node's type stripping supplies TypeScript execution, **not static type
-checking**; use erasable annotations/interfaces and avoid features requiring transpilation.
-No `npx` download is a hidden prerequisite. The Java executable directory lacks a
-`javac` launcher, but `java --list-modules` exposed `jdk.compiler`; direct module
-invocation proved the compiler works. A PATH-only search would have wrongly excluded
-Java. Perl 5.40.1 with JSON::PP 4.16 and Tcl 8.6.16 also executed, but
-rank below the selected targets. The installed `/usr/bin/go` rejected `go version` with
-"Go: Unknown option: version"; a command named `go` is not availability evidence.
+The Docker daemon is 28.4.0. Haskell's verified image is
+`haskell@sha256:3abe1175a5466fe760ed90937b32b42be340281b6707dace6d5addea2148d05e`.
+Ruby's verified digest and exact runtime/JSON versions are recorded in the revision
+receipt. Use recorded digests for reproducing these environment observations, not for
+pinning a population of MAM data. Re-probe on a new cloud instance. The host's Python
+interpreter resolves to
+`/workspace/.cloud-setup/python/cpython-3.13.15-linux-x86_64-gnu/bin/python3.13`.
 
-`json-c` development headers/pkg-config metadata and `nlohmann/json` headers were absent.
-For native JSON, propose vendoring only `yyjson.c`, `yyjson.h` and its MIT license from
-[yyjson 0.12.0](https://github.com/ibireme/yyjson/tree/8b4a38dc994a110abaec8a400615567bd996105f),
-peeled commit `8b4a38dc994a110abaec8a400615567bd996105f`. Its license and length-aware
-string/deep-copy APIs were inspected; it was neither installed nor compiled here.
-Vendoring this source is a future implementation dependency, not an already-present
-library claim. GCC/G++ are already usable without adding a toolchain.
-If this dependency cannot be obtained in a future cloud session, report that blocker;
-do not fall back to Ben's machine or silently change the JSON representation.
+.NET was not preinstalled. Its container pull failed with Forbidden; an SDK 10.0.100
+archive downloaded into cloud scratch and printed SDK/compiler versions, but its first
+build failed trying to create `/home/agent/.dotnet` on a read-only filesystem. These are
+setup obstacles, not a statement that .NET cannot run on Linux. Ben preferred skipping
+it; no successful C# compilation is claimed and no .NET dependency remains in the plan.
 
-For Java JSON, propose Gson 2.13.1 from Maven Central, with source release
-[gson-parent-2.13.1](https://github.com/google/gson/tree/257bee9eff81889893ca02a6925aa1b620378e9e),
-peeled commit `257bee9eff81889893ca02a6925aa1b620378e9e`. Its Apache-2.0 license and
-`JsonElement.deepCopy` API were inspected. The jar is a future cloud scratch dependency,
-not an installed-library claim; no Maven/Gradle installation is needed. Preserve the
-upstream license/notices with any distributed dependency. Obtain it and compile the
-Java client during authorized implementation, or report its absence.
+Future implementation dependencies (not installed or exercised as SDS ports here):
+
+- C: vendor `yyjson.c`, `yyjson.h` and MIT license from [yyjson 0.12.0](https://github.com/ibireme/yyjson/tree/8b4a38dc994a110abaec8a400615567bd996105f).
+  Its length-aware JSON/deep-copy APIs and license were inspected. `json-c` and
+  `nlohmann/json` development headers were absent. Build yyjson once as C.
+- Java: Gson 2.13.1, [release commit](https://github.com/google/gson/tree/257bee9eff81889893ca02a6925aa1b620378e9e),
+  Apache-2.0. Its `JsonElement.deepCopy` API/license were inspected. The jar can be fetched
+  into cloud scratch without installing Maven or Gradle.
+- Lua: vendor pure-Lua [Lunajson 1.2.4](https://github.com/grafi-tt/lunajson/tree/6af9e1de077d77d5ea492283ca0a180b64a87d01)
+  module, decoder/encoder/SAX files and MIT license. Its pinned README/license were
+  inspected. Enable a non-nil null sentinel and array-length metadata (`arraylen=true`,
+  index 0); otherwise null fields disappear and empty arrays become objects. A tiny
+  C launcher may use the installed Lua shared library; any needed public Lua 5.4.7
+  headers come from [the upstream release](https://github.com/lua/lua/tree/1ab3208a1fceb12fca8f24ba57d6e13c5bff15e3)
+  with MIT notices. The launcher contains no SDS decisions.
+- Haskell: `base`, `aeson`, `text`, `containers`, `vector`, `scientific`; resolve and record
+  dependency versions in a cloud-only Cabal project during implementation. GHC execution
+  is verified; building this dependency closure is future work, not a claimed result.
+- Ruby: standard-library JSON and core Unicode string operations; no extra gem required.
+
+If a toolchain or dependency cannot be obtained in a future cloud session, report the
+blocker. Do not silently substitute a target, install on Ben's machine or claim an
+unexecuted check passed.
 
 ## Existing SDS: inspection versus runtime evidence
 
@@ -318,36 +385,36 @@ with the output, or silently recover by skipping a branch or exception.
 
 ## Per-language APIs, representation and implementation stages
 
-All paths below are **proposed new files**, not files implemented by this session.
-All clients and checkers use GPL-3.0-only SPDX notices like the existing SDS clients.
-Native JSON dependency files retain yyjson's MIT notice under `third-party/yyjson/`;
-record their upstream revision. Gson retains Apache-2.0 and upstream notices; record
-the jar coordinate and release revision in the Java client documentation. These
-dependencies do not relicense the GPL-3.0-only clients. MAM forms, sidecars and golden
-data retain CC-BY-SA 4.0, Hebrew Wikisource attribution and credit to Al-Hatorah Mikraot Gedolot under
-`Sheva-dagesh-sidecar/LICENSE.md` and `DATA-LICENSES.md`. Preserve golden manifest
-attribution. No package registry publishing or new data-licensing policy is included.
+All paths below are proposed, not implementations created by this session. Use
+GPL-3.0-only SPDX notices for clients/checkers/declarations, following existing SDS.
+Retain yyjson/Lunajson/Lua-header MIT notices, Gson Apache-2.0 notices and upstream
+notices for resolved Haskell/Ruby dependencies. Do not relicense dependencies as SDS.
+MAM forms and golden data retain CC-BY-SA 4.0, Hebrew Wikisource attribution and credit
+to Al-Hatorah Mikraot Gedolot under `DATA-LICENSES.md` and sidecar licensing. Keep golden
+manifest attribution. No new data-licensing policy or package publication is included.
 
-Every port follows four natural stages: (A) representation, closed schema and error
-boundary; (B) Unicode rule kernel, reduced forms and sidecar validation; (C) complete
-tree/branch/alias traversal and fresh-result application; (D) CLI transport, whole-corpus
-and rejection differential checks, documentation and integration. Complete A–D per
-language and update this plan in the same commit as each phase's work. Acceptance is
-the shared criteria below plus the language-specific points in this table.
+Each port has four stages: **A**, representation, closed schema, ownership and error
+boundary; **B**, Unicode rule kernel, reduced forms and sidecar validation; **C**,
+complete tree/alternative/alias/vote traversal and fresh-result application; **D**,
+CLI transport, differential/lint checks, documentation and integration. Complete A–D
+per language and update phase state in this plan in the same commit as phase work.
+The shared acceptance criteria below and these specific requirements apply together.
 
-| Target | API, JSON and error behavior | Source/dependencies; A–D emphasis and acceptance |
+| Target | API, JSON representation and errors | Layout, dependencies and stage emphasis |
 | --- | --- | --- |
-| TypeScript | `applySds(verse: JsonValue, sidecar: JsonValue): Verse`; exported `SDSError extends Error`. Define recursive JSON types and narrowed validated verse/entry types; runtime validation is mandatory. Return a fresh native JS object tree. | `ts/sds.ts`, `ts/sds-cli.ts`; Node built-ins only, erasable TypeScript. A: closed runtime guards and readonly inputs. B: `Array.from`/code-point iteration, never UTF-16 offsets. C: typed paths/fragments/votes and `structuredClone`. D: execute `.ts` directly with observed Node; disclose unavailable `tsc` rather than claiming type checking. Must contain its implementation, not import/delegate SDS to `js/sds.mjs`. Shared runtime/design limits independence. |
-| Shell (Bash) | Sourced `sds_apply VERSE_JSON_FILE SIDECAR_JSON_FILE` emits one complete JSON result on stdout. Return 0 success, 2 `SDSError` input failure, 3 infrastructure failure; diagnostics on stderr, no partial result. Files remain read only. | `shell/sds.bash`, `shell/sds-json.jq`, `shell/sds-cli.bash`; Bash 5.2 and jq 1.7 only. A: jq encodes typed tree-node records, keeping strings JSON-escaped and paths typed. B: integer code-point arrays from `explode`, rebuilt with `implode`; no raw NUL storage. C: Bash owns rule decisions, schema policy, branch traversal, pending fragment sets, aliases and votes; jq is JSON/Unicode transport, not a hidden SDS implementation. D: bounded scratch storage and a streaming checker, batching jq work per verse rather than per point. Verify under `LC_ALL=C.utf8`; measure corpus cost, without promising an unmeasured time budget. |
-| Java | `public static JsonObject Sds.applySds(JsonElement verse, JsonElement sidecar)`; exported `SDSError extends IllegalArgumentException`. Use Gson objects, arrays and distinct primitive/null kinds; return an independently owned `deepCopy` tree. | `java/org/mam/sds/Sds.java`, `SDSError.java`, `SdsCli.java`; Java 21 and Gson 2.13.1 only. A: complete runtime type/schema guards, explicit JSON number validation rather than coercive getters. B: `String.codePoints()` and `new String(int[], offset, count)`, never UTF-16 indices for sidecars. C: immutable typed path records and per-call fragment/vote maps; no global mutable data or JS/Python subprocess. D: compile through the verified `jdk.compiler` module with `--release 21 -Xlint:all -Werror`, then execute with the Gson jar on the classpath. Verify deep-copy behavior and code-point diagnostics. |
-| C++ | `sds::Document apply_sds(const yyjson_val *verse, const yyjson_val *sidecar)`; `Document` owns a `yyjson_mut_doc` through an RAII deleter; throw `sds::SDSError : std::runtime_error` for invalid input. Inputs remain owned by callers. | `cpp/sds.hpp`, `cpp/sds.cpp`, `cpp/sds_cli.cpp`; C++20 standard library and vendored yyjson. A: explicit JSON kinds and const access, error-safe ownership. B: length-aware UTF-8 decoding to `uint32_t` points. C: value-based typed paths and stable ordering, native C++ traversal without calling the C SDS kernel. D: compile with warnings as errors and exercise error cleanup under sanitizers as available. Returned storage must remain valid after input documents are freed. |
-| C | `sds_status sds_apply(const yyjson_val *verse, const yyjson_val *sidecar, yyjson_mut_doc **out, sds_error *error)`; `*out` is NULL on failure, caller frees success with `yyjson_mut_doc_free`; separate invalid-input and allocation/I/O statuses. Error struct carries owned/caller-bounded message and contextual path under a documented lifetime. | `c/sds.h`, `c/sds.c`, `c/sds_cli.c`; C17, libc and vendored yyjson. A: lengths, checked allocation and complete unwind. B: UTF-8 point arrays/byte-offset maps, explicit type checks. C: fragment/pending/vote ownership and typed path equality; clone strings into output-owned storage. D: clean success/failure lifetimes with AddressSanitizer/UBSan if supported; no libc byte indexing used as a sidecar offset. |
+| Java | `public static JsonObject Sds.applySds(JsonElement verse, JsonElement sidecar)`; exported `SDSError extends IllegalArgumentException`. Use Gson object/array/primitive/null kinds; return an independently owned `deepCopy` tree. | `java/org/mam/sds/Sds.java`, `SDSError.java`, `SdsCli.java`; Java 21 and Gson 2.13.1. A: complete runtime guards and explicit numeric validation instead of coercive getters. B: `String.codePoints()` and reconstruction from point arrays, never UTF-16 sidecar offsets. C: immutable typed paths and per-call fragment/vote maps. D: compile with the verified compiler module, `--release 21 -Xlint:all -Werror`, and verify deep copies/lifetimes. |
+| C usable from C++ | `sds_status sds_apply(const yyjson_val *verse, const yyjson_val *sidecar, yyjson_mut_doc **out, sds_error *error)`; NULL output on failure, caller frees success with `yyjson_mut_doc_free`; separate input and allocation/I/O statuses. Error message/path lifetime is explicit. | One base: `c/sds.h`, `c/sds.c`, `c/sds_cli.c`, plus a C++ consumer check; libc and yyjson. A: plain C header with guarded `extern "C"` and checked ownership. B: length-aware UTF-8 code-point/byte-offset maps. C: one rule/traversal/vote implementation in the common C17/C++20 subset. D: compile the same source as C and C++, link a C++ caller to the C object, and compare both modes over the full corpus. No separate `cpp/` kernel. |
+| Ruby | `MAM::SDS.apply_sds(verse, sidecar)` returns a new Hash tree; `MAM::SDS::SDSError < ArgumentError`. JSON maps to string-keyed Hash, Array, String, Integer/Float, booleans and nil. Reject wrong kinds rather than coercing strings/symbols/numbers. | `ruby/lib/mam/sds.rb`, `ruby/bin/sds-cli.rb`; standard-library JSON only. A: exact keys, `key?` for missing versus null, recursive fresh copies. B: `String#codepoints`, never `bytesize` for addresses; stable priority plus original index. C: typed path keys, alternatives/aliases/votes with no shared mutable output descendants. D: run in the verified Linux image; compare errors, full trees and input immutability. |
+| Lua | `sds.apply_sds(verse, sidecar)` returns a new adapter-decoded table tree; `pcall` catches a structured `SDSError` table with kind/message/path. Preserve distinct native scalar types, a stable null sentinel, and explicit array length/kind metadata. | `lua/sds.lua`, `lua/json_adapter.lua`, `lua/sds-cli.lua`, `lua/cloud-lua.c`; installed Lua 5.4.7 library, Lunajson. A: null/empty-array/object distinctions and sentinel-preserving deep copies. B: `utf8.codes` with a separate point counter; its offsets and string `#` are bytes. C: translate zero-based JSON array indices to one-based Lua storage at access boundaries; keep original typed paths and stable mark ordering. D: execute via the tiny launcher, which supplies no SDS decisions; exercise JSON round trips and empty/null/NUL preservation. |
+| Haskell | `applySds :: Value -> Value -> Either SdsError Value` in `MAM.SDS`; `Value` is Aeson's tagged JSON value. Use structured contextual `Left` errors, not partial functions or exceptions for ordinary invalid input. Output is immutable; sharing immutable substructure does not violate input immutability. | `haskell/sds.cabal`, `haskell/cabal.project`, `haskell/src/MAM/SDS.hs`, `haskell/app/Main.hs`; GHC 9.6.7, Cabal and recorded `aeson`, `text`, `containers`, `vector`, `scientific` versions. A: closed JSON shapes and exact scalar/integer checks. B: point-oriented Text traversal (or unpacked `Char`), explicit accepted ranges and stable sorting. C: algebraic typed paths/events, maps/sets of pending fragments, aliases and votes. D: compile with `-Wall -Werror`, compare full corpus and rejection campaign, and fail rather than pattern-match away malformed input. |
 
-The native build description is proposed at `native/sds/Makefile`; outputs go only to
-`.novc/sds-build/`. Compile yyjson once with GCC as C17, then link its object into the
-C and C++ clients. Share JSON/transport infrastructure where helpful, but
-keep each language's SDS policy/traversal implementation distinct. Dependency sharing
-also limits the independence of JSON parsing failures across those clients.
+Propose `native/sds/Makefile` with all outputs in `.novc/sds-build/`. The C header uses
+`#ifdef __cplusplus` / `extern "C"` guards. C source avoids VLAs, C-only compound
+literals/designated initializers and C++-only syntax; use explicit allocation casts.
+Compile it through GCC as C17 and G++ with `-x c++ -std=c++20`, while yyjson remains
+compiled as C behind its C linkage. Verify a C++ caller linked to the C-built object.
+These are compatibility modes of one port, not two independent algorithm oracles.
+The C/Lua launcher is infrastructure only; Lua's SDS decisions stay in Lua.
 
 ## Verification and acceptance for all five
 
@@ -415,16 +482,10 @@ to agree with a port.
 
 ## Cloud commands and integration handoff
 
-Run commands from the recorded development checkout root. A full clone uses its own
-`/workspace/MAM-basics/.venv/bin/python`; this session resolved it to
-`/workspace/.cloud-setup/python/cpython-3.13.15-linux-x86_64-gnu/bin/python3.13`.
-A linked worktree uses its home clone's interpreter by absolute path, with current
-directory still at the worktree root. Re-probe versions and execute small programs
-before accepting a different image; the current version table is not a setup guarantee.
-If a required toolchain is absent, choose another cloud image and re-probe or report a
-blocker. Do not install anything on Ben's machine.
-
-Baseline and tool checks (existing commands):
+Commands run from the recorded development checkout root. A full clone uses its own
+`.venv/bin/python`; a linked worktree names its home clone's interpreter by absolute
+path while remaining in the worktree directory. Re-probe actual runtimes and compile
+small programs on a fresh cloud instance. Do not treat saved configurations as checks.
 
 ```sh
 pwd
@@ -432,20 +493,18 @@ git rev-parse --show-toplevel HEAD
 git branch --show-current
 git status --porcelain=v1 -z
 git merge-base --is-ancestor 0641e88deba4a04447fe392d2f63dc7b60d07336 HEAD
+git merge-base --is-ancestor 92d8759d14cfc55f8f53f9cabd7a1a5dd08f2e6a HEAD
 .venv/bin/python --version
 node --version
-bash --version
-jq --version
 gcc --version
 g++ --version
 java --version
 java -m jdk.compiler/com.sun.tools.javac.Main -version
 ```
 
-At the authorized implementation start, record the plan's introducing commit and verify
-its ancestry as well. Freeze current input/code HEAD and clean status. For current
-checkout inputs, regenerate the scratch reference rather than copying this session's
-scratch file or mislabelling changed data with the old revision:
+Also record/check the delivered scope-revision commit's ancestry. Freeze current clean
+input/code HEAD before generating goldens. Recompute from current inputs rather than
+copying this session's scratch or labelling changed data with an old source revision:
 
 ```sh
 sds_input_rev=$(git rev-parse HEAD)
@@ -454,90 +513,119 @@ node js/check-sds-golden.mjs .novc/sds-ports/sds-golden-v2.ndjson Sheva-dagesh-s
 .venv/bin/python py/main_test.py py/tests/test_sds_source.py -q
 ```
 
-After implementation only, the following are the **proposed** exact build/check
-interfaces. Implement them in stage D; none is claimed to exist at the research baseline.
-The orchestrator selects `node ts/sds-cli.ts`, `bash shell/sds-cli.bash`, or the relevant
-native executable `.novc/sds-build/sds-{cpp,c}-cli`, or
-`java -cp .novc/sds-build/java:.novc/sds-deps/gson-2.13.1.jar org.mam.sds.SdsCli`.
-It must keep each process streaming across cases and bound scratch files/memory without
-retaining the whole corpus.
+For Docker, use the managed local endpoint actually probed in this session. Preserve
+registry credentials. These setup commands execute only on the cloud computer:
+
+```sh
+env -u DOCKER_HOST -u DOCKER_CONTEXT -u DOCKER_TLS -u DOCKER_TLS_VERIFY -u DOCKER_CERT_PATH docker --host=unix:///var/run/docker.sock info --format '{{.ServerVersion}}'
+docker --host=unix:///var/run/docker.sock pull haskell@sha256:3abe1175a5466fe760ed90937b32b42be340281b6707dace6d5addea2148d05e
+docker --host=unix:///var/run/docker.sock pull ruby:3.4-slim
+```
+
+Use the same `env -u` prefix when inherited Docker settings would select another daemon.
+For Ruby, substitute the verified digest in the receipt to reproduce this observation;
+record a new digest/version if deliberately adopting a newer image. Mount the checkout
+read-only for runtime checks; write build outputs and package caches only to `.novc`
+or a named cloud scratch directory. Containers used for pure execution need no network.
+Package acquisition/builds need the cloud's normal approved network/proxy/CA settings;
+do not assume the host's proxy DNS or trust store exists inside a container. Follow the
+Cloud Runtime Docker/network guidance and report an actual failure instead of bypassing
+TLS or destination controls.
+
+After implementation only, the following are the proposed exact interfaces. Stage D
+implements them; they do not exist at the research baseline. The Lua build includes the
+tiny runtime launcher, C uses the common source in both modes, and the Haskell build
+runs inside the verified GHC image with `haskell/` as the Cabal project. A launcher
+`haskell/run-cloud.sh` may handle container/mount/cache arguments and build/run the
+Haskell executable; it contains no SDS decisions and is not a Shell language port.
 
 ```sh
 mkdir -p .novc/sds-deps .novc/sds-build/java
 curl -fsSL https://repo.maven.apache.org/maven2/com/google/code/gson/gson/2.13.1/gson-2.13.1.jar -o .novc/sds-deps/gson-2.13.1.jar
 java -m jdk.compiler/com.sun.tools.javac.Main --release 21 -Xlint:all -Werror -cp .novc/sds-deps/gson-2.13.1.jar -d .novc/sds-build/java java/org/mam/sds/*.java
 make -f native/sds/Makefile BUILD_DIR=.novc/sds-build
-node ts/sds-cli.ts --help
-bash shell/sds-cli.bash --help
-.novc/sds-build/sds-cpp-cli --help
-.novc/sds-build/sds-c-cli --help
 java -cp .novc/sds-build/java:.novc/sds-deps/gson-2.13.1.jar org.mam.sds.SdsCli --help
-.venv/bin/python py/main_sds_port_check.py --port typescript --golden .novc/sds-ports/sds-golden-v2.ndjson --sidecar-dir Sheva-dagesh-sidecar --require-corpus --check-errors
-.venv/bin/python py/main_sds_port_check.py --port shell --golden .novc/sds-ports/sds-golden-v2.ndjson --sidecar-dir Sheva-dagesh-sidecar --require-corpus --check-errors
-.venv/bin/python py/main_sds_port_check.py --port cpp --golden .novc/sds-ports/sds-golden-v2.ndjson --sidecar-dir Sheva-dagesh-sidecar --require-corpus --check-errors
-.venv/bin/python py/main_sds_port_check.py --port c --golden .novc/sds-ports/sds-golden-v2.ndjson --sidecar-dir Sheva-dagesh-sidecar --require-corpus --check-errors
+.novc/sds-build/sds-c-cli --help
+.novc/sds-build/sds-c-as-cpp-cli --help
+.novc/sds-build/lua-runner lua/sds-cli.lua --help
+docker --host=unix:///var/run/docker.sock run --rm --network=none --mount type=bind,src=/workspace/MAM-basics,dst=/work,readonly -w /work ruby:3.4-slim ruby ruby/bin/sds-cli.rb --help
+sh haskell/run-cloud.sh build
+sh haskell/run-cloud.sh --help
 .venv/bin/python py/main_sds_port_check.py --port java --golden .novc/sds-ports/sds-golden-v2.ndjson --sidecar-dir Sheva-dagesh-sidecar --require-corpus --check-errors
+.venv/bin/python py/main_sds_port_check.py --port c --c-mode c --golden .novc/sds-ports/sds-golden-v2.ndjson --sidecar-dir Sheva-dagesh-sidecar --require-corpus --check-errors
+.venv/bin/python py/main_sds_port_check.py --port c --c-mode cpp --golden .novc/sds-ports/sds-golden-v2.ndjson --sidecar-dir Sheva-dagesh-sidecar --require-corpus --check-errors
+.venv/bin/python py/main_sds_port_check.py --port ruby --golden .novc/sds-ports/sds-golden-v2.ndjson --sidecar-dir Sheva-dagesh-sidecar --require-corpus --check-errors
+.venv/bin/python py/main_sds_port_check.py --port lua --golden .novc/sds-ports/sds-golden-v2.ndjson --sidecar-dir Sheva-dagesh-sidecar --require-corpus --check-errors
+.venv/bin/python py/main_sds_port_check.py --port haskell --golden .novc/sds-ports/sds-golden-v2.ndjson --sidecar-dir Sheva-dagesh-sidecar --require-corpus --check-errors
 ```
 
-Use `-std=c17`/`-std=c++20`, `-Wall -Wextra -Werror`; keep dependency compilation
-separate from application warnings. Offer a native sanitizer build using
-`-fsanitize=address,undefined -fno-omit-frame-pointer` after probing support; exercise
-both success and rejection cleanup paths.
-Use `bash -n shell/sds.bash shell/sds-cli.bash` for shell syntax. A TypeScript static
-compiler check remains unexecuted unless an existing cloud image supplies `tsc` and its
-version is recorded; do not imply Node execution replaces it.
+The checker maps Ruby to its read-only container and Haskell to its cloud launcher;
+Java and native clients use the built paths above. Keep each process streaming over
+cases, not a process per atom. Native builds use `-Wall -Wextra -Werror`; compile
+dependency code separately from application warnings. Probe sanitizer support and use
+`-fsanitize=address,undefined -fno-omit-frame-pointer` for native success/error cleanup.
+For TypeScript declarations, stage D must record an actual cloud `tsc` version and run
+a strict NodeNext consumer check plus runtime differential calls to the existing JS.
+Node's type stripping is not a substitute for static checking.
 
-Run generators and checks sequentially within the checkout. Ordinary changes receive
-focused verification under `doc/review-trial.md`; full mega/suite stay with the nightly
-cadence unless a specific consequence cannot wait. No broad run or new schedule is
-authorized merely by this plan. This documentation-only planning change needs no product
-regeneration. The last pushed commit records skipped mega/full suite and the reason.
+Run generators/checks sequentially within the checkout. Use focused checks under
+`doc/review-trial.md`; full mega/suite remain on the nightly cadence unless a specific
+consequence cannot wait. No new nightly schedule or blanket broad check is authorized
+by a plan. Documentation-only work needs no product regeneration. Record skipped
+mega/full suite and the reason in the last pushed commit.
 
-Before staging, recheck HEAD and NUL-delimited status; preserve any work not owned by this
-task. Commit only task-owned files and phase state. Inspect the final diff, licensing
-notices, actual recorded check results and all expected-unchanged outputs. The executor
-owns fetching and reconciling newer `origin/main`, rerunning affected focused checks after
-integration changes, and a normal fast-forward push. Never force-push. If a linked
-worktree is used, commit there and fast-forward its home clone's `main` only after the
-merged branch's checks, following `references/integration.md`. In a single full cloud
-clone, the verified development commit can be pushed normally with `git push origin
-HEAD:main` after confirming `origin/main` is its ancestor; do not create a second carrier
-branch on origin. Reconcile a moved remote rather than overriding it. No workflow dispatch
-or publication accompanies this push.
+Before staging, recheck HEAD and NUL-delimited status and preserve work not owned by
+this task. Commit only task-owned files and phase state. Fetch/reconcile newer
+`origin/main`, recheck affected surfaces after integration changes and push normally.
+Never force-push. A linked worktree commits there and fast-forwards its home clone's
+main only after merged-branch checks, per `references/integration.md`. In a full cloud
+clone, `git push origin HEAD:main` is a normal integration once `origin/main` is an
+ancestor. Do not publish another carrier branch or dispatch a deployment workflow.
 
-## Focused planning check receipt
+## Check receipts and requirement ledger
 
-Codex, 2026-12-08: the baseline Python/JavaScript corpus check and three existing SDS
-tests passed as recorded above. After writing the plan, the existing prose mark-order
-lint passed (1 test) and the tracked-filename Hebrew-letter lint passed (1 test), both
-through `py/main_test.py`. The embedded ranking program was extracted and executed
-successfully against the pinned CSV; all eight displayed ranking rows matched the
-calculated data. Shell code blocks passed `bash -n`, and a NUL-delimited Git status
-check confirmed that only this plan was changed. The plan was read back and compared
-with the requested handoff requirements. `git diff --check` passed.
+The original plan's receipt is commit `92d8759d14cfc55f8f53f9cabd7a1a5dd08f2e6a`:
+Python/JS agreement over 23,202 verses/39 books, 3 SDS tests, 1 prose mark-order lint,
+1 tracked-filename lint, ranking reproduction, command syntax and one-file diff checks.
+These remain dated original results; no algorithm/input changed in this revision.
 
-The full mega and full suite were skipped: this is one documentation file, no algorithm,
-input or generated product changed, and no consequence requires overriding the trial's
-nightly broad-check cadence. There is no claim that nightly checks ran here. This plan's
-introducing commit records the same scope and check decision; the session's final receipt
-records the normal push result and final checkout status.
+The revision's exact additional runtime versions/digests and focused results are
+recorded below before committing. Full mega/full suite are skipped because only this
+plan changes; no algorithm, input or generated product changes and no specific
+consequence overrides nightly broad verification. No nightly execution is claimed.
 
-## Requirement ledger and next authorized action
+Codex, 2026-12-08: Haskell compiled and executed with GHC 9.6.7 and cabal-install
+3.14.1.1 in the image digest above. Ruby 3.4.13 and JSON 2.9.1 executed successfully in
+`ruby@sha256:d1495ff8630c2f86d61f9bda1b8951851f90274aa840c7e62e97876f7c4b3130`.
+Both container executions disabled networking and mounted only read-only scratch probe
+inputs. Lua's existing shared runtime executed through a scratch C loader. A single
+scratch C source compiled in C17 and C++20 modes and linked to a C++ caller in each
+case. These probes contained no SDS port implementation. The `.mts` consumer called
+the existing JS SDS successfully. The library comparison used pinned primary files.
+
+Revision document checks: the embedded ranking program was extracted and executed;
+every displayed rank/count matched the pinned CSV. Command blocks passed shell syntax
+checking, the two focused prose mark-order/tracked-filename lints passed through
+`py/main_test.py`, and `git diff --check` passed. NUL-delimited Git status confirmed
+only this plan changed. No whole-corpus run or static TypeScript compile is newly
+claimed for this documentation-only revision. Commit/push outcome is in the delivery
+receipt, and the revision commit records the broad-check skip decision.
 
 | Requirement | Disposition |
 | --- | --- |
-| Discover cloud checkout and verify supplied commit | Implemented in research; exact paths and commits above |
+| Discover cloud paths/revisions; verify source ancestry | Implemented; actual checkout and baselines above |
 | Read repository guidance and canonical skills | Implemented for planning; fresh executor repeats applicable reads |
-| Confirm existing Python and JavaScript implementations | Implemented by source inspection and separately recorded runtime checks |
-| Choose metric, cite primary data, disclose exclusions | Implemented; dated, reproducible selection above |
-| Probe actual cloud toolchains and versions | Implemented; execution probes and limitations above |
-| Standalone five-port API/Unicode/schema/error/license plan | Implemented in this document; proposed implementations remain deferred |
-| Whole-corpus differential and lint-shaped acceptance | Deferred execution; the complete workflow and acceptance criteria are specified above |
-| Planning checks, commit and normal push | Implemented checks as recorded above; this plan's introducing commit and the session's final push receipt identify delivery |
-| Implement ports, change policy/data, release or publish | Deferred; no implementation authorization given |
+| Confirm Python/JS source and runtime separately | Implemented; original corpus validation above and actual TS consumer reuse |
+| Popularity research, higher-ranked exclusions, preferences | Implemented; pinned data, complete relevant cutoff and explicit Haskell override |
+| PHP/Perl almost-made-it list; skip difficult Microsoft setup | Implemented; C# retained as context with observed limitations |
+| Cross-check three multi-language libraries | Implemented from pinned primary support inventories |
+| C/C++ and JS/TS share implementations | Implemented in plan; C dual-mode design and actual JS call from TS verified |
+| APIs, JSON/errors, Unicode/templates/sidecars, dependencies/licensing | Implemented in this standalone five-target plan |
+| Five-port differential/lint-shaped acceptance | Deferred execution; workflow fully specified |
+| Plan checks, commit and normal push | Revision receipt and delivery commit/final Git receipt identify completion |
+| Implement ports or declarations; change policy/data; publish | Deferred; no implementation authorization given |
 
-Next action after this plan is delivered: Ben may authorize implementation of this
-specific five-target scope. Freeze that authorization and any revised scope in this
-document before implementation. Until then, no stage A begins. This live implementation
-plan is maintained in place; once execution is complete it becomes a finished receipt
-under the iterative-document-editing skill's single-update rule.
+Next implementation action requires Ben's explicit authorization of this revised
+five-target scope. Freeze that authorization and any new decisions here before stage A.
+This live plan is maintained in place; once executed, apply the skill's finished-receipt
+single-update rule. No approval is needed merely to deliver this requested plan revision.
