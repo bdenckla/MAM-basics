@@ -43,18 +43,17 @@ def _bk24s_differing_from_mam(vtrad):
 
 
 def renumbered(bcvt, vtrad):
-    """``bcvt`` as ``vtrad`` numbers it: the bcvt of ``vtrad`` whose verse has exactly
-    the text of ``bcvt``'s.
+    """Return the label in ``vtrad`` for the same verse content as ``bcvt``.
 
-    ``bcvt`` and ``vtrad`` may each be MAM's tradition, BHS's or Sefaria's.  Most
-    verses keep their number; the tables of ``vtrad_data`` say where a tradition gives
-    one another number.  A verse that one tradition splits into parts, as BHS splits two
-    of MAM's verses in each Decalogue, has no verse in the other whose text is exactly
-    its own, and nor does a verse that a tradition leaves empty, as BHS and Sefaria leave
-    Joshua 21:36 and 21:37: for each this raises ValueError rather than choose a part.
-    It also raises for a number that ``bcvt``'s tradition does not use because it gives
-    MAM's verse of that number another, as BHS has no Jeremiah 30:25, numbering MAM's
-    30:25 as 31:1.  It checks no other number for a verse.
+    Both traditions may be MAM, BHS or Sefaria. The tables in ``vtrad_data``
+    record departures from MAM's numbering. When both traditions split a MAM
+    verse the same way, the corresponding part has the same content.
+    A conversion with no exactly matching verse raises ``ValueError``.
+
+    Empty labels such as BHS and Sefaria Joshua 21:36 and 21:37 raise ``ValueError``
+    even within the same tradition. So do labels left unused by the mapping tables,
+    such as BHS Jeremiah 30:25, whose MAM verse is BHS 31:1. All other labels fall
+    outside this existence check.
 
     Written on 2026-12-09 for MAM-basics' Aleppo Codex index, whose numbers are MAM's
     at some verses and BHS's at others, so that the index can give a verse's number in
@@ -64,32 +63,42 @@ def renumbered(bcvt, vtrad):
     traditions)."
     """
     from_vtrad = tbn.bcvt_get_vtrad(bcvt)
+    if from_vtrad == tbn.VT_MAM:
+        bcvtmam, part = bcvt, None
+    else:
+        bcvtmam, part = _mam_verse_and_part(bcvt)
     if from_vtrad == vtrad:
         return bcvt
-    bcvtmam = bcvt if from_vtrad == tbn.VT_MAM else _mam_verse_of(bcvt)
-    if vtrad == tbn.VT_MAM:
-        return bcvtmam
-    return _whole_verse_in(bcvtmam, vtrad)
+    if part is None:
+        return bcvtmam if vtrad == tbn.VT_MAM else _whole_verse_in(bcvtmam, vtrad)
+
+    # A shared splitter produces the same parts in the same order for both tables.
+    splitter = _SPLITTERS_AND_FRIENDS[from_vtrad][bcvtmam]
+    if vtrad != tbn.VT_MAM and _SPLITTERS_AND_FRIENDS[vtrad].get(bcvtmam) is splitter:
+        cvve = _get_maprec(bcvtmam, vtrad)[part]
+        assert helpers.cvve_get_type(cvve) == helpers.CVVE_TYPE_PARTIAL_CONTENTS
+        return tbn.mk_bcvt(tbn.bcvt_get_bk39id(bcvtmam), helpers.cvve_get_cvv(cvve))
+    raise ValueError(f"{bcvt} has no equivalent whole verse in {vtrad}")
 
 
-def _mam_verse_of(bcvtxxx):
-    """The MAM bcvt whose verse has exactly the text of ``bcvtxxx``, a BHS or Sefaria
-    bcvt; see ``renumbered``."""
+def _mam_verse_and_part(bcvtxxx):
+    """Return the MAM source and the index of its part, or None for a whole verse."""
     vtrad = tbn.bcvt_get_vtrad(bcvtxxx)
     found = _MAM_VERSES_OF[vtrad].get(bcvtxxx)
     if found is not None:
-        bcvtmam, cvve_type = found
-        if cvve_type != helpers.CVVE_TYPE_SAME_CONTENTS:
-            raise ValueError(
-                f"{bcvtxxx} has only part of the text of {bcvtmam}, or none of it"
-            )
-        return bcvtmam
+        bcvtmam, index, cvve_type = found
+        if cvve_type == helpers.CVVE_TYPE_NO_CONTENTS:
+            raise ValueError(f"{bcvtxxx} is empty")
+        if cvve_type == helpers.CVVE_TYPE_PARTIAL_CONTENTS:
+            return bcvtmam, index
+        assert cvve_type == helpers.CVVE_TYPE_SAME_CONTENTS
+        return bcvtmam, None
     bcvtmam = tbn.mk_bcvtmam(*tbn.bcvt_get_bcv_triple(bcvtxxx))
     if bcvtmam in vtrad_data.BCV_DIC_FROM_MAM_TO_YYY[vtrad]:
         raise ValueError(
             f"{vtrad} has no verse {bcvtxxx}, numbering {bcvtmam} otherwise"
         )
-    return bcvtmam
+    return bcvtmam, None
 
 
 def _whole_verse_in(bcvtmam, vtrad):
@@ -107,15 +116,14 @@ def _whole_verse_in(bcvtmam, vtrad):
 
 
 def _mam_verses_of(vtrad):
-    """Each ``vtrad`` bcvt of ``vtrad_data``'s table for ``vtrad``, with the MAM bcvt
-    it comes from and how much of that verse's text it has (a ``CVVE_TYPE``)."""
+    """Index each mapped label by its MAM source, position in the maprec and type."""
     found = {}
     for bcvtmam, maprec in vtrad_data.BCV_DIC_FROM_MAM_TO_YYY[vtrad].items():
-        for cvve in maprec:
-            bk39id = tbn.bcvt_get_bk39id(bcvtmam)
+        bk39id = tbn.bcvt_get_bk39id(bcvtmam)
+        for index, cvve in enumerate(maprec):
             bcvtxxx = tbn.mk_bcvt(bk39id, helpers.cvve_get_cvv(cvve))
             assert bcvtxxx not in found
-            found[bcvtxxx] = bcvtmam, helpers.cvve_get_type(cvve)
+            found[bcvtxxx] = bcvtmam, index, helpers.cvve_get_type(cvve)
     return found
 
 
