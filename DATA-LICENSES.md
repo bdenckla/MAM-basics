@@ -21,10 +21,11 @@ The SDS client files `py/phonetic_mam/sds.py` and `js/sds.mjs`, and the golden-c
 `js/check-sds-golden.mjs`, are GPL-3.0-only, as their SPDX lines say.
 The additional SDS clients under `java/`, `c/`, `ruby/`, `lua/` and `haskell/`, their
 build/check infrastructure under `native/sds/`, and the TypeScript declarations and
-consumer are also GPL-3.0-only. Vendored yyjson, Lunajson and Lua headers retain their
-MIT licenses and upstream notices; Gson retains Apache-2.0, with its license under
-`java/`. [The client documentation](doc/sds-language-ports.md) identifies these
-dependencies and the separately acquired Haskell/Ruby packages. Their terms are not
+consumer are also GPL-3.0-only. yyjson is an external MIT-licensed dependency, with
+its upstream notice retained in `c/LICENSE-yyjson.txt`. Vendored Lunajson and Lua
+headers retain their MIT licenses and upstream notices; Gson retains Apache-2.0,
+with its license under `java/`. [The client documentation](doc/sds-language-ports.md)
+identifies these dependencies and the separately acquired Haskell/Ruby packages. Their terms are not
 replaced by the SDS code's license.
 
 **Most of the data is not MAM-basics' to license.** Nearly every corpus here was prepared

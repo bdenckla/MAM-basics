@@ -18,7 +18,7 @@ import time
 import unicodedata
 
 from mb_cmn import bib_locales, mam_bknas_and_std_bknas, paths
-from phonetic_mam import sds, source_sidecar
+from phonetic_mam import sds, source_sidecar, yyjson_dependency
 
 RUBY_IMAGE = (
     "ruby@sha256:d1495ff8630c2f86d61f9bda1b8951851f90274aa840c7e62e97876f7c4b3130"
@@ -553,6 +553,7 @@ def probes(cases, templates):
 
 def run(args):
     started = time.monotonic()
+    dependency = yyjson_dependency.verify(args.yyjson_dir) if args.port == "c" else None
     root = paths.repo_root()
     (root / ".novc/sds-ports").mkdir(parents=True, exist_ok=True)
     subprocess.run(
@@ -701,6 +702,7 @@ def run(args):
             ], "campaign did not reach shared-site vote conflicts"
     receipt = dict(
         port=args.port,
+        yyjson_dependency=dependency,
         c_mode=args.c_mode,
         build_dir=args.build_dir,
         verses=len(cases),
@@ -762,4 +764,12 @@ def main():
         help="recheck mutations/inventories without repeating corpus calls; writes a separate receipt",
     )
     parser.add_argument("--build-dir", default=".novc/sds-build")
-    run(parser.parse_args())
+    parser.add_argument(
+        "--yyjson-dir",
+        type=Path,
+        help="verified external yyjson source directory used by the native build",
+    )
+    try:
+        run(parser.parse_args())
+    except yyjson_dependency.DependencyError as error:
+        parser.exit(2, f"{error}\n")

@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: GPL-3.0-only */
 #ifndef MAM_SDS_H
 #define MAM_SDS_H
-#include "vendor/yyjson/yyjson.h"
+#include <yyjson.h>
 #ifdef __cplusplus
 extern "C" {
 #endif

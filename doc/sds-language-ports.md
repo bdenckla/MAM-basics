@@ -27,13 +27,29 @@ Consumers put both `lua/?.lua` and `lua/vendor/lunajson/?.lua` on `package.path`
 The Lua/Node transport tools' `--json-roundtrip` diagnostic compares the adapter on
 null, empty arrays/objects and copied NUL/supplementary text without SDS decisions.
 
-C callers include `sds.h` and link yyjson compiled as C. The header guards C linkage;
+C callers include `sds.h`, supply `<yyjson.h>` on their include path, and link their
+own yyjson library compiled as C. yyjson source/headers are not shipped here. The
+tested version is **0.12.0**; [the C dependency notice](../c/THIRD-PARTY-NOTICES.md)
+records its upstream commit and retained MIT notice. The header guards C linkage;
 the same `sds.c` compiles as C17 or C++20. There is no separate C++ algorithm.
 The API borrows const inputs and owns all result strings, including embedded NUL.
 `sds_error` stores bounded message/path arrays valid until the caller overwrites them;
 truncation affects diagnostics only. Allocation and input errors have distinct statuses;
 I/O errors belong to transport. Java, Ruby and Lua also leave both inputs untouched
 on rejection. Haskell's immutable representation guarantees that property by construction.
+
+An ordinary consumer builds SDS with its own dependency, for example:
+
+```sh
+cc -std=c17 -I/path/to/yyjson/include -Ic -c c/sds.c -o sds.o
+cc -std=c17 -I/path/to/yyjson/include -Ic client.c sds.o -L/path/to/yyjson/lib -lyyjson -o client
+c++ -std=c++20 -I/path/to/yyjson/include -Ic client.cpp sds.o -L/path/to/yyjson/lib -lyyjson -o client-cpp
+```
+
+The same SDS source can also be compiled as C++20. yyjson itself remains compiled
+as C. Consumers do not need the repository's Python helper or cloud cache.
+For an upstream installation, use its CMake target `yyjson::yyjson` or pkg-config
+module `yyjson` for the dependency include/link settings.
 
 ## Cloud builds
 
@@ -42,7 +58,8 @@ scratch under `.novc/`; no local installation or package publication is involved
 Re-probe the runtime paths on each cloud machine. Python uses the checkout's hydrated
 `.venv/bin/python`, following `requirements.txt` and `constraints.txt`.
 
-`sh native/sds/build-cloud.sh` fetches Gson and its build-only Error Prone annotations,
+`sh native/sds/build-cloud.sh` first obtains the external yyjson pin, then fetches
+Gson and its build-only Error Prone annotations,
 compiles Java with `--release 21 -Xlint:all -Werror`, builds native clients and the C++
 consumer, and checks the strict NodeNext TypeScript consumer. A complete JDK 21 is
 required: a compiler module inside a stripped JRE may report Java 21 but lack `ct.sym`.
@@ -51,8 +68,26 @@ The Java runtime needs only Gson on its classpath. TypeScript's emitted consumer
 a byte-identical copy of `js/sds.mjs` in scratch for normal ESM resolution.
 
 Native builds use `make -f native/sds/Makefile`, with `BUILD_DIR` defaulting to
-`.novc/sds-build`. Application code uses `-Wall -Wextra -Werror`; yyjson compiles
-separately as C. To build sanitizer variants:
+`.novc/sds-build`. Prepare yyjson using the normal cloud entry point, without
+downloading Java or TypeScript dependencies:
+
+```sh
+PYTHON=/absolute/home-clone/.venv/bin/python sh native/sds/build-cloud.sh --native-only
+```
+
+Alternatively run `py/main_sds_yyjson.py fetch` with that interpreter before make.
+It fetches only the exact commit in [yyjson-pin.json](../native/sds/yyjson-pin.json)
+into ignored `.novc/sds-deps/yyjson-0.12.0`, and checks every source/header/license
+byte length and SHA-256. A complete valid cache is reused offline; an altered or
+partial existing cache fails rather than being overwritten or silently accepted.
+Every C/C++ make target verifies the pin even with up-to-date objects. Pass
+`PYTHON=/absolute/home-clone/.venv/bin/python` to make in a linked worktree.
+`YYJSON_DIR` can select another verified external cloud directory; pass the same
+directory as `--yyjson-dir` to the C port checker. The checker verifies it before
+golden/corpus work and records the dependency pin with its results.
+
+Application code uses `-Wall -Wextra -Werror`; yyjson compiles separately as C.
+To build sanitizer variants after preparing the dependency:
 
 ```sh
 make -f native/sds/Makefile BUILD_DIR=.novc/sds-build-san FLAGS=-O1 SANITIZE='-fsanitize=address,undefined -fno-omit-frame-pointer'
@@ -76,7 +111,7 @@ acquisition retains the cloud proxy/CA settings; package/build caches are separa
 writable mounts under `.novc/sds-haskell`. Runtime containers have networking disabled.
 The Cabal project records its resolved closure in `cabal.project.freeze`; dependency
 notices remain in the acquired upstream packages. Ruby uses its standard-library JSON
-and adds no gem. Vendored yyjson, Lunajson and Lua headers retain their MIT notices;
+and adds no gem. The external yyjson pin and vendored Lunajson/Lua headers retain MIT notices;
 Gson's Apache license accompanies the Java sources. Client/checker code is GPL-3.0-only.
 MAM forms and goldens retain [their data terms](../DATA-LICENSES.md) and attribution.
 

@@ -276,6 +276,12 @@ NOT_IN_MEGA: dict[str, str] = {
         " suite checks the stored schema tables. See doc/sds-language-ports.md,"
         " Recurrence and evidence limits."
     ),
+    "py/main_sds_yyjson.py": (
+        "Manual cloud acquisition/verification of the pinned external yyjson dependency."
+        " Its fetch action uses the network and writes only a scratch build cache; it"
+        " regenerates no product. See c/THIRD-PARTY-NOTICES.md and"
+        " doc/sds-language-ports.md, Cloud builds."
+    ),
     # --- Section 3 of doc/mega-coverage-2026-09-10.md: reasons already recorded.
     "py/main_accgram.py survey-breuer-zaqef-units": (
         "A measurement written only to .novc/, which reads the tracked public"
