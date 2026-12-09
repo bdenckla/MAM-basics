@@ -32,6 +32,32 @@ translation).” The chapter, section and footnote
 numbers precede the parenthesized page number because only the page number belongs specifically
 to the Wengrov English translation.
 
+## CoS print citation for 1 Kings 7:37: section 46, not section 47
+
+Recorded by Claude on 2026-12-09. This entry corrects the section number in the 2026-09-21 entry
+“CoS print citation for 1 Kings 7:37”. The 2026-09-21 entry's reading, “Breuer, CoS, ch. 8 §47,
+footnote 54 (p. 355 in the Wengrov English translation),” should read “Breuer, CoS, ch. 8 §46,
+footnote 54 (p. 355 in the Wengrov English translation).” That §46 form is the cumulative
+corrected reading of both finished-report passages that the 2026-09-21 entry corrects: the
+passage beginning “Ben cites the passage as chapter 8 section 47” and its recapitulation
+beginning “Breuer's print page and footnote numbers.” The footnote number and the page number
+stand.
+
+The scans of pages 354 and 355 of the Wengrov English translation, `C354-P1-C8-Ga-aya.jpg` and
+`C355-P1-C8-Ga-aya.jpg` in the scan archive's folder `The Cantillation of Scripture - English/`,
+were checked on 2026-12-09. Section 46 begins on page 354, and section 47 begins on page 355
+directly below the paragraph that ends with the marker of footnote 54, so the marker is in
+section 46. The running head of page 355 reads “8. 47”, for the section that begins on that
+page, although the page opens in section 46. The finished report's OCR evidence agrees: its item
+beginning “Breuer's print page and footnote numbers” says that the OCR attaches the note, as
+[^81], to section 46's closing sentence.
+
+Ben chose this correction on 2026-12-09. The same correction was made in the `hebrew-prose`
+skill's references `rendered-prose.md` and `sources-and-corpora.md`, in
+`py/author_site/post_stress_meteg_post_silluq_page.py` and the page it generates,
+`gh-pages/post-stress-meteg/post-stress-meteg-post-silluq.html`, and in the maintained report
+`doc/meteg-after-silluq-psalms-72-15.md`.
+
 ## 1 Kings 7:37: MAM's apparatus and body text
 
 Recorded by Codex on 2026-09-21 from MAM's tracked source for 1 Kings 7:37 and the general

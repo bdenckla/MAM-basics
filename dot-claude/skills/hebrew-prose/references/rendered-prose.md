@@ -157,7 +157,7 @@ building an `abbr` locally, and note `COS_TITLE` keeps Breuer's leading "The".
 
 **A CoS page number is from Wengrov's English translation.** Ben's decision, 2026-09-21: in an
 isolated citation, put the cross-edition chapter, section and footnote numbers first, spell out
-“footnote,” and put the page number last in parentheses: “Breuer, CoS, ch. 8 §47, footnote 54
+“footnote,” and put the page number last in parentheses: “Breuer, CoS, ch. 8 §46, footnote 54
 (p. 355 in the Wengrov English translation).” In a document with many CoS page citations, one
 sentence saying that all CoS page numbers use that translation is enough. Apply the
 qualification to the page number only.

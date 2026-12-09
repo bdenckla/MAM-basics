@@ -707,8 +707,9 @@ def _post_silluq_discovery_credits(cases: list[dict]) -> list:
             f"unexpected {sorted(bcvs - expected_bcvs)}"
         )
 
-    # The CoS citation follows Ben's print reference. The OCR export attaches the same note
-    # to section 46 as its internal note [^81], which does not replace the printed citation.
+    # The CoS citation is to the print, whose p. 355 has footnote 54's marker at the end
+    # of section 46. The OCR export calls the same note [^81]; the citation keeps the
+    # print's footnote number.
     return [
         mb_html.heading_level_2("Other reports of these anomalies"),
         mb_html.para(
@@ -721,7 +722,7 @@ def _post_silluq_discovery_credits(cases: list[dict]) -> list:
                 _ref_link(_MAM_POST_SILLUQ_VERSE),
                 " from Breuer, ",
                 cos(),
-                ", ch. 8 §47, footnote 54 (p. 355 in the Wengrov English translation). "
+                ", ch. 8 §46, footnote 54 (p. 355 in the Wengrov English translation). "
                 "We became aware of the remaining five entries from searches of our own.",
             )
         ),
