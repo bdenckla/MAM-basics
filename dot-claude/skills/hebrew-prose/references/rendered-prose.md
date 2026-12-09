@@ -122,14 +122,15 @@ MAM-basics loads the font.
 
 ## An email draft's Hebrew stays bare
 
-An email draft's page, which Ben copies into the new Outlook, wraps no Hebrew in `<bdi>`. The new
-Outlook's editor, roosterjs, keeps a pasted `<bdi>` but puts its content in a `<div>`, so that every
-Hebrew word lands on a line of its own. Ben, 2026-12-09: "the way you compose draft emails seems to
-always result in line breaks at hebrew when I paste it into the outlook email composer … I have to
-go back through and remove all the line breaks." The same day, session 180 pasted session 172's
-third column 78 draft into the roosterjs demo editor: each of its 16 `<bdi>` elements came back
-holding a `<div>`, and the draft with only its `<bdi>` tags removed pasted with no break. So the
-draft leaves Hebrew bare, as the section above allows where nothing needs isolating, and keeps an
+An email draft's page, which Ben copies into the new Outlook, wraps no Hebrew in `<bdi>`.
+The new Outlook's editor, roosterjs, keeps a pasted `<bdi>` but puts its content in a
+`<div>`, so that every Hebrew word lands on a line of its own. Ben, 2026-12-09: "the way
+you compose draft emails seems to always result in line breaks at hebrew when I paste it
+into the outlook email composer … I have to go back through and remove all the line
+breaks." The same day, session 180 pasted session 172's third column 78 draft into the
+roosterjs demo editor: each of its 16 `<bdi>` elements came back holding a `<div>`, and
+the draft with only its `<bdi>` tags removed pasted with no break. So the draft leaves
+Hebrew bare, as the section above allows where nothing needs isolating, and keeps an
 English word between any two Hebrew runs that must not join.
 
 ## No line under pointed Hebrew
