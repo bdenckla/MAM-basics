@@ -800,7 +800,7 @@ def _survives(numbers):
                 link("CC BY 4.0", CC_BY_4),
                 "), gives them, each of its ranges read as including both its ends and "
                 "each of its verses by MAM's number for it, which the index gives "
-                "beside BHS's wherever the two differ. "
+                "beside BHS's and Sefaria's wherever they differ. "
                 "The codex is lost entire in ",
                 numbers.record(len(lost_entire), "doc_figures: books_lost_entire"),
                 " books, ",

@@ -50,27 +50,28 @@ corrected index gives each as `[book, chapter, verse]`, in no one versification
 tradition: most of its numbers name the same verse in MAM as in BHS, but where the two
 give a number to different verses, its number is MAM's at one page and BHS's at
 another, as photographs of the codex show. The annotated index, in its body and in the
-header's `rows_with_gap` and `rows_sans_url` alike, keeps the triple wherever MAM and
-BHS give its number to the same verse. Where they do not, it gives an object instead,
-whose one key, `vtrads`, holds the verse's triple in each versification tradition,
-named as MAM-simple names them, `vtmam` and `vtbhs`:
+header's `rows_with_gap` and `rows_sans_url` alike, keeps the triple wherever MAM, BHS
+and Sefaria, the three versification traditions in which MAM-simple publishes its
+files, give its number to the same verse. Where they do not, it gives an object
+instead, whose one key, `vtrads`, holds the verse's triple in each of the three, named
+as MAM-simple names them, `vtmam`, `vtbhs` and `vtsef`:
 
 ```json
-{"vtrads": {"vtmam": ["Jer", 31, 34], "vtbhs": ["Jer", 31, 35]}}
+{"vtrads": {"vtmam": ["Jer", 31, 34], "vtbhs": ["Jer", 31, 35], "vtsef": ["Jer", 31, 35]}}
 ```
 
-That is the first verse of page 148r, which MAM numbers Jeremiah 31:34 and BHS 31:35;
-the corrected index gives BHS's number. The verse in which page 51r ends and page 51v
-begins, which MAM numbers 1 Samuel 24:19 and BHS 24:20, takes an object too; there the
-corrected index gives MAM's number. Read each verse by the tradition in which you number
-verses; near-Aleppo reads MAM's. Each object names one verse, the same text in each
-tradition. Which numbers take an object follows from MAM-basics' versification tables,
-`py/py_misc/vtrad_data.py`, rather than from a list kept by hand. Which verse the
-corrected index means by each such number is kept by hand, in the generator,
-`py/main_ac_gen_index_flat_annotated.py`, and the generator stops at a number that the
-tables make contentious and its list lacks, at one that its list names and the tables
-do not make contentious, and at a verse that one tradition splits into parts or leaves
-empty.
+That is the first verse of page 148r, which MAM numbers Jeremiah 31:34 and BHS and
+Sefaria 31:35; the corrected index gives BHS's number. The verse in which page 51r ends
+and page 51v begins, which MAM numbers 1 Samuel 24:19 and BHS and Sefaria 24:20, takes
+an object too; there the corrected index gives MAM's number. Read each verse by the
+tradition in which you number verses; near-Aleppo reads MAM's. Each object names one
+verse, the same text in each tradition. Which numbers take an object follows from
+MAM-basics' versification tables, `py/py_misc/vtrad_data.py`, rather than from a list
+kept by hand. Which verse the corrected index means by each such number is kept by
+hand, in the generator, `py/main_ac_gen_index_flat_annotated.py`, and the generator
+stops at a number that the tables make contentious and its list lacks, at one that its
+list names and the tables do not make contentious, and at a verse that one tradition
+splits into parts or leaves empty.
 
 The subordinate `line-breaks/` files align a MAM word stream with manually annotated
 page lines, and `column-coordinates/` records image geometry. The line-break stream is

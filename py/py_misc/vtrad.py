@@ -57,10 +57,11 @@ def renumbered(bcvt, vtrad):
     30:25 as 31:1.  It checks no other number for a verse.
 
     Written on 2026-12-09 for MAM-basics' Aleppo Codex index, whose numbers are MAM's
-    at some verses and BHS's at others, so that the index can give both wherever the
-    two traditions differ.  Ben's words that day: "the index should introduce a
-    richer representation of verse, to be used only in "contentious" cases, which can
-    represent a verse in multiple "vtrads" (versification traditions)."
+    at some verses and BHS's at others, so that the index can give a verse's number in
+    each tradition wherever they differ.  Ben's words that day: "the index should
+    introduce a richer representation of verse, to be used only in "contentious"
+    cases, which can represent a verse in multiple "vtrads" (versification
+    traditions)."
     """
     from_vtrad = tbn.bcvt_get_vtrad(bcvt)
     if from_vtrad == vtrad:

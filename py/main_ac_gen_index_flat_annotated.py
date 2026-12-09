@@ -43,7 +43,8 @@ forms:
 
   [book, ch, v]   where every tradition of _VTRADS gives the number to the same
                   verse, so that this one triple is its number in each;
-  {"vtrads": {"vtmam": [book, ch, v], "vtbhs": [book, ch, v]}}
+  {"vtrads": {"vtmam": [book, ch, v], "vtbhs": [book, ch, v],
+              "vtsef": [book, ch, v]}}
                   where they give it to different verses: the verse INPUT means, by
                   its number in each tradition, named as MAM-simple names the
                   traditions.
@@ -108,10 +109,12 @@ _INPUT_VTRAD_AT = {
     ("Jer", 31, 35): tbn.VT_BHS,
 }
 # The traditions an annotated verse names wherever they give its number to different
-# verses: MAM's, in which near-Aleppo numbers its verses, and BHS's, whose number INPUT
-# gives at page 148r.  Their names are MAM-simple's, as its versification-tradition
-# values give them.
-_VTRADS = (tbn.VT_MAM, tbn.VT_BHS)
+# verses, the three in which MAM-simple publishes its files: MAM's, in which
+# near-Aleppo numbers its verses; BHS's, whose number INPUT gives at page 148r; and
+# Sefaria's, which Ben added on 2026-12-09, answering "1b" to the question "Should
+# the index's richer verses also give Sefaria's numbering, beside MAM's and BHS's?".
+# Their names are MAM-simple's, as its versification-tradition values give them.
+_VTRADS = (tbn.VT_MAM, tbn.VT_BHS, tbn.VT_SEF)
 # Each book as the index names it, in the index's order, with its bk39 id.
 _BK39_OF_INDEX_BOOK = {
     "Deut": tbn.BK_DEUTER,
