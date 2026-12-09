@@ -75,11 +75,12 @@ OWN_TEMPLATES = ("own-templates", "Templates specific to near-Aleppo")
 GAV = ("gav-display", "GAV notation and display")
 ADDED = ("added-parameters", "The parameters near-Aleppo adds")
 CHARACTERS = ("characters", "A character MAM-parsed-plus has only in a note body")
+AVAILABILITY = ("aleppo-availability", "Aleppo availability")
 SURVIVES = ("where-the-codex-survives", "Where the codex survives")
 
 _SECTIONS = (
     (WHAT, ()),
-    (READING, (OWN_TEMPLATES, GAV, ADDED, CHARACTERS, NOTICE)),
+    (READING, (OWN_TEMPLATES, GAV, ADDED, CHARACTERS, AVAILABILITY, NOTICE)),
     (SURVIVES, ()),
     (doc_changes.SECTION, doc_changes.SUBSECTIONS),
     (doc_registers.KEPT, ()),
@@ -372,6 +373,7 @@ def _reading(numbers):
         *_added_parameters(numbers),
         subsection_heading(CHARACTERS),
         *_characters(numbers),
+        *_availability_reference(),
         subsection_heading(NOTICE),
         mb_html.para(
             [
@@ -396,6 +398,77 @@ def _reading(numbers):
                 " field links this section at ",
                 code(notice["documentation"]),
                 ".",
+            ]
+        ),
+    ]
+
+
+def _availability_reference():
+    return [
+        subsection_heading(AVAILABILITY),
+        mb_html.para(
+            [
+                code("header.aleppo_availability"),
+                " has one entry per book39, in ",
+                code("book39s"),
+                " order. Each has a ",
+                code("sub_book_name"),
+                " (possibly null) and a ",
+                code("status"),
+                " of extant, missing, or BEAM (both extant and missing). "
+                "The JSON strings are ",
+                code("extant"),
+                ", ",
+                code("missing"),
+                ", and ",
+                code("beam"),
+                ".",
+            ]
+        ),
+        mb_html.unordered_list(
+            [
+                "Verses in an extant or missing book39 inherit the book39's status.",
+                [
+                    "A BEAM book39 has ",
+                    code("verse_runs"),
+                    " covering every verse once, in book order. Each run gives a ",
+                    code("status"),
+                    " and inclusive ",
+                    code("first"),
+                    " and ",
+                    code("last"),
+                    " references as ",
+                    code("[chapter, verse]"),
+                    " pairs. Chapter and verse are strings as in ",
+                    code("chapters"),
+                    ".",
+                ],
+                [
+                    "A BEAM verse has a run of its own. Its ",
+                    code("atom_spans"),
+                    " partition the verse. Each span gives its ",
+                    code("status"),
+                    " and inclusive 1-based ",
+                    code("first_atom"),
+                    " and ",
+                    code("last_atom"),
+                    " ordinals. Adjacent spans have different statuses. A BEAM span "
+                    "denotes atoms that are each partly extant.",
+                ],
+            ]
+        ),
+        mb_html.para(
+            "An atom is one written form between spaces or maqaf marks. Count the "
+            "third verse cell's Scripture, with spaces for whitespace templates. "
+            "A paseq or sof pasuq does not count as an atom. The build uses the "
+            "stored pointed ketiv where available and checks the span boundaries "
+            "in both ketiv and qere projections."
+        ),
+        mb_html.para(
+            [
+                "The marks use MAM's notes and the Aleppo index in MAM's numbering. ",
+                link("Where the codex survives", "#where-the-codex-survives"),
+                " gives the coverage figures and explains the treatment of the torn page.",
             ]
         ),
     ]

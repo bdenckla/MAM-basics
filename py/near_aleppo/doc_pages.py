@@ -24,6 +24,7 @@ _PAGES = {
             "gav-display",
             "added-parameters",
             "characters",
+            "aleppo-availability",
             "consumer-notice",
         ),
     ),
