@@ -129,6 +129,10 @@ def _projection(cell, ref, side=None):
         params = value.get("tmpl_params", {})
         if rule is None:
             raise AssertionError(f"{ref}: unknown availability template {name!r}")
+        if rule.action != phase2._KEEP_KQ and name == mam_name:
+            flags = params.keys() & nap.FLAGS
+            if len(flags) > 1 or frozenset(params.keys() - flags) not in rule.keysets:
+                raise AssertionError(f"{ref}: {name!r} has unexpected parameters")
         if rule.action in (phase2._KEEP_NOTE, phase2._KEEP_KQ):
             normalized = {**value, "tmpl_name": mam_name}
             keys = _keys(normalized, ref, side)
@@ -284,9 +288,9 @@ def _book_name(stem, book39):
 def _apply_torn_page_rule(refs, kinds, marks):
     """Apply Ben's first-pass rule, 2026-12-09, and return the index exceptions.
 
-    Ben: "we will 'round down' and just consider Aleppo missing at the first
-    not-all-present verse and resuming extant at the partially-available verse
-    whose successor is the first all-present verse after the rip."
+    Ben: 'For a first pass, we will "round down" and just consider Aleppo missing
+    at the first not-all-present verse and resuming extant at the partially-available
+    verse whose successor is the first all-present verse after the rip.'
     Ben answered "follow all five of your recommendations"; decision 1 keeps the
     spans at Jeremiah 29:9 and 32:25 and marks 31:34–32:24 missing.
     """
