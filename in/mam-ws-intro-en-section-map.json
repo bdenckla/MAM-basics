@@ -29,7 +29,7 @@
         "evaluation_slices": [
           "root-abstract"
         ],
-        "note": "The English contents omit the Hebrew contents' archive entries for the frozen spreadsheet and its guides. (Codex, 2026-12-07.)"
+        "note": "Both contents lists omit the archived spreadsheet and guides. The English lists chapters four and five as untranslated and supplies no links for them. (Codex, 2026-12-09.)"
       }
     ],
     "summary": [
@@ -106,53 +106,53 @@
             "heading": "3. תיעוד מלא ושקוף לקביעת הנוסח ושיטת העריכה"
           }
         ],
-        "coverage": "partial",
+        "coverage": "full",
         "evaluation_slices": [
           "root-abstract"
         ],
-        "note": "The English heading's own text covers the editorial approach and the two sources of documentation. Three English subsections give the details on the introduction, the notes, and the record of changes. (Codex, 2026-12-07.)"
+        "note": "Both sections explain the editorial approach and the two sources of documentation. The three subsections give the details in both languages. (Codex, 2026-12-09.)"
       },
       {
         "english": "General Documentation (Introduction)",
         "hebrew": [
           {
             "page": "summary",
-            "heading": "3. תיעוד מלא ושקוף לקביעת הנוסח ושיטת העריכה"
+            "heading": "תיעוד כללי (במבוא למהדורה)"
           }
         ],
-        "coverage": "partial",
+        "coverage": "full",
         "evaluation_slices": [
           "root-abstract"
         ],
-        "note": "This subsection covers the Hebrew paragraph on where the introduction describes how the text was established. (Codex, 2026-12-07.)"
+        "note": "Both abstracts point to chapters three through five and the appendices. (Codex, 2026-12-09.)"
       },
       {
         "english": "Local Documentation (Notes)",
         "hebrew": [
           {
             "page": "summary",
-            "heading": "3. תיעוד מלא ושקוף לקביעת הנוסח ושיטת העריכה"
+            "heading": "תיעוד מקומי (בהערות נוסח)"
           }
         ],
-        "coverage": "partial",
+        "coverage": "full",
         "evaluation_slices": [
           "root-abstract"
         ],
-        "note": "This subsection covers the Hebrew paragraph on the documentation notes and the three ways to view them. (Codex, 2026-12-07.)"
+        "note": "Both abstracts give the same three ways to consult the documentation notes and use Genesis 1:3 as the Wikisource example. (Codex, 2026-12-09.)"
       },
       {
         "english": "Changes and Corrections",
         "hebrew": [
           {
             "page": "summary",
-            "heading": "3. תיעוד מלא ושקוף לקביעת הנוסח ושיטת העריכה"
+            "heading": "שינויים ותיקונים"
           }
         ],
-        "coverage": "partial",
+        "coverage": "full",
         "evaluation_slices": [
           "root-abstract"
         ],
-        "note": "This subsection covers the Hebrew paragraph on where to find changes and when the spreadsheet stopped recording them. (Codex, 2026-12-07.)"
+        "note": "Both abstracts link to Recent Changes and the frozen spreadsheet, with September 12, 2026 as the cutoff for the spreadsheet. (Codex, 2026-12-09.)"
       },
       {
         "english": "Contents of the Full Introduction",
@@ -184,17 +184,12 @@
       },
       {
         "english": "Dedication",
-        "hebrew": [
-          {
-            "page": "appendices",
-            "heading": "הקדשה"
-          }
-        ],
-        "coverage": "full",
+        "hebrew": [],
+        "coverage": "none",
         "evaluation_slices": [
           "root-abstract"
         ],
-        "note": "The Hebrew summary transcludes this section of the Appendices."
+        "note": "Only the English abstract prints the dedication. The Hebrew participants list links to the dedication on Dovi's user page. (Codex, 2026-12-09.)"
       },
       {
         "english": "Related Projects",
@@ -204,11 +199,11 @@
             "heading": "פרויקטים נלווים"
           }
         ],
-        "coverage": "partial",
+        "coverage": "full",
         "evaluation_slices": [
           "root-abstract"
         ],
-        "note": "The English list covers the related works in the Hebrew section. The English abstract gives the participants and the dedication their own sections. (Codex, 2026-12-07.)"
+        "note": "Both abstracts list the same four related works and the same editions derived from them. (Codex, 2026-12-09.)"
       },
       {
         "english": "External Applications",
@@ -222,20 +217,21 @@
         "evaluation_slices": [
           "root-abstract"
         ],
-        "note": "Its Hebrew counterpart is in the Appendices, outside the part that the Hebrew summary transcludes."
+        "note": "The Hebrew abstract now transcludes this section from the Appendices. The English list omits Base HaSefer. (Codex, 2026-12-09.)"
       },
       {
         "english": "Article in English: \"Miqra as Oral Torah, Written Torah and Digital Torah\"",
         "hebrew": [
           {
             "page": "summary",
-            "heading": "\"מקרא כתורה שבעל־פה, תורה שבכתב ותורה דיגיטלית\""
+            "heading": "מאמר באנגלית: \"מקרא כתורה שבעל־פה, תורה שבכתב ותורה דיגיטלית\""
           }
         ],
         "coverage": "full",
         "evaluation_slices": [
           "root-abstract"
-        ]
+        ],
+        "note": "Both abstracts now identify the article as being in English in the heading and link to the same article and journal issue. (Codex, 2026-12-09.)"
       },
       {
         "english": "Original Announcements in English",
@@ -258,11 +254,11 @@
             "heading": "הערות"
           }
         ],
-        "coverage": "partial",
+        "coverage": "full",
         "evaluation_slices": [
           "root-abstract"
         ],
-        "note": "The English notes on the Phonetic Tanakh and the format of Psalms, Proverbs and Job have no corresponding notes in the Hebrew summary. (Codex, 2026-12-07.)"
+        "note": "The six footnotes have corresponding subjects and occur in the same order in both abstracts. (Codex, 2026-12-09.)"
       }
     ],
     "ch1": [
