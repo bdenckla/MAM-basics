@@ -104,6 +104,14 @@ Reading an online-only OneDrive file makes OneDrive download it. A command that 
 inputs reads them on demand, so no step asks Ben to mark them "Always keep on this device"; a sweep
 over a whole OneDrive tree may still refuse online-only files, so as not to download the tree.
 
+Git for Windows reads the first bytes of each file it describes, a `.exe` apart, to decide whether
+the file is executable, so its `ls -l`, `ls -F`, `ls --color`, `stat` and `du` download every
+online-only OneDrive file they reach. List a OneDrive folder only with PowerShell 7's
+`Get-ChildItem` or `Get-Item`, which take names, sizes and attributes from the folder without
+opening a file. On 2026-12-09 one session's `ls -la` of the Simanim Tiqqun's scans downloaded 469
+files, 3.45 GiB, in four minutes. Ben, 2026-12-09: "try to figure out what session was responsible
+for the massive Simanim download from `ls.exe`"
+
 **Each forest has one owning agent**, by Ben's decision of 2026-10-20, so that Claude and Codex
 need not coordinate checkouts with each other. Claude owns `$HOME/GitRepos`, `$HOME/GitRepos2`,
 `D:/GitRepos5` and `D:/GitRepos6`. Codex owns `$HOME/GitRepos3` and, when it needs another
