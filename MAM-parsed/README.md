@@ -33,8 +33,6 @@ For detailed documentation of the file structures, see:
 
 * [Reading MAM-parsed plus](https://bdenckla.github.io/MAM-basics/MAM-parsed/plus/html/mpplus.html) — structure reference for the "plus" format
 
-The [JavaScript and Python SDS clients](../doc/phonetic-mam-sds.md) supply
-shewa and dagesh distinctions while preserving the MAM-parsed-plus verse tree.
 The [Torah break sidecar](../Torah-breaks/README.md) locates scroll column and line breaks
 in the five Torah books and supplies three layouts for Leviticus 7:22 and 7:28.
 
@@ -55,6 +53,30 @@ Other versions/formats of MAM (each with their tradeoffs) include:
 * [MAM for Sefaria](../MAM-for-Sefaria/README.md)
 
 Questions? Email maintainer@miqra.simplelogin.com.
+
+## Libraries for MAM-parsed-plus
+
+Use the [shewa-and-dagesh supplying (SDS) libraries](../doc/phonetic-mam-sds.md)
+to add shewa and dagesh distinctions without changing the structure of the verse
+tree. SDS operates on a verse you have already loaded.
+
+Python and JavaScript implementations are available. The
+[additional client guide](../doc/sds-language-ports.md) covers Java, shared C/C++,
+Ruby, Lua and Haskell; TypeScript uses the JavaScript implementation.
+
+For a library that opens the corpus and reads verses for you, see the
+[plan for a pip-installable MAM reader](../doc/PLAN-pip-installable-mam.md).
+The plan proposes bundling a versioned copy of MAM-parsed-plus so the reader can
+work offline. It is a plan, not installation instructions for a released package.
+
+With AI-assisted programming, it is less clear how much we gain by maintaining
+the same code in several languages. An implementation in one widely used language
+can serve as the starting point for a port. For SDS, a precise description of the
+inputs and a good set of [expected outputs](../doc/phonetic-mam-sds.md#generate-golden-cases)
+might even let someone write a compatible implementation without seeing our code.
+Passing those cases only establishes agreement on what they cover. We still provide
+SDS implementations in languages we find popular or interesting, in the hope that
+they make it easier for clients to get up and running.
 
 ## Historical comparisons
 
