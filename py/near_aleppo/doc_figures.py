@@ -3,7 +3,8 @@
 Figures come from the dataset, current MAM-parsed-plus and the Aleppo coverage
 index. Counts must agree with the build's classifications. Template walks use
 the closed phase-2 rule table and fail on unknown structures. Coverage ranges
-include both endpoints; books absent from the index have no surviving leaf.
+include both endpoints, each verse as MAM numbers it; books absent from the index
+have no surviving leaf.
 Generated page differences expose changes in computed figures.
 """
 
@@ -70,6 +71,9 @@ _INDEX_BOOK = {
     'FC-Chronicles דה"א': "1 Chron",
     'FC-Chronicles דה"ב': "2 Chron",
 }
+# The name the codex index gives MAM's versification tradition, as MAM-simple names it,
+# where the index gives a verse's numbers in several traditions; see leaf_range.
+_MAM_VTRAD = "vtmam"
 
 # The chapters holding the two Decalogues and Genesis 35, where the page says no leaf
 # of the codex survives.
@@ -473,8 +477,28 @@ def _cells(corpus):
     }
 
 
+def leaf_range(row):
+    """The first and last verses of the codex index's page record ``row``, each as MAM
+    numbers it, as near-Aleppo does.
+
+    The index gives a verse as [book, chapter, verse] where the versification
+    traditions it names number it alike, and where they do not as an object whose one
+    key, "vtrads", holds its number in each, keyed by the tradition's name; MAM's is
+    "vtmam" (aleppo/README.md, "Consumer guide").
+    """
+    verses = []
+    for verse in row["de_text_range"]:
+        if isinstance(verse, dict) and set(verse) == {"vtrads"}:
+            verse = verse["vtrads"].get(_MAM_VTRAD)
+        if not (isinstance(verse, list) and len(verse) == 3):
+            raise AssertionError(f"page {row['de_leaf']} has a verse of no known shape")
+        verses.append(verse)
+    return tuple(verses)
+
+
 class _CodexIndex:
-    """The codex index's leaves, each a range of verses including both its ends."""
+    """The codex index's leaves, each a range of verses including both its ends, as MAM
+    numbers them."""
 
     def __init__(self):
         data = json.loads(build_paths.aleppo_index().read_text(encoding="utf-8"))
@@ -488,7 +512,7 @@ class _CodexIndex:
         for row in data["body"]:
             if not row.get("de_text_range"):
                 continue
-            (b0, c0, v0), (b1, c1, v1) = row["de_text_range"]
+            (b0, c0, v0), (b1, c1, v1) = leaf_range(row)
             start = (self.rank[b0], int(c0), int(v0))
             end = (self.rank[b1], int(c1), int(v1))
             if start > end:

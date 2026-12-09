@@ -4,7 +4,9 @@ This maintains the page-level index of the Aleppo Codex under ``aleppo/`` from r
 JSON, and reads no manuscript image, so it is the one Aleppo program that outlived the
 codex-index image work retired on 2026-09-26.
 
-Adds two fields to each page record in the body:
+Adds two fields to each page record in the body, and gives some verses in several
+versification traditions, as "Verses in several versification traditions" below
+says.  The two fields:
 
   de_start_whole: True  — the start verse is completely present on this page.
                   False — the start verse is only partially present (the page
@@ -29,6 +31,37 @@ For **gap-boundary verses** (start verse after a "Before" gap, end verse
 before an "After" gap) the wholeness is resolved from the missing-sections pages
 under gh-pages/aleppo/, which record the exact Hebrew words at which each missing
 section begins and ends.  The resolved values are encoded in _GAP_WHOLENESS below.
+
+Verses in several versification traditions
+------------------------------------------
+INPUT follows no one versification tradition.  Most of its numbers name the same verse
+in MAM as in BHS, but where the two traditions give a number to different verses,
+INPUT's number is MAM's at one page and BHS's at another, as photographs of the codex
+show; _INPUT_VTRAD_AT says which, for each such number.  OUTPUT gives each verse of
+every ``de_text_range``, in the body and in the header's rows alike, in one of two
+forms:
+
+  [book, ch, v]   where every tradition of _VTRADS gives the number to the same
+                  verse, so that this one triple is its number in each;
+  {"vtrads": {"vtmam": [book, ch, v], "vtbhs": [book, ch, v]}}
+                  where they give it to different verses: the verse INPUT means, by
+                  its number in each tradition, named as MAM-simple names the
+                  traditions.
+
+Which numbers take the second form follows from MAM-basics' versification tables,
+through ``py_misc/vtrad.py``'s ``renumbered``, rather than from _INPUT_VTRAD_AT: this
+program stops at a number that the tables make contentious and _INPUT_VTRAD_AT does
+not name, and at one that _INPUT_VTRAD_AT names and the tables do not, as it does at a
+verse that a tradition splits into parts or leaves empty, since its wholeness would
+need a decision.  Ben's words, 2026-12-09, on learning that near-Aleppo read the
+index's numbers as MAM's, which at Jeremiah 31:35 they are not: "the index should
+introduce a richer representation of verse, to be used only in "contentious" cases,
+which can represent a verse in multiple "vtrads" (versification traditions)."
+
+The traditions sit under the one key "vtrads", rather than being the object's keys,
+so that a reader that takes every verse for a triple fails at the object, however
+many traditions it names: one that unpacked a verse into book, chapter and verse
+would take the names of three traditions for them.
 
 Usage
 -----
@@ -56,9 +89,58 @@ import sys
 from pathlib import Path
 
 import ac_paths
+from mb_cmn import bib_locales as tbn
+from py_misc import vtrad
 
 DEFAULT_INPUT = ac_paths.flat_index_corrected_path()
 DEFAULT_OUTPUT = ac_paths.flat_index_annotated_path()
+
+# Each number of INPUT's that the traditions of _VTRADS give to different verses, with
+# the tradition whose number it is: the verse that holds the page's edge in
+# archive.org's photographs of the codex (item aleppo-codex-tanakh-full-scan-images),
+# as read on 2026-12-09, has that number in that tradition.
+_INPUT_VTRAD_AT = {
+    # Page 51r ends, and page 51v begins, inside the verse that begins with the
+    # words "וכי ימצא איש", which MAM numbers 24:19 and BHS 24:20.
+    ("1 Sam", 24, 19): tbn.VT_MAM,
+    # Page 148r begins inside the verse that begins "כה אמר יהוה נתן שמש", which MAM
+    # numbers 31:34 and BHS 31:35.
+    ("Jer", 31, 35): tbn.VT_BHS,
+}
+# The traditions an annotated verse names wherever they give its number to different
+# verses: MAM's, in which near-Aleppo numbers its verses, and BHS's, whose number INPUT
+# gives at page 148r.  Their names are MAM-simple's, as its versification-tradition
+# values give them.
+_VTRADS = (tbn.VT_MAM, tbn.VT_BHS)
+# Each book as the index names it, in the index's order, with its bk39 id.
+_BK39_OF_INDEX_BOOK = {
+    "Deut": tbn.BK_DEUTER,
+    "Josh": tbn.BK_JOSHUA,
+    "Judg": tbn.BK_JUDGES,
+    "1 Sam": tbn.BK_FST_SAM,
+    "2 Sam": tbn.BK_SND_SAM,
+    "1 Kgs": tbn.BK_FST_KGS,
+    "2 Kgs": tbn.BK_SND_KGS,
+    "Isa": tbn.BK_ISAIAH,
+    "Jer": tbn.BK_JEREM,
+    "Ezek": tbn.BK_EZEKIEL,
+    "Hos": tbn.BK_HOSHEA,
+    "Joel": tbn.BK_JOEL,
+    "Amos": tbn.BK_AMOS,
+    "Mic": tbn.BK_MIKHAH,
+    "Nah": tbn.BK_NAXUM,
+    "Hab": tbn.BK_XABA,
+    "Zeph": tbn.BK_TSEF,
+    "Zech": tbn.BK_ZEKHAR,
+    "Mal": tbn.BK_MALAKHI,
+    "1 Chron": tbn.BK_FST_CHR,
+    "2 Chron": tbn.BK_SND_CHR,
+    "Ps": tbn.BK_PSALMS,
+    "Job": tbn.BK_JOB,
+    "Prov": tbn.BK_PROV,
+    "Ruth": tbn.BK_RUTH,
+    "Song": tbn.BK_SONG,
+}
 
 # ---------------------------------------------------------------------------
 # Gap-boundary wholeness table
@@ -80,7 +162,8 @@ _GAP_WHOLENESS = {
     ("147v", "end"): False,
     # Jeremiah — the missing section ends mid-verse (opening words of the
     # "sun for light by day" verse, "...כֹּ֣ה ׀ אָמַ֣ר יְהֹוָ֗ה נֹתֵ֥ן",
-    # cited as 31:34 in gh-pages); 148r begins with the remainder of that verse
+    # cited as 31:34 in gh-pages, as MAM numbers it; BHS numbers it 31:35, as INPUT
+    # does here); 148r begins with the remainder of that verse
     ("148r", "start"): False,
     # Jeremiah — the missing section (per mgketer, 32:14–19) begins mid-verse
     ("148r", "end"): False,
@@ -162,6 +245,59 @@ def annotate(records):
     return out
 
 
+def _with_vtrads(rec):
+    """A copy of page record ``rec`` whose ``de_text_range`` gives each of its two
+    verses as ``_verse_in_vtrads`` does."""
+    text_range = rec["de_text_range"]
+    if not (isinstance(text_range, list) and len(text_range) == 2):
+        raise ValueError(f"{rec['de_leaf']}: de_text_range is not two verses")
+    return {**rec, "de_text_range": [_verse_in_vtrads(v) for v in text_range]}
+
+
+def _verse_in_vtrads(verse):
+    """``verse``, an INPUT verse [book, ch, v], as OUTPUT gives it: unchanged where
+    every tradition of ``_VTRADS`` gives its number to the same verse, and otherwise
+    as an object whose one key, "vtrads", holds the number in each tradition, keyed
+    by the tradition's name, of the verse that ``_INPUT_VTRAD_AT`` says INPUT means."""
+    if not (isinstance(verse, list) and len(verse) == 3):
+        raise ValueError(f"an INPUT verse is not [book, ch, v]: {verse!r}")
+    book, chnu, vrnu = verse
+    if book not in _BK39_OF_INDEX_BOOK:
+        raise ValueError(f"INPUT names a book _BK39_OF_INDEX_BOOK lacks: {book!r}")
+    bk39id = _BK39_OF_INDEX_BOOK[book]
+    input_vtrad = _INPUT_VTRAD_AT.get(tuple(verse))
+    if _numbers_alike(bk39id, chnu, vrnu):
+        if input_vtrad is not None:
+            raise ValueError(
+                f"_INPUT_VTRAD_AT names {verse!r}, which every tradition of _VTRADS"
+                " gives to the same verse"
+            )
+        return verse
+    if input_vtrad is None:
+        raise ValueError(
+            f"the traditions of _VTRADS give {verse!r} to different verses, and"
+            " _INPUT_VTRAD_AT does not say which of them INPUT means"
+        )
+    bcvt = tbn.mk_bcvtxxx(bk39id, chnu, vrnu, input_vtrad)
+    numbered = {}
+    for vt in _VTRADS:
+        other = vtrad.renumbered(bcvt, vt)
+        numbered[vt] = [book, tbn.bcvt_get_chnu(other), tbn.bcvt_get_vrnu(other)]
+    return {"vtrads": numbered}
+
+
+def _numbers_alike(bk39id, chnu, vrnu):
+    """Whether every tradition of ``_VTRADS`` gives the number chnu:vrnu of book
+    ``bk39id`` to the same verse, read from each tradition into each."""
+    for from_vtrad in _VTRADS:
+        bcvt = tbn.mk_bcvtxxx(bk39id, chnu, vrnu, from_vtrad)
+        for to_vtrad in _VTRADS:
+            other = vtrad.renumbered(bcvt, to_vtrad)
+            if (tbn.bcvt_get_chnu(other), tbn.bcvt_get_vrnu(other)) != (chnu, vrnu):
+                return False
+    return True
+
+
 def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         description=__doc__,
@@ -197,7 +333,10 @@ def almost_main(argv: list[str]) -> None:
     out_path = args.out_path
 
     data = json.loads(in_path.read_text(encoding="utf-8"))
-    data["body"] = annotate(data["body"])
+    header = data["header"]
+    for key in ("rows_sans_url", "rows_with_gap"):
+        header[key] = [_with_vtrads(rec) for rec in header[key]]
+    data["body"] = [_with_vtrads(rec) for rec in annotate(data["body"])]
 
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(

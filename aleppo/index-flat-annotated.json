@@ -117,11 +117,20 @@
       },
       {
         "de_text_range": [
-          [
-            "Jer",
-            31,
-            35
-          ],
+          {
+            "vtrads": {
+              "vtmam": [
+                "Jer",
+                31,
+                34
+              ],
+              "vtbhs": [
+                "Jer",
+                31,
+                35
+              ]
+            }
+          },
           [
             "Jer",
             32,
@@ -2209,11 +2218,20 @@
           23,
           27
         ],
-        [
-          "1 Sam",
-          24,
-          19
-        ]
+        {
+          "vtrads": {
+            "vtmam": [
+              "1 Sam",
+              24,
+              19
+            ],
+            "vtbhs": [
+              "1 Sam",
+              24,
+              20
+            ]
+          }
+        }
       ],
       "de_leaf": "51r",
       "de_url": "https://barhama.com/aleppocodex/?image=ALEPPO_CODEX_051r",
@@ -2223,11 +2241,20 @@
     },
     {
       "de_text_range": [
-        [
-          "1 Sam",
-          24,
-          19
-        ],
+        {
+          "vtrads": {
+            "vtmam": [
+              "1 Sam",
+              24,
+              19
+            ],
+            "vtbhs": [
+              "1 Sam",
+              24,
+              20
+            ]
+          }
+        },
         [
           "1 Sam",
           25,
@@ -5890,11 +5917,20 @@
     },
     {
       "de_text_range": [
-        [
-          "Jer",
-          31,
-          35
-        ],
+        {
+          "vtrads": {
+            "vtmam": [
+              "Jer",
+              31,
+              34
+            ],
+            "vtbhs": [
+              "Jer",
+              31,
+              35
+            ]
+          }
+        },
         [
           "Jer",
           32,

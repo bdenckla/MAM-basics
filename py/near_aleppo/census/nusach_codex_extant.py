@@ -1,8 +1,10 @@
 """Classify coverage of the Aleppo Codex for MAM's cited reading clauses.
 
 The public aleppo/ index has inclusive range endpoints and leaves spanning book
-boundaries. A book absent from the index has no surviving leaf. Bang-qualified
-source entries remain source statements; the marker does not change coverage.
+boundaries. Where versification traditions number a verse differently, the index
+gives its number in each, and this reads MAM's. A book absent from the index has
+no surviving leaf. Bang-qualified source entries remain source statements; the
+marker does not change coverage.
 """
 
 import json
@@ -44,9 +46,21 @@ IDX_NAME = {
     "2Chronicles": "2 Chron",
 }
 
+
+def _as_mam(verse):
+    """An index verse as MAM numbers it: the index gives [book, chapter, verse] where
+    the traditions it names number the verse alike, and otherwise an object whose one
+    key, "vtrads", holds their numbers for it, MAM's under "vtmam"."""
+    if isinstance(verse, dict) and set(verse) == {"vtrads"}:
+        verse = verse["vtrads"].get("vtmam")
+    if not (isinstance(verse, list) and len(verse) == 3):
+        raise ValueError(f"an index verse of no known shape: {verse!r}")
+    return tuple(verse)
+
+
 with open(IDX, encoding="utf-8") as handle:
     spans = [
-        tuple(map(tuple, r["de_text_range"]))
+        tuple(map(_as_mam, r["de_text_range"]))
         for r in json.load(handle)["body"]
         if r.get("de_text_range")
     ]

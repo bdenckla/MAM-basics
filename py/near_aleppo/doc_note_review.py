@@ -50,7 +50,7 @@ def _coverage(ref, index):
     for row in index["body"]:
         if not row.get("de_text_range"):
             continue
-        ends = [(ranks[b], int(c), int(v)) for b, c, v in row["de_text_range"]]
+        ends = [(ranks[b], int(c), int(v)) for b, c, v in doc_figures.leaf_range(row)]
         if not ends[0] <= key <= ends[1]:
             continue
         pages.append(row["de_leaf"])

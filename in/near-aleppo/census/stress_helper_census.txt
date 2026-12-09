@@ -1,4 +1,4 @@
-pashta atoms with a stress helper: extant 2487, lost 1337, total 3824
+pashta atoms with a stress helper: extant 2488, lost 1336, total 3824
   of those, with the stress helper on the second-to-last letter: extant 135, lost 62, total 197
 segolta atoms with a stress helper: extant 81, lost 89, total 170
 telisha gedolah atoms with a stress helper: extant 627, lost 376, total 1003

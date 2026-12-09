@@ -42,6 +42,82 @@ def _bk24s_differing_from_mam(vtrad):
     return frozenset(tbn.bk24id(tbn.bcvt_get_bk39id(bcvtmam)) for bcvtmam in bcvtmams)
 
 
+def renumbered(bcvt, vtrad):
+    """``bcvt`` as ``vtrad`` numbers it: the bcvt of ``vtrad`` whose verse has exactly
+    the text of ``bcvt``'s.
+
+    ``bcvt`` and ``vtrad`` may each be MAM's tradition, BHS's or Sefaria's.  Most
+    verses keep their number; the tables of ``vtrad_data`` say where a tradition gives
+    one another number.  A verse that one tradition splits into parts, as BHS splits two
+    of MAM's verses in each Decalogue, has no verse in the other whose text is exactly
+    its own, and nor does a verse that a tradition leaves empty, as BHS and Sefaria leave
+    Joshua 21:36 and 21:37: for each this raises ValueError rather than choose a part.
+    It also raises for a number that ``bcvt``'s tradition does not use because it gives
+    MAM's verse of that number another, as BHS has no Jeremiah 30:25, numbering MAM's
+    30:25 as 31:1.  It checks no other number for a verse.
+
+    Written on 2026-12-09 for MAM-basics' Aleppo Codex index, whose numbers are MAM's
+    at some verses and BHS's at others, so that the index can give both wherever the
+    two traditions differ.  Ben's words that day: "the index should introduce a
+    richer representation of verse, to be used only in "contentious" cases, which can
+    represent a verse in multiple "vtrads" (versification traditions)."
+    """
+    from_vtrad = tbn.bcvt_get_vtrad(bcvt)
+    if from_vtrad == vtrad:
+        return bcvt
+    bcvtmam = bcvt if from_vtrad == tbn.VT_MAM else _mam_verse_of(bcvt)
+    if vtrad == tbn.VT_MAM:
+        return bcvtmam
+    return _whole_verse_in(bcvtmam, vtrad)
+
+
+def _mam_verse_of(bcvtxxx):
+    """The MAM bcvt whose verse has exactly the text of ``bcvtxxx``, a BHS or Sefaria
+    bcvt; see ``renumbered``."""
+    vtrad = tbn.bcvt_get_vtrad(bcvtxxx)
+    found = _MAM_VERSES_OF[vtrad].get(bcvtxxx)
+    if found is not None:
+        bcvtmam, cvve_type = found
+        if cvve_type != helpers.CVVE_TYPE_SAME_CONTENTS:
+            raise ValueError(
+                f"{bcvtxxx} has only part of the text of {bcvtmam}, or none of it"
+            )
+        return bcvtmam
+    bcvtmam = tbn.mk_bcvtmam(*tbn.bcvt_get_bcv_triple(bcvtxxx))
+    if bcvtmam in vtrad_data.BCV_DIC_FROM_MAM_TO_YYY[vtrad]:
+        raise ValueError(
+            f"{vtrad} has no verse {bcvtxxx}, numbering {bcvtmam} otherwise"
+        )
+    return bcvtmam
+
+
+def _whole_verse_in(bcvtmam, vtrad):
+    """The ``vtrad`` bcvt whose verse has exactly the text of ``bcvtmam``'s; see
+    ``renumbered``.  A verse that ``vtrad`` follows with empty verses, as BHS and
+    Sefaria follow Joshua 21:35, still has one: the first of its maprec."""
+    maprec = _get_maprec(bcvtmam, vtrad)
+    types = [helpers.cvve_get_type(cvve) for cvve in maprec]
+    if types[0] != helpers.CVVE_TYPE_SAME_CONTENTS or any(
+        cvve_type != helpers.CVVE_TYPE_NO_CONTENTS for cvve_type in types[1:]
+    ):
+        raise ValueError(f"{vtrad} splits {bcvtmam} into parts")
+    cvtxxx = helpers.cvve_get_cvv(maprec[0])
+    return tbn.mk_bcvt(tbn.bcvt_get_bk39id(bcvtmam), cvtxxx)
+
+
+def _mam_verses_of(vtrad):
+    """Each ``vtrad`` bcvt of ``vtrad_data``'s table for ``vtrad``, with the MAM bcvt
+    it comes from and how much of that verse's text it has (a ``CVVE_TYPE``)."""
+    found = {}
+    for bcvtmam, maprec in vtrad_data.BCV_DIC_FROM_MAM_TO_YYY[vtrad].items():
+        for cvve in maprec:
+            bk39id = tbn.bcvt_get_bk39id(bcvtmam)
+            bcvtxxx = tbn.mk_bcvt(bk39id, helpers.cvve_get_cvv(cvve))
+            assert bcvtxxx not in found
+            found[bcvtxxx] = bcvtmam, helpers.cvve_get_type(cvve)
+    return found
+
+
 def convert_to_bhs(bkids, books_mpu):
     """Run convert_from_mam targeting the BHS vtrad"""
     return _convert_from_mam(bkids, books_mpu, tbn.VT_BHS)
@@ -212,6 +288,8 @@ _SPLITTERS_AND_FRIENDS = {
 _BK24S_DIFFERING_FROM_MAM = {
     vt: _bk24s_differing_from_mam(vt) for vt in (tbn.VT_SEF, tbn.VT_BHS)
 }
+# Built once at import, vtrad_data's tables being fixed; renumbered is the public reader.
+_MAM_VERSES_OF = {vt: _mam_verses_of(vt) for vt in (tbn.VT_SEF, tbn.VT_BHS)}
 
 
 def _get_maprec(bcvtmam, vtrad):
