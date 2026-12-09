@@ -8,4 +8,5 @@ leningrad-tei-checks
 linked-worktrees
 mam-repository-topology
 mam-wikisource-refresh
+text-with-images
 verse-links

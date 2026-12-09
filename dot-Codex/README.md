@@ -51,8 +51,8 @@ It never removes an unlisted personal skill. Forest layout and synchronization a
 in `doc/clone-forests.md` and `in/repo_maintenance_policy.json`, `clone_forests`.
 
 The cross-agent `commander-session`, `github-issues`, `hebrew-prose`, `iterative-document-editing`,
-`linked-worktrees`, `mam-repository-topology`, `mam-wikisource-refresh` and `verse-links`
-skills remain canonical
+`leningrad-tei-checks`, `linked-worktrees`, `mam-repository-topology`, `mam-wikisource-refresh`,
+`text-with-images` and `verse-links` skills remain canonical
 under `dot-claude/skills`; `dot-claude/shared-skills.txt` declares their live Codex destinations
 under `~/.agents/skills`. The two state-pruning
 skills are deliberately separate: Claude's `prune-claude-state` remains canonical

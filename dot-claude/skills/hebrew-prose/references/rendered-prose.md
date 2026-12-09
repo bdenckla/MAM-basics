@@ -120,6 +120,18 @@ repository, it is Taamey D. The common `~/.codex/AGENTS.md` body says so in its 
 D is the default font for pointed Hebrew", with Ben's words of 2026-11-08 and how a page outside
 MAM-basics loads the font.
 
+## An email draft's Hebrew stays bare
+
+An email draft's page, which Ben copies into the new Outlook, wraps no Hebrew in `<bdi>`. The new
+Outlook's editor, roosterjs, keeps a pasted `<bdi>` but puts its content in a `<div>`, so that every
+Hebrew word lands on a line of its own. Ben, 2026-12-09: "the way you compose draft emails seems to
+always result in line breaks at hebrew when I paste it into the outlook email composer … I have to
+go back through and remove all the line breaks." The same day, session 180 pasted session 172's
+third column 78 draft into the roosterjs demo editor: each of its 16 `<bdi>` elements came back
+holding a `<div>`, and the draft with only its `<bdi>` tags removed pasted with no break. So the
+draft leaves Hebrew bare, as the section above allows where nothing needs isolating, and keeps an
+English word between any two Hebrew runs that must not join.
+
 ## No line under pointed Hebrew
 
 Never underline pointed Hebrew or draw any other line under it: no `text-decoration` underline,
@@ -144,7 +156,8 @@ Until 2026-11-27 the rule lived only in single page families' own specifications
 review page: “are the two pointed hebrew strings not stacked, as I have been asking for,
 consistently, for months, coming up on a year, in cases like this in which comparison is
 "invited"?” And of its images: “why ask my eye to fly back and forth with the image way over to
-the right and the unicode hebrew way over to the left.”
+the right and the unicode hebrew way over to the left.” The `text-with-images` skill gives the
+general rule: show what a reader would otherwise have to picture from words.
 
 ## Cite the two books as ITM and CoS, with the full title on hover
 

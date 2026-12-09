@@ -59,6 +59,7 @@ Tracked so far:
 | `mam-repository-topology` | The on-demand rules for GitRepos setup and maintenance, evacuated repositories, redirect hosts and frozen manifests, sibling-repository locations, and clone-retirement traps. The repository keeps a short routing pointer in `AGENTS.md`; detailed current and historical dispositions live with the skill. |
 | `mam-wikisource-refresh` | The safe end-to-end workflow for refreshing MAM book data from Hebrew Wikisource, including the dependent refresh after a live bot run, auditing generated products, and regenerating change logs only after the refreshed data has been committed. |
 | `prune-claude-state` | A manual review of this repository's global Claude draft plans against live tracked state and complete relevant issues; deletes only an exact approved list. |
+| `text-with-images` | Ben's rule for composing anything a person will read: what a reader would otherwise have to picture from words, such as a page's layout, where lines break or where a mark stands, is shown in an image cropped from the source itself, right after the sentence that points at it. Added and shared with Codex on 2026-12-09 by Ben's decision, which keeps the rule out of AGENTS.md; `hebrew-prose`'s "Compared forms are stacked" points to it. |
 | `top-level-sessions` | For the Claude desktop app only: starts a session Ben asks for and detaches it at once, so that it neither nests under the session that started it nor is archived with that session. It loads the app's deferred session tools in one search, handles the permission-mode ceiling, and makes the detached session own its commits and pushes. Added 2026-10-28 by Ben's decision; not shared with Codex, which has no session tools. |
 | `verse-links` | Runs MAM-basics' `py/main_verse_links.py` for every link Ben asks for when he looks a verse or an atom up — mgketer.org, MAM-with-doc, MAM on Wikisource, masoretica.org for the Aleppo and Leningrad codices, mechon-mamre.org, tanach.us, Sefaria's image of the Leningrad Codex page with the estimator's column and line, and Chabad's CTR where MAM-basics records the chapter — and says how to present them. Added 2026-09-10 and shared with Codex, both Ben's decisions of that day. |
 
@@ -129,7 +130,7 @@ configuration.
 `~/.claude/skills/`. `dot-claude/shared-skills.txt` names the skills that also deploy to
 `~/.agents/skills/`; the declaration currently names `commander-session`, `github-issues`, `hebrew-prose`,
 `iterative-document-editing`, `leningrad-tei-checks`, `linked-worktrees`,
-`mam-repository-topology`, `mam-wikisource-refresh` and `verse-links`.
+`mam-repository-topology`, `mam-wikisource-refresh`, `text-with-images` and `verse-links`.
 `dot-Codex/skills/` is the canonical source for Codex-specific skills and deploys only to
 `~/.agents/skills/`.
 
