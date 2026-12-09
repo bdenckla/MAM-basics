@@ -24,7 +24,60 @@
         "For literal search, byte comparison, or MAM-compatible output, preserve MAM mark order or transform both sides deliberately; Unicode-normalized text can look identical while comparing differently. Near-Aleppo runs no normalization over MAM's strings, and keeps MAM's mark order and its COMBINING GRAPHEME JOINERs outside the added inferred-pointing parameters, which preserve their frozen source-owned output order."
       ],
       "documentation": "https://bdenckla.github.io/MAM-basics/near-aleppo/reading-json.html#consumer-notice"
-    }
+    },
+    "aleppo_availability": [
+      {
+        "sub_book_name": null,
+        "status": "beam",
+        "verse_runs": [
+          {
+            "first": [
+              "1",
+              "1"
+            ],
+            "last": [
+              "3",
+              "10"
+            ],
+            "status": "extant"
+          },
+          {
+            "first": [
+              "3",
+              "11"
+            ],
+            "last": [
+              "3",
+              "11"
+            ],
+            "status": "beam",
+            "atom_spans": [
+              {
+                "first_atom": 1,
+                "last_atom": 4,
+                "status": "extant"
+              },
+              {
+                "first_atom": 5,
+                "last_atom": 15,
+                "status": "missing"
+              }
+            ]
+          },
+          {
+            "first": [
+              "4",
+              "1"
+            ],
+            "last": [
+              "8",
+              "14"
+            ],
+            "status": "missing"
+          }
+        ]
+      }
+    ]
   },
   "book39s": [
     {
