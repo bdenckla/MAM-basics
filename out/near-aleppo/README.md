@@ -56,8 +56,9 @@ approval records are retained separately in MAM-private.
 
 ## Where the Aleppo Codex is extant
 
-`header.aleppo_availability` has one entry per book39, in the same order as
-`book39s` and `header.sub_book_names`. Each entry has its `sub_book_name`
+`header.aleppo_availability` has one entry per book39, in `book39s` order.
+In files with sub-books this is also `header.sub_book_names` order.
+Each entry has its `sub_book_name`
 (which may be `null`) and a `status` of `extant`, `missing`, or `beam`
 (both extant and missing).
 

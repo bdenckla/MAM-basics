@@ -403,6 +403,38 @@ def _run(first, last, mark):
     return run
 
 
+def book_entries(book):
+    """Pair a file's book39s with their availability header entries."""
+    header = book["header"]
+    for book39, name, entry in zip(
+        book["book39s"], header["sub_book_names"] or [None], header[FIELD], strict=True
+    ):
+        if book39["sub_book_name"] != name or entry["sub_book_name"] != name:
+            raise AssertionError(f"Misordered Aleppo availability entry for {name!r}")
+        yield book39, entry
+
+
+def verse_runs(book39, entry):
+    """Yield each run and the verse keys it covers, expanding book inheritance."""
+    refs = [ref for ref, _ in _verses(book39)]
+    if entry["status"] in (EXTANT, MISSING):
+        yield _run(refs[0], refs[-1], _Mark(entry["status"])), refs
+        return
+    if entry["status"] != BEAM:
+        raise AssertionError(f"Unknown Aleppo availability status {entry['status']!r}")
+    positions = {ref: i for i, ref in enumerate(refs)}
+    start = 0
+    for run in entry["verse_runs"]:
+        first = positions[tuple(run["first"])]
+        stop = positions[tuple(run["last"])] + 1
+        if first != start or stop <= first:
+            raise AssertionError(f"Out-of-order Aleppo availability run {run}")
+        yield run, refs[start:stop]
+        start = stop
+    if start != len(refs):
+        raise AssertionError("Aleppo availability runs leave verses unmarked")
+
+
 def derive(books):
     """Return availability headers for the finished books, keyed by file stem."""
     index = _IndexMarks()

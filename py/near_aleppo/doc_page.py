@@ -9,6 +9,7 @@ describes near-Aleppo's differences and links MAM-parsed-plus for shared roles.
 import json
 import unicodedata
 
+from near_aleppo import aleppo_availability as aa
 from near_aleppo import build_paths
 from near_aleppo import consumer_notice
 from near_aleppo import doc_changes
@@ -446,7 +447,7 @@ def _availability_reference():
                 [
                     "A BEAM verse has a run of its own. Its ",
                     code("atom_spans"),
-                    " partition the verse. Each span gives its ",
+                    " partition the verse into at least two spans. Each span gives its ",
                     code("status"),
                     " and inclusive 1-based ",
                     code("first_atom"),
@@ -836,57 +837,73 @@ def _characters(numbers):
 
 
 def _survives(numbers):
-    verses = numbers.fig_value("verses")
-    extant = numbers.fig_value("extant_verses")
-    lost = numbers.fig_value("lost_verses")
-    if extant + lost != verses:
-        raise AssertionError("extant and lost verses do not make up near-Aleppo")
-    lost_entire = numbers.fig_value("books_lost_entire")
-    partly = numbers.fig_value("books_partly_lost")
-    rows = [
+    totals = numbers.fig_value("availability_totals")
+    books = numbers.fig_value("availability_books")
+    rows = []
+    for book in books:
+        name = english_book(book["book"])
+        missing = (
+            "Whole book"
+            if book["status"] == aa.MISSING
+            else ", ".join(verse_range_text(*run) for run in book["missing"])
+        )
+        rows.append(
+            [
+                name,
+                *(
+                    numbers.record(
+                        book["counts"][status], f"availability: {name}, {status}"
+                    )
+                    for status in aa.STATUSES
+                ),
+                missing,
+                ", ".join(verse_range_text(ref, ref) for ref in book["beam"]),
+            ]
+        )
+    rows.append(
         [
-            english_book(book["book"]),
-            numbers.record(book["lost"], f"doc_figures: lost verses of {book['book']}"),
-            ", ".join(_run_text(run) for run in book["runs"]),
+            "Total",
+            *(
+                numbers.record(totals[status], f"availability: {status}")
+                for status in aa.STATUSES
+            ),
+            "",
+            "",
         ]
-        for book in partly
-    ]
+    )
     return [
         section_heading(SURVIVES),
         mb_html.para(
             [
-                "A leaf of the codex survives at ",
-                numbers.fig("extant_verses"),
-                " of near-Aleppo's ",
+                "Near-Aleppo marks all ",
                 numbers.fig("verses"),
-                " verses (",
-                numbers.percent(extant, verses, "doc_figures: extant_verses / verses"),
-                "), and none survives at ",
-                numbers.fig("lost_verses"),
-                " (",
-                numbers.percent(lost, verses, "doc_figures: lost_verses / verses"),
-                "), as MAM-basics' ",
+                " verses as extant, missing, or BEAM (both extant and missing). "
+                "The marks use MAM's documentation notes and MAM-basics' ",
                 link("index of the codex's surviving text", ALEPPO_INDEX),
                 ", which corrects and annotates ",
                 link("J. David Stark's Aleppo Codex Index", STARK_INDEX),
                 " (",
                 link("CC BY 4.0", CC_BY_4),
-                "), gives them, each of its ranges read as including both its ends and "
-                "each of its verses by MAM's number for it, which the index gives "
-                "beside BHS's and Sefaria's wherever they differ. "
-                "The codex is lost entire in ",
-                numbers.record(len(lost_entire), "doc_figures: books_lost_entire"),
-                " books, ",
-                *_joined([english_book(book) for book in lost_entire]),
-                ". It is lost in part in ",
-                numbers.record(len(partly), "doc_figures: books_partly_lost"),
-                " books, where the table shows, and survives whole in the others.",
+                "). The table uses MAM's verse numbering.",
             ]
         ),
+        mb_html.para(
+            "The torn-page rule of 2026-12-09 marks Jeremiah 31:34–32:24 missing, "
+            "including text that the index locates on pages 148r and 148v. MAM's "
+            "notes locate the return of complete text within Jeremiah 32:25, "
+            "which near-Aleppo marks BEAM."
+        ),
         table(
-            ["Book", "Verses lost", "Where"],
+            [
+                "Book",
+                "Extant verses",
+                "BEAM verses",
+                "Missing verses",
+                "Missing runs",
+                "BEAM references",
+            ],
             rows,
-            [None, NUMBER_CELL, None],
+            [None, NUMBER_CELL, NUMBER_CELL, NUMBER_CELL, None, None],
         ),
         mb_html.para(
             [
@@ -910,7 +927,7 @@ def _survives(numbers):
                 numbers.fig("testimony_citations_at_lost_verses"),
                 " times, in ",
                 numbers.fig("testimony_clauses_at_lost_verses"),
-                " clauses, all where the codex is lost, and ",
+                " clauses at verses outside the index's page ranges, and ",
                 numbers.snap(
                     "phase5_counts",
                     "codex readings: differing clauses whose head names שיטת-א",
@@ -921,13 +938,13 @@ def _survives(numbers):
     ]
 
 
-def _run_text(run):
-    first, last = run
+def verse_range_text(first, last):
+    """Format inclusive chapter and verse endpoints."""
     if first == last:
-        return f"{first[1]}:{first[2]}"
-    if first[1] == last[1]:
-        return f"{first[1]}:{first[2]}–{last[2]}"
-    return f"{first[1]}:{first[2]}–{last[1]}:{last[2]}"
+        return f"{first[0]}:{first[1]}"
+    if first[0] == last[0]:
+        return f"{first[0]}:{first[1]}–{last[1]}"
+    return f"{first[0]}:{first[1]}–{last[0]}:{last[1]}"
 
 
 def _joined(items):

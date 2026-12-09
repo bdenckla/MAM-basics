@@ -453,8 +453,8 @@ and <code>beam</code>.</p>
 <li>A BEAM book39 has <code>verse_runs</code> covering every verse once, in book order. Each run
 gives a <code>status</code> and inclusive <code>first</code> and <code>last</code> references as
 <code>[chapter, verse]</code> pairs. Chapter and verse are strings as in <code>chapters</code>.</li>
-<li>A BEAM verse has a run of its own. Its <code>atom_spans</code> partition the verse. Each span
-gives its <code>status</code> and inclusive 1-based <code>first_atom</code> and
+<li>A BEAM verse has a run of its own. Its <code>atom_spans</code> partition the verse into at least
+two spans. Each span gives its <code>status</code> and inclusive 1-based <code>first_atom</code> and
 <code>last_atom</code> ordinals. Adjacent spans have different statuses. A BEAM span denotes atoms
 that are each partly extant.</li>
 </ul>
