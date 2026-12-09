@@ -8,15 +8,19 @@ whose own generated pages show any change the shared renderer makes there.
 """
 
 from dataclasses import dataclass
+import json
 from pathlib import Path
 from typing import Callable
 
+from near_aleppo import aleppo_availability
 from near_aleppo import build_paths
 from near_aleppo import doc_page
+from near_aleppo import edition_availability
 from near_aleppo import phase2_templates as phase2
 from near_aleppo import phase6_flags
 from mb_author import author
 from mb_cmn import bib_locales as tbn
+from mb_cmn import mam_bknas_and_std_bknas as mbkn
 from mb_cmn import provenance
 from mb_cmn import read_books_from_mam_parsed_plus as plus
 from mb_misc import mb_html
@@ -46,13 +50,18 @@ class Mode:
     index: Callable  # (edition, css_hrefs) -> the index page's text
     unused_tags: Callable  # (render tags seen) -> the handled ones not seen, sorted
     text_to_html: Callable | None = None  # optional typography after semantic rendering
+    book_presentation: Callable | None = None  # optional edition marks for a book39
 
 
 # The edition mapping includes MAM-with-doc's tags, the tags of the clauses the edition
 # adds to notes, and ruby.
 # A tag that no page uses is reported, in
 # out/render-tags-unused/near-aleppo.json, rather than raised.
-_EDITION_RENDER_TAGS = frozenset(hfrm.HT_TAC_FOR_RT_FOR_NEAR_ALEPPO_EDITION)
+_EDITION_MAPPING = {
+    **hfrm.HT_TAC_FOR_RT_FOR_NEAR_ALEPPO_EDITION,
+    edition_availability.SPAN_TAG: ("span", edition_availability.MISSING_TEXT_CLASS),
+}
+_EDITION_RENDER_TAGS = frozenset(_EDITION_MAPPING)
 
 
 def ruby_css():
@@ -82,6 +91,20 @@ def _edition_index(edition, css_hrefs):
             ]
         ),
         mwdwidh.unordered_list_of_sections(),
+        mb_html.para(
+            [
+                mb_html.span_c(
+                    "Missing Aleppo Codex text", edition_availability.MISSING_TEXT_CLASS
+                ),
+                ". Each book's banner gives its coverage, and each verse number "
+                "has a tooltip giving its status. BEAM means both extant and missing. ",
+                mb_html.anchor_h(
+                    "Coverage by book",
+                    "../coverage-and-status.html#where-the-codex-survives",
+                ),
+                ".",
+            ]
+        ),
         mb_html.para(
             [
                 "The pointed ketiv is shown as the primary text; the pointed qere "
@@ -153,14 +176,15 @@ NEAR_ALEPPO_MODE = Mode(
             phase6_flags._MAQAF_SILENCE,
         ),
     },
-    hfrm.HT_TAC_FOR_RT_FOR_NEAR_ALEPPO_EDITION,
+    _EDITION_MAPPING,
     _edition_index,
     _unused_edition_tags,
     hebrew_letter_spacing.html_for_text,
+    edition_availability.BookPresentation,
 )
 
 
-def render(mode, books_mpu, *, css_hrefs):
+def render(mode, books_mpu, *, css_hrefs, book_data=None):
     """Every page of ``mode`` for ``books_mpu``, as text, keyed by its name, and the render
     tags the mode handles that no page uses.
 
@@ -171,6 +195,11 @@ def render(mode, books_mpu, *, css_hrefs):
     for bkid in tbn.ALL_BK39_IDS:
         ecb = mode.edition, css_hrefs, bkid
         names = mwdu.filename_for_bkid(bkid), mwdu.filename_for_bkid_for_bido(bkid)
+        presentation = (
+            mode.book_presentation(bkid, *book_data[bkid])
+            if mode.book_presentation
+            else None
+        )
         book_survey, book_pages = mwdwb.render_book(
             ecb,
             books_mpu,
@@ -178,6 +207,11 @@ def render(mode, books_mpu, *, css_hrefs):
             mode.renopts,
             mode.ht_tac_for_ren_tag,
             text_to_html=mode.text_to_html,
+            banner=presentation.banner() if presentation else None,
+            transform_verse=presentation.transform_verse if presentation else None,
+            verse_presentation=(
+                presentation.verse_presentation if presentation else None
+            ),
         )
         survey = rts.add(survey, book_survey)
         if clash := set(pages) & set(book_pages):
@@ -191,9 +225,23 @@ def render_edition():
     the render tags the edition handles that no page uses."""
     _assert_names_are_the_builds()
     dataset_parent = build_paths.dataset_dir().parent
-    books_mpu = plus.read_parsed_plus_bk39s(tbn.ALL_BK39_IDS, str(dataset_parent))
+    book_data = {}
+
+    def load_book(path):
+        book = json.loads(Path(path).read_text(encoding="utf-8"))
+        for book39, entry in aleppo_availability.book_entries(book):
+            names = book39["book24_name"], book39["sub_book_name"]
+            book_data[mbkn.MAM_HBNP_TO_BK39ID[names]] = (book39, entry)
+        return book
+
+    books_mpu = plus.read_parsed_plus_bk39s(
+        tbn.ALL_BK39_IDS, dataset_parent.as_posix(), load_json=load_book
+    )
     pages, unused_tags = render(
-        NEAR_ALEPPO_MODE, books_mpu, css_hrefs=(EDITION_CSS_HREF, "ketiv-qere.css")
+        NEAR_ALEPPO_MODE,
+        books_mpu,
+        css_hrefs=(EDITION_CSS_HREF, "ketiv-qere.css"),
+        book_data=book_data,
     )
     for name, text in pages.items():
         comment = text.split("\n")[1]

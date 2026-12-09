@@ -79,6 +79,18 @@ class HtmlForVerse:
     div_for_bido_page: dict = None  # bido: big doc
 
 
+@dataclass(frozen=True)
+class VersePresentation:
+    """Optional verse-number and text styling supplied by an edition."""
+
+    number_class: str
+    tooltip: str
+    text_class: str | None = None
+
+    def text_attrs(self):
+        return {"class": self.text_class} if self.text_class else None
+
+
 @dataclass
 class _DocCtx:
     bkid: str
@@ -94,7 +106,9 @@ class _DocType(enum.Enum):
     BIDO = enum.auto()
 
 
-def html_for_ver_ndd(bkid, hfr_ctx: hfr.HfrCtx, ver_ndd: VerseNdd) -> HtmlForVerse:
+def html_for_ver_ndd(
+    bkid, hfr_ctx: hfr.HfrCtx, ver_ndd: VerseNdd, presentation=None
+) -> HtmlForVerse:
     """Return an HtmlForVerse."""
     doc_ctx = _DocCtx(bkid, hfr_ctx, ver_ndd)
     bcvt = ver_ndd.bcvt
@@ -102,20 +116,28 @@ def html_for_ver_ndd(bkid, hfr_ctx: hfr.HfrCtx, ver_ndd: VerseNdd) -> HtmlForVer
     length_of_docs = _length_of_docs_in_doc_veraf(ver_ndd.doc_veraf)
     if not length_of_docs > 400:
         html_for_docs = _html_for_docs(doc_ctx, _DocType.SELF_CONTAINED)
-        rows_sc = _rows_for_main_page(bcvt, html_for_nondoc, html_for_docs)
+        rows_sc = _rows_for_main_page(
+            bcvt, html_for_nondoc, html_for_docs, presentation
+        )
         return HtmlForVerse(rows_sc)  # sc: self-contained (no atb)
     # atb: anchor [with link] to bido
     htd_atb = _html_for_docs(doc_ctx, _DocType.A_T_BIDO)
     htd_bido = _html_for_docs(doc_ctx, _DocType.BIDO)
-    rows_atb = _rows_for_main_page(bcvt, html_for_nondoc, htd_atb)
-    div_for_bido = _div_for_bido_page(bcvt, html_for_nondoc, htd_bido)
+    rows_atb = _rows_for_main_page(bcvt, html_for_nondoc, htd_atb, presentation)
+    text_attrs = presentation.text_attrs() if presentation else None
+    div_for_bido = _div_for_bido_page(bcvt, html_for_nondoc, htd_bido, text_attrs)
     return HtmlForVerse(rows_atb, div_for_bido)
 
 
 def _rows_for_main_page(
-    bcvt, html_for_nondoc: vaf.VerseAndFriends, html_for_docs: vaf.VerseAndFriends
+    bcvt,
+    html_for_nondoc: vaf.VerseAndFriends,
+    html_for_docs: vaf.VerseAndFriends,
+    presentation,
 ):
-    rows = [_row_for_verse(bcvt, html_for_nondoc.verse, html_for_docs.verse)]
+    rows = [
+        _row_for_verse(bcvt, html_for_nondoc.verse, html_for_docs.verse, presentation)
+    ]
     if html_for_nondoc.vaf_next_cp:
         rows.append(
             _row_for_next_cp(html_for_nondoc.vaf_next_cp, html_for_docs.vaf_next_cp)
@@ -128,12 +150,18 @@ def _rows_for_main_page(
 
 
 def _div_for_bido_page(
-    bcvt, html_for_nondoc: vaf.VerseAndFriends, html_for_docs: vaf.VerseAndFriends
+    bcvt,
+    html_for_nondoc: vaf.VerseAndFriends,
+    html_for_docs: vaf.VerseAndFriends,
+    text_attrs,
 ):
     """Make a div for cv & doc notes."""
     div_attr = {"style": "max-width: 40em", "lang": "hbo", "dir": "rtl"}
     cv_str = _hebrew_cv_str_verbose(bcvt)
-    div_contents_1 = [mb_html.para(cv_str), mb_html.para(html_for_nondoc.verse)]
+    div_contents_1 = [
+        mb_html.para(cv_str),
+        mb_html.para(html_for_nondoc.verse, text_attrs),
+    ]
     div_contents_2 = []
     if html_for_docs.verse:
         div_contents_2.append(_div_for_docs(html_for_docs.verse))
@@ -153,17 +181,22 @@ def _div_for_docs(html_for_docs):
     return mb_html.div(html_for_docs, {"style": "margin-block: 1em"})
 
 
-def _row_for_verse(bcvt, html_for_verse, html_for_docs):
+def _row_for_verse(bcvt, html_for_verse, html_for_docs, presentation=None):
     cv_attr = {
         "id": mk_chapnver_id_from_bcvt(bcvt),
         "title": _hebrew_cv_str_verbose_and_wa(bcvt),
         "class": "top-n-bot-bordered end-aligned",
     }
+    text_attrs = None
+    if presentation:
+        cv_attr["title"] += " · " + presentation.tooltip
+        cv_attr["class"] += " " + presentation.number_class
+        text_attrs = presentation.text_attrs()
     docs_attr = {"class": "top-n-bot-bordered"} if html_for_docs else {}
     return mb_html.table_row(
         (
             mb_html.table_datum(_hebrew_c_or_v_str(bcvt), cv_attr),
-            mb_html.table_datum(html_for_verse),
+            mb_html.table_datum(html_for_verse, text_attrs),
             mb_html.table_datum(html_for_docs, docs_attr),
         )
     )
