@@ -270,6 +270,12 @@ NOT_IN_MEGA: dict[str, str] = {
         "An on-demand client oracle that writes disposable cases to caller-selected scratch."
         " See doc/phonetic-mam-sds.md."
     ),
+    "py/main_sds_port_check.py": (
+        "Change-triggered differential verification of SDS language clients, not product"
+        " regeneration; it requires scratch goldens and target toolchains. The default"
+        " suite checks the stored schema tables. See doc/sds-language-ports.md,"
+        " Recurrence and evidence limits."
+    ),
     # --- Section 3 of doc/mega-coverage-2026-09-10.md: reasons already recorded.
     "py/main_accgram.py survey-breuer-zaqef-units": (
         "A measurement written only to .novc/, which reads the tracked public"
