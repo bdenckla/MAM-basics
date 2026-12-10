@@ -70,16 +70,19 @@
   display: block;
   font: 140%/1.65 "Taamey D", "SBL Hebrew", "Ezra SIL", serif;
   text-align: start;
+  text-align-last: justify;
   white-space: nowrap;
 }
 
 .leaf-indent { padding-inline-start: 3em; }
+.leaf-short .leaf-text, .leaf-end-aligned .leaf-text { text-align-last: auto; }
 .leaf-end-aligned .leaf-text { text-align: end; }
 
 .leaf-qere-only {
   display: inline-block;
   width: 1.65em;
   text-align: center;
+  text-align-last: auto;
 }
 
 .leaf-qere-only::after {

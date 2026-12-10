@@ -47,6 +47,7 @@ _RECTO_MIDDLE_ENDS = (
     (32, 5, 12, "כי"),
 )
 _INDENTS = {("148r", "1", 8), ("148r", "1", 14), ("148v", "2", 20)}
+_PHOTOGRAPHED_SHORT_LINES = {("148r", "1", 13), ("148r", "2", 19), ("148v", "2", 19)}
 _CROPS = (
     ("section-31-36.jpg", "Setumah before Jeremiah 31:36", "148r", "An indented line"),
     ("section-32-1.jpg", "Petuḥah before Jeremiah 32:1", "148r", "A blank line"),
@@ -274,7 +275,7 @@ def _line_gutter(number, atoms, heading=None):
     return mb_html.span(contents, {"class": "leaf-gutter", "dir": "ltr"})
 
 
-def _line(page, col, number, atoms, notes, indent):
+def _line(page, col, number, atoms, notes, *, indent, short):
     attrs = {
         "class": "leaf-line",
         "id": f"{page}-c{col}-l{number}",
@@ -301,6 +302,8 @@ def _line(page, col, number, atoms, notes, indent):
         heading += f". {note}"
     if all(atom.status == aa.MISSING for atom in atoms):
         attrs["class"] += " leaf-unavailable"
+    if short:
+        attrs["class"] += " leaf-short"
     if (page, col) == ("148v", "2") and 11 <= number <= 17:
         attrs["class"] += " leaf-end-aligned"
     text_attrs = {"class": "leaf-text", "dir": "rtl", "lang": "hbo"}
@@ -337,12 +340,28 @@ def _page(page, source, columns, chosen):
     )
     columns_html = []
     for col in _COLUMNS:
+        reconstructed_sections = (page, col) == ("148v", "1")
         rows = []
         for number, atoms in enumerate(columns[page, col], 1):
-            indent = (page, col, number) in _INDENTS or (
-                (page, col) == ("148v", "1") and number == chosen.setumah_line
+            position = (page, col, number)
+            indent = position in _INDENTS or (
+                reconstructed_sections and number == chosen.setumah_line
             )
-            rows.append(_line(page, col, number, atoms, source["notes"], indent))
+            short = position in _PHOTOGRAPHED_SHORT_LINES or (
+                reconstructed_sections
+                and number in (chosen.setumah_line - 1, chosen.petuhah_line - 1)
+            )
+            rows.append(
+                _line(
+                    page,
+                    col,
+                    number,
+                    atoms,
+                    source["notes"],
+                    indent=indent,
+                    short=short,
+                )
+            )
         columns_html.append(
             mb_html.div(
                 [mb_html.heading_level_3(f"Column {col}"), *rows],
