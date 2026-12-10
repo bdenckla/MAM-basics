@@ -361,7 +361,7 @@ def _section_evidence(pages, target, fits, missing_count):
         rows.append(
             mb_html.table_row_of_data(
                 (
-                    "Next-line indent" if fit.indented else "Gap within line",
+                    "Next-line indent" if fit.indented else "Inline gap",
                     "Blank line" if fit.blank else "End-of-line space",
                     str(fit.setumah_line),
                     str(fit.petuhah_line - 1) if fit.blank else "—",
@@ -383,34 +383,45 @@ def _section_evidence(pages, target, fits, missing_count):
             ]
         ),
         mb_html.para(
-            "The color photograph of page 148r shows one of the two forms of a setumah "
-            "and both forms of a petuḥah."
+            "The crops from the color photograph of page 148r show one of the two forms "
+            "of a setumah, the next-line indent, and both forms of a petuḥah. "
+            "The inline setumah (a gap within a line) appears only in the layout comparison."
         ),
         *[
             _photograph(filename, caption, alt, pages[page]["sources"][0])
             for filename, caption, page, alt in _CROPS
         ],
         mb_html.para(
-            f"All four layouts fit the {missing_count} atoms into the first 18 ruled positions of page 148v, column 1. "
-            f"The fit uses the median of the ten surviving lines in that column ({target:g} units). "
-            "A consonant counts as one unit, a space as half a unit and a section indent or gap as four units. "
-            "The fit error sums the squared deviations from the median, allowing short lines before a next-line indent "
-            "or an end-of-line petuḥah. A blank uses one of the 18 positions."
+            "We tested four layouts for the lost text at the start of page 148v, column 1. "
+            "Each pairs one setumah form (next-line indent or inline gap) with one petuḥah form "
+            "(blank line or end-of-line space). "
+            f"All four fit the {missing_count} atoms into the first 18 ruled positions. "
+            "The reconstruction above shows the first layout in the table."
         ),
         mb_html.div(mb_html.table(rows, {"class": "center"}), {"class": "table-wrap"}),
         mb_html.para(
             [
-                "The proposed layout uses the locally attested indent at ",
+                "We chose a next-line indent for Jeremiah 32:15 on ",
                 mb_html.anchor_h(
                     f"line {chosen.setumah_line}", f"#148v-c1-l{chosen.setumah_line}"
                 ),
-                " and leaves end-of-line space before ",
+                " because that setumah form survives on page 148r. "
+                "Of the two layouts with an indent, the one that leaves end-of-line space before "
+                "Jeremiah 32:16 on ",
                 mb_html.anchor_h(
                     f"line {chosen.petuhah_line}", f"#148v-c1-l{chosen.petuhah_line}"
                 ),
-                ". The layout with an indent and a blank line has a larger fit error. "
-                "The close scores and the estimated widths leave the original divisions uncertain.",
+                " has the lower fit error. "
+                "The inline gap paired with a blank line has the lowest fit error overall. "
+                "The scores depend on estimated widths, so the original line divisions remain uncertain.",
             ]
+        ),
+        mb_html.para(
+            f"The fit uses the median width of the ten surviving lines in column 1 ({target:g} units). "
+            "The model assigns every consonant the same width (one unit) and counts a space between atoms as half a unit. "
+            "An indent or inline gap adds four units. The fit error sums the squared deviations "
+            "from the median, allowing short lines before a next-line indent or an end-of-line petuḥah. "
+            "A blank line uses one of the 18 ruled positions."
         ),
     ]
 
