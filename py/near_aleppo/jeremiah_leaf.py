@@ -383,7 +383,8 @@ def _section_evidence(pages, target, fits, missing_count):
             ]
         ),
         mb_html.para(
-            "The color photograph of page 148r shows a setumah and both forms of a petuḥah."
+            "The color photograph of page 148r shows one of the two forms of a setumah "
+            "and both forms of a petuḥah."
         ),
         *[
             _photograph(filename, caption, alt, pages[page]["sources"][0])
