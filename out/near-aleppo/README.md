@@ -70,7 +70,7 @@ Each entry has its `sub_book_name`
   `atom_spans` partition the verse into two or more spans. Each has inclusive
   1-based `first_atom` and `last_atom` ordinals and a `status`. Adjacent spans
   have different statuses. A BEAM span denotes atoms that are each partly
-  extant. The current marks use extant and missing spans.
+  extant.
 
 An atom is one written form between spaces or maqaf marks. Count atoms in the
 dataset's third verse cell, using the selected Scripture parameters and
@@ -81,10 +81,12 @@ give availability at atom resolution.
 
 The build uses the [Aleppo index](../../aleppo/README.md#consumer-guide) in
 MAM's verse numbering and MAM's documentation notes at the edges of gaps.
-Ben's rule of 2026-12-09 marks Jeremiah 31:34–32:24 missing for the torn page.
-MAM's notes locate the return of complete text within Jeremiah 32:25, which
-has separate missing and extant spans. Text marked missing cannot be read from
-the surviving codex.
+The build aligns photographs of pages 148r and 148v with MAM atoms. The alignment
+refines the marks from Jeremiah 31:34 through 32:25 and at a further cut in 32:29.
+A partly extant atom needs identifiable consonantal ink. The sidecar gives sources,
+line boundaries and details of the damage. It flags provisional missing marks where
+surviving traces lack a secure alignment.
+[`aleppo/jeremiah-148.json`](../../aleppo/jeremiah-148.json)
 
 ## Building the dataset and example edition
 

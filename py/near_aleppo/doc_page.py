@@ -49,6 +49,9 @@ ALEPPO_INDEX = (
     "https://github.com/bdenckla/MAM-basics/blob/main/aleppo/"
     "index-flat-annotated.json"
 )
+TORN_LEAF_OBSERVATIONS = (
+    "https://github.com/bdenckla/MAM-basics/blob/main/aleppo/jeremiah-148.json"
+)
 # The source and terms that aleppo/aleppo-wiki/LICENSE.txt gives for the index
 # that ALEPPO_INDEX corrects and annotates.
 STARK_INDEX = "https://learn.jdavidstark.com/aleppoindex"
@@ -469,7 +472,7 @@ def _availability_reference():
             [
                 "The marks use MAM's notes and the Aleppo index in MAM's numbering. ",
                 link("Where the codex survives", "#where-the-codex-survives"),
-                " gives the coverage figures and explains the treatment of the torn page.",
+                " gives the coverage figures and explains the treatment of the torn leaf.",
             ]
         ),
     ]
@@ -888,10 +891,16 @@ def _survives(numbers):
             ]
         ),
         mb_html.para(
-            "The torn-page rule of 2026-12-09 marks Jeremiah 31:34–32:24 missing, "
-            "including text that the index locates on pages 148r and 148v. MAM's "
-            "notes locate the return of complete text within Jeremiah 32:25, "
-            "which near-Aleppo marks BEAM."
+            [
+                "The marks from Jeremiah 31:34 through 32:25 and at a further cut in "
+                "32:29 come from aligning photographs of pages 148r and 148v with MAM "
+                "atoms. A partly extant atom "
+                "needs identifiable consonantal ink. The line records identify damaged "
+                "atoms and flag provisional missing marks where traces lack a secure "
+                "alignment. ",
+                link("Line records and photograph sources", TORN_LEAF_OBSERVATIONS),
+                ".",
+            ]
         ),
         table(
             [

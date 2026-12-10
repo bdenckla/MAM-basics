@@ -20,6 +20,10 @@ def aleppo_index():
     return paths.repo_root() / "aleppo/index-flat-annotated.json"
 
 
+def aleppo_torn_leaf():
+    return paths.repo_root() / "aleppo/jeremiah-148.json"
+
+
 def html_pages_dir():
     return paths.repo_root() / "gh-pages/near-aleppo"
 

@@ -71,10 +71,598 @@
               "10"
             ],
             "last": [
+              "31",
+              "33"
+            ],
+            "status": "missing"
+          },
+          {
+            "first": [
+              "31",
+              "34"
+            ],
+            "last": [
+              "31",
+              "34"
+            ],
+            "status": "beam",
+            "atom_spans": [
+              {
+                "first_atom": 1,
+                "last_atom": 4,
+                "status": "missing"
+              },
+              {
+                "first_atom": 5,
+                "last_atom": 8,
+                "status": "extant"
+              },
+              {
+                "first_atom": 9,
+                "last_atom": 9,
+                "status": "missing"
+              },
+              {
+                "first_atom": 10,
+                "last_atom": 17,
+                "status": "extant"
+              },
+              {
+                "first_atom": 18,
+                "last_atom": 18,
+                "status": "beam"
+              },
+              {
+                "first_atom": 19,
+                "last_atom": 19,
+                "status": "extant"
+              }
+            ]
+          },
+          {
+            "first": [
+              "31",
+              "35"
+            ],
+            "last": [
+              "31",
+              "39"
+            ],
+            "status": "extant"
+          },
+          {
+            "first": [
+              "32",
+              "1"
+            ],
+            "last": [
+              "32",
+              "1"
+            ],
+            "status": "beam",
+            "atom_spans": [
+              {
+                "first_atom": 1,
+                "last_atom": 17,
+                "status": "extant"
+              },
+              {
+                "first_atom": 18,
+                "last_atom": 18,
+                "status": "missing"
+              }
+            ]
+          },
+          {
+            "first": [
+              "32",
+              "2"
+            ],
+            "last": [
+              "32",
+              "2"
+            ],
+            "status": "missing"
+          },
+          {
+            "first": [
+              "32",
+              "3"
+            ],
+            "last": [
+              "32",
+              "3"
+            ],
+            "status": "beam",
+            "atom_spans": [
+              {
+                "first_atom": 1,
+                "last_atom": 15,
+                "status": "missing"
+              },
+              {
+                "first_atom": 16,
+                "last_atom": 16,
+                "status": "beam"
+              },
+              {
+                "first_atom": 17,
+                "last_atom": 20,
+                "status": "missing"
+              },
+              {
+                "first_atom": 21,
+                "last_atom": 21,
+                "status": "beam"
+              },
+              {
+                "first_atom": 22,
+                "last_atom": 22,
+                "status": "missing"
+              }
+            ]
+          },
+          {
+            "first": [
+              "32",
+              "4"
+            ],
+            "last": [
+              "32",
+              "4"
+            ],
+            "status": "beam",
+            "atom_spans": [
+              {
+                "first_atom": 1,
+                "last_atom": 2,
+                "status": "missing"
+              },
+              {
+                "first_atom": 3,
+                "last_atom": 3,
+                "status": "beam"
+              },
+              {
+                "first_atom": 4,
+                "last_atom": 6,
+                "status": "missing"
+              },
+              {
+                "first_atom": 7,
+                "last_atom": 7,
+                "status": "beam"
+              },
+              {
+                "first_atom": 8,
+                "last_atom": 10,
+                "status": "missing"
+              },
+              {
+                "first_atom": 11,
+                "last_atom": 11,
+                "status": "extant"
+              },
+              {
+                "first_atom": 12,
+                "last_atom": 12,
+                "status": "beam"
+              },
+              {
+                "first_atom": 13,
+                "last_atom": 15,
+                "status": "missing"
+              },
+              {
+                "first_atom": 16,
+                "last_atom": 17,
+                "status": "extant"
+              },
+              {
+                "first_atom": 18,
+                "last_atom": 18,
+                "status": "beam"
+              },
+              {
+                "first_atom": 19,
+                "last_atom": 20,
+                "status": "missing"
+              },
+              {
+                "first_atom": 21,
+                "last_atom": 21,
+                "status": "extant"
+              }
+            ]
+          },
+          {
+            "first": [
+              "32",
+              "5"
+            ],
+            "last": [
+              "32",
+              "5"
+            ],
+            "status": "beam",
+            "atom_spans": [
+              {
+                "first_atom": 1,
+                "last_atom": 1,
+                "status": "beam"
+              },
+              {
+                "first_atom": 2,
+                "last_atom": 3,
+                "status": "missing"
+              },
+              {
+                "first_atom": 4,
+                "last_atom": 5,
+                "status": "extant"
+              },
+              {
+                "first_atom": 6,
+                "last_atom": 7,
+                "status": "missing"
+              },
+              {
+                "first_atom": 8,
+                "last_atom": 10,
+                "status": "extant"
+              },
+              {
+                "first_atom": 11,
+                "last_atom": 11,
+                "status": "beam"
+              },
+              {
+                "first_atom": 12,
+                "last_atom": 12,
+                "status": "missing"
+              },
+              {
+                "first_atom": 13,
+                "last_atom": 17,
+                "status": "extant"
+              }
+            ]
+          },
+          {
+            "first": [
+              "32",
+              "6"
+            ],
+            "last": [
+              "32",
+              "7"
+            ],
+            "status": "extant"
+          },
+          {
+            "first": [
+              "32",
+              "8"
+            ],
+            "last": [
+              "32",
+              "8"
+            ],
+            "status": "beam",
+            "atom_spans": [
+              {
+                "first_atom": 1,
+                "last_atom": 15,
+                "status": "extant"
+              },
+              {
+                "first_atom": 16,
+                "last_atom": 34,
+                "status": "missing"
+              }
+            ]
+          },
+          {
+            "first": [
+              "32",
+              "9"
+            ],
+            "last": [
+              "32",
+              "11"
+            ],
+            "status": "missing"
+          },
+          {
+            "first": [
+              "32",
+              "12"
+            ],
+            "last": [
+              "32",
+              "12"
+            ],
+            "status": "beam",
+            "atom_spans": [
+              {
+                "first_atom": 1,
+                "last_atom": 17,
+                "status": "missing"
+              },
+              {
+                "first_atom": 18,
+                "last_atom": 18,
+                "status": "extant"
+              },
+              {
+                "first_atom": 19,
+                "last_atom": 20,
+                "status": "beam"
+              },
+              {
+                "first_atom": 21,
+                "last_atom": 23,
+                "status": "extant"
+              },
+              {
+                "first_atom": 24,
+                "last_atom": 24,
+                "status": "beam"
+              }
+            ]
+          },
+          {
+            "first": [
+              "32",
+              "13"
+            ],
+            "last": [
+              "32",
+              "13"
+            ],
+            "status": "beam",
+            "atom_spans": [
+              {
+                "first_atom": 1,
+                "last_atom": 3,
+                "status": "extant"
+              },
+              {
+                "first_atom": 4,
+                "last_atom": 4,
+                "status": "beam"
+              },
+              {
+                "first_atom": 5,
+                "last_atom": 5,
+                "status": "extant"
+              }
+            ]
+          },
+          {
+            "first": [
+              "32",
+              "14"
+            ],
+            "last": [
+              "32",
+              "14"
+            ],
+            "status": "beam",
+            "atom_spans": [
+              {
+                "first_atom": 1,
+                "last_atom": 2,
+                "status": "extant"
+              },
+              {
+                "first_atom": 3,
+                "last_atom": 3,
+                "status": "beam"
+              },
+              {
+                "first_atom": 4,
+                "last_atom": 5,
+                "status": "extant"
+              },
+              {
+                "first_atom": 6,
+                "last_atom": 6,
+                "status": "beam"
+              },
+              {
+                "first_atom": 7,
+                "last_atom": 26,
+                "status": "extant"
+              },
+              {
+                "first_atom": 27,
+                "last_atom": 27,
+                "status": "missing"
+              }
+            ]
+          },
+          {
+            "first": [
+              "32",
+              "15"
+            ],
+            "last": [
+              "32",
+              "18"
+            ],
+            "status": "missing"
+          },
+          {
+            "first": [
+              "32",
+              "19"
+            ],
+            "last": [
+              "32",
+              "19"
+            ],
+            "status": "beam",
+            "atom_spans": [
+              {
+                "first_atom": 1,
+                "last_atom": 6,
+                "status": "missing"
+              },
+              {
+                "first_atom": 7,
+                "last_atom": 10,
+                "status": "beam"
+              },
+              {
+                "first_atom": 11,
+                "last_atom": 11,
+                "status": "extant"
+              },
+              {
+                "first_atom": 12,
+                "last_atom": 12,
+                "status": "missing"
+              },
+              {
+                "first_atom": 13,
+                "last_atom": 13,
+                "status": "beam"
+              },
+              {
+                "first_atom": 14,
+                "last_atom": 15,
+                "status": "extant"
+              },
+              {
+                "first_atom": 16,
+                "last_atom": 16,
+                "status": "beam"
+              },
+              {
+                "first_atom": 17,
+                "last_atom": 17,
+                "status": "extant"
+              }
+            ]
+          },
+          {
+            "first": [
+              "32",
+              "20"
+            ],
+            "last": [
+              "32",
+              "20"
+            ],
+            "status": "extant"
+          },
+          {
+            "first": [
+              "32",
+              "21"
+            ],
+            "last": [
+              "32",
+              "21"
+            ],
+            "status": "beam",
+            "atom_spans": [
+              {
+                "first_atom": 1,
+                "last_atom": 13,
+                "status": "extant"
+              },
+              {
+                "first_atom": 14,
+                "last_atom": 15,
+                "status": "missing"
+              }
+            ]
+          },
+          {
+            "first": [
+              "32",
+              "22"
+            ],
+            "last": [
+              "32",
+              "23"
+            ],
+            "status": "missing"
+          },
+          {
+            "first": [
               "32",
               "24"
             ],
-            "status": "missing"
+            "last": [
+              "32",
+              "24"
+            ],
+            "status": "beam",
+            "atom_spans": [
+              {
+                "first_atom": 1,
+                "last_atom": 4,
+                "status": "missing"
+              },
+              {
+                "first_atom": 5,
+                "last_atom": 5,
+                "status": "extant"
+              },
+              {
+                "first_atom": 6,
+                "last_atom": 8,
+                "status": "missing"
+              },
+              {
+                "first_atom": 9,
+                "last_atom": 9,
+                "status": "beam"
+              },
+              {
+                "first_atom": 10,
+                "last_atom": 11,
+                "status": "missing"
+              },
+              {
+                "first_atom": 12,
+                "last_atom": 12,
+                "status": "extant"
+              },
+              {
+                "first_atom": 13,
+                "last_atom": 14,
+                "status": "missing"
+              },
+              {
+                "first_atom": 15,
+                "last_atom": 15,
+                "status": "extant"
+              },
+              {
+                "first_atom": 16,
+                "last_atom": 16,
+                "status": "missing"
+              },
+              {
+                "first_atom": 17,
+                "last_atom": 17,
+                "status": "beam"
+              },
+              {
+                "first_atom": 18,
+                "last_atom": 19,
+                "status": "extant"
+              },
+              {
+                "first_atom": 20,
+                "last_atom": 20,
+                "status": "missing"
+              }
+            ]
           },
           {
             "first": [
@@ -89,11 +677,26 @@
             "atom_spans": [
               {
                 "first_atom": 1,
+                "last_atom": 1,
+                "status": "beam"
+              },
+              {
+                "first_atom": 2,
+                "last_atom": 3,
+                "status": "extant"
+              },
+              {
+                "first_atom": 4,
                 "last_atom": 4,
                 "status": "missing"
               },
               {
                 "first_atom": 5,
+                "last_atom": 5,
+                "status": "beam"
+              },
+              {
+                "first_atom": 6,
                 "last_atom": 15,
                 "status": "extant"
               }
@@ -103,6 +706,45 @@
             "first": [
               "32",
               "26"
+            ],
+            "last": [
+              "32",
+              "28"
+            ],
+            "status": "extant"
+          },
+          {
+            "first": [
+              "32",
+              "29"
+            ],
+            "last": [
+              "32",
+              "29"
+            ],
+            "status": "beam",
+            "atom_spans": [
+              {
+                "first_atom": 1,
+                "last_atom": 4,
+                "status": "extant"
+              },
+              {
+                "first_atom": 5,
+                "last_atom": 5,
+                "status": "beam"
+              },
+              {
+                "first_atom": 6,
+                "last_atom": 25,
+                "status": "extant"
+              }
+            ]
+          },
+          {
+            "first": [
+              "32",
+              "30"
             ],
             "last": [
               "52",

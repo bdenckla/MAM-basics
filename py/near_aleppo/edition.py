@@ -94,10 +94,12 @@ def _edition_index(edition, css_hrefs):
         mb_html.para(
             [
                 mb_html.span_c(
-                    "Missing Aleppo Codex text", edition_availability.MISSING_TEXT_CLASS
+                    "Missing or partly extant Aleppo Codex text",
+                    edition_availability.MISSING_TEXT_CLASS,
                 ),
                 ". Each book's banner gives its coverage, and each verse number "
-                "has a tooltip giving its status. BEAM means both extant and missing. ",
+                "has a tooltip giving its status. A partly extant atom has its own "
+                "tooltip. BEAM means both extant and missing. ",
                 mb_html.anchor_h(
                     "Coverage by book",
                     "../coverage-and-status.html#where-the-codex-survives",

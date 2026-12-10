@@ -1,8 +1,9 @@
-"""Derive near-Aleppo's book, verse and atom marks from the index and MAM's notes."""
+"""Derive near-Aleppo's availability from the index, MAM's notes and image alignment."""
 
 import json
 import re
 import unicodedata
+from bisect import bisect_left
 from enum import Enum, auto
 from itertools import groupby
 from typing import NamedTuple
@@ -111,7 +112,7 @@ def _keys(tmpl, ref, side):
     return phase5._side_keys(tmpl, ref, side)
 
 
-def _projection(cell, ref, side=None):
+def _projection(cell, ref, side=None, *, reading_ranges=None):
     """Project Scripture and locate coverage-note targets in the projected text."""
     pieces, notes = [], []
 
@@ -139,6 +140,8 @@ def _projection(cell, ref, side=None):
             start = offset
             for key in keys:
                 offset = walk(params[key], offset)
+            if rule.action == phase2._KEEP_KQ and reading_ranges is not None:
+                reading_ranges.append((start, offset))
             if rule.action == phase2._KEEP_NOTE:
                 bodies = ("2",)
                 if name != mam_name:
@@ -285,35 +288,112 @@ def _book_name(stem, book39):
     return stem if sub_book is None else f"{stem} {sub_book}"
 
 
-def _apply_torn_page_rule(refs, kinds, marks):
-    """Apply Ben's first-pass rule, 2026-12-09, and return the index exceptions.
+def _observed_atoms(data, positions):
+    """Read the aligned ranges on the torn leaf in manuscript order."""
 
-    Ben: 'For a first pass, we will "round down" and just consider Aleppo missing
-    at the first not-all-present verse and resuming extant at the partially-available
-    verse whose successor is the first all-present verse after the rip.'
-    Ben answered "follow all five of your recommendations"; decision 1 keeps the
-    spans at Jeremiah 29:9 and 32:25 and marks 31:34–32:24 missing.
-    """
-    exceptions = set()
-    start = None
-    for ref in refs:
-        kind = kinds.get(ref)
-        if kind == _Kind.TORN_START:
-            if start is not None or marks[ref].status != BEAM:
-                raise AssertionError(f"{ref}: expected a new partly available verse")
-            start = ref
-        elif kind == _Kind.TORN_END:
-            if start is None or marks[ref].status != BEAM:
-                raise AssertionError(f"{ref}: expected an end to the torn page")
-            start = None
-            exceptions.add(ref)
-        if start is not None:
-            if ref != start and kind is not None:
-                raise AssertionError(f"{ref}: coverage transition inside the torn page")
-            exceptions.add(ref)
-            marks[ref] = _Mark(MISSING)
-    if start is not None:
-        raise AssertionError(f"{start}: torn-page rule has no resumption clause")
+    def locate(anchor):
+        chapter, verse, ordinal, expected = anchor
+        position, actual = positions[chapter, verse, ordinal]
+        if actual != expected:
+            raise AssertionError(f"Torn-leaf anchor {anchor!r} now has {actual!r}")
+        return position
+
+    previous_end = -1
+    observed = {}
+    for page in data["pages"].values():
+        for column in page["columns"].values():
+            for line in column.values():
+                if line is None:
+                    continue
+                first, last = locate(line["first"]), locate(line["last"])
+                if not previous_end < first <= last:
+                    raise AssertionError(f"Out-of-order torn-leaf line: {line!r}")
+                for position in range(first, last + 1):
+                    observed[position] = EXTANT
+                for anchor in line.get("partial", ()):
+                    position = locate(anchor)
+                    if not first <= position <= last or observed[position] != EXTANT:
+                        raise AssertionError(
+                            f"Invalid partly extant anchor: {anchor!r}"
+                        )
+                    observed[position] = BEAM
+                previous_end = last
+    return observed
+
+
+def _mark_observed_verse(statuses, cell, ref):
+    spans = []
+    first = 1
+    for status, group in groupby(statuses):
+        end = first + sum(1 for _ in group)
+        spans.append((first, end - 1, status))
+        first = end
+    if len(spans) == 1 and spans[0][2] != BEAM:
+        return _Mark(spans[0][2])
+    if len(spans) < 2:
+        raise AssertionError(f"{ref}: a partly extant verse needs distinct spans")
+    reading_edges = []
+    for side in (phase5._KETIV_SIDE, phase5._QERE_SIDE):
+        ranges = []
+        text, _ = _projection(cell, ref, side, reading_ranges=ranges)
+        atom_starts = [start for start, _ in atom_bounds(text)]
+        if len(atom_starts) != len(statuses):
+            raise AssertionError(f"{ref}: availability atom count differs on {side}")
+        reading_edges.append(
+            [
+                (bisect_left(atom_starts, lo), bisect_left(atom_starts, hi))
+                for lo, hi in ranges
+            ]
+        )
+    if reading_edges[0] != reading_edges[1]:
+        raise AssertionError(f"{ref}: ketiv and qere shift availability atom ordinals")
+    return _Mark(BEAM, tuple(spans))
+
+
+def _apply_torn_leaf_observations(cells, kinds, marks):
+    """Use the manuscript alignment from MAM's start clause to the page turn."""
+    (start,) = (ref for ref, kind in kinds.items() if kind == _Kind.TORN_START)
+    (end,) = (ref for ref, kind in kinds.items() if kind == _Kind.TORN_END)
+    if start[0] != end[0] or any(marks[ref].status != BEAM for ref in (start, end)):
+        raise AssertionError(f"Unexpected torn-leaf clauses: {start}, {end}")
+
+    positions, verse_ranges = {}, {}
+    for ref, cell in cells.items():
+        book, chapter, verse = ref
+        if book != start[0] or not int(start[1]) <= int(chapter) <= int(end[1]):
+            continue
+        text = selected_text(cell, ref)
+        bounds = atom_bounds(text)
+        first = len(positions)
+        for ordinal, (lo, hi) in enumerate(bounds, 1):
+            consonants = "".join(c for c in text[lo:hi] if "א" <= c <= "ת")
+            positions[int(chapter), int(verse), ordinal] = (
+                first + ordinal - 1,
+                consonants,
+            )
+        verse_ranges[ref] = range(first, len(positions))
+
+    data = json.loads(build_paths.aleppo_torn_leaf().read_text(encoding="utf-8"))
+    observed = _observed_atoms(data, positions)
+    first_aligned = verse_ranges[start].start + marks[start].spans[-1][0] - 1
+    if min(observed) != first_aligned:
+        raise AssertionError(f"{start}: first photographed atom disagrees with MAM")
+    last_aligned = max(observed)
+    exceptions = {
+        ref
+        for ref, indices in verse_ranges.items()
+        if indices.stop > verse_ranges[start].start and indices.start <= last_aligned
+    }
+    if end not in exceptions or (exceptions & kinds.keys()) != {start, end}:
+        raise AssertionError(
+            f"Unexpected coverage clauses in the aligned range starting at {start}"
+        )
+    for ref in exceptions:
+        statuses = [
+            observed.get(i, MISSING) if i <= last_aligned else marks[ref].status
+            for i in verse_ranges[ref]
+        ]
+        marks[ref] = _mark_observed_verse(statuses, cells[ref], ref)
     return exceptions
 
 
@@ -338,7 +418,7 @@ def _partner(clause):
 
 
 def _check_partners(clauses, cells, marks):
-    """Check the notes' far edges before rounding down the torn page."""
+    """Check the notes' far edges against the coverage clauses."""
     for ref, clause in clauses.items():
         partner = _partner(clause)
         if partner is None:
@@ -472,6 +552,7 @@ def derive(books):
 
     _check_partners(clauses, cells, marks)
     _check_whole_edges(index, sorted(ordered_keys), clauses, marks)
+    exceptions = _apply_torn_leaf_observations(cells, kinds, marks)
 
     headers = {}
     for stem, book in books.items():
@@ -479,7 +560,6 @@ def derive(books):
         for book39 in book["book39s"]:
             name = _book_name(stem, book39)
             refs = [(name, *ref) for ref, _ in _verses(book39)]
-            exceptions = _apply_torn_page_rule(refs, kinds, marks)
             for ref in refs:
                 status = marks[ref].status
                 if ref in exceptions and status == MISSING:
