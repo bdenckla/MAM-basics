@@ -200,10 +200,19 @@ Include the repository's GPL-3.0 code license and the complete MAM statement fro
 `MAM-parsed/LICENSE.md`. MAM data retains CC-BY-SA 4.0 and the direct Hebrew Wikisource
 attribution specified there. Include the sidecar credit and terms from the
 `in/sheva-dagesh-sidecar/` row of `DATA-LICENSES.md` and from the sidecar README. That row
-credits Al-Hatorah Mikraot Gedolot and states that it grants no additional rights over
-third-party material. Confirm with Ben that these terms cover PyPI redistribution of the
-sidecar before including it in a release. Keep code and data terms distinct in installed
-notices, sdist and wheel metadata. Follow the size and tooling documentation at release.
+credits Al-Hatorah Mikraot Gedolot and, by Ben's decision of 2026-12-10, ends with this
+sentence:
+
+> With AlHatorah.org's written agreement, a work that uses the distinctions may give its
+> license notice as "[...] is an adaptation of Miqra according to the Masorah and is
+> licensed under CC BY-SA 4.0 (with sheva and dagesh distinctions as a derivative work by
+> AlHatorah.org)", with the work's name in place of the [...].
+
+Under that agreement the package may redistribute the sidecar under CC BY-SA 4.0, with
+that notice in its installed notices. Whether a release includes the sidecar remains Ben's
+release decision, as the "Release decision" row of "Decisions to record before the
+relevant phase" says. Keep code and data terms distinct in installed notices, sdist and
+wheel metadata. Follow the size and tooling documentation at release.
 [Package build frontend](https://pypi.org/project/build/) · [Package resources](https://docs.python.org/3/library/importlib.resources.html)
 
 Recommend CPython 3.13 as the first minimum, matching the current `ruff.toml` target,

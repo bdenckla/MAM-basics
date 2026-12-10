@@ -121,6 +121,13 @@ MAM and its derivative display retain
 [CC-BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 The existing Phonetic MAM source attribution also names
 [Al-Hatorah Mikraot Gedolot](https://mg.alhatorah.org).
+The transcriptions encode the shewa and dagesh distinctions, which are based on
+Al-Hatorah Mikraot Gedolot.
+With AlHatorah.org's written agreement, a work that uses the distinctions may
+give its license notice as "[...] is an adaptation of Miqra according to the
+Masorah and is licensed under CC BY-SA 4.0 (with sheva and dagesh distinctions
+as a derivative work by AlHatorah.org)", with the work's name in place of
+the [...].
 
 Ben Denckla's implementation is covered by the repository's GPL-3.0 license.
 Third-party examples, five Jacobson image crops and the Taamey D font have the
