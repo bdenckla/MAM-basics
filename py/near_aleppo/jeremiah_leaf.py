@@ -28,6 +28,7 @@ _BREAK_LABELS = {
     ("פפפ",): (hlet.PE, "Petuḥah"),
 }
 _ASSET_PATH = "img/jeremiah-torn-leaf/"
+_WIDTH_SCRIPT = "jeremiah-leaf-width.js"
 _INTRO = "https://github.com/bdenckla/MAM-basics/blob/main/in/mam-ws-intro/ch4.mediawiki#L350-L355"
 _STATUS_LABEL = {aa.EXTANT: "Extant", aa.BEAM: "Partly extant", aa.MISSING: "Missing"}
 _QERE_ONLY = (31, 37, 3)
@@ -559,6 +560,7 @@ def render():
                 ),
             ]
         ),
+        mb_html.script((), {"src": _WIDTH_SCRIPT, "defer": "defer"}),
     ]
     document = mb_html.html_el2(
         TITLE,
@@ -594,5 +596,6 @@ def render():
         PAGE: (f"<!doctype html>\n<!-- {comment} -->\n" + "\n".join(lines)).encode(
             "utf-8"
         ),
+        _WIDTH_SCRIPT: Path(__file__).with_suffix(".js").read_bytes(),
         **assets,
     }

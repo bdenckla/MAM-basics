@@ -1,5 +1,6 @@
 .jeremiah-leaf {
   max-width: 78rem;
+  --leaf-text-width: 20rem;
   --leaf-missing-ink: light-dark(#334760, #b6c8df);
   --leaf-missing-paper: light-dark(#dfe8f4, #24344b);
   --leaf-beam-paper: light-dark(#ffecba, #674b24);
@@ -34,8 +35,8 @@
 
 .leaf-columns {
   display: grid;
-  grid-template-columns: repeat(3, minmax(23.6rem, 1fr));
-  min-width: 72.3rem;
+  grid-template-columns: repeat(3, max-content);
+  inline-size: max-content;
   gap: .6rem;
 }
 
@@ -49,7 +50,7 @@
 
 .leaf-line {
   display: grid;
-  grid-template-columns: 3.25rem 1fr;
+  grid-template-columns: 3.25rem var(--leaf-text-width);
   align-items: baseline;
   min-height: 2.7rem;
 }
@@ -76,6 +77,10 @@
 
 .leaf-indent { padding-inline-start: 3em; }
 .leaf-short .leaf-text { text-align-last: auto; }
+.leaf-measuring .leaf-text {
+  inline-size: max-content;
+  text-align-last: start;
+}
 
 .leaf-qere-only {
   display: inline-block;

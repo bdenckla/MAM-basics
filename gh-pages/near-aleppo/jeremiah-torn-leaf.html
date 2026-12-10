@@ -8,6 +8,7 @@
 <style>
 .jeremiah-leaf {
   max-width: 78rem;
+  --leaf-text-width: 20rem;
   --leaf-missing-ink: light-dark(#334760, #b6c8df);
   --leaf-missing-paper: light-dark(#dfe8f4, #24344b);
   --leaf-beam-paper: light-dark(#ffecba, #674b24);
@@ -42,8 +43,8 @@
 
 .leaf-columns {
   display: grid;
-  grid-template-columns: repeat(3, minmax(23.6rem, 1fr));
-  min-width: 72.3rem;
+  grid-template-columns: repeat(3, max-content);
+  inline-size: max-content;
   gap: .6rem;
 }
 
@@ -57,7 +58,7 @@
 
 .leaf-line {
   display: grid;
-  grid-template-columns: 3.25rem 1fr;
+  grid-template-columns: 3.25rem var(--leaf-text-width);
   align-items: baseline;
   min-height: 2.7rem;
 }
@@ -84,6 +85,10 @@
 
 .leaf-indent { padding-inline-start: 3em; }
 .leaf-short .leaf-text { text-align-last: auto; }
+.leaf-measuring .leaf-text {
+  inline-size: max-content;
+  text-align-last: start;
+}
 
 .leaf-qere-only {
   display: inline-block;
@@ -585,5 +590,6 @@ Show color photograph</summary>
 <p>We chose a next-line indent for Jeremiah 32:15 on <a href="#148v-c1-l2" data-na-link="up">line 2</a> because that setumah form survives on page 148r. Of the two layouts with an indent, the one that leaves end-of-line space before Jeremiah 32:16 on <a href="#148v-c1-l6" data-na-link="up">line 6</a> has the lower fit error. The inline gap paired with a blank line has the lowest fit error overall. The scores depend on estimated widths, so the original line divisions remain uncertain.</p>
 <p>The fit uses the median width of the ten surviving lines in column 1 (17.25 units). The model assigns every consonant the same width (one unit) and counts a space between atoms as half a unit. An indent or inline gap adds four units. The fit error sums the squared deviations from the median, allowing short lines before a next-line indent or an end-of-line petuḥah. A blank line uses one of the 18 ruled positions.</p>
 <p>Photograph crops from the high-resolution scans at Wikimedia Commons, which marks the file as public domain. <a href="https://commons.wikimedia.org/wiki/File:1_Aleppo_Codex_FULL_high-resolution.pdf#Licensing" data-na-link="external">Source and rights information</a></p>
+<script src="jeremiah-leaf-width.js" defer="defer"></script>
 </body>
 </html>
