@@ -25,6 +25,15 @@ MAM-simple first if its source changed.
 
 MAM-basics also publishes [documentation for MAM OSIS](https://bdenckla.github.io/MAM-basics/MAM-OSIS/) via GitHub Pages.
 
+## Updates keep this file's form
+
+`mapm.osis.xml` and MAM-morphhb's `MAPM.xml` are both OSIS files of MAM, and both go by
+the name MAPM, but their forms differ: this file has no parashot, no poetic lines and no
+tagged pairs of ketiv and qere. Ben, 2026-12-10, of the next update for SWORD and
+STEPBible: "I plan for it just to be a content update of the original SWORD/StepBible
+MAPM.xml, not incorporating the format changes and/or added content of the morphhb
+version".
+
 ## Meteg after silluq
 
 The exporter supports MAM-simple’s `silluq-before-meteg` element. It preserves
