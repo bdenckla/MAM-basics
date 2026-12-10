@@ -59,8 +59,11 @@ class Mode:
 # out/render-tags-unused/near-aleppo.json, rather than raised.
 _EDITION_MAPPING = {
     **hfrm.HT_TAC_FOR_RT_FOR_NEAR_ALEPPO_EDITION,
-    edition_availability.SPAN_TAG: ("span", edition_availability.MISSING_TEXT_CLASS),
-    edition_availability.BEAM_TOOLTIP_TAG: ("span", None),
+    edition_availability.MISSING_TAG: ("span", edition_availability.MISSING_TEXT_CLASS),
+    edition_availability.BEAM_TOOLTIP_TAG: (
+        "span",
+        edition_availability.BEAM_TEXT_CLASS,
+    ),
 }
 _EDITION_RENDER_TAGS = frozenset(_EDITION_MAPPING)
 
@@ -95,12 +98,18 @@ def _edition_index(edition, css_hrefs):
         mb_html.para(
             [
                 mb_html.span_c(
-                    "Missing or partly extant Aleppo Codex text",
+                    "Missing Aleppo Codex text",
                     edition_availability.MISSING_TEXT_CLASS,
                 ),
-                ". Each book's banner gives its coverage, and each verse number "
-                "has a tooltip giving its status. A partly extant atom has its own "
-                "tooltip. BEAM means both extant and missing. ",
+                " and ",
+                mb_html.span_c(
+                    "partly extant Aleppo Codex text (BEAM)",
+                    edition_availability.BEAM_TEXT_CLASS,
+                ),
+                " have distinct highlights. BEAM means both extant and missing. "
+                "The BEAM highlight covers whole atoms, with a tooltip for each "
+                "partly extant atom. Each book's banner gives its coverage, and each "
+                "verse number has a tooltip giving its status. ",
                 mb_html.anchor_h(
                     "Coverage by book",
                     "../coverage-and-status.html#where-the-codex-survives",
