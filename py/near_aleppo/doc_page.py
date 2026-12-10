@@ -899,7 +899,9 @@ def _survives(numbers):
                 "atoms and flag provisional missing marks where traces lack a secure "
                 "alignment. ",
                 link("Line records and photograph sources", TORN_LEAF_OBSERVATIONS),
-                ".",
+                ". The ",
+                link("torn leaf in Jeremiah", "jeremiah-torn-leaf.html"),
+                " shows the six columns with proposed divisions for the lost lines.",
             ]
         ),
         table(

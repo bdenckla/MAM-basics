@@ -33,6 +33,7 @@ from near_aleppo import doc_pages
 from near_aleppo import doc_style
 from near_aleppo import edition
 from near_aleppo import features_of_interest
+from near_aleppo import jeremiah_leaf
 from near_aleppo import link_presentation
 from near_aleppo import doc_note_review
 from near_aleppo.doc_html import Numbers
@@ -69,6 +70,7 @@ def render():
     for name, text in edition_pages.items():
         pages[_EDITION + name] = text.encode("utf-8")
     pages.update(features_of_interest.render())
+    pages.update(jeremiah_leaf.render())
     pages.update(doc_he_transfer.assets())
     pages.update(doc_daniel_sheva.assets())
     pages.update(doc_investigation.render())

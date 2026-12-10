@@ -1,0 +1,111 @@
+.jeremiah-leaf {
+  max-width: 78rem;
+  --leaf-missing-ink: light-dark(#334760, #b6c8df);
+  --leaf-missing-paper: light-dark(#dfe8f4, #24344b);
+  --leaf-beam-paper: light-dark(#ffecba, #674b24);
+}
+
+.jeremiah-leaf p {
+  max-width: 72ch;
+  text-align: start;
+}
+
+.leaf-key span {
+  padding: .18em .4em;
+  border-radius: .2em;
+}
+
+.leaf-beam { background: var(--leaf-beam-paper); }
+.leaf-missing {
+  color: var(--leaf-missing-ink);
+  background: var(--leaf-missing-paper);
+}
+
+.leaf-scroll {
+  overflow-x: auto;
+  margin-block: .8rem 2rem;
+}
+
+.leaf-conjectural, .leaf-missing[data-placement="conjectural"] {
+  background-image: repeating-linear-gradient(
+    135deg, transparent 0 4px, light-dark(#cbd9eb, #334761) 4px 5px
+  );
+}
+
+.leaf-columns {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(22.5rem, 1fr));
+  min-width: 69rem;
+  gap: .6rem;
+}
+
+.leaf-column {
+  border-inline-end: 1px solid var(--rule);
+  padding-inline-end: .6rem;
+}
+
+.leaf-column:first-child { border-inline-end: none; }
+.leaf-column h3 { text-align: center; margin: 0 0 .35rem; }
+
+.leaf-line {
+  display: grid;
+  grid-template-columns: 2.15rem 1fr;
+  align-items: baseline;
+  min-height: 2.7rem;
+}
+
+.leaf-line:target { background: light-dark(#f1f6fd, #182436); }
+
+.leaf-number, .leaf-blank-label {
+  color: light-dark(#515966, #b8bbc4);
+  font: .72rem/1.4 system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+.leaf-unavailable .leaf-number { color: var(--leaf-missing-ink); }
+.leaf-blank-label { text-align: center; font-style: italic; }
+
+.leaf-text {
+  display: block;
+  font: 140%/1.65 "Taamey D", "SBL Hebrew", "Ezra SIL", serif;
+  text-align: start;
+  white-space: nowrap;
+}
+
+.leaf-indent { padding-inline-start: 3em; }
+.leaf-end-aligned .leaf-text { text-align: end; }
+
+.leaf-qere-only {
+  display: inline-block;
+  width: 1.65em;
+  text-align: center;
+}
+
+.leaf-qere-only::after {
+  content: "";
+  display: inline-block;
+  width: .22em;
+  aspect-ratio: 1;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  vertical-align: .56em;
+}
+
+.leaf-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.leaf-photo {
+  width: min(100%, 34rem);
+  margin: .7rem 0 1.2rem;
+}
+
+.leaf-photo img { display: block; }
+.leaf-photo figcaption { font-size: .9em; margin-block-start: .2rem; }
+.jeremiah-leaf summary { cursor: pointer; width: fit-content; }
+.jeremiah-leaf table { width: max-content; }
+.jeremiah-leaf :is(td, th):nth-child(n+3) { text-align: center; }
