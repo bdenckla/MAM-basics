@@ -304,8 +304,6 @@ def _line(page, col, number, atoms, notes, *, indent, short):
         attrs["class"] += " leaf-unavailable"
     if short:
         attrs["class"] += " leaf-short"
-    if (page, col) == ("148v", "2") and 11 <= number <= 17:
-        attrs["class"] += " leaf-end-aligned"
     text_attrs = {"class": "leaf-text", "dir": "rtl", "lang": "hbo"}
     if indent:
         text_attrs["class"] += " leaf-indent"

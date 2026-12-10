@@ -75,8 +75,7 @@
 }
 
 .leaf-indent { padding-inline-start: 3em; }
-.leaf-short .leaf-text, .leaf-end-aligned .leaf-text { text-align-last: auto; }
-.leaf-end-aligned .leaf-text { text-align: end; }
+.leaf-short .leaf-text { text-align-last: auto; }
 
 .leaf-qere-only {
   display: inline-block;
