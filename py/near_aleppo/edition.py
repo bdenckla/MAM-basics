@@ -60,6 +60,7 @@ class Mode:
 _EDITION_MAPPING = {
     **hfrm.HT_TAC_FOR_RT_FOR_NEAR_ALEPPO_EDITION,
     edition_availability.SPAN_TAG: ("span", edition_availability.MISSING_TEXT_CLASS),
+    edition_availability.BEAM_TOOLTIP_TAG: ("span", None),
 }
 _EDITION_RENDER_TAGS = frozenset(_EDITION_MAPPING)
 
