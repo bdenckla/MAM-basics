@@ -11,6 +11,10 @@ directory mirrors every page under that prefix, byte for byte, one `.mediawiki` 
 a `manifest.json` that records each page's title, revision id, revision timestamp and byte size,
 and the title of its Hebrew counterpart.
 
+The mirror is a reference for the partial Wikisource translation and includes the English
+abstract. The [English introduction plan](../../doc/PLAN-english-intro.md#hosting-decision-2026-12-10)
+describes maintenance of the abstracts and the separate full translation planned for GitHub Pages.
+
 The mirror is parallel to the Hebrew one in one exact sense: **each English page is written
 under the slug of the Hebrew page it translates**, so `ch3.mediawiki` here translates part of
 `in/mam-ws-intro/ch3.mediawiki`. A Hebrew page with no English page, such as `ch4`, has no file
@@ -60,7 +64,7 @@ the refresh resolves it to the English root and does not mirror it.
 The **section map**, `in/mam-ws-intro-en-section-map.json`, carries the pairing down from pages
 to sections: it takes each section of each English page with text, in page order, and names the
 sections of the Hebrew mirror that it translates. Phase 6 of
-[`doc/PLAN-english-intro.md`](../../doc/PLAN-english-intro.md) plans it.
+[`doc/PLAN-english-intro.md`](../../doc/PLAN-english-intro.md) records how it was built.
 `py/ws/ws_intro_en_section_map.py` reads it. It is authored rather than captured, so its Hebrew
 is in MAM's mark order, and it sits beside this directory and `in/mam-ws-intro/` rather than in
 either, since their pages are captures exempt from that rule.
@@ -139,8 +143,8 @@ normalized, and nothing is to be repaired here: the pages quote pointed Hebrew i
 own mark order, so this tree is exempt from the MAM-normal mark-order rule, as the Hebrew mirror
 is, and `doc/mam-normal-mark-order.md` records its clusters in the other order. Do not run
 `uni_check` or `has_std_mark_order` over it. Some lines end in spaces or tabs, which
-`.gitattributes` keeps, as it keeps the Hebrew mirror's. A change to the English belongs on
-English Wikisource, followed by a refresh.
+`.gitattributes` keeps, as it keeps the Hebrew mirror's. When a page in this mirror is edited on
+English Wikisource, a refresh brings the revised page into the mirror.
 
 A refresh over an unchanged wiki produces no diff, so a diff that a refresh does produce is an
 edit on English Wikisource, or a retitled Hebrew page, and is worth reading.
@@ -155,7 +159,5 @@ English Wikisource names its contributors.
 
 The mirror goes stale in two ways. English Wikisource can change, which a refresh shows. And
 most of the English predates revisions of the Hebrew, so a current English page can translate
-Hebrew that has since changed; [`doc/intro-en-evaluation-2026-11-22.md`](../../doc/intro-en-evaluation-2026-11-22.md)
-records that drift with its other findings, and
-[`doc/PLAN-english-intro.md`](../../doc/PLAN-english-intro.md) plans how the English is kept in
-parallel with the Hebrew.
+Hebrew that has since changed. The [evaluation of the Wikisource draft](../../doc/intro-en-evaluation-2026-11-22.md)
+records that drift with its other findings.

@@ -75,14 +75,6 @@ _INDEX_BOOK = {
 # where the index gives a verse's numbers in several traditions; see leaf_range.
 _MAM_VTRAD = "vtmam"
 
-# The chapters holding the two Decalogues and Genesis 35, where the page says no leaf
-# of the codex survives.
-_DECALOGUES_AND_GENESIS_35 = (
-    ("A1-Genesis", "35"),
-    ("A2-Exodus", "20"),
-    ("A5-Deuter", "5"),
-)
-
 _C, _D, _E = 0, 1, 2
 _TARGET = "1"
 _BODY = "2"
@@ -148,7 +140,7 @@ def figures(snapshot):
     index = _CodexIndex()
     out = {}
     out.update(_cells(corpus))
-    out.update(_survival(corpus, index))
+    out.update(_survival(corpus))
     out.update(_testimony(corpus, index, snapshot))
     out.update(_varika(corpus))
     out.update(_kept_marks(corpus, snapshot))
@@ -217,6 +209,7 @@ class _Corpus:
             raise AssertionError("the dataset's book files are not MAM-parsed-plus's")
         self.files = len(data_paths)
         self.verses = []
+        self.dataset_books = {}
         for mam_path, data_path in zip(mam_paths, data_paths):
             mam_book = json.loads(mam_path.read_text(encoding="utf-8"))
             data_book = json.loads(
@@ -224,6 +217,7 @@ class _Corpus:
                 if dataset is None
                 else dataset[data_path.name]
             )
+            self.dataset_books[data_path.stem] = data_book
             if len(mam_book["book39s"]) != len(data_book["book39s"]):
                 raise AssertionError(f"{data_path.name}: the books differ")
             for mam39, data39 in zip(mam_book["book39s"], data_book["book39s"]):
@@ -529,45 +523,38 @@ class _CodexIndex:
         return any(start <= key <= end for start, end in self.intervals)
 
 
-def _survival(corpus, index):
-    """Where a leaf of the codex survives: the verses, the books lost entire and in
-    part, and each partly lost book's lost verses as runs, first to last."""
-    by_book = {}
-    for verse in corpus.verses:
-        by_book.setdefault(verse.ref[0], []).append(
-            (verse.ref, index.extant(verse.ref))
-        )
-    lost_entire, partly = [], []
-    for book, rows in by_book.items():
-        lost = sum(1 for _, alive in rows if not alive)
-        if lost == len(rows):
-            lost_entire.append(book)
-        elif lost:
-            runs, current = [], None
-            for ref, alive in rows:
-                if alive:
-                    current = None
-                elif current is None:
-                    current = [ref, ref]
-                    runs.append(current)
-                else:
-                    current[1] = ref
-            partly.append(
-                {"book": book, "lost": lost, "runs": [tuple(r) for r in runs]}
+def _survival(corpus):
+    """Count verses from the distributed availability marks."""
+    # Availability uses this module's independent index coverage check.
+    from near_aleppo import aleppo_availability as aa
+
+    totals, books = Counter(), []
+    for stem, book in corpus.dataset_books.items():
+        for book39, entry in aa.book_entries(book):
+            name = stem
+            if entry["sub_book_name"] is not None:
+                name += " " + entry["sub_book_name"]
+            counts, missing, beam = Counter(), [], []
+            for run, refs in aa.verse_runs(book39, entry):
+                status = run["status"]
+                counts[status] += len(refs)
+                if status == aa.MISSING:
+                    missing.append((refs[0], refs[-1]))
+                elif status == aa.BEAM:
+                    beam.append(refs[0])
+            totals.update(counts)
+            books.append(
+                {
+                    "book": name,
+                    "status": entry["status"],
+                    "counts": counts,
+                    "missing": missing,
+                    "beam": beam,
+                }
             )
-    extant = sum(1 for verse in corpus.verses if index.extant(verse.ref))
-    decalogues_lost = all(
-        not index.extant(verse.ref)
-        for verse in corpus.verses
-        if verse.ref[:2] in _DECALOGUES_AND_GENESIS_35
-    )
-    return {
-        "extant_verses": extant,
-        "lost_verses": len(corpus.verses) - extant,
-        "books_lost_entire": lost_entire,
-        "books_partly_lost": partly,
-        "decalogues_and_genesis_35_lost": decalogues_lost,
-    }
+    if totals.total() != len(corpus.verses):
+        raise AssertionError("Availability totals do not cover the near-Aleppo dataset")
+    return {"availability_totals": totals, "availability_books": books}
 
 
 class _Clause(NamedTuple):

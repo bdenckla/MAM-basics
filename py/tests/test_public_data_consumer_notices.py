@@ -7,6 +7,8 @@ from urllib.parse import urlparse
 
 from mb_cmn import paths
 from mb_cmn import public_data_consumer_notice as notice
+from near_aleppo import aleppo_availability as aa
+from near_aleppo import consumer_notice as near_aleppo_notice
 
 ROOT = paths.repo_root()
 NOTICE_KEYS = {"summary", "critical_rules", "documentation"}
@@ -177,6 +179,90 @@ def _mam_simple_files(fmt: str, vtrad: str) -> list[Path]:
         f"discovered {len(files)}"
     )
     return files
+
+
+def test_near_aleppo_availability_headers_and_notices():
+    directory = ROOT / "out" / "near-aleppo" / "plus"
+    files = sorted(directory.glob("*.json"))
+    source_names = {path.name for path in (ROOT / "MAM-parsed" / "plus").glob("*.json")}
+    assert files and {path.name for path in files} == source_names
+    reference = ROOT / "gh-pages" / "near-aleppo" / "reading-json.html"
+    assert 'id="aleppo-availability"' in reference.read_text(encoding="utf-8")
+
+    for path in files:
+        payload = _load_json(path)
+        header = payload["header"]
+        assert set(header) == {
+            "book24_name",
+            "sub_book_names",
+            "chapter_counts",
+            "consumer_notice",
+            "aleppo_availability",
+        }, path
+        _assert_notice(header["consumer_notice"], near_aleppo_notice.NOTICE, path)
+        entries = header["aleppo_availability"]
+        assert isinstance(entries, list) and entries, path
+        books = payload["book39s"]
+        assert len(entries) == len(books), path
+        assert (
+            [entry["sub_book_name"] for entry in entries]
+            == [book["sub_book_name"] for book in books]
+            == (header["sub_book_names"] or [None])
+        ), path
+        for entry, book in zip(entries, books, strict=True):
+            assert entry["status"] in ("extant", "missing", "beam"), path
+            if entry["status"] == "beam":
+                assert set(entry) == {"sub_book_name", "status", "verse_runs"}, path
+                _assert_availability_runs(entry["verse_runs"], book, path)
+            else:
+                assert set(entry) == {"sub_book_name", "status"}, path
+
+
+def _assert_availability_runs(runs, book, path):
+    chapters = book["chapters"]
+    refs = [(ch, verse) for ch, verses in chapters.items() for verse in verses]
+    positions = {ref: index for index, ref in enumerate(refs)}
+    assert isinstance(runs, list) and runs, path
+    start = 0
+    previous_status = None
+    for run in runs:
+        status = run["status"]
+        assert status in ("extant", "missing", "beam"), path
+        keys = {"first", "last", "status"}
+        if status == "beam":
+            keys.add("atom_spans")
+        assert set(run) == keys, path
+        for key in ("first", "last"):
+            ref = run[key]
+            assert isinstance(ref, list) and tuple(ref) in positions, (path, ref)
+        first, last = tuple(run["first"]), tuple(run["last"])
+        assert positions[first] == start <= positions[last], (path, run)
+        start = positions[last] + 1
+        if status == "beam":
+            assert first == last, (path, run)
+            ch, verse = first
+            text = aa.selected_text(chapters[ch][verse][2], (path.stem, ch, verse))
+            _assert_atom_spans(run["atom_spans"], len(aa.atoms(text)), (path, first))
+        else:
+            assert status != previous_status, (path, run)
+        previous_status = status
+    assert start == len(refs), path
+    assert len(runs) > 1 or previous_status == "beam", path
+
+
+def _assert_atom_spans(spans, count, context):
+    assert isinstance(spans, list) and len(spans) >= 2, context
+    first = 1
+    previous_status = None
+    for span in spans:
+        assert set(span) == {"first_atom", "last_atom", "status"}, context
+        start, end, status = span["first_atom"], span["last_atom"], span["status"]
+        assert type(start) is type(end) is int and start == first <= end, context
+        assert (
+            status in ("extant", "missing", "beam") and status != previous_status
+        ), context
+        first, previous_status = end + 1, status
+    assert first == count + 1, context
 
 
 def test_mam_simple_json_notices_and_complete_file_sets():

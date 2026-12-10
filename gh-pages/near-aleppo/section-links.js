@@ -7,6 +7,7 @@
   "gav-display": "reading-json.html#gav-display",
   "added-parameters": "reading-json.html#added-parameters",
   "characters": "reading-json.html#characters",
+  "aleppo-availability": "reading-json.html#aleppo-availability",
   "consumer-notice": "reading-json.html#consumer-notice",
   "what-the-dataset-changes": "editorial-policies.html#what-the-dataset-changes",
   "qamats-size": "editorial-policies.html#qamats-size",

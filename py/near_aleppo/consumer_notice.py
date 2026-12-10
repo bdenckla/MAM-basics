@@ -102,6 +102,11 @@ NOTICE = {
     ),
     "critical_rules": [
         (
+            "Use aleppo_availability in the book header to locate surviving "
+            "Aleppo Codex text. Text marked missing cannot be read from the "
+            "surviving codex."
+        ),
+        (
             "Use a closed, role-aware template dispatch: recurse only through "
             "documented Scripture-bearing fields, and fail on an unknown template "
             "instead of guessing from its parameters or skipping it. Near-Aleppo "

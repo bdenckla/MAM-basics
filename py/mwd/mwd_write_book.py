@@ -82,8 +82,18 @@ def _break_into_chapters(ver_ndds: list[mwdu.VerseNdd]):
     return list(chapters.values())
 
 
-def _html_for_chapter(bkid, hfr_ctx: hfr.HfrCtx, ver_ndds: list[mwdu.VerseNdd]):
-    hfv_objs = my_utils.sl_map((mwdu.html_for_ver_ndd, bkid, hfr_ctx), ver_ndds)
+def _html_for_chapter(
+    bkid, hfr_ctx: hfr.HfrCtx, ver_ndds: list[mwdu.VerseNdd], verse_presentation=None
+):
+    hfv_objs = [
+        mwdu.html_for_ver_ndd(
+            bkid,
+            hfr_ctx,
+            ver_ndd,
+            verse_presentation(ver_ndd.bcvt) if verse_presentation else None,
+        )
+        for ver_ndd in ver_ndds
+    ]
     row_lists_for_main = [hfv.rows_for_main_page for hfv in hfv_objs]
     rows_for_main = my_utils.sum_of_seqs(row_lists_for_main)
     table_for_main = mwdu.mk_table(rows_for_main)
@@ -101,14 +111,14 @@ def _html_for_chapter(bkid, hfr_ctx: hfr.HfrCtx, ver_ndds: list[mwdu.VerseNdd]):
     return {"div_for_main": div_for_main, "divs_for_bido": divs_for_bido}
 
 
-def _html_for_book(wrae: _ExtendedWriteCtx, ver_ndds):
+def _html_for_book(wrae: _ExtendedWriteCtx, ver_ndds, verse_presentation):
     chapters = _break_into_chapters(ver_ndds)
     survey = rts.make()
     hfr_ctx = replace(wrae.hfr_ctx, survey=survey)
     divs_for_main = []
     divs_for_bido = []
     for chapter in chapters:
-        chapter = _html_for_chapter(wrae.bkid, hfr_ctx, chapter)
+        chapter = _html_for_chapter(wrae.bkid, hfr_ctx, chapter, verse_presentation)
         divs_for_main.append(chapter["div_for_main"])
         divs_for_bido.extend(chapter["divs_for_bido"])
     return {
@@ -118,11 +128,15 @@ def _html_for_book(wrae: _ExtendedWriteCtx, ver_ndds):
     }
 
 
-def _render_three_col_html(wrae: _ExtendedWriteCtx, ver_ndds):
+def _render_three_col_html(
+    wrae: _ExtendedWriteCtx, ver_ndds, banner, verse_presentation
+):
     """Render 3-column HTML main page and maybe a "big docs" page"""
     # Return pages by path beside the render-tag survey.
-    html_for_book = _html_for_book(wrae, ver_ndds)
+    html_for_book = _html_for_book(wrae, ver_ndds, verse_presentation)
     body_for_main = wrae.para_for_chap_ancs, *html_for_book["body_for_main"]
+    if banner is not None:
+        body_for_main = (banner, *body_for_main)
     pages = {wrae.wc_for_main.path: mb_html.html_text(body_for_main, wrae.wc_for_main)}
     body_for_bido = html_for_book["body_for_bido"]
     if body_for_bido:
@@ -133,7 +147,16 @@ def _render_three_col_html(wrae: _ExtendedWriteCtx, ver_ndds):
 
 
 def render_book(
-    ecb, books_mpu, out_paths, renopts, ht_tac_for_ren_tag, *, text_to_html=None
+    ecb,
+    books_mpu,
+    out_paths,
+    renopts,
+    ht_tac_for_ren_tag,
+    *,
+    text_to_html=None,
+    banner=None,
+    transform_verse=None,
+    verse_presentation=None,
 ):
     """Return the survey and page text for the selected edition, without writes."""
     bkid = ecb[2]
@@ -141,7 +164,14 @@ def render_book(
     io_renlog = {}
     bcvt_to_veraf = rwt.render(bkid, books_mpu, renopts, io_renlog)
     bcvts = tuple(bcvt_to_veraf.keys())
-    verafs = bcvt_to_veraf.values()
+    verafs = (
+        [
+            replace(veraf, verse=transform_verse(bcvt, veraf.verse))
+            for bcvt, veraf in bcvt_to_veraf.items()
+        ]
+        if transform_verse
+        else bcvt_to_veraf.values()
+    )
     nondoc = rwt.map_over_verafs(doc_utils.mark_doc_targets, verafs)
     doc = rwt.map_over_verafs(doc_utils.extract_docs, verafs)
     ver_ndd_part_triples = tuple(my_utils.szip(bcvts, nondoc, doc))
@@ -149,7 +179,7 @@ def render_book(
     ewc = _extended_write_ctx(
         ecb, books_mpu, out_paths, ht_tac_for_ren_tag, text_to_html
     )
-    return _render_three_col_html(ewc, ver_ndds)
+    return _render_three_col_html(ewc, ver_ndds, banner, verse_presentation)
 
 
 def write_book(ecb, books_mpu, out_paths):

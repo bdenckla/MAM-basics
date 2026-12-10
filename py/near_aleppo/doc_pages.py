@@ -10,6 +10,7 @@ import json
 import urllib.parse
 
 from near_aleppo import doc_page
+from near_aleppo import jeremiah_leaf
 from near_aleppo.doc_html import link
 from mb_misc import mb_html
 
@@ -24,6 +25,7 @@ _PAGES = {
             "gav-display",
             "added-parameters",
             "characters",
+            "aleppo-availability",
             "consumer-notice",
         ),
     ),
@@ -131,6 +133,7 @@ def _overview_extra():
     return [
         mb_html.heading_level_2("Features of interest"),
         mb_html.para(link("Features of interest in NAEE", "foi/index.html")),
+        mb_html.para(link(jeremiah_leaf.TITLE, jeremiah_leaf.PAGE)),
         mb_html.heading_level_2("Documentation"),
         mb_html.unordered_list(
             [

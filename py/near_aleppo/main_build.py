@@ -24,6 +24,7 @@ import json
 import sys
 
 from mb_cmn import bib_locales as tbn
+from near_aleppo import aleppo_availability
 from near_aleppo import build_paths
 from near_aleppo import build_expectations
 from near_aleppo import consumer_notice
@@ -70,7 +71,7 @@ def build(bake_notes=True):
     editorial = EditorialPointing()
     reviewed = ReviewedPointing()
     bodies = BodyEncodings()
-    out = {}
+    books = {}
     for path in paths:
         book = json.loads(path.read_text(encoding="utf-8"))
         # Each verse's cells with its name, for the rename below.
@@ -119,15 +120,22 @@ def build(bake_notes=True):
             renames.rename_e_cell(cells[2], ref)
             if bake_notes:
                 notes.apply(cells[2], ref)
-        consumer_notice.set_in_header(book["header"], path.name)
-        text = json.dumps(book, indent=2, ensure_ascii=False) + "\n"
-        out[path.name] = text.encode("utf-8")
+        books[path.stem] = book
     frozen.finish()
     editorial.finish()
     reviewed.finish()
     bodies.finish()
     if bake_notes:
         notes.finish()
+        headers = aleppo_availability.derive(books)
+    out = {}
+    for stem, book in books.items():
+        if bake_notes:
+            book["header"][aleppo_availability.FIELD] = headers[stem]
+        name = f"{stem}.json"
+        consumer_notice.set_in_header(book["header"], name)
+        text = json.dumps(book, indent=2, ensure_ascii=False) + "\n"
+        out[name] = text.encode("utf-8")
     return out, resolver, policies, readings, mam_targets, flags, renames, bodies
 
 

@@ -200,7 +200,7 @@ def itm():
     return mb_html.abbr("ITM", {"title": "Introduction to the Tiberian Masorah"})
 
 
-def table(headings, rows, cell_attrs):
+def table(headings, rows, cell_attrs, *, table_attrs=None):
     """A table of ``rows`` under ``headings``, wrapped so it can scroll on its own.
 
     ``cell_attrs`` gives each column's cell attributes, the same for every row, so
@@ -208,7 +208,9 @@ def table(headings, rows, cell_attrs):
     """
     header = mb_html.table_row_of_headers(headings)
     body = tuple(mb_html.table_row_of_data(row, cell_attrs) for row in rows)
-    return mb_html.div(mb_html.table((header,) + body), {"class": "table-wrap"})
+    return mb_html.div(
+        mb_html.table((header,) + body, table_attrs), {"class": "table-wrap"}
+    )
 
 
 HEBREW_CELL = {"dir": "rtl"}

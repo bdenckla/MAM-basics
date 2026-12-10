@@ -54,6 +54,42 @@ The 24 book files are in `plus/`. The example edition and documentation are in
 index, and the runtime inputs in `in/near-aleppo/`. The research archive and
 approval records are retained separately in MAM-private.
 
+## Where the Aleppo Codex is extant
+
+`header.aleppo_availability` has one entry per book39, in `book39s` order.
+In files with sub-books this is also `header.sub_book_names` order.
+Each entry has its `sub_book_name`
+(which may be `null`) and a `status` of `extant`, `missing`, or `beam`
+(both extant and missing).
+
+- All verses of an extant or missing book39 inherit that status.
+- A BEAM book39 has `verse_runs` covering its verses once each, in book order.
+  Each run has inclusive `first` and `last` references of the form
+  `[chapter, verse]`, with the same string keys as `chapters`, and a `status`.
+- A BEAM verse has its own run, with `first` equal to `last`. Its
+  `atom_spans` partition the verse into two or more spans. Each has inclusive
+  1-based `first_atom` and `last_atom` ordinals and a `status`. Adjacent spans
+  have different statuses. A BEAM span denotes atoms that are each partly
+  extant.
+
+An atom is one written form between spaces or maqaf marks. Count atoms in the
+dataset's third verse cell, using the selected Scripture parameters and
+supplying spaces for whitespace templates. A paseq or sof pasuq does not count
+as an atom. The build uses the stored pointed ketiv where available and checks
+that the ketiv and qere projections agree at the span boundaries. The marks
+give availability at atom resolution.
+
+The build uses the [Aleppo index](../../aleppo/README.md#consumer-guide) in
+MAM's verse numbering and MAM's documentation notes at the edges of gaps.
+The build aligns photographs of pages 148r and 148v with MAM atoms. The alignment
+refines the marks from Jeremiah 31:34 through 32:25 and at a further cut in 32:29.
+A partly extant atom needs identifiable consonantal ink. The sidecar gives sources,
+line boundaries and details of the damage. It flags provisional missing marks where
+surviving traces lack a secure alignment.
+[`aleppo/jeremiah-148.json`](../../aleppo/jeremiah-148.json)
+
+## Building the dataset and example edition
+
 From the repository root:
 
 ```powershell

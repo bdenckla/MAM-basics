@@ -44,3 +44,19 @@ ruby.near-aleppo-kq .near-aleppo-kq-none {
 span.hebrew-expanded-spacing {
     letter-spacing: 0.06em;
 }
+
+.near-aleppo-missing-text {
+    background-color: light-dark(#e6e6e6, #333);
+}
+.near-aleppo-beam-text {
+    /* Match the BEAM highlight on the Jeremiah torn-leaf page. */
+    background-color: light-dark(#ffecba, #674b24);
+}
+.near-aleppo-availability-banner {
+    background-color: light-dark(#f1f1f1, #292929);
+    border-inline-start: 0.25em solid light-dark(#777, #999);
+    padding: 0.5em 0.75em;
+}
+.availability-book-status {
+    font-weight: bold;
+}

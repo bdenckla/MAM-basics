@@ -7,6 +7,8 @@ One program maintains this directory: [`../py/main_ac_gen_index_flat_annotated.p
 ## Data
 
 - `line-breaks/` holds line-break data annotated by Ben Denckla.
+- [`jeremiah-148.json`](jeremiah-148.json) records line boundaries and damage on the
+  two sides of the torn leaf in Jeremiah.
 - `column-coordinates/` holds column geometry annotated by Ben Denckla.
 - `ds-flat-stream/` holds per-page word streams without line markers, as the retired generator wrote them.
 - [`check_line_breaks.html`](check_line_breaks.html) is the frozen report of the last line-break check; nothing regenerates it.
@@ -77,6 +79,21 @@ The subordinate `line-breaks/` files align a MAM word stream with manually annot
 page lines, and `column-coordinates/` records image geometry. The line-break stream is
 not a diplomatic transcription, and the geometry does not establish textual content.
 Neither subordinate format is part of the entry-index schema above.
+
+### Line boundaries on the torn leaf in Jeremiah
+
+[`jeremiah-148.json`](jeremiah-148.json) records pages 148r and 148v in reading order.
+The columns and body lines are numbered from 1. Each line gives the inclusive `first`
+and `last` aligned atoms as `[chapter, verse, ordinal, consonants]`, using MAM verse
+numbers and the near-Aleppo atom projection. The consonants identify the MAM atom for
+alignment. They do not transcribe the manuscript. A `partial` list names atoms on the
+line with identifiable consonantal ink and actual loss. A null line is a preserved
+blank line. An omitted line has no securely aligned text. The page's `notes` use
+column and line numbers to locate inferences, uncertain traces and surviving marks.
+The sources list gives the color photograph and 1976 facsimile for each page.
+
+The [Job line-break data](doc/aleppo-line-breaks.md#job-page-table) already covers all
+24 pages that contain Job, in the flat-stream format described there.
 
 ## Conventions
 

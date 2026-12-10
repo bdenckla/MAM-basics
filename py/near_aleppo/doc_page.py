@@ -9,6 +9,7 @@ describes near-Aleppo's differences and links MAM-parsed-plus for shared roles.
 import json
 import unicodedata
 
+from near_aleppo import aleppo_availability as aa
 from near_aleppo import build_paths
 from near_aleppo import consumer_notice
 from near_aleppo import doc_changes
@@ -48,6 +49,9 @@ ALEPPO_INDEX = (
     "https://github.com/bdenckla/MAM-basics/blob/main/aleppo/"
     "index-flat-annotated.json"
 )
+TORN_LEAF_OBSERVATIONS = (
+    "https://github.com/bdenckla/MAM-basics/blob/main/aleppo/jeremiah-148.json"
+)
 # The source and terms that aleppo/aleppo-wiki/LICENSE.txt gives for the index
 # that ALEPPO_INDEX corrects and annotates.
 STARK_INDEX = "https://learn.jdavidstark.com/aleppoindex"
@@ -75,11 +79,12 @@ OWN_TEMPLATES = ("own-templates", "Templates specific to near-Aleppo")
 GAV = ("gav-display", "GAV notation and display")
 ADDED = ("added-parameters", "The parameters near-Aleppo adds")
 CHARACTERS = ("characters", "A character MAM-parsed-plus has only in a note body")
+AVAILABILITY = ("aleppo-availability", "Aleppo availability")
 SURVIVES = ("where-the-codex-survives", "Where the codex survives")
 
 _SECTIONS = (
     (WHAT, ()),
-    (READING, (OWN_TEMPLATES, GAV, ADDED, CHARACTERS, NOTICE)),
+    (READING, (OWN_TEMPLATES, GAV, ADDED, CHARACTERS, AVAILABILITY, NOTICE)),
     (SURVIVES, ()),
     (doc_changes.SECTION, doc_changes.SUBSECTIONS),
     (doc_registers.KEPT, ()),
@@ -372,6 +377,7 @@ def _reading(numbers):
         *_added_parameters(numbers),
         subsection_heading(CHARACTERS),
         *_characters(numbers),
+        *_availability_reference(),
         subsection_heading(NOTICE),
         mb_html.para(
             [
@@ -396,6 +402,77 @@ def _reading(numbers):
                 " field links this section at ",
                 code(notice["documentation"]),
                 ".",
+            ]
+        ),
+    ]
+
+
+def _availability_reference():
+    return [
+        subsection_heading(AVAILABILITY),
+        mb_html.para(
+            [
+                code("header.aleppo_availability"),
+                " has one entry per book39, in ",
+                code("book39s"),
+                " order. Each has a ",
+                code("sub_book_name"),
+                " (possibly null) and a ",
+                code("status"),
+                " of extant, missing, or BEAM (both extant and missing). "
+                "The JSON strings are ",
+                code("extant"),
+                ", ",
+                code("missing"),
+                ", and ",
+                code("beam"),
+                ".",
+            ]
+        ),
+        mb_html.unordered_list(
+            [
+                "Verses in an extant or missing book39 inherit the book39's status.",
+                [
+                    "A BEAM book39 has ",
+                    code("verse_runs"),
+                    " covering every verse once, in book order. Each run gives a ",
+                    code("status"),
+                    " and inclusive ",
+                    code("first"),
+                    " and ",
+                    code("last"),
+                    " references as ",
+                    code("[chapter, verse]"),
+                    " pairs. Chapter and verse are strings as in ",
+                    code("chapters"),
+                    ".",
+                ],
+                [
+                    "A BEAM verse has a run of its own. Its ",
+                    code("atom_spans"),
+                    " partition the verse into at least two spans. Each span gives its ",
+                    code("status"),
+                    " and inclusive 1-based ",
+                    code("first_atom"),
+                    " and ",
+                    code("last_atom"),
+                    " ordinals. Adjacent spans have different statuses. A BEAM span "
+                    "denotes atoms that are each partly extant.",
+                ],
+            ]
+        ),
+        mb_html.para(
+            "An atom is one written form between spaces or maqaf marks. Count the "
+            "third verse cell's Scripture, with spaces for whitespace templates. "
+            "A paseq or sof pasuq does not count as an atom. The build uses the "
+            "stored pointed ketiv where available and checks the span boundaries "
+            "in both ketiv and qere projections."
+        ),
+        mb_html.para(
+            [
+                "The marks use MAM's notes and the Aleppo index in MAM's numbering. ",
+                link("Where the codex survives", "#where-the-codex-survives"),
+                " gives the coverage figures and explains the treatment of the torn leaf.",
             ]
         ),
     ]
@@ -763,57 +840,82 @@ def _characters(numbers):
 
 
 def _survives(numbers):
-    verses = numbers.fig_value("verses")
-    extant = numbers.fig_value("extant_verses")
-    lost = numbers.fig_value("lost_verses")
-    if extant + lost != verses:
-        raise AssertionError("extant and lost verses do not make up near-Aleppo")
-    lost_entire = numbers.fig_value("books_lost_entire")
-    partly = numbers.fig_value("books_partly_lost")
-    rows = [
+    totals = numbers.fig_value("availability_totals")
+    books = numbers.fig_value("availability_books")
+    rows = []
+    for book in books:
+        name = english_book(book["book"])
+        missing = (
+            "Whole book"
+            if book["status"] == aa.MISSING
+            else ", ".join(verse_range_text(*run) for run in book["missing"])
+        )
+        rows.append(
+            [
+                name,
+                *(
+                    numbers.record(
+                        book["counts"][status], f"availability: {name}, {status}"
+                    )
+                    for status in aa.STATUSES
+                ),
+                missing,
+                ", ".join(verse_range_text(ref, ref) for ref in book["beam"]),
+            ]
+        )
+    rows.append(
         [
-            english_book(book["book"]),
-            numbers.record(book["lost"], f"doc_figures: lost verses of {book['book']}"),
-            ", ".join(_run_text(run) for run in book["runs"]),
+            "Total",
+            *(
+                numbers.record(totals[status], f"availability: {status}")
+                for status in aa.STATUSES
+            ),
+            "",
+            "",
         ]
-        for book in partly
-    ]
+    )
     return [
         section_heading(SURVIVES),
         mb_html.para(
             [
-                "A leaf of the codex survives at ",
-                numbers.fig("extant_verses"),
-                " of near-Aleppo's ",
+                "Near-Aleppo marks all ",
                 numbers.fig("verses"),
-                " verses (",
-                numbers.percent(extant, verses, "doc_figures: extant_verses / verses"),
-                "), and none survives at ",
-                numbers.fig("lost_verses"),
-                " (",
-                numbers.percent(lost, verses, "doc_figures: lost_verses / verses"),
-                "), as MAM-basics' ",
+                " verses as extant, missing, or BEAM (both extant and missing). "
+                "The marks use MAM's documentation notes and MAM-basics' ",
                 link("index of the codex's surviving text", ALEPPO_INDEX),
                 ", which corrects and annotates ",
                 link("J. David Stark's Aleppo Codex Index", STARK_INDEX),
                 " (",
                 link("CC BY 4.0", CC_BY_4),
-                "), gives them, each of its ranges read as including both its ends and "
-                "each of its verses by MAM's number for it, which the index gives "
-                "beside BHS's and Sefaria's wherever they differ. "
-                "The codex is lost entire in ",
-                numbers.record(len(lost_entire), "doc_figures: books_lost_entire"),
-                " books, ",
-                *_joined([english_book(book) for book in lost_entire]),
-                ". It is lost in part in ",
-                numbers.record(len(partly), "doc_figures: books_partly_lost"),
-                " books, where the table shows, and survives whole in the others.",
+                "). The table uses MAM's verse numbering.",
+            ]
+        ),
+        mb_html.para(
+            [
+                "The marks from Jeremiah 31:34 through 32:25 and at a further cut in "
+                "32:29 come from aligning photographs of pages 148r and 148v with MAM "
+                "atoms. A partly extant atom "
+                "needs identifiable consonantal ink. The line records identify damaged "
+                "atoms and flag provisional missing marks where traces lack a secure "
+                "alignment. ",
+                link("Line records and photograph sources", TORN_LEAF_OBSERVATIONS),
+                ". The ",
+                link("torn leaf in Jeremiah", "jeremiah-torn-leaf.html"),
+                " shows the six columns with proposed divisions for the lost lines.",
             ]
         ),
         table(
-            ["Book", "Verses lost", "Where"],
+            [
+                "Book",
+                "Extant verses",
+                "BEAM verses",
+                "Missing verses",
+                "Missing runs",
+                "BEAM references",
+            ],
             rows,
-            [None, NUMBER_CELL, None],
+            [None, NUMBER_CELL, NUMBER_CELL, NUMBER_CELL, None, None],
+            table_attrs={"class": "center"},
         ),
         mb_html.para(
             [
@@ -837,7 +939,7 @@ def _survives(numbers):
                 numbers.fig("testimony_citations_at_lost_verses"),
                 " times, in ",
                 numbers.fig("testimony_clauses_at_lost_verses"),
-                " clauses, all where the codex is lost, and ",
+                " clauses at verses outside the index's page ranges, and ",
                 numbers.snap(
                     "phase5_counts",
                     "codex readings: differing clauses whose head names שיטת-א",
@@ -848,13 +950,13 @@ def _survives(numbers):
     ]
 
 
-def _run_text(run):
-    first, last = run
+def verse_range_text(first, last):
+    """Format inclusive chapter and verse endpoints."""
     if first == last:
-        return f"{first[1]}:{first[2]}"
-    if first[1] == last[1]:
-        return f"{first[1]}:{first[2]}–{last[2]}"
-    return f"{first[1]}:{first[2]}–{last[1]}:{last[2]}"
+        return f"{first[0]}:{first[1]}"
+    if first[0] == last[0]:
+        return f"{first[0]}:{first[1]}–{last[1]}"
+    return f"{first[0]}:{first[1]}–{last[0]}:{last[1]}"
 
 
 def _joined(items):

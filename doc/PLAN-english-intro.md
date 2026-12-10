@@ -1,6 +1,45 @@
-# Plan: keep the English Introduction to MAM in parallel on English Wikisource and in gh-pages
+# Plan: publish the English Introduction to MAM on GitHub Pages
 
-State: live; Phases 1, 2 and 3, and Phase 6's steps 1 and 2, executed 2026-11-22; Phases 4, 5 and 7 wait on Ben's word
+State: live. Hosting direction revised 2026-12-10. The offsite edition awaits implementation.
+Phases 1, 2 and 3 and the first two steps of Phase 6 were executed 2026-11-22.
+
+## Hosting decision, 2026-12-10
+
+Ben's direction is to develop and maintain the full English translation as an edition on
+MAM-basics' GitHub Pages site. Readers will have an English reading view and can open a facing
+Hebrew view for comparison. Hebrew Wikisource remains the home and editing source for the full Hebrew
+introduction. The edition will use the Hebrew mirror to bring that text into the comparison view.
+
+Keep the existing Hebrew and English Wikisource abstracts in parallel. Targeted maintenance of
+the abstracts remains in scope, including restoring a missing link. Work to expand or maintain the
+full English introduction on English Wikisource is deferred indefinitely. The partial English
+Wikisource draft and its mirror remain available as references. An AI-assisted translation for
+the offsite edition can start independently and improve through successive reviews.
+
+Avi Kadish may link the Hebrew Wikisource chapters to the offsite edition when it is ready. He
+expects to handle any notices and links on the existing English Wikisource stubs himself.
+The plan is tracked in [MAM-basics#375](https://github.com/bdenckla/MAM-basics/issues/375).
+
+## Offsite edition and upkeep
+
+1. When Ben authorizes implementation, choose the source format, the edition's path on the site
+   and a way to record the Hebrew revision behind each translated section. Use the Hebrew
+   Wikisource mirror and its revision manifest as the source. The existing GitHub Pages excerpts,
+   English Wikisource mirror and [evaluation](intro-en-evaluation-2026-11-22.md) are possible
+   references. Credit the sources of any text reused.
+2. Draft English against the Hebrew source. Review the translation for meaning, terminology,
+   references and links before publication, and revise it as needed. Use the completed Phase 3
+   work as a starting point for the choice of views. Check that both views work, including reader
+   navigation, notes and links. Keep the reviewed English source available for a future
+   [Kindle and paper edition](PLAN-kindle-and-paper-editions.md).
+3. Periodically refresh the Hebrew introduction mirror using its
+   [refresh procedure](../in/mam-ws-intro/README.md), compare the Hebrew revisions and identify the
+   sections of the offsite edition affected by each change. Bring the refreshed Hebrew into the
+   edition and draft corresponding English revisions for a human to review before publishing.
+   Phase 6 shows how a section map can flag changes. Its existing map covers the partial English
+   Wikisource draft, so the offsite edition will need its own alignment to the Hebrew source.
+4. Automated alignment and suggestions for English revisions are possible future work. The
+   periodic review process can begin manually, and a schedule and automation design are open.
 
 ## Origin, and whose words are whose
 
@@ -16,12 +55,11 @@ typed this in the commander at 09:37 New York time on 2026-11-22, as the command
 > 2. that session (or a follow-up, or a sub-agent) will also evaluate that translation and suggest tweaks where it seems to fall short.
 > 3. that session (or a follow-up, or a sub-agent) will create a thin (short) github issue regarding improving and expanding that translation on english wikisource, including perhaps uploading those few small snippets of translation that we only hold "privately" in mam-basics gh-pages (by "privately" I mean "not on English Wikisource (yet)". As usual this thin github issue will (or at least can, if needed) point to a "thick" plan in the "doc" dir of MAM-basics, usually recorded as one or more markdown files. the overall plan would be to maintain the translation in parallel, both on english wikisource and on mam-basics gh-pages. For one thing, there are some features of presentation that we can do in gh-pages that we can't do on english wikisource (like side-by-side presentation). BTW, does the current side-by-side allow closing/opening "sides" (all 3 modes: Hebrew, English, and bilingual?) […] well obviosly i've mentioned a lot of things here so I'll mention once again, please use sub-agents or separate sessions to handle these things (and perhaps judiciously use parallelism, i.e. where possible use parallelism)
 
-The bracketed omission is one sentence pointing to a private precedent for the modes, which
-this public file does not describe. Everything else in this plan is Claude's reconstruction and
-design, not Ben's words, until a decision below quotes him. Ben's "Intro to MAM" is the introduction that `in/mam-ws-intro/`
-mirrors from Hebrew Wikisource. The decision page,
-`https://claude.ai/artifact/6q3B6d6QmYh8QxMeDG8uJB`, puts this plan's open decisions to Ben, with
-their recommendations; "Decisions" below records the ones he has answered.
+The bracketed omission is one sentence pointing to a private precedent for the modes. Ben's
+"Intro to MAM" is the introduction that `in/mam-ws-intro/` mirrors from Hebrew Wikisource. The
+hosting decision above governs the current plan. The 2026-11-22 decision page,
+`https://claude.ai/artifact/6q3B6d6QmYh8QxMeDG8uJB`, put the original decisions to Ben.
+"Decisions" below records his answers.
 
 ## Where things stand on 2026-11-22
 
@@ -177,49 +215,15 @@ with all three off your recommendations on the decision page."
    (The decision page's Decision 4, also answered, was about the user-level instructions, not
    this plan's Decision 4.)
 
-### Later, put to Ben when their phase starts
+### Disposition of Decisions 4–8, 2026-12-10
 
-4. **Where the English lives on English Wikisource** (Phases 4 and 5): in Dovi's user space,
-   which needs his consent to edits; in a `Translation:` work, if the scan requirement allows
-   one; or elsewhere.
-5. **Who is consulted before editing** (Phases 4 and 5): Avi Kadish, whose user space holds the
-   pages, and Mitchell Powell, who translated them.
-6. **Whether AI-assisted English is uploaded, and how it is labeled** (Phase 5).
-7. **Which copy of each passage is the text** (Phase 6): the recommendation is below.
-8. **The Hebrew downloaders' practice** under Wikimedia's `robots.txt` (Phase 7).
+Decisions 4–6 concerned placing, editing and labeling a full English translation on English
+Wikisource. They are deferred with Phases 4 and 5. Decision 7's proposal to use English Wikisource
+as the source for the web edition is superseded by the offsite edition. Decision 8, about the
+Hebrew downloaders' practice under Wikimedia's `robots.txt`, remains separate and awaits Ben's
+decision (Phase 7).
 
-## The design: one English text, two presentations
-
-MAM itself lives on Hebrew Wikisource, and MAM-basics mirrors it and renders it. The
-recommendation is to treat the English the same way: English Wikisource holds the English text
-of each passage it has, `in/mam-ws-intro-en/` mirrors that text, and `gh-pages/` renders it
-beside the Hebrew mirror, with what only `gh-pages/` can do. A passage that is not yet on
-English Wikisource keeps its authored English in this repository's generators until it is
-uploaded. Once it is uploaded, a differential check compares its generated English with the
-mirrored English, which is the oracle, and every difference is a finding to reconcile by hand.
-Edits by other people on English Wikisource then reach this repository as mirror diffs, read on
-each refresh, rather than being overwritten.
-
-What `gh-pages/` can present that English Wikisource cannot:
-
-1. The Hebrew original from Hebrew Wikisource set beside its English, passage by passage.
-2. The reader's choice of Hebrew, English or both (Phase 3).
-3. Pointed Hebrew in Taamey D.
-4. Notes that open in place, a copy in each column.
-5. Links into MAM-with-doc's verses and documentation notes, and into this repository's
-   analyses.
-6. Generated checks: each passage's staleness against the Hebrew revision it translates, and the
-   section map of Phase 6.
-7. A boxed caveat on English that no human has reviewed.
-
-What English Wikisource offers that `gh-pages/` cannot: open editing with its history, the
-Hebrew pages' interlanguage links, the edition's own English home, and the wiki's readers and
-search.
-
-## Phases
-
-Each phase runs in a full clone in a forest that Claude owns, on `main`, as the user-level
-instructions say. A fresh session executes each phase and owns its integration.
+## Phases from the 2026-11-22 plan
 
 ### Phase 1: the English mirror (executed 2026-11-22)
 
@@ -305,8 +309,9 @@ above. With its update file,
 4. an unfinished draft's query marks and garbled sentences;
 5. terminology off the house rules.
 
-Its findings are not yet acted on. Later dispositions go in its single update file, as the
-`iterative-document-editing` skill says.
+The evaluation records findings about the Wikisource draft. The offsite edition can draw on
+relevant findings while reviewing its own translation. Record any disposition of an evaluation
+finding in the evaluation's update file.
 
 ### Phase 3: three modes for the side-by-side pages (executed 2026-11-22)
 
@@ -371,59 +376,33 @@ which failed on Phase 2's `doc/intro-en-evaluation-2026-11-22.md`, as it had bef
 That file is a finished record; Ben's answer to Decision 9 below let its Hebrew be put in MAM's
 mark order, and the lint now passes.
 
-### Phase 4: the evaluation's tweaks on English Wikisource (on Ben's word)
+### Phase 4: fixes to the English Wikisource draft (deferred 2026-12-10)
 
-This phase edits English Wikisource, which is outward-facing. It starts only when Ben says so,
-after Decisions 4 and 5.
+The broader fixes proposed in the evaluation are deferred with maintenance of the full English
+Wikisource draft. The hosting decision keeps targeted maintenance of the abstracts in scope.
 
-1. Take the findings Ben accepts from the evaluation. Start with the four links of the English
-   Appendices to `hcanat.us`, the UXLC's development host (`appendices-8`). Ben, 2026-11-22:
-   "we are trying to stamp out all uses of hcanat.us from all MAM-related stuff. It is a dev
-   server." `7f43a3c8` removed that host from the Hebrew introduction on 2026-11-06.
-2. Write each link to a UXLC verse in tanach.us's HTML view, which `uxlc_verse_url` in
-   `py/mb_cmn/uxlc_verse_url.py` builds, as `738dae4e` does for this repository's own pages
-   (`ch3b-37`, in the update file). A link to the whole `Tanach.xml` stays XML, as that commit
-   keeps XML downloads.
-3. Edit the English pages by hand, or through a new `intro-en` mode of `py/main_ws_bot.py`,
-   modeled on `intro`: an explicit-replacement edit file, a `--no-save` dry run, and a saving
-   run that refreshes the English mirror. The bot account `BDencklaBot` edits Hebrew Wikisource
-   today; whether it edits English Wikisource is Ben's choice.
-4. Refresh the mirror, read its diff, and record each finding's disposition in
-   `doc/intro-en-evaluation-2026-11-22-update.md`.
+### Phase 5: upload the GitHub Pages excerpts to English Wikisource (deferred 2026-12-10)
 
-### Phase 5: the English held only in gh-pages, uploaded (on Ben's word)
+Uploading the excerpts was part of the earlier plan to expand the full draft on English
+Wikisource. The offsite edition can consult the excerpts during drafting and review.
 
-Ben's "uploading those few small snippets of translation that we only hold "privately" in
-mam-basics gh-pages". It starts only when Ben says so, after Decisions 4, 5 and 6.
-
-1. Before any upload, a human reviews the gaya page's English, which its own caveat calls
-   unreviewed AI output. The translator and terms of the two Aleppo pages' English are
-   established first.
-2. Generate each passage's wikitext from the same generators that write its page, so that the
-   upload is regenerable and the passage has one authored copy. Hand-copied wikitext is a
-   second copy that drifts.
-3. Upload under the placement of Decision 4, then refresh the English mirror and add each new
-   page to `_SLUG_TO_TITLE` and to the README's table.
-4. Add the differential check of "The design" for each uploaded passage.
-
-### Phase 6: keeping the two in parallel (live; steps 1 and 2 executed 2026-11-22)
+### Phase 6: map the English Wikisource draft to the Hebrew (steps 1 and 2 executed 2026-11-22)
 
 1. Keep a tracked section map, with each English section and the Hebrew section it translates,
    starting from the evaluation's section maps. A lint fails if a mapped heading is gone from
    either mirror.
-2. On each `fr-ws-intro` refresh, list the mapped English sections whose Hebrew changed, from the
-   mirror diff, as candidates for the translation to follow.
-3. On each `fr-ws-intro-en` refresh, read the diff. For a passage rendered in `gh-pages/`,
-   regenerate the page or run the differential check.
-4. Render each passage that English Wikisource holds from the English mirror, beside the Hebrew
-   mirror, in the Phase 3 layout. That needs a renderer of the English pages' wikitext that
-   dispatches explicitly on every template it recognizes and raises on any other, as the
-   user-level instructions require.
+2. On each `fr-ws-intro` refresh, list the mapped English Wikisource sections whose Hebrew
+   changed. The refresh derives the list from the mirror diff.
+3. Comparing offsite output against the English Wikisource mirror is superseded by review of
+   the offsite translation against its Hebrew source. Read any English mirror refresh diff
+   as part of maintaining that capture.
+4. Rendering the full offsite edition from the English Wikisource mirror is superseded by the
+   maintained English source described under "Offsite edition and upkeep".
 
 **Steps 1 and 2, executed 2026-11-22** in `D:/GitRepos6/MAM-basics`, which the commander
 assigned, from `9abf4daf`, in the commit that records them here. The commander's brief for them,
 `intro-en-phase-6-brief-2026-11-22.md` in its state folder, also asked for Ben's browser check to
-be recorded in Phase 3's item 6, which `9abf4daf` had already done. Steps 3 and 4 remain.
+be recorded in Phase 3's item 6, which `9abf4daf` had already done.
 
 1. **The section map is `in/mam-ws-intro-en-section-map.json`**, which
    `in/mam-ws-intro-en/README.md`, "The section map", describes field by field. It is JSON for
@@ -480,11 +459,9 @@ be recorded in Phase 3's item 6, which `9abf4daf` had already done. Steps 3 and 
    5. a word in Unicode's mark order, copied from the English Chapter 3, put into the map.
 5. **The drift list runs inside `fr-ws-intro`**, in `run()` of
    `py/subcommands/download_wikisource_intro.py`, after the mirror is written. The introduction
-   bot's saving run calls the same function, so its runs print the list too. This plan's design
-   reads each wiki's changes as mirror diffs on each refresh. The refresh is the one moment when
-   the Hebrew mirror's diff exists without reading Git history, since the refresh holds both the
-   text it replaces and the text it writes. So the list costs no request and no Git call. It comes
-   after the write, so a map out of step with the mirror fails the run loudly without blocking the
+   bot's saving run calls the same function, so its runs print the list too. The refresh holds
+   both the text it replaces and the text it writes. So the list costs no request and no Git call.
+   It comes after the write, so a map out of step with the mirror fails the run loudly without blocking the
    refresh. The list is printed, not tracked: a tracked list rewritten by each run would break the
    mirror's check that a second refresh over an unchanged wiki leaves a clean tree.
    `in/mam-ws-intro/README.md` asks for the list in the refresh's commit message, so Git's history
@@ -530,21 +507,21 @@ records his answer for them.
 
 ## Checkouts, interpreters and skills
 
-- **Checkout:** a full MAM-basics clone in a forest that Claude owns. This plan was written in
-  `C:/Users/BenDe/GitRepos2/MAM-basics` at `45a975f7`. Each phase records its own HEAD before
-  editing.
-- **Interpreter:** that clone's `./.venv/Scripts/python.exe`, from the clone's root.
+- **Checkout** Use a full MAM-basics clone in a forest the executing agent owns. The original
+  plan was written in `C:/Users/BenDe/GitRepos2/MAM-basics` at `45a975f7`. Begin implementation
+  from `main` containing this revision of the plan. The executor verifies the checkout root,
+  HEAD, ancestry, branch and status before editing and owns integration.
+- **Interpreter** Run `./.venv/Scripts/python.exe` from the full clone's root. For a linked
+  worktree, follow the linked-worktree procedure and use the home clone's interpreter.
 - **Skills:** `hebrew-prose`, with its `references/mam-basics.md`, for any English rendering of
   the introduction; `iterative-document-editing` for this plan and the evaluation's update;
   `github-issues` for the issue that points here.
-- **Unchanged outputs:** Phases 1, 2 and 4, and Phase 6's steps 1 and 2, change nothing that the
-  mega writes. Phase 3 changes only the three pages that `gen-misc` writes, and Phase 5 only adds
-  wikitext beside them. An unexpected diff elsewhere is a finding.
-- **Verification:** `doc/review-trial.md` governs: focused checks matched to what changed, Black
-  on every changed Python file, and the mega and the suite left to the nightly run unless Ben
-  asks.
+- **Verification** Follow [the review trial](review-trial.md). Run `git diff --check`, Black on
+  changed Python files and focused tests via `py/main_test.py`. Run any affected generators and
+  read their tracked diffs. Check both reading views, their links and the source revision record
+  before publishing. The mega and suite normally run nightly.
 - **Commits:** on `main`, naming their paths, messages in files; fetch and merge `origin/main`
   before each push; never rewrite history.
 - **Privacy:** MAM-basics is public. Nothing from MAM-private goes into it.
-- **Publication formats:** print and Kindle editions of the introduction are another session's
-  plan, not this one's.
+- **Publication formats** The [Kindle and paper plan](PLAN-kindle-and-paper-editions.md) covers
+  those formats and waits for the reviewed offsite translation.

@@ -6,6 +6,7 @@ import copy
 import json
 
 from near_aleppo import (
+    aleppo_availability,
     build_paths,
     doc_note_review,
     phase2_templates,
@@ -93,6 +94,8 @@ def test_baked_clauses_match_reviews_and_preserve_current_pre_bake_book_content(
                     walk(cells[2])
         original = json.loads(originals[path.name])
         assert restored["book39s"] == original["book39s"], path.name
+        # Availability is derived for the distributed book after baking notes.
+        del restored["header"][aleppo_availability.FIELD]
         assert restored == original, path.name
     assert seen == set(rows)
 
