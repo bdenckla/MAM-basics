@@ -116,6 +116,11 @@ including a child's release of its clone. The running record preserves the event
   been told, even when nothing about it changed. Ben, 2026-10-31: "when you report state like
   this, please say what's queued." Work waiting on an outside party with no date in view is named
   when it is queued and again only when it changes.
+- **A prompt for Codex is Ben's once he has it.** The commander names it once, with its
+  file, and keeps no queue entry for it: Codex does not report to the commander, so such an
+  entry can only go stale. Ben, 2026-12-09, of a Codex prompt still listed after its research
+  was done and acted on: "this is an artificial loose end created by some session failing to
+  record its status".
 - **No commit hashes.** A hash that matters to a decision of Ben's goes in a `<details>` block,
   collapsed by default.
 - **The commander's bookkeeping stays out:** a child's effort, its clone's state, a clone's grant
