@@ -5,8 +5,10 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from mb_cmn import bib_locales as tbn
+from mb_cmn import hebrew_letters as hlet
 from mb_cmn import provenance
 from mb_cmn import verse_external_links as vel
+from mb_diff_mpu import mpplus_breaks
 from mb_misc import mb_html, mb_html_get_lines
 from near_aleppo import aleppo_availability as aa
 from near_aleppo import build_paths, jeremiah_leaf_fit
@@ -19,6 +21,12 @@ _PHOTOS = ("148r", "148v")
 _COLUMNS = ("1", "2", "3")
 _LINE_COUNT = 28
 _MAQAF = "\N{HEBREW PUNCTUATION MAQAF}"
+_BREAK_LABELS = {
+    ("סס",): (hlet.SAMEKH, "Setumah"),
+    ("ססס",): (hlet.SAMEKH, "Setumah"),
+    ("פפ",): (hlet.PE, "Petuḥah"),
+    ("פפפ",): (hlet.PE, "Petuḥah"),
+}
 _ASSET_PATH = "img/jeremiah-torn-leaf/"
 _INTRO = "https://github.com/bdenckla/MAM-basics/blob/main/in/mam-ws-intro/ch4.mediawiki#L350-L355"
 _STATUS_LABEL = {aa.EXTANT: "Extant", aa.BEAM: "Partly extant", aa.MISSING: "Missing"}
@@ -53,6 +61,7 @@ class Atom:
     suffix: str
     consonants: str
     status: str
+    breaks_before: tuple[tuple[str, str], ...]
 
 
 def _verse_statuses(run, count):
@@ -79,8 +88,14 @@ def _read_atoms():
         for chapter, verse in verses:
             if not (31, 34) <= (int(chapter), int(verse)) <= (32, 35):
                 continue
-            cell = book["chapters"][chapter][verse][2]
-            text = aa.selected_text(cell, (_BOOK, chapter, verse))
+            ref = (_BOOK, chapter, verse)
+            separator, _, cell = book["chapters"][chapter][verse]
+            breaks = tuple(
+                _BREAK_LABELS[marker]
+                for marker in mpplus_breaks.verse_break(separator, ref)
+                if marker in _BREAK_LABELS
+            )
+            text = aa.selected_text(cell, ref)
             bounds = aa.atom_bounds(text)
             statuses = _verse_statuses(run, len(bounds))
             stops = (*[start for start, _ in bounds[1:]], len(text))
@@ -94,6 +109,7 @@ def _read_atoms():
                     text[stop:next_start].strip(),
                     "".join(char for char in word if "א" <= char <= "ת"),
                     status,
+                    breaks if number == 1 else (),
                 )
 
 
@@ -237,8 +253,43 @@ def _atom(atom):
     )
 
 
-def _line(page, col, number, atoms, notes, indent, after_blank):
-    label = str(number) if not after_blank else f"{number}/{number - 1}"
+def _section_breaks_by_line(columns):
+    breaks = {}
+    previous = []
+    for page in _PHOTOS:
+        for col in _COLUMNS:
+            for number, atoms in enumerate(columns[page, col], 1):
+                current = []
+                if atoms:
+                    # A break at a line start belongs to the preceding ruled
+                    # position, which can itself be a blank line.
+                    previous.extend(atoms[0].breaks_before)
+                    for atom in atoms[1:]:
+                        current.extend(atom.breaks_before)
+                breaks[page, col, number] = current
+                previous = current
+    return breaks
+
+
+def _line_gutter(number, atoms, breaks, heading=None):
+    attrs = {"class": "leaf-number"}
+    if heading:
+        attrs["title"] = heading
+    contents = [mb_html.span(str(number), attrs)]
+    labels = [
+        mb_html.span(
+            f"v. {verse}", {"title": f"Jeremiah {chapter}:{verse} starts here"}
+        )
+        for chapter, verse, index in (atom.ref for atom in atoms)
+        if index == 1
+    ]
+    labels.extend(mb_html.bdi(letter, {"title": kind}) for letter, kind in breaks)
+    if labels:
+        contents.append(mb_html.span_c(labels, "leaf-line-labels"))
+    return mb_html.span_c(contents, "leaf-gutter")
+
+
+def _line(page, col, number, atoms, notes, indent, breaks):
     attrs = {
         "class": "leaf-line",
         "id": f"{page}-c{col}-l{number}",
@@ -248,7 +299,7 @@ def _line(page, col, number, atoms, notes, indent, after_blank):
         attrs["class"] += " leaf-blank"
         return mb_html.div(
             [
-                mb_html.span_c(label, "leaf-number"),
+                _line_gutter(number, (), breaks),
                 mb_html.span_c("Blank", "leaf-blank-label"),
             ],
             attrs,
@@ -259,7 +310,7 @@ def _line(page, col, number, atoms, notes, indent, after_blank):
             pieces.append(" ")
         pieces.append(_atom(atom))
     heading = (
-        f"Line {label}, Jeremiah {_location(atoms[0].ref)}–{_location(atoms[-1].ref)}"
+        f"Line {number}, Jeremiah {_location(atoms[0].ref)}–{_location(atoms[-1].ref)}"
     )
     if note := notes.get(f"{col}:{number}"):
         heading += f". {note}"
@@ -272,7 +323,7 @@ def _line(page, col, number, atoms, notes, indent, after_blank):
         text_attrs["class"] += " leaf-indent"
     return mb_html.div(
         [
-            mb_html.span(label, {"class": "leaf-number", "title": heading}),
+            _line_gutter(number, atoms, breaks, heading),
             mb_html.span(pieces, text_attrs),
         ],
         attrs,
@@ -292,7 +343,7 @@ def _photograph(filename, caption, alt, source):
     )
 
 
-def _page(page, source, columns, chosen):
+def _page(page, source, columns, chosen, breaks):
     photograph = _photograph(
         f"{page}.jpg",
         f"Page {page}, color photograph at Wikimedia Commons",
@@ -302,15 +353,21 @@ def _page(page, source, columns, chosen):
     columns_html = []
     for col in _COLUMNS:
         rows = []
-        after_blank = False
         for number, atoms in enumerate(columns[page, col], 1):
             indent = (page, col, number) in _INDENTS or (
                 (page, col) == ("148v", "1") and number == chosen.setumah_line
             )
             rows.append(
-                _line(page, col, number, atoms, source["notes"], indent, after_blank)
+                _line(
+                    page,
+                    col,
+                    number,
+                    atoms,
+                    source["notes"],
+                    indent,
+                    breaks[page, col, number],
+                )
             )
-            after_blank = after_blank or atoms is None
         columns_html.append(
             mb_html.div(
                 [mb_html.heading_level_3(f"Column {col}"), *rows],
@@ -431,6 +488,7 @@ def render():
         "pages"
     ]
     columns, target, fits = _line_ranges(tuple(_read_atoms()), pages)
+    breaks = _section_breaks_by_line(columns)
     body = [
         mb_html.heading_level_1(TITLE),
         mb_html.para(
@@ -453,9 +511,16 @@ def render():
             ]
         ),
         mb_html.para(
-            "Near-Aleppo text follows the body lines of the Aleppo Codex on pages 148r and 148v. "
-            "Read each page from the right-hand column. Line numbers count all 28 ruled positions. "
-            "After the preserved blank line, paired numbers give the count including and excluding that line."
+            [
+                "Near-Aleppo text follows the body lines of the Aleppo Codex on pages 148r and 148v. "
+                "Read each page from the right-hand column. Line numbers count all 28 ruled positions "
+                "including the blank line. Margin labels beginning with “v.” mark verse starts. ",
+                mb_html.bdi(hlet.SAMEKH),
+                " marks a setumah and ",
+                mb_html.bdi(hlet.PE),
+                " marks a petuḥah at the end of a section. A petuḥah with a blank line "
+                "has its letter on the blank line.",
+            ]
         ),
         mb_html.para(
             "The surviving text fixes every column ending. The line records locate the aligned text "
@@ -487,7 +552,10 @@ def render():
                 ),
             ]
         ),
-        *[_page(page, pages[page], columns, fits[True, False]) for page in _PHOTOS],
+        *[
+            _page(page, pages[page], columns, fits[True, False], breaks)
+            for page in _PHOTOS
+        ],
         *_section_evidence(
             pages,
             target,
