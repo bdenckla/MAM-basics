@@ -59,11 +59,11 @@
           "28": {"first": [32, 8, 11, "ויאמר"], "last": [32, 8, 15, "את"]}
         },
         "3": {
-          "19": {"first": [32, 12, 18, "המקנה"], "last": [32, 12, 21, "היהודים"], "partial": [[32, 12, 19, "לעיני"], [32, 12, 20, "כל"]]},
-          "20": {"first": [32, 12, 22, "הישבים"], "last": [32, 12, 24, "המטרה"], "partial": [[32, 12, 24, "המטרה"]]},
-          "21": {"first": [32, 13, 1, "ואצוה"], "last": [32, 13, 4, "לעיניהם"], "partial": [[32, 13, 4, "לעיניהם"]]},
-          "22": {"first": [32, 13, 5, "לאמר"], "last": [32, 14, 3, "יהוה"], "partial": [[32, 14, 3, "יהוה"]]},
-          "23": {"first": [32, 14, 4, "צבאות"], "last": [32, 14, 6, "ישראל"], "partial": [[32, 14, 6, "ישראל"]]},
+          "19": {"first": [32, 12, 18, "המקנה"], "last": [32, 12, 21, "היהודים"]},
+          "20": {"first": [32, 12, 22, "הישבים"], "last": [32, 12, 24, "המטרה"]},
+          "21": {"first": [32, 13, 1, "ואצוה"], "last": [32, 13, 4, "לעיניהם"]},
+          "22": {"first": [32, 13, 5, "לאמר"], "last": [32, 14, 3, "יהוה"]},
+          "23": {"first": [32, 14, 4, "צבאות"], "last": [32, 14, 6, "ישראל"]},
           "24": {"first": [32, 14, 7, "לקוח"], "last": [32, 14, 10, "האלה"]},
           "25": {"first": [32, 14, 11, "את"], "last": [32, 14, 14, "הזה"]},
           "26": {"first": [32, 14, 15, "ואת"], "last": [32, 14, 18, "ספר"]},
@@ -86,7 +86,9 @@
         "2:18": "The first complete line below the tear.",
         "2:19": "Jeremiah 32:5 atom 17 occupies a line by itself before a petuḥah break. Jeremiah 32:6 starts on the next line.",
         "3:18": "Ink above the first aligned line has no secure atom alignment. Availability in the vicinity remains provisional.",
-        "3:19–28": "Ben calls the larger area of damage below the tear the fold and the roughly parallel lesser damage the seam. Both appear in mirror positions on page 148v, column 1. The cause of the damage is unknown."
+        "3:19": "Ben counts this entire line as extant and identifies it as the start of the extant text in this column. The torn edge reaches the tops of some letters.",
+        "3:19–28": "Ben calls the larger area of damage below the tear the fold and the roughly parallel lesser damage the seam. Both appear in mirror positions on page 148v, column 1. The cause of the damage is unknown. Ben counts atoms affected only by the fold or seam as extant.",
+        "3:20–23": "The fold crosses the middle of Jeremiah 32:12 atom 24, 32:13 atom 4, and 32:14 atoms 3 and 6. All four positions are below the torn edge."
       }
     },
     "148v": {
@@ -96,9 +98,9 @@
       ],
       "columns": {
         "1": {
-          "19": {"first": [32, 19, 7, "פקחות"], "last": [32, 19, 11, "בני"], "partial": [[32, 19, 7, "פקחות"], [32, 19, 8, "על"], [32, 19, 9, "כל"], [32, 19, 10, "דרכי"]]},
-          "20": {"first": [32, 19, 13, "לתת"], "last": [32, 19, 15, "כדרכיו"], "partial": [[32, 19, 13, "לתת"]]},
-          "21": {"first": [32, 19, 16, "וכפרי"], "last": [32, 20, 2, "שמת"], "partial": [[32, 19, 16, "וכפרי"]]},
+          "19": {"first": [32, 19, 7, "פקחות"], "last": [32, 19, 11, "בני"]},
+          "20": {"first": [32, 19, 12, "אדם"], "last": [32, 19, 15, "כדרכיו"]},
+          "21": {"first": [32, 19, 16, "וכפרי"], "last": [32, 20, 2, "שמת"]},
           "22": {"first": [32, 20, 3, "אתות"], "last": [32, 20, 5, "בארץ"]},
           "23": {"first": [32, 20, 6, "מצרים"], "last": [32, 20, 9, "הזה"]},
           "24": {"first": [32, 20, 10, "ובישראל"], "last": [32, 20, 12, "ותעשה"]},
@@ -160,7 +162,9 @@
       },
       "notes": {
         "1:19–28": "The fold and the seam mirror the two areas of damage in column 3 of page 148r.",
-        "1:20": "The repair obscures the position of Jeremiah 32:19 atom 12. Its missing status is provisional.",
+        "1:19": "Ben counts this entire line as extant and identifies it as the start of the extant text in this column. The tear clips the tops of letters and marks above them.",
+        "1:20": "The end of line 19 and the position of atom 13 place Jeremiah 32:19 atom 12 at the start of line 20, within the fold. Its consonants cannot be read securely in either photograph. The 1976 facsimile shows the lamed of atom 13.",
+        "1:21": "The final yod of Jeremiah 32:19 atom 16 is legible just to the left of the fold.",
         "1:22": "The 1976 facsimile makes the writing across the damaged area in Jeremiah 32:20 legible.",
         "2:8–10": "Ink above the first aligned line has no secure atom alignment. Availability in the vicinity remains provisional.",
         "2:11–14": "Traces near the tear before the first aligned atoms could belong to Jeremiah 32:24 atoms 4, 11, and 14. Their missing status is provisional.",

@@ -391,23 +391,8 @@
               },
               {
                 "first_atom": 18,
-                "last_atom": 18,
-                "status": "extant"
-              },
-              {
-                "first_atom": 19,
-                "last_atom": 20,
-                "status": "beam"
-              },
-              {
-                "first_atom": 21,
-                "last_atom": 23,
-                "status": "extant"
-              },
-              {
-                "first_atom": 24,
                 "last_atom": 24,
-                "status": "beam"
+                "status": "extant"
               }
             ]
           },
@@ -420,24 +405,7 @@
               "32",
               "13"
             ],
-            "status": "beam",
-            "atom_spans": [
-              {
-                "first_atom": 1,
-                "last_atom": 3,
-                "status": "extant"
-              },
-              {
-                "first_atom": 4,
-                "last_atom": 4,
-                "status": "beam"
-              },
-              {
-                "first_atom": 5,
-                "last_atom": 5,
-                "status": "extant"
-              }
-            ]
+            "status": "extant"
           },
           {
             "first": [
@@ -452,26 +420,6 @@
             "atom_spans": [
               {
                 "first_atom": 1,
-                "last_atom": 2,
-                "status": "extant"
-              },
-              {
-                "first_atom": 3,
-                "last_atom": 3,
-                "status": "beam"
-              },
-              {
-                "first_atom": 4,
-                "last_atom": 5,
-                "status": "extant"
-              },
-              {
-                "first_atom": 6,
-                "last_atom": 6,
-                "status": "beam"
-              },
-              {
-                "first_atom": 7,
                 "last_atom": 26,
                 "status": "extant"
               },
@@ -511,36 +459,6 @@
               },
               {
                 "first_atom": 7,
-                "last_atom": 10,
-                "status": "beam"
-              },
-              {
-                "first_atom": 11,
-                "last_atom": 11,
-                "status": "extant"
-              },
-              {
-                "first_atom": 12,
-                "last_atom": 12,
-                "status": "missing"
-              },
-              {
-                "first_atom": 13,
-                "last_atom": 13,
-                "status": "beam"
-              },
-              {
-                "first_atom": 14,
-                "last_atom": 15,
-                "status": "extant"
-              },
-              {
-                "first_atom": 16,
-                "last_atom": 16,
-                "status": "beam"
-              },
-              {
-                "first_atom": 17,
                 "last_atom": 17,
                 "status": "extant"
               }
