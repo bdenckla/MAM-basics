@@ -1,0 +1,18 @@
+{
+  "summary": "1 Samuel 24 row: remove from the last column the four editions that the fourth column also lists, since they begin chapter 24 one verse earlier, and a stray comma, as Dovi agreed",
+  "edit-kind": "explicit-replacement",
+  "pages": {
+    "ch2": [
+      {
+        "old": "| ליסר,{{הערה|חסר המספר 23 לפסוק האחרון בפרק כ\"ד!}}, בה\"ל, BHS, הקלדות WLC ו-UXLC, '''ספריא''' \n",
+        "new": "| ליסר{{הערה|חסר המספר 23 לפסוק האחרון בפרק כ\"ד!}}, בה\"ל, BHS, הקלדות WLC ו-UXLC, '''ספריא''' \n",
+        "comment": "line 1171 of revision 3105712: the 1 Samuel 24 row's fourth column, without the stray comma between Leeser's name and his footnote"
+      },
+      {
+        "old": "| בער, ליסר, בה\"ל, לטריס, גינצבורג, BHS, הקלדות WLC ו-UXLC, קורן, דותן (עדי), ברויאר, מכון ממרא, מג\"ה, על התורה\n",
+        "new": "| בער, לטריס, גינצבורג, קורן, דותן (עדי), ברויאר, מכון ממרא, מג\"ה, על התורה\n",
+        "comment": "line 1172 of revision 3105712: the 1 Samuel 24 row's last column, without Leeser, Bamberger-Hildesheimer-Lehmann, BHS and the WLC and UXLC transcriptions, which the fourth column lists"
+      }
+    ]
+  }
+}

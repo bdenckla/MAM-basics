@@ -1918,7 +1918,7 @@ infrastructure has changed enough to make them misleading examples:
   in `.novc/miqra-mevoar-isaiah-2026-11-25/exec/preconditions/`; the read after the run in
   `.novc/miqra-mevoar-isaiah-2026-11-25/exec/read-after/runA.txt`.
 
-### Miqra Mevoar's display page: Isaiah's fifth part, 2026-11-25 — current
+### Miqra Mevoar's display page: Isaiah's fifth part, 2026-11-25
 
 - **Purpose:** Create the display page of Isaiah's fifth part, chapters 40 to 66, which the main
   page of Miqra Mevoar links from its section of the Prophets (revision 3104257), in the form of
@@ -1962,6 +1962,89 @@ infrastructure has changed enough to make them misleading examples:
   `.novc/mam-ws-bot-miqra-mevoar-display-runs/20261125-092633-102413-0500/`; the preconditions'
   reports in `.novc/miqra-mevoar-isaiah-2026-11-25/exec/preconditions/`; the read after the run
   in `.novc/miqra-mevoar-isaiah-2026-11-25/exec/read-after/runB.txt`.
+
+### The Aleppo Codex index's verse numbers, and chapter 2's 1 Samuel 24 row, after Avi's reply, 2026-12-10 — current
+
+- **Purpose:** Correct the two errors that Ben's email to Avi, "Jeremiah 31:34 is numbered 31:35
+  in the Aleppo Codex index", found in the Introduction. In the Aleppo Codex index, the entry for
+  page 148r began its range at Jeremiah 31:35, the number that BHS, and J. David Stark's index
+  from which the index takes its numbers, give the verse that MAM numbers 31:34. That entry now
+  gives MAM's number, and it and the entries for pages 51r and 51v, which meet partway through
+  the verse that MAM numbers 1 Samuel 24:19 and BHS 24:20 and already gave MAM's number, each gain
+  a footnote that gives the other editions' range and links the table of chapter 2's section on
+  differences in chapter division and verse numbering. No other entry of the index begins or
+  ends at a verse whose number differs in BHS, by the places that `py/py_misc/vtrad_data.py`
+  maps. In that table's 1 Samuel 24 row, the last column, the editions that number as MAM does,
+  listed four editions that the fourth column, the other editions, also lists: Leeser,
+  Bamberger–Hildesheimer–Lehmann, BHS, and the WLC and UXLC transcriptions. All four begin
+  chapter 24 with the verse that MAM numbers 23:29: Leeser–Jaquett's printings of 1849 and 1878
+  and Bamberger–Hildesheimer–Lehmann's of 1870, by their scans on archive.org; WLC and UXLC by
+  `in/wlc422/` and `in/UXLC-39/`; and BHS by section 4.1 of WLC's manual,
+  `in/wlc422/michigan.man`, which says that WLC records BHS's verse numbers. So the run removes
+  them from the last column, and the stray comma between Leeser's name and his footnote in the
+  fourth column. No other row of the table names an edition in both columns.
+- **Authorization:** Avi's reply, as Ben gave it on 2026-12-10: "Thanks for finding these :-)
+  Please feel free to make the corrections. If there's an unobtrusive way to note both, that's
+  fine." Ben's answers to the three decisions of the plan that sessions 185 and 189 wrote, in
+  session 189 on 2026-12-10: "1a:  treat the row as covered and correct both columns."; "2b: (I
+  think I already "accidentally" answered this before even noticing that it was an open
+  decision.", having framed that choice as "always use MAM vtrad c:v values for the index but put
+  a footnote where that c:v value would be different in BSH"; and "3a BDencklaBot". Shown the dry
+  runs' changed lines and the two summaries below, he answered, in session 192 the same day, "D1
+  and D2: yes, save both as shown". Ben sends Avi the reply himself.
+- **Mapping:** in the index, line 359 of revision 3101811, the entry for page 148r: its link's
+  text, a parameter of the link template, from 31:35 to 31:34, one letter; and lines 137, 138
+  and 359, the entries for pages 51r, 51v and 148r: after each link, a footnote in the page's own
+  footnote template, which the page's list of notes collects. Each footnote gives the range in
+  the other editions' numbers, in the words of the table's third column's heading, and links the
+  table. In chapter 2, lines 1171 and 1172 of revision 3105712, the row's fourth and last columns.
+  The link's archive.org page comes from the template's page and side parameters, which no edit
+  touches.
+- **Safety rule:** each `old` is a whole line of the base revision with its newline, which a
+  script copied from the mirror, and occurs once. The generated pages are those revisions with
+  three and two lines changed; undoing the edits restores each revision byte for byte. A refresh
+  of the mirror at 12:48 New York time found all thirteen pages unchanged, and the `--no-save` dry
+  runs at 12:51 produced the generated pages byte for byte. Just before the first save, at 13:13,
+  a second refresh found no page changed; the first save's refresh then found chapter 2 unchanged
+  just before its save. No `main_ws_bot.py` process was running on the machine before any of the
+  four bot runs.
+- **Saving runs:** the index, 3101811 → 3106384, at 13:13:55 New York time, 107,092 → 107,841
+  bytes, with the summary "Number the verse that begins page 148r as MAM does, 31:34, and give
+  the other editions' numbers in a footnote there and at pages 51r and 51v, as Dovi agreed"; and
+  chapter 2, 3105712 → 3106385, at 13:14:23, 420,877 → 420,826 bytes, with the summary "1 Samuel
+  24 row: remove from the last column the four editions that the fourth column also lists, since
+  they begin chapter 24 one verse earlier, and a stray comma, as Dovi agreed". Ben approved both
+  summaries with the runs. Pywikibot saved each as BDencklaBot, with its defaults of a minor edit
+  and the bot flag, and with the base revision's timestamp, so that an edit made since would have
+  made MediaWiki detect a conflict.
+- **Read after the run:** each refreshed page equals its generated page byte for byte, and the
+  two new revisions are consecutive on the wiki. The pages' `/wiki/` addresses, read after
+  Wikisource's robots.txt, showed each run's revision current; the entry for page 148r still
+  linking archive.org's page n294, and those for pages 51r and 51v pages n100 and n101; each of
+  the three footnotes giving the other editions' range and linking chapter 2's table, whose
+  section exists; and the row's new last column. The read could not check the revisions'
+  author, summary or flags: only the API, the history and the Special: pages show them, and
+  robots.txt disallows all three to an agent's own requests.
+- **Post-run download:** each saving run's refresh rewrote all thirteen mirrored pages with the
+  manifest. The first changed only the index, and the second only chapter 2, each now equal to
+  its generated page; the manifest records their new revisions, timestamps and sizes. Both
+  printed "Drift list: no mapped Hebrew section changed in this refresh.", as did the two
+  refreshes before them.
+- **Left as they are:** chapter 4's paragraph on the lost leaves of Jeremiah, which the index
+  includes and which already gives 31:34; and the frozen records that still give 31:35,
+  `doc/intro-doc-audit/claims.json` (`index-aleppo:L359`) and line 355 of
+  `aleppo/aleppo-wiki/Wikisource-manual-final.txt`. MAM-basics' own corrected Aleppo index already
+  gives both numbers, and nothing compares it with the page.
+- **One-shot:** yes. No `old` occurs in the saved pages, so a `--no-save` re-run would raise at
+  its first edit; none was run.
+- **Edit level:** Raw page text string replacement, page-targeted.
+- **JSON files:** `in/mam-ws-bot-edits/intro-aleppo-index-mam-verse-numbers.json`, 3 edits, and
+  `in/mam-ws-bot-edits/intro-1-samuel-24-row-editions.json`, 2 edits, each `comment` naming its
+  line of the base revision and what changes on it; run artifacts
+  `.novc/mam-ws-bot-intro-runs/20261210-131346-746403-0500/` and
+  `.novc/mam-ws-bot-intro-runs/20261210-131413-835322-0500/`, dry runs
+  `.novc/mam-ws-bot-intro-runs/20261210-125106-387785-0500/` and
+  `.novc/mam-ws-bot-intro-runs/20261210-125112-402616-0500/`.
 
 ## How to look up the original code
 
