@@ -42,7 +42,7 @@ def _golden_arguments(commands):
         "--mam-parsed-dir", type=Path, help="Directory containing plus/"
     )
     golden.add_argument(
-        "--sidecar-dir", type=Path, help="Directory containing the sidecar books"
+        "--sidecar-dir", type=Path, help="Directory containing the sidecar's files"
     )
 
 

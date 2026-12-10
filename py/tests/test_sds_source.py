@@ -1,5 +1,8 @@
 """Check source-shaped SDS against MAM's schema and the projected edition.
 
+The sidecar's files are checked against MAM-parsed plus's, name by name and book
+by book.
+
 The JavaScript client's copy of the template table is read from js/sds.mjs as
 text, so that the suite needs no JavaScript runtime.
 """
@@ -7,7 +10,8 @@ text, so that the suite needs no JavaScript runtime.
 import json
 import re
 
-from mb_cmn import bib_locales, paths, template_names as names
+from mb_cmn import bib_locales, mam_bknas_and_std_bknas, paths
+from mb_cmn import template_names as names
 from mb_cmn.minirow import MinirowExt
 from mpplus import mpplus_slh_words
 from phonetic_mam import mam_projection, sds, sheva_dagesh_sidecar, source_sidecar
@@ -198,6 +202,31 @@ def _verify_inverse(generic, marked):
         if not isinstance(interrupted, list):
             interrupted = [interrupted]
         assert mpplus_slh_words._flatten_targ(interrupted) == _copy_text(supplied["2"])
+
+
+def test_source_sidecar_files_pair_with_mam_parsed_plus():
+    """Each sidecar file has a MAM-parsed-plus file's name and its books, in order."""
+    plus = paths.mam_parsed_plus_dir()
+    sidecar = source_sidecar.source_directory()
+    file_names = sorted(path.name for path in plus.glob("*.json"))
+    assert len(file_names) == len(bib_locales.ALL_BK24_IDS)
+    assert sorted(path.name for path in sidecar.glob("*.json")) == file_names
+    for name in file_names:
+        plus_books = [
+            mam_bknas_and_std_bknas.MAM_HBNP_TO_BK39ID[
+                group["book24_name"], group["sub_book_name"]
+            ]
+            for group in json.loads((plus / name).read_text(encoding="utf-8"))[
+                "book39s"
+            ]
+        ]
+        sidecar_books = [
+            group["book"]
+            for group in json.loads((sidecar / name).read_text(encoding="utf-8"))[
+                "book39s"
+            ]
+        ]
+        assert sidecar_books == plus_books, name
 
 
 def _projected_verses():
