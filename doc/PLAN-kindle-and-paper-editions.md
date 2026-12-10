@@ -1,6 +1,6 @@
 # Plan: Kindle and paper editions of MAM and its introduction
 
-State: live, written 2026-11-22 and revised 2026-11-23. Planning only: Stage 0 is under way, no
+State: live, written 2026-11-22 and revised 2026-12-10. Planning only: Stage 0 is under way, no
 later stage has run, and none starts until Ben says to execute it, in a fresh session. No decision
 waits on him: he answered the four open ones the same day (“Decisions ledger”, entries 3 to 6), and
 the revision of 2026-11-23, which adds Open Siddur's typesetting mechanism as a concrete print
@@ -54,8 +54,8 @@ through Amazon's Kindle Direct Publishing (KDP), and as a **printed edition**, m
 
 1. **The Hebrew introduction:** Hebrew Wikisource's introduction to MAM, mirrored in
    `in/mam-ws-intro/`.
-2. **The English introduction:** the English translation of that introduction, whose mirror and
-   upkeep a sister plan covers (“The English introduction”, below).
+2. **The English introduction.** The reviewed translation prepared for the
+   [GitHub Pages edition](PLAN-english-intro.md).
 3. **The MAM edition:** MAM's text in volumes whose boundaries need not match the books', with a
    Decalogue appendix and perhaps a song-form appendix.
 
@@ -87,6 +87,9 @@ buys and signs up for nothing: every such act is Ben's, stage by stage (Stage 7)
    table and items 8 and 9 of “Typesetting toolchains”, “What the text shows”, item 2, Stage 1's
    step 2, “Deferred decisions”, item 1, “Risks”, item 8, and the input manifest carry it;
    “Checkouts, programs and ownership”, item 6, lists its packages.
+9. **Source for the English introduction.** Ben's hosting direction of 2026-12-10 makes the
+   [offsite translation](PLAN-english-intro.md#hosting-decision-2026-12-10) the source for Stage 4.
+   Active. Stage 4 awaits a complete, reviewed version of that translation.
 
 ## Decisions ledger
 
@@ -208,10 +211,10 @@ acting on it.
    Westminster typing page and the two technical guides are subpages outside that list. The open
    discrepancies between it and MAM's documentation notes are tracked in #346
    (`doc/intro-doc-audit/README.md`).
-6. **The English introduction.** `doc/PLAN-english-intro.md` plans its upkeep, and
-   `doc/intro-en-evaluation-2026-11-22.md` evaluates it; both were pushed on 2026-11-22 in
-   `f317c7a6`, by the session “English Introduction to MAM: mirror, review and plan”. English
-   Wikisource holds a partial draft, never reviewed: seven subpages of `User:Dovi/Miqra according
+6. **The English introduction.** The [web edition plan](PLAN-english-intro.md) and the evaluation
+   of the English Wikisource draft, `doc/intro-en-evaluation-2026-11-22.md`, were pushed on
+   2026-11-22 in `f317c7a6`, by the session “English Introduction to MAM: mirror, review and plan”.
+   English Wikisource holds a partial draft, never reviewed: seven subpages of `User:Dovi/Miqra according
    to the Masorah/Introduction`, in the user space of Avi Kadish's account, of roughly 17,000
    words in all, navigation and the data-sheet guide included (that plan's table, “The English
    on English Wikisource”), beside the 102,242 words of the Hebrew prose pages that “MAM's size
@@ -224,9 +227,9 @@ acting on it.
    “The English held only in gh-pages”). That plan's Phase 1 mirrored the English pages byte for
    byte in `in/mam-ws-intro-en/`, under the slugs of the Hebrew pages they translate, on
    2026-11-22 in `d3f52187`; `py/main_download.py fr-ws-intro-en` refreshes the mirror
-   (`in/mam-ws-intro-en/README.md`). That plan leaves print and Kindle editions to this one (its
-   “Publication formats”). So the English edition waits until the translation is complete and
-   reviewed, which is that plan's work, not this one's.
+   (`in/mam-ws-intro-en/README.md`). With the hosting decision of 2026-12-10, the mirror is a
+   reference and a source of sample text for the toolchain trial. The print and Kindle editions
+   of the English introduction await the complete, reviewed offsite translation.
 7. **The font.** Taamey D 1.2, pinned in `in/font-support/taamey-d-1.2/` and loaded by the site
    from `gh-pages/woff2/Taamey_D.woff2`, is under the GNU GPL version 2 with a font-embedding
    exception: embedding the font, or unaltered portions of it, in a document does not by itself
@@ -785,7 +788,7 @@ the release's tag.
 | Edition | Made from | eBook | Printed book |
 |---|---|---|---|
 | The Hebrew introduction | the pages of `in/mam-ws-intro/` that Stage 3 selects | the generator's EPUB 3, for Kindle and the other stores | the print toolchain that Stage 1 chooses, in one column, right to left |
-| The English introduction | the mirror `in/mam-ws-intro-en/`, which `doc/PLAN-english-intro.md` keeps | the same, left to right | the same, left to right |
+| The English introduction | the reviewed English source of the [GitHub Pages edition](PLAN-english-intro.md#offsite-edition-and-upkeep) | the same, left to right | the same, left to right |
 | The MAM edition | `MAM-parsed/plus/`, text and notes, through the render-element trees; the appendices from `MAM-parsed/plus/` and `in/mam-ws-special/` | the same EPUB 3, one book for each volume; on Kindle only once Stage 1's device test passes | the print toolchain that Stage 1 chooses, at the trim and columns it chooses, right to left |
 
 ### The volume map
@@ -945,9 +948,9 @@ preface for Ben or Avi.
    counts.
 2. **Inputs:** `MAM-parsed/plus/` through the render-element trees; `in/mam-ws-special/` and
    `in/mam-ws-intro/`, parsed with closed dispatch over every template they use, each validated
-   and an unknown one raising; the English introduction's tracked mirror; Taamey D at its pinned
-   release; and the tracked files under `in/book-editions/`: the volume map and each edition's
-   front and back matter.
+   and an unknown one raising; the reviewed offsite English source at Stage 4; Taamey D at its
+   pinned release; and the tracked files under `in/book-editions/`: the volume map and each
+   edition's front and back matter.
 3. **Outputs:** the typesetting sources, under `out/book-editions/`, and the built PDF and EPUB
    files, under `.novc/book-editions/`, never tracked: they are large binaries, and each is
    rebuilt from a recorded commit. Whether the typesetting sources are tracked is deferred to
@@ -987,8 +990,8 @@ editions.
 1. **License and credit.** Every edition is under CC BY-SA 4.0, as MAM is. Its copyright page
    carries MAM's license statement and attribution in the edition's language (`DATA-LICENSES.md`,
    “The MAM statement, repeated verbatim”), the license's address, and a note of what the edition
-   changed: its layout, its front and back matter and its appendices. The English introduction adds
-   its translator's credit and English Wikisource's terms.
+   changed: its layout, its front and back matter and its appendices. For the English introduction,
+   carry forward the offsite edition's translation credits and attribution for any reused material.
 2. **No DRM, and no KDP Select.** CC BY-SA 4.0 forbids technical measures that limit what a reader
    may do with the text, so every eBook is sold without DRM; KDP Select's exclusivity is closed to
    it anyway.
@@ -1040,7 +1043,8 @@ ownership”, item 6, as far as the trial uses them.
       most marks for their letters, set as running text;
    6. from the Hebrew introduction, the section of chapter 2 about the Decalogue's display, which
       has a table and pointed examples;
-   7. a page of the English introduction, from `in/mam-ws-intro-en/ch3.mediawiki`.
+   7. a page of sample English prose from the partial Wikisource draft in
+      `in/mam-ws-intro-en/ch3.mediawiki`.
 2. Build each sample with each candidate toolchain, as a print PDF at the candidate trims and as an
    EPUB 3 with Taamey D embedded. The print candidates are LuaLaTeX in HarfBuzz mode, writing
    PDF/X-1a through pdfx, in two forms, with babel and in the manner of Open Siddur's processor,
@@ -1134,9 +1138,9 @@ code it changes.
 
 ### Stage 4: the English introduction
 
-As Stage 3, for the English translation, once `doc/PLAN-english-intro.md` has made it complete
-and reviewed, refreshing its mirror with `py/main_download.py fr-ws-intro-en`. Its attribution
-adds the translation's own source and contributors to MAM's.
+Follow Stage 3's build and checks once the [offsite English translation](PLAN-english-intro.md)
+is complete and reviewed. Use a recorded revision of the English source prepared for the offsite
+edition. Carry the translation's source and contributor credits into the print PDF and EPUB.
 
 ### Stage 5: the MAM edition
 
@@ -1216,8 +1220,9 @@ stages found.
    Stage 1 addresses (“Decisions ledger”, entry 5).
 3. **Right-to-left binding:** a right-to-left hardcover exists only at IngramSpark, and KDP's
    Hebrew paperback sells only on Amazon.
-4. **The text moves.** MAM and its introduction change on Wikisource, so each printing is a
-   snapshot whose corrections wait for the next printing (Stage 8).
+4. **The text moves.** MAM and the Hebrew introduction change on Hebrew Wikisource, and the
+   offsite English translation has its own revisions. Each printing is a snapshot whose
+   corrections wait for the next printing (Stage 8).
 5. **Fragile mark orders in the introduction,** which is exempt from the MAM-normal rule: Stage 3
    reads them and reports any to Ben, never rewriting the mirror.
 6. **The font's license in a sold eBook.** The font-embedding exception keeps the document free
@@ -1240,7 +1245,8 @@ stages found.
 | `gh-pages/MAM-with-doc/` | 39 book pages and their big-doc pages | what the edition shows, and the measure of the notes | read; not an input of the generator |
 | `in/mam-ws-special/` | 36 pages, with `manifest.json` | the Decalogue and song-form appendices | read; never edited |
 | `in/mam-ws-intro/` | 13 pages, with `manifest.json` | the Hebrew introduction | refreshed at Stage 3; never edited |
-| `in/mam-ws-intro-en/` | 8 pages, with `manifest.json`, mirrored 2026-11-22 | the English introduction | refreshed at Stage 4; never edited |
+| `in/mam-ws-intro-en/` | 8 pages, with `manifest.json`, mirrored 2026-11-22 | sample English prose from the Wikisource draft | read for the Stage 1 toolchain trial |
+| Offsite English introduction | complete, reviewed English source described in the [web edition plan](PLAN-english-intro.md) | the English introduction for print and Kindle | record and read its source revision at Stage 4 |
 | Taamey D | the release pinned in `in/font-support/taamey-d-1.2/`; `Taamey-D/font-m-TaD/Taamey_D.ttf` | pointed Hebrew | embedded |
 | `DATA-LICENSES.md` | “The MAM statement, repeated verbatim” | the editions' license and attribution | quoted on each copyright page |
 | opensiddur/opensiddur-processor | `main` at `474cb10e` and tag `v0.7.0` at `723b083c`, read on GitHub on 2026-11-23 | the design of the LuaLaTeX candidate (“Open Siddur's mechanism”) | read; adapted under its LGPL if Stage 1 chooses it; never run by the generator |

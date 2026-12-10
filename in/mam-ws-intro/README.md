@@ -9,17 +9,17 @@ thirteen of its pages are mirrored locally as verbatim wikitext, one `.mediawiki
 Refresh with `.venv/Scripts/python.exe py/main_download.py fr-ws-intro`, which is deliberately
 **separate** from `fr-wikisource` (Ben's decision, 2026-08-31): the books and the introduction
 have unrelated refresh rhythms, and nothing downstream reparses when the introduction moves.
-The partial English translation on English Wikisource is mirrored beside it, under the same
-slugs, in [`in/mam-ws-intro-en/`](../mam-ws-intro-en/README.md).
+The partial English Wikisource translation is mirrored under the same slugs in
+[`in/mam-ws-intro-en/`](../mam-ws-intro-en/README.md). The full English translation is planned
+for a separate [GitHub Pages edition](../../doc/PLAN-english-intro.md#hosting-decision-2026-12-10).
 
-Since 2026-11-22 a refresh ends with a **drift list**: each section of the English translation
+Since 2026-11-22 a refresh ends with a **drift list** of sections of the English Wikisource draft
 whose Hebrew counterpart, in the section map that
 [`in/mam-ws-intro-en/README.md`](../mam-ws-intro-en/README.md) describes, the refresh changed,
-compared with the mirror as the refresh found it. Those are the candidates for the translation
-to follow, so copy the list into the refresh's commit message. Take it from the first refresh
-after the last commit, since a second run compares with what the first one wrote and prints an
-empty list. A refresh that renames or removes a heading that the map names fails
-`py/tests/test_intro_en_section_map.py` until the map follows it.
+compared with the mirror as the refresh found it. Copy the list into the refresh's commit
+message. Take it from the first refresh after the last commit, since a second run compares with
+what the first one wrote and prints an empty list. A refresh that renames or removes a heading
+that the map names fails `py/tests/test_intro_en_section_map.py` until the map follows it.
 
 | File under `in/mam-ws-intro/` | Wikisource subpage |
 |---|---|
