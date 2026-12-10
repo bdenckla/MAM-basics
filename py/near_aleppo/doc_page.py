@@ -904,6 +904,7 @@ def _survives(numbers):
             ],
             rows,
             [None, NUMBER_CELL, NUMBER_CELL, NUMBER_CELL, None, None],
+            table_attrs={"class": "center"},
         ),
         mb_html.para(
             [
