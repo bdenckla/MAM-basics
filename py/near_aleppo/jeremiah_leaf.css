@@ -56,12 +56,19 @@
 
 .leaf-line:target { background: light-dark(#f1f6fd, #182436); }
 
-.leaf-number, .leaf-blank-label {
+.leaf-gutter, .leaf-blank-label {
   color: light-dark(#515966, #b8bbc4);
   font: .72rem/1.4 system-ui, sans-serif;
   font-variant-numeric: tabular-nums;
 }
 
+.leaf-line-labels {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: .3em;
+}
+
+.leaf-line-labels > span { white-space: nowrap; }
 .leaf-unavailable .leaf-number { color: var(--leaf-missing-ink); }
 .leaf-blank-label { text-align: center; font-style: italic; }
 
