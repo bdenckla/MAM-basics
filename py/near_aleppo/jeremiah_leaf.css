@@ -34,8 +34,8 @@
 
 .leaf-columns {
   display: grid;
-  grid-template-columns: repeat(3, minmax(22.5rem, 1fr));
-  min-width: 69rem;
+  grid-template-columns: repeat(3, minmax(23.6rem, 1fr));
+  min-width: 72.3rem;
   gap: .6rem;
 }
 
@@ -49,7 +49,7 @@
 
 .leaf-line {
   display: grid;
-  grid-template-columns: 2.15rem 1fr;
+  grid-template-columns: 3.25rem 1fr;
   align-items: baseline;
   min-height: 2.7rem;
 }
@@ -62,13 +62,7 @@
   font-variant-numeric: tabular-nums;
 }
 
-.leaf-line-labels {
-  display: flex;
-  flex-wrap: wrap;
-  column-gap: .3em;
-}
-
-.leaf-line-labels > span { white-space: nowrap; }
+.leaf-gutter { white-space: nowrap; }
 .leaf-unavailable .leaf-number { color: var(--leaf-missing-ink); }
 .leaf-blank-label { text-align: center; font-style: italic; }
 
