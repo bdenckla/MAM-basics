@@ -76,6 +76,9 @@ MAM-private may contain useful information about various online Bibles, useful e
 the need to consult their sites live. Before proposing a fetch from such a site, look there
 first.
 
+A folder here may have a private companion in MAM-private, at `shadow/` followed by the
+folder's path here; MAM-private's `AGENTS.md` gives the convention.
+
 ## Holman and book-of-Job work has local routing documentation
 
 Before touching Holman mailboxes, correspondence derivatives, dispositions, or authored assets,
