@@ -1,5 +1,4 @@
 from taamey_d.doc.html_helpers import xtable_rtl, xtable_data_cell, xtable_row
-from taamey_d.doc.html_helpers import unordered_list
 
 
 def en_by_two_table(header_cells, word_rows, class_rows, row_tad=True):

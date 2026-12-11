@@ -1,7 +1,8 @@
 from taamey_d.doc import misc_helpers
-from taamey_d.doc.html_helpers import unordered_list, para
-from taamey_d.doc.book_codes import *
-from taamey_d.doc.book_chapter_verse import *
+from taamey_d.doc.html_helpers import para
+from taamey_d.doc.book_codes import BK_EZEKIEL, BK_EZRA, BK_GENESIS, BK_JEREMIAH
+from taamey_d.doc.book_codes import BK_KOHELET, BK_PSALMS, BK_SONG_OF_SONGS
+from taamey_d.doc.book_chapter_verse import bcv_ref
 from taamey_d.doc.html_helpers import to_str, att
 
 
