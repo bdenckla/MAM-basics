@@ -1,4 +1,13 @@
-from taamey_d.doc.book_codes import *
+from taamey_d.doc.book_codes import BK_AMOS, BK_DANIEL, BK_DEUTER, BK_ESTHER, BK_EXODUS
+from taamey_d.doc.book_codes import BK_EZEKIEL, BK_EZRA, BK_FST_CHRONICLES, BK_FST_KINGS
+from taamey_d.doc.book_codes import BK_FST_SAMUEL, BK_GENESIS, BK_HOSEA, BK_ISAIAH
+from taamey_d.doc.book_codes import BK_JEREMIAH, BK_JOB, BK_JOEL, BK_JONAH, BK_JOSHUA
+from taamey_d.doc.book_codes import BK_JUDGES, BK_KOHELET, BK_LAMENTATIONS, BK_LEVITICUS
+from taamey_d.doc.book_codes import BK_MALAKHI, BK_MIKHAH, BK_NAXUM, BK_NEXEMIAH
+from taamey_d.doc.book_codes import BK_NUMBERS, BK_OBADIAH, BK_PROVERBS, BK_PSALMS
+from taamey_d.doc.book_codes import BK_RUTH, BK_SND_CHRONICLES, BK_SND_KINGS
+from taamey_d.doc.book_codes import BK_SND_SAMUEL, BK_SONG_OF_SONGS, BK_TSEFANIAH
+from taamey_d.doc.book_codes import BK_XABAQQUQ, BK_XAGGAI, BK_ZEKHARIAH
 
 BOOK_PROPERTIES = {
     BK_GENESIS: ("Gen.", "A1"),

@@ -9,7 +9,7 @@ import mwparserfromhell
 from accgram import mam_poetic_accents, mam_simple_verse
 from explicit_xataf import extract
 from mb_cmn import bib_locales as bl, mam_bknas_and_std_bknas as bn
-from mb_cmn import hebrew_accents, kq_special_templates, template_names, uni_denorm
+from mb_cmn import hebrew_accents, kq_special_templates, template_names
 from mb_misc import osis_book_abbrevs
 from intro_doc_audit import audit, census_scope, deuter_hataf_scope, review
 from near_aleppo.census import edition_projection

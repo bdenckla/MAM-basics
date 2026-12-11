@@ -35,7 +35,10 @@ def test_documentation_font_assets_and_same_host_corresponding_source():
         font = TTFont(io.BytesIO(archive.read("Taamey_D/Taamey_D.ttf")))
         assert font["name"].getDebugName(5) == f"Version {webfont.VERSION}"
         notice = (webfont.font_path().parent / "FONT-NOTICE.txt").read_text()
-        canonical = lambda text: "\n".join(line.rstrip() for line in text.splitlines())
+
+        def canonical(text):
+            return "\n".join(line.rstrip() for line in text.splitlines())
+
         assert canonical(font["name"].getDebugName(0)) == canonical(notice)
     assert "As a special exception" in notice
     assert (
