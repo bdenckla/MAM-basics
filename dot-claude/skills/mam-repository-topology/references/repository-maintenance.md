@@ -63,7 +63,7 @@ including complete read-back and an archival commit already on origin/main.
 ## Completed Codex task folders
 
 Screen `C:/Users/BenDe/Documents/Codex` after the mechanical repository and document sweeps.
-Keep `ReviewForests` even when empty, keep every active task folder, and do not remove the parent
+Keep `ReviewForests` if present, keep every active task folder, and do not remove the parent
 directory while either remains.
 
 A clone forest follows `clone_forests` and the workspace roster; it is not a disposable task
@@ -83,6 +83,13 @@ For each standalone task clone, establish all of the following:
 
 `.git/objects/info/alternates` can expose objects belonging to the home clone.
 `git count-objects -vH` helps distinguish objects stored by the task clone itself.
+
+A Codex task folder is complete, and is recycled without a further question, when no Git
+directory in it fails the standalone-clone tests, no thread in Codex's thread index that is
+neither archived nor a guardian-review sub-agent has the folder as its working directory, nothing
+in it was written for 14 days, and no tracked file in a roster repository cites a path in it that
+still exists. A folder holding ACL-locked residue waits for an elevated stage. Ben adopted this
+rule on 2026-12-11.
 
 ## Completed linked worktrees
 
