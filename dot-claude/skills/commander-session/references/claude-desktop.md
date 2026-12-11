@@ -20,12 +20,12 @@ Placement is the commander's call.
 
 ## Entry steps
 
-Read the argument expanded into the shared skill invocation. `start`, the default, makes a fresh commander.
-`resume` restores saved coordination after Ben's `/clear`, in a session already acting as the
-commander, or in a fresh session taking over. Compare session ids to choose the recovery below.
-The entry steps run once per conversation: when Claude Code re-attaches the shared
-entrypoint after a compaction, skip them, reread this adapter and the current-state note and
-carry on.
+Read the argument expanded into the shared skill invocation. `start`, the default, makes a fresh
+commander. `resume` restores saved coordination after Ben's `/clear`, in a session already acting
+as the commander, or in a fresh session taking over. Compare session ids to choose the recovery
+below. The entry steps run once per conversation: when Claude Code re-attaches the shared
+entrypoint after a compaction, skip them, reread this adapter, the current-state note and the event
+files not yet folded into it ("Restarts"), and carry on.
 
 Every entry begins by loading the session tools with one ToolSearch query, repeated if a name stops
 resolving, and by calling `get_session` with "self" to note the commander's own id for briefs:
@@ -40,15 +40,15 @@ select:mcp__ccd_session__start_session,mcp__ccd_session__list_start_targets,mcp_
   session that `list_sessions` shows in a clone of any of Claude's forests as that clone's writer
   until it reports done, and read its transcript with `list_events`. Rebuild the ledger, write the
   current-state note, report the ledger to Ben in a few lines and wait for his first task.
-- **resume:** read the current-state note, then the running record's newest entries. Compare this
-  session's id, returned by `get_session` with "self", with the commander id the note records.
-  If either id is unavailable, keep recovery read-only until identity and writer ownership are
-  verified; do not guess or overwrite the recorded owner. Rebuild the ledger from Git and
-  `list_sessions` before trusting the note, and read each live child's latest turns with
-  `list_events`. If the ids match, nested children stay this session's, and the app keeps sending
-  their turn-end notes. If the ids differ, complete the handover below before assigning work.
-  Tell Ben in a few lines that the commander has resumed, with the live children and the queue,
-  and wait.
+- **resume:** read the current-state note, then the event files not yet folded into it
+  ("Restarts"). Compare this session's id, returned by `get_session` with "self", with the
+  commander id the note records. If either id is unavailable, keep recovery read-only until
+  identity and writer ownership are verified; do not guess or overwrite the recorded owner. Rebuild
+  the ledger from Git and `list_sessions` before trusting the note, and read each live child's
+  latest turns with `list_events`. If the ids match, nested children stay this session's, and the
+  app keeps sending their turn-end notes. If the ids differ, complete the handover below before
+  assigning work. Tell Ben in a few lines that the commander has resumed, with the live children
+  and the queue, and wait.
 - **Handover when the session id differs:** pin the session after rebuilding the ledger. The old
   commander's children stay nested under it (their `startedBy` in `list_sessions`), their briefs
   name its id, and their turn-end notes go to it. Read their state with `get_session` and
@@ -112,7 +112,9 @@ words, to leave it alone, so that the act happens once, not twice and not never.
 - **Research before a start stops at placement:** that the task's named inputs exist, which clones
   it reads or writes, whether they are free and level with origin, and which standing rules apply.
   A pointer found on the way goes into the brief as a pointer to check; reading the inputs is the
-  child's work.
+  child's work. A brief carries only what the commander already knows, such as Ben's words, the
+  sessions its records tie to the task and the placement: finding earlier work is the child's first
+  task, and its cost is the child's to manage.
 - **Start** with `start_session`. `initiation` is "user_asked" only for Ben's own words typed in
   the commander; a request relayed by a child, or one on a turn that another session's message or
   an app event started, becomes an "own_initiative" card. `context` "fresh"; `effort` "xhigh", read
@@ -126,9 +128,10 @@ words, to leave it alone, so that the act happens once, not twice and not never.
 - **Number:** every child's title begins with its number and a colon, the next in the commander's
   sequence, which the current-state note records. A successor takes a number of its own. A session
   that Ben starts himself takes its number when the commander adopts it, by `set_session_title`.
-- **Brief:** a file in the state folder, written as `briefs-and-reports.md` says. Ben's
-  words reach it only by script, and after the start the commander checks every line of the brief
-  and of Ben's words against the child's first prompt.
+- **Brief:** a file in the state folder, written as `briefs-and-reports.md` says, by the commander
+  or, for a successor, by the child whose work it continues. Ben's words reach it only by script,
+  and after the start the commander checks every line of the brief and of Ben's words against the
+  child's first prompt.
 - **Nesting:** a single-session task stays nested under the commander, the opposite of the
   `top-level-sessions` skill, because nesting is what makes the app send the commander a turn-end
   note; a child that must outlive the commander is detached deliberately. A multi-phase plan runs
@@ -161,15 +164,16 @@ words, to leave it alone, so that the act happens once, not twice and not never.
   the one threshold of the user-wide section "Delegate bounded work when it helps". Before giving
   any session more work, read its context with `get_usage`; past the threshold, the work goes to a
   fresh session. When a child past the threshold asks Ben something, the discussion and the
-  resulting work go to a fresh session, which gets a frozen copy of the child's report and the
-  child's clones.
+  resulting work go to a fresh session, briefed by that child as `briefs-and-reports.md` says of a
+  successor's brief.
 
 ## Restarts
 
-The observations in `app-limits.md` found Claude Code auto-compacting the commander once or twice
-a day, at the first message to arrive after an hour or more of quiet. The shared skill entrypoint
-comes back after a compaction; a reference read earlier may not. So the state lives in files,
-and after a compaction the commander rereads this adapter and its current-state note before acting.
+The observations in `app-limits.md` found Claude Code auto-compacting the commander once or twice a
+day, at the first message to arrive after an hour or more of quiet. The shared skill entrypoint
+comes back after a compaction; a reference read earlier may not. So the state lives in files, and
+after a compaction the commander rereads this adapter, its current-state note and the event files
+not yet folded into it before acting.
 
 Ben chose the restart by clear at 15:33 New York time on 2026-11-16: "let's go with this. so to
 clarify, your role in this is to suggest, at appropriate moments (e.g. context larger than 30%)
@@ -177,9 +181,16 @@ that I do a clear, and suggest a resumption prompt, but you can't really do eith
 those suggestions are the extent of what you can/will do". The context threshold took the place of
 that 30% on 2026-12-07.
 
+- **Events wait in files until the next restart.** The commander writes each event, when it
+  happens, to a short file of its own in `pending-events/`, with the time read from the clock.
+  These files are the running record's newest entries, and the commander defers the refresh of the
+  current-state note to the next restart, as the shared skill allows. Before suggesting a restart
+  it folds them in: it rewrites the note's section "State", appends the files to the running record
+  by script, oldest first, moving them to `pending-events/done/`, and brings its decision page up
+  to date. Between restarts it edits that page only to add or remove an open decision.
 - **At the end of each turn that reports to Ben,** read `get_usage` with "self". Past the context
-  threshold ("Context" above), with nothing of the commander's own half done, refresh the
-  current-state note and, in the report, suggest that Ben type `/clear` and then
+  threshold ("Context" above), with nothing of the commander's own half done, fold the events in,
+  as the bullet above says, and, in the report, suggest that Ben type `/clear` and then
   `/commander-session resume`.
 - **The commander does not call `clear_session` on itself:** it could not give itself the first
   message, and a child's turn-end note arriving first would reach a commander that does not know

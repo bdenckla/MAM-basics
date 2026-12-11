@@ -50,9 +50,12 @@ section "Task prompts and handoffs" and carries, in this order:
    - **An open decision** is put to Ben once, not carried from report to report.
    - **Release while waiting,** allocation rule 7 in `claude-desktop.md`, in full.
    - **Context:** past the context threshold (`claude-desktop.md`, "Context") with substantial work
-     left, the child writes a standalone handoff into the shared notes folder the app names in each
-     child's prompt, stops, and asks the commander by SendMessage for a fresh session, as the
-     user-wide section "Delegate bounded work when it helps" says.
+     left, the child writes its successor's brief into the shared notes folder the app names in
+     each child's prompt, stops, and asks the commander by SendMessage to start the successor, as
+     the user-wide section "Delegate bounded work when it helps" says. The successor's brief states
+     the task as it now stands and quotes Ben's words to the child, copied by script, and copies by
+     script the guard, integration, checks, rules and report of the child's own brief, changed only
+     where its work changed them.
    - **Credentials:** Git and `gh` get no chance to ask for them: `GIT_TERMINAL_PROMPT=0`,
      `GCM_INTERACTIVE=never`, `GIT_SSH_COMMAND=ssh -o BatchMode=yes` and `GH_PROMPT_DISABLED=1`.
    - **Standing rules:** no history rewrite, no force-push, no amend; PowerShell 7, with no `sed`
@@ -87,8 +90,12 @@ section "Task prompts and handoffs" and carries, in this order:
   ExitPlanMode.
 - **An outward act that two children could take** gets one owner; the other child's brief tells it,
   in so many words, to leave the act alone.
-- **A fresh session continuing a child's work** gets a frozen copy of the child's report or plan,
-  made by script into the state folder, and the clones the child releases to it.
+- **A successor's brief,** for a fresh session that continues a child's work or carries out what
+  Ben decided on the child's page, is written by that child, which knows the work, as item 9's rule
+  "Context" says. The commander copies it by script into the state folder, adds its origin and
+  placement and any words of Ben's about the work typed in the commander, reads it through and
+  starts the successor, which gets the clones the child releases to it and a frozen copy, made by
+  script, of any report or plan it carries on.
 
 ## Ben's words reach a brief only by script
 
@@ -127,7 +134,11 @@ section "Task prompts and handoffs" and carries, in this order:
   pricing) I don't see why one would ever use Haiku."
 - **Research before a start stops at placement.** Ben, 2026-11-07, of the research done before one
   start: "to me that is a bit beyond your brief, but I guess is okay." He approved the rule the
-  same day: "Yes, add it".
+  same day: "Yes, add it". On 2026-12-10, asking whether the commander's "preplanning" before a
+  start was part of its token-budget problem: "sometimes the commander does have context that is
+  needed to make a good initial prompt, but the commander shouldn't be going out and doing research
+  on things that the session could do itself, as its first task. if that causes token-budget
+  problems in that session, that's its problem to manage".
 - **Ben answers children; the commander relays nothing.** Ben, 2026-10-30, after the commander's
   question box had twice repeated a child's questions: "Why are you asking me about D1 to D3? First
   of all that's the job of the session in question (these are not session-management questions,
@@ -157,6 +168,9 @@ section "Task prompts and handoffs" and carries, in this order:
 - **The 50% handoff in every brief.** Ben, 2026-11-22, when the commander asked whether this file's
   brief template should say 50%, as the user-wide instructions do, instead of 70%: "Please
   standardize on 50%".
+- **A successor's brief is written by the child it continues.** Ben, 2026-12-11, approving the
+  recommendations of a session that had found that 31 of the commander's 37 starts in one day
+  continued a child's work: "I concur with your recommendations for D1 to D4".
 - **One owner for each outward act.** Ben, 2026-10-31, after one child offered to file an issue
   that another child had already drafted: "I'm concerned that we have some cross-session
   responsibility, which could result in double-issue filing or zero-issue filing"

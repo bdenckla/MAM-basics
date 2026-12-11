@@ -67,9 +67,11 @@ before acting; do not repeat entry side effects merely because this skill was re
 `.novc/commander-session/` in the commander's clone holds the commander's state, which is private
 and stays untracked:
 
-- **The current-state note,** `restart-prompt.md`, whose section "State" lists the clones and
-  their holders, the live children, the queue and the decisions open with Ben, and records the
-  commander's id. The commander refreshes it before suggesting a restart.
+- **The current-state note,** `restart-prompt.md`, whose section "State" lists the clones and their
+  holders, the live children, the queue and the decisions open with Ben, and records the
+  commander's id. The commander refreshes it before suggesting a restart. Every resume reads it
+  whole, so it stays short: it is changed in place, never appended to, and what is only history
+  goes to the running record or to a file of its own.
 - **The running record,** the newest `state-*.md`: every event, with times read from the clock. It
   only grows, newest entries last, at its end or at the insertion point the current-state note
   names. Never read it whole: read its newest hundred lines and search the rest with the
@@ -78,8 +80,10 @@ and stays untracked:
   plans and reports handed to fresh sessions.
 - **`words/`** holds Ben's words, copied by script; **`tools/`** holds the commander's scripts.
 
-Refresh the current-state note when writer ownership, the queue or open decisions change,
-including a child's release of its clone. The running record preserves the event history.
+Refresh the current-state note when writer ownership, the queue or open decisions change, including
+a child's release of its clone. A runtime adapter may defer that refresh until the commander
+suggests a restart, since the running record, which preserves the event history, holds the changes
+meanwhile.
 
 ## Verification cadence stated in every brief
 
