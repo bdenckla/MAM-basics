@@ -2,7 +2,7 @@ from os.path import basename
 
 from taamey_d.qa import shaping_diff
 from taamey_d.qa import check_helpers as hlp
-from taamey_d.qa.html_report import report_to_html, span_tf
+from taamey_d.qa.html_report import report_to_html
 
 
 def _font_group_names(font_bna, cfg):

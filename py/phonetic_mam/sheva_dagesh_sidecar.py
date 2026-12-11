@@ -57,7 +57,10 @@ def validate_book(book):
 def canonical_bytes(book):
     """UTF-8 and LF, with one complete entry per line and a final newline."""
     validate_book(book)
-    dump = lambda value: json.dumps(value, ensure_ascii=False)
+
+    def dump(value):
+        return json.dumps(value, ensure_ascii=False)
+
     entries = book["entries"]
     lines = [
         "{",

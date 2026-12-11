@@ -10,7 +10,6 @@ import json
 import os
 from pathlib import Path
 import re
-import sys
 import tempfile
 from urllib.error import URLError
 from urllib.request import urlopen

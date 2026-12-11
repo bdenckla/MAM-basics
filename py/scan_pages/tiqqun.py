@@ -1,7 +1,5 @@
 """Classify, validate and query printed occurrences in the Simanim Tiqqun."""
 
-from collections import defaultdict
-
 from scan_pages import decalogue
 from scan_pages import page_kinds as pk
 from scan_pages import text

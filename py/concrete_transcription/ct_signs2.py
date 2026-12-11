@@ -24,13 +24,13 @@ import json
 from mb_cmn import paths
 from concrete_transcription import ct_geometry as ctg
 from concrete_transcription.ct_signs import GROUPS as _GROUPS_1
-from concrete_transcription.ct_signs import (
+from concrete_transcription.ct_signs import (  # noqa: F401
     CLUSTERS,
     JUDGMENTS,
     PART_NAMES,
     SHORT,
     STROKE_REGION,
-)  # noqa: F401
+)
 
 _EDITS = (
     paths.repo_root() / "doc/concrete-transcription-2026-11-03/edits/ben-edits-1.json"

@@ -119,7 +119,7 @@ def counts(lines):
 
 def derived(F):
     """Sums, differences and shares that the page states, computed here."""
-    t, tbc = F["tiers"], F["tier_by_class"]
+    t = F["tiers"]
     total = F["mam_atoms"]
     good = t["same"] + t["supported"]
     rest = t["untested"] + t["flagged"] + t["structural"]
