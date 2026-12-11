@@ -2,7 +2,6 @@
 
 import re
 
-
 # A few older WLC and Job pages use full book names instead of the site codes.
 _BOOK_CODES = {
     "1Samuel": "1Sam",
