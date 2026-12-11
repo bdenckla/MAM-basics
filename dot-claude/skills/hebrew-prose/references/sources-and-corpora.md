@@ -69,7 +69,8 @@ Two homes, and they are not the same:
   `my_yeivin_amisc_sec_not_yet_transcribed.py` names what is missing. The 2026-10-01
   evacuation moved this selected source and its renderer to MAM-basics. The old
   `MAM-private/al-hatorah/py/itm/` copy is gone: MAM-basics'
-  `doc/PLAN-remediate-instruction-file-review-findings-2026-09-09.md`, “D5 superseded,
+  [`doc/PLAN-remediate-instruction-file-review-findings-2026-09-09.md`](https://github.com/bdenckla/MAM-basics/blob/2f7301b9d86f067654a966916b38de2aa7b908cc/doc/PLAN-remediate-instruction-file-review-findings-2026-09-09.md)
+  ([update](https://github.com/bdenckla/MAM-basics/blob/2f7301b9d86f067654a966916b38de2aa7b908cc/doc/PLAN-remediate-instruction-file-review-findings-2026-09-09-update.md)), “D5 superseded,
   2026-10-02”, records that private integration `5c526cac` removed that duplicate adaptation
   after the consumer gates passed. Neither change moved or replaced the full OCR above.
   Historical `al-hatorah#NN` citations keep their original tracker. The adaptation's body text

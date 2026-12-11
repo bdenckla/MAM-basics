@@ -1326,3 +1326,19 @@ with their updates. Each family remains at `462984bb567a6498fd4f2d7ef00e3186fcd0
   [`efe58d21`](https://github.com/bdenckla/MAM-basics/blob/efe58d2111d96b63da3e17271db757a4fbe00a15/doc/PLAN-remediate-review-findings-2026-10-04.md)
   left them. The same line is line 486 at the archive, and line 492 at
   `6d3426fda4176a9a69f948761490988d8ba43e25`, the full original that the plan's update links.
+
+## Archived receipt references, 2026-12-11
+
+Recorded by Claude (Opus 5.5) on 2026-12-11, New York time, after Ben approved the retirement that
+day. The base's finding 5, item 1, "A live plan still prescribes the removed exemption.", and item
+5.1 of the entry "The fixes that needed no decision, and every item's disposition, 2026-10-05"
+name `doc/PLAN-remediate-instruction-file-review-findings-2026-09-09.md`. That plan has been
+retired from the tracked tree with its update. Both remain at
+`2f7301b9d86f067654a966916b38de2aa7b908cc`: the archived
+[2026-09-09 instruction-remediation plan](https://github.com/bdenckla/MAM-basics/blob/2f7301b9d86f067654a966916b38de2aa7b908cc/doc/PLAN-remediate-instruction-file-review-findings-2026-09-09.md)
+and its [update](https://github.com/bdenckla/MAM-basics/blob/2f7301b9d86f067654a966916b38de2aa7b908cc/doc/PLAN-remediate-instruction-file-review-findings-2026-09-09-update.md).
+
+The base's `:93–95`, `:533–535` and `:61–67` count the plan's lines as they stood at
+[`139e2d63`](https://github.com/bdenckla/MAM-basics/blob/139e2d63bdfbd5e8f89cd7c7c9c41662526eaade/doc/PLAN-remediate-instruction-file-review-findings-2026-09-09.md),
+the review's end commit. At the archive, the two sentences that item 5.1's fix rewrote are at
+`:102–103` and `:542–543`, and "Current execution boundary, corrected 2026-09-28" is at `:63–76`.
