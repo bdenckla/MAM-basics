@@ -136,11 +136,21 @@ order. Distinguish checking whether marks survived transport from checking their
 
 GitHub can drop combining marks from an issue body that a comment keeps
 (charlesLoder/leningrad-codex-tei#547, 2026-10-15). Compare every filed body's code points with
-the file sent; where marks are lost, name the atom another way, such as by its id, rather than
-retrying. On MAM-basics #332 (2026-10-24), GitHub dropped all five marks of one tsadi (PATAH,
-TIPEHA, COMBINING GRAPHEME JOINER, QAMATS, METEG) from both places the body cited the atom,
-while letters with three marks, one of them with a joiner, kept theirs. Describe an atom whose
-letter has that many marks in words from the start.
+the file sent; where marks are lost, show the atom another way, as `SKILL.md`'s rule 5 says,
+rather than retrying. On charlesLoder/leningrad-codex-tei#547, GitHub dropped four marks of one
+alef (TSERE, ETNAHTA, COMBINING GRAPHEME JOINER, METEG) both when the issue was filed and when
+an edit put them back, yet the issue's edit history (`gh api graphql`, `userContentEdits`) still
+holds that edit's text with all four: GitHub drops them as it stores the body.
+On MAM-basics #332 (2026-10-24), GitHub dropped all five marks of one tsadi (PATAH, TIPEHA,
+COMBINING GRAPHEME JOINER, QAMATS, METEG) from both places the body cited the atom, while
+letters with three marks, one of them with a joiner, kept theirs. On akivajgordon/tikkun.io#166
+(2026-12-10), a pull request's description that Ben posted through a link that filled in
+GitHub's form, three letters lost every mark: they had four, four and five combining characters,
+each with a COMBINING GRAPHEME JOINER among them, while six letters with three marks kept
+theirs, and GitHub's Markdown endpoint (`gh api markdown`) renders all three whole. Show an atom
+whose letter has four or more combining characters in an image of the source itself, with words
+beside it, from the start. Ben, 2026-12-10: *"images seem a better idea that words, with images
+supplemented by words probably best"*.
 
 ## 4. Correcting a stale fact in an open issue's body
 
