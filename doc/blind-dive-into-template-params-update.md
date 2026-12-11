@@ -819,3 +819,204 @@ now reads
 > neither a space nor a maqaf between them: יִסְלַח־נאיְהֹוָ֥ה. Ruth 3:12's call has no parameter 3.
 > At 16:18 New York time that day Ben chose to have `flatten_text` give parameter 3 too, and
 > `bad593e6` made that fix, as the entry "The flatten_text defect was fixed, 2026-11-12" records.
+
+## The 2026-12-11 maintenance audit found one mislabelled projection in new or changed walkers
+
+Recorded by Claude (Opus 5.5) on 2026-12-11, New York time, during repository maintenance, under
+step 6 of `doc/PLAN-repo-maintenance-across-GitRepos.md`, by a read-only sub-agent of the session
+running that maintenance. The review covered every Python file added or changed between
+`d957048a20f671fbadea37325c91dd9c9bfe4ee9`, where the 2026-11-11 audit ended, and
+`6c34d7093b6c165e83d842e8d7a9a34fd418b273`: 231 files, 154 modified and 77 added, none renamed or
+deleted, all under `py/`, over 383 commits. It screened them three ways: a name-resolved call graph
+over all 1,519 tracked Python files at the later commit, in which direct and mutual recursion across
+modules showed as strongly connected components and each function was marked new, changed or
+unchanged by comparing its source at the two commits; the runbook's anchors and calls to walker
+helpers in the added lines, each mapped to the function that holds it; and a screen for
+explicit-stack loops. The call graph cannot see recursion through a dispatch table, so every
+dispatch module that the range touched was read. Every hit in a MAM or Wikisource consumer was read,
+and each changed shared helper was followed to its callers, including callers outside the range.
+The deferred decisions in `doc/PLAN-deferred-template-projection-decisions.md` were not re-raised,
+and no finding of an earlier entry was reopened. The maintenance session re-read F1's label and
+the projection's table in the source before recording it here.
+
+One item is confirmed, F1: a mislabel in a maintained input's README, which changes no output. No
+undeclared projection and no latent generic recursion were found. The range's fixes that the
+entries of 2026-11-12 record, C1, S1, S2, L1 to L6 and the `flatten_text` defect, were confirmed in
+the code. The range's largest additions for this audit are five new closed projections of
+MAM-parsed plus, for the scan-page index, Phonetic MAM, the source-shaped SDS decoder, Torah-breaks
+and near-Aleppo's Aleppo-availability header, and two new readers of the change log's columns 0
+and 1.
+
+"(new)" marks a function or file added in the range. "Seen again" means recursion unchanged since
+`d957048a`, the file edited elsewhere. "Fixed in the range" points to the entries of 2026-11-12.
+
+| Source and searchable function anchors | Classification and disposition |
+|---|---|
+| `py/scan_pages/text.py` (new): `_verse_text`, `_body_text`, `_dual_text`, `_special_letter_text`, `_variant_text`, `_nested_trivial_main`, `_trivial_form`, `_trailing_legarmeh_form`, `_unequal_qere_form`, `_additional_unequal_qere`, `_two_word_special_qere`, `_ordinary_special_written`, `_ordinary_kq_form`, `_target_text`, `_accepted_special_case`, `_book_projection` | Valid. Closed named dispatch over every current template that columns C and E can hold, each validated by `validate_current_plus_template`; an unknown template raises `ValueError` before any recursion. The module docstring and `doc/scan-pages.md` declare the position projection. Answers below. |
+| `py/scan_pages/decalogue.py` (new): `strand_atoms`, `validate` | Valid. Reads one named strand of MAM-simple, the code's `TAXTON` as `cant-alef` and `ELYON` as `cant-bet`, through `mam_simple_verse` with strands included, and raises unless its atoms agree with the canonical ones. |
+| `py/phonetic_mam/mam_projection.py` (new): `project_verse`, `_select`, `_select_element`, `_qamats_text`, `_finish`, `_KEPT_PARAMS` | Valid walker; the label that `in/sheva-dagesh-sidecar/README.md` gives its edition reading is F1. Closed dispatch that validates each template; an unknown template raises `PublicReleaseError`. `Phonetic-MAM/README.md`, items 3 and 6, describes the release's choices correctly. Ben approved the projection's publication on 2026-12-03 (`03525dde`). Answers below. |
+| `py/phonetic_mam/sds.py` (new): `_validate_source_tree`, `_source_template`, `_source_events`, `_source_atom_fragments`, `_special_letter_copies`, `_source_replacements`, `_validate_elements`, `projected_readings`, `match_verse`, `apply_to_readings`, `apply_sds` | Valid. The source-v2 decoder validates every parameter of every template against `_SOURCE_REQUIRED_PARAMS`, which `py/tests/test_sds_source.py` holds equal to `CURRENT_PLUS_PARAM_POLICY`; an unknown template raises `SDSError`. `_SOURCE_TEXT_FIELDS` names each template's active fields, and the table in `doc/phonetic-mam-sds.md` declares them. The projected-reading functions take the projection's elements, not templates. Answers below. |
+| `py/phonetic_mam/sds_port_check.py` (new): `difference`, `preservation`, `disturb`, `nodes`, `probes`, `run`; `py/tests/test_sds_source.py` (new): `_verify_inverse`, `_js_value`; `py/tests/test_sds_port_tables.py` (new) | Valid: a structural differential and fault-injection harness, a closed inverse oracle that names its active fields, and checks that the other-language ports' template tables, the JavaScript one among them, equal Python's. The ports' own sources were not read line by line. |
+| `py/phonetic_mam/source_sidecar.py`, `sheva_dagesh_sidecar.py`, `display_input.py`, `sds_golden.py`, `private_source.py` (all new) | Valid consumers. The first four take `sds`'s source atoms or the projection's elements, closed on element kind; `private_source.py` runs the hand-run import's adapter process and walks no template. |
+| `py/torah_breaks/projection.py` (new): `read_torah`, `_division`, `_body`, `_qere_maqaf_ends_ketiv_atom`; `py/torah_breaks/sidecar.py` (new) | Valid. Closed dispatch that validates every template and raises on any it does not name. `Torah-breaks/README.md` declares the strand, qamats and stress-helper choices. `sidecar.py` reads the layout file's own closed schema and resolves it against `read_torah`'s tokens. Answers below. |
+| `py/near_aleppo/aleppo_availability.py` (new): `_projection.walk`, `_keys`, `selected_text`, `atoms`, `derive` | Valid. Closed through `phase2._RULES`, so an unknown template raises; key sets are validated; the ketiv and qere sides come through `phase2.selected_keys` and `phase5._side_keys` and must agree on atom counts and edges; note bodies are read only through `phase3._clauses`, for coverage clauses of the closed `_CLAUSE_KINDS`. Answers below. |
+| `py/near_aleppo/edition_availability.py` (new): `_element_text`, `_text`, `_wrap_ranges`, `_pieces`, `_element_piece`, `_ruby_reading`, `_highlight` | Valid: walks the shared renderer's output, closed on tags (`_SCRIPTURE_CONTAINERS`, layout, the ruby box), raising on an unknown tag; which ruby reading counts is declared. |
+| `py/near_aleppo/qere_without_ketiv.py`: `_leaves`, `region_texts`, `check_characters` (new) | Valid: walks the module's own review records by the closed `_FIELD_REGIONS` and raises on a field it does not name, the character-set rule. `BodyEncodings.apply.walk` and `BodyEncodings.apply.expand` seen again. |
+| `py/near_aleppo/jeremiah_leaf.py` (new): `_read_atoms`; `jeremiah_leaf_fit.py` (new): `LineFit._fit.best` | Valid: `_read_atoms` takes atoms from `aleppo_availability.selected_text` and breaks from `mpplus_breaks.verse_break`, both reviewed here; `best` fits lines to photographs and walks no data. |
+| `py/mb_diff_mpu/mpplus_breaks.py` (new): `verse_break`, `_markers`, `_require_note`, `break_entries`, `break_from_json` | Valid. Closed by place, column 0, a נוסח's target and a targeted note's target: the bare and titled break markers, parameter 1 of נוסח, parameter 1 of מ:הערה-2 inside a נוסח, an untargeted מ:הערה dropped; anything else raises. Notes are not compared, as the docstring says, and `break_entries` raises unless its entries reproduce the new breaks. Answers below. |
+| `py/mb_diff_mpu/mpplus_labels.py` (new): `verse_labels`, `_pasuq`, `_aliyah`, `_params`, `label_entries`, `_entries_of_label`, `_require_entries_give_new`; `py/mb_diff_mpu/mpplus_param_access.py`: `param_items` | Valid. Column 1 holds nothing or one מ:פסוק, bare or as parameter 1 of a נוסח whose note is not compared; the key sets come from `CURRENT_PLUS_PARAM_POLICY`; anything else raises; the entries are applied back and must give the new labels. Answers below. |
+| `py/mb_diff_mpu/mpplus_extract.py`: `_diff_one_file`, `_require_no_pseudo_verse_columns`, `_in_reading_order` | Valid: routes column 2 to the body comparison and columns 1 and 0 to the two modules above, and raises on content in a pseudo-verse's columns 0 and 1. `_canonicalize_template_names`, `_targeted_scrdff_note_values` and `_drop_redundant_non_targeted_scrdff_notes` seen again. `mpplus_json.py`, `mpplus_classify.py`, `mpplus_verify.py`, `mpplus_html.py`, `mpplus_credits.py`, `mpplus_contributors.py`, `mpplus_index.py` and `py/subcommands/diff_mpplus.py` serialize, classify and check the entries and walk no template. |
+| `py/aliyot_hebcal/mam_labels.py` (new): `read_labels`, `_read_row`, `_read_verse_call`, `_read_aliyah`, `_labels_of`, `_count_named` | Valid. A closed reader of column D's מ:פסוק and מ:עלייה calls, by named fields and tables, raising on anything else; `_count_named` is a census walk that counts every מ:עלייה call anywhere in a row, notes included, and the reader raises unless its dispatch found them all. Answers below. |
+| `py/morphhb_on_mam/mam_reader.py` (new): `Verse._walk_verse`, `Verse._own`, `Verse._walk`, `Verse._slh_text`, `Verse._atoms`, `read_mam`, `raw_verses` | Valid. Closed dispatch on MAM-simple's documented element types, raising on any other type or place. The study is on ice and `morphhb-on-mam/out/` is frozen, by Ben's decision of 2026-11-16. Answers below. |
+| `py/miqra_mevoar/mam_simple.py`: `_projected` (changed), `_breaks`, `_scribal_difference_break`, `scribal_difference_breaks`, `record_verse_keys` (new), `_holds_break`, `verse_breaks` | Valid. `_projected` stays closed and now names `kq-q-velo-k` and `letter-hung`; it keeps a ketiv and its qere both, for a comparison of letters, as its docstring says. `_holds_break` is a raising structural guard; a break nested in a scroll difference is accepted only in the closed shape that `_scribal_difference_break` checks. Answers below. |
+| `py/ws/ws_intro_en_section_map.py` (new): `_plain_text`; `py/author_misc/he_ws_intro_to_mam_qamats_qatan.py` (new): `_hebrew_inline` | Valid: closed readers of the Introduction's wikitext prose, not of Scripture. A token or node that they do not name raises; the only template that `_hebrew_inline` accepts is הערה with one unnamed parameter, a footnote. |
+| `py/tests/test_scan_pages_index.py`: `_independent_simple_atoms.flatten`, `_independent_simple_atoms.flatten_sequence`, `_templates`, `templates`, both `simple_kq_inventory`, `kq_inventory`, `contexts` (all new) | Valid. The first two are an independent oracle, a closed decoding of MAM-simple that asserts each node's shape and reads a `kq`'s qere, a `kq-trivial`'s text, a scroll difference's target alone, and the combined strand after checking that the three strands' letters agree. The others are whole-structure inventories that choose test cases; selection within them uses named roles. |
+| `py/tests/test_miqra_mevoar_display.py`: `_descendants` (new); `py/tests/test_vtrad.py` (new): `_contents_by_label` | Valid: an independent all-descendant oracle for the breaks nested in scroll differences, and a lossless comparison of whole verse contents across versification files. |
+| `py/explicit_xataf/extract.py`: `flatten_text`, `_ketiv_without_qere_text` (new) | Fixed in the range by `bad593e6` and `a06991a2`, as the entry "The flatten_text defect was fixed, 2026-11-12" records. The caller `py/main_explicit_xataf.py`: `_process_one_book` is unchanged. |
+| `py/foi/foi_wikitext_helpers.py`: `templates_before_sof_pasuq`, `_add_templates_before_sof_pasuq`; `py/mam_morphhb/morphhb_plus.py`: `plus_stream`; `py/mb_cmn/mam_json_verses.py`: `get_verse_words`; `py/accgram/mam_simple_verse.py`: `_verse_nodes`, `_verse_osis_id`, `load_mam_simple_for_refs`, `mam_simple_refs`; `py/intro_doc_audit/review.py`: `source_node`, deleted | Fixed in the range by `93eb8686`, closing L1, L2, L3, L5 and L6: each validates every template or element that it meets, or walks only the explicit book, chapter and verse hierarchy. The accgram callers of `load_mam_simple_for_refs` are unchanged. |
+| `py/hkq_cmn/qere_projection.py`: `project_qere_atoms`, `QereProjectionPolicy.__post_init__`; `py/mb_cmn/stress_helper_forms.py` (new): `forms`, `_with_kept_meteg`, `_uninterrupted_word`, `_mark_clusters`; `py/render_wt/render_wikitext_handlers.py`: `_handle_stress_helper_word`; `py/mb_xml/xml_render.py`: `_RENOPTS_MAM_XML`; `py/foi/foiz_wt_kq_1.py`, `foiz_wt_slh_word.py`, `foiz_wt_rare_tmpls.py`: `_html_for_wtseq`; `py/foi/foiz_wt_holam_before_vav.py`: `_POLICY` | Fixed in the range by `345a0332`, settling S2 and closing L4. Each policy names its stress-helper forms in a validated field; the renderer raises when its caller states no form; the holam-before-vav module's docstring names its policy's choices. The other callers of `project_qere_atoms`, `foiz_wt_qamats_var.find_fois_wt`, `kq_trivial_sug._flatten_text`, `kq_trivial_types._flatten_text` and `qere_ending_search.load_mpu_hits_for_spec`, are unchanged and name their policies. |
+| `py/intro_doc_audit/audit.py`, `census_scope.py`, `structures.py`, `human_review.py`: `prose`; `py/foi/foiz_wt_dual_ml_alef.py`: `_find_fois_in_string` | Fixed in the range: C1's labels by `eb52ecd5`, S1 by `d6a93d9c`. `prose` changed only to give "the printed tradition" its hover (`e4d98272`). |
+| `py/near_aleppo/edition.py`: `render`, `render_edition`; `main_build.py`: `build`; `foi_qere_without_ketiv.py`: `records`, `_prose`; `doc_figures.py`: `_survival`, `leaf_range`; `census/nusach_codex_extant.py`: `_as_mam`; `py/mwd/mwd_write_book.py`: `render_book`; `py/py_misc/mwd_utils.py`: `html_for_ver_ndd`, `_row_for_verse`, `_div_for_bido_page` | Valid: changed callers with no recursion of their own. Page assembly and presentation hooks over the renderer's output, rendered with each mode's stated options, and readers of the Aleppo index's verse shapes. The build-orchestration cycle of `main_build.build` and `doc_note_review` seen again. |
+
+**Answers to the eight questions for the new projections.** The questions are those of step 6:
+(1) the caller's question and its output; (2) the names that reach the walker, their shapes, and
+whether an unknown name raises before recursion; (3) the roles of the named parameters; (4) ketiv,
+qere or both; (5) the dual-cantillation, qamats, deḥi and tsinnor alternatives; (6) for an
+inventory, whether every classified branch is traversed; (7) whether note prose or an unselected
+alternative can satisfy a one-stream search; (8) the generator that recreates each output.
+
+1. **`py/scan_pages/text.py`.** (1) Where each atom of a verse stands, by its letters, for the
+   scan-page index of printed editions, `in/scan-pages/`. (2) Every current template that columns
+   C and E can hold, among them נוסח, מ:הערה-2, the silluq template, מ:כפול, כתיב ולא קרי,
+   the reverse קרי ולא כתיב, the special-letter templates, מ:קמץ, מ:דחי, מ:צינור, מ:קו״כ-אם-2,
+   the ketiv/qere templates מ:כו״ק מיוחד, כו״ק and קו״כ, with the separators, narrow-sense paseq
+   and legarmeh; each is validated, and
+   an unknown one raises. (3) Parameter 1 of נוסח and of מ:הערה-2 is Scripture; their parameter 2,
+   the note, and the third parameter of מ:הערה-2, the mark position, are not read. (4) The qere,
+   parameter 2, of כו״ק, קו״כ and מ:כו״ק מיוחד, through finite verified case tables for the last;
+   the one-atom main form, parameter 1, of מ:קו״כ-אם-2, as MAM-simple's `kq-trivial` has it; the
+   written atom of כתיב ולא קרי; קרי ולא כתיב gives a space and no atom. (5) `כפול` after checking
+   that `א` and `ב` give the same letters and atoms; `ד` after the same check against `ס`;
+   parameter 1 of מ:דחי and מ:צינור after the same check against parameter 2. (6) Not an
+   inventory. (7) No: note bodies are never read, and an unselected alternative is only compared
+   for layout. (8) `py/main_scan_pages.py`, hand-run, with `py/tests/test_scan_pages_index.py`'s
+   independent oracle.
+2. **`py/phonetic_mam/mam_projection.py`.** (1) The edition and combined readings that Phonetic MAM
+   transcribes, and the atom positions of the shewa and dagesh sidecar; output `Phonetic-MAM/`.
+   (2) `_KEPT_PARAMS`, the stress-helper pair, the layout, drop and space sets, the gray maqaf,
+   legarmeh, מ:קמץ, קרי ולא כתיב, the silluq template and כתיב ולא קרי; each template is validated
+   first, and an unknown one raises. (3) Parameter 1 of נוסח, מ:הערה-2, the special-letter
+   templates and the inverted nun; the note bodies are not read. (4) The qere, parameter 2,
+   of כו״ק, קו״כ and מ:כו״ק מיוחד; קרי ולא כתיב's qere without its brackets; כתיב ולא קרי gives
+   nothing; מ:קו״כ-אם-2 gives parameter 1, its pointed ketiv (F1). (5) `כפול`; `ד` and `ס` as a
+   pair, read by the edition and Sephardic readings; parameter 2 of מ:דחי and מ:צינור, as
+   `Phonetic-MAM/README.md` item 3 says. (6) Not an inventory. (7) No. (8)
+   `py/main_phonetic_mam.py export`, which the mega runs, and `check`.
+3. **`py/phonetic_mam/sds.py`, source mode.** (1) Where each shewa and dagesh mark of
+   `Sheva-dagesh-sidecar/` attaches in a raw MAM-parsed-plus verse. (2) `_SOURCE_REQUIRED_PARAMS`,
+   closed per template; an unknown template or parameter raises. (3) Active fields by
+   `_SOURCE_TEXT_FIELDS`; note bodies, metadata, the ordinary ketiv, the combined cantillation and
+   the unpointed trivial ketiv pass through verbatim. (4) Both pointed forms of מ:קו״כ-אם-2,
+   parameters 1 and 3; the qere, parameter 2, of the other ketiv/qere templates. (5) Both
+   strands, `א` and `ב`; both qamats parameters; both stress-helper parameters. (6) Yes: the table in
+   `doc/phonetic-mam-sds.md` lists every active field, and `_verify_inverse` checks it. (7) No:
+   note bodies are inert. (8) `py/main_phonetic_mam.py check` and `export`; the ports through
+   `py/main_sds_port_check.py`, run when they change.
+4. **`py/torah_breaks/projection.py`.** (1) The Torah's ketiv and qere token streams, against which
+   the scroll layouts of `Torah-breaks/` resolve. (2) Column C's division templates and gaps, and
+   the body's templates, each validated; any other raises. (3) Parameter 1 of the plain-text
+   templates; note bodies are not read. (4) Both streams: ketiv parameter 1 and qere parameter 2 of
+   a pair, with the qere-maqaf rule of Numbers 23:13, and the unpointed ketiv, parameter 2, and
+   pointed qere, parameter 3, of מ:קו״כ-אם-2. (5) The `cant-bet` strand, `ב`; `ד`; parameter 1 of
+   a stress-helper template. (6) Not an inventory. (7) No. (8) None: the data are maintained, and
+   `py/tests/test_torah_breaks.py` checks them.
+5. **`py/near_aleppo/aleppo_availability.py`.** (1) Which atoms of each verse stand on extant,
+   missing or partly extant leaves of the Aleppo Codex; output the `aleppo_availability` header of
+   each near-Aleppo dataset book. (2) `phase2._RULES`, closed, with validated key sets. (3) The
+   parameters `phase2.selected_keys` names; note bodies only as coverage clauses of
+   `_CLAUSE_KINDS`. (4) Both sides, which must agree. (5) Phase 2's edition rules. (6) Yes, both
+   sides. (7) No. (8) `py/main_near_aleppo.py`, a mega step.
+6. **`py/mb_diff_mpu/mpplus_breaks.py` and `mpplus_labels.py`.** (1) The change log's section-break
+   and division-label entries; output `gh-pages/MAM-with-doc/change-log/`. (2) In column 0, the break
+   markers, נוסח, מ:הערה-2 and מ:הערה; in column 1, מ:פסוק, נוסח and מ:עלייה; with key sets
+   from `CURRENT_PLUS_PARAM_POLICY`; any other raises. (3) A note is recognized and not compared.
+   (4) to (7) Not applicable: these columns hold no Scripture alternative. (8)
+   `py/main_diff.py mpplus`, the mega's diff-mpplus step.
+7. **`py/aliyot_hebcal/mam_labels.py`.** (1) Where MAM starts each aliyah, maftir and weekday
+   reading, compared with hebcal's; output printed by `py/main_aliyot_hebcal.py`, which writes
+   nothing. (2) מ:פסוק, נוסח and מ:עלייה, by named fields; any other raises. (3) The variant's note
+   is documentation and is not read. (4) and (5) Not applicable. (6) `_count_named` requires that
+   the dispatch found every מ:עלייה call. (7) No. (8) `py/main_aliyot_hebcal.py`, on demand only.
+8. **`py/morphhb_on_mam/mam_reader.py`.** (1) MAM's atoms beside morphhb's words, for the
+   morphhb-on-MAM study; output `morphhb-on-mam/out/`, frozen. (2) MAM-simple's documented element
+   types; any other type or place raises. (3) A scroll difference's target is read and its note
+   recorded apart. (4) Both, as a ketiv side and a qere side, each holding a trivial pair's text.
+   (5) One chosen strand of each `cant-all-three`, the caller's argument. (6) Not an inventory.
+   (7) No. (8) `py/main_morphhb_on_mam.py`, not rerun while the study is on ice.
+9. **`py/miqra_mevoar/mam_simple.py`.** (1) Which verse each row of a Miqra Mevoar Word file is,
+   by letters, and the breaks a display page shows. (2) MAM-simple's element types, closed; any
+   other raises. (3) A scroll-difference note is read only as the note of a break its target
+   holds. (4) Both, for a comparison of letters, as the docstring says. (5) Not reached in the
+   books read; `cant-all-three` would raise. (6) Not an inventory. (7) No. (8)
+   `py/main_miqra_mevoar.py`; its display pages reach Wikisource only through the bot.
+
+**Excluded, with reasons.** Not MAM or Wikisource consumers: `py/miqra_mevoar/docx_table.py` and
+its new `_para_items` (Word XML, closed); `py/yeivin_itm/character_regions.py` and
+`py/yeivin_itm/renderer.py` (the ITM adaptation); the morphhb-on-MAM study's own records,
+`page_check.py`'s `walk`, `views.py`'s `fmt`, and `align.py`, `analyze*.py`, `census.py`,
+`figures.py`, `strands.py` and `build_page.py`; `py/author_misc/morphhb_corrections_*.py` (HTML
+authoring over morphhb's corrections); `py/bhla_teaser/extract.py` and
+`py/cairo1980_copy/copy_trial.py` (copies of another checkout's committed pages; neither names a
+MAM template nor reads MAM-parsed or MAM-simple); `py/author_site/stress_helper_comparison.py`
+(authoring over its own records); `py/py_misc/vtrad.py` and `py/main_ac_gen_index_flat_annotated.py`
+(versification tables and the Aleppo index's verse shapes); `py/mb_cmn/character_sets.py` and
+`py/tests/test_transcription_character_sets.py` (character-set records);
+`py/tests/test_uxlc_numbered_atom_ownership.py` (synthetic cases);
+`py/tests/test_public_data_consumer_notices.py` (header shapes); `py/repo_util/`, `py/taamey_d/`
+and `py/subcommands/download_wikisource_intro_en.py`. Not data walkers: the Wikisource bot's
+`py/subcommands/ws_bot_*.py`, which loop over their own specification records;
+`py/miqra_mevoar/display_page.py`, `base_headings.py`, `extract.py` and `wikitext.py`, which read
+and write page text, `display_page.py` naming the strand that the Decalogue templates of Avi's pages
+set; and the accgram page modules, `maqaf_nonfinal_accents_page.py`,
+`printed_decalogue_koren_page.py`, `printed_decalogue_simanim_page.py`, `telg_doc_notes.py`,
+`ps17v14_mam_doc_notes_body.py`, `transcription_build.py` and `edition_transcription.py`, which
+read named strands of the mirrored Decalogue pages or transcriptions.
+
+**F1. The sidecar README calls a projection that gives a trivial ketiv/qere's pointed ketiv
+"MAM's qere".** **Disposition: confirmed, and put to Ben on 2026-12-11.** Restating
+the label to say what is read would choose no new policy, as C1's option A did on 2026-11-12; giving
+the edition reading parameter 3 instead would change the projection, which is Ben's decision.
+
+- **Label.** `in/sheva-dagesh-sidecar/README.md`, under "The three readings are:", defines the
+  reading `edition` as "MAM's qere, the form with the stress helper in either stress-helper
+  template, and the theoretical parameter of each qamats template." `f2bc3885` added it on
+  2026-12-03.
+- **Projection.** `py/phonetic_mam/mam_projection.py`: `_KEPT_PARAMS` gives the
+  template מ:קו״כ-אם-2 (`template_names.TRIVIAL_QERE`, MAM-simple's `kq-trivial`) its parameter 1,
+  the pointed ketiv, not parameter 3, the pointed qere. Its other choices match the label.
+- **Tracked outputs.** The label is the only text affected. `Phonetic-MAM/README.md` item 6 says
+  that Phonetic MAM has only the qere where MAM-simple has a `kq`, which excludes `kq-trivial`, so
+  the release describes itself correctly; `Sheva-dagesh-sidecar/README.md` addresses atoms by
+  path and does not use the label.
+- **Reach, measured.** MAM-parsed plus has 149 calls of מ:קו״כ-אם-2, in 134 verses. Projected
+  again with parameter 3 patched into the projection's table, in a scratch process, 149 atoms of
+  the edition reading and 4 of the `qamats-sam` reading differ, and no reading's atom count
+  changes. Six sidecar entries, all in the edition reading, stand at such atoms: Joshua 16:3 atom
+  14, 1 Samuel 21:12 atom 19, 1 Samuel 29:5 atom 13, 1 Kings 10:5 atom 6, Proverbs 22:25 atom 3
+  and Job 24:1 atom 6. Each entry's form has the pointed ketiv's letters, as the check requires:
+  at Joshua 16:3, the pointed ketiv is תֹצְאֹתָ֖ו, the pointed qere תֹצְאֹתָ֖יו, and the entry's
+  form תֹצ׈אֹתָו.
+- **Effect.** No output is wrong: a maintainer who followed the label at one of these 149 atoms
+  would write the qere's letters, and `sds.match_verse` would refuse the entry, naming both forms.
+- **Fix.** Restate the edition reading as what is read: MAM's qere, except that a trivial
+  ketiv/qere (מ:קו״כ-אם-2, MAM-simple's `kq-trivial`) gives its pointed ketiv, as MAM-simple
+  does, and כתיב ולא קרי gives nothing; with the stress-helper and qamats clauses unchanged. Only
+  the README changes; no generator reads it.
+- **Relation to earlier findings.** The same class as C1 of the entry "The 2026-11-11 maintenance
+  audit found one mislabelled projection in new or changed walkers".
+
+**Verification.** The audit wrote nothing in the repository and changed no Git state; the clone
+was clean on `main` at `6c34d709` when it began. When it ended the clone was clean at `0d0b8897`,
+whose later commits change `AGENTS.md`, the runbook and one line of Black formatting in
+`py/mb_cmn/uxlc_verse_url.py`, and touch no walker. The screens and F1's
+measurement ran as scratch scripts outside the repository, with Python's bytecode writing off.
