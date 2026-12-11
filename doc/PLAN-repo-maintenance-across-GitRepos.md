@@ -88,6 +88,42 @@ directory, not against one file in isolation. If every selected repository's rel
 fit under Codex's default 32 KiB project-document limit after a proposed trim, report the raised
 limit as a separate configuration opportunity rather than changing it.
 
+### Claude Code's own checks, `/skill-doctor` and `/doctor` — Ben runs them, report only
+
+Added 2026-12-11. Ben asked that day for a run of this runbook, "perhaps adding `/doctor` and/or
+`/skills-doctor`to that runbook (and to this run of the runbook), if you think that is
+advisable". Claude Code names the second command `/skill-doctor`. This step is Claude's; Codex
+skips it. It comes last in a run, after the AGENTS.md audit, whose trimming question it feeds.
+
+1. **What each reports.** `/skill-doctor` is a built-in command that shows what each skill costs
+   in context on every turn and how often it is used, flagging skills never invoked and plugins
+   not used recently; no other step can measure that cost. `/doctor`, alias `/checkup`, is a
+   bundled skill, so Claude carries it out in a model turn: it checks the installation (duplicate
+   or leftover installations, `PATH`, unparseable settings files, a newer release), extensions
+   against their context cost, `CLAUDE.md` content it could trim, duplicate subagent names,
+   permissions and usage, and it proposes fixes that it applies once the user confirms. Sources:
+   Claude Code's documentation, <https://code.claude.com/docs/en/commands.md>,
+   <https://code.claude.com/docs/en/skills.md> and
+   <https://code.claude.com/docs/en/troubleshoot-install.md>, read on 2026-12-11.
+2. **Ben runs them.** A model cannot run a built-in command such as `/skill-doctor`, and on
+   2026-12-11 `/doctor` was not among the skills a maintenance session could invoke. He runs
+   `/skill-doctor`, then `/doctor`, in a fresh session of their own in the desktop app's Code tab,
+   declines every fix `/doctor` offers, and gives the maintenance session both reports. Where the
+   Code tab answers that a command is not available there, the session records that, and Ben runs
+   `/context` in its place, which shows the skills' combined context cost but not their use. The
+   documented read-only shell form, `claude doctor`, is no substitute: no `claude` is on this
+   machine's `PATH`, and the documentation's troubleshooting page records that it can hang with no
+   output.
+3. **The session classifies every finding; it accepts no fix through `/doctor`.**
+   - A finding in deployed configuration, the `CLAUDE.md` wrapper, the common `AGENTS.md` body,
+     a skill or the Codex hook, is acted on, if at all, in the canonical copy in MAM-basics and
+     deployed as `dot-claude/README.md`, “Main-sourced deployment and check”, says. A fix that
+     `/doctor` applied to a deployed copy would be drift that the next deployment overwrites.
+   - Permission rules and the permission mode in `~/.claude/settings.json` are Ben's to change:
+     report each with a recommendation.
+   - Leftover installations and earlier versions join step 7's Claude cache screen.
+   - Unused skills and their context cost join the AGENTS.md audit above, report only.
+
 ## EXECUTED 2026-08-27 — the public half, and the process change the private half forced
 
 The second run of this plan. **Read this section and the 2026-08-07 one below it before acting
