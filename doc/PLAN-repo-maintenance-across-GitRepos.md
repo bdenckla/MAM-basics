@@ -53,12 +53,12 @@ Before retiring a standalone task clone, establish all of the following from tha
 4. `.git/objects/info/alternates`, when present, is accounted for, and `git count-objects -vH`
    shows whether the task clone itself has unique objects.
 
-A Codex task folder is complete, and is recycled without a further question, when no Git
-directory in it fails the standalone-clone tests, no thread in Codex's thread index that is
-neither archived nor a guardian-review sub-agent has the folder as its working directory, nothing
-in it was written for 14 days, and no tracked file in a roster repository cites a path in it that
-still exists. A folder holding ACL-locked residue waits for an elevated stage. Ben adopted this
-rule on 2026-12-11.
+A Codex task folder is complete, and is recycled without a further question, when nothing keeps
+it by name, receipt or policy, no Git directory in it fails the standalone-clone tests, no thread
+in Codex's thread index that is neither archived nor a guardian-review sub-agent has the folder as
+its working directory, nothing in it was written for 14 days, and no tracked file in a roster
+repository cites a path in it that still exists. A folder holding ACL-locked residue waits for an
+elevated stage. Ben adopted this rule on 2026-12-11 and its first condition on 2026-12-12.
 
 Also inspect Claude cache and temporary-data directories outside `Documents/Codex`, without
 assuming a fixed cache path. Report each verified cache or temporary directory by exact path and
@@ -611,12 +611,12 @@ For a dated task folder that appears complete, distinguish these cases before re
    directories can contain durable work. Verify that a directory is disposable cache data before
    retiring it, and preserve an uncertain directory.
 
-A Codex task folder is complete, and is recycled without a further question, when no Git
-directory in it fails the standalone-clone tests, no thread in Codex's thread index that is
-neither archived nor a guardian-review sub-agent has the folder as its working directory, nothing
-in it was written for 14 days, and no tracked file in a roster repository cites a path in it that
-still exists. A folder holding ACL-locked residue waits for an elevated stage. Ben adopted this
-rule on 2026-12-11.
+A Codex task folder is complete, and is recycled without a further question, when nothing keeps
+it by name, receipt or policy, no Git directory in it fails the standalone-clone tests, no thread
+in Codex's thread index that is neither archived nor a guardian-review sub-agent has the folder as
+its working directory, nothing in it was written for 14 days, and no tracked file in a roster
+repository cites a path in it that still exists. A folder holding ACL-locked residue waits for an
+elevated stage. Ben adopted this rule on 2026-12-11 and its first condition on 2026-12-12.
 
 Move only verified completed task folders to the Windows Recycle Bin, record the exact paths and
 the evidence, and leave an ambiguous task folder in place. The Recycle Bin makes a mistake

@@ -84,12 +84,12 @@ For each standalone task clone, establish all of the following:
 `.git/objects/info/alternates` can expose objects belonging to the home clone.
 `git count-objects -vH` helps distinguish objects stored by the task clone itself.
 
-A Codex task folder is complete, and is recycled without a further question, when no Git
-directory in it fails the standalone-clone tests, no thread in Codex's thread index that is
-neither archived nor a guardian-review sub-agent has the folder as its working directory, nothing
-in it was written for 14 days, and no tracked file in a roster repository cites a path in it that
-still exists. A folder holding ACL-locked residue waits for an elevated stage. Ben adopted this
-rule on 2026-12-11.
+A Codex task folder is complete, and is recycled without a further question, when nothing keeps
+it by name, receipt or policy, no Git directory in it fails the standalone-clone tests, no thread
+in Codex's thread index that is neither archived nor a guardian-review sub-agent has the folder as
+its working directory, nothing in it was written for 14 days, and no tracked file in a roster
+repository cites a path in it that still exists. A folder holding ACL-locked residue waits for an
+elevated stage. Ben adopted this rule on 2026-12-11 and its first condition on 2026-12-12.
 
 ## Completed linked worktrees
 
