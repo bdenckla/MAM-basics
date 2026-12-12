@@ -274,6 +274,7 @@ _CLIST_NOT_MY_CONCERN = [
     "witnesses in languages other than Hebrew",
     "non-Tiberian Hebrew witnesses (e.g. unpointed ones)",
     "Masorah magna and parva (other than קרי Mp)",
+    "מלא/חסר spelling differences",
     "the meaning of the text",
 ]
 _CPARA_NOT_MY_CONCERN = [
