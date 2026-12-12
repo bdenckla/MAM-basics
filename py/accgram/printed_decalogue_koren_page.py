@@ -34,14 +34,14 @@ printed-tradition choice it makes:
   * **appendix p. A38** (עליון): a note on the merged עליון Decalogue, citing רוו״ה
     (= ר' וולף היידנהיים, R. Wolf Heidenheim), directing that the First Commandment -- through
     מבית עבדים -- be read בטעם התחתון, i.e. as its own chanted verse rather than merged into the
-    long opening verse the עליון body prints.  This is the exact mirror of SimTiq's p. 83
-    side-margin note: the עליון body ends אנכי…עבדים on a revia, and the note flags the
+    long opening verse the עליון body prints.  This mirrors the side-margin note on p. 83 of
+    SimTiq: the עליון body ends אנכי…עבדים on a revia, and the note flags the
     standalone-verse (ten-commandment) alternative it declines to print.
 
 The verdict table's LAST column is issue wlc-utils#52's question asked of these four: run through accgram's
 prose checker, is Koren's accentuation grammatical, and as grammatical as the Wikisource strand
 it follows?  All four give their Wikisource strand's verdicts exactly, which for the two
-APPENDIX (עליון) Decalogues means printing the p-trad עליון's merged opening chanted verse --
+APPENDIX (עליון) Decalogues means printing the merged opening chanted verse of the p-trad עליון --
 the one the checker rejects.  So the
 p. A38 note above happens to name the alternative the checker's objection points at: read the
 First Commandment in the תחתון and the merged verse never arises.  The note argues from the count
@@ -307,7 +307,7 @@ def _body_scans() -> tuple[object, ...]:
             (
                 "The start of Koren's Exodus appendix Decalogue (p. A38), in the p-trad"
                 f" {_ELYON}. Both signal words have a",
-                *[" ", _ROM_REVIA, " — the p-trad ", _ELYON, "'s pair."],
+                *[" ", _ROM_REVIA, " — the pair for the p-trad ", _ELYON, "."],
                 " The verse runs on to the highlighted מצותי, the אנכי…מצותי span's shared end.",
             ),
             img_class="ink-on-white",
@@ -410,14 +410,14 @@ def _pa38_note_section() -> tuple[object, ...]:
         H.para(
             (
                 "The note is the mirror of the ",
-                link("Simanim Tiqqun's p. 83 side-margin note", _SIMANIM_PAGE),
+                link("side-margin note on p. 83 of the Simanim Tiqqun", _SIMANIM_PAGE),
                 ". Koren's appendix has the ",
                 _ELYON,
                 " by default — the merged, nine-verse p-trad structure, in which אנכי…עבדים ends"
                 " on a ",
                 _ROM_REVIA,
-                " rather than closing its own verse. The note flags the alternative, on רוו״ה's"
-                " authority: read the First Commandment (through מבית עבדים) in the ",
+                " rather than closing its own verse. The note flags the alternative, on the"
+                " authority of רוו״ה: read the First Commandment (through מבית עבדים) in the ",
                 _TAHTON,
                 " — i.e. as its own chanted verse (",
                 _ROM_SILLUQ_SOF_PASUQ,
@@ -844,7 +844,7 @@ def _conclusion(
         #
         # (3) 2026-11-18: the Deuteronomy appendix's line 2 had been misread as the עליון groups
         # it. Corrected (Ben's D1), that page separates יהיה from לך too, with the תחתון
-        # strands' grouping (לא־יהיה, then לך alone) but the עליון's accents and a munax on יהיה
+        # strands' grouping (לא־יהיה, then לך alone) but the accents of the עליון and a munax on יהיה
         # that no strand has. The paragraph says both pages separate it; the claim about the
         # compound still holds, since no strand splits יהיה־לך.
         H.para(

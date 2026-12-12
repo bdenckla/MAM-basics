@@ -40,6 +40,8 @@ the repository-specific reference before writing. Load only the references neede
    secondary stress, and do not infer vowels from secondary-stress placement. Treat
    stress-helper templates as choices among strands, not as a license to traverse all
    branches. Reserve `MUDGASH` and `mudgash` for literal Unicode code-point names.
+   Rephrase English possessives when ’s would attach to a Hebrew word in Hebrew letters or
+   romanization. See “Possessives of Hebrew words” in `references/terminology.md`.
    Never confuse a **shuruq**, a vav plus its shuruq dot, with the **shuruq dot** alone,
    which is not any kind of vowel; keep a **ḥolam male** and its **ḥolam male dot** apart in
    the same way.

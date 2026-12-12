@@ -318,9 +318,8 @@ unqualified "Simanim" reads as the Tiqqun by historical accident alone.
 - **The full name takes a determiner in running prose:** "the Simanim Tiqqun" or "Simanim's
   Tiqqun," never "Simanim Tiqqun has X at Y." "Simanim" is the publisher, doing a possessive's
   work. Contrast **"Koren"**, which by metonymy IS the edition's name and correctly takes no
-  determiner. Prefer the **article** whenever a genitive follows ("the Simanim Tiqqun's own
-  stance," not the double genitive), and the possessive when it parallels a neighbouring "Koren's
-  Classic Tanakh." **Exempt**, as reference tags rather than sentences: citation labels and the
+  determiner. Use “Simanim's Tiqqun” when it parallels a neighbouring “Koren's Classic Tanakh.”
+  **Exempt**, as reference tags rather than sentences: citation labels and the
   captions/headings built on them, `img alt` text, filenames, design-doc table cells.
 - **THE TEST IS WHETHER THE TWO COULD BE CONFUSED HERE, not the bare word itself** (Ben,
   2026-07-30): *"it is only critical to distinguish tiqqun from tanakh where there would be
@@ -674,6 +673,12 @@ ZWJs were in the Taamey D 1.1 work of 2026-10-28. Ben, that day: *"If you mean C
 
 Use “ungrammatical verse” as the umbrella while preserving the distinct `error`, `no_parse`,
 and `illegal_mark` statuses. Existing oddball identifiers remain compatibility identifiers.
+
+## Possessives of Hebrew words
+
+Rephrase a possessive when an English apostrophe and s would attach to a Hebrew word in Hebrew
+letters or romanization. For the Koren note, Ben chose “on the authority of רוו״ה” on 2026-12-12.
+Choose the construction that reads naturally in each sentence. Preserve literal quotations.
 
 ## Plurals of romanized Hebrew words
 
