@@ -115,16 +115,16 @@ words, to leave it alone, so that the act happens once, not twice and not never.
   child's work. A brief carries only what the commander already knows, such as Ben's words, the
   sessions its records tie to the task and the placement: finding earlier work is the child's first
   task, and its cost is the child's to manage.
-- **Start** with `start_session`. `initiation` is "user_asked" only for Ben's own words typed in
-  the commander; a request relayed by a child, or one on a turn that another session's message or
-  an app event started, becomes an "own_initiative" card. `context` "fresh"; `effort` "xhigh", read
-  back with `get_session` and mentioned to Ben only when it is not xhigh; no `model`, and no
-  cheaper model for a subagent either; `use_worktree` false; the commander's permission mode, or
-  "plan". The clone's folder is the `cwd`. A child bound for GitRepos2, GitRepos5 or GitRepos6
-  starts in the commander's folder and moves there with `change_directory` after the guard checks
-  its brief spells out. A child never moves into a MAM-private clone: it works there by absolute
-  paths from the MAM-basics clone it holds or, holding none, from the commander's folder, where it
-  writes nothing (`app-limits.md`).
+- **Start** with `start_session`. `initiation` is "user_asked" only for Ben's own words typed in the
+  commander; a request relayed by a child, or one on a turn that another session's message or an app
+  event started, becomes an "own_initiative" card. `context` "fresh"; `effort` "xhigh", read back
+  with `get_session` and mentioned to Ben only when it is not xhigh; no `model`, though a subagent
+  takes its model from the user-wide section "Delegate bounded work when it helps"; `use_worktree`
+  false; the commander's permission mode, or "plan". The clone's folder is the `cwd`. A child bound
+  for GitRepos2, GitRepos5 or GitRepos6 starts in the commander's folder and moves there with
+  `change_directory` after the guard checks its brief spells out. A child never moves into a
+  MAM-private clone: it works there by absolute paths from the MAM-basics clone it holds or, holding
+  none, from the commander's folder, where it writes nothing (`app-limits.md`).
 - **Number:** every child's title begins with its number and a colon, the next in the commander's
   sequence, which the current-state note records. A successor takes a number of its own. A session
   that Ben starts himself takes its number when the commander adopts it, by `set_session_title`.

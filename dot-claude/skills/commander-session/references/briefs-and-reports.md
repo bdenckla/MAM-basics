@@ -130,8 +130,12 @@ section "Task prompts and handoffs" and carries, in this order:
   "max"?" The same day, of a report line saying that a session had started at max effort: "I
   consider that self-talk. Great that you took my instructions to heart, but you don't have to
   reassure me."
-- **No cheaper model.** Ben, 2026-10-30: "for someone with a subscription model (as opposed to API
-  pricing) I don't see why one would ever use Haiku."
+- **No cheaper model, except for a Claude Code subagent.** Ben, 2026-10-30: "for someone with a
+  subscription model (as opposed to API pricing) I don't see why one would ever use Haiku." A Claude
+  Code subagent takes its model from the user-wide section "Delegate bounded work when it helps":
+  one that only searches, reads or fetches runs on Sonnet. Ben approved that rule on 2026-12-12, as
+  decision 3A of session 230's instruction trims: "Follow all of your recommendations and let's be
+  done with this."
 - **Research before a start stops at placement.** Ben, 2026-11-07, of the research done before one
   start: "to me that is a bit beyond your brief, but I guess is okay." He approved the rule the
   same day: "Yes, add it". On 2026-12-10, asking whether the commander's "preplanning" before a
