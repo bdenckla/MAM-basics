@@ -367,7 +367,10 @@ Sessions have one context threshold, about 80% of the context window (Ben, 2026-
 giving more work to a session that already exists, read how full its context window is: past the
 threshold, the work goes to a fresh session instead. A session that finds itself past the threshold
 with substantial work left does not wait to be told: it writes a standalone handoff and asks for a
-fresh session to continue, through its commander when it has one.
+fresh session to continue. A Codex session asks through its commander when it has one. A
+Claude Code session asks Ben in its own session and, when he says so, starts the fresh session
+itself at top level; the fresh session takes over its predecessor's checkouts and tells the
+commander, if there is one, that it continues the work (Ben, 2026-12-12).
 
 ## Final messages begin with one H1 report heading
 

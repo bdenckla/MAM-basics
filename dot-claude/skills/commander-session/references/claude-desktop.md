@@ -67,8 +67,9 @@ something, never from memory:
 
 - **`list_sessions`** gives each session's folder, whether it runs, and which sessions the
   commander started. A session in plan mode is a reader; any other session in a clone is its
-  writer until it reports done or releases the clone under rule 7. The unit of occupancy is a
-  task: a chain of top-level sessions holds its clone from its first phase to its last.
+  writer until it reports done, releases the clone under rule 7 or hands it to its successor
+  ("Successors"). The unit of occupancy is a task: a chain of top-level sessions holds its clone
+  from its first phase to its last.
 - **Git, read-only:** `git -C <clone> status --porcelain` and
   `git -C <clone> log origin/main..main`. A dirty tree or unpushed commits mean the clone is not
   free, whoever left them. In Codex's forests, read with `git --no-optional-locks status`, or read
@@ -126,12 +127,13 @@ words, to leave it alone, so that the act happens once, not twice and not never.
   MAM-private clone: it works there by absolute paths from the MAM-basics clone it holds or, holding
   none, from the commander's folder, where it writes nothing (`app-limits.md`).
 - **Number:** every child's title begins with its number and a colon, the next in the commander's
-  sequence, which the current-state note records. A successor takes a number of its own. A session
-  that Ben starts himself takes its number when the commander adopts it, by `set_session_title`.
-- **Brief:** a file in the state folder, written as `briefs-and-reports.md` says, by the commander
-  or, for a successor, by the child whose work it continues. Ben's words reach it only by script,
-  and after the start the commander checks every line of the brief and of Ben's words against the
-  child's first prompt.
+  sequence, which the current-state note records. A successor takes a number of its own when the
+  commander records it, and a session that Ben starts himself when the commander adopts it, each
+  by `set_session_title`.
+- **Brief:** a file in the state folder, written by the commander as `briefs-and-reports.md` says;
+  a successor's brief is written instead by the child whose work it continues ("Successors"). Ben's
+  words reach a brief only by script, and after each start of its own the commander checks every
+  line of the brief and of Ben's words against the child's first prompt.
 - **Nesting:** a single-session task stays nested under the commander, the opposite of the
   `top-level-sessions` skill, because nesting is what makes the app send the commander a turn-end
   note; a child that must outlive the commander is detached deliberately. A multi-phase plan runs
@@ -164,8 +166,17 @@ words, to leave it alone, so that the act happens once, not twice and not never.
   the one threshold of the user-wide section "Delegate bounded work when it helps". Before giving
   any session more work, read its context with `get_usage`; past the threshold, the work goes to a
   fresh session. When a child past the threshold asks Ben something, the discussion and the
-  resulting work go to a fresh session, briefed by that child as `briefs-and-reports.md` says of a
-  successor's brief.
+  resulting work go to a fresh session, which that child briefs and starts as its successor.
+- **Successors:** a child past the threshold with substantial work left writes its successor's
+  brief and asks Ben in its own session for a fresh session, keeping its clones meanwhile; when he
+  says so, the child starts the successor itself with `top-level-sessions`, so that archiving the
+  child never archives the successor (`briefs-and-reports.md`, item 9's rule "Context"). The
+  successor inherits the child's clones and tells the commander so in one SendMessage; the child
+  sends the commander nothing. The commander starts nothing and checks neither the brief nor the
+  successor's first prompt: it records the successor as the writer of those clones, with its
+  brief's path, and gives it its number. It tracks the successor by its messages, not with
+  `list_events`, and checks the clones only when the work ends, when the successor, or a successor
+  of its own, reports done ("Verify").
 
 ## Restarts
 

@@ -50,12 +50,21 @@ section "Task prompts and handoffs" and carries, in this order:
    - **An open decision** is put to Ben once, not carried from report to report.
    - **Release while waiting,** allocation rule 7 in `claude-desktop.md`, in full.
    - **Context:** past the context threshold (`claude-desktop.md`, "Context") with substantial work
-     left, the child writes its successor's brief into the shared notes folder the app names in
-     each child's prompt, stops, and asks the commander by SendMessage to start the successor, as
-     the user-wide section "Delegate bounded work when it helps" says. The successor's brief states
-     the task as it now stands and quotes Ben's words to the child, copied by script, and copies by
-     script the guard, integration, checks, rules and report of the child's own brief, changed only
-     where its work changed them.
+     left, the child writes its successor's brief as a standalone file in the shared notes folder
+     the app names in each child's prompt and asks Ben in its own session for a fresh session, as
+     the user-wide section "Delegate bounded work when it helps" says, keeping its clones for the
+     successor meanwhile instead of releasing them under rule 7. The successor's brief names the
+     child, by title and id, as its author; states the task as it now stands; quotes Ben's words to
+     the child, copied by script; hands over the child's clones, each with its state when the child
+     last checked it and the time of that check; points to a frozen copy, made by script, of any
+     report or plan the successor carries on; and copies by script the guard, integration, checks,
+     rules and report of the child's own brief, changed only where its work changed them. Its guard
+     expects the child as the only other session in the clone. When Ben says so, the child starts
+     the successor itself as a top-level session with the `top-level-sessions` skill, titled without
+     a number and with a prompt that names the brief's path and quotes none of Ben's words, and
+     stops writing. The child sends the commander nothing: the successor inherits the child's clones
+     and, once its guard passes, tells the commander in one SendMessage that it continues the
+     child's work, naming its brief's path.
    - **Credentials:** Git and `gh` get no chance to ask for them: `GIT_TERMINAL_PROMPT=0`,
      `GCM_INTERACTIVE=never`, `GIT_SSH_COMMAND=ssh -o BatchMode=yes` and `GH_PROMPT_DISABLED=1`.
    - **Standing rules:** no history rewrite, no force-push, no amend; PowerShell 7, with no `sed`
@@ -91,11 +100,9 @@ section "Task prompts and handoffs" and carries, in this order:
 - **An outward act that two children could take** gets one owner; the other child's brief tells it,
   in so many words, to leave the act alone.
 - **A successor's brief,** for a fresh session that continues a child's work or carries out what
-  Ben decided on the child's page, is written by that child, which knows the work, as item 9's rule
-  "Context" says. The commander copies it by script into the state folder, adds its origin and
-  placement and any words of Ben's about the work typed in the commander, reads it through and
-  starts the successor, which gets the clones the child releases to it and a frozen copy, made by
-  script, of any report or plan it carries on.
+  Ben decided on the child's page, is written by that child, which knows the work, and the child
+  starts the successor itself, as item 9's rule "Context" says. The commander records the successor
+  as `claude-desktop.md`, "Successors", says.
 
 ## Ben's words reach a brief only by script
 
@@ -175,6 +182,14 @@ section "Task prompts and handoffs" and carries, in this order:
 - **A successor's brief is written by the child it continues.** Ben, 2026-12-11, approving the
   recommendations of a session that had found that 31 of the commander's 37 starts in one day
   continued a child's work: "I concur with your recommendations for D1 to D4".
+- **A child starts its own successor, which inherits the child's clones.** Ben, 2026-12-12, asking
+  how to bring his token use back under control: "Perhaps "continuation sessions" could interact
+  much more lightly with the commander, merely telling them of their existence, since they don't
+  really constitute a new challenge to resource management which is the main thing the commander is
+  for (e.g. if session S had clone C allocated to it, it seems safe for session S's successor to
+  assume that the allocation automatically passes to it, as long as the commander is informed)?" He
+  answered T2 on the commander's decision page the same day: "T2A: "Shall a continuation session
+  inherit its predecessor's clones and start without the commander's card?" yes"
 - **One owner for each outward act.** Ben, 2026-10-31, after one child offered to file an issue
   that another child had already drafted: "I'm concerned that we have some cross-session
   responsibility, which could result in double-issue filing or zero-issue filing"

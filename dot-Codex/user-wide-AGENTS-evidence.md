@@ -48,6 +48,15 @@ Ben approved the move on 2026-12-12, to shorten what every session loads.
 > that had planned to carry on through sub-agents: "Why do I keep on having to manage this, i.e.
 > why didn't you come up with this yourself, at this obvious (to me) juncture?"
 
+> Ben, 2026-12-12, asking how to bring his token use back under control: "Perhaps "continuation
+> sessions" could interact much more lightly with the commander, merely telling them of their
+> existence, since they don't really constitute a new challenge to resource management which is the
+> main thing the commander is for (e.g. if session S had clone C allocated to it, it seems safe for
+> session S's successor to assume that the allocation automatically passes to it, as long as the
+> commander is informed)?" He chose T2A on the commander's decision page the same day: "T2A: "Shall
+> a continuation session inherit its predecessor's clones and start without the commander's card?"
+> yes"
+
 ## Final messages begin with one H1 report heading
 
 > Ben, 2026-12-05: "Don't say a session can be archived until its follow-up has been started, or
