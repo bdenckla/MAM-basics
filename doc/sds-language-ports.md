@@ -121,7 +121,7 @@ Freeze clean input/code HEAD and regenerate, rather than recycling an older gold
 
 ```sh
 sds_input_rev=$(git rev-parse HEAD)
-.venv/bin/python py/main_phonetic_mam.py sds-golden --all-books --format source-v2 --source-revision "$sds_input_rev" --sidecar-revision "$sds_input_rev" --output-dir .novc/sds-ports
+.venv/bin/python py/main_phonetic_mam.py sds-golden --all-books --source-revision "$sds_input_rev" --sidecar-revision "$sds_input_rev" --output-dir .novc/sds-ports
 node js/check-sds-golden.mjs .novc/sds-ports/sds-golden-v2.ndjson Sheva-dagesh-sidecar
 .venv/bin/python py/main_sds_port_check.py --port java --golden .novc/sds-ports/sds-golden-v2.ndjson --sidecar-dir Sheva-dagesh-sidecar --require-corpus --check-errors
 ```

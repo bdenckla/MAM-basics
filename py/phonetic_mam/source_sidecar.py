@@ -201,12 +201,13 @@ def _verse_failures(verse, bundle):
     return failures
 
 
-def validate_complete_sidecar(*, sidecar_dir=None):
-    """Check the maintained file set and match every entry to source Scripture.
+def iter_marked_verses(*, sidecar_dir=None):
+    """Check the maintained file set and yield each raw verse with SDS's marked copy.
 
     Every entry that no longer matches MAM-parsed plus is reported, with its
-    verse, its address, its stored form and MAM's current form, before the
-    check fails. Any other error stops the check where it occurs.
+    verse, its address, its stored form and MAM's current form, after the last
+    verse and before the iteration fails; a verse with such an entry is not
+    yielded. Any other error stops the iteration where it occurs.
     """
     directory = source_directory() if sidecar_dir is None else sidecar_dir
     expected = {file_name(bk24id) for bk24id in bib_locales.ALL_BK24_IDS}
@@ -217,10 +218,18 @@ def validate_complete_sidecar(*, sidecar_dir=None):
     failures = []
     for verse, bundle in iter_verses(sidecar_dir=directory, failures=failures):
         try:
-            sds.apply_sds(verse, bundle)
+            marked = sds.apply_sds(verse, bundle)
         except sds.SDSError:
             found = _verse_failures(verse, bundle)
             if not found:
                 raise
             failures.extend(found)
+            continue
+        yield verse, marked
     sds._require(not failures, "source sidecar mismatch:\n" + "\n".join(failures))
+
+
+def validate_complete_sidecar(*, sidecar_dir=None):
+    """Check the maintained file set and match every entry to source Scripture."""
+    for _ in iter_marked_verses(sidecar_dir=sidecar_dir):
+        pass

@@ -8,7 +8,7 @@ import sys
 import threading
 import time
 
-from mb_cmn import bib_locales, paths, provenance
+from mb_cmn import paths, provenance
 from phonetic_mam import display_schema, example_display
 
 _ADAPTER_RELATIVE_PATH = Path("al-hatorah/py/main_phonetic_mam_source.py")
@@ -87,14 +87,13 @@ class _PipeReads:
         self._stream = stream
         self._thread = None
 
-    def read(self, deadline, size=-1, *, line=False):
+    def read(self, deadline):
         """What the read returns, or None if the deadline passes first."""
-        read = self._stream.readline if line else self._stream.read
         outcome = []
 
         def run():
             try:
-                outcome.append(read(size))
+                outcome.append(self._stream.read())
             except Exception as error:  # Raised again in the caller's thread.
                 outcome.append(error)
 
@@ -139,23 +138,6 @@ class _Watchdog:
 
     def cancel(self):
         self._timer.cancel()
-
-
-def _adapter_error(process, watchdog, stderr, failure):
-    """The release error for a failed streaming run, with its status and stderr tail."""
-    if process.poll() is None:
-        process.kill()
-    status = process.wait()
-    watchdog.ended()
-    if watchdog.fired:
-        failure = (
-            f"source adapter exceeded its {_ADAPTER_TIME_LIMIT_SECONDS}-second limit"
-            " and was stopped"
-        )
-    tail = stderr.text(watchdog.deadline)
-    return display_schema.PublicReleaseError(
-        f"{failure} (exit status {status}); its stderr ended with:\n{tail}"
-    )
 
 
 def _stop(process, watchdog, stdout, stderr):
@@ -227,69 +209,12 @@ def _adapter_command(operation):
     return root, command, environment
 
 
-def iter_adapter_books(operation, book_ids=None):
-    """Stream the closed book or marks operation through the bounded subprocess."""
-    display_schema.require(operation in ("books", "marks"), "unknown book operation")
-    expected = tuple(bib_locales.ALL_BK39_IDS if book_ids is None else book_ids)
-    display_schema.require(
-        bool(expected)
-        and len(set(expected)) == len(expected)
-        and all(book in bib_locales.ALL_BK39_IDS for book in expected),
-        "unknown or duplicate requested book",
-    )
-    root, command, environment = _adapter_command(operation)
-    for book in expected:
-        command.extend(("--book39", book))
-    with subprocess.Popen(
-        command,
-        cwd=root / "al-hatorah",
-        env=environment,
-        stdin=subprocess.DEVNULL,
-        stdout=subprocess.PIPE,
-        stderr=subprocess.PIPE,
-        text=True,
-        encoding="utf-8",
-    ) as process:
-        stdout = _PipeReads(process.stdout)
-        stderr = _StderrTail(process.stderr)
-        watchdog = _Watchdog(process)
-        try:
-            for book_id in expected:
-                line = stdout.read(watchdog.deadline, _MAX_BOOK_CHARS + 1, line=True)
-                if not (line and len(line) <= _MAX_BOOK_CHARS and line.endswith("\n")):
-                    raise _adapter_error(
-                        process,
-                        watchdog,
-                        stderr,
-                        "source adapter ended early or exceeded its book limit",
-                    )
-                value = json.loads(
-                    line,
-                    object_pairs_hook=_unique_object,
-                    parse_constant=_reject_constant,
-                )
-                display_schema.require(
-                    isinstance(value, dict) and value.get("book") == book_id,
-                    "adapter book sequence differs",
-                )
-                yield value
-            # A read past the deadline returns None and passes this check: the
-            # watchdog has fired by then, and the next check names the limit.
-            display_schema.require(
-                not stdout.read(watchdog.deadline, 1), "unexpected adapter output"
-            )
-            if process.wait() != 0 or watchdog.fired:
-                raise _adapter_error(process, watchdog, stderr, "source adapter failed")
-        finally:
-            _stop(process, watchdog, stdout, stderr)
-
-
 def source_test_pages():
     """Parse the adapter's five rendered pages through the public-only parser."""
     root, command, environment = _adapter_command("test-pages")
-    # Both pipes are read as bytes: _tail_text decodes stderr with "replace", as the
-    # streaming run does, and stdout is decoded strictly only after a clean exit, so
-    # that output that is not UTF-8 raises a UnicodeDecodeError.
+    # Both pipes are read as bytes: _tail_text decodes stderr with "replace", and
+    # stdout is decoded strictly only after a clean exit, so that output that is
+    # not UTF-8 raises a UnicodeDecodeError.
     with subprocess.Popen(
         command,
         cwd=root / "al-hatorah",

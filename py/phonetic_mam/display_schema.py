@@ -13,9 +13,10 @@ of a dual-cantillation template has alone carries that strand's label.
 import re
 
 from mb_cmn import bib_locales
-from phonetic_mam.sds import LAYOUT_MARKERS
 
 SCHEMA_ID = "phonetic-mam-public-v1"
+# The labels of a projected verse's layout elements, which the release's marker rows hold.
+LAYOUT_MARKERS = ("מ:פסק", "סס", "פפ", "ססס", "פפפ")
 PRONUNCIATIONS = ("sephardic", "ashkenazic")
 READING_LABELS = (
     "קמץ-ד",

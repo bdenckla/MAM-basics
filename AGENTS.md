@@ -212,9 +212,9 @@ their zone. `py/tests/test_explicit_time_zones.py` enforces the mechanical rule.
 A code path that depends on MAM-private reads it unconditionally. Every other code path must
 fail loudly if it unexpectedly needs MAM-private; it must not probe for the private tree only
 when particular data happens to require it. Use `py/mb_cmn/paths.py`'s required-sibling helpers.
-Phonetic MAM's hand-run `import-sidecar` and `export-examples` commands read private inputs
-through a read-only subprocess. The Phonetic MAM exporter reads MAM-parsed plus and both
-maintained sidecars. The BHLA teaser's generator, `py/main_bhla_teaser.py`, reads the BHLA
+Phonetic MAM's hand-run `export-examples` command reads private inputs through a read-only
+subprocess. The Phonetic MAM exporter reads MAM-parsed plus and the source-shaped shewa and
+dagesh sidecar. The BHLA teaser's generator, `py/main_bhla_teaser.py`, reads the BHLA
 reader's checked pages. The Cairo trial's copier, `py/main_cairo1980_copy.py`, reads
 the trial's committed pages and its
 image cache.

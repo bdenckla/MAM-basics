@@ -139,9 +139,9 @@ An entry is keyed by its location alone. An atom that starts before a
 template with alternatives (dual cantillation, qamats variants, stress-helper
 choices or trivial ketiv/qere) and continues into it has one version for each
 branch, all at that location, so the entry's form must match every version.
-The rules apply to each atom without an entry. The
-[rule and dependency definitions](../in/sheva-dagesh-sidecar/README.md#rules)
-are shared with the projected sidecar.
+The rules apply to each atom without an entry. The source-shaped sidecar's
+README gives the [rules](../Sheva-dagesh-sidecar/README.md#rules) and the
+[dependencies](../Sheva-dagesh-sidecar/README.md#dependencies).
 
 `SDSError` (a `ValueError` in Python and an `Error` in JavaScript) reports
 invalid verse or sidecar shapes, a sidecar for a different verse, unknown
@@ -206,17 +206,6 @@ and exact code points in every string, including ineligible fields. Preserve
 combining-mark order through decoding, serialization and comparison. Report
 a difference with the verse identity, the path to the field and its
 code-point offset.
-
-### Projected NDJSON v1
-
-Use `--format projected-v1` to generate `sds-golden-v1.ndjson` and select a
-projected sidecar with `--sidecar-dir` if needed. This output uses the
-`mam-sds-golden-v1` schema and verse cases keyed by book, chapter, verse and
-reading. Each case carries `edition_reading`, the generic `projected`
-elements, and `expected` text strings. The legacy Python function is
-`apply_projected_sds(projected_verse, entries, edition_reading=...)`.
-The [projected sidecar](../in/sheva-dagesh-sidecar/README.md) defines the
-edition, combined and Sephardic qamats positions.
 
 Keep the manifest's attribution with the data. The generic and annotated forms
 are derivatives of MAM. MAM's CC-BY-SA 4.0 and Hebrew Wikisource attribution

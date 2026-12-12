@@ -1,4 +1,4 @@
-"""Build the display release from MAM-parsed plus and the maintained sidecar."""
+"""Build the display release from MAM-parsed plus and the source-shaped sidecar."""
 
 import os
 from pathlib import Path
@@ -10,9 +10,8 @@ from phonetic_mam import (
     display_input,
     display_projection,
     display_schema,
+    marked_projection,
     release,
-    sheva_dagesh_sidecar,
-    source_sidecar,
     strand_layouts,
 )
 from phonetic_mam.core import dualcant_prepare
@@ -35,13 +34,11 @@ def replace_bytes(path, payload):
 def export_release():
     """Replace the release books after the inputs and every book pass validation.
 
-    The inputs include both shewa/dagesh sidecars: the projected one, which the
-    release applies, and the source-shaped one, which SDS clients apply to
-    MAM-parsed plus. Both must match MAM before anything is written.
+    SDS marks MAM-parsed plus from the source-shaped sidecar, every entry of
+    which must match MAM before anything is written.
     """
     release.read_examples()
-    books = sheva_dagesh_sidecar.validate_complete_sidecar(apply_marks=True)
-    source_sidecar.validate_complete_sidecar()
+    books = marked_projection.marked_books()
     layouts = strand_layouts.read(paths.mam_parsed_plus_dir())
     marker_labels = display_corrections.read()["marker_labels"]
     payloads = {}

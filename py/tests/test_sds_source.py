@@ -1,4 +1,4 @@
-"""Check source-shaped SDS against MAM's schema and the projected edition.
+"""Check source-shaped SDS against MAM's schema and MAM-parsed plus.
 
 The sidecar's files are checked against MAM-parsed plus's, name by name and book
 by book.
@@ -12,9 +12,8 @@ import re
 
 from mb_cmn import bib_locales, mam_bknas_and_std_bknas, paths
 from mb_cmn import template_names as names
-from mb_cmn.minirow import MinirowExt
 from mpplus import mpplus_slh_words
-from phonetic_mam import mam_projection, sds, sheva_dagesh_sidecar, source_sidecar
+from phonetic_mam import sds, source_sidecar
 
 
 def test_portable_source_schema_tracks_mam_parsed_plus():
@@ -229,18 +228,10 @@ def test_source_sidecar_files_pair_with_mam_parsed_plus():
         assert sidecar_books == plus_books, name
 
 
-def _projected_verses():
-    for _, _, marked in sheva_dagesh_sidecar.iter_checked_books(apply_marks=True):
-        yield from marked
-
-
-def test_source_decoder_preserves_raw_verses_and_matches_projected_edition():
+def test_source_decoder_preserves_raw_verses():
+    """SDS leaves its input intact and supplies only the two distinctions in E."""
     checked = 0
-    for (raw, bundle), (bcvt, generic, expected, _) in zip(
-        source_sidecar.iter_verses(), _projected_verses(), strict=True
-    ):
-        book, chapter, verse = bib_locales.bcvt_get_bcv_triple(bcvt)
-        assert (raw["book"], raw["chapter"], raw["verse"]) == (book, chapter, verse)
+    for raw, bundle in source_sidecar.iter_verses():
         before = json.dumps(raw, ensure_ascii=False)
         result = sds.apply_sds(raw, bundle)
         assert json.dumps(raw, ensure_ascii=False) == before
@@ -249,9 +240,5 @@ def test_source_decoder_preserves_raw_verses_and_matches_projected_edition():
         }
         assert raw["row"][:2] == result["row"][:2]
         _verify_inverse(raw["row"][2], result["row"][2])
-        if not bib_locales.has_dualcant(bcvt):
-            row = MinirowExt(*(tuple(c) for c in result["row"]), ())
-            reprojected, _ = mam_projection.project_verse(bcvt, row)
-            assert reprojected == expected, (bcvt, generic, reprojected, expected)
-            checked += 1
+        checked += 1
     assert checked
