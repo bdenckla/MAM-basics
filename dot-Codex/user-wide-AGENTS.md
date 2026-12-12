@@ -11,7 +11,10 @@ Never edit a live copy of this body, the Claude wrapper or a skill. The canonica
 in MAM-basics: `dot-Codex/user-wide-AGENTS.md`, `dot-claude/user-wide-CLAUDE.md`,
 `dot-claude/skills/` with `dot-claude/shared-skills.txt`, and `dot-Codex/skills/`.
 `dot-claude/README.md`, “Main-sourced deployment and check”, and `dot-Codex/README.md` hold
-the deployment procedure and its Claude cloud-session exception.
+the deployment procedure and its Claude cloud-session exception. Evidence that this body
+no longer carries, such as Ben's words behind a rule or the history a rule replaced, is in
+MAM-basics' `dot-Codex/user-wide-AGENTS-evidence.md`, under this body's section headings; that
+file is not deployed.
 
 ## Memory retirement
 
@@ -72,13 +75,10 @@ choice requiring judgment remains Ben's decision.
 ## Clone forests and portable work
 
 A **forest** holds a full independent clone of every repository in the declared workspace
-roster, under canonical names with matching origins. Each machine's `$HOME/GitRepos` is its
-**primary forest**, distinguished by being created first. Optional **secondary forests** are
-`GitRepos<N>`, for integers N at least 2, directly in the account home or directly at the root
-of a local fixed drive, one forest to a number on each machine; on Ben's Windows machine,
-GitRepos5 and GitRepos6 are `D:/GitRepos5` and `D:/GitRepos6`, on an external drive.
-No machine or forest is globally primary. MAM-basics' `in/repo_maintenance_policy.json`,
-`clone_forests`, declares this layout.
+roster, under canonical names with matching origins: a machine's `$HOME/GitRepos`, its primary
+forest, or a numbered secondary forest, `GitRepos<N>`. No machine or forest is globally primary.
+MAM-basics' `in/repo_maintenance_policy.json`, `clone_forests`, declares the layout, and
+MAM-basics' `doc/clone-forests.md` says where a numbered forest may live.
 
 Every full clone has its own Python environments. Corresponding environments use the same
 tracked `requirements.txt` and `constraints.txt` at the same commit; installed versions do not
@@ -108,27 +108,20 @@ Git for Windows reads the first bytes of each file it describes, a `.exe` apart,
 the file is executable, so its `ls -l`, `ls -F`, `ls --color`, `stat` and `du` download every
 online-only OneDrive file they reach. List a OneDrive folder only with PowerShell 7's
 `Get-ChildItem` or `Get-Item`, which take names, sizes and attributes from the folder without
-opening a file. On 2026-12-09 one session's `ls -la` of the Simanim Tiqqun's scans downloaded 469
-files, 3.45 GiB, in four minutes. Ben, 2026-12-09: "try to figure out what session was responsible
-for the massive Simanim download from `ls.exe`"
+opening a file, as an incident of 2026-12-09 showed.
 
 **Each forest has one owning agent**, by Ben's decision of 2026-10-20, so that Claude and Codex
 need not coordinate checkouts with each other. Claude owns `$HOME/GitRepos`, `$HOME/GitRepos2`,
 `D:/GitRepos5` and `D:/GitRepos6`. Codex owns `$HOME/GitRepos3` and, when it needs another
 place, `$HOME/GitRepos4`, which Codex may create. Only a forest's owner edits, commits, runs
 generators or synchronizes clones there, including through a linked worktree whose home clone is
-there; either agent may read any forest. Work already under way in the other agent's forest on
-2026-10-20 finishes there, pushes its work and leaves each clone it used clean on `main`.
+there; either agent may read any forest.
 
-**A full clone is the default checkout.** Ben's preference, 2026-10-20: work, including a session
-started for separate or parallel work, runs in a full clone in a forest its agent owns rather
-than in a new linked worktree. Worktrees remain permitted; in Ben's words, "managing their
-growth, i.e. deleting them, is proving too taxing." On 2026-11-20 Ben gave Claude two more
-forests: “create a GitRepos5 and a GitRepos6 on the 'D' (D:) drive, and assign/allocate them to
-Claude. So Claude will now have 4 "clone forests" (GitRepos instances) to choose from”. A Claude
-session that needs to write while all of Claude's forests are in use runs as a cloud session
-where the task can run in the cloud, which Ben called "usually … an even better alternative than
-a worktree" (2026-10-20); otherwise it may use a linked worktree.
+**A full clone is the default checkout** (Ben, 2026-10-20): work, including a session started
+for separate or parallel work, runs in a full clone in a forest its agent owns rather than in a
+new linked worktree. Worktrees remain permitted. A Claude session that needs to write while all
+of Claude's forests are in use runs as a cloud session where the task can run in the cloud;
+otherwise it may use a linked worktree.
 
 ## Linked worktrees
 
@@ -196,22 +189,11 @@ user-explicit verification requirements take precedence.
 
 ## Load task-specific skills
 
-- Load `github-issues` for every issue operation or citation audit. Every state change also gets
-  an agent-written dated comment explaining why. Do not file or offer to file an issue for an
-  idea Ben did not ask to pursue.
-- Load `hebrew-prose` before writing, editing, or reviewing prose about Hebrew accentuation or
-  cantillation. Load the repository-specific reference when the skill names one.
-- Load `mam-repository-topology` before GitRepos setup or synchronization, repository
-  maintenance, clone retirement, redirect-host work, or decisions about evacuated repositories
-  and sibling locations.
-- Load `mam-wikisource-refresh` when Ben asks to download, update, or refresh MAM book data from
-  Hebrew Wikisource, and after a live Wikisource bot run that changes tracked book data.
-- Load `codex-worktree-tasks` for ordinary Codex-managed worktree setup, task creation, handoff,
-  recovery, or archival.
-- Load `prune-Codex-state` only when Ben asks to review Codex plan files. The skill
-  requires explicit confirmation before deleting anything.
-- Load `verse-links` whenever Ben asks for links for a verse or atom; the skill runs the
-  repository generator rather than constructing URLs by hand.
+Load a skill before the work its description names: the descriptions are the routing, and this
+body does not repeat them. Load `prune-Codex-state` only when Ben asks to review Codex plan
+files. Two issue rules hold even before `github-issues` loads: every change to an issue's state
+gets an agent-written dated comment explaining why, and no session files or offers to file an
+issue for an idea Ben did not ask to pursue.
 
 ## Shell, scripts, and file operations
 
@@ -230,9 +212,8 @@ control flow are not. Prefer `git -C <path>` to changing directories as part of 
 command.
 
 On Windows, run agent shell commands in PowerShell 7, not Git Bash or another POSIX emulation
-layer. Git Bash can quietly give a wrong answer where PowerShell uses the Windows setting
-directly: `TZ=America/New_York date` prints UTC because Git Bash does not recognize that zone
-name. Read New York time with
+layer, which can quietly give a wrong answer where PowerShell uses the Windows setting
+directly. Read New York time with
 `[System.TimeZoneInfo]::ConvertTimeBySystemTimeZoneId([DateTime]::UtcNow, 'Eastern Standard Time')`,
 and state the zone with every clock time. A POSIX shell remains correct in a Linux cloud
 session.
@@ -240,12 +221,9 @@ session.
 Never call a PDF unreadable merely because a PDF tool is missing. Claude Code's Read tool reads
 a small PDF whole, page images included, when it is not given `pages`; given `pages`, it needs
 poppler's `pdftoppm`. When `pdftoppm` is missing, or an agent has no tool that shows a PDF's
-pages, render the pages to PNG files with MAM-basics' `misc/render-pdf-pages-windows.ps1` and
-read the PNGs; install nothing for this. The script uses Windows' built-in PDF renderer, whose
-Windows Runtime types PowerShell 7 cannot load, so the script runs under Windows PowerShell 5.1,
-an exception to the PowerShell 7 rule above. Any MAM-basics clone's copy works, and
-`-Pages 1-5` renders only those pages:
-`powershell.exe -NoProfile -File $HOME/GitRepos/MAM-basics/misc/render-pdf-pages-windows.ps1 -PdfPath <pdf> -OutDir <new directory>`.
+pages, render the pages to PNG files with MAM-basics' `misc/render-pdf-pages-windows.ps1`,
+which runs under Windows PowerShell 5.1 as its header says, and read the PNGs; install nothing
+for this.
 
 Write explicit UTF-8 with declared line endings; repository attributes and external-format
 exceptions govern rather than an unconditional all-files-LF rule.
@@ -373,6 +351,10 @@ out of the root agent's context. Sub-agents may work in parallel or hand a later
 sub-agent. Tell Ben when delegation starts and what each sub-agent owns. Do not delegate merely to
 satisfy a quota; keep tightly coupled work local when coordination would cost more than it saves.
 
+Claude Code only: a sub-agent that only searches, reads or fetches and reports what it found
+runs on Sonnet, so its Agent call passes `model: "sonnet"`, unless its agent type's definition
+already names a model. A sub-agent that judges, reviews or writes keeps the session's model.
+
 The root agent remains the orchestrator. The root agent defines scope, collects and reconciles
 sub-agent results, verifies material claims before adopting them, owns integration, and owns the
 final answer. Within any one checkout, only one agent writes, stages or commits at a time. A
@@ -381,21 +363,11 @@ checkouts as well. Delegate read-only investigation freely; if concurrent agents
 the agents separate verified checkouts. A sub-agent never stages or commits another agent's
 unfinished files.
 
-Sessions have one context threshold, about 80% of the context window. Before giving more work to a
-session that already exists, read how full its context window is: past the threshold, the work goes
-to a fresh session instead. A session that finds itself past the threshold with substantial work
-left does not wait to be told: it writes a standalone handoff and asks for a fresh session to
-continue, through its commander when it has one. Ben, 2026-12-07: "The new default autocompact
-thresholds of 400k make our two session-management percentages (one for the commander (30%) and one
-for its child sessions (50%)) no longer appropriate. Let's (1) consolidate on a single threshold
-for both (2) change that threshold to 80%."
-
-Until that decision a session past about 30% took new work through a sub-agent, and one past about
-50% with substantial work left handed off. Ben, 2026-11-11, to a session at 30%: "Please try to do
-so via sub-agent or a fresh session since you are already at 30% context"; 2026-11-12: "why would
-you do that to a session already 63% context full?"; 2026-11-22, to a session at 59% that had
-planned to carry on through sub-agents: "Why do I keep on having to manage this, i.e. why didn't
-you come up with this yourself, at this obvious (to me) juncture?"
+Sessions have one context threshold, about 80% of the context window (Ben, 2026-12-07). Before
+giving more work to a session that already exists, read how full its context window is: past the
+threshold, the work goes to a fresh session instead. A session that finds itself past the threshold
+with substantial work left does not wait to be told: it writes a standalone handoff and asks for a
+fresh session to continue, through its commander when it has one.
 
 ## Final messages begin with one H1 report heading
 
@@ -407,49 +379,35 @@ End every final message with one line giving the archive status. If the session 
 "This session can be archived." If work remains, start with "Keep this session open." and say
 what remains and who must act. Use the affirmative wording only when the session is ready.
 
-A session can be archived when nothing of its own is left: no uncommitted or unpushed work,
-no command of its own still running, no open decision whose answer it must apply and nothing
-else it has promised to do. Work it hands on keeps it open until the follow-up is in place: the
-follow-up session has started, the session has sent its commander a request to start or queue that
-session, or, for a plan meant for execution at some indefinite future time, a thin GitHub issue
-records the plan. A look Ben still owes at finished work does not keep it open. Ben, 2026-12-05:
-"Don't say a session can be archived until its follow-up has been started, or at least a request for
-its follow-up has been sent to the commander."; and: "Usually plans made for some indefinite time in
-the future have a thin github issue associated with them." A session
-that coordinates others, such as Ben's commander, ends instead with the sessions that can be
-archived. In Claude Code, the first sentence of the `wrap_up` recap, which the sidebar shows as
-the session's status, says the same. Leave out of a report what only the session's own
-bookkeeping needs: which checkout it holds or has released, a push's range or permission, commit
-hashes, and what it told a coordinating session. Ben, 2026-12-01: "the frustrating continued
-problem of sessions giving all sorts of irrelevant-to-me self-talk summary information like "The
-GitRepos2 clone is clean, level with origin, and released to the commander." but not giving me
-the one piece of information i need which is whether the session can be archived or not."; and
-2026-10-30: "I really don't care about hashes."
+A session can be archived when nothing of its own is left: no uncommitted or unpushed work, no
+command of its own still running, no open decision whose answer it must apply and nothing else it
+has promised to do. Work it hands on keeps it open until the follow-up is in place (Ben,
+2026-12-05): the follow-up session has started, the session has sent its commander a request to
+start or queue that session, or, for a plan meant for execution at some indefinite future time, a
+thin GitHub issue records the plan. A look Ben still owes at finished work does not keep it open. A
+session that coordinates others, such as Ben's commander, ends instead with the sessions that can be
+archived. In Claude Code, the first sentence of the `wrap_up` recap, which the sidebar shows as the
+session's status, says the same. Leave out of a report what only the session's own bookkeeping needs
+(Ben, 2026-10-30 and 2026-12-01): which checkout it holds or has released, a push's range or
+permission, commit hashes, and what it told a coordinating session.
 
 ### Claude Code only: questions go on a decision page
 
-Put every decision Ben must make on a decision page before asking him about it: an artifact that
-keeps one URL while the task lasts, or, where no artifact can be published, a local page linked
-by its `file:///` URL. For each decision the page says what raises it, what each choice would
-do, and any recommendation with its reason, so that Ben never has to scroll back or search to
-learn what a question means. A decision about how something looks, such as where a mark stands,
-shows it on the page: the source's image beside the current rendering, cropped to the point in
-question; where an image cannot go on the page, the page links to both. Every message that asks
-for a decision links to the page and names
-each open decision by its number and its question. The link stands wherever the message names
-the page or asks a decision, not only elsewhere in the message.
-Organize the page for what Ben must do next:
-open decisions first, in number order, under a heading of their own, then the work under way,
-with its status. Take a decision off the page once Ben answers it, and record his answer with
-the work it governs, such as its commit message or plan; the page is not a log of decisions
-made. Claude Code's multiple-choice dialog and its next-step box may show Ben only short labels,
-so do not use either to ask for a decision; ask him to answer on the page or in his own words.
-Ben, 2026-11-11: "The ergonomics of this workflow are terrible; I've been complaining about it
-for months but we haven't found a solution; maybe this "artifact" document will be a solution";
-2026-11-12: "Why not put questions to me via a persistent document (e.g. an artifact) that you
-always refer back to instead of asking me to "research" what your questions mean?"; 2026-11-18:
-"the decisions page is disorganized (starts with 7, and answered decision) and has no top level
-organization. And I'm not sure why it holds already-made decisions at all."
+Put every decision Ben must make on a decision page before asking him about it (Ben, 2026-11-11 and
+2026-11-12): an artifact that keeps one URL while the task lasts, or, where no artifact can be
+published, a local page linked by its `file:///` URL. For each decision the page says what raises
+it, what each choice would do, and any recommendation with its reason, so that Ben never has to
+scroll back or search to learn what a question means. A decision about how something looks, such as
+where a mark stands, shows it on the page: the source's image beside the current rendering, cropped
+to the point in question; where an image cannot go on the page, the page links to both. Every
+message that asks for a decision links to the page and names each open decision by its number and
+its question. The link stands wherever the message names the page or asks a decision, not only
+elsewhere in the message. Organize the page for what Ben must do next (Ben, 2026-11-18): open
+decisions first, in number order, under a heading of their own, then the work under way, with its
+status. Take a decision off the page once Ben answers it, and record his answer with the work it
+governs, such as its commit message or plan; the page is not a log of decisions made. Claude Code's
+multiple-choice dialog and its next-step box may show Ben only short labels, so do not use either to
+ask for a decision; ask him to answer on the page or in his own words.
 
 ## Prose names its subject
 
@@ -481,20 +439,13 @@ their natural content width. Apply a different alignment when Ben requests it.
 ## Taamey D is the default font for pointed Hebrew
 
 Wherever an agent chooses the font of pointed Hebrew, in a page, a document or an image, in any
-repository, the choice is Taamey D, Ben's own font. Another font, such as SBL Hebrew or Ezra
-SIL, may only follow it in a fallback list. Hebrew with no point or accent keeps the font of the
-text around it; `hebrew-prose/references/rendered-prose.md`, “Unpointed Hebrew keeps the
-surrounding font”, gives that rule and its one exception. Ben, 2026-11-08: "It is somewhere
-between insulting and amusing that you seem to frequently use SBL Hebrew rather than my own
-Taamey D as a default font."
+repository, the choice is Taamey D, Ben's own font (Ben, 2026-11-08). Another font, such as SBL
+Hebrew or Ezra SIL, may only follow it in a fallback list. Hebrew with no point or accent keeps the
+font of the text around it; `hebrew-prose/references/rendered-prose.md`, “Unpointed Hebrew keeps the
+surrounding font”, gives that rule and its one exception.
 
-A MAM-basics page loads the font as MAM-basics' `doc/html-styles.md`, “Hebrew font”, says.
-Another page with no copy of its own loads the published one,
-`https://bdenckla.github.io/MAM-basics/woff2/Taamey_D.woff2`, through an `@font-face` rule with
-no `local()` source, since an installed Taamey D may be older than the copy MAM-basics pins: on
-2026-11-08 the copy installed for Ben's Windows account was version 0.921, and the pinned copy
-1.2. Software that draws the text itself, such as an image renderer, takes the font from a
-MAM-basics checkout's `Taamey-D/font-m-TaD/Taamey_D.ttf` rather than from an installed copy.
+Every page, and every program that draws the text itself, loads the font as MAM-basics'
+`doc/html-styles.md`, “Hebrew font”, says, never from an installed copy.
 
 ## Unicode in source and at runtime
 
@@ -522,7 +473,7 @@ A Windows Python entry point that may emit non-ASCII reconfigures stdout to UTF-
 UTF-8 with `errors="backslashreplace"`, at the start of `main()`. Prefer writing substantial or
 non-ASCII output to a file opened with `encoding="utf-8"`.
 
-By Ben's decision of 2026-12-09, which replaces his decision of 2026-10-01, a Windows account that
+By Ben's decision of 2026-12-09, a Windows account that
 runs these agents does not set `PYTHONUTF8`, in its User environment or in
 `~/.claude/settings.json`. Every Python script, scratch scripts included, names its encodings,
 and an encoding failure is fixed in the script. Tracked code never relies on the setting and never
@@ -548,10 +499,8 @@ A transcription declares its character set. Each transcription of page images, o
 or a manuscript, declares for each region of its pages, such as body text, apparatus and notes,
 the fixed set of characters that region may hold, and a check fails on any character outside it.
 A reading that seems to need a character outside its region's set is either a misreading, to be
-fixed, or a character to add to the set, which Ben approves; it is never adopted silently. Ben,
-2026-12-01, after a Greek lambda had replaced a gimel in the Cairo trial: “it should be pretty
-clear that a greek lambda is not part of the character set of any part of any page of this
-trial.”
+fixed, or a character to add to the set, which Ben approves; it is never adopted silently (Ben,
+2026-12-01).
 
 ## Hebrew accentuation prose uses the skill
 

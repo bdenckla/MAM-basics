@@ -118,6 +118,14 @@ folder, copied from the immutable 1.23 release. Each page exposes the adjacent
 `SOURCE.txt`, with notices and corresponding source on the same host. This pin
 is maintained by `py/taamey_d/doc/webfont.py`; it leaves the shared 1.2 URL intact.
 
+A page outside MAM-basics with no copy of its own, such as a decision page, loads the
+published copy, `https://bdenckla.github.io/MAM-basics/woff2/Taamey_D.woff2`, through
+an `@font-face` rule with no `local()` source, since an installed Taamey D may be
+older than the copy MAM-basics pins: on 2026-11-08 the copy installed for Ben's
+Windows account was version 0.921, and the pinned copy 1.2. Software that draws the
+text itself, such as an image renderer, takes the font from a MAM-basics checkout's
+`Taamey-D/font-m-TaD/Taamey_D.ttf` rather than from an installed copy.
+
 ## Caveats on AI-generated content
 
 Where a page carries a caveat that its AI-generated content has not been

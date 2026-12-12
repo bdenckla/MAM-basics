@@ -53,22 +53,14 @@ exceptions. The skill's canonical copy is `dot-claude/skills/hebrew-prose/`; nev
 ## The MAM introduction is mirrored locally
 
 Read `in/mam-ws-intro/README.md` and the mirror itself instead of fetching a summarized web copy.
-The README maps all thirteen files, gives the independent refresh command, explains the
-byte-verbatim mark-order exception, and distinguishes the two manually maintained index pages
-from their retired one-off generators. `manifest.json` records each source revision and
-timestamp.
 
 ## MAM special pages are mirrored with every Wikisource chapter download
 
 Every `py/main_download.py fr-wikisource` run maintains the 36 declared Decalogue,
 song-form, and corresponding chapter pages under `in/mam-ws-special/`, even when the
-chapter selection is narrow. The `.mediawiki` files are byte-verbatim captures and
-`manifest.json` records requested and resolved titles, exact revisions, byte sizes,
-and SHA-256 hashes. `py/ws/ws_special_page_download.py` owns the literal inventory and
-permits only the eight declared identities to overlap the chapter mirror. It checks the
-inventory against chapter 2 of the mirrored introduction, `in/mam-ws-intro/ch2.mediawiki`:
-the Decalogue section's table and the paragraph after it, and the song-form table. Do not
-hand-edit the mirror or its manifest.
+chapter selection is narrow. The `.mediawiki` files are byte-verbatim captures, and
+`py/ws/ws_special_page_download.py` owns the inventory. Do not hand-edit the mirror or its
+manifest.
 
 ## Look in MAM-private before consulting an online Bible's site
 
@@ -187,32 +179,19 @@ rather than amending. Committing to or integrating into a local `main` needs no 
 that `main` is pushed. When the mega runs, a failing step or an unexplained tracked diff is a failure.
 The mega does not run the hand-run generators, so a hand-run generator can reach a product that
 no mega run checks. A change to a hand-run generator, or to any input it reads, requires
-rerunning every affected hand-run generator and inspecting its tracked outputs, with six
-exceptions that Ben decided. A refresh of MAM's text does not oblige rerunning
-`py/main_mam4sef.py` or `py/main_mam_osis.py` (his decision of 2026-09-30) or
-`py/main_mam_morphhb.py` (his decision of 2026-11-03), so MAM-for-Sefaria, MAM-OSIS and
-MAM-morphhb may lag MAM-simple, as their READMEs say; any other change to one of those
-generators or to its inputs still does. A change to MAM's data does not oblige rerunning
-`py/main_hbce_psalms.py compare` (his decision of 2026-09-26, in the HBCE section above), or
-`py/main_morphhb_on_mam.py` (his decision of 2026-11-16 to put that study on ice, in its section
-above). A refresh of MAM's text does not oblige refreshing Taamey D's shaping-check corpus with
-`py/main_taamey_d.py corpus` (his decision of 2026-10-28): the mega's `taamey-d-corpus` step
-reports `REFRESH PENDING` instead, and a refresh needs his baseline acceptance. That corpus,
-`Taamey-D/qa-in/`, is a pinned test population of MAM's text, the decision's deliberate
-exception to the next paragraph's rule.
-A change to the BHLA reader in MAM-private does not oblige rerunning `py/main_bhla_teaser.py`
-(his request of 2026-12-01 that work continue in MAM-private and reach this repository "only
-occasionally"), so the reader's Psalms teaser, `gh-pages/bhla/`, may lag the reader.
-A change to the Cairo trial in MAM-private does not oblige rerunning
-`py/main_cairo1980_copy.py` (his request of 2026-12-01 that work continue in MAM-private and
-be deployed here "only occasionally"), so the trial's copy, `gh-pages/cairo1980/`, may lag
-the trial.
+rerunning every affected hand-run generator and inspecting its tracked outputs, unless Ben has
+exempted that kind of change for that generator, as he has a refresh of MAM's text for
+`py/main_mam4sef.py`. Each exemption is recorded, with Ben's decision and its date, in the
+generator's entry in `NOT_IN_MEGA`, in `py/tests/test_mega_coverage.py`, and the product's
+README or the generator's docstring says how far the product may lag.
 Product reach and whether an act is hard to undo are separate risk axes, as the user-level
 instructions explain.
 
 A product derived from MAM's text takes each Wikisource refresh through the
 `mam-wikisource-refresh` runbook's judgment of every diff, so it gets no hashes, fingerprints
-or pinned populations of its inputs. A deterministic check is closed dispatch, or it tests
+or pinned populations of its inputs, apart from Taamey D's shaping-check corpus,
+`Taamey-D/qa-in/`, a pinned test population of MAM's text by Ben's decision of 2026-10-28. A
+deterministic check is closed dispatch, or it tests
 that a hand-made statement about the data still holds and covers exactly what that statement
 depends on: a stored pointed ketiv's check covers its ketiv and its whole qere, letters and
 every mark, and not its template's name.

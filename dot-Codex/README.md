@@ -15,6 +15,9 @@ alongside `dot-claude`.
 Deployment also creates
 `~/.codex/hooks/expected-user-wide-AGENTS.sha256` from the `origin/main` copy of
 `user-wide-AGENTS.md`; the generated fingerprint is not a separately authored tracked file.
+`user-wide-AGENTS-evidence.md` is not deployed: it keeps evidence that the common body no longer
+carries, such as Ben's words behind a rule or the history a rule replaced, under the body's
+section headings.
 
 **This directory is storage, and project instruction discovery loads none of it.** Repo
 maintenance deliberately runs the tracked hook script as a check. These trees moved here from

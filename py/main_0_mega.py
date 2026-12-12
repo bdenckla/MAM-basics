@@ -864,9 +864,10 @@ _STEPS = [
     # pages read only tracked files, MAM-for-Sefaria/'s and, for the meteg-after-silluq table,
     # MAM-simple/json-vtrad-mam/, so they follow any later rerun of the hand-run
     # py/main_mam4sef.py.  The step is last because MAM-for-Sefaria/ may lag MAM-simple (Ben's
-    # decision of 2026-09-30, in AGENTS.md), and the pages raise rather than state a claim
-    # their files no longer bear out, such as a meteg-after-silluq annotation of MAM-simple
-    # that the CSV files predate; last, that failure stops no other step.
+    # decision of 2026-09-30, recorded in py/tests/test_mega_coverage.py's NOT_IN_MEGA), and
+    # the pages raise rather than state a claim their files no longer bear out, such as a
+    # meteg-after-silluq annotation of MAM-simple that the CSV files predate; last, that
+    # failure stops no other step.
     StepRecord(
         "mam-for-sefaria-doc",
         main_authored.gen_mam_for_sefaria_doc,

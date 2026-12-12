@@ -16,7 +16,8 @@ from a gitignored cache, ``masorah-books/.novc/cairo1980-trial/``, which the tri
 images they load, into ``gh-pages/cairo1980/``, a folder named without "-trial" by Ben's
 answer of 2026-12-01: "remove -trial on the long shot that maybe we'll move beyond the trial
 stage and get permission to do more".  It runs by hand, when Ben chooses to deploy, so the
-copy may lag the trial; AGENTS.md records that among the hand-run rule's exceptions.
+copy may lag the trial; its entry in ``NOT_IN_MEGA``, in ``py/tests/test_mega_coverage.py``,
+records that exemption from AGENTS.md's hand-run rule.
 
 Ben, 2026-12-02, 05:23 New York time, in his commander session:
 
