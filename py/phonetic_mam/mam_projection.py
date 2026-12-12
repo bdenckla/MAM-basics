@@ -1,4 +1,8 @@
-"""Project MAM-parsed plus to the edition and combined readings for Phonetic MAM."""
+"""Make each verse's projected text for Phonetic MAM from MAM-parsed plus.
+
+The projected text has one word wherever MAM's data records more than one,
+except at a qamats template, whose two pointings it keeps.
+"""
 
 from mb_cmn import bib_locales, hebrew_accents as ha, hebrew_punctuation as hpu
 from mb_cmn import read_books_from_mam_parsed_plus as parsed_plus
@@ -10,12 +14,14 @@ from phonetic_mam import display_schema
 _REQUIRE = display_schema.require
 _QAMATS = template_names.QAMATS_VARIANT
 _LAYOUT = {key: key for key in display_schema.LAYOUT_MARKERS} | {"מ:ששש": "ססס"}
+COMBINED = "כפול"
+CANTILLATIONS = ("א", "ב")
 _KEPT_PARAMS = {
     "נוסח": "1",
     "מ:אות-ק": "1",
     "מ:אות-ג": "1",
     "מ:אות תלויה": "1",
-    template_names.DUAL_CANTILLATION: "כפול",
+    template_names.DUAL_CANTILLATION: COMBINED,
     template_names.INVERTED_NUN: "1",
     template_names.SCRDFF_TAR: "1",
     template_names.SLH_WORD: "1",
@@ -52,11 +58,20 @@ def iter_books(book_ids=None, mam_parsed_dir=None):
         yield book, books.pop(book)["verses_plus"]
 
 
-def project_verse(bcvt, row):
-    """Select Scripture and layout from C and E, and retain verse annotations."""
+def project_verse(bcvt, row, *, cantillation=COMBINED):
+    """Select Scripture and layout from C and E, and retain verse annotations.
+
+    At the dual-cantillation template the projection takes the parameter that
+    cantillation names: COMBINED, the combined text, or one of CANTILLATIONS.
+    """
+    _REQUIRE(
+        cantillation in (COMBINED, *CANTILLATIONS),
+        f"unknown dual-cantillation parameter {cantillation!r}",
+    )
+    kept = _KEPT_PARAMS | {template_names.DUAL_CANTILLATION: cantillation}
     annotations = []
-    parts = _select(row.CP, None)
-    shrextend(parts, _select(row.EP, annotations))
+    parts = _select(row.CP, None, kept)
+    shrextend(parts, _select(row.EP, annotations, kept))
     elements = _finish(parts)
     if elements and elements[0]["kind"] == "text":
         text = elements[0]["text"].removeprefix(" ")
@@ -68,13 +83,17 @@ def project_verse(bcvt, row):
     return {"chapter": chapter, "number": number, "elements": elements}, annotations
 
 
-def _select(sequence, annotations):
+def _select(sequence, annotations, kept):
     return shrink(
-        [part for element in sequence for part in _select_element(element, annotations)]
+        [
+            part
+            for element in sequence
+            for part in _select_element(element, annotations, kept)
+        ]
     )
 
 
-def _select_element(element, annotations):
+def _select_element(element, annotations, kept):
     if isinstance(element, str):
         if annotations is None and element == "__":
             return []
@@ -89,14 +108,14 @@ def _select_element(element, annotations):
 
     template_names.validate_current_plus_template(element)
     name = ws_tmpl2.template_name(element)
-    if name in _KEPT_PARAMS:
+    if name in kept:
         return _select(
-            ws_tmpl2.template_param_val(element, _KEPT_PARAMS[name]), annotations
+            ws_tmpl2.template_param_val(element, kept[name]), annotations, kept
         )
     if name in template_names.STRESS_HELPER_TMPL_NAMES:
         sequence = ws_tmpl2.template_param_val(element, "2")
         _REQUIRE(bool(sequence), f"empty stress-helper parameter 2 in {name!r}")
-        return _select(sequence, annotations)
+        return _select(sequence, annotations, kept)
     if name in _LAYOUT:
         return [{"kind": "layout", "label": _LAYOUT[name]}]
     if name in _DROP:
@@ -111,7 +130,7 @@ def _select_element(element, annotations):
         return [hpu.PASOLEG]
     if name == _QAMATS:
         first, second = (
-            _qamats_text(ws_tmpl2.template_param_val(element, key), annotations)
+            _qamats_text(ws_tmpl2.template_param_val(element, key), annotations, kept)
             for key in ("ד", "ס")
         )
         # Preserve the grapheme joiner used in this qamats alternative.
@@ -120,7 +139,7 @@ def _select_element(element, annotations):
         return [{"kind": "qamats", "first": first, "second": second}]
     if name == _QERE_ONLY:
         text = first_and_only_and_str(
-            _select(ws_tmpl2.template_param_val(element, "1"), annotations)
+            _select(ws_tmpl2.template_param_val(element, "1"), annotations, kept)
         )
         _REQUIRE(text.startswith("[") and text.endswith("]"), "expected bracketed qere")
         return [text[1:-1]]
@@ -131,12 +150,12 @@ def _select_element(element, annotations):
         )
         if annotations is not None:
             annotations.append({"text": text, "letters-with-silluq": scaffold})
-        return _select([text], annotations)
+        return _select([text], annotations, kept)
     raise display_schema.PublicReleaseError(f"no Phonetic MAM projection for {name!r}")
 
 
-def _qamats_text(sequence, annotations):
-    elements = _finish(_select(sequence, annotations))
+def _qamats_text(sequence, annotations, kept):
+    elements = _finish(_select(sequence, annotations, kept))
     element = first_and_only_and_str(
         [element["text"] for element in elements if element["kind"] == "text"]
     )

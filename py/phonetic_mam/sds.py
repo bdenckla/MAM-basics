@@ -30,8 +30,6 @@ _FOLD = str.maketrans({SHEVA_NA: SHEVA, DAGESH_XAZAQ: DAGESH})
 
 _MAQAF = "\N{HEBREW PUNCTUATION MAQAF}"
 _GRAY_MAQAF = "~"
-LAYOUT_MARKERS = ("מ:פסק", "סס", "פפ", "ססס", "פפפ")
-READINGS = ("edition", "cant-combined", "qamats-sam")
 _SPLIT = re.compile(f"([ {_MAQAF}{_GRAY_MAQAF}])")
 _KEEP = frozenset(chr(code) for code in range(0x05B0, 0x05BE)) | frozenset(
     "\N{HEBREW POINT SHIN DOT}\N{HEBREW POINT SIN DOT}"
@@ -91,18 +89,6 @@ def _keys(value, names, where):
 
 def _positive(value):
     return type(value) is int and value > 0
-
-
-def validate_entry(entry, *, book=None):
-    """Check the closed sidecar entry shape and its complete marked form."""
-    _keys(entry, ("chapter", "verse", "reading", "atom", "form"), "sidecar entry")
-    _require(
-        all(_positive(entry[key]) for key in ("chapter", "verse", "atom")),
-        "invalid sidecar position",
-    )
-    _require(entry["reading"] in READINGS, "unknown sidecar reading")
-    where = entry_place(book, entry)
-    _validate_marked_form(entry["form"], where)
 
 
 def _validate_marked_form(form, where):
@@ -213,31 +199,6 @@ def exception_reasons(marked):
     return reasons
 
 
-def _validate_elements(elements, *, allow_marked):
-    _require(isinstance(elements, list) and bool(elements), "empty projected verse")
-    for element in elements:
-        _require(isinstance(element, dict), "unknown projected element")
-        kind = element.get("kind")
-        if kind == "text":
-            _keys(element, ("kind", "text"), "projected text")
-            texts = (element["text"],)
-        elif kind == "qamats":
-            _keys(element, ("kind", "first", "second"), "projected qamats")
-            texts = (element["first"], element["second"])
-        elif kind == "layout":
-            _keys(element, ("kind", "label"), "projected layout")
-            _require(element["label"] in LAYOUT_MARKERS, "unknown layout")
-            continue
-        else:
-            raise SDSError("unknown projected element kind")
-        for text in texts:
-            _require(isinstance(text, str) and bool(text), "missing projected text")
-            _require(
-                allow_marked or text == fold(text), "expected generic projected text"
-            )
-            _check_text(text)
-
-
 def _check_text(text):
     for char in text:
         if not (is_letter(char) or char in _KEEP or char in _DROP):
@@ -249,47 +210,8 @@ def _unknown_character(char):
     return SDSError(f"unclassified sidecar character {name} (U+{ord(char):04X})")
 
 
-@dataclass(frozen=True)
-class Atom:
-    """One letter-bearing piece and its exact place in a projected text element."""
-
-    element: int
-    parameter: str
-    piece: int
-    text: str
-
-
-def projected_readings(verse, edition_reading, *, allow_marked=False):
-    """The full edition and Sephardic readings, retaining each atom's origin."""
-    _keys(verse, ("chapter", "number", "elements"), "projected verse")
-    _require(
-        _positive(verse["chapter"]) and _positive(verse["number"]), "invalid verse"
-    )
-    _require(edition_reading in READINGS[:2], "unknown primary reading")
-    _validate_elements(verse["elements"], allow_marked=allow_marked)
-    readings = {}
-    has_qamats = any(element["kind"] == "qamats" for element in verse["elements"])
-    for reading in (
-        (edition_reading, "qamats-sam") if has_qamats else (edition_reading,)
-    ):
-        atoms = []
-        for index, element in enumerate(verse["elements"]):
-            if element["kind"] == "layout":
-                continue
-            parameter = (
-                "text"
-                if element["kind"] == "text"
-                else ("second" if reading == "qamats-sam" else "first")
-            )
-            for piece, text in enumerate(_SPLIT.split(element[parameter])):
-                if any(is_letter(char) for char in text):
-                    atoms.append(Atom(index, parameter, piece, text))
-        readings[reading] = atoms
-    return readings
-
-
 def _marked_atom(generic, marked_form):
-    """Transfer only the two distinctions, preserving the full projected text."""
+    """Transfer only the two distinctions, preserving every other code point."""
     source = clusters(marked_form)
     target = clusters(generic)
     marked = []
@@ -304,103 +226,6 @@ def _marked_atom(generic, marked_form):
             letter += 1
         marked.append(cluster)
     return "".join(marked)
-
-
-def match_verse(verse, entries, *, edition_reading, book=None):
-    """Match prevalidated entries and return the readings and any mismatches."""
-    readings = projected_readings(verse, edition_reading)
-    failures = []
-    for entry in entries:
-        _require(
-            (entry["chapter"], entry["verse"]) == (verse["chapter"], verse["number"]),
-            "sidecar entry belongs to a different verse",
-        )
-        atoms = readings.get(entry["reading"], ())
-        index = entry["atom"] - 1
-        atom = atoms[index] if index < len(atoms) else None
-        actual = reduce_form(fold(atom.text)) if atom else None
-        expected = fold(entry["form"])
-        reason = None
-        if entry["reading"] not in readings:
-            reason = "reading absent in MAM"
-        elif atom is None:
-            reason = "atom position absent in reading"
-        elif entry["reading"] == "qamats-sam" and atom.parameter != "second":
-            reason = "atom outside a Sephardic qamats parameter"
-        if reason or actual != expected:
-            matches = [
-                i + 1
-                for i, candidate in enumerate(atoms)
-                if reduce_form(fold(candidate.text)) == expected
-                and (
-                    entry["reading"] != "qamats-sam" or candidate.parameter == "second"
-                )
-            ]
-            suggestion = matches[0] if len(matches) == 1 else None
-            failures.append(mismatch(book, entry, actual, reason, suggestion))
-    return readings, failures
-
-
-def entry_place(book, entry):
-    position = (
-        f"{entry['chapter']}:{entry['verse']} {entry['reading']} atom {entry['atom']}"
-    )
-    return position if book is None else f"{book} {position}"
-
-
-def mismatch(book, entry, actual, reason=None, suggestion=None):
-    current = "<missing>" if actual is None else f"«{actual}»"
-    detail = f"; {reason}" if reason else ""
-    possible = f"; possible position {suggestion}" if suggestion is not None else ""
-    return f"{entry_place(book, entry)}: entry «{entry['form']}»; MAM {current}{detail}{possible}"
-
-
-def apply_to_readings(verse, readings, entries):
-    """Apply the rules and entries that passed match_verse."""
-    selected = {(entry["reading"], entry["atom"]): entry["form"] for entry in entries}
-    output = {**verse, "elements": [dict(element) for element in verse["elements"]]}
-    texts = {}
-    for reading, atoms in readings.items():
-        for position, atom in enumerate(atoms, 1):
-            if reading == "qamats-sam" and atom.parameter != "second":
-                continue
-            key = (atom.element, atom.parameter)
-            if key not in texts:
-                texts[key] = _SPLIT.split(
-                    verse["elements"][atom.element][atom.parameter]
-                )
-            pieces = texts[key]
-            generic = fold(atom.text)
-            form = selected.get((reading, position))
-            pieces[atom.piece] = (
-                _marked_atom(generic, form)
-                if form is not None
-                else apply_rules(generic)
-            )
-    for (element, parameter), pieces in texts.items():
-        output["elements"][element][parameter] = "".join(pieces)
-    return output
-
-
-def apply_projected_sds(verse, entries, *, edition_reading):
-    """Return a marked copy of a generic projected verse and both qamats parameters.
-
-    Pass the complete sidecar entries for this verse. Use edition_reading to
-    identify the first parameter and shared text as edition or cant-combined.
-    """
-    try:
-        entries = tuple(entries)
-    except TypeError as error:
-        raise SDSError("sidecar entries must be iterable") from error
-    positions = set()
-    for entry in entries:
-        validate_entry(entry)
-        position = (entry["chapter"], entry["verse"], entry["reading"], entry["atom"])
-        _require(position not in positions, "duplicate sidecar key")
-        positions.add(position)
-    readings, failures = match_verse(verse, entries, edition_reading=edition_reading)
-    _require(not failures, "sidecar mismatch:\n" + "\n".join(failures))
-    return apply_to_readings(verse, readings, entries)
 
 
 SOURCE_SIDECAR_SCHEMA = "mam-sheva-dagesh-sidecar-v2"

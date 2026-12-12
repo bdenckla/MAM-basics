@@ -133,6 +133,9 @@ the atom rule kernel. `py/phonetic_mam/sheva_dagesh_sidecar.py`, `projected_read
 generic projection and import repository-specific modules. At that revision the exporter
 still uses its existing source adapter. The portable module and on-demand cross-language
 golden-case command are dependencies to verify on `origin/main` before integrating SDS.
+On 2026-12-12, at Ben's request, MAM-basics removed `in/sheva-dagesh-sidecar/` and
+`py/phonetic_mam/sheva_dagesh_sidecar.py`; the Phonetic MAM exporter now has SDS mark each
+verse from the source-shaped sidecar, `Sheva-dagesh-sidecar/`, before its projection.
 
 Consume the accepted portable Python module and its documented input/output contract from
 one maintained source. Prefer a standard-library-only module with explicit generic verse
@@ -199,7 +202,7 @@ layout and timestamps.
 Include the repository's GPL-3.0 code license and the complete MAM statement from
 `MAM-parsed/LICENSE.md`. MAM data retains CC-BY-SA 4.0 and the direct Hebrew Wikisource
 attribution specified there. Include the sidecar credit and terms from the
-`in/sheva-dagesh-sidecar/` row of `DATA-LICENSES.md` and from the sidecar README. That row
+`Sheva-dagesh-sidecar/` row of `DATA-LICENSES.md` and from the sidecar README. That row
 credits Al-Hatorah Mikraot Gedolot and, by Ben's decision of 2026-12-10, ends with this
 sentence:
 
@@ -292,7 +295,7 @@ credentials, release ownership and future update cadence remain release decision
    regeneration in the authorized environment. No ordinary package check may read nonpublic
    inputs. Use `py/product_scopes.py` to record actual reach and check any other consumers
    affected by shared changes. Existing output bytes under `MAM-parsed/`, `MAM-simple/`,
-   `Phonetic-MAM/`, `in/sheva-dagesh-sidecar/` and `gh-pages/` are expected to be unchanged.
+   `Phonetic-MAM/`, `Sheva-dagesh-sidecar/` and `gh-pages/` are expected to be unchanged.
    Investigate every tracked generated diff before integration. Commit coherent changes on
    `main` in the full clone, fetch origin, merge moved `origin/main`, rerun owed checks and
    push normally. A linked worktree follows its documented integration sequence. The last

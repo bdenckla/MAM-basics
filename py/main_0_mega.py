@@ -5,7 +5,7 @@ that write into this repository's ``out/`` and ``gh-pages/wlc/`` trees. The
 ordinary sequence begins by deriving MAM-parsed plus from committed Wikisource
 input. The five downstream MAM product generators write into this
 repository after the fourth-stage Repoint steps completed on 2026-09-10. The
-Phonetic MAM exporter reads MAM-parsed plus and both maintained sidecars. The
+Phonetic MAM exporter reads MAM-parsed plus and the source-shaped sidecar. The
 renderer and both meteg surveys consume the tracked public release. Until
 2026-09-11, ``near-aleppo-census`` ran MAM-private's near-Aleppo census and
 rewrote that clone's tracked goldens. Ben had it deleted that day, so that this
@@ -732,8 +732,9 @@ _STEPS = [
     StepRecord(
         "phonetic-mam-export",
         _run_phonetic_mam_export,
-        "reads MAM-parsed plus and both shewa/dagesh sidecars, matches each sidecar"
-        " to MAM, validates the tracked examples and writes the Phonetic-MAM books",
+        "reads MAM-parsed plus and the source-shaped shewa/dagesh sidecar, matches the"
+        " sidecar to MAM, validates the tracked examples and writes the Phonetic-MAM"
+        " books",
     ),
     StepRecord(
         "phonetic-mam-render",

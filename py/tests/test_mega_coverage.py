@@ -257,19 +257,15 @@ NOT_IN_MEGA: dict[str, str] = {
         ' "Checks that a text change can trip".'
     ),
     "py/main_phonetic_mam.py check": (
-        "Read-only validation of the release and of both shewa/dagesh sidecars."
-        " py/tests/test_phonetic_display_release.py exercises the same closed release"
-        " validator, py/tests/test_sds_source.py applies both sidecars to every verse,"
-        " and the mega's phonetic-mam-export step validates both sidecars."
+        "Read-only validation of the release and of the source-shaped shewa/dagesh"
+        " sidecar. py/tests/test_phonetic_display_release.py exercises the same closed"
+        " release validator, py/tests/test_sds_source.py applies the sidecar to every"
+        " verse, and the mega's phonetic-mam-export step marks every verse from it."
     ),
     "py/main_phonetic_mam.py compute": "Ben approved this transient stdin/stdout calculation interface on 2026-10-01; it is a caller-driven service, not a product regeneration step. See doc/phonetic-mam-compute.md.",
     "py/main_phonetic_mam.py export-examples": (
         "An explicit rebuild of the maintained display examples from their source fixtures."
         " See Phonetic-MAM/README.md, Commands."
-    ),
-    "py/main_phonetic_mam.py import-sidecar": (
-        "An explicit bootstrap or replacement of maintained exceptions from the marks adapter."
-        " See in/sheva-dagesh-sidecar/README.md, Import and maintenance."
     ),
     "py/main_phonetic_mam.py sds-golden": (
         "An on-demand client oracle that writes disposable cases to caller-selected scratch."

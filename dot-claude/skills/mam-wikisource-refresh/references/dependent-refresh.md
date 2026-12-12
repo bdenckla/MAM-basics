@@ -187,17 +187,13 @@ them. Approval of the refresh approves nothing that they protect.
    Show Ben the record and the entry's new forms; change the record as he says, in a commit
    of its own that quotes him, then resume. A change to the credits file legitimately
    changes the named releases that hold its entries; an ordinary refresh changes no record.
-8. **Shewa and dagesh sidecar entries.** `phonetic-mam-export` matches both sidecars to MAM:
-   first the projected sidecar, `in/sheva-dagesh-sidecar/`, against MAM's projection, then the
-   source-shaped sidecar, `Sheva-dagesh-sidecar/`, against MAM-parsed plus. It stops
-   at the first sidecar with entries that no longer match, and lists each such entry with its
-   verse, its position, the recorded form, MAM's current form and a suggested position when the
-   match is unique: an atom position in the projected sidecar, a path and offset in the
-   source-shaped one. Most judgments are recorded in both sidecars, so a repair to one usually
-   needs the same repair in the other. Move an entry if only its position changed, or update it
-   if its judgment plainly carries over. Ask Ben when the judgment may change, for example when a
-   vowel or varika next to the shewa changed. Run
-   `./.venv/Scripts/python.exe py/main_phonetic_mam.py check`, which matches both sidecars, until
+8. **Shewa and dagesh sidecar entries.** `phonetic-mam-export` matches the source-shaped
+   sidecar, `Sheva-dagesh-sidecar/`, to MAM-parsed plus. It stops when entries no longer match,
+   and lists each such entry with its verse, its path and offset, the recorded form, MAM's
+   current form and a suggested path and offset when the match is unique. Move an entry if only
+   its position changed, or update it if its judgment plainly carries over. Ask Ben when the
+   judgment may change, for example when a vowel or varika next to the shewa changed. Run
+   `./.venv/Scripts/python.exe py/main_phonetic_mam.py check`, which matches the sidecar, until
    it passes; commit the explained repair in MAM-basics and resume with
    `./.venv/Scripts/python.exe py/main_0_mega.py --resume-from phonetic-mam-export`.
 9. **Torah break anchors.** `Torah-breaks/breaks.json` stores, with each anchor, the letters of

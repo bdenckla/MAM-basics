@@ -147,7 +147,7 @@ SIBLINGS_REACHED: dict[str, str] = {
         "publishing the source repository's frozen redirect stubs."
     ),
     "MAM-private": (
-        "Phonetic MAM's hand-run sidecar import and example export invoke the private"
+        "Phonetic MAM's hand-run example export invokes the private"
         " source adapter read-only, and"
         " the BHLA teaser, py/main_bhla_teaser.py, reads the BHLA reader's checked pages."
         " Rendering, meteg surveys, Breuer analysis and final-stress checks consume"
