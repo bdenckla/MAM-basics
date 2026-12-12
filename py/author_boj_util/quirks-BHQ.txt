@@ -13,7 +13,7 @@
 # I am not sure what BHQ is getting at here. Is BHQ just trying to explicitly say that MA & MY agree with ML?
 # https://manuscripts.sefaria.org/leningrad-color/BIB_LENCDX_F397B.jpg
 # LC column 1 line -9 including 1 blank line
-# AC column 2 line 7
+# AC column 2 line 4
 # gh-pages/jobn/img/0207.png
 # gh-pages/jobn/img/Aleppo-0207.png
 

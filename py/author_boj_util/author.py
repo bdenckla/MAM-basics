@@ -616,6 +616,7 @@ _DOLLAR_SUB_DISPATCH = {
     #
     # Plain verse references (no link): Job verses without quirkrec records
     # or self-references
+    "$plain_2_7": "2:7",
     "$plain_6_12": "6:12",
     "$plain_7_14": "7:14",
     "$plain_8_11": "8:11",
