@@ -351,9 +351,11 @@ out of the root agent's context. Sub-agents may work in parallel or hand a later
 sub-agent. Tell Ben when delegation starts and what each sub-agent owns. Do not delegate merely to
 satisfy a quota; keep tightly coupled work local when coordination would cost more than it saves.
 
-Claude Code only: a sub-agent that only searches, reads or fetches and reports what it found
-runs on Sonnet, so its Agent call passes `model: "sonnet"`, unless its agent type's definition
-already names a model. A sub-agent that judges, reviews or writes keeps the session's model.
+Claude Code only: a sub-agent keeps the session's model unless its work is predicted to be simple,
+such as a plain search, read or fetch whose report needs no judgment. Only such a sub-agent runs on
+Sonnet, its Agent call passing `model: "sonnet"`, unless its agent type's definition already names
+a model. A sub-agent whose work may be complex keeps the session's model even when it only reads
+(Ben, 2026-12-12).
 
 The root agent remains the orchestrator. The root agent defines scope, collects and reconciles
 sub-agent results, verifies material claims before adopting them, owns integration, and owns the

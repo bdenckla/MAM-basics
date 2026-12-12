@@ -57,6 +57,21 @@ Ben approved the move on 2026-12-12, to shorten what every session loads.
 > a continuation session inherit its predecessor's clones and start without the commander's card?"
 > yes"
 
+> Ben, 2026-12-12, answering session 236's question whether a sub-agent should run on Sonnet unless
+> its brief says why it needs Opus: "3: subagents often do complex work. they should use sonnet
+> only when the work is predicted to be simple. I'd prefer the default to remain opus, with
+> occasional use of sonnet for a simple task, rather than what you seem to be proposing, which is
+> the other way around (default sonnet with the exception being opus)" He chose T4A on the
+> commander's decision page the same day, where T4 asked whether the user-wide rule on sub-agents'
+> models should take his test, work predicted to be simple: "T4A: although of course "writes" are
+> in some sense more dangerous and therefore in general justify the use of a more expensive "ME"
+> (model and effort pair), mostly the point of "read-only" research is to turn around and do writes
+> based on its conclusions. So really I see the read vs write distinction is not that important
+> (maybe irrelevant) in the context of choosing an ME pair. The most important thing is the
+> complexity of the task, and as you mention if that "reading" also includes complex
+> interpretation, then it will need an appropriately expensive (and therefore appropriately
+> capable) ME pair choice."
+
 ## Final messages begin with one H1 report heading
 
 > Ben, 2026-12-05: "Don't say a session can be archived until its follow-up has been started, or

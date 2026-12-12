@@ -138,11 +138,14 @@ section "Task prompts and handoffs" and carries, in this order:
   consider that self-talk. Great that you took my instructions to heart, but you don't have to
   reassure me."
 - **No cheaper model, except for a Claude Code subagent.** Ben, 2026-10-30: "for someone with a
-  subscription model (as opposed to API pricing) I don't see why one would ever use Haiku." A Claude
-  Code subagent takes its model from the user-wide section "Delegate bounded work when it helps":
-  one that only searches, reads or fetches runs on Sonnet. Ben approved that rule on 2026-12-12, as
-  decision 3A of session 230's instruction trims: "Follow all of your recommendations and let's be
-  done with this."
+  subscription model (as opposed to API pricing) I don't see why one would ever use Haiku." A
+  Claude Code subagent takes its model from the user-wide section "Delegate bounded work when it
+  helps": it runs on Sonnet only when its work is predicted to be simple, such as a plain search,
+  read or fetch whose report needs no judgment, and otherwise keeps the session's model. Ben,
+  2026-12-12, answering session 236: "subagents often do complex work. they should use sonnet only
+  when the work is predicted to be simple." The same day he made that test the user-wide rule,
+  choosing T4A on the commander's decision page: "The most important thing is the complexity of the
+  task".
 - **Research before a start stops at placement.** Ben, 2026-11-07, of the research done before one
   start: "to me that is a bit beyond your brief, but I guess is okay." He approved the rule the
   same day: "Yes, add it". On 2026-12-10, asking whether the commander's "preplanning" before a
