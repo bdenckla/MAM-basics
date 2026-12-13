@@ -854,10 +854,10 @@ and 1.
 |---|---|
 | `py/scan_pages/text.py` (new): `_verse_text`, `_body_text`, `_dual_text`, `_special_letter_text`, `_variant_text`, `_nested_trivial_main`, `_trivial_form`, `_trailing_legarmeh_form`, `_unequal_qere_form`, `_additional_unequal_qere`, `_two_word_special_qere`, `_ordinary_special_written`, `_ordinary_kq_form`, `_target_text`, `_accepted_special_case`, `_book_projection` | Valid. Closed named dispatch over every current template that columns C and E can hold, each validated by `validate_current_plus_template`; an unknown template raises `ValueError` before any recursion. The module docstring and `doc/scan-pages.md` declare the position projection. Answers below. |
 | `py/scan_pages/decalogue.py` (new): `strand_atoms`, `validate` | Valid. Reads one named strand of MAM-simple, the code's `TAXTON` as `cant-alef` and `ELYON` as `cant-bet`, through `mam_simple_verse` with strands included, and raises unless its atoms agree with the canonical ones. |
-| `py/phonetic_mam/mam_projection.py` (new): `project_verse`, `_select`, `_select_element`, `_qamats_text`, `_finish`, `_KEPT_PARAMS` | Valid walker; the label that `in/sheva-dagesh-sidecar/README.md` gives its edition reading is F1. Closed dispatch that validates each template; an unknown template raises `PublicReleaseError`. `Phonetic-MAM/README.md`, items 3 and 6, describes the release's choices correctly. Ben approved the projection's publication on 2026-12-03 (`03525dde`). Answers below. |
-| `py/phonetic_mam/sds.py` (new): `_validate_source_tree`, `_source_template`, `_source_events`, `_source_atom_fragments`, `_special_letter_copies`, `_source_replacements`, `_validate_elements`, `projected_readings`, `match_verse`, `apply_to_readings`, `apply_sds` | Valid. The source-v2 decoder validates every parameter of every template against `_SOURCE_REQUIRED_PARAMS`, which `py/tests/test_sds_source.py` holds equal to `CURRENT_PLUS_PARAM_POLICY`; an unknown template raises `SDSError`. `_SOURCE_TEXT_FIELDS` names each template's active fields, and the table in `doc/phonetic-mam-sds.md` declares them. The projected-reading functions take the projection's elements, not templates. Answers below. |
+| `py/phonetic_mam/mam_projection.py` (new): `project_verse`, `_select`, `_select_element`, `_qamats_text`, `_finish`, `_KEPT_PARAMS` | Valid walker; the label that `in/sheva-dagesh-sidecar/README.md`, the Phonetic MAM sidecar's README, gave the projected text named `edition` in that sidecar's `reading` field is F1, settled on 2026-12-12. Closed dispatch that validates each template; an unknown template raises `PublicReleaseError`. `Phonetic-MAM/README.md`, items 3 and 6, describes the release's choices correctly. Ben approved the projection's publication on 2026-12-03 (`03525dde`). Answers below. |
+| `py/phonetic_mam/sds.py` (new): `_validate_source_tree`, `_source_template`, `_source_events`, `_source_atom_fragments`, `_special_letter_copies`, `_source_replacements`, `_validate_elements`, `projected_readings`, `match_verse`, `apply_to_readings`, `apply_sds` | Valid. The source-v2 decoder validates every parameter of every template against `_SOURCE_REQUIRED_PARAMS`, which `py/tests/test_sds_source.py` holds equal to `CURRENT_PLUS_PARAM_POLICY`; an unknown template raises `SDSError`. `_SOURCE_TEXT_FIELDS` names each template's active fields, and the table in `doc/phonetic-mam-sds.md` declares them. The functions that matched the Phonetic MAM sidecar's entries to the projection, `_validate_elements`, `projected_readings`, `match_verse` and `apply_to_readings`, took the projection's elements, not templates; `7d6a9482` removed them with that sidecar on 2026-12-12. Answers below. |
 | `py/phonetic_mam/sds_port_check.py` (new): `difference`, `preservation`, `disturb`, `nodes`, `probes`, `run`; `py/tests/test_sds_source.py` (new): `_verify_inverse`, `_js_value`; `py/tests/test_sds_port_tables.py` (new) | Valid: a structural differential and fault-injection harness, a closed inverse oracle that names its active fields, and checks that the other-language ports' template tables, the JavaScript one among them, equal Python's. The ports' own sources were not read line by line. |
-| `py/phonetic_mam/source_sidecar.py`, `sheva_dagesh_sidecar.py`, `display_input.py`, `sds_golden.py`, `private_source.py` (all new) | Valid consumers. The first four take `sds`'s source atoms or the projection's elements, closed on element kind; `private_source.py` runs the hand-run import's adapter process and walks no template. |
+| `py/phonetic_mam/source_sidecar.py`, `sheva_dagesh_sidecar.py`, `display_input.py`, `sds_golden.py`, `private_source.py` (all new) | Valid consumers. The first four take `sds`'s source atoms or the projection's elements, closed on element kind; `private_source.py` runs the hand-run import's adapter process and walks no template. On 2026-12-12 `7d6a9482` removed `sheva_dagesh_sidecar.py`, which read the Phonetic MAM sidecar and applied it to the projection, and the hand-run `import-sidecar` command, so that `private_source.py` now runs its adapter for `export-examples` alone. |
 | `py/torah_breaks/projection.py` (new): `read_torah`, `_division`, `_body`, `_qere_maqaf_ends_ketiv_atom`; `py/torah_breaks/sidecar.py` (new) | Valid. Closed dispatch that validates every template and raises on any it does not name. `Torah-breaks/README.md` declares the strand, qamats and stress-helper choices. `sidecar.py` reads the layout file's own closed schema and resolves it against `read_torah`'s tokens. Answers below. |
 | `py/near_aleppo/aleppo_availability.py` (new): `_projection.walk`, `_keys`, `selected_text`, `atoms`, `derive` | Valid. Closed through `phase2._RULES`, so an unknown template raises; key sets are validated; the ketiv and qere sides come through `phase2.selected_keys` and `phase5._side_keys` and must agree on atom counts and edges; note bodies are read only through `phase3._clauses`, for coverage clauses of the closed `_CLAUSE_KINDS`. Answers below. |
 | `py/near_aleppo/edition_availability.py` (new): `_element_text`, `_text`, `_wrap_ranges`, `_pieces`, `_element_piece`, `_ruby_reading`, `_highlight` | Valid: walks the shared renderer's output, closed on tags (`_SCRIPTURE_CONTAINERS`, layout, the ruby box), raising on an unknown tag; which ruby reading counts is declared. |
@@ -901,16 +901,18 @@ alternative can satisfy a one-stream search; (8) the generator that recreates ea
    inventory. (7) No: note bodies are never read, and an unselected alternative is only compared
    for layout. (8) `py/main_scan_pages.py`, hand-run, with `py/tests/test_scan_pages_index.py`'s
    independent oracle.
-2. **`py/phonetic_mam/mam_projection.py`.** (1) The edition and combined readings that Phonetic MAM
-   transcribes, and the atom positions of the shewa and dagesh sidecar; output `Phonetic-MAM/`.
+2. **`py/phonetic_mam/mam_projection.py`.** (1) Each verse's projected text, the combined text in a
+   verse with two cantillations, from which, once it is marked, the phonetic core computes the
+   transcriptions that the Phonetic MAM exporter writes; until 2026-12-12, also the atom positions
+   of the Phonetic MAM sidecar's entries; output `Phonetic-MAM/`.
    (2) `_KEPT_PARAMS`, the stress-helper pair, the layout, drop and space sets, the gray maqaf,
    legarmeh, מ:קמץ, קרי ולא כתיב, the silluq template and כתיב ולא קרי; each template is validated
    first, and an unknown one raises. (3) Parameter 1 of נוסח, מ:הערה-2, the special-letter
    templates and the inverted nun; the note bodies are not read. (4) The qere, parameter 2,
    of כו״ק, קו״כ and מ:כו״ק מיוחד; קרי ולא כתיב's qere without its brackets; כתיב ולא קרי gives
    nothing; מ:קו״כ-אם-2 gives parameter 1, its pointed ketiv (F1). (5) `כפול`; `ד` and `ס` as a
-   pair, read by the edition and Sephardic readings; parameter 2 of מ:דחי and מ:צינור, as
-   `Phonetic-MAM/README.md` item 3 says. (6) Not an inventory. (7) No. (8)
+   pair, the first and second pointings of the projection's qamats element; parameter 2 of מ:דחי
+   and מ:צינור, as `Phonetic-MAM/README.md` item 3 says. (6) Not an inventory. (7) No. (8)
    `py/main_phonetic_mam.py export`, which the mega runs, and `check`.
 3. **`py/phonetic_mam/sds.py`, source mode.** (1) Where each shewa and dagesh mark of
    `Sheva-dagesh-sidecar/` attaches in a raw MAM-parsed-plus verse. (2) `_SOURCE_REQUIRED_PARAMS`,
@@ -942,9 +944,10 @@ alternative can satisfy a one-stream search; (8) the generator that recreates ea
    from `CURRENT_PLUS_PARAM_POLICY`; any other raises. (3) A note is recognized and not compared.
    (4) to (7) Not applicable: these columns hold no Scripture alternative. (8)
    `py/main_diff.py mpplus`, the mega's diff-mpplus step.
-7. **`py/aliyot_hebcal/mam_labels.py`.** (1) Where MAM starts each aliyah, maftir and weekday
-   reading, compared with hebcal's; output printed by `py/main_aliyot_hebcal.py`, which writes
-   nothing. (2) מ:פסוק, נוסח and מ:עלייה, by named fields; any other raises. (3) The variant's note
+7. **`py/aliyot_hebcal/mam_labels.py`.** (1) Where MAM's data marks the start of each aliyah,
+   maftir and teaser (one of the three aliyah portions read on Mondays and Thursdays), compared
+   with hebcal's; output printed by `py/main_aliyot_hebcal.py`, which writes nothing. (2) מ:פסוק, נוסח
+   and מ:עלייה, by named fields; any other raises. (3) The variant's note
    is documentation and is not read. (4) and (5) Not applicable. (6) `_count_named` requires that
    the dispatch found every מ:עלייה call. (7) No. (8) `py/main_aliyot_hebcal.py`, on demand only.
 8. **`py/morphhb_on_mam/mam_reader.py`.** (1) MAM's atoms beside morphhb's words, for the
@@ -982,36 +985,44 @@ set; and the accgram page modules, `maqaf_nonfinal_accents_page.py`,
 `ps17v14_mam_doc_notes_body.py`, `transcription_build.py` and `edition_transcription.py`, which
 read named strands of the mirrored Decalogue pages or transcriptions.
 
-**F1. The sidecar README calls a projection that gives a trivial ketiv/qere's pointed ketiv
-"MAM's qere".** **Disposition: confirmed, and put to Ben on 2026-12-11.** Restating
-the label to say what is read would choose no new policy, as C1's option A did on 2026-11-12; giving
-the edition reading parameter 3 instead would change the projection, which is Ben's decision.
+**F1. The Phonetic MAM sidecar's README called a projection that gives a trivial ketiv/qere's
+pointed ketiv "MAM's qere".** **Disposition: confirmed, and put to Ben on 2026-12-11; settled on
+2026-12-12, when, at his request, `7d6a9482` removed the Phonetic MAM sidecar and its README, and
+he chose to keep the pointed ketiv, as the entry "F1 was settled by removing the Phonetic MAM
+sidecar, 2026-12-12" records.** Restating the label to say what the projection gives would have
+chosen no new policy, as C1's option A did on 2026-11-12; having the projection give parameter 3
+instead would have changed it, which was Ben's decision.
 
-- **Label.** `in/sheva-dagesh-sidecar/README.md`, under "The three readings are:", defines the
-  reading `edition` as "MAM's qere, the form with the stress helper in either stress-helper
-  template, and the theoretical parameter of each qamats template." `f2bc3885` added it on
-  2026-12-03.
+- **Label.** `in/sheva-dagesh-sidecar/README.md`, the Phonetic MAM sidecar's README, under "The
+  three readings are:", defined `edition`, the value of the sidecar's `reading` field that named
+  the projected text of a verse with one cantillation, as "MAM's qere, the form with the stress
+  helper in either stress-helper template, and the theoretical parameter of each qamats
+  template." `f2bc3885` added that definition on 2026-12-03, and `7d6a9482` removed the README
+  on 2026-12-12.
 - **Projection.** `py/phonetic_mam/mam_projection.py`: `_KEPT_PARAMS` gives the
   template מ:קו״כ-אם-2 (`template_names.TRIVIAL_QERE`, MAM-simple's `kq-trivial`) its parameter 1,
-  the pointed ketiv, not parameter 3, the pointed qere. Its other choices match the label.
-- **Tracked outputs.** The label is the only text affected. `Phonetic-MAM/README.md` item 6 says
+  the pointed ketiv, not parameter 3, the pointed qere. Its other choices matched the label.
+- **Tracked outputs.** The label was the only text affected. `Phonetic-MAM/README.md` item 6 says
   that Phonetic MAM has only the qere where MAM-simple has a `kq`, which excludes `kq-trivial`, so
-  the release describes itself correctly; `Sheva-dagesh-sidecar/README.md` addresses atoms by
-  path and does not use the label.
+  the release's README describes it correctly; `Sheva-dagesh-sidecar/README.md` gives each atom's
+  address as a path and does not use the label.
 - **Reach, measured.** MAM-parsed plus has 149 calls of מ:קו״כ-אם-2, in 134 verses. Projected
-  again with parameter 3 patched into the projection's table, in a scratch process, 149 atoms of
-  the edition reading and 4 of the `qamats-sam` reading differ, and no reading's atom count
-  changes. Six sidecar entries, all in the edition reading, stand at such atoms: Joshua 16:3 atom
+  again on 2026-12-11 with parameter 3 patched into the projection's table, in a scratch process,
+  149 atoms of the projected text named `edition` in the sidecar's `reading` field and 4 of the one
+  named `qamats-sam` differed, and no projected text's atom count changed. Six of the sidecar's
+  entries, each with `edition` in its `reading` field, stood at such atoms: Joshua 16:3 atom
   14, 1 Samuel 21:12 atom 19, 1 Samuel 29:5 atom 13, 1 Kings 10:5 atom 6, Proverbs 22:25 atom 3
-  and Job 24:1 atom 6. Each entry's form has the pointed ketiv's letters, as the check requires:
+  and Job 24:1 atom 6. Each entry's `form` had the pointed ketiv's letters, as the check required:
   at Joshua 16:3, the pointed ketiv is תֹצְאֹתָ֖ו, the pointed qere תֹצְאֹתָ֖יו, and the entry's
-  form תֹצ׈אֹתָו.
-- **Effect.** No output is wrong: a maintainer who followed the label at one of these 149 atoms
-  would write the qere's letters, and `sds.match_verse` would refuse the entry, naming both forms.
-- **Fix.** Restate the edition reading as what is read: MAM's qere, except that a trivial
-  ketiv/qere (מ:קו״כ-אם-2, MAM-simple's `kq-trivial`) gives its pointed ketiv, as MAM-simple
-  does, and כתיב ולא קרי gives nothing; with the stress-helper and qamats clauses unchanged. Only
-  the README changes; no generator reads it.
+  `form` was תֹצ׈אֹתָו.
+- **Effect.** No output was wrong: a maintainer who followed the label at one of these 149 atoms
+  would have written the qere's letters, and `sds.match_verse` would have refused the entry, naming
+  its `form` and the projected atom.
+- **Fix.** Not made: the removal of 2026-12-12 overtook it. It would have restated the label as
+  what the projection gives: MAM's qere, except that a trivial ketiv/qere (מ:קו״כ-אם-2,
+  MAM-simple's `kq-trivial`) gives its pointed ketiv, as in MAM-simple, and כתיב ולא קרי gives
+  nothing; with the stress-helper and qamats clauses unchanged. Only the README would have
+  changed; no generator read it.
 - **Relation to earlier findings.** The same class as C1 of the entry "The 2026-11-11 maintenance
   audit found one mislabelled projection in new or changed walkers".
 
@@ -1020,3 +1031,79 @@ was clean on `main` at `6c34d709` when it began. When it ended the clone was cle
 whose later commits change `AGENTS.md`, the runbook and one line of Black formatting in
 `py/mb_cmn/uxlc_verse_url.py`, and touch no walker. The screens and F1's
 measurement ran as scratch scripts outside the repository, with Python's bytecode writing off.
+
+## F1 was settled by removing the Phonetic MAM sidecar, 2026-12-12
+
+Recorded by Claude (Opus 5.5) on 2026-12-13, New York time, by the session that carried out Ben's
+decisions on F1. The entry "The 2026-12-11 maintenance audit found one mislabelled projection in
+new or changed walkers" put F1 to Ben. He settled it on 2026-12-12, and on 2026-12-13 he answered
+three questions of wording that came up with it:
+
+1. He asked that the dataset whose README held F1's label, `in/sheva-dagesh-sidecar/`, be
+   removed. It was a shewa and dagesh sidecar made for the Phonetic MAM exporter alone, older
+   than the source-shaped sidecar, `Sheva-dagesh-sidecar/`, and sessions had called it the
+   projected sidecar, a name that, he wrote, "gives no hint" that it was specific to Phonetic MAM,
+   "and neither does its path". He asked to "have phonetic mam either form its projection
+   on-the-fly (in memory) or store it in an obviously phonetic-mam-specific path", and to call
+   the dataset "something like "the phonetic mam sidecar"", as this entry does. `7d6a9482`
+   removed it the same day, with its README and `py/phonetic_mam/sheva_dagesh_sidecar.py`. The
+   Phonetic MAM exporter now has SDS mark each verse of MAM-parsed plus from the source-shaped
+   sidecar, in memory, before the projection makes the marked verse's projected text
+   (`py/phonetic_mam/marked_projection.py`), and `py/main_phonetic_mam.py export` left all 39
+   files of `Phonetic-MAM/data` byte for byte unchanged.
+2. He kept the projection as it is: "my decision is to stay with the pointed ketiv." He added
+   that "the only "live" question is whether, in those three cases you identified (thank you for
+   that), MAM should rethink whether it considers these k/q cases trivial!", and asked that it be
+   raised with Avi, MAM's editor, as a GitHub issue. The three places are Jeremiah 51:9,
+   Ezekiel 27:6 and Psalms 18:51, where MAM's data records a qere with a yod after a ḥiriq and a
+   ketiv without that yod. When a scratch process on 2026-12-12 gave the phonetic core the
+   pointed qere in place of the pointed ketiv at all 149 places that MAM's data marks with the
+   template מ:קו״כ-אם-2, its transcriptions changed at these three alone, each from a ḥiriq
+   qatan to a ḥiriq gadol. The issue is #382, filed on 2026-12-13 from a draft he approved; it
+   also gives his two ways to correct the three in the phonetic core instead of in MAM's data.
+3. Asked what the same entry's answer (1) for `py/aliyot_hebcal/mam_labels.py` should call each
+   of the three portions read from the Torah on Mondays and Thursdays, he answered "3.4A
+   ("teaser")" on 2026-12-13: "teaser" is the term of his "Notes on Aliyot", which
+   `py/author_misc/notes_on_aliyot.py` makes.
+4. The other two concerned wording in general, not this file alone: the noun "reading" is not
+   used, above all for a pointing or a spelling, "particularly in the context of ketiv/qere",
+   though it stays for a public reading such as the weekly Torah reading; and MAM's data is kept
+   apart from editions of MAM, though plain "MAM" serves where the meaning is perfectly clear.
+   `a6838c15` put both rules in the hebrew-prose skill, as items 10 and 6 of the checklist in
+   `dot-claude/skills/hebrew-prose/SKILL.md`.
+
+The same session corrected seven passages of the entry "The 2026-12-11 maintenance audit found
+one mislabelled projection in new or changed walkers" in place, so that they say what became of
+the Phonetic MAM sidecar, use Ben's "teaser", and no longer call a pointing or a projected text a
+"reading":
+
+1. In the row of `py/phonetic_mam/mam_projection.py`, "the label that
+   `in/sheva-dagesh-sidecar/README.md` gives its edition reading is F1." now reads "the label
+   that `in/sheva-dagesh-sidecar/README.md`, the Phonetic MAM sidecar's README, gave the
+   projected text named `edition` in that sidecar's `reading` field is F1, settled on 2026-12-12."
+2. In the row of `py/phonetic_mam/sds.py`, "The projected-reading functions take the
+   projection's elements, not templates." now reads "The functions that matched the Phonetic MAM
+   sidecar's entries to the projection, `_validate_elements`, `projected_readings`,
+   `match_verse` and `apply_to_readings`, took the projection's elements, not templates;
+   `7d6a9482` removed them with that sidecar on 2026-12-12."
+3. The row of `py/phonetic_mam/source_sidecar.py` and four other modules gains "On 2026-12-12
+   `7d6a9482` removed `sheva_dagesh_sidecar.py`, which read the Phonetic MAM sidecar and applied
+   it to the projection, and the hand-run `import-sidecar` command, so that `private_source.py`
+   now runs its adapter for `export-examples` alone."
+4. In answer 2, "(1) The edition and combined readings that Phonetic MAM transcribes, and the
+   atom positions of the shewa and dagesh sidecar;" now reads "(1) Each verse's projected text,
+   the combined text in a verse with two cantillations, from which, once it is marked, the
+   phonetic core computes the transcriptions that the Phonetic MAM exporter writes; until
+   2026-12-12, also the atom positions of the Phonetic MAM sidecar's entries;". Phonetic MAM is
+   a dataset and transcribes nothing.
+5. In answer 2, "read by the edition and Sephardic readings;" now reads "the first and second
+   pointings of the projection's qamats element;".
+6. In answer 7, "(1) Where MAM starts each aliyah, maftir and weekday reading, compared with
+   hebcal's;" now reads "(1) Where MAM's data marks the start of each aliyah, maftir and teaser
+   (one of the three aliyah portions read on Mondays and Thursdays), compared with hebcal's;",
+   the wording of Ben's choice.
+7. F1, from its heading, "The sidecar README calls a projection that gives a trivial
+   ketiv/qere's pointed ketiv "MAM's qere"", to its bullet "**Fix.**", now speaks of the Phonetic
+   MAM sidecar and its README in the past tense, gives the disposition above, names the
+   projected texts by the values of the sidecar's `reading` field, `edition` and `qamats-sam`,
+   and says that the removal overtook the fix. Its bullet "**Projection.**" still holds.
