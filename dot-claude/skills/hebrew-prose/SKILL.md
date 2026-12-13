@@ -10,7 +10,7 @@ the repository-specific reference before writing. Load only the references neede
 
 ## Checklist that applies to every accentuation task
 
-1. **Name the unit.** An **atom** is one written form between spaces or maqaf marks. A **chanted
+1. **Name the unit.** An **atom** is what stands between spaces or maqaf marks. A **chanted
    word** is one atom or a whole maqaf compound, the unit on which cantillation operates. Do
    not leave a loose "word" for the reader to resolve, and name a compound whole rather than
    naming a bare half.
@@ -32,6 +32,17 @@ the repository-specific reference before writing. Load only the references neede
    interchangeable. Do not call any of them a "witness" unless the task is expressly about
    textual criticism. A grammatical claim takes MAM as its corpus unless another corpus is
    explicitly named; WLC is a comparison text, not a substitute corpus.
+   MAM's data and an edition of MAM are not interchangeable either. MAM's data, the wikitext of
+   MAM's pages on Hebrew Wikisource, records every word that a template holds as a parameter,
+   such as the pointed ketiv, the unpointed ketiv and the pointed qere of a trivial ketiv/qere;
+   each edition shows some of them, and editions differ in which and how. So MAM's data has or
+   records, and a named edition shows, as in "Hebrew Wikisource's rendering of MAM's pages
+   shows"; never write "MAM shows". Where the meaning is perfectly clear, plain "MAM" serves and
+   burdens the prose less, as in "takes MAM as its corpus" above. A dataset, such as MAM-simple
+   or Phonetic MAM, has or holds and does nothing: give each act to the command or module that
+   does it. Name a dataset made for one program for that program, in its name and in its path.
+   See “MAM's data, editions of MAM, and the datasets made from them” in
+   `references/terminology.md`.
 7. **Use the established names.** Write "the Simanim Tiqqun", not bare "Simanim". On the
    printed-Decalogue pages, keep the strand names תחתון and עליון in Hebrew letters in
    reader-facing prose; `references/rendered-prose.md` gives that rule's scope and its exempt
@@ -45,14 +56,14 @@ the repository-specific reference before writing. Load only the references neede
    Never confuse a **shuruq**, a vav plus its shuruq dot, with the **shuruq dot** alone,
    which is not any kind of vowel; keep a **ḥolam male** and its **ḥolam male dot** apart in
    the same way.
-8. **Show the Hebrew form in Unicode.** Do not replace the form with a transliteration or an
+8. **Show the Hebrew in Unicode.** Do not replace a Hebrew word with a transliteration or an
    English gloss. In chat, where pointed Hebrew is barely legible, a report whose findings turn
-   on forms also shows those forms large enough to read their points and accents. Legibility is
-   the goal, not any particular way of achieving it: a local HTML page in Taamey D, an artifact,
-   and an image such as a PNG or SVG are examples. In mixed-direction prose, the first strong
-   character of a line must be Latin; give Hebrew an English runway or its own RTL table cell. A
-   section sign and a backtick are neutral; an ASCII digit has a weak directional type. None is
-   a strong character.
+   on Hebrew words also shows those words large enough to read their points and accents.
+   Legibility is the goal, not any particular way of achieving it: a local HTML page in Taamey D,
+   an artifact, and an image such as a PNG or SVG are examples. In mixed-direction prose, the
+   first strong character of a line must be Latin; give Hebrew an English runway or its own RTL
+   table cell. A section sign and a backtick are neutral; an ASCII digit has a weak directional
+   type. None is a strong character.
 9. **Give the pointed-Hebrew font only to pointed Hebrew.** On a rendered page, `lang="hbo"`
    sets Taamey D at 140% so that points and accents are legible. Hebrew with no point or
    accent, such as a vowel's or accent's name in an English sentence, a template name, a strand
@@ -63,6 +74,15 @@ the repository-specific reference before writing. Load only the references neede
    pointed cells in `lang="hbo"`. Ben has asked for this on 2026-07-28, 2026-10-26 and 2026-11-08;
    `references/rendered-prose.md`, "Unpointed Hebrew keeps the surrounding font", gives his words
    and the one exception.
+10. **Never the noun "reading".** Name the concrete thing instead: a word, an atom, a chanted
+    word, a strand, a page, the qere. Above all, never call a pointing or a spelling a "reading",
+    especially at a ketiv/qere: the qere is often called "what is read", as against the ketiv,
+    "what is written", so "the ketiv reading" contradicts itself. The rule holds in every
+    register, chat included. The verb stays, and so does the noun for a public reading, as in
+    "the weekly Torah reading"; a quotation and the identifiers listed in
+    `references/terminology.md`, “Never the noun "reading"”, which also gives Ben's words, keep
+    it too. Prefer "word" or "atom" to "form" as well, except in a phrase such as "the ketiv form
+    of this word".
 
 ## Load only the references the task needs
 
