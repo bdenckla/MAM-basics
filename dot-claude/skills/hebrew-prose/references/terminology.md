@@ -335,13 +335,22 @@ is perfectly clear (and makes the prose less burdened) to just say the generic "
 corpus; keep MAM's data and an edition of MAM apart where a reader could take one for the other,
 as at a trivial ketiv/qere.
 
+In MAM-basics #382, Ben rewrote a session's "MAM's data marks these three
+places with `{{מ:קו"כ-אם-2}}`, so Hebrew Wikisource's rendering of MAM's pages shows only the
+pointed ketiv" as "MAM encodes these three cases of k/q with `{{מ:קו"כ-אם-2}}`, so some
+editions (e.g. Wikisource) show only the pointed ketiv for them". He also rewrote "leaves a
+ketiv/qere of a mater lectionis unmarked only where" as "explains that MAM considers a
+ketiv/qere of a mater lectionis trivial only where": a trivial ketiv/qere is not unmarked,
+since its template marks it, and MAM's introduction says when MAM considers a ketiv/qere
+trivial.
+
 A dataset has or holds and does nothing. Ben, 2026-12-11, of the third version of the decision
 page quoted above: *"You still say, in the decision document, "The Phonetic MAM exporter
 transcribes the projected text" even though you also say in the chat "The page said things like
 "Phonetic MAM transcribes", but Phonetic MAM is a dataset and does nothing. The page now names
 the exporter.""* The Phonetic MAM exporter, `py/phonetic_mam/exporter.py`, computes no
-transcription; the phonetic core, `py/phonetic_mam/compute.py` with `py/phonetic_mam/core/`,
-computes them. Give each act to the command or module that does it.
+transliteration; the phonetic core, `py/phonetic_mam/compute.py` with `py/phonetic_mam/core/`,
+computes the transliterations. Give each act to the command or module that does it.
 
 A dataset made for one program is named for that program, in its name and in its path. Ben,
 2026-12-12, of a dataset in `in/sheva-dagesh-sidecar/` that only the Phonetic MAM exporter
@@ -350,6 +359,25 @@ read: *"this "projected sidecar" sounds Phonetic-MAM specific, though your name 
 (in/sheva-dagesh-sidecar)"*. He asked that it be removed, or stored in "an obviously
 phonetic-mam-specific path" and called "something like "the phonetic mam sidecar"". MAM-basics
 removed the Phonetic MAM sidecar that day.
+
+## Phonetic MAM transliterates; it does not transcribe
+
+Phonetic MAM's output is a transliteration, or more exactly a romanization, of MAM's Hebrew. In
+prose, call it a transliteration, call the program that makes it the transliterator, and say that
+it transliterates; never transcription, transcriber or transcribe. In this work a transcription is
+of a manuscript or a printed page, as WLC, the UXLC and MAM are. Ben, 2026-12-13, after editing
+MAM-basics #382, whose draft called the phonetic core "the transcriber behind Phonetic MAM":
+*"Although the notion of "a phonetic transcription" exists, "transcribing" has so many other uses
+and meanings with regard to manuscripts that I prefer what seems to me the more specific and more
+appropriate notion of transliteration (or romanization, to be really specific). I think "phonetic
+transcription" makes a lot of sense for something done, for example, from a recording of someone
+speaking. That is far, far from what is going on here."* Like the choices under
+“Transliteration (accgram)”, this applies to new and touched text and starts no sweep, as Ben
+chose that day; Phonetic MAM's published keys and schema, such as `transcriptions` and
+`transcriptionColumns`, keep their names.
+
+Say what a transliteration's marks mean where a reader needs them, as Ben did in the same issue:
+"Phonetic MAM transliterates xiriq gadol using an acute accent above the 'i'".
 
 ## Never a bare "Simanim"
 

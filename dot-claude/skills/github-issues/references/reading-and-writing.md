@@ -66,6 +66,12 @@ them merely because an issue links them; inspect only within the authorized task
 3. **Open the body with an authorship line quoting what Ben asked for**, in the shape MAM-basics
    #272 uses: *"Written by a Claude session on 2026-09-11. Ben's instruction was: "…". Everything
    else below is that session's reconstruction."* A Codex session names itself.
+   An issue addressed to someone other than Ben, such as Avi Kadish, MAM's editor, opens instead
+   with a short line that leaves out Ben's instructions, such as *"Drafted by a Claude session on
+   2026-12-13, with Ben's approval."* Ben reads the filed issue on GitHub and then removes the
+   line himself. Ben, 2026-12-13, who had removed the longer line from MAM-basics #382: *"I like
+   the process of once I read it up there on github, then I remove the authorship line"*. A
+   session neither removes the line nor puts it back.
 4. **Whether a document gets an issue depends on the kind of document.** Ben approved this split
    on 2026-09-14.
    1. **A `doc/PLAN-*.md` file whose work is still to be done gets a thin pointer issue.** Ben,

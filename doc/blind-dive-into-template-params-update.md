@@ -903,8 +903,8 @@ alternative can satisfy a one-stream search; (8) the generator that recreates ea
    independent oracle.
 2. **`py/phonetic_mam/mam_projection.py`.** (1) Each verse's projected text, the combined text in a
    verse with two cantillations, from which, once it is marked, the phonetic core computes the
-   transcriptions that the Phonetic MAM exporter writes; until 2026-12-12, also the atom positions
-   of the Phonetic MAM sidecar's entries; output `Phonetic-MAM/`.
+   transliterations that the Phonetic MAM exporter writes; until 2026-12-12, also the atom
+   positions of the Phonetic MAM sidecar's entries; output `Phonetic-MAM/`.
    (2) `_KEPT_PARAMS`, the stress-helper pair, the layout, drop and space sets, the gray maqaf,
    legarmeh, מ:קמץ, קרי ולא כתיב, the silluq template and כתיב ולא קרי; each template is validated
    first, and an unknown one raises. (3) Parameter 1 of נוסח, מ:הערה-2, the special-letter
@@ -1058,7 +1058,7 @@ three questions of wording that came up with it:
    Ezekiel 27:6 and Psalms 18:51, where MAM's data records a qere with a yod after a ḥiriq and a
    ketiv without that yod. When a scratch process on 2026-12-12 gave the phonetic core the
    pointed qere in place of the pointed ketiv at all 149 places that MAM's data marks with the
-   template מ:קו״כ-אם-2, its transcriptions changed at these three alone, each from a ḥiriq
+   template מ:קו״כ-אם-2, its transliterations changed at these three alone, each from a ḥiriq
    qatan to a ḥiriq gadol. The issue is #382, filed on 2026-12-13 from a draft he approved; it
    also gives his two ways to correct the three in the phonetic core instead of in MAM's data.
 3. Asked what the same entry's answer (1) for `py/aliyot_hebcal/mam_labels.py` should call each
@@ -1093,9 +1093,9 @@ the Phonetic MAM sidecar, use Ben's "teaser", and no longer call a pointing or a
 4. In answer 2, "(1) The edition and combined readings that Phonetic MAM transcribes, and the
    atom positions of the shewa and dagesh sidecar;" now reads "(1) Each verse's projected text,
    the combined text in a verse with two cantillations, from which, once it is marked, the
-   phonetic core computes the transcriptions that the Phonetic MAM exporter writes; until
+   phonetic core computes the transliterations that the Phonetic MAM exporter writes; until
    2026-12-12, also the atom positions of the Phonetic MAM sidecar's entries;". Phonetic MAM is
-   a dataset and transcribes nothing.
+   a dataset and transliterates nothing.
 5. In answer 2, "read by the edition and Sephardic readings;" now reads "the first and second
    pointings of the projection's qamats element;".
 6. In answer 7, "(1) Where MAM starts each aliyah, maftir and weekday reading, compared with
@@ -1107,3 +1107,10 @@ the Phonetic MAM sidecar, use Ben's "teaser", and no longer call a pointing or a
    MAM sidecar and its README in the past tense, gives the disposition above, names the
    projected texts by the values of the sidecar's `reading` field, `edition` and `qamats-sam`,
    and says that the removal overtook the fix. Its bullet "**Projection.**" still holds.
+
+On 2026-12-13, after editing #382, Ben chose "transliteration" for Phonetic MAM's output, as the
+section "Phonetic MAM transliterates; it does not transcribe" of
+`dot-claude/skills/hebrew-prose/references/terminology.md` records. So item 2 of Ben's answers
+above, item 4 of the seven corrections and the audit entry's answer 2 (1) now say
+"transliterations" and "transliterates" where they said "transcriptions" and "transcribes",
+except where item 4 quotes answer 2's first wording.
