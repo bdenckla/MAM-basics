@@ -32,7 +32,9 @@ alone does not require an issue to remain open. Preserve issue-specific publishe
    follows it at once.
 2. **Relabel or reassign** with `gh issue edit <number> --repo bdenckla/<repo>` and
    `--add-label`, `--remove-label`, `--add-assignee` or `--remove-assignee`, with a comment
-   saying why.
+   saying why. Adding a subject label, such as `Taamey D`, needs no comment: the label's
+   description says what it covers. Removing one still takes a comment saying why. Ben approved
+   this exception on 2026-12-13 (*"All as recommended"*).
 3. **The account is not the actor, so the timeline cannot tell Ben and a session apart.** A
    session's `gh issue close` authenticates with Ben's personal token, so its event reads
    `actor: bdenckla`, `actor_type: User`, `performed_via_github_app: null` — byte for byte what
