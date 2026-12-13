@@ -110,6 +110,12 @@ them merely because an issue links them; inspect only within the authorized task
       change existing uses of Is in issue titles to I, but consider I to be the standard."*
 6. **File it with** `gh issue create --repo bdenckla/<repo> --title "<title>" --body-file <file>`,
    the body file written as section 3 says, and give Ben the URL `gh` prints.
+7. **Give an issue about Taamey D itself the label `Taamey D`**: an issue whose work would change
+   the font's sources or build, its shaping checks or their corpus, its pages under
+   `gh-pages/taamey-d/`, or its releases. Add `--label "Taamey D"` to `gh issue create`. An issue
+   that only uses the font, such as one about a page set in Taamey D, does not get the label.
+   Ben created the label on 2026-12-13, accepting a session's recommendations for it with *"All
+   as recommended"*; that day it went on MAM-basics #326, #337, #338, #340, #372 and #378.
 
 ## 3. Commenting on an issue
 

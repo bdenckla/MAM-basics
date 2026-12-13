@@ -13,6 +13,8 @@ tool, so new releases are published from here. The releases published from hbofo
 hbofonts' downloads, at https://bdenckla.github.io/hbofonts/downloads/, and the downloads index
 that the release tool writes here links them. By Ben's decision of 2026-10-28, issues opened
 before the move stay in hbofonts' tracker, and new Taamey D issues go to MAM-basics' tracker.
+By Ben's decision of 2026-12-13, an issue about Taamey D itself carries the label `Taamey D`, as
+the `github-issues` skill's rule for filing says.
 
 ## What is where
 
