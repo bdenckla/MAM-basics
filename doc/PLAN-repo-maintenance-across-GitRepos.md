@@ -129,7 +129,14 @@ skips it. It comes last in a run, after the AGENTS.md audit, whose trimming ques
    - Permission rules and the permission mode in `~/.claude/settings.json` are Ben's to change:
      report each with a recommendation.
    - Leftover installations and earlier versions join step 7's Claude cache screen.
-   - Unused skills and their context cost join the AGENTS.md audit above, report only.
+   - Unused skills and their context cost join the AGENTS.md audit above, report only. Do not
+     propose `skillOverrides` for the Anthropic skills that the desktop app loads itself, named
+     `anthropic-skills:<name>`: on 2026-12-12 and 2026-12-13, with Claude Code 2.1.345, entries
+     set to `"off"` under either `anthropic-skills:<name>` or the bare `<name>` hid none of them
+     from sessions started after each change. Most of them are the claude.ai account's own skills,
+     which would have to be turned off in the account's skill settings, most likely for every
+     Claude app at once; the rest come with the app. On 2026-12-13 Ben chose to leave them all
+     on.
 
 ## EXECUTED 2026-08-27 — the public half, and the process change the private half forced
 
