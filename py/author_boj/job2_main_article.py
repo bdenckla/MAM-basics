@@ -81,7 +81,7 @@ def _make_cbody(aq: AllQuirks):
         para_and_table(aq, wlc_misc, wlc_misc_group_info(len_wlc_misc)),
         author.para(_ROLES_REVERSED),
         author.para_ul(_CONCLUSION, _conclusion_list(the_lens)),
-        author.heading_level_2(["Postscript 1: ", _defined_initialism("UXLC")]),
+        author.heading_level_2("Postscript 1: $UXLC"),
         author.para(_POSTSCRIPT_UXLC),
         author.heading_level_2("Postscript 2: quirks in μA"),
         author.para(_POSTSCRIPT_QUIRKS_IN_MU_A),
@@ -96,15 +96,11 @@ def _make_cbody(aq: AllQuirks):
 
 
 _INITIALISMS = {
-    "BHL": "Biblia Hebraica Leningradensia",
-    "BHL-A": "Biblia Hebraica Leningradensia, Appendix A",
     "BHQ": "Biblia Hebraica Quinta",
     "BHS": "Biblia Hebraica Stuttgartensia",
     "DBG": "Deutsche Bibelgesellschaft",
-    "DM": "Da-at Miqra",
     "Mp": "Masorah parva",
     "UXLC": "Unicode/XML Leningrad Codex",
-    "WLC": "Westminster Leningrad Codex",
 }
 
 
@@ -185,24 +181,17 @@ _BETTER_EDITIONS = [
 ]
 _THE_THREE_EDITIONS = [
     [
-        "The דעת מקרא (Da-at Miqra) series (",
-        _defined_initialism("DM"),
-        "),",
+        "The דעת מקרא (Da-at Miqra) series ($DM),",
         " particularly its",
         " “הנוסח ומקורותיו” sections",
         f" (Breuer et al., {num_range(1970, 2003)}).",
     ],
     [
-        "Biblia Hebraica Leningradensia (",
-        _defined_initialism("BHL"),
-        "), particularly its Appendix A (",
-        _defined_initialism("BHL-A"),
-        ") (Dotan, 2001).",
+        "Biblia Hebraica Leningradensia ($BHL),",
+        " particularly its Appendix A ($BHL_A) (Dotan, 2001).",
     ],
     [
-        "The Westminster Leningrad Codex (",
-        _defined_initialism("WLC"),
-        "), particularly its notes",
+        "The Westminster Leningrad Codex ($WLC), particularly its notes",
         " (e.g. its ]1 and ]c notes),",
         " (editions dating back to the 1980s).",
     ],
@@ -500,8 +489,9 @@ def _conclusion_list(the_lens):
 
 
 _POSTSCRIPT_UXLC = [
-    "If $BHQ Job were being compiled today,",
-    " $UXLC (a fork of $WLC) is another edition that could help.",
+    "If $BHQ Job were being compiled today, ",
+    _defined_initialism("UXLC"),
+    " (a fork of $WLC) is another edition that could help.",
     " But $UXLC’s Job changes (and their accompanying notes)",
     " were made in 2022 and 2023,",
     " probably too late to be used by $BHQ.",
