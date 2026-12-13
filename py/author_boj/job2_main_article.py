@@ -81,24 +81,50 @@ def _make_cbody(aq: AllQuirks):
         para_and_table(aq, wlc_misc, wlc_misc_group_info(len_wlc_misc)),
         author.para(_ROLES_REVERSED),
         author.para_ul(_CONCLUSION, _conclusion_list(the_lens)),
-        author.heading_level_2("Postscript 1: $UXLC"),
+        author.heading_level_2(["Postscript 1: ", _defined_initialism("UXLC")]),
         author.para(_POSTSCRIPT_UXLC),
         author.heading_level_2("Postscript 2: quirks in μA"),
         author.para(_POSTSCRIPT_QUIRKS_IN_MU_A),
         author.heading_level_2("Related works by me"),
         author.para(_RELATED_WORKS_BY_ME),
+        author.heading_level_2("Initialisms"),
+        boj_html.unordered_list(
+            [[label, " — ", expansion] for label, expansion in _INITIALISMS.items()]
+        ),
     ]
     return cbody
 
 
+_INITIALISMS = {
+    "BHL": "Biblia Hebraica Leningradensia",
+    "BHL-A": "Biblia Hebraica Leningradensia, Appendix A",
+    "BHQ": "Biblia Hebraica Quinta",
+    "BHS": "Biblia Hebraica Stuttgartensia",
+    "DBG": "Deutsche Bibelgesellschaft",
+    "DM": "Da-at Miqra",
+    "Mp": "Masorah parva",
+    "UXLC": "Unicode/XML Leningrad Codex",
+    "WLC": "Westminster Leningrad Codex",
+}
+
+
+def _defined_initialism(label, *, small_caps=True):
+    css_class = "small-caps explained" if small_caps else "explained"
+    return boj_html.abbr(label, {"class": css_class, "title": _INITIALISMS[label]})
+
+
 _NOT_A_SCHOLARLY = [
-    "It may come as a surprise to some that $BHQ Job",
+    "It may come as a surprise to some that ",
+    _defined_initialism("BHQ"),
+    " Job",
     " does not include, at its core,",
     " a modern scholarly edition of the Masoretic Text.",
     #
     " $BHQ Job includes, at its core,",
     " a lightly updated version of what was, in 1977,",
-    " a modern scholarly edition of the Masoretic Text: $BHS.",
+    " a modern scholarly edition of the Masoretic Text: ",
+    _defined_initialism("BHS"),
+    ".",
     #
     " The claims I have just made about $BHQ Job",
     " are probably true of all fascicles of $BHQ released to date,",
@@ -125,9 +151,11 @@ _BHS_FAILS = [
     "Its notes emphasize manuscript quantity over quality.",
 ]
 _BHQ_AS_BHS_ALTERNATIVE = [
-    "My first candidate for a $BHS alternative was $BHQ (Biblia Hebraica Quinta).",
+    "My first candidate for a $BHS alternative was $BHQ.",
     #
-    " (Though I had soured on $BHS, I hadn’t escaped the broader cult of $DBG.)",
+    " (Though I had soured on $BHS, I hadn’t escaped the broader cult of ",
+    _defined_initialism("DBG"),
+    ".)",
 ]
 _SOURED = [
     "But I soon soured on $BHQ as well."
@@ -157,17 +185,24 @@ _BETTER_EDITIONS = [
 ]
 _THE_THREE_EDITIONS = [
     [
-        "The דעת מקרא (Da-at Miqra) series ($DM),",
+        "The דעת מקרא (Da-at Miqra) series (",
+        _defined_initialism("DM"),
+        "),",
         " particularly its",
         " “הנוסח ומקורותיו” sections",
         f" (Breuer et al., {num_range(1970, 2003)}).",
     ],
     [
-        "Biblia Hebraica Leningradensia ($BHL),",
-        " particularly its Appendix A ($BHL_A) (Dotan, 2001).",
+        "Biblia Hebraica Leningradensia (",
+        _defined_initialism("BHL"),
+        "), particularly its Appendix A (",
+        _defined_initialism("BHL-A"),
+        ") (Dotan, 2001).",
     ],
     [
-        "The Westminster Leningrad Codex ($WLC), particularly its notes",
+        "The Westminster Leningrad Codex (",
+        _defined_initialism("WLC"),
+        "), particularly its notes",
         " (e.g. its ]1 and ]c notes),",
         " (editions dating back to the 1980s).",
     ],
@@ -265,7 +300,7 @@ _WLC_PREDATES = [
 ]
 _MY_PURPOSES = [
     "Although it may already be clear, I should explicitly state that",
-    " my purposes are narrowly focused on the Tiberian Masoretic text.",
+    " I am narrowly focused on the pointing of the Tiberian Masoretic text.",
     #
     " Thus I am not concerned with",
     " the many parts of $BHQ that deal with the following:",
@@ -273,7 +308,11 @@ _MY_PURPOSES = [
 _CLIST_NOT_MY_CONCERN = [
     "witnesses in languages other than Hebrew",
     "non-Tiberian Hebrew witnesses (e.g. unpointed ones)",
-    "Masorah magna and parva (other than קרי Mp)",
+    [
+        "Masorah magna and parva (other than קרי ",
+        _defined_initialism("Mp", small_caps=False),
+        ")",
+    ],
     "מלא/חסר spelling differences",
     "the meaning of the text",
 ]

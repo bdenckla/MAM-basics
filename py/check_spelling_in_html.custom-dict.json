@@ -4,6 +4,7 @@
         "callout",
         "cantillation",
         "doesn’t",
+        "initialisms",
         "khaf",
         "magna",
         "masorah",
@@ -48,7 +49,10 @@
         "Y(qere)",
         "Viktor Golinets",
         "Dageš, Mappiq, Specks on Vellum, and Editing of the Codex Leningradensis",
-        "Da-at Miqra"
+        "Da-at Miqra",
+        "Biblia Hebraica Stuttgartensia",
+        "Deutsche Bibelgesellschaft",
+        "Unicode/XML Leningrad Codex"
     ],
     "phrases_hebrew": [
         "אם קריאה",
