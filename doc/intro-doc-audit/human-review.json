@@ -3646,7 +3646,8 @@
         }
       ]
     },
-    "adjudication": "DEUT-28-27-TET-BEN-20261213"
+    "adjudication": "DEUT-28-27-TET-BEN-20261213",
+    "issue_number": 384
   },
   {
     "id": "ISA-10-15",
@@ -3942,7 +3943,8 @@
         }
       ]
     },
-    "adjudication": "LEV-7-22-LOCATOR-BEN-20261213"
+    "adjudication": "LEV-7-22-LOCATOR-BEN-20261213",
+    "issue_number": 383
   },
   {
     "id": "ZARQA-TSINNOR-NAMES",
@@ -4864,7 +4866,8 @@
         }
       ]
     },
-    "adjudication": "GEN-36-13-MUNAH-BEN-20261213"
+    "adjudication": "GEN-36-13-MUNAH-BEN-20261213",
+    "issue_number": 385
   },
   {
     "id": "PS-1-3",

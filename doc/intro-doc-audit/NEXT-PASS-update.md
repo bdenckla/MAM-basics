@@ -143,8 +143,8 @@ have recorded Ben decisions, and eleven proposals remain recorded as applied.
 
 Ben approved the three proposed wording corrections in the audit session on
 2026-12-13. [Adjudications](adjudications.json) gives each exact edit and the
-audit page shows its before and after. Each proposal awaits submission and
-application. The three decisions bring the audit to eighteen Ben-reviewed cases.
+audit page shows the frozen and proposed wording. The three decisions bring the
+audit to eighteen Ben-reviewed cases.
 
 - At [Leviticus 7:22](review.html#LEV-7-PARASHAH-LOCATOR), the proposal cites
   verse 28 as the start of the second open section. The note in chapter revision 2990921
@@ -161,3 +161,13 @@ application. The three decisions bring the audit to eighteen Ben-reviewed cases.
   [issue 354](https://github.com/bdenckla/MAM-basics/issues/354#issuecomment-6576728828).
   WLC 4.22 transcribes the two munaḥ marks. The Leningrad Codex image
   remains unverified here.
+
+At Ben’s request, Codex opened and verified three GitHub issues for Avi on
+2026-12-13. [Issue 383](https://github.com/bdenckla/MAM-basics/issues/383)
+covers the Leviticus 7:22 locator,
+[issue 384](https://github.com/bdenckla/MAM-basics/issues/384) covers the
+Deuteronomy 28:27 letter name, and
+[issue 385](https://github.com/bdenckla/MAM-basics/issues/385) covers the
+Genesis 36:13 accent name in the Introduction. The audit records the approval
+to open each issue and the verified issue link. The three proposals await
+Wikisource edits.

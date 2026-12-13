@@ -150,21 +150,28 @@ missing before/after revisions or fetch another broad batch merely to regenerate
 Retain exact revision IDs, timestamps and parent/diff links; distinguish canonical
 chapters from drafts and selected Introduction snapshots from proven insertions.
 
-## Remaining work and eventual submission
+## Approve corrections and open GitHub issues
 
 #346 is the overall issue for the page's open discrepancies and questions.
 Outstanding questions include exact Masorah/edition support, manuscript attribution
 and uncertainty, illustration and sentence scope, vowel function/list eligibility,
 the counted source population, Dotan's convention, strand allocation and the
 adapted Wickes list. Finer origins remain explicitly bounded where unlocated.
-Use the specific case and follow-up reason; these are not 77 newly confirmed defects.
+Use the specific case and its follow-up reason to establish what needs a correction.
 
-Before a Ben-authorized submission for Avi, load the current `github-issues` skill
-and operation reference, confirm the destination and exact proposal, and read any
-existing issue's full body and comments. Check the already tracked cases and the
-receipts for issues 309/310 to avoid duplicates. Keep a submission distinct from a
-source correction. Copy the approved Hebrew and authority exactly, include the
-required agent/date attribution, and verify the posted text's codepoints by a full
-read-back. Record the resulting URL and submitted status separately from Ben's
-approval. This runbook does not authorize posting, editing issues, contacting Avi
-or modifying Wikisource.
+Show Ben the exact proposed edits and ask once for approval to record the
+corrections in the audit and open their GitHub issues for Avi. One approval
+can cover a named batch. Carry out both approved actions in the same batch.
+If Ben approves the wording and leaves filing undecided, ask in that exchange
+whether to open the issues. A direct instruction to open issues for corrections
+already approved is sufficient.
+
+Before opening an issue, load the current `github-issues` skill and filing
+reference, and confirm the destination and exact wording. Read the full body
+and comments of related issues. Check the already tracked cases and the
+receipts for issues 309 and 310 to avoid duplicates. Copy the approved Hebrew
+exactly, include the required author and date, and verify the posted text by
+reading back its code points. Record each issue URL and the authority to open it
+with the corresponding decision. When Avi reports a Wikisource edit, verify and
+record the revision as described in “Update one case.” Direct contact with Avi,
+Wikisource edits, and Pages dispatch require their own instructions.

@@ -1439,7 +1439,7 @@
       "source_thread_id": "01a27119-3487-7252-80bc-a0974dc5d695",
       "quotation": "Yes, I approve all three wording corrections as proposed."
     },
-    "status": "wording-correction-approved-by-Ben; not-submitted; unapplied",
+    "status": "wording-correction-approved-by-Ben; submitted-in-issue-383; unapplied",
     "source_base_commit": "89cb865729b0876f1fd32a8a3579eaec80b4fc0c",
     "introduction_revision": 3087744,
     "chapter_revision": {
@@ -1468,7 +1468,22 @@
     "research_label": "Ben’s decision and source evidence",
     "reasoning": "The second open section starts at Leviticus 7:28.",
     "scope": "Approval covers the verse locator in the doc-note at Leviticus 7:22.",
-    "submission_status": "not-submitted",
+    "submission_status": "submitted",
+    "submission": {
+      "number": 383,
+      "url": "https://github.com/bdenckla/MAM-basics/issues/383",
+      "filed": "2026-12-13",
+      "created_at": "2026-12-13T21:14:06Z",
+      "read_back": "identical, 534 code points",
+      "authority": {
+        "person": "Ben",
+        "date": "2026-12-13",
+        "source_agent": "Codex",
+        "source_thread_id": "01a27119-3487-7252-80bc-a0974dc5d695",
+        "question": "Do you want me to open all three GitHub issues now?",
+        "quotation": "Yes, please"
+      }
+    },
     "application_status": "unapplied"
   },
   {
@@ -1481,7 +1496,7 @@
       "source_thread_id": "01a27119-3487-7252-80bc-a0974dc5d695",
       "quotation": "Yes, I approve all three wording corrections as proposed."
     },
-    "status": "wording-correction-approved-by-Ben; not-submitted; unapplied",
+    "status": "wording-correction-approved-by-Ben; submitted-in-issue-384; unapplied",
     "source_base_commit": "89cb865729b0876f1fd32a8a3579eaec80b4fc0c",
     "introduction_revision": 3087744,
     "chapter_revision": {
@@ -1510,7 +1525,22 @@
     "research_label": "Ben’s decision and source evidence",
     "reasoning": "The qere quoted in the doc-note has undageshed tet.",
     "scope": "Approval covers the letter name in the missing-dagesh clause of the doc-note at Deuteronomy 28:27.",
-    "submission_status": "not-submitted",
+    "submission_status": "submitted",
+    "submission": {
+      "number": 384,
+      "url": "https://github.com/bdenckla/MAM-basics/issues/384",
+      "filed": "2026-12-13",
+      "created_at": "2026-12-13T21:14:49Z",
+      "read_back": "identical, 413 code points",
+      "authority": {
+        "person": "Ben",
+        "date": "2026-12-13",
+        "source_agent": "Codex",
+        "source_thread_id": "01a27119-3487-7252-80bc-a0974dc5d695",
+        "question": "Do you want me to open all three GitHub issues now?",
+        "quotation": "Yes, please"
+      }
+    },
     "application_status": "unapplied"
   },
   {
@@ -1523,7 +1553,7 @@
       "source_thread_id": "01a27119-3487-7252-80bc-a0974dc5d695",
       "quotation": "Yes, I approve all three wording corrections as proposed."
     },
-    "status": "wording-correction-approved-by-Ben; not-submitted; unapplied",
+    "status": "wording-correction-approved-by-Ben; submitted-in-issue-385; unapplied",
     "source_base_commit": "89cb865729b0876f1fd32a8a3579eaec80b4fc0c",
     "introduction_revision": 3087744,
     "current": {
@@ -1545,7 +1575,22 @@
     "research_label": "Ben’s decision and source evidence",
     "reasoning": "The displayed atom has two munaḥ marks. WLC 4.22 encodes the same two marks. Avi already applied the doc-note correction in revision 3099490.",
     "scope": "Approval covers the accent name in the Introduction’s Genesis 36:13 entry.",
-    "submission_status": "not-submitted",
+    "submission_status": "submitted",
+    "submission": {
+      "number": 385,
+      "url": "https://github.com/bdenckla/MAM-basics/issues/385",
+      "filed": "2026-12-13",
+      "created_at": "2026-12-13T21:15:03Z",
+      "read_back": "identical, 675 code points",
+      "authority": {
+        "person": "Ben",
+        "date": "2026-12-13",
+        "source_agent": "Codex",
+        "source_thread_id": "01a27119-3487-7252-80bc-a0974dc5d695",
+        "question": "Do you want me to open all three GitHub issues now?",
+        "quotation": "Yes, please"
+      }
+    },
     "application_status": "unapplied"
   }
 ]
