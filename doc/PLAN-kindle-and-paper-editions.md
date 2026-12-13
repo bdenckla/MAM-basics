@@ -1,11 +1,11 @@
 # Plan: Kindle and paper editions of MAM and its introduction
 
-State: live, written 2026-11-22 and revised 2026-12-10. Planning only: Stage 0 is under way, no
-later stage has run, and none starts until Ben says to execute it, in a fresh session. No decision
-waits on him: he answered the four open ones the same day (“Decisions ledger”, entries 3 to 6), and
-the revision of 2026-11-23, which adds Open Siddur's typesetting mechanism as a concrete print
-candidate (“Requirements ledger”, entry 8), opened none. What remains of Stage 0 is his own step,
-asking Avi Kadish to take part, which comes before Stage 1.
+State: live, written 2026-11-22 and revised 2026-12-13. Planning only: Stage 0 is done, no later
+stage has run, and none starts until Ben says to execute it, in a fresh session. No decision waits
+on him: he answered the four open ones the same day (“Decisions ledger”, entries 3 to 6), the
+revision of 2026-11-23, which adds Open Siddur's typesetting mechanism as a concrete print
+candidate (“Requirements ledger”, entry 8), opened none, and on 2026-12-13 he decided that no stage
+waits on Avi Kadish (entry 7), which removed the step of asking Avi that remained of Stage 0.
 
 Written 2026-11-22 by Claude (Opus 5.5), in a session that the session “Commander for Claude's
 forests” started at Ben's request. Ben's words under “Ben's request” are quoted exactly, as the
@@ -19,7 +19,10 @@ and the issue”. That session also recorded Ben's answers to the plan's four op
 of its own. On 2026-11-23 a third session that the commander started at Ben's request, “Print
 edition: typesetting mechanism, and Open Siddur's”, added Open Siddur's typesetting mechanism
 (“Requirements ledger”, entry 8), in words of its own, from the research recorded under “Open
-Siddur's mechanism”.
+Siddur's mechanism”. On 2026-12-13 session 243 of the commander's sequence, started at Ben's request
+to learn what support Kindle has for embedded fonts, recorded his decision that no stage waits on
+Avi Kadish (“Decisions ledger”, entry 7) and brought the rest of the plan into line with it, in
+words of its own.
 
 ## Ben's request
 
@@ -118,10 +121,19 @@ buys and signs up for nothing: every such act is Ben's, stage by stage (Stage 7)
    present MAM and its notes; and whether anyone else holds rights in MAM or its introduction that
    he cannot speak for. Stage 1 starts only once Ben has asked. Avi's answer decides which channels
    the editions are built for, so Stages 3 and 5, which build them, wait for it, relayed by Ben.
-   Active.
+   Superseded on 2026-12-13 by entry 7.
 6. **The issue is filed as drafted.** Ben, in the message of entry 3, accepting 4A of the four: “I
    concur with all four of your recommendations in the decision document.” Filed on 2026-11-22 as
    [#376](https://github.com/bdenckla/MAM-basics/issues/376). Implemented.
+7. **No stage waits on Avi Kadish, whom Ben tells about the editions.** Ben, 2026-12-13, at 13:35
+   New York time, in session 243 of the commander's sequence, quoting that session's decision page,
+   which restated entry 5: “"Stage 1 starts only once you have asked Avi Kadish to take part.": I see
+   no reason to need ask Avi anything about this project. At a minimum it would be polite to *tell*
+   him about it, ideally somewhat before completion, but certainly not gating any phase before
+   actual publication/completion.” This supersedes entry 5. Telling Avi is Ben's own step, at a time
+   of his choosing, and no stage waits on it. The platforms' rules on content that is free on the
+   web still meet the editions at publication, Stage 7 (“Rights and the platforms' rules”, items 3
+   and 4). Active.
 
 ## Open decisions
 
@@ -767,14 +779,17 @@ the release's tag.
       (https://help.lulu.com/en/support/solutions/articles/64000295259-common-retail-distribution-rejection-reasons).
       Lulu's own store may still sell such a book
       (https://help.lulu.com/en/support/solutions/articles/64000255498).
-4. **So the deciding question is whether Avi Kadish takes part.** MAM was “prepared by Seth (Avi)
+4. **So, under the platforms' own rules, whether Avi Kadish takes part decides where the editions
+   can be sold.** MAM was “prepared by Seth (Avi)
    Kadish”, its introduction is his to edit (`in/mam-ws-intro/README.md`), and Ben, though a
    contributor to both, is not their only copyright owner. If Avi supplies the content, or gives Ben
    written authorization that a platform accepts, KDP and IngramSpark can take it; if not, the
    editions are limited to channels that take freely licensed content, such as Lulu's own store.
    Whether a platform accepts a licensee under CC BY-SA, or an owner's written permission, as
-   content that the owner supplies is unconfirmed: only the platform can say. Ben chose to ask Avi
-   before Stage 1 (“Decisions ledger”, entry 5).
+   content that the owner supplies is unconfirmed: only the platform can say. Ben first chose to ask
+   Avi before Stage 1 (“Decisions ledger”, entry 5), then decided on 2026-12-13 that no stage waits
+   on Avi, whom he will tell about the editions, ideally somewhat before their completion (entry
+   7). So these rules meet the editions only at publication, Stage 7.
 5. **Questions for a lawyer, if Ben wants one,** and not answered here: whether Amazon's terms for
    Kindle buyers add terms that section 2(a)(5)(C) forbids even without DRM; whether an edition
    that adds front matter and appendices is a collection or an adaptation; how a notice should
@@ -995,8 +1010,8 @@ editions.
 2. **No DRM, and no KDP Select.** CC BY-SA 4.0 forbids technical measures that limit what a reader
    may do with the text, so every eBook is sold without DRM; KDP Select's exclusivity is closed to
    it anyway.
-3. **Avi Kadish's part** waits on Avi's answer to what Ben asks him before Stage 1 (“Decisions
-   ledger”, entry 5).
+3. **Avi Kadish's part.** Ben tells Avi about the editions, ideally somewhat before their
+   completion, and no stage waits on it (“Decisions ledger”, entry 7).
 4. **The font's notice,** with its license, its copyright holders and the address of its source
    archive, is on every copyright page (“Risks”, item 6).
 5. **No endorsement implied.** The editions say who prepared them, and suggest no endorsement by
@@ -1015,11 +1030,11 @@ commit.
 
 ### Stage 0: Ben's decisions
 
-Done on 2026-11-22, but for Ben's own step. Ben answered the four open decisions, accepting each
-recommendation; the session “Kindle and paper plan: Ben's decisions and the issue” recorded his
-answers as “Decisions ledger”, entries 3 to 6, and filed this plan's issue, #376, with the text he
-approved. What remains is the step of entry 5, which is Ben's: he asks Avi Kadish to take part.
-Stage 1 starts only once he has.
+Done. On 2026-11-22 Ben answered the four open decisions, accepting each recommendation; the
+session “Kindle and paper plan: Ben's decisions and the issue” recorded his answers as “Decisions
+ledger”, entries 3 to 6, and filed this plan's issue, #376, with the text he approved. The step that
+entry 5 left him, asking Avi Kadish to take part before Stage 1, fell away on 2026-12-13, when he
+decided that no stage waits on Avi (entry 7).
 
 ### Stage 1: a toolchain trial on samples
 
@@ -1027,9 +1042,9 @@ Stage 1 starts only once he has.
 MAM's pointed and cantillated Hebrew correctly in print and in each eBook reader, and how much
 text a page holds.
 
-**Preconditions.** Ben has asked Avi Kadish to take part (Stage 0; “Decisions ledger”, entry 5); the
-programs the trial needs installed, each on Ben's word: those named in “Checkouts, programs and
-ownership”, item 6, as far as the trial uses them.
+**Preconditions.** The programs the trial needs installed, each on Ben's word: those named in
+“Checkouts, programs and ownership”, item 6, as far as the trial uses them. No stage waits on Avi
+Kadish (“Decisions ledger”, entry 7).
 
 **Steps.**
 
@@ -1114,8 +1129,7 @@ mega run nightly, as `doc/review-trial.md` says.
 
 ### Stage 3: the Hebrew introduction
 
-**Preconditions.** Stage 2 pushed; Stage 5, step 1, done (“Decisions ledger”, entry 4); Avi Kadish's
-answer relayed by Ben (entry 5).
+**Preconditions.** Stage 2 pushed; Stage 5, step 1, done (“Decisions ledger”, entry 4).
 
 **Steps.**
 
@@ -1144,8 +1158,7 @@ edition. Carry the translation's source and contributor credits into the print P
 
 ### Stage 5: the MAM edition
 
-**Preconditions.** Stage 2 pushed, with the volume map Ben chose; Avi Kadish's answer relayed by Ben
-(“Decisions ledger”, entry 5).
+**Preconditions.** Stage 2 pushed, with the volume map Ben chose.
 
 **Steps.**
 
@@ -1170,6 +1183,10 @@ his explicit word, given for that act: an account is his to create; a purchase, 
 a proof copy, is confirmed with its item and total before it is made; an upload or a publication
 is confirmed with the title and the files. The agent prepares and checks; it creates no account,
 enters no password or payment detail, and accepts no terms.
+
+Telling Avi Kadish about the editions is Ben's own step, at a time of his choosing, ideally somewhat
+before their completion (“Decisions ledger”, entry 7). The platforms' rules on content that is free
+on the web apply at this stage (“Rights and the platforms' rules”, items 3 and 4).
 
 1. **Identifiers.** Buy ISBNs from Bowker, on Ben's word with the price confirmed, or take a
    service's free ISBN for a title sold only through that service (“Identifiers”); a Kindle edition
@@ -1216,8 +1233,9 @@ stages found.
 1. **Kindle's rendering of cantillation.** No source shows that any Kindle renderer positions Hebrew
    marks from an embedded font, and a reader can turn the publisher's font off (“Kindle”, item 5),
    so the Kindle edition of anything with cantillation waits on Stage 1's device test.
-2. **The platforms' rules on freely available content,** which Ben's request to Avi Kadish before
-   Stage 1 addresses (“Decisions ledger”, entry 5).
+2. **The platforms' rules on freely available content,** which meet the editions at publication,
+   Stage 7 (“Rights and the platforms' rules”, items 3 and 4); no earlier stage waits on Avi Kadish
+   (“Decisions ledger”, entry 7).
 3. **Right-to-left binding:** a right-to-left hardcover exists only at IngramSpark, and KDP's
    Hebrew paperback sells only on Amazon.
 4. **The text moves.** MAM and the Hebrew introduction change on Hebrew Wikisource, and the
