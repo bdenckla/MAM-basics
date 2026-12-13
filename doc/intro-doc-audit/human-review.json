@@ -2428,9 +2428,9 @@
     "covers": [
       "DOCNOTE-METEG-PROSE"
     ],
-    "section": "discrepancies",
+    "section": "tracked",
     "title": "Exodus 7:13: meteg described, pataḥ quoted",
-    "issue": "The note describes meteg on yod, but its explanatory quotation has an extra pataḥ there.",
+    "issue": "Fixed in Wikisource revision 3098988. The frozen doc-note quotation has an extra pataḥ where its prose describes meteg on yod.",
     "context": "",
     "panels": [
       {
@@ -2448,8 +2448,8 @@
         "kind": "scripture"
       }
     ],
-    "explanation": "The explanatory quotation has segol and pataḥ vowels under yod, with no meteg. MAM body text has a segol vowel and meteg at that position, matching the mark described in the prose.",
-    "decision": "Should the extra pataḥ in the explanatory quotation be meteg?",
+    "explanation": "The current chapter mirror has revision 3098988, which deleted the parenthetical quotation and kept the light-meteg statement. The frozen comparison retains the original quotation and MAM body text.",
+    "decision": "Issue #327 was closed as completed. EXOD-7-13-SCOPE still asks about the scope of the separate source attribution.",
     "reading_forms": [
       {
         "label": "Explanatory quotation: extra pataḥ under yod",
@@ -2475,9 +2475,18 @@
         {
           "label": "Separate vav correction",
           "url": "https://he.wikisource.org/w/index.php?oldid=2886265"
+        },
+        {
+          "label": "Parenthetical quotation deleted",
+          "url": "https://he.wikisource.org/w/index.php?diff=3098988&oldid=2987644"
+        },
+        {
+          "label": "Issue closure and application report",
+          "url": "https://github.com/bdenckla/MAM-basics/issues/327#issuecomment-6500100272"
         }
       ]
-    }
+    },
+    "issue_number": 327
   },
   {
     "id": "LEV-3-17-METEG-LABEL",
@@ -2800,8 +2809,8 @@
         "kind": "scripture"
       }
     ],
-    "explanation": "The specified word consists of he, yod, and he. The note’s uncertain Aleppo and Leningrad attribution does not identify which letter name was intended in the placement description.",
-    "decision": "Should the description name yod and the final he, or a different pair of letters?",
+    "explanation": "The atom consists of he, yod, and he. The revision that added this clause changed the encoded position of the oleh mark from final he to yod. The Introduction’s Aleppo quotation encodes the mark on the final he. Both codices and the three cited editions still need confirmation for the proposed description.",
+    "decision": "Avi is asked to confirm that the described gap is between yod and the final he before applying the proposed wording.",
     "reading_forms": [
       {
         "label": "Word whose oleh placement is described",
@@ -2824,9 +2833,15 @@
         {
           "label": "Chapter change 2715106",
           "url": "https://he.wikisource.org/w/index.php?diff=2715106&oldid=2707692"
+        },
+        {
+          "label": "Introduction’s Aleppo quotation",
+          "url": "https://he.wikisource.org/w/index.php?oldid=3101874#%D7%A2%D7%95%D7%9C%D7%94_%D7%95%D7%99%D7%95%D7%A8%D7%93"
         }
       ]
-    }
+    },
+    "issue_number": 386,
+    "adjudication": "PS-53-6-LETTER-NAME-BEN-20261213"
   },
   {
     "id": "DAN-5-7",
@@ -3541,7 +3556,7 @@
       }
     ],
     "explanation": "The compound has no bet. The disputed letter is dalet. The note treats the missing dot as uncertain and reports a blurred dot, while the Introduction states its absence without that qualification.",
-    "decision": "Change “bet” to “dalet,” and decide whether to restore the note's question marks or explicitly describe the blurred-dot reading.",
+    "decision": "Name dalet in the Introduction and carry over the note's uncertainty and report about the photograph.",
     "reading_forms": [
       {
         "label": "Introduction: Leningrad quotation without dagesh",
@@ -3576,7 +3591,9 @@
           "url": "https://he.wikisource.org/w/index.php?oldid=2947628"
         }
       ]
-    }
+    },
+    "issue_number": 387,
+    "adjudication": "DESCRIPTION-NUM-22-23-BEN-20261213"
   },
   {
     "id": "DESCRIPTION-DEUT-28-27",
@@ -4154,7 +4171,7 @@
       }
     ],
     "explanation": "MAM body text has qadma, U+05A8. The quoted Aleppo compound lacks that mark. The Introduction and the doc-note's final sentence call it qadma; only the doc-note's parenthesis calls it pashta.",
-    "decision": "Change “pashta” to “qadma” in the note's parenthesis.",
+    "decision": "Name qadma in the parenthesis, matching the mark in MAM body text and the other source descriptions.",
     "reading_forms": [
       {
         "label": "Introduction's Aleppo quotation",
@@ -4195,7 +4212,9 @@
           "url": "https://he.wikisource.org/w/index.php?oldid=3087740"
         }
       ]
-    }
+    },
+    "issue_number": 388,
+    "adjudication": "SONG-2-17-ACCENT-NAME-BEN-20261213"
   },
   {
     "id": "AMOS-MISSING-PAGES",
@@ -5565,7 +5584,7 @@
       }
     ],
     "explanation": "The Leningrad quotation lacks dagesh on zayin. MAM body text has that dagesh on zayin. The note says only ‘missing dagesh,’ while the Introduction names lamed.",
-    "decision": "If the compared words are correct, name zayin in the Introduction; if lamed is intended, supply the corresponding quotation.",
+    "decision": "Name zayin in the Introduction's description of the Leningrad quotation.",
     "reading_forms": [
       {
         "label": "Leningrad quotation — no dagesh on zayin",
@@ -5594,7 +5613,9 @@
           "url": "https://he.wikisource.org/w/index.php?oldid=2707149"
         }
       ]
-    }
+    },
+    "issue_number": 389,
+    "adjudication": "SHARED-EXPLANATIONS-SONG-4-16-BEN-20261213"
   },
   {
     "id": "SHARED-EXPLANATIONS-LAM-4-7",

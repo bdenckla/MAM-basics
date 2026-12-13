@@ -3,10 +3,10 @@
   "purpose": "Presentation coverage and exact-quotation verification. User adjudications, proposals and their applications are recorded separately; rendering does not establish semantic consistency.",
   "readable_cases": 152,
   "sections": {
-    "discrepancies": 90,
+    "discrepancies": 89,
     "questions": 55,
     "scope": 3,
-    "tracked": 4
+    "tracked": 5
   },
   "prior_findings_questions_and_tracked": {
     "covered": 63,
@@ -25,10 +25,10 @@
     "covered": 6,
     "total": 6
   },
-  "literal_passages_checked": 722,
-  "proposed_quotations_checked": 18,
+  "literal_passages_checked": 726,
+  "proposed_quotations_checked": 22,
   "applied_quotations_checked": 11,
-  "user_adjudicated_comparisons": 18,
+  "user_adjudicated_comparisons": 22,
   "reviewed_cases": [
     "jeremiah-accent",
     "numbers-yod-label",
@@ -44,9 +44,13 @@
     "oleh-omission-count",
     "appendix-date-pair",
     "job-chapter-verse",
+    "PS-53-6-LETTER-NAME",
+    "DESCRIPTION-NUM-22-23",
     "DESCRIPTION-DEUT-28-27",
     "LEV-7-PARASHAH-LOCATOR",
+    "SONG-2-17-ACCENT-NAME",
     "GEN-36-13",
+    "SHARED-EXPLANATIONS-SONG-4-16",
     "HATAF-PROVERBS-ADDITION"
   ],
   "unevaluated_cases": [
@@ -73,7 +77,6 @@
     "DEUT-1-33-SASSOON-METEG",
     "PS-30-12-NOTE-LABEL",
     "PS-31-12-HATAF",
-    "PS-53-6-LETTER-NAME",
     "DAN-5-7",
     "DAN-7-9-SELECTION",
     "SPELLING-COVERAGE-DAN-3-5",
@@ -87,7 +90,6 @@
     "SPELLING-COVERAGE-DAN-8-8",
     "DESCRIPTION-EXOD-7-20",
     "DESCRIPTION-NUM-16-27",
-    "DESCRIPTION-NUM-22-23",
     "ISA-10-15",
     "SPECIAL-LETTER-2SAM-21-19",
     "SPECIAL-LETTER-JER-39-13",
@@ -95,7 +97,6 @@
     "ZARQA-TSINNOR-NAMES",
     "ISA-59-19-MAQAF",
     "ISA-55-5-EDITION",
-    "SONG-2-17-ACCENT-NAME",
     "AMOS-MISSING-PAGES",
     "PS-15-1-QUOTE",
     "NUM-22-5-QUALIFIED",
@@ -118,7 +119,6 @@
     "L-CANDIDATE-DAN-5-3",
     "L-CANDIDATE-NEH-12-47",
     "STRAND-SCOPE",
-    "SHARED-EXPLANATIONS-SONG-4-16",
     "SHARED-EXPLANATIONS-LAM-4-7",
     "SPELLING-SPECIMEN-NEHEMIAH",
     "SPELLING-SPECIMEN-DANIEL",

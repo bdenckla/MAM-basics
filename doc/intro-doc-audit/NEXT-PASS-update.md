@@ -171,3 +171,56 @@ Deuteronomy 28:27 letter name, and
 Genesis 36:13 accent name in the Introduction. The audit records the approval
 to open each issue and the verified issue link. The three proposals await
 Wikisource edits.
+
+## 2026-12-13 — four wording issues and a verified closure
+
+Ben approved recording these five dispositions and opening four issues for
+Avi in one reply, “Yes, I approve of all of those actions”. The review holds
+22 Ben-reviewed cases, including the Psalm 53:6 confirmation request. The four
+proposals await Avi’s review. The frozen quotations and earlier adjudications
+retain their original evidence.
+
+- [EX-7-13-METEG-QUOTATION](review.html#EX-7-13-METEG-QUOTATION) is fixed.
+  [Revision 3098988](https://he.wikisource.org/w/index.php?diff=3098988&oldid=2987644)
+  deleted the contradictory parenthetical quotation and kept the statement about
+  light meteg on yod. The chapter mirror first took the edit at
+  [9302dcf8](https://github.com/bdenckla/MAM-basics/blob/9302dcf8ec09bcf6e0638da25951a1905e265337/in/mam-ws/A2-Exodus.json#L263)
+  and still holds revision 3098988. The audit links the
+  [closure of issue 327](https://github.com/bdenckla/MAM-basics/issues/327#issuecomment-6500100272).
+  [EXOD-7-13-SCOPE](review.html#EXOD-7-13-SCOPE) still asks about attribution.
+- [PS-53-6-LETTER-NAME](review.html#PS-53-6-LETTER-NAME) asks Avi to confirm
+  yod and the final he in [issue 386](https://github.com/bdenckla/MAM-basics/issues/386).
+  [Chapter revision 3099295](https://he.wikisource.org/w/index.php?oldid=3099295)
+  still names resh. [Revision 2715106](https://he.wikisource.org/w/index.php?diff=2715106&oldid=2707692)
+  added the clause while moving the encoded oleh mark from final he to yod.
+  The [Introduction’s Aleppo quotation at revision 3101874](https://he.wikisource.org/w/index.php?oldid=3101874#%D7%A2%D7%95%D7%9C%D7%94_%D7%95%D7%99%D7%95%D7%A8%D7%93)
+  encodes the mark on the final he. The proposal leaves confirmation of the
+  description in both codices and the three cited editions to Avi.
+- [DESCRIPTION-NUM-22-23](review.html#DESCRIPTION-NUM-22-23) proposes
+  naming dalet and preserving uncertainty in
+  [issue 387](https://github.com/bdenckla/MAM-basics/issues/387).
+  [Introduction revision 3101873](https://he.wikisource.org/w/index.php?oldid=3101873)
+  names bet and states the omission categorically.
+  [Chapter revision 2947571](https://he.wikisource.org/w/index.php?oldid=2947571)
+  adds the uncertainty and the report of a blurred dot,
+  [2947628](https://he.wikisource.org/w/index.php?oldid=2947628) names dalet, and
+  [2990907](https://he.wikisource.org/w/index.php?oldid=2990907) keeps both.
+  The photograph remains unverified here.
+- [SONG-2-17-ACCENT-NAME](review.html#SONG-2-17-ACCENT-NAME) proposes naming
+  qadma in [issue 388](https://github.com/bdenckla/MAM-basics/issues/388).
+  [Chapter revision 2705681](https://he.wikisource.org/w/index.php?diff=2705681&oldid=1379873)
+  added the name pashta. [Revision 2988377](https://he.wikisource.org/w/index.php?oldid=2988377)
+  still names pashta in the parenthesis and qadma in the report about Breuer.
+  MAM body text and [Introduction revision 3101874](https://he.wikisource.org/w/index.php?oldid=3101874)
+  support qadma. The retained history bounds the Introduction’s correction
+  between May 2023 and revision 3087740.
+- [SHARED-EXPLANATIONS-SONG-4-16](review.html#SHARED-EXPLANATIONS-SONG-4-16)
+  proposes naming zayin in [issue 389](https://github.com/bdenckla/MAM-basics/issues/389).
+  [Introduction revision 3101065](https://he.wikisource.org/w/index.php?oldid=3101065)
+  names lamed. Its Leningrad quotation agrees with
+  [chapter revision 2988379](https://he.wikisource.org/w/index.php?oldid=2988379).
+  The dagesh distinguishing MAM body text from that quotation is in zayin,
+  as in the [2016 import](https://he.wikisource.org/w/index.php?diff=671303&oldid=404985).
+  The earliest retained matching Introduction revision,
+  [2707149](https://he.wikisource.org/w/index.php?oldid=2707149), already names
+  lamed. The manuscript pointing remains unverified here.
