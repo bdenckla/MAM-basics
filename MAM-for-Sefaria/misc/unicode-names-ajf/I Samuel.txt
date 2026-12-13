@@ -12914,7 +12914,7 @@ LEFT CURLY BRACKET,σ,RIGHT CURLY BRACKET
 SPACE
 
 1Samuel 17:37 in vtrad vtbhs
-v,_,y,·,o,α,m,∵,r,(zarnor)
+v,_,y,·,o,(zarshit),α,m,∵,r,(zarnor)
 SPACE
 d,·,a,v,i,d,(seg_a)
 SPACE
@@ -12994,7 +12994,7 @@ l,:,m,_,d,·,a,(ger),y,v
 SPACE
 v,_,y,·,o,(mun),α,∵,l
 SPACE
-l,a,l,∵,k,∵,τ,(zarnor)
+l,a,l,∵,(zarshit),k,∵,τ,(zarnor)
 SPACE
 k,·,i,(mun),y
 SPACE
@@ -20943,7 +20943,7 @@ LEFT CURLY BRACKET,p,RIGHT CURLY BRACKET
 SPACE
 
 1Samuel 26:15 in vtrad vtbhs
-v,_,y,·,o,α,m,∵,r,(tel_q)
+v,_,y,·,o,(tel_q),α,m,∵,r,(tel_q)
 SPACE
 d,·,a,v,i,(qom),d
 SPACE

@@ -5057,7 +5057,7 @@ LEFT CURLY BRACKET,p,RIGHT CURLY BRACKET
 SPACE
 
 Isaiah 10:16 in vtrad vtbhs
-l,a,(tel_g),k,‥,n.
+l,a,(tel_g),k,‥,(tel_g),n.
 SPACE
 y,:,$,·sh,_,l,·,_,(qom),x
 SPACE
@@ -18564,7 +18564,7 @@ SPACE
 SPACE
 n,:,k,o,τ,o,(paz),h
 SPACE
-α,∵,τ,-,h,_,k,·,∵,σ,∵,p.,(tel_q)
+α,∵,τ,-,h,_,k,·,∵,(tel_q),σ,∵,p.,(tel_q)
 SPACE
 v,:,α,∵,τ,-,h,_,z,·,a,h,a,(qom),b
 SPACE
