@@ -138,3 +138,26 @@ reasoning.” Its decision, `PROV-30-17-BEN-20261031`, proposes no change, so it
 quotation is its current heading, and the review now lists the case under Reviewed.
 [all-books-hataf.md](all-books-hataf.md) gives the doc-note evidence. Fifteen cases now
 have recorded Ben decisions, and eleven proposals remain recorded as applied.
+
+## 2026-12-13 — three wording approvals
+
+Ben approved the three proposed wording corrections in the audit session on
+2026-12-13. [Adjudications](adjudications.json) gives each exact edit and the
+audit page shows its before and after. Each proposal awaits submission and
+application. The three decisions bring the audit to eighteen Ben-reviewed cases.
+
+- At [Leviticus 7:22](review.html#LEV-7-PARASHAH-LOCATOR), the proposal cites
+  verse 28 as the start of the second open section. The note in chapter revision 2990921
+  quotes the opening at 7:28–29 and points to 7:27. The same chapter puts
+  the section marker before verse 28.
+- At [Deuteronomy 28:27](review.html#DESCRIPTION-DEUT-28-27), the proposal names
+  tet in the doc-note’s missing-dagesh clause. Chapter revision 3079374 still calls
+  the letter tav in that clause. The quoted qere and Introduction revision
+  3101873 identify tet.
+- For [Genesis 36:13](review.html#GEN-36-13), the proposal names munaḥ in the
+  Introduction’s description of its quotation. Introduction revision 3101873 still names
+  merkha. The corresponding doc-note correction is already reflected in
+  chapter revision 3099490 and was verified in
+  [issue 354](https://github.com/bdenckla/MAM-basics/issues/354#issuecomment-6576728828).
+  WLC 4.22 transcribes the two munaḥ marks. The Leningrad Codex image
+  remains unverified here.

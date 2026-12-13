@@ -8,6 +8,7 @@
     "Groups are manually assigned from each case's actual claim, current decision and evidence; classification words are copied only as existing dispositions.",
     "Primary memberships partition the 94 cases. Secondary memberships identify separate subclaims; group membership totals therefore exceed 94.",
     "The first three groups preserve approved, tracked or answered context and are not an unresolved-source alarm list.",
+    "The October grouping reflects its recorded inputs. See NEXT-PASS-update.md and adjudications.json for later case dispositions.",
     "Optional finer origin research is nonblocking. No broad Introduction-origin search, manuscript scan work, external messaging or source correction is authorized here.",
     "The 58 excluded/internal/control cases are outside this 94-case history follow-up grouping; their IDs and all 12 Ben decisions are preserved.",
     "The 77 editorial/evidence primary memberships are navigation for existing questions, not 77 newly confirmed defects or authorized actions."

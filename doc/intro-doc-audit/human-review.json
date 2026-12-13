@@ -3602,7 +3602,7 @@
       }
     ],
     "explanation": "The Introduction correctly names tet. The doc-note's final clause names tav, although its qere quotation contains tet and no tav. MAM qere has dagesh in tet.",
-    "decision": "The proposed correction is to name tet in the missing-dagesh clause.",
+    "decision": "Ben approved naming tet in the missing-dagesh clause on 2026-12-13.",
     "reading_forms": [
       {
         "label": "Introduction: qere quotation without dagesh",
@@ -3645,7 +3645,8 @@
           "url": "https://he.wikisource.org/w/index.php?oldid=3101873"
         }
       ]
-    }
+    },
+    "adjudication": "DEUT-28-27-TET-BEN-20261213"
   },
   {
     "id": "ISA-10-15",
@@ -3909,7 +3910,7 @@
       }
     ],
     "explanation": "The Introduction names verse 28. The doc-note at 7:22 gives verse 27 for an opening that spans 7:28–29. The chapter marks a petuḥah before 7:28 and its doc-note points back to 7:22.",
-    "decision": "The proposed correction is to cite verse 28 as the start of the second section.",
+    "decision": "Ben approved changing the locator to verse 28 on 2026-12-13.",
     "reading_forms": [
       {
         "label": "Introduction: opening quotation for 7:28",
@@ -3940,7 +3941,8 @@
           "url": "https://he.wikisource.org/w/index.php?oldid=3101873"
         }
       ]
-    }
+    },
+    "adjudication": "LEV-7-22-LOCATOR-BEN-20261213"
   },
   {
     "id": "ZARQA-TSINNOR-NAMES",
@@ -4822,7 +4824,7 @@
       }
     ],
     "explanation": "WLC 4.22 also transcribes two munaḥ marks on the atom after the etnaḥta. The Leningrad Codex image remains unverified here.",
-    "decision": "The proposed correction is to name munaḥ in the Introduction's description of its quotation.",
+    "decision": "Ben approved naming munaḥ in the Introduction on 2026-12-13.",
     "reading_forms": [
       {
         "label": "Introduction’s Leningrad quotation",
@@ -4861,7 +4863,8 @@
           "url": "https://he.wikisource.org/w/index.php?oldid=3101873"
         }
       ]
-    }
+    },
+    "adjudication": "GEN-36-13-MUNAH-BEN-20261213"
   },
   {
     "id": "PS-1-3",

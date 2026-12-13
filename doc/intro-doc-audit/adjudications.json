@@ -1428,5 +1428,124 @@
     "submission_status": "not-submitted",
     "application_status": "unapplied",
     "theme": "non-guttural ḥataf list completeness"
+  },
+  {
+    "id": "LEV-7-22-LOCATOR-BEN-20261213",
+    "case": "LEV-7-PARASHAH-LOCATOR",
+    "authority": {
+      "person": "Ben",
+      "date": "2026-12-13",
+      "source_agent": "Codex",
+      "source_thread_id": "01a27119-3487-7252-80bc-a0974dc5d695",
+      "quotation": "Yes, I approve all three wording corrections as proposed."
+    },
+    "status": "wording-correction-approved-by-Ben; not-submitted; unapplied",
+    "source_base_commit": "89cb865729b0876f1fd32a8a3579eaec80b4fc0c",
+    "introduction_revision": 3087744,
+    "chapter_revision": {
+      "resolved_title": "ויקרא ז/טעמים",
+      "page_id": 236325,
+      "requested_title": "ויקרא_ז/טעמים",
+      "revision_id": 2990921,
+      "sha256": "be7b7ccc8d358f53dfdbb1a244f09fb53d4b3987274f3a9925fde8aef31279f5"
+    },
+    "current": {
+      "note": "Levit 7:22/0/0",
+      "quote": "גם כאן וגם להלן בפסוק כ\"ז (\"וַיְדַבֵּ֥ר... דַּבֵּ֛ר אֶל־בְּנֵ֥י יִשְׂרָאֵ֖ל לֵאמֹ֑ר הַמַּקְרִ֞יב אֶת־זֶ֤בַח שְׁלָמָיו֙...\")"
+    },
+    "changes": [
+      {
+        "before": "גם כאן וגם להלן בפסוק כ\"ז",
+        "after": "גם כאן וגם להלן בפסוק כ\"ח",
+        "purpose": "The second open section starts at Leviticus 7:28."
+      }
+    ],
+    "proposed_quotation": "גם כאן וגם להלן בפסוק כ\"ח (\"וַיְדַבֵּ֥ר... דַּבֵּ֛ר אֶל־בְּנֵ֥י יִשְׂרָאֵ֖ל לֵאמֹ֑ר הַמַּקְרִ֞יב אֶת־זֶ֤בַח שְׁלָמָיו֙...\")",
+    "current_label": "Doc-note wording at the audit snapshot",
+    "current_explanation": "Both here and below at verse 27 (\"וַיְדַבֵּ֥ר... דַּבֵּ֛ר אֶל־בְּנֵ֥י יִשְׂרָאֵ֖ל לֵאמֹ֑ר הַמַּקְרִ֞יב אֶת־זֶ֤בַח שְׁלָמָיו֙...\").",
+    "proposed_explanation": "Both here and below at verse 28 (\"וַיְדַבֵּ֥ר... דַּבֵּ֛ר אֶל־בְּנֵ֥י יִשְׂרָאֵ֖ל לֵאמֹ֑ר הַמַּקְרִ֞יב אֶת־זֶ֤בַח שְׁלָמָיו֙...\").",
+    "research_note": "NEXT-PASS-update.md",
+    "research_label": "Ben’s decision and source evidence",
+    "reasoning": "The second open section starts at Leviticus 7:28.",
+    "scope": "Approval covers the verse locator in the doc-note at Leviticus 7:22.",
+    "submission_status": "not-submitted",
+    "application_status": "unapplied"
+  },
+  {
+    "id": "DEUT-28-27-TET-BEN-20261213",
+    "case": "DESCRIPTION-DEUT-28-27",
+    "authority": {
+      "person": "Ben",
+      "date": "2026-12-13",
+      "source_agent": "Codex",
+      "source_thread_id": "01a27119-3487-7252-80bc-a0974dc5d695",
+      "quotation": "Yes, I approve all three wording corrections as proposed."
+    },
+    "status": "wording-correction-approved-by-Ben; not-submitted; unapplied",
+    "source_base_commit": "89cb865729b0876f1fd32a8a3579eaec80b4fc0c",
+    "introduction_revision": 3087744,
+    "chapter_revision": {
+      "resolved_title": "דברים כח/טעמים",
+      "page_id": 236663,
+      "requested_title": "דברים_כח/טעמים",
+      "revision_id": 3079374,
+      "sha256": "f01802e5dad051f53f50e01af3f46f590d5257438a840681b2689a16f844aa9e"
+    },
+    "current": {
+      "note": "Deuter 28:27/2/0",
+      "quote": "משמע קרי=וּבַטְחֹרִ֔ים (חסר דגש באות תי\"ו) וכך במג\"ה"
+    },
+    "changes": [
+      {
+        "before": "חסר דגש באות תי\"ו",
+        "after": "חסר דגש באות טי\"ת",
+        "purpose": "The qere quoted in the doc-note has undageshed tet."
+      }
+    ],
+    "proposed_quotation": "משמע קרי=וּבַטְחֹרִ֔ים (חסר דגש באות טי\"ת) וכך במג\"ה",
+    "current_label": "Doc-note wording at the audit snapshot",
+    "current_explanation": "This implies qere וּבַטְחֹרִ֔ים (dagesh missing in tav), as also in Mikra'ot Gedolot Haketer.",
+    "proposed_explanation": "This implies qere וּבַטְחֹרִ֔ים (dagesh missing in tet), as also in Mikra'ot Gedolot Haketer.",
+    "research_note": "NEXT-PASS-update.md",
+    "research_label": "Ben’s decision and source evidence",
+    "reasoning": "The qere quoted in the doc-note has undageshed tet.",
+    "scope": "Approval covers the letter name in the missing-dagesh clause of the doc-note at Deuteronomy 28:27.",
+    "submission_status": "not-submitted",
+    "application_status": "unapplied"
+  },
+  {
+    "id": "GEN-36-13-MUNAH-BEN-20261213",
+    "case": "GEN-36-13",
+    "authority": {
+      "person": "Ben",
+      "date": "2026-12-13",
+      "source_agent": "Codex",
+      "source_thread_id": "01a27119-3487-7252-80bc-a0974dc5d695",
+      "quotation": "Yes, I approve all three wording corrections as proposed."
+    },
+    "status": "wording-correction-approved-by-Ben; not-submitted; unapplied",
+    "source_base_commit": "89cb865729b0876f1fd32a8a3579eaec80b4fc0c",
+    "introduction_revision": 3087744,
+    "current": {
+      "claim": "ch3:L797",
+      "quote": "(ל!=אֵ֣לֶּ֣ה): טעם מרכא פעמיים באותיות אל\"ף ולמ\"ד"
+    },
+    "changes": [
+      {
+        "before": "טעם מרכא פעמיים באותיות אל\"ף ולמ\"ד",
+        "after": "טעם מונח פעמיים באותיות אל\"ף ולמ\"ד",
+        "purpose": "The displayed atom has two munaḥ marks. WLC 4.22 encodes the same two marks. Avi already applied the doc-note correction in revision 3099490."
+      }
+    ],
+    "proposed_quotation": "(ל!=אֵ֣לֶּ֣ה): טעם מונח פעמיים באותיות אל\"ף ולמ\"ד",
+    "current_label": "Introduction wording at the audit snapshot",
+    "current_explanation": "The Leningrad Codex unexpectedly has אֵ֣לֶּ֣ה: merkha twice, on alef and lamed.",
+    "proposed_explanation": "The Leningrad Codex unexpectedly has אֵ֣לֶּ֣ה: munaḥ twice, on alef and lamed.",
+    "research_note": "NEXT-PASS-update.md",
+    "research_label": "Ben’s decision and source evidence",
+    "reasoning": "The displayed atom has two munaḥ marks. WLC 4.22 encodes the same two marks. Avi already applied the doc-note correction in revision 3099490.",
+    "scope": "Approval covers the accent name in the Introduction’s Genesis 36:13 entry.",
+    "submission_status": "not-submitted",
+    "application_status": "unapplied"
   }
 ]
