@@ -1941,8 +1941,8 @@
       "PS-ALTERNATIVES"
     ],
     "section": "discrepancies",
-    "title": "Psalm 57:9: deḥi or terḥa in the Aleppo alternative",
-    "issue": "The Introduction’s second possible Aleppo pointing has deḥi and merkha; the note’s alternative has terḥa and merkha.",
+    "title": "Psalm 57:9: deḥi or tarxa in the Aleppo alternative",
+    "issue": "The Introduction’s second possible Aleppo pointing has deḥi and merkha; the note’s alternative has tarxa and merkha.",
     "context": "",
     "panels": [
       {
@@ -1954,12 +1954,12 @@
       {
         "label": "Psalm 57:9 note: uncertain Aleppo and Leningrad pointing",
         "quote": "א?,ל?=ע֖וּרָ֥ה (טרחא ומרכא?)",
-        "translation": "Aleppo and Leningrad may have ע֖וּרָ֥ה (terḥa and merkha?).",
+        "translation": "Aleppo and Leningrad may have ע֖וּרָ֥ה (tarxa and merkha?).",
         "note": "Psalms 57:9/2/0"
       }
     ],
     "explanation": "Both passages prefer deḥi with meteg. Their secondary possibilities differ, and the note leaves that secondary pointing uncertain for both Aleppo and Leningrad.",
-    "decision": "Should the Introduction’s alternative have terḥa and merkha, matching the note, or should the note include a deḥi-and-merkha alternative?",
+    "decision": "Should the Introduction’s alternative have tarxa and merkha, matching the note, or should the note include a deḥi-and-merkha alternative?",
     "reading_forms": [
       {
         "label": "Shared preferred pointing",
@@ -1981,7 +1981,7 @@
       }
     ],
     "revision_history": {
-      "summary": "The note uses an uncertain deḥi-plus-merkha alternative after the March 2023 change of preferred reading to deḥi plus meteg. On 9 November 2025 its prose specifies terḥa plus merkha as two conjunctives before revia; several minutes later the literal alternative receives the terḥa codepoint. The same session also extends the uncertainty to Leningrad. Introduction snapshots from March 2023 through November 2024 and the post-change October 2026 snapshot retain deḥi plus merkha as the alternative. This establishes later staleness relative to the completed note correction.",
+      "summary": "The note uses an uncertain deḥi-plus-merkha alternative after the March 2023 change of preferred reading to deḥi plus meteg. On 9 November 2025 its prose specifies tarxa plus merkha as two conjunctives before revia; several minutes later the alternative is encoded with the shared Unicode character HEBREW ACCENT TIPEHA. The same session also extends the uncertainty to Leningrad. Introduction snapshots from March 2023 through November 2024 and the post-change October 2026 snapshot retain deḥi plus merkha as the alternative. This establishes later staleness relative to the completed note correction.",
       "links": [
         {
           "label": "Chapter change 2708095",
@@ -2008,8 +2008,8 @@
       "PS-ALTERNATIVES"
     ],
     "section": "discrepancies",
-    "title": "Psalm 108:3: deḥi or terḥa in the Aleppo alternative",
-    "issue": "The Introduction’s second possible Aleppo pointing has deḥi and merkha; the note’s alternative has terḥa and merkha.",
+    "title": "Psalm 108:3: deḥi or tarxa in the Aleppo alternative",
+    "issue": "The Introduction’s second possible Aleppo pointing has deḥi and merkha; the note’s alternative has tarxa and merkha.",
     "context": "",
     "panels": [
       {
@@ -2021,12 +2021,12 @@
       {
         "label": "Psalm 108:3 note: uncertain Aleppo pointing",
         "quote": "א?=ע֖וּרָ֥ה (טרחא ומרכא?)",
-        "translation": "Aleppo may have ע֖וּרָ֥ה (terḥa and merkha?).",
+        "translation": "Aleppo may have ע֖וּרָ֥ה (tarxa and merkha?).",
         "note": "Psalms 108:3/2/0"
       }
     ],
     "explanation": "Both passages prefer deḥi with meteg. Their secondary possibilities differ, and the note leaves that secondary Aleppo pointing uncertain.",
-    "decision": "Should the Introduction’s alternative have terḥa and merkha, matching the note, or should the note include a deḥi-and-merkha alternative?",
+    "decision": "Should the Introduction’s alternative have tarxa and merkha, matching the note, or should the note include a deḥi-and-merkha alternative?",
     "reading_forms": [
       {
         "label": "Shared preferred pointing",
@@ -2048,7 +2048,7 @@
       }
     ],
     "revision_history": {
-      "summary": "The note initially has deḥi plus merkha as its uncertain alternative. On 9 November 2025 the actual parent-to-child change replaces that alternative by terḥa plus merkha and expressly describes two conjunctives before revia; the preferred deḥi-plus-meteg reading remains. Introduction snapshots before that change and the October 2026 snapshot afterward retain the former deḥi-plus-merkha alternative. This dates later staleness relative to a substantive note correction.",
+      "summary": "The note initially has deḥi plus merkha as its uncertain alternative. On 9 November 2025 the actual parent-to-child change replaces that alternative by tarxa plus merkha and expressly describes two conjunctives before revia; the preferred deḥi-plus-meteg reading remains. Introduction snapshots before that change and the October 2026 snapshot afterward retain the former deḥi-plus-merkha alternative. This dates later staleness relative to a substantive note correction.",
       "links": [
         {
           "label": "Chapter change 2708102",

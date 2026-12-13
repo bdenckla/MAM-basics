@@ -908,7 +908,7 @@
         {
           "case": "PS-57-9-ALTERNATIVE",
           "role": "primary",
-          "reason": "The completed November 2025 note correction gives terḥa plus merkha; the Introduction retains deḥi plus merkha as alternative."
+          "reason": "The completed November 2025 note correction gives tarxa plus merkha; the Introduction retains deḥi plus merkha as alternative."
         },
         {
           "case": "PS-108-3-ALTERNATIVE",
@@ -1260,7 +1260,7 @@
         {
           "case": "PS-57-9-ALTERNATIVE",
           "role": "secondary",
-          "reason": "The dated terḥa/merkha correction is established, while the alternative's manuscript uncertainty must remain visible."
+          "reason": "The dated tarxa/merkha correction is established, while the alternative's manuscript uncertainty must remain visible."
         },
         {
           "case": "PS-108-3-ALTERNATIVE",
@@ -2194,19 +2194,19 @@
         {
           "group": "source_alignment",
           "role": "primary",
-          "reason": "The completed November 2025 note correction gives terḥa plus merkha; the Introduction retains deḥi plus merkha as alternative."
+          "reason": "The completed November 2025 note correction gives tarxa plus merkha; the Introduction retains deḥi plus merkha as alternative."
         },
         {
           "group": "uncertain_reading",
           "role": "secondary",
-          "reason": "The dated terḥa/merkha correction is established, while the alternative's manuscript uncertainty must remain visible."
+          "reason": "The dated tarxa/merkha correction is established, while the alternative's manuscript uncertainty must remain visible."
         }
       ],
       "existing_disposition": {
         "section": "discrepancies",
         "ben_reviewed": false,
         "adjudication": null,
-        "decision": "Should the Introduction’s alternative have terḥa and merkha, matching the note, or should the note include a deḥi-and-merkha alternative?",
+        "decision": "Should the Introduction’s alternative have tarxa and merkha, matching the note, or should the note include a deḥi-and-merkha alternative?",
         "adjudication_status": null
       },
       "recorded_chronology": {
@@ -2244,7 +2244,7 @@
         "section": "discrepancies",
         "ben_reviewed": false,
         "adjudication": null,
-        "decision": "Should the Introduction’s alternative have terḥa and merkha, matching the note, or should the note include a deḥi-and-merkha alternative?",
+        "decision": "Should the Introduction’s alternative have tarxa and merkha, matching the note, or should the note include a deḥi-and-merkha alternative?",
         "adjudication_status": null
       },
       "recorded_chronology": {
