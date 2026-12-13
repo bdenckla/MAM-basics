@@ -21,7 +21,11 @@ the repository-specific reference before writing. Load only the references neede
    **paseq** or **legarmeh**. U+05BD is **silluq** only on the stressed syllable of the verse's
    final word before sof pasuq; elsewhere it is **meteg**. A maqaf-joined atom is not verse-final.
    A glyph is a shape that a font or a page draws; text and a text layer hold code points, and a
-   regular expression matches them.
+   regular expression matches them. A word that locates a mark, such as after, before, follows or
+   between, says which of the mark's two places it means: its code point's place in the code-point
+   string, as in "a Masorah circle encoded after a maqaf", or where the mark renders, as in
+   "Taamey D draws the circle above the maqaf" (`references/terminology.md`, “Encoded place and
+   rendered place”).
 4. **Write prose and poetic verses, never prose and poetic books.** Psalms, Job, and Proverbs
    contain both systems. Identify the system of the verse being discussed.
 5. **Describe structure, not transformation.** An accent does not turn into another accent,

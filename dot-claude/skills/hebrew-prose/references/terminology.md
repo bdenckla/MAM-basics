@@ -674,6 +674,22 @@ three layers Ben keeps apart: (1) BIL stream order, (2) Masoretic *prepositive* 
 at the start of the atom, (3) the right-biased glyph placement. Keep "prepositive" strictly for
 sense (2); say "preposed" only when quoting the M-C manual or naming `_PREPOS_*` identifiers.
 
+## Encoded place and rendered place
+
+A mark has two places: where it is encoded, which is its code point's place in the code-point
+string, and where it renders, which is where a font draws it on the page. A word that locates a
+mark, such as after, before, follows, precedes or between, can name either, so make it say which,
+as in "a Masorah circle encoded after a maqaf" or "Taamey D draws the circle above the maqaf",
+and never leave a bare "a circle after a maqaf". The two places seldom coincide: a point or accent
+encoded after its letter renders above, below or inside that letter, and a mark encoded after a
+character that gives it no anchor renders wherever the font leaves it. “BIL / AIL, not
+"preposed"”, above, is one case of this distinction.
+
+Ben, 2026-12-13, of the phrase "Place Taamey D's Masorah circle after a maqaf or a bracket" in
+MAM-basics issue 326's title: it *"falls into the usual trap of describing "encoding location"
+(location of a unicode code point within the code-point string) and not making that explicit,
+i.e. allowing it to be confused with the rendered location of the mark"*.
+
 ## "The LC," not bare "L"
 
 In free-text comments and docstrings spell out **"the LC"** for the manuscript, parallel to
