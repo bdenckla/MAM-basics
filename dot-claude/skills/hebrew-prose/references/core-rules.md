@@ -147,7 +147,7 @@ Ben's undated rule, already present when MAM-basics became the canonical configu
 | SimTiq / SimTan in code; "the Simanim Tiqqun" in prose | a bare "Simanim" where both editions are in play |
 | Mikra'ot Gedolot Haketer (`מג"ה`); the Jerusalem Crown (`כתר ירושלים`); the Aleppo Codex (`כתר ארם צובה`) | a bare "the Keter edition", which can name Mikra'ot Gedolot Haketer or the Jerusalem Crown |
 | BIL / AIL | "preposed" (outside M-C quotes) |
-| the concrete thing: a word, an atom, a chanted word, a compound, a strand, a page, an edition | the noun "reading", in any sense |
+| the concrete thing: a word, an atom, a chanted word, a compound, a strand, a page, an edition | the noun "reading", except for a public reading, as in "the weekly Torah reading" |
 | doc-part or clause, for a part of a MAM doc-note that the `ש` template separates | "line"; "paragraph", unless its `<p>` formatting is the subject |
 | the printed tradition, for MAM's דפוסים | "the printed editions" |
 
