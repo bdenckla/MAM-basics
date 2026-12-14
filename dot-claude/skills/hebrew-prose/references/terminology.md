@@ -574,6 +574,19 @@ him: *"I concur with all 3 of your recommendations."* The intro-doc audit's tran
 list changed the same day. The translation of the introduction in
 `py/author_misc/he_ws_intro_to_mam_*.py` renders only its prose, so it keeps "printed editions".
 
+## Unpointed Hebrew
+
+Use **unpointed ketiv** or **letter-only ketiv** in every register. Use **unpointed** or
+**letter-only** for Biblical Hebrew text more generally. Ben, 2026-12-14, rejects
+**consonantal** for this purpose because it can lead a beginning student to mistake Biblical
+Hebrew for a pure abjad. Biblical Hebrew regularly uses letters to represent vowel sounds.
+Use **consonantal** for a consonant sound or function. For example, in a hypothetical spelling
+with two adjacent vavs, it is appropriate to ask whether either vav has a consonantal role.
+
+In a direct quotation, prefer the bracketed substitution `[unpointed]` when it preserves the
+author's meaning. Retain the original term verbatim when its wording is itself the evidence.
+The rule itself may name the term it prohibits.
+
 ## Never the noun "reading"
 
 Ben, 2026-07-28: *"You use 'reading', your favorite word for a lot of things, and one that is …

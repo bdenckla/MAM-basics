@@ -1,6 +1,6 @@
 ---
 name: hebrew-prose
-description: Ben's house rules for writing, editing, or reviewing any prose about Hebrew accentuation or cantillation, including rendered pages, docstrings, comments, commit messages, issue text, and chat. Use whenever text discusses accents, cantillation, maqaf, meteg, paseq or legarmeh, strands, the Decalogues' two cantillations, or the prose and poetic systems. Also use for manuscript-versus-transcription prose beyond accentuation, for any prose that names a manuscript page or folio, such as "page F159A", and for any prose that names the parts of a MAM documentation note, which are doc-parts or clauses, never lines, and for any English rendering of a MAM documentation note, whose דפוסים is "the printed tradition".
+description: Ben's house rules for writing, editing, or reviewing any prose about Hebrew accentuation or cantillation, including rendered pages, docstrings, comments, commit messages, issue text, and chat. Use whenever text discusses accents, cantillation, maqaf, meteg, paseq or legarmeh, strands, the Decalogues' two cantillations, or the prose and poetic systems. Also use for terminology for unpointed Biblical Hebrew, for manuscript-versus-transcription prose beyond accentuation, for any prose that names a manuscript page or folio, such as "page F159A", and for any prose that names the parts of a MAM documentation note, which are doc-parts or clauses, never lines, and for any English rendering of a MAM documentation note, whose דפוסים is "the printed tradition".
 ---
 
 # Hebrew accentuation prose
@@ -87,6 +87,10 @@ the repository-specific reference before writing. Load only the references neede
     `references/terminology.md`, “Never the noun "reading"”, which also gives Ben's words, keep
     it too. Prefer "word" or "atom" to "form" as well, except in a phrase such as "the ketiv form
     of this word".
+11. **Use "unpointed ketiv" or "letter-only ketiv".** Never call unpointed Biblical Hebrew
+    "consonantal". Hebrew letters can represent vowel sounds even without points. Use
+    "consonantal" for a consonant sound or function. See `references/terminology.md`,
+    “Unpointed Hebrew”, for quotation practice.
 
 ## Load only the references the task needs
 
