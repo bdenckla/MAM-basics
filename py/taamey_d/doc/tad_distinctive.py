@@ -124,13 +124,10 @@ def _upside_down_qq(bcvi):
         to_str(xheading3("Upside-down $qamats_qatan", "h3_upside_down_qq"))
         + para(
             """
-    As in many fonts, in $Taamey_D
-    it can be hard to distinguish $qamats_qatan from normal $qamats.
-    (Despite what its name might suggest, $qamats_qatan is slightly taller.)
-    $Taamey_D provides a stylistic set, <code>ss03</code>, in which the
-    $qamats_qatan shape is upside-down.
-    This makes it easy to distinguish.
-    Here is a word """
+    Ordinary $qamats has a rounded bulb. The $qamats_qatan glyph is taller and has
+    a flat-based triangular bulb. With <code>ss03</code>, $Taamey_D draws
+    $qamats_qatan with the ordinary $qamats outline flipped vertically at its usual size.
+    Here is an atom """
             + bcv_ref(BK_GENESIS, "6:15", bcvi)
             + """
     rendered both ways:
@@ -138,7 +135,7 @@ def _upside_down_qq(bcvi):
         )
         + to_str(_QAMATS_QATAN_HAFUKH_TABLE)
         + para("""
-(This word is from $MAM since $UXLC does not use $qamats_qatan.)
+(This atom is from $MAM since $UXLC does not use $qamats_qatan.)
 This upside-down feature is mainly intended for use within
 this document, but it might find use in other places such as teaching
 materials.
@@ -150,9 +147,10 @@ def _xataf_qq(bcvi):
     return (
         to_str(xheading3("The $xataf_qamats_qatan vowel", "h3_xqq"))
         + """<p>
-    $Taamey_D provides a stylistic set, <code>ss01</code>, in which the
-    glyph for $xataf_qamats matches $qamats_qatan.
-    Below I render an example word """
+    The $qamats component of $xataf_qamats follows ordinary $qamats by default
+    and $qamats_qatan with <code>ss01</code>. With <code>ss04</code>, that component
+    has the same vertically flipped ordinary $qamats outline as <code>ss03</code>.
+    Below I render an example atom """
         + bcv_ref("Isaiah", "66:12", bcvi)
         + """
     in default $Taamey_D and with <code>ss01</code> in the upper row.
@@ -195,11 +193,11 @@ def _short_meteg(bcvi):
         + to_str(_QQ_VARIANT_TABLE)
         + """
 <p>
-    $Taamey_D provides a stylistic set, <code>ss02</code>, in which the
-    glyph for $qamats_qatan has a short $meteg.
-    This allows both variants to be presented on a single word.
-    A $qamats_qatan with a small $meteg
-    represents a $qamats that is $qatan only in the theoretical variant.
+    With <code>ss02</code>, $Taamey_D draws the taller default $qamats_qatan
+    with a short $meteg. With <code>ss05</code>, it draws the vertically
+    flipped ordinary $qamats outline with a short $meteg.
+    The short $meteg marks a $qamats that is $qatan only in the theoretical
+    variant, so a single atom can show both variants.
     The example uses <code>ss01</code> and <code>ss02</code> in the upper row,
     and <code>ss04</code> and <code>ss05</code> for the upside-down glyphs
     in the lower row.

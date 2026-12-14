@@ -1,9 +1,9 @@
 # Plan: document Taamey D’s redesigned qamats glyphs
 
-State: live
+State: executed 2026-12-14
 
-The documentation that applies to both designs is updated. Shape descriptions and the new webfont
-pin await a release snapshot containing the redesign.
+Both generated documentation pages now use the 1.24 webfont. The main page describes the
+redesigned vowels and their stylistic sets.
 
 Codex wrote this plan on 2026-12-14. Ben asked to “plan (and maybe implement, if it can be done in
 parallel) how the HTML documentation should be changed for this (if needed)” and pointed out that
@@ -11,13 +11,13 @@ parallel) how the HTML documentation should be changed for this (if needed)” a
 it is just an inverted ordinary qamats shape.” The implementation and verification below are Codex’s
 reconstruction.
 
-## What the current pages show
+## What the 1.23 pages showed
 
-`py/taamey_d/doc/tad_distinctive.py`, `_upside_down_qq`, says qamats qatan is “slightly taller” and
-that “the qamats qatan shape is upside-down” with `ss03`. Both descriptions apply to the 1.23 pin.
-The TTF in `1.23-MAM-basics-c8bf5ab67dc0/Taamey_D.zip` uses a vertically flipped `qamatsqatan`
-component in `qamatsqatan.hafukh`. HarfBuzz selects that glyph in the Genesis 6:15 example when
-`ss03` is active. The pinned WOFF2 matches the WOFF2 member of that same archive byte for byte.
+`_upside_down_qq` in `py/taamey_d/doc/tad_distinctive.py` described qamats qatan as “slightly
+taller” and said that “the qamats qatan shape is upside-down” with `ss03`. The TTF in
+`1.23-MAM-basics-c8bf5ab67dc0/Taamey_D.zip` uses a vertically flipped `qamatsqatan` component
+in `qamatsqatan.hafukh`. HarfBuzz selects that glyph in the Genesis 6:15 example when `ss03` is
+active. The 1.23 WOFF2 matches the WOFF2 member of that same archive byte for byte.
 
 The descriptions of the active stylistic sets in the Isaiah 66:12 and Genesis 19:34 tables apply to
 both designs. The landing page’s description of the documentation’s versioned webfont also applies
@@ -142,3 +142,21 @@ are verification inputs for this plan.
    the documentation generator and the published Pages product, which deploys on a separate manual
    dispatch. Release publication and Pages dispatch are separate outward-facing actions for Ben to
    authorize.
+
+## Execution on 2026-12-14
+
+Execution in `C:/Users/BenDe/GitRepos3/MAM-basics` started at
+`a7b8d413862a67998d9d2c76f7daa4b5b1709f94` after fast-forwarding to the release. The 1.24 release
+was built from source commit `e3cbbd96ae9947b9bde0b1210d6e022c20269178`. The new CSS loads the
+byte-identical release WOFF2. Its source notice links the matching source archive, provenance and
+checksums. [Release provenance](../gh-pages/taamey-d/downloads/snapshots/1.24-MAM-basics-e3cbbd96ae99/provenance.json),
+[source notice](../gh-pages/taamey-d/webfont/1.24/SOURCE.txt).
+
+HarfBuzz agreed on the glyphs and positions from the released TTF and the documentation WOFF2 in
+all 18 examples and cells checked. The outlines match the design and all 11 outlines in the
+build's contact sheet. In Psalms 35:10 and Ezekiel 44:13, qamats qatan clears the neighboring
+glyphs in both full examples and the comparison cell. The Psalms 25:3 stress-helper cell and
+both Ezekiel 8:3 orphan sheva examples were checked as well.
+
+The published font inventory lint now includes the retained 1.23 webfont. The stylesheet lint
+still requires the active documentation pin wherever `Taamey-doc-styles.css` loads a WOFF2.

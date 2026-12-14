@@ -1,0 +1,21 @@
+Taamey D documentation webfont 1.24
+=====================================
+
+Taamey_D.woff2 is the unmodified 22,336-byte member of the immutable
+1.24-MAM-basics-e3cbbd96ae99/Taamey_D.zip release archive.
+SHA-256: 36bf444599abbcef7234735228509ef9e23faf19f5774cd52ba918084feee983
+
+The font is GNU GPL version 2 with the font-embedding exception. See the
+adjacent FONT-NOTICE.txt for the copyright, grant and exception, and
+GPL-2.0.txt for the full license. No additional font license is granted here.
+
+Download the corresponding source from this same website:
+  ../../downloads/snapshots/1.24-MAM-basics-e3cbbd96ae99/Taamey_D-sources.zip
+Source archive SHA-256: a224e175e1be5952e26fb4862da660e98faa42a52c18679cb29cb18b6f56bcc4
+Source commit: e3cbbd96ae9947b9bde0b1210d6e022c20269178
+Release provenance, archive members and checksums:
+  ../../downloads/snapshots/1.24-MAM-basics-e3cbbd96ae99/provenance.json
+  ../../downloads/snapshots/1.24-MAM-basics-e3cbbd96ae99/SHA256SUMS.txt
+
+Keep this source download and these notices available while distributing
+the font. The shared site webfont remains pinned independently at version 1.2.

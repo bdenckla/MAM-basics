@@ -128,10 +128,14 @@ def test_published_stylesheet_and_font_dependencies():
 
 
 def test_published_tree_holds_only_declared_font_files():
-    """Only the shared font and documentation's separately pinned font are present."""
+    """Allow the shared font and the current and retained documentation webfonts."""
     root = paths.gh_pages_dir().resolve()
     assert sorted(root.rglob("*.woff2")) == sorted(
-        [taamey_d_assets.font_path().resolve(), webfont.font_path().resolve()]
+        [
+            taamey_d_assets.font_path().resolve(),
+            webfont.font_path().resolve(),
+            root / "taamey-d/webfont/1.23/Taamey_D.woff2",
+        ]
     )
 
 
