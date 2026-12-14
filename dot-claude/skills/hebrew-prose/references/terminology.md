@@ -769,6 +769,11 @@ data for other manuscripts count IB; the UXLC's change records count NIB.
 - **For these two code points, ASCII internal labels use `sheva-na` and `dagesh-xazaq`.**
   These are Unicode-close names; they do not establish terminology for the abstract concepts.
 
+## Conjunctive vav
+
+Ben's decision, 2026-12-14: use **conjunctive vav** for the ordinary prefixed conjunction in
+new and revised prose. Preserve the wording of quotations and exact source records.
+
 ## CGJ, never a bare "joiner"
 
 Name U+034F **CGJ**, or COMBINING GRAPHEME JOINER, and any other joiner by its own name, such as

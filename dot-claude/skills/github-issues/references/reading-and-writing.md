@@ -12,6 +12,17 @@ Choose the mechanism that suits the issue.
 Exceptions are allowed when an issue's purpose calls for them, notably an issue explicitly
 intended only for later AI reading. This is Ben's policy of 2026-10-15.
 
+When asking Avi to edit MAM on Wikisource, link to the current chapter page. Use a verse or
+section anchor when it helps locate the passage. If a specific revision or diff supports the
+request, give it as a separate evidence link. Avi explained on 2026-12-14 that links to specific
+versions make editing harder. [Avi's comment on MAM-basics #388](https://github.com/bdenckla/MAM-basics/issues/388#issuecomment-7691717743)
+
+When suggesting edits to Avi, state what the edit needs to accomplish and offer any proposed
+wording tentatively. For example, write “Please change X to something like Y.” If exact wording
+is essential, identify it and explain why. When reviewing Avi's edit for closure, check whether
+it accomplishes the stated goal. Avi may express the result differently from the example or
+leave supporting details in the relevant doc-note.
+
 ## 1. Reading an issue in full
 
 1. Read an issue you are about to work on, comment on or edit with one command. In a Claude
