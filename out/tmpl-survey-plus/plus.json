@@ -12253,7 +12253,7 @@
       "wtel_subtype": "כו״ק",
       "count_C": 0,
       "count_D": 0,
-      "count_E": 880
+      "count_E": 883
     },
     {
       "wtel_type": "tmpl",
@@ -12407,7 +12407,7 @@
       "wtel_subtype": "מ:קו״כ-אם-2",
       "count_C": 0,
       "count_D": 0,
-      "count_E": 149
+      "count_E": 146
     },
     {
       "wtel_type": "tmpl",
@@ -12677,7 +12677,7 @@
     },
     {
       "stack": "E/כו״ק",
-      "count": 737
+      "count": 740
     },
     {
       "stack": "E/כו״ק/מ:דחי",
@@ -12797,7 +12797,7 @@
     },
     {
       "stack": "E/מ:קו״כ-אם-2",
-      "count": 134
+      "count": 131
     },
     {
       "stack": "E/מ:קו״כ-אם-2/מ:דחי",
@@ -13045,7 +13045,13 @@
       "wtel_subtype": "כו״ק",
       "arg_count": 2,
       "count": 880,
-      "variations": 1
+      "variations": 2
+    },
+    {
+      "wtel_subtype": "כו״ק",
+      "arg_count": 4,
+      "count": 3,
+      "variations": 2
     },
     {
       "wtel_subtype": "כתיב ולא קרי",
@@ -13224,7 +13230,7 @@
     {
       "wtel_subtype": "מ:קו״כ-אם-2",
       "arg_count": 4,
-      "count": 8,
+      "count": 5,
       "variations": 3
     },
     {

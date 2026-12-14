@@ -1866,49 +1866,50 @@
       "word": "רִפִּ֤אנוּ",
       "mpu_file_for_verse": "C2-Jeremiah.json",
       "found_in_any_plus_file": true,
-      "found_in_mpu_verse_text": true,
+      "found_in_mpu_verse_text": false,
       "template_args_in_mpu_verse": [
         {
-          "template_name": "מ:קו״כ-אם-2",
+          "template_name": "כו״ק",
           "argument_key": "1",
-          "argument_text": "רִפִּ֤אֿנוּ"
-        },
-        {
-          "template_name": "מ:קו״כ-אם-2",
-          "argument_key": "2",
           "argument_text": "רפאנו"
         },
         {
-          "template_name": "מ:קו״כ-אם-2",
-          "argument_key": "3",
+          "template_name": "כו״ק",
+          "argument_key": "2",
           "argument_text": "רִפִּ֤ינוּ"
         },
         {
-          "template_name": "מ:קו״כ-אם-2",
+          "template_name": "כו״ק",
+          "argument_key": "כתיב מנוקד",
+          "argument_text": "רִפִּ֤אֿנוּ"
+        },
+        {
+          "template_name": "כו״ק",
           "argument_key": "מקורות",
           "argument_text": "ל-קרי"
         }
       ],
       "supported_qere_wrapper_in_mpu_verse": {
-        "template_name": "מ:קו״כ-אם-2",
+        "template_name": "כו״ק",
         "ketiv": "רִפִּ֤אֿנוּ",
         "qere": "רִפִּ֤ינוּ"
       },
       "found_in_mpu_verse_template_arg": true,
       "matching_template_args_in_mpu_verse": [
         {
-          "template_name": "מ:קו״כ-אם-2",
-          "argument_key": "1",
+          "template_name": "כו״ק",
+          "argument_key": "כתיב מנוקד",
           "argument_text": "רִפִּ֤אֿנוּ"
         }
       ],
-      "matching_mpu_surface_words_in_mpu_verse": [
-        "רִפִּ֤אֿנוּ"
-      ],
+      "matching_mpu_surface_words_in_mpu_verse": [],
       "supported_qere_wrapper_word_mismatch": false,
       "found_via_known_docx_mpu_word": false,
       "hit_files": [
         "C2-Jeremiah.json"
+      ],
+      "matching_stored_pointed_ketiv": [
+        "רִפִּ֤אֿנוּ"
       ]
     },
     {
@@ -2875,49 +2876,50 @@
       "word": "רִפִּ֤אנוּ",
       "mpu_file_for_verse": "C2-Jeremiah.json",
       "found_in_any_plus_file": true,
-      "found_in_mpu_verse_text": true,
+      "found_in_mpu_verse_text": false,
       "template_args_in_mpu_verse": [
         {
-          "template_name": "מ:קו״כ-אם-2",
+          "template_name": "כו״ק",
           "argument_key": "1",
-          "argument_text": "רִפִּ֤אֿנוּ"
-        },
-        {
-          "template_name": "מ:קו״כ-אם-2",
-          "argument_key": "2",
           "argument_text": "רפאנו"
         },
         {
-          "template_name": "מ:קו״כ-אם-2",
-          "argument_key": "3",
+          "template_name": "כו״ק",
+          "argument_key": "2",
           "argument_text": "רִפִּ֤ינוּ"
         },
         {
-          "template_name": "מ:קו״כ-אם-2",
+          "template_name": "כו״ק",
+          "argument_key": "כתיב מנוקד",
+          "argument_text": "רִפִּ֤אֿנוּ"
+        },
+        {
+          "template_name": "כו״ק",
           "argument_key": "מקורות",
           "argument_text": "ל-קרי"
         }
       ],
       "supported_qere_wrapper_in_mpu_verse": {
-        "template_name": "מ:קו״כ-אם-2",
+        "template_name": "כו״ק",
         "ketiv": "רִפִּ֤אֿנוּ",
         "qere": "רִפִּ֤ינוּ"
       },
       "found_in_mpu_verse_template_arg": true,
       "matching_template_args_in_mpu_verse": [
         {
-          "template_name": "מ:קו״כ-אם-2",
-          "argument_key": "1",
+          "template_name": "כו״ק",
+          "argument_key": "כתיב מנוקד",
           "argument_text": "רִפִּ֤אֿנוּ"
         }
       ],
-      "matching_mpu_surface_words_in_mpu_verse": [
-        "רִפִּ֤אֿנוּ"
-      ],
+      "matching_mpu_surface_words_in_mpu_verse": [],
       "supported_qere_wrapper_word_mismatch": false,
       "found_via_known_docx_mpu_word": false,
       "hit_files": [
         "C2-Jeremiah.json"
+      ],
+      "matching_stored_pointed_ketiv": [
+        "רִפִּ֤אֿנוּ"
       ]
     },
     {

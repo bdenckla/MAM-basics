@@ -2490,8 +2490,17 @@
               "ends-with-sampe": "pe2",
               "contents": [
                 {
-                  "type": "kq-trivial",
-                  "text": "מַגְדִּל֮"
+                  "type": "kq",
+                  "contents": [
+                    {
+                      "type": "kq-k",
+                      "text": "מגדל"
+                    },
+                    {
+                      "type": "kq-q",
+                      "text": "מַגְדִּיל֮"
+                    }
+                  ]
                 },
                 {
                   "type": "text",

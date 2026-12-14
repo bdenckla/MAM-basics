@@ -12307,8 +12307,17 @@
               "osisID": "Jer.51.9",
               "contents": [
                 {
-                  "type": "kq-trivial",
-                  "text": "רִפִּ֤אֿנוּ"
+                  "type": "kq",
+                  "contents": [
+                    {
+                      "type": "kq-k",
+                      "text": "רפאנו"
+                    },
+                    {
+                      "type": "kq-q",
+                      "text": "רִפִּ֤ינוּ"
+                    }
+                  ]
                 },
                 {
                   "type": "text",

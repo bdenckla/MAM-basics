@@ -5115,10 +5115,10 @@
       "ref": "je 51:9",
       "bcv": "je51:9",
       "wlc_focus": "רפ֣ינו",
-      "fix_description": "רפ֣ינו -> רפ֤אנו",
+      "fix_description": "רפ֣ינו -> רפ֤ינו",
       "classification": "CONFIRMED",
       "untestable_reason": null,
-      "transformation": "word \"רפ֣ינו\" -> \"רפ֤אנו\" ((mun) -> (mah))",
+      "transformation": "word \"רפ֣ינו\" -> \"רפ֤ינו\" ((mun) -> (mah))",
       "before_status": "ERROR",
       "before_labels": [
         "pashta_phrase"

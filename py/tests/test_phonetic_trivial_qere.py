@@ -43,17 +43,6 @@ _NO_SCRIPTURE_PARAMS = (
     }
 )
 
-# Issue 382 follows these three pairs whose transliterations distinguish ḥiriq
-# qatan and ḥiriq gadol. Each allowance requires the exact pointed pair and difference.
-_PENDING = {
-    ("Jeremiah", 51, 9): (("רִפִּ֤אֿנוּ", "רִפִּ֤ינוּ"), ("rip.!pi.nu", "rip.!pI.nu")),
-    ("Ezekiel", 27, 6): (
-        ("כִּתִּיִּֽם", "כִּתִּיִּֽים"),
-        ("kit.tiy.!yim", "kit.tiy.!yIm"),
-    ),
-    ("Psalms", 18, 51): (("מַגְדִּל֮", "מַגְדִּיל֮"), ("mag.!dil", "mag.!dIl")),
-}
-
 
 def _trivial_pairs(value, path, strand=None):
     if isinstance(value, str):
@@ -181,19 +170,7 @@ def _differences(bcvt, row, path, node, cantillation):
     }
 
 
-def _pending_difference(bcv, raw_node, differences):
-    if bcv not in _PENDING or len(differences) != 1:
-        return False
-    expected_params, (ketiv, qere) = _PENDING[bcv]
-    position, values = next(iter(differences.items()))
-    if len(position) != 1 or values != ((ketiv, ketiv), (qere, qere)):
-        return False
-    return tuple(
-        ws_tmpl2.template_param_val(raw_node, key) for key in _POINTED
-    ) == tuple([text] for text in expected_params)
-
-
-def _compare_pair(bcv, raw_row, row, path, strand):
+def _compare_pair(bcv, row, path, strand):
     bcvt = bib_locales.mk_bcvtmam(*bcv)
     location = f"{bcv[0]} {bcv[1]}:{bcv[2]} template path {path!r}"
     label = strand
@@ -204,16 +181,11 @@ def _compare_pair(bcv, raw_row, row, path, strand):
                 cantillation, "single cantillation"
             )
             differences = _differences(bcvt, row, path, node, cantillation)
-            if not differences:
-                continue
-            if not bib_locales.has_dualcant(bcvt) and _pending_difference(
-                bcv, _at_path(raw_row, path), differences
-            ):
-                continue
-            yield (
-                f"{location} ({label}): pointed ketiv and qere "
-                f"(Sephardic, Ashkenazic) differ at {differences!r}"
-            )
+            if differences:
+                yield (
+                    f"{location} ({label}): pointed ketiv and qere "
+                    f"(Sephardic, Ashkenazic) differ at {differences!r}"
+                )
     except Exception as exc:
         exc.add_note(f"{location} ({label})" if label else location)
         raise
@@ -242,6 +214,6 @@ def test_phonetic_trivial_qere_invariance():
             found_pair = True
             row = sds.apply_sds(raw, bundle)["row"]
             for path, strand in pairs:
-                failures.extend(_compare_pair(bcv, raw["row"], row, path, strand))
+                failures.extend(_compare_pair(bcv, row, path, strand))
     assert found_pair, "MAM-parsed plus supplied no trivial ketiv/qere pairs"
     assert not failures, "\n".join(failures)

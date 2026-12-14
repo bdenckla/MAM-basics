@@ -37007,9 +37007,14 @@ SPACE
 τ,·,‥,r,a,p,‥,(mos),α,(sopa)
 
 Jeremiah 51:9 in vtrad vtmam
-START kq-trivial
-r,i,p,·,i,(mah),α,‾,n,v,·
-STOP kq-trivial
+START kq
+START kq-k
+r,p,α,n,v
+STOP kq-k
+START kq-q
+r,i,p,·,i,(mah),y,n,v,·
+STOP kq-q
+STOP kq
 SPACE
 α,∵,τ,-,b,·,a,b,∵,l,(pash)
 SPACE

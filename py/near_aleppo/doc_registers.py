@@ -14,6 +14,7 @@ from near_aleppo.doc_html import verse_refs
 from mb_misc import mb_html
 from near_aleppo.phase2_templates import _RULES
 from near_aleppo.phase2_templates import _VERBATIM
+from near_aleppo.phase6_flags import _JEREMIAH_51_9
 from near_aleppo.phase6_flags import _MAQAF_SILENCE
 from near_aleppo.phase6_flags import _QERE_SILENCE
 
@@ -324,8 +325,12 @@ def _pending(numbers):
 
 def _manual_task(numbers):
     sites = numbers.fig_value("silence_sites")
-    am2 = [site["verse"] for site in sites if site["family"] == "מ:קו״כ-אם-2"]
-    others = [site for site in sites if site["family"] != "מ:קו״כ-אם-2"]
+    named_qere_sources = [
+        site["verse"]
+        for site in sites
+        if site["family"] == "מ:קו״כ-אם-2" or tuple(site["verse"]) == _JEREMIAH_51_9
+    ]
+    others = [site for site in sites if site["verse"] not in named_qere_sources]
     qere_others = [site["verse"] for site in others if site["value"] == _QERE_SILENCE]
     maqaf_others = [site["verse"] for site in others if site["value"] == _MAQAF_SILENCE]
     if len(qere_others) != 1 or len(maqaf_others) != 1 or len(others) != 2:
@@ -335,18 +340,20 @@ def _manual_task(numbers):
         mb_html.para(
             [
                 "At ",
-                numbers.record(len(am2), "doc_figures: silence_sites of מ:קו״כ-אם-2"),
+                numbers.record(
+                    len(named_qere_sources),
+                    "doc_figures: silence sites with a qere source",
+                ),
                 " sites in ",
                 numbers.record(
-                    len(set(map(tuple, am2))),
-                    "doc_figures: the verses of the silence sites of מ:קו״כ-אם-2",
+                    len(set(map(tuple, named_qere_sources))),
+                    "doc_figures: verses with a qere source and an apparatus silence flag",
                 ),
-                " verses where a leaf of the codex survives, MAM has a ",
-                he_name("מ:קו״כ-אם-2"),
-                " whose note names another manuscript and says nothing of the codex: ",
-                verse_refs(am2),
-                ". MAM's apparatus being silent, near-Aleppo keeps each template and "
-                "flags it, ",
+                " verses where a leaf of the codex survives, MAM’s data names a "
+                "qere source from another manuscript and leaves the codex’s qere "
+                "unrecorded. The sites are ",
+                verse_refs(named_qere_sources),
+                ". Near-Aleppo keeps each template and flags it, ",
                 code("flagged-not-applied"),
                 " with the value “",
                 _QERE_SILENCE,

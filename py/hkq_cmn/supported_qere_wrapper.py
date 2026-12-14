@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from hkq_cmn.qere_projection import qere_arg_key_for_template
 from hkq_cmn.template_name_quotes import canonical_template_name
+from mb_cmn.template_names import POINTED_KETIV, QERE_SOURCES
 
 SUPPORTED_QERE_DOC_PREFIXES = ("א-קרי=", "ל-קרי=")
 
@@ -45,7 +46,12 @@ def supported_qere_wrapper_for_matching_args(
         for index, arg in enumerate(all_args):
             if arg != match:
                 continue
-            candidate = _supported_qere_wrapper_candidate_from_index(all_args, index)
+            if match.get("argument_key") == POINTED_KETIV:
+                candidate = _ketiv_first_wrapper_from_pointed_arg(all_args, index)
+            else:
+                candidate = _supported_qere_wrapper_candidate_from_index(
+                    all_args, index
+                )
             if candidate is None or candidate in candidates:
                 continue
             candidates.append(candidate)
@@ -59,6 +65,32 @@ def supported_qere_wrapper_for_matching_args(
         "ketiv": ketiv,
         "qere": qere,
     }
+
+
+def _ketiv_first_wrapper_from_pointed_arg(template_args, index):
+    current = template_args[index]
+    name = current["template_name"]
+    if canonical_template_name(name) != 'כו"ק':
+        return None
+    # The collector records the positional arguments first, followed by the
+    # optional fields in source order. Locate the same call's qere.
+    qere_index = index - 1
+    if qere_index >= 0 and template_args[qere_index]["argument_key"] == QERE_SOURCES:
+        source = template_args[qere_index]
+        if source["template_name"] != name:
+            return None
+        qere_index -= 1
+    if qere_index < 1:
+        return None
+    ketiv, qere = template_args[qere_index - 1 : qere_index + 1]
+    if (
+        ketiv["template_name"] == name
+        and ketiv["argument_key"] == "1"
+        and qere["template_name"] == name
+        and qere["argument_key"] == "2"
+    ):
+        return name, current["argument_text"], qere["argument_text"]
+    return None
 
 
 def _supported_qere_wrapper_candidate_from_index(
