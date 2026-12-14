@@ -155,12 +155,11 @@ def _xataf_qq(bcvi):
     Below I render an example word """
         + bcv_ref("Isaiah", "66:12", bcvi)
         + """
-    in default $Taamey_D, and
-    in $Taamey_D with <code>ss01</code> selected.
-    Corresponding upside-down versions are provided as well.
-    This word’s third $qamats is a normal $qamats,
-    which helps as a reference.
-    Letters with matching $qamats shapes are highlighted.
+    in default $Taamey_D and with <code>ss01</code> in the upper row.
+    The lower row uses <code>ss03</code> on the right and
+    <code>ss03</code> with <code>ss04</code> on the left.
+    The highlights pair the $xataf_qamats with the $qamats or $qamats_qatan
+    whose shape its $qamats component matches.
 </p>
 """
         + to_str(_XATAF_QAMATS_QATAN_TABLE)
@@ -187,11 +186,10 @@ def _short_meteg(bcvi):
         + bcv_ref(BK_GENESIS, "19:34", bcvi)
         + "."
         + """
-    The pointings are rendered in both default and upside-down $Taamey_D.
     The $mem whose $qamats varies is highlighted.
-    Below I am just showing the “$qamats variants” feature of $MAM:
-    <!-- italic-opening-double-quotation-mark “$qamats ...” -->
-    I am not showing the short $meteg feature of $Taamey_D yet.
+    The upper row uses <code>ss01</code> for the $xataf_qamats.
+    The lower row uses <code>ss03</code> and <code>ss04</code> for
+    the corresponding upside-down glyphs.
 </p>
 """
         + to_str(_QQ_VARIANT_TABLE)
@@ -202,9 +200,9 @@ def _short_meteg(bcvi):
     This allows both variants to be presented on a single word.
     A $qamats_qatan with a small $meteg
     represents a $qamats that is $qatan only in the theoretical variant.
-    Below is our example theoretical variant shown
-    with <code>ss02</code> selected
-    (in addition to <code>ss01</code>, for $xataf_qamats_qatan):
+    The example uses <code>ss01</code> and <code>ss02</code> in the upper row,
+    and <code>ss04</code> and <code>ss05</code> for the upside-down glyphs
+    in the lower row.
 </p>
 """
         + to_str(_METEG_QATAN_TABLE)
