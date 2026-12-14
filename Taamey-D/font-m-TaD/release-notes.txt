@@ -1,31 +1,18 @@
-Taamey D 1.23
+Taamey D 1.24
 
-Changes since Taamey D 1.22
+Changes since Taamey D 1.23
 
-Lower-dot spelling of dagesh ḥazaq
+- The ordinary qamats has a shorter upright. Qamats qatan has a taller
+  upright with a triangular flare. The three flipped alternates use
+  the new ordinary qamats outline.
+- The font's Windows ascent and descent now allow more room for marks
+  at the top and bottom of the font, fixing clipping at some sizes.
+- The left-to-right mark, right-to-left mark, zero-width non-joiner,
+  and zero-width joiner have empty glyph outlines. They retain their
+  Unicode mappings and zero advance widths.
 
-- Vav with ordinary dagesh, lower dot and a vowel draws as vav with
-  dagesh ḥazaq before lamed too, as it did before every other letter.
-  Genesis 4:18 has such a vav. Taamey D 1.22 drew it with an ordinary
-  dagesh and a separate lower dot.
-- The lower dot on the vav at the start of Psalm 27:13 remains a lower
-  dot. That vav is a shuruq with a lower dot and an upper dot, before
-  lamed.
-
-Lower-dot spelling of sheva na
-
-- Ordinary sheva and lower dot draw as sheva na on a letter that also
-  has a meteg or a varika, in applications that put the meteg or
-  varika between the sheva and the lower dot, as HarfBuzz does.
-  Genesis 10:12 has a meteg on a letter with sheva na, and
-  Genesis 1:18 a varika. In those applications Taamey D 1.22 drew
-  such a letter with an ordinary sheva, and its lower dot either as a
-  separate dot or, on a letter with an ordinary dagesh, joined to the
-  dagesh as dagesh ḥazaq.
-
-The dedicated Unicode characters draw as before.
-
-Documentation:
+Documentation
 https://bdenckla.github.io/MAM-basics/taamey-d/Taamey_D.html
-Downloads and corresponding source:
+
+Downloads and corresponding source
 https://bdenckla.github.io/MAM-basics/taamey-d/downloads/
