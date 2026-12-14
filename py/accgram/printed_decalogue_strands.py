@@ -42,13 +42,12 @@ English sentence with a Hebrew word.
   cross-repo rule (cf. MAM-basics ``py/versification_and_cantillation/doc.py``).
 * Prefer "**cantillation**" to "accentuation".
 * **Never a loose "word": say "atom" or "chanted word" where one of them is meant** (issue wlc-utils#81).
-  An ATOM is one written word, the thing a maqaf joins to the next; a CHANTED WORD is either a
-  lone atom or a whole maqaf compound -- the unit cantillation operates on, normally bearing one
-  accent.  Two of the Shabbat commandment's three signal words are compounds, and על־פני is one,
+  Spaces and maqaf marks separate ATOMS.  A CHANTED WORD is either a lone atom or a whole maqaf
+  compound, the unit cantillation operates on, normally bearing one accent.
+  Two of the Shabbat commandment's three signal words are compounds, and על־פני is one,
   so the trio's central claims are about chanted words and saying "word" leaves them uncheckable.
-  Name a compound whole (על־פני, לא־תעשה), never a bare half of one.  ``MAQAF_IS_THE_LAST_RUNG``
-  introduces "atom" to the reader with an appositive gloss, which is what licenses the bare term
-  elsewhere on the pages.  Plain "word" survives only for an ordinary English word ("in other
+  Name a compound whole (על־פני, לא־תעשה), never a bare half of one.
+  Plain "word" survives only for an ordinary English word ("in other
   words", "a great many Hebrew words take one vowel where the reading pauses") and inside quoted
   or translated source material, which keeps whatever it says.
 * **"Signal word" is the trio's ONE term for a chanted word whose accent tells strands apart** -- it
@@ -123,12 +122,11 @@ English sentence with a Hebrew word.
   Tiqqun", never a bare "Simanim Tiqqun prints ...".**  "Simanim" is the publisher, not part of
   a title, so it is doing a possessive's work; the bare noun-noun compound instead reads as a
   fixed brand name.  Contrast "Koren", which by metonymy IS the edition's name and so correctly
-  takes no determiner ("Koren has X at Y" is fine, "Simanim Tiqqun has X at Y" is not).  Between
-  the two forms, prefer the ARTICLE whenever a genitive follows -- "the Simanim Tiqqun's own
-  stance", not the double-genitive "Simanim's Tiqqun's own stance" -- and the possessive when it
-  parallels a neighbouring "Koren's Classic Tanakh".  EXEMPT, because they are reference tags
-  rather than sentences: citation labels and the captions/headings built on them ("Simanim
-  Tiqqun p. 83: the Exodus main Decalogue in the elyon"), ``img alt`` text, and image filenames.
+  takes no determiner ("Koren has X at Y" is fine, "Simanim Tiqqun has X at Y" is not).  Use
+  "Simanim's Tiqqun" when it parallels a neighbouring "Koren's Classic Tanakh".  EXEMPT, because
+  they are reference tags rather than sentences: citation labels and the captions/headings built
+  on them ("Simanim Tiqqun p. 83: the Exodus main Decalogue in the elyon"), ``img alt`` text,
+  and image filenames.
 * Rendered prose uses the **real Unicode em dash** ``—`` (U+2014), not ASCII ``--`` (``--`` is
   fine in code/comments/docstrings, like this one).
 * **Never open an English sentence with a Hebrew word** (Ben, 2026-07-25).  "תרצח is that same
@@ -367,17 +365,14 @@ SHABBAT_SIGNAL_SHORTHAND = (
 # already counts a maqaf difference as one ordinary difference SITE.  The real problem the old
 # convention solved was double counting -- reporting a split compound as a division AND as a new
 # accent -- and the honest fix is that those were never two facts.  One atom's marking changed.
-# So: one scale, maqaf at the bottom of it, each difference counted once at the atom it sits on.
+# The scale ends with maqaf, and each difference counts once at the affected atom.
 #
-# WHY IT NAMES ATOMS AND CHANTED WORDS (issue wlc-utils#81).  A maqaf sits on an ATOM and joins it to the
-# next; what the two of them become is one CHANTED WORD.  An earlier wording called both of those
-# "the word", so the one sentence that exists to draw the distinction used a single noun for both
-# sides of it.  This is also the trio's introduction of "atom" to the reader -- the appositive
-# gloss is why it can be used bare on the pages afterwards.
+# WHY IT NAMES ATOMS AND CHANTED WORDS (issue wlc-utils#81).  A maqaf follows an ATOM and joins it
+# to the next atom in a CHANTED WORD.  An earlier wording used "the word" for both units.
 MAQAF_IS_THE_LAST_RUNG = (
     "One thing to settle first, since it decides what these verdicts mean. A maqaf belongs on the"
     " same scale"
-    " as the accents, at the bottom of it: it separates the atom it sits on — one written word —"
+    " as the accents, at the bottom of it: it separates the atom it follows"
     " from the next even less than a conjunctive accent does, binding the two into a single"
     " chanted word, the unit an accent marks. So"
     " where an edition has a maqaf on an atom and its Wikisource strand a conjunctive accent, or"

@@ -7,6 +7,7 @@ Exports:
 from py_misc import get_cvm_rec_from_bcvt as gcrfb
 from py_misc import mam_doc_utils as doc_utils
 from py_misc import near_aleppo_params as nap  # near-aleppo
+from py_misc import ren_html_from_ren_el_mapping as ren_html_map
 from py_misc import true_gershayim as true_g2
 from py_misc import unbury_doc_parts as unbury
 from mb_cmn import bib_locales as tbn
@@ -103,6 +104,15 @@ def _handle_bold(hctx, tmpl):
     assert wtp.template_len(tmpl) == 2
     contents = wt_help.render_wtseq(hctx, wtp.template_element(tmpl, 1))
     return renel.mk_ren_el_tc("mam-bold", contents)
+
+
+def _handle_font_color(hctx, tmpl):
+    """Show צבע גופן's parameter 2 in the closed CSS color its parameter 1 names."""
+    assert wtp.template_len(tmpl) == 3
+    color_name = first_and_only_and_str(wtp.template_param_val(tmpl, "1"))
+    css = tmpln.font_color_css({"1": color_name})
+    contents = wt_help.render_wtseq(hctx, wtp.template_param_val(tmpl, "2"))
+    return renel.mk_ren_el_tc(ren_html_map.font_color_ren_tag(css), contents)
 
 
 def _handle_anchor_with_href_yyy(href_fn, hctx, tmpl):
@@ -671,6 +681,7 @@ _HANDLER_SPECS_FOR_WHITESPACE = {
 _HANDLER_SPECS_FOR_MISC = {
     str: {_MASK_ECL: _handle_wikitext_str, _MASK_P: _handle_wikitext_str_in_doc_part},
     "מודגש": {_MASK_P: _handle_bold},
+    tmpln.FONT_COLOR: {_MASK_P: _handle_font_color},
     "מ:קישור בהערה": {_MASK_P: _handle_anchor_with_href_external},
     "מ:קישור פנימי בהערה": {_MASK_P: _handle_anchor_with_href_internal},
     "__": {_MASK_C: _ignore},

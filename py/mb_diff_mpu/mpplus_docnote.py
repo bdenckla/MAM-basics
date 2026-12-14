@@ -13,6 +13,7 @@ Exports:
 import re
 
 from mb_cmn import hebrew_punctuation as hpu
+from mb_cmn import template_names
 from mb_diff_mpu.mpplus_param_access import MISSING, get_param, param_items
 
 # ── Pointed-Hebrew detection ──────────────────────────────────────
@@ -40,6 +41,7 @@ def docnote_body_to_html(body):
 
       ``{ש}``       → ``<br>``
       ``{מודגש}``   → ``<strong>…</strong>``
+      ``{צבע גופן}`` → param 2 in a span of param 1's closed CSS color
       external note links → escaped links whose visible label is param 2
       internal note links → historical param-1 text pending a target decision
       marked letters and punctuation → their explicitly named content
@@ -129,6 +131,12 @@ def _render_template(tmpl):
         _require_param_keys(tmpl, ("1",))
         inner = _to_raw_html(_required_param(tmpl, "1"))
         return f"<strong>{inner}</strong>"
+    if name == template_names.FONT_COLOR:
+        _require_param_keys(tmpl, ("1", "2"))
+        params = template_names.validate_current_plus_template(tmpl)
+        css = template_names.font_color_css(params)
+        inner = _to_raw_html(_required_param(tmpl, "2"))
+        return f'<span style="color: {css}">{inner}</span>'
     if name == "מ:קישור בהערה":
         _require_param_keys(tmpl, ("1", "2"))
         target = _plain_link_target(_required_param(tmpl, "1"), name)

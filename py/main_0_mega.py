@@ -5,7 +5,7 @@ that write into this repository's ``out/`` and ``gh-pages/wlc/`` trees. The
 ordinary sequence begins by deriving MAM-parsed plus from committed Wikisource
 input. The five downstream MAM product generators write into this
 repository after the fourth-stage Repoint steps completed on 2026-09-10. The
-Phonetic MAM exporter reads MAM-parsed plus and both maintained sidecars. The
+Phonetic MAM exporter reads MAM-parsed plus and the source-shaped sidecar. The
 renderer and both meteg surveys consume the tracked public release. Until
 2026-09-11, ``near-aleppo-census`` ran MAM-private's near-Aleppo census and
 rewrote that clone's tracked goldens. Ben had it deleted that day, so that this
@@ -732,8 +732,9 @@ _STEPS = [
     StepRecord(
         "phonetic-mam-export",
         _run_phonetic_mam_export,
-        "reads MAM-parsed plus and both shewa/dagesh sidecars, matches each sidecar"
-        " to MAM, validates the tracked examples and writes the Phonetic-MAM books",
+        "reads MAM-parsed plus and the source-shaped shewa/dagesh sidecar, matches the"
+        " sidecar to MAM, validates the tracked examples and writes the Phonetic-MAM"
+        " books",
     ),
     StepRecord(
         "phonetic-mam-render",
@@ -864,9 +865,10 @@ _STEPS = [
     # pages read only tracked files, MAM-for-Sefaria/'s and, for the meteg-after-silluq table,
     # MAM-simple/json-vtrad-mam/, so they follow any later rerun of the hand-run
     # py/main_mam4sef.py.  The step is last because MAM-for-Sefaria/ may lag MAM-simple (Ben's
-    # decision of 2026-09-30, in AGENTS.md), and the pages raise rather than state a claim
-    # their files no longer bear out, such as a meteg-after-silluq annotation of MAM-simple
-    # that the CSV files predate; last, that failure stops no other step.
+    # decision of 2026-09-30, recorded in py/tests/test_mega_coverage.py's NOT_IN_MEGA), and
+    # the pages raise rather than state a claim their files no longer bear out, such as a
+    # meteg-after-silluq annotation of MAM-simple that the CSV files predate; last, that
+    # failure stops no other step.
     StepRecord(
         "mam-for-sefaria-doc",
         main_authored.gen_mam_for_sefaria_doc,

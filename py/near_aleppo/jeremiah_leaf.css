@@ -1,5 +1,6 @@
 .jeremiah-leaf {
   max-width: 78rem;
+  --leaf-text-width: 20rem;
   --leaf-missing-ink: light-dark(#334760, #b6c8df);
   --leaf-missing-paper: light-dark(#dfe8f4, #24344b);
   --leaf-beam-paper: light-dark(#ffecba, #674b24);
@@ -34,8 +35,8 @@
 
 .leaf-columns {
   display: grid;
-  grid-template-columns: repeat(3, minmax(22.5rem, 1fr));
-  min-width: 69rem;
+  grid-template-columns: repeat(3, max-content);
+  inline-size: max-content;
   gap: .6rem;
 }
 
@@ -49,7 +50,7 @@
 
 .leaf-line {
   display: grid;
-  grid-template-columns: 2.15rem 1fr;
+  grid-template-columns: 3.25rem var(--leaf-text-width);
   align-items: baseline;
   min-height: 2.7rem;
 }
@@ -62,13 +63,7 @@
   font-variant-numeric: tabular-nums;
 }
 
-.leaf-line-labels {
-  display: flex;
-  flex-wrap: wrap;
-  column-gap: .3em;
-}
-
-.leaf-line-labels > span { white-space: nowrap; }
+.leaf-gutter { white-space: nowrap; }
 .leaf-unavailable .leaf-number { color: var(--leaf-missing-ink); }
 .leaf-blank-label { text-align: center; font-style: italic; }
 
@@ -76,17 +71,18 @@
   display: block;
   font: 140%/1.65 "Taamey D", "SBL Hebrew", "Ezra SIL", serif;
   text-align: start;
+  text-align-last: justify;
   white-space: nowrap;
 }
 
 .leaf-indent { padding-inline-start: 3em; }
-.leaf-end-aligned .leaf-text { text-align: end; }
-
-.leaf-qere-only {
-  display: inline-block;
-  width: 1.65em;
-  text-align: center;
+.leaf-short .leaf-text { text-align-last: auto; }
+.leaf-measuring .leaf-text {
+  inline-size: max-content;
+  text-align-last: start;
 }
+
+.leaf-qere-only { display: inline-block; }
 
 .leaf-qere-only::after {
   content: "";

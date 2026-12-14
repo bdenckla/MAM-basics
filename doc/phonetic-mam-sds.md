@@ -10,22 +10,25 @@ Copy [sds.mjs](../js/sds.mjs) into your project and import it as an ES module
 in Node.js 17 or later, the first version with `structuredClone`, or in a
 browser with `structuredClone`. The module has no third-party
 dependencies. Start with MAM-parsed-plus and sidecar JSON from the same revision.
-In this example, `parsedBook` is the parsed
-[Genesis JSON](../MAM-parsed/plus/A1-Genesis.json) and `sidecarBook` is the parsed
-[Genesis sidecar](../Sheva-dagesh-sidecar/A1-Genesis.json).
+Each sidecar file has the name of a MAM-parsed-plus file, and the items of their
+`book39s` lists pair by position. In this example, `parsedFile` is the parsed
+[Samuel JSON](../MAM-parsed/plus/BA-Samuel.json) and `sidecarFile` is the parsed
+[Samuel sidecar](../Sheva-dagesh-sidecar/BA-Samuel.json). In both, the second
+`book39s` item is 2 Samuel.
 
 ```js
-import {applySds} from "./sds.mjs";
+import {applySds, SOURCE_SIDECAR_SCHEMA} from "./sds.mjs";
 
-const identity = {book: "Genesis", chapter: 1, verse: 1};
-const row = parsedBook.book39s[0].chapters[identity.chapter][identity.verse];
-const entries = sidecarBook.entries
+const identity = {book: "2Samuel", chapter: 1, verse: 1};
+const index = sidecarFile.book39s.findIndex(({book}) => book === identity.book);
+const row = parsedFile.book39s[index].chapters[identity.chapter][identity.verse];
+const entries = sidecarFile.book39s[index].entries
   .filter(({chapter, verse}) => chapter === identity.chapter && verse === identity.verse)
   .map(({path, offset, form}) => ({path, offset, form}));
 
 const markedVerse = applySds(
   {...identity, row},
-  {schema: sidecarBook.schema, ...identity, entries},
+  {schema: SOURCE_SIDECAR_SCHEMA, ...identity, entries},
 );
 ```
 
@@ -97,17 +100,22 @@ gives the annotatable fields of the templates that carry Scripture.
 | Good ending, found only in a book's `good_ending_plus`, outside the verses | The text, parameter `1` |
 
 The same policy applies within eligible branches and targets. Columns C and D,
-note bodies, metadata, ordinary ketiv, the combined cantillation form and
-the unpointed trivial ketiv pass through verbatim. The recognized template
-names and parameter keys follow the current MAM-parsed-plus schema.
+note bodies, metadata, both ordinary ketiv fields, the combined cantillation
+form and the unpointed trivial ketiv pass through verbatim. The recognized
+template names and parameter keys follow the current MAM-parsed-plus schema.
 
 ### Sidecar input
 
 Pass exactly `schema`, `book`, `chapter`, `verse` and `entries`. The schema
-is `mam-sheva-dagesh-sidecar-v2` and the identity is the same as the verse's.
+is `mam-sheva-dagesh-sidecar-v2`, which the Python and JavaScript modules name
+`SOURCE_SIDECAR_SCHEMA`, and the identity is the same as the verse's. The
+sidecar's files have a schema of their own, `mam-sheva-dagesh-sidecar-v3`.
 Entries is an array, empty when the rules supply every distinction for the
-verse. Build it from the book file by selecting entries at this chapter and
-verse and removing their `chapter` and `verse` fields.
+verse. Build it from the sidecar file that has the name of the verse's
+MAM-parsed-plus file. In that file's `book39s` list, take the item whose
+`book` is the verse's book; it stands at the same position as the verse's
+item in MAM-parsed plus. Select its entries at this chapter and verse and
+remove their `chapter` and `verse` fields.
 
 Each entry contains `path`, `offset` and `form`. The path starts at the
 `row` array and reaches the string containing the first Hebrew letter of
@@ -131,9 +139,9 @@ An entry is keyed by its location alone. An atom that starts before a
 template with alternatives (dual cantillation, qamats variants, stress-helper
 choices or trivial ketiv/qere) and continues into it has one version for each
 branch, all at that location, so the entry's form must match every version.
-The rules apply to each atom without an entry. The
-[rule and dependency definitions](../in/sheva-dagesh-sidecar/README.md#rules)
-are shared with the projected sidecar.
+The rules apply to each atom without an entry. The source-shaped sidecar's
+README gives the [rules](../Sheva-dagesh-sidecar/README.md#rules) and the
+[dependencies](../Sheva-dagesh-sidecar/README.md#dependencies).
 
 `SDSError` (a `ValueError` in Python and an `Error` in JavaScript) reports
 invalid verse or sidecar shapes, a sidecar for a different verse, unknown
@@ -151,7 +159,7 @@ Run from the MAM-basics root. Supply the public MAM-parsed-plus revision with
 `--source-revision` and use `--sidecar-revision` if the source-shaped sidecar
 comes from a different revision. Use `--mam-parsed-dir` for another
 MAM-parsed directory containing `plus/` and `--sidecar-dir` for another
-directory of source-shaped sidecar book files.
+directory of source-shaped sidecar files.
 
 ```powershell
 ./.venv/Scripts/python.exe py/main_phonetic_mam.py sds-golden --book Genesis --source-revision (git rev-parse HEAD) --output-dir .novc/sds-genesis
@@ -167,7 +175,7 @@ and revision identifiers produce identical bytes.
 
 ### Check golden cases in Node.js
 
-Pass the NDJSON file and the directory of book sidecars for the manifest's
+Pass the NDJSON file and the directory of sidecar files at the manifest's
 sidecar revision. The checker imports the `sds.mjs` in its own directory, so
 the command below checks the copy in `js/`; to check your application's copy,
 put the checker beside it.
@@ -198,17 +206,6 @@ and exact code points in every string, including ineligible fields. Preserve
 combining-mark order through decoding, serialization and comparison. Report
 a difference with the verse identity, the path to the field and its
 code-point offset.
-
-### Projected NDJSON v1
-
-Use `--format projected-v1` to generate `sds-golden-v1.ndjson` and select a
-projected sidecar with `--sidecar-dir` if needed. This output uses the
-`mam-sds-golden-v1` schema and verse cases keyed by book, chapter, verse and
-reading. Each case carries `edition_reading`, the generic `projected`
-elements, and `expected` text strings. The legacy Python function is
-`apply_projected_sds(projected_verse, entries, edition_reading=...)`.
-The [projected sidecar](../in/sheva-dagesh-sidecar/README.md) defines the
-edition, combined and Sephardic qamats positions.
 
 Keep the manifest's attribution with the data. The generic and annotated forms
 are derivatives of MAM. MAM's CC-BY-SA 4.0 and Hebrew Wikisource attribution

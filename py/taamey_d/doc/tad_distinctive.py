@@ -1,7 +1,9 @@
 from taamey_d.doc import misc_helpers
-from taamey_d.doc.book_codes import *
-from taamey_d.doc.book_chapter_verse import *
-from taamey_d.doc.html_helpers import *
+from taamey_d.doc.book_codes import BK_GENESIS, BK_PSALMS
+from taamey_d.doc.book_chapter_verse import bcv, bcv_ref
+from taamey_d.doc.html_helpers import anchor, att, para, span, to_str, unordered_list
+from taamey_d.doc.html_helpers import xcode, xheading3, xtable, xtable_data_cell
+from taamey_d.doc.html_helpers import xtable_row
 
 
 def sec_body(accum, section):

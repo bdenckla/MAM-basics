@@ -77,7 +77,7 @@ READING = ("reading-the-json", "How to read the JSON")
 NOTICE = ("consumer-notice", "Notes for applications")
 OWN_TEMPLATES = ("own-templates", "Templates specific to near-Aleppo")
 GAV = ("gav-display", "GAV notation and display")
-ADDED = ("added-parameters", "The parameters near-Aleppo adds")
+ADDED = ("added-parameters", "The pointed ketiv and other edition parameters")
 CHARACTERS = ("characters", "A character MAM-parsed-plus has only in a note body")
 AVAILABILITY = ("aleppo-availability", "Aleppo availability")
 SURVIVES = ("where-the-codex-survives", "Where the codex survives")
@@ -727,7 +727,8 @@ def _added_parameters(numbers):
     return [
         mb_html.para(
             [
-                "Near-Aleppo adds five parameters to MAM's templates.",
+                "Four parameters hold near-Aleppo's note context and flags. "
+                "A fifth holds the pointed ketiv.",
             ]
         ),
         mb_html.para(
@@ -796,13 +797,13 @@ def _added_parameters(numbers):
             [
                 "The parameter ",
                 he_name(POINTED_KETIV_PARAMETER),
-                " holds a pointed ketiv from MAM's notes, approved frozen "
-                "inference, individual adjudication or a sealed reviewed portable "
-                "decision, at a "
-                "ketiv/qere template of the families ",
+                " holds a pointed ketiv in the ketiv/qere template families ",
                 *_joined([he_name(family) for family in POINTED_KETIV_FAMILIES]),
-                ". It is the branch of the template that near-Aleppo's text follows, "
-                "in place of MAM's pointed qere. Near-Aleppo has it at ",
+                ". Near-Aleppo can take this field directly from MAM's standard "
+                "ketiv-first template. The build also supplies the field from "
+                "MAM's notes, approved frozen inference, individual adjudication "
+                "or a reviewed import. The example edition puts the pointed ketiv "
+                "on the baseline and the pointed qere above it. Near-Aleppo has it at ",
                 numbers.fig("pointed_ketiv_templates"),
                 " templates, in ",
                 numbers.fig("pointed_ketiv_verses"),

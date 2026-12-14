@@ -815,7 +815,7 @@ def _ordinary_kq_form(form):
         template_names.QAMATS_VARIANT,
         *template_names.STRESS_HELPER_TMPL_NAMES,
     }:
-        params = template_names.validate_current_plus_template(form)
+        template_names.validate_current_plus_template(form)
         # Reuse the closed vowel rule: both branches must have identical
         # consonantal atoms. This does not admit other nested template families.
         selected = _body_text([form])

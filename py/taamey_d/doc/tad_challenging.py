@@ -1,7 +1,11 @@
-from taamey_d.doc.book_codes import *
-from taamey_d.doc.book_chapter_verse import *
+from taamey_d.doc.book_codes import BK_DANIEL, BK_DEUTER, BK_EXODUS, BK_EZEKIEL
+from taamey_d.doc.book_codes import BK_FST_SAMUEL, BK_GENESIS, BK_ISAIAH, BK_LEVITICUS
+from taamey_d.doc.book_codes import BK_PROVERBS, BK_PSALMS, BK_SND_CHRONICLES
+from taamey_d.doc.book_codes import BK_SND_KINGS, BK_SND_SAMUEL, BK_TSEFANIAH
+from taamey_d.doc.book_chapter_verse import bcv, bcv_ref, bcv_ref_multi
+from taamey_d.doc.book_chapter_verse import divergent_versification
 from taamey_d.doc.html_helpers import para, unordered_list, att, implicit_maqaf
-from taamey_d.doc.html_helpers import span, xheading3
+from taamey_d.doc.html_helpers import span, to_str, xheading3
 
 
 def sec_body(accum, section):

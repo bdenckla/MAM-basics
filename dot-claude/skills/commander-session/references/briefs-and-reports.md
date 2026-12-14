@@ -50,9 +50,21 @@ section "Task prompts and handoffs" and carries, in this order:
    - **An open decision** is put to Ben once, not carried from report to report.
    - **Release while waiting,** allocation rule 7 in `claude-desktop.md`, in full.
    - **Context:** past the context threshold (`claude-desktop.md`, "Context") with substantial work
-     left, the child writes a standalone handoff into the shared notes folder the app names in each
-     child's prompt, stops, and asks the commander by SendMessage for a fresh session, as the
-     user-wide section "Delegate bounded work when it helps" says.
+     left, the child writes its successor's brief as a standalone file in the shared notes folder
+     the app names in each child's prompt and asks Ben in its own session for a fresh session, as
+     the user-wide section "Delegate bounded work when it helps" says, keeping its clones for the
+     successor meanwhile instead of releasing them under rule 7. The successor's brief names the
+     child, by title and id, as its author; states the task as it now stands; quotes Ben's words to
+     the child, copied by script; hands over the child's clones, each with its state when the child
+     last checked it and the time of that check; points to a frozen copy, made by script, of any
+     report or plan the successor carries on; and copies by script the guard, integration, checks,
+     rules and report of the child's own brief, changed only where its work changed them. Its guard
+     expects the child as the only other session in the clone. When Ben says so, the child starts
+     the successor itself as a top-level session with the `top-level-sessions` skill, titled without
+     a number and with a prompt that names the brief's path and quotes none of Ben's words, and
+     stops writing. The child sends the commander nothing: the successor inherits the child's clones
+     and, once its guard passes, tells the commander in one SendMessage that it continues the
+     child's work, naming its brief's path.
    - **Credentials:** Git and `gh` get no chance to ask for them: `GIT_TERMINAL_PROMPT=0`,
      `GCM_INTERACTIVE=never`, `GIT_SSH_COMMAND=ssh -o BatchMode=yes` and `GH_PROMPT_DISABLED=1`.
    - **Standing rules:** no history rewrite, no force-push, no amend; PowerShell 7, with no `sed`
@@ -87,8 +99,10 @@ section "Task prompts and handoffs" and carries, in this order:
   ExitPlanMode.
 - **An outward act that two children could take** gets one owner; the other child's brief tells it,
   in so many words, to leave the act alone.
-- **A fresh session continuing a child's work** gets a frozen copy of the child's report or plan,
-  made by script into the state folder, and the clones the child releases to it.
+- **A successor's brief,** for a fresh session that continues a child's work or carries out what
+  Ben decided on the child's page, is written by that child, which knows the work, and the child
+  starts the successor itself, as item 9's rule "Context" says. The commander records the successor
+  as `claude-desktop.md`, "Successors", says.
 
 ## Ben's words reach a brief only by script
 
@@ -123,11 +137,22 @@ section "Task prompts and handoffs" and carries, in this order:
   "max"?" The same day, of a report line saying that a session had started at max effort: "I
   consider that self-talk. Great that you took my instructions to heart, but you don't have to
   reassure me."
-- **No cheaper model.** Ben, 2026-10-30: "for someone with a subscription model (as opposed to API
-  pricing) I don't see why one would ever use Haiku."
+- **No cheaper model, except for a Claude Code subagent.** Ben, 2026-10-30: "for someone with a
+  subscription model (as opposed to API pricing) I don't see why one would ever use Haiku." A
+  Claude Code subagent takes its model from the user-wide section "Delegate bounded work when it
+  helps": it runs on Sonnet only when its work is predicted to be simple, such as a plain search,
+  read or fetch whose report needs no judgment, and otherwise keeps the session's model. Ben,
+  2026-12-12, answering session 236: "subagents often do complex work. they should use sonnet only
+  when the work is predicted to be simple." The same day he made that test the user-wide rule,
+  choosing T4A on the commander's decision page: "The most important thing is the complexity of the
+  task".
 - **Research before a start stops at placement.** Ben, 2026-11-07, of the research done before one
   start: "to me that is a bit beyond your brief, but I guess is okay." He approved the rule the
-  same day: "Yes, add it".
+  same day: "Yes, add it". On 2026-12-10, asking whether the commander's "preplanning" before a
+  start was part of its token-budget problem: "sometimes the commander does have context that is
+  needed to make a good initial prompt, but the commander shouldn't be going out and doing research
+  on things that the session could do itself, as its first task. if that causes token-budget
+  problems in that session, that's its problem to manage".
 - **Ben answers children; the commander relays nothing.** Ben, 2026-10-30, after the commander's
   question box had twice repeated a child's questions: "Why are you asking me about D1 to D3? First
   of all that's the job of the session in question (these are not session-management questions,
@@ -157,6 +182,17 @@ section "Task prompts and handoffs" and carries, in this order:
 - **The 50% handoff in every brief.** Ben, 2026-11-22, when the commander asked whether this file's
   brief template should say 50%, as the user-wide instructions do, instead of 70%: "Please
   standardize on 50%".
+- **A successor's brief is written by the child it continues.** Ben, 2026-12-11, approving the
+  recommendations of a session that had found that 31 of the commander's 37 starts in one day
+  continued a child's work: "I concur with your recommendations for D1 to D4".
+- **A child starts its own successor, which inherits the child's clones.** Ben, 2026-12-12, asking
+  how to bring his token use back under control: "Perhaps "continuation sessions" could interact
+  much more lightly with the commander, merely telling them of their existence, since they don't
+  really constitute a new challenge to resource management which is the main thing the commander is
+  for (e.g. if session S had clone C allocated to it, it seems safe for session S's successor to
+  assume that the allocation automatically passes to it, as long as the commander is informed)?" He
+  answered T2 on the commander's decision page the same day: "T2A: "Shall a continuation session
+  inherit its predecessor's clones and start without the commander's card?" yes"
 - **One owner for each outward act.** Ben, 2026-10-31, after one child offered to file an issue
   that another child had already drafted: "I'm concerned that we have some cross-session
   responsibility, which could result in double-issue filing or zero-issue filing"

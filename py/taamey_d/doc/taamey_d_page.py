@@ -5,7 +5,9 @@ from taamey_d.doc import tad_corpus
 from taamey_d.doc.webfont import VERSION
 from mb_cmn.he_wikisource_url import he_page_url
 from mb_cmn import site_links
-from taamey_d.doc.html_helpers import *
+from taamey_d.doc.html_helpers import anchor, headfun, para, to_str, unordered_list
+from taamey_d.doc.html_helpers import xanchor2, xheading2, xpara, xtable
+from taamey_d.doc.html_helpers import xtable_rows_of_cells, xunordered_list
 from taamey_d.doc.book_chapter_verse import BOOK_PROPERTIES, cv_str_html
 
 _TANACH_DOT_US = anchor("https://tanach.us", "tanach.us")

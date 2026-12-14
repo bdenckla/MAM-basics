@@ -1,8 +1,8 @@
 # dot-claude
 
 Tracked copies of the machine-level Claude Code configuration that lives outside any project
-repo, in `~/.claude/` (`C:/Users/BenDe/.claude/` on Windows). The Claude instruction file is a
-minimal wrapper around the single common user-level body in `dot-Codex`.
+repo, in `~/.claude/` (`C:/Users/BenDe/.claude/` on Windows). The Claude instruction file
+imports the common user-level body in `dot-Codex` and holds Claude-specific instructions.
 
 Full clone forests and their own environments follow `doc/clone-forests.md`. Canonical
 configuration deployment runs from any full MAM-basics clone after the changes are pushed.
@@ -37,9 +37,10 @@ while MAM-basics itself arrives with the session. See
 installs these files. The commits stay in `github-misc`'s history, so a `github-misc <sha>`
 citation in any of these files is right as written and must not be repointed.
 
-`user-wide-CLAUDE.md` contains exactly `@~/.codex/AGENTS.md` plus a final newline. The imported
-common body holds the user-level instructions that load in every repository and session. The
-wrapper never becomes a second instruction body, and the common body never imports the wrapper.
+`user-wide-CLAUDE.md` begins with `@~/.codex/AGENTS.md` on its own line and gives Claude-only
+instructions below it. Keep shared instructions, including the decision-page workflow, in
+`dot-Codex/user-wide-AGENTS.md`. Claude Code loads the import alongside the instructions in
+the including file. [Claude Code import documentation](https://code.claude.com/docs/en/memory#import-additional-files)
 
 `skills/` holds **user-level Claude Code skills** — `~/.claude/skills/<name>/SKILL.md` plus
 whatever `references/` files it carries. Unlike the common body imported by `CLAUDE.md`, a skill
@@ -55,6 +56,7 @@ Tracked so far:
 | `github-issues` | The rules for touching a GitHub issue in Ben's repositories — reading one in full, filing one, commenting on one, correcting a stale fact in an open issue's body with MAM-basics' `py/main_github_issue_edit.py`, closing, reopening, relabelling or reassigning one with a comment saying why, and citing issues. Took over the former user-wide section "Never change an issue's state without a comment saying why" and two MAM-basics memory notes; the common body's "Load task-specific skills" section now routes issue work here. Added and shared with Codex by Ben's 2026-09-14 decisions. Ben superseded that day's cloud exclusion on 2026-09-29: install the rules with explicit transport limits, including the current body-editor restriction. |
 | `hebrew-prose` | The canonical, on-demand consolidation of the rules for writing and editing prose about Hebrew accentuation and cantillation (atom vs. chanted word, the one-scale maqaf rule, corpus choice, primary-source locations, verification). Supersedes the former scattered copies in the old full `~/.claude/CLAUDE.md`, `wlc-utils/CLAUDE.md`, `printed_decalogue_strands.py`'s docstring and the wlc-utils auto-memory — current instruction bodies keep routing pointers, and a rule change goes into the skill first. |
 | `iterative-document-editing` | The shared workflow for evolving multi-turn or multi-session documents, including cumulative revisions, planning and execution separation, and one-writer handoff. |
+| `leningrad-tei-checks` | How to check Charles Loder's leningrad-codex-tei, the TEI encoding of the Leningrad Codex, against MAM-basics' Leningrad index, the UXLC change records and Sefaria's page images, and how to report what the check finds, to Ben, in MAM-basics' data and to Charles. Added on 2026-10-31 at Ben's request and shared with Codex. |
 | `linked-worktrees` | The agent-neutral rules for a linked worktree: its branch and when to push it, the home clone's environment, successors, lost-edit diagnosis, generated-page verification, and fast-forward integration. Built on 2026-10-08 from `codex-worktree-tasks` and the common body's former “Linked-worktree safeguards shared by Claude and Codex”, under Ben's decision that day to trim the common body, and shared with Codex. |
 | `mam-repository-topology` | The on-demand rules for GitRepos setup and maintenance, evacuated repositories, redirect hosts and frozen manifests, sibling-repository locations, and clone-retirement traps. The repository keeps a short routing pointer in `AGENTS.md`; detailed current and historical dispositions live with the skill. |
 | `mam-wikisource-refresh` | The safe end-to-end workflow for refreshing MAM book data from Hebrew Wikisource, including the dependent refresh after a live bot run, auditing generated products, and regenerating change logs only after the refreshed data has been committed. |
@@ -101,14 +103,14 @@ Codex hook and fingerprint, and runs the hook's instruction-size check in mainte
 failed check changes no live configuration and does not stop the maintenance script's later
 steps.
 
-The cloud SessionStart hook is the explicit exception. A cloud session gets the user-level
-configuration from its checked-out branch, not from `main` unless `main` is the checked-out
-branch. The hook remains network-free and does not overwrite a file already present in the cloud
-home. By Ben's 2026-09-29 decision it reads `shared-skills.txt` and installs every declared
-shared skill tree, including its references; the declaration grew from six skills to seven on
-2026-10-08, when `linked-worktrees` took the common body's worktree rules. It fills missing files in an incomplete tree
-while preserving existing files, and reports each resource independently. Claude-only and
-Codex-only skills remain outside its inventory. Installation supplies rules, without
+The cloud SessionStart hook is the explicit exception. It installs the full common body and the
+full Claude wrapper from the session's checked-out branch. The hook remains network-free and
+does not overwrite a file already present in the cloud home. By Ben's 2026-09-29 decision it reads
+`shared-skills.txt` and installs every declared shared skill tree, including its references.
+The declaration grew from six skills to seven on 2026-10-08, when `linked-worktrees` took the
+common body's worktree rules. The hook fills missing files in an incomplete tree, preserves
+existing files and reports each resource independently. Claude-only and Codex-only skills remain
+outside its inventory. Installation supplies rules, without
 provisioning environments, siblings, credentials or permissions. The skills require the
 available Linux runtime, complete issue reads through supported transport and the full private
 dependency loop before a chapter refresh. The current issue-body helper remains unavailable

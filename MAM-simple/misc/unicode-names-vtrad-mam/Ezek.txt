@@ -17960,9 +17960,14 @@ b,·,_,τ,-,α,:_,$,·sh,u,r,i,(zaq_q),y,m.
 SPACE
 m,‥,α,i,y,·,‥,(tip),y
 SPACE
-START kq-trivial
-k,·,i,τ,·,i,y,·,i,(mos),m.
-STOP kq-trivial
+START kq
+START kq-k
+k,τ,y,m.
+STOP kq-k
+START kq-q
+k,·,i,τ,·,i,y,·,i,(mos),y,m.
+STOP kq-q
+STOP kq
 (sopa)
 
 Ezekiel 27:7 in vtrad vtmam

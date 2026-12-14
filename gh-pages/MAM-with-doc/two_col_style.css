@@ -30,6 +30,9 @@ span.mam-letter-hung { vertical-align: super; }
 span.mam-lp-legarmeih { font-weight: bold; }
 span.mam-lp-paseq { font-size: 85%; }
 span.mam-implicit-maqaf { color: gray; }
+/* A note's text that MAM colors with the template צבע גופן: one class for each color
+   of template_names.FONT_COLOR_CSS, in py/py_misc/ren_html_from_ren_el_mapping.py. */
+span.mam-font-color-gray { color: gray; }
 /* A sof pasuq that a FOI page adds for context: py/foi/foi_gray_marks.py. */
 span.foi-gray-sof-pasuq { color: gray; }
 span.mam-note-callout { color: light-dark(red, pink); }

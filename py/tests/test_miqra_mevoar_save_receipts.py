@@ -46,11 +46,17 @@ def test_saved_ids_survive_verification(
     if mode == "display":
         title = display_page.PAGES["yona"].title()
         monkeypatch.setattr(bot, "_live", lambda *_args: None)
-        run = lambda: bot.run(["yona"], [], summary="offline receipt check")
+
+        def run():
+            return bot.run(["yona"], [], summary="offline receipt check")
+
     elif mode == "chapters":
         title = wikitext.page_title(books.BOOKS["yona"].mam_book, 1)
         monkeypatch.setattr(bot, "_outcome", lambda *_args: (outcome, [], None))
-        run = lambda: bot.run(["yona"], "1-1", [], summary="offline receipt check")
+
+        def run():
+            return bot.run(["yona"], "1-1", [], summary="offline receipt check")
+
     else:
         title = wikitext.INDEX_TITLE
         base = {
@@ -77,7 +83,10 @@ def test_saved_ids_survive_verification(
                 "new-bytes": 3,
             },
         )
-        run = lambda: bot.run([], base_revid=123, summary="offline receipt check")
+
+        def run():
+            return bot.run([], base_revid=123, summary="offline receipt check")
+
     identity = {
         "title": title,
         "outcome": outcome,

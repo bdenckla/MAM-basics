@@ -35,7 +35,7 @@ The earlier scope paragraph's subtraction and gist instructions are superseded.
 
 After the mechanical repository actions, the `doc/` sweep, and the template-projection audit in
 step 6, inspect completed task artifacts under `C:/Users/BenDe/Documents/Codex`. Preserve
-`C:/Users/BenDe/Documents/Codex/ReviewForests`, even when empty, and preserve every active task
+`C:/Users/BenDe/Documents/Codex/ReviewForests` if present, and preserve every active task
 folder. Do not create another maintenance script for this judgment step.
 
 For a directory presented as a reusable coordinated review worktree set, read `review-manifest.json` before any
@@ -52,6 +52,13 @@ Before retiring a standalone task clone, establish all of the following from tha
 3. No local branch, unreachable commit, or other object is the only copy of unmerged work.
 4. `.git/objects/info/alternates`, when present, is accounted for, and `git count-objects -vH`
    shows whether the task clone itself has unique objects.
+
+A Codex task folder is complete, and is recycled without a further question, when nothing keeps
+it by name, receipt or policy, no Git directory in it fails the standalone-clone tests, no thread
+in Codex's thread index that is neither archived nor a guardian-review sub-agent has the folder as
+its working directory, nothing in it was written for 14 days, and no tracked file in a roster
+repository cites a path in it that still exists. A folder holding ACL-locked residue waits for an
+elevated stage. Ben adopted this rule on 2026-12-11 and its first condition on 2026-12-12.
 
 Also inspect Claude cache and temporary-data directories outside `Documents/Codex`, without
 assuming a fixed cache path. Report each verified cache or temporary directory by exact path and
@@ -87,6 +94,49 @@ the limit against the combined instruction chain from the repository root to the
 directory, not against one file in isolation. If every selected repository's relevant chain would
 fit under Codex's default 32 KiB project-document limit after a proposed trim, report the raised
 limit as a separate configuration opportunity rather than changing it.
+
+### Claude Code's own checks, `/skill-doctor` and `/doctor` — Ben runs them, report only
+
+Added 2026-12-11. Ben asked that day for a run of this runbook, "perhaps adding `/doctor` and/or
+`/skills-doctor`to that runbook (and to this run of the runbook), if you think that is
+advisable". Claude Code names the second command `/skill-doctor`. This step is Claude's; Codex
+skips it. It comes last in a run, after the AGENTS.md audit, whose trimming question it feeds.
+
+1. **What each reports.** `/skill-doctor` is a built-in command that shows what each skill costs
+   in context on every turn and how often it is used, flagging skills never invoked and plugins
+   not used recently; no other step can measure that cost. `/doctor`, alias `/checkup`, is a
+   bundled skill, so Claude carries it out in a model turn: it checks the installation (duplicate
+   or leftover installations, `PATH`, unparseable settings files, a newer release), extensions
+   against their context cost, `CLAUDE.md` content it could trim, duplicate subagent names,
+   permissions and usage, and it proposes fixes that it applies once the user confirms. Sources:
+   Claude Code's documentation, <https://code.claude.com/docs/en/commands.md>,
+   <https://code.claude.com/docs/en/skills.md> and
+   <https://code.claude.com/docs/en/troubleshoot-install.md>, read on 2026-12-11.
+2. **Ben runs them.** A model cannot run a built-in command such as `/skill-doctor`, and on
+   2026-12-11 `/doctor` was not among the skills a maintenance session could invoke. He runs
+   `/skill-doctor`, then `/doctor`, in a fresh session of their own in the desktop app's Code tab,
+   declines every fix `/doctor` offers, and gives the maintenance session both reports. Where the
+   Code tab answers that a command is not available there, the session records that, and Ben runs
+   `/context` in its place, which shows the skills' combined context cost but not their use. The
+   documented read-only shell form, `claude doctor`, is no substitute: no `claude` is on this
+   machine's `PATH`, and the documentation's troubleshooting page records that it can hang with no
+   output.
+3. **The session classifies every finding; it accepts no fix through `/doctor`.**
+   - A finding in deployed configuration, the `CLAUDE.md` wrapper, the common `AGENTS.md` body,
+     a skill or the Codex hook, is acted on, if at all, in the canonical copy in MAM-basics and
+     deployed as `dot-claude/README.md`, “Main-sourced deployment and check”, says. A fix that
+     `/doctor` applied to a deployed copy would be drift that the next deployment overwrites.
+   - Permission rules and the permission mode in `~/.claude/settings.json` are Ben's to change:
+     report each with a recommendation.
+   - Leftover installations and earlier versions join step 7's Claude cache screen.
+   - Unused skills and their context cost join the AGENTS.md audit above, report only. Do not
+     propose `skillOverrides` for the Anthropic skills that the desktop app loads itself, named
+     `anthropic-skills:<name>`: on 2026-12-12 and 2026-12-13, with Claude Code 2.1.345, entries
+     set to `"off"` under either `anthropic-skills:<name>` or the bare `<name>` hid none of them
+     from sessions started after each change. Most of them are the claude.ai account's own skills,
+     which would have to be turned off in the account's skill settings, most likely for every
+     Claude app at once; the rest come with the app. On 2026-12-13 Ben chose to leave them all
+     on.
 
 ## EXECUTED 2026-08-27 — the public half, and the process change the private half forced
 
@@ -547,7 +597,7 @@ a new `main_repo_util.py` action: an automatic process cannot determine whether 
 whether an apparently obsolete clone carries unique unmerged work, or whether a multi-repository
 folder is a forest intended for a later handoff.
 
-Keep the `ReviewForests` root, whether it is empty or populated, and keep each active task folder.
+Keep the `ReviewForests` root if present, and keep each active task folder.
 For a dated task folder that appears complete, distinguish these cases before retiring it:
 
 1. A reusable coordinated review worktree set has `review-manifest.json` at the worktree-set root and Git worktrees at
@@ -567,6 +617,13 @@ For a dated task folder that appears complete, distinguish these cases before re
    cache only because it is large: Claude project directories, session transcripts, and `memory/`
    directories can contain durable work. Verify that a directory is disposable cache data before
    retiring it, and preserve an uncertain directory.
+
+A Codex task folder is complete, and is recycled without a further question, when nothing keeps
+it by name, receipt or policy, no Git directory in it fails the standalone-clone tests, no thread
+in Codex's thread index that is neither archived nor a guardian-review sub-agent has the folder as
+its working directory, nothing in it was written for 14 days, and no tracked file in a roster
+repository cites a path in it that still exists. A folder holding ACL-locked residue waits for an
+elevated stage. Ben adopted this rule on 2026-12-11 and its first condition on 2026-12-12.
 
 Move only verified completed task folders to the Windows Recycle Bin, record the exact paths and
 the evidence, and leave an ambiguous task folder in place. The Recycle Bin makes a mistake

@@ -9,6 +9,9 @@ import {createInterface} from "node:readline";
 import {isDeepStrictEqual} from "node:util";
 import {applySds, SOURCE_SIDECAR_SCHEMA} from "./sds.mjs";
 
+// The schema of the sidecar's files. The bundle for each verse keeps SOURCE_SIDECAR_SCHEMA.
+const SIDECAR_FILE_SCHEMA = "mam-sheva-dagesh-sidecar-v3";
+
 function record(value) {
   return value !== null && typeof value === "object" && !Array.isArray(value);
 }
@@ -30,25 +33,32 @@ async function readBooks(directory, selected) {
   for (const file of await readdir(directory)) {
     if (!file.endsWith(".json")) continue;
     const data = JSON.parse(await readFile(join(directory, file), "utf8"));
-    requireFields(data, ["schema", "book", "entries"], file);
-    const {book, schema, entries} = data;
-    if (!selected.has(book)) continue;
-    assert.equal(schema, SOURCE_SIDECAR_SCHEMA, `${file}: unknown sidecar schema`);
-    assert.ok(Array.isArray(entries), `${file}: sidecar entries must be an array`);
-    assert.ok(!books.has(book), `${file}: duplicate sidecar book ${book}`);
-    const verses = new Map();
-    for (const entry of entries) {
-      requireFields(entry, ["chapter", "verse", "path", "offset", "form"], file);
-      const {chapter, verse, ...inner} = entry;
-      assert.ok(
-        [chapter, verse].every((n) => Number.isSafeInteger(n) && n > 0),
-        `${file}: invalid sidecar entry identity`,
-      );
-      const key = position(chapter, verse);
-      if (!verses.has(key)) verses.set(key, []);
-      verses.get(key).push(inner);
+    requireFields(data, ["schema", "book39s"], file);
+    assert.equal(data.schema, SIDECAR_FILE_SCHEMA, `${file}: unknown sidecar schema`);
+    assert.ok(
+      Array.isArray(data.book39s) && data.book39s.length > 0,
+      `${file}: sidecar book39s must be a nonempty array`,
+    );
+    for (const group of data.book39s) {
+      requireFields(group, ["book", "entries"], file);
+      const {book, entries} = group;
+      if (!selected.has(book)) continue;
+      assert.ok(Array.isArray(entries), `${file}: sidecar entries must be an array`);
+      assert.ok(!books.has(book), `${file}: duplicate sidecar book ${book}`);
+      const verses = new Map();
+      for (const entry of entries) {
+        requireFields(entry, ["chapter", "verse", "path", "offset", "form"], file);
+        const {chapter, verse, ...inner} = entry;
+        assert.ok(
+          [chapter, verse].every((n) => Number.isSafeInteger(n) && n > 0),
+          `${file}: invalid sidecar entry identity`,
+        );
+        const key = position(chapter, verse);
+        if (!verses.has(key)) verses.set(key, []);
+        verses.get(key).push(inner);
+      }
+      books.set(book, {verses});
     }
-    books.set(book, {schema, verses});
   }
   for (const book of selected) assert.ok(books.has(book), `missing sidecar book ${book}`);
   return books;
@@ -140,7 +150,7 @@ async function checkGoldens(filename, directory) {
         const seen = checked.get(book);
         assert.ok(!seen.has(key), "duplicate golden verse");
         const entries = sidecar.verses.get(key) ?? [];
-        const actual = applySds(data.input, {schema: sidecar.schema, book, chapter, verse, entries});
+        const actual = applySds(data.input, {schema: SOURCE_SIDECAR_SCHEMA, book, chapter, verse, entries});
         if (!isDeepStrictEqual(actual, data.expected)) {
           throw new Error(describeDifference(actual, data.expected));
         }

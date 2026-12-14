@@ -44,3 +44,15 @@ as before.
 The change reaches no product. No mega step imports either reader, and the one hand-run generator
 that reads the archive, `py/main_scan_pages.py survey`, resolves the same edition folders as
 before when the variable is unset.
+
+## Archived receipt references, 2026-12-11
+
+Recorded by Claude (Opus 5.5) on 2026-12-11, New York time, after Ben approved the retirement that
+day. Item 10 of the base's section 8, "Incidental findings, raised and not fixed", says that
+"`py/main_accgram.py` defines 28 subcommands, while
+`doc/PLAN-remediate-instruction-file-review-findings-2026-09-09.md` says 34". That plan has been
+retired from the tracked tree with its update. Both remain at
+`2f7301b9d86f067654a966916b38de2aa7b908cc`, where the plan's line 503 still names "the 34
+subcommands": the archived
+[2026-09-09 instruction-remediation plan](https://github.com/bdenckla/MAM-basics/blob/2f7301b9d86f067654a966916b38de2aa7b908cc/doc/PLAN-remediate-instruction-file-review-findings-2026-09-09.md)
+and its [update](https://github.com/bdenckla/MAM-basics/blob/2f7301b9d86f067654a966916b38de2aa7b908cc/doc/PLAN-remediate-instruction-file-review-findings-2026-09-09-update.md).

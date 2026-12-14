@@ -186,6 +186,13 @@ def verify_mp_plus_templates_modag_only_in_docnote_param2(
     _verify_template_only_in_parent_param(record, ctx)
 
 
+def verify_mp_plus_templates_font_color_only_in_docnote_param2(
+    record: ClaimRecord, ctx: Context
+) -> None:
+    """Template צבע גופן appears only in נוסח param 2."""
+    _verify_template_only_in_parent_param(record, ctx)
+
+
 def verify_mp_plus_templates_sampe_pabp_arg_value(
     record: ClaimRecord, ctx: Context
 ) -> None:
@@ -605,6 +612,7 @@ REGISTRY: dict[str, VerifierFn] = {
     "mp.plus.templates.kq.qere-first-contexts": verify_mp_plus_templates_kq_qere_first_contexts,
     "mp.plus.templates.kq.set": verify_mp_plus_templates_kq_set,
     "mp.plus.templates.modag.only-in-docnote-param2": verify_mp_plus_templates_modag_only_in_docnote_param2,
+    "mp.plus.templates.font-color.only-in-docnote-param2": verify_mp_plus_templates_font_color_only_in_docnote_param2,
     "mp.plus.templates.note-link-external.only-in-docnote-param2": verify_mp_plus_templates_note_link_external_only_in_docnote_param2,
     "mp.plus.templates.note-link-internal.only-in-docnote-param2": verify_mp_plus_templates_note_link_internal_only_in_docnote_param2,
     "mp.plus.templates.navigation.set": verify_mp_plus_templates_navigation_set,

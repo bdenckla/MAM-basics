@@ -30,7 +30,7 @@ _EXPANDED_STACK_GRAMMAR_LOCK_PROVENANCE = (
 _PASUQ_COORDINATE_PARAMS = frozenset({"1", "2", "3"})
 _ALIYAH_LABEL_PARAMS = frozenset({"א", "ב0", "ב1", "ב2", "ב3", "ג0", "ג1", "ג2", "ג3"})
 _EXPECTED_ARGC = {
-    "כו״ק": 2,
+    "כו״ק": (2, 3, 4),
     "מ:אות מנוקדת": 1,
     kqst.UNIFIED_SPECIAL_KQ_TEMPLATE_NAME: (2, 3, 4, 5, 6),
 }

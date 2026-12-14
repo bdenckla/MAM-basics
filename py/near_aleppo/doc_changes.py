@@ -20,7 +20,6 @@ from near_aleppo import doc_daniel_sheva
 from near_aleppo import doc_genesis_ketiv
 from near_aleppo import doc_template_examples
 from near_aleppo import doc_policy_examples
-from near_aleppo.phase2_templates import MARKS_WITHOUT_LETTER
 from near_aleppo.phase2_templates import POINTED_KETIV_PARAMETER
 from near_aleppo.phase2_templates import TEMPLATES_ABSENT_FROM_DATASET
 from near_aleppo.phase2_templates import _KEPT_LARGE_LETTER_VERSE
@@ -902,11 +901,10 @@ def _pointed_ketiv(numbers):
         _heading(POINTED_KETIV),
         mb_html.para(
             [
-                "Near-Aleppo supplies a pointed ketiv for every paired ketiv/qere "
-                "entry it retains: ",
+                "Near-Aleppo supplies a pointed ketiv for all ",
                 numbers.fig("pointed_ketiv_templates"),
-                " entries. In the example edition, the pointed ketiv is the main "
-                "text and the pointed qere appears above it.",
+                " ordinary ketiv/qere pairs it retains. In the example edition, the "
+                "pointed ketiv is the main text and the pointed qere appears above it.",
             ]
         ),
         mb_html.para(

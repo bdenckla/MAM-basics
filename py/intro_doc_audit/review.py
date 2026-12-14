@@ -525,7 +525,6 @@ def main():
             }
         )
     audit.dump("topic-coverage.json", coverage)
-    chapters = read("source-pin.json")["base_commit"]
     all_contexts = []
     sections = []
     from intro_doc_audit import incremental_review

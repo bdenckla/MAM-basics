@@ -3103,7 +3103,7 @@ SPACE
 h,_,(mos),c,·,oa,h,:a,r,a,(mos),y,i,m.,(sopa)
 
 2Samuel 4:6 in vtrad vtsef
-v,:,(tel_g),h,‥,n,·,a,(tel_g),h
+v,:,(tel_g),h,‥,(tel_g),n,·,a,h
 SPACE
 b,·,a,(ger),α,v,·
 SPACE
@@ -9562,7 +9562,7 @@ SPACE
 SPACE
 h,_,α,:_,m,i,y,n,(mun),v,o,n.
 SPACE
-α,a,x,i,(zarshit),y,k.,:,(zarnor)
+α,a,x,i,y,k.,:,(zarnor)
 SPACE
 h,a,y,a,(mun),h
 SPACE
@@ -16528,7 +16528,7 @@ SPACE
 SPACE
 y,i,q,·,a,(atn),x
 SPACE
-α,_,(tel_g),x,:_,r,‥,y
+α,_,(tel_g),x,:_,r,‥,(tel_g),y
 SPACE
 α,:_,$,·sh,∵,r,-,b,·,a,(ger_2),α
 SPACE

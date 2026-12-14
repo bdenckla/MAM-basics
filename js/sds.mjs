@@ -68,7 +68,10 @@ defineTemplates([
 ], ["1"], "text", {fields: ["1"]});
 defineTemplates(["נוסח", SILLUQ], ["1", "2"], "text", {fields: ["1"]});
 defineTemplates(["מ:הערה-2"], ["1", "2", "3"], "text", {fields: ["1"]});
-defineTemplates(["כו״ק", "קו״כ"], ["1", "2"], "text", {fields: ["2"]});
+defineTemplates(["כו״ק"], ["1", "2"], "text", {
+  optional: ["כתיב מנוקד", "מקורות"], fields: ["2"],
+});
+defineTemplates(["קו״כ"], ["1", "2"], "text", {fields: ["2"]});
 defineTemplates(["מ:כו״ק מיוחד"], ["1", "2", "סוג"], "text", {fields: ["2"]});
 defineTemplates(["מ:קו״כ-אם-2"], ["1", "2", "3"], "choice", {
   optional: ["מקורות", "סוג"], fields: ["1", "3"],
@@ -90,7 +93,7 @@ defineTemplates([
   "מ:נו״ן הפוכה", "מ:ספר חדש", "מ:רווח בתרי עשר בפסוק הראשון",
   "מ:רווח לספר בתהלים בפסוק הראשון",
 ], ["1"], "copy");
-defineTemplates(["מ:קישור בהערה", "מ:קישור פנימי בהערה"], ["1", "2"], "copy");
+defineTemplates(["מ:קישור בהערה", "מ:קישור פנימי בהערה", "צבע גופן"], ["1", "2"], "copy");
 defineTemplates(["מ:פסוק"], ["1", "2", "3"], "copy", {optional: ["סדר", "עלייה"]});
 defineTemplates(["מ:עלייה"], ["א", "ב0"], "copy", {
   optional: ["ב1", "ב2", "ב3", "ג0", "ג1", "ג2", "ג3"],

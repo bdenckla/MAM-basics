@@ -346,7 +346,7 @@ are worth carrying here:
    it might not: the one step a cloud run skipped in these runs, `accgram-survey-post-stress-meteg`,
    was the mega's most expensive on Ben's machine at 40.9 s, or 16.5% of a comparable run there.
    The survey now reads the public Phonetic MAM release, and `phonetic-mam-export`
-   uses MAM-parsed plus and the maintained sidecar. Both run in the cloud. Step 5 compares
+   uses MAM-parsed plus and the source-shaped sidecar. Both run in the cloud. Step 5 compares
    step by step to account for the skips of the particular run.
 2. **Like for like the container is 1.04 times Ben's pinned machine** over the 52 steps that
    completed in both, and **0.93 times** his unpinned run, so a container is within a few percent

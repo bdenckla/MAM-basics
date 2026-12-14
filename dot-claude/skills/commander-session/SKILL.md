@@ -67,9 +67,11 @@ before acting; do not repeat entry side effects merely because this skill was re
 `.novc/commander-session/` in the commander's clone holds the commander's state, which is private
 and stays untracked:
 
-- **The current-state note,** `restart-prompt.md`, whose section "State" lists the clones and
-  their holders, the live children, the queue and the decisions open with Ben, and records the
-  commander's id. The commander refreshes it before suggesting a restart.
+- **The current-state note,** `restart-prompt.md`, whose section "State" lists the clones and their
+  holders, the live children, the queue and the decisions open with Ben, and records the
+  commander's id. The commander refreshes it before suggesting a restart. Every resume reads it
+  whole, so it stays short: it is changed in place, never appended to, and what is only history
+  goes to the running record or to a file of its own.
 - **The running record,** the newest `state-*.md`: every event, with times read from the clock. It
   only grows, newest entries last, at its end or at the insertion point the current-state note
   names. Never read it whole: read its newest hundred lines and search the rest with the
@@ -78,8 +80,10 @@ and stays untracked:
   plans and reports handed to fresh sessions.
 - **`words/`** holds Ben's words, copied by script; **`tools/`** holds the commander's scripts.
 
-Refresh the current-state note when writer ownership, the queue or open decisions change,
-including a child's release of its clone. The running record preserves the event history.
+Refresh the current-state note when writer ownership, the queue or open decisions change, including
+a child's release of its clone. A runtime adapter may defer that refresh until the commander
+suggests a restart, since the running record, which preserves the event history, holds the changes
+meanwhile.
 
 ## Verification cadence stated in every brief
 
@@ -116,6 +120,11 @@ including a child's release of its clone. The running record preserves the event
   been told, even when nothing about it changed. Ben, 2026-10-31: "when you report state like
   this, please say what's queued." Work waiting on an outside party with no date in view is named
   when it is queued and again only when it changes.
+- **A prompt for Codex is Ben's once he has it.** The commander names it once, with its
+  file, and keeps no queue entry for it: Codex does not report to the commander, so such an
+  entry can only go stale. Ben, 2026-12-09, of a Codex prompt still listed after its research
+  was done and acted on: "this is an artificial loose end created by some session failing to
+  record its status".
 - **No commit hashes.** A hash that matters to a decision of Ben's goes in a `<details>` block,
   collapsed by default.
 - **The commander's bookkeeping stays out:** a child's effort, its clone's state, a clone's grant

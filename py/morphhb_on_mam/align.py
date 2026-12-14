@@ -86,7 +86,7 @@ def strict_clusters(text):
             out[-1][1].append(ch)
         else:
             raise ValueError("unexpected %r in %r" % (ch, text))
-    return [(l, tuple(sorted(m))) for l, m in out]
+    return [(letter, tuple(sorted(m))) for letter, m in out]
 
 
 VOWELS = {
@@ -123,12 +123,14 @@ def signature(w_text, m_text):
     """For two forms with the same letters: [(letter index, letter, morphhb's marks, MAM's
     marks)] at each letter whose kept marks differ (strict clusters)."""
     a, b = strict_clusters(w_text), strict_clusters(m_text)
-    if [l for l, _ in a] != [l for l, _ in b]:
+    if [letter for letter, _ in a] != [letter for letter, _ in b]:
         raise ValueError("letters differ: %r %r" % (w_text, m_text))
     out = []
-    for k, ((l, ma), (_l, mb)) in enumerate(zip(a, b)):
+    for k, ((letter, ma), (_letter, mb)) in enumerate(zip(a, b)):
         if ma != mb:
-            out.append((k, l, [mark_name(c) for c in ma], [mark_name(c) for c in mb]))
+            out.append(
+                (k, letter, [mark_name(c) for c in ma], [mark_name(c) for c in mb])
+            )
     return out
 
 

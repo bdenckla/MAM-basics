@@ -203,6 +203,9 @@ def _note_node_to_text(node):
         return _note_node_to_text(wtp.template_param_val(node, "1"))
     if name in {"מ:קישור בהערה", "מ:קישור פנימי בהערה"}:
         return _note_node_to_text(wtp.template_param_val(node, "2"))
+    if name == template_names.FONT_COLOR:
+        # Parameter 1 names the color; parameter 2 is the note's colored text.
+        return _note_node_to_text(wtp.template_param_val(node, "2"))
     if name in {"מ:לגרמיה-2", "מ:פסק"}:
         return hpu.PASOLEG
     raise ValueError(f"unclassified MAM note-body template: {name!r}")

@@ -1,11 +1,13 @@
 # Plan: Kindle and paper editions of MAM and its introduction
 
-State: live, written 2026-11-22 and revised 2026-12-10. Planning only: Stage 0 is under way, no
-later stage has run, and none starts until Ben says to execute it, in a fresh session. No decision
-waits on him: he answered the four open ones the same day (“Decisions ledger”, entries 3 to 6), and
-the revision of 2026-11-23, which adds Open Siddur's typesetting mechanism as a concrete print
-candidate (“Requirements ledger”, entry 8), opened none. What remains of Stage 0 is his own step,
-asking Avi Kadish to take part, which comes before Stage 1.
+State: live, written 2026-11-22 and revised 2026-12-13. Planning only: Stage 0 is done, no later
+stage has run, and none starts until Ben says to execute it, in a fresh session. No decision waits
+on him: he answered the four open ones the same day (“Decisions ledger”, entries 3 to 6), the
+revision of 2026-11-23, which adds Open Siddur's typesetting mechanism as a concrete print
+candidate (“Requirements ledger”, entry 8), opened none, and on 2026-12-13 he decided that no stage
+waits on Avi Kadish (entry 7), which removed the step of asking Avi that remained of Stage 0, that
+the Kindle device test stays within Stage 1 (entry 8), and that the findings on Kindle's support for
+embedded fonts are recorded here (entry 9).
 
 Written 2026-11-22 by Claude (Opus 5.5), in a session that the session “Commander for Claude's
 forests” started at Ben's request. Ben's words under “Ben's request” are quoted exactly, as the
@@ -19,7 +21,13 @@ and the issue”. That session also recorded Ben's answers to the plan's four op
 of its own. On 2026-11-23 a third session that the commander started at Ben's request, “Print
 edition: typesetting mechanism, and Open Siddur's”, added Open Siddur's typesetting mechanism
 (“Requirements ledger”, entry 8), in words of its own, from the research recorded under “Open
-Siddur's mechanism”.
+Siddur's mechanism”. On 2026-12-13 session 243 of the commander's sequence, started at Ben's request
+to learn what support Kindle has for embedded fonts, recorded his decision that no stage waits on
+Avi Kadish (“Decisions ledger”, entry 7) and brought the rest of the plan into line with it, in
+words of its own. Later that day session 247, which continued session 243's work when that session
+neared the limit of its context, recorded Ben's answers to session 243's two other decisions
+(entries 8 and 9) and, as the second asked, added session 243's findings on Kindle's support for
+embedded fonts to “Kindle”, Stage 1's Kindle check and “Risks”, item 1, in words of its own.
 
 ## Ben's request
 
@@ -118,10 +126,32 @@ buys and signs up for nothing: every such act is Ben's, stage by stage (Stage 7)
    present MAM and its notes; and whether anyone else holds rights in MAM or its introduction that
    he cannot speak for. Stage 1 starts only once Ben has asked. Avi's answer decides which channels
    the editions are built for, so Stages 3 and 5, which build them, wait for it, relayed by Ben.
-   Active.
+   Superseded on 2026-12-13 by entry 7.
 6. **The issue is filed as drafted.** Ben, in the message of entry 3, accepting 4A of the four: “I
    concur with all four of your recommendations in the decision document.” Filed on 2026-11-22 as
    [#376](https://github.com/bdenckla/MAM-basics/issues/376). Implemented.
+7. **No stage waits on Avi Kadish, whom Ben tells about the editions.** Ben, 2026-12-13, at 13:35
+   New York time, in session 243 of the commander's sequence, quoting that session's decision page,
+   which restated entry 5: “"Stage 1 starts only once you have asked Avi Kadish to take part.": I see
+   no reason to need ask Avi anything about this project. At a minimum it would be polite to *tell*
+   him about it, ideally somewhat before completion, but certainly not gating any phase before
+   actual publication/completion.” This supersedes entry 5. Telling Avi is Ben's own step, at a time
+   of his choosing, and no stage waits on it. The platforms' rules on content that is free on the
+   web still meet the editions at publication, Stage 7 (“Rights and the platforms' rules”, items 3
+   and 4). Active.
+8. **The Kindle device test stays within Stage 1.** Ben, 2026-12-13, at 13:44 New York time, in
+   session 243 of the commander's sequence, answering the two decisions of that session's decision
+   page: “1B  2A”, followed on a line of its own by “For the record I have a Kindle Voyage with
+   firmware version 5.13.6”. His “1B” chose, of the page's Decision 1, to leave the Kindle device
+   test within Stage 1 rather than run a small Kindle test of Taamey D at once, ahead of the rest
+   of Stage 1 (1A), which the page recommended. Stage 1, step 3, item 4, says what the test covers,
+   his Kindle Voyage among it. Active.
+9. **The answer on Kindle's embedded fonts goes into this plan, with no comment on #376.** Ben, in
+   the message of entry 8: his “2A” chose, of the same page's Decision 2, to revise this plan,
+   rather than comment on the issue (2B), do both (2C) or neither (2D). Implemented on 2026-12-13
+   in “Kindle”, items 3 to 6 and 9 and the list after them, Stage 1, step 3, item 4, “The
+   appendices”, item 2, “Checkouts, programs and ownership”, item 6, and “Risks”, item 1; nothing
+   was posted on #376.
 
 ## Open decisions
 
@@ -153,8 +183,10 @@ on a decision page of its own (“Deferred decisions”).
    repository's products are, and which check a change owes”.
 6. **Programs outside Python:** a current TeX Live, with LuaLaTeX, babel, polyglossia, luabidi,
    reledmac and pdfx; Node.js, with the Vivliostyle CLI and DAISY's Ace; Java, with EPUBCheck;
-   Amazon's Kindle Previewer; a PDF/X preflight tool, which Stage 1 chooses; and, to load a test
-   book onto an e-ink Kindle, calibre with its KFX Output plugin, which drives Kindle Previewer.
+   Amazon's Kindle Previewer, which on Windows may also need Microsoft's Visual C++ 2013 runtime
+   to handle embedded fonts (Stage 1, step 3, item 4); a PDF/X preflight tool, which Stage 1
+   chooses; and, to load a test book onto an e-ink Kindle, calibre with its KFX Output plugin,
+   which drives Kindle Previewer.
    Installing any of them changes Ben's machine, so each installation waits for his word; Stage 1
    names what it needs before it starts.
 
@@ -162,8 +194,9 @@ on a decision page of its own (“Deferred decisions”).
 
 The local facts below were read at commit `45a975f7`, and the English introduction's plan and mirror
 at `e079f702`. The web research was done on 2026-11-22 by read-only sub-agents of the session that
-wrote this plan, one question each; each claim names its source, and anything a sub-agent could not
-confirm is marked so. Platform rules and prices change: Stage 7 re-reads every one of them before
+wrote this plan, one question each, except where a section says otherwise, as “Kindle” and “Open
+Siddur's mechanism” do; each claim names its source, and anything a sub-agent could not confirm is
+marked so. Platform rules and prices change: Stage 7 re-reads every one of them before
 acting on it.
 
 ### Sources in this repository
@@ -444,7 +477,14 @@ https://help.lulu.com/en/support/solutions/articles/.
 ### Kindle
 
 `KPG` below is Amazon's Kindle Publishing Guidelines, version 2026.3
-(https://kindlegen.s3.amazonaws.com/AmazonKindlePublishingGuidelines.pdf).
+(https://kindlegen.s3.amazonaws.com/AmazonKindlePublishingGuidelines.pdf); `Previewer guide` is
+Amazon's Kindle Previewer User Guide, published for Previewer 4.0.6 and dated 2026-12-04
+(https://driz46fl8b4jf.cloudfront.net/UserGuideKPR4_EN.pdf); and `KDP` followed by an id is a KDP
+help page, as under “Print on demand”. Items 3 to 6 and 9, and the list after them of what Amazon's
+documentation leaves silent or out of date, were revised on 2026-12-13 from the research of session
+243 of the commander's sequence, which read those two guides, KDP's help pages, three MobileRead
+threads and HarfBuzz's README that day, each site's robots.txt first; the session that made the
+revision checked the guides' claims against their text and read three of the KDP pages again.
 
 1. **KDP accepts Hebrew eBooks,** and lists Hebrew for paperbacks and hardcovers too; upload of
    a PDF is limited to nine Western European languages, Hebrew not among them
@@ -462,31 +502,104 @@ https://help.lulu.com/en/support/solutions/articles/.
    found.
 3. **The route is EPUB 3, then Kindle Previewer, then upload.** Kindle Create's list of eBook
    languages omits Hebrew (KPG, section 2.1.1), and Kindle Previewer opens a `.docx` only for
-   English (https://kdp.amazon.com/en_US/help/topic/G202131170). Any error or warning that
-   Previewer reports blocks publication (KPG, section 2.2.1). Previewer only simulates a
-   tablet, a phone and an e-reader, and the KPF file it writes cannot be loaded onto a device;
-   its user guide added Hebrew in its revision of 2026-11-05
-   (https://driz46fl8b4jf.cloudfront.net/UserGuideKPR4_EN.pdf).
-4. **Right to left.** The package document must give a page direction other than left to right
-   (KPG, section 11.1). Enhanced Typesetting supports `dir="rtl"` and Hebrew (KPG, sections 18.1
-   and 17.5), on e-readers from the sixth generation and Fire tablets from the third, and in the
-   iOS, Android, PC and Mac apps (section 17.6).
-5. **Nothing shows that Kindle positions Hebrew marks from an embedded font.** Kindle supports
-   embedded OpenType and TrueType fonts but prefers its own, and on a KF8 device the reader can
-   turn the publisher's fonts off (KPG, section 11.3.8); malformed markup makes the conversion drop
-   the font files (section 11.3.9). No Amazon document mentions complex-script shaping, GPOS or
-   mark positioning. The reports found all predate the support: in January 2022 a book embedding
-   David Libre showed its points shifted off their letters while the same font installed on the
-   device rendered correctly (https://www.mobileread.com/forums/showthread.php?p=4192270); a
-   project that builds Kindle books from Sefaria's texts loads its fonts onto the device rather
-   than embedding them (https://kindleseforim.paritcher.com/). Nothing found tests cantillation
-   on any Kindle, and no Koren, Sefaria or ArtScroll Kindle edition was found.
-6. **No fixed-layout way round it.** Print Replica, made by Kindle Create from a PDF, is closed to
-   Hebrew, since both Kindle Create and PDF upload exclude it, and does not run on e-readers
-   anyway (https://kdp.amazon.com/en_US/help/topic/GMUKXSTBCN6F2TGM; KPG, section 3). A
-   fixed-layout EPUB must embed its fonts, so it needs the same unproven shaping; the one fallback
-   that reaches every Kindle is fixed layout with the text drawn as images, which cannot be
-   searched and makes large files.
+   English (https://kdp.amazon.com/en_US/help/topic/G202131170). Previewer 4 opens EPUB, KPF,
+   DOC, DOCX, HTML, XHTML and OPF files, and no longer MOBI, AZW or PRC (Previewer guide, section
+   1.6.1 and its revision history). The KPF file it writes may be sent to Amazon for publishing
+   (section 1.6.2), but KDP's Hebrew page names only DOC, DOCX and EPUB (item 1), so for Hebrew the
+   upload is the EPUB, the format in which the publisher writes the font's `@font-face` rule
+   itself. Any error or warning that Previewer reports blocks publication (KPG, section 2.2.1).
+   Previewer only simulates a tablet, a phone and an e-reader, and the KPF file it writes cannot be
+   loaded onto a device (Previewer guide, section 1.6.2). The guide lists Hebrew among Previewer's
+   languages (section 1.5), a change that its revision history records, undated, under revision
+   4.1.
+4. **Right to left, and what Amazon delivers.** The package document must give a page direction
+   other than left to right (KPG, section 11.1). Enhanced Typesetting supports `dir="rtl"` (KPG,
+   section 18.1), and Hebrew is among its languages in KPG version 2026.3, whose revision history
+   says that this version updated the list (section 17.5). Amazon converts the upload and sends
+   each reader one of two formats. A book with Enhanced Typesetting, whose files the community
+   calls KFX, a name that Amazon's guides do not use, reaches Kindle e-readers from the sixth
+   generation, Fire tablets from the third, and the iOS, Android, PC and Mac apps; a customer with
+   an older device receives a KF8 version, the format of an AZW3 file (section 17.6). For Arabic
+   and the Indian languages Enhanced Typesetting is the only route, since Previewer exports no MOBI
+   for them (Previewer guide, section 1.6.2); the guide says nothing of Hebrew, and no Amazon page
+   says whether a Hebrew title reaches a device that takes only KF8. The changelog of calibre's KFX
+   Output plugin, in its entry for version 2.18.0 of 2025-10-12, says that e-ink Kindles need
+   firmware 5.18.5 or later to handle Amazon's Hebrew and Persian books properly
+   (https://www.mobileread.com/forums/showthread.php?t=272407); session 243 read that entry only
+   through a summary of the post, whose full text was too long for its fetch tool.
+5. **Nothing shows that Kindle positions Hebrew marks from an embedded font.**
+   1. **Which fonts.** Kindle supports embedded OpenType (OTF) and TrueType (TTF) fonts, advises
+      against Type 1, and shows a reflowable book that uses Type 1 in Kindle's own fonts by default
+      (KPG, section 11.3.8); `@font-face` is supported (section 19.2). No Amazon document mentions
+      WOFF or WOFF2, though EPUB 3.3 makes WOFF2 a core media type (“Typesetting toolchains”, item
+      7), so a Kindle EPUB embeds `Taamey-D/font-m-TaD/Taamey_D.ttf`, of 55,704 bytes, rather than
+      the site's `gh-pages/woff2/Taamey_D.woff2`, of 22,484, and sets it on the book's `body`.
+   2. **Whether the reader keeps it.** On devices and apps that take KF8 the reader can turn the
+      publisher's fonts on or off, and Amazon recommends its own fonts unless an embedded font is
+      needed to convey the publisher's intent (KPG, section 11.3.8). A book's main font is set on
+      `body`; a font forced onto body text in other ways may leave customers unable to change their
+      font; the upload moves the `font-family` used in most of the content onto `body`; and where
+      unclosed tags cause an override conflict, Amazon removes the book's font files (sections
+      11.3.2 and 11.3.9). On MobileRead in 2022 one user wrote that the reader must choose
+      Publisher Font, which is not the default on the Paperwhite, Voyage and Oasis, and another
+      found that a KFX file showed its embedded Hebrew fonts whatever the setting
+      (https://www.mobileread.com/forums/showthread.php?t=344645, posts 2 and 4). With the
+      publisher's font off, Kindle draws Hebrew in a font of its own, which Amazon does not name; a
+      user in the same thread wrote that e-ink Kindles that support right-to-left books ship Hebrew
+      fonts, with Code2000 as the fallback. What current firmware ships is undocumented.
+   3. **Licensing, size and obfuscation.** The publisher secures the font's rights (KPG, section
+      11.3.8), and Taamey D's font-embedding exception allows embedding (“Sources in this
+      repository”, item 7; “Risks”, item 6). Amazon's guide sets no limit on a font's size. An
+      EPUB may be up to 650 MB, with each HTML file in it under 30 MB and fewer than 300 of them
+      (KPG), and at US$0.15 a megabyte (item 7) the TTF adds less than a cent to a sale's delivery
+      cost. The guide is silent on obfuscation. The KFX Output plugin repairs obfuscated fonts
+      because they stop Previewer from converting a book
+      (https://www.mobileread.com/forums/showpost.php?p=3287738, “Dealing with Conversion
+      Errors”), so the EPUB embeds the font unobfuscated (“Typesetting toolchains”, item 7).
+   4. **What Amazon says of shaping: nothing.** No Amazon document mentions OpenType features,
+      GSUB, GPOS, mark positioning or complex-script shaping. Enhanced Typesetting advertises
+      kerning and ligatures (KPG, section 17.1), which a renderer takes from a font's own tables,
+      without saying whose font. KDP's Arabic page lists misplaced tashkeel, Arabic's vowel marks,
+      among the typing errors to check for, without saying what causes them (KDP
+      GUQT4C8J6RR6V8TY). HarfBuzz's README lists Amazon Kindle among the products that use it
+      (https://github.com/harfbuzz/harfbuzz/blob/ae8e111455a430fc51e6abe1555435192ff5db7d/README.md,
+      at its commit of 2026-12-13), without saying which renderer, which version, or whether
+      embedded fonts pass through it.
+   5. **The only evidence: two MobileRead reports, both from before Amazon supported Hebrew.** In
+      2019, on a Kindle Touch, an Urdu book with a TTF embedded in an AZW3 file showed its letters
+      unjoined, while Kindle's own fonts joined them, and converting the book to KFX joined them
+      (https://www.mobileread.com/forums/showthread.php?t=320330). In January 2022 a Hebrew book
+      embedding David Libre in an AZW3 file showed its points shifted off their letters with
+      Publisher Font chosen, while the same font installed in the device's font folder placed them
+      correctly (https://www.mobileread.com/forums/showthread.php?p=4192270, in thread 344645); a
+      second user reproduced it, blamed the AZW3 format, and found the embedded fonts shown in a
+      KFX version, without saying where its points stood. So the KF8 renderer seems to skip an
+      embedded font's OpenType tables, for joining and for marks alike, while applying an installed
+      font's, and the KFX renderer applied an embedded font's joining. Nothing found tests Hebrew
+      points, let alone accents, in a KFX file, or anything at all since Amazon's Hebrew support
+      began. A project that builds Kindle books from Sefaria's texts loads its fonts onto the device
+      rather than embedding them (https://kindleseforim.paritcher.com/), and no Koren, Sefaria or
+      ArtScroll Kindle edition was found.
+   6. **For MAM in particular,** Kindle's HarfBuzz version is unknown: one older than 5.0.0 lacks
+      the Hebrew rule of “Typesetting toolchains”, item 1, while MAM's text is checked against
+      HarfBuzz 15.0.0's sort of its marks (item 2 there). A device test shows any difference.
+6. **No fixed-layout way round it.**
+   1. **Print Replica** keeps a print layout, but it is closed to Hebrew, since Kindle Create, which
+      makes it, omits Hebrew (KPG, section 2.1.1) and KDP takes a PDF only in nine Western European
+      languages (KDP G200634390), and it does not run on e-ink Kindles (KDP G200634390,
+      GMUKXSTBCN6F2TGM; KPG, section 3, its table of formats).
+   2. **A fixed-layout book without pop-ups** reaches e-ink Kindles, Fire tablets and the iOS and
+      Android apps, but gives its reader no font settings, offers no text selection on e-ink
+      Kindles, and is meant only for type large enough to read on every device without
+      magnification (KPG, section 3, its table of formats, and section 14). A fixed-layout book
+      must package its fonts with `@font-face`, and its reader cannot change them (KPG, section
+      12.3.2). That would end the reader's switch of item 5, but not the question of mark
+      positioning, since the packaged font meets the same unproven shaping. No KDP page says
+      whether KDP takes a fixed-layout Hebrew book.
+   3. **Text drawn as images** reaches e-ink Kindles too, but cannot be searched, makes large files
+      (item 7), and goes against KDP's Arabic page, which asks for an eBook of reflowable text
+      rather than scanned pages, whose text a reader cannot resize (KDP GUQT4C8J6RR6V8TY); KDP's
+      Hebrew page is silent on it.
 7. **File size and royalty.** The 70% royalty deducts US$0.15 a megabyte delivered on Amazon.com,
    and since 2026-07-07 needs a list price between $2.99 and $12.99
    (https://kdp.amazon.com/en_US/help/topic/G200634500, updated 2026-04-21;
@@ -499,10 +612,30 @@ https://help.lulu.com/en/support/solutions/articles/.
    platform (https://support.google.com/books/partner/answer/3316879); whether Kobo takes Hebrew
    was not confirmed.
 9. **So:** one EPUB 3, with `lang="he"`, `dir="rtl"`, a right-to-left page progression and Taamey D
-   embedded, is the master of every eBook edition; and the Kindle edition of anything with
-   cantillation waits until a test book of the hardest mark combinations reads correctly on real
-   devices, an e-ink Kindle, a Fire tablet, the iOS and Android apps and the desktop app, with
-   the publisher's font turned on and off. Kindle Previewer alone proves nothing about rendering.
+   embedded as its TTF, unobfuscated and set on the book's `body`, is the master of every eBook
+   edition; and the Kindle edition of anything with cantillation waits until a test book of the
+   hardest mark combinations reads correctly on real devices: an e-ink Kindle at firmware 5.18.5
+   or later, a Fire tablet, the iOS and Android apps and the desktop app, each with the
+   publisher's font turned on and off. Kindle Previewer alone proves nothing about rendering. Even
+   then a Kindle edition cannot depend on Taamey D, since its reader can turn the font off, so the
+   test also reads the text in Kindle's own Hebrew font, and the edition may need a note asking
+   its reader to choose Publisher Font.
+
+Where Amazon's documentation is silent or out of date, as session 243 found it on 2026-12-13:
+
+1. **Silent:** WOFF and WOFF2; font obfuscation; any limit on a font file's size, and subsetting;
+   OpenType shaping and mark positioning, and which renderer uses HarfBuzz; which Hebrew fonts
+   Kindle ships, and which it uses when the publisher's font is off; whether a Hebrew title reaches
+   a device that takes only KF8, and which firmware Hebrew needs; whether KDP takes Previewer's
+   KPF file for a Hebrew title.
+2. **Out of date or inconsistent:** KDP's HTML copy of KPG's appendix on Enhanced Typesetting and
+   Page Flip (KDP GNY87A6WM6EK6YEE) omits Hebrew and Persian from Enhanced Typesetting's languages,
+   which KPG version 2026.3 lists, and KDP's other page on Enhanced Typesetting (KDP G202087570)
+   lists Hebrew but omits Arabic; the Previewer guide's list of languages (section 1.5) omits
+   Arabic and Hindi, while its section 1.6.2 discusses exporting Arabic books; KPG, section 17.6,
+   gives app versions for iOS 7 to 9 and for Android Jelly Bean to Marshmallow; KPG, section
+   11.3.2, sends its reader to section 15 for Enhanced Typesetting, which is section 17; and no KDP
+   help page shows when it was last updated.
 
 ### Typesetting toolchains
 
@@ -767,14 +900,17 @@ the release's tag.
       (https://help.lulu.com/en/support/solutions/articles/64000295259-common-retail-distribution-rejection-reasons).
       Lulu's own store may still sell such a book
       (https://help.lulu.com/en/support/solutions/articles/64000255498).
-4. **So the deciding question is whether Avi Kadish takes part.** MAM was “prepared by Seth (Avi)
+4. **So, under the platforms' own rules, whether Avi Kadish takes part decides where the editions
+   can be sold.** MAM was “prepared by Seth (Avi)
    Kadish”, its introduction is his to edit (`in/mam-ws-intro/README.md`), and Ben, though a
    contributor to both, is not their only copyright owner. If Avi supplies the content, or gives Ben
    written authorization that a platform accepts, KDP and IngramSpark can take it; if not, the
    editions are limited to channels that take freely licensed content, such as Lulu's own store.
    Whether a platform accepts a licensee under CC BY-SA, or an owner's written permission, as
-   content that the owner supplies is unconfirmed: only the platform can say. Ben chose to ask Avi
-   before Stage 1 (“Decisions ledger”, entry 5).
+   content that the owner supplies is unconfirmed: only the platform can say. Ben first chose to ask
+   Avi before Stage 1 (“Decisions ledger”, entry 5), then decided on 2026-12-13 that no stage waits
+   on Avi, whom he will tell about the editions, ideally somewhat before their completion (entry
+   7). So these rules meet the editions only at publication, Stage 7.
 5. **Questions for a lawyer, if Ben wants one,** and not answered here: whether Amazon's terms for
    Kindle buyers add terms that section 2(a)(5)(C) forbids even without DRM; whether an edition
    that adds front matter and appendices is a collection or an adaptation; how a notice should
@@ -909,9 +1045,10 @@ the release's tag.
    arrangement of text and gaps on the page. A printed page keeps it exactly; a reflowable eBook
    cannot, since the reader's font size and screen width move every line. Recommendation, deferred
    to Stage 6: include it in the printed MAM edition, and in the Kindle edition only if Stage 1's
-   trial of one song-form page shows a form that Kindle keeps intact. Kindle's only fixed-layout
-   fallback draws text as images (“Kindle”, item 6), so a song form that reflowable text cannot keep
-   would reach Kindle only as an image, or not at all.
+   trial of one song-form page shows a form that Kindle keeps intact. Kindle's fixed layout either
+   packages the font, with the same unproven shaping, or draws the text as images (“Kindle”, item
+   6), so a song form that reflowable text cannot keep would reach Kindle only in a fixed layout
+   whose shaping Stage 1 has proved, as an image, or not at all.
 3. **Where the appendices go** is deferred to Stage 6: at the end of the volume that holds each
    passage, so that Exodus 20's Decalogue and the Song of the Sea sit in the volume with Exodus;
    or all together in the last volume; or in a volume of their own.
@@ -995,8 +1132,8 @@ editions.
 2. **No DRM, and no KDP Select.** CC BY-SA 4.0 forbids technical measures that limit what a reader
    may do with the text, so every eBook is sold without DRM; KDP Select's exclusivity is closed to
    it anyway.
-3. **Avi Kadish's part** waits on Avi's answer to what Ben asks him before Stage 1 (“Decisions
-   ledger”, entry 5).
+3. **Avi Kadish's part.** Ben tells Avi about the editions, ideally somewhat before their
+   completion, and no stage waits on it (“Decisions ledger”, entry 7).
 4. **The font's notice,** with its license, its copyright holders and the address of its source
    archive, is on every copyright page (“Risks”, item 6).
 5. **No endorsement implied.** The editions say who prepared them, and suggest no endorsement by
@@ -1015,11 +1152,11 @@ commit.
 
 ### Stage 0: Ben's decisions
 
-Done on 2026-11-22, but for Ben's own step. Ben answered the four open decisions, accepting each
-recommendation; the session “Kindle and paper plan: Ben's decisions and the issue” recorded his
-answers as “Decisions ledger”, entries 3 to 6, and filed this plan's issue, #376, with the text he
-approved. What remains is the step of entry 5, which is Ben's: he asks Avi Kadish to take part.
-Stage 1 starts only once he has.
+Done. On 2026-11-22 Ben answered the four open decisions, accepting each recommendation; the
+session “Kindle and paper plan: Ben's decisions and the issue” recorded his answers as “Decisions
+ledger”, entries 3 to 6, and filed this plan's issue, #376, with the text he approved. The step that
+entry 5 left him, asking Avi Kadish to take part before Stage 1, fell away on 2026-12-13, when he
+decided that no stage waits on Avi (entry 7).
 
 ### Stage 1: a toolchain trial on samples
 
@@ -1027,9 +1164,9 @@ Stage 1 starts only once he has.
 MAM's pointed and cantillated Hebrew correctly in print and in each eBook reader, and how much
 text a page holds.
 
-**Preconditions.** Ben has asked Avi Kadish to take part (Stage 0; “Decisions ledger”, entry 5); the
-programs the trial needs installed, each on Ben's word: those named in “Checkouts, programs and
-ownership”, item 6, as far as the trial uses them.
+**Preconditions.** The programs the trial needs installed, each on Ben's word: those named in
+“Checkouts, programs and ownership”, item 6, as far as the trial uses them. No stage waits on Avi
+Kadish (“Decisions ledger”, entry 7).
 
 **Steps.**
 
@@ -1063,13 +1200,25 @@ ownership”, item 6, as far as the trial uses them.
       point, with the sample's source text; a difference other than one the build declares,
       such as a dropped verse number, is a finding.
    3. **EPUB validity.** EPUBCheck reports no error.
-   4. **Kindle.** Kindle Previewer converts the EPUB, and its previews of an e-ink Kindle, a Fire
-      tablet and the phone and tablet apps show each sample; screenshots of each problem go in the
-      trial's record. Then a test book of the hardest words goes onto real devices, whichever of
-      these Ben has: an e-ink Kindle, a Fire tablet, the iOS and Android apps and the desktop app,
-      each with the publisher's font turned on and off; and into Apple Books and Google Play Books
-      where they can be tried without publishing. Kindle Previewer's simulation alone proves nothing
-      about rendering (“Kindle”, item 9).
+   4. **Kindle.** The test book is the EPUB of step 2, with `Taamey-D/font-m-TaD/Taamey_D.ttf`
+      embedded, unobfuscated, and set on the book's `body` (“Kindle”, item 5). Kindle Previewer
+      converts it, and its previews of an e-ink Kindle, a Fire tablet and the phone and tablet apps
+      show each sample; screenshots of each problem go in the trial's record. On Windows, Previewer
+      may need Microsoft's Visual C++ 2013 runtime to handle embedded fonts, as the KFX Output
+      plugin's post says (https://www.mobileread.com/forums/showpost.php?p=3287738). Then a test
+      book of the hardest words goes onto whichever of these Ben has, each with the publisher's
+      font turned on and off, and its text is read in Kindle's own Hebrew font as well as in
+      Taamey D (“Decisions ledger”, entry 8):
+      1. an e-ink Kindle at firmware 5.18.5 or later, which the KFX Output plugin's changelog says
+         Hebrew needs (“Kindle”, item 4);
+      2. Ben's Kindle Voyage, at firmware 5.13.6 on 2026-12-13, below 5.18.5: first whether its
+         firmware can be updated to 5.18.5 or later, then what it shows at the firmware it runs,
+         and whether Amazon sends it the KFX format or KF8, in which both MobileRead reports failed
+         (“Kindle”, item 5);
+      3. a Fire tablet, the iOS and Android apps, and the PC or Mac app;
+      4. Apple Books and Google Play Books, where they can be tried without publishing.
+
+      Kindle Previewer's simulation alone proves nothing about rendering (“Kindle”, item 9).
    5. **Density.** Count the letters, and the verses, that a full page holds at each trim and
       layout; the volume map's page budget is computed from those counts.
 4. Write the trial's record, `doc/book-editions-trial-<date>.md`, a finished receipt: what was
@@ -1114,8 +1263,7 @@ mega run nightly, as `doc/review-trial.md` says.
 
 ### Stage 3: the Hebrew introduction
 
-**Preconditions.** Stage 2 pushed; Stage 5, step 1, done (“Decisions ledger”, entry 4); Avi Kadish's
-answer relayed by Ben (entry 5).
+**Preconditions.** Stage 2 pushed; Stage 5, step 1, done (“Decisions ledger”, entry 4).
 
 **Steps.**
 
@@ -1144,8 +1292,7 @@ edition. Carry the translation's source and contributor credits into the print P
 
 ### Stage 5: the MAM edition
 
-**Preconditions.** Stage 2 pushed, with the volume map Ben chose; Avi Kadish's answer relayed by Ben
-(“Decisions ledger”, entry 5).
+**Preconditions.** Stage 2 pushed, with the volume map Ben chose.
 
 **Steps.**
 
@@ -1170,6 +1317,10 @@ his explicit word, given for that act: an account is his to create; a purchase, 
 a proof copy, is confirmed with its item and total before it is made; an upload or a publication
 is confirmed with the title and the files. The agent prepares and checks; it creates no account,
 enters no password or payment detail, and accepts no terms.
+
+Telling Avi Kadish about the editions is Ben's own step, at a time of his choosing, ideally somewhat
+before their completion (“Decisions ledger”, entry 7). The platforms' rules on content that is free
+on the web apply at this stage (“Rights and the platforms' rules”, items 3 and 4).
 
 1. **Identifiers.** Buy ISBNs from Bowker, on Ben's word with the price confirmed, or take a
    service's free ISBN for a title sold only through that service (“Identifiers”); a Kindle edition
@@ -1214,10 +1365,15 @@ stages found.
 ## Risks
 
 1. **Kindle's rendering of cantillation.** No source shows that any Kindle renderer positions Hebrew
-   marks from an embedded font, and a reader can turn the publisher's font off (“Kindle”, item 5),
-   so the Kindle edition of anything with cantillation waits on Stage 1's device test.
-2. **The platforms' rules on freely available content,** which Ben's request to Avi Kadish before
-   Stage 1 addresses (“Decisions ledger”, entry 5).
+   marks from an embedded font: the only reports, from before Amazon supported Hebrew, show the KF8
+   renderer skipping an embedded font's shaping and the KFX renderer applying an embedded font's
+   joining, and nothing tests Hebrew marks in a KFX file (“Kindle”, item 5). A reader can turn the
+   publisher's font off, so Kindle's own Hebrew font, which Amazon does not name, must pass as well;
+   and a fixed-layout book, which keeps the publisher's font, still needs its shaping (“Kindle”,
+   item 6). So the Kindle edition of anything with cantillation waits on Stage 1's device test.
+2. **The platforms' rules on freely available content,** which meet the editions at publication,
+   Stage 7 (“Rights and the platforms' rules”, items 3 and 4); no earlier stage waits on Avi Kadish
+   (“Decisions ledger”, entry 7).
 3. **Right-to-left binding:** a right-to-left hardcover exists only at IngramSpark, and KDP's
    Hebrew paperback sells only on Amazon.
 4. **The text moves.** MAM and the Hebrew introduction change on Hebrew Wikisource, and the

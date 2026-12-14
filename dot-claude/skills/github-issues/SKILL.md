@@ -1,6 +1,6 @@
 ---
 name: github-issues
-description: Ben's rules for reading, filing, commenting on, editing, closing, reopening, relabelling, reassigning, or citing GitHub issues. Use for any issue operation, for issue citations whose tracker could be ambiguous, and whenever filing an issue or offering to file one comes up.
+description: Ben's rules for reading, filing, commenting on, editing, closing, reopening, relabelling, reassigning, or citing GitHub issues. Use for any issue operation, for issue citations whose tracker could be ambiguous, whenever filing an issue or offering to file one comes up, and before drafting any text that Ben or a session will post to GitHub, such as an issue, a pull request's description or a comment.
 ---
 
 # GitHub issues
@@ -19,6 +19,13 @@ throughout:
    here-string, `--edit-last`, or `--delete-last`.
 4. Do not file an issue for an idea Ben did not ask to pursue, and do not offer to file one.
    Say the idea in the conversation and stop.
+5. GitHub drops every mark of a letter that carries four or more combining characters (in
+   every case seen, a COMBINING GRAPHEME JOINER among them) from an issue's or pull request's
+   description, however it is posted, and an edit that puts them back loses them again; letters
+   with three keep theirs. Check every text meant for GitHub, one drafted for Ben to post
+   included, for such letters before it is posted, and show such an atom in an image of the
+   source itself, with words beside it. `references/reading-and-writing.md`, section 3, gives
+   the cases.
 
 ## Route by operation
 

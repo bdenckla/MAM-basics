@@ -528,6 +528,9 @@ _PASHTA_STRESS_HELPER_FOR_PHASE_5 = (
 _LINK = "מ:קישור בהערה"
 _INTERNAL_LINK = "מ:קישור פנימי בהערה"
 _BOLD = "מודגש"
+# A template in note bodies that _clauses reads as its parameter 2, the colored text;
+# its parameter 1 names the color. Isaiah 26:20's note has one.
+_FONT_COLOR = template_names.FONT_COLOR
 
 # Where a stretch of text sits. A policy changes its targets in both kinds of
 # parameter and counts them apart; a target in a special-letter word raises.
@@ -2465,9 +2468,9 @@ def _clauses(body, verse):
 
     A _LEGARMEH template is read as HEBREW PUNCTUATION PASEQ, the character phase 2
     writes for it in the body text, and a phase-2 paseq as that character followed
-    by its space. A link is read as its display text, bold as its text, and a
-    special-letter word as its ordinary spelling. Any other template raises: no
-    policy that reads note bodies has been told how to read it.
+    by its space. A link is read as its display text, bold and colored text as their
+    text, and a special-letter word as its ordinary spelling. Any other template
+    raises: no policy that reads note bodies has been told how to read it.
     """
     clauses = [""]
     for item in body if isinstance(body, list) else [body]:
@@ -2485,6 +2488,8 @@ def _clauses(body, verse):
             clauses[-1] += params["2"]
         elif item["tmpl_name"] == _BOLD:
             clauses[-1] += params["1"]
+        elif item["tmpl_name"] == _FONT_COLOR:
+            clauses[-1] += params["2"]
         elif item["tmpl_name"] == "מ:פסק":
             clauses[-1] += PASEQ + " "
         elif item["tmpl_name"] == phase2._SPECIAL_LETTER_WORD:

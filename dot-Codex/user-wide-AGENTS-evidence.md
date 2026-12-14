@@ -1,0 +1,105 @@
+# Evidence behind the common instruction body
+
+The common instruction body, `dot-Codex/user-wide-AGENTS.md`, loads in every Claude Code and
+Codex session. This file, beside it, keeps evidence that the body no longer carries, such as
+Ben's words behind a rule, the incident or example that led to a rule, and the history a rule
+replaced. It is not deployed, so no session loads it. Each section has the heading of the body's
+section whose passages it keeps, and quotes each passage as the body gave it before the passage
+moved here. The rule that a passage supports keeps the passage's date in the body, as
+“(Ben, <date>)” for Ben's words.
+
+Ben approved the move on 2026-12-12, to shorten what every session loads.
+
+## Clone forests and portable work
+
+> On 2026-12-09 one session's `ls -la` of the Simanim Tiqqun's scans downloaded 469 files, 3.45
+> GiB, in four minutes. Ben, 2026-12-09: "try to figure out what session was responsible for the
+> massive Simanim download from `ls.exe`"
+
+> Work already under way in the other agent's forest on 2026-10-20 finishes there, pushes its work
+> and leaves each clone it used clean on `main`.
+
+> **A full clone is the default checkout.** Ben's preference, 2026-10-20: work, including a
+> session started for separate or parallel work, runs in a full clone in a forest its agent owns
+> rather than in a new linked worktree. Worktrees remain permitted; in Ben's words, "managing
+> their growth, i.e. deleting them, is proving too taxing." On 2026-11-20 Ben gave Claude two more
+> forests: “create a GitRepos5 and a GitRepos6 on the 'D' (D:) drive, and assign/allocate them to
+> Claude. So Claude will now have 4 "clone forests" (GitRepos instances) to choose from”. A Claude
+> session that needs to write while all of Claude's forests are in use runs as a cloud session
+> where the task can run in the cloud, which Ben called "usually … an even better alternative than
+> a worktree" (2026-10-20); otherwise it may use a linked worktree.
+
+## Shell, scripts, and file operations
+
+> Git Bash can quietly give a wrong answer where PowerShell uses the Windows setting directly:
+> `TZ=America/New_York date` prints UTC because Git Bash does not recognize that zone name.
+
+## Delegate bounded work when it helps
+
+> Ben, 2026-12-07: "The new default autocompact thresholds of 400k make our two session-management
+> percentages (one for the commander (30%) and one for its child sessions (50%)) no longer
+> appropriate. Let's (1) consolidate on a single threshold for both (2) change that threshold to
+> 80%."
+
+> Until that decision a session past about 30% took new work through a sub-agent, and one past
+> about 50% with substantial work left handed off. Ben, 2026-11-11, to a session at 30%: "Please
+> try to do so via sub-agent or a fresh session since you are already at 30% context"; 2026-11-12:
+> "why would you do that to a session already 63% context full?"; 2026-11-22, to a session at 59%
+> that had planned to carry on through sub-agents: "Why do I keep on having to manage this, i.e.
+> why didn't you come up with this yourself, at this obvious (to me) juncture?"
+
+> Ben, 2026-12-12, asking how to bring his token use back under control: "Perhaps "continuation
+> sessions" could interact much more lightly with the commander, merely telling them of their
+> existence, since they don't really constitute a new challenge to resource management which is the
+> main thing the commander is for (e.g. if session S had clone C allocated to it, it seems safe for
+> session S's successor to assume that the allocation automatically passes to it, as long as the
+> commander is informed)?" He chose T2A on the commander's decision page the same day: "T2A: "Shall
+> a continuation session inherit its predecessor's clones and start without the commander's card?"
+> yes"
+
+> Ben, 2026-12-12, answering session 236's question whether a sub-agent should run on Sonnet unless
+> its brief says why it needs Opus: "3: subagents often do complex work. they should use sonnet
+> only when the work is predicted to be simple. I'd prefer the default to remain opus, with
+> occasional use of sonnet for a simple task, rather than what you seem to be proposing, which is
+> the other way around (default sonnet with the exception being opus)" He chose T4A on the
+> commander's decision page the same day, where T4 asked whether the user-wide rule on sub-agents'
+> models should take his test, work predicted to be simple: "T4A: although of course "writes" are
+> in some sense more dangerous and therefore in general justify the use of a more expensive "ME"
+> (model and effort pair), mostly the point of "read-only" research is to turn around and do writes
+> based on its conclusions. So really I see the read vs write distinction is not that important
+> (maybe irrelevant) in the context of choosing an ME pair. The most important thing is the
+> complexity of the task, and as you mention if that "reading" also includes complex
+> interpretation, then it will need an appropriately expensive (and therefore appropriately
+> capable) ME pair choice."
+
+## Final messages begin with one H1 report heading
+
+> Ben, 2026-12-05: "Don't say a session can be archived until its follow-up has been started, or
+> at least a request for its follow-up has been sent to the commander."; and: "Usually plans made
+> for some indefinite time in the future have a thin github issue associated with them."
+
+> Ben, 2026-12-01: "the frustrating continued problem of sessions giving all sorts of
+> irrelevant-to-me self-talk summary information like "The GitRepos2 clone is clean, level with
+> origin, and released to the commander." but not giving me the one piece of information i need
+> which is whether the session can be archived or not."; and 2026-10-30: "I really don't care
+> about hashes."
+
+## Questions go on a decision page
+
+> Ben, 2026-11-11: "The ergonomics of this workflow are terrible; I've been complaining about it
+> for months but we haven't found a solution; maybe this "artifact" document will be a solution";
+> 2026-11-12: "Why not put questions to me via a persistent document (e.g. an artifact) that you
+> always refer back to instead of asking me to "research" what your questions mean?"; 2026-11-18:
+> "the decisions page is disorganized (starts with 7, and answered decision) and has no top level
+> organization. And I'm not sure why it holds already-made decisions at all."
+
+## Taamey D is the default font for pointed Hebrew
+
+> Ben, 2026-11-08: "It is somewhere between insulting and amusing that you seem to frequently use
+> SBL Hebrew rather than my own Taamey D as a default font."
+
+## A transcription declares its character set
+
+> Ben, 2026-12-01, after a Greek lambda had replaced a gimel in the Cairo trial: “it should be
+> pretty clear that a greek lambda is not part of the character set of any part of any page of
+> this trial.”

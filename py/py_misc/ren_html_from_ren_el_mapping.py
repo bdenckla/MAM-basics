@@ -2,11 +2,24 @@
 
 from typing import Union
 
+from mb_cmn import template_names
 from py_misc import near_aleppo_params as nap  # near-aleppo
 
 
 def _dic_of_c_to_tc(tag, classes):
     return {c: (tag, c) for c in classes}
+
+
+def font_color_ren_tag(css):
+    """The render tag, and HTML class, of a note's text in one of צבע גופן's colors."""
+    return f"mam-font-color-{css}"
+
+
+# One class for each CSS color of template_names.FONT_COLOR_CSS; the MAM-with-doc
+# stylesheet, py/mb_misc/styles_mam_with_doc.css, gives each its color.
+_HT_SPANS_FOR_FONT_COLORS = [
+    font_color_ren_tag(css) for css in template_names.FONT_COLOR_CSS.values()
+]
 
 
 _HT_SPANS_FOR_MAM_WITH_DOC = [
@@ -79,6 +92,7 @@ _HT_SPANS_FOR_RARE_TMPLS_FOI = [
 HT_TAC_FOR_RT_FOR_MAM_WITH_DOC: dict[str, tuple[str, Union[str, None]]] = {
     **_HT_TAC_FOR_RT_FOR_SPECIAL_SPACES,
     **_dic_of_c_to_tc("span", _HT_SPANS_FOR_MAM_WITH_DOC),
+    **_dic_of_c_to_tc("span", _HT_SPANS_FOR_FONT_COLORS),
     **_dic_of_c_to_tc("br", _HT_BRS_FOR_MAM_WITH_DOC),
     "mam-bold": ("b", None),
     "mam-anchor": ("a", None),

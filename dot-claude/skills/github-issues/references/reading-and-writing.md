@@ -12,6 +12,17 @@ Choose the mechanism that suits the issue.
 Exceptions are allowed when an issue's purpose calls for them, notably an issue explicitly
 intended only for later AI reading. This is Ben's policy of 2026-10-15.
 
+When asking Avi to edit MAM on Wikisource, link to the current chapter page. Use a verse or
+section anchor when it helps locate the passage. If a specific revision or diff supports the
+request, give it as a separate evidence link. Avi explained on 2026-12-14 that links to specific
+versions make editing harder. [Avi's comment on MAM-basics #388](https://github.com/bdenckla/MAM-basics/issues/388#issuecomment-7691717743)
+
+When suggesting edits to Avi, state what the edit needs to accomplish and offer any proposed
+wording tentatively. For example, write “Please change X to something like Y.” If exact wording
+is essential, identify it and explain why. When reviewing Avi's edit for closure, check whether
+it accomplishes the stated goal. Avi may express the result differently from the example or
+leave supporting details in the relevant doc-note.
+
 ## 1. Reading an issue in full
 
 1. Read an issue you are about to work on, comment on or edit with one command. In a Claude
@@ -66,6 +77,12 @@ them merely because an issue links them; inspect only within the authorized task
 3. **Open the body with an authorship line quoting what Ben asked for**, in the shape MAM-basics
    #272 uses: *"Written by a Claude session on 2026-09-11. Ben's instruction was: "…". Everything
    else below is that session's reconstruction."* A Codex session names itself.
+   An issue addressed to someone other than Ben, such as Avi Kadish, MAM's editor, opens instead
+   with a short line that leaves out Ben's instructions, such as *"Drafted by a Claude session on
+   2026-12-13, with Ben's approval."* Ben reads the filed issue on GitHub and then removes the
+   line himself. Ben, 2026-12-13, who had removed the longer line from MAM-basics #382: *"I like
+   the process of once I read it up there on github, then I remove the authorship line"*. A
+   session neither removes the line nor puts it back.
 4. **Whether a document gets an issue depends on the kind of document.** Ben approved this split
    on 2026-09-14.
    1. **A `doc/PLAN-*.md` file whose work is still to be done gets a thin pointer issue.** Ben,
@@ -104,6 +121,12 @@ them merely because an issue links them; inspect only within the authorized task
       change existing uses of Is in issue titles to I, but consider I to be the standard."*
 6. **File it with** `gh issue create --repo bdenckla/<repo> --title "<title>" --body-file <file>`,
    the body file written as section 3 says, and give Ben the URL `gh` prints.
+7. **Give an issue about Taamey D itself the label `Taamey D`**: an issue whose work would change
+   the font's sources or build, its shaping checks or their corpus, its pages under
+   `gh-pages/taamey-d/`, or its releases. Add `--label "Taamey D"` to `gh issue create`. An issue
+   that only uses the font, such as one about a page set in Taamey D, does not get the label.
+   Ben created the label on 2026-12-13, accepting a session's recommendations for it with *"All
+   as recommended"*; that day it went on MAM-basics #326, #337, #338, #340, #372 and #378.
 
 ## 3. Commenting on an issue
 
@@ -136,11 +159,21 @@ order. Distinguish checking whether marks survived transport from checking their
 
 GitHub can drop combining marks from an issue body that a comment keeps
 (charlesLoder/leningrad-codex-tei#547, 2026-10-15). Compare every filed body's code points with
-the file sent; where marks are lost, name the atom another way, such as by its id, rather than
-retrying. On MAM-basics #332 (2026-10-24), GitHub dropped all five marks of one tsadi (PATAH,
-TIPEHA, COMBINING GRAPHEME JOINER, QAMATS, METEG) from both places the body cited the atom,
-while letters with three marks, one of them with a joiner, kept theirs. Describe an atom whose
-letter has that many marks in words from the start.
+the file sent; where marks are lost, show the atom another way, as `SKILL.md`'s rule 5 says,
+rather than retrying. On charlesLoder/leningrad-codex-tei#547, GitHub dropped four marks of one
+alef (TSERE, ETNAHTA, COMBINING GRAPHEME JOINER, METEG) both when the issue was filed and when
+an edit put them back, yet the issue's edit history (`gh api graphql`, `userContentEdits`) still
+holds that edit's text with all four: GitHub drops them as it stores the body.
+On MAM-basics #332 (2026-10-24), GitHub dropped all five marks of one tsadi (PATAH, TIPEHA,
+COMBINING GRAPHEME JOINER, QAMATS, METEG) from both places the body cited the atom, while
+letters with three marks, one of them with a joiner, kept theirs. On akivajgordon/tikkun.io#166
+(2026-12-10), a pull request's description that Ben posted through a link that filled in
+GitHub's form, three letters lost every mark: they had four, four and five combining characters,
+each with a COMBINING GRAPHEME JOINER among them, while six letters with three marks kept
+theirs, and GitHub's Markdown endpoint (`gh api markdown`) renders all three whole. Show an atom
+whose letter has four or more combining characters in an image of the source itself, with words
+beside it, from the start. Ben, 2026-12-10: *"images seem a better idea that words, with images
+supplemented by words probably best"*.
 
 ## 4. Correcting a stale fact in an open issue's body
 

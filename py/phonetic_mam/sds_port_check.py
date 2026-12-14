@@ -562,11 +562,10 @@ def run(args):
     )
     raw = raw_corpus()
     bundles = {}
-    for book in bib_locales.ALL_BK39_IDS:
-        for (chapter, verse), entries in source_sidecar.read_book(
-            book, args.sidecar_dir
-        ).items():
-            bundles[book, chapter, verse] = entries
+    for bk24id in bib_locales.ALL_BK24_IDS:
+        for book, verses in source_sidecar.read_file(bk24id, args.sidecar_dir).items():
+            for (chapter, verse), entries in verses.items():
+                bundles[book, chapter, verse] = entries
     cases = []
     seen = set()
     manifest = None

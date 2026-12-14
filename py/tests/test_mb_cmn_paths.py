@@ -18,18 +18,18 @@ became the repo-agnostic ``REPOS_ROOT``/``REPO_<NAME>_DIR``, because a module si
 vendor should not advertise a seventh repo's name.
 """
 
-import os
+from contextlib import contextmanager
 import subprocess
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from unittest import mock
+
+from pytest import MonkeyPatch
 
 from mb_cmn import paths
 
-# Every variable the tests below set or clear.  Each test runs inside a patched copy of
-# os.environ built by _clean_env, so nothing leaks between tests and nothing depends on
-# what happens to be exported in the shell that started the run.
+# The repository overrides these tests exercise. Other environment variables keep
+# their original values, including Git's process-local trust settings on Windows.
 _ENV_VARS = (
     "REPOS_ROOT",
     "REPO_MAM_PARSED_DIR",
@@ -40,10 +40,14 @@ _ENV_VARS = (
 )
 
 
-def _clean_env(**overrides: str) -> dict:
-    env = {k: v for k, v in os.environ.items() if k not in _ENV_VARS}
-    env.update(overrides)
-    return env
+@contextmanager
+def _repository_env(**overrides: str):
+    with MonkeyPatch.context() as env:
+        for name in _ENV_VARS:
+            env.delenv(name, raising=False)
+        for name, value in overrides.items():
+            env.setenv(name, value)
+        yield
 
 
 def _home_clone_by_git() -> Path:
@@ -76,33 +80,31 @@ class TestMbCmnPaths(unittest.TestCase):
         # Ben's decision, 2026-09-10: a worktree finds its siblings beside its home clone
         # with nothing exported.  In an ordinary clone the home clone is the checkout
         # itself, so there this is the historical repo_root().parent.
-        with mock.patch.dict(os.environ, _clean_env(), clear=True):
+        with _repository_env():
             self.assertEqual(paths.repos_root(), _home_clone_by_git().parent)
 
     def test_default_sibling_is_beside_the_home_clone(self):
-        with mock.patch.dict(os.environ, _clean_env(), clear=True):
+        with _repository_env():
             self.assertEqual(
                 paths.sibling_repo("MAM-parsed"),
                 _home_clone_by_git().parent / "MAM-parsed",
             )
 
     def test_repos_root_env_honored(self):
-        with mock.patch.dict(
-            os.environ, _clean_env(REPOS_ROOT="/some/base"), clear=True
-        ):
+        with _repository_env(REPOS_ROOT="/some/base"):
             self.assertEqual(paths.repos_root(), Path("/some/base"))
             self.assertEqual(
                 paths.sibling_repo("MAM-parsed"), Path("/some/base") / "MAM-parsed"
             )
 
     def test_per_repo_override_wins_over_repos_root(self):
-        env = _clean_env(REPOS_ROOT="/some/base", REPO_MAM_PARSED_DIR="/elsewhere/mp")
-        with mock.patch.dict(os.environ, env, clear=True):
+        with _repository_env(
+            REPOS_ROOT="/some/base", REPO_MAM_PARSED_DIR="/elsewhere/mp"
+        ):
             self.assertEqual(paths.sibling_repo("MAM-parsed"), Path("/elsewhere/mp"))
 
     def test_per_repo_override_wins_over_default(self):
-        env = _clean_env(REPO_MAM_PARSED_DIR="/elsewhere/mp")
-        with mock.patch.dict(os.environ, env, clear=True):
+        with _repository_env(REPO_MAM_PARSED_DIR="/elsewhere/mp"):
             self.assertEqual(paths.sibling_repo("MAM-parsed"), Path("/elsewhere/mp"))
 
     # The two tests below keep "wlc-utils-private" only as inert input to the
@@ -111,22 +113,21 @@ class TestMbCmnPaths(unittest.TestCase):
     def test_env_name_mapping_non_alnum_to_underscore(self):
         # wlc-utils-private -> REPO_WLC_UTILS_PRIVATE_DIR: each run of
         # non-alphanumerics collapses to one underscore.
-        env = _clean_env(REPO_WLC_UTILS_PRIVATE_DIR="/priv")
-        with mock.patch.dict(os.environ, env, clear=True):
+        with _repository_env(REPO_WLC_UTILS_PRIVATE_DIR="/priv"):
             self.assertEqual(paths.sibling_repo("wlc-utils-private"), Path("/priv"))
 
     def test_env_name_mapping_is_a_prefix_of_no_other(self):
         # wlc-utils and wlc-utils-private are distinct variables, not one shadowing
         # the other -- the case a naive prefix lookup would get wrong.
-        env = _clean_env(REPO_WLC_UTILS_DIR="/pub", REPO_WLC_UTILS_PRIVATE_DIR="/priv")
-        with mock.patch.dict(os.environ, env, clear=True):
+        with _repository_env(
+            REPO_WLC_UTILS_DIR="/pub", REPO_WLC_UTILS_PRIVATE_DIR="/priv"
+        ):
             self.assertEqual(paths.sibling_repo("wlc-utils"), Path("/pub"))
             self.assertEqual(paths.sibling_repo("wlc-utils-private"), Path("/priv"))
 
     def test_env_name_mapping_of_the_repo_that_now_holds_the_private_tree(self):
         # The live override for the private al-hatorah tree.
-        env = _clean_env(REPO_MAM_PRIVATE_DIR="/mp")
-        with mock.patch.dict(os.environ, env, clear=True):
+        with _repository_env(REPO_MAM_PRIVATE_DIR="/mp"):
             self.assertEqual(paths.sibling_repo("MAM-private"), Path("/mp"))
 
     def test_require_sibling_returns_a_present_directory(self):
@@ -141,7 +142,7 @@ class TestMbCmnPaths(unittest.TestCase):
         actionable."""
         with TemporaryDirectory() as tmp:
             missing = Path(tmp) / "MAM-parsed" / "plus"
-            with mock.patch.dict(os.environ, _clean_env(), clear=True):
+            with _repository_env():
                 with self.assertRaises(FileNotFoundError) as ctx:
                     paths.require_sibling("MAM-parsed", missing)
                 message = str(ctx.exception)
@@ -158,8 +159,7 @@ class TestMbCmnPaths(unittest.TestCase):
         var at a wrong path fails naming that path, not the default one."""
         with TemporaryDirectory() as tmp:
             nowhere = Path(tmp) / "nowhere"
-            env = _clean_env(REPO_MAM_PARSED_DIR=str(nowhere))
-            with mock.patch.dict(os.environ, env, clear=True):
+            with _repository_env(REPO_MAM_PARSED_DIR=str(nowhere)):
                 resolved = paths.sibling_repo("MAM-parsed")
                 self.assertEqual(resolved, nowhere)
                 with self.assertRaises(FileNotFoundError) as ctx:
@@ -178,8 +178,7 @@ class TestMbCmnPaths(unittest.TestCase):
         with TemporaryDirectory() as tmp:
             real_clones = Path(tmp) / "GitRepos"
             (real_clones / "MAM-parsed").mkdir(parents=True)
-            env = _clean_env(REPOS_ROOT=str(real_clones))
-            with mock.patch.dict(os.environ, env, clear=True):
+            with _repository_env(REPOS_ROOT=str(real_clones)):
                 resolved = paths.sibling_repo("MAM-parsed")
                 self.assertEqual(resolved, real_clones / "MAM-parsed")
                 # And it passes the check rather than merely resolving plausibly.

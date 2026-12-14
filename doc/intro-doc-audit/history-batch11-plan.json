@@ -171,7 +171,7 @@
     {
       "case": "PS-57-9-ALTERNATIVE",
       "classification": "established-staleness",
-      "result": "The note uses an uncertain deḥi-plus-merkha alternative after the March 2023 change of preferred reading to deḥi plus meteg. On 9 November 2025 its prose specifies terḥa plus merkha as two conjunctives before revia; several minutes later the literal alternative receives the terḥa codepoint. The same session also extends the uncertainty to Leningrad. Introduction snapshots from March 2023 through November 2024 and the post-change October 2026 snapshot retain deḥi plus merkha as the alternative. This establishes later staleness relative to the completed note correction.",
+      "result": "The note uses an uncertain deḥi-plus-merkha alternative after the March 2023 change of preferred reading to deḥi plus meteg. On 9 November 2025 its prose specifies tarxa plus merkha as two conjunctives before revia; several minutes later the alternative is encoded with the shared Unicode character HEBREW ACCENT TIPEHA. The same session also extends the uncertainty to Leningrad. Introduction snapshots from March 2023 through November 2024 and the post-change October 2026 snapshot retain deḥi plus merkha as the alternative. This establishes later staleness relative to the completed note correction.",
       "limits": [
         "The November 2025 intermediate revisions briefly omit the lower accent; these are not treated as the final substantive alternative.",
         "Both manuscript interpretations remain explicitly uncertain; matching preferred readings does not make their alternatives equivalent."

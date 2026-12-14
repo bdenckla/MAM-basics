@@ -89,26 +89,23 @@ the ordinary final-U+05BD interpretation.
 Run the repository's `py/main_phonetic_mam.py` entry point from MAM-basics:
 
 - `export` regenerates the public display books from MAM-parsed plus and the
-  [maintained shewa and dagesh sidecar](../in/sheva-dagesh-sidecar/README.md).
-  It validates the tracked examples, and matches that sidecar and the
-  [source-shaped sidecar](../Sheva-dagesh-sidecar/README.md) against MAM.
+  [source-shaped shewa and dagesh sidecar](../Sheva-dagesh-sidecar/README.md),
+  from which SDS marks each verse in memory before the projection. It validates
+  the tracked examples, and matches the sidecar's entries against MAM.
 - `render` reads this public product, its stylesheet and script in
   `py/phonetic_mam/assets/`, the five example images in
   `in/phonetic-mam-images/`, and the site's Taamey D font in `gh-pages/woff2/`
   with its source support in `in/font-support/`; it writes
   `gh-pages/phonetic-mam/`, the font's notices beside it in `gh-pages/woff2/`
   and the shared font-source package in `gh-pages/font-sources/`
-- `check` validates all of Phonetic MAM and matches both sidecars' entries against MAM
-  without writing
-- `import-sidecar` bootstraps the maintained shewa/dagesh input in
-  `in/sheva-dagesh-sidecar/` through the private marks adapter; differing
-  maintained entries require the explicit `--replace-existing` option
+- `check` validates all of Phonetic MAM and matches the source-shaped sidecar's
+  entries against MAM without writing
 - `export-examples` regenerates `examples/display.json` from the private test-page fixtures
 - `compute` serves explicitly versioned, read-only computations over stdin/stdout;
   this local transport is not a Phonetic MAM data format and saves no inputs or results
 
-The hand-run `import-sidecar` and `export-examples` commands use the configured MAM-private
-checkout and its corresponding interpreter. Export, validation, rendering and public analyses
+The hand-run `export-examples` command uses the configured MAM-private checkout and its
+corresponding interpreter. Export, validation, rendering and public analyses
 use the inputs tracked in MAM-basics.
 
 ## Attribution and terms
@@ -121,6 +118,13 @@ MAM and its derivative display retain
 [CC-BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 The existing Phonetic MAM source attribution also names
 [Al-Hatorah Mikraot Gedolot](https://mg.alhatorah.org).
+The transcriptions encode the shewa and dagesh distinctions, which are based on
+Al-Hatorah Mikraot Gedolot.
+With AlHatorah.org's written agreement, a work that uses the distinctions may
+give its license notice as "[...] is an adaptation of Miqra according to the
+Masorah and is licensed under CC BY-SA 4.0 (with sheva and dagesh distinctions
+as a derivative work by AlHatorah.org)", with the work's name in place of
+the [...].
 
 Ben Denckla's implementation is covered by the repository's GPL-3.0 license.
 Third-party examples, five Jacobson image crops and the Taamey D font have the

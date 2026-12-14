@@ -27,6 +27,15 @@ Names with no quote mark are spelled identically in both representations.
 # as well as here; see the quote-mark note above for how each name is spelled.
 INVERTED_NUN = "מ:נו״ן הפוכה"
 TRIVIAL_QERE = "מ:קו״כ-אם-2"
+POINTED_KETIV = "כתיב מנוקד"
+QERE_SOURCES = "מקורות"
+KETIV_FIRST_PARAM_ORDERS = (
+    ("1", "2"),
+    ("1", "2", POINTED_KETIV),
+    ("1", "2", QERE_SOURCES),
+    ("1", "2", POINTED_KETIV, QERE_SOURCES),
+    ("1", "2", QERE_SOURCES, POINTED_KETIV),
+)
 QAMATS_VARIANT = "מ:קמץ"
 DUAL_CANTILLATION = "מ:כפול"
 STRESS_HELPER_TMPL_NAMES = frozenset(("מ:דחי", "מ:צינור"))
@@ -39,6 +48,28 @@ NO_PAR_AT_STA_OF_WEEKLY = "מ:אין רווח של פרשה בתחילת פרש�
 SLH_WORD = "מ:אות-מיוחדת-במילה"
 SCRDFF_TAR = "מ:הערה-2"
 SCRDFF_NO_TAR = "מ:הערה"
+
+# Hebrew Wikisource's general template for colored text, {{צבע גופן|<color>|<text>}},
+# a formatting template of MAM's documentation notes like מודגש: parameter 1 names
+# the color and parameter 2 is the colored text. MAM's notes first used it in the
+# refresh of 2026-12-14, where the note on Isaiah 26:20 quotes the Simanim Tanakh
+# with its unpointed ketiv in gray, as {{צבע גופן|אפור|יעבור}}.
+FONT_COLOR = "צבע גופן"
+# The colors are closed: each color name MAM's notes use, with the CSS color that
+# the template's page on Hebrew Wikisource, "תבנית:צבע גופן", lists for that name.
+# A color name absent from here raises rather than reaching a renderer unread.
+FONT_COLOR_CSS = {"אפור": "gray"}
+
+
+def font_color_css(params):
+    """Return the CSS color of a validated צבע גופן template's parameter 1."""
+    value = params["1"]
+    if isinstance(value, (tuple, list)) and len(value) == 1:
+        value = value[0]
+    if not isinstance(value, str) or value not in FONT_COLOR_CSS:
+        raise ValueError(f"unrecognized color in template {FONT_COLOR!r}: {value!r}")
+    return FONT_COLOR_CSS[value]
+
 
 LATIN_SHORTS = {
     "כו״ק": "k1q1-kq",  # 1
@@ -168,6 +199,7 @@ CURRENT_PLUS_TMPL_NAMES = frozenset(
         "ססס",
         "פפ",
         "פפפ",
+        FONT_COLOR,
         "קו״כ",
         "קרי ולא כתיב",
         "ר0",
@@ -209,7 +241,10 @@ CURRENT_PLUS_PARAM_POLICY = {
         name: (frozenset(), frozenset({"1"}))
         for name in _OPTIONAL_PARAM1_PLUS_TEMPLATES
     },
-    "כו״ק": (frozenset({"1", "2"}), frozenset({"1", "2"})),
+    "כו״ק": (
+        frozenset({"1", "2"}),
+        frozenset({"1", "2", POINTED_KETIV, QERE_SOURCES}),
+    ),
     "קו״כ": (frozenset({"1", "2"}), frozenset({"1", "2"})),
     "מ:כו״ק מיוחד": (
         frozenset({"1", "2", "סוג"}),
@@ -217,7 +252,7 @@ CURRENT_PLUS_PARAM_POLICY = {
     ),
     TRIVIAL_QERE: (
         frozenset({"1", "2", "3"}),
-        frozenset({"1", "2", "3", "מקורות", "סוג"}),
+        frozenset({"1", "2", "3", QERE_SOURCES, "סוג"}),
     ),
     "כתיב ולא קרי": (
         frozenset({"1", "2"}),
@@ -273,6 +308,7 @@ CURRENT_PLUS_PARAM_POLICY = {
         frozenset({"ד", "ס"}),
     ),
     "מודגש": (frozenset({"1"}), frozenset({"1"})),
+    FONT_COLOR: (frozenset({"1", "2"}), frozenset({"1", "2"})),
     "נוסח": (frozenset({"1", "2"}), frozenset({"1", "2"})),
 }
 assert frozenset(CURRENT_PLUS_PARAM_POLICY) == CURRENT_PLUS_TMPL_NAMES
@@ -306,6 +342,12 @@ def validate_current_plus_template(tmpl):
             f"required {sorted(required)!r}, allowed {sorted(allowed)!r}, "
             f"got {sorted(actual)!r}"
         )
+    if name == "כו״ק":
+        for key in (POINTED_KETIV, QERE_SOURCES):
+            if key in params and (
+                not isinstance(params[key], str) or not params[key].strip()
+            ):
+                raise ValueError(f"{name!r} parameter {key!r} must be nonempty text")
     if name == SILLUQ_BEFORE_METEG:
         from mb_cmn.silluq_before_meteg import validate_silluq_before_meteg
 
@@ -316,4 +358,6 @@ def validate_current_plus_template(tmpl):
                 value = value[0]
             values.append(value)
         validate_silluq_before_meteg(*values, context=raw_name)
+    if name == FONT_COLOR:
+        font_color_css(params)
     return params

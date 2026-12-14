@@ -1941,8 +1941,8 @@
       "PS-ALTERNATIVES"
     ],
     "section": "discrepancies",
-    "title": "Psalm 57:9: deḥi or terḥa in the Aleppo alternative",
-    "issue": "The Introduction’s second possible Aleppo pointing has deḥi and merkha; the note’s alternative has terḥa and merkha.",
+    "title": "Psalm 57:9: deḥi or tarxa in the Aleppo alternative",
+    "issue": "The Introduction’s second possible Aleppo pointing has deḥi and merkha; the note’s alternative has tarxa and merkha.",
     "context": "",
     "panels": [
       {
@@ -1954,12 +1954,12 @@
       {
         "label": "Psalm 57:9 note: uncertain Aleppo and Leningrad pointing",
         "quote": "א?,ל?=ע֖וּרָ֥ה (טרחא ומרכא?)",
-        "translation": "Aleppo and Leningrad may have ע֖וּרָ֥ה (terḥa and merkha?).",
+        "translation": "Aleppo and Leningrad may have ע֖וּרָ֥ה (tarxa and merkha?).",
         "note": "Psalms 57:9/2/0"
       }
     ],
     "explanation": "Both passages prefer deḥi with meteg. Their secondary possibilities differ, and the note leaves that secondary pointing uncertain for both Aleppo and Leningrad.",
-    "decision": "Should the Introduction’s alternative have terḥa and merkha, matching the note, or should the note include a deḥi-and-merkha alternative?",
+    "decision": "Should the Introduction’s alternative have tarxa and merkha, matching the note, or should the note include a deḥi-and-merkha alternative?",
     "reading_forms": [
       {
         "label": "Shared preferred pointing",
@@ -1981,7 +1981,7 @@
       }
     ],
     "revision_history": {
-      "summary": "The note uses an uncertain deḥi-plus-merkha alternative after the March 2023 change of preferred reading to deḥi plus meteg. On 9 November 2025 its prose specifies terḥa plus merkha as two conjunctives before revia; several minutes later the literal alternative receives the terḥa codepoint. The same session also extends the uncertainty to Leningrad. Introduction snapshots from March 2023 through November 2024 and the post-change October 2026 snapshot retain deḥi plus merkha as the alternative. This establishes later staleness relative to the completed note correction.",
+      "summary": "The note uses an uncertain deḥi-plus-merkha alternative after the March 2023 change of preferred reading to deḥi plus meteg. On 9 November 2025 its prose specifies tarxa plus merkha as two conjunctives before revia; several minutes later the alternative is encoded with the shared Unicode character HEBREW ACCENT TIPEHA. The same session also extends the uncertainty to Leningrad. Introduction snapshots from March 2023 through November 2024 and the post-change October 2026 snapshot retain deḥi plus merkha as the alternative. This establishes later staleness relative to the completed note correction.",
       "links": [
         {
           "label": "Chapter change 2708095",
@@ -2008,8 +2008,8 @@
       "PS-ALTERNATIVES"
     ],
     "section": "discrepancies",
-    "title": "Psalm 108:3: deḥi or terḥa in the Aleppo alternative",
-    "issue": "The Introduction’s second possible Aleppo pointing has deḥi and merkha; the note’s alternative has terḥa and merkha.",
+    "title": "Psalm 108:3: deḥi or tarxa in the Aleppo alternative",
+    "issue": "The Introduction’s second possible Aleppo pointing has deḥi and merkha; the note’s alternative has tarxa and merkha.",
     "context": "",
     "panels": [
       {
@@ -2021,12 +2021,12 @@
       {
         "label": "Psalm 108:3 note: uncertain Aleppo pointing",
         "quote": "א?=ע֖וּרָ֥ה (טרחא ומרכא?)",
-        "translation": "Aleppo may have ע֖וּרָ֥ה (terḥa and merkha?).",
+        "translation": "Aleppo may have ע֖וּרָ֥ה (tarxa and merkha?).",
         "note": "Psalms 108:3/2/0"
       }
     ],
     "explanation": "Both passages prefer deḥi with meteg. Their secondary possibilities differ, and the note leaves that secondary Aleppo pointing uncertain.",
-    "decision": "Should the Introduction’s alternative have terḥa and merkha, matching the note, or should the note include a deḥi-and-merkha alternative?",
+    "decision": "Should the Introduction’s alternative have tarxa and merkha, matching the note, or should the note include a deḥi-and-merkha alternative?",
     "reading_forms": [
       {
         "label": "Shared preferred pointing",
@@ -2048,7 +2048,7 @@
       }
     ],
     "revision_history": {
-      "summary": "The note initially has deḥi plus merkha as its uncertain alternative. On 9 November 2025 the actual parent-to-child change replaces that alternative by terḥa plus merkha and expressly describes two conjunctives before revia; the preferred deḥi-plus-meteg reading remains. Introduction snapshots before that change and the October 2026 snapshot afterward retain the former deḥi-plus-merkha alternative. This dates later staleness relative to a substantive note correction.",
+      "summary": "The note initially has deḥi plus merkha as its uncertain alternative. On 9 November 2025 the actual parent-to-child change replaces that alternative by tarxa plus merkha and expressly describes two conjunctives before revia; the preferred deḥi-plus-meteg reading remains. Introduction snapshots before that change and the October 2026 snapshot afterward retain the former deḥi-plus-merkha alternative. This dates later staleness relative to a substantive note correction.",
       "links": [
         {
           "label": "Chapter change 2708102",
@@ -2428,9 +2428,9 @@
     "covers": [
       "DOCNOTE-METEG-PROSE"
     ],
-    "section": "discrepancies",
+    "section": "tracked",
     "title": "Exodus 7:13: meteg described, pataḥ quoted",
-    "issue": "The note describes meteg on yod, but its explanatory quotation has an extra pataḥ there.",
+    "issue": "Fixed in Wikisource revision 3098988. The frozen doc-note quotation has an extra pataḥ where its prose describes meteg on yod.",
     "context": "",
     "panels": [
       {
@@ -2448,8 +2448,8 @@
         "kind": "scripture"
       }
     ],
-    "explanation": "The explanatory quotation has segol and pataḥ vowels under yod, with no meteg. MAM body text has a segol vowel and meteg at that position, matching the mark described in the prose.",
-    "decision": "Should the extra pataḥ in the explanatory quotation be meteg?",
+    "explanation": "The current chapter mirror has revision 3098988, which deleted the parenthetical quotation and kept the light-meteg statement. The frozen comparison retains the original quotation and MAM body text.",
+    "decision": "Issue #327 was closed as completed. EXOD-7-13-SCOPE still asks about the scope of the separate source attribution.",
     "reading_forms": [
       {
         "label": "Explanatory quotation: extra pataḥ under yod",
@@ -2475,9 +2475,18 @@
         {
           "label": "Separate vav correction",
           "url": "https://he.wikisource.org/w/index.php?oldid=2886265"
+        },
+        {
+          "label": "Parenthetical quotation deleted",
+          "url": "https://he.wikisource.org/w/index.php?diff=3098988&oldid=2987644"
+        },
+        {
+          "label": "Issue closure and application report",
+          "url": "https://github.com/bdenckla/MAM-basics/issues/327#issuecomment-6500100272"
         }
       ]
-    }
+    },
+    "issue_number": 327
   },
   {
     "id": "LEV-3-17-METEG-LABEL",
@@ -2800,8 +2809,8 @@
         "kind": "scripture"
       }
     ],
-    "explanation": "The specified word consists of he, yod, and he. The note’s uncertain Aleppo and Leningrad attribution does not identify which letter name was intended in the placement description.",
-    "decision": "Should the description name yod and the final he, or a different pair of letters?",
+    "explanation": "The atom consists of he, yod, and he. The revision that added this clause changed the encoded position of the oleh mark from final he to yod. The Introduction’s Aleppo quotation encodes the mark on the final he. Both codices and the three cited editions still need confirmation for the proposed description.",
+    "decision": "Avi is asked to confirm that the described gap is between yod and the final he before applying the proposed wording.",
     "reading_forms": [
       {
         "label": "Word whose oleh placement is described",
@@ -2824,9 +2833,15 @@
         {
           "label": "Chapter change 2715106",
           "url": "https://he.wikisource.org/w/index.php?diff=2715106&oldid=2707692"
+        },
+        {
+          "label": "Introduction’s Aleppo quotation",
+          "url": "https://he.wikisource.org/w/index.php?oldid=3101874#%D7%A2%D7%95%D7%9C%D7%94_%D7%95%D7%99%D7%95%D7%A8%D7%93"
         }
       ]
-    }
+    },
+    "issue_number": 386,
+    "adjudication": "PS-53-6-LETTER-NAME-BEN-20261213"
   },
   {
     "id": "DAN-5-7",
@@ -3541,7 +3556,7 @@
       }
     ],
     "explanation": "The compound has no bet. The disputed letter is dalet. The note treats the missing dot as uncertain and reports a blurred dot, while the Introduction states its absence without that qualification.",
-    "decision": "Change “bet” to “dalet,” and decide whether to restore the note's question marks or explicitly describe the blurred-dot reading.",
+    "decision": "Name dalet in the Introduction and carry over the note's uncertainty and report about the photograph.",
     "reading_forms": [
       {
         "label": "Introduction: Leningrad quotation without dagesh",
@@ -3576,7 +3591,9 @@
           "url": "https://he.wikisource.org/w/index.php?oldid=2947628"
         }
       ]
-    }
+    },
+    "issue_number": 387,
+    "adjudication": "DESCRIPTION-NUM-22-23-BEN-20261213"
   },
   {
     "id": "DESCRIPTION-DEUT-28-27",
@@ -3602,7 +3619,7 @@
       }
     ],
     "explanation": "The Introduction correctly names tet. The doc-note's final clause names tav, although its qere quotation contains tet and no tav. MAM qere has dagesh in tet.",
-    "decision": "Change the note's letter name from tav to tet; retain its attribution to Miqra'ot Gedolot HaKeter unless that edition attribution is separately reconsidered.",
+    "decision": "Ben approved naming tet in the missing-dagesh clause on 2026-12-13.",
     "reading_forms": [
       {
         "label": "Introduction: qere quotation without dagesh",
@@ -3626,7 +3643,7 @@
       }
     ],
     "revision_history": {
-      "summary": "On 20 January 2024 the note expands its general missing-dagesh description by adding the wrong tav name; its quoted qere already has tet and no tav. A later expansion correctly names tet in one group but retains tav in the other. The inspected Introduction names tet correctly. The error occurs when the description is added, rather than after a changed qere.",
+      "summary": "On 20 January 2024 the note expands its general missing-dagesh description by adding the wrong tav name. Its quoted qere already has tet. A later expansion correctly names tet in the clause about the presence of dagesh and retains tav in the clause about its absence. The chapter mirror at revision 3079374 retains both clauses. The Introduction mirror at revision 3101873 still names tet explicitly in the qere implied by the Aleppo ketiv.",
       "links": [
         {
           "label": "Chapter change 2834538",
@@ -3635,9 +3652,19 @@
         {
           "label": "Earlier Introduction",
           "url": "https://he.wikisource.org/w/index.php?oldid=2835211"
+        },
+        {
+          "label": "Mirrored Deuteronomy 28 revision",
+          "url": "https://he.wikisource.org/w/index.php?oldid=3079374"
+        },
+        {
+          "label": "Mirrored Introduction revision",
+          "url": "https://he.wikisource.org/w/index.php?oldid=3101873"
         }
       ]
-    }
+    },
+    "adjudication": "DEUT-28-27-TET-BEN-20261213",
+    "issue_number": 384
   },
   {
     "id": "ISA-10-15",
@@ -3715,7 +3742,7 @@
     ],
     "section": "discrepancies",
     "title": "2 Samuel 21:19 — a small resh described as large",
-    "issue": "The verse note says “large resh,” while the Introduction and MAM's letter template specify a small resh.",
+    "issue": "The small-resh discrepancy has been resolved.",
     "context": "The affected letter is resh in בֶּן־יַעְרֵ֨י.",
     "panels": [
       {
@@ -3727,7 +3754,7 @@
       {
         "label": "2 Samuel 21:19 verse note",
         "quote": "=דפוסים וקורן (אות רי\"ש גדולה)",
-        "translation": "MAM follows the printed tradition and Koren: a largeresh.",
+        "translation": "MAM follows the printed tradition and Koren: a large resh.",
         "note": "2Samuel 21:19/2/0"
       },
       {
@@ -3737,8 +3764,8 @@
         "note": "2Samuel 21:19/2/0"
       }
     ],
-    "explanation": "The actual selected template marks resh as small. The note's opening clause describes that selection as large. Its separate statement about Aleppo does not settle this contradiction in MAM's own size label.",
-    "decision": "If MAM's small resh is intended, change the note's selection description to “small resh” and consider changing “no large letter” to “ordinary resh” for clarity.",
+    "explanation": "The snapshot's opening clause called resh large. The Introduction and MAM's letter template mark it small. The issue supplies a Koren crop for the small resh and reports an ordinary resh in several other printed editions.",
+    "decision": "The corrected doc-note describes a small resh in the printed tradition and Koren. It says the Aleppo Codex has no small letter.",
     "reading_forms": [
       {
         "label": "MAM body text",
@@ -3749,12 +3776,25 @@
         "annotation": "Small resh."
       }
     ],
+    "issue_number": 353,
     "revision_history": {
-      "summary": "On 9 February 2023 revision 2700701 adds prose describing a large resh while retaining the existing small-resh template. The Introduction specifies a small resh immediately before and after that edit. A later letter-size change does not explain the mismatch.",
+      "summary": "On 9 February 2023 revision 2700701 adds prose describing a large resh beside the existing small-letter template. Avi corrects the first clause in revision 3101194. Revision 3101197 changes the Aleppo clause from “no large letter” to “no small letter.” The chapter mirror holds revision 3101197 with the small-letter template and both revised clauses. Introduction revision 3101874 still marks the resh small.",
       "links": [
         {
           "label": "Large-resh prose added",
           "url": "https://he.wikisource.org/w/index.php?diff=2700701&oldid=1418073"
+        },
+        {
+          "label": "Small-resh correction",
+          "url": "https://he.wikisource.org/w/index.php?diff=3101194&oldid=3010614"
+        },
+        {
+          "label": "Aleppo clause corrected in the mirrored revision",
+          "url": "https://he.wikisource.org/w/index.php?diff=3101197&oldid=3101194"
+        },
+        {
+          "label": "Verification and closure",
+          "url": "https://github.com/bdenckla/MAM-basics/issues/353#issuecomment-6667030015"
         }
       ]
     }
@@ -3766,7 +3806,7 @@
     ],
     "section": "discrepancies",
     "title": "Jeremiah 39:13 — a small final nun described as large",
-    "issue": "The verse note says “large final nun,” while the Introduction and MAM's letter template specify a small final nun.",
+    "issue": "The small-final-nun discrepancy has been resolved.",
     "context": "The affected letter is final nun in וּנְבֽוּשַׁזְבָּן֙.",
     "panels": [
       {
@@ -3778,7 +3818,7 @@
       {
         "label": "Jeremiah 39:13 verse note",
         "quote": "=דפוסים וקורן (אות נו\"ן סופית גדולה)",
-        "translation": "MAM follows the printed tradition and Koren: a largefinal nun.",
+        "translation": "MAM follows the printed tradition and Koren: a large final nun.",
         "note": "Jeremiah 39:13/2/0"
       },
       {
@@ -3788,8 +3828,8 @@
         "note": "Jeremiah 39:13/2/0"
       }
     ],
-    "explanation": "The selected template gives the final nun a small-letter marker, agreeing with the Introduction. The note's opening sentence calls it large.",
-    "decision": "If MAM's small final nun is intended, change the note's opening size description from “large” to “small.”",
+    "explanation": "The snapshot's opening clause called the final nun large. The Introduction and MAM's letter template mark it small. The issue supplies printed-edition crops for the small final nun.",
+    "decision": "The corrected doc-note describes a small final nun in the printed tradition and Koren. It describes an ordinary letter in the Aleppo Codex.",
     "reading_forms": [
       {
         "label": "MAM body text",
@@ -3800,8 +3840,9 @@
         "annotation": "Small final nun."
       }
     ],
+    "issue_number": 353,
     "revision_history": {
-      "summary": "The note adds the description large final nun on 1 February 2023, while retaining the small-letter template already present in its 2015 MAM version. The retained Introduction list also marks the nun small. The dated change introduces a description/template mismatch inside the note, rather than making the Introduction stale.",
+      "summary": "The note adds the description large final nun on 1 February 2023 beside the small-letter template already present in its 2015 MAM version. Avi corrects the first clause in revision 3101195. The chapter mirror holds that revision with the small-letter template and the separate Aleppo clause describing an ordinary letter. Introduction revision 3101874 still marks the final nun small.",
       "links": [
         {
           "label": "Size description added, 2023-02-01",
@@ -3810,6 +3851,14 @@
         {
           "label": "Small-letter Introduction entry, 2023-02-01",
           "url": "https://he.wikisource.org/w/index.php?oldid=2696987"
+        },
+        {
+          "label": "Small-final-nun correction in the mirrored revision",
+          "url": "https://he.wikisource.org/w/index.php?diff=3101195&oldid=2988023"
+        },
+        {
+          "label": "Verification and closure",
+          "url": "https://github.com/bdenckla/MAM-basics/issues/353#issuecomment-6667030015"
         }
       ]
     }
@@ -3878,8 +3927,8 @@
         "note": "Levit 7:22/0/0"
       }
     ],
-    "explanation": "The Introduction names verse 28. The doc-note gives verse 27 for the same quoted opening. The chapter places the second petuḥah before verse 28.",
-    "decision": "Change the note's second verse number from 27 to 28.",
+    "explanation": "The Introduction names verse 28. The doc-note at 7:22 gives verse 27 for an opening that spans 7:28–29. The chapter marks a petuḥah before 7:28 and its doc-note points back to 7:22.",
+    "decision": "Ben approved changing the locator to verse 28 on 2026-12-13.",
     "reading_forms": [
       {
         "label": "Introduction: opening quotation for 7:28",
@@ -3895,14 +3944,24 @@
       }
     ],
     "revision_history": {
-      "summary": "The section note added on 1 September 2023 already calls the second opening verse 27 while quoting the opening at 28–29. Adjacent verse context places the section before 28. Subsequent expansions retain 27; a later verse-number change did not create the erroneous locator.",
+      "summary": "The section note added on 1 September 2023 already calls the second opening verse 27 while quoting the opening at 28–29. The chapter mirror at revision 2990921 retains the locator, the two section markers, and the reverse reference. Introduction revision 3101873 still gives verse 28 and distinguishes the traditions that mark a section at each start.",
       "links": [
         {
           "label": "Section note added",
           "url": "https://he.wikisource.org/w/index.php?oldid=2800873"
+        },
+        {
+          "label": "Mirrored Leviticus 7 revision",
+          "url": "https://he.wikisource.org/w/index.php?oldid=2990921"
+        },
+        {
+          "label": "Mirrored Introduction revision",
+          "url": "https://he.wikisource.org/w/index.php?oldid=3101873"
         }
       ]
-    }
+    },
+    "adjudication": "LEV-7-22-LOCATOR-BEN-20261213",
+    "issue_number": 383
   },
   {
     "id": "ZARQA-TSINNOR-NAMES",
@@ -4112,7 +4171,7 @@
       }
     ],
     "explanation": "MAM body text has qadma, U+05A8. The quoted Aleppo compound lacks that mark. The Introduction and the doc-note's final sentence call it qadma; only the doc-note's parenthesis calls it pashta.",
-    "decision": "Change “pashta” to “qadma” in the note's parenthesis.",
+    "decision": "Name qadma in the parenthesis, matching the mark in MAM body text and the other source descriptions.",
     "reading_forms": [
       {
         "label": "Introduction's Aleppo quotation",
@@ -4153,7 +4212,9 @@
           "url": "https://he.wikisource.org/w/index.php?oldid=3087740"
         }
       ]
-    }
+    },
+    "issue_number": 388,
+    "adjudication": "SONG-2-17-ACCENT-NAME-BEN-20261213"
   },
   {
     "id": "AMOS-MISSING-PAGES",
@@ -4766,9 +4827,9 @@
       "GEN-36-13"
     ],
     "section": "questions",
-    "title": "Genesis 36:13 — both descriptions say merkha, but the signs are munaḥ",
-    "issue": "Should the descriptions name munaḥ, or are the quoted accent signs themselves wrong?",
-    "context": "Both passages name merkha on alef and lamed, while the printed accents are munaḥ.",
+    "title": "Genesis 36:13 — the Introduction calls two munaḥ marks merkha",
+    "issue": "The doc-note now names munaḥ. The mirrored Introduction still calls the marks merkha.",
+    "context": "Both snapshot passages name merkha on alef and lamed. Both quotations encode munaḥ on each letter.",
     "panels": [
       {
         "label": "Introduction, chapter 3 — Genesis 36:13",
@@ -4783,8 +4844,8 @@
         "translation": "The Leningrad Codex unexpectedly has אֵ֣לֶּ֣ה: merkha twice, on alef and lamed."
       }
     ],
-    "explanation": "This is a shared mismatch between the quoted word and its accent names, not a disagreement between the Introduction and the note.",
-    "decision": "If the quoted word is correct, use munaḥ in both descriptions; if merkha is intended, identify the quotation that supports changing its accents.",
+    "explanation": "WLC 4.22 also transcribes two munaḥ marks on the atom after the etnaḥta. The Leningrad Codex image remains unverified here.",
+    "decision": "Ben approved naming munaḥ in the Introduction on 2026-12-13.",
     "reading_forms": [
       {
         "label": "Introduction’s Leningrad quotation",
@@ -4800,7 +4861,7 @@
       }
     ],
     "revision_history": {
-      "summary": "Every canonical MAM note quotation from its October 2015 import has two munaḥ signs while its description names merkha. The August 2023 wording expansion retains both; selected Introduction snapshots share the same description and signs. This is a shared terminology question, not demonstrated disagreement between the two sources or later staleness.",
+      "summary": "Inspected chapter revisions from the October 2015 import through the audit snapshot quote two munaḥ marks and name merkha. Avi corrects the name in the doc-note in revision 3099490, which the chapter mirror holds. The Introduction mirror at revision 3101873 retains the earlier wording.",
       "links": [
         {
           "label": "Canonical import",
@@ -4809,9 +4870,23 @@
         {
           "label": "Later wording",
           "url": "https://he.wikisource.org/w/index.php?oldid=2797903"
+        },
+        {
+          "label": "Doc-note correction in the mirrored revision",
+          "url": "https://he.wikisource.org/w/index.php?diff=3099490&oldid=2987623"
+        },
+        {
+          "label": "Doc-note correction verified and closed",
+          "url": "https://github.com/bdenckla/MAM-basics/issues/354#issuecomment-6576728828"
+        },
+        {
+          "label": "Mirrored Introduction revision",
+          "url": "https://he.wikisource.org/w/index.php?oldid=3101873"
         }
       ]
-    }
+    },
+    "adjudication": "GEN-36-13-MUNAH-BEN-20261213",
+    "issue_number": 385
   },
   {
     "id": "PS-1-3",
@@ -5509,7 +5584,7 @@
       }
     ],
     "explanation": "The Leningrad quotation lacks dagesh on zayin. MAM body text has that dagesh on zayin. The note says only ‘missing dagesh,’ while the Introduction names lamed.",
-    "decision": "If the compared words are correct, name zayin in the Introduction; if lamed is intended, supply the corresponding quotation.",
+    "decision": "Name zayin in the Introduction's description of the Leningrad quotation.",
     "reading_forms": [
       {
         "label": "Leningrad quotation — no dagesh on zayin",
@@ -5538,7 +5613,9 @@
           "url": "https://he.wikisource.org/w/index.php?oldid=2707149"
         }
       ]
-    }
+    },
+    "issue_number": 389,
+    "adjudication": "SHARED-EXPLANATIONS-SONG-4-16-BEN-20261213"
   },
   {
     "id": "SHARED-EXPLANATIONS-LAM-4-7",

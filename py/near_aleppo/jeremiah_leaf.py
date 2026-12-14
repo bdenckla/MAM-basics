@@ -28,6 +28,7 @@ _BREAK_LABELS = {
     ("פפפ",): (hlet.PE, "Petuḥah"),
 }
 _ASSET_PATH = "img/jeremiah-torn-leaf/"
+_WIDTH_SCRIPT = "jeremiah-leaf-width.js"
 _INTRO = "https://github.com/bdenckla/MAM-basics/blob/main/in/mam-ws-intro/ch4.mediawiki#L350-L355"
 _STATUS_LABEL = {aa.EXTANT: "Extant", aa.BEAM: "Partly extant", aa.MISSING: "Missing"}
 _QERE_ONLY = (31, 37, 3)
@@ -47,6 +48,7 @@ _RECTO_MIDDLE_ENDS = (
     (32, 5, 12, "כי"),
 )
 _INDENTS = {("148r", "1", 8), ("148r", "1", 14), ("148v", "2", 20)}
+_PHOTOGRAPHED_SHORT_LINES = {("148r", "1", 13), ("148r", "2", 19), ("148v", "2", 19)}
 _CROPS = (
     ("section-31-36.jpg", "Setumah before Jeremiah 31:36", "148r", "An indented line"),
     ("section-32-1.jpg", "Petuḥah before Jeremiah 32:1", "148r", "A blank line"),
@@ -253,43 +255,28 @@ def _atom(atom):
     )
 
 
-def _section_breaks_by_line(columns):
-    breaks = {}
-    previous = []
-    for page in _PHOTOS:
-        for col in _COLUMNS:
-            for number, atoms in enumerate(columns[page, col], 1):
-                current = []
-                if atoms:
-                    # A break at a line start belongs to the preceding ruled
-                    # position, which can itself be a blank line.
-                    previous.extend(atoms[0].breaks_before)
-                    for atom in atoms[1:]:
-                        current.extend(atom.breaks_before)
-                breaks[page, col, number] = current
-                previous = current
-    return breaks
-
-
-def _line_gutter(number, atoms, breaks, heading=None):
+def _line_gutter(number, atoms, heading=None):
     attrs = {"class": "leaf-number"}
     if heading:
         attrs["title"] = heading
     contents = [mb_html.span(str(number), attrs)]
-    labels = [
-        mb_html.span(
-            f"v. {verse}", {"title": f"Jeremiah {chapter}:{verse} starts here"}
-        )
-        for chapter, verse, index in (atom.ref for atom in atoms)
-        if index == 1
-    ]
-    labels.extend(mb_html.bdi(letter, {"title": kind}) for letter, kind in breaks)
-    if labels:
-        contents.append(mb_html.span_c(labels, "leaf-line-labels"))
-    return mb_html.span_c(contents, "leaf-gutter")
+    for chapter, verse, index in (atom.ref for atom in atoms):
+        if index == 1:
+            verse_attrs = {"title": f"Jeremiah {chapter}:{verse} starts here"}
+            label = (
+                mb_html.bold(f"{chapter}:", verse_attrs)
+                if verse == 1
+                else mb_html.span(str(verse), verse_attrs)
+            )
+            contents.extend((" ", label))
+    # A separator ends at the atom it precedes, even after a blank line.
+    for atom in atoms:
+        for letter, kind in atom.breaks_before:
+            contents.extend((" ", mb_html.bdi(letter, {"title": kind})))
+    return mb_html.span(contents, {"class": "leaf-gutter", "dir": "ltr"})
 
 
-def _line(page, col, number, atoms, notes, indent, breaks):
+def _line(page, col, number, atoms, notes, *, indent, short):
     attrs = {
         "class": "leaf-line",
         "id": f"{page}-c{col}-l{number}",
@@ -299,7 +286,7 @@ def _line(page, col, number, atoms, notes, indent, breaks):
         attrs["class"] += " leaf-blank"
         return mb_html.div(
             [
-                _line_gutter(number, (), breaks),
+                _line_gutter(number, ()),
                 mb_html.span_c("Blank", "leaf-blank-label"),
             ],
             attrs,
@@ -316,14 +303,14 @@ def _line(page, col, number, atoms, notes, indent, breaks):
         heading += f". {note}"
     if all(atom.status == aa.MISSING for atom in atoms):
         attrs["class"] += " leaf-unavailable"
-    if (page, col) == ("148v", "2") and 11 <= number <= 17:
-        attrs["class"] += " leaf-end-aligned"
+    if short:
+        attrs["class"] += " leaf-short"
     text_attrs = {"class": "leaf-text", "dir": "rtl", "lang": "hbo"}
     if indent:
         text_attrs["class"] += " leaf-indent"
     return mb_html.div(
         [
-            _line_gutter(number, atoms, breaks, heading),
+            _line_gutter(number, atoms, heading),
             mb_html.span(pieces, text_attrs),
         ],
         attrs,
@@ -343,7 +330,7 @@ def _photograph(filename, caption, alt, source):
     )
 
 
-def _page(page, source, columns, chosen, breaks):
+def _page(page, source, columns, chosen):
     photograph = _photograph(
         f"{page}.jpg",
         f"Page {page}, color photograph at Wikimedia Commons",
@@ -352,10 +339,16 @@ def _page(page, source, columns, chosen, breaks):
     )
     columns_html = []
     for col in _COLUMNS:
+        reconstructed_sections = (page, col) == ("148v", "1")
         rows = []
         for number, atoms in enumerate(columns[page, col], 1):
-            indent = (page, col, number) in _INDENTS or (
-                (page, col) == ("148v", "1") and number == chosen.setumah_line
+            position = (page, col, number)
+            indent = position in _INDENTS or (
+                reconstructed_sections and number == chosen.setumah_line
+            )
+            short = position in _PHOTOGRAPHED_SHORT_LINES or (
+                reconstructed_sections
+                and number in (chosen.setumah_line - 1, chosen.petuhah_line - 1)
             )
             rows.append(
                 _line(
@@ -364,8 +357,8 @@ def _page(page, source, columns, chosen, breaks):
                     number,
                     atoms,
                     source["notes"],
-                    indent,
-                    breaks[page, col, number],
+                    indent=indent,
+                    short=short,
                 )
             )
         columns_html.append(
@@ -488,7 +481,6 @@ def render():
         "pages"
     ]
     columns, target, fits = _line_ranges(tuple(_read_atoms()), pages)
-    breaks = _section_breaks_by_line(columns)
     body = [
         mb_html.heading_level_1(TITLE),
         mb_html.para(
@@ -514,12 +506,12 @@ def render():
             [
                 "Near-Aleppo text follows the body lines of the Aleppo Codex on pages 148r and 148v. "
                 "Read each page from the right-hand column. Line numbers count all 28 ruled positions "
-                "including the blank line. Margin labels beginning with “v.” mark verse starts. ",
+                "including the blank line. The margin gives the line number followed by the "
+                "numbers of any verses that start there. A bold chapter number with a colon marks verse 1. ",
                 mb_html.bdi(hlet.SAMEKH),
                 " marks a setumah and ",
                 mb_html.bdi(hlet.PE),
-                " marks a petuḥah at the end of a section. A petuḥah with a blank line "
-                "has its letter on the blank line.",
+                " marks a petuḥah. Each section letter appears on the line where the break ends.",
             ]
         ),
         mb_html.para(
@@ -552,10 +544,7 @@ def render():
                 ),
             ]
         ),
-        *[
-            _page(page, pages[page], columns, fits[True, False], breaks)
-            for page in _PHOTOS
-        ],
+        *[_page(page, pages[page], columns, fits[True, False]) for page in _PHOTOS],
         *_section_evidence(
             pages,
             target,
@@ -571,6 +560,7 @@ def render():
                 ),
             ]
         ),
+        mb_html.script((), {"src": _WIDTH_SCRIPT, "defer": "defer"}),
     ]
     document = mb_html.html_el2(
         TITLE,
@@ -606,5 +596,6 @@ def render():
         PAGE: (f"<!doctype html>\n<!-- {comment} -->\n" + "\n".join(lines)).encode(
             "utf-8"
         ),
+        _WIDTH_SCRIPT: Path(__file__).with_suffix(".js").read_bytes(),
         **assets,
     }

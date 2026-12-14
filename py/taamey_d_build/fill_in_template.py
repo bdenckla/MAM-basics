@@ -79,18 +79,6 @@ _LICENSE_URL = "http://www.gnu.org/licenses/old-licenses/gpl-2.0.html"
 
 
 def _lic_lines(font_str):
-    font_name_dic = {
-        "Taamey_D": "Taamey D",
-    }
-    yg_font_name_dic = {
-        "Taamey_D": "Taamey Frank CLM Medium",
-    }
-    yg_cop_years_dic = {
-        "Taamey_D": "2009-2010",
-    }
-    font_name = font_name_dic[font_str]
-    yg_font_name = yg_font_name_dic[font_str]
-    yg_cop_years = yg_cop_years_dic[font_str]
     license_url = _LICENSE_URL
     main = [
         ("This Font Software is licensed under the GNU Public License " + "Version 2."),

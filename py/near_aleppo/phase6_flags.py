@@ -79,13 +79,15 @@ _NOT_APPLIED_READING = "named codex reading phase 5 does not apply"
 
 # Each silence site is (verse, template family, identifying parameter and value,
 # placement). ``note`` puts the flag on the enclosing note; ``template`` puts it
-# on the ketiv/qere template itself. The table has the 10 מ:קו״כ-אם-2 sites left
+# on the ketiv/qere template itself. The table has the ten former trivial sites left
 # after Ezekiel 40:26 joined the ketiv/qere apparatus on 2026-09-18, and Joshua 3:4
 # and Ezekiel 40:24's second site on 2026-09-24, their notes giving the codex's
 # masorah note there, which is not a qere note; plus Deuteronomy 29:22 and
-# 2 Samuel 13:33.
+# 2 Samuel 13:33. Jeremiah 51:9 now uses the ordinary ketiv-first template,
+# with the same ketiv, qere and source.
 _NOTE_PLACEMENT = "note"
 _TEMPLATE_PLACEMENT = "template"
+_JEREMIAH_51_9 = ("C2-Jeremiah", "51", "9")
 _SILENCE_SITES = (
     (
         ('BA-Samuel שמ"ב', "11", "24"),
@@ -117,9 +119,9 @@ _SILENCE_SITES = (
         _TEMPLATE_PLACEMENT,
     ),
     (
-        ("C2-Jeremiah", "51", "9"),
-        "מ:קו״כ-אם-2",
-        "2",
+        _JEREMIAH_51_9,
+        "כו״ק",
+        "1",
         "רפאנו",
         _TEMPLATE_PLACEMENT,
     ),
@@ -363,7 +365,7 @@ class Flags:
         for site in _SILENCE_SITES:
             if site[0] != verse or site[4] != _TEMPLATE_PLACEMENT:
                 continue
-            if _matches(template, site[1], site[2], site[3]):
+            if matches_silence_site(template, site):
                 if note_depth:
                     raise AssertionError(
                         f"{verse}: a silence flag assigned to a template inside a note target"
@@ -472,6 +474,14 @@ def _merge_flag(flags, name, value, verse):
 
 def _matches(template, family, key, value):
     return template["tmpl_name"] == family and template["tmpl_params"].get(key) == value
+
+
+def matches_silence_site(template, site):
+    """Recognize the same silence site in either encoding of Jeremiah 51:9."""
+    verse, family, key, value, _placement = site
+    if verse == _JEREMIAH_51_9 and template["tmpl_name"] == template_names.TRIVIAL_QERE:
+        family, key = template_names.TRIVIAL_QERE, "2"
+    return _matches(template, family, key, value)
 
 
 def _matching_templates(value, family, key, expected):

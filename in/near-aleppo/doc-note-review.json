@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "inventory_sha256": "ac9e9e76e23994427ead96b9688911530671ba08cf89a54ac059eb5596b3a876",
+  "inventory_sha256": "c3fdfb0cc3e017e3d94553d041e9fd9dfe7de6e7719a8e7c2879e2b7c7c7fa1f",
   "notes": [
     {
       "id": "A1-Genesis 1:1 note 1 נוסח",
@@ -14781,7 +14781,7 @@
       ],
       "note_ordinal": 1,
       "source_template": "נוסח",
-      "source_note_sha256": "5f23dfd6dd5f83fdffa56a04f8ae5b7c6794d4d80b7fdb31aa497bfb98a54b68",
+      "source_note_sha256": "5e9d9bcc86a694f4b695b06789813a7ec66b6979570a3edefc81302aa8086b75",
       "original_target": {
         "tmpl_name": "כו״ק",
         "tmpl_params": {
@@ -14802,11 +14802,11 @@
         {
           "tmpl_name": "ש"
         },
-        "א,ל,ש,ש1,ו?,ל3-כתיב!=וּבַעְפֹלִ֔ים (אין דגש באות עי\"ן), משמע קרי=וּבַטְחֹרִ֔ים (חסר דגש באות תי\"ו) וכך במג\"ה"
+        "א,ל,ש,ש1,ו?,ל3-כתיב!=וּבַעְפֹלִ֔ים (אין דגש באות עי\"ן), משמע קרי=וּבַטְחֹרִ֔ים (חסר דגש באות טי\"ת) וכך במג\"ה"
       ],
       "clauses": [
         "=ל1,ק3,ל9-כתיב=וּבַעְּפֹלִ֔ים (דגש באות עי\"ן), משמע דגש באות טי\"ת בקרי; וכך אצל ברויאר.",
-        "א,ל,ש,ש1,ו?,ל3-כתיב!=וּבַעְפֹלִ֔ים (אין דגש באות עי\"ן), משמע קרי=וּבַטְחֹרִ֔ים (חסר דגש באות תי\"ו) וכך במג\"ה"
+        "א,ל,ש,ש1,ו?,ל3-כתיב!=וּבַעְפֹלִ֔ים (אין דגש באות עי\"ן), משמע קרי=וּבַטְחֹרִ֔ים (חסר דגש באות טי\"ת) וכך במג\"ה"
       ],
       "change_causes": [
         "note-derived readings"
@@ -14820,7 +14820,7 @@
       },
       "candidate_clause": null,
       "proposal_reason": "Structured or whitespace target; preserve explicit MAM context.",
-      "evidence_sha256": "f45adf45a9415497d15d4eda114a1e61e51a2462d8ec19364b4b17d8fc18d677",
+      "evidence_sha256": "f586312014909617a9ed156c25b6dd5e2f16909da2debff44133f12f4dcc9013",
       "review": {
         "status": "reviewed",
         "presentation": "framed-mam",
@@ -14832,7 +14832,7 @@
               "=ל1,ק3,ל9-כתיב=וּבַעְּפֹלִ֔ים (דגש באות עי\"ן), משמע דגש באות טי\"ת בקרי; וכך אצל ברויאר."
             ],
             [
-              "א,ל,ש,ש1,ו?,ל3-כתיב!=וּבַעְפֹלִ֔ים (אין דגש באות עי\"ן), משמע קרי=וּבַטְחֹרִ֔ים (חסר דגש באות תי\"ו) וכך במג\"ה"
+              "א,ל,ש,ש1,ו?,ל3-כתיב!=וּבַעְפֹלִ֔ים (אין דגש באות עי\"ן), משמע קרי=וּבַטְחֹרִ֔ים (חסר דגש באות טי\"ת) וכך במג\"ה"
             ]
           ]
         },
@@ -30934,7 +30934,7 @@
       ],
       "note_ordinal": 2,
       "source_template": "נוסח",
-      "source_note_sha256": "4327ce1a1cbdae4ccf481ac2250f474c40e280503b13e0f8e121ca6be4910c5b",
+      "source_note_sha256": "dcbdb75fd65218134df7d08312a93645dcd368738467f2da29a44653ea34ccde",
       "original_target": {
         "tmpl_name": "מ:כו״ק מיוחד",
         "tmpl_params": {
@@ -30944,9 +30944,19 @@
         }
       },
       "near_target": "יַעֲבָור־",
-      "original_body": "=א-כתיב אבל כדרכו אין הערת \"קרי\" (מ\"ק-א=<ז' מל'>) וכן במג\"ה; ל-קרי=יעבור וכן הוא בדפוסים ועל פיהם בקורן, דותן, ברויאר, סימנים (בסימנים היו מוכרחים על פי שיטתם להפסיק בין המקפים!), מכון ממרא",
+      "original_body": [
+        "=א-כתיב אבל כדרכו אין הערת \"קרי\" (מ\"ק-א=<ז' מל'>) וכך במג\"ה; ל-קרי=יעבור, וכך אצל דותן וברויאר, וכמו כן בדפוסים וקורן, סימנים ומכון ממרא. בסימנים היו מוכרחים לפי שיטתם להפסיק בין המקפים: \"עַד־",
+        {
+          "tmpl_name": "צבע גופן",
+          "tmpl_params": {
+            "1": "אפור",
+            "2": "יעבור"
+          }
+        },
+        " יַעֲבׇר־זָֽעַם\"."
+      ],
       "clauses": [
-        "=א-כתיב אבל כדרכו אין הערת \"קרי\" (מ\"ק-א=<ז' מל'>) וכן במג\"ה; ל-קרי=יעבור וכן הוא בדפוסים ועל פיהם בקורן, דותן, ברויאר, סימנים (בסימנים היו מוכרחים על פי שיטתם להפסיק בין המקפים!), מכון ממרא"
+        "=א-כתיב אבל כדרכו אין הערת \"קרי\" (מ\"ק-א=<ז' מל'>) וכך במג\"ה; ל-קרי=יעבור, וכך אצל דותן וברויאר, וכמו כן בדפוסים וקורן, סימנים ומכון ממרא. בסימנים היו מוכרחים לפי שיטתם להפסיק בין המקפים: \"עַד־יעבור יַעֲבׇר־זָֽעַם\"."
       ],
       "change_causes": [
         "representation policies"
@@ -30960,7 +30970,7 @@
       },
       "candidate_clause": null,
       "proposal_reason": "No unique plain clause quoting the complete target; retain the source note.",
-      "evidence_sha256": "b1f3845d02325a3843eb3bf7045a1168403a538777f5e37516edb6f0768edc27",
+      "evidence_sha256": "3d7eefcfee6c229e37fddc12f4bb74eaac87efdfa137e908399478523cfb6068",
       "review": {
         "status": "reviewed",
         "presentation": "framed-mam",
@@ -30969,7 +30979,15 @@
           "near_clause": null,
           "mam_clauses": [
             [
-              "=א-כתיב אבל כדרכו אין הערת \"קרי\" (מ\"ק-א=<ז' מל'>) וכן במג\"ה; ל-קרי=יעבור וכן הוא בדפוסים ועל פיהם בקורן, דותן, ברויאר, סימנים (בסימנים היו מוכרחים על פי שיטתם להפסיק בין המקפים!), מכון ממרא"
+              "=א-כתיב אבל כדרכו אין הערת \"קרי\" (מ\"ק-א=<ז' מל'>) וכך במג\"ה; ל-קרי=יעבור, וכך אצל דותן וברויאר, וכמו כן בדפוסים וקורן, סימנים ומכון ממרא. בסימנים היו מוכרחים לפי שיטתם להפסיק בין המקפים: \"עַד־",
+              {
+                "tmpl_name": "צבע גופן",
+                "tmpl_params": {
+                  "1": "אפור",
+                  "2": "יעבור"
+                }
+              },
+              " יַעֲבׇר־זָֽעַם\"."
             ]
           ]
         },
@@ -42880,7 +42898,7 @@
       ],
       "note_ordinal": 1,
       "source_template": "נוסח",
-      "source_note_sha256": "e38895bbe29b0831204a7e5a35dc8ef744f0bac4eb0e706ddd16d57f0e542006",
+      "source_note_sha256": "ceea28afd774125d27fc43b126ec7731b7cd9f5536c29fd117fe0f676e445442",
       "original_target": [
         {
           "tmpl_name": "כו״ק",
@@ -42902,9 +42920,9 @@
         },
         "ל֔וֹ"
       ],
-      "original_body": "א=יתיר ו')",
+      "original_body": "א=יתיר ו'",
       "clauses": [
-        "א=יתיר ו')"
+        "א=יתיר ו'"
       ],
       "change_causes": [
         "representation policies",
@@ -42919,7 +42937,7 @@
       },
       "candidate_clause": null,
       "proposal_reason": "Structured or whitespace target; preserve explicit MAM context.",
-      "evidence_sha256": "2063eb7b8b312a237d551faf0396577c84b15734e32b4d48731bcafec3666523",
+      "evidence_sha256": "7b7c7319f7721874854f7ea7a513a9fc479accbb7ba18950f4e82649dacbd4b2",
       "review": {
         "status": "reviewed",
         "presentation": "framed-mam",
@@ -42928,7 +42946,7 @@
           "near_clause": null,
           "mam_clauses": [
             [
-              "א=יתיר ו')"
+              "א=יתיר ו'"
             ]
           ]
         },
@@ -47457,19 +47475,19 @@
       ],
       "note_ordinal": 2,
       "source_template": "נוסח",
-      "source_note_sha256": "4044c6eab93308c65d1a3a8d4910cd435ddbd0c0827d1be765dde3c0af1a39c6",
+      "source_note_sha256": "2dd312f60df6ec9fe803b5cb62666c4ee4c9fd4d96fd03f9046cc51dbf4d6f4e",
       "original_target": "מִֽמְﬞתִ֬ים",
       "near_target": "מִֽמֲתִ֬ים",
       "original_body": [
-        "=ל,ש1,גסטר1.",
+        "=ל,ש1,גסטר1",
         {
           "tmpl_name": "ש"
         },
-        "ק13,פטרבורג-EVR-II-B-55 ושיטת-א=מִֽמֲתִ֬ים (חטף) וכך במג\"ה."
+        "ק13,ל-א ושיטת-א=מִֽמֲתִ֬ים (חטף) וכך במג\"ה."
       ],
       "clauses": [
-        "=ל,ש1,גסטר1.",
-        "ק13,פטרבורג-EVR-II-B-55 ושיטת-א=מִֽמֲתִ֬ים (חטף) וכך במג\"ה."
+        "=ל,ש1,גסטר1",
+        "ק13,ל-א ושיטת-א=מִֽמֲתִ֬ים (חטף) וכך במג\"ה."
       ],
       "change_causes": [
         "representation policies"
@@ -47481,7 +47499,7 @@
       },
       "candidate_clause": null,
       "proposal_reason": "No unique plain clause quoting the complete target; retain the source note.",
-      "evidence_sha256": "cd5ba29d7e40109db598dafd21944d5c7b4d849a8f3b46bc3e014b38a87208fc",
+      "evidence_sha256": "3be49779f4b3091a6493039d9e8c350f1ffc6b69029385f94dad65bd5ad15bfa",
       "review": {
         "status": "reviewed",
         "presentation": "framed-mam",
@@ -47490,10 +47508,10 @@
           "near_clause": null,
           "mam_clauses": [
             [
-              "=ל,ש1,גסטר1."
+              "=ל,ש1,גסטר1"
             ],
             [
-              "ק13,פטרבורג-EVR-II-B-55 ושיטת-א=מִֽמֲתִ֬ים (חטף) וכך במג\"ה."
+              "ק13,ל-א ושיטת-א=מִֽמֲתִ֬ים (חטף) וכך במג\"ה."
             ]
           ]
         },
@@ -78165,7 +78183,7 @@
       ],
       "note_ordinal": 1,
       "source_template": "נוסח",
-      "source_note_sha256": "48f6267f948b0c2b03dfcfaf45eb99b22a201ef86bff0391275159331f19e01b",
+      "source_note_sha256": "dc73abd27eec5c14a48157703526ca2862e2b6286657b3f5ccf68bd73c8d6fe0",
       "original_target": "דְּמֵה־לְךָ֨",
       "near_target": "דְּמֵה־לְךָ",
       "original_body": [
@@ -78173,11 +78191,11 @@
         {
           "tmpl_name": "ש"
         },
-        "א!=דְּמֵה־לְךָ (חסר טעם הפשטא)",
+        "א!=דְּמֵה־לְךָ (חסר טעם הקדמא)",
         {
           "tmpl_name": "ש"
         },
-        "במהדורתו הראשונה הוסיף ברויאר את הקדמא בלי להעיר",
+        "במהדורתו הראשונה הוסיף ברויאר את הקדמא בלי להעיר.",
         {
           "tmpl_name": "ש"
         },
@@ -78185,8 +78203,8 @@
       ],
       "clauses": [
         "=ל",
-        "א!=דְּמֵה־לְךָ (חסר טעם הפשטא)",
-        "במהדורתו הראשונה הוסיף ברויאר את הקדמא בלי להעיר",
+        "א!=דְּמֵה־לְךָ (חסר טעם הקדמא)",
+        "במהדורתו הראשונה הוסיף ברויאר את הקדמא בלי להעיר.",
         "קורן, ברויאר, סימנים, מכון ממרא"
       ],
       "change_causes": [
@@ -78201,21 +78219,21 @@
       },
       "candidate_clause": 1,
       "proposal_reason": "One literal full-target alternative; semantic review of its suffix and other clauses required.",
-      "evidence_sha256": "81e5bfe337e051328109b295ed069f40fae5a9ca93629796e8c3cf7bb4747e18",
+      "evidence_sha256": "2edfbdd831a4b6252bce0dd2a9b6e4ef2303209e523e9125ffd523bcb343660b",
       "review": {
         "status": "reviewed",
         "presentation": "recast",
         "reason": "Reviewed literal source agreement: retain the complete source head and suffix; keep all remaining clauses in their original order under MAM's labelled target. This attributes agreement and does not explain near-Aleppo's selection.",
         "proposed_parts": {
           "near_clause": [
-            "=א! (חסר טעם הפשטא)"
+            "=א! (חסר טעם הקדמא)"
           ],
           "mam_clauses": [
             [
               "=ל"
             ],
             [
-              "במהדורתו הראשונה הוסיף ברויאר את הקדמא בלי להעיר"
+              "במהדורתו הראשונה הוסיף ברויאר את הקדמא בלי להעיר."
             ],
             [
               "קורן, ברויאר, סימנים, מכון ממרא"

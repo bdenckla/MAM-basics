@@ -7,4 +7,8 @@ MAM-parsed plus and its form with both distinctions.
 
 The MAM text retains [MAM's CC-BY-SA 4.0 terms and Hebrew Wikisource
 attribution](../MAM-parsed/LICENSE.md). Credit Al-Hatorah Mikraot Gedolot for
-the distinctions. No additional rights over third-party material are granted.
+the distinctions. With AlHatorah.org's written agreement, a work that uses the
+distinctions may give its license notice as "[...] is an adaptation of Miqra
+according to the Masorah and is licensed under CC BY-SA 4.0 (with sheva and
+dagesh distinctions as a derivative work by AlHatorah.org)", with the work's
+name in place of the [...].

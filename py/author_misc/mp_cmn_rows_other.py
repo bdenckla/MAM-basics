@@ -111,6 +111,12 @@ OTHER_ROWS = [
         "Bold styling within the notes argument (param 2) of נוסח.",
     ],
     [
+        author.unpointed("צבע גופן"),
+        "Text color within the notes argument (param 2) of נוסח:"
+        " param 1 names the color and param 2 is the colored text."
+        " The only color is אפור, gray.",
+    ],
+    [
         author.unpointed("ש"),
         "Doc-part separator within the notes argument (param 2) of נוסח.",
     ],
@@ -118,6 +124,10 @@ OTHER_ROWS = [
 
 MODAG_ONLY_IN_DOCNOTE_PARAM2 = (
     "Template מודגש appears only within the notes argument (param 2) of נוסח."
+)
+
+FONT_COLOR_ONLY_IN_DOCNOTE_PARAM2 = (
+    "Template צבע גופן appears only within the notes argument (param 2) of נוסח."
 )
 
 SH_ONLY_IN_DOCNOTE_PARAM2 = (
@@ -163,6 +173,7 @@ CLAIM_DEFS = (
                 "מ:ששש",
                 "נוסח",
                 "מודגש",
+                "צבע גופן",
                 "ש",
                 # Called in the books' good endings.
                 "מ:סיום בטוב",
@@ -186,6 +197,17 @@ CLAIM_DEFS = (
         subject="mp:plus",
         data={
             "template": "מודגש",
+            "parent_template": "נוסח",
+            "parent_param": "2",
+        },
+    ),
+    _claim_def(
+        "mp.plus.templates.font-color.only-in-docnote-param2",
+        FONT_COLOR_ONLY_IN_DOCNOTE_PARAM2,
+        kind="struct",
+        subject="mp:plus",
+        data={
+            "template": "צבע גופן",
             "parent_template": "נוסח",
             "parent_param": "2",
         },
@@ -217,6 +239,7 @@ OTHER_ROW_TEMPLATE_NAMES = (
     "מ:כל קמץ קטן מרכא",
     "נוסח",
     "מודגש",
+    "צבע גופן",
     "ש",
 )
 
@@ -296,6 +319,7 @@ def other_rows_shared_core(*, docnote_doc=_DOCNOTE_DOC):
         _docnote_row(docnote_doc),
         OTHER_ROW_BY_TEMPLATE["ש"],
         OTHER_ROW_BY_TEMPLATE["מודגש"],
+        OTHER_ROW_BY_TEMPLATE["צבע גופן"],
         *_docnote_note_links_rows(),
     ]
 

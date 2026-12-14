@@ -68,6 +68,7 @@ _PLUS_COMMON_TEMPLATES = [
     "מ:ששש",
     "נוסח",
     "מודגש",
+    "צבע גופן",
     "ש",
 ]
 
@@ -85,7 +86,7 @@ _CHOICE_TEMPLATES = [
     "מ:כפול",
 ]
 
-_PLUS_OTHER_SINGLE_TEMPLATES = ["נוסח", "מודגש", "ש"]
+_PLUS_OTHER_SINGLE_TEMPLATES = ["נוסח", "מודגש", "צבע גופן", "ש"]
 
 
 _find_template_row = body_shared.find_template_row

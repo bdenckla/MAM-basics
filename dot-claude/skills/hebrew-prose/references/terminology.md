@@ -304,6 +304,81 @@ Swept: the printed-Decalogue trio. **Not** swept and worth offering if you touch
 `almost-errors.html` ("three standard witnesses (Aleppo, Leningrad, Cairo)"), `poetic.html`,
 `telg-doc-notes.html`.
 
+## MAM's data, editions of MAM, and the datasets made from them
+
+MAM's data is the wikitext of MAM's pages on Hebrew Wikisource; MAM-parsed plus holds it
+parsed. Where it records several words at one place, a template holds each as a parameter: the
+trivial ketiv/qere template, מ:קו״כ-אם-2, holds the pointed ketiv, the unpointed ketiv and the
+pointed qere as its parameters 1, 2 and 3. Each edition of MAM shows some of them. At a
+trivial ketiv/qere, Hebrew Wikisource's rendering of MAM's pages shows only the pointed ketiv,
+as MAM's introduction says (`in/mam-ws-intro/ch2.mediawiki`, on the qere and ketiv of a mater
+lectionis), and MAM-basics' near-Aleppo edition shows the pointed qere above the pointed ketiv.
+
+Ben, 2026-12-11, of a decision page that said of a trivial ketiv/qere "There MAM shows only the
+ketiv's letters, pointed, and documents the qere out of sight": *"you are confusing what is
+admittedly an easily confusable (but I expect more from you) distinction between MAM the dataset
+and the way that dataset happens to be used by some MAM editions. When you say "There MAM shows
+only the ketiv's letters, pointed", do you mean "There many editions of MAM show only the
+ketiv's letters, pointed"? See MAM-for-JPS and/or MAM-for-CCAR for counter-examples for why we
+can't say "all editions of MAM", we just have to say "many". Even if it was all editions, it is
+confusing to say, effectively, MAM contains x and y but only shows y. Are we supposed to know
+that "contains" applies tot he dataset and "shows" applies only to editions?"* So MAM's data has
+or records, and a named edition shows. Here "shows" is the verb that “Just say "has"” keeps for
+a publisher or a site: it says which of the data's words an edition displays. MAM-basics' prose
+lint, `py/tests/test_prose_conventions.py`, flags "MAM shows" and "the edition shows" in Python
+sources and accgram's pages.
+
+Ben, 2026-12-13, approving the rule in `SKILL.md`'s checklist item 6: *"yes please distinguish
+the MAM dataset from MAM editions, though as with all rules, there are many exceptions, where it
+is perfectly clear (and makes the prose less burdened) to just say the generic "MAM""*. So plain
+"MAM" serves wherever the meaning is perfectly clear, as in a claim that takes MAM as its
+corpus; keep MAM's data and an edition of MAM apart where a reader could take one for the other,
+as at a trivial ketiv/qere.
+
+In MAM-basics #382, Ben rewrote a session's "MAM's data marks these three
+places with `{{מ:קו"כ-אם-2}}`, so Hebrew Wikisource's rendering of MAM's pages shows only the
+pointed ketiv" as "MAM encodes these three cases of k/q with `{{מ:קו"כ-אם-2}}`, so some
+editions (e.g. Wikisource) show only the pointed ketiv for them". He also rewrote "leaves a
+ketiv/qere of a mater lectionis unmarked only where" as "explains that MAM considers a
+ketiv/qere of a mater lectionis trivial only where": a trivial ketiv/qere is not unmarked,
+since its template marks it, and MAM's introduction says when MAM considers a ketiv/qere
+trivial.
+
+A dataset has or holds and does nothing. Ben, 2026-12-11, of the third version of the decision
+page quoted above: *"You still say, in the decision document, "The Phonetic MAM exporter
+transcribes the projected text" even though you also say in the chat "The page said things like
+"Phonetic MAM transcribes", but Phonetic MAM is a dataset and does nothing. The page now names
+the exporter.""* The Phonetic MAM exporter, `py/phonetic_mam/exporter.py`, computes no
+transliteration; the phonetic core, `py/phonetic_mam/compute.py` with `py/phonetic_mam/core/`,
+computes the transliterations. Give each act to the command or module that does it.
+
+A dataset made for one program is named for that program, in its name and in its path. Ben,
+2026-12-12, of a dataset in `in/sheva-dagesh-sidecar/` that only the Phonetic MAM exporter
+read: *"this "projected sidecar" sounds Phonetic-MAM specific, though your name for it
+"projected sidecar", gives no hint of that (IMO poor naming), and neither does its path
+(in/sheva-dagesh-sidecar)"*. He asked that it be removed, or stored in "an obviously
+phonetic-mam-specific path" and called "something like "the phonetic mam sidecar"". MAM-basics
+removed the Phonetic MAM sidecar that day.
+
+## Phonetic MAM transliterates; it does not transcribe
+
+Phonetic MAM's output is a transliteration, or more exactly a romanization, of MAM's Hebrew. In
+prose, call it a transliteration, call the program that makes it the transliterator, and say that
+it transliterates; never transcription, transcriber or transcribe. In this work a transcription is
+of a manuscript or a printed page, as WLC, the UXLC and MAM are. Ben, 2026-12-13, after editing
+MAM-basics #382, whose draft called the phonetic core "the transcriber behind Phonetic MAM":
+*"Although the notion of "a phonetic transcription" exists, "transcribing" has so many other uses
+and meanings with regard to manuscripts that I prefer what seems to me the more specific and more
+appropriate notion of transliteration (or romanization, to be really specific). I think "phonetic
+transcription" makes a lot of sense for something done, for example, from a recording of someone
+speaking. That is far, far from what is going on here."* Like the choices under
+“Transliteration (accgram)”, this applies to new and touched text and starts no sweep, as Ben
+chose that day; Phonetic MAM's published keys and schema, such as `transcriptions` and
+`transcriptionColumns`, keep their names.
+
+Say what a transliteration's marks mean where a reader needs them, as Ben did in the same issue:
+"Phonetic MAM transliterates xiriq gadol using an acute accent above the 'i'".
+
 ## Never a bare "Simanim"
 
 Feldheim publishes **two** editions in play, and they do not even agree — the **Simanim Tiqqun**
@@ -318,9 +393,8 @@ unqualified "Simanim" reads as the Tiqqun by historical accident alone.
 - **The full name takes a determiner in running prose:** "the Simanim Tiqqun" or "Simanim's
   Tiqqun," never "Simanim Tiqqun has X at Y." "Simanim" is the publisher, doing a possessive's
   work. Contrast **"Koren"**, which by metonymy IS the edition's name and correctly takes no
-  determiner. Prefer the **article** whenever a genitive follows ("the Simanim Tiqqun's own
-  stance," not the double genitive), and the possessive when it parallels a neighbouring "Koren's
-  Classic Tanakh." **Exempt**, as reference tags rather than sentences: citation labels and the
+  determiner. Use “Simanim's Tiqqun” when it parallels a neighbouring “Koren's Classic Tanakh.”
+  **Exempt**, as reference tags rather than sentences: citation labels and the
   captions/headings built on them, `img alt` text, filenames, design-doc table cells.
 - **THE TEST IS WHETHER THE TWO COULD BE CONFUSED HERE, not the bare word itself** (Ben,
   2026-07-30): *"it is only critical to distinguish tiqqun from tanakh where there would be
@@ -500,6 +574,19 @@ him: *"I concur with all 3 of your recommendations."* The intro-doc audit's tran
 list changed the same day. The translation of the introduction in
 `py/author_misc/he_ws_intro_to_mam_*.py` renders only its prose, so it keeps "printed editions".
 
+## Unpointed Hebrew
+
+Use **unpointed ketiv** or **letter-only ketiv** in every register. Use **unpointed** or
+**letter-only** for Biblical Hebrew text more generally. Ben, 2026-12-14, rejects
+**consonantal** for this purpose because it can lead a beginning student to mistake Biblical
+Hebrew for a pure abjad. Biblical Hebrew regularly uses letters to represent vowel sounds.
+Use **consonantal** for a consonant sound or function. For example, in a hypothetical spelling
+with two adjacent vavs, it is appropriate to ask whether either vav has a consonantal role.
+
+In a direct quotation, prefer the bracketed substitution `[unpointed]` when it preserves the
+author's meaning. Retain the original term verbatim when its wording is itself the evidence.
+The rule itself may name the term it prohibits.
+
 ## Never the noun "reading"
 
 Ben, 2026-07-28: *"You use 'reading', your favorite word for a lot of things, and one that is …
@@ -511,9 +598,25 @@ strand" and as the exterminated verb synonyms for *has*.
 
 Ben, 2026-11-17: *"Here and everywhere, for months, despite my admonitions … you keep using the
 word "reading" to mean a form of a word. I would really prefer you to not use the word
-"reading." It's vague."* So do not use the noun in prose at all, in any register, chat included:
-name the concrete thing, a word, an atom, a chanted word, a strand or a page. Only the
-identifiers named below keep it.
+"reading." It's vague."* So do not use the noun in prose, in any register, chat included,
+except where Ben's words of 2026-12-13, below, allow it: name the concrete thing, a word, an
+atom, a chanted word, a strand or a page. Of identifiers, only those named below keep it.
+
+Ben, 2026-12-11, asking for a decision to be posed again: *"ask for re-framing in various ways,
+not the last of which is to ask, for the umpteenth time, that you not use "reading" to mean...
+basically.. anything, including such choice phrases as "what its edition reading reads"."* The
+session that had posed it had loaded this skill but not this reference, where alone the rule
+then stood. Since 2026-12-13, `SKILL.md`'s checklist item 10 states the rule.
+
+Ben, 2026-12-13, approving that item: *"like most rules there are some exceptions such as
+"weekly Torah reading" (although probably "weekly Torah portion" is as good or better, there's
+no reason to forbid "reading" in this context). The main thrust is that a *pointing* or even a
+*spelling* should not be called a *reading* particularly in the context of ketiv/qere, since
+"qere" is often referred to in English as "what is read" as opposed to "what is written", so a
+phrase like "the ketiv reading" is mind-boggling."* So the noun stays where it means a public
+reading, as in "the weekly Torah reading", though "the weekly Torah portion" serves as well. The
+rule's main thrust is that the noun never names a pointing or a spelling, especially at a
+ketiv/qere.
 
 **The identifiers that keep it** are not holdouts to sweep: the elyon/taḥton `reading` JSON
 field and dataclass attribute, `dual_cant_readings`' grouped chanted verse,
@@ -583,6 +686,22 @@ precedes its base letter's; **AIL** = "after-its-letter," the Unicode order. "Pr
 three layers Ben keeps apart: (1) BIL stream order, (2) Masoretic *prepositive* — the accent docks
 at the start of the atom, (3) the right-biased glyph placement. Keep "prepositive" strictly for
 sense (2); say "preposed" only when quoting the M-C manual or naming `_PREPOS_*` identifiers.
+
+## Encoded place and rendered place
+
+A mark has two places: where it is encoded, which is its code point's place in the code-point
+string, and where it renders, which is where a font draws it on the page. A word that locates a
+mark, such as after, before, follows, precedes or between, can name either, so make it say which,
+as in "a Masorah circle encoded after a maqaf" or "Taamey D draws the circle above the maqaf",
+and never leave a bare "a circle after a maqaf". The two places seldom coincide: a point or accent
+encoded after its letter renders above, below or inside that letter, and a mark encoded after a
+character that gives it no anchor renders wherever the font leaves it. “BIL / AIL, not
+"preposed"”, above, is one case of this distinction.
+
+Ben, 2026-12-13, of the phrase "Place Taamey D's Masorah circle after a maqaf or a bracket" in
+MAM-basics issue 326's title: it *"falls into the usual trap of describing "encoding location"
+(location of a unicode code point within the code-point string) and not making that explicit,
+i.e. allowing it to be confused with the rendered location of the mark"*.
 
 ## "The LC," not bare "L"
 
@@ -663,6 +782,11 @@ data for other manuscripts count IB; the UXLC's change records count NIB.
 - **For these two code points, ASCII internal labels use `sheva-na` and `dagesh-xazaq`.**
   These are Unicode-close names; they do not establish terminology for the abstract concepts.
 
+## Conjunctive vav
+
+Ben's decision, 2026-12-14: use **conjunctive vav** for the ordinary prefixed conjunction in
+new and revised prose. Preserve the wording of quotations and exact source records.
+
 ## CGJ, never a bare "joiner"
 
 Name U+034F **CGJ**, or COMBINING GRAPHEME JOINER, and any other joiner by its own name, such as
@@ -674,6 +798,12 @@ ZWJs were in the Taamey D 1.1 work of 2026-10-28. Ben, that day: *"If you mean C
 
 Use “ungrammatical verse” as the umbrella while preserving the distinct `error`, `no_parse`,
 and `illegal_mark` statuses. Existing oddball identifiers remain compatibility identifiers.
+
+## Possessives of Hebrew words
+
+Rephrase a possessive when an English apostrophe and s would attach to a Hebrew word in Hebrew
+letters or romanization. For the Koren note, Ben chose “on the authority of רוו״ה” on 2026-12-12.
+Choose the construction that reads naturally in each sentence. Preserve literal quotations.
 
 ## Plurals of romanized Hebrew words
 

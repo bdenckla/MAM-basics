@@ -155,9 +155,12 @@ not suppress installation of independent resources. The hook tells the session w
 are unavailable and to tell Ben before starting work. An existing file needs no absent source;
 when a skill source is available, the check includes its complete reference tree.
 
-**The hook installs all six shared skills with explicit runtime limits.** The declared skills
-are `github-issues`, `hebrew-prose`, `iterative-document-editing`, `mam-repository-topology`,
-`mam-wikisource-refresh` and `verse-links`. Ben's 2026-09-29 approval supersedes his
+**The hook installs all ten shared skills with explicit runtime limits.** The declared skills
+are `commander-session`, `github-issues`, `hebrew-prose`, `iterative-document-editing`,
+`leningrad-tei-checks`, `linked-worktrees`, `mam-repository-topology`, `mam-wikisource-refresh`,
+`text-with-images` and `verse-links`. Six are the inventory Ben approved on 2026-09-29;
+`linked-worktrees` joined on 2026-10-08, `leningrad-tei-checks` on 2026-10-31, `commander-session`
+on 2026-11-17 and `text-with-images` on 2026-12-09. Ben's 2026-09-29 approval supersedes his
 2026-09-14 cloud exclusion of `github-issues` for instruction installation.
 
 Portable rules and executable availability are separate. Active commands use the selected

@@ -1,9 +1,10 @@
 """Parameters and templates added by the near-Aleppo dataset.
 
-MAM's input does not contain these names. A renamed note keeps MAM's original
-target in MAM_TARGET. Parameter 2 is the reviewed near-Aleppo clause; MAM_NOTE
-contains the remaining source clauses with their original MAM subject.
 POINTED_KETIV carries the pointed ketiv shown alongside MAM's pointed qere.
+MAM can supply that field in its ordinary ketiv-first template. The dataset
+can supply it in all three ordinary families. A renamed note keeps MAM's
+original target in MAM_TARGET. Parameter 2 is the reviewed near-Aleppo clause.
+MAM_NOTE contains the remaining source clauses with their original MAM subject.
 FLAGS identify the edition's evidence clauses. MARKS_WITHOUT_LETTER explicitly
 identifies artificial carriers used for marks without a written consonant.
 MARKS_WITHOUT_LETTER_OR_SPACE licenses the final dalet font accommodation and
@@ -13,6 +14,7 @@ The near-Aleppo edition checks these shared declarations against its build.
 """
 
 from mb_cmn import ws_tmpl2 as wtp
+from mb_cmn.template_names import POINTED_KETIV as POINTED_KETIV
 from py_misc import orphan_marks as orphan_marks  # re-exported for the shared renderer
 
 MAM_TARGET = "מקרא על פי המסורה"
@@ -20,7 +22,6 @@ MAM_NOTE = "הערת מקרא על פי המסורה"
 APPLIED_AND_FLAGGED = "applied-and-flagged"
 FLAGGED_NOT_APPLIED = "flagged-not-applied"
 FLAGS = (APPLIED_AND_FLAGGED, FLAGGED_NOT_APPLIED)
-POINTED_KETIV = "כתיב מנוקד"
 RENAMED_DOC = "נוסח עם הקשר מקרא על פי המסורה"
 RENAMED_SCRDFFTAR = "הערה-2 עם הקשר מקרא על פי המסורה"
 MARKS_WITHOUT_LETTER = orphan_marks.MARKS_WITHOUT_LETTER

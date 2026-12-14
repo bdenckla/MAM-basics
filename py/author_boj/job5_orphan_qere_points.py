@@ -5,6 +5,7 @@ from mb_cmn import bib_locales as tbn
 from mb_cmn.uxlc_verse_url import uxlc_verse_url
 from author_boj_util import author
 from author_boj_util import boj_site
+from author_boj_util.job1_lcloc import lcloc
 from author_boj_util.common_titles_etc import D5_TITLE, D5_H1_CONTENTS, D5_FNAME
 
 
@@ -29,6 +30,15 @@ def _make_cbody():
     return [
         author.heading_level_1(D5_H1_CONTENTS),
         author.para(_INTRO),
+        #
+        author.heading_level_2("Job $plain_2_7"),
+        author.para(_JOB_INTRO),
+        author.para(_JOB_DISCUSSION_1),
+        author.para(_JOB_DISCUSSION_2),
+        author.para(_JOB_ALEPPO_LABEL),
+        _img_full_width("Aleppo-0207.png"),
+        author.para(lcloc(_JOB_LC_LOC)),
+        _img_full_width("0207.png"),
         #
         author.heading_level_2("$2Kings_4_7"),
         author.para(_KINGS_INTRO),
@@ -59,6 +69,14 @@ def _img(img):
     return author.para_for_img(img, "maxwidth50pc")
 
 
+def _img_full_width(img):
+    """Show img at the text's full width.
+
+    At the half width that _img gives, the orphaned point in Job 2:7 is barely visible.
+    """
+    return author.para_for_img(img)
+
+
 _INTRO = [
     "In Job $link_38_12_YD3F_HJXR, the Jerusalem Crown edition puts a פתח on no letter.",
     " The פתח floats before the ש of %שחר.",
@@ -67,6 +85,30 @@ _INTRO = [
     " there is manuscript precedent for such a floating presentation.",
     " This page presents some examples of that precedent.",
 ]
+
+_JOB_INTRO = [
+    ["In Job $plain_2_7 (", *_links_to_u_and_m(tbn.BK_JOB, 2, 7), "),"],
+    [" there is a קרי of ", author.hbo("וְעַ֥ד")],
+    [" corresponding to a כתיב of ", author.unpointed("עד"), "."],
+]
+_JOB_DISCUSSION_1 = [
+    "The קרי begins with a ו that the כתיב lacks.",
+    " In the “pointed כתיב” style favored by the manuscripts,",
+    " the שווא of that ו floats before the פתח under the ע of %עד.",
+    " The שווא is an orphan: it belongs to no letter of the כתיב,",
+    " though with spacing like that of μL, it could be confused for",
+    " the two dots of a חטף פתח since it is followed by a פתח.",
+]
+_JOB_DISCUSSION_2 = [
+    "In each image below, the orphaned שווא is the pair of dots",
+    " to the right of that פתח:",
+    " in μA it is under the tip of the right arm of the ע,",
+    " and in μL it is just to the right of the ע.",
+    " Beside the line, both μA and μL have a marginal קרי note,",
+    " %ועד, with ק below it.",
+]
+_JOB_ALEPPO_LABEL = ["μA (Aleppo) (page 270v, col 2, line 4, word 2):"]
+_JOB_LC_LOC = {"page": "397B", "column": 1, "line": -9, "including-blank-lines": 1}
 
 _KINGS_INTRO = [
     ["In $2Kings_4_7 (", *_links_to_u_and_m(tbn.BK_SND_KGS, 4, 7), "),"],
@@ -160,7 +202,7 @@ _SAMUEL_DISCUSSION_1 = [
     "So, in the main columns of a Tiberian manuscript, there are no letters %כן",
     " on which to put the קרי pointing.",
     #
-    " This represents a more extreme case of orphan קרי points than the previous two examples,"
+    " This represents a more extreme case of orphan קרי points than the previous three examples,"
     " since there is no word to which the orphan points can “snuggle up” to.",
     #
     " In other words, the vowel and accent marks of the קרי word, %כן,",

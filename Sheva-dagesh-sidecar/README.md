@@ -6,22 +6,30 @@ MAM-parsed plus. The shewa and dagesh distinctions are based on
 direct annotations where available and transfers distinctions between matched
 shewa and dot sites in corresponding MAM forms where needed.
 
-Each JSON book file has exactly schema, book and entries. The schema is
-mam-sheva-dagesh-sidecar-v2. Its book identifier and filename use the MAM
-39-book convention. Each entry has chapter, verse, path, offset and form.
-Entries are unique and sort by chapter, verse, path and offset, comparing
-numeric path components numerically and string components as Unicode.
-Canonical files use UTF-8 with unescaped Hebrew, LF separators, one entry
-per line and a final LF.
+Each JSON file has the name of a [MAM-parsed-plus](../MAM-parsed/README.md)
+file and has exactly schema and book39s. The schema is
+mam-sheva-dagesh-sidecar-v3. Its book39s list parallels the book39s list of
+the MAM-parsed-plus file of the same name: it has an item for each of that
+file's books, in the same order. So BA-Samuel.json has an item for 1 Samuel
+and then one for 2 Samuel, as MAM-parsed plus's BA-Samuel.json has. Each item
+has exactly book and entries. The book is the MAM 39-book identifier, such as
+1Samuel, which MAM-parsed plus does not give: it names the books of a file
+only in Hebrew. Each entry has chapter, verse, path, offset and form. A
+book's entries are unique and sort by chapter, verse, path and offset,
+comparing numeric path components numerically and string components as
+Unicode. Canonical files use UTF-8 with unescaped Hebrew, LF separators, one
+entry per line and a final LF.
 
 An entry identifies an atom by the path and code-point offset of its first
 Hebrew letter in the raw verse. Its form supplies both distinctions for the
 complete atom. Compare the folded form with the actual atom reduced to its
-declared dependencies. SDS applies the same rules to atoms without an entry
-as the [projected sidecar](../in/sheva-dagesh-sidecar/README.md#rules).
+declared [dependencies](#dependencies). SDS applies the [rules](#rules) to each
+atom without an entry.
 
 The [SDS client contract](../doc/phonetic-mam-sds.md) defines the verse
-bundle, the path convention and the public golden-case command.
+bundle, whose schema remains mam-sheva-dagesh-sidecar-v2, and says how to
+build it from these files. It also gives the path convention and the public
+golden-case command.
 The following repository command validates the entries against current
 MAM-parsed plus and checks the Phonetic MAM release.
 
@@ -29,7 +37,8 @@ MAM-parsed plus and checks the Phonetic MAM release.
 ./.venv/Scripts/python.exe py/main_phonetic_mam.py check
 ~~~
 
-The Phonetic MAM `export`, which the mega runs, validates the entries in the
+The Phonetic MAM `export`, which the mega runs, takes its shewa and dagesh
+distinctions from these entries and the rules, and validates the entries in the
 same way before it writes. Both commands list every entry that no longer
 matches, with its verse, path, offset, stored form and MAM's current form, and
 suggest a new address when exactly one other atom in the verse matches.
@@ -40,3 +49,70 @@ correspondence is unambiguous, and review any newly changed dependency or
 ambiguous alignment before editing. The generic MAM text retains MAM's terms
 and Hebrew Wikisource attribution. [LICENSE.md](LICENSE.md) gives this
 sidecar's attribution and terms. [Data licenses](../DATA-LICENSES.md)
+
+## Rules
+
+The rules read generic text: shewa is HEBREW POINT SHEVA (U+05B0) and a dot is
+HEBREW POINT DAGESH OR MAPIQ (U+05BC). An atom's letters run from alef through
+tav, including final letters, and each letter carries the following marks up
+to the next letter. The begadkefat letters are bet, gimel, dalet, kaf, final
+kaf, pe, final pe and tav.
+
+1. **Default dagesh rule (2B).** A dot in any letter except a begadkefat letter,
+   vav, he or alef is a dagesh ḥazaq.
+2. **R4.** A dot in a begadkefat letter is a dagesh qal if that letter is the
+   atom's first or the letter before it has a shewa. Otherwise it is a dagesh
+   ḥazaq. The preceding letter need not have a vowel point.
+3. **R1.** A shewa on the atom's first letter is vocal.
+4. **R2 and R3.** A shewa on a letter that is neither the atom's first nor its
+   last is vocal if that letter has a dot, of either kind, or if the letter
+   before it has a shewa.
+5. **Tetragrammaton exclusion.** In an atom whose letters end with yod, he,
+   vav, he, R1 to R3 make no shewa vocal. R4 still applies.
+6. **Defaults.** A shewa that no rule makes vocal is resting. No rule makes a
+   dot in vav, he or alef a dagesh ḥazaq; Phonetic MAM's phonetic core takes
+   such a dot for a shuruq dot or a mapiq.
+
+## Dependencies
+
+An entry's form, and the atom it is compared with, keep Hebrew letters; shin
+and sin dots; vowels from ḥataf segol through qubuts (U+05B1 to U+05BB);
+qamats qatan; shewa; the ordinary dot; HEBREW POINT METEG (U+05BD), whether
+meteg or silluq; varika; and the two distinguished points. The reduction drops
+accents (U+0591 to U+05AF), rafe, maqaf, paseq, sof pasuq, inverted nun marks,
+gray maqaf, spaces, the extraordinary upper and lower dots and the combining
+grapheme joiner. Any code point outside these declared sets stops the
+reduction and is named in the error.
+
+An initial dagesh ḥazaq can depend on the preceding atom. An entry does not
+retain that preceding atom; its own dot remains part of the checked form.
+
+## Toward MAM-parsed plus
+
+These distinctions are data beyond Wikisource. They are meant eventually to
+join the MAM-parsed-plus files themselves, as part of what the "plus" of
+MAM-parsed plus adds to the parsed Wikitext. The files are shaped for that
+move. Each pairs by name with a MAM-parsed-plus file, each book39s item could
+become one more key of the matching MAM-parsed-plus item, beside chapters,
+and an entry's path already starts at its verse's row.
+
+## The earlier layout
+
+Until 2026-12-10 the sidecar had 39 files, one for each book of the 39-book
+count, named as Phonetic MAM names its book files, such as BA-1Samuel.json.
+Each had exactly schema, book and entries, with the schema
+mam-sheva-dagesh-sidecar-v2.
+[MAM-basics at `1790ba0e`](https://github.com/bdenckla/MAM-basics/tree/1790ba0e3f0adcfd921a517878d1a20713f29609/Sheva-dagesh-sidecar)
+holds them. The change to 24 files regrouped their entries and changed none.
+
+## The Phonetic MAM sidecar
+
+Until 2026-12-12 MAM-basics also kept an older sidecar with the same
+distinctions, made for the Phonetic MAM exporter alone, in
+`in/sheva-dagesh-sidecar/`: 39 files, one for each book, under the schema
+mam-sheva-dagesh-sidecar-v1, each of whose entries named an atom by its
+position in the text that Phonetic MAM's projection makes of a verse. At Ben's
+request of 2026-12-12 it was removed, and the Phonetic MAM exporter now has
+SDS mark each verse from this sidecar, in memory, before the projection.
+[MAM-basics at `6ffa8c78`](https://github.com/bdenckla/MAM-basics/tree/6ffa8c78a7b3baad2dd01a008145257597b9ac5f/in/sheva-dagesh-sidecar)
+holds it.

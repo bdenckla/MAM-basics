@@ -3874,9 +3874,14 @@ SPACE
 α,:_,z,_,m,·,‥,(mos),r,a,h,(sopa)
 
 Psalms 18:51 in vtrad vtmam
-START kq-trivial
-m,_,g,:,d,·,i,l,(zarnor)
-STOP kq-trivial
+START kq
+START kq-k
+m,g,d,l
+STOP kq-k
+START kq-q
+m,_,g,:,d,·,i,y,l,(zarnor)
+STOP kq-q
+STOP kq
 SPACE
 y,:,$,·sh,v,·,3,(atn_h),v,o,τ
 SPACE

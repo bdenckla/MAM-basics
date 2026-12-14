@@ -143,6 +143,10 @@ def emit_common_templates_claim_prelude(
     )
     cmn.emit_claim_by_id(
         claims=claims,
+        claim_id="mp.plus.templates.font-color.only-in-docnote-param2",
+    )
+    cmn.emit_claim_by_id(
+        claims=claims,
         claim_id="mp.plus.templates.sh.only-in-docnote-param2",
     )
     if include_plus_specific:

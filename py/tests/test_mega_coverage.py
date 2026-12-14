@@ -153,7 +153,13 @@ _SEF_AND_OSIS_NOT_KEPT_CURRENT = (
     " presumably will be kept, by keeping MAM-simple's code run in 'mega'.\"  So the"
     " mam-simple step is what stands behind both products now.  Recorded in the comment"
     " where the two steps stood in py/main_0_mega.py, and in each product's README under"
-    ' "How current this product is".'
+    ' "How current this product is".  On 2026-09-30 he chose "Allow the lag" for item'
+    " 36.2 of the 2026-09-29 review's remediation plan: a refresh of MAM's text does not"
+    " oblige rerunning either program by hand, though any other change to either program"
+    " or to its inputs still does.  Recorded in"
+    " https://github.com/bdenckla/MAM-basics/blob/be9c03961dcd970a620cd66b861b6aeaf0d58af3/doc/PLAN-remediate-review-findings-2026-09-29.md"
+    " (update https://github.com/bdenckla/MAM-basics/blob/be9c03961dcd970a620cd66b861b6aeaf0d58af3/doc/PLAN-remediate-review-findings-2026-09-29-update.md),"
+    ' under "Decisions this plan follows".'
 )
 
 # ---------------------------------------------------------------------------
@@ -224,8 +230,7 @@ NOT_IN_MEGA: dict[str, str] = {
         "Claude-written proposal, not yet reviewed by Ben: each run publishes a new state"
         " of MAM-private's BHLA reader, a Psalms extract of it, in gh-pages/bhla/, and Ben"
         " asked on 2026-12-01 that work continue in MAM-private and be deployed here only"
-        " occasionally. Recorded in py/main_bhla_teaser.py's docstring and in AGENTS.md's"
-        " products section."
+        " occasionally. Recorded in py/main_bhla_teaser.py's docstring."
     ),
     "py/main_intro_doc_audit.py": (
         "Manual research over a fixed source snapshot. Its review subcommand also"
@@ -252,19 +257,15 @@ NOT_IN_MEGA: dict[str, str] = {
         ' "Checks that a text change can trip".'
     ),
     "py/main_phonetic_mam.py check": (
-        "Read-only validation of the release and of both shewa/dagesh sidecars."
-        " py/tests/test_phonetic_display_release.py exercises the same closed release"
-        " validator, py/tests/test_sds_source.py applies both sidecars to every verse,"
-        " and the mega's phonetic-mam-export step validates both sidecars."
+        "Read-only validation of the release and of the source-shaped shewa/dagesh"
+        " sidecar. py/tests/test_phonetic_display_release.py exercises the same closed"
+        " release validator, py/tests/test_sds_source.py applies the sidecar to every"
+        " verse, and the mega's phonetic-mam-export step marks every verse from it."
     ),
     "py/main_phonetic_mam.py compute": "Ben approved this transient stdin/stdout calculation interface on 2026-10-01; it is a caller-driven service, not a product regeneration step. See doc/phonetic-mam-compute.md.",
     "py/main_phonetic_mam.py export-examples": (
         "An explicit rebuild of the maintained display examples from their source fixtures."
         " See Phonetic-MAM/README.md, Commands."
-    ),
-    "py/main_phonetic_mam.py import-sidecar": (
-        "An explicit bootstrap or replacement of maintained exceptions from the marks adapter."
-        " See in/sheva-dagesh-sidecar/README.md, Import and maintenance."
     ),
     "py/main_phonetic_mam.py sds-golden": (
         "An on-demand client oracle that writes disposable cases to caller-selected scratch."
@@ -614,9 +615,8 @@ NOT_IN_MEGA: dict[str, str] = {
         " and runs by hand.  Offered the same day a mega step, an exemption like"
         " MAM-OSIS's or the hand-run rule as it stood, Ben chose the exemption"
         ' ("Yes, exempt it"), so a refresh of'
-        " MAM's text does not oblige rerunning it.  Recorded in AGENTS.md, among the"
-        " hand-run rule's exceptions, and in MAM-morphhb/README.md, under"
-        ' "How current this product is".'
+        " MAM's text does not oblige rerunning it.  Recorded in MAM-morphhb/README.md,"
+        ' under "How current this product is".'
     ),
     "py/main_cairo1980_copy.py": (
         "Ben's words of 2026-12-01, asking for a copy of the Cairo trial's pages in"
@@ -625,7 +625,6 @@ NOT_IN_MEGA: dict[str, str] = {
         " printed page 13 by his request and answer of 2026-12-02, its comparison with MAM"
         " and the images they load from a pushed MAM-private commit into gh-pages/cairo1980/"
         " when he chooses to deploy, so the copy may lag the trial.  Recorded in"
-        " AGENTS.md, among the hand-run rule's exceptions, and in"
         " py/cairo1980_copy/copy_trial.py's docstring."
     ),
     "py/main_mam_simple.py all": (

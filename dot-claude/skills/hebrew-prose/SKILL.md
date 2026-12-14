@@ -1,6 +1,6 @@
 ---
 name: hebrew-prose
-description: Ben's house rules for writing, editing, or reviewing any prose about Hebrew accentuation or cantillation, including rendered pages, docstrings, comments, commit messages, issue text, and chat. Use whenever text discusses accents, cantillation, maqaf, meteg, paseq or legarmeh, strands, the Decalogues' two cantillations, or the prose and poetic systems. Also use for manuscript-versus-transcription prose beyond accentuation, for any prose that names a manuscript page or folio, such as "page F159A", and for any prose that names the parts of a MAM documentation note, which are doc-parts or clauses, never lines, and for any English rendering of a MAM documentation note, whose דפוסים is "the printed tradition".
+description: Ben's house rules for writing, editing, or reviewing any prose about Hebrew accentuation or cantillation, including rendered pages, docstrings, comments, commit messages, issue text, and chat. Use whenever text discusses accents, cantillation, maqaf, meteg, paseq or legarmeh, strands, the Decalogues' two cantillations, or the prose and poetic systems. Also use for terminology for unpointed Biblical Hebrew, for manuscript-versus-transcription prose beyond accentuation, for any prose that names a manuscript page or folio, such as "page F159A", and for any prose that names the parts of a MAM documentation note, which are doc-parts or clauses, never lines, and for any English rendering of a MAM documentation note, whose דפוסים is "the printed tradition".
 ---
 
 # Hebrew accentuation prose
@@ -10,7 +10,7 @@ the repository-specific reference before writing. Load only the references neede
 
 ## Checklist that applies to every accentuation task
 
-1. **Name the unit.** An **atom** is one written form between spaces or maqaf marks. A **chanted
+1. **Name the unit.** An **atom** is what stands between spaces or maqaf marks. A **chanted
    word** is one atom or a whole maqaf compound, the unit on which cantillation operates. Do
    not leave a loose "word" for the reader to resolve, and name a compound whole rather than
    naming a bare half.
@@ -21,7 +21,11 @@ the repository-specific reference before writing. Load only the references neede
    **paseq** or **legarmeh**. U+05BD is **silluq** only on the stressed syllable of the verse's
    final word before sof pasuq; elsewhere it is **meteg**. A maqaf-joined atom is not verse-final.
    A glyph is a shape that a font or a page draws; text and a text layer hold code points, and a
-   regular expression matches them.
+   regular expression matches them. A word that locates a mark, such as after, before, follows or
+   between, says which of the mark's two places it means: its code point's place in the code-point
+   string, as in "a Masorah circle encoded after a maqaf", or where the mark renders, as in
+   "Taamey D draws the circle above the maqaf" (`references/terminology.md`, “Encoded place and
+   rendered place”).
 4. **Write prose and poetic verses, never prose and poetic books.** Psalms, Job, and Proverbs
    contain both systems. Identify the system of the verse being discussed.
 5. **Describe structure, not transformation.** An accent does not turn into another accent,
@@ -32,6 +36,17 @@ the repository-specific reference before writing. Load only the references neede
    interchangeable. Do not call any of them a "witness" unless the task is expressly about
    textual criticism. A grammatical claim takes MAM as its corpus unless another corpus is
    explicitly named; WLC is a comparison text, not a substitute corpus.
+   MAM's data and an edition of MAM are not interchangeable either. MAM's data, the wikitext of
+   MAM's pages on Hebrew Wikisource, records every word that a template holds as a parameter,
+   such as the pointed ketiv, the unpointed ketiv and the pointed qere of a trivial ketiv/qere;
+   each edition shows some of them, and editions differ in which and how. So MAM's data has or
+   records, and a named edition shows, as in "Hebrew Wikisource's rendering of MAM's pages
+   shows"; never write "MAM shows". Where the meaning is perfectly clear, plain "MAM" serves and
+   burdens the prose less, as in "takes MAM as its corpus" above. A dataset, such as MAM-simple
+   or Phonetic MAM, has or holds and does nothing: give each act to the command or module that
+   does it. Name a dataset made for one program for that program, in its name and in its path.
+   See “MAM's data, editions of MAM, and the datasets made from them” in
+   `references/terminology.md`.
 7. **Use the established names.** Write "the Simanim Tiqqun", not bare "Simanim". On the
    printed-Decalogue pages, keep the strand names תחתון and עליון in Hebrew letters in
    reader-facing prose; `references/rendered-prose.md` gives that rule's scope and its exempt
@@ -40,17 +55,19 @@ the repository-specific reference before writing. Load only the references neede
    secondary stress, and do not infer vowels from secondary-stress placement. Treat
    stress-helper templates as choices among strands, not as a license to traverse all
    branches. Reserve `MUDGASH` and `mudgash` for literal Unicode code-point names.
+   Rephrase English possessives when ’s would attach to a Hebrew word in Hebrew letters or
+   romanization. See “Possessives of Hebrew words” in `references/terminology.md`.
    Never confuse a **shuruq**, a vav plus its shuruq dot, with the **shuruq dot** alone,
    which is not any kind of vowel; keep a **ḥolam male** and its **ḥolam male dot** apart in
    the same way.
-8. **Show the Hebrew form in Unicode.** Do not replace the form with a transliteration or an
+8. **Show the Hebrew in Unicode.** Do not replace a Hebrew word with a transliteration or an
    English gloss. In chat, where pointed Hebrew is barely legible, a report whose findings turn
-   on forms also shows those forms large enough to read their points and accents. Legibility is
-   the goal, not any particular way of achieving it: a local HTML page in Taamey D, an artifact,
-   and an image such as a PNG or SVG are examples. In mixed-direction prose, the first strong
-   character of a line must be Latin; give Hebrew an English runway or its own RTL table cell. A
-   section sign and a backtick are neutral; an ASCII digit has a weak directional type. None is
-   a strong character.
+   on Hebrew words also shows those words large enough to read their points and accents.
+   Legibility is the goal, not any particular way of achieving it: a local HTML page in Taamey D,
+   an artifact, and an image such as a PNG or SVG are examples. In mixed-direction prose, the
+   first strong character of a line must be Latin; give Hebrew an English runway or its own RTL
+   table cell. A section sign and a backtick are neutral; an ASCII digit has a weak directional
+   type. None is a strong character.
 9. **Give the pointed-Hebrew font only to pointed Hebrew.** On a rendered page, `lang="hbo"`
    sets Taamey D at 140% so that points and accents are legible. Hebrew with no point or
    accent, such as a vowel's or accent's name in an English sentence, a template name, a strand
@@ -61,6 +78,19 @@ the repository-specific reference before writing. Load only the references neede
    pointed cells in `lang="hbo"`. Ben has asked for this on 2026-07-28, 2026-10-26 and 2026-11-08;
    `references/rendered-prose.md`, "Unpointed Hebrew keeps the surrounding font", gives his words
    and the one exception.
+10. **Never the noun "reading".** Name the concrete thing instead: a word, an atom, a chanted
+    word, a strand, a page, the qere. Above all, never call a pointing or a spelling a "reading",
+    especially at a ketiv/qere: the qere is often called "what is read", as against the ketiv,
+    "what is written", so "the ketiv reading" contradicts itself. The rule holds in every
+    register, chat included. The verb stays, and so does the noun for a public reading, as in
+    "the weekly Torah reading"; a quotation and the identifiers listed in
+    `references/terminology.md`, “Never the noun "reading"”, which also gives Ben's words, keep
+    it too. Prefer "word" or "atom" to "form" as well, except in a phrase such as "the ketiv form
+    of this word".
+11. **Use "unpointed ketiv" or "letter-only ketiv".** Never call unpointed Biblical Hebrew
+    "consonantal". Hebrew letters can represent vowel sounds even without points. Use
+    "consonantal" for a consonant sound or function. See `references/terminology.md`,
+    “Unpointed Hebrew”, for quotation practice.
 
 ## Load only the references the task needs
 

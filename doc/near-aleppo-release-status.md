@@ -1,6 +1,7 @@
 # Near-Aleppo release record
 
 State: executed 2026-10-12; release published and attachments verified
+Updates and later status: [near-aleppo-release-status-update.md](near-aleppo-release-status-update.md).
 
 Ben requested on 2026-10-12: "Let's make a Near-Aleppo release" and
 "Before we release, I will likely want to edit the release notes". Codex prepared

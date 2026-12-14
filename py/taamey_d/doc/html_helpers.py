@@ -1,4 +1,3 @@
-from taamey_d.doc.book_codes import *
 from taamey_d.doc import webfont
 
 

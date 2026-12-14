@@ -1428,5 +1428,398 @@
     "submission_status": "not-submitted",
     "application_status": "unapplied",
     "theme": "non-guttural ḥataf list completeness"
+  },
+  {
+    "id": "LEV-7-22-LOCATOR-BEN-20261213",
+    "case": "LEV-7-PARASHAH-LOCATOR",
+    "authority": {
+      "person": "Ben",
+      "date": "2026-12-13",
+      "source_agent": "Codex",
+      "source_thread_id": "01a27119-3487-7252-80bc-a0974dc5d695",
+      "quotation": "Yes, I approve all three wording corrections as proposed."
+    },
+    "status": "wording-correction-approved-by-Ben; submitted-in-issue-383; unapplied",
+    "source_base_commit": "89cb865729b0876f1fd32a8a3579eaec80b4fc0c",
+    "introduction_revision": 3087744,
+    "chapter_revision": {
+      "resolved_title": "ויקרא ז/טעמים",
+      "page_id": 236325,
+      "requested_title": "ויקרא_ז/טעמים",
+      "revision_id": 2990921,
+      "sha256": "be7b7ccc8d358f53dfdbb1a244f09fb53d4b3987274f3a9925fde8aef31279f5"
+    },
+    "current": {
+      "note": "Levit 7:22/0/0",
+      "quote": "גם כאן וגם להלן בפסוק כ\"ז (\"וַיְדַבֵּ֥ר... דַּבֵּ֛ר אֶל־בְּנֵ֥י יִשְׂרָאֵ֖ל לֵאמֹ֑ר הַמַּקְרִ֞יב אֶת־זֶ֤בַח שְׁלָמָיו֙...\")"
+    },
+    "changes": [
+      {
+        "before": "גם כאן וגם להלן בפסוק כ\"ז",
+        "after": "גם כאן וגם להלן בפסוק כ\"ח",
+        "purpose": "The second open section starts at Leviticus 7:28."
+      }
+    ],
+    "proposed_quotation": "גם כאן וגם להלן בפסוק כ\"ח (\"וַיְדַבֵּ֥ר... דַּבֵּ֛ר אֶל־בְּנֵ֥י יִשְׂרָאֵ֖ל לֵאמֹ֑ר הַמַּקְרִ֞יב אֶת־זֶ֤בַח שְׁלָמָיו֙...\")",
+    "current_label": "Doc-note wording at the audit snapshot",
+    "current_explanation": "Both here and below at verse 27 (\"וַיְדַבֵּ֥ר... דַּבֵּ֛ר אֶל־בְּנֵ֥י יִשְׂרָאֵ֖ל לֵאמֹ֑ר הַמַּקְרִ֞יב אֶת־זֶ֤בַח שְׁלָמָיו֙...\").",
+    "proposed_explanation": "Both here and below at verse 28 (\"וַיְדַבֵּ֥ר... דַּבֵּ֛ר אֶל־בְּנֵ֥י יִשְׂרָאֵ֖ל לֵאמֹ֑ר הַמַּקְרִ֞יב אֶת־זֶ֤בַח שְׁלָמָיו֙...\").",
+    "research_note": "NEXT-PASS-update.md",
+    "research_label": "Ben’s decision and source evidence",
+    "reasoning": "The second open section starts at Leviticus 7:28.",
+    "scope": "Approval covers the verse locator in the doc-note at Leviticus 7:22.",
+    "submission_status": "submitted",
+    "submission": {
+      "number": 383,
+      "url": "https://github.com/bdenckla/MAM-basics/issues/383",
+      "filed": "2026-12-13",
+      "created_at": "2026-12-13T21:14:06Z",
+      "read_back": "identical, 534 code points",
+      "authority": {
+        "person": "Ben",
+        "date": "2026-12-13",
+        "source_agent": "Codex",
+        "source_thread_id": "01a27119-3487-7252-80bc-a0974dc5d695",
+        "question": "Do you want me to open all three GitHub issues now?",
+        "quotation": "Yes, please"
+      }
+    },
+    "application_status": "unapplied"
+  },
+  {
+    "id": "DEUT-28-27-TET-BEN-20261213",
+    "case": "DESCRIPTION-DEUT-28-27",
+    "authority": {
+      "person": "Ben",
+      "date": "2026-12-13",
+      "source_agent": "Codex",
+      "source_thread_id": "01a27119-3487-7252-80bc-a0974dc5d695",
+      "quotation": "Yes, I approve all three wording corrections as proposed."
+    },
+    "status": "wording-correction-approved-by-Ben; submitted-in-issue-384; unapplied",
+    "source_base_commit": "89cb865729b0876f1fd32a8a3579eaec80b4fc0c",
+    "introduction_revision": 3087744,
+    "chapter_revision": {
+      "resolved_title": "דברים כח/טעמים",
+      "page_id": 236663,
+      "requested_title": "דברים_כח/טעמים",
+      "revision_id": 3079374,
+      "sha256": "f01802e5dad051f53f50e01af3f46f590d5257438a840681b2689a16f844aa9e"
+    },
+    "current": {
+      "note": "Deuter 28:27/2/0",
+      "quote": "משמע קרי=וּבַטְחֹרִ֔ים (חסר דגש באות תי\"ו) וכך במג\"ה"
+    },
+    "changes": [
+      {
+        "before": "חסר דגש באות תי\"ו",
+        "after": "חסר דגש באות טי\"ת",
+        "purpose": "The qere quoted in the doc-note has undageshed tet."
+      }
+    ],
+    "proposed_quotation": "משמע קרי=וּבַטְחֹרִ֔ים (חסר דגש באות טי\"ת) וכך במג\"ה",
+    "current_label": "Doc-note wording at the audit snapshot",
+    "current_explanation": "This implies qere וּבַטְחֹרִ֔ים (dagesh missing in tav), as also in Mikra'ot Gedolot Haketer.",
+    "proposed_explanation": "This implies qere וּבַטְחֹרִ֔ים (dagesh missing in tet), as also in Mikra'ot Gedolot Haketer.",
+    "research_note": "NEXT-PASS-update.md",
+    "research_label": "Ben’s decision and source evidence",
+    "reasoning": "The qere quoted in the doc-note has undageshed tet.",
+    "scope": "Approval covers the letter name in the missing-dagesh clause of the doc-note at Deuteronomy 28:27.",
+    "submission_status": "submitted",
+    "submission": {
+      "number": 384,
+      "url": "https://github.com/bdenckla/MAM-basics/issues/384",
+      "filed": "2026-12-13",
+      "created_at": "2026-12-13T21:14:49Z",
+      "read_back": "identical, 413 code points",
+      "authority": {
+        "person": "Ben",
+        "date": "2026-12-13",
+        "source_agent": "Codex",
+        "source_thread_id": "01a27119-3487-7252-80bc-a0974dc5d695",
+        "question": "Do you want me to open all three GitHub issues now?",
+        "quotation": "Yes, please"
+      }
+    },
+    "application_status": "unapplied"
+  },
+  {
+    "id": "GEN-36-13-MUNAH-BEN-20261213",
+    "case": "GEN-36-13",
+    "authority": {
+      "person": "Ben",
+      "date": "2026-12-13",
+      "source_agent": "Codex",
+      "source_thread_id": "01a27119-3487-7252-80bc-a0974dc5d695",
+      "quotation": "Yes, I approve all three wording corrections as proposed."
+    },
+    "status": "wording-correction-approved-by-Ben; submitted-in-issue-385; unapplied",
+    "source_base_commit": "89cb865729b0876f1fd32a8a3579eaec80b4fc0c",
+    "introduction_revision": 3087744,
+    "current": {
+      "claim": "ch3:L797",
+      "quote": "(ל!=אֵ֣לֶּ֣ה): טעם מרכא פעמיים באותיות אל\"ף ולמ\"ד"
+    },
+    "changes": [
+      {
+        "before": "טעם מרכא פעמיים באותיות אל\"ף ולמ\"ד",
+        "after": "טעם מונח פעמיים באותיות אל\"ף ולמ\"ד",
+        "purpose": "The displayed atom has two munaḥ marks. WLC 4.22 encodes the same two marks. Avi already applied the doc-note correction in revision 3099490."
+      }
+    ],
+    "proposed_quotation": "(ל!=אֵ֣לֶּ֣ה): טעם מונח פעמיים באותיות אל\"ף ולמ\"ד",
+    "current_label": "Introduction wording at the audit snapshot",
+    "current_explanation": "The Leningrad Codex unexpectedly has אֵ֣לֶּ֣ה: merkha twice, on alef and lamed.",
+    "proposed_explanation": "The Leningrad Codex unexpectedly has אֵ֣לֶּ֣ה: munaḥ twice, on alef and lamed.",
+    "research_note": "NEXT-PASS-update.md",
+    "research_label": "Ben’s decision and source evidence",
+    "reasoning": "The displayed atom has two munaḥ marks. WLC 4.22 encodes the same two marks. Avi already applied the doc-note correction in revision 3099490.",
+    "scope": "Approval covers the accent name in the Introduction’s Genesis 36:13 entry.",
+    "submission_status": "submitted",
+    "submission": {
+      "number": 385,
+      "url": "https://github.com/bdenckla/MAM-basics/issues/385",
+      "filed": "2026-12-13",
+      "created_at": "2026-12-13T21:15:03Z",
+      "read_back": "identical, 675 code points",
+      "authority": {
+        "person": "Ben",
+        "date": "2026-12-13",
+        "source_agent": "Codex",
+        "source_thread_id": "01a27119-3487-7252-80bc-a0974dc5d695",
+        "question": "Do you want me to open all three GitHub issues now?",
+        "quotation": "Yes, please"
+      }
+    },
+    "application_status": "unapplied"
+  },
+  {
+    "id": "PS-53-6-LETTER-NAME-BEN-20261213",
+    "case": "PS-53-6-LETTER-NAME",
+    "authority": {
+      "person": "Ben",
+      "date": "2026-12-13",
+      "source_agent": "Codex",
+      "source_thread_id": "01a2714d-2eb4-7f82-903d-e98fcdb3b956",
+      "quotation": "Yes, I approve of all of those actions"
+    },
+    "status": "confirmation-request-approved-by-Ben; submitted-in-issue-386; unapplied",
+    "source_base_commit": "89cb865729b0876f1fd32a8a3579eaec80b4fc0c",
+    "chapter_revision": {
+      "resolved_title": "תהלים נג/טעמים",
+      "page_id": 238458,
+      "requested_title": "תהלים_נג/טעמים",
+      "revision_id": 2988205,
+      "sha256": "5014f90c822d1a85caf69fc737c5700360ae598b60ca58b0e8e98b43574c7969"
+    },
+    "current": {
+      "note": "Psalms 53:6/2/0",
+      "quote": "בכתר ובכתי\"ל סימן העולה תלוי בין האותיות יו\"ד ורי\"ש (וכן אצל דותן וברויאר ומג\"ה)."
+    },
+    "changes": [
+      {
+        "before": "יו\"ד ורי\"ש",
+        "after": "יו\"ד וה\"א האחרונה",
+        "purpose": "Name the likely intended gap identified by the two encoded positions, subject to confirmation."
+      }
+    ],
+    "proposed_quotation": "בכתר ובכתי\"ל סימן העולה תלוי בין האותיות יו\"ד וה\"א האחרונה (וכן אצל דותן וברויאר ומג\"ה).",
+    "current_label": "Doc-note wording at the audit snapshot",
+    "current_explanation": "The doc-note places the oleh mark between yod and resh in the Aleppo and Leningrad Codices and reports the same placement in editions by Dotan and Breuer and in Mikra'ot Gedolot Haketer.",
+    "proposed_explanation": "The proposed clause names yod and the final he. Avi is asked to confirm that the description fits both codices and all three cited editions.",
+    "research_note": "NEXT-PASS-update.md",
+    "research_label": "Ben’s decision and source evidence",
+    "reasoning": "Revision 2715106 adds the clause while changing the encoded position from the final he to yod. The Introduction's Aleppo quotation encodes the mark on the final he. The placement in both codices and the three cited editions still needs confirmation.",
+    "scope": "Approval covers asking Avi to verify the placement and offering the wording for use if the placement is confirmed.",
+    "submission_status": "submitted",
+    "submission": {
+      "number": 386,
+      "url": "https://github.com/bdenckla/MAM-basics/issues/386",
+      "filed": "2026-12-13",
+      "created_at": "2026-12-13T21:43:40Z",
+      "read_back": "identical, 803 code points",
+      "authority": {
+        "person": "Ben",
+        "date": "2026-12-13",
+        "source_agent": "Codex",
+        "source_thread_id": "01a2714d-2eb4-7f82-903d-e98fcdb3b956",
+        "quotation": "Yes, I approve of all of those actions"
+      }
+    },
+    "application_status": "unapplied",
+    "proposed_label": "Proposed wording, pending confirmation from Avi"
+  },
+  {
+    "id": "DESCRIPTION-NUM-22-23-BEN-20261213",
+    "case": "DESCRIPTION-NUM-22-23",
+    "authority": {
+      "person": "Ben",
+      "date": "2026-12-13",
+      "source_agent": "Codex",
+      "source_thread_id": "01a2714d-2eb4-7f82-903d-e98fcdb3b956",
+      "quotation": "Yes, I approve of all of those actions"
+    },
+    "status": "wording-correction-approved-by-Ben; submitted-in-issue-387; unapplied",
+    "source_base_commit": "89cb865729b0876f1fd32a8a3579eaec80b4fc0c",
+    "introduction_revision": 3087744,
+    "chapter_revision": {
+      "resolved_title": "במדבר כב/טעמים",
+      "page_id": 236494,
+      "requested_title": "במדבר_כב/טעמים",
+      "revision_id": 2990907,
+      "sha256": "9af521f6aa4802ff4d917d0bc91e3b48b7ca5c82dec79fb56cbccf85fe47e7d3"
+    },
+    "current": {
+      "claim": "ch3:L1008",
+      "quote": "(ל!=מִן־הַדֶ֔רֶךְ): חסר דגש באות בי\"ת"
+    },
+    "changes": [
+      {
+        "before": "(ל!=",
+        "after": "(ל?!=",
+        "purpose": "Preserve the doc-note's uncertainty about Leningrad."
+      },
+      {
+        "before": "חסר דגש באות בי\"ת",
+        "after": "חסר דגש באות דל\"ת? לפי הערת הנוסח לפסוק, ניתן להבחין בנקודת דגש מטושטשת בצילום.",
+        "purpose": "Name dalet and attribute the blurred-dot report to the doc-note."
+      }
+    ],
+    "proposed_quotation": "(ל?!=מִן־הַדֶ֔רֶךְ): חסר דגש באות דל\"ת? לפי הערת הנוסח לפסוק, ניתן להבחין בנקודת דגש מטושטשת בצילום.",
+    "current_label": "Introduction entry wording at the audit snapshot",
+    "current_explanation": "The Introduction gives its Leningrad quotation and says that dagesh is missing in bet.",
+    "proposed_explanation": "The entry names dalet, marks the possible absence of dagesh as uncertain, and attributes the report of a blurred dot in the photograph to the doc-note.",
+    "research_note": "NEXT-PASS-update.md",
+    "research_label": "Ben’s decision and source evidence",
+    "reasoning": "The quoted chanted word has no bet. The note adds doubt and reports a blurred dot in revision 2947571, then names dalet in revision 2947628. The photograph remains unverified in this review.",
+    "scope": "Approval covers the proposed wording for this Introduction entry.",
+    "submission_status": "submitted",
+    "submission": {
+      "number": 387,
+      "url": "https://github.com/bdenckla/MAM-basics/issues/387",
+      "filed": "2026-12-13",
+      "created_at": "2026-12-13T21:43:51Z",
+      "read_back": "identical, 656 code points",
+      "authority": {
+        "person": "Ben",
+        "date": "2026-12-13",
+        "source_agent": "Codex",
+        "source_thread_id": "01a2714d-2eb4-7f82-903d-e98fcdb3b956",
+        "quotation": "Yes, I approve of all of those actions"
+      }
+    },
+    "application_status": "unapplied"
+  },
+  {
+    "id": "SONG-2-17-ACCENT-NAME-BEN-20261213",
+    "case": "SONG-2-17-ACCENT-NAME",
+    "authority": {
+      "person": "Ben",
+      "date": "2026-12-13",
+      "source_agent": "Codex",
+      "source_thread_id": "01a2714d-2eb4-7f82-903d-e98fcdb3b956",
+      "quotation": "Yes, I approve of all of those actions"
+    },
+    "status": "wording-correction-approved-by-Ben; submitted-in-issue-388; unapplied",
+    "source_base_commit": "89cb865729b0876f1fd32a8a3579eaec80b4fc0c",
+    "introduction_revision": 3087740,
+    "chapter_revision": {
+      "resolved_title": "שיר השירים ב/טעמים",
+      "page_id": 239149,
+      "requested_title": "שיר השירים_ב/טעמים",
+      "revision_id": 2988377,
+      "sha256": "f73fbf19356b740c66abc268829d19cd30d1905af5557207cbc6ed427a608525"
+    },
+    "current": {
+      "note": "Song of Songs 2:17/2/0",
+      "quote": "א!=דְּמֵה־לְךָ (חסר טעם הפשטא)"
+    },
+    "changes": [
+      {
+        "before": "חסר טעם הפשטא",
+        "after": "חסר טעם הקדמא",
+        "purpose": "Name the qadma encoded in MAM body text and named in the following clause."
+      }
+    ],
+    "proposed_quotation": "א!=דְּמֵה־לְךָ (חסר טעם הקדמא)",
+    "current_label": "Doc-note wording at the audit snapshot",
+    "current_explanation": "The doc-note quotes Aleppo and describes the missing accent as pashta.",
+    "proposed_explanation": "The doc-note quotes Aleppo and describes the missing accent as qadma.",
+    "research_note": "NEXT-PASS-update.md",
+    "research_label": "Ben’s decision and source evidence",
+    "reasoning": "MAM body text encodes qadma on final kaf. The doc-note's statement about Breuer and the Introduction's description both name qadma. The manuscript mark remains unverified in this review.",
+    "scope": "Approval covers the proposed wording for this doc-note.",
+    "submission_status": "submitted",
+    "submission": {
+      "number": 388,
+      "url": "https://github.com/bdenckla/MAM-basics/issues/388",
+      "filed": "2026-12-13",
+      "created_at": "2026-12-13T21:43:55Z",
+      "read_back": "identical, 449 code points",
+      "authority": {
+        "person": "Ben",
+        "date": "2026-12-13",
+        "source_agent": "Codex",
+        "source_thread_id": "01a2714d-2eb4-7f82-903d-e98fcdb3b956",
+        "quotation": "Yes, I approve of all of those actions"
+      }
+    },
+    "application_status": "unapplied"
+  },
+  {
+    "id": "SHARED-EXPLANATIONS-SONG-4-16-BEN-20261213",
+    "case": "SHARED-EXPLANATIONS-SONG-4-16",
+    "authority": {
+      "person": "Ben",
+      "date": "2026-12-13",
+      "source_agent": "Codex",
+      "source_thread_id": "01a2714d-2eb4-7f82-903d-e98fcdb3b956",
+      "quotation": "Yes, I approve of all of those actions"
+    },
+    "status": "wording-correction-approved-by-Ben; submitted-in-issue-389; unapplied",
+    "source_base_commit": "89cb865729b0876f1fd32a8a3579eaec80b4fc0c",
+    "introduction_revision": 3087756,
+    "chapter_revision": {
+      "resolved_title": "שיר השירים ד/טעמים",
+      "page_id": 239157,
+      "requested_title": "שיר השירים_ד/טעמים",
+      "revision_id": 2988379,
+      "sha256": "bf1162581eb883018c46152d265ab0d4b35bef88ba00742566f8dc6082514ac7"
+    },
+    "current": {
+      "claim": "ch4:L537",
+      "quote": "(ל=יִזְל֣וּ): אין דגש בלמד"
+    },
+    "changes": [
+      {
+        "before": "אין דגש בלמד",
+        "after": "אין דגש בזי\"ן",
+        "purpose": "Name the letter on which MAM body text has dagesh."
+      }
+    ],
+    "proposed_quotation": "(ל=יִזְל֣וּ): אין דגש בזי\"ן",
+    "current_label": "Introduction entry wording at the audit snapshot",
+    "current_explanation": "The Introduction gives its Leningrad quotation and says there is no dagesh in lamed.",
+    "proposed_explanation": "The Introduction gives the same quotation and names zayin as the letter without dagesh.",
+    "research_note": "NEXT-PASS-update.md",
+    "research_label": "Ben’s decision and source evidence",
+    "reasoning": "The Introduction and the doc-note give the same Leningrad quotation. The literal difference between that quotation and MAM body text is dagesh in zayin. The manuscript pointing remains unverified in this review.",
+    "scope": "Approval covers the proposed wording for this Introduction entry.",
+    "submission_status": "submitted",
+    "submission": {
+      "number": 389,
+      "url": "https://github.com/bdenckla/MAM-basics/issues/389",
+      "filed": "2026-12-13",
+      "created_at": "2026-12-13T21:44:00Z",
+      "read_back": "identical, 445 code points",
+      "authority": {
+        "person": "Ben",
+        "date": "2026-12-13",
+        "source_agent": "Codex",
+        "source_thread_id": "01a2714d-2eb4-7f82-903d-e98fcdb3b956",
+        "quotation": "Yes, I approve of all of those actions"
+      }
+    },
+    "application_status": "unapplied"
   }
 ]

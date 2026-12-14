@@ -1,6 +1,6 @@
 """Account for the finite all-book evidence using explicit contextual decisions."""
 
-from collections import Counter, defaultdict
+from collections import Counter
 
 from intro_doc_audit import audit, next_pass, review
 

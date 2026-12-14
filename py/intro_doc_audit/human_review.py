@@ -880,7 +880,7 @@ def render_page(cases, reviewed, applied_note, sources, published):
         (
             "tracked",
             "Already tracked",
-            "These discrepancies are recorded in issues #305–307.",
+            "These cases have their own GitHub issues.",
         ),
     ):
         entries = [

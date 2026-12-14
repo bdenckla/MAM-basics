@@ -31,13 +31,13 @@ the image's pixels, measured at the level-1 threshold, 135.
 
 from concrete_transcription import ct_geometry as ctg
 from concrete_transcription.ct_signs import GROUPS as _GROUPS_1
-from concrete_transcription.ct_signs import (
+from concrete_transcription.ct_signs import (  # noqa: F401
     CLUSTERS,
     JUDGMENTS,
     PART_NAMES,
     SHORT,
     STROKE_REGION,
-)  # noqa: F401
+)
 from concrete_transcription.ct_signs2 import STROKE as _STROKE_2
 
 # Ben's stroke as draft 2 fitted it, its start round.

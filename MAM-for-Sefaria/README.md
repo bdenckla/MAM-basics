@@ -35,6 +35,15 @@ a maqaf. The files under `csv-ajf/` have the ketiv first throughout.
 
 Questions? Email maintainer@miqra.simplelogin.com.
 
+## Releases
+
+Sefaria takes this product from releases of MAM-basics tagged `mam-for-sefaria-YYYY-MM-DD`,
+each with one attachment, `MAM-for-Sefaria.zip`, holding the files under `csv/`.
+[doc/mam-for-sefaria-release.md](../doc/mam-for-sefaria-release.md) gives the procedure.
+The earlier releases, from 2023 to 2025, were made in
+[`bdenckla/MAM-for-Sefaria`](https://github.com/bdenckla/MAM-for-Sefaria/releases),
+before this product moved into MAM-basics on 2026-09-06.
+
 ## Meteg after silluq
 
 When MAM’s source annotation identifies silluq before a later meteg, the Sefaria

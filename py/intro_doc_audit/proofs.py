@@ -1,6 +1,5 @@
 """Independent raw-cache checks for selected findings, with literal codepoints."""
 
-import json
 import re
 import unicodedata
 
