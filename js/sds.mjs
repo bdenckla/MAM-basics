@@ -68,7 +68,10 @@ defineTemplates([
 ], ["1"], "text", {fields: ["1"]});
 defineTemplates(["נוסח", SILLUQ], ["1", "2"], "text", {fields: ["1"]});
 defineTemplates(["מ:הערה-2"], ["1", "2", "3"], "text", {fields: ["1"]});
-defineTemplates(["כו״ק", "קו״כ"], ["1", "2"], "text", {fields: ["2"]});
+defineTemplates(["כו״ק"], ["1", "2"], "text", {
+  optional: ["כתיב מנוקד", "מקורות"], fields: ["2"],
+});
+defineTemplates(["קו״כ"], ["1", "2"], "text", {fields: ["2"]});
 defineTemplates(["מ:כו״ק מיוחד"], ["1", "2", "סוג"], "text", {fields: ["2"]});
 defineTemplates(["מ:קו״כ-אם-2"], ["1", "2", "3"], "choice", {
   optional: ["מקורות", "סוג"], fields: ["1", "3"],

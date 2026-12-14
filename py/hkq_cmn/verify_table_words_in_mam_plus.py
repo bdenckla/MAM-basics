@@ -6,6 +6,7 @@ import re
 
 from mb_cmn import bib_locales
 from mb_cmn.hebrew_points import RAFE
+from mb_cmn.template_names import POINTED_KETIV
 from mb_cmn.uni_denorm import give_std_mark_order as to_mam_mark_order
 from hkq_cmn.extract_docx_notes import standard_book_name
 from hkq_cmn.hebrew_text_tokens import HEBREW_TOKEN_CHAR_CLASS
@@ -363,6 +364,17 @@ def verify_table_words_in_mam_plus(
             )
         if (verse, word) in KNOWN_DOCX_WORD_NOT_WRAPPED_IN_MPU_VERSE:
             supported_qere_wrapper = None
+        # An ordinary ketiv-first call can retain the pointed ketiv outside
+        # the verse projection. Verify that form at the row's own verse.
+        stored_ketiv = [
+            arg["argument_text"]
+            for arg in matching_template_args
+            if arg["argument_key"] == POINTED_KETIV
+        ]
+        if stored_ketiv and expected_file not in hit_files:
+            hit_files.append(expected_file)
+            hit_files.sort()
+            found_in_any = True
         matching_mpu_surface_words = matching_mpu_surface_words_in_verse_text(
             expected_verse_text,
             surface_match_word,
@@ -387,11 +399,13 @@ def verify_table_words_in_mam_plus(
             "found_via_known_docx_mpu_word": found_via_known_docx_mpu_word,
             "hit_files": hit_files,
         }
+        if stored_ketiv:
+            report_row["matching_stored_pointed_ketiv"] = stored_ketiv
         row_reports.append(report_row)
 
         if not found_in_any:
             missing_any.append(report_row)
-        if not found_in_expected:
+        if not found_in_expected and not stored_ketiv:
             missing_mpu_verse_text.append(report_row)
         if supported_qere_wrapper is not None:
             supported_qere_wrapper_rows.append(report_row)

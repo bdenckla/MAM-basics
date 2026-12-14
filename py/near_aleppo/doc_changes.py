@@ -901,11 +901,10 @@ def _pointed_ketiv(numbers):
         _heading(POINTED_KETIV),
         mb_html.para(
             [
-                "Near-Aleppo supplies a pointed ketiv for every paired ketiv/qere "
-                "entry it retains: ",
+                "Near-Aleppo supplies a pointed ketiv for all ",
                 numbers.fig("pointed_ketiv_templates"),
-                " entries. In the example edition, the pointed ketiv is the main "
-                "text and the pointed qere appears above it.",
+                " ordinary ketiv/qere pairs it retains. In the example edition, the "
+                "pointed ketiv is the main text and the pointed qere appears above it.",
             ]
         ),
         mb_html.para(

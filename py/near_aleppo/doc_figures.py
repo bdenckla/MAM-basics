@@ -912,7 +912,7 @@ def _silence(corpus):
                     "family": held[0]["tmpl_name"],
                     "value": value,
                     "placement": placement,
-                    "params": held[0]["tmpl_params"],
+                    "template": held[0],
                 }
             )
     rows = list(phase6_flags._SILENCE_SITES)
@@ -921,8 +921,7 @@ def _silence(corpus):
             row
             for row in rows
             if row[0] == site["verse"]
-            and row[1] == site["family"]
-            and site["params"].get(row[2]) == row[3]
+            and phase6_flags.matches_silence_site(site["template"], row)
             and row[4] == site["placement"]
         ]
         if len(matches) != 1:

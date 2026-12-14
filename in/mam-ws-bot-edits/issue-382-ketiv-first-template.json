@@ -1,0 +1,17 @@
+{
+  "summary": "תיעוד פרמטרים אופציונליים לכתיב מנוקד ולמקורות הקרי",
+  "edit-kind": "explicit-replacement",
+  "pages": {
+    "ketiv-first-template": {
+      "title": "תבנית:כו\"ק",
+      "base-revid": 418657,
+      "edits": [
+        {
+          "old": "{{צבע גופן|אפור|{{{1}}}}} {{{2}}}",
+          "new": "{{צבע גופן|אפור|{{{1}}}}} {{{2}}}<noinclude>\n<templatedata>\n{\n  \"description\": \"הצגת הכתיב ללא ניקוד ואחריו הקרי המנוקד\",\n  \"params\": {\n    \"1\": {\n      \"label\": \"כתיב לא מנוקד\",\n      \"description\": \"הכתיב המוצג באפור\",\n      \"type\": \"string\",\n      \"required\": true\n    },\n    \"2\": {\n      \"label\": \"קרי מנוקד\",\n      \"description\": \"הקרי המוצג אחרי הכתיב\",\n      \"type\": \"string\",\n      \"required\": true\n    },\n    \"כתיב מנוקד\": {\n      \"description\": \"הכתיב המנוקד המלא, לתיעוד\",\n      \"type\": \"string\"\n    },\n    \"מקורות\": {\n      \"description\": \"סימני המקורות לקרי, לתיעוד\",\n      \"type\": \"string\"\n    }\n  },\n  \"paramOrder\": [\n    \"1\",\n    \"2\",\n    \"כתיב מנוקד\",\n    \"מקורות\"\n  ],\n  \"format\": \"inline\"\n}\n</templatedata>\n</noinclude>",
+          "comment": "Declare and document the two optional fields."
+        }
+      ]
+    }
+  }
+}

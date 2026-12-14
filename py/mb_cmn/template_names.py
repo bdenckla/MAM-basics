@@ -27,6 +27,15 @@ Names with no quote mark are spelled identically in both representations.
 # as well as here; see the quote-mark note above for how each name is spelled.
 INVERTED_NUN = "מ:נו״ן הפוכה"
 TRIVIAL_QERE = "מ:קו״כ-אם-2"
+POINTED_KETIV = "כתיב מנוקד"
+QERE_SOURCES = "מקורות"
+KETIV_FIRST_PARAM_ORDERS = (
+    ("1", "2"),
+    ("1", "2", POINTED_KETIV),
+    ("1", "2", QERE_SOURCES),
+    ("1", "2", POINTED_KETIV, QERE_SOURCES),
+    ("1", "2", QERE_SOURCES, POINTED_KETIV),
+)
 QAMATS_VARIANT = "מ:קמץ"
 DUAL_CANTILLATION = "מ:כפול"
 STRESS_HELPER_TMPL_NAMES = frozenset(("מ:דחי", "מ:צינור"))
@@ -232,7 +241,10 @@ CURRENT_PLUS_PARAM_POLICY = {
         name: (frozenset(), frozenset({"1"}))
         for name in _OPTIONAL_PARAM1_PLUS_TEMPLATES
     },
-    "כו״ק": (frozenset({"1", "2"}), frozenset({"1", "2"})),
+    "כו״ק": (
+        frozenset({"1", "2"}),
+        frozenset({"1", "2", POINTED_KETIV, QERE_SOURCES}),
+    ),
     "קו״כ": (frozenset({"1", "2"}), frozenset({"1", "2"})),
     "מ:כו״ק מיוחד": (
         frozenset({"1", "2", "סוג"}),
@@ -240,7 +252,7 @@ CURRENT_PLUS_PARAM_POLICY = {
     ),
     TRIVIAL_QERE: (
         frozenset({"1", "2", "3"}),
-        frozenset({"1", "2", "3", "מקורות", "סוג"}),
+        frozenset({"1", "2", "3", QERE_SOURCES, "סוג"}),
     ),
     "כתיב ולא קרי": (
         frozenset({"1", "2"}),
@@ -330,6 +342,12 @@ def validate_current_plus_template(tmpl):
             f"required {sorted(required)!r}, allowed {sorted(allowed)!r}, "
             f"got {sorted(actual)!r}"
         )
+    if name == "כו״ק":
+        for key in (POINTED_KETIV, QERE_SOURCES):
+            if key in params and (
+                not isinstance(params[key], str) or not params[key].strip()
+            ):
+                raise ValueError(f"{name!r} parameter {key!r} must be nonempty text")
     if name == SILLUQ_BEFORE_METEG:
         from mb_cmn.silluq_before_meteg import validate_silluq_before_meteg
 

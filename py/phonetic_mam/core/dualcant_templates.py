@@ -5,12 +5,12 @@ never treats those parameters as Scripture. Current dual templates are direct EP
 elements. A nested dual template requires a separately reviewed traversal policy.
 """
 
-from mb_cmn import ws_tmpl2
+from mb_cmn import template_names, ws_tmpl2
 
 # Exact parameter identities, in the input order used by the existing pipeline.
 # validate_template raises on any template name or parameter identity not listed here.
 _SHAPES = {
-    "כו״ק": (("1", "2"),),
+    "כו״ק": template_names.KETIV_FIRST_PARAM_ORDERS,
     "מ:אות-ג": (("1",),),
     "מ:אות-מיוחדת-במילה": (("1", "2", "3", "4", "5"),),
     "מ:אות-ק": (("1",),),

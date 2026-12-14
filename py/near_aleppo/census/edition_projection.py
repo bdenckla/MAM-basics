@@ -15,6 +15,7 @@ rather than having its new child treated as not-Scripture by omission.
 """
 
 from mb_cmn import ws_tmpl2 as wtp
+from mb_cmn.template_names import KETIV_FIRST_PARAM_ORDERS, POINTED_KETIV
 
 EDITION_SEPARATOR_TEMPLATE_NAMES = {
     "ר0",
@@ -119,7 +120,7 @@ _EDITION_KEYSETS = {
     "מ:צינור": _keysets(("1", "2")),
     "מ:קמץ": _keysets(("ד", "ס")),
     "מ:כפול": _keysets(("א", "ב", "כפול")),
-    "כו״ק": _keysets(("1", "2")),
+    "כו״ק": _keysets(*KETIV_FIRST_PARAM_ORDERS),
     "קו״כ": _keysets(("1", "2")),
     "מ:כו״ק מיוחד": _keysets(("1", "2", "סוג")),
     "מ:קו״כ-אם": _keysets(),  # never met in the EP column
@@ -197,6 +198,12 @@ def edition_parameter_keys_for(name, available, *, overrides=None):
             f"Template {name!r} has parameters {sorted(available)}, which is not one "
             f"of its measured key sets {sorted(sorted(one) for one in keysets)}"
         )
+    if (
+        name == "כו״ק"
+        and POINTED_KETIV in available
+        and not (overrides and name in overrides)
+    ):
+        keys = (POINTED_KETIV,)
     missing = [key for key in keys if key not in available]
     if missing:
         raise AssertionError(

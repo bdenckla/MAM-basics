@@ -2046,6 +2046,14 @@ infrastructure has changed enough to make them misleading examples:
   `.novc/mam-ws-bot-intro-runs/20261210-125106-387785-0500/` and
   `.novc/mam-ws-bot-intro-runs/20261210-125112-402616-0500/`.
 
+## 2026-12-14 — Use ordinary ketiv/qere at Jeremiah 51:9, Ezekiel 27:6 and Psalms 18:51
+
+- **Decision:** Ben approved option 1A for [MAM-basics issue 382](https://github.com/bdenckla/MAM-basics/issues/382). The ordinary ketiv-first template keeps the unpointed ketiv and pointed qere in its existing positional fields. The two named fields record the pointed ketiv and the qere source.
+- **Template:** [Revision 3108299](https://he.wikisource.org/w/index.php?title=%D7%AA%D7%91%D7%A0%D7%99%D7%AA%3A%D7%9B%D7%95%22%D7%A7&diff=3108299&oldid=418657) declared the optional fields in TemplateData. The bot verified the saved source byte for byte. The transcluded wikitext is identical to the base.
+- **Chapter edits:** [Jeremiah 51:9](https://he.wikisource.org/w/index.php?title=%D7%99%D7%A8%D7%9E%D7%99%D7%94%D7%95_%D7%A0%D7%90%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3108304&oldid=3007125), [Ezekiel 27:6](https://he.wikisource.org/w/index.php?title=%D7%99%D7%97%D7%96%D7%A7%D7%90%D7%9C_%D7%9B%D7%96%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3108306&oldid=3007130), [Psalms 18:51](https://he.wikisource.org/w/index.php?title=%D7%AA%D7%94%D7%9C%D7%99%D7%9D_%D7%99%D7%97%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3108307&oldid=3007144). Each edit moved the three exact forms and the existing source label into their new fields. Ezekiel 27:6 still has the sof pasuq outside the template.
+- **Verification:** The two dry runs found the intended template and the three intended chapters. The chapter run produced the same edited texts as its dry run. The automatic download confirmed the three new chapter revisions and regenerated their parser-stage and MAM-parsed plus files. All 36 special pages were fetched and their tracked mirror had no diff.
+- **JSON files:** [Template edit](../../in/mam-ws-bot-edits/issue-382-ketiv-first-template.json), [chapter edits](../../in/mam-ws-bot-edits/issue-382-ordinary-ketiv-qere.json) and [chapter selector](../../in/mam-ws-bot-edits/issue-382-chapter-selector.json).
+
 ## How to look up the original code
 
 All old versions live in the predecessor repo, `bdenckla/trope`. No forest keeps a clone of it

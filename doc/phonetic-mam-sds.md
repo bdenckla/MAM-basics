@@ -100,9 +100,9 @@ gives the annotatable fields of the templates that carry Scripture.
 | Good ending, found only in a book's `good_ending_plus`, outside the verses | The text, parameter `1` |
 
 The same policy applies within eligible branches and targets. Columns C and D,
-note bodies, metadata, ordinary ketiv, the combined cantillation form and
-the unpointed trivial ketiv pass through verbatim. The recognized template
-names and parameter keys follow the current MAM-parsed-plus schema.
+note bodies, metadata, both ordinary ketiv fields, the combined cantillation
+form and the unpointed trivial ketiv pass through verbatim. The recognized
+template names and parameter keys follow the current MAM-parsed-plus schema.
 
 ### Sidecar input
 

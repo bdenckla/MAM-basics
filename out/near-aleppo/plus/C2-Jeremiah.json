@@ -15944,11 +15944,11 @@
             [],
             [
               {
-                "tmpl_name": "מ:קו״כ-אם-2",
+                "tmpl_name": "כו״ק",
                 "tmpl_params": {
-                  "1": "רִפִּ֤אֿנוּ",
-                  "2": "רפאנו",
-                  "3": "רִפִּ֤ינוּ",
+                  "1": "רפאנו",
+                  "2": "רִפִּ֤ינוּ",
+                  "כתיב מנוקד": "רִפִּ֤אֿנוּ",
                   "מקורות": "ל-קרי",
                   "flagged-not-applied": "MAM's apparatus does not say whether the codex has a qere note here"
                 }

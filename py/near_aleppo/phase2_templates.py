@@ -8,12 +8,10 @@ selects (``py/near_aleppo/census/edition_projection.py``), called the selected
 parameter below: ``ד`` of
 ``מ:קמץ``, ``1`` of ``מ:דחי`` and ``מ:צינור``, ``כפול`` of ``מ:כפול``, ``1`` of
 ``נוסח`` and ``מ:הערה-2``, the pointed qere of the ordinary ketiv/qere families,
-and the pointed ketiv, parameter ``1``, of ``מ:קו״כ-אם-2``. Where phase 5 adds the
-pointed ketiv MAM's notes give to one of the ordinary families, in
-POINTED_KETIV_PARAMETER, that parameter is the family's selected parameter instead.
-The projection reads MAM's text, which never has it, so the dataset's selection
-differs from the projection's there. Every walk after phase 2 asks selected_keys
-which parameters are selected rather than reading the rule table.
+and the pointed ketiv, parameter ``1``, of ``מ:קו״כ-אם-2``. The
+POINTED_KETIV_PARAMETER is the selected branch wherever MAM supplies it in
+``כו״ק`` or a later phase adds it to an ordinary pair. Every walk after phase 2
+asks selected_keys which parameters are selected rather than reading the rule table.
 
 What happens to the other, unselected parameters depends on the template:
 
@@ -54,6 +52,8 @@ checked in its own context too.
 from collections import Counter
 from typing import NamedTuple
 
+from mb_cmn.template_names import KETIV_FIRST_PARAM_ORDERS
+from mb_cmn.template_names import POINTED_KETIV as POINTED_KETIV_PARAMETER
 from py_misc import orphan_marks
 
 PASEQ = "\N{HEBREW PUNCTUATION PASEQ}"
@@ -102,11 +102,7 @@ _KEPT_LARGE_LETTER_VERSE = ("A5-Deuter", "32", "6")
 
 _UNSELECTED = " (unselected parameter)"
 
-# The pointed ketiv that MAM's notes give, which phase5_readings.py adds after MAM's
-# parameters to a template of POINTED_KETIV_FAMILIES, and which is then that template's
-# selected parameter. The added parameter is named explicitly in Hebrew below.
-POINTED_KETIV_PARAMETER = "כתיב מנוקד"
-# The ordinary ketiv/qere families, whose parameter 1 is the consonantal ketiv and
+# The ordinary ketiv/qere families, whose parameter 1 is the unpointed ketiv and
 # whose parameter 2, the pointed qere, is selected where they lack the pointed ketiv.
 POINTED_KETIV_FAMILIES = ("כו״ק", "קו״כ", "מ:כו״ק מיוחד")
 # The two evidence flags, which phase6_flags.py adds as the last parameter of a note or
@@ -157,7 +153,7 @@ _RULES = {
     "מ:כפול": _Rule(_DISSOLVE, ("כפול",), _keysets(("א", "ב", "כפול"))),
     "נוסח": _Rule(_KEEP_NOTE, ("1",), _keysets(("1", "2"))),
     "מ:הערה-2": _Rule(_KEEP_NOTE, ("1",), _keysets(("1", "2", "3"))),
-    "כו״ק": _Rule(_KEEP_KQ, ("2",), _keysets(("1", "2")), ("1",)),
+    "כו״ק": _Rule(_KEEP_KQ, ("2",), _keysets(*KETIV_FIRST_PARAM_ORDERS), ("1",)),
     "קו״כ": _Rule(_KEEP_KQ, ("2",), _keysets(("1", "2")), ("1",)),
     "מ:כו״ק מיוחד": _Rule(_KEEP_KQ, ("2",), _keysets(("1", "2", "סוג")), ("1",)),
     "מ:קו״כ-אם-2": _Rule(
