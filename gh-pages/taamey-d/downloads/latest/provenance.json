@@ -5,8 +5,8 @@
       "members": [
         {
           "path": "Taamey-D/font-m-TaD/Taamey_D-nofea.sym.sfd",
-          "sha256": "5bbf20636009ddd3dcfef6695917ca1823aaed20946f4c6c10e8f98fd79f4e56",
-          "size": 181413
+          "sha256": "00c7516e1819b68fe76398fc77516e07f2c87684a64694770b194d9a4f992ab0",
+          "size": 180263
         },
         {
           "path": "Taamey-D/font-m-TaD/Taamey_D.sym.fea",
@@ -35,12 +35,12 @@
         },
         {
           "path": "py/taamey_d_build/fill_in_template.py",
-          "sha256": "2713decbe7b2be4879226be92c36b0626204f54fcd7598d7a8ea2a073219f577",
-          "size": 15833
+          "sha256": "a4832b37769c45f62db6c88f77952562ec338a74cb6e2a6e19e6afaf97c29a20",
+          "size": 15499
         },
         {
           "path": "py/taamey_d_build/font_version.py",
-          "sha256": "c001db634c6dd7762e47994d21ccc528938c4115c177fcc36f71ff5ed4a7c094",
+          "sha256": "0c35288c9059cc7e84ca29f5a8617b40c644908a143dc342e0626556badf0a42",
           "size": 315
         },
         {
@@ -49,26 +49,26 @@
           "size": 1974
         }
       ],
-      "sha256": "5ea91d98b874f3ec3503c86df85f1244fe78003e69ae937db228988e3259a188",
-      "size": 77742
+      "sha256": "a224e175e1be5952e26fb4862da660e98faa42a52c18679cb29cb18b6f56bcc4",
+      "size": 77437
     },
     "Taamey_D.zip": {
       "member_count": 5,
       "members": [
         {
           "path": "Taamey_D/Taamey_D.ttf",
-          "sha256": "898a2952ae547ed90bb37077161e5b968de9f4a708989bed499d11b4ef60fa12",
-          "size": 55704
+          "sha256": "3aabb53cc75182f2a38a39d75e314b28213a01bdb8211c311501e5d820c3d577",
+          "size": 55496
         },
         {
           "path": "Taamey_D/Taamey_D.woff",
-          "sha256": "6f239102e90dee78186191f9c08539688a9f8114620844e873b53590b1a798b5",
-          "size": 28360
+          "sha256": "02511ce0824f236c3eba52b463eba9719e56a613302d7734da0d7f8d1d5a9bca",
+          "size": 28224
         },
         {
           "path": "Taamey_D/Taamey_D.woff2",
-          "sha256": "a0c5acd0ec272984de91e30e00564a12c36de8ddf76ef8d6ffef136eec9573d2",
-          "size": 22552
+          "sha256": "36bf444599abbcef7234735228509ef9e23faf19f5774cd52ba918084feee983",
+          "size": 22336
         },
         {
           "path": "Taamey_D/license.txt",
@@ -77,21 +77,21 @@
         },
         {
           "path": "Taamey_D/release-notes.txt",
-          "sha256": "2e53ac65238d53bc3f0e300d15e54f81458dcc3aaaaa381d310bcecafd407eb9",
-          "size": 1223
+          "sha256": "81be6f6defcb53340784ed567d2e00e0a94f0d5581b27d334e15b9bdc0fe9b6a",
+          "size": 708
         }
       ],
-      "sha256": "ab8ee0de5d3f697e7e98c4000cd94134058c23895437c83309ff6b489bbd37cf",
-      "size": 80878
+      "sha256": "67751758ab2a48194c8a343e5dcc2fba387125d1168917a61820b0bd434a90d9",
+      "size": 80222
     }
   },
-  "identifier": "1.23-MAM-basics-c8bf5ab67dc0",
+  "identifier": "1.24-MAM-basics-e3cbbd96ae99",
   "kind": "current-snapshot",
   "projection": "taamey-d-only",
-  "published_date": "2026-12-06",
+  "published_date": "2026-12-14",
   "schema_version": 2,
   "source": {
-    "commit": "c8bf5ab67dc04e04444b152e6bae123278d4fbf3",
+    "commit": "e3cbbd96ae9947b9bde0b1210d6e022c20269178",
     "repository": "https://github.com/bdenckla/MAM-basics"
   }
 }
