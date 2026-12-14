@@ -12495,6 +12495,13 @@
     },
     {
       "wtel_type": "tmpl",
+      "wtel_subtype": "צבע גופן",
+      "count_C": 0,
+      "count_D": 0,
+      "count_E": 1
+    },
+    {
+      "wtel_type": "tmpl",
       "wtel_subtype": "קו״כ",
       "count_C": 0,
       "count_D": 0,
@@ -12972,6 +12979,10 @@
       "count": 6
     },
     {
+      "stack": "E/נוסח/צבע גופן",
+      "count": 1
+    },
+    {
       "stack": "E/נוסח/קו״כ",
       "count": 18
     },
@@ -13336,6 +13347,12 @@
       "variations": 2
     },
     {
+      "wtel_subtype": "צבע גופן",
+      "arg_count": 2,
+      "count": 1,
+      "variations": 1
+    },
+    {
       "wtel_subtype": "קו״כ",
       "arg_count": 2,
       "count": 130,
@@ -13398,10 +13415,10 @@
       "total": 568
     },
     "plus-E": {
-      "fully_checked": 4208,
+      "fully_checked": 4209,
       "partially_checked": 0,
       "totally_unchecked": 0,
-      "total": 4208
+      "total": 4209
     }
   },
   "normal_order_cov_top_paths_by_case": {

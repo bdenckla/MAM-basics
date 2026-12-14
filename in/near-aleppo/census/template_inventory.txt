@@ -33,7 +33,8 @@ template                         raw  settled   parameter key sets (raw)
 מ:אות תלויה                        4        0   ('1',) x4
 מ:סילוק לפני געיה                  2        2   ('1', '2') x2
 מ:קישור פנימי בהערה                2        0   ('1', '2') x2
+צבע גופן                           1        0   ('1', '2') x1
 
-distinct template names: 34
+distinct template names: 35
 
 under the corrected settled walk: מ:לגרמיה-2 = 1785, מ:פסק = 508
