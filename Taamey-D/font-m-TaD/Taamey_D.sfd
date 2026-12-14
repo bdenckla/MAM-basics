@@ -4191,22 +4191,7 @@ Encoding: 190 8205 97
 Width: 0
 GlyphClass: 2
 Flags: W
-HStem: 1637 140<-203 -156 157 204> 1730 47<-156 157>
-VStem: -203 47<1637 1730> 157 47<1637 1730>
 LayerCount: 2
-Fore
-SplineSet
-157 1637 m 1xb0
- 157 1730 l 1
- -156 1730 l 1x70
- -156 1637 l 1
- -203 1637 l 1
- -203 1777 l 1
- 204 1777 l 1
- 204 1637 l 1
- 157 1637 l 1xb0
-EndSplineSet
-Validated: 1
 EndChar
 
 StartChar: lrm
