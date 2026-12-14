@@ -133,7 +133,7 @@
    "report": "both fit",
    "source": "brief",
    "verdict": "resolves",
-   "reason": "WLC's form has a ḥiriq under the conjunction vav before a letter with shewa, where the conjunction has a shuruq, so it is a regular spelling of no word; the morph HC/Vqq3ms/Sp2ms reads 'and he asks you', MAM's form."
+   "reason": "WLC's form has a ḥiriq under the conjunctive vav before a letter with shewa, where the conjunction has a shuruq, so it is a regular spelling of no word; the morph HC/Vqq3ms/Sp2ms reads 'and he asks you', MAM's form."
   },
   {
    "id": "011Dh",
@@ -409,7 +409,7 @@
    "report": "both fit",
    "source": "brief",
    "verdict": "resolves",
-   "reason": "WLC's form has a shewa under the conjunction vav before the mem, where the conjunction has a shuruq before a labial, so it is a regular spelling of no word; the morph HC/Ncmsc reads 'and the tribe of', MAM's form."
+   "reason": "WLC's form has a shewa under the conjunctive vav before the mem, where the conjunction has a shuruq before a labial, so it is a regular spelling of no word; the morph HC/Ncmsc reads 'and the tribe of', MAM's form."
   },
   {
    "id": "04Ywk",
@@ -421,7 +421,7 @@
    "report": "none",
    "source": "rare list",
    "verdict": "fits both",
-   "reason": "WLC's conjunction vav has a ḥataf pataḥ where MAM's has a shewa; both mark the same vocal shewa, and the morph HC/VNq2mp, 'and you shall be remembered', reads both."
+   "reason": "WLC's conjunctive vav has a ḥataf pataḥ where MAM's has a shewa; both mark the same vocal shewa, and the morph HC/VNq2mp, 'and you shall be remembered', reads both."
   },
   {
    "id": "04dUR",
@@ -2473,7 +2473,7 @@
    "report": "none",
    "source": "rare list",
    "verdict": "resolves",
-   "reason": "WLC's conjunction vav has neither the dot of the shuruq that the conjunction is before a shewa nor any vowel, so the form spells no regular word; the morph HC/Ncfsa reads it as the conjunction and 'slackness', MAM's form."
+   "reason": "WLC's conjunctive vav has neither the dot of the shuruq that the conjunction is before a shewa nor any vowel, so the form spells no regular word; the morph HC/Ncfsa reads it as the conjunction and 'slackness', MAM's form."
   },
   {
    "id": "20agt",
@@ -2485,7 +2485,7 @@
    "report": "both fit",
    "source": "methods",
    "verdict": "resolves",
-   "reason": "WLC's form has no vowel under the conjunction vav, so it is a regular spelling of no word; the morph HC/Aampa reads 'and the good', MAM's form, which has a shewa there."
+   "reason": "WLC's form has no vowel under the conjunctive vav, so it is a regular spelling of no word; the morph HC/Aampa reads 'and the good', MAM's form, which has a shewa there."
   },
   {
    "id": "20hNP",
@@ -3589,7 +3589,7 @@
    "report": "none",
    "source": "rare list",
    "verdict": "resolves",
-   "reason": "WLC's conjunction vav has a pataḥ, a vowel it takes before a ḥataf pataḥ but not before the full pataḥ of this alef, so the form spells no regular word; the morph AC/Vhc reads it as the conjunction and the infinitive 'and explaining', MAM's form."
+   "reason": "WLC's conjunctive vav has a pataḥ, a vowel it takes before a ḥataf pataḥ but not before the full pataḥ of this alef, so the form spells no regular word; the morph AC/Vhc reads it as the conjunction and the infinitive 'and explaining', MAM's form."
   },
   {
    "id": "27Wj8",
@@ -3673,7 +3673,7 @@
    "report": "both fit",
    "source": "brief",
    "verdict": "resolves",
-   "reason": "WLC's form has a shewa under the conjunction vav before the pe, where the conjunction has a shuruq before a labial, so it is a regular spelling of no word; the morph AC/Ncmsa reads 'and a mouth', MAM's form."
+   "reason": "WLC's form has a shewa under the conjunctive vav before the pe, where the conjunction has a shuruq before a labial, so it is a regular spelling of no word; the morph AC/Ncmsa reads 'and a mouth', MAM's form."
   },
   {
    "id": "271BC",
@@ -3709,7 +3709,7 @@
    "report": "anomaly",
    "source": "methods",
    "verdict": "resolves",
-   "reason": "WLC's form has both a shuruq dot and a ḥiriq on the conjunction vav, marks that contradict each other, so it is a regular spelling of no word; the morph HC/R/Ncmsc reads 'and as in the day of', MAM's form, which has the shuruq dot alone."
+   "reason": "WLC's form has both a shuruq dot and a ḥiriq on the conjunctive vav, marks that contradict each other, so it is a regular spelling of no word; the morph HC/R/Ncmsc reads 'and as in the day of', MAM's form, which has the shuruq dot alone."
   },
   {
    "id": "28PYJ",
@@ -3853,7 +3853,7 @@
    "report": "anomaly",
    "source": "methods",
    "verdict": "resolves",
-   "reason": "WLC's form has both a shuruq dot and a ḥiriq on the conjunction vav, marks that contradict each other, so it is a regular spelling of no word; the morph HC/Vqv2ms reads 'and proclaim!', MAM's form, which has the shuruq dot alone."
+   "reason": "WLC's form has both a shuruq dot and a ḥiriq on the conjunctive vav, marks that contradict each other, so it is a regular spelling of no word; the morph HC/Vqv2ms reads 'and proclaim!', MAM's form, which has the shuruq dot alone."
   },
   {
    "id": "32XMu",
