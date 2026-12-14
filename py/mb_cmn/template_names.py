@@ -40,6 +40,28 @@ SLH_WORD = "מ:אות-מיוחדת-במילה"
 SCRDFF_TAR = "מ:הערה-2"
 SCRDFF_NO_TAR = "מ:הערה"
 
+# Hebrew Wikisource's general template for colored text, {{צבע גופן|<color>|<text>}},
+# a formatting template of MAM's documentation notes like מודגש: parameter 1 names
+# the color and parameter 2 is the colored text. MAM's notes first used it in the
+# refresh of 2026-12-14, where the note on Isaiah 26:20 quotes the Simanim Tanakh
+# with its unpointed ketiv in gray, as {{צבע גופן|אפור|יעבור}}.
+FONT_COLOR = "צבע גופן"
+# The colors are closed: each color name MAM's notes use, with the CSS color that
+# the template's page on Hebrew Wikisource, "תבנית:צבע גופן", lists for that name.
+# A color name absent from here raises rather than reaching a renderer unread.
+FONT_COLOR_CSS = {"אפור": "gray"}
+
+
+def font_color_css(params):
+    """Return the CSS color of a validated צבע גופן template's parameter 1."""
+    value = params["1"]
+    if isinstance(value, (tuple, list)) and len(value) == 1:
+        value = value[0]
+    if not isinstance(value, str) or value not in FONT_COLOR_CSS:
+        raise ValueError(f"unrecognized color in template {FONT_COLOR!r}: {value!r}")
+    return FONT_COLOR_CSS[value]
+
+
 LATIN_SHORTS = {
     "כו״ק": "k1q1-kq",  # 1
     "קו״כ": "k1q1-qk",  # 2
@@ -168,6 +190,7 @@ CURRENT_PLUS_TMPL_NAMES = frozenset(
         "ססס",
         "פפ",
         "פפפ",
+        FONT_COLOR,
         "קו״כ",
         "קרי ולא כתיב",
         "ר0",
@@ -273,6 +296,7 @@ CURRENT_PLUS_PARAM_POLICY = {
         frozenset({"ד", "ס"}),
     ),
     "מודגש": (frozenset({"1"}), frozenset({"1"})),
+    FONT_COLOR: (frozenset({"1", "2"}), frozenset({"1", "2"})),
     "נוסח": (frozenset({"1", "2"}), frozenset({"1", "2"})),
 }
 assert frozenset(CURRENT_PLUS_PARAM_POLICY) == CURRENT_PLUS_TMPL_NAMES
@@ -316,4 +340,6 @@ def validate_current_plus_template(tmpl):
                 value = value[0]
             values.append(value)
         validate_silluq_before_meteg(*values, context=raw_name)
+    if name == FONT_COLOR:
+        font_color_css(params)
     return params

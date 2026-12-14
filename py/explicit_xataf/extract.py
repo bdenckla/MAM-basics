@@ -96,6 +96,9 @@ def join_arg1_strings(arg1):
         return join_arg1_strings(wtp.template_param_val(arg1, "1"))
     if tmpl_name in {"מ:קישור בהערה", "מ:קישור פנימי בהערה"}:
         return join_arg1_strings(wtp.template_param_val(arg1, "2"))
+    if tmpl_name == tmpln.FONT_COLOR:
+        # Parameter 1 names the color; parameter 2 is the note's colored text.
+        return join_arg1_strings(wtp.template_param_val(arg1, "2"))
     if tmpl_name in {"מ:לגרמיה-2", "מ:פסק"}:
         return hpu.PASOLEG
     raise ValueError(f"unclassified MAM note-body template: {tmpl_name!r}")

@@ -278,6 +278,9 @@ _KETIV_ONLY = "כתיב ולא קרי"
 _SPECIAL_LETTER = "מ:אות-מיוחדת-במילה"
 _LEGARMEH = "מ:לגרמיה-2"
 _PASEQ = "מ:פסק"
+# A note's colored text, {{צבע גופן|<color>|<text>}}: like the note links, it is
+# copied unchanged, since a note is never Scripture text.
+_FONT_COLOR = "צבע גופן"
 _LETTER_TEMPLATES = ("מ:אות-ג", "מ:אות-ק", "מ:אות תלויה")
 _PARASHAH_LAYOUT = (
     "מ:אין פרשה בתחילת פרק",
@@ -309,6 +312,7 @@ _SOURCE_COPIES = (
     "מ:רווח לספר בתהלים בפסוק הראשון",
     "מ:קישור בהערה",
     "מ:קישור פנימי בהערה",
+    _FONT_COLOR,
     "ש",
     _LEGARMEH,
 )
@@ -373,6 +377,7 @@ _SOURCE_REQUIRED_PARAMS = {
             "נוסח",
             "מ:קישור בהערה",
             "מ:קישור פנימי בהערה",
+            _FONT_COLOR,
         ),
         ("1", "2"),
     ),

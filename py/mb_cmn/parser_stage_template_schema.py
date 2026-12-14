@@ -105,6 +105,7 @@ PARSER_STAGE_TEMPLATE_ARG_COUNTS = {
     "פפ": frozenset({0, 1}),
     "פפפ": frozenset({0, 1}),
     "פרשה-מרכז": frozenset({1}),
+    "צבע גופן": frozenset({2}),
     "צורות כתיבה בספרי אמ״ת": frozenset({0}),
     "קו״כ": frozenset({2}),
     "קק": frozenset({2}),
