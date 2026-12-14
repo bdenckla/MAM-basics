@@ -271,7 +271,7 @@ the qualifier `מ"ק` applied to the sigil `ק3`, "the masora qetannah of ק3".
 The compound then stands wherever a bare sigil stands, the left operand of `=` included.
 Deuteronomy 32:13 has `מ"ק-א=<ג' מל'>`, "the masora qetannah of א reads ‹ג׳ מל׳›", the angle
 brackets being MAM's marker for the text of a masoretic note. Isaiah 26:20 uses three qualified
-forms in one note: `=א-כתיב אבל כדרכו אין הערת "קרי" (מ"ק-א=<ז' מל'>) וכן במג"ה; ל-קרי=יעבור`.
+forms in one note: `=א-כתיב אבל כדרכו אין הערת "קרי" (מ"ק-א=<ז' מל'>) וכך במג"ה; ל-קרי=יעבור`.
 
 A hyphenated form is therefore decoded by decoding its parts, and the parts are what this file
 documents. The table below lists **qualifiers**, not qualifier-plus-sigil pairs.
