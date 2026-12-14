@@ -1,8 +1,8 @@
 # dot-claude
 
 Tracked copies of the machine-level Claude Code configuration that lives outside any project
-repo, in `~/.claude/` (`C:/Users/BenDe/.claude/` on Windows). The Claude instruction file is a
-minimal wrapper around the single common user-level body in `dot-Codex`.
+repo, in `~/.claude/` (`C:/Users/BenDe/.claude/` on Windows). The Claude instruction file
+imports the common user-level body in `dot-Codex` and holds Claude-specific instructions.
 
 Full clone forests and their own environments follow `doc/clone-forests.md`. Canonical
 configuration deployment runs from any full MAM-basics clone after the changes are pushed.
@@ -37,9 +37,10 @@ while MAM-basics itself arrives with the session. See
 installs these files. The commits stay in `github-misc`'s history, so a `github-misc <sha>`
 citation in any of these files is right as written and must not be repointed.
 
-`user-wide-CLAUDE.md` contains exactly `@~/.codex/AGENTS.md` plus a final newline. The imported
-common body holds the user-level instructions that load in every repository and session. The
-wrapper never becomes a second instruction body, and the common body never imports the wrapper.
+`user-wide-CLAUDE.md` begins with `@~/.codex/AGENTS.md` on its own line and gives Claude-only
+instructions below it. Keep shared instructions, including the decision-page workflow, in
+`dot-Codex/user-wide-AGENTS.md`. Claude Code loads the import alongside the instructions in
+the including file. [Claude Code import documentation](https://code.claude.com/docs/en/memory#import-additional-files)
 
 `skills/` holds **user-level Claude Code skills** — `~/.claude/skills/<name>/SKILL.md` plus
 whatever `references/` files it carries. Unlike the common body imported by `CLAUDE.md`, a skill
@@ -102,14 +103,14 @@ Codex hook and fingerprint, and runs the hook's instruction-size check in mainte
 failed check changes no live configuration and does not stop the maintenance script's later
 steps.
 
-The cloud SessionStart hook is the explicit exception. A cloud session gets the user-level
-configuration from its checked-out branch, not from `main` unless `main` is the checked-out
-branch. The hook remains network-free and does not overwrite a file already present in the cloud
-home. By Ben's 2026-09-29 decision it reads `shared-skills.txt` and installs every declared
-shared skill tree, including its references; the declaration grew from six skills to seven on
-2026-10-08, when `linked-worktrees` took the common body's worktree rules. It fills missing files in an incomplete tree
-while preserving existing files, and reports each resource independently. Claude-only and
-Codex-only skills remain outside its inventory. Installation supplies rules, without
+The cloud SessionStart hook is the explicit exception. It installs the full common body and the
+full Claude wrapper from the session's checked-out branch. The hook remains network-free and
+does not overwrite a file already present in the cloud home. By Ben's 2026-09-29 decision it reads
+`shared-skills.txt` and installs every declared shared skill tree, including its references.
+The declaration grew from six skills to seven on 2026-10-08, when `linked-worktrees` took the
+common body's worktree rules. The hook fills missing files in an incomplete tree, preserves
+existing files and reports each resource independently. Claude-only and Codex-only skills remain
+outside its inventory. Installation supplies rules, without
 provisioning environments, siblings, credentials or permissions. The skills require the
 available Linux runtime, complete issue reads through supported transport and the full private
 dependency loop before a chapter refresh. The current issue-body helper remains unavailable

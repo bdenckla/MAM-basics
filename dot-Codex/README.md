@@ -26,11 +26,11 @@ cloud sessions rather than about Codex, and says why both trees moved together r
 only the Claude one. The commits stay in `github-misc`'s history, so a `github-misc <sha>`
 citation in any of these files is right as written.
 
-`user-wide-AGENTS.md` is the single common cross-project instruction body. Codex loads its live
-copy natively at session start, and Claude Code imports the same live copy through the minimal
-wrapper tracked at `dot-claude/user-wide-CLAUDE.md`. The live Codex file name is plural:
-`AGENTS.md`, not `AGENT.md`. The tracked copy carries the `user-wide-` prefix so that no second
-`AGENTS.md` sits inside MAM-basics to be mistaken for the repository's own agent instructions.
+`user-wide-AGENTS.md` is the common cross-project instruction body. Codex loads its live
+copy natively at session start. Claude Code imports the same live copy from the wrapper tracked
+at `dot-claude/user-wide-CLAUDE.md`, which also holds the Claude-specific instructions. The
+tracked copy carries the `user-wide-` prefix to distinguish it from MAM-basics' repository
+`AGENTS.md`. The live Codex filename is the plural `AGENTS.md`.
 
 `skills/` contains user-wide Codex skills. Codex initially sees each skill's name
 and description and reads the full `SKILL.md` only when the skill is invoked or

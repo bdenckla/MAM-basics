@@ -1,8 +1,8 @@
 # User-level instructions (Ben Denckla)
 
-These are Ben's cross-project working agreements. Codex loads this body natively from
-`~/.codex/AGENTS.md`; Claude Code loads the same body through the minimal
-`~/.claude/CLAUDE.md` wrapper. A repository's `AGENTS.md` can add repository-specific rules and
+These are Ben's shared cross-project working agreements. Codex loads this body natively from
+`~/.codex/AGENTS.md`. Claude Code imports it from `~/.claude/CLAUDE.md`, which also holds
+Claude-specific instructions. A repository's `AGENTS.md` can add repository-specific rules and
 overrides.
 
 ## Canonical user configuration
@@ -119,9 +119,7 @@ there; either agent may read any forest.
 
 **A full clone is the default checkout** (Ben, 2026-10-20): work, including a session started
 for separate or parallel work, runs in a full clone in a forest its agent owns rather than in a
-new linked worktree. Worktrees remain permitted. A Claude session that needs to write while all
-of Claude's forests are in use runs as a cloud session where the task can run in the cloud;
-otherwise it may use a linked worktree.
+new linked worktree. Worktrees remain permitted.
 
 ## Linked worktrees
 
@@ -152,19 +150,6 @@ A task used to develop or revise a plan remains planning-only until Ben explicit
 to execute. A transition out of Plan Mode, including one made only to persist a plan, does not
 authorize implementation. Later suggestions in that task revise the plan unless Ben explicitly
 says to implement them.
-
-Claude Code only: a planning session does not put up the plan-approval dialog unless Ben asks for
-it. He executes plans in other sessions, so every plan is written for a fresh executor, as “Plans
-and finished dated records” requires.
-
-### Claude Code only: task-chip handoffs
-
-Offer a task chip when a coherent next phase is separable, but create the task chip only after
-the current write-back is committed and the worktree is clean. The current session retains final
-integration responsibility until Ben asks to archive it. State the readiness evidence with the
-task chip and put the archive sequence at the end of the final message. A co-present session is
-normally the handoff partner, not a precondition failure; prove non-collision through exact
-`HEAD`, task-owned status, and a normal fast-forward push rather than transcript-byte watching.
 
 ## Verification cadence for multi-session work
 
@@ -218,12 +203,10 @@ directly. Read New York time with
 and state the zone with every clock time. A POSIX shell remains correct in a Linux cloud
 session.
 
-Never call a PDF unreadable merely because a PDF tool is missing. Claude Code's Read tool reads
-a small PDF whole, page images included, when it is not given `pages`; given `pages`, it needs
-poppler's `pdftoppm`. When `pdftoppm` is missing, or an agent has no tool that shows a PDF's
-pages, render the pages to PNG files with MAM-basics' `misc/render-pdf-pages-windows.ps1`,
-which runs under Windows PowerShell 5.1 as its header says, and read the PNGs; install nothing
-for this.
+Never call a PDF unreadable merely because a PDF tool is missing. When `pdftoppm` is missing and
+the PDF tool needs it, or when no available tool shows a PDF's pages, render them to PNG files with
+MAM-basics' `misc/render-pdf-pages-windows.ps1` and read the PNGs. The script runs under Windows
+PowerShell 5.1 as its header says. Install nothing for this.
 
 Write explicit UTF-8 with declared line endings; repository attributes and external-format
 exceptions govern rather than an unconditional all-files-LF rule.
@@ -237,15 +220,13 @@ flows.
 Before an agent's first request of its own to a website in a task, it reads the site's
 `/robots.txt`, and it sends no request, `HEAD` included, to a path disallowed by the group that
 governs it: for an agent acting on Ben's request, the `*` group, unless the file names a group for
-such agents. A group that names any of Anthropic's agents, such as ClaudeBot, Claude-User,
-Claude-Web or anthropic-ai, is such a group: that site has asked Claude to stay away. An agent that
-hands a fetch to a subagent reads robots.txt itself first, and gives the subagent only paths that
-the file allows. It keeps the file's `Crawl-delay`. A file that robots.txt bars an agent from
-fetching is Ben's to download by hand. A refusal by a site's firewall ends the session's requests to
-that site, and no agent changes its user agent or headers to get past one. A tracked command keeps
-the robots.txt setting its own code gives it: MAM-basics' Wikisource download reads
-`https://he.wikisource.org/w/api.php`, which Wikisource's robots.txt disallows, with
-`obey_robots_txt=False`. A new script in a MAM-basics checkout fetches through
+such agents. An agent that hands a fetch to a subagent reads robots.txt itself first, gives the
+subagent only paths that the file allows, and keeps its `Crawl-delay`. A file that robots.txt bars
+an agent from fetching is Ben's to download by hand. A refusal by a site's firewall ends the
+session's requests to that site. No agent changes its user agent or headers to get past a refusal.
+A tracked command keeps the robots.txt setting its own code gives it: MAM-basics' Wikisource
+download reads `https://he.wikisource.org/w/api.php`, which Wikisource's robots.txt disallows,
+with `obey_robots_txt=False`. A new script in a MAM-basics checkout fetches through
 `py/mb_cmn/polite_download.py` with `obey_robots_txt=True` and a `ThrottleConfig` no shorter than
 the site's `Crawl-delay`, since neither is that helper's default.
 
@@ -351,12 +332,6 @@ out of the root agent's context. Sub-agents may work in parallel or hand a later
 sub-agent. Tell Ben when delegation starts and what each sub-agent owns. Do not delegate merely to
 satisfy a quota; keep tightly coupled work local when coordination would cost more than it saves.
 
-Claude Code only: a sub-agent keeps the session's model unless its work is predicted to be simple,
-such as a plain search, read or fetch whose report needs no judgment. Only such a sub-agent runs on
-Sonnet, its Agent call passing `model: "sonnet"`, unless its agent type's definition already names
-a model. A sub-agent whose work may be complex keeps the session's model even when it only reads
-(Ben, 2026-12-12).
-
 The root agent remains the orchestrator. The root agent defines scope, collects and reconciles
 sub-agent results, verifies material claims before adopting them, owns integration, and owns the
 final answer. Within any one checkout, only one agent writes, stages or commits at a time. A
@@ -369,10 +344,7 @@ Sessions have one context threshold, about 80% of the context window (Ben, 2026-
 giving more work to a session that already exists, read how full its context window is: past the
 threshold, the work goes to a fresh session instead. A session that finds itself past the threshold
 with substantial work left does not wait to be told: it writes a standalone handoff and asks for a
-fresh session to continue. A Codex session asks through its commander when it has one. A
-Claude Code session asks Ben in its own session and, when he says so, starts the fresh session
-itself at top level; the fresh session takes over its predecessor's checkouts and tells the
-commander, if there is one, that it continues the work (Ben, 2026-12-12).
+fresh session to continue. A Codex session asks through its commander when it has one.
 
 ## Final messages begin with one H1 report heading
 
@@ -391,28 +363,29 @@ has promised to do. Work it hands on keeps it open until the follow-up is in pla
 start or queue that session, or, for a plan meant for execution at some indefinite future time, a
 thin GitHub issue records the plan. A look Ben still owes at finished work does not keep it open. A
 session that coordinates others, such as Ben's commander, ends instead with the sessions that can be
-archived. In Claude Code, the first sentence of the `wrap_up` recap, which the sidebar shows as the
-session's status, says the same. Leave out of a report what only the session's own bookkeeping needs
-(Ben, 2026-10-30 and 2026-12-01): which checkout it holds or has released, a push's range or
-permission, commit hashes, and what it told a coordinating session.
+archived. Leave out of a report what only the session's own bookkeeping needs (Ben, 2026-10-30 and
+2026-12-01): which checkout it holds or has released, a push's range or permission, commit hashes,
+and what it told a coordinating session.
 
-### Claude Code only: questions go on a decision page
+## Questions go on a decision page
 
-Put every decision Ben must make on a decision page before asking him about it (Ben, 2026-11-11 and
-2026-11-12): an artifact that keeps one URL while the task lasts, or, where no artifact can be
-published, a local page linked by its `file:///` URL. For each decision the page says what raises
-it, what each choice would do, and any recommendation with its reason, so that Ben never has to
-scroll back or search to learn what a question means. A decision about how something looks, such as
-where a mark stands, shows it on the page: the source's image beside the current rendering, cropped
-to the point in question; where an image cannot go on the page, the page links to both. Every
-message that asks for a decision links to the page and names each open decision by its number and
-its question. The link stands wherever the message names the page or asks a decision, not only
-elsewhere in the message. Organize the page for what Ben must do next (Ben, 2026-11-18): open
-decisions first, in number order, under a heading of their own, then the work under way, with its
-status. Take a decision off the page once Ben answers it, and record his answer with the work it
-governs, such as its commit message or plan; the page is not a log of decisions made. Claude Code's
-multiple-choice dialog and its next-step box may show Ben only short labels, so do not use either to
-ask for a decision; ask him to answer on the page or in his own words.
+Put every decision Ben must make on a decision page before asking him about it (Ben, 2026-11-11
+and 2026-11-12). Use one URL for the page while the task lasts. If no artifact can be published,
+use a local page linked by its `file:///` URL.
+
+Keep the complete, current information Ben needs to decide on the page. For each decision, give
+the exact question, what raises it, each option and its consequences, and any recommendation with
+its reason. For a decision about how something looks, such as where a mark stands, put the source
+image beside the current rendering and crop both to the point in question. If an image cannot go
+on the page, link to both.
+
+Link the page at each mention of it in chat and at each request for a decision. Every message
+asking for a decision names each open decision by number and question and points Ben to the page
+for the information he needs to decide. Ask him to answer on the page or in his own words.
+
+Put open decisions first, in number order under their own heading, followed by the work under way
+and its status (Ben, 2026-11-18). Once Ben answers, take the decision off the page and record his
+answer with the work it governs, such as its commit message or plan.
 
 ## Prose names its subject
 
@@ -462,11 +435,6 @@ Never write an orphan combining mark as a raw code literal. Use a named escape s
 adjacent Unicode-name comment. This restriction does not apply to a mark anchored on a base
 character or to genuine text data.
 
-Claude Code's Edit and Write tools turn a typed `\uXXXX` escape into the character itself;
-`\N{...}` and `\U0000XXXX` escapes survive. Write the name, or the long form for a code point
-without one, and read the written line back through Python's `ascii()`, where an escape shows a
-doubled backslash.
-
 Ben's repositories use NFC for Latin letters with diacritics. Write precomposed ḥ (U+1E25), not
 `h` plus COMBINING DOT BELOW. In `#` comments about Hebrew sounds, use ASCII `x` or `X` rather
 than either Unicode form.
@@ -478,15 +446,12 @@ A Windows Python entry point that may emit non-ASCII reconfigures stdout to UTF-
 UTF-8 with `errors="backslashreplace"`, at the start of `main()`. Prefer writing substantial or
 non-ASCII output to a file opened with `encoding="utf-8"`.
 
-By Ben's decision of 2026-12-09, a Windows account that
-runs these agents does not set `PYTHONUTF8`, in its User environment or in
-`~/.claude/settings.json`. Every Python script, scratch scripts included, names its encodings,
+By Ben's decision of 2026-12-09, a Windows account that runs these agents leaves `PYTHONUTF8`
+unset in its User environment. Every Python script, scratch scripts included, names its encodings,
 and an encoding failure is fixed in the script. Tracked code never relies on the setting and never
-prescribes it. Because the `PYTHONIOENCODING` that the Claude desktop app's shells set hides a
-missing encoding from an ordinary run, a check that tracked code names its encodings starts its
-PowerShell 7 command with
-`$env:PYTHONUTF8 = '0'; $env:PYTHONIOENCODING = $null;`. Use `'0'` rather than removing the
-variable: UTF-8 mode is Python's default from Python 3.15.
+prescribes it. A check that tracked code names its encodings starts its PowerShell 7 command with
+`$env:PYTHONUTF8 = '0'; $env:PYTHONIOENCODING = $null;`. Set `PYTHONUTF8` to `'0'` explicitly
+because UTF-8 mode is Python's default from Python 3.15.
 
 ## A transcription is evidence about the transcription
 

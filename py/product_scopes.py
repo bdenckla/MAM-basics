@@ -56,8 +56,9 @@ with products: outward-facing acts, destructive local acts, writes outside the
 repository, records that are receipts, and code paths that cannot be exercised on
 this machine.  That axis is stated under "Risk has two independent axes" in Ben's common
 user-level instruction body, ``~/.codex/AGENTS.md``, tracked here as
-``dot-Codex/user-wide-AGENTS.md``.  Claude Code imports that body through the minimal wrapper
-``~/.claude/CLAUDE.md``, tracked here as ``dot-claude/user-wide-CLAUDE.md``.
+``dot-Codex/user-wide-AGENTS.md``.  Claude Code imports that body from
+``~/.claude/CLAUDE.md``, whose tracked copy, ``dot-claude/user-wide-CLAUDE.md``, also
+holds Claude-specific instructions.
 
 WHAT THIS MODULE IS NOT
 

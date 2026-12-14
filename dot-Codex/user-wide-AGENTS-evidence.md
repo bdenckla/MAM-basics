@@ -84,7 +84,7 @@ Ben approved the move on 2026-12-12, to shorten what every session loads.
 > which is whether the session can be archived or not."; and 2026-10-30: "I really don't care
 > about hashes."
 
-## Claude Code only: questions go on a decision page
+## Questions go on a decision page
 
 > Ben, 2026-11-11: "The ergonomics of this workflow are terrible; I've been complaining about it
 > for months but we haven't found a solution; maybe this "artifact" document will be a solution";
