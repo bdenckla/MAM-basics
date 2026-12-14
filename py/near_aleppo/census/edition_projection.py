@@ -68,6 +68,9 @@ _EDITION_KEYS = {
     "מ:אות-ק": ("1",),
     "מ:אות תלויה": ("1",),
     "מודגש": ("1",),
+    # A note's colored text: parameter 1 names the color and parameter 2 is note
+    # prose, so neither belongs to the Scripture stream.
+    "צבע גופן": (),
     "ר0": (),
     "ר1": (),
     "ר2": (),
@@ -135,6 +138,7 @@ _EDITION_KEYSETS = {
     "מ:אות-ק": _keysets(("1",)),
     "מ:אות תלויה": _keysets(("1",)),
     "מודגש": _keysets(("1",)),
+    "צבע גופן": _keysets(("1", "2")),  # Isaiah 26:20's note, from 2026-12-14
     "ר0": _keysets(()),
     "ר1": _keysets(()),
     "ר2": _keysets(()),

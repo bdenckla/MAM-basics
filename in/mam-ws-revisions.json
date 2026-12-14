@@ -683,8 +683,8 @@
         "resolved_title": "ויקרא ז/טעמים",
         "page_id": 236325,
         "requested_title": "ויקרא_ז/טעמים",
-        "revision_id": 2990921,
-        "sha256": "be7b7ccc8d358f53dfdbb1a244f09fb53d4b3987274f3a9925fde8aef31279f5"
+        "revision_id": 3108082,
+        "sha256": "6e75e9691a8e1766e3b74ce6a48fb51c03cd369b79daca94d76a0e31743e3668"
       },
       "ח": {
         "resolved_title": "ויקרא ח/טעמים",
@@ -979,8 +979,8 @@
         "resolved_title": "במדבר כב/טעמים",
         "page_id": 236494,
         "requested_title": "במדבר_כב/טעמים",
-        "revision_id": 2990907,
-        "sha256": "9af521f6aa4802ff4d917d0bc91e3b48b7ca5c82dec79fb56cbccf85fe47e7d3"
+        "revision_id": 3108088,
+        "sha256": "17c0f46679591bdc836a37e72baed03929e188adfaca553389510667db508633"
       },
       "כג": {
         "resolved_title": "במדבר כג/טעמים",
@@ -1275,8 +1275,8 @@
         "resolved_title": "דברים כח/טעמים",
         "page_id": 236663,
         "requested_title": "דברים_כח/טעמים",
-        "revision_id": 3079374,
-        "sha256": "f01802e5dad051f53f50e01af3f46f590d5257438a840681b2689a16f844aa9e"
+        "revision_id": 3108084,
+        "sha256": "2cc2fa183d72023127a8f4a02c16e303a7cf0ba5a4fd88bc100a5eec2489b6e4"
       },
       "כט": {
         "resolved_title": "דברים כט/טעמים",
@@ -2542,8 +2542,8 @@
         "resolved_title": "ישעיהו כו/טעמים",
         "page_id": 237380,
         "requested_title": "ישעיהו_כו/טעמים",
-        "revision_id": 3010619,
-        "sha256": "ec792b82a548632dc9f26825341f39afe8e3b805c5fbeedc474def8044f74b9d"
+        "revision_id": 3108095,
+        "sha256": "0b933b6aafad8e59ba8dd0d3a315d4bcf4ac3351838c5466e117b1b2e75b860b"
       },
       "כז": {
         "resolved_title": "ישעיהו כז/טעמים",
@@ -3584,8 +3584,8 @@
         "resolved_title": "הושע ח/טעמים",
         "page_id": 237999,
         "requested_title": "הושע_ח/טעמים",
-        "revision_id": 2988092,
-        "sha256": "a8c8fa3658c15a7307d7fbb28aeeea980b5b9a69e67c43025c68bb8eb04c6167"
+        "revision_id": 3108065,
+        "sha256": "5a88b18273b7d2b71f9fbaa10556dca549059da60dd268177dc176af92989509"
       },
       "ט": {
         "resolved_title": "הושע ט/טעמים",
@@ -4140,8 +4140,8 @@
         "resolved_title": "תהלים יז/טעמים",
         "page_id": 238314,
         "requested_title": "תהלים_יז/טעמים",
-        "revision_id": 2988169,
-        "sha256": "02d60f785a07ce5c64b39168f4c1a0e859ede22e9e8a922b4e9cf649268cb33e"
+        "revision_id": 3108070,
+        "sha256": "49a2cdbc8e687571d75ae09c088f86af3be0625bca7ea76a41fbd6fa2189ca28"
       },
       "יח": {
         "resolved_title": "תהלים יח/טעמים",
@@ -4392,8 +4392,8 @@
         "resolved_title": "תהלים נג/טעמים",
         "page_id": 238458,
         "requested_title": "תהלים_נג/טעמים",
-        "revision_id": 3099295,
-        "sha256": "675ff2c32c7f30f4131fd082008188baf82be2ea10b8137b3bcc5cc62bf6eefa"
+        "revision_id": 3108085,
+        "sha256": "29ed988f9d12acea3cfc8fd0ee2b375d80523805b66c281a2045975033e942d3"
       },
       "נד": {
         "resolved_title": "תהלים נד/טעמים",
@@ -5602,8 +5602,8 @@
         "resolved_title": "שיר השירים ב/טעמים",
         "page_id": 239149,
         "requested_title": "שיר השירים_ב/טעמים",
-        "revision_id": 2988377,
-        "sha256": "f73fbf19356b740c66abc268829d19cd30d1905af5557207cbc6ed427a608525"
+        "revision_id": 3108090,
+        "sha256": "2faba4300e40fe2eeac50187d901b1358a2109766bff593853e140faf02189f9"
       },
       "ג": {
         "resolved_title": "שיר השירים ג/טעמים",
@@ -5616,8 +5616,8 @@
         "resolved_title": "שיר השירים ד/טעמים",
         "page_id": 239157,
         "requested_title": "שיר השירים_ד/טעמים",
-        "revision_id": 2988379,
-        "sha256": "bf1162581eb883018c46152d265ab0d4b35bef88ba00742566f8dc6082514ac7"
+        "revision_id": 3108097,
+        "sha256": "2098e1b6e0690b269f3501bc2d2419999089408c754816937de2bb08995ed0fe"
       },
       "ה": {
         "resolved_title": "שיר השירים ה/טעמים",
