@@ -17,24 +17,31 @@ from collections import Counter
 
 def handle_kq(hctx, tmpl):
     kq_type = _kq_type_for_tmpl(tmpl)
-    k_wtseq, q_wtseq = _ht_kq_unpack_args(tmpl)
+    use_ruby = ruby_enabled(hctx)
+    k_wtseq, q_wtseq, pointed = _ht_kq_unpack_args(tmpl, use_ruby)
     k_renseq_1 = wt_help.render_wtseq(hctx, k_wtseq)
     q_renseq_1 = wt_help.render_wtseq(hctx, q_wtseq)
-    if ruby_enabled(hctx):
-        ruby = _ruby(k_renseq_1, q_renseq_1)
+    source_title = _qere_source_title(tmpl)
+    if use_ruby:
+        ruby = _ruby(
+            k_renseq_1, q_renseq_1, {"dir": "rtl", "title": source_title or "Qere"}
+        )
         return _flagged(hctx, tmpl, ruby, (ruby,))
     k_renseq_2 = _maybe_paren(hctx, k_renseq_1)
     q_renseq_2 = _maybe_sqbrac(hctx, q_renseq_1)
     pointed_final_maqaf = (
-        nap.POINTED_KETIV in wtp.template_param_keys(tmpl)
-        and isinstance(k_wtseq[-1], str)
-        and k_wtseq[-1].endswith(hpu.MAQ)
+        pointed and isinstance(k_wtseq[-1], str) and k_wtseq[-1].endswith(hpu.MAQ)
     )
     kq_separator, kq_tag = _maybe_kq_separator(hctx, kq_type, pointed_final_maqaf)
+    qere = renel.mk_ren_el_tc("mam-kq-q", q_renseq_2)
+    if source_title and not _style_is_abstract(hctx):
+        qere = renel.mk_ren_el_tc_and_attr(
+            "mam-kq-q", q_renseq_2, {"title": source_title}
+        )
     kq_contents = (
         renel.mk_ren_el_tc("mam-kq-k", k_renseq_2),
         *kq_separator,
-        renel.mk_ren_el_tc("mam-kq-q", q_renseq_2),
+        qere,
     )
     if not _PUT_KETIV_1ST[kq_type]:
         kq_contents = tuple(reversed(kq_contents))
@@ -99,14 +106,19 @@ def handle_kq_trivial_ruby(hctx, tmpl):
         raise ValueError("Trivial ketiv/qere lacks a reading parameter")
     ketiv = wt_help.render_tmpl_el(hctx, tmpl, 1)
     qere = wt_help.render_tmpl_el(hctx, tmpl, 3)
-    annotation_attrs = {"dir": "rtl", "title": "Qere"}
-    if "מקורות" in keys:
-        sources = wtp.template_param_val(tmpl, "מקורות")
-        if not all(isinstance(item, str) for item in sources):
-            raise ValueError("Trivial ketiv/qere sources must be text")
-        annotation_attrs["title"] = "Qere; sources: " + "".join(sources)
-    ruby = _ruby(ketiv, qere, annotation_attrs)
+    ruby = _ruby(
+        ketiv, qere, {"dir": "rtl", "title": _qere_source_title(tmpl) or "Qere"}
+    )
     return _flagged(hctx, tmpl, ruby, (ruby,))
+
+
+def _qere_source_title(tmpl):
+    if tmpln.QERE_SOURCES not in wtp.template_param_keys(tmpl):
+        return None
+    sources = wtp.template_param_val(tmpl, tmpln.QERE_SOURCES)
+    if not all(isinstance(item, str) for item in sources):
+        raise ValueError("Ketiv/qere sources must be text")
+    return "Qere; sources: " + "".join(sources)
 
 
 def _ruby(ketiv, qere, annotation_attrs=None, *, baseline_title="Ketiv"):
@@ -195,23 +207,23 @@ _PUT_KETIV_1ST = {
 }
 
 
-def _ht_kq_unpack_args(tmpl):
-    # near-aleppo: a parameter that is neither MAM's nor one the near-aleppo dataset
-    # adds raises. The dataset's POINTED_KETIV, where a
-    # template has it, supplies the ketiv display. MAM-with-doc keeps parentheses
-    # and square brackets; near-Aleppo selects ruby. A flag is shown by _flagged.
+def _ht_kq_unpack_args(tmpl, use_ruby):
+    # MAM-with-doc displays MAM's unpointed ketiv. The ruby display can use a
+    # pointed ketiv supplied by MAM or by the near-Aleppo build. Near-Aleppo
+    # also supplies the field for the other two ordinary families.
     name = wtp.template_name(tmpl)
-    mam_keys, added = nap.split_params(
-        tmpl, _KQ_KEYS[name], (nap.POINTED_KETIV, *nap.FLAGS)
-    )
+    mam_fields = _KQ_KEYS[name]
+    edition_fields = {nap.POINTED_KETIV, *nap.FLAGS} - mam_fields
+    mam_keys, added = nap.split_params(tmpl, mam_fields, edition_fields)
     keys = set(mam_keys)
     assert {"1", "2"}.issubset(keys), keys
-    if nap.POINTED_KETIV in added:
+    pointed = nap.POINTED_KETIV in added or (use_ruby and tmpln.POINTED_KETIV in keys)
+    if pointed:
         ketiv = _pointing_display_order(wtp.template_param_val(tmpl, nap.POINTED_KETIV))
     else:
         ketiv = wtp.template_element(tmpl, 1)
     qere = wtp.template_element(tmpl, 2)
-    return ketiv, qere
+    return ketiv, qere, pointed
 
 
 def _pointing_display_order(value):

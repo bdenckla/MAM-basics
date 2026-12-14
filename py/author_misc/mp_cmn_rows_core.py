@@ -80,7 +80,18 @@ KQ_ROWS = [
         author.unpointed("כו״ק"),
         [
             "Standard $ketiv_qere. Param 1 = unpointed $ketiv,"
-            " param 2 = pointed $qere.",
+            " param 2 = pointed $qere. The optional named parameters ",
+            author.unpointed(tmpln.POINTED_KETIV),
+            " and ",
+            author.unpointed(tmpln.QERE_SOURCES),
+            " record the pointed $ketiv and the $qere source sigla, respectively."
+            " Ordinary display uses parameters 1 and 2. The ",
+            author.anchor_h(
+                "near-Aleppo dataset",
+                "../../../near-aleppo/reading-json.html#added-parameters",
+            ),
+            " uses the same parameter for the pointed $ketiv in every ordinary"
+            " pair retained in the verse text.",
         ],
     ],
     [

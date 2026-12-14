@@ -6,6 +6,7 @@ new name or arity therefore requires an explicit source change.
 """
 
 from mb_cmn import ws_tmpl1
+from mb_cmn.template_names import KETIV_FIRST_PARAM_ORDERS
 
 PARSER_STAGE_TEMPLATE_ARG_COUNTS = {
     "#בלי קטע:": frozenset({1}),
@@ -51,7 +52,7 @@ PARSER_STAGE_TEMPLATE_ARG_COUNTS = {
     "גלגל-2": frozenset({1}),
     "טעמי המקרא באינטרנט": frozenset({0}),
     "ירח בן יומו-2": frozenset({1}),
-    "כו״ק": frozenset({2}),
+    "כו״ק": frozenset({2, 3, 4}),
     "כתיב ולא קרי": frozenset({2, 3}),
     "מ:אות מנוקדת": frozenset({1}),
     "מ:אות תלויה": frozenset({1}),
@@ -126,6 +127,7 @@ PARSER_STAGE_TEMPLATE_ARG_COUNTS = {
 _PARSER_STAGE_NAMED_ARGUMENT_IDENTITIES = {
     "בסיס-משתמש": frozenset({("שם",)}),
     "מ:הערה": frozenset({("1", "שם")}),
+    "כו״ק": frozenset(KETIV_FIRST_PARAM_ORDERS),
     "מ:כו״ק מיוחד": frozenset({("1", "2", "סוג")}),
     "מ:כפול": frozenset({("כפול", "א", "ב")}),
     "מ:עלייה": frozenset(
