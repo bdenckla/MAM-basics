@@ -1,72 +1,45 @@
-"""Lint: every tracked SVG rendered by Graphviz carries the pinned stamp.
+"""Hold every active Graphviz output to the full pin, without reading other SVGs.
 
-WHY A LINT AND NOT ONLY A CHECK INSIDE THE GENERATORS. Graphviz writes its own
-version into each SVG it renders, so regenerating on a machine with a different
-Graphviz rewrites that line in every file touched, silently, alongside whatever
-change was actually wanted. `py/mb_cmn/graphviz_pin.py`'s docstring records the
-case that prompted this and Ben's decision of 2026-09-09; what that module leaves
-to this file is the half its `check_installed` cannot reach:
+Git supplies the complete tracked pathname inventory, even in a sparse checkout.
+Every SVG must be a declared active Graphviz output, a named non-Graphviz output,
+or a member of the retained HarfBuzz comparison product. Unknown paths fail before
+any contents are read: a new graph needs a generator/scope decision, not an implicit
+exemption. Missing declared diagrams fail too; no is_file filter can hide them.
 
-  * A file committed from a machine that never ran the generator-side check --
-    another checkout, another machine, a container -- is caught here and nowhere
-    else.
-
-  * A file that no generator owns is caught here and nowhere else, which is what
-    this lint was written for. `doc/process-documentation/MAM-process.dot.svg`
-    WAS such a file: nothing under `py/` rendered it, so it sat at
-    14.1.2 (20260124.0452) while every other tracked SVG here moved to 16.0.0,
-    and `a254d450` of 2026-09-09 re-rendered it by hand. THAT GAP HAS BEEN
-    CLOSED -- `py/main_pipeline_graph.py` renders it now, so `check_installed`
-    fires for it like any other -- but the reading stays, because nothing
-    guarantees the next tracked SVG to arrive will have an owner either.
-
-It also needs no Graphviz installed, reading only tracked bytes, so it runs
-wherever the suite runs.
-
-THE SHAPE IS A MECHANICAL LINT OVER THE TREE, which is one of the two shapes
-`doc/agent-planning-principles.md` admits: a decidable property of tracked text,
-not a hand-picked example pinned as behavior.
-
-A MISSING INPUT FAILS, IT DOES NOT SKIP, and there are two ways this scan could
-quietly read nothing. `git ls-files` runs with cwd at the repo root, so a wrong
-root yields an empty list rather than an error; `_MIN_STAMPED` is the floor that
-turns that into a failure. And a Graphviz SVG that somehow lost its stamp would
-otherwise pass by looking like the known hand-made SVGs here, so the unstamped set
-is asserted to be exactly `_EXPECTED_UNSTAMPED` rather than merely tolerated.
-
-Run it inside the suite, or on its own:
-
-  ./.venv/Scripts/python.exe py/main_test.py -k graphviz_version_pin
+Only active Graphviz outputs are opened. All eight diagrams, including the six
+MAM-parsed plus call graphs, must carry the exact pinned stamp. A lost stamp is a
+failure, never evidence that an active diagram became non-Graphviz. The comparison
+product is classified by pathname, without reading its assets or PROVENANCE.json.
 """
 
-import json
+from pathlib import Path, PurePosixPath
 import subprocess
 import unittest
-from pathlib import Path
+
+import pytest
 
 from mb_cmn import graphviz_pin
 
-# py/tests/test_graphviz_version_pin.py -> tests -> py -> the repo root.
 REPO_ROOT = Path(__file__).resolve().parents[2]
 
-# The historical SVG that Graphviz did not make. "MAM process original --
-# provenance.md" beside it records that it was exported from a Google Drawing
-# which is "no longer considered definitive", MAM-process.dot having replaced it
-# as the source. It is kept as the historical original, carries no Graphviz
-# stamp, and never will. The shared site favicon is also hand-authored rather
-# than Graphviz output; its SVG contains only the icon's geometry and colors.
-# The six pen-stroke exemplars combine authored medians and judgments with
-# crop-derived outlines, not Graphviz output. test_pen_stroke_svgs.py checks
-# their profile and derived geometry against the adjacent PNG crops.  The six
-# region-SVGs beside them likewise combine authored cuts, seeds and groups with
-# crop-derived outlines; test_ink_region_svgs.py checks them.  Their library of
-# glyphs, glyphs.svg, holds outlines derived from the crops and copied from
-# Taamey D's font; test_ink_region_svgs.py checks it too.  The concrete
-# transcription trial's two production images are written by
-# py/concrete_transcription/ct_preview.py from the trial's draft 3, not by Graphviz;
-# the README beside them says how to regenerate them, and nothing checks that they
-# are current.
-_EXPECTED_UNSTAMPED = frozenset(
+# Generator ownership: main_pipeline_graph.py owns the two process diagrams;
+# main_tmpl_survey.py / tmpl_survey.survey_dot owns all six plus call graphs.
+_GRAPHVIZ_OUTPUTS = frozenset(
+    {
+        "doc/process-documentation/MAM-process.dot.svg",
+        "doc/process-documentation/pipeline.svg",
+        "gh-pages/MAM-parsed/plus/svg/plus-call-graph-c.svg",
+        "gh-pages/MAM-parsed/plus/svg/plus-call-graph-d.svg",
+        "gh-pages/MAM-parsed/plus/svg/plus-call-graph-e.svg",
+        "gh-pages/MAM-parsed/plus/svg/plus-dexi-call-graph.svg",
+        "gh-pages/MAM-parsed/plus/svg/plus-dualcant-call-graph.svg",
+        "gh-pages/MAM-parsed/plus/svg/plus-kvq-call-graph.svg",
+    }
+)
+
+# Google Drawing, favicon, pen-stroke/region exemplars and concrete-transcription
+# renderer output: known non-Graphviz products, classified without opening them.
+_NON_GRAPHVIZ_OUTPUTS = frozenset(
     {
         "doc/process-documentation/MAM process original.svg",
         "gh-pages/favicon.svg",
@@ -90,28 +63,10 @@ _EXPECTED_UNSTAMPED = frozenset(
     }
 )
 
-# The comparison images of gh-pages/taamey-d/Taamey_D.html are HarfBuzz renderings of
-# Hebrew in three fonts, not Graphviz output: they were rendered once, on 2026-10-28,
-# and moved here with Taamey D's pages that day. Their PROVENANCE.json records each
-# one, so exactly the files it records are expected unstamped. A Graphviz SVG that lost
-# its stamp, there or anywhere else, still fails, and so does a missing PROVENANCE.json.
+# The direct dis_*.svg members of this retained HarfBuzz comparison product are
+# frozen non-Graphviz output. New names or nested products need classification;
+# neither the images nor their PROVENANCE.json is input to this Graphviz lint.
 _COMPARISON_DIR = "gh-pages/taamey-d/img/comparison"
-
-
-def _comparison_images():
-    provenance = REPO_ROOT / _COMPARISON_DIR / "PROVENANCE.json"
-    records = json.loads(provenance.read_text(encoding="utf-8"))["images"]
-    assert records, f"{provenance} records no image"
-    return frozenset(f"{_COMPARISON_DIR}/{record['file']}" for record in records)
-
-
-# Eight tracked SVGs carry a stamp after the 2026-09-28 retirement of the six
-# plain-product call graphs: the six plus call graphs under
-# gh-pages/MAM-parsed/plus/svg/, doc/process-documentation/pipeline.svg, and
-# doc/process-documentation/MAM-process.dot.svg. The floor is here to catch a
-# scan that read nothing or almost nothing, not to assert a size -- the call
-# graphs are written one per column version, so their number is free to move.
-_MIN_STAMPED = 6
 
 
 def _tracked_svg_paths():
@@ -122,66 +77,171 @@ def _tracked_svg_paths():
         encoding="utf-8",
         check=True,
     )
-    paths = []
-    for rel in completed.stdout.split("\0"):
-        if not rel:
-            continue
-        if not (REPO_ROOT / rel).is_file():
-            continue
-        paths.append(rel)
-    return paths
+    return frozenset(rel for rel in completed.stdout.split("\0") if rel)
+
+
+def _graphviz_outputs(tracked):
+    """Classify all paths before reading or statting any SVG."""
+    comparisons = {
+        rel
+        for rel in tracked
+        if str(PurePosixPath(rel).parent) == _COMPARISON_DIR
+        and PurePosixPath(rel).name.startswith("dis_")
+    }
+    unknown = tracked - _GRAPHVIZ_OUTPUTS - _NON_GRAPHVIZ_OUTPUTS - comparisons
+    missing = _GRAPHVIZ_OUTPUTS - tracked
+    assert not unknown, (
+        "Unclassified tracked SVGs; declare their generator or non-Graphviz product "
+        f"scope before reading them: {sorted(unknown)}"
+    )
+    assert not missing, f"Missing declared Graphviz outputs: {sorted(missing)}"
+    return _GRAPHVIZ_OUTPUTS
+
+
+def _read_graphviz_stamps():
+    outputs = _graphviz_outputs(_tracked_svg_paths())
+    return {
+        rel: graphviz_pin.stamp_in_svg_text(
+            (REPO_ROOT / rel).read_text(encoding="utf-8")
+        )
+        for rel in sorted(outputs)
+    }
 
 
 class TestGraphvizVersionPin(unittest.TestCase):
-    """Every tracked Graphviz-rendered SVG carries graphviz_pin.PINNED_STAMP."""
-
     @classmethod
     def setUpClass(cls):
-        cls.stamps = {}
-        for rel in _tracked_svg_paths():
-            text = (REPO_ROOT / rel).read_text(encoding="utf-8")
-            cls.stamps[rel] = graphviz_pin.stamp_in_svg_text(text)
+        cls.stamps = _read_graphviz_stamps()
 
     def test_every_stamped_svg_matches_the_pin(self):
         offenders = sorted(
             f"{rel}: {stamp}"
             for rel, stamp in self.stamps.items()
-            if stamp is not None and stamp != graphviz_pin.PINNED_STAMP
+            if stamp != graphviz_pin.PINNED_STAMP
         )
         self.assertEqual(
             offenders,
             [],
-            f"Tracked SVGs rendered by a Graphviz other than the pinned "
-            f"{graphviz_pin.PINNED_STAMP}. Re-render them with the pinned "
-            "version, or -- if the bump is deliberate -- raise PINNED_STAMP in "
-            "py/mb_cmn/graphviz_pin.py, regenerate every tracked SVG, and commit "
-            f"that regeneration on its own: {offenders}",
+            "Every declared Graphviz output must have the full pinned stamp, "
+            f"{graphviz_pin.PINNED_STAMP!r}; absent stamps fail too. " + str(offenders),
         )
 
-    def test_only_the_known_hand_made_svgs_lack_a_stamp(self):
-        unstamped = frozenset(
-            rel for rel, stamp in self.stamps.items() if stamp is None
-        )
-        self.assertEqual(
-            unstamped,
-            _EXPECTED_UNSTAMPED | _comparison_images(),
-            "The set of tracked SVGs carrying no Graphviz stamp has changed. A "
-            "newly unstamped file is either a Graphviz SVG that lost its stamp "
-            "-- which would otherwise pass this lint by looking hand-made -- or "
-            "a new hand-made SVG, which belongs in _EXPECTED_UNSTAMPED with its "
-            "reason. Taamey D's comparison images are expected exactly as their "
-            "PROVENANCE.json records them.",
+    def test_active_and_non_graphviz_declarations_do_not_overlap(self):
+        self.assertTrue(_GRAPHVIZ_OUTPUTS.isdisjoint(_NON_GRAPHVIZ_OUTPUTS))
+        self.assertFalse(
+            any(
+                str(PurePosixPath(rel).parent) == _COMPARISON_DIR
+                for rel in _GRAPHVIZ_OUTPUTS
+            )
         )
 
-    def test_the_scan_read_the_tree(self):
-        stamped = [rel for rel, stamp in self.stamps.items() if stamp is not None]
-        self.assertGreaterEqual(
-            len(stamped),
-            _MIN_STAMPED,
-            f"Only {len(stamped)} stamped SVGs found under {REPO_ROOT} (floor "
-            f"{_MIN_STAMPED}); the scan may have read the wrong tree rather than "
-            "the tree having shrunk.",
+    def test_the_scan_read_every_declared_graphviz_output(self):
+        self.assertEqual(set(self.stamps), _GRAPHVIZ_OUTPUTS)
+
+
+@pytest.fixture
+def synthetic_svg_inventory(monkeypatch, tmp_path):
+    """Complete normal-repo inventory; excluded bodies must never be consulted."""
+    from types import SimpleNamespace
+
+    excluded = _NON_GRAPHVIZ_OUTPUTS | {
+        f"{_COMPARISON_DIR}/dis_retained-comparison.svg"
+    }
+    inventory = set(_GRAPHVIZ_OUTPUTS | excluded)
+    for rel in _GRAPHVIZ_OUTPUTS:
+        path = tmp_path / rel
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(
+            f"<!-- Generated by graphviz version {graphviz_pin.PINNED_STAMP} -->\n<svg/>\n",
+            encoding="utf-8",
         )
+    monkeypatch.setattr(f"{__name__}.REPO_ROOT", tmp_path)
+
+    def listing(command, **kwargs):
+        assert command == ["git", "ls-files", "-z", "--", "*.svg"]
+        assert kwargs["cwd"] == tmp_path
+        return SimpleNamespace(stdout="\0".join(sorted(inventory)) + "\0")
+
+    monkeypatch.setattr(subprocess, "run", listing)
+    original_read = Path.read_text
+
+    def read(path, *args, **kwargs):
+        assert path not in {tmp_path / rel for rel in excluded}
+        return original_read(path, *args, **kwargs)
+
+    original_is_file = Path.is_file
+
+    def no_stat(path):
+        if path.is_relative_to(tmp_path) and path.suffix == ".svg":
+            raise AssertionError(f"SVG selection must not stat paths: {path}")
+        return original_is_file(path)
+
+    monkeypatch.setattr(Path, "read_text", read)
+    monkeypatch.setattr(Path, "is_file", no_stat)
+    return inventory, tmp_path
+
+
+def _check_synthetic_stamps():
+    # Exercise the maintained lint's assertion, not a second implementation.
+    check = TestGraphvizVersionPin("test_every_stamped_svg_matches_the_pin")
+    check.stamps = _read_graphviz_stamps()
+    check.test_every_stamped_svg_matches_the_pin()
+    check.test_the_scan_read_every_declared_graphviz_output()
+
+
+def test_complete_inventory_reads_only_active_diagrams(synthetic_svg_inventory):
+    _check_synthetic_stamps()
+
+
+@pytest.mark.parametrize("rel", sorted(_GRAPHVIZ_OUTPUTS))
+@pytest.mark.parametrize("stamp", [None, "15.1.1 (old-build)"])
+def test_each_active_diagram_requires_the_pin(synthetic_svg_inventory, rel, stamp):
+    _, root = synthetic_svg_inventory
+    (root / rel).write_text(
+        (
+            "<svg/>"
+            if stamp is None
+            else f"<!-- Generated by graphviz version {stamp} -->"
+        ),
+        encoding="utf-8",
+    )
+    with pytest.raises(AssertionError, match=rel):
+        _check_synthetic_stamps()
+
+
+def test_missing_worktree_diagram_is_not_silently_skipped(synthetic_svg_inventory):
+    _, root = synthetic_svg_inventory
+    (root / min(_GRAPHVIZ_OUTPUTS)).unlink()
+    with pytest.raises(FileNotFoundError):
+        _read_graphviz_stamps()
+
+
+@pytest.mark.parametrize(
+    "change", ["missing", "unknown", "unknown-comparison", "nested-comparison"]
+)
+def test_inventory_refuses_unclassified_or_missing_outputs_before_reads(
+    synthetic_svg_inventory, monkeypatch, change
+):
+    inventory, _ = synthetic_svg_inventory
+    if change == "missing":
+        inventory.remove(min(_GRAPHVIZ_OUTPUTS))
+        expected = "Missing declared"
+    else:
+        inventory.add(
+            {
+                "unknown": "doc/new-unknown.svg",
+                "unknown-comparison": f"{_COMPARISON_DIR}/unknown.svg",
+                "nested-comparison": f"{_COMPARISON_DIR}/new-product/unknown.svg",
+            }[change]
+        )
+        expected = "Unclassified"
+
+    def no_read(path, *args, **kwargs):
+        raise AssertionError(f"Inventory must be classified before reads: {path}")
+
+    monkeypatch.setattr(Path, "read_text", no_read)
+    with pytest.raises(AssertionError, match=expected):
+        _read_graphviz_stamps()
 
 
 if __name__ == "__main__":
