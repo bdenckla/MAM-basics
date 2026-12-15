@@ -37,6 +37,12 @@ repository: "I concur with your recommendations for D1 and D2". D2 was the order
 Claude commander gives out Claude's forests, which the `commander-session` skill's
 `references/claude-desktop.md` records.
 
+The D: drive is not expected to be mounted on Ben's laptop, so a session there treats GitRepos5 and
+GitRepos6 as absent, as `--forest-status` already does for a drive that is not attached, and says
+nothing about the drive. Ben, 2026-12-15: “D: (the d-drive) is not expected to be mounted on this
+machine” and “I don't want to see messages about the d-drive not being mounted, because it isn't
+supposed to be mounted!”
+
 Only a forest's owner runs the write form of `--sync-forest` on it. The check forms below,
 `--sync-forest <root> --check` and `--forest-status`, fetch but change no checkout, local branch
 or environment, so either agent may run them over any forest. Codex creates `$HOME/GitRepos4` by
