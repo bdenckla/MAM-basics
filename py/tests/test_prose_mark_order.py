@@ -31,7 +31,7 @@ missed every one of those 16 files:
 
 WHAT IT COVERS, AND WHY NOT MORE
 
-Every tracked ``.md`` in the repo, the ``.html`` under ``doc/``, and the ``.txt``
+Every current authored ``.md`` in the repo, the ``.html`` under ``doc/``, and the ``.txt``
 under ``in/accgram/edition_transcriptions/`` -- 203 files at ``5e7f0d6b``, one second
 to check, so there is no cost argument for narrowing it. Re-establish with
 ``git ls-files -- "*.md" "doc/*.html" "in/accgram/edition_transcriptions/*.txt"``
@@ -120,6 +120,12 @@ _EXCLUDED: frozenset[str] = frozenset(
     }
 )
 
+# AGENTS.md and hbce-psalms/README.md declare out/ a frozen record of the
+# 2026-09-26 comparison, not maintained authored prose. Classify the product
+# scope before any filesystem lookup; its README and the authored report in
+# doc/ remain checked. A future Markdown output has the same preservation rule.
+_FROZEN_PROSE_OUTPUT_DIRS = ("hbce-psalms/out/",)
+
 
 def _is_literal_research_quotation(rel: str, line: str) -> bool:
     """The explicit source-quotation containers in three named research notes.
@@ -169,7 +175,13 @@ def _tracked_prose_files() -> list[str]:
         encoding="utf-8",
         check=True,
     )
-    return [rel for rel in result.stdout.split("\0") if rel and rel not in _EXCLUDED]
+    return [
+        rel
+        for rel in result.stdout.split("\0")
+        if rel
+        and rel not in _EXCLUDED
+        and not rel.startswith(_FROZEN_PROSE_OUTPUT_DIRS)
+    ]
 
 
 def test_hand_authored_prose_is_in_mam_mark_order():
@@ -211,3 +223,65 @@ def test_hand_authored_prose_is_in_mam_mark_order():
         " lift the word from MAM-simple/json-vtrad-mam, which has it already."
         f" {offenders}"
     )
+
+
+def test_frozen_output_is_not_read_but_current_prose_still_fails_loudly(
+    monkeypatch, tmp_path
+):
+    """Exercise the lint with a complete synthetic prose inventory, not sparse rules."""
+    from pathlib import Path
+    from types import SimpleNamespace
+
+    import pytest
+
+    current = [f"doc/current-{i}.md" for i in range(_FLOOR + 1)] + [
+        "hbce-psalms/README.md",
+        "doc/hbce-psalms-vs-mam-2026-09-26.md",
+        "MAM-parsed/historical/README.md",
+    ]
+    frozen = [
+        "hbce-psalms/out/research_queue.md",
+        "hbce-psalms/out/future-comparison.md",
+        *_EXCLUDED,
+    ]
+    inventory = current + frozen
+    for rel in current:
+        path = tmp_path / rel
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text("Current authored prose.\n", encoding="utf-8")
+    monkeypatch.setattr(paths, "repo_root", lambda: tmp_path)
+
+    def listing(command, **kwargs):
+        assert command == [
+            "git",
+            "ls-files",
+            "-z",
+            "--",
+            "*.md",
+            "doc/*.html",
+            "in/accgram/edition_transcriptions/*.txt",
+        ]
+        assert kwargs["cwd"] == tmp_path
+        return SimpleNamespace(stdout="\0".join(inventory) + "\0")
+
+    monkeypatch.setattr(subprocess, "run", listing)
+    for method in ("is_file", "read_text"):
+        original = getattr(Path, method)
+
+        def checked(path, *args, _original=original, **kwargs):
+            assert path not in {tmp_path / rel for rel in frozen}
+            return _original(path, *args, **kwargs)
+
+        monkeypatch.setattr(Path, method, checked)
+    assert _tracked_prose_files() == current
+    test_hand_authored_prose_is_in_mam_mark_order()
+
+    # A missing current input must not be mistaken for a frozen output.
+    missing = tmp_path / current[0]
+    missing.unlink()
+    with pytest.raises(AssertionError, match="working tree does not hold"):
+        test_hand_authored_prose_is_in_mam_mark_order()
+    # A real current-prose defect must still be detected, without normalization.
+    missing.write_text("\u05d0\u05b7\u05bc", encoding="utf-8")
+    with pytest.raises(AssertionError, match="not in MAM's mark order"):
+        test_hand_authored_prose_is_in_mam_mark_order()

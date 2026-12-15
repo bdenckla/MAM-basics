@@ -12,7 +12,8 @@ py/product_scopes.py declares, except Taamey-D/ and Torah-breaks/. Each product
 directory is named below as scanned or skipped, and one named as neither fails, so
 that a new product gets a decision. Each file is text, read as strict UTF-8, or one of MAM-parsed's frozen
 releases, the .zip files under MAM-parsed/historical/, which are skipped; any other
-file fails. One test asserts that the scan read files and another that it found a CGJ,
+file fails. ``MAM-parsed/historical/README.md`` is also skipped.
+One test asserts that the scan read files and another that it found a CGJ,
 so that neither an empty scan nor an encoding change such as escaped JSON can make this
 lint pass by finding nothing.
 
@@ -70,6 +71,7 @@ _TEXT_SUFFIXES = frozenset(
 _TEXT_NAMES = frozenset({".gitattributes", ".gitignore"})
 _FROZEN_RELEASE_DIR = "MAM-parsed/historical/"
 _FROZEN_RELEASE_SUFFIX = ".zip"
+_FROZEN_RELEASE_README = "MAM-parsed/historical/README.md"
 
 
 def _scanned_dirs():
@@ -102,7 +104,7 @@ def _scanned_files():
     )
     texts, others = [], []
     for name in result.stdout.split("\0"):
-        if not name:
+        if not name or name == _FROZEN_RELEASE_README:
             continue
         path = PurePosixPath(name)
         if path.suffix in _TEXT_SUFFIXES or path.name in _TEXT_NAMES:
@@ -172,6 +174,42 @@ class CgjBetweenMarksTests(unittest.TestCase):
             " category Mn other than a CGJ. This file's docstring says where each"
             f" is repaired. First few: {self.failures[:8]}",
         )
+
+
+class CgjFileSelectionTests(unittest.TestCase):
+    def test_historical_readme_is_excluded_and_active_json_remains(self):
+        root = paths.repo_root()
+        result = subprocess.run(
+            ["git", "ls-files", "-z", "--", "MAM-parsed"],
+            cwd=root,
+            capture_output=True,
+            encoding="utf-8",
+            check=True,
+        )
+        tracked = {name for name in result.stdout.split("\0") if name}
+        selected = {name for name, _ in _scanned_files()}
+        self.assertFalse(
+            "MAM-parsed/historical/README.md" in selected,
+            "The historical release README must be excluded",
+        )
+        active_json = {
+            name
+            for name in tracked
+            if name.startswith("MAM-parsed/plus/")
+            and PurePosixPath(name).suffix == ".json"
+        }
+        self.assertTrue(active_json, "No current parsed JSON files were listed")
+        self.assertEqual(selected & active_json, active_json)
+        self.assertIn("MAM-parsed/README.md", selected)
+        self.assertIn("MAM-parsed/historical/manifest.json", selected)
+        releases = {
+            name
+            for name in tracked
+            if name.startswith("MAM-parsed/historical/")
+            and PurePosixPath(name).suffix == ".zip"
+        }
+        self.assertTrue(releases, "No historical release ZIP names were listed")
+        self.assertTrue(releases.isdisjoint(selected))
 
 
 if __name__ == "__main__":
