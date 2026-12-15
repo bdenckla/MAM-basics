@@ -21,6 +21,7 @@ import time
 import numpy as np
 from PIL import Image
 
+from mb_cmn import bib_locales
 from scan_pages import editions
 from scan_pages import index_io
 from scan_pages import text as sptext
@@ -104,7 +105,7 @@ class Texts:
                 for leaf in occ["pages"]
                 if leaf["page"] == page
             ]
-        return [
+        spans = [
             (
                 rec["bkid"],
                 (rec["startc"], rec["startv"], rec["startp"]),
@@ -113,6 +114,14 @@ class Texts:
             for rec in index["recs"]
             if rec["page"] == page
         ]
+        # The index does not list a page's records in the order of the text: on Koren's
+        # page CH-Hb-565, Habakkuk's record precedes Nahum's, though the page opens with
+        # Nahum's last verses. A book that continues from the page before comes first,
+        # then the books that begin here, in the canonical order of the books.
+        return sorted(
+            spans,
+            key=lambda s: (s[1] == (1, 1, 1), bib_locales.ALL_BK39_IDS.index(s[0])),
+        )
 
     def page_units(self, edition, page):
         """The page's atoms in the order of the text, each with its maqaf link."""
