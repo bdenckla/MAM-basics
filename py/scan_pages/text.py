@@ -843,6 +843,32 @@ def book_atoms(bkid, books=None):
     return _book_projection(bkid, books)[0]
 
 
+def book_atom_links(bkid, books=None):
+    """Return (chapter, verse) -> ((atom, joined_to_next_by_maqaf), ...).
+
+    The atoms are exactly ``book_atoms``'s; the flag says whether a maqaf, rather than
+    a space, separates an atom from the next one in the same verse. A printed edition
+    sets a maqaf compound as one run of ink, so a scan's word locator needs the flag.
+    """
+    if books is None:
+        books = plus.read_parsed_plus_bk39s(
+            [bkid], mam_parsed_path=paths.mam_parsed_path()
+        )
+    atoms = book_atoms(bkid, books)
+    links = {}
+    for bcvt, minirow in books[bkid]["verses_plus"].items():
+        cv = tbn.bcvt_get_chnu(bcvt), tbn.bcvt_get_vrnu(bcvt)
+        verse = _verse_text(minirow.EP, protected=[], bcv=(bkid, *cv))
+        pairs = []
+        for chunk in re.split(r"\s+", verse):
+            parts = letters_atoms(chunk.replace("־", " "))
+            pairs.extend((atom, k < len(parts) - 1) for k, atom in enumerate(parts))
+        if tuple(atom for atom, _ in pairs) != atoms[cv]:
+            raise ValueError(f"{bkid} {cv}: maqaf links disagree with the atoms")
+        links[cv] = tuple(pairs)
+    return links
+
+
 def book_alignment_spans(bkid, books=None):
     """Indivisible canonical spans mapped to one source-written word."""
     return _book_projection(bkid, books)[1]

@@ -473,6 +473,21 @@ NOT_IN_MEGA: dict[str, str] = {
         "Answers an interactive query with local scan links. See doc/scan-pages.md,"
         " Decisions and Phase 1 pilot."
     ),
+    "py/main_sd_print.py check-pilot": (
+        "Claude-written proposal, not yet reviewed by Ben: it reads the personal scan"
+        " archive and MAM-private's first print pilot, and writes nothing.  Recorded in"
+        " py/sd_print/__init__.py."
+    ),
+    "py/main_sd_print.py sample": (
+        "Claude-written proposal, not yet reviewed by Ben: it draws a random print sample"
+        " into MAM-private, a step of a pilot that Ben starts, not a product.  Recorded in"
+        " py/sd_print/__init__.py."
+    ),
+    "py/main_sd_print.py run": (
+        "Claude-written proposal, not yet reviewed by Ben: it reads the personal scan"
+        " archive, which is on no other machine, and writes results and crops of the"
+        " editions to MAM-private only.  Recorded in py/sd_print/__init__.py."
+    ),
     "py/main_parse.py ws --write-fmt-1": (
         "Claude-written, accepted by Ben on 2026-09-10: debugging output to .novc/;"
         " the tracked half of the run is the parse-ws step's.  Proposed in"
