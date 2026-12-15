@@ -266,3 +266,91 @@ The issue asks whether the Introduction meant to retain a separate possibility
 for Aleppo. The pointing in both codices remains unverified here.
 
 The [umbrella comment](https://github.com/bdenckla/MAM-basics/issues/346#issuecomment-7745211893) links all four filings.
+
+## 2026-12-15 — Psalms and Daniel comparisons
+
+The frozen case panels keep their original sources. This pass compared those
+panels with the saved Introduction revisions 3108505, 3108506 and 3108507,
+and with the verse pages and their doc-note views checked on 2026-12-15.
+The revision numbers for the verse chapters identify the source of the
+doc-notes included in those views.
+
+- [PS-17-14-MAQAF](review.html#PS-17-14-MAQAF) remains inconsistent across
+  the Introduction and the doc-note. Chapter 2 quotes two Leningrad
+  alternatives with a space and says there is no maqaf. Chapter 4 quotes
+  those alternatives with maqaf. The doc-note attributes its corresponding
+  quotations with maqaf to the transcriber and to Dotan, and says Koren
+  has the transcriber's accentuation with a space. WLC 4.22 and UXLC 1.0
+  have merkha and a space. UXLC 3.9 has two meteg marks and maqaf, as
+  the doc-note attributes to Dotan. Daniel Holman's inspection for UXLC
+  change 2026.08.05-49 reports a clear maqaf on Leningrad page F368A
+  and gives the same account of Dotan. The available Leningrad image did
+  not independently settle the mark for this pass. The extra first alternative
+  in [L-CANDIDATE-PS-17-14](review.html#L-CANDIDATE-PS-17-14) remains an
+  attribution question. The note supports that accent pattern in other
+  manuscripts, and chapter 4 marks the Leningrad attribution as possible.
+  [Introduction chapter 2](https://he.wikisource.org/w/index.php?oldid=3108505) ·
+  [Introduction chapter 4](https://he.wikisource.org/w/index.php?oldid=3108506) ·
+  [Psalm 17 chapter revision](https://he.wikisource.org/w/index.php?oldid=3108070) ·
+  [UXLC change record](../../in/UXLC-misc/all_changes.json#L45238) ·
+  [Leningrad image](../../gh-pages/wlc/accgram/img/LC-Ps-17v14.png)
+- [PS-31-12-HATAF](review.html#PS-31-12-HATAF) remains inconsistent. Chapter 2
+  puts the atom in its list of examples without an Aleppo ḥataf after
+  secondary merkha. Both chapter 5's Aleppo quotation and the verse's
+  doc-note give ḥataf pataḥ under shin. MAM body text has sheva with a
+  varika. The Aleppo photograph remains unverified.
+  [Introduction chapter 2](https://he.wikisource.org/w/index.php?oldid=3108505) ·
+  [Introduction chapter 5](https://he.wikisource.org/w/index.php?oldid=3108507) ·
+  [Psalm 31 chapter revision](https://he.wikisource.org/w/index.php?oldid=3101086)
+- [PS-108-3-ALTERNATIVE](review.html#PS-108-3-ALTERNATIVE) remains inconsistent
+  in the accent assigned to ayin in the alternative. The Introduction names
+  and encodes deḥi. The doc-note names and encodes tarxa; it cites Breuer on
+  tarxa and merkha before revia and cites the Jerusalem Crown and Mechon Mamre
+  for the combination. Both sources prefer deḥi with meteg and express
+  uncertainty about the alternative. The Aleppo photograph remains unverified.
+  [Introduction revision](https://he.wikisource.org/w/index.php?oldid=3108507) ·
+  [Psalm 108 chapter revision](https://he.wikisource.org/w/index.php?oldid=2988260) ·
+  [Parallel Psalm 57:9 issue](https://github.com/bdenckla/MAM-basics/issues/397)
+- [PS-108-11](review.html#PS-108-11) retains the sign encoded with the tipeḥa
+  character on yod. Both the verse and the doc-note's quotation attributed to
+  Breuer have deḥi. The matching report about the displaced ḥiriq and the
+  shared question about dagesh in nun identify the intended comparison. The
+  note reports that the photograph is blurred and questions Breuer's dagesh;
+  the photograph remains unverified here.
+  [Introduction revision](https://he.wikisource.org/w/index.php?oldid=3108507) ·
+  [Psalm 108 chapter revision](https://he.wikisource.org/w/index.php?oldid=2988260)
+- [DAN-5-7](review.html#DAN-5-7) retains an extra yod after nun in the
+  Introduction's quotation of the Leningrad ketiv. The note's Leningrad
+  ketiv at 5:7 and the parallel note at 5:29 have the same spelling without
+  that yod. The qere has the yod and agrees across sources. The placement
+  of vav in MAM's selected ketiv is a separate spelling difference. The
+  Leningrad photograph remains unverified.
+  [Introduction revision](https://he.wikisource.org/w/index.php?oldid=3108506) ·
+  [Daniel 5 chapter revision](https://he.wikisource.org/w/index.php?oldid=2988417)
+- [DAN-7-9-SELECTION](review.html#DAN-7-9-SELECTION) still has opposite
+  selection stars in the two Introduction lists. The unusual-spellings list
+  and MAM body text select the spelling with one yod. The difficult-decisions
+  list stars the two-yod spelling attributed to Leningrad in the doc-note.
+  At the nearby [Daniel 7:15 case](review.html#SPELLING-SPECIMEN-DANIEL),
+  both lists agree with MAM's selected spelling. The merkha on the rejected
+  spelling differs from Breuer's munaḥ in the doc-note, and the Introduction's
+  decision list supplies no source attribution for that specimen. The accent
+  difference does not establish a separate contradiction.
+  [Introduction revision](https://he.wikisource.org/w/index.php?oldid=3108506) ·
+  [Daniel 7 chapter revision](https://he.wikisource.org/w/index.php?oldid=3079366)
+- [ALL-HATAF-PS-17-14-SOURCE](review.html#ALL-HATAF-PS-17-14-SOURCE) is resolved
+  in [issue 347](https://github.com/bdenckla/MAM-basics/issues/347). The
+  revised list includes both occurrences and its footnote explains the use
+  of additional manuscripts where Aleppo does not survive. The update leaves
+  a count mismatch in [ALL-HATAF-LIST-COUNTS](review.html#ALL-HATAF-LIST-COUNTS).
+  The current Psalms heading says 172 and the list has 173 entries. Judges
+  and Chronicles still have 23 and 63 entries under headings of 24 and 61.
+  [Introduction revision](https://he.wikisource.org/w/index.php?oldid=3108507)
+
+The earlier Daniel 2:17 and Psalm 150:3 proposals are fixed on Wikisource.
+Ben authorized closure after the verification of Introduction revisions
+[3108506](https://he.wikisource.org/w/index.php?oldid=3108506) and
+[3108507](https://he.wikisource.org/w/index.php?oldid=3108507). Their application
+records still await a committed mirror that holds the changes.
+[Daniel 2:17 closure](https://github.com/bdenckla/MAM-basics/issues/395#issuecomment-7740639026) ·
+[Psalm 150:3 closure](https://github.com/bdenckla/MAM-basics/issues/396#issuecomment-7740645487)

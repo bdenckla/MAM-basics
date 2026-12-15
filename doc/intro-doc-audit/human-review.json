@@ -8425,10 +8425,10 @@
     ],
     "section": "questions",
     "title": "Psalm 17:14: a Sassoon 1053 entry under an Aleppo-or-Leningrad heading",
-    "issue": "The list expressly names Sassoon 1053 (ש1) for מִ֥מֲתִֽים־יָדְךָ֨ ׀, although its heading names Aleppo or Leningrad.",
+    "issue": "The Introduction now explains why the Psalm 17:14 entries cite other manuscripts.",
     "context": "The doc-note attributes the mem ḥataf to Sassoon 1053, Cairo 13, St. Petersburg EVR-II-B-55 and Gaster1, and relates it to Aleppo practice.",
-    "explanation": "Its Leningrad quotations have sheva and explicitly no ḥataf. The named other manuscripts and reconstructed Aleppo practice do not establish an Aleppo manuscript quotation.",
-    "decision": "Explain this exception in the list’s scope, or remove this word from the Aleppo-or-Leningrad list. This is a scope decision, not a correction of the manuscript’s pointing.",
+    "explanation": "The frozen list caption named Aleppo or Leningrad, while the entry cited Sassoon 1053. Chapter 5 now has a footnote saying that it occasionally includes other manuscripts where Aleppo does not survive. It lists both occurrences from the verse, which is outside the surviving portion of Aleppo.",
+    "decision": "The list retains both occurrences under its clarified scope. The Leningrad quotations in the first doc-note have sheva. The separate maqaf and third-candidate questions concern those Leningrad quotations.",
     "panels": [
       {
         "label": "Introduction — the explicit Sassoon 1053 list entry",
@@ -8445,14 +8445,23 @@
     ],
     "reading_forms": [],
     "revision_history": {
-      "summary": "The Sassoon 1053 entry is present by 7 March 2023 under a generic ḥataf heading with a cross-reference paragraph. The narrower Aleppo-or-Leningrad caption is already present by 30 June 2024 and retains the same Sassoon entry. The chapter note's source attribution is not a later conflicting reading. The observed sequence points to a scope-caption issue; its exact insertion remains undated.",
+      "summary": "The Sassoon 1053 entry is present by 7 March 2023 under a generic ḥataf heading with a cross-reference paragraph. The narrower Aleppo-or-Leningrad caption is already present by 30 June 2024 and retains the same Sassoon entry. Avi added the second occurrence and clarified the scope in December 2026. Revision 3108507 shows both entries and the footnote.",
       "links": [
         {
           "label": "Observed scope-caption interval",
           "url": "https://he.wikisource.org/w/index.php?diff=2865999&oldid=2707462"
+        },
+        {
+          "label": "Verification of the revised scope",
+          "url": "https://github.com/bdenckla/MAM-basics/issues/347#issuecomment-7706099315"
+        },
+        {
+          "label": "Introduction chapter 5, revision 3108507",
+          "url": "https://he.wikisource.org/w/index.php?oldid=3108507"
         }
       ]
-    }
+    },
+    "issue_number": 347
   },
   {
     "id": "ALL-HATAF-LIST-COUNTS",
@@ -8461,10 +8470,10 @@
     ],
     "section": "discrepancies",
     "title": "Judges, Chronicles and Psalms: what the headings count",
-    "issue": "Judges has 23 word entries under “24 items”; Chronicles has 63 under “61”; Psalms has 172 under “171”.",
-    "context": "Judges 7:7 has two ḥataf vowels in the single word הַֽמֲלַֽקֲקִים֙. Chronicles has 63 words at 61 verse positions.",
-    "explanation": "Judges’ 24 counts vowels; Chronicles’ 61 counts verses. Psalms’ 172 includes the Sassoon 1053 entry discussed separately. Whether that entry should be counted in an Aleppo-or-Leningrad list depends on the scope decision.",
-    "decision": "Using words as items, as Ben specifies for Deuteronomy, propose (23 פריטים) for Judges and (63 פריטים) for Chronicles. For Psalms, propose (172 פריטים) if the Sassoon 1053 entry is retained and counted; removing it leaves 171.",
+    "issue": "All three headings differ from their list-entry counts in Introduction revision 3108507.",
+    "context": "Judges has 23 entries under “24 items.” Psalms has 173 under “172.” Chronicles has 63 under “61.”",
+    "explanation": "The Judges total of 24 counts vowels, including two in the same entry at Judges 7:7. The Chronicles total of 61 counts verse references. The frozen Psalms list had 172 entries under a heading of 171. The current list includes both occurrences at Psalm 17:14 under the clarified source scope.",
+    "decision": "The counts can be reconciled by using each list entry as one item, the unit Ben chose for Deuteronomy. The current totals are (23 פריטים) for Judges, (173 פריטים) for Psalms and (63 פריטים) for Chronicles.",
     "panels": [
       {
         "label": "Introduction — Judges heading",
@@ -8496,8 +8505,21 @@
     "prose_quotes": [
       "(23 פריטים)",
       "(63 פריטים)",
-      "(172 פריטים)"
-    ]
+      "(173 פריטים)"
+    ],
+    "revision_history": {
+      "summary": "The three lists in revision 3108507 have 23, 173 and 63 entries. The Psalms list has 173 verse links and 172 semicolons separating the entries, including the two distinct words at Psalm 17:14. The frozen panels below retain the original headings.",
+      "links": [
+        {
+          "label": "Introduction chapter 5, revision 3108507",
+          "url": "https://he.wikisource.org/w/index.php?oldid=3108507"
+        },
+        {
+          "label": "Addition of the second Psalm 17:14 occurrence",
+          "url": "https://github.com/bdenckla/MAM-basics/issues/347#issuecomment-7706099315"
+        }
+      ]
+    }
   },
   {
     "id": "ALL-HATAF-DIVINE-FUNCTION",
