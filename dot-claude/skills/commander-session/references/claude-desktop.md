@@ -62,8 +62,11 @@ select:mcp__ccd_session__start_session,mcp__ccd_session__list_start_targets,mcp_
 
 The unit is a clone, a (forest, repository) pair: MAM-basics or MAM-private in one of Claude's
 four forests, `$HOME/GitRepos`, `$HOME/GitRepos2`, `D:/GitRepos5` and `D:/GitRepos6`, the last two
-on an external drive (Ben, 2026-11-20). The commander derives the ledger whenever it decides
-something, never from memory:
+on an external drive (Ben, 2026-11-20). That drive is not expected to be mounted on Ben's laptop,
+so there the ledger has no GitRepos5 or GitRepos6, and no brief or report raises the drive's
+absence. Ben, 2026-12-15: “D: (the d-drive) is not expected to be mounted on this machine” and “I
+don't want to see messages about the d-drive not being mounted, because it isn't supposed to be
+mounted!” The commander derives the ledger whenever it decides something, never from memory:
 
 - **`list_sessions`** gives each session's folder, whether it runs, and which sessions the
   commander started. A session in plan mode is a reader; any other session in a clone is its
