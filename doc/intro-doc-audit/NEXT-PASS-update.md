@@ -251,4 +251,18 @@ retain their original evidence.
   Entry [2] already agrees with its doc-note. The words in MAM use sheva with
   a varika in both occurrences.
 
-[Psalm 57:9](review.html#PS-57-9-ALTERNATIVE) is still with Ben for review.
+## 2026-12-15 — Psalm 57:9 Introduction proposal filed
+
+[Psalm 57:9](review.html#PS-57-9-ALTERNATIVE) is filed in
+[issue 397](https://github.com/bdenckla/MAM-basics/issues/397). Ben approved asking Avi whether the
+Introduction’s uncertain Aleppo alternative should have tarxa and merkha as
+in the doc-note. The November 2024 Introduction and the March 2025 doc-note
+both give deḥi and merkha. On 9 November 2025 the doc-note revised the name and
+its encoding to tarxa and expanded the reference to Breuer’s discussion of the
+two conjunctives before revia.
+The October 2026 Introduction revision still gives deḥi and merkha, as does
+[revision 3108507](https://he.wikisource.org/w/index.php?oldid=3108507), checked before filing.
+The issue asks whether the Introduction meant to retain a separate possibility
+for Aleppo. The pointing in both codices remains unverified here.
+
+The [umbrella comment](https://github.com/bdenckla/MAM-basics/issues/346#issuecomment-7745211893) links all four filings.

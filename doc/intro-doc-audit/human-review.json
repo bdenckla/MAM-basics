@@ -1959,7 +1959,7 @@
       }
     ],
     "explanation": "Both passages prefer deḥi with meteg. Their secondary possibilities differ, and the note leaves that secondary pointing uncertain for both Aleppo and Leningrad.",
-    "decision": "Should the Introduction’s alternative have tarxa and merkha, matching the note, or should the note include a deḥi-and-merkha alternative?",
+    "decision": "Ben approved asking whether the Introduction should give tarxa and merkha in its uncertain Aleppo alternative, following the doc-note.",
     "reading_forms": [
       {
         "label": "Shared preferred pointing",
@@ -1981,7 +1981,7 @@
       }
     ],
     "revision_history": {
-      "summary": "The note uses an uncertain deḥi-plus-merkha alternative after the March 2023 change of preferred reading to deḥi plus meteg. On 9 November 2025 its prose specifies tarxa plus merkha as two conjunctives before revia; several minutes later the alternative is encoded with the shared Unicode character HEBREW ACCENT TIPEHA. The same session also extends the uncertainty to Leningrad. Introduction snapshots from March 2023 through November 2024 and the post-change October 2026 snapshot retain deḥi plus merkha as the alternative. This establishes later staleness relative to the completed note correction.",
+      "summary": "The November 2024 Introduction and the March 2025 doc-note both give deḥi and merkha as the uncertain Aleppo alternative. On 9 November 2025 the doc-note named tarxa, expanded its reference to Breuer on the two conjunctives before revia, and encoded tarxa with the Unicode character HEBREW ACCENT TIPEHA. The same series of edits made Leningrad explicitly uncertain for both possibilities. The October 2026 Introduction revision still gives the alternative attested in November 2024. The Introduction’s intent and the codices’ pointing remain unverified.",
       "links": [
         {
           "label": "Chapter change 2708095",
@@ -1998,9 +1998,19 @@
         {
           "label": "Chapter change 2963325",
           "url": "https://he.wikisource.org/w/index.php?diff=2963325&oldid=2963324"
+        },
+        {
+          "label": "Introduction revision 2892889, November 2024",
+          "url": "https://he.wikisource.org/w/index.php?oldid=2892889"
+        },
+        {
+          "label": "Introduction revision 3088859, October 2026",
+          "url": "https://he.wikisource.org/w/index.php?oldid=3088859"
         }
       ]
-    }
+    },
+    "adjudication": "PS-57-9-ALTERNATIVE-BEN-20261215",
+    "issue_number": 397
   },
   {
     "id": "PS-108-3-ALTERNATIVE",

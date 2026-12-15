@@ -1998,5 +1998,66 @@
       }
     },
     "application_status": "unapplied"
+  },
+  {
+    "id": "PS-57-9-ALTERNATIVE-BEN-20261215",
+    "case": "PS-57-9-ALTERNATIVE",
+    "authority": {
+      "person": "Ben",
+      "date": "2026-12-15",
+      "source_agent": "Codex",
+      "source_thread_id": "01a27a42-6f94-7c42-a0b5-6d2aa0d999cb",
+      "quotation": "go ahead and create that github issue and do whatever associated bookkeeping, if any, needs to be done"
+    },
+    "status": "wording-correction-approved-by-Ben; submitted-in-issue-397; unapplied",
+    "source_base_commit": "89cb865729b0876f1fd32a8a3579eaec80b4fc0c",
+    "introduction_revision": 3087740,
+    "chapter_revision": {
+      "resolved_title": "תהלים נז/טעמים",
+      "page_id": 238474,
+      "requested_title": "תהלים_נז/טעמים",
+      "revision_id": 2988209,
+      "sha256": "57d751a2c2aefa3a045bcfcdaebbc6e4ce0d3f245ca25fce7aa321a2ae83aec9"
+    },
+    "current": {
+      "claim": "ch5:L583",
+      "quote": "(א?=ע֭וּרָֽה* או ע֭וּרָ֥ה): דחי וגעיה* או דחי ומרכא? (סימון מקום הטעם לדחי)"
+    },
+    "changes": [
+      {
+        "before": "ע֭וּרָ֥ה",
+        "after": "ע֖וּרָ֥ה",
+        "purpose": "Give the alternative the tarxa sign encoded on ayin in the doc-note."
+      },
+      {
+        "before": "או דחי ומרכא?",
+        "after": "או טרחא ומרכא?",
+        "purpose": "Name tarxa in the description of the alternative and retain the question mark."
+      }
+    ],
+    "proposed_quotation": "(א?=ע֭וּרָֽה* או ע֖וּרָ֥ה): דחי וגעיה* או טרחא ומרכא? (סימון מקום הטעם לדחי)",
+    "current_label": "Introduction wording at the audit snapshot",
+    "current_explanation": "The Introduction encodes and names deḥi and merkha as the uncertain Aleppo alternative.",
+    "proposed_explanation": "The proposed entry encodes and names tarxa and merkha as the uncertain Aleppo alternative, following the doc-note.",
+    "research_note": "NEXT-PASS-update.md",
+    "research_label": "Ben’s decision and source evidence",
+    "reasoning": "The Introduction preserves the alternative the doc-note had before its November 2025 revision. The doc-note cites Breuer on tarxa and merkha as two conjunctives before revia. The issue asks whether the Introduction intentionally gives a separate possibility for Aleppo.",
+    "scope": "Propose changing the accent character on ayin and its name in the Introduction’s alternative. Keep the star on the preferred deḥi-and-meteg pointing, the uncertainty, and the parenthetical about the stress position for deḥi.",
+    "submission_status": "submitted",
+    "submission": {
+      "number": 397,
+      "url": "https://github.com/bdenckla/MAM-basics/issues/397",
+      "filed": "2026-12-15",
+      "created_at": "2026-12-15T18:17:43Z",
+      "read_back": "identical, 2214 code points",
+      "authority": {
+        "person": "Ben",
+        "date": "2026-12-15",
+        "source_agent": "Codex",
+        "source_thread_id": "01a27a42-6f94-7c42-a0b5-6d2aa0d999cb",
+        "quotation": "go ahead and create that github issue and do whatever associated bookkeeping, if any, needs to be done"
+      }
+    },
+    "application_status": "unapplied"
   }
 ]
