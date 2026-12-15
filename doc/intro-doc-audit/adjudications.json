@@ -1821,5 +1821,182 @@
       }
     },
     "application_status": "unapplied"
+  },
+  {
+    "id": "ECCLESIASTES-1-17-SPELLING-DESCRIPTION-BEN-20261214",
+    "case": "ECCLESIASTES-1-17-SPELLING-DESCRIPTION",
+    "authority": {
+      "person": "Ben",
+      "date": "2026-12-14",
+      "source_agent": "Codex",
+      "source_thread_id": "01a27203-cf80-7df3-83d6-5b9556ceff1e",
+      "quotation": "I approve of the proposal related to  Ecclesiastes 1:17 (`SPELLING-SOURCE-ECCLESIASTES`). I suppose the next step is to create a github issue for it? if so, please create that issue"
+    },
+    "status": "wording-correction-approved-by-Ben; issue-394-closed; live-edit-verified-awaiting-mirror",
+    "source_base_commit": "89cb865729b0876f1fd32a8a3579eaec80b4fc0c",
+    "chapter_revision": {
+      "resolved_title": "קהלת א/טעמים",
+      "page_id": 239195,
+      "requested_title": "קהלת_א/טעמים",
+      "revision_id": 2988393,
+      "sha256": "36c9e4cfbfa7a04955bcc5782f18b488008febc241d41d56c4199c6ed17854e2"
+    },
+    "current": {
+      "note": "Ecclesiastes 1:17/2/0",
+      "quote": "ל=הוֹלֵל֖וֹת (כתיב מלא וי\"ו וחסר וי\"ו), וכן בדותן ובהקלדה."
+    },
+    "changes": [
+      {
+        "before": "כתיב מלא וי\"ו וחסר וי\"ו",
+        "after": "כתיב מלא וי\"ו ומלא וי\"ו",
+        "purpose": "Describe a vav at each ḥolam site in the Leningrad quotation."
+      }
+    ],
+    "proposed_quotation": "ל=הוֹלֵל֖וֹת (כתיב מלא וי\"ו ומלא וי\"ו), וכן בדותן ובהקלדה.",
+    "current_label": "doc-note wording at the audit snapshot",
+    "current_explanation": "The description says one vav is present and one is absent.",
+    "proposed_explanation": "The description says that both ḥolam sites have a vav. The verified Wikisource edit is awaiting the next chapter mirror refresh.",
+    "research_note": "NEXT-PASS-update.md",
+    "research_label": "Ben’s decision and source evidence",
+    "reasoning": "Both vav letters are present in the quotation. The doc-note reports possible signs of an attempted erasure of the second vav and says that any such attempt was unsuccessful.",
+    "scope": "Correct the spelling description in the Leningrad clause and keep the reported doubt about an attempted erasure.",
+    "submission_status": "submitted",
+    "submission": {
+      "number": 394,
+      "url": "https://github.com/bdenckla/MAM-basics/issues/394",
+      "filed": "2026-12-14",
+      "created_at": "2026-12-15T00:52:35Z",
+      "read_back": "identical, 875 code points",
+      "authority": {
+        "person": "Ben",
+        "date": "2026-12-14",
+        "source_agent": "Codex",
+        "source_thread_id": "01a27203-cf80-7df3-83d6-5b9556ceff1e",
+        "quotation": "I approve of the proposal related to  Ecclesiastes 1:17 (`SPELLING-SOURCE-ECCLESIASTES`). I suppose the next step is to create a github issue for it? if so, please create that issue"
+      },
+      "closure": {
+        "state": "completed",
+        "date": "2026-12-15",
+        "url": "https://github.com/bdenckla/MAM-basics/issues/394#issuecomment-7736938810",
+        "verified_revision": 3108478,
+        "diff_url": "https://he.wikisource.org/w/index.php?diff=3108478&oldid=2988393",
+        "report_url": "https://github.com/bdenckla/MAM-basics/issues/394#issuecomment-7733979245",
+        "mirror_revision_at_verification": 2988393
+      }
+    },
+    "application_status": "unapplied",
+    "proposed_label": "Ben’s approved spelling description"
+  },
+  {
+    "id": "DAN-2-17-BEN-20261215",
+    "case": "DAN-2-17",
+    "authority": {
+      "person": "Ben",
+      "date": "2026-12-15",
+      "source_agent": "Codex",
+      "source_thread_id": "01a27203-cf80-7df3-83d6-5b9556ceff1e",
+      "quotation": "Also, I approve of DAN-2-17 and PS-150-3-HATAF becoming github issues and whatever else is associated with that decision."
+    },
+    "status": "wording-correction-approved-by-Ben; submitted-in-issue-395; unapplied",
+    "source_base_commit": "89cb865729b0876f1fd32a8a3579eaec80b4fc0c",
+    "introduction_revision": 3087756,
+    "chapter_revision": {
+      "resolved_title": "דניאל ב/טעמים",
+      "page_id": 239289,
+      "requested_title": "דניאל_ב/טעמים",
+      "revision_id": 2988414,
+      "sha256": "617e32129e7b986cb20e70c1279da74cdf2528b2322ff11b35c5e1d8235a40b6"
+    },
+    "current": {
+      "claim": "ch4:L642",
+      "quote": "(ל!=דָּֽנִיֵ֖אל): חסר דגש באות יו\"ד"
+    },
+    "changes": [
+      {
+        "before": "דָּֽנִיֵ֖אל",
+        "after": "דָּנִיֵ֖אל",
+        "purpose": "Remove the meteg from the dalet to match the doc-note’s Leningrad quotation."
+      }
+    ],
+    "proposed_quotation": "(ל!=דָּנִיֵ֖אל): חסר דגש באות יו\"ד",
+    "current_label": "Introduction wording at the audit snapshot",
+    "current_explanation": "The Introduction quotes Leningrad with a meteg on the dalet and says yod lacks dagesh.",
+    "proposed_explanation": "The Leningrad quotation omits the meteg from the dalet. The statement about yod still applies.",
+    "research_note": "NEXT-PASS-update.md",
+    "research_label": "Ben’s decision and source evidence",
+    "reasoning": "Revision 2821664 removed the meteg from the dalet in both the word in MAM and the doc-note’s Leningrad quotation. The physical pointing in Leningrad remains unverified.",
+    "scope": "Correct the meteg in this Introduction quotation.",
+    "submission_status": "submitted",
+    "submission": {
+      "number": 395,
+      "url": "https://github.com/bdenckla/MAM-basics/issues/395",
+      "filed": "2026-12-15",
+      "created_at": "2026-12-15T13:47:46Z",
+      "read_back": "identical, 819 code points",
+      "authority": {
+        "person": "Ben",
+        "date": "2026-12-15",
+        "source_agent": "Codex",
+        "source_thread_id": "01a27203-cf80-7df3-83d6-5b9556ceff1e",
+        "quotation": "Also, I approve of DAN-2-17 and PS-150-3-HATAF becoming github issues and whatever else is associated with that decision."
+      }
+    },
+    "application_status": "unapplied"
+  },
+  {
+    "id": "PS-150-3-HATAF-BEN-20261215",
+    "case": "PS-150-3-HATAF",
+    "authority": {
+      "person": "Ben",
+      "date": "2026-12-15",
+      "source_agent": "Codex",
+      "source_thread_id": "01a27203-cf80-7df3-83d6-5b9556ceff1e",
+      "quotation": "Also, I approve of DAN-2-17 and PS-150-3-HATAF becoming github issues and whatever else is associated with that decision."
+    },
+    "status": "wording-correction-approved-by-Ben; submitted-in-issue-396; unapplied",
+    "source_base_commit": "89cb865729b0876f1fd32a8a3579eaec80b4fc0c",
+    "introduction_revision": 3087740,
+    "chapter_revision": {
+      "resolved_title": "תהלים קנ/טעמים",
+      "page_id": 238846,
+      "requested_title": "תהלים_קנ/טעמים",
+      "revision_id": 2995847,
+      "sha256": "8e5235d28be155a6f3d48ddcd1e71c3dd8da4673c34d86b59e8403c9e81c97f9"
+    },
+    "current": {
+      "claim": "ch5:L710",
+      "quote": "[[תהלים קנ/טעמים#קנ ג|קנ,ג]] (א=הַ֭לְלוּהוּ [1])"
+    },
+    "changes": [
+      {
+        "before": "הַ֭לְלוּהוּ",
+        "after": "הַ֭לֲלוּהוּ",
+        "purpose": "Give the first lamed ḥataf pataḥ in the first Aleppo quotation."
+      }
+    ],
+    "proposed_quotation": "[[תהלים קנ/טעמים#קנ ג|קנ,ג]] (א=הַ֭לֲלוּהוּ [1])",
+    "current_label": "Introduction wording at the audit snapshot",
+    "current_explanation": "The first Aleppo quotation in the list has plain sheva under the first lamed.",
+    "proposed_explanation": "Entry [1] gives the vowel in the doc-note’s Aleppo quotation. Entry [2] already agrees with its doc-note.",
+    "research_note": "NEXT-PASS-update.md",
+    "research_label": "Ben’s decision and source evidence",
+    "reasoning": "Chapter revision 2995847 gave the first Aleppo quotation ḥataf pataḥ. The words in MAM use sheva with a varika to mark it as vocal in both occurrences.",
+    "scope": "Change only the first lamed’s vowel in the Introduction’s entry [1].",
+    "submission_status": "submitted",
+    "submission": {
+      "number": 396,
+      "url": "https://github.com/bdenckla/MAM-basics/issues/396",
+      "filed": "2026-12-15",
+      "created_at": "2026-12-15T13:47:56Z",
+      "read_back": "identical, 1103 code points",
+      "authority": {
+        "person": "Ben",
+        "date": "2026-12-15",
+        "source_agent": "Codex",
+        "source_thread_id": "01a27203-cf80-7df3-83d6-5b9556ceff1e",
+        "quotation": "Also, I approve of DAN-2-17 and PS-150-3-HATAF becoming github issues and whatever else is associated with that decision."
+      }
+    },
+    "application_status": "unapplied"
   }
 ]

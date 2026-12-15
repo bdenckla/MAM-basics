@@ -224,3 +224,31 @@ retain their original evidence.
   The earliest retained matching Introduction revision,
   [2707149](https://he.wikisource.org/w/index.php?oldid=2707149), already names
   lamed. The manuscript pointing remains unverified here.
+
+## 2026-12-15 — Ecclesiastes verification and two Introduction proposals
+
+- [Ecclesiastes 1:17](review.html#ECCLESIASTES-1-17-SPELLING-DESCRIPTION) is fixed on Wikisource.
+  Ben approved the spelling description on 2026-12-14. Avi’s
+  [revision 3108478](https://he.wikisource.org/w/index.php?diff=3108478&oldid=2988393)
+  says both ḥolam sites in the Leningrad quotation have a vav. A Codex session
+  verified the edit and
+  [closed issue 394 as completed](https://github.com/bdenckla/MAM-basics/issues/394#issuecomment-7736938810).
+  The chapter mirror still has revision 2988393, so verification against a
+  committed mirror remains pending. The Introduction’s
+  [separate Leningrad Masorah question](review.html#SPELLING-SOURCE-ECCLESIASTES)
+  remains open.
+- [Daniel 2:17](review.html#DAN-2-17) is filed in
+  [issue 395](https://github.com/bdenckla/MAM-basics/issues/395). Ben approved
+  removing the meteg from the dalet in the Introduction’s Leningrad quotation.
+  [Revision 2821664](https://he.wikisource.org/w/index.php?diff=2821664&oldid=2760064)
+  made that correction in the chapter. The physical pointing in Leningrad remains
+  unverified.
+- [Psalm 150:3](review.html#PS-150-3-HATAF) is filed in
+  [issue 396](https://github.com/bdenckla/MAM-basics/issues/396). Ben approved
+  giving the first Aleppo quotation in the Introduction’s list ḥataf pataḥ under
+  the first lamed, following the
+  [doc-note correction in revision 2995847](https://he.wikisource.org/w/index.php?diff=2995847&oldid=2988302).
+  Entry [2] already agrees with its doc-note. The words in MAM use sheva with
+  a varika in both occurrences.
+
+[Psalm 57:9](review.html#PS-57-9-ALTERNATIVE) is still with Ben for review.

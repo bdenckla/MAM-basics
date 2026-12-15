@@ -1,9 +1,9 @@
 {
   "source_base_commit": "89cb865729b0876f1fd32a8a3579eaec80b4fc0c",
   "purpose": "Presentation coverage and exact-quotation verification. User adjudications, proposals and their applications are recorded separately; rendering does not establish semantic consistency.",
-  "readable_cases": 152,
+  "readable_cases": 153,
   "sections": {
-    "discrepancies": 89,
+    "discrepancies": 90,
     "questions": 55,
     "scope": 3,
     "tracked": 5
@@ -25,10 +25,10 @@
     "covered": 6,
     "total": 6
   },
-  "literal_passages_checked": 726,
-  "proposed_quotations_checked": 22,
+  "literal_passages_checked": 730,
+  "proposed_quotations_checked": 25,
   "applied_quotations_checked": 11,
-  "user_adjudicated_comparisons": 22,
+  "user_adjudicated_comparisons": 25,
   "reviewed_cases": [
     "jeremiah-accent",
     "numbers-yod-label",
@@ -44,6 +44,8 @@
     "oleh-omission-count",
     "appendix-date-pair",
     "job-chapter-verse",
+    "DAN-2-17",
+    "PS-150-3-HATAF",
     "PS-53-6-LETTER-NAME",
     "DESCRIPTION-NUM-22-23",
     "DESCRIPTION-DEUT-28-27",
@@ -51,6 +53,7 @@
     "SONG-2-17-ACCENT-NAME",
     "GEN-36-13",
     "SHARED-EXPLANATIONS-SONG-4-16",
+    "ECCLESIASTES-1-17-SPELLING-DESCRIPTION",
     "HATAF-PROVERBS-ADDITION"
   ],
   "unevaluated_cases": [
@@ -65,11 +68,9 @@
     "PS-108-11",
     "PS-57-9-ALTERNATIVE",
     "PS-108-3-ALTERNATIVE",
-    "DAN-2-17",
     "PS-39-13",
     "PS-17-14-MAQAF",
     "JOSH-14-7-SELECTION",
-    "PS-150-3-HATAF",
     "PS-39-13-HATAF-LABEL",
     "EX-7-13-METEG-QUOTATION",
     "LEV-3-17-METEG-LABEL",

@@ -2085,7 +2085,7 @@
       }
     ],
     "explanation": "Both quotations lack dagesh in yod, as their comments state. The incidental meteg on dalet differs.",
-    "decision": "Which Leningrad quotation should both passages use: with or without meteg on dalet?",
+    "decision": "Ben approved removing the meteg from the dalet in the Introduction’s Leningrad quotation.",
     "reading_forms": [
       {
         "label": "Introduction’s Leningrad quotation: meteg on dalet",
@@ -2116,7 +2116,9 @@
           "url": "https://he.wikisource.org/w/index.php?oldid=2812195"
         }
       ]
-    }
+    },
+    "adjudication": "DAN-2-17-BEN-20261215",
+    "issue_number": 395
   },
   {
     "id": "PS-39-13",
@@ -2339,7 +2341,7 @@
       }
     ],
     "explanation": "The discrepancy is under the first lamed of the occurrence with deḥi.",
-    "decision": "Should the first Aleppo quotation in the Introduction have ḥataf pataḥ, matching the note, or should the note’s quotation be revised?",
+    "decision": "Ben approved ḥataf pataḥ under the first lamed in entry [1] of the Introduction’s list.",
     "reading_forms": [
       {
         "label": "Introduction: sheva under lamed",
@@ -2366,7 +2368,9 @@
           "url": "https://he.wikisource.org/w/index.php?diff=2995847&oldid=2988302"
         }
       ]
-    }
+    },
+    "adjudication": "PS-150-3-HATAF-BEN-20261215",
+    "issue_number": 396
   },
   {
     "id": "PS-39-13-HATAF-LABEL",
@@ -5990,6 +5994,43 @@
         }
       ]
     }
+  },
+  {
+    "id": "ECCLESIASTES-1-17-SPELLING-DESCRIPTION",
+    "covers": [],
+    "section": "discrepancies",
+    "title": "Ecclesiastes 1:17: the Leningrad spelling description",
+    "issue": "Avi corrected the doc-note’s description of the spelling in its Leningrad quotation.",
+    "context": "The word in MAM that the doc-note annotates has a vav only at the first ḥolam site. The Leningrad quotation has a vav at both sites. The quotation attributed to the printed tradition and Koren has a vav only at the second ḥolam site.",
+    "panels": [
+      {
+        "label": "MAM note on Ecclesiastes 1:17: Leningrad spelling",
+        "note": "Ecclesiastes 1:17/2/0",
+        "quote": "ל=הוֹלֵל֖וֹת (כתיב מלא וי\"ו וחסר וי\"ו), וכן בדותן ובהקלדה.",
+        "translation": "The doc-note quotes Leningrad as הוֹלֵל֖וֹת, describes the first vav as present and the second as absent, and says likewise for Dotan and the transcription."
+      }
+    ],
+    "explanation": "Revision 2714101 added the same spelling description used for the word in MAM. The repeated wording may have been copied into the Leningrad clause without the intended edit.",
+    "decision": "The Introduction’s separate question about Leningrad’s Masorah remains open.",
+    "revision_history": {
+      "summary": "The saved Wikisource correction was verified in issue 394. The tracked chapter still holds revision 2988393.",
+      "links": [
+        {
+          "label": "Description added in 2714101",
+          "url": "https://he.wikisource.org/w/index.php?diff=2714101&oldid=1379884"
+        },
+        {
+          "label": "Avi’s correction in 3108478",
+          "url": "https://he.wikisource.org/w/index.php?diff=3108478&oldid=2988393"
+        },
+        {
+          "label": "Verification and closure",
+          "url": "https://github.com/bdenckla/MAM-basics/issues/394#issuecomment-7736938810"
+        }
+      ]
+    },
+    "adjudication": "ECCLESIASTES-1-17-SPELLING-DESCRIPTION-BEN-20261214",
+    "issue_number": 394
   },
   {
     "id": "SPELLING-SOURCE-DANIEL-CHAIN",
