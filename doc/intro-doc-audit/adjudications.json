@@ -2009,7 +2009,7 @@
       "source_thread_id": "01a27a42-6f94-7c42-a0b5-6d2aa0d999cb",
       "quotation": "go ahead and create that github issue and do whatever associated bookkeeping, if any, needs to be done"
     },
-    "status": "wording-correction-approved-by-Ben; submitted-in-issue-397; unapplied",
+    "status": "wording-correction-approved-by-Ben; submitted-in-issue-397; applied-in-revision-3108576",
     "source_base_commit": "89cb865729b0876f1fd32a8a3579eaec80b4fc0c",
     "introduction_revision": 3087740,
     "chapter_revision": {
@@ -2058,6 +2058,58 @@
         "quotation": "go ahead and create that github issue and do whatever associated bookkeeping, if any, needs to be done"
       }
     },
-    "application_status": "unapplied"
+    "application_status": "applied",
+    "proposed_label": "Ben’s proposed quotation",
+    "application": {
+      "revision_id": 3108576,
+      "parent_revision_id": 3108545,
+      "diff_url": "https://he.wikisource.org/w/index.php?diff=3108576&oldid=3108545",
+      "report": {
+        "by": "BDencklaBot",
+        "url": "https://he.wikisource.org/w/index.php?diff=3108576&oldid=3108545",
+        "created_at": "2026-12-15T20:46:28Z"
+      },
+      "wording_revision": {
+        "revision_id": 3108545,
+        "parent_revision_id": 3108507,
+        "diff_url": "https://he.wikisource.org/w/index.php?diff=3108545&oldid=3108507",
+        "by": "Avi Kadish (Dovi on Wikisource)",
+        "report_url": "https://github.com/bdenckla/MAM-basics/issues/397#issuecomment-7746302883"
+      },
+      "applied_changes": [
+        0,
+        1
+      ],
+      "additional_quote_edits": [
+        {
+          "before": "דחי וגעיה* או טרחא ומרכא? (סימון מקום הטעם לדחי)",
+          "after": "דחי וגעיה*  (סימון מקום הטעם לדחי), או טרחא ומרכא?"
+        }
+      ],
+      "quote": "(א?=ע֭וּרָֽה* או ע֖וּרָ֥ה): דחי וגעיה*  (סימון מקום הטעם לדחי), או טרחא ומרכא?",
+      "context": "#[[תהלים נז/טעמים#נז ט|נז,ט]] (א?=ע֭וּרָֽה* או ע֖וּרָ֥ה): דחי וגעיה*  (סימון מקום הטעם לדחי), או טרחא ומרכא?",
+      "other_occurrences": [
+        {
+          "context": "#[[תהלים קח/טעמים#קח ג|קח,ג]] (א?=ע֭וּרָֽה* או ע֭וּרָ֥ה): דחי וגעיה* או דחי ומרכא? (סימון מקום הטעם לדחי)",
+          "reason": "The parallel Psalm 108:3 entry carries the same wording as the original Psalm 57:9 entry."
+        }
+      ],
+      "mirror_commit": "d2e177afda8bc624c06a94d7ba0e119994a7ba4a",
+      "mirror_path": "in/mam-ws-intro/ch5.mediawiki",
+      "mirror_revision_id": 3108576,
+      "label": "Applied Introduction quotation",
+      "explanation": "Avi named tarxa and merkha and moved the parenthetical in revision 3108545. After Avi accepted Ben’s offer, Ben’s bot changed the accent on ayin in revision 3108576. The uncertain alternative now agrees with the doc-note.",
+      "recorded": {
+        "date": "2026-12-15",
+        "authority": {
+          "person": "Ben",
+          "date": "2026-12-15",
+          "source_agent": "Codex",
+          "source_thread_id": "01a27b25-3cdf-7f33-be65-f1e02106d1a9",
+          "offer_url": "https://github.com/bdenckla/MAM-basics/issues/397#issuecomment-7746951233",
+          "acceptance_url": "https://github.com/bdenckla/MAM-basics/issues/397#issuecomment-7747991083"
+        }
+      }
+    }
   }
 ]

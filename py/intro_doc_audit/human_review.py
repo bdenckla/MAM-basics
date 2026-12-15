@@ -418,6 +418,7 @@ def applied_row(entry, sources):
     )
     check = record.get("mirror_check", "quote")
     if check == "quote":
+        expected = edited(expected, record.get("additional_quote_edits", []))
         if visible_wikitext(record["quote"]) != expected:
             raise ValueError("The applied quotation differs from its recorded edits")
     elif check == "full-list":

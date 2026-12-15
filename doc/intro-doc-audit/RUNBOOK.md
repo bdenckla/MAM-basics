@@ -86,9 +86,13 @@ are automatically authoritative. Bare "in the manuscript" does not name Aleppo.
    `application_status` to `applied` and add an `application` record of the
    applying Wikisource revision and its report, the edits applied, the applied
    text, and the mirror commit, path and revision that hold it. The review build
-   checks that text against that commit. Where the applied or the replaced text
-   also occurs elsewhere in the mirrored page, the record adds the applied text's
-   `context` and lists each other occurrence's `context` and `reason` under
+   checks that text against that commit. If the editor also changed the wording
+   or punctuation of the quotation, cite the revision and record the exact
+   differences from the proposal in the application's `additional_quote_edits`.
+   The review build applies those edits after the proposal's edits.
+   Where the applied or the replaced text also occurs elsewhere in the mirrored
+   page, the record adds the applied text's `context` and lists each other
+   occurrence's `context` and `reason` under
    `other_occurrences`; the build then requires every occurrence of either text to
    lie in one of those contexts, each found once and none overlapping another.
    A proposal that adds a list entry away from the heading it changes, as #318 and

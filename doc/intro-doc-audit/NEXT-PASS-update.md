@@ -354,3 +354,15 @@ Ben authorized closure after the verification of Introduction revisions
 records still await a committed mirror that holds the changes.
 [Daniel 2:17 closure](https://github.com/bdenckla/MAM-basics/issues/395#issuecomment-7740639026) ·
 [Psalm 150:3 closure](https://github.com/bdenckla/MAM-basics/issues/396#issuecomment-7740645487)
+
+## 2026-12-15 — Psalm 57:9 Introduction correction applied
+
+The Introduction’s uncertain Aleppo alternative now has tarxa and merkha,
+matching the Psalm 57:9 doc-note. Avi named both accents and moved the
+parenthetical in [revision 3108545](https://he.wikisource.org/w/index.php?diff=3108545&oldid=3108507).
+Ben offered to correct the pointed alternative, and Avi accepted in
+[issue 397](https://github.com/bdenckla/MAM-basics/issues/397#issuecomment-7747991083).
+Ben’s bot then saved [revision 3108576](https://he.wikisource.org/w/index.php?diff=3108576&oldid=3108545).
+The revision’s only source change is the accent on ayin in the alternative.
+The entry preserves the starred preferred pointing, the uncertainty and the
+parenthetical as Avi left them. The Introduction mirror holds revision 3108576.
