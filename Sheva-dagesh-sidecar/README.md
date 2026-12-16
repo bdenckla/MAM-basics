@@ -67,9 +67,17 @@ kaf, pe, final pe and tav.
 4. **R2 and R3.** A shewa on a letter that is neither the atom's first nor its
    last is vocal if that letter has a dot, of either kind, or if the letter
    before it has a shewa.
-5. **Tetragrammaton exclusion.** In an atom whose letters end with yod, he,
-   vav, he, R1 to R3 make no shewa vocal. R4 still applies.
-6. **Defaults.** A shewa that no rule makes vocal is resting. No rule makes a
+5. **Varika rule.** A shewa on a letter with a varika (HEBREW POINT
+   JUDEO-SPANISH VARIKA, U+FB1E) is vocal, wherever that letter stands. The
+   rule follows Ben's policy of 2026-12-16: “a "varika shewa", i.e. a shewa
+   that shares a letter with a varika, must be considered vocal, i.e. must be
+   vocal in the sidecar if a sidecar entry is present for it, and otherwise
+   must be considered vocal by the rules. As this varika reflects vocality in
+   the Tiberian rather than a modern pronunciation, we may have to loosen that
+   policy, but it should at least be our starting policy.”
+6. **Tetragrammaton exclusion.** In an atom whose letters end with yod, he,
+   vav, he, R1 to R3 make no shewa vocal. R4 and the varika rule still apply.
+7. **Defaults.** A shewa that no rule makes vocal is resting. No rule makes a
    dot in vav, he or alef a dagesh ḥazaq; Phonetic MAM's phonetic core takes
    such a dot for a shuruq dot or a mapiq.
 

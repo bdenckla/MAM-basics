@@ -15,6 +15,7 @@ SHEVA_NA = "\U000005c8"  # HEBREW POINT SHEVA NA MUDGASH
 DAGESH = "\N{HEBREW POINT DAGESH OR MAPIQ}"
 DAGESH_XAZAQ = "\U000005c9"  # HEBREW POINT DAGESH HAZAQ MUDGASH
 VAV = "\N{HEBREW LETTER VAV}"
+VARIKA = "\N{HEBREW POINT JUDEO-SPANISH VARIKA}"
 BGDKPT = frozenset(
     "\N{HEBREW LETTER BET}\N{HEBREW LETTER GIMEL}\N{HEBREW LETTER DALET}"
     "\N{HEBREW LETTER KAF}\N{HEBREW LETTER FINAL KAF}\N{HEBREW LETTER PE}"
@@ -132,13 +133,15 @@ def fold(atom):
 
 
 def apply_rules(atom):
-    """Mark generic text by 2B and R1 to R4, preserving all unrelated code points.
+    """Mark generic text by 2B, R1 to R4 and the varika rule; keep other code points.
 
-    A shewa on the initial letter is vocal. An interior shewa is vocal on a
-    dotted letter or after a letter with a shewa. The remaining shewas rest;
-    all shewas rest in an atom whose letters end in the Tetragrammaton.
-    A begadkefat dot is qal initially or after a letter with a shewa, and
-    ḥazaq otherwise. A dot outside begadkefat, vav, he and alef is ḥazaq.
+    A shewa on a letter with a varika is vocal, wherever it stands. Otherwise,
+    a shewa on the initial letter is vocal, and an interior shewa is vocal on
+    a dotted letter or after a letter with a shewa. The remaining shewas rest;
+    all shewas without a varika rest in an atom whose letters end in the
+    Tetragrammaton. A begadkefat dot is qal initially or after a letter with a
+    shewa, and ḥazaq otherwise. A dot outside begadkefat, vav, he and alef is
+    ḥazaq.
     """
     if atom != fold(atom):
         raise SDSError("shewa/dagesh rules require generic text")
@@ -154,9 +157,12 @@ def apply_rules(atom):
             continue
         shewa = SHEVA in cluster
         dot = DAGESH in cluster
-        vocal = not tetra and (
-            letter_index == 0
-            or (letter_index < letter_count - 1 and (dot or previous_shewa))
+        vocal = VARIKA in cluster or (
+            not tetra
+            and (
+                letter_index == 0
+                or (letter_index < letter_count - 1 and (dot or previous_shewa))
+            )
         )
         hazaq = (
             letter_index > 0 and not previous_shewa

@@ -126,7 +126,7 @@ static Points rules(Context *c,Points p) {
         size_t end=end_cluster(p,start); int first=p.data[start];
         if (letter(first)) {
             Points part=slice(p,start,end);
-            int vocal=!tetra && (index==0 || (index<count-1 && (previous || contains(part,0x5bc))));
+            int vocal=contains(part,0xfb1e) || (!tetra && (index==0 || (index<count-1 && (previous || contains(part,0x5bc)))));
             int strong=begad(first) ? index>0 && !previous : first!=0x5d5 && first!=0x5d4 && first!=0x5d0;
             previous=contains(part,0x5b0); index++;
             for (size_t i=start+1;i<end;i++) { if (p.data[i]==0x5b0 && vocal) r.data[i]=0x5c8; if (p.data[i]==0x5bc && strong) r.data[i]=0x5c9; }

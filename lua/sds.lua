@@ -46,7 +46,7 @@ local function rules(s)
   for _,part in ipairs(parts) do
     if not letter(part[1]) then for _,c in ipairs(part) do r[#r+1]=c end
     else
-      local vocal=not tetra and (index==0 or index<#letters-1 and (previous or has(part,0x5bc)))
+      local vocal=has(part,0xfb1e) or (not tetra and (index==0 or index<#letters-1 and (previous or has(part,0x5bc))))
       local strong; if has(begad,part[1]) then strong=index>0 and not previous else strong=not has(excluded,part[1]) end
       previous=has(part,0x5b0); index=index+1
       for _,c in ipairs(part) do r[#r+1]=c==0x5b0 and vocal and 0x5c8 or c==0x5bc and strong and 0x5c9 or c end

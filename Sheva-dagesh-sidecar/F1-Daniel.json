@@ -5,7 +5,6 @@
       "book": "Daniel",
       "entries": [
         {"chapter": 1, "verse": 4, "path": [2, 4], "offset": 17, "form": "ו׈יֹד׈עֵי"},
-        {"chapter": 1, "verse": 4, "path": [2, 5, "tmpl_params", "1"], "offset": 0, "form": "וּֽל׈ﬞלַמ׉׈דָם"},
         {"chapter": 1, "verse": 10, "path": [2, 0], "offset": 212, "form": "כּ׈גִֽיל׈כֶם"},
         {"chapter": 1, "verse": 12, "path": [2, 0], "offset": 77, "form": "ו׈נֹאכ׈לָה"},
         {"chapter": 1, "verse": 13, "path": [2, 0], "offset": 58, "form": "הָאֹכ׈לִים"},
@@ -166,7 +165,6 @@
         {"chapter": 6, "verse": 17, "path": [2, 2], "offset": 35, "form": "י׈שֵׁיז׈בִנ׉ָֽךְ"},
         {"chapter": 6, "verse": 19, "path": [2, 0], "offset": 27, "form": "ל׈הֵֽיכ׈לֵהּ"},
         {"chapter": 6, "verse": 22, "path": [2, 2], "offset": 33, "form": "ל׈עָל׈מִין"},
-        {"chapter": 6, "verse": 23, "path": [2, 1, "tmpl_params", "1"], "offset": 0, "form": "וּֽס׈ﬞגַר"},
         {"chapter": 6, "verse": 26, "path": [2, 0], "offset": 11, "form": "דָּר׈יָוֶשׁ"},
         {"chapter": 6, "verse": 26, "path": [2, 0], "offset": 50, "form": "עַֽמ׈מַי׉ָא"},
         {"chapter": 6, "verse": 26, "path": [2, 3, "tmpl_params", "2"], "offset": 0, "form": "דָי׈רִין"},
@@ -221,9 +219,7 @@
         {"chapter": 9, "verse": 16, "path": [2, 0], "offset": 51, "form": "וַחֲמָת׈ךָ"},
         {"chapter": 9, "verse": 16, "path": [2, 0], "offset": 64, "form": "מֵעִֽיר׈ךָ"},
         {"chapter": 9, "verse": 17, "path": [2, 2], "offset": 91, "form": "מִקְדָּשׁ׈ךָ"},
-        {"chapter": 9, "verse": 18, "path": [2, 3, "tmpl_params", "1"], "offset": 0, "form": "וּֽשׁ׈ﬞמָע"},
         {"chapter": 9, "verse": 18, "path": [2, 6], "offset": 20, "form": "שֹֽׁמ׈מֹתֵינוּ"},
-        {"chapter": 9, "verse": 19, "path": [2, 5, "tmpl_params", "1"], "offset": 0, "form": "הַֽק׈ﬞשִׁיבָה"},
         {"chapter": 9, "verse": 19, "path": [2, 8], "offset": 38, "form": "עִיר׈ךָ"},
         {"chapter": 9, "verse": 22, "path": [2, 0], "offset": 71, "form": "ל׈הַשְׂכִּיל׈ךָ"},
         {"chapter": 10, "verse": 7, "path": [2, 0], "offset": 148, "form": "נָפ׈לָה"},
@@ -237,7 +233,6 @@
         {"chapter": 11, "verse": 2, "path": [2, 0], "offset": 85, "form": "ו׈הָֽר׈בִיעִי"},
         {"chapter": 11, "verse": 6, "path": [2, 0], "offset": 208, "form": "ו׈הַי׉ֹל׈דָהּ"},
         {"chapter": 11, "verse": 10, "path": [2, 1], "offset": 13, "form": "ו׈אָס׈פוּ"},
-        {"chapter": 11, "verse": 15, "path": [2, 1, "tmpl_params", "1"], "offset": 0, "form": "סֽוֹל׈ﬞלָה"},
         {"chapter": 11, "verse": 21, "path": [2, 0], "offset": 37, "form": "נָת׈נוּ"},
         {"chapter": 11, "verse": 22, "path": [2, 0], "offset": 23, "form": "יִשׁ׉ָט׈פוּ"},
         {"chapter": 11, "verse": 26, "path": [2, 0], "offset": 0, "form": "ו׈אֹכ׈לֵי"},
@@ -255,7 +250,6 @@
         {"chapter": 12, "verse": 5, "path": [2, 0], "offset": 61, "form": "עֹמ׈דִים"},
         {"chapter": 12, "verse": 7, "path": [2, 2], "offset": 179, "form": "וּכ׈כַל׉וֹת"},
         {"chapter": 12, "verse": 8, "path": [2, 0], "offset": 37, "form": "וָאֹמ׈רָה"},
-        {"chapter": 12, "verse": 10, "path": [2, 0, "tmpl_params", "1"], "offset": 0, "form": "יִתְבָּֽר׈ﬞרוּ"},
         {"chapter": 12, "verse": 10, "path": [2, 1], "offset": 18, "form": "ו׈יִצ׉ָֽר׈פוּ"},
         {"chapter": 12, "verse": 13, "path": [2, 0], "offset": 46, "form": "ל׈גֹרָל׈ךָ"}
       ]

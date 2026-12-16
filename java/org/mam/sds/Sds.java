@@ -69,7 +69,7 @@ public final class Sds {
         for (var part : parts) {
             int first = part.getFirst();
             if (!letter(first)) { result.append(text(part)); continue; }
-            boolean vocal = !tetra && (index == 0 || index < letters.length()-1 && (previous || part.contains(0x5bc)));
+            boolean vocal = part.contains(0xfb1e) || !tetra && (index == 0 || index < letters.length()-1 && (previous || part.contains(0x5bc)));
             boolean strong = "בגדכךפףת".indexOf(first) >= 0 ? index > 0 && !previous : "ואה".indexOf(first) < 0;
             previous = part.contains(0x5b0); index++;
             for (int c : part) result.appendCodePoint(c == 0x5b0 && vocal ? 0x5c8 : c == 0x5bc && strong ? 0x5c9 : c);

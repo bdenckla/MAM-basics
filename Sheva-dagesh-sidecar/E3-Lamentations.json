@@ -50,7 +50,6 @@
         {"chapter": 2, "verse": 16, "path": [2, 2], "offset": 32, "form": "אָמ׈רוּ"},
         {"chapter": 2, "verse": 16, "path": [2, 2], "offset": 74, "form": "שֶׁק׉ִו׉ִינֻהוּ"},
         {"chapter": 2, "verse": 17, "path": [2, 0], "offset": 60, "form": "צִו׉ָה"},
-        {"chapter": 2, "verse": 20, "path": [2, 1, "tmpl_params", "1"], "offset": 0, "form": "עֹל׈ﬞלֵי"},
         {"chapter": 2, "verse": 21, "path": [2, 0], "offset": 0, "form": "שָׁכ׈בוּ"},
         {"chapter": 2, "verse": 21, "path": [2, 0], "offset": 69, "form": "נָפ׈לוּ"},
         {"chapter": 2, "verse": 22, "path": [2, 0], "offset": 136, "form": "אֹי׈בִי"},

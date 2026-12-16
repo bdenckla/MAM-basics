@@ -85,7 +85,7 @@ rules s = go False 0 (clusters s)
     go _ _ [] = []
     go previous index (part@(c:marks):rest)
       | letter c = let
-          vocal = not tetra && (index == 0 || (index < length letters - 1 && (previous || '\x5bc' `elem` marks)))
+          vocal = '\xfb1e' `elem` marks || (not tetra && (index == 0 || (index < length letters - 1 && (previous || '\x5bc' `elem` marks))))
           strong = if c `inString` "בגדכךפףת" then index > 0 && not previous else c `notInString` "ואה"
           mark x | x == '\x5b0' && vocal = '\x5c8' | x == '\x5bc' && strong = '\x5c9' | otherwise = x
         in c : map mark marks ++ go ('\x5b0' `elem` marks) (index+1) rest

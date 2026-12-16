@@ -11,7 +11,6 @@
         {"chapter": 1, "verse": 13, "path": [2, 2], "offset": 143, "form": "יָצ׈אָה"},
         {"chapter": 1, "verse": 14, "path": [2, 0], "offset": 87, "form": "דָּב׈קָה"},
         {"chapter": 1, "verse": 16, "path": [2, 0], "offset": 91, "form": "תֵּל׈כִי"},
-        {"chapter": 2, "verse": 2, "path": [2, 3, "tmpl_params", "1"], "offset": 0, "form": "אֵל׈ﬞכָה"},
         {"chapter": 2, "verse": 3, "path": [2, 0], "offset": 56, "form": "הַק׉ֹצ׈רִים"},
         {"chapter": 2, "verse": 4, "path": [2, 0], "offset": 49, "form": "לַק׉וֹצ׈רִים"},
         {"chapter": 2, "verse": 4, "path": [2, 0], "offset": 82, "form": "וַי׉ֹאמ׈רוּ"},

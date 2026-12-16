@@ -78,7 +78,7 @@ module MAM
       parts.flat_map do |part|
         first, *marks = part
         next part unless letter(first)
-        vocal = !tetra && (index.zero? || (index < letters.length - 1 && (previous || marks.include?(0x5bc))))
+        vocal = marks.include?(0xfb1e) || (!tetra && (index.zero? || (index < letters.length - 1 && (previous || marks.include?(0x5bc)))))
         strong = 'בגדכךפףת'.codepoints.include?(first) ? index > 0 && !previous : !'ואה'.codepoints.include?(first)
         previous = marks.include?(0x5b0)
         index += 1

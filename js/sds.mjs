@@ -16,6 +16,7 @@ const VOCAL_SHEWA = "\u05c8"; // HEBREW POINT SHEVA NA MUDGASH
 const DOT = "\u05bc"; // HEBREW POINT DAGESH OR MAPIQ
 const STRONG_DOT = "\u05c9"; // HEBREW POINT DAGESH HAZAQ MUDGASH
 const METEG = "\u05bd"; // HEBREW POINT METEG
+const VARIKA = "\ufb1e"; // HEBREW POINT JUDEO-SPANISH VARIKA
 const NUN_HAFUKHA = "\u05c6"; // HEBREW PUNCTUATION NUN HAFUKHA
 const SEPARATORS = new Set([" ", "\u05be", "~"]); // Space, Hebrew punctuation maqaf, gray maqaf
 
@@ -174,8 +175,9 @@ function applyRules(text) {
   let index = 0;
   return parts.map(([first, ...marks]) => {
     if (!isLetter(first)) return first + marks.join("");
-    const vocal = !tetragrammaton &&
-      (index === 0 || (index < letters.length - 1 && (previousShewa || marks.includes(DOT))));
+    // The varika rule makes a shewa with a varika vocal wherever it stands.
+    const vocal = marks.includes(VARIKA) || (!tetragrammaton &&
+      (index === 0 || (index < letters.length - 1 && (previousShewa || marks.includes(DOT)))));
     const strong = BEGADKEFAT.includes(first)
       ? index > 0 && !previousShewa
       : !"ואה".includes(first);
