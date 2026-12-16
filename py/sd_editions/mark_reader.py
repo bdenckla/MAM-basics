@@ -8,7 +8,7 @@ edition's two sizes.
 
 Its answers are "vocal" or "resting" for a shewa, "hazaq" or "qal" for a dot, and three
 flags: "undistinguished" (a dot in Koren, which has one size), "other" (a mark that is
-neither, such as a ḥataf, whose bar stands beside the two dots) and "unreadable" (no
+neither, such as a ḥataf with a bar to the left of the two dots) and "unreadable" (no
 mark of the expected shape where the letter is, an area between the edition's sizes, or
 a mark in light ink, below).
 
@@ -150,17 +150,15 @@ def read_shewa(gray, edition, band, pitch, em, lx0, lx1, bottom):
     centre = (lx0 + lx1) / 2
     a, b = min(pairs, key=lambda p: abs((p[0]["cx"] + p[1]["cx"]) / 2 - centre))
     areas = a["area"], b["area"]
-    px0, px1 = min(a["x0"], b["x0"]), max(a["x1"], b["x1"])
+    px0 = min(a["x0"], b["x0"])
     for c in comps:
         if c is a or c is b:
             continue
         w, ch = c["x1"] - c["x0"], c["y1"] - c["y0"]
-        beside = (c["x0"] >= px1 - 2 and c["x0"] - px1 <= 0.4 * em) or (
-            c["x1"] <= px0 + 2 and px0 - c["x1"] <= 0.4 * em
-        )
+        left_of_dots = c["x1"] <= px0 + 2 and px0 - c["x1"] <= 0.4 * em
         overlap = min(c["y1"], b["y1"]) - max(c["y0"], a["y0"]) > 0.3 * ch
-        if beside and overlap and w >= 1.8 * ch and w >= 0.2 * em:
-            measure = f"bar of area {c['area']} beside dots of areas {areas[0]} and {areas[1]}"
+        if left_of_dots and overlap and w >= 1.8 * ch and w >= 0.2 * em:
+            measure = f"bar of area {c['area']} left of dots of areas {areas[0]} and {areas[1]}"
             return "other", measure, [_box(a), _box(b), _box(c)]
     resting_max, vocal_min = SHEWA_AREAS[edition]
     measure = f"areas {areas[0]} and {areas[1]}"
