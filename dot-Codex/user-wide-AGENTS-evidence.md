@@ -6,7 +6,8 @@ Ben's words behind a rule, the incident or example that led to a rule, and the h
 replaced. It is not deployed, so no session loads it. Each section has the heading of the body's
 section whose passages it keeps, and quotes each passage as the body gave it before the passage
 moved here. The rule that a passage supports keeps the passage's date in the body, as
-“(Ben, <date>)” for Ben's words.
+“(Ben, <date>)” for Ben's words. A section may also keep Ben's words that the body never carried,
+in prose rather than as a quotation of the body.
 
 Ben approved the move on 2026-12-12, to shorten what every session loads.
 
@@ -28,6 +29,16 @@ Ben approved the move on 2026-12-12, to shorten what every session loads.
 > session that needs to write while all of Claude's forests are in use runs as a cloud session
 > where the task can run in the cloud, which Ben called "usually … an even better alternative than
 > a worktree" (2026-10-20); otherwise it may use a linked worktree.
+
+## Task prompts and handoffs
+
+The body's sentence “It names the intended development checkout only where no commander places
+the work”, with the clause after it, rests on two passages of Ben's, both of 2026-12-16, which the
+body never carried. Of the line "Fetch origin in $HOME/GitRepos3/MAM-private" in a Claude-written
+prompt for Codex, he wrote: "Why would you presume to assign a clone forest (GitRepos3)? That's
+none of your business; that is the codex commander's business." The same day he chose option A of
+decision 258-6 on the second print pilot's decision page, which gave that sentence and the one
+before it their present text: "258-6: A but please do it in a fresh session"
 
 ## Shell, scripts, and file operations
 
