@@ -80,6 +80,8 @@ SNAP_EM = 0.25
 # A maqaf compound is cut in the rows of the letters' band below this share of it, which
 # the maqaf does not reach.
 BELOW_MAQAF = 0.45
+# The page's letter height is measured in this many of its words, taken evenly.
+LETTER_SAMPLE = 15
 
 
 def atom_em(letters):
@@ -368,6 +370,42 @@ def _align(pieces, units, em):
     return float(cost[n_p, n_u]), path
 
 
+def box_components(gray, box, margin=0):
+    """The ink components in a word's box widened by ``margin`` on each side, in the
+    page's coordinates.
+
+    A margin keeps a letter whole where the box cuts it, as where a maqaf compound's box
+    is split in the rows below the maqaf and a dalet's bar reaches past the cut.
+    """
+    x0, y0, x1, y1 = box
+    y0, x0, x1 = max(0, y0), max(0, int(x0 - margin)), int(x1 + margin)
+    crop = gray[y0:y1, x0:x1] < geometry.INK
+    return [geometry.shift(c, y0, x0) for c in geometry.components(crop)]
+
+
+def _letter_height(gray, words, core):
+    """The page's letter height in pixels, or None if no ink of letter size is found.
+
+    It is measured in an even sample of the page's located words: the median height of
+    the ink components at least 0.35 of the line's core tall and 0.15 of it wide, taken
+    again over the heights within 0.75 to 1.15 of that median. Vowels, accents and dots
+    are smaller; a letter's ascender or descender is left out by the second median. The
+    mark reader compares each letter's height with it (``mark_reader.type_scale``).
+    """
+    keys = list(words)
+    step = max(1, len(keys) // LETTER_SAMPLE)
+    heights = [
+        c["y1"] - c["y0"]
+        for key in keys[::step][:LETTER_SAMPLE]
+        for c in box_components(gray, words[key]["box"])
+        if c["y1"] - c["y0"] >= 0.35 * core and c["x1"] - c["x0"] >= 0.15 * core
+    ]
+    if not heights:
+        return None
+    h0 = float(np.median(heights))
+    return float(np.median([h for h in heights if 0.75 * h0 <= h <= 1.15 * h0]))
+
+
 def load_page(edition, page, rotation_clockwise=0):
     """Return a page's gray levels, upright."""
     image = Image.open(editions.edition_dir(edition) / page).convert("L")
@@ -380,7 +418,8 @@ def locate_page(texts, edition, page, rotation_clockwise=0):
     """Locate every atom the index puts on a page.
 
     Returns (words, page_model): words maps (bkid, chapter, verse, atom) to the atom's box
-    and flags; page_model holds what the mark reader needs (gray levels, em, pitch).
+    and flags; page_model holds what the mark reader needs (gray levels, em, pitch, and
+    the page's letter height, ``_letter_height``).
     """
     t_load = time.perf_counter()
     gray = load_page(edition, page, rotation_clockwise)
@@ -458,6 +497,7 @@ def locate_page(texts, edition, page, rotation_clockwise=0):
         "em": em,
         "pitch": pitch,
         "core": core,
+        "letter_height": _letter_height(gray, words, core),
         "column": (int(x0), int(x1)),
         "lines": len(lines),
         "pieces": len(pieces),
