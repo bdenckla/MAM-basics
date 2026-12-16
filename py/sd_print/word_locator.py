@@ -2,9 +2,12 @@
 
 The scan-pages index (``in/scan-pages/<edition>.json``) says which atoms a page holds. This
 module finds the page's runs of ink (``geometry``) and aligns them with those atoms by
-dynamic programming, using each atom's predicted width from its letters. A maqaf compound
-is set as one run of ink, so its box is split between its atoms at the emptiest column
-near the predicted cut.
+dynamic programming, using each atom's predicted width from its letters. A page in two
+columns is read across each line (``geometry.text_column``). A maqaf compound is set as
+one run of ink, so its box is split between its atoms at the emptiest columns near the
+predicted cut, leaving the maqaf in neither. Within a word's box, its letters are found
+from the empty columns between them where they can be, and from their widths otherwise
+(``letter_ranges``).
 
 No OCR is used: none is installed on the machine where these tools were built.
 
@@ -22,6 +25,7 @@ import numpy as np
 from PIL import Image
 
 from mb_cmn import bib_locales
+from phonetic_mam import mam_projection
 from scan_pages import editions
 from scan_pages import index_io
 from scan_pages import text as sptext
@@ -65,17 +69,91 @@ MAQAF_W = 0.55  # a maqaf with its side bearings, in ems
 EDITIONS = (editions.KOREN, editions.SIMANIM_TANAKH, editions.SIMANIM_TIQQUN)
 
 
+# How far below the letters' band a word's box reaches, as a share of the space between
+# lines: as far as the mark reader looks for a shewa, so that a tile shows every mark the
+# reader measured. Session 258 had 0.55, which cut off a shewa's lower dot at 2 Kings 7:8
+# in Koren.
+BELOW = 0.75
+# A boundary that the letters' widths predict moves to an empty run of columns within
+# this many ems of it.
+SNAP_EM = 0.25
+# A maqaf compound is cut in the rows of the letters' band below this share of it, which
+# the maqaf does not reach.
+BELOW_MAQAF = 0.45
+
+
 def atom_em(letters):
     """An atom's predicted width in ems."""
     return sum(REL_W[ch] for ch in letters) + LETTER_GAP * (len(letters) - 1)
 
 
 def letter_range(letters, number, x0, x1):
-    """The x-range of the word's letter ``number`` (from 1, right to left) in its box."""
+    """The x-range of the word's letter ``number`` (from 1, right to left) in its box,
+    predicted from the letters' widths alone."""
     ems = [REL_W[ch] for ch in letters]
     scale = (x1 - x0) / (sum(ems) + LETTER_GAP * (len(ems) - 1))
     right = x1 - (sum(ems[: number - 1]) + LETTER_GAP * (number - 1)) * scale
     return right - ems[number - 1] * scale, right
+
+
+def _letter_ink(gray, band, x0, x1, em):
+    """Columns x0..x1 of the letters' band, counting only ink that is not a dot.
+
+    A dot (a dagesh, a mappiq, a holam, or the Simanim editions' dot left of a vav) can
+    stand between two letters and fill the space between them; a yod is taller than any.
+    """
+    lo, hi = band
+    crop = gray[lo : hi + 1, x0:x1] < geometry.INK
+    for c in geometry.components(crop):
+        w, h = c["x1"] - c["x0"], c["y1"] - c["y0"]
+        if w <= 0.4 * em and h <= 0.4 * em and h <= 0.35 * (hi - lo + 1):
+            crop[c["pts"][:, 0], c["pts"][:, 1]] = False
+    return crop.sum(axis=0)
+
+
+def letter_ranges(gray, band, x0, x1, letters, em):
+    """Return each letter's x-range in a word's box, right to left, and how it was found.
+
+    Letters are separated by columns with no ink but dots (``_letter_ink``). When the
+    word's ink has exactly one such run fewer than it has letters, the runs are the
+    letters' boundaries ("gaps"). Otherwise each boundary that the letters' widths
+    predict moves to the nearest run within ``SNAP_EM`` of it, if there is one
+    ("widths"). In session 258's model, by widths alone, the red bar drifted toward a
+    maqaf before the word and could miss a narrow letter such as a vav or a zayin.
+    """
+    profile = _letter_ink(gray, band, x0, x1, em)
+    inked = np.nonzero(profile)[0]
+    if not len(inked):
+        return [letter_range(letters, k, x0, x1) for k in range(1, len(letters) + 1)], (
+            "widths"
+        )
+    left, right = x0 + int(inked[0]), x0 + int(inked[-1]) + 1
+    gaps = [
+        (x0 + a, x0 + b)
+        for a, b in geometry.runs(profile == 0)
+        if x0 + a > left and x0 + b < right
+    ]
+    gaps.reverse()  # right to left, as the letters run
+    n = len(letters)
+    if len(gaps) == n - 1:
+        edges = [right] + [e for gap in gaps for e in (gap[1], gap[0])] + [left]
+        return [(edges[2 * k + 1], edges[2 * k]) for k in range(n)], "gaps"
+    ranges = [letter_range(letters, k, left, right) for k in range(1, n + 1)]
+    edges, previous = [right], right
+    for k in range(n - 1):
+        cut = (ranges[k][0] + ranges[k + 1][1]) / 2
+        near = [
+            g for g in gaps if g[1] <= previous and _distance(cut, g) <= SNAP_EM * em
+        ]
+        if near:
+            g = min(near, key=lambda g: abs(cut - (g[0] + g[1]) / 2))
+            edges += [g[1], g[0]]
+            previous = g[0]
+        else:
+            edges += [int(cut), int(cut)]
+            previous = int(cut)
+    edges.append(left)
+    return [(edges[2 * k + 1], edges[2 * k]) for k in range(n)], "widths"
 
 
 class Texts:
@@ -84,11 +162,26 @@ class Texts:
     def __init__(self):
         self._links = {}
         self._indexes = {}
+        self._rows = {}
 
     def links(self, bkid):
         if bkid not in self._links:
             self._links[bkid] = sptext.book_atom_links(bkid)
         return self._links[bkid]
+
+    def source_rows(self, bkid):
+        """(chapter, verse) -> the raw verse row that the sidecar's paths address."""
+        if bkid not in self._rows:
+            ((_, verses),) = mam_projection.iter_books([bkid])
+            self._rows[bkid] = {
+                bib_locales.bcvt_get_bcv_triple(bcvt)[1:]: [
+                    list(row.CP),
+                    list(row.DP),
+                    list(row.EP),
+                ]
+                for bcvt, row in verses.items()
+            }
+        return self._rows[bkid]
 
     def index(self, edition):
         if edition not in self._indexes:
@@ -145,12 +238,26 @@ class Texts:
         return units
 
 
+def _distance(x, run):
+    """How far x is from a run of columns (start, end), end exclusive."""
+    a, b = run
+    return 0.0 if a <= x < b else min(abs(x - a), abs(x - (b - 1)))
+
+
 def _split_compound(dark, band, x0, x1, ems, em):
-    """Split a maqaf compound's box into its atoms' x-ranges, right to left."""
+    """Split a maqaf compound's box into its atoms' x-ranges, right to left.
+
+    Each cut is the run of emptiest columns, in the rows of the letters' band below the
+    maqaf, nearest the maqaf's predicted place and followed to its ends. The atom on each
+    side ends at the run's edge, so neither atom's range holds the maqaf or the space
+    beside it. Session 258 cut at the run's middle, and the red bar drifted toward the
+    maqaf. At Jeremiah 2:36 the maqaf reaches down to 0.39 of the band in Koren and 0.34
+    in the Simanim Tanakh (session 262, 2026-12-16), hence BELOW_MAQAF.
+    """
     scale = (x1 - x0) / (sum(ems) + MAQAF_W * (len(ems) - 1))
     lo, hi = band
-    low = dark[lo + int(0.3 * (hi - lo + 1)) : hi + 1, x0:x1].sum(axis=0)
-    cuts, acc = [], 0.0
+    low = dark[lo + int(BELOW_MAQAF * (hi - lo + 1)) : hi + 1, x0:x1].sum(axis=0)
+    edges, acc = [x1], 0.0
     for k in range(len(ems) - 1):
         acc += ems[k] + MAQAF_W / 2
         x = x1 - acc * scale
@@ -158,11 +265,19 @@ def _split_compound(dark, band, x0, x1, ems, em):
         a, b = max(x0, int(x - 0.6 * em)), min(x1, int(x + 0.6 * em))
         seg = low[a - x0 : b - x0]
         if len(seg):
-            emptiest = np.nonzero(seg == seg.min())[0]
-            x = a + int(emptiest[len(emptiest) // 2])
-        cuts.append(int(x))
-    edges = [x1] + cuts + [x0]
-    return [(edges[k + 1], edges[k]) for k in range(len(ems))]
+            least = seg.min()
+            r0, r1 = min(geometry.runs(seg == least), key=lambda r: _distance(x - a, r))
+            # An empty run can reach beyond the place searched, as under a long maqaf.
+            r0, r1 = r0 + a - x0, r1 + a - x0
+            while least == 0 and r0 > 0 and low[r0 - 1] == 0:
+                r0 -= 1
+            while least == 0 and r1 < len(low) and low[r1] == 0:
+                r1 += 1
+            edges += [x0 + r1, x0 + r0]
+        else:
+            edges += [int(x), int(x)]
+    edges.append(x0)
+    return [(edges[2 * k + 1], edges[2 * k]) for k in range(len(ems))]
 
 
 def _align(pieces, units, em):
@@ -330,7 +445,7 @@ def locate_page(texts, edition, page, rotation_clockwise=0):
                     int(ax0),
                     int(line["lo"] - 0.45 * (pitch - core)),
                     int(ax1),
-                    int(line["hi"] + 0.55 * (pitch - core)),
+                    int(line["hi"] + BELOW * (pitch - core)),
                 ],
                 "band": [int(line["lo"]), int(line["hi"])],
                 "line": line_no + 1,

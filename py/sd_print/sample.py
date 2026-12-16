@@ -9,13 +9,19 @@ is its sites' kind, with the dot's letter class (vav, begadkefat, or he or alef)
 A sample is blind: ``sample.json`` says what to read and where, without the sidecar's
 answers, which go to ``key.json``. Koren is read only at a shewa, since it prints one size
 of dagesh.
+
+An entry's atom is numbered by its address (``atom_number``). Session 258 numbered it by
+its letters, and so left out the 382 entries whose letters were two or more of their
+verse's atoms or none of them; ``draw_left_out`` samples those to check the new numbering.
 """
 
 import json
 import random
 from collections import Counter
+from collections import defaultdict
 
 from mb_cmn import paths
+from mb_cmn import template_names
 from phonetic_mam import sds
 from scan_pages import editions
 from sd_print import word_locator
@@ -156,16 +162,121 @@ def _pages(texts, edition, bkid, position):
 
 TWICE = "its letters are two or more of its verse's atoms"
 ABSENT = "its letters are none of its verse's atoms, as where it spells a ketiv"
+UNMATCHED = (
+    "its verse's atoms in SDS's order are not the index's, and its letters do not tell"
+    " which of the index's atoms it is"
+)
+# SDS's source templates whose text parameters are alternatives at one position of the
+# verse, such as a dual cantillation's two forms; SDS reads each as a branch.
+_ALTERNATIVES = frozenset(
+    name for name, keys in sds._SOURCE_TEXT_FIELDS.items() if len(keys) > 1
+)
 
 
-def atom_number(texts, row):
-    """Return (the entry's atom in its verse, from 1, or None; why it is None)."""
-    letters = "".join(ch for ch in row["form"] if sds.is_letter(ch))
-    pairs = texts.links(row["book"])[row["chapter"], row["verse"]]
-    hits = [k for k, (atom, _) in enumerate(pairs, 1) if atom == letters]
+def _letters(text):
+    return "".join(ch for ch in text if sds.is_letter(ch))
+
+
+def letters_alone(texts, row):
+    """Session 258's numbering, by letters alone: return (atom from 1 or None, why None)."""
+    printed = [
+        atom for atom, _ in texts.links(row["book"])[row["chapter"], row["verse"]]
+    ]
+    hits = [k for k, atom in enumerate(printed, 1) if atom == _letters(row["form"])]
     if len(hits) == 1:
         return hits[0], None
     return None, TWICE if hits else ABSENT
+
+
+def _place(source, path, offset):
+    """An address with each alternative's parameter key replaced by "*", in text order."""
+    node, place, k = source, [], 0
+    while k < len(path):
+        if (
+            path[k] == "tmpl_params"
+            and isinstance(node, dict)
+            and node["tmpl_name"] in _ALTERNATIVES
+        ):
+            node = node["tmpl_params"][path[k + 1]]
+            place += [(True, "tmpl_params"), (True, "*")]
+            k += 2
+            continue
+        node = node[path[k]]
+        place.append((isinstance(path[k], str), path[k]))
+        k += 1
+    return tuple(place), offset
+
+
+def _trivial_qere(source, row, printed):
+    """Check an entry that spells a trivial qere whose index atom lacks its yod.
+
+    The template ``template_names.TRIVIAL_QERE`` has MAM's ketiv letters with the qere's
+    vowels in parameter 1, which the index's atoms take, and the full qere in parameter
+    3. Koren and the Simanim Tanakh have parameter 1's form at Joshua 16:3, as session
+    262 saw on 2026-12-16: the ketiv's letters with the qere's vowels. The sidecar has an
+    entry at each parameter. So the printed word is parameter 1's, and each site must
+    stand before the qere's yod, the one letter the printed word lacks.
+    """
+    letters = _letters(row["form"])
+    node = source
+    for part in row["path"][:-2]:
+        node = node[part]
+    if not (
+        isinstance(node, dict)
+        and node["tmpl_name"] == template_names.TRIVIAL_QERE
+        and row["path"][-2:] == ["tmpl_params", "3"]
+        and letters == printed[:-1] + "\N{HEBREW LETTER YOD}" + printed[-1]
+        and all(number < len(letters) - 1 for number, *_ in row["sites"])
+    ):
+        raise ValueError(
+            f"{row['book']} {row['chapter']}:{row['verse']} path {row['path']}:"
+            f" the entry's letters {letters} are not the index's {printed}"
+        )
+
+
+def atom_number(texts, row):
+    """Return (the entry's atom in its verse, from 1, or None; why it is None).
+
+    The entry's path and offset address its atom's first letter in the raw verse. Its
+    number is that address's place among the verse's atoms as SDS finds them, in the
+    order of the text, with alternatives at one position counted once. Where those
+    places are not the index's atoms one for one, as in the Decalogue's verses with two
+    cantillations, whose branches divide the text differently, the entry's letters tell
+    which atom it is: when they are one of the index's atoms, or when the index has as
+    many atoms with those letters as SDS has places.
+    """
+    source = texts.source_rows(row["book"])[row["chapter"], row["verse"]]
+    found, _ = sds._source_atoms(source)
+    places = defaultdict(set)
+    for (path, offset), _fragments, text in found:
+        places[_place(source, path, offset)].add(_letters(text))
+    order = sorted(places)
+    here = _place(source, row["path"], row["offset"])
+    if here not in places:
+        raise ValueError(
+            f"{row['book']} {row['chapter']}:{row['verse']}: no atom starts at path"
+            f" {row['path']} offset {row['offset']}"
+        )
+    printed = [
+        atom for atom, _ in texts.links(row["book"])[row["chapter"], row["verse"]]
+    ]
+    letters = _letters(row["form"])
+    if len(order) == len(printed) and all(
+        atom in places[place] for atom, place in zip(printed, order)
+    ):
+        number = order.index(here) + 1
+    else:
+        hits = [k for k, atom in enumerate(printed, 1) if atom == letters]
+        same = [place for place in order if letters in places[place]]
+        if len(hits) == 1:
+            number = hits[0]
+        elif hits and len(hits) == len(same):
+            number = hits[same.index(here)]
+        else:
+            return None, UNMATCHED
+    if printed[number - 1] != letters:
+        _trivial_qere(source, row, printed[number - 1])
+    return number, None
 
 
 def plan(population, total, floor):
@@ -195,7 +306,7 @@ def draw(total, floor, seed, exclude):
         "entries": len(rows),
         "kinds": dict(sorted(Counter(r["kind"] for r in rows).items())),
     }
-    population, left_out, read_before = [], {TWICE: [], ABSENT: []}, 0
+    population, left_out, read_before = [], defaultdict(list), 0
     for row in rows:
         row["atom"], why = atom_number(texts, row)
         if why:
@@ -227,48 +338,108 @@ def draw(total, floor, seed, exclude):
     rng.shuffle(chosen)
     sample, key = [], []
     for n, row in enumerate(chosen, 1):
-        wid = f"W{n:03d}"
-        position = (row["chapter"], row["verse"], row["atom"])
-        pages = {
-            ed: _pages(texts, ed, row["book"], position) for ed in word_locator.EDITIONS
-        }
-        has_shewa = any(mark == "shewa" for _, _, mark, _ in row["sites"])
-        read = [
-            ed
-            for ed in word_locator.EDITIONS
-            if pages[ed] and (ed != editions.KOREN or has_shewa)
-        ]
-        sample.append(
-            {
-                "id": wid,
-                "book": row["book"],
-                "chapter": row["chapter"],
-                "verse": row["verse"],
-                "atom_in_verse": row["atom"],
-                "word": sds.fold(row["form"]),
-                "sites": [
-                    {"letter_number": k, "letter": LETTER_NAMES[letter], "mark": mark}
-                    for k, letter, mark, _ in row["sites"]
-                ],
-                "read": read,
-                "pages": pages,
-            }
-        )
-        key.append(
-            {
-                "id": wid,
-                "kind": row["kind"],
-                "sidecar_form": row["form"],
-                "sites": [
-                    {"letter_number": k, "mark": mark, "kind": kind}
-                    for k, _, mark, kind in row["sites"]
-                ],
-                "path": row["path"],
-                "offset": row["offset"],
-            }
-        )
+        word, answers = _records(texts, f"W{n:03d}", row)
+        sample.append(word)
+        key.append(answers)
     census["words"] = len(sample)
     census["words_per_edition"] = {
         ed: sum(ed in w["read"] for w in sample) for ed in word_locator.EDITIONS
     }
+    return sample, key, census
+
+
+def _readable(pages, row):
+    """The editions that read an entry: each with its page, Koren only at a shewa."""
+    has_shewa = any(mark == "shewa" for _, _, mark, _ in row["sites"])
+    return [
+        ed
+        for ed in word_locator.EDITIONS
+        if pages[ed] and (ed != editions.KOREN or has_shewa)
+    ]
+
+
+def _records(texts, wid, row, read=None):
+    """A drawn entry's records: what to read and where, and the sidecar's answers."""
+    position = (row["chapter"], row["verse"], row["atom"])
+    pages = {
+        ed: _pages(texts, ed, row["book"], position) for ed in word_locator.EDITIONS
+    }
+    word = {
+        "id": wid,
+        "book": row["book"],
+        "chapter": row["chapter"],
+        "verse": row["verse"],
+        "atom_in_verse": row["atom"],
+        "word": sds.fold(row["form"]),
+        "sites": [
+            {"letter_number": k, "letter": LETTER_NAMES[letter], "mark": mark}
+            for k, letter, mark, _ in row["sites"]
+        ],
+        "read": _readable(pages, row) if read is None else read,
+        "pages": pages,
+    }
+    answers = {
+        "id": wid,
+        "kind": row["kind"],
+        "sidecar_form": row["form"],
+        "sites": [
+            {"letter_number": k, "mark": mark, "kind": kind}
+            for k, _, mark, kind in row["sites"]
+        ],
+        "path": row["path"],
+        "offset": row["offset"],
+    }
+    return word, answers
+
+
+def draw_left_out(total, absent_share, seed):
+    """Return (sample, key, census) for a sample of the entries that letters alone leave out.
+
+    Session 258's tools numbered an entry's atom by its letters alone
+    (``letters_alone``) and left out the entries whose letters are two or more of their
+    verse's atoms (``TWICE``) or none of them (``ABSENT``). This draws about ``total``
+    words, counted once for each edition: a third for each edition, each word read in
+    that edition only, ``absent_share`` of each third from the ABSENT entries to be read
+    in it, where there are as many, and the rest from the TWICE entries, at random
+    within each, no entry twice. Each word's atom is numbered by ``atom_number``.
+    """
+    texts = word_locator.Texts()
+    pools = defaultdict(list)
+    for row in sidecar_entries():
+        _, why = letters_alone(texts, row)
+        if not why:
+            continue
+        row["atom"], unplaced = atom_number(texts, row)
+        if unplaced:
+            raise ValueError(
+                f"{row['book']} {row['chapter']}:{row['verse']}: {unplaced}"
+            )
+        position = (row["chapter"], row["verse"], row["atom"])
+        pages = {
+            ed: _pages(texts, ed, row["book"], position) for ed in word_locator.EDITIONS
+        }
+        for ed in _readable(pages, row):
+            pools[ed, why].append(row)
+    rng = random.Random(seed)
+    per_edition = total // len(word_locator.EDITIONS)
+    chosen, taken, census = [], set(), {"population": {}, "sample": {}}
+    for ed in word_locator.EDITIONS:
+        n_absent = min(len(pools[ed, ABSENT]), round(absent_share * per_edition))
+        for why, n in ((ABSENT, n_absent), (TWICE, per_edition - n_absent)):
+            pool = [
+                r
+                for r in pools[ed, why]
+                if (r["book"], r["chapter"], r["verse"], r["atom"]) not in taken
+            ]
+            census["population"][f"{ed}, {why}"] = len(pools[ed, why])
+            census["sample"][f"{ed}, {why}"] = n
+            for row in rng.sample(pool, n):
+                taken.add((row["book"], row["chapter"], row["verse"], row["atom"]))
+                chosen.append((ed, why, row))
+    sample, key = [], []
+    for n, (ed, why, row) in enumerate(chosen, 1):
+        word, answers = _records(texts, f"L{n:03d}", row, read=[ed])
+        sample.append(word)
+        key.append(answers | {"left_out_as": why})
+    census["words"] = len(sample)
     return sample, key, census

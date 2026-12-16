@@ -77,22 +77,42 @@ def column_blocks(stroke, dark):
     return blocks
 
 
-def text_column(stroke, dark, pointed_of_two):
-    """Return the (x0, x1) of the text column to read.
+# A block of the Simanim Tiqqun's pointed side has at least this share of the marks per
+# stroke of the most pointed block; an unpointed block, in session 262's look at its pages,
+# had at most 0.67 of it.
+POINTED_SHARE = 0.8
 
-    With ``pointed_of_two`` (the Simanim Tiqqun, which prints a pointed and an unpointed
-    column), the column with the most ink outside the letters' strokes, that is with
-    vowels and accents, is the pointed one. Otherwise, the widest block.
+
+def text_column(stroke, dark, pointed_of_two):
+    """Return the (x0, x1) of the text to read, which may span two columns.
+
+    A page in two columns is read across each line, right column then left, on every
+    two-column page that session 262 looked at, 2026-12-16: the song of Deuteronomy 32
+    in Koren, the Simanim Tanakh and the Simanim Tiqqun, and Psalms, Proverbs and Job in
+    the Simanim Tanakh, all set in hemistichs. So the text is the span of all the page's
+    blocks. Marginal notes and verse numbers are too narrow to be blocks.
+
+    With ``pointed_of_two`` (the Simanim Tiqqun, which has a pointed and an unpointed
+    side), the block with the most ink outside the letters' strokes, that is with vowels
+    and accents, is on the pointed side, and so is each block next to it with almost as
+    much; the text is their span.
     """
     blocks = column_blocks(stroke, dark)
-    if pointed_of_two:
+    if not pointed_of_two:
+        return blocks[0][0], blocks[-1][1]
 
-        def marks_per_stroke(block):
-            s = stroke[:, block[0] : block[1]].sum()
-            return (dark[:, block[0] : block[1]].sum() - s) / max(1, s)
+    def marks_per_stroke(block):
+        s = stroke[:, block[0] : block[1]].sum()
+        return (dark[:, block[0] : block[1]].sum() - s) / max(1, s)
 
-        return max(blocks, key=marks_per_stroke)
-    return max(blocks, key=lambda b: b[1] - b[0])
+    shares = [marks_per_stroke(b) for b in blocks]
+    best = int(np.argmax(shares))
+    first = last = best
+    while first > 0 and shares[first - 1] >= POINTED_SHARE * shares[best]:
+        first -= 1
+    while last + 1 < len(blocks) and shares[last + 1] >= POINTED_SHARE * shares[best]:
+        last += 1
+    return blocks[first][0], blocks[last][1]
 
 
 def text_lines(stroke, x0, x1, commonest):

@@ -11,7 +11,10 @@ Subcommands:
         sample <name> [--words N] [--floor F] [--seed S] draws a stratified random
         sample of the sidecar's entries, leaving out the first pilot's words, into
         MAM-private's shadow/Sheva-dagesh-sidecar/<name>/: sample.json (what to read
-        and where), key.json (the sidecar's answers) and census.json.
+        and where), key.json (the sidecar's answers) and census.json. With --left-out
+        [--absent-share A], it draws instead about N words, counted once for each
+        edition, from the entries that session 258's tools left out
+        (``sample.draw_left_out``).
     run
         run <name> locates and reads the sample in <name>/sample.json, and writes
         results.json and the review sheets under <name>/sheets/.
@@ -44,17 +47,32 @@ def _run_sample(args):
     if (out / "sample.json").exists():
         raise FileExistsError(f"{out / 'sample.json'} exists; choose another name")
     out.mkdir(exist_ok=True)
-    words, key, census = sample.draw(
-        args.words, args.floor, args.seed, pilot.first_pilot_words()
-    )
+    if args.left_out:
+        words, key, census = sample.draw_left_out(
+            args.words, args.absent_share, args.seed
+        )
+        drawn = (
+            f"py/main_sd_print.py sample --left-out with seed {args.seed}:"
+            f" {len(words)} words from MAM-basics' Sheva-dagesh-sidecar, a third for each"
+            f" edition, each read in that edition only, drawn from the entries whose"
+            f" letters are two or more of their verse's atoms or none of them, which"
+            f" session 258's tools left out."
+        )
+    else:
+        words, key, census = sample.draw(
+            args.words, args.floor, args.seed, pilot.first_pilot_words()
+        )
+        drawn = (
+            f"py/main_sd_print.py sample with seed {args.seed}: {len(words)} words from"
+            f" MAM-basics' Sheva-dagesh-sidecar, at random within each kind of site,"
+            f" leaving out the first print pilot's words."
+        )
     description = (
-        f"Print sample drawn by py/main_sd_print.py sample with seed {args.seed}:"
-        f" {len(words)} words from MAM-basics' Sheva-dagesh-sidecar, at random within each"
-        f" kind of site, leaving out the first print pilot's words. word is MAM's pointing"
-        f" with both distinctions folded to ordinary shewa and dagesh. atom_in_verse counts"
-        f" MAM's letter atoms split on spaces and maqaf, from 1; letter_number counts the"
-        f" word's letters from 1. pages come from MAM-basics' scan-pages index; read lists the"
-        f" editions to read, Koren only where a site is a shewa."
+        f"Print sample drawn by {drawn} word is MAM's pointing with both distinctions"
+        f" folded to ordinary shewa and dagesh. atom_in_verse counts MAM's letter atoms"
+        f" split on spaces and maqaf, from 1; letter_number counts the word's letters from"
+        f" 1. pages come from MAM-basics' scan-pages index; read lists the editions to"
+        f" read, Koren only where a site is a shewa."
     )
     _write_json(out / "sample.json", {"description": description, "words": words})
     _write_json(
@@ -83,6 +101,8 @@ def build_parser():
     sample_parser.add_argument("--words", type=int, default=150)
     sample_parser.add_argument("--floor", type=int, default=10)
     sample_parser.add_argument("--seed", type=int, default=258)
+    sample_parser.add_argument("--left-out", action="store_true")
+    sample_parser.add_argument("--absent-share", type=float, default=0.3)
     run_parser = subparsers.add_parser("run", help="locate and read a print sample")
     run_parser.add_argument("name")
     return parser

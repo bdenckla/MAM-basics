@@ -9,10 +9,20 @@ edition's two sizes.
 Its answers are "vocal" or "resting" for a shewa, "hazaq" or "qal" for a dot, and three
 flags: "undistinguished" (a dot in Koren, which prints one size), "other" (a mark that is
 neither, such as a ḥataf, whose bar stands beside the two dots) and "unreadable" (no
-mark of the expected shape where the letter is, or an area between the edition's sizes).
+mark of the expected shape where the letter is, an area between the edition's sizes, or
+a lightly printed mark, below).
 
 The thresholds come from the areas measured on the first print pilot's 63 marks in
 session 258, 2026-12-15, by this module's own way of measuring.
+
+In the Simanim editions the larger forms are squares and the smaller ones round dots. A
+lightly printed square keeps its shape but loses area: at Deuteronomy 22:12 in the
+Simanim Tiqqun, a dagesh ḥazaq of 71 square pixels filled 0.99 of its box, where the
+second pilot's 38 confirmed qal and resting marks in the two editions filled at most
+0.89 of theirs. Scaling the edition's sizes by the dots nearby did not help there: the
+two other dageshes on its line measured 146 and 163, and across the pilot such scaling
+blurred the sizes it was meant to separate (session 262, 2026-12-16). So a mark that
+measures the smaller size while filling ``SQUARE_FILL`` of its box is flagged unreadable.
 """
 
 from sd_print import geometry
@@ -29,8 +39,26 @@ DOT_AREAS = {
     "simanim-tanakh": (80, 90),
     "simanim-tiqqun": (75, 90),
 }
+# The editions whose larger forms are squares, and the share of its box that a mark of
+# the smaller size must fill to be taken for a lightly printed square.
+SQUARE_FORMS = ("simanim-tanakh", "simanim-tiqqun")
+SQUARE_FILL = 0.93
 SHEWA, DOT = "shewa", "dot"
 VAV = "vav"
+
+
+def _fill(c):
+    return c["area"] / ((c["x1"] - c["x0"]) * (c["y1"] - c["y0"]))
+
+
+def _light_square(edition, marks):
+    """The measure's note when a mark of the smaller size fills its box like a square."""
+    if edition not in SQUARE_FORMS:
+        return None
+    fills = [_fill(c) for c in marks]
+    if max(fills) < SQUARE_FILL:
+        return None
+    return f", but a square filling {max(fills):.2f} of its box: lightly printed?"
 
 
 def _dotlike(c, em):
@@ -52,18 +80,31 @@ def _box(c):
     return [int(c["x0"]), int(c["y0"]), int(c["x1"]), int(c["y1"])]
 
 
-def read_shewa(gray, edition, band, pitch, em, lx0, lx1):
-    """Return (form, measure, boxes) for the shewa under the letter spanning lx0..lx1."""
+def read_shewa(gray, edition, band, pitch, em, lx0, lx1, bottom):
+    """Return (form, measure, boxes) for the shewa under the letter spanning lx0..lx1.
+
+    The reader looks no lower than ``bottom``, the foot of the word's box, so that the
+    tile shows every mark it measures, and it pairs no dot that the edge of the place
+    it looks cuts off.
+    """
     lo, hi = band
     h = hi - lo + 1
-    comps, _ = _crop_components(
+    comps, (y0, y1, x0, x1) = _crop_components(
         gray,
         lo + int(0.5 * h),
-        hi + int(0.75 * (pitch - h)),
+        min(bottom, hi + int(0.75 * (pitch - h))),
         int(lx0 - 0.5 * em),
         int(lx1 + 0.5 * em),
     )
-    dots = [c for c in comps if _dotlike(c, em) and c["cy"] >= hi - 0.3 * h]
+    dots = [
+        c
+        for c in comps
+        if _dotlike(c, em)
+        and c["cy"] >= hi - 0.3 * h
+        and c["x0"] > x0
+        and c["x1"] < x1
+        and c["y1"] < y1
+    ]
     pairs = []
     for a in dots:
         # A lower square that touches an accent below it: take the top of that component.
@@ -126,6 +167,9 @@ def read_shewa(gray, edition, band, pitch, em, lx0, lx1):
     if min(areas) >= vocal_min:
         return "vocal", measure, [_box(a), _box(b)]
     if max(areas) <= resting_max:
+        light = _light_square(edition, (a, b))
+        if light:
+            return "unreadable", measure + light, [_box(a), _box(b)]
         return "resting", measure, [_box(a), _box(b)]
     return (
         "unreadable",
@@ -135,7 +179,12 @@ def read_shewa(gray, edition, band, pitch, em, lx0, lx1):
 
 
 def read_dot(gray, edition, band, em, lx0, lx1, letter):
-    """Return (form, measure, boxes) for the dot inside the letter spanning lx0..lx1."""
+    """Return (form, measure, boxes) for the dot in the letter spanning lx0..lx1.
+
+    The dot is inside the letter, except in a vav: the Simanim editions have a vav's dot
+    left of its stroke, so there the reader takes the dot nearest the stroke's left edge
+    and none right of the stroke.
+    """
     lo, hi = band
     h = hi - lo + 1
     comps, (y0, y1, x0, x1) = _crop_components(
@@ -154,11 +203,13 @@ def read_dot(gray, edition, band, em, lx0, lx1, letter):
         and c["x0"] > x0
         and c["x1"] < x1
         and lo + 0.15 * h <= c["cy"] <= hi - 0.1 * h
+        and (letter != VAV or c["cx"] <= lx1)
     ]
     if not cands:
-        return "unreadable", "no dot inside the letter", []
-    centre = (lx0 + lx1) / 2
-    c = min(cands, key=lambda c: abs(c["cx"] - centre))
+        where = "left of the vav" if letter == VAV else "inside the letter"
+        return "unreadable", f"no dot {where}", []
+    target = lx0 if letter == VAV else (lx0 + lx1) / 2
+    c = min(cands, key=lambda c: abs(c["cx"] - target))
     measure = f"area {c['area']}"
     if edition == "koren":
         return "undistinguished", measure, [_box(c)]
@@ -166,18 +217,34 @@ def read_dot(gray, edition, band, em, lx0, lx1, letter):
     if c["area"] >= hazaq_min:
         return "hazaq", measure, [_box(c)]
     if c["area"] <= qal_max:
+        light = _light_square(edition, (c,))
+        if light:
+            return "unreadable", measure + light, [_box(c)]
         return "qal", measure, [_box(c)]
     return "unreadable", measure + ", between the edition's two sizes", [_box(c)]
 
 
 def read_site(model, edition, word, site):
     """Read one site of a located word; ``site`` has letter_number, letter and mark."""
-    lx0, lx1 = word_locator.letter_range(
-        word["letters"], site["letter_number"], word["box"][0], word["box"][2]
+    ranges, found_by = word_locator.letter_ranges(
+        model["gray"],
+        word["band"],
+        word["box"][0],
+        word["box"][2],
+        word["letters"],
+        model["em"],
     )
+    lx0, lx1 = ranges[site["letter_number"] - 1]
     if site["mark"] == SHEWA:
         form, measure, boxes = read_shewa(
-            model["gray"], edition, word["band"], model["pitch"], model["em"], lx0, lx1
+            model["gray"],
+            edition,
+            word["band"],
+            model["pitch"],
+            model["em"],
+            lx0,
+            lx1,
+            word["box"][3],
         )
     elif site["mark"] == DOT:
         form, measure, boxes = read_dot(
@@ -189,5 +256,6 @@ def read_site(model, edition, word, site):
         "printed": form,
         "measure": measure,
         "letter_x": [int(lx0), int(lx1)],
+        "letters_by": found_by,
         "mark_boxes": boxes,
     }
