@@ -115,6 +115,15 @@ and adds no gem. The external yyjson pin and vendored Lunajson/Lua headers retai
 Gson's Apache license accompanies the Java sources. Client/checker code is GPL-3.0-only.
 MAM forms and goldens retain [their data terms](../DATA-LICENSES.md) and attribution.
 
+A Claude Code cloud session on 2026-12-16 found the Docker client and daemon installed
+but no daemon running: `/var/run/docker.sock` appeared only after the session started
+`dockerd` itself, as root and in the background. Docker Hub then refused the pinned Ruby
+manifest with 429 Too Many Requests, its limit on anonymous pulls. With
+`{"registry-mirrors": ["https://mirror.gcr.io"]}` in `/etc/docker/daemon.json` and the
+daemon restarted, both pinned images came through Google's mirror of Docker Hub, Docker
+checked each against its pinned digest, and the checker and `haskell/run-cloud.sh` ran
+unchanged.
+
 ## Focused acceptance commands
 
 Freeze clean input/code HEAD and regenerate, rather than recycling an older golden:
