@@ -25,7 +25,9 @@ the repository-specific reference before writing. Load only the references neede
    between, says which of the mark's two places it means: its code point's place in the code-point
    string, as in "a Masorah circle encoded after a maqaf", or where the mark renders, as in
    "Taamey D draws the circle above the maqaf" (`references/terminology.md`, “Encoded place and
-   rendered place”).
+   rendered place”). Where neither place is the point, use a word with neither, as in "a varika
+   with the shewa". A letter or a maqaf, which renders in the order it is encoded, takes "after"
+   or "next" with no qualifier.
 4. **Write prose and poetic verses, never prose and poetic books.** Psalms, Job, and Proverbs
    contain both systems. Identify the system of the verse being discussed.
 5. **Describe structure, not transformation.** An accent does not turn into another accent,

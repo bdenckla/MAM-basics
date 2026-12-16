@@ -703,6 +703,23 @@ MAM-basics issue 326's title: it *"falls into the usual trap of describing "enco
 (location of a unicode code point within the code-point string) and not making that explicit,
 i.e. allowing it to be confused with the rendered location of the mark"*.
 
+When neither place is the point, use a word that has neither place nor order in it. A sentence
+that only says which mark a varika accompanies says "a varika with the shewa", never "a varika
+after the shewa"; even "a varika encoded after the shewa", which is unambiguous, brings in an
+encoding that the sentence is not about.
+
+The rule is for marks. A letter, a maqaf or another character that stands on its own renders in
+the order it is encoded, so "after a maqaf" and "the next letter" are already unambiguous and need
+no rewording.
+
+Ben, 2026-12-16, of "Both of these words have a varika after the shewa" on a decision page about
+the shewas of three printed editions: *"Basically never say that unless you are discussing
+encoding, which here you are not."* He gave "with" as the word that has neither place nor order,
+and "a varika over the shewa's letter" as rendered wording that is correct but irrelevant there.
+When the page's fix also reworded "after a maqaf" and "the next letter", he said: *"freestanding
+symbols like letters and maqaf don't have the same vocabulary issues as diacritic marks, since
+their order of encoding and order of presentation (rendering) are the same."*
+
 ## "The LC," not bare "L"
 
 In free-text comments and docstrings spell out **"the LC"** for the manuscript, parallel to
