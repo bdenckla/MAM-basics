@@ -1,13 +1,13 @@
 """Read the printed form of a shewa or a dot at a located letter.
 
-The Simanim Tanakh and the Simanim Tiqqun print a vocal shewa's two squares larger than a
-resting shewa's, and a dagesh ḥazaq larger than a dagesh qal. Koren prints a vocal shewa
+The Simanim Tanakh and the Simanim Tiqqun have a vocal shewa's two squares larger than a
+resting shewa's, and a dagesh ḥazaq larger than a dagesh qal. Koren has a vocal shewa
 larger than a resting one, but one size of dagesh. The reader measures the area of each
 mark (its ink pixels, gray level below 128, 8-connected) and compares it with the
 edition's two sizes.
 
 Its answers are "vocal" or "resting" for a shewa, "hazaq" or "qal" for a dot, and three
-flags: "undistinguished" (a dot in Koren, which prints one size), "other" (a mark that is
+flags: "undistinguished" (a dot in Koren, which has one size), "other" (a mark that is
 neither, such as a ḥataf, whose bar stands beside the two dots) and "unreadable" (no
 mark of the expected shape where the letter is, or an area between the edition's sizes).
 
@@ -24,7 +24,7 @@ SHEWA_AREAS = {
     "simanim-tanakh": (70, 82),
     "simanim-tiqqun": (70, 82),
 }
-# (largest qal area, smallest hazaq area). Koren prints one size of dagesh.
+# (largest qal area, smallest hazaq area). Koren has one size of dagesh.
 DOT_AREAS = {
     "simanim-tanakh": (80, 90),
     "simanim-tiqqun": (75, 90),

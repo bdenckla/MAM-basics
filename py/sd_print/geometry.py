@@ -80,7 +80,7 @@ def column_blocks(stroke, dark):
 def text_column(stroke, dark, pointed_of_two):
     """Return the (x0, x1) of the text column to read.
 
-    With ``pointed_of_two`` (the Simanim Tiqqun, which prints a pointed and an unpointed
+    With ``pointed_of_two`` (the Simanim Tiqqun, which has a pointed and an unpointed
     column), the column with the most ink outside the letters' strokes, that is with
     vowels and accents, is the pointed one. Otherwise, the widest block.
     """
