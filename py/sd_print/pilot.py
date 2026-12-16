@@ -1,10 +1,10 @@
-"""Run the locator and the mark reader over a print sample, and check them against the first pilot.
+"""Run the locator and the mark reader over a sample, and check them against the first pilot.
 
 A sample directory lives in MAM-private, under ``shadow/Sheva-dagesh-sidecar/``, since it
 holds crops of the editions. ``run`` reads its ``sample.json`` and writes ``results.json``,
 the review sheets (``sheets/sheet-NN.png``) and their listing (``sheets/listing.md``).
 
-``check_first_pilot`` is the differential check: it runs the tools on the first print
+``check_first_pilot`` is the differential check: it runs the tools on the first
 pilot's 24 words (``print-pilot-2026-12-15``) and compares them with the two agents' boxes
 and Claude's answers there, which Ben settled for Numbers 10:36 in Koren on 2026-12-15:
 "1A: Koren prints a ḥataf pataḥ."  # prose-ok: verbatim Ben quotation

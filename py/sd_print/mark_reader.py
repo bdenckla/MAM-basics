@@ -1,22 +1,22 @@
-"""Read the printed form of a shewa or a dot at a located letter.
+"""Read the form of a shewa or a dot at a located letter of an edition's scan.
 
-The Simanim Tanakh and the Simanim Tiqqun print a vocal shewa's two squares larger than a
-resting shewa's, and a dagesh ḥazaq larger than a dagesh qal. Koren has a vocal shewa
+In the Simanim Tanakh and the Simanim Tiqqun a vocal shewa's two squares are larger than a
+resting shewa's, and a dagesh ḥazaq is larger than a dagesh qal. Koren has a vocal shewa
 larger than a resting one, but one size of dagesh. The reader measures the area of each
 mark (its ink pixels, gray level below 128, 8-connected) and compares it with the
 edition's two sizes.
 
 Its answers are "vocal" or "resting" for a shewa, "hazaq" or "qal" for a dot, and three
-flags: "undistinguished" (a dot in Koren, which prints one size), "other" (a mark that is
+flags: "undistinguished" (a dot in Koren, which has one size), "other" (a mark that is
 neither, such as a ḥataf, whose bar stands beside the two dots) and "unreadable" (no
 mark of the expected shape where the letter is, an area between the edition's sizes, or
-a lightly printed mark, below).
+a mark in light ink, below).
 
-The thresholds come from the areas measured on the first print pilot's 63 marks in
+The thresholds come from the areas measured on the first pilot's 63 marks in
 session 258, 2026-12-15, by this module's own way of measuring.
 
 In the Simanim editions the larger forms are squares and the smaller ones round dots. A
-lightly printed square keeps its shape but loses area: at Deuteronomy 22:12 in the
+square in light ink keeps its shape but loses area: at Deuteronomy 22:12 in the
 Simanim Tiqqun, a dagesh ḥazaq of 71 square pixels filled 0.99 of its box, where the
 second pilot's 38 confirmed qal and resting marks in the two editions filled at most
 0.89 of theirs. Scaling the edition's sizes by the dots nearby did not help there: the
@@ -40,7 +40,7 @@ DOT_AREAS = {
     "simanim-tiqqun": (75, 90),
 }
 # The editions whose larger forms are squares, and the share of its box that a mark of
-# the smaller size must fill to be taken for a lightly printed square.
+# the smaller size must fill to be taken for a square in light ink.
 SQUARE_FORMS = ("simanim-tanakh", "simanim-tiqqun")
 SQUARE_FILL = 0.93
 SHEWA, DOT = "shewa", "dot"
@@ -58,7 +58,7 @@ def _light_square(edition, marks):
     fills = [_fill(c) for c in marks]
     if max(fills) < SQUARE_FILL:
         return None
-    return f", but a square filling {max(fills):.2f} of its box: lightly printed?"
+    return f", but a square filling {max(fills):.2f} of its box: light ink?"
 
 
 def _dotlike(c, em):

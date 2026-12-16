@@ -1,11 +1,11 @@
-"""Entry point for reading the Sheva-dagesh sidecar's distinctions off printed editions.
+"""Entry point for reading the Sheva-dagesh sidecar's distinctions off scans of paper editions.
 
 See ``py/sd_print/__init__.py`` for what the tools do and where their outputs live. Every
 subcommand reads MAM-private, where the samples, results and review sheets are kept.
 
 Subcommands:
     check-pilot
-        Run the tools on the first print pilot's 24 words and compare them with its two
+        Run the tools on the first pilot's 24 words and compare them with its two
         agents' boxes and Claude's answers. Exits nonzero on a definite wrong answer.
     sample
         sample <name> [--words N] [--floor F] [--seed S] draws a stratified random
@@ -65,10 +65,10 @@ def _run_sample(args):
         drawn = (
             f"py/main_sd_print.py sample with seed {args.seed}: {len(words)} words from"
             f" MAM-basics' Sheva-dagesh-sidecar, at random within each kind of site,"
-            f" leaving out the first print pilot's words."
+            f" leaving out the first pilot's words."
         )
     description = (
-        f"Print sample drawn by {drawn} word is MAM's pointing with both distinctions"
+        f"Sample drawn by {drawn} word is MAM's pointing with both distinctions"
         f" folded to ordinary shewa and dagesh. atom_in_verse counts MAM's letter atoms"
         f" split on spaces and maqaf, from 1; letter_number counts the word's letters from"
         f" 1. pages come from MAM-basics' scan-pages index; read lists the editions to"
@@ -96,14 +96,14 @@ def build_parser():
     parser = argparse.ArgumentParser(description=__doc__.split("\n", 1)[0])
     subparsers = parser.add_subparsers(dest="subcommand", required=True)
     subparsers.add_parser("check-pilot", help="check the tools against the first pilot")
-    sample_parser = subparsers.add_parser("sample", help="draw a print sample")
+    sample_parser = subparsers.add_parser("sample", help="draw a sample")
     sample_parser.add_argument("name")
     sample_parser.add_argument("--words", type=int, default=150)
     sample_parser.add_argument("--floor", type=int, default=10)
     sample_parser.add_argument("--seed", type=int, default=258)
     sample_parser.add_argument("--left-out", action="store_true")
     sample_parser.add_argument("--absent-share", type=float, default=0.3)
-    run_parser = subparsers.add_parser("run", help="locate and read a print sample")
+    run_parser = subparsers.add_parser("run", help="locate and read a sample")
     run_parser.add_argument("name")
     return parser
 

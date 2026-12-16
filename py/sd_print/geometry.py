@@ -4,7 +4,7 @@ Everything here works on a page image as a numpy array of gray levels and knows 
 of MAM's text. ``word_locator`` aligns what this module finds with MAM's atoms.
 
 The measurements that the thresholds below rest on were made in session 258 on 2026-12-15,
-on the pages of the first print pilot's 24 words in Koren, the Simanim Tanakh and the
+on the pages of the first pilot's 24 words in Koren, the Simanim Tanakh and the
 Simanim Tiqqun.
 """
 
@@ -14,8 +14,8 @@ import numpy as np
 
 # A pixel is ink when its gray level is below this, as in the first pilot's measurements.
 INK = 128
-# Ink whose dark pixels are mostly lighter than this is gray print, such as the
-# Simanim editions' ketiv, printed in gray before its qere.
+# Ink whose dark pixels are mostly lighter than this is gray ink, such as the ketiv
+# that the Simanim editions have in gray before its qere.
 BLACK = 60
 
 
@@ -166,7 +166,7 @@ def text_lines(stroke, x0, x1, commonest):
 def line_pieces(gray, lines, x0, x1, min_gap):
     """Return the runs of ink of each line, right to left, merged across gaps below ``min_gap``.
 
-    Gray print (see ``BLACK``) is left out. Each piece records the gap to the next piece
+    Gray ink (see ``BLACK``) is left out. Each piece records the gap to the next piece
     on its line, or None at the line's end.
     """
     dark = gray < INK

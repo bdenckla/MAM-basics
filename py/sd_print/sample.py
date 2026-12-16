@@ -1,4 +1,4 @@
-"""The sidecar's entries as print sites, and a stratified random sample of them.
+"""The sidecar's entries as sites to read in the editions, and a stratified random sample of them.
 
 A site is a letter of an entry's atom whose shewa or dot the sidecar marks otherwise than
 the rules in ``phonetic_mam.sds.apply_rules`` would: a vocal shewa the rules call resting,
@@ -7,7 +7,7 @@ is its sites' kind, with the dot's letter class (vav, begadkefat, or he or alef)
 "mixed" when its sites differ in kind.
 
 A sample is blind: ``sample.json`` says what to read and where, without the sidecar's
-answers, which go to ``key.json``. Koren is read only at a shewa, since it prints one size
+answers, which go to ``key.json``. Koren is read only at a shewa, since it has one size
 of dagesh.
 
 An entry's atom is numbered by its address (``atom_number``). Session 258 numbered it by
@@ -214,8 +214,8 @@ def _trivial_qere(source, row, printed):
     vowels in parameter 1, which the index's atoms take, and the full qere in parameter
     3. Koren and the Simanim Tanakh have parameter 1's form at Joshua 16:3, as session
     262 saw on 2026-12-16: the ketiv's letters with the qere's vowels. The sidecar has an
-    entry at each parameter. So the printed word is parameter 1's, and each site must
-    stand before the qere's yod, the one letter the printed word lacks.
+    entry at each parameter. So those editions' word is parameter 1's, and each site must
+    stand before the qere's yod, the one letter that word lacks.
     """
     letters = _letters(row["form"])
     node = source
