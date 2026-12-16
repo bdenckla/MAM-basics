@@ -57,83 +57,162 @@ def _page_of(word, edition):
     return holding[0]
 
 
-def locate_and_read(words, make_tiles):
-    """Locate and read every word in every edition it lists, page by page.
-
-    Returns (results, pages, tiles), tiles being (label, image, listing row) triples.
-    """
-    tasks = {}
+def tasks(words):
+    """The words to read on each page: (edition, page, rotation) -> words, in page order."""
+    out = {}
     for word in words:
         for edition in word["read"]:
             page = _page_of(word, edition)
             key = edition, page["page"], page.get("rotation_clockwise", 0)
-            tasks.setdefault(key, []).append(word)
+            out.setdefault(key, []).append(word)
+    return dict(sorted(out.items()))
+
+
+def sites_to_read(word, edition):
+    """A word's sites to read in an edition.
+
+    Koren has one size of dagesh, so it is read only at a shewa. A site that lists
+    ``editions``, as a selection's sites do, is read only in those.
+    """
+    return [
+        site
+        for site in word["sites"]
+        if (edition != editions.KOREN or site["mark"] == mark_reader.SHEWA)
+        and edition in site.get("editions", (edition,))
+    ]
+
+
+def workload(words):
+    """The counts of word-editions, sites read and pages for a sample's words."""
+    by_edition = {
+        ed: {"word_editions": 0, "sites": 0, "pages": 0} for ed in word_locator.EDITIONS
+    }
+    for (edition, _, _), page_words in tasks(words).items():
+        counts = by_edition[edition]
+        counts["pages"] += 1
+        counts["word_editions"] += len(page_words)
+        counts["sites"] += sum(len(sites_to_read(w, edition)) for w in page_words)
+    total = {
+        k: sum(c[k] for c in by_edition.values())
+        for k in ("word_editions", "sites", "pages")
+    }
+    return total | {"by_edition": by_edition}
+
+
+def _read_page(texts, edition, page, rotation, page_words, make_tiles, first_tile):
+    """Locate and read the words on one page; return (results, page model, tiles)."""
+    found, model = word_locator.locate_page(texts, edition, page, rotation)
+    t0 = time.perf_counter()
+    results, tiles = [], []
+    for word in page_words:
+        place = found.get(
+            (word["book"], word["chapter"], word["verse"], word["atom_in_verse"])
+        )
+        row = {"id": word["id"], "edition": edition, "page": page}
+        results.append(row)
+        if place is None:
+            row["located"] = False
+            continue
+        row.update(
+            located=True,
+            line=place["line"],
+            box=place["box"],
+            flags=place["flags"],
+            sites=[],
+        )
+        for site in sites_to_read(word, edition):
+            read = mark_reader.read_site(model, edition, place, site)
+            row["sites"].append(
+                {
+                    "letter_number": site["letter_number"],
+                    "mark": site["mark"],
+                    **read,
+                }
+            )
+            if make_tiles:
+                n = first_tile + len(tiles)
+                label = (
+                    f"T{n:03d} {word['id']} {SHORT[edition]} L{site['letter_number']}"
+                )
+                listing = {
+                    "tile": f"T{n:03d}",
+                    "id": word["id"],
+                    "edition": edition,
+                    "page": page,
+                    "line": place["line"],
+                    "verse": f"{word['book']} {word['chapter']}:{word['verse']}",
+                    "word": word["word"],
+                    "letter": f"{site['letter_number']} ({site['letter']})",
+                    "mark": site["mark"],
+                    "edition_has": read["edition_has"],
+                    "measure": read["measure"],
+                    "flags": place["flags"],
+                }
+                tiles.append((label, sheets.tile(model, place, read, label), listing))
+    model.pop("gray")
+    model.update(
+        edition=edition,
+        page=page,
+        rotation_clockwise=rotation,
+        seconds_reading=round(time.perf_counter() - t0, 2),
+        # Ben's answer to session 257's decision 257-2, 2026-12-15: "257-2: A (your
+        # recommendation)": record every word placed on a page, not only the sample's.
+        words=[
+            {"atom": [bkid, c, v, p], **{k: w[k] for k in ("line", "box", "flags")}}
+            for (bkid, c, v, p), w in found.items()
+        ],
+    )
+    return results, model, tiles
+
+
+def locate_and_read(words, make_tiles, keep_going=False, progress=None):
+    """Locate and read every word in every edition it lists, page by page.
+
+    Returns (results, pages, tiles), tiles being (label, image, listing row) triples.
+    With ``keep_going``, a page that raises an error is recorded, its words not located,
+    and the run goes on: the error is in each of its words' results and in its page's
+    record. ``progress``, if given, is called with a line of text every 50 pages.
+    """
     texts = word_locator.Texts()
     results, pages, tiles = [], [], []
-    for (edition, page, rotation), page_words in sorted(tasks.items()):
-        found, model = word_locator.locate_page(texts, edition, page, rotation)
-        t0 = time.perf_counter()
-        for word in page_words:
-            place = found.get(
-                (word["book"], word["chapter"], word["verse"], word["atom_in_verse"])
+    todo = tasks(words)
+    t0 = time.perf_counter()
+    for n, ((edition, page, rotation), page_words) in enumerate(todo.items(), 1):
+        try:
+            page_results, model, page_tiles = _read_page(
+                texts, edition, page, rotation, page_words, make_tiles, len(tiles) + 1
             )
-            row = {"id": word["id"], "edition": edition, "page": page}
-            results.append(row)
-            if place is None:
-                row["located"] = False
-                continue
-            row.update(
-                located=True,
-                line=place["line"],
-                box=place["box"],
-                flags=place["flags"],
-                sites=[],
-            )
-            for site in word["sites"]:
-                if edition == editions.KOREN and site["mark"] != mark_reader.SHEWA:
-                    continue
-                read = mark_reader.read_site(model, edition, place, site)
-                row["sites"].append(
-                    {
-                        "letter_number": site["letter_number"],
-                        "mark": site["mark"],
-                        **read,
-                    }
-                )
-                if make_tiles:
-                    n = len(tiles) + 1
-                    label = f"T{n:03d} {word['id']} {SHORT[edition]} L{site['letter_number']}"
-                    listing = {
-                        "tile": f"T{n:03d}",
-                        "id": word["id"],
-                        "edition": edition,
-                        "page": page,
-                        "line": place["line"],
-                        "verse": f"{word['book']} {word['chapter']}:{word['verse']}",
-                        "word": word["word"],
-                        "letter": f"{site['letter_number']} ({site['letter']})",
-                        "mark": site["mark"],
-                        "edition_has": read["edition_has"],
-                        "measure": read["measure"],
-                        "flags": place["flags"],
-                    }
-                    tiles.append(
-                        (label, sheets.tile(model, place, read, label), listing)
-                    )
-        model.pop("gray")
-        model.update(
-            edition=edition,
-            page=page,
-            rotation_clockwise=rotation,
-            seconds_reading=round(time.perf_counter() - t0, 2),
-            # Ben's answer to session 257's decision 257-2, 2026-12-15: "257-2: A (your
-            # recommendation)": record every word placed on a page, not only the sample's.
-            words=[
-                {"atom": [bkid, c, v, p], **{k: w[k] for k in ("line", "box", "flags")}}
-                for (bkid, c, v, p), w in found.items()
-            ],
-        )
+        except Exception as error:  # pylint: disable=broad-exception-caught
+            if not keep_going:
+                raise
+            message = f"{type(error).__name__}: {error}"
+            page_results = [
+                {
+                    "id": w["id"],
+                    "edition": edition,
+                    "page": page,
+                    "located": False,
+                    "error": message,
+                }
+                for w in page_words
+            ]
+            model = {
+                "edition": edition,
+                "page": page,
+                "rotation_clockwise": rotation,
+                "error": message,
+                "words": [],
+            }
+            page_tiles = []
+            if progress:
+                progress(f"{edition} {page}: {message}")
+        results += page_results
         pages.append(model)
+        tiles += page_tiles
+        if progress and (n % 50 == 0 or n == len(todo)):
+            progress(
+                f"{now_ny()}: {n} of {len(todo)} pages, {time.perf_counter() - t0:.0f} s"
+            )
     return results, pages, tiles
 
 
@@ -167,19 +246,65 @@ def _write_sheets(out_dir, tiles):
     )
 
 
-def run(out_dir, make_tiles=True):
-    """Run the tools on ``out_dir/sample.json``; write results.json and the review sheets."""
+PAGE_WORDS = ("one file", "a file for each edition", "none")
+
+
+def _write_page_words(out_dir, pages, page_words):
+    """Write the record of every word placed on each page, then drop it from ``pages``.
+
+    "one file" writes ``page-words.jsonl``; "a file for each edition" writes
+    ``page-words-<short name>.jsonl`` (``SHORT``), so that the full check's record, about
+    65 MB, is no file over 50 MB; "none" writes nothing.
+    """
+    if page_words not in PAGE_WORDS:
+        raise ValueError(f"unknown page_words {page_words!r}")
+    keys = (
+        "edition",
+        "page",
+        "rotation_clockwise",
+        "column",
+        "lines",
+        "atoms",
+        "error",
+    )
+    records = [
+        {k: page[k] for k in keys if k in page} | {"words": page.pop("words")}
+        for page in pages
+    ]
+    if page_words == "none":
+        return
+    groups = (
+        {"page-words.jsonl": records}
+        if page_words == "one file"
+        else {
+            f"page-words-{short}.jsonl": [r for r in records if r["edition"] == ed]
+            for ed, short in SHORT.items()
+        }
+    )
+    for name, group in groups.items():
+        with open(out_dir / name, "w", encoding="utf-8", newline="\n") as out:
+            for record in group:
+                out.write(json.dumps(record, ensure_ascii=False) + "\n")
+
+
+def run(out_dir, make_tiles=True, page_words="one file", keep_going=False):
+    """Run the tools on ``out_dir/sample.json``; write results.json and the review sheets.
+
+    ``page_words`` is one of ``PAGE_WORDS`` (``_write_page_words``). ``keep_going`` is
+    ``locate_and_read``'s, and a run with it prints its progress.
+    """
     sample = json.loads((out_dir / "sample.json").read_text(encoding="utf-8"))
     started, t0 = now_ny(), time.perf_counter()
-    results, pages, tiles = locate_and_read(sample["words"], make_tiles)
+    results, pages, tiles = locate_and_read(
+        sample["words"],
+        make_tiles,
+        keep_going=keep_going,
+        progress=(lambda line: print(line, flush=True)) if keep_going else None,
+    )
     seconds = round(time.perf_counter() - t0, 1)
     if make_tiles:
         _write_sheets(out_dir, tiles)
-    with open(out_dir / "page-words.jsonl", "w", encoding="utf-8", newline="\n") as out:
-        for page in pages:
-            keys = ("edition", "page", "rotation_clockwise", "column", "lines", "atoms")
-            record = {k: page[k] for k in keys} | {"words": page.pop("words")}
-            out.write(json.dumps(record, ensure_ascii=False) + "\n")
+    _write_page_words(out_dir, pages, page_words)
     doc = {
         "started": started,
         "finished": now_ny(),
@@ -187,6 +312,7 @@ def run(out_dir, make_tiles=True):
         "seconds_with_sheets": round(time.perf_counter() - t0, 1),
         "words": len(sample["words"]),
         "word_editions": len(results),
+        "page_errors": sum("error" in page for page in pages),
         "pages": pages,
         "results": results,
     }

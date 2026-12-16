@@ -13,6 +13,12 @@ of dagesh.
 An entry's atom is numbered by its address (``atom_number``). Session 258 numbered it by
 its letters, and so left out the 382 entries whose letters were two or more of their
 verse's atoms or none of them; ``draw_left_out`` samples those to check the new numbering.
+
+``population`` takes, instead of a sample, every entry and every letter of MAM's text that
+has a varika, for the full check. Ben's decision 263-1 B of 2026-12-16 made a shewa on a
+letter with a varika vocal by SDS's rules, which removed the entries whose only site was
+such a shewa; Ben wants the editions' marks there too, as evidence for any loosening of
+that rule, so each such letter is a site of the kind ``VARIKA_KIND``.
 """
 
 import json
@@ -20,6 +26,7 @@ import random
 from collections import Counter
 from collections import defaultdict
 
+from mb_cmn import bib_locales
 from mb_cmn import paths
 from mb_cmn import template_names
 from phonetic_mam import sds
@@ -443,3 +450,177 @@ def draw_left_out(total, absent_share, seed):
         key.append(answers | {"left_out_as": why})
     census["words"] = len(sample)
     return sample, key, census
+
+
+VARIKA_KIND = "shewa vocal by the varika rule"
+_LETTER_CLASSES = ("vav", "begadkefat", "he or alef")
+# What the sidecar has at a site of each kind, or SDS's rules where the site's letter has a
+# varika: "vocal" or "resting" at a shewa, "hazaq" or "qal" at a dot. A dot the sidecar
+# marks "qal or none" is a dagesh qal, since a site is a letter whose dot both the sidecar
+# and the rules have, in one form or the other.
+_SIDECAR_HAS = {
+    "shewa vocal, rules resting": "vocal",
+    "shewa resting, rules vocal": "resting",
+    VARIKA_KIND: "vocal",
+    **{f"dot hazaq, rules qal or none [{c}]": "hazaq" for c in _LETTER_CLASSES},
+    **{f"dot qal or none, rules hazaq [{c}]": "qal" for c in _LETTER_CLASSES},
+}
+
+
+def sidecar_has(kind):
+    """What the sidecar, or SDS's varika rule, has at a site of this kind."""
+    if kind not in _SIDECAR_HAS:
+        raise ValueError(f"unknown kind of site {kind!r}")
+    return _SIDECAR_HAS[kind]
+
+
+def varika_letters(text):
+    """The letters of an atom's text that have a varika, as (letter number from 1, letter)."""
+    found, number = [], 0
+    for cluster in sds.clusters(text):
+        if not sds.is_letter(cluster[0]):
+            continue
+        number += 1
+        if sds.VARIKA in cluster:
+            if sds.SHEVA not in cluster:
+                raise ValueError(f"a varika without a shewa in {text!r}")
+            found.append((number, cluster[0]))
+    return found
+
+
+def _address(row):
+    return row["book"], row["chapter"], row["verse"], tuple(row["path"]), row["offset"]
+
+
+def _where(row):
+    return (
+        f"{row['book']} {row['chapter']}:{row['verse']} path {list(row['path'])}"
+        f" offset {row['offset']}"
+    )
+
+
+def population(expected):
+    """Return (words, key, census) for every sidecar entry and every letter with a varika.
+
+    Every entry is a word, its atom numbered by ``atom_number``; the entries whose atoms
+    cannot be numbered fail, each named. Every letter that has a varika, in MAM's atoms
+    as SDS finds them (``sds._source_atoms``), is a site of the kind ``VARIKA_KIND``: where
+    an entry has the atom's address, the site joins that entry's word; otherwise the atom
+    is a word of its own. A verse whose template holds an atom in two stored parameters
+    gives two atoms at one place, as it gives the sidecar two entries there, and each is
+    a word. Words are numbered from E00001 in the order of the text.
+
+    ``expected`` maps "entries" and "letters with a varika" to the counts the census must
+    find; a count that differs fails.
+    """
+    texts = word_locator.Texts()
+    rows = sidecar_entries()
+    unnumbered = []
+    for row in rows:
+        row["atom"], why = atom_number(texts, row)
+        if why:
+            unnumbered.append(f"{_where(row)}: {why}")
+    by_address = {_address(row): row for row in rows}
+    if len(by_address) != len(rows):
+        raise ValueError("two sidecar entries have one address")
+    letters, joined, own = 0, [], []
+    for book in bib_locales.ALL_BK39_IDS:
+        for (chapter, verse), source in sorted(texts.source_rows(book).items()):
+            found, _ = sds._source_atoms(source)
+            for (path, offset), _fragments, text in found:
+                varikas = varika_letters(text)
+                if not varikas:
+                    continue
+                letters += len(varikas)
+                sites = [(k, letter, "shewa", VARIKA_KIND) for k, letter in varikas]
+                row = by_address.get((book, chapter, verse, path, offset))
+                if row is None:
+                    row = {
+                        "book": book,
+                        "chapter": chapter,
+                        "verse": verse,
+                        "path": list(path),
+                        "offset": offset,
+                        "form": sds.reduce_form(text),
+                        "sites": sites,
+                        "kind": VARIKA_KIND,
+                    }
+                    row["atom"], why = atom_number(texts, row)
+                    if why:
+                        unnumbered.append(
+                            f"{_where(row)}, a letter with a varika: {why}"
+                        )
+                    own.append(row)
+                    continue
+                taken = {(k, mark) for k, _, mark, _ in row["sites"]}
+                if taken & {(k, mark) for k, _, mark, _ in sites}:
+                    raise ValueError(
+                        f"{_where(row)}: the entry has a site at a shewa with a varika"
+                    )
+                row["sites"] = sorted(row["sites"] + sites)
+                row["kind"] = entry_kind(row["sites"])
+                joined.append(row)
+    if unnumbered:
+        raise ValueError(
+            f"{len(unnumbered)} atoms cannot be numbered:\n" + "\n".join(unnumbered)
+        )
+    found_counts = {"entries": len(rows), "letters with a varika": letters}
+    if found_counts != expected:
+        raise ValueError(f"the census expected {expected} and found {found_counts}")
+    everything = sorted(
+        rows + own,
+        key=lambda r: (
+            bib_locales.ALL_BK39_IDS.index(r["book"]),
+            r["chapter"],
+            r["verse"],
+            r["atom"],
+        ),
+    )
+    words, key = [], []
+    for n, row in enumerate(everything, 1):
+        word, answers = _records(texts, f"E{n:05d}", row)
+        if row["kind"] == VARIKA_KIND:
+            answers["sidecar_form"] = None
+            answers["rules_form"] = sds.apply_rules(row["form"])
+        for site in answers["sites"]:
+            site["sidecar_has"] = sidecar_has(site["kind"])
+        words.append(word)
+        key.append(answers)
+    shared = Counter(
+        (w["book"], w["chapter"], w["verse"], w["atom_in_verse"]) for w in words
+    )
+    census = {
+        "checked": found_counts,
+        "kinds_of_entries": dict(
+            sorted(Counter(sidecar_kind(r) for r in rows).items())
+        ),
+        "letters with a varika": {
+            "in atoms with an entry": sum(
+                k == VARIKA_KIND for r in joined for *_, k in r["sites"]
+            ),
+            "entries they join": len(joined),
+            "atoms without an entry, each a word": len(own),
+            "letters in those atoms": sum(len(r["sites"]) for r in own),
+        },
+        "words": len(words),
+        "words_by_kind": dict(sorted(Counter(r["kind"] for r in everything).items())),
+        "sites_by_kind": dict(
+            sorted(Counter(k for r in everything for *_, k in r["sites"]).items())
+        ),
+        "words_in_no_edition": [
+            f"{w['id']} {w['book']} {w['chapter']}:{w['verse']}"
+            for w in words
+            if not w["read"]
+        ],
+        "atoms with two or more words": [
+            f"{book} {chapter}:{verse} atom {atom}: {n} words"
+            for (book, chapter, verse, atom), n in shared.items()
+            if n > 1
+        ],
+    }
+    return words, key, census
+
+
+def sidecar_kind(row):
+    """An entry's kind by its own sites, leaving out the varika sites ``population`` adds."""
+    return entry_kind([s for s in row["sites"] if s[3] != VARIKA_KIND])

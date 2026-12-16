@@ -17,13 +17,31 @@ Subcommands:
         (``sample.draw_left_out``).
     run
         run <name> locates and reads the sample in <name>/sample.json, and writes
-        results.json and the review sheets under <name>/sheets/.
+        results.json, page-words.jsonl and the review sheets under <name>/sheets/. With
+        --no-sheets, for the full check, it makes no sheets, writes the record of every
+        word's place in a file for each edition, page-words-<edition>.jsonl, so that no
+        file exceeds 50 MB, prints its progress, and records a page that raises an
+        error, its words not placed, rather than stopping.
+    population
+        population <name> --entries N --varikas M takes, for the full check, every entry
+        of the sidecar as a word and every letter of MAM's text that has a varika as a
+        site (``sample.population``), into <name>/: sample.json, key.json and
+        census.json. It fails unless it finds N entries and M letters with a varika.
+    select
+        select <name> [--random R] [--seed S] chooses, from <name>/results.json and
+        key.json, the sites for an agent to confirm (``confirm.choose``): every site
+        whose definite answer differs from the key, every site the reader answers
+        other or unreadable, and R other placed sites at random. It writes
+        <name>/confirm/selection.json, for Claude only, and confirm/sample.json, runs
+        the tools with sheets on that sample into confirm/, and lists the word-editions
+        not placed in confirm/not-placed.md.
 """
 
 import argparse
 import json
 import sys
 
+from sd_editions import confirm
 from sd_editions import pilot
 from sd_editions import sample
 
@@ -84,11 +102,62 @@ def _run_sample(args):
 
 
 def _run_run(args):
-    doc = pilot.run(pilot.sample_dir(args.name))
+    if args.no_sheets:
+        doc = pilot.run(
+            pilot.sample_dir(args.name),
+            make_tiles=False,
+            page_words="a file for each edition",
+            keep_going=True,
+        )
+    else:
+        doc = pilot.run(pilot.sample_dir(args.name))
     print(
         f"{doc['words']} words, {doc['word_editions']} word-editions on {len(doc['pages'])}"
-        f" pages in {doc['seconds']} s ({doc['seconds_with_sheets']} s with the sheets)"
+        f" pages in {doc['seconds']} s ({doc['seconds_with_sheets']} s with the sheets);"
+        f" {doc['page_errors']} pages raised an error"
     )
+    return 0
+
+
+def _run_population(args):
+    out = pilot.sidecar_shadow() / args.name
+    for name in ("sample.json", "key.json", "census.json"):
+        if (out / name).exists():
+            raise FileExistsError(f"{out / name} exists; choose another name")
+    words, key, census = sample.population(
+        {"entries": args.entries, "letters with a varika": args.varikas}
+    )
+    census |= pilot.workload(words)
+    out.mkdir(exist_ok=True)
+    description = (
+        "The full check's population, from py/main_sd_editions.py population: every"
+        " entry of MAM-basics' Sheva-dagesh-sidecar as a word, and every letter of MAM's"
+        " text that has a varika as a site, joined to its atom's entry where there is one"
+        " and otherwise a word of its own. word is MAM's pointing with both distinctions"
+        " folded to ordinary shewa and dagesh. atom_in_verse counts MAM's letter atoms"
+        " split on spaces and maqaf, from 1; letter_number counts the word's letters from"
+        " 1. pages come from MAM-basics' scan-pages index; read lists the editions to"
+        " read, Koren only where a site is a shewa."
+    )
+    _write_json(out / "sample.json", {"description": description, "words": words})
+    _write_json(
+        out / "key.json",
+        {
+            "description": (
+                "The sidecar's answers; at a letter with a varika, SDS's rule's answer,"
+                " a vocal shewa."
+            ),
+            "words": key,
+        },
+    )
+    _write_json(out / "census.json", census)
+    print(json.dumps(census, ensure_ascii=False, indent=1))
+    return 0
+
+
+def _run_select(args):
+    summary = confirm.choose(pilot.sample_dir(args.name), args.random, args.seed)
+    print(json.dumps(summary, ensure_ascii=False, indent=1))
     return 0
 
 
@@ -105,6 +174,19 @@ def build_parser():
     sample_parser.add_argument("--absent-share", type=float, default=0.3)
     run_parser = subparsers.add_parser("run", help="locate and read a sample")
     run_parser.add_argument("name")
+    run_parser.add_argument("--no-sheets", action="store_true")
+    population_parser = subparsers.add_parser(
+        "population", help="take the full check's population"
+    )
+    population_parser.add_argument("name")
+    population_parser.add_argument("--entries", type=int, required=True)
+    population_parser.add_argument("--varikas", type=int, required=True)
+    select_parser = subparsers.add_parser(
+        "select", help="choose the sites for an agent to confirm"
+    )
+    select_parser.add_argument("name")
+    select_parser.add_argument("--random", type=int, default=600)
+    select_parser.add_argument("--seed", type=int, default=258)
     return parser
 
 
@@ -116,9 +198,9 @@ def main():
         "check-pilot": _run_check_pilot,
         "sample": _run_sample,
         "run": _run_run,
-    }[
-        args.subcommand
-    ](args)
+        "population": _run_population,
+        "select": _run_select,
+    }[args.subcommand](args)
 
 
 if __name__ == "__main__":

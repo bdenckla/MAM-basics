@@ -486,7 +486,21 @@ NOT_IN_MEGA: dict[str, str] = {
     "py/main_sd_editions.py run": (
         "Claude-written proposal, not yet reviewed by Ben: it reads the personal scan"
         " archive, which is on no other machine, and writes results and crops of the"
-        " editions to MAM-private only.  Recorded in py/sd_editions/__init__.py."
+        " editions to MAM-private only; with --no-sheets it is the full check's run of"
+        " about two hours, which Ben chose on 2026-12-16 (decision 258-1, A).  Recorded"
+        " in py/sd_editions/__init__.py."
+    ),
+    "py/main_sd_editions.py population": (
+        "Claude-written proposal, not yet reviewed by Ben: it takes the full check's"
+        " population, every sidecar entry and every letter with a varika, into"
+        " MAM-private, a step of the full check that Ben chose on 2026-12-16 (decision"
+        " 258-1, A), not a product.  Recorded in py/sd_editions/__init__.py."
+    ),
+    "py/main_sd_editions.py select": (
+        "Claude-written proposal, not yet reviewed by Ben: it chooses the full check's"
+        " sites for Codex to confirm and writes crops of the editions to MAM-private"
+        " only, a step of the full check that Ben chose on 2026-12-16 (decisions 258-1,"
+        " A, and 263-3, B), not a product.  Recorded in py/sd_editions/__init__.py."
     ),
     "py/main_parse.py ws --write-fmt-1": (
         "Claude-written, accepted by Ben on 2026-09-10: debugging output to .novc/;"
