@@ -1,0 +1,129 @@
+{
+  "schema": "mam-sheva-dagesh-sidecar-varika-shewas-v1",
+  "varika_shewas": [
+    {
+      "book": "Judges",
+      "chapter": 7,
+      "verse": 7,
+      "path": [2, 1, "tmpl_params", "1"],
+      "offset": 0,
+      "letter_number": 2,
+      "letter": "מ",
+      "before_varika_rule": {
+        "commit": "a3cc1e9fc3021d37f472ef12636a0413fc29bccd",
+        "mark": "resting",
+        "by": "entry"
+      },
+      "since_varika_rule": {
+        "commit": "50d04781149f3c02fbe1b653b93c63d7a920018d",
+        "mark": "vocal"
+      },
+      "reason": "Ben's policy of 2026-12-16, which SDS's varika rule carries out",
+      "varika_absent_in": {
+        "repository": "bdenckla/phonetic-hbo",
+        "path": "docs/tnkh/B2-Judges/07.html",
+        "commit": "d82a89525941bc9d2216f77d0755554018b3f23e",
+        "committed": "2025-06-12T13:04:17Z"
+      },
+      "varika_present_in": {
+        "repository": "bdenckla/phonetic-hbo",
+        "path": "docs/tnkh/B2-Judges/07.html",
+        "commit": "db75d0d8ef208d2ba5bf5fa9f0ab187bf2210838",
+        "committed": "2025-12-03T02:03:23Z"
+      }
+    },
+    {
+      "book": "Psalms",
+      "chapter": 14,
+      "verse": 1,
+      "path": [2, 7, "tmpl_params", "1"],
+      "offset": 0,
+      "letter_number": 2,
+      "letter": "ש",
+      "before_varika_rule": {
+        "commit": "a3cc1e9fc3021d37f472ef12636a0413fc29bccd",
+        "mark": "resting",
+        "by": "rules"
+      },
+      "since_varika_rule": {
+        "commit": "50d04781149f3c02fbe1b653b93c63d7a920018d",
+        "mark": "vocal"
+      },
+      "reason": "Ben's policy of 2026-12-16, which SDS's varika rule carries out",
+      "varika_absent_in": {
+        "repository": "bdenckla/MAM-basics",
+        "path": "in/mam-ws/D1-Psalms.json",
+        "commit": "203f0e9fefe45232dcb3bbb2fe332781cdbce195",
+        "committed": "2026-05-03T21:50:10-04:00"
+      },
+      "varika_present_in": {
+        "repository": "bdenckla/MAM-basics",
+        "path": "in/mam-ws/D1-Psalms.json",
+        "commit": "77383ac47e834b673e8e9c14145dea14558b6b9a",
+        "committed": "2026-08-26T17:36:13-04:00"
+      }
+    },
+    {
+      "book": "Psalms",
+      "chapter": 14,
+      "verse": 1,
+      "path": [2, 9, "tmpl_params", "1"],
+      "offset": 0,
+      "letter_number": 2,
+      "letter": "ת",
+      "before_varika_rule": {
+        "commit": "a3cc1e9fc3021d37f472ef12636a0413fc29bccd",
+        "mark": "resting",
+        "by": "rules"
+      },
+      "since_varika_rule": {
+        "commit": "50d04781149f3c02fbe1b653b93c63d7a920018d",
+        "mark": "vocal"
+      },
+      "reason": "Ben's policy of 2026-12-16, which SDS's varika rule carries out",
+      "varika_absent_in": {
+        "repository": "bdenckla/MAM-basics",
+        "path": "in/mam-ws/D1-Psalms.json",
+        "commit": "203f0e9fefe45232dcb3bbb2fe332781cdbce195",
+        "committed": "2026-05-03T21:50:10-04:00"
+      },
+      "varika_present_in": {
+        "repository": "bdenckla/MAM-basics",
+        "path": "in/mam-ws/D1-Psalms.json",
+        "commit": "77383ac47e834b673e8e9c14145dea14558b6b9a",
+        "committed": "2026-08-26T17:36:13-04:00"
+      }
+    },
+    {
+      "book": "Psalms",
+      "chapter": 31,
+      "verse": 12,
+      "path": [2, 3, "tmpl_params", "1", 0],
+      "offset": 0,
+      "letter_number": 3,
+      "letter": "ש",
+      "before_varika_rule": {
+        "commit": "a3cc1e9fc3021d37f472ef12636a0413fc29bccd",
+        "mark": "resting",
+        "by": "rules"
+      },
+      "since_varika_rule": {
+        "commit": "50d04781149f3c02fbe1b653b93c63d7a920018d",
+        "mark": "vocal"
+      },
+      "reason": "Ben's policy of 2026-12-16, which SDS's varika rule carries out",
+      "varika_absent_in": {
+        "repository": "bdenckla/phonetic-hbo",
+        "path": "docs/tnkh/D1-Psalms/31.html",
+        "commit": "824c8a431a5eda3a918e40dfdc20402c6517063e",
+        "committed": "2025-12-03T18:44:42Z"
+      },
+      "varika_present_in": {
+        "repository": "bdenckla/MAM-basics",
+        "path": "in/mam-ws/D1-Psalms.json",
+        "commit": "d86e577936bcec64dbdd8ddd298b4ed2fbefe177",
+        "committed": "2026-03-09T20:42:44-04:00"
+      }
+    }
+  ]
+}

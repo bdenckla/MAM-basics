@@ -81,6 +81,52 @@ kaf, pe, final pe and tav.
    dot in vav, he or alef a dagesh ḥazaq; Phonetic MAM's phonetic core takes
    such a dot for a shuruq dot or a mapiq.
 
+## The four varika shewas
+
+[provenance/varika-shewas.json](provenance/varika-shewas.json) records four
+shewas that the [varika rule](#rules) made vocal where the sidecar had them
+resting. Before the rule, at
+[`a3cc1e9f`](https://github.com/bdenckla/MAM-basics/tree/a3cc1e9fc3021d37f472ef12636a0413fc29bccd/Sheva-dagesh-sidecar),
+Judges 7:7's entry marked the mem's shewa resting, and the rules left the
+three in Psalms resting. The rule, added in
+[`50d04781`](https://github.com/bdenckla/MAM-basics/commit/50d04781149f3c02fbe1b653b93c63d7a920018d),
+made all four vocal and made Judges 7:7's entry redundant, so no entry shows
+them now. Ben asked for the record on 2026-12-16:
+
+> I think it would be a good idea if the sidecar recorded the provenance of the
+> four special shewas that are vocal only by virtue of their varika, i.e. the
+> ones that disagree with al-hatorah. Is this part of the plan? If not, please
+> make it part of the plan
+
+MAM's data has a varika with each of these four shewas:
+
+1. Judges 7:7, the mem, letter 2 of the atom הַֽמְﬞלַֽקְﬞקִים֙
+2. Psalms 14:1, the shin, letter 2 of the atom הִֽשְׁﬞחִ֗יתוּ
+3. Psalms 14:1, the tav, letter 2 of the atom הִֽתְﬞעִ֥יבוּ
+4. Psalms 31:12, the shin, letter 3 of the atom וְלִ֥שְׁﬞכֵנַ֨י
+
+Each record names its letter by the address of its atom, as an entry gives it
+(book, chapter, verse, path and offset), and by the letter's number in the
+atom, counting from 1. It gives the mark that the sidecar had before the rule,
+with its commit and whether an entry or the rules gave it; the mark that it has
+since the rule, with the rule's commit; the reason, Ben's policy of 2026-12-16
+that the rule carries out; and two public copies of MAM's text, the latest
+found without the varika and the earliest found with it, each with its
+repository, path, commit and commit time. Each copy holds MAM's text as
+downloaded before its commit, so MAM's data gained the varika before the
+second copy's commit and after the download behind the first.
+
+The file is in a subfolder because each JSON file at the sidecar's top level
+has the name of a MAM-parsed-plus file. SDS and its clients do not read it.
+[`py/tests/test_sds_varika_provenance.py`](../py/tests/test_sds_varika_provenance.py)
+checks it against MAM-parsed plus: at each record's address the atom's letter
+must still be the one recorded, with a varika and a shewa, and SDS must mark
+that shewa vocal. A Wikisource refresh that moves or changes one of the four
+fails the check, which names the record; a record moves as an entry does. The
+same test checks Ben's policy at every entry: no entry may mark a varika shewa
+resting. A loosening of the policy, which its words allow, changes that check
+too.
+
 ## Dependencies
 
 An entry's form, and the atom it is compared with, keep Hebrew letters; shin
