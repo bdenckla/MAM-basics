@@ -31,7 +31,8 @@ Subcommands:
         select <name> [--random R] [--seed S] chooses, from <name>/results.json and
         key.json, the sites for an agent to confirm (``confirm.choose``): every site
         whose definite answer differs from the key, every site the reader answers
-        other or unreadable, and R other placed sites at random. It writes
+        other or unreadable, every site of the Simanim Tiqqun where it agrees with the
+        key on a dagesh qal, and R other placed sites at random. It writes
         <name>/confirm/selection.json, for Claude only, and confirm/sample.json, runs
         the tools with sheets on that sample into confirm/, and lists the word-editions
         not placed in confirm/not-placed.md.

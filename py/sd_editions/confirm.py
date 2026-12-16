@@ -7,6 +7,13 @@ or "unreadable", while the locator's flags alone choose no site; by 263-4 B, Cod
 them. A word that the locator did not place in an edition is listed with its sites for the
 agent to find on the page.
 
+Ben's decision 267-1 A of the same day adds every site where the reader agrees with the
+sidecar on a dagesh qal in the Simanim Tiqqun. Session 271 measured 6,448 dots on 35
+pages of the two Simanim editions: in the Tiqqun, 28 of 388 dagesh ḥazaq squares measure
+under the reader's ḥazaq limit, and the reader answers 7 of them qal, which agrees falsely
+with a sidecar's qal; in the Tanakh, the reader's limits fit. Ben, answering session
+267's recommendation of A: "I concur".
+
 ``choose`` writes, under the sample's ``confirm/``:
 
 - ``selection.json``: each chosen site with why it was chosen and the sidecar's answer,
@@ -22,12 +29,17 @@ agent to find on the page.
 import json
 import random
 
+from scan_pages import editions
 from sd_editions import pilot
 
 FLAGS = ("other", "unreadable")
 DEFINITE = {"shewa": ("vocal", "resting"), "dot": ("hazaq", "qal")}
 DIFFERS = "its definite answer differs from the sidecar's"
 FLAGGED = "the reader answers {}"
+TIQQUN_QAL = (
+    "the reader agrees with the sidecar on a dagesh qal in the Simanim Tiqqun, where a"
+    " small dagesh hazaq square can measure as a qal (decision 267-1, A)"
+)
 AT_RANDOM = "chosen at random from the other placed sites"
 NOT_PLACED = "the locator did not place its word"
 
@@ -44,14 +56,18 @@ def _write_json(path, data):
     )
 
 
-def _reason(site, answer):
+def _reason(site, answer, edition):
     """Why a placed site is chosen, or None for a site the tools and the sidecar agree on."""
     has = site["edition_has"]
     if has in FLAGS:
         return FLAGGED.format(has)
     if has not in DEFINITE[site["mark"]]:
         raise ValueError(f"unknown answer {has!r} at a {site['mark']}")
-    return DIFFERS if has != answer["sidecar_has"] else None
+    if has != answer["sidecar_has"]:
+        return DIFFERS
+    if has == "qal" and edition == editions.SIMANIM_TIQQUN:
+        return TIQQUN_QAL
+    return None
 
 
 def _same_word(first, row, key):
@@ -129,7 +145,7 @@ def _choices(results, words, key):
             continue
         for site in row["sites"]:
             answer = answers[site["letter_number"], site["mark"]]
-            reason = _reason(site, answer)
+            reason = _reason(site, answer, row["edition"])
             (chosen if reason else others).append(choice(site, reason, site))
     return chosen, others, not_placed, copies
 
