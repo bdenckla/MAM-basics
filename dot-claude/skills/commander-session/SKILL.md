@@ -125,8 +125,9 @@ meanwhile.
   entry can only go stale. Ben, 2026-12-09, of a Codex prompt still listed after its research
   was done and acted on: "this is an artificial loose end created by some session failing to
   record its status".
-- **No commit hashes.** A hash that matters to a decision of Ben's goes in a `<details>` block,
-  collapsed by default.
+- **No commit hashes,** not even in a `<details>` block, which the Claude desktop app may show as
+  raw tags. Where a decision of Ben's turns on a commit, describe the commit in words, by what it
+  changed and when, and give its hash only if Ben asks.
 - **The commander's bookkeeping stays out:** a child's effort, its clone's state, a clone's grant
   or release, where it writes, what it pushed and the commander's check of that push are reported
   only when a check fails. A turn that changes neither what Ben must do nor whether a session can

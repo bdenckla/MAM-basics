@@ -234,8 +234,10 @@ section "Task prompts and handoffs" and carries, in this order:
 6. **No commit hashes.** Ben, 2026-10-30: "I really don't care about hashes. If you need this for
    your own records in this transcript, can you hide them behind some sort of "details" collapsing
    display, that is collapsed by default?" The commander's records come from Git and the state
-   folder, so its reports name no hashes; a hash that matters to a decision of Ben's goes in a
-   `<details>` block.
+   folder, so its reports name no hashes. A `<details>` block held a hash that mattered to a
+   decision of Ben's until 2026-12-15, when Ben found his laptop's Claude showing "raw
+   `<details>` tags with irrelevant commit-hash information"; such a commit is now described in
+   words, and its hash is given only if Ben asks.
 7. **Don't hand Ben a step the commander can take.** Ben, 2026-10-30, of a line telling him that he
    had to start and pin a new session: "why would I have to do that? I mean, it is no big deal, but
    sometimes I feel like you paint yourself as more helpless than you are."
