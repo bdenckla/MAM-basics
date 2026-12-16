@@ -7,7 +7,7 @@ is its sites' kind, with the dot's letter class (vav, begadkefat, or he or alef)
 "mixed" when its sites differ in kind.
 
 A sample is blind: ``sample.json`` says what to read and where, without the sidecar's
-answers, which go to ``key.json``. Koren is read only at a shewa, since it has one size
+answers, which go to ``key.json``. Koren is read only at a shewa, since it prints one size
 of dagesh.
 """
 

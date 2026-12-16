@@ -6,8 +6,8 @@ the review sheets (``sheets/sheet-NN.png``) and their listing (``sheets/listing.
 
 ``check_first_pilot`` is the differential check: it runs the tools on the first print
 pilot's 24 words (``print-pilot-2026-12-15``) and compares them with the two agents' boxes
-and Claude's answers there, which Ben settled for Numbers 10:36 in Koren on 2026-12-15,
-answering 1A: Koren has a ḥataf pataḥ there. It fails on a definite wrong answer: a word placed
+and Claude's answers there, which Ben settled for Numbers 10:36 in Koren on 2026-12-15:
+"1A: Koren prints a ḥataf pataḥ." It fails on a definite wrong answer: a word placed
 outside either agent's box without a flag, or a mark read as a form other than Claude's.
 A flag (a flagged word, or a mark read as "unreadable") is counted but allowed, since the
 confirming agent looks at every flag.

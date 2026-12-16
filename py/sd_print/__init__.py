@@ -1,7 +1,7 @@
 """Read the Sheva-dagesh sidecar's distinctions off scans of three printed editions.
 
-Koren, the Feldheim Simanim Tanakh and the Feldheim Simanim Tiqqun have a vocal shewa
-larger than a resting one, and the two Simanim editions have a dagesh ḥazaq larger than a
+Koren, the Feldheim Simanim Tanakh and the Feldheim Simanim Tiqqun print a vocal shewa
+larger than a resting one, and the two Simanim editions print a dagesh ḥazaq larger than a
 dagesh qal. These tools find a sidecar word on its scanned page (``word_locator``), measure
 its marks (``mark_reader``), and make review sheets of crops for an agent to confirm
 (``sheets``). ``sample`` draws a stratified random sample of the sidecar's entries, and

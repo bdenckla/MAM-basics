@@ -12,7 +12,7 @@ Each located word carries flags for the confirming agent: the box's width differ
 prediction by more than a quarter, the word's line had a wide piece of ink left unmatched
 or an atom of MAM's left unplaced, or the word was merged with its neighbour although no
 maqaf joins them. In the first print pilot, the one misplaced word (Ezekiel 36:32 in the
-Simanim Tiqqun, where the Tiqqun has a word that MAM's atoms lack) was on such a line.
+Simanim Tiqqun, where the Tiqqun prints a word that MAM's atoms lack) was on such a line.
 """
 
 import math
