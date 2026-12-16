@@ -1,7 +1,7 @@
 ---
 name: top-level-sessions
 description: Start a Claude Code session that is top-level rather than nested under this session, when Ben asks to start, spawn or launch a session, a fresh session, a peer session, or a top-level or non-child session, including one to execute a plan; also move a session this one started, or this session itself, to top level. Claude desktop app only.
-when_to_use: Use whenever Ben asks for work to run in another session. Subagents, which the Agent tool runs inside this session, need no skill.
+when_to_use: Use whenever Ben asks for work to run in another session, including one that Ben starts himself from a prompt you give him, such as a cloud session. Subagents, which the Agent tool runs inside this session, need no skill.
 ---
 
 # Top-level sessions
@@ -56,6 +56,16 @@ app lacks the tool, and then name the missing tool to Ben.
 If the detach is refused, quote the refusal and tell Ben that the sidebar's “Detach to top level”
 does the same. When Ben asks to move this session itself to top level, pass `"self"` to
 `detach_session`; that works only when another session's Claude started this one.
+
+## When Ben starts the session himself
+
+When this session cannot start a session that Ben asked for, such as a cloud session that
+`list_start_targets` does not offer, Ben pastes the prompt. Give it to him whole, in its own
+fenced block in the message that asks him to paste it; a file holding the prompt is only a
+copy. Every path in the prompt is one the receiving session can open: a cloud session has only
+its repository's checkout, so it gets paths relative to that repository and no reference to a
+file on Ben's machine. On 2026-12-16 Ben wrote, of a prompt that a session gave him only as a
+file name: “how is a cloud session going ot look at local files.”
 
 ## Report
 
