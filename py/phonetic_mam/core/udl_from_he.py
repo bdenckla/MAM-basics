@@ -39,10 +39,32 @@ def get_eudlcw_from_cw_ydys(cw_ydys_h):
     audit = {}
     fva = _get_fva_from_cw_h(cw_ydys_h, audit)
     vowar = fva[1]
+    _check_varika_shewas(vowar, cw_ydys_h)
     adlcw = deeplat.get_deeplat_from_cw_ydys(vowar)  # adl: ambiguous deeplat
     udlcw = _audited_tweak(ra.resolve_ydys_ambiguities_in_adlcw, adlcw, audit, "adl")
     eudlcw = mk_eudlcw(udlcw, audit, fva)
     return eudlcw
+
+
+_RE_LETTER_AND_ITS_MARKS = re.compile(
+    "[\N{HEBREW LETTER ALEF}-\N{HEBREW LETTER TAV}]"
+    "[^\N{HEBREW LETTER ALEF}-\N{HEBREW LETTER TAV}]*"
+)
+
+
+def _check_varika_shewas(vowar, cw_ydys_h):
+    """Raise if a letter has a varika and a plain shewa.
+
+    On the marked path a plain shewa is resting and the vocal-shewa sign is
+    vocal, as SDS marks them; the core decides no shewa itself. SDS marks
+    every shewa with a varika vocal, by Ben's policy of 2026-12-16, so a plain
+    shewa with a varika means the word did not come from SDS as SDS marks it
+    today. A sidecar entry that marks a varika shewa resting on purpose must
+    change this check as well.
+    """
+    for letter in _RE_LETTER_AND_ITS_MARKS.findall(vowar):
+        if hpo.VARIKA in letter and hpo.SHEVA in letter:
+            raise ValueError(f"a plain shewa with a varika in {cw_ydys_h!r}")
 
 
 def mk_eudlcw(udlcw, audit, fva):

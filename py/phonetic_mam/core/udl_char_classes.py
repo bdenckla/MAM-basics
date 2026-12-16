@@ -65,8 +65,6 @@ UNAMB_CONSONANTS = {
 }
 UNAMB_VOWELS = [
     deeplat.SHEVA_NA,
-    deeplat.VARIKA_WITH_GENERIC_SHEVA,
-    deeplat.VARIKA_WITH_VOCAL_SHEVA,
     deeplat.XSEGOL,
     deeplat.XPATAX,
     deeplat.XQAMATS,

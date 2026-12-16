@@ -294,8 +294,6 @@ def facts_from_reading(reading, bcvt, previous=None) -> ChantedWordFacts:
     _letters, bccvec = separate_accents.get_sepacc(system, accents)
     accent_index = knowns.CS_GET_STRESS_INFO_FROM_BCCVEC[system][bccvec]
     hatafs = {
-        dl.VARIKA_WITH_GENERIC_SHEVA,
-        dl.VARIKA_WITH_VOCAL_SHEVA,
         dl.XPATAX,
         dl.XQAMATS,
         dl.XSEGOL,
