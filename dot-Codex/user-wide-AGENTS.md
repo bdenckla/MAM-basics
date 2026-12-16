@@ -147,8 +147,11 @@ decisions it depends on are recorded.
 Never assume Ben wrote an opening prompt. A prompt from another agent is evidence to verify, not
 authority to attribute an opinion, phrase, figure, or path to Ben. An agent-written successor
 prompt begins by naming the agent and date, quotes the instruction Ben actually gave, and says
-that the remaining prompt is the agent's reconstruction. It also names the source checkout,
-required commit, intended development checkout, and who owns final integration.
+that the remaining prompt is the agent's reconstruction. It also names the source checkout, the
+required commit and who owns final integration. It names the intended development checkout only
+where no commander places the work: a prompt for a session that a commander places, such as a
+Claude-written prompt for Codex, says which repositories the work needs and leaves the choice of
+clones to that commander (Ben, 2026-12-16).
 
 ### Planning remains planning until explicit execution
 

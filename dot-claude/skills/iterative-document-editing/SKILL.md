@@ -51,7 +51,10 @@ the task cannot run in a worktree and names the alternative checkout.
 Each plan identifies:
 
 1. Absolute source, development and integration checkout paths, and the checkout where
-   each command runs. Record the actual development path and exact HEAD before editing.
+   each command runs. A plan for an executor that a commander places names instead the
+   repositories the work needs and leaves the choice of clones to that commander, as the common
+   body's “Task prompts and handoffs” says. Record the actual development path and exact HEAD
+   before editing.
 2. Required baseline commits and ancestry checks, each applicable interpreter, required skills and
    instruction files, and the executor who owns final integration.
 3. Dated and attributed decisions. Figures that must stay current have baseline commits and
