@@ -136,8 +136,6 @@ _JTECH_SEFARAD_FROM_UDL = {
     #
     deeplat.SHEVA_NA: "^",
     deeplat.SHEVA_NAX: "",
-    deeplat.VARIKA_WITH_GENERIC_SHEVA: "^",
-    deeplat.VARIKA_WITH_VOCAL_SHEVA: "^",
     deeplat.XSEGOL: "6",  #  used to be ambiguous 'e'; 6 as in  60 as in ס as in סגול
     deeplat.XPATAX: "8",  #  used to be ambiguous 'a'; 8 as in  80 as in פ as in פתח
     deeplat.XQAMATS: "0",  # used to be ambiguous 'o'; 0 as in 100 as in ק as in קמץ

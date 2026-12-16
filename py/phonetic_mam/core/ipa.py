@@ -76,8 +76,6 @@ _IPA_FROM_UDL = {
     #
     deeplat.SHEVA_NA: "ə",
     deeplat.SHEVA_NAX: "",
-    deeplat.VARIKA_WITH_GENERIC_SHEVA: "ə",
-    deeplat.VARIKA_WITH_VOCAL_SHEVA: "ə",
     deeplat.XSEGOL: "e",
     deeplat.XPATAX: "a",
     deeplat.XQAMATS: "o",

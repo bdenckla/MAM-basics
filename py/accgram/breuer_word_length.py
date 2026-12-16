@@ -117,8 +117,6 @@ JTA_REDUCED = JTA_HATAF | frozenset(
 # Core nucleus characters (deep_latin.py), written as named escapes and \u form because a bare
 # combining or exotic literal is unreadable in source.
 SHEVA_NA = "ə"  # LATIN SMALL LETTER SCHWA
-VARIKA_CW = "^"
-VARIKA_AW = "Ə"  # LATIN CAPITAL LETTER SCHWA
 XSEGOL, XPATAX, XQAMATS = "e", "a", "\U0001d4b6"  # MATHEMATICAL SCRIPT SMALL A
 XIRIQ_Q, TSERE, SEGOL_V, PATAX = "i", "ë", "E", "A"
 QAMATS_G = "\U0001d49c"  # MATHEMATICAL SCRIPT CAPITAL A
@@ -128,13 +126,15 @@ VAV_XOLAM, SHURUQ = "O", "U"
 SHURUQ_DIPH, XOLAM_DIPH, ALEF_SHURUQ = "Ù", "Ò", "Ú"
 FPP_HE, FPP_XET, FPP_AYIN = "ḣ", "ẋ", "_"  # the furtive patax pairs
 
+# This module's own label for a syllable whose shewa has a varika. The core writes no such
+# nucleus: syllabify gives the label after decoding, from the varika in the word's Hebrew.
+VARIKA_CW = "^"
+
 # SHEVA_NAX ':' and SHEVA_AMB ';' are deliberately NOT here.  Both translate to the empty
 # string in jta, so neither is a nucleus, and counting them would throw the udl nuclei out of
 # step with the jta syllables they are lined up against.
 UDL_NUCLEI = frozenset(
     SHEVA_NA
-    + VARIKA_CW
-    + VARIKA_AW
     + XSEGOL
     + XPATAX
     + XQAMATS
@@ -192,7 +192,6 @@ UDL_VOWEL_TYPE = {
 UDL_NAME = {
     SHEVA_NA: "sheva na",
     VARIKA_CW: "varika",
-    VARIKA_AW: "varika",
     XSEGOL: "hataf segol",
     XPATAX: "hataf patax",
     XQAMATS: "hataf qamats",
