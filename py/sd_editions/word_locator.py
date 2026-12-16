@@ -29,7 +29,7 @@ from phonetic_mam import mam_projection
 from scan_pages import editions
 from scan_pages import index_io
 from scan_pages import text as sptext
-from sd_print import geometry
+from sd_editions import geometry
 
 Image.MAX_IMAGE_PIXELS = None
 

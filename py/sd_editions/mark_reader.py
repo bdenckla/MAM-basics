@@ -25,8 +25,8 @@ blurred the sizes it was meant to separate (session 262, 2026-12-16). So a mark 
 measures the smaller size while filling ``SQUARE_FILL`` of its box is flagged unreadable.
 """
 
-from sd_print import geometry
-from sd_print import word_locator
+from sd_editions import geometry
+from sd_editions import word_locator
 
 # (largest resting area, smallest vocal area), in pixels at the scan's resolution.
 SHEWA_AREAS = {
@@ -253,7 +253,7 @@ def read_site(model, edition, word, site):
     else:
         raise ValueError(f"unknown mark {site['mark']!r}")
     return {
-        "printed": form,
+        "edition_has": form,
         "measure": measure,
         "letter_x": [int(lx0), int(lx1)],
         "letters_by": found_by,

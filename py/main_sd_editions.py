@@ -1,6 +1,6 @@
 """Entry point for reading the Sheva-dagesh sidecar's distinctions off scans of paper editions.
 
-See ``py/sd_print/__init__.py`` for what the tools do and where their outputs live. Every
+See ``py/sd_editions/__init__.py`` for what the tools do and where their outputs live. Every
 subcommand reads MAM-private, where the samples, results and review sheets are kept.
 
 Subcommands:
@@ -24,8 +24,8 @@ import argparse
 import json
 import sys
 
-from sd_print import pilot
-from sd_print import sample
+from sd_editions import pilot
+from sd_editions import sample
 
 
 def _write_json(path, data):
@@ -52,7 +52,7 @@ def _run_sample(args):
             args.words, args.absent_share, args.seed
         )
         drawn = (
-            f"py/main_sd_print.py sample --left-out with seed {args.seed}:"
+            f"py/main_sd_editions.py sample --left-out with seed {args.seed}:"
             f" {len(words)} words from MAM-basics' Sheva-dagesh-sidecar, a third for each"
             f" edition, each read in that edition only, drawn from the entries whose"
             f" letters are two or more of their verse's atoms or none of them, which"
@@ -63,7 +63,7 @@ def _run_sample(args):
             args.words, args.floor, args.seed, pilot.first_pilot_words()
         )
         drawn = (
-            f"py/main_sd_print.py sample with seed {args.seed}: {len(words)} words from"
+            f"py/main_sd_editions.py sample with seed {args.seed}: {len(words)} words from"
             f" MAM-basics' Sheva-dagesh-sidecar, at random within each kind of site,"
             f" leaving out the first pilot's words."
         )

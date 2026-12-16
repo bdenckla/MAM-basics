@@ -24,7 +24,7 @@ from mb_cmn import paths
 from mb_cmn import template_names
 from phonetic_mam import sds
 from scan_pages import editions
-from sd_print import word_locator
+from sd_editions import word_locator
 
 LETTER_NAMES = {
     "\N{HEBREW LETTER ALEF}": "alef",
@@ -179,10 +179,10 @@ def _letters(text):
 
 def letters_alone(texts, row):
     """Session 258's numbering, by letters alone: return (atom from 1 or None, why None)."""
-    printed = [
+    index_atoms = [
         atom for atom, _ in texts.links(row["book"])[row["chapter"], row["verse"]]
     ]
-    hits = [k for k, atom in enumerate(printed, 1) if atom == _letters(row["form"])]
+    hits = [k for k, atom in enumerate(index_atoms, 1) if atom == _letters(row["form"])]
     if len(hits) == 1:
         return hits[0], None
     return None, TWICE if hits else ABSENT
@@ -207,7 +207,7 @@ def _place(source, path, offset):
     return tuple(place), offset
 
 
-def _trivial_qere(source, row, printed):
+def _trivial_qere(source, row, index_atom):
     """Check an entry that spells a trivial qere whose index atom lacks its yod.
 
     The template ``template_names.TRIVIAL_QERE`` has MAM's ketiv letters with the qere's
@@ -225,12 +225,12 @@ def _trivial_qere(source, row, printed):
         isinstance(node, dict)
         and node["tmpl_name"] == template_names.TRIVIAL_QERE
         and row["path"][-2:] == ["tmpl_params", "3"]
-        and letters == printed[:-1] + "\N{HEBREW LETTER YOD}" + printed[-1]
+        and letters == index_atom[:-1] + "\N{HEBREW LETTER YOD}" + index_atom[-1]
         and all(number < len(letters) - 1 for number, *_ in row["sites"])
     ):
         raise ValueError(
             f"{row['book']} {row['chapter']}:{row['verse']} path {row['path']}:"
-            f" the entry's letters {letters} are not the index's {printed}"
+            f" the entry's letters {letters} are not the index's {index_atom}"
         )
 
 
@@ -257,16 +257,16 @@ def atom_number(texts, row):
             f"{row['book']} {row['chapter']}:{row['verse']}: no atom starts at path"
             f" {row['path']} offset {row['offset']}"
         )
-    printed = [
+    index_atoms = [
         atom for atom, _ in texts.links(row["book"])[row["chapter"], row["verse"]]
     ]
     letters = _letters(row["form"])
-    if len(order) == len(printed) and all(
-        atom in places[place] for atom, place in zip(printed, order)
+    if len(order) == len(index_atoms) and all(
+        atom in places[place] for atom, place in zip(index_atoms, order)
     ):
         number = order.index(here) + 1
     else:
-        hits = [k for k, atom in enumerate(printed, 1) if atom == letters]
+        hits = [k for k, atom in enumerate(index_atoms, 1) if atom == letters]
         same = [place for place in order if letters in places[place]]
         if len(hits) == 1:
             number = hits[0]
@@ -274,8 +274,8 @@ def atom_number(texts, row):
             number = hits[same.index(here)]
         else:
             return None, UNMATCHED
-    if printed[number - 1] != letters:
-        _trivial_qere(source, row, printed[number - 1])
+    if index_atoms[number - 1] != letters:
+        _trivial_qere(source, row, index_atoms[number - 1])
     return number, None
 
 

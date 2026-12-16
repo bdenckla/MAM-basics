@@ -21,9 +21,9 @@ import time
 from mb_cmn import new_york_time
 from mb_cmn import paths
 from scan_pages import editions
-from sd_print import mark_reader
-from sd_print import sheets
-from sd_print import word_locator
+from sd_editions import mark_reader
+from sd_editions import sheets
+from sd_editions import word_locator
 
 FIRST_PILOT = "print-pilot-2026-12-15"
 SHORT = {
@@ -113,7 +113,7 @@ def locate_and_read(words, make_tiles):
                         "word": word["word"],
                         "letter": f"{site['letter_number']} ({site['letter']})",
                         "mark": site["mark"],
-                        "printed": read["printed"],
+                        "edition_has": read["edition_has"],
                         "measure": read["measure"],
                         "flags": place["flags"],
                     }
@@ -159,7 +159,7 @@ def _write_sheets(out_dir, tiles):
             lines.append(
                 f"- {row['tile']}: {row['id']}, {row['edition']}, {row['page']} line {row['line']},"
                 f" {row['verse']}, {row['word']}, letter {row['letter']}, {row['mark']}:"
-                f" read {row['printed']} ({row['measure']}); locator flags: {flags}"
+                f" read {row['edition_has']} ({row['measure']}); locator flags: {flags}"
             )
         lines.append("")
     (sheet_dir / "listing.md").write_text(
@@ -248,13 +248,14 @@ def check_first_pilot():
         else:
             failures += 1
             lines.append(f"FAIL {where}: misplaced without a flag")
+        # The first pilot's records, of 2026-12-15, keep the key of their date, "printed".
         claude_read = {s["letter_number"]: s["printed"] for s in agents[0]["sites"]}
         for site in row["sites"]:
             counts["marks"] += 1
             expected = claude_read[site["letter_number"]]
-            if site["printed"] == expected:
+            if site["edition_has"] == expected:
                 counts["agree"] += 1
-            elif site["printed"] == "unreadable":
+            elif site["edition_has"] == "unreadable":
                 counts["flags"] += 1
                 lines.append(
                     f"flag {where} letter {site['letter_number']}: unreadable ({site['measure']});"
@@ -263,7 +264,7 @@ def check_first_pilot():
             else:
                 failures += 1
                 lines.append(
-                    f"FAIL {where} letter {site['letter_number']}: read {site['printed']}"
+                    f"FAIL {where} letter {site['letter_number']}: read {site['edition_has']}"
                     f" ({site['measure']}); Claude read {expected}"
                 )
     lines.insert(
