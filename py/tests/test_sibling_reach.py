@@ -148,8 +148,7 @@ SIBLINGS_REACHED: dict[str, str] = {
     ),
     "MAM-private": (
         "Phonetic MAM's hand-run example export invokes the private"
-        " source adapter read-only, and"
-        " the BHLA teaser, py/main_bhla_teaser.py, reads the BHLA reader's checked pages."
+        " source adapter read-only."
         " Rendering, meteg surveys, Breuer analysis and final-stress checks consume"
         " the tracked public display release and do not reach a private checkout."
         " The hand-run Cairo trial copy, py/main_cairo1980_copy.py, reads the trial's"
@@ -223,7 +222,7 @@ _INERT_RESOLVER_TESTS = frozenset({"py/tests/test_mb_cmn_paths.py"})
 # call site, and its `name` is a parameter no in-file lookup can resolve.  Only the
 # repos_root recognizer skips it.  paths.py has named no sibling since 9a67d51b deleted
 # its al_hatorah_phonetic_dir. The scan counts the hand-run reaches in
-# py/phonetic_mam/private_source.py's _adapter_location, the BHLA teaser and the Cairo copier.
+# py/phonetic_mam/private_source.py's _adapter_location and the Cairo copier.
 _PATHS_MODULE = "py/mb_cmn/paths.py"
 
 _SELF = "py/tests/test_sibling_reach.py"
