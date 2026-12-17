@@ -157,7 +157,8 @@ level"*.
    - **Two qeres beside one line** stand side by side in the verse's order, the first on the
      right, sometimes with a vertical bar between them. **A line with three** puts one on a
      second row of the margin, just above or below the first, so look half a line up and down
-     too (Jeremiah 50:11, page 442; Jeremiah 51:34, page 446).
+     too (Jeremiah 50:11, page 442; Jeremiah 51:34, page 446). A bar beside a single qere can
+     be the paseq of the qere's own legarmeh, not a separator (Joshua 18:19, page 30).
    - **Not every ketiv/qere has a marginal qere.** Where MAM's data uses its mater-lectionis
      ketiv/qere template (`TRIVIAL_QERE` in `py/mb_cmn/template_names.py`), and at about one
      ordinary ketiv/qere in twenty, mostly where the qere adds a letter at the word's end,
