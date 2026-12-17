@@ -371,10 +371,10 @@ has promised to do. Work it hands on keeps it open until the follow-up is in pla
 2026-12-05): the follow-up session has started, the session has sent its commander a request to
 start or queue that session, or, for a plan meant for execution at some indefinite future time, a
 thin GitHub issue records the plan. A look Ben still owes at finished work does not keep it open. A
-session that coordinates others, such as Ben's commander, ends instead with the sessions that can be
-archived. Leave out of a report what only the session's own bookkeeping needs (Ben, 2026-10-30 and
-2026-12-01): which checkout it holds or has released, a push's range or permission, commit hashes,
-and what it told a coordinating session.
+session that coordinates others, such as Ben's commander, also ends with its own archive status and
+lists no other sessions that can be archived (Ben, 2026-12-17). Leave out of a report what only the
+session's own bookkeeping needs (Ben, 2026-10-30 and 2026-12-01): which checkout it holds or has
+released, a push's range or permission, commit hashes, and what it told a coordinating session.
 
 ## Questions go on a decision page
 
