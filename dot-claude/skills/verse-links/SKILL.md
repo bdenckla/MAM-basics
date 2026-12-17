@@ -145,6 +145,34 @@ level"*.
    links to the scans live on the page, not at the top of the report.
 6. **The crops are Ben's private copies.** Write the page and its crops in a gitignored scratch
    directory or a session's notes folder, never in a tracked tree.
+7. **At a ketiv/qere, look for Koren's pointed qere in its outer margin.** Ben, 2026-12-17, of
+   1 Kings 8:26, where the full check of the Sheva-dagesh sidecar had recorded Koren as having
+   only the ketiv's letters: *"you (Claude) and Codex need to learn to look for Koren's marginal
+   pointed qere in such cases"*. Koren's text has the **accented ketiv**, Ben's term: the ketiv's
+   letters with their accents and no vowel points. The pointed qere, with its points and
+   accents, stands in the page's outer margin beside the ketiv's line: the right margin on an
+   even printed page and the left on an odd one, with the verse numbers in the other margin. To
+   say what Koren has at a letter of a qere, read the marginal qere, and crop the margin with
+   the line. Session 293 looked at these pages on 2026-12-17:
+   - **Two qeres beside one line** stand side by side in the verse's order, the first on the
+     right, sometimes with a vertical bar between them. **A line with three** puts one on a
+     second row of the margin, just above or below the first, so look half a line up and down
+     too (Jeremiah 50:11, page 442; Jeremiah 51:34, page 446).
+   - **Not every ketiv/qere has a marginal qere.** Where MAM's data uses its mater-lectionis
+     ketiv/qere template (`TRIVIAL_QERE` in `py/mb_cmn/template_names.py`), and at about one
+     ordinary ketiv/qere in twenty, mostly where the qere adds a letter at the word's end,
+     Koren's text has the ketiv's letters with the qere's points and the margin has nothing
+     (Genesis 49:11, page 77; Genesis 27:29, page 39). A word read but not written leaves a
+     space in the text that holds only the qere's accent, with its pointed qere in the margin
+     (Ruth 3:5 and 3:17, page 160). A word written but not read stands unpointed in the text,
+     with nothing in the margin (Ruth 3:12).
+   - **A Koren word box frames the text, never the margin.** At a ketiv/qere, a box that
+     MAM-basics' word locator draws (`py/sd_editions/word_locator.py`) frames the accented
+     ketiv, so a look at a box alone misses the pointed qere.
+   - **Read sides from separate crops.** Say which margin holds what only from a crop of that
+     margin alone, never from a view of the whole page or line. On 2026-12-17 sessions 292 and
+     293 each read a whole view of a Koren page with its sides swapped, and a separate crop of
+     each margin corrected both.
 
 ## Where each piece lives in MAM-basics
 
