@@ -14,6 +14,11 @@ under the reader's ḥazaq limit, and the reader answers 7 of them qal, which ag
 with a sidecar's qal; in the Tanakh, the reader's limits fit. Ben, answering session
 267's recommendation of A: "I concur".
 
+A dot that the reader answers "undistinguished", in the Simanim Tiqqun's qere font, whose
+dagesh has one size, is set aside: neither compared with the sidecar nor chosen, as a dot
+in Koren is never read. Ben's decision 4B of the same day: "4B, i.e. I concur with your
+recommendation to use "undistinguished"".
+
 ``choose`` writes, under the sample's ``confirm/``:
 
 - ``selection.json``: each chosen site with why it was chosen and the sidecar's answer,
@@ -30,6 +35,7 @@ import json
 import random
 
 from scan_pages import editions
+from sd_editions import mark_reader
 from sd_editions import pilot
 
 FLAGS = ("other", "unreadable")
@@ -96,14 +102,16 @@ def _same_word(first, row, key):
 
 
 def _choices(results, words, key):
-    """Return (chosen sites, the other placed sites, the word-editions not placed, copies).
+    """Return (chosen sites, the other placed sites, the sites set aside, the word-editions
+    not placed, copies).
 
     A verse whose template holds an atom in two stored parameters, or a Decalogue verse
     with its two cantillations, has two words at one place of an edition's page, which
     the tools measure twice. Each such place is chosen once, by its first word; ``copies``
-    maps that word's id to the other's, which must have the same sites and answers.
+    maps that word's id to the other's, which must have the same sites and answers. A
+    site answered UNDISTINGUISHED is set aside.
     """
-    chosen, others, not_placed = [], [], []
+    chosen, others, set_aside, not_placed = [], [], [], []
     first, copies = {}, {}
     for row in results:
         word = words[row["id"]]
@@ -144,10 +152,13 @@ def _choices(results, words, key):
                 chosen.append(choice(site, NOT_PLACED, None))
             continue
         for site in row["sites"]:
+            if site["edition_has"] == mark_reader.UNDISTINGUISHED:
+                set_aside.append(choice(site, None, site))
+                continue
             answer = answers[site["letter_number"], site["mark"]]
             reason = _reason(site, answer, row["edition"])
             (chosen if reason else others).append(choice(site, reason, site))
-    return chosen, others, not_placed, copies
+    return chosen, others, set_aside, not_placed, copies
 
 
 def _confirm_sample(words, chosen):
@@ -231,7 +242,9 @@ def choose(out_dir, n_random, seed):
     full = _load(out_dir / "results.json")
     words = {w["id"]: w for w in _load(out_dir / "sample.json")["words"]}
     key = {w["id"]: w for w in _load(out_dir / "key.json")["words"]}
-    chosen, others, not_placed, copies = _choices(full["results"], words, key)
+    chosen, others, set_aside, not_placed, copies = _choices(
+        full["results"], words, key
+    )
     rng = random.Random(seed)
     for c in rng.sample(others, n_random):
         chosen.append(c | {"reason": AT_RANDOM})
@@ -246,6 +259,7 @@ def choose(out_dir, n_random, seed):
         "sites chosen": len(chosen),
         "by reason": dict(sorted(reasons.items())),
         "placed sites not chosen": len(others) - n_random,
+        "sites answered undistinguished, set aside": len(set_aside),
         "word-editions not placed": len(not_placed),
         "words stored twice, chosen once": len(copies),
         "random": {"sites": n_random, "seed": seed},

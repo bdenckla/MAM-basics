@@ -568,10 +568,12 @@ Tracked index, one JSON per edition at `in/scan-pages/<edition-id>.json`:
   it: at Numbers 23:13 the page prints the ketiv's letters with the qere's vowels, in the
   ordinary font. Session 274 recorded the seven words it found in the qere font on
   2026-12-16, at Ben's request: "Some how tag or flag these two words for any future users
-  of SimTiq, so they are warned about them". The list is not a survey of every such word. The
-  Sheva-dagesh edition tools' mark reader (`py/sd_editions/mark_reader.py`) flags every
-  mark in a recorded word unreadable unless its answer is hardcoded. Session 271's
-  decision 2 foresaw recording verified spans of smaller type here as well.
+  of SimTiq, so they are warned about them". The list is not a survey of every such word.
+  The qere font's dagesh is a small round dot whether ḥazaq or qal, so the Sheva-dagesh
+  edition tools' mark reader (`py/sd_editions/mark_reader.py`) answers a dot in a
+  recorded word "undistinguished", as in Koren, by Ben's decision 4B of 2026-12-16, and
+  flags a shewa there unreadable. Session 271's decision 2 foresaw recording verified
+  spans of smaller type here as well.
 
 **Lint, not example tests.** `check` (also run as a pytest lint, one new file
 `py/tests/test_scan_pages_index.py`) verifies over the tracked JSONs:

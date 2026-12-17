@@ -11,7 +11,8 @@ and Claude's answers there, which Ben settled for Numbers 10:36 in Koren on 2026
 It fails on a definite wrong answer: a word placed outside either agent's box without a
 flag, or a mark read as a form other than Claude's.
 A flag (a flagged word, or a mark read as "unreadable") is counted but allowed, since the
-confirming agent looks at every flag.
+confirming agent looks at every flag. So is a dot read as "undistinguished", in the
+Simanim Tiqqun's qere font (``mark_reader.UNDISTINGUISHED``), whose dagesh has one size.
 """
 
 import datetime
@@ -381,11 +382,11 @@ def check_first_pilot():
             expected = claude_read[site["letter_number"]]
             if site["edition_has"] == expected:
                 counts["agree"] += 1
-            elif site["edition_has"] == "unreadable":
+            elif site["edition_has"] in ("unreadable", mark_reader.UNDISTINGUISHED):
                 counts["flags"] += 1
                 lines.append(
-                    f"flag {where} letter {site['letter_number']}: unreadable ({site['measure']});"
-                    f" Claude read {expected}"
+                    f"flag {where} letter {site['letter_number']}: {site['edition_has']}"
+                    f" ({site['measure']}); Claude read {expected}"
                 )
             else:
                 failures += 1
@@ -397,7 +398,8 @@ def check_first_pilot():
         0,
         f"{counts['placed']} of {counts['words']} word-editions placed inside both agents' boxes,"
         f" {counts['flagged_misplaced']} misplaced but flagged; {counts['agree']} of"
-        f" {counts['marks']} marks read as Claude read them, {counts['flags']} flagged unreadable;"
+        f" {counts['marks']} marks read as Claude read them, {counts['flags']} flagged"
+        " unreadable or undistinguished;"
         f" {failures} definite wrong answers",
     )
     return lines, failures

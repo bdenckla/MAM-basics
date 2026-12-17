@@ -7,11 +7,12 @@ mark (its ink pixels, gray level below 128, 8-connected) and compares it with th
 edition's two sizes.
 
 Its answers are "vocal" or "resting" for a shewa, "hazaq" or "qal" for a dot, and three
-flags: "undistinguished" (a dot in Koren, which has one size), "other" (a mark that is
-neither, such as a ḥataf with a bar to the left of the two dots) and "unreadable" (no
-mark of the expected shape where the letter is, an area between the edition's sizes, a
-mark whose size and shape, or whose size before and after scaling, disagree, or a mark
-in a word set in the qere font, below).
+flags: "undistinguished" (a dot in Koren, or in a word that the Simanim Tiqqun sets in the
+qere font, below, each of which has one size of dagesh), "other" (a mark that is neither,
+such as a ḥataf with a bar to the left of the two dots) and "unreadable" (no mark of the
+expected shape where the letter is, an area between the edition's sizes, a mark whose
+size and shape, or whose size before and after scaling, disagree, or a shewa in a word
+set in the qere font).
 
 The shewa's thresholds come from the areas measured on the first pilot's 63 marks in
 session 258, 2026-12-15, by this module's own way of measuring; the Simanim editions'
@@ -43,8 +44,8 @@ would measure the ḥazaq size.
 
 The Simanim Tiqqun sets some words, such as that qere, in the qere font, a lighter font
 with its own marks. Its index records the words found in it
-(``word_locator.Texts.type_kinds``), and the reader flags every mark in them unreadable,
-except where an answer is hardcoded (``HARDCODED``).
+(``word_locator.Texts.type_kinds``). There the reader answers a dot it finds
+"undistinguished", as in Koren, and flags a shewa unreadable (``QERE_FONT_SHEWA``).
 
 A dot is taken only if its centre lies above the foot of its letter's ink
 (``letter_foot``). In the Simanim Tanakh a line's band reaches below its letters, and on
@@ -95,24 +96,22 @@ DOT_DIAMOND_FILL = 0.80
 # in smaller type.
 SQUARE_FORMS = ("simanim-tanakh", "simanim-tiqqun")
 SQUARE_FILL = 0.93
+# The answer for a dot found where the type has one size of dagesh.
+UNDISTINGUISHED = "undistinguished"
 # A word that the Simanim Tiqqun's index records in the qere font (``tiqqun.QERE_FONT``,
-# ``word_locator.Texts.type_kinds``) has that font's marks: at Exodus 16:2, the qere's
-# dagesh hazaq in the yod and the lamed measure 32 square pixels each, below the ordinary
-# font's qal limit. So the reader flags every mark in such a word unreadable, except where
-# an answer is hardcoded (``HARDCODED``).
-#
-# Answers given without measuring, at (edition, book, chapter, verse, atom, letter, mark).
-# Ben, 2026-12-16, of the qere at 2 Kings 4:23 in the Simanim Tiqqun, set in the qere
-# font: "We can just hardcode that they one dagesh (in the ת of את) is a dagesh qal." The
-# same qere at 2 Kings 4:16, on the same page and in the same font, is hardcoded with it.
-# In MAM's text every dot in an atom's last letter with a shewa is a dagesh qal (263 of
-# 263, counted by session 274 on 2026-12-16): 166 by SDS's rules, where a shewa comes
-# before the letter, and 97 by the sidecar's entries, against the rules, where a vowel
-# does, as at both. So both hardcoded answers are the sidecar's own.
-HARDCODED = {
-    ("simanim-tiqqun", "2Kings", 4, 16, 6, 2, "dot"): "qal",
-    ("simanim-tiqqun", "2Kings", 4, 23, 3, 2, "dot"): "qal",
-}
+# ``word_locator.Texts.type_kinds``) has that font's marks. Its dagesh is a small round
+# dot whether hazaq or qal: on C079.jpg its three dagesh hazaq, in the qere at Exodus 16:2
+# and 16:7, measure 32, 32 and 40 square pixels, where the ordinary font's measure 69 to
+# 129 and its dagesh qal 29 to 44; on C261.jpg its two dagesh qal, in the tav of the qere
+# at 2 Kings 4:16 and 4:23, measure 44 and 45 (session 274, 2026-12-16). So the reader
+# answers a dot found there UNDISTINGUISHED, as in Koren, by Ben's decision 4B of
+# 2026-12-16: "4B, i.e. I concur with your recommendation to use "undistinguished"". That
+# replaced a dagesh qal hardcoded at those two tavs from the sidecar's entries: a dot
+# site is a place where the sidecar departs from SDS's rules (``sample``), as both tavs
+# are, so an answer taken from MAM's data could only agree with the sidecar there. Nobody
+# has measured the qere font's shewas, so a shewa there is flagged unreadable.
+QERE_FONT_DOT = ", in the qere font, which has one size of dagesh"
+QERE_FONT_SHEWA = ", in the qere font, whose shewas are not measured"
 # A factor of the type's scale outside this range is taken as not measured.
 TYPE_RANGE = (0.6, 1.2)
 # A factor within this range is taken as 1, so that the noise of measuring ordinary type
@@ -482,7 +481,18 @@ def read_shewa(gray, edition, band, pitch, em, lx0, lx1, bottom):
     )
 
 
-def read_dot(gray, edition, band, em, lx0, lx1, letter, bottom, scale=(None, None)):
+def read_dot(
+    gray,
+    edition,
+    band,
+    em,
+    lx0,
+    lx1,
+    letter,
+    bottom,
+    scale=(None, None),
+    one_size=False,
+):
     """Return (form, measure, boxes) for the dot in the letter spanning lx0..lx1.
 
     The dot is inside the letter, except in a vav: the Simanim editions have a vav's dot
@@ -490,7 +500,8 @@ def read_dot(gray, edition, band, em, lx0, lx1, letter, bottom, scale=(None, Non
     and none right of the stroke. The dot's centre lies above ``bottom``, the foot of the
     letter's ink (``letter_foot``), or the dot is flagged unreadable where no foot is
     found. ``scale`` is the type's (height, width) scale at the word (``type_scale``); a
-    factor that is None or near 1 (``TYPE_NEAR``) is taken as 1.
+    factor that is None or near 1 (``TYPE_NEAR``) is taken as 1. Where the type has one
+    size of dagesh (``one_size``), a dot found is UNDISTINGUISHED.
     """
     if bottom is None:
         return "unreadable", "letter's ink not found", []
@@ -521,8 +532,8 @@ def read_dot(gray, edition, band, em, lx0, lx1, letter, bottom, scale=(None, Non
     target = lx0 if letter == VAV else (lx0 + lx1) / 2
     c = min(cands, key=lambda c: abs(c["cx"] - target))
     measure = f"area {c['area']}"
-    if edition == "koren":
-        return "undistinguished", measure, [_box(c)]
+    if one_size:
+        return UNDISTINGUISHED, measure, [_box(c)]
     height, width = scale
     scaled = c["area"] / (_used(height) * _used(width))
     measure += _type_note(height, width, scaled)
@@ -544,6 +555,9 @@ def read_dot(gray, edition, band, em, lx0, lx1, letter, bottom, scale=(None, Non
 
 def read_site(model, edition, word, site):
     """Read one site of a located word; ``site`` has letter_number, letter and mark."""
+    if word["type"] not in (None, tiqqun.QERE_FONT):
+        raise ValueError(f"unknown kind of type {word['type']!r}")
+    qere_font = word["type"] == tiqqun.QERE_FONT
     ranges, found_by = word_locator.letter_ranges(
         model["gray"],
         word["band"],
@@ -564,11 +578,15 @@ def read_site(model, edition, word, site):
             lx1,
             word["box"][3],
         )
+        if qere_font:
+            form = "unreadable"
+            measure += QERE_FONT_SHEWA
     elif site["mark"] == DOT:
         comps = word_components(model, word)
+        one_size = edition == "koren" or qere_font
         scale = (
             type_scale(model, edition, word, ranges, comps)
-            if edition in DOT_AREAS
+            if edition in DOT_AREAS and not one_size
             else (None, None)
         )
         form, measure, boxes = read_dot(
@@ -581,21 +599,12 @@ def read_site(model, edition, word, site):
             site["letter"],
             letter_foot(model, comps, ranges, site["letter_number"]),
             scale,
+            one_size,
         )
+        if qere_font:
+            measure += QERE_FONT_DOT
     else:
         raise ValueError(f"unknown mark {site['mark']!r}")
-    if word["type"] == tiqqun.QERE_FONT:
-        hardcoded = HARDCODED.get(
-            (edition, *word["atom"], site["letter_number"], site["mark"])
-        )
-        if hardcoded is None:
-            form = "unreadable"
-            measure += ", in the qere font (the index's type spans)"
-        else:
-            form = hardcoded
-            measure += f", in the qere font, so {hardcoded} as hardcoded"
-    elif word["type"] is not None:
-        raise ValueError(f"unknown kind of type {word['type']!r}")
     return {
         "edition_has": form,
         "measure": measure,
