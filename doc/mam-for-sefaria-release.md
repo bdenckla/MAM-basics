@@ -83,7 +83,10 @@ its Index Title, Version Title and Language, replaces its text in place and keep
 it takes Version Source and Version Notes from the file only when it creates a version. So the
 first three details must equal Sefaria's record, or the import makes a new version, which loses
 MAM's priority. Before a release changes Version Source or Version Notes, ask Sefaria whether it
-may. For the release of 2026-12-14, Sefaria said that the release could update both.
+may. For the release of 2026-12-14, Sefaria said that the release could update both. Its upload
+left both as they were, as that reading predicts, and Sefaria then updated both by hand on
+2026-12-17. So a release that changes either also needs Sefaria to change it by hand after the
+upload.
 
 ## 3. Write the release notes
 
