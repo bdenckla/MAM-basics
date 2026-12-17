@@ -11,7 +11,7 @@ flags: "undistinguished" (a dot in Koren, which has one size), "other" (a mark t
 neither, such as a ḥataf with a bar to the left of the two dots) and "unreadable" (no
 mark of the expected shape where the letter is, an area between the edition's sizes, a
 mark whose size and shape, or whose size before and after scaling, disagree, or a mark
-in a word set in another font, below).
+in a word set in the qere font, below).
 
 The shewa's thresholds come from the areas measured on the first pilot's 63 marks in
 session 258, 2026-12-15, by this module's own way of measuring; the Simanim editions'
@@ -36,15 +36,15 @@ dots are larger by about a fifth.
 
 The type's scale may settle a dot whose area is between the edition's sizes, but it may
 not carry a dot from one size to the other: such a dot is flagged unreadable. At 2 Kings
-4:23 in the Simanim Tiqqun (C261.jpg, the first pilot's S21), the qere is set in another
-font, whose letters are about 0.7 of the ordinary width, but the dagesh qal in its first
-atom's tav, 45 square pixels, is no smaller than the ordinary font's, and scaled it
+4:23 in the Simanim Tiqqun (C261.jpg, the first pilot's S21), the qere is set in the
+qere font, whose letters are about 0.7 of the ordinary width, but the dagesh qal in its
+first atom's tav, 45 square pixels, is no smaller than the ordinary font's, and scaled it
 would measure the ḥazaq size.
 
-The Simanim Tiqqun sets some words, such as that qere, in another font with its own
-marks. Its index records the words found in it (``word_locator.Texts.type_kinds``), and
-the reader flags every mark in them unreadable, except where an answer is hardcoded
-(``HARDCODED``).
+The Simanim Tiqqun sets some words, such as that qere, in the qere font, a lighter font
+with its own marks. Its index records the words found in it
+(``word_locator.Texts.type_kinds``), and the reader flags every mark in them unreadable,
+except where an answer is hardcoded (``HARDCODED``).
 
 A dot is taken only if its centre lies above the foot of its letter's ink
 (``letter_foot``). In the Simanim Tanakh a line's band reaches below its letters, and on
@@ -95,18 +95,20 @@ DOT_DIAMOND_FILL = 0.80
 # in smaller type.
 SQUARE_FORMS = ("simanim-tanakh", "simanim-tiqqun")
 SQUARE_FILL = 0.93
-# A word that the Simanim Tiqqun's index records in another font (``tiqqun.OTHER_FONT``,
+# A word that the Simanim Tiqqun's index records in the qere font (``tiqqun.QERE_FONT``,
 # ``word_locator.Texts.type_kinds``) has that font's marks: at Exodus 16:2, the qere's
 # dagesh hazaq in the yod and the lamed measure 32 square pixels each, below the ordinary
 # font's qal limit. So the reader flags every mark in such a word unreadable, except where
 # an answer is hardcoded (``HARDCODED``).
 #
 # Answers given without measuring, at (edition, book, chapter, verse, atom, letter, mark).
-# Ben, 2026-12-16, of the qere at 2 Kings 4:23 in the Simanim Tiqqun, set in the other
+# Ben, 2026-12-16, of the qere at 2 Kings 4:23 in the Simanim Tiqqun, set in the qere
 # font: "We can just hardcode that they one dagesh (in the ת of את) is a dagesh qal." The
 # same qere at 2 Kings 4:16, on the same page and in the same font, is hardcoded with it.
-# In MAM's text, SDS's sidecar and rules make every dot in an atom's last letter with a
-# shewa a dagesh qal (263 of 263, counted by session 274 on 2026-12-16), as at both.
+# In MAM's text every dot in an atom's last letter with a shewa is a dagesh qal (263 of
+# 263, counted by session 274 on 2026-12-16): 166 by SDS's rules, where a shewa comes
+# before the letter, and 97 by the sidecar's entries, against the rules, where a vowel
+# does, as at both. So both hardcoded answers are the sidecar's own.
 HARDCODED = {
     ("simanim-tiqqun", "2Kings", 4, 16, 6, 2, "dot"): "qal",
     ("simanim-tiqqun", "2Kings", 4, 23, 3, 2, "dot"): "qal",
@@ -582,16 +584,16 @@ def read_site(model, edition, word, site):
         )
     else:
         raise ValueError(f"unknown mark {site['mark']!r}")
-    if word["type"] == tiqqun.OTHER_FONT:
+    if word["type"] == tiqqun.QERE_FONT:
         hardcoded = HARDCODED.get(
             (edition, *word["atom"], site["letter_number"], site["mark"])
         )
         if hardcoded is None:
             form = "unreadable"
-            measure += ", in the other font (the index's type spans)"
+            measure += ", in the qere font (the index's type spans)"
         else:
             form = hardcoded
-            measure += f", in the other font, so {hardcoded} as hardcoded"
+            measure += f", in the qere font, so {hardcoded} as hardcoded"
     elif word["type"] is not None:
         raise ValueError(f"unknown kind of type {word['type']!r}")
     return {

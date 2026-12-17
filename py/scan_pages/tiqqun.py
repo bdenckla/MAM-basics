@@ -9,10 +9,11 @@ _SECTIONS = _FULL_BOOK_SECTIONS | {"haftarah", "appendix"}
 _NONTEXT = {pk.BLANK, pk.SECTION_TITLE, pk.TOC, pk.APPARATUS}
 _RITE_SECTION = "haftarah"
 # The kinds of type that ``tiqqun.type_spans`` may record for words printed otherwise than
-# in the page's ordinary type. OTHER_FONT: a word set in another font, with its own marks,
-# as some qere are (doc/scan-pages.md).
-OTHER_FONT = "other font"
-TYPE_KINDS = (OTHER_FONT,)
+# in the page's ordinary type. QERE_FONT: a word set in the qere font, a lighter font with
+# its own marks, in which some qere are set (doc/scan-pages.md). Ben named it on
+# 2026-12-16: "let's call it the qere font".
+QERE_FONT = "qere font"
+TYPE_KINDS = (QERE_FONT,)
 
 
 def _claim(roles, page, kind, *, book=None, strand=None):
