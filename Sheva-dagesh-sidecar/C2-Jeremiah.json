@@ -701,7 +701,6 @@
         {"chapter": 49, "verse": 23, "path": [2, 0], "offset": 66, "form": "שָׁמ׈עוּ"},
         {"chapter": 49, "verse": 24, "path": [2, 0], "offset": 0, "form": "רָפ׈תָה"},
         {"chapter": 49, "verse": 27, "path": [2, 0], "offset": 42, "form": "ו׈אָכ׈לָה"},
-        {"chapter": 49, "verse": 28, "path": [2, 5, "tmpl_params", "1"], "offset": 0, "form": "ו׈שׇׁד׈דוּ"},
         {"chapter": 49, "verse": 29, "path": [2, 1], "offset": 86, "form": "ו׈קָר׈אוּ"},
         {"chapter": 49, "verse": 30, "path": [2, 0], "offset": 45, "form": "יֹשׁ׈בֵי"},
         {"chapter": 49, "verse": 33, "path": [2, 0], "offset": 0, "form": "ו׈הָי׈תָה"},
