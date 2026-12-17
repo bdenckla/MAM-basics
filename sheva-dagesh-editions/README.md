@@ -11,8 +11,8 @@ the sidecar's. The page presents the comparison as recorded and judges no outcom
 | File | What it is |
 |---|---|
 | [`index.html`](index.html) | The page: a table of the 1,602 sites, with search, four filters (edition, outcome, shewa or dagesh, varika), sorting, MAM's atoms in Taamey D, and the crops. Open it from a clone. It takes `document.css` and Taamey D from `../gh-pages/` by relative paths, so it works offline, but GitHub shows only its source. |
-| [`sites.json`](sites.json) | The extract: one row for each site, with the three later records that change the check applied. Its `description` and `vocabulary` say what each field holds. |
-| `img/` | 655 crops of the scans, JPEG at quality 90. There is one at each site whose outcome is not agreement in the same notation, where the software placed the atom and Codex found the letter. A red bar above a crop marks the site's letter where Codex found the software's placement right. |
+| [`sites.json`](sites.json) | The extract: one row for each site, with the four later records that change the check applied. Its `description` and `vocabulary` say what each field holds. |
+| `img/` | 475 crops of the scans, JPEG at quality 90. There is one at each site whose outcome is not agreement in the same notation, where the software placed the atom and Codex found the letter. A red bar above a crop marks the site's letter where Codex found the software's placement right. At a qere that Koren has, pointed, in its margin, the crop shows that margin beside the line. |
 | [`controls.js`](controls.js), [`style.css`](style.css) | The page's controls and stylesheet, authored by hand after `gh-pages/stress-helpers/`'s. |
 
 `DATA-LICENSES.md` gives the terms of each, in its `sheva-dagesh-editions/` rows. The crops
@@ -52,3 +52,11 @@ study's record, as `morphhb-on-mam/` is.
   "289-2: A" for the title and the folder's name, "289-3: A" for the Simanim Tiqqun's credit
   line, taken from its title page and copyright page, and "289-4: A" for the Outcome menu's
   labels.
+- The same day, in that message to session 289: "Regarding "the 17 pages scanned upside down
+  and then turned, where no agent has looked at the placement," why don't we go ahead and
+  revisit those pages?", and "Regarding "Koren, printed page 206, line 27. 1 Kings 8:26, atom
+  6, letter 3, resh.", you (Claude) and Codex need to learn to look for Koren's marginal
+  pointed qere in such cases." Codex rechecked, blind, the 130 sites on those pages that no
+  agent had confirmed and the 57 Koren sites that the check had recorded as the ketiv's
+  letters, finding Koren's mark in the qere in its margin. That recheck is the fourth later
+  record.
