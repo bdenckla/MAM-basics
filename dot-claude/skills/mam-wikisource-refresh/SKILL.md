@@ -171,6 +171,18 @@ ambiguous ownership stops the workflow before pushing; a check that awaits Ben's
 only the push. The surrounding user and repository instructions govern integration and push
 authority; this skill does not grant them.
 
+## Work waiting on a refresh
+
+MAM-basics' `doc/waiting-on-wikisource-refresh.md` lists work that can be done only once the
+mirror holds a named revision. Every refresh that changes the mirror, by a download or by a bot
+run's post-run download, reads that list once its source change is committed. An item is due once
+the committed mirror holds its revision or a later revision of its page. Do each due item as it
+says, in commits of its own after the refresh's, and delete it from the list in the commit that
+completes it. An item that needs Ben's approval goes to him with the refresh's report and holds
+only its own commit; it stays on the list until done. Ben asked on 2026-12-16 that such work be
+stored where a refresh is sure to pick it up, so work found waiting for a revision that the mirror
+does not yet hold goes on that list, not in a session's notes.
+
 ## Separate workflows
 
 - The separately mirrored MAM introduction is not this workflow. Read
