@@ -8,6 +8,11 @@ _FULL_BOOK_SECTIONS = {"ordinary_torah", "megillot"}
 _SECTIONS = _FULL_BOOK_SECTIONS | {"haftarah", "appendix"}
 _NONTEXT = {pk.BLANK, pk.SECTION_TITLE, pk.TOC, pk.APPARATUS}
 _RITE_SECTION = "haftarah"
+# The kinds of type that ``tiqqun.type_spans`` may record for words printed otherwise than
+# in the page's ordinary type. OTHER_FONT: a word set in another font, with its own marks,
+# as some qere are (doc/scan-pages.md).
+OTHER_FONT = "other font"
+TYPE_KINDS = (OTHER_FONT,)
 
 
 def _claim(roles, page, kind, *, book=None, strand=None):
@@ -84,7 +89,7 @@ def validate(index, books=None):
     data = index["tiqqun"]
     required = {"occurrences", "rites", "nontext"}
     if (
-        not required <= data.keys() <= required | {"elyon_body"}
+        not required <= data.keys() <= required | {"elyon_body", "type_spans"}
         or not data["occurrences"]
     ):
         raise ValueError("Tiqqun catalog needs occurrence, rite and nontext data")
@@ -173,6 +178,27 @@ def validate(index, books=None):
         ):
             raise ValueError(f"Invalid Tiqqun elyon body boundaries: {book}")
         decalogue.strand_atoms(book, verses, start[:2], stop[:2], pk.ELYON)
+
+    for span in data.get("type_spans", []):
+        if (
+            set(span) != {"page", "bkid", "start", "stop", "kind"}
+            or span["kind"] not in TYPE_KINDS
+            or span["bkid"] not in projections
+        ):
+            raise ValueError(f"Invalid Tiqqun type span: {span}")
+        _, ordinals, _ = projections[span["bkid"]]
+        start, stop = _position(span["start"]), _position(span["stop"])
+        if start not in ordinals or stop not in ordinals or start > stop:
+            raise ValueError(f"Invalid Tiqqun type span atoms: {span}")
+        if not any(
+            leaf["page"] == span["page"]
+            and ordinals[tuple(leaf["start"])] <= ordinals[start]
+            and ordinals[stop] <= ordinals[tuple(leaf["stop"])]
+            for entry in data["occurrences"]
+            if entry["bkid"] == span["bkid"]
+            for leaf in entry["pages"]
+        ):
+            raise ValueError(f"Tiqqun type span is not on its page: {span}")
 
     for name, rite in data["rites"].items():
         if set(rite) != {"bkid", "occurrence", "start", "stop", "description"}:

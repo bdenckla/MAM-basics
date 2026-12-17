@@ -11322,6 +11322,98 @@
           16
         ]
       }
-    }
+    },
+    "type_spans": [
+      {
+        "page": "C079.jpg",
+        "bkid": "Exodus",
+        "start": [
+          16,
+          2,
+          1
+        ],
+        "stop": [
+          16,
+          2,
+          1
+        ],
+        "kind": "other font"
+      },
+      {
+        "page": "C079.jpg",
+        "bkid": "Exodus",
+        "start": [
+          16,
+          7,
+          14
+        ],
+        "stop": [
+          16,
+          7,
+          14
+        ],
+        "kind": "other font"
+      },
+      {
+        "page": "C261.jpg",
+        "bkid": "2Kings",
+        "start": [
+          4,
+          16,
+          6
+        ],
+        "stop": [
+          4,
+          16,
+          6
+        ],
+        "kind": "other font"
+      },
+      {
+        "page": "C261.jpg",
+        "bkid": "2Kings",
+        "start": [
+          4,
+          23,
+          3
+        ],
+        "stop": [
+          4,
+          23,
+          4
+        ],
+        "kind": "other font"
+      },
+      {
+        "page": "C371.jpg",
+        "bkid": "Ecclesiastes",
+        "start": [
+          4,
+          17,
+          2
+        ],
+        "stop": [
+          4,
+          17,
+          2
+        ],
+        "kind": "other font"
+      },
+      {
+        "page": "C398.jpg",
+        "bkid": "Ruth",
+        "start": [
+          2,
+          1,
+          2
+        ],
+        "stop": [
+          2,
+          1,
+          2
+        ],
+        "kind": "other font"
+      }
+    ]
   }
 }

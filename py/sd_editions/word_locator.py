@@ -218,6 +218,26 @@ class Texts:
             key=lambda s: (s[1] == (1, 1, 1), bib_locales.ALL_BK39_IDS.index(s[0])),
         )
 
+    def type_kinds(self, edition, page):
+        """(bkid, chapter, verse, atom) -> the kind of type the index records it in.
+
+        Only the Simanim Tiqqun's index records the type (``tiqqun.type_spans``); an atom
+        it does not name is in the page's ordinary type.
+        """
+        if edition != editions.SIMANIM_TIQQUN:
+            return {}
+        kinds = {}
+        for span in self.index(edition)["tiqqun"].get("type_spans", []):
+            if span["page"] != page:
+                continue
+            for unit in self.page_units(edition, page):
+                at = unit["c"], unit["v"], unit["p"]
+                if unit["bkid"] == span["bkid"] and tuple(span["start"]) <= at <= tuple(
+                    span["stop"]
+                ):
+                    kinds[unit["bkid"], *at] = span["kind"]
+        return kinds
+
     def page_units(self, edition, page):
         """The page's atoms in the order of the text, each with its maqaf link."""
         units = []
@@ -417,8 +437,9 @@ def load_page(edition, page, rotation_clockwise=0):
 def locate_page(texts, edition, page, rotation_clockwise=0):
     """Locate every atom the index puts on a page.
 
-    Returns (words, page_model): words maps (bkid, chapter, verse, atom) to the atom's box
-    and flags; page_model holds what the mark reader needs (gray levels, em, pitch, and
+    Returns (words, page_model): words maps (bkid, chapter, verse, atom) to the atom's box,
+    flags and the kind of type the index records it in (``Texts.type_kinds``), or None for
+    the page's ordinary type; page_model holds what the mark reader needs (gray levels, em, pitch, and
     the page's letter height, ``_letter_height``).
     """
     t_load = time.perf_counter()
@@ -458,6 +479,7 @@ def locate_page(texts, edition, page, rotation_clockwise=0):
             suspect_lines.update(
                 pieces[k]["line"] for k in (pi - 1, pi) if 0 <= k < len(pieces)
             )
+    kinds = texts.type_kinds(edition, page)
     words = {}
     for pi, i, pj, j, kind in path:
         if kind != "word":
@@ -479,7 +501,10 @@ def locate_page(texts, edition, page, rotation_clockwise=0):
             _split_compound(dark, (line["lo"], line["hi"]), bx0, bx1, ems, em),
         ):
             u = units[t]
-            words[u["bkid"], u["c"], u["v"], u["p"]] = {
+            atom = u["bkid"], u["c"], u["v"], u["p"]
+            words[atom] = {
+                "atom": list(atom),
+                "type": kinds.get(atom),
                 "box": [
                     int(ax0),
                     int(line["lo"] - 0.45 * (pitch - core)),

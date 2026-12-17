@@ -558,6 +558,18 @@ Tracked index, one JSON per edition at `in/scan-pages/<edition-id>.json`:
   The validator checks contiguity within each occurrence. Approved rite ranges
   select and clip a haftarah occurrence. The library returns all matching
   occurrences and the CLI prints one link per physical scan.
+- The Simanim Tiqqun's `tiqqun.type_spans` warn later users of its scans about words
+  printed otherwise than in the page's ordinary type. Each span names its page, its book
+  and its first and last atoms, inclusive, and its kind; the validator checks that the
+  span lies on its page within one of its book's occurrences. The one kind so far is
+  `other font`: some qere, such as those at 2 Kings 4:16 and 4:23, are set in a lighter
+  font with marks of its own: at Exodus 16:2 and 16:7 its dagesh ḥazaq measures no larger
+  than the ordinary font's dagesh qal. Session 274 recorded the seven words it found in that font on 2026-12-16, at
+  Ben's request: "Some how tag or flag these two words for any future users of SimTiq, so
+  they are warned about them". The list is not a survey of every such word. The
+  Sheva-dagesh edition tools' mark reader (`py/sd_editions/mark_reader.py`) flags every
+  mark in a recorded word unreadable unless its answer is hardcoded. Session 271's
+  decision 2 foresaw recording verified spans of smaller type here as well.
 
 **Lint, not example tests.** `check` (also run as a pytest lint, one new file
 `py/tests/test_scan_pages_index.py`) verifies over the tracked JSONs:

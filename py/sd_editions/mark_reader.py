@@ -9,8 +9,9 @@ edition's two sizes.
 Its answers are "vocal" or "resting" for a shewa, "hazaq" or "qal" for a dot, and three
 flags: "undistinguished" (a dot in Koren, which has one size), "other" (a mark that is
 neither, such as a ḥataf with a bar to the left of the two dots) and "unreadable" (no
-mark of the expected shape where the letter is, an area between the edition's sizes, or
-a mark whose size and shape, or whose size before and after scaling, disagree, below).
+mark of the expected shape where the letter is, an area between the edition's sizes, a
+mark whose size and shape, or whose size before and after scaling, disagree, or a mark
+in a word set in another font, below).
 
 The shewa's thresholds come from the areas measured on the first pilot's 63 marks in
 session 258, 2026-12-15, by this module's own way of measuring; the Simanim editions'
@@ -35,10 +36,21 @@ dots are larger by about a fifth.
 
 The type's scale may settle a dot whose area is between the edition's sizes, but it may
 not carry a dot from one size to the other: such a dot is flagged unreadable. At 2 Kings
-4:23 in the Simanim Tiqqun (C261.jpg, the first pilot's S21), two atoms are set in
-narrower letters, about 0.7 of the ordinary width, but the dagesh qal in the first
-atom's tav, 45 square pixels, is no smaller than in ordinary type, and scaled it would
-measure the ḥazaq size.
+4:23 in the Simanim Tiqqun (C261.jpg, the first pilot's S21), the qere is set in another
+font, whose letters are about 0.7 of the ordinary width, but the dagesh qal in its first
+atom's tav, 45 square pixels, is no smaller than the ordinary font's, and scaled it
+would measure the ḥazaq size.
+
+The Simanim Tiqqun sets some words, such as that qere, in another font with its own
+marks. Its index records the words found in it (``word_locator.Texts.type_kinds``), and
+the reader flags every mark in them unreadable, except where an answer is hardcoded
+(``HARDCODED``).
+
+A dot is taken only if its centre lies above the foot of its letter's ink
+(``letter_foot``). In the Simanim Tanakh a line's band reaches below its letters, and on
+session 271's census pages the reader had taken 38 marks under their letters, a vowel or
+the upper square of a vocal shewa, for the letter's dagesh; 25 of its answers there were
+wrong.
 
 In the Simanim Tiqqun a dot's shape must also agree with its size: a dagesh ḥazaq is a
 square and a dagesh qal a diamond (``SHAPE_EDITIONS``), and a dot whose size and shape
@@ -52,6 +64,7 @@ that fills ``SQUARE_FILL`` of its box, as the larger forms do, is flagged unread
 
 import numpy as np
 
+from scan_pages import tiqqun
 from sd_editions import geometry
 from sd_editions import word_locator
 
@@ -82,6 +95,22 @@ DOT_DIAMOND_FILL = 0.80
 # in smaller type.
 SQUARE_FORMS = ("simanim-tanakh", "simanim-tiqqun")
 SQUARE_FILL = 0.93
+# A word that the Simanim Tiqqun's index records in another font (``tiqqun.OTHER_FONT``,
+# ``word_locator.Texts.type_kinds``) has that font's marks: at Exodus 16:2, the qere's
+# dagesh hazaq in the yod and the lamed measure 32 square pixels each, below the ordinary
+# font's qal limit. So the reader flags every mark in such a word unreadable, except where
+# an answer is hardcoded (``HARDCODED``).
+#
+# Answers given without measuring, at (edition, book, chapter, verse, atom, letter, mark).
+# Ben, 2026-12-16, of the qere at 2 Kings 4:23 in the Simanim Tiqqun, set in the other
+# font: "We can just hardcode that they one dagesh (in the ת of את) is a dagesh qal." The
+# same qere at 2 Kings 4:16, on the same page and in the same font, is hardcoded with it.
+# In MAM's text, SDS's sidecar and rules make every dot in an atom's last letter with a
+# shewa a dagesh qal (263 of 263, counted by session 274 on 2026-12-16), as at both.
+HARDCODED = {
+    ("simanim-tiqqun", "2Kings", 4, 16, 6, 2, "dot"): "qal",
+    ("simanim-tiqqun", "2Kings", 4, 23, 3, 2, "dot"): "qal",
+}
 # A factor of the type's scale outside this range is taken as not measured.
 TYPE_RANGE = (0.6, 1.2)
 # A factor within this range is taken as 1, so that the noise of measuring ordinary type
@@ -207,7 +236,7 @@ def _small_square(edition, marks):
 
 
 def letter_ink(comps, lx0, lx1, letter_height):
-    """Return (width, height) of the ink of the letter spanning lx0..lx1, or None.
+    """Return the ink component of the letter spanning lx0..lx1, or None.
 
     It is the tallest of the word's ink components (``comps``, found in its box widened
     by the page's letter height) that covers at least half the letter's range, lies
@@ -221,10 +250,32 @@ def letter_ink(comps, lx0, lx1, letter_height):
             cover >= 0.5 * (lx1 - lx0)
             and cover >= WITHIN * w
             and h >= 0.5 * letter_height
-            and (best is None or h > best[1])
+            and (best is None or h > best["y1"] - best["y0"])
         ):
-            best = w, h
+            best = c
     return best
+
+
+def letter_foot(model, comps, ranges, letter_number):
+    """The foot of a letter's ink (exclusive), or None where no letter's ink is found.
+
+    It is the foot of the letter's own ink (``letter_ink``), or, where that is not found,
+    as where the letter's range straddles two letters, the median foot of the ink of the
+    word's other letters.
+    """
+    if comps is None:
+        return None
+    feet = [
+        None if ink is None else ink["y1"]
+        for ink in (
+            letter_ink(comps, lx0, lx1, model["letter_height"]) for lx0, lx1 in ranges
+        )
+    ]
+    own = feet[letter_number - 1]
+    if own is not None:
+        return own
+    found = [foot for foot in feet if foot is not None]
+    return float(np.median(found)) if found else None
 
 
 def _median_in_range(ratios):
@@ -234,28 +285,36 @@ def _median_in_range(ratios):
     return scale if TYPE_RANGE[0] <= scale <= TYPE_RANGE[1] else None
 
 
-def type_scale(model, edition, word, ranges):
+def word_components(model, word):
+    """The ink components of a word's box widened by the page's letter height, or None."""
+    if not model["letter_height"]:
+        return None
+    return word_locator.box_components(
+        model["gray"], word["box"], model["letter_height"]
+    )
+
+
+def type_scale(model, edition, word, ranges, comps):
     """Return the (height, width) scale of the type at a word of a Simanim edition.
 
     Each letter that has an entry in ``LETTER_HEIGHTS`` (``LETTER_WIDTHS``) is measured
-    (``letter_ink``) against its own usual height (width) at the page's letter height.
-    Each factor is the median over the word's letters, or None where no letter was
-    measured or the median is outside ``TYPE_RANGE``.
+    (``letter_ink``, in the word's ``comps``) against its own usual height (width) at the
+    page's letter height. Each factor is the median over the word's letters, or None where
+    no letter was measured or the median is outside ``TYPE_RANGE``.
     """
-    page_height = model["letter_height"]
-    if not page_height:
+    if comps is None:
         return None, None
+    page_height = model["letter_height"]
     heights, widths = LETTER_HEIGHTS[edition], LETTER_WIDTHS[edition]
-    comps = word_locator.box_components(model["gray"], word["box"], page_height)
     h_ratios, w_ratios = [], []
     for (lx0, lx1), letter in zip(ranges, word["letters"]):
         ink = letter_ink(comps, lx0, lx1, page_height)
         if ink is None:
             continue
         if letter in heights:
-            h_ratios.append(ink[1] / (page_height * heights[letter]))
+            h_ratios.append((ink["y1"] - ink["y0"]) / (page_height * heights[letter]))
         if letter in widths:
-            w_ratios.append(ink[0] / (page_height * widths[letter]))
+            w_ratios.append((ink["x1"] - ink["x0"]) / (page_height * widths[letter]))
     return _median_in_range(h_ratios), _median_in_range(w_ratios)
 
 
@@ -421,14 +480,18 @@ def read_shewa(gray, edition, band, pitch, em, lx0, lx1, bottom):
     )
 
 
-def read_dot(gray, edition, band, em, lx0, lx1, letter, scale=(None, None)):
+def read_dot(gray, edition, band, em, lx0, lx1, letter, bottom, scale=(None, None)):
     """Return (form, measure, boxes) for the dot in the letter spanning lx0..lx1.
 
     The dot is inside the letter, except in a vav: the Simanim editions have a vav's dot
     left of its stroke, so there the reader takes the dot nearest the stroke's left edge
-    and none right of the stroke. ``scale`` is the type's (height, width) scale at the
-    word (``type_scale``); a factor that is None or near 1 (``TYPE_NEAR``) is taken as 1.
+    and none right of the stroke. The dot's centre lies above ``bottom``, the foot of the
+    letter's ink (``letter_foot``), or the dot is flagged unreadable where no foot is
+    found. ``scale`` is the type's (height, width) scale at the word (``type_scale``); a
+    factor that is None or near 1 (``TYPE_NEAR``) is taken as 1.
     """
+    if bottom is None:
+        return "unreadable", "letter's ink not found", []
     lo, hi = band
     h = hi - lo + 1
     comps, (y0, y1, x0, x1) = _crop_components(
@@ -447,6 +510,7 @@ def read_dot(gray, edition, band, em, lx0, lx1, letter, scale=(None, None)):
         and c["x0"] > x0
         and c["x1"] < x1
         and lo + 0.15 * h <= c["cy"] <= hi - 0.1 * h
+        and c["cy"] < bottom
         and (letter != VAV or c["cx"] <= lx1)
     ]
     if not cands:
@@ -499,8 +563,9 @@ def read_site(model, edition, word, site):
             word["box"][3],
         )
     elif site["mark"] == DOT:
+        comps = word_components(model, word)
         scale = (
-            type_scale(model, edition, word, ranges)
+            type_scale(model, edition, word, ranges, comps)
             if edition in DOT_AREAS
             else (None, None)
         )
@@ -512,10 +577,23 @@ def read_site(model, edition, word, site):
             lx0,
             lx1,
             site["letter"],
+            letter_foot(model, comps, ranges, site["letter_number"]),
             scale,
         )
     else:
         raise ValueError(f"unknown mark {site['mark']!r}")
+    if word["type"] == tiqqun.OTHER_FONT:
+        hardcoded = HARDCODED.get(
+            (edition, *word["atom"], site["letter_number"], site["mark"])
+        )
+        if hardcoded is None:
+            form = "unreadable"
+            measure += ", in the other font (the index's type spans)"
+        else:
+            form = hardcoded
+            measure += f", in the other font, so {hardcoded} as hardcoded"
+    elif word["type"] is not None:
+        raise ValueError(f"unknown kind of type {word['type']!r}")
     return {
         "edition_has": form,
         "measure": measure,
