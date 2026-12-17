@@ -3,13 +3,13 @@
 The full check compared the Sheva-dagesh sidecar with Koren, the Simanim Tanakh and the
 Simanim Tiqqun at 1,602 chosen sites, and Codex confirmed each site, blind, on its scan. Its
 record is in MAM-private, ``shadow/Sheva-dagesh-sidecar/full-check-2026-12-16/``:
-``analysis.json`` holds the comparison as first recorded, and three later records change it,
+``analysis.json`` holds the comparison as first recorded, and four later records change it,
 each kept apart from ``analysis.json``:
 
 * ``turned-17/outcomes.json``: 17 pages had been scanned upside down. Turned, they were read
   again, and Codex confirmed 9 sites there (decision 277-2 A). At the other 130 sites on
-  those pages the tools now agree with the sidecar, but no agent has confirmed them, so
-  they stay undetermined.
+  those pages the tools now agree with the sidecar, but no agent had confirmed them, so
+  this record leaves them undetermined.
 * ``reread-simanim-dots-2026-12-16/comparison.json``: decision 281-1 A records 3 Simanim
   Tanakh dagesh sites as agreeing with the sidecar, since the scan has the edition's
   dagesh ḥazaq square at the site's letter.
@@ -17,8 +17,15 @@ each kept apart from ``analysis.json``:
   sites in smaller type, with no outcome changed (``outcomes.json``), and 2 Simanim Tiqqun
   dots in its qere font, which has one size of dagesh, are undetermined
   (``qere-font-outcomes.json``).
+* ``recheck-289/outcomes.json``: Codex's blind recheck of session 289's plan, after Ben's
+  message to session 289 on 2026-12-17 (``comparison_page`` gives his words). Part A: the
+  130 sites on the turned pages that ``turned-17/outcomes.json`` leaves undetermined, which
+  Codex has now confirmed on the turned scans. Part B: the 57 Koren sites that
+  ``analysis.json`` records as the ketiv's letters, since the full check looked only at
+  Koren's text there. Koren has each such qere, pointed, in its margin beside the line, and
+  Codex found the site's mark in it.
 
-``export`` applies the three, checking each change against the state it changes, and
+``export`` applies the four, checking each change against the state it changes, and
 writes one row for each site into ``sheva-dagesh-editions/sites.json``, a study folder at
 this repository's top level. It also cuts a crop of the scan for each site whose outcome is
 not agreement in the same notation, whose word the locator placed and whose letter Codex
@@ -39,7 +46,10 @@ bar above the crop marks the site's letter; where Codex found it wrong or was un
 crop is wider, to take in the word's neighbours, and has no bar. A word the locator did not
 place has no crop, and neither has a site where Codex could not find the letter: Codex found
 the locator's placement wrong at each of those, and its box, even widened, can show other
-words only, as the Simanim Tiqqun's crops at E00106 and E00916 did.
+words only, as the Simanim Tiqqun's crops at E00106 and E00916 did. A Part B site of
+``recheck-289/outcomes.json`` has instead a crop of the margin where Codex found Koren's
+qere: the band and the strip of Codex's tile on that side, with no bar, since the locator
+placed the ketiv in the text and not the qere in the margin.
 """
 
 import json
@@ -80,11 +90,16 @@ TURNED_UNCONFIRMED = "turned-unconfirmed"
 DECISION_281_1 = "decision-281-1"
 SMALLER_TYPE = "smaller-type"
 QERE_FONT_DOT = "qere-font"
+TURNED_RECHECKED = "turned-rechecked"
+MARGINAL_QERE = "marginal-qere"
 
-# Codex's verdict on the locator's placement of the word, and the two cases with none.
+# Codex's verdict on the locator's placement of the word, and the three cases with none.
 RIGHT, WRONG, UNSURE = "right", "wrong", "unsure"
 NOT_PLACED = "not placed"
 UNCONFIRMED = "unconfirmed"
+IN_MARGIN = "marginal qere"
+RECHECK = "recheck-289/outcomes.json"
+RECHECK_PART_A, RECHECK_PART_B = 130, 57
 
 MARGIN_EM = 0.6  # a crop's margin, in ems, as the review sheets' tiles have
 WIDE_MARGIN_EM = 2.0  # where Codex found the placement wrong or was unsure
@@ -151,6 +166,7 @@ def _base_rows(folder):
                 "adjustment": None,
                 "_full_check_mark": site["mark"],
                 "_upside_down": site["upside_down_page"],
+                "_margin": None,
             }
         )
     return rows
@@ -270,6 +286,84 @@ def _apply_280_1(rows_by_key, folder):
         )
 
 
+def _recheck_mark(site, key):
+    """A recheck site's edition_has, outcome and reason, checked against its marks."""
+    outcome = site["outcome"]
+    if outcome not in (AGREES_SAME, AGREES_DIFFERENT, AGREES, DIFFERS, UNDETERMINED):
+        raise ValueError(f"{RECHECK}: {key}: unknown outcome {outcome!r}")
+    if outcome == UNDETERMINED:
+        if (
+            site["undetermined_because"] != CANNOT_FIND
+            or site["edition_has"] is not None
+        ):
+            raise ValueError(f"{RECHECK}: {key}: an unknown reason, or a mark")
+    elif site["undetermined_because"] is not None:
+        raise ValueError(f"{RECHECK}: {key}: a reason with no undetermined outcome")
+    return site["edition_has"], outcome, site["undetermined_because"]
+
+
+def _apply_recheck_289(rows_by_key, folder):
+    """recheck-289/outcomes.json: Part A, the 130 turned-page sites left unconfirmed;
+    Part B, the 57 Koren ketiv sites, found in Koren's marginal qere."""
+    doc = _load(folder, RECHECK)
+    if len(doc["part_a"]) != RECHECK_PART_A or len(doc["part_b"]) != RECHECK_PART_B:
+        raise ValueError(f"{RECHECK}: not {RECHECK_PART_A} and {RECHECK_PART_B} sites")
+    for site in doc["part_a"]:
+        key = site["id"], site["edition"], site["letter_number"], site["mark"]
+        row = rows_by_key[key]
+        _expect(row, "adjustment", TURNED_UNCONFIRMED, RECHECK)
+        _expect(row, "placement", UNCONFIRMED, RECHECK)
+        _expect(row, "outcome", UNDETERMINED, RECHECK)
+        _expect(row, "undetermined_because", WAS_UPSIDE_DOWN, RECHECK)
+        _expect(row, "sidecar_has", site["sidecar_has"], RECHECK)
+        placed = site["codex"]["placed"]
+        if placed not in (RIGHT, WRONG, UNSURE):
+            raise ValueError(f"{RECHECK}: {key}: unknown placement {placed!r}")
+        has, outcome, because = _recheck_mark(site, key)
+        if because == CANNOT_FIND and placed != WRONG:
+            raise ValueError(
+                f"{RECHECK}: {key}: Codex cannot find a well-placed letter"
+            )
+        row.update(
+            edition_has=has,
+            outcome=outcome,
+            undetermined_because=because,
+            adjustment=TURNED_RECHECKED,
+            placement=placed,
+        )
+    if any(r["adjustment"] == TURNED_UNCONFIRMED for r in rows_by_key.values()):
+        raise ValueError(f"{RECHECK}: a turned site is still unconfirmed")
+    for site in doc["part_b"]:
+        key = site["id"], site["edition"], site["letter_number"], site["mark"]
+        row = rows_by_key[key]
+        _expect(row, "edition", "koren", RECHECK)
+        _expect(row, "_full_check_mark", "shewa", RECHECK)
+        _expect(row, "outcome", KETIV, RECHECK)
+        _expect(row, "adjustment", None, RECHECK)
+        _expect(row, "sidecar_has", site["sidecar_has"], RECHECK)
+        # This exporter handles the one place Codex found every marginal qere.
+        if site["codex"]["found"] != "beside the line":
+            raise ValueError(f"{RECHECK}: {key}: found {site['codex']['found']!r}")
+        margin = site["margin"]
+        if margin["side"] not in ("left", "right") or not margin["beside the line"]:
+            raise ValueError(f"{RECHECK}: {key}: unknown margin {margin!r}")
+        has, outcome, because = _recheck_mark(site, key)
+        if outcome in (AGREES, UNDETERMINED):
+            raise ValueError(
+                f"{RECHECK}: {key}: outcome {outcome!r} in a marginal qere"
+            )
+        row.update(
+            edition_has=has,
+            outcome=outcome,
+            undetermined_because=because,
+            adjustment=MARGINAL_QERE,
+            placement=IN_MARGIN,
+            _margin={"band_y": margin["band_y"], "x": margin["x"]},
+        )
+    if any(r["outcome"] == KETIV for r in rows_by_key.values()):
+        raise ValueError(f"{RECHECK}: a ketiv site is not in it")
+
+
 def _placements(folder):
     """(id, edition) -> the locator's record of the word, from the run Codex looked at."""
     out = {}
@@ -299,6 +393,8 @@ def _with_places(rows, folder):
         result = source.get((row["id"], row["edition"]))
         if result is not None and result["page"] != row["scan"]:
             raise ValueError(f"{row['id']}: the run's page is not the row's")
+        if row["_margin"] is not None and (result is None or not result["located"]):
+            raise ValueError(f"{row['id']}: a marginal qere beside no located ketiv")
         if result is None or not result["located"]:
             if row["placement"] not in (NOT_PLACED, UNCONFIRMED):
                 raise ValueError(f"{row['id']} {row['edition']}: a tile with no box")
@@ -335,6 +431,16 @@ def _cut(gray, em, place, bar):
     return out
 
 
+def _cut_margin(gray, margin):
+    """The margin's strip of the band, under a blank strip as high as a bar's."""
+    x0, x1 = margin["x"]
+    y0, y1 = margin["band_y"]
+    crop = Image.fromarray(gray[y0:y1, x0:x1]).convert("RGB")
+    out = Image.new("RGB", (crop.width, crop.height + BAR_H), "white")
+    out.paste(crop, (0, BAR_H))
+    return out
+
+
 def _write_crops(rows, img_dir, folder):
     """Cut each row's crop, page by page, and remove any other crop in img_dir."""
     pages_em = {}
@@ -364,11 +470,18 @@ def _write_crops(rows, img_dir, folder):
         )
         em = pages_em[run, edition, scan]
         for row in page_rows:
-            bar = row["placement"] == RIGHT and row["_place"]["letter_x"] is not None
             name = _crop_name(row)
-            _cut(gray, em, row["_place"], bar).save(
-                img_dir / name, quality=JPEG_QUALITY, optimize=True
-            )
+            if row["_margin"] is not None:
+                # The recheck's tiles were cut from the scan as stored.
+                if rotation != 0:
+                    raise ValueError(f"{row['id']}: a marginal qere on a turned scan")
+                crop = _cut_margin(gray, row["_margin"])
+            else:
+                bar = (
+                    row["placement"] == RIGHT and row["_place"]["letter_x"] is not None
+                )
+                crop = _cut(gray, em, row["_place"], bar)
+            crop.save(img_dir / name, quality=JPEG_QUALITY, optimize=True)
             row["crop"] = f"img/{name}"
             names.add(name)
     for old in img_dir.iterdir():
@@ -416,7 +529,7 @@ DESCRIPTION = (
     "The full check of the Sheva-dagesh sidecar against Koren, the Simanim Tanakh and the"
     " Simanim Tiqqun: one row for each of the 1,602 chosen sites, a letter of one of MAM's"
     " atoms in one edition, with what Codex found the edition has there, blind, on its scan,"
-    " and the outcome, after the three later records that change it. Written by"
+    " and the outcome, after the four later records that change it. Written by"
     " py/main_sd_editions.py export-comparison from MAM-private's"
     " shadow/Sheva-dagesh-sidecar/full-check-2026-12-16/, which holds the scans' crops and"
     " the agents' records."
@@ -445,6 +558,10 @@ VOCABULARY = {
         UNSURE: "Codex was unsure of it",
         NOT_PLACED: "the locator did not place the atom; Codex found it on the scan",
         UNCONFIRMED: "on a turned page; no agent has looked at the placement",
+        IN_MARGIN: (
+            "a site in a qere that Koren has, pointed, in its margin beside the line where"
+            " the locator placed the ketiv; Codex found the letter there"
+        ),
     },
     "sidecar_has": "the sidecar's mark: vocal or resting, a shewa; hazaq or qal, a dagesh",
     "edition_has": (
@@ -486,8 +603,19 @@ VOCABULARY = {
             "decision 280-1 A: in the Simanim Tiqqun's qere font, which has one size of"
             " dagesh"
         ),
+        TURNED_RECHECKED: (
+            "on a page scanned upside down and then turned; Codex confirmed the site on the"
+            " turned scan in a later recheck (recheck-289/outcomes.json)"
+        ),
+        MARGINAL_QERE: (
+            "first recorded as the ketiv's letters, from Koren's text; Codex found the mark"
+            " in the qere that Koren has, pointed, in its margin (recheck-289/outcomes.json)"
+        ),
     },
-    "crop": "the crop of the scan beside the page, or null",
+    "crop": (
+        "the crop of the scan beside the page, or null; at a site in Koren's marginal"
+        " qere, a crop of that margin beside the line"
+    ),
 }
 
 
@@ -501,6 +629,7 @@ def export():
     _apply_turned(rows_by_key, folder)
     _apply_281_1(rows_by_key, folder)
     _apply_280_1(rows_by_key, folder)
+    _apply_recheck_289(rows_by_key, folder)
     for row in rows:
         if row["outcome"] not in OUTCOMES:
             raise ValueError(f"{row['id']}: unknown outcome {row['outcome']!r}")

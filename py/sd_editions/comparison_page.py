@@ -24,6 +24,15 @@ a study folder of its own, with no link from the site's index.  His other answer
 "289-1: A" to "289-4: A", accepted the crops, the title, the Simanim Tiqqun's credit line and
 the Outcome menu's labels that this module has.
 
+Two paragraphs of Ben's message to session 289 that day led to the fourth later record that
+sd_editions.public_extract applies, recheck-289/outcomes.json: "Regarding "the 17 pages
+scanned upside down and then turned, where no agent has looked at the placement," why don't
+we go ahead and revisit those pages?", and "Regarding "Koren, printed page 206, line 27. 1
+Kings 8:26, atom 6, letter 3, resh.", you (Claude) and Codex need to learn to look for
+Koren's marginal pointed qere in such cases."  So a row's note may say that Codex found the
+mark on a turned scan in that recheck, or in the qere that Koren has, pointed, in its margin,
+where the full check had recorded Koren's text as having the ketiv's letters.
+
 The extract holds only categorical marks, so it declares no character set: the edition's
 mark is a category that Codex chose, and the only Hebrew is MAM's atoms.  Every value the
 page shows is dispatched here, closed: an unknown edition, mark, outcome, reason, adjustment
@@ -134,6 +143,14 @@ _ADJUSTMENTS = {
         "The atom’s type is smaller than the page’s; Codex found the same mark again."
     ),
     "qere-font": None,
+    "turned-rechecked": (
+        "The scan was upside down; Codex found the mark on the scan turned right side up,"
+        " in a later check."
+    ),
+    "marginal-qere": (
+        "First recorded as the ketiv’s letters, from Koren’s text. Koren has the qere,"
+        " pointed, in its margin beside the line; Codex found the mark there."
+    ),
 }
 # Codex's verdict on the software's placement of the letter, said under the outcome of a
 # site with a crop.
@@ -150,6 +167,10 @@ _CROP_NOTES = {
     "unconfirmed": (
         "No agent has looked at the software’s placement of the letter, so this crop is"
         " wider and has no bar."
+    ),
+    "marginal qere": (
+        "The crop shows Koren’s margin beside the line, where Koren has the qere, so it"
+        " has no bar."
     ),
 }
 # The same, at a site whose outcome would have a crop but which has none: one the software
@@ -480,7 +501,8 @@ changed it.</p>
 <p>Show images adds a crop of the scan above MAM’s atom at {crops:,} sites: every site whose
 outcome is neither “Agrees, same notation”, at a shewa, nor “Agrees”, at a dagesh, where the
 software placed the atom and Codex found the letter. A red bar above a crop marks the site’s
-letter where Codex found the software’s placement right.</p>"""
+letter where Codex found the software’s placement right. At a qere that Koren has, pointed,
+in its margin, the crop shows that margin beside the line.</p>"""
 
 
 def _credits():
