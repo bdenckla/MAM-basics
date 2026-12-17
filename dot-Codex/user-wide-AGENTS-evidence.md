@@ -95,6 +95,14 @@ before it their present text: "258-6: A but please do it in a fresh session"
 > which is whether the session can be archived or not."; and 2026-10-30: "I really don't care
 > about hashes."
 
+> A session that coordinates others, such as Ben's commander, ends instead with the sessions that
+> can be archived.
+
+Ben replaced that sentence on 2026-12-17, replying to the commander's report line that listed
+seventeen sessions it said could be archived now: "Stop giving "sessions ready to archive" lists.
+They are chronically out of date (they frequently (as in this extreme example) list sessions
+already archived) and I don't pay attention to them anyway so I won't miss them."
+
 ## Questions go on a decision page
 
 > Ben, 2026-11-11: "The ergonomics of this workflow are terrible; I've been complaining about it
