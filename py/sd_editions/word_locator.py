@@ -19,6 +19,22 @@ Simanim Tiqqun, where the Tiqqun has a word that MAM's atoms lack) was on such a
 Every word on a page whose alignment cost per atom is far above its edition's typical cost
 (``FAR_ABOVE``) carries a flag too, as does the page's record: in the full check of
 2026-12-16, each page scanned upside down had such a cost.
+
+At a ketiv/qere the scan-pages index spells the slot as the qere (``scan_pages.text``), but
+Koren's text has the accented ketiv, Ben's term: the ketiv's letters with their accents and
+no vowel points. Koren has the pointed qere in the page's outer margin, which this module
+never reads. So a Koren box at a ketiv/qere frames the accented ketiv, never the pointed
+qere. Since the box's predicted width comes from the qere's letters, such a box is flagged
+more often: in the full check, with its 17 turned pages rerun, 138 of the 995 boxes at an
+ordinary ketiv/qere, against 7,609 of Koren's 297,871 boxes. Where Koren's text has the
+ketiv's letters with the qere's points instead, as at each ketiv/qere in MAM's
+mater-lectionis template (``template_names.TRIVIAL_QERE``), the box frames that word.
+Item 7 of the ``verse-links`` skill's "Showing a verse or word in Ben's scanned editions"
+says where Koren has the marginal qere. Ben asked for this on 2026-12-17, answering session
+289's decision 289-6: "the hi-res indexing needs to be clear, if it has only indexed the
+Koren body text, that what it has indexed, in k/q cases, is the accented ketiv, not the
+pointed qere". Nobody has looked yet at what the Simanim Tanakh and the Simanim Tiqqun have
+at a ketiv/qere.
 """
 
 import math
