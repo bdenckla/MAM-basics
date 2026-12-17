@@ -214,8 +214,7 @@ fail loudly if it unexpectedly needs MAM-private; it must not probe for the priv
 when particular data happens to require it. Use `py/mb_cmn/paths.py`'s required-sibling helpers.
 Phonetic MAM's hand-run `export-examples` command reads private inputs through a read-only
 subprocess. The Phonetic MAM exporter reads MAM-parsed plus and the source-shaped shewa and
-dagesh sidecar. The BHLA teaser's generator, `py/main_bhla_teaser.py`, reads the BHLA
-reader's checked pages. The Cairo trial's copier, `py/main_cairo1980_copy.py`, reads
+dagesh sidecar. The Cairo trial's copier, `py/main_cairo1980_copy.py`, reads
 the trial's committed pages and its
 image cache.
 Rendering, public analyses and final-stress tests consume the tracked `Phonetic-MAM/`

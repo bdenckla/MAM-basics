@@ -106,11 +106,10 @@ The shared Taamey D font for published text is one file,
 `../woff2/Taamey_D.woff2` from a family directory such as `gh-pages/wlc/`, and
 `../../woff2/Taamey_D.woff2` from one level deeper. Like the root base, the font
 lives directly in the published tree, and no code writes it.
-`py/py_html/taamey_d_assets.py` pins its SHA-256. The Phonetic MAM, Yeivin ITM and
-BHLA teaser publishers write its `FONT-NOTICE.txt`, `GPL-2.0.txt` and `SOURCE.txt`
-beside it. The Phonetic MAM and Yeivin ITM landing pages and every page of the BHLA
-teaser link that `SOURCE.txt`. Pages under `doc/` that use the
-font reach the same file by a relative path into `gh-pages/woff2/`.
+`py/py_html/taamey_d_assets.py` pins its SHA-256. The Phonetic MAM and Yeivin ITM
+publishers write its `FONT-NOTICE.txt`, `GPL-2.0.txt` and `SOURCE.txt` beside it. The
+Phonetic MAM and Yeivin ITM landing pages link that `SOURCE.txt`. Pages under `doc/`
+that use the font reach the same file by a relative path into `gh-pages/woff2/`.
 
 The two Taamey D documentation pages are the explicit exception. Their authored
 `Taamey-doc-styles.css` loads `webfont/1.24/Taamey_D.woff2` relative to their own
