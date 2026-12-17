@@ -16,6 +16,9 @@ prediction by more than a quarter, the word's line had a wide piece of ink left 
 or an atom of MAM's left unplaced, or the word was merged with its neighbour although no
 maqaf joins them. In the first pilot, the one misplaced word (Ezekiel 36:32 in the
 Simanim Tiqqun, where the Tiqqun has a word that MAM's atoms lack) was on such a line.
+Every word on a page whose alignment cost per atom is far above its edition's typical cost
+(``FAR_ABOVE``) carries a flag too, as does the page's record: in the full check of
+2026-12-16, each page scanned upside down had such a cost.
 """
 
 import math
@@ -82,6 +85,20 @@ SNAP_EM = 0.25
 BELOW_MAQAF = 0.45
 # The page's letter height is measured in this many of its words, taken evenly.
 LETTER_SAMPLE = 15
+# Each edition's typical alignment cost per atom of a page: the median over the pages of the
+# full check of 2026-12-16 (session 267), whose median costs per atom were 0.188 in Koren,
+# 0.166 in the Simanim Tanakh and 0.369 in the Simanim Tiqqun.
+TYPICAL_COST = {
+    editions.KOREN: 0.19,
+    editions.SIMANIM_TANAKH: 0.17,
+    editions.SIMANIM_TIQQUN: 0.37,
+}
+# A page whose cost per atom is this many times its edition's typical cost gets a flag on
+# every word placed on it. In the full check, each of the 17 pages scanned upside down was
+# at 9.8 times or more. Eight upright pages were at 5.2 to 18.1 times: three that end a
+# book with one or two lines, two of Psalm 119 in the Simanim Tanakh and three of Koren.
+# Every other page was under 4.8 times.
+FAR_ABOVE = 5.0
 
 
 def atom_em(letters):
@@ -440,7 +457,8 @@ def locate_page(texts, edition, page, rotation_clockwise=0):
     Returns (words, page_model): words maps (bkid, chapter, verse, atom) to the atom's box,
     flags and the kind of type the index records it in (``Texts.type_kinds``), or None for
     the page's ordinary type; page_model holds what the mark reader needs (gray levels, em, pitch, and
-    the page's letter height, ``_letter_height``).
+    the page's letter height, ``_letter_height``), the alignment's cost, its cost per atom as a
+    multiple of the edition's typical cost (``cost_ratio``) and the page's flags.
     """
     t_load = time.perf_counter()
     gray = load_page(edition, page, rotation_clockwise)
@@ -479,6 +497,15 @@ def locate_page(texts, edition, page, rotation_clockwise=0):
             suspect_lines.update(
                 pieces[k]["line"] for k in (pi - 1, pi) if 0 <= k < len(pieces)
             )
+    cost_ratio = total / len(units) / TYPICAL_COST[edition]
+    page_flags = (
+        [
+            f"its page's alignment cost per atom is {cost_ratio:.1f} times its"
+            " edition's typical cost"
+        ]
+        if cost_ratio >= FAR_ABOVE
+        else []
+    )
     kinds = texts.type_kinds(edition, page)
     words = {}
     for pi, i, pj, j, kind in path:
@@ -496,6 +523,7 @@ def locate_page(texts, edition, page, rotation_clockwise=0):
             flags.append("its line has unmatched ink or an unplaced atom")
         if any(not units[t]["maqaf"] for t in range(pj, j - 1)):
             flags.append("merged with a neighbour that no maqaf joins")
+        flags += page_flags
         for t, (ax0, ax1) in zip(
             range(pj, j),
             _split_compound(dark, (line["lo"], line["hi"]), bx0, bx1, ems, em),
@@ -530,6 +558,8 @@ def locate_page(texts, edition, page, rotation_clockwise=0):
         "unplaced": kinds.count("miss"),
         "skipped": kinds.count("skip") + kinds.count("skipline"),
         "cost": round(total, 1),
+        "cost_ratio": round(cost_ratio, 2),
+        "flags": page_flags,
         # Opening the scan; the first open of an online-only OneDrive file downloads it.
         "seconds_load": round(t0 - t_load, 2),
         "seconds_geometry": round(t1 - t0, 2),
