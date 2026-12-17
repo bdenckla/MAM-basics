@@ -496,6 +496,17 @@ NOT_IN_MEGA: dict[str, str] = {
         " only, a step of the full check that Ben chose on 2026-12-16 (decisions 258-1,"
         " A, and 263-3, B), not a product.  Recorded in py/sd_editions/__init__.py."
     ),
+    "py/main_sd_editions.py export-comparison": (
+        "The page Ben chose on 2026-12-17 (decisions 287-3, A, and 289-5, A): it reads"
+        " MAM-private's record of the full check of 2026-12-16 and the personal scan"
+        " archive, which is on no other machine, and writes the study folder"
+        " sheva-dagesh-editions/: the public extract, the crops and the page rendered"
+        " from them, outside the published site.  The full check is a finished, dated"
+        " record, so the folder lags only a later change to that record, such as a"
+        " decision about one of its sites, or to the page's generator; rerun it then."
+        "  Recorded in py/sd_editions/public_extract.py and"
+        " sheva-dagesh-editions/README.md."
+    ),
     "py/main_parse.py ws --write-fmt-1": (
         "Claude-written, accepted by Ben on 2026-09-10: debugging output to .novc/;"
         " the tracked half of the run is the parse-ws step's.  Proposed in"

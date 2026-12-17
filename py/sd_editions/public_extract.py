@@ -1,0 +1,542 @@
+"""Export the full check's comparison, with its later changes, as a public extract and crops.
+
+The full check compared the Sheva-dagesh sidecar with Koren, the Simanim Tanakh and the
+Simanim Tiqqun at 1,602 chosen sites, and Codex confirmed each site, blind, on its scan. Its
+record is in MAM-private, ``shadow/Sheva-dagesh-sidecar/full-check-2026-12-16/``:
+``analysis.json`` holds the comparison as first recorded, and three later records change it,
+each kept apart from ``analysis.json``:
+
+* ``turned-17/outcomes.json``: 17 pages had been scanned upside down. Turned, they were read
+  again, and Codex confirmed 9 sites there (decision 277-2 A). At the other 130 sites on
+  those pages the tools now agree with the sidecar, but no agent has confirmed them, so
+  they stay undetermined.
+* ``reread-simanim-dots-2026-12-16/comparison.json``: decision 281-1 A records 3 Simanim
+  Tanakh dagesh sites as agreeing with the sidecar, since the scan has the edition's
+  dagesh ḥazaq square at the site's letter.
+* ``type-scale-280-1/``: decision 280-1 A. Codex confirmed again 4 Simanim Tanakh shewa
+  sites in smaller type, with no outcome changed (``outcomes.json``), and 2 Simanim Tiqqun
+  dots in its qere font, which has one size of dagesh, are undetermined
+  (``qere-font-outcomes.json``).
+
+``export`` applies the three, checking each change against the state it changes, and
+writes one row for each site into ``sheva-dagesh-editions/sites.json``, a study folder at
+this repository's top level. It also cuts a crop of the scan for each site whose outcome is
+not agreement in the same notation, whose word the locator placed and whose letter Codex
+found, into ``sheva-dagesh-editions/img/``, and removes any other crop there. Then
+``comparison_page`` renders the page, ``sheva-dagesh-editions/index.html``, from the extract
+and the crops, reading nothing else.
+
+Ben chose this public extract and page on 2026-12-17, answering session 287's decision
+287-3, "287-3: A", and, before anything was committed, put them in a study folder of their
+own rather than in the published site, "289-5: A" (``comparison_page`` gives his words).
+The extract holds only categorical marks, no transcription of the editions' text: MAM's
+atom, the site's letter, and the sidecar's and the edition's marks.
+
+Every crop is a word's box from the locator with a margin, at the scan's own resolution,
+from the run whose tile Codex looked at: ``confirm/results.json``, or, on the 17 turned
+pages, ``turned-17/results.json``. Where Codex found the locator's placement right, a red
+bar above the crop marks the site's letter; where Codex found it wrong or was unsure, the
+crop is wider, to take in the word's neighbours, and has no bar. A word the locator did not
+place has no crop, and neither has a site where Codex could not find the letter: Codex found
+the locator's placement wrong at each of those, and its box, even widened, can show other
+words only, as the Simanim Tiqqun's crops at E00106 and E00916 did.
+"""
+
+import json
+
+from PIL import Image
+from PIL import ImageDraw
+
+from mb_cmn import bib_locales
+from mb_cmn import paths
+from mb_cmn import provenance
+from mb_cmn import uni_denorm
+from sd_editions import comparison_page as page
+from sd_editions import pilot
+from sd_editions import word_locator
+
+FULL_CHECK = "full-check-2026-12-16"
+EDITIONS = ("koren", "simanim-tanakh", "simanim-tiqqun")
+SITES_BY_EDITION = {"koren": 742, "simanim-tanakh": 579, "simanim-tiqqun": 281}
+
+AGREES_SAME = "agrees, same notation"
+AGREES_DIFFERENT = "agrees, different notation"
+AGREES = "agrees"
+DIFFERS = "differs"
+KETIV = "no mark at the letter: the edition has the ketiv's letters there"
+UNDETERMINED = "undetermined"
+OUTCOMES = (AGREES_SAME, AGREES_DIFFERENT, AGREES, DIFFERS, KETIV, UNDETERMINED)
+# The outcomes whose sites get no crop: agreement in the same notation.
+NO_CROP = (AGREES_SAME, AGREES)
+
+CANNOT_FIND = "Codex cannot find the letter"
+UPSIDE_DOWN = "the scan is upside down"
+WAS_UPSIDE_DOWN = "the scan was upside down"
+QERE_FONT = "in the qere font, which has one size of dagesh"
+
+# What a later record did to a site; the page's generator says each in prose.
+TURNED_CONFIRMED = "turned-confirmed"
+TURNED_UNCONFIRMED = "turned-unconfirmed"
+DECISION_281_1 = "decision-281-1"
+SMALLER_TYPE = "smaller-type"
+QERE_FONT_DOT = "qere-font"
+
+# Codex's verdict on the locator's placement of the word, and the two cases with none.
+RIGHT, WRONG, UNSURE = "right", "wrong", "unsure"
+NOT_PLACED = "not placed"
+UNCONFIRMED = "unconfirmed"
+
+MARGIN_EM = 0.6  # a crop's margin, in ems, as the review sheets' tiles have
+WIDE_MARGIN_EM = 2.0  # where Codex found the placement wrong or was unsure
+BAR_H = 10
+RED = (220, 0, 0)
+JPEG_QUALITY = 90
+
+
+def _load(folder, rel):
+    return json.loads((folder / rel).read_text(encoding="utf-8"))
+
+
+def _site_key(row):
+    return row["id"], row["edition"], row["letter_number"], row["mark"]
+
+
+def _page_record(word, edition, scan):
+    [record] = [p for p in word["pages"][edition] if p["page"] == scan]
+    return record
+
+
+def _base_rows(folder):
+    """One row per site of analysis.json, as first recorded."""
+    analysis = _load(folder, "analysis.json")
+    words = {w["id"]: w for w in _load(folder, "sample.json")["words"]}
+    rows = []
+    for site in analysis["sites"]:
+        word = words[site["id"]]
+        if not uni_denorm.has_std_mark_order(word["word"]):
+            raise ValueError(f"{site['id']}: MAM's atom is not in MAM-normal order")
+        [sample_site] = [
+            s for s in word["sites"] if s["letter_number"] == site["letter_number"]
+        ]
+        record = _page_record(word, site["edition"], site["page"])
+        codex = site["codex"]
+        if site["tile"] is None:
+            if not codex["found"]:
+                raise ValueError(f"{site['id']}: Codex did not find the word")
+            placement = NOT_PLACED
+        else:
+            placement = codex["placed"]
+        if placement not in (RIGHT, WRONG, UNSURE, NOT_PLACED):
+            raise ValueError(f"{site['id']}: unknown placement {placement!r}")
+        rows.append(
+            {
+                "id": site["id"],
+                "book": word["book"],
+                "chapter": word["chapter"],
+                "verse": word["verse"],
+                "atom": word["atom_in_verse"],
+                "word": word["word"],
+                "letter_number": site["letter_number"],
+                "letter": sample_site["letter"],
+                "mark": {"shewa": "shewa", "dot": "dagesh"}[site["mark"]],
+                "varika": site["varika"],
+                "edition": site["edition"],
+                "scan": site["page"],
+                "printed_page": record.get("printed_page"),
+                "placement": placement,
+                "sidecar_has": site["sidecar_has"],
+                "edition_has": site["edition_has"],
+                "outcome": site["outcome"],
+                "undetermined_because": site["undetermined_because"],
+                "adjustment": None,
+                "_full_check_mark": site["mark"],
+                "_upside_down": site["upside_down_page"],
+            }
+        )
+    return rows
+
+
+def _by_key(rows):
+    out = {}
+    for row in rows:
+        key = row["id"], row["edition"], row["letter_number"], row["_full_check_mark"]
+        if key in out:
+            raise ValueError(f"two rows for {key}")
+        out[key] = row
+    return out
+
+
+def _expect(row, field, value, record):
+    if row[field] != value:
+        raise ValueError(
+            f"{record}: {row['id']} {row['edition']} has {field} {row[field]!r},"
+            f" not {value!r}"
+        )
+
+
+def _apply_turned(rows_by_key, folder):
+    """turned-17/outcomes.json: 9 sites confirmed now, 130 still undetermined."""
+    record = "turned-17/outcomes.json"
+    doc = _load(folder, record)
+    confirmed = set()
+    for site in doc["sites"]:
+        key = site["id"], site["edition"], site["letter_number"], site["mark"]
+        row = rows_by_key[key]
+        _expect(row, "outcome", site["full_check"]["outcome"], record)
+        _expect(row, "undetermined_because", UPSIDE_DOWN, record)
+        codex = site["codex"]
+        row.update(
+            edition_has=site["edition_has"],
+            outcome=site["outcome"],
+            undetermined_because=None,
+            adjustment=TURNED_CONFIRMED,
+            placement=codex["placed"] if site["tile"] else NOT_PLACED,
+        )
+        confirmed.add(key)
+    for site in doc["full_check_sites"]:
+        key = site["id"], site["edition"], site["letter_number"], site["mark"]
+        row = rows_by_key[key]
+        if key in confirmed:
+            if site["now"] != "confirmed by Codex now":
+                raise ValueError(
+                    f"{record}: {key} is confirmed but says {site['now']!r}"
+                )
+            continue
+        _expect(row, "outcome", site["full_check_outcome"], record)
+        if site["now"] != "the tools now agree with the sidecar; not confirmed":
+            raise ValueError(f"{record}: {key}: unknown state {site['now']!r}")
+        if site["tools_now"] != row["sidecar_has"]:
+            raise ValueError(
+                f"{record}: {key}: the tools do not agree with the sidecar"
+            )
+        row.update(
+            undetermined_because=WAS_UPSIDE_DOWN,
+            adjustment=TURNED_UNCONFIRMED,
+            placement=UNCONFIRMED,
+        )
+    upside = [r for r in rows_by_key.values() if r["_upside_down"]]
+    if len(confirmed) != 9 or len(upside) != 139:
+        raise ValueError(f"{record}: {len(confirmed)} confirmed, {len(upside)} sites")
+    if any(r["adjustment"] is None for r in upside):
+        raise ValueError(f"{record}: a site on a turned page is not in it")
+
+
+def _apply_281_1(rows_by_key, folder):
+    """Decision 281-1 A: 3 Simanim Tanakh dagesh sites agree with the sidecar."""
+    record = "reread-simanim-dots-2026-12-16/comparison.json"
+    doc = _load(folder, record)
+    decided = doc["decision 281-1"]["sites recorded as agreeing with the sidecar"]
+    sites = {
+        s["id"]: s for s in doc["Codex's marks the crops contest (decision 281-1)"]
+    }
+    if sorted(decided) != sorted(sites):
+        raise ValueError(f"{record}: decided sites are not the contested ones")
+    for wid in decided:
+        site = sites[wid]
+        letter_number = int(site["letter"].split()[0])
+        key = wid, site["edition"], letter_number, "dot"
+        row = rows_by_key[key]
+        _expect(row, "outcome", DIFFERS, record)
+        _expect(row, "sidecar_has", site["sidecar_has"], record)
+        row.update(
+            edition_has=site["sidecar_has"], outcome=AGREES, adjustment=DECISION_281_1
+        )
+
+
+def _apply_280_1(rows_by_key, folder):
+    """Decision 280-1 A: 4 shewa marks in smaller type unchanged, 2 qere-font dots
+    undetermined."""
+    record = "type-scale-280-1/outcomes.json"
+    for site in _load(folder, record)["sites"]:
+        key = site["id"], site["edition"], site["letter_number"], site["mark"]
+        row = rows_by_key[key]
+        _expect(row, "outcome", site["full_check_outcome"], record)
+        if site["changed"] or site["outcome"] != row["outcome"]:
+            raise ValueError(f"{record}: {key} changed; this exporter expects none to")
+        _expect(row, "edition_has", site["edition_has"], record)
+        row["adjustment"] = SMALLER_TYPE
+    record = "type-scale-280-1/qere-font-outcomes.json"
+    for site in _load(folder, record)["sites"]:
+        key = site["id"], site["edition"], site["letter_number"], site["mark"]
+        row = rows_by_key[key]
+        _expect(row, "outcome", site["full_check"]["outcome"], record)
+        if site["undetermined_because"] != QERE_FONT:
+            raise ValueError(f"{record}: {key}: unknown reason")
+        row.update(
+            edition_has=None,
+            outcome=UNDETERMINED,
+            undetermined_because=QERE_FONT,
+            adjustment=QERE_FONT_DOT,
+        )
+
+
+def _placements(folder):
+    """(id, edition) -> the locator's record of the word, from the run Codex looked at."""
+    out = {}
+    turned = {}
+    for rel, target in (
+        ("confirm/results.json", out),
+        ("turned-17/results.json", turned),
+    ):
+        doc = _load(folder, rel)
+        rotations = {
+            (p["edition"], p["page"]): p["rotation_clockwise"] for p in doc["pages"]
+        }
+        for result in doc["results"]:
+            key = result["id"], result["edition"]
+            if key in target:
+                raise ValueError(f"{rel}: two results for {key}")
+            result["rotation_clockwise"] = rotations[result["edition"], result["page"]]
+            target[key] = result
+    return out, turned
+
+
+def _with_places(rows, folder):
+    """Each row's line and the locator's word record for its crop, or None."""
+    placed, turned = _placements(folder)
+    for row in rows:
+        source = turned if row["_upside_down"] else placed
+        result = source.get((row["id"], row["edition"]))
+        if result is not None and result["page"] != row["scan"]:
+            raise ValueError(f"{row['id']}: the run's page is not the row's")
+        if result is None or not result["located"]:
+            if row["placement"] not in (NOT_PLACED, UNCONFIRMED):
+                raise ValueError(f"{row['id']} {row['edition']}: a tile with no box")
+            row["line"] = None
+            row["_place"] = None
+            continue
+        [read] = [
+            s for s in result["sites"] if s["letter_number"] == row["letter_number"]
+        ]
+        row["line"] = result["line"]
+        row["_place"] = {
+            "box": result["box"],
+            "rotation_clockwise": result["rotation_clockwise"],
+            "letter_x": read.get("letter_x"),
+        }
+
+
+def _crop_name(row):
+    short = {"koren": "kor", "simanim-tanakh": "stn", "simanim-tiqqun": "stq"}
+    return f"{short[row['edition']]}-{row['id']}-{row['letter_number']}.jpg"
+
+
+def _cut(gray, em, place, bar):
+    x0, y0, x1, y1 = place["box"]
+    mx = int((MARGIN_EM if bar else WIDE_MARGIN_EM) * em)
+    cx0, cx1 = max(0, x0 - mx), min(gray.shape[1], x1 + mx)
+    cy0, cy1 = max(0, y0), min(gray.shape[0], y1)
+    crop = Image.fromarray(gray[cy0:cy1, cx0:cx1]).convert("RGB")
+    out = Image.new("RGB", (crop.width, crop.height + BAR_H), "white")
+    out.paste(crop, (0, BAR_H))
+    if bar:
+        lx0, lx1 = place["letter_x"]
+        ImageDraw.Draw(out).rectangle([lx0 - cx0, 0, lx1 - cx0, BAR_H - 3], fill=RED)
+    return out
+
+
+def _write_crops(rows, img_dir, folder):
+    """Cut each row's crop, page by page, and remove any other crop in img_dir."""
+    pages_em = {}
+    for rel in ("confirm/results.json", "turned-17/results.json"):
+        for p in _load(folder, rel)["pages"]:
+            pages_em[rel, p["edition"], p["page"]] = p["em"]
+    todo = {}
+    for row in rows:
+        row["crop"] = None
+        if row["outcome"] in NO_CROP or row["_place"] is None:
+            continue
+        if row["undetermined_because"] == CANNOT_FIND:
+            if row["placement"] != WRONG:
+                raise ValueError(f"{row['id']}: Codex cannot find a well-placed letter")
+            continue
+        place = row["_place"]
+        key = row["edition"], row["scan"], place["rotation_clockwise"]
+        todo.setdefault(key, []).append(row)
+    img_dir.mkdir(parents=True, exist_ok=True)
+    names = set()
+    for (edition, scan, rotation), page_rows in sorted(todo.items()):
+        gray = word_locator.load_page(edition, scan, rotation)
+        run = (
+            "turned-17/results.json"
+            if page_rows[0]["_upside_down"]
+            else "confirm/results.json"
+        )
+        em = pages_em[run, edition, scan]
+        for row in page_rows:
+            bar = row["placement"] == RIGHT and row["_place"]["letter_x"] is not None
+            name = _crop_name(row)
+            _cut(gray, em, row["_place"], bar).save(
+                img_dir / name, quality=JPEG_QUALITY, optimize=True
+            )
+            row["crop"] = f"img/{name}"
+            names.add(name)
+    for old in img_dir.iterdir():
+        if old.name not in names:
+            old.unlink()
+    return len(names)
+
+
+def _order(row):
+    return (
+        bib_locales.get_bknu(row["book"]),
+        row["chapter"],
+        row["verse"],
+        row["atom"],
+        row["letter_number"],
+        EDITIONS.index(row["edition"]),
+    )
+
+
+FIELDS = (
+    "id",
+    "book",
+    "chapter",
+    "verse",
+    "atom",
+    "word",
+    "letter_number",
+    "letter",
+    "mark",
+    "varika",
+    "edition",
+    "scan",
+    "printed_page",
+    "line",
+    "placement",
+    "sidecar_has",
+    "edition_has",
+    "outcome",
+    "undetermined_because",
+    "adjustment",
+    "crop",
+)
+
+DESCRIPTION = (
+    "The full check of the Sheva-dagesh sidecar against Koren, the Simanim Tanakh and the"
+    " Simanim Tiqqun: one row for each of the 1,602 chosen sites, a letter of one of MAM's"
+    " atoms in one edition, with what Codex found the edition has there, blind, on its scan,"
+    " and the outcome, after the three later records that change it. Written by"
+    " py/main_sd_editions.py export-comparison from MAM-private's"
+    " shadow/Sheva-dagesh-sidecar/full-check-2026-12-16/, which holds the scans' crops and"
+    " the agents' records."
+)
+
+VOCABULARY = {
+    "id": "the full check's id for MAM's atom",
+    "atom": "the atom's place in its verse, counting MAM's atoms split on spaces and maqaf, from 1",
+    "word": (
+        "MAM's atom, its letters and its points, meteg and varika among them, but not"
+        " its accents, as the sidecar records it with its distinctions folded to ordinary"
+        " shewa and dagesh, in MAM-normal mark order"
+    ),
+    "letter_number": "the site's letter, counting the atom's letters from 1",
+    "mark": "shewa or dagesh; Koren was compared at shewa marks only",
+    "varika": (
+        "whether the site's letter has a varika; there the sidecar's side is a vocal"
+        " shewa, by the rule that a shewa with a varika is vocal (decision 263-1 B)"
+    ),
+    "scan": "the scan's file name in the edition's folder of scans",
+    "printed_page": "the edition's own page number; the Simanim Tiqqun's scans have none",
+    "line": "the line of the scan on which the locator placed the atom, or null",
+    "placement": {
+        RIGHT: "Codex found the locator's placement of the site's letter right",
+        WRONG: "Codex found it wrong and looked for the letter nearby",
+        UNSURE: "Codex was unsure of it",
+        NOT_PLACED: "the locator did not place the atom; Codex found it on the scan",
+        UNCONFIRMED: "on a turned page; no agent has looked at the placement",
+    },
+    "sidecar_has": "the sidecar's mark: vocal or resting, a shewa; hazaq or qal, a dagesh",
+    "edition_has": (
+        "the edition's mark as Codex found it: vocal, resting, hataf patah, hataf qamats or"
+        " no shewa; hazaq, qal or no dagesh; null where undetermined"
+    ),
+    "outcome": {
+        AGREES_SAME: "a shewa where the edition has the sidecar's vocal or resting shewa",
+        AGREES_DIFFERENT: (
+            "a shewa where the edition has a ḥataf and the sidecar a vocal shewa, by Ben's"
+            " ruling of 2026-12-16 that a ḥataf is a notation for a vocal shewa"
+        ),
+        AGREES: "a dagesh where the edition has the sidecar's dagesh",
+        DIFFERS: "any other combination of the two marks",
+        KETIV: (
+            "a site in a qere where the edition has the ketiv's letters, with no shewa at"
+            " the site's letter"
+        ),
+        UNDETERMINED: "what the edition has is not known",
+    },
+    "undetermined_because": [CANNOT_FIND, WAS_UPSIDE_DOWN, QERE_FONT],
+    "adjustment": {
+        TURNED_CONFIRMED: (
+            "on a page scanned upside down and then turned; Codex confirmed the site on the"
+            " turned scan (turned-17/outcomes.json)"
+        ),
+        TURNED_UNCONFIRMED: (
+            "on a page scanned upside down and then turned; the tools agree with the"
+            " sidecar on the turned scan, but no agent has confirmed it"
+        ),
+        DECISION_281_1: (
+            "decision 281-1 A: the scan has the edition's dagesh ḥazaq square at the site's"
+            " letter, which the reader and Codex's tile missed"
+        ),
+        SMALLER_TYPE: (
+            "decision 280-1 A: in smaller type; Codex confirmed it again, with no change"
+        ),
+        QERE_FONT_DOT: (
+            "decision 280-1 A: in the Simanim Tiqqun's qere font, which has one size of"
+            " dagesh"
+        ),
+    },
+    "crop": "the crop of the scan beside the page, or null",
+}
+
+
+def export():
+    """Write the extract and the crops; return a summary of what was written."""
+    folder = pilot.sidecar_shadow() / FULL_CHECK
+    rows = _base_rows(folder)
+    if len(rows) != sum(SITES_BY_EDITION.values()):
+        raise ValueError(f"{len(rows)} sites")
+    rows_by_key = _by_key(rows)
+    _apply_turned(rows_by_key, folder)
+    _apply_281_1(rows_by_key, folder)
+    _apply_280_1(rows_by_key, folder)
+    for row in rows:
+        if row["outcome"] not in OUTCOMES:
+            raise ValueError(f"{row['id']}: unknown outcome {row['outcome']!r}")
+        if (row["outcome"] == UNDETERMINED) != (
+            row["undetermined_because"] is not None
+        ):
+            if row["undetermined_because"] is None:
+                raise ValueError(f"{row['id']}: undetermined with no reason")
+            raise ValueError(f"{row['id']}: a reason with no undetermined outcome")
+    for edition, count in SITES_BY_EDITION.items():
+        if sum(r["edition"] == edition for r in rows) != count:
+            raise ValueError(f"{edition}: not {count} sites")
+    _with_places(rows, folder)
+    study = paths.repo_root() / page.DIRECTORY
+    crops = _write_crops(rows, study / "img", folder)
+    rows.sort(key=_order)
+    doc = provenance.with_json_provenance(
+        {
+            "description": DESCRIPTION,
+            "vocabulary": VOCABULARY,
+            "sites": [{k: row[k] for k in FIELDS} for row in rows],
+        },
+        __file__,
+    )
+    target = study / page.SITES_FILE
+    target.write_text(
+        json.dumps(doc, ensure_ascii=False, indent=1) + "\n",
+        encoding="utf-8",
+        newline="\n",
+    )
+    rendered = page.render(
+        study, generated_comment=provenance.generated_html_comment(page.__file__)
+    )
+    return {
+        "sites": len(rows),
+        "crops": crops,
+        "extract": str(target),
+        "page": rendered,
+    }

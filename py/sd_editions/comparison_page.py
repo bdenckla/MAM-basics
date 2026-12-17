@@ -1,0 +1,554 @@
+"""Render the comparison of the Sheva-dagesh sidecar with three printed editions.
+
+index.html, in the study folder sheva-dagesh-editions/ at the repository's top level, is a
+table with one row for each of the 1,602 sites of the full check: a letter of one of MAM's
+atoms in Koren, the Simanim Tanakh or the Simanim Tiqqun, with the sidecar's mark there, the
+edition's and the outcome.  Its controls search, filter (edition, outcome, shewa or dagesh,
+varika) and sort the rows, set the Hebrew's size, and show the crops of the scans.  The page
+reads only the public extract beside it, sites.json, and the crops in img/, both of which
+sd_editions.public_extract writes from MAM-private just before it calls render.  controls.js
+and style.css beside it are authored by hand, as gh-pages/stress-helpers/'s are.  The page
+takes document.css and Taamey D from gh-pages/ by relative paths, so it is opened from a
+clone, as morphhb-on-mam/out/morphhb-on-mam.html is.
+
+Ben chose the page on 2026-12-17, answering session 287's decision 287-3, "287-3: A": a
+public extract and a page with search, filters and sorting, MAM's atom in Taamey D, and a
+crop of the scan for each site that does not plainly agree, as the stress-helper study
+(author_site.stress_helper_comparison) has.  The page presents the comparison as recorded
+and judges no outcome.  Ben's message that raised it set the priority, "Right now the only
+goal is to get the comparison with other editions into git-tracked form", and, as session
+287 recorded it, questioned neither the varika rule nor the sidecar's data.  Later that day,
+before anything was committed, he moved it out of the published site: "I'm getting cold feet
+about putting it in gh-pages... somewhere else in MAM-basics might be okay", then "289-5: A",
+a study folder of its own, with no link from the site's index.  His other answers that day,
+"289-1: A" to "289-4: A", accepted the crops, the title, the Simanim Tiqqun's credit line and
+the Outcome menu's labels that this module has.
+
+The extract holds only categorical marks, so it declares no character set: the edition's
+mark is a category that Codex chose, and the only Hebrew is MAM's atoms.  Every value the
+page shows is dispatched here, closed: an unknown edition, mark, outcome, reason, adjustment
+or placement raises.
+"""
+
+from __future__ import annotations
+
+from collections import Counter
+from html import escape
+import json
+from pathlib import Path
+import re
+from urllib.parse import quote
+
+from mb_cmn import bib_locales, uni_denorm
+from mb_misc.osis_book_abbrevs import BOOK_ABBREVS
+
+DIRECTORY = "sheva-dagesh-editions"
+SITES_FILE = "sites.json"
+_FNAME = "index.html"
+TITLE = "The Sheva-dagesh sidecar compared with three printed editions"
+DEFAULT_SIZE = 30
+# The page is in a top-level folder, so the site's files are one level up, in gh-pages/.
+_SITE = "../gh-pages"
+_SIDECAR_URL = "https://github.com/bdenckla/MAM-basics/tree/main/Sheva-dagesh-sidecar"
+
+# Each edition's name in prose, in its column, and its abbreviation beside a crop.
+_EDITIONS = {
+    "koren": ("Koren", "Koren", "Kor"),
+    "simanim-tanakh": ("the Simanim Tanakh", "Simanim Tanakh", "SimTan"),
+    "simanim-tiqqun": ("the Simanim Tiqqun", "Simanim Tiqqun", "SimTiq"),
+}
+# Each edition's credit line.  Koren's and the Simanim Tanakh's are the stress-helper
+# study's (in/stress-helpers/koren.json and simanim-tanakh.json).
+_CREDITS = {
+    "koren": (
+        "The Koren Classic Tanakh, Classic Edition, Large Size. Koren Publishers"
+        " Jerusalem Ltd. © 1962, 2020 for font and text design."
+    ),
+    "simanim-tanakh": (
+        "Torah Nevi’im Ketuvim Simanim, Elḥanan Yosef edition, Jerusalem 5775. © 5783"
+        " Shmuel Meir Riachi and Feldheim Publishers."
+    ),
+    # From the scans of its title page and copyright page, B01 and B02, which name no
+    # Feldheim.
+    "simanim-tiqqun": (
+        "Tiqqun Qorim Simanim, improved edition, Ashkenazi nusaḥ, Jerusalem 5779."
+        " © 5779 Shmuel Meir Riachi."
+    ),
+}
+_MARKS = {"shewa": "shewa", "dagesh": "dagesh"}
+# A mark, as the sidecar or the edition has it, in prose.
+_MARK_NAMES = {
+    "vocal": "vocal shewa",
+    "resting": "resting shewa",
+    "hataf patah": "ḥataf pataḥ",
+    "hataf qamats": "ḥataf qamats",
+    "no shewa": "no shewa",
+    "hazaq": "dagesh ḥazaq",
+    "qal": "dagesh qal",
+    "no dagesh": "no dagesh",
+}
+_SIDECAR_MARKS = {"shewa": ("vocal", "resting"), "dagesh": ("hazaq", "qal")}
+_EDITION_MARKS = {
+    "shewa": ("vocal", "resting", "hataf patah", "hataf qamats", "no shewa"),
+    "dagesh": ("hazaq", "qal", "no dagesh"),
+}
+# Each outcome: its key in the Outcome menu, its label there and in a row, and the marks
+# it is recorded at.
+_OUTCOMES = {
+    "agrees, same notation": ("same", "Agrees, same notation", ("shewa",)),
+    "agrees, different notation": (
+        "different",
+        "Agrees, different notation (a ḥataf)",
+        ("shewa",),
+    ),
+    "agrees": ("agrees", "Agrees", ("dagesh",)),
+    "differs": ("differs", "Differs", ("shewa", "dagesh")),
+    "no mark at the letter: the edition has the ketiv's letters there": (
+        "ketiv",
+        "The edition has the ketiv’s letters",
+        ("shewa",),
+    ),
+    "undetermined": ("undetermined", "Undetermined", ("shewa", "dagesh")),
+}
+_UNDETERMINED_BECAUSE = {
+    "Codex cannot find the letter": "Codex cannot find the letter on the scan.",
+    "the scan was upside down": "The scan was upside down.",
+    "in the qere font, which has one size of dagesh": (
+        "The Simanim Tiqqun has this atom in its qere font, which has one size of dagesh."
+    ),
+}
+# A later record's change, said under the outcome.  None where the reason above says it.
+_ADJUSTMENTS = {
+    "turned-confirmed": (
+        "The scan was upside down; Codex found the mark on the scan turned right side up."
+    ),
+    "turned-unconfirmed": (
+        "Turned right side up, the software agrees with the sidecar here, but no agent has"
+        " confirmed it."
+    ),
+    "decision-281-1": (
+        "First recorded as differing: the software and Codex looked at another dot. The"
+        " scan has the edition’s dagesh ḥazaq square at the letter."
+    ),
+    "smaller-type": (
+        "The atom’s type is smaller than the page’s; Codex found the same mark again."
+    ),
+    "qere-font": None,
+}
+# Codex's verdict on the software's placement of the letter, said under the outcome of a
+# site with a crop.
+_CROP_NOTES = {
+    "right": None,
+    "wrong": (
+        "Codex found the software’s placement of the letter wrong, so this crop is wider"
+        " and has no bar."
+    ),
+    "unsure": (
+        "Codex was unsure of the software’s placement of the letter, so this crop is wider"
+        " and has no bar."
+    ),
+    "unconfirmed": (
+        "No agent has looked at the software’s placement of the letter, so this crop is"
+        " wider and has no bar."
+    ),
+}
+# The same, at a site whose outcome would have a crop but which has none: one the software
+# did not place, and one where Codex could not find the letter, having found the
+# placement wrong, since that crop can show other words only.
+_NO_CROP_NOTES = {
+    "not placed": (
+        "The software did not place the atom, so there is no crop; Codex found it on the"
+        " scan."
+    ),
+    "wrong": (
+        "Codex found the software’s placement of the letter wrong, so there is no crop."
+    ),
+}
+_PLACEMENTS = {*_CROP_NOTES, *_NO_CROP_NOTES}
+# The outcomes whose sites have no crop: agreement in the same notation.
+_NO_CROP = ("agrees, same notation", "agrees")
+_CANNOT_FIND = "Codex cannot find the letter"
+_VARIKA = {True: ("with", "With a varika"), False: ("without", "Without a varika")}
+# The Sort menu: its values, which controls.js knows, and their labels.
+_SORTS = {
+    "verse": "Verse",
+    "edition": "Edition, then verse",
+    "outcome": "Outcome, then verse",
+    "letters": "Atom’s letters, then verse",
+}
+_LETTERS_RE = re.compile("[\N{HEBREW LETTER ALEF}-\N{HEBREW LETTER TAV}]")
+
+
+def _check(site, output_dir):
+    key = f"{site['id']} {site['edition']} letter {site['letter_number']}"
+    mark = site["mark"]
+    if site["edition"] not in _EDITIONS or mark not in _MARKS:
+        raise ValueError(f"Unknown edition or mark: {key}")
+    if site["edition"] == "koren" and mark != "shewa":
+        raise ValueError(f"Koren was compared at shewa marks only: {key}")
+    if site["outcome"] not in _OUTCOMES or mark not in _OUTCOMES[site["outcome"]][2]:
+        raise ValueError(f"Unknown outcome for a {mark}: {key}")
+    if site["sidecar_has"] not in _SIDECAR_MARKS[mark]:
+        raise ValueError(f"Unknown sidecar mark: {key}")
+    undetermined = site["outcome"] == "undetermined"
+    if undetermined != (site["edition_has"] is None):
+        raise ValueError(f"An undetermined site has a mark, or a site has none: {key}")
+    if not undetermined and site["edition_has"] not in _EDITION_MARKS[mark]:
+        raise ValueError(f"Unknown edition mark: {key}")
+    if undetermined != (site["undetermined_because"] in _UNDETERMINED_BECAUSE):
+        raise ValueError(f"Unknown or misplaced reason: {key}")
+    if site["adjustment"] is not None and site["adjustment"] not in _ADJUSTMENTS:
+        raise ValueError(f"Unknown adjustment: {key}")
+    if site["placement"] not in _PLACEMENTS or not isinstance(site["varika"], bool):
+        raise ValueError(f"Unknown placement or varika: {key}")
+    if not site["word"] or not uni_denorm.has_std_mark_order(site["word"]):
+        raise ValueError(f"Missing or out-of-order atom: {key}")
+    cannot_find = site["undetermined_because"] == _CANNOT_FIND
+    if cannot_find and site["placement"] != "wrong":
+        raise ValueError(f"Codex cannot find a letter it found well placed: {key}")
+    wants_crop = site["outcome"] not in _NO_CROP and not (
+        cannot_find or site["placement"] == "not placed"
+    )
+    if wants_crop != (site["crop"] is not None):
+        raise ValueError(f"A crop where none belongs, or none where one does: {key}")
+    if site["crop"] is not None:
+        crop = Path(site["crop"])
+        if len(crop.parts) != 2 or crop.parts[0] != "img":
+            raise ValueError(f"Unexpected crop path: {key}")
+        if not (output_dir / crop).is_file():
+            raise FileNotFoundError(output_dir / crop)
+
+
+def _abbr(text, title):
+    return f'<abbr title="{escape(title, quote=True)}">{escape(text)}</abbr>'
+
+
+def _reference(site):
+    return f'{BOOK_ABBREVS[site["book"]]} {site["chapter"]}:{site["verse"]}'
+
+
+def _verse_href(site):
+    osdf = bib_locales.ordered_short_dash_full_39(site["book"])
+    page = quote(f"{osdf}.html")
+    return f"{_SITE}/MAM-with-doc/{page}#c{site['chapter']}v{site['verse']}"
+
+
+def _location(site):
+    """The scan, page and line, under the verse."""
+    scan = escape(site["scan"], quote=True)
+    if site["printed_page"] is not None:
+        where = f"p. {site['printed_page']}"
+    else:
+        where = f"scan {escape(Path(site['scan']).stem)}"
+    if site["line"] is not None:
+        where += f", line {site['line']}"
+    return f'<span class="source" title="{scan}">{where}</span>'
+
+
+def _cells(site):
+    _, column, short = _EDITIONS[site["edition"]]
+    reference = _reference(site)
+    word = escape(site["word"])
+    # The crop, hidden until Show images, stands directly above MAM's atom.
+    stacked = ""
+    if site["crop"]:
+        src = escape(site["crop"], quote=True)
+        alt = escape(f"{column} scan crop for {reference}", quote=True)
+        stacked += (
+            f'<div class="item scan" hidden><span class="edition" dir="ltr">'
+            f'{_abbr(short, column)}</span><a href="{src}"><img src="{src}" alt="{alt}"'
+            ' loading="lazy" decoding="async"></a></div>'
+        )
+    stacked += (
+        '<div class="item"><span class="edition" dir="ltr">MAM</span>'
+        f'<span class="hebrew" dir="rtl" lang="hbo">{word}</span></div>'
+    )
+    verse = (
+        f'<a href="{escape(_verse_href(site), quote=True)}">{escape(reference)}</a>'
+        f"<br><small>atom {site['atom']}</small><br>{_location(site)}"
+    )
+    letter = f"{site['letter_number']}, {escape(site['letter'])}"
+    if site["varika"]:
+        letter += "<br><small>with a varika</small>"
+    has = site["edition_has"]
+    edition_has = escape(_MARK_NAMES[has]) if has else "—"
+    _, outcome_label, _ = _OUTCOMES[site["outcome"]]
+    if site["outcome"] in _NO_CROP:
+        placement = None
+    elif site["crop"] is not None:
+        placement = _CROP_NOTES[site["placement"]]
+    else:
+        placement = _NO_CROP_NOTES[site["placement"]]
+    notes = [
+        _UNDETERMINED_BECAUSE.get(site["undetermined_because"]),
+        _ADJUSTMENTS.get(site["adjustment"]),
+        placement,
+    ]
+    outcome = f"<strong>{escape(outcome_label)}</strong>" + "".join(
+        f"<p>{escape(note)}</p>" for note in notes if note
+    )
+    return (
+        f'<td class="stacked" dir="rtl">{stacked}</td>'
+        f'<th scope="row">{verse}</th>'
+        f"<td>{escape(column)}</td>"
+        f"<td>{letter}</td>"
+        f'<td>{escape(_MARK_NAMES[site["sidecar_has"]])}</td>'
+        f"<td>{edition_has}</td>"
+        f'<td class="outcome">{outcome}</td>'
+    )
+
+
+def _letters(word):
+    return "".join(_LETTERS_RE.findall(word))
+
+
+def _row(site, order):
+    key, _, _ = _OUTCOMES[site["outcome"]]
+    varika, _ = _VARIKA[site["varika"]]
+    attrs = (
+        f'data-edition="{site["edition"]}" data-outcome="{key}"'
+        f' data-mark="{site["mark"]}" data-varika="{varika}" data-order="{order}"'
+        f' data-letters="{escape(_letters(site["word"]), quote=True)}"'
+    )
+    return f"<tr {attrs}>{_cells(site)}</tr>"
+
+
+def _option(value, label, count):
+    """A menu choice showing its count of rows; controls.js recounts it from data-label
+    for the other menus' choices, as the stress-helper study's controls do."""
+    label = escape(label)
+    return f'<option value="{value}" data-label="{label}">{label} ({count})</option>'
+
+
+def _menu(name, label, all_label, choices, sites, field):
+    counts = Counter(field(site) for site in sites)
+    options = [_option("", all_label, len(sites))]
+    options += [_option(value, text, counts[value]) for value, text in choices]
+    return f'<label>{label} <select id="{name}">{"".join(options)}</select></label>'
+
+
+def _controls(sites):
+    menus = (
+        _menu(
+            "edition",
+            "Edition",
+            "All editions",
+            [(key, column) for key, (_, column, _) in _EDITIONS.items()],
+            sites,
+            lambda s: s["edition"],
+        ),
+        _menu(
+            "outcome",
+            "Outcome",
+            "All outcomes",
+            [(key, label) for key, label, _ in _OUTCOMES.values()],
+            sites,
+            lambda s: _OUTCOMES[s["outcome"]][0],
+        ),
+        _menu(
+            "mark",
+            "Mark",
+            "Shewa and dagesh",
+            [("shewa", "Shewa"), ("dagesh", "Dagesh")],
+            sites,
+            lambda s: s["mark"],
+        ),
+        _menu(
+            "varika",
+            "Varika",
+            "With or without",
+            list(_VARIKA.values()),
+            sites,
+            lambda s: _VARIKA[s["varika"]][0],
+        ),
+    )
+    sorts = "".join(
+        f'<option value="{value}">{escape(label)}</option>'
+        for value, label in _SORTS.items()
+    )
+    return f"""<div class="controls">
+<div class="size-control">
+<label for="hebrew-size">Hebrew size <output id="size-value" for="hebrew-size">{DEFAULT_SIZE} px</output></label>
+<input id="hebrew-size" type="range" min="20" max="48" step="1" value="{DEFAULT_SIZE}">
+<button id="size-reset" type="button">Reset</button>
+</div>
+<label>Search <input id="find" type="search" placeholder="Verse or Hebrew"></label>
+{chr(10).join(menus)}
+<label>Sort <select id="sort">{sorts}</select></label>
+<button id="toggle-images" type="button" aria-controls="observations" aria-expanded="false">Show images</button>
+<output id="visible" aria-live="polite"></output>
+</div>"""
+
+
+# The summary table's rows: a label, and which sites it counts.
+_SUMMARY = (
+    (
+        "Shewa: agrees, same notation",
+        lambda s: s["mark"] == "shewa" and s["outcome"] == "agrees, same notation",
+    ),
+    (
+        "Shewa: agrees, different notation (a ḥataf)",
+        lambda s: s["outcome"] == "agrees, different notation",
+    ),
+    (
+        "Shewa: differs, on a letter without a varika",
+        lambda s: s["mark"] == "shewa"
+        and s["outcome"] == "differs"
+        and not s["varika"],
+    ),
+    (
+        "Shewa: differs, on a letter with a varika",
+        lambda s: s["mark"] == "shewa" and s["outcome"] == "differs" and s["varika"],
+    ),
+    (
+        "Shewa: the edition has the ketiv’s letters",
+        lambda s: _OUTCOMES[s["outcome"]][0] == "ketiv",
+    ),
+    (
+        "Shewa: undetermined",
+        lambda s: s["mark"] == "shewa" and s["outcome"] == "undetermined",
+    ),
+    ("Dagesh: agrees", lambda s: s["outcome"] == "agrees"),
+    (
+        "Dagesh: differs",
+        lambda s: s["mark"] == "dagesh" and s["outcome"] == "differs",
+    ),
+    (
+        "Dagesh: undetermined",
+        lambda s: s["mark"] == "dagesh" and s["outcome"] == "undetermined",
+    ),
+)
+
+
+def _summary(sites):
+    """The count of sites for each outcome and edition; a dash where an edition was not
+    compared: Koren, at a dagesh."""
+    head = "".join(
+        f'<th scope="col" class="num">{escape(column)}</th>'
+        for _, column, _ in _EDITIONS.values()
+    )
+    rows = []
+    for label, counted in _SUMMARY:
+        cells = []
+        for edition in _EDITIONS:
+            if edition == "koren" and label.startswith("Dagesh"):
+                cells.append('<td class="num">–</td>')
+                continue
+            n = sum(1 for s in sites if s["edition"] == edition and counted(s))
+            cells.append(f'<td class="num">{n:,}</td>')
+        total = sum(1 for s in sites if counted(s))
+        rows.append(
+            f'<tr><th scope="row">{escape(label)}</th>{"".join(cells)}'
+            f'<td class="num">{total:,}</td></tr>'
+        )
+    if sum(1 for s in sites for _, counted in _SUMMARY if counted(s)) != len(sites):
+        raise ValueError("The summary's rows do not count each site once")
+    totals = "".join(
+        f'<th class="num">{sum(1 for s in sites if s["edition"] == e):,}</th>'
+        for e in _EDITIONS
+    )
+    rows.append(
+        f'<tr><th scope="row">All</th>{totals}<th class="num">{len(sites):,}</th></tr>'
+    )
+    return (
+        '<table class="summary"><thead><tr><th scope="col">Outcome</th>'
+        f'{head}<th scope="col" class="num">All</th></tr></thead>'
+        f'<tbody>{"".join(rows)}</tbody></table>'
+    )
+
+
+def _intro(sites, crops):
+    sidecar = f'<a href="{_SIDECAR_URL}">Sheva-dagesh sidecar</a>'
+    return f"""<p>The {sidecar} records which shewa marks of MAM’s text are vocal and which
+dagesh marks are dagesh ḥazaq, based on Al-Hatorah Mikraot Gedolot. Three printed editions
+distinguish them too. Koren, the Simanim Tanakh and the Simanim Tiqqun have a larger mark for
+a vocal shewa than for a resting one, and the two Simanim editions have a larger dagesh for a
+dagesh ḥazaq than for a dagesh qal. This table compares the sidecar with the three editions at
+{len(sites):,} sites. A site is one letter of one of MAM’s atoms, in one edition. The table
+shows each atom with its points but not its accents.</p>
+<p>Software located the atoms on the editions’ scans and measured their marks at every letter
+that the sidecar records and at every letter with a varika. The sites chosen for checking are
+every site where its answer differed from the sidecar’s, where it saw another mark or could
+not tell, or where it did not place the atom; every site where it agreed with the sidecar on
+a dagesh qal in the Simanim Tiqqun, whose small dagesh ḥazaq can measure as a qal; and 600
+others at random. Codex, an AI agent, then found the edition’s mark at each chosen site on the scan,
+without being told the sidecar’s, and the outcome compares the two marks. Where the edition
+has a ḥataf and the sidecar a vocal shewa, the two agree in a different notation. At a letter
+with a varika, the sidecar’s side is a vocal shewa, by the rule that a shewa with a varika is
+vocal. Koren was compared at shewa marks only. A note under an outcome says where a later check
+changed it.</p>
+<p>Show images adds a crop of the scan above MAM’s atom at {crops:,} sites: every site whose
+outcome is neither “Agrees, same notation”, at a shewa, nor “Agrees”, at a dagesh, where the
+software placed the atom and Codex found the letter. A red bar above a crop marks the site’s
+letter where Codex found the software’s placement right.</p>"""
+
+
+def _credits():
+    editions = "\n".join(
+        f'<p class="credit">{escape(credit)}</p>' for credit in _CREDITS.values()
+    )
+    mam_href = f"{_SITE}/MAM-with-doc/index.html"
+    return f"""{editions}
+<p class="credit">The crops show the editions at the sites compared in the table.</p>
+<p class="credit">MAM text from <a href="{mam_href}">MAM-with-doc</a>, based on
+Miqra according to the Masorah at Hebrew Wikisource, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>"""
+
+
+def _document(sites, generated_comment):
+    crops = sum(1 for s in sites if s["crop"])
+    body = "\n".join(_row(s, n) for n, s in enumerate(sites))
+    return f"""<!doctype html>
+<!-- {escape(generated_comment)} -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{escape(TITLE)}</title>
+<link rel="stylesheet" href="{_SITE}/document.css">
+<link rel="stylesheet" href="{_SITE}/wlc/style.css">
+<link rel="stylesheet" href="style.css">
+<script src="controls.js" defer></script>
+</head>
+<body>
+<main>
+<h1>{escape(TITLE)}</h1>
+{_intro(sites, crops)}
+{_summary(sites)}
+{_controls(sites)}
+<div class="comparison-table">
+<table id="observations">
+<thead><tr><th scope="col">Atom</th><th scope="col">Verse</th><th scope="col">Edition</th>
+<th scope="col">Letter</th><th scope="col">Sidecar</th><th scope="col">Edition has</th>
+<th scope="col">Outcome</th></tr></thead>
+<tbody>
+{body}
+</tbody>
+</table>
+</div>
+{_credits()}
+</main>
+</body>
+</html>
+"""
+
+
+def load_sites(folder):
+    """The extract's sites, in its order: by verse, atom, letter and edition."""
+    doc = json.loads((folder / SITES_FILE).read_text(encoding="utf-8"))
+    return doc["sites"]
+
+
+def render(folder, *, generated_comment):
+    """Write the page from the extract and the crops already in folder."""
+    sites = load_sites(folder)
+    for site in sites:
+        _check(site, folder)
+    crops = {s["crop"] for s in sites if s["crop"]}
+    present = {f"img/{p.name}" for p in (folder / "img").iterdir()}
+    if present != crops:
+        raise ValueError(f"Crops not in the extract: {sorted(present - crops)[:5]}")
+    target = folder / _FNAME
+    target.write_text(
+        _document(sites, generated_comment), encoding="utf-8", newline="\n"
+    )
+    return str(target)

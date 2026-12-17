@@ -15,13 +15,18 @@ where the tools' answer differs from the sidecar and at 600 other sites chosen a
 His later answers of that day, "263-1: B. 263-2: B. 263-3: B. 263-4: B.", make a shewa on
 a letter with a varika vocal by SDS's rules, a letter the population keeps as a site, add
 every site the mark reader flags, and have Codex confirm the sites. None of the tools is run by ``py/main_0_mega.py``: they read the personal
-scan archive and write only to MAM-private, and none of them makes a product.
+scan archive and write only to MAM-private, and none of them makes a product, with one
+exception. ``public_extract``, by Ben's answers of 2026-12-17 to session 287's decision
+287-3, "287-3: A", and to session 289's 289-5, "289-5: A", writes the full check's
+comparison as a public extract, crops of the scans and a page (``comparison_page``), in
+this repository's study folder ``sheva-dagesh-editions/``, outside the published site.
 
 Ben chose on 2026-12-15 to have the tools built before a second pilot: "2A: Build the tools
 first, then pilot again." They live here, beside the scan-pages index they read
 (``scan_pages``) and the sidecar they check (``phonetic_mam.sds``), because both are in
 this repository. What they read and write about the editions' pages, the samples, results
 and crops, lives in MAM-private, under ``shadow/Sheva-dagesh-sidecar/``, since the editions'
-scans and crops may not enter a public repository. The scans themselves are outside every
-repository, under ``paths.book_scans_root()``.
+scans and crops may not enter a public repository, except the crops that Ben chose to
+publish with the comparison's page, as ``public_extract`` says. The scans themselves are
+outside every repository, under ``paths.book_scans_root()``.
 """

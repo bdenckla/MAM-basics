@@ -263,10 +263,17 @@ def test_no_plural_inflections_of_hebrew_names() -> None:
     Fix generators for generated pages. Yeivin's entire adaptation is exempt;
     quotes, code, Hebrew/transcription data, and explained local exceptions keep
     their wording. See doc/hebrew-name-plurals.md for coverage and limitations.
+
+    It also covers sheva-dagesh-editions/, a generated page that Ben moved out of
+    gh-pages before its first commit (2026-12-17, decision 289-5, A).
     """
     root = paths.repo_root()
     tracked = (
-        subprocess.check_output(git_command(root, "ls-files", "-z", "--", "gh-pages"))
+        subprocess.check_output(
+            git_command(
+                root, "ls-files", "-z", "--", "gh-pages", "sheva-dagesh-editions"
+            )
+        )
         .decode("utf-8")
         .split("\0")
     )

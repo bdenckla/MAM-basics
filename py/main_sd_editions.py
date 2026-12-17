@@ -36,6 +36,13 @@ Subcommands:
         <name>/confirm/selection.json, for Claude only, and confirm/sample.json, runs
         the tools with sheets on that sample into confirm/, and lists the word-editions
         not placed in confirm/not-placed.md.
+    export-comparison
+        Writes the full check's comparison, with the three later records that change
+        it, as a public extract, MAM-basics' sheva-dagesh-editions/sites.json; cuts a
+        crop of the scan for each site that does not agree in the same notation, where
+        the locator placed the word and Codex found the letter, into
+        sheva-dagesh-editions/img/ (``public_extract``); and renders the page,
+        sheva-dagesh-editions/index.html, from them (``comparison_page``).
 """
 
 import argparse
@@ -44,6 +51,7 @@ import sys
 
 from sd_editions import confirm
 from sd_editions import pilot
+from sd_editions import public_extract
 from sd_editions import sample
 
 
@@ -162,6 +170,12 @@ def _run_select(args):
     return 0
 
 
+def _run_export_comparison(_args):
+    summary = public_extract.export()
+    print(json.dumps(summary, ensure_ascii=False, indent=1))
+    return 0
+
+
 def build_parser():
     parser = argparse.ArgumentParser(description=__doc__.split("\n", 1)[0])
     subparsers = parser.add_subparsers(dest="subcommand", required=True)
@@ -188,6 +202,10 @@ def build_parser():
     select_parser.add_argument("name")
     select_parser.add_argument("--random", type=int, default=600)
     select_parser.add_argument("--seed", type=int, default=258)
+    subparsers.add_parser(
+        "export-comparison",
+        help="write the full check's comparison as a public extract, crops and a page",
+    )
     return parser
 
 
@@ -201,6 +219,7 @@ def main():
         "run": _run_run,
         "population": _run_population,
         "select": _run_select,
+        "export-comparison": _run_export_comparison,
     }[args.subcommand](args)
 
 

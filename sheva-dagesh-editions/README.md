@@ -1,0 +1,54 @@
+# The Sheva-dagesh sidecar compared with three printed editions
+
+This folder holds the full check of 2026-12-16 in public, git-tracked form. The check
+compared the [Sheva-dagesh sidecar](../Sheva-dagesh-sidecar/) with Koren, the Simanim
+Tanakh and the Simanim Tiqqun at 1,602 sites. A site is one letter of one of MAM's atoms,
+in one edition. At each site, Codex found the edition's mark on its scan, without being told
+the sidecar's. The page presents the comparison as recorded and judges no outcome.
+
+## Files
+
+| File | What it is |
+|---|---|
+| [`index.html`](index.html) | The page: a table of the 1,602 sites, with search, four filters (edition, outcome, shewa or dagesh, varika), sorting, MAM's atoms in Taamey D, and the crops. Open it from a clone. It takes `document.css` and Taamey D from `../gh-pages/` by relative paths, so it works offline, but GitHub shows only its source. |
+| [`sites.json`](sites.json) | The extract: one row for each site, with the three later records that change the check applied. Its `description` and `vocabulary` say what each field holds. |
+| `img/` | 655 crops of the scans, JPEG at quality 90. There is one at each site whose outcome is not agreement in the same notation, where the software placed the atom and Codex found the letter. A red bar above a crop marks the site's letter where Codex found the software's placement right. |
+| [`controls.js`](controls.js), [`style.css`](style.css) | The page's controls and stylesheet, authored by hand after `gh-pages/stress-helpers/`'s. |
+
+`DATA-LICENSES.md` gives the terms of each, in its `sheva-dagesh-editions/` rows. The crops
+remain each rights holder's.
+
+## Making it
+
+`py/main_sd_editions.py export-comparison` writes `sites.json`, `img/` and `index.html`, in
+that order. It is run by hand, from a full clone on a machine that has MAM-private and the
+scan archive:
+
+```powershell
+./.venv/Scripts/python.exe py/main_sd_editions.py export-comparison
+```
+
+It reads MAM-private's record of the check, `shadow/Sheva-dagesh-sidecar/full-check-2026-12-16/`,
+and the scans. `py/sd_editions/public_extract.py` writes the extract and the crops.
+`py/sd_editions/comparison_page.py` renders the page from them and reads nothing else. The
+mega does not run it, as `NOT_IN_MEGA` in `py/tests/test_mega_coverage.py` records. Rerun
+it after a change to the check's record, such as a decision about one of its sites, or to
+either module, and read the diff.
+
+This folder is not one of the repository's products in `py/product_scopes.py`. It is a
+study's record, as `morphhb-on-mam/` is.
+
+## Ben's decisions
+
+- 2026-12-17, session 287's decision 287-3, "287-3: A": a public extract and a searchable,
+  filterable page of the check's sites, as the stress-helper study has. The message that
+  raised it set the priority: "Right now the only goal is to get the comparison with other
+  editions into git-tracked form".
+- 2026-12-17, before anything was committed, Ben moved the page out of the published site:
+  "I'm getting cold feet about putting it in gh-pages... somewhere else in MAM-basics might
+  be okay". He then chose this folder, "289-5: A", with no link from the site's index.
+- The same day, "289-1: A": no crop at the 71 sites where Codex could not find the letter,
+  having found the software's placement wrong, since a crop there shows other words. Also
+  "289-2: A" for the title and the folder's name, "289-3: A" for the Simanim Tiqqun's credit
+  line, taken from its title page and copyright page, and "289-4: A" for the Outcome menu's
+  labels.
