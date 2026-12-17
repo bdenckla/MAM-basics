@@ -1,6 +1,7 @@
 # MAM for Sefaria's release of 2026-12-14: record
 
 State: executed 2026-12-16; release published 2026-12-14, and Sefaria checked against it in full
+Updates and later status: [mam-for-sefaria-release-record-2026-12-14-update.md](mam-for-sefaria-release-record-2026-12-14-update.md).
 
 Written by Claude (Opus 5.5) on 2026-12-16, New York time, in session 284 of Ben's commander's
 sequence, as section 6 of the runbook [Releasing MAM for Sefaria](mam-for-sefaria-release.md),
