@@ -177,6 +177,7 @@
         {"chapter": 35, "verse": 6, "path": [2, 6], "offset": 0, "form": "רֹד׈פָֽם"},
         {"chapter": 35, "verse": 7, "path": [2, 0], "offset": 14, "form": "טָֽמ׈נוּ"},
         {"chapter": 35, "verse": 7, "path": [2, 2], "offset": 9, "form": "חָפ׈רוּ"},
+        {"chapter": 35, "verse": 10, "path": [2, 14], "offset": 22, "form": "מִג׉ֹֽז׈לֽוֹ"},
         {"chapter": 35, "verse": 15, "path": [2, 2], "offset": 0, "form": "שָׂמ׈חוּ"},
         {"chapter": 35, "verse": 15, "path": [2, 8], "offset": 0, "form": "קָר׈עוּ"},
         {"chapter": 35, "verse": 18, "path": [2, 0, "tmpl_params", "1"], "offset": 0, "form": "אוֹד׈ךָ"},
