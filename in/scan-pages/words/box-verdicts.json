@@ -12,6 +12,9 @@
     {"edition": "koren", "page": "FA-Er-245.jpg", "slot": ["Ezra", 10, 8, 16], "verdict": "wrong", "note": "The box holds the next atom, the first of the line below; the atom stands alone on a short line."},
     {"edition": "koren", "page": "FA-Er-245.jpg", "slot": ["Ezra", 10, 9, 1], "verdict": "wrong", "note": "The box holds the next atom, with its maqaf and the start of the atom after it; the atom begins the line, at its right end."},
     {"edition": "koren", "page": "FC-1C-285.jpg", "slot": ["1Chronicles", 7, 18, 5], "verdict": "doubt", "note": "Koren has the atom as two words with a space between them; the box holds the first of them and the atom before it, joined to it by maqaf, and not the second."},
-    {"edition": "koren", "page": "FC-1C-317.jpg", "slot": ["1Chronicles", 29, 19, 8], "verdict": "doubt", "note": "The box takes in the atom, the atom before it and parts of words on the line above."}
+    {"edition": "koren", "page": "FC-1C-317.jpg", "slot": ["1Chronicles", 29, 19, 8], "verdict": "doubt", "note": "The box takes in the atom, the atom before it and parts of words on the line above."},
+    {"edition": "simanim-tanakh", "page": "B1-Js-0359.jpg", "slot": ["Joshua", 2, 22, 10], "verdict": "doubt", "note": "The box holds the line's first three atoms and only the first two letters of the atom, the line's fourth."},
+    {"edition": "simanim-tanakh", "page": "BD-2K-0622.jpg", "slot": ["2Kings", 6, 1, 1], "verdict": "wrong", "note": "The box holds the atom before it, the last atom of the verse before, with its sof pasuq; the atom is the next one, to its left on the same line."},
+    {"edition": "simanim-tanakh", "page": "D1-Ps-1094.jpg", "slot": ["Psalms", 117, 2, 8], "verdict": "wrong", "note": "The box holds the first atom of the next psalm, below the atom's line; the atom is on the last line of its psalm, joined by maqaf to the next atom."}
   ]
 }
