@@ -45,6 +45,8 @@ aleppo/aleppo-wiki/precursors/*.xlsx binary
 gh-pages/MAM-with-doc/misc/img/*.gif binary
 gh-pages/cairo1980/**/*.jpeg binary
 in/Tanach-26.0--UXLC-1.0--2020-04-01/Images/Background binary
+# Tesseract's Hebrew model for the word index's OCR pass (in/tessdata/README.md).
+in/tessdata/*.traineddata binary
 
 # Faithful Wikisource captures retain source-significant trailing spaces.
 in/mam-ws-special/*.mediawiki whitespace=-blank-at-eol

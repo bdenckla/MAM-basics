@@ -2015,6 +2015,13 @@ which that page headed "OCR checks every box, and flags where the two disagree."
   MAM-basics' Python environment, added in a commit of its own, and an agent settles each flag by
   eye.
 
+**Ben's answer to 295-5**, on the decision page of session 295 and its successors, in session
+295e at about 17:50 New York time on 2026-12-18, his whole message: "295-5 A". Added by session
+295e, which applies it here.
+
+- **295-5 A:** OCR's Hebrew model, tessdata_best's `heb.traineddata`, is tracked in MAM-basics as
+  `in/tessdata/heb.traineddata`, with its license and a README naming its source (5.7).
+
 **The end of Ben's review of the 71 sites**, in session 296g at 13:26 New York time on 2026-12-18,
 his whole message: "Oh wait, I see, to my pleasant surprise, that none of the 71 are now open, so
 I am done, since there are none I either need or want to review!" The commander copied it by
@@ -2458,8 +2465,9 @@ order, each box inside the image; a page with `error` or `ocr-error` has neither
 `requirements.txt` and `constraints.txt` from a commit of its own. Its Hebrew model is
 tessdata_best's `heb.traineddata`, 3.7 MB, Apache 2.0, Git blob `0fc27335` in
 tesseract-ocr/tessdata_best, where it is unchanged since 2017; the pass checks its SHA-256 at
-every run. The pass reads it from `in/tessdata/`; whether it is tracked there waits on Ben's
-answer to 295-5 (section 10), and until then a clone that runs `words` needs its own copy.
+every run. By Ben's 295-5 A of 2026-12-18 (section 1) it is tracked as
+`in/tessdata/heb.traineddata`, downloaded from tessdata_best's release 4.1.0, beside that
+repository's `LICENSE` and a README that gives its exact source; the pass reads it there.
 
 **Reruns.** A change to `words_ocr`, to tesserocr or to the model owes a rerun of every page with
 `words`, with the diff read, as a change to the locator does (5.2).
@@ -2577,7 +2585,7 @@ one-tracked-plan rule)".
 | A box the locator doubts is reported as doubtful | 296-2 A (Ben, 2026-12-17, section 1) | implemented: 5.1's doubtful boxes, 5.4's hints, the notice, the `verse-links` skill |
 | Measure Koren's lines against its verse numbers | 296-3 A (Ben, 2026-12-17, section 1) | not this plan's: session 296's measurement; nothing here changed for it |
 | OCR checks the locator's boxes, and flags where the two disagree | 296-8 A (Ben, 2026-12-18, section 1) | implemented: 5.7, with two rules found by looking at its flags; the three editions regenerated; section 11 |
-| Where OCR's Hebrew model lives | 295-5, from 296-8 A | unresolved: put to Ben on 2026-12-18; until he answers, the model is in no tracked file, and `words` needs a copy of it in `in/tessdata/` (5.7) |
+| Where OCR's Hebrew model lives | 295-5, from 296-8 A | implemented: tracked in `in/tessdata/`, with tessdata_best's `LICENSE` and a README (Ben's 295-5 A, 2026-12-18, section 1); 5.7 |
 | Genesis 33:4, atom 7, in the Simanim Tiqqun's qere font | session 306's finding of 2026-12-18 | implemented: the scan (`C038.jpg`, line 17) shows the atom in the qere font, and `tiqqun.type_spans` records it, with the commander's agreement of 2026-12-18, since the Sheva-dagesh comparison reads those spans; `words --page C038.jpg` rerun after it left that page's boxes unchanged |
 
 ### 11. What the execution measured
