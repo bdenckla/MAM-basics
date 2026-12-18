@@ -33,8 +33,9 @@ Item 7 of the ``verse-links`` skill's "Showing a verse or word in Ben's scanned 
 says where Koren has the marginal qere. Ben asked for this on 2026-12-17, answering session
 289's decision 289-6: "the hi-res indexing needs to be clear, if it has only indexed the
 Koren body text, that what it has indexed, in k/q cases, is the accented ketiv, not the
-pointed qere". Nobody has looked yet at what the Simanim Tanakh and the Simanim Tiqqun have
-at a ketiv/qere.
+pointed qere". Answering session 293's decision 293-2 later that day, Ben chose that no
+Koren box be redone and the marginal qere not be boxed: "293-2 A, redo nothing". Nobody has
+looked yet at what the Simanim Tanakh and the Simanim Tiqqun have at a ketiv/qere.
 """
 
 import math
