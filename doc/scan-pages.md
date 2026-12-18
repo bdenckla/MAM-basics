@@ -2395,6 +2395,56 @@ one-tracked-plan rule)".
 | Koren at a ketiv/qere: say what the box frames and where the pointed qere stands | Ben's answer to 289-6, point 2; Ben to session 288, 2026-12-17 (section 1) | active: 5.6 as revised by session 293, 5.1 `kq`, 5.3 rule 4, 5.4 crop margin |
 | Whether any Koren box is redone, or the marginal qere boxed | Ben's answer to 289-6, point 2 | decided: neither (Ben's 293-2 A, 2026-12-17, "redo nothing") |
 
+### 11. What the execution measured
+
+Dated observations of session 295, which executes this plan. They are counts from the word
+files as committed and from throwaway scripts in a gitignored scratch folder; nothing here
+regenerates them.
+
+**Step 4, 2026-12-17.** `words` ran over the three editions at `2fc0df8e`, one edition after
+another, in 66 minutes, 1.3 s a page; no page failed. The Simanim Tanakh's `C3-Ee-0923.jpg` was
+then rerun at `082bd3ce`, which writes a box outside its image as unplaced (5.1).
+
+| | Koren | Simanim Tanakh | Simanim Tiqqun |
+| --- | ---: | ---: | ---: |
+| Pages | 1,240 | 1,398 | 398 |
+| Slots | 305,451 | 305,451 | 118,935 |
+| Slots flagged `kq` | 1,233 | 1,233 | 237 |
+| Unplaced (of them `degenerate`) | 191 (0) | 223 (12) | 155 (1) |
+| Placed with a flag other than `kq`, or on a page with the cost flag | 8,358 | 7,460 | 16,046 |
+| Pages with the cost flag | 5 | 8 | 2 |
+
+1. **Reproduction.** On the 2,954 pages that the full check located (section 3, item 4), with
+   its 17 turned pages taken from its later run, every box has the full check's line, box and
+   locator flags, and the same atoms are unplaced: 297,871, 298,159 and 116,056 boxes, with
+   183, 199 and 111 unplaced. The exceptions are those this plan names: `C132.jpg`'s
+   zero-width box, now unplaced with `degenerate`; `C265.jpg`'s 17 earlier repeats, which now
+   have boxes of their own; and the page cost flag, which the locator added after the full run,
+   on 8 of these pages, 4 of Koren's and 4 of the Simanim Tanakh's.
+2. **Census.** Against Codex's census of 2026-11, the index's box centre lies outside the
+   census's line box for 17 of Koren's 16,495 atoms that have one, 11 of the 17 flagged, and for
+   5 of the Simanim Tanakh's 16,268, 3 flagged. It lies outside the census's word box for 59 of
+   Koren's 16,683, 22 flagged. So 6, 37 and 2 disagreements carry no flag, within the bound of
+   step 4. Session 295's script took as word boxes the census's "cached OCR crop" locators and
+   as line boxes any census box at least 2,000 px wide, and counts an atom outside when its
+   centre is outside any one of them; section 3, item 7's counts, made by session 288's own
+   selection, differ. Which side is right in each case is undetermined.
+3. **The 82 pages the full check never located** (33, 38 and 11) hold 17,240 slots, as section 3
+   counted: 75 of them unplaced (8, 24 and 43) and 1,123 placed with a flag (256, 309 and 558).
+   Seven have the cost flag. On Koren's `B1-Js-021.jpg`, Joshua 12's list of kings, which
+   stands in two columns, the locator's boxes stay in the right-hand column, so the words at
+   the far left have wrong boxes. On the Simanim Tanakh's `C3-Ee-0923.jpg`, the last page of
+   Ezekiel, the locator took a narrow column for two lines that run the page's full width and
+   drew ten boxes partly outside the image; they are now unplaced, with the page's other three
+   slots.
+4. **The page index** (`in/scan-pages/<edition>.json`, five files) is unchanged.
+5. **The locator does not read Koren's verse numbers.** Ben, on 2026-12-17, of the box for
+   Psalms 74:5 on Koren's page 39, one line above its word: "The marginal verse number
+   corresponds (or numbers plural correspond) to the verses that start on that line." The
+   locator aligns MAM's letters with the ink line by line and reads no verse number, so a
+   stretch of words can land on the wrong line, as there, where every box carries the `line`
+   flag.
+
 ## Scope beyond the five editions
 
 The Da'at Miqra subsection records the canonical holding for future work. The
