@@ -52834,6 +52834,18 @@
     "other_meteg_count": null
    },
    {
+    "bcv": "Ps35:10",
+    "hebrew": "מִגֹּֽזְלֽוֹ׃",
+    "transcription": "mig.gO.z^.!lO",
+    "qamats_variant": null,
+    "pattern": "AFR3",
+    "fine_pattern": "AFR3",
+    "accent_class": "disj",
+    "target_meteg": false,
+    "accent_on_target": null,
+    "other_meteg_count": 1
+   },
+   {
     "bcv": "Ps35:22",
     "hebrew": "אַֽל־תֶּחֱרַ֑שׁ",
     "transcription": "'al-te.x6.!rash",
@@ -72620,7 +72632,7 @@
    {
     "field": "fine_pattern",
     "value": "AFR3",
-    "count": 1655
+    "count": 1656
    },
    {
     "field": "fine_pattern",
@@ -72700,7 +72712,7 @@
    {
     "field": "other_meteg_count",
     "value": 1,
-    "count": 496
+    "count": 497
    },
    {
     "field": "other_meteg_count",
@@ -72743,7 +72755,7 @@
     "cwg": 9,
     "csg": 577,
     "dwg": 25,
-    "dsg": 1044
+    "dsg": 1045
    },
    "AFR4": {
     "cwg": 3,
