@@ -1874,7 +1874,9 @@ and Ben approved on 2026-12-17 (288-6 A), recorded here by session 295, which ex
 it, as its own section 9 asks. Two later changes, which session 295's brief applied
 before execution began, are folded in: section 5.6 is session 293's amended text, and
 the counts of Koren sites recorded as having the ketiv's letters follow Codex's recheck
-(section 3, item 6, and 5.5). The text is otherwise the approved plan's. What the
+(section 3, item 6, and 5.5). Ben's answers to session 293's 293-1 and 293-2, given while
+the execution ran, are folded in too (section 1, 5.6 and section 10). The text is otherwise
+the approved plan's. What the
 execution has done stands in the requirement ledger, section 10, and in
 [Status](#status); this document's State is unchanged.
 
@@ -1922,8 +1924,14 @@ either left or right depending on whether the page is the left or right page of 
 messages are whole in the commander's `.novc/commander-session/words/words-ben-289-6-raw-2026-12-17.txt`
 and in `words-ben-to-288-2026-12-17.txt` beside this plan in the shared notes folder.
 
-**Ben's answer to 293-2**, on session 293's decision page (whether any Koren box is redone or the
-marginal qere boxed), goes here too if it asks for either; until then 5.6 redoes nothing.
+**Ben's answers to 293-1 and 293-2**, on session 293's decision page, in session 293 at 20:27
+New York time on 2026-12-17: "293-1 A, both; 293-2 A, redo nothing". His message is whole in the
+commander's `.novc/commander-session/words/words-ben-293-answers-raw-2026-12-17.txt`.
+
+- **293-1 A:** "the hi-res indexing" means both the full check's word boxes and this plan's word
+  index, so the lesson stands in both places: the word locator's docstring and 5.6's notice.
+- **293-2 A:** no Koren box is redone and the marginal qere is not boxed. The index says what
+  each box frames.
 
 **Ben's answers to 288-1 to 288-6**, in session 288 at about 18:30 New York time on 2026-12-17,
 his whole message, with his link to a private page replaced by its title in square brackets:
@@ -2179,7 +2187,8 @@ while both run:
 Session 293 wrote this section's text in
 `koren-qere-293/plan-288-section-5.6-revision-2026-12-17.md` in the shared notes folder.
 Session 288 folded an earlier version into the plan before Ben approved it; this is 293's
-amended text, which the commander froze at 18:44 New York time on 2026-12-17. It says what
+amended text, which the commander froze at 18:44 New York time on 2026-12-17, with its last
+paragraph as session 293 amended it after Ben's answer to 293-2, at 20:27. It says what
 Koren's space at a word read but not written holds, and words its notice so that
 MAM-basics' prose lint accepts it.
 
@@ -2274,8 +2283,8 @@ atoms equal `scan_pages.text.book_atoms` in every verse of MAM's data.
 | Lines of ordinary ketiv/qere with ink in the outer margin beside them / without | 875 / 50 |
 | Lines of mater-lectionis ketiv/qere with a marginal qere | 0 of 123 (11 have other ink: 7 running heads, 4 other numerals) |
 
-**Not in this plan, unless Ben's 293-2 says otherwise:** boxing the marginal qere, and redoing
-any Koren box.
+**Not in this plan, by Ben's 293-2 A of 2026-12-17 ("redo nothing"):** boxing the marginal qere,
+and redoing any Koren box.
 
 ### 6. Steps
 
@@ -2381,7 +2390,7 @@ one-tracked-plan rule)".
 | Known-wrong boxes | quality record | active: 5.5, step 5 (288-4 A) |
 | Reconcile with the SD check's work on the 71 sites | Ben's further point on 288-4 | active: 5.5, step 5 |
 | Koren at a ketiv/qere: say what the box frames and where the pointed qere stands | Ben's answer to 289-6, point 2; Ben to session 288, 2026-12-17 (section 1) | active: 5.6 as revised by session 293, 5.1 `kq`, 5.3 rule 4, 5.4 crop margin |
-| Whether any Koren box is redone, or the marginal qere boxed | Ben's answer to 289-6, point 2 | unresolved: 293-2 (session 293's decision page); until answered, nothing is redone or boxed |
+| Whether any Koren box is redone, or the marginal qere boxed | Ben's answer to 289-6, point 2 | decided: neither (Ben's 293-2 A, 2026-12-17, "redo nothing") |
 
 ## Scope beyond the five editions
 
