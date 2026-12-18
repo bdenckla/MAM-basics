@@ -170,3 +170,7 @@ study's record, as `morphhb-on-mam/` is.
   review", its adjustment is `decision-296-6`, and it gives the software's line only where
   the atom is on that line: 25 rows keep their line and 33 give none. No site is left where
   Codex could not find the letter, and no site in the comparison is undetermined.
+- The same day, answering session 308's decision page, "308-1 A": the outcome "undetermined",
+  which no site has after the tenth later record, stays in the extract and on the page, with
+  its count of 0. The question was whether to drop it, as "292-3: A" dropped the outcome for
+  the ketiv's letters once no site had it.
