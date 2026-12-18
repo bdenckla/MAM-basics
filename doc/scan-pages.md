@@ -2072,7 +2072,7 @@ it relies on in step 4.
    decision, 2026-08-07: no page error is ever acceptable", says the line and column fields are
    "deliberately out of scope here, at least for now". This plan lifts that for three editions.
    The only finer entries today are the Simanim Tiqqun's `tiqqun.type_spans`, 7 atoms in its qere
-   font.
+   font (8 since Genesis 33:4's seventh was added on 2026-12-18; section 10).
 2. **The full check's word records** are tracked in MAM-private, added by `5a3c5dd7`:
    `shadow/Sheva-dagesh-sidecar/full-check-2026-12-16/page-words-koren.jsonl`, `-simtan`,
    `-simtiq` (27.5, 27.5 and 11.3 MB). **The best record** is those three files with the 17 pages
@@ -2578,7 +2578,7 @@ one-tracked-plan rule)".
 | Measure Koren's lines against its verse numbers | 296-3 A (Ben, 2026-12-17, section 1) | not this plan's: session 296's measurement; nothing here changed for it |
 | OCR checks the locator's boxes, and flags where the two disagree | 296-8 A (Ben, 2026-12-18, section 1) | implemented: 5.7, with two rules found by looking at its flags; the three editions regenerated; section 11 |
 | Where OCR's Hebrew model lives | 295-5, from 296-8 A | unresolved: put to Ben on 2026-12-18; until he answers, the model is in no tracked file, and `words` needs a copy of it in `in/tessdata/` (5.7) |
-| Genesis 33:4, atom 7, in the Simanim Tiqqun's qere font | session 306's finding of 2026-12-18 | unresolved: the scan (`C038.jpg`, line 17) shows the atom in the qere font, which `tiqqun.type_spans` lacks; the span waits on word from the commander, since the Sheva-dagesh comparison reads those spans |
+| Genesis 33:4, atom 7, in the Simanim Tiqqun's qere font | session 306's finding of 2026-12-18 | implemented: the scan (`C038.jpg`, line 17) shows the atom in the qere font, and `tiqqun.type_spans` records it, with the commander's agreement of 2026-12-18, since the Sheva-dagesh comparison reads those spans; `words --page C038.jpg` rerun after it left that page's boxes unchanged |
 
 ### 11. What the execution measured
 
