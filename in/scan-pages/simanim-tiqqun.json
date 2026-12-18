@@ -11325,6 +11325,21 @@
     },
     "type_spans": [
       {
+        "page": "C038.jpg",
+        "bkid": "Genesis",
+        "start": [
+          33,
+          4,
+          7
+        ],
+        "stop": [
+          33,
+          4,
+          7
+        ],
+        "kind": "qere font"
+      },
+      {
         "page": "C079.jpg",
         "bkid": "Exodus",
         "start": [
