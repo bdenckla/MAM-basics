@@ -143,6 +143,27 @@ in Latin text beside it: a row label, a note or a column. A link on pointed Hebr
 already do. Ben, 2026-11-14, of a dotted underline under a CLC form on a local stack page:
 “You can't use underlining with pointed hebrew, come on. it makes it unreadable.”
 
+## No bold on pointed Hebrew
+
+Never draw pointed Hebrew in bold unless its font has a bold face of its own. Taamey D has none, so
+a browser asked for bold Taamey D fakes one by thickening every glyph, points and accents included,
+and the thickened marks crowd one another and the letters. Bold reaches a pointed run without anyone
+asking for it: from a heading, a `th`, `<strong>` or `<b>`, or a stylesheet rule that gives a cell,
+a caption or a class a heavier weight. So the rule that sets pointed Hebrew's font also sets
+`font-weight: normal`, which no inherited weight overrides, and `font-synthesis: none`, which keeps
+the browser from faking bold wherever a weight still gets through. Where bold would have marked
+something, such as a lemma or the letter at issue, mark it by color or by a Latin label beside it,
+never by weight. Software that draws the text itself, such as an image renderer, draws pointed
+Hebrew in the font's regular face and does not embolden it.
+
+Ben, 2026-12-18, of four examples of the letter bet that a review page drew bold, since a table
+rule gave its legend's cells a weight of 600: “NEVER show pointed Hebrew in bold unless
+the font explicitly supports a bold variant, which Taamey D does not. Synthetic bold typically has
+bad results.” Until then the rule lived only in two stylesheets, each for its own pages:
+`py/mb_misc/styles_authored.css` gives pointed Hebrew in a heading normal weight, after an
+instruction of Ben's of 2026-08-31 that its comment paraphrases, and `gh-pages/wlc/style.css` colors
+a lemma from the Simanim Tiqqun's page 246 instead of making it bold.
+
 ## Compared forms are stacked
 
 When a page invites its reader to compare two or more pointed forms, such as a transcription's
