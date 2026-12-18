@@ -38,6 +38,10 @@ DOCUMENTATION_TARGETS = {
         ROOT / "evr-ii-b-55" / "README.md",
         "## Consumer guide",
     ),
+    notice.WORD_INDEX_DOCUMENTATION: (
+        ROOT / "doc" / "scan-pages.md",
+        "## Word-level index of Koren, the Simanim Tanakh and the Simanim Tiqqun",
+    ),
 }
 NARPAS_DOCUMENTATION_TARGETS = (
     ROOT / "MAM-parsed" / "README.md",
@@ -106,6 +110,7 @@ def _assert_documentation_targets():
         notice.ALEPPO_INDEX_DOCUMENTATION,
         notice.CAMBRIDGE_INDEX_DOCUMENTATION,
         notice.EVR_INDEX_DOCUMENTATION,
+        notice.WORD_INDEX_DOCUMENTATION,
     }
     for url, (path, anchor_text) in DOCUMENTATION_TARGETS.items():
         assert path.is_file(), f"{url}: maintained local target is missing: {path}"

@@ -15,6 +15,11 @@ Subcommands:
     census
         census <edition> <book> <edge-json> adopts a whole book's observed
         edges after phrase and contiguity checks.
+    words
+        words <edition> [--page FILE ...] runs the word locator over every page of
+        Koren, the Simanim Tanakh or the Simanim Tiqqun that has a page record, or
+        only over the pages named, and writes in/scan-pages/words/<edition>.jsonl,
+        keeping the other pages' lines. Reads the scans; about 2.6 s a page.
 """
 
 import argparse
@@ -28,6 +33,7 @@ from scan_pages import census
 from scan_pages import editions
 from scan_pages import index_io
 from scan_pages import lookup
+from scan_pages import words
 from mb_cmn import bib_locales
 
 
@@ -53,10 +59,23 @@ def _run_check(_args):
     counts = check.check_all(density_warnings=density_warnings)
     for warning in density_warnings:
         print(f"  density advisory: {warning}")
+    for edition, tally in counts["words"].items():
+        print(
+            f"  word index {edition}: {tally['pages']} of {tally['recorded']} pages with"
+            f" a page record, {tally['slots']} slots checked, {tally['unplaced']}"
+            " unplaced"
+        )
     print(
         f"check: {counts['editions']} editions, {counts['pages']} pages re-classified,"
         f" {counts['recs']} recs, {counts['segments']} segments. No problems."
     )
+
+
+def _run_words(args):
+    # The locator needs numpy and the scans, which no other subcommand does.
+    from scan_pages import words_locate  # pylint: disable=import-outside-toplevel
+
+    return 1 if words_locate.run(args.edition, args.page) else 0
 
 
 def _run_lookup(args):
@@ -130,6 +149,11 @@ def build_parser():
     census_parser.add_argument("edition", choices=editions.ALL_EDITION_IDS)
     census_parser.add_argument("book", choices=bib_locales.ALL_BK39_IDS)
     census_parser.add_argument("edges")
+    words_parser = subparsers.add_parser(
+        "words", help="locate every word of an edition's pages on its scans"
+    )
+    words_parser.add_argument("edition", choices=words.WORD_EDITIONS)
+    words_parser.add_argument("--page", action="append", help="a scan's file name")
     return parser
 
 
@@ -142,6 +166,7 @@ def main():
         "check": _run_check,
         "lookup": _run_lookup,
         "census": _run_census,
+        "words": _run_words,
     }[args.subcommand](args)
 
 

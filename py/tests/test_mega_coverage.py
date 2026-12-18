@@ -467,6 +467,15 @@ NOT_IN_MEGA: dict[str, str] = {
         "Answers an interactive query with local scan links. See doc/scan-pages.md,"
         " Decisions and Phase 1 pilot."
     ),
+    "py/main_scan_pages.py words": (
+        "Ben's answer to session 288's decision 288-2, 2026-12-17, \"288-2 A\": it"
+        " reads the personal scan archive, which is on no other machine, and takes"
+        " about 2.2 hours for the three editions. A refresh of MAM's text is exempt"
+        " from the hand-run rerun rule; a change to the word locator or to a scan owes"
+        " a rerun, with words --page, of the pages it affects, with the diff read. See"
+        " doc/scan-pages.md, 'Word-level index of Koren, the Simanim Tanakh and the"
+        " Simanim Tiqqun', 5.2."
+    ),
     "py/main_sd_editions.py check-pilot": (
         "Claude-written proposal, not yet reviewed by Ben: it reads the personal scan"
         " archive and MAM-private's first print pilot, and writes nothing.  Recorded in"

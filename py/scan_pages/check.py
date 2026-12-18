@@ -34,6 +34,7 @@ from scan_pages import census
 from scan_pages import decalogue
 from scan_pages import text
 from scan_pages import tiqqun
+from scan_pages import words
 
 
 class CheckError(Exception):
@@ -308,6 +309,8 @@ def check_all(*, density_warnings=None):
             except (ValueError, KeyError, TypeError) as error:
                 problems.append(f"{edition_id}: {error}")
         counts["editions"] += 1
+    # The word index of Koren, the Simanim Tanakh and the Simanim Tiqqun (scan_pages.words).
+    counts["words"] = words.check_word_files(books, problems)
     if problems:
         raise CheckError(
             f"{len(problems)} problems in the scan-pages index:\n  "
