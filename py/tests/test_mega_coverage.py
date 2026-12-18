@@ -474,7 +474,9 @@ NOT_IN_MEGA: dict[str, str] = {
         " from the hand-run rerun rule; a change to the word locator or to a scan owes"
         " a rerun, with words --page, of the pages it affects, with the diff read. See"
         " doc/scan-pages.md, 'Word-level index of Koren, the Simanim Tanakh and the"
-        " Simanim Tiqqun', 5.2."
+        " Simanim Tiqqun', 5.2. Since Ben's 296-8 A of 2026-12-18 it also runs OCR on"
+        " every page, and took 65 minutes with the three editions run at once; a change"
+        " to the OCR pass, to tesserocr or to its model owes a rerun of every page (5.7)."
     ),
     "py/main_scan_pages.py crops": (
         "Answers an interactive query with crops of the personal scans, written to a"

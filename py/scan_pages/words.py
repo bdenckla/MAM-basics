@@ -378,11 +378,7 @@ def _check_ocr(where, page, rows, problems):
 def _check_page(edition, page, expected, rotation, verdicts, problems):
     """Lint one page's line; return (slots, unplaced, verdict keys found)."""
     where = f"{edition} {page['page']}"
-    # A page line written before the OCR pass (Ben's 296-8 A) has no ocr_boxes and no OCR
-    # code; the editions are regenerated one at a time.
-    checked_by_ocr = "ocr_boxes" in page
-    keys = set(PAGE_KEYS) if checked_by_ocr else set(PAGE_KEYS) - {"ocr_boxes"}
-    if set(page) != {*keys, "slots"}:
+    if set(page) != {*PAGE_KEYS, "slots"}:
         problems.append(f"{where}: keys {sorted(page)}")
         return 0, 0, set()
     flags = page["page_flags"]
@@ -393,7 +389,6 @@ def _check_page(edition, page, expected, rotation, verdicts, problems):
         or not set(flags) <= set(PAGE_FLAGS)
         or len(set(flags)) != len(flags)
         or (failed and any(page[k] is not None for k in ("size", "column", "lines")))
-        or (not checked_by_ocr and set(flags) & {OCR_LINE, OCR_ERROR})
     ):
         problems.append(f"{where}: bad rotation, page flags or error record")
         return 0, 0, set()
@@ -403,10 +398,7 @@ def _check_page(edition, page, expected, rotation, verdicts, problems):
     ]:
         problems.append(f"{where}: its slots are not the page index's, in order")
         return len(rows), 0, set()
-    if checked_by_ocr:
-        _check_ocr(where, page, rows, problems)
-    elif any(len(row) == 10 and OCR in row[9] for row in rows):
-        problems.append(f"{where}: a slot has 'ocr' on a page with no ocr_boxes")
+    _check_ocr(where, page, rows, problems)
     if not failed:
         (width, height), (left, right), lines = (
             page["size"],
@@ -429,6 +421,9 @@ def _check_page(edition, page, expected, rotation, verdicts, problems):
             continue
         if (KQ in codes) != slot["kq"]:
             problems.append(f"{say}: 'kq' differs from the slot's ketiv/qere flag")
+        if edition == editions.SIMANIM_TANAKH and {KQ, OCR} <= set(codes):
+            # words_ocr.checked: OCR leaves the Simanim Tanakh's ketiv/qere alone.
+            problems.append(f"{say}: 'ocr' at a ketiv/qere of the Simanim Tanakh")
         key = edition, page["page"], atom, repeats[atom]
         verdict = verdicts.get(key)
         if verdict is not None:
@@ -467,8 +462,9 @@ def check_word_files(books, problems):
     its slots are the page index's (``Slots.page_slots``), in order; each placed box lies in
     the image and in the page's column, every box on a line has that line's y0 and y1, and
     lines never decrease along the slots; 'kq' marks exactly the slots drawn from a
-    ketiv/qere; and the verdict codes are exactly box-verdicts.json's, each of whose
-    entries names a slot that exists.
+    ketiv/qere; every page has been checked by OCR, its ocr_boxes naming exactly the slots
+    with 'ocr', and no ketiv/qere of the Simanim Tanakh has 'ocr'; and the verdict codes
+    are exactly box-verdicts.json's, each of whose entries names a slot that exists.
     """
     slots = Slots(books)
     try:

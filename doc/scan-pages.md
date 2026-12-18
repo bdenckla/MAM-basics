@@ -46,7 +46,7 @@ dashed in orange and shows its word's line with two lines above and two below, s
 may be on any of them. Where OCR put the word elsewhere (the code `ocr`), `crops` also takes in
 OCR's box and outlines it dashed in blue, another hint.
 `words` regenerates an edition's word file from the scans, with the word locator and then OCR,
-which checks each box, about 2 to 4 s a page.
+which checks each box, about 3 to 5 s a page with the three editions run at once.
 
 ```powershell
 ./.venv/Scripts/python.exe py/main_scan_pages.py crops Exodus 39:11 --out .novc/crops-exodus-39-11
@@ -208,6 +208,14 @@ The entries below describe the dated state of the research branch and catalogs.
 - 2026-11-14, the local main integration adopts the finished five-edition
   indexes, named lookups, inventory refresh and density review. See
   [Local main integration](#local-main-integration-2026-11-14).
+- 2026-12-17 to 2026-12-18, sessions 295 to 295e of the commander for Claude's forests:
+  **the word-level index of Koren, the Simanim Tanakh and the Simanim Tiqqun is built and in
+  use.** All seven steps of its plan ran: the `words` generator and its lint, the three
+  editions' word files, the `crops` consumer and the `verse-links` skill's section, 65 box
+  verdicts, and, for Ben's 296-8 A, a second pass in which OCR checks every page's boxes.
+  See [Word-level index of Koren, the Simanim Tanakh and the Simanim
+  Tiqqun](#word-level-index-of-koren-the-simanim-tanakh-and-the-simanim-tiqqun), sections 10
+  and 11.
 
 ## Codex entry indexes
 
@@ -2439,8 +2447,9 @@ names the OCR engine, its binding and its model. Under 296-2 A, `ocr` makes a bo
 hint too, never a find: an agent settles each flag by eye when it looks at the word, and a box
 verdict (5.5) can record what it saw.
 
-**The lint** (5.3) adds: `ocr_boxes` names exactly the slots with `ocr`, in order, each box
-inside the image, and a page with `error` or `ocr-error` has neither `ocr` nor `ocr-line`.
+**The lint** (5.3) adds: every page has `ocr_boxes`, which names exactly the slots with `ocr`, in
+order, each box inside the image; a page with `error` or `ocr-error` has neither `ocr` nor
+`ocr-line`; and no slot of the Simanim Tanakh with `kq` has `ocr`.
 
 **The consumer** (5.4): `word_places` gives a slot with `ocr` its OCR box as `ocr_hint`, and
 `crops` takes it into the crop, outlined dashed in blue.
@@ -2449,7 +2458,8 @@ inside the image, and a page with `error` or `ocr-error` has neither `ocr` nor `
 `requirements.txt` and `constraints.txt` from a commit of its own. Its Hebrew model is
 tessdata_best's `heb.traineddata`, 3.7 MB, Apache 2.0, Git blob `0fc27335` in
 tesseract-ocr/tessdata_best, where it is unchanged since 2017; the pass checks its SHA-256 at
-every run.
+every run. The pass reads it from `in/tessdata/`; whether it is tracked there waits on Ben's
+answer to 295-5 (section 10), and until then a clone that runs `words` needs its own copy.
 
 **Reruns.** A change to `words_ocr`, to tesserocr or to the model owes a rerun of every page with
 `words`, with the diff read, as a change to the locator does (5.2).
@@ -2546,22 +2556,29 @@ one-tracked-plan rule)".
 
 | Requirement | Source | State |
 | --- | --- | --- |
-| What a record holds | 287-1 A | active: 5.1 |
-| Which repository | 287-1 A | active: MAM-basics, regenerated from the scans (288-1 A); 5.1, 5.2 |
-| Size | 287-1 A | active: section 3 item 10, 5.1 |
-| Checks: slot lint and census comparison | 287-1 A | active: 5.3, step 4; the census as a one-time comparison (288-5 A) |
+| What a record holds | 287-1 A | implemented: 5.1 |
+| Which repository | 287-1 A | implemented: MAM-basics, regenerated from the scans (288-1 A); 5.1, 5.2 |
+| Size | 287-1 A | implemented: section 3 item 10, 5.1 |
+| Checks: slot lint and census comparison | 287-1 A | implemented: 5.3; the census compared once (288-5 A), section 11, step 4 |
 | Whether to rebuild the lost join files | 287-1 A | superseded: not rebuilt (288-5 A) |
-| The gaps: unrecorded pages and the 17 turned pages | 287-1 A | active: step 4 regenerates all pages; turned pages as scanned now |
-| How flags and the qere font show | 287-1 A | active: 5.1 flags; the qere font stays in `tiqqun.type_spans`, joined by atom |
-| How the lookup uses it | 287-1 A | active: 5.4, step 6 (288-3 A) |
-| Rerun obligation | AGENTS.md hand-run rule | active: refreshes of MAM's text exempt (288-2 A); 5.2 |
-| Known-wrong boxes | quality record | active: 5.5, step 5 (288-4 A) |
-| Reconcile with the SD check's work on the 71 sites | Ben's further point on 288-4 | active: 5.5, step 5 |
-| Koren at a ketiv/qere: say what the box frames and where the pointed qere stands | Ben's answer to 289-6, point 2; Ben to session 288, 2026-12-17 (section 1) | active: 5.6 as revised by session 293, 5.1 `kq`, 5.3 rule 4, 5.4 crop margin |
+| The gaps: unrecorded pages and the 17 turned pages | 287-1 A | implemented: step 4 regenerated all pages; turned pages as scanned now |
+| How flags and the qere font show | 287-1 A | implemented: 5.1 flags; the qere font stays in `tiqqun.type_spans`, joined by atom |
+| How the lookup uses it | 287-1 A | implemented: 5.4, step 6 (288-3 A) |
+| Rerun obligation | AGENTS.md hand-run rule | implemented: refreshes of MAM's text exempt (288-2 A); 5.2, 5.7, and `words`' entry in `NOT_IN_MEGA` |
+| Known-wrong boxes | quality record | implemented: 65 box verdicts (5.5, 288-4 A); section 11, step 5 |
+| Reconcile with the SD check's work on the 71 sites | Ben's further point on 288-4 | implemented: step 5 looked at the 67 places that Ben's review of the 71 sites gives (section 11) |
+| Koren at a ketiv/qere: say what the box frames and where the pointed qere stands | Ben's answer to 289-6, point 2; Ben to session 288, 2026-12-17 (section 1) | implemented: 5.6 as revised by session 293, 5.1 `kq`, 5.3 rule 4, 5.4 crop margin |
 | Whether any Koren box is redone, or the marginal qere boxed | Ben's answer to 289-6, point 2 | decided: neither (Ben's 293-2 A, 2026-12-17, "redo nothing") |
 | What the Simanim Tanakh's notice says at a ketiv/qere | 295-3, from step 6's trial crops | implemented: the five places looked at (Ben's 295-3 A, 2026-12-18); 5.6 |
 | That Koren's marginal qere can differ in its letters from MAM's qere | 295-4, from session 297's finding at Joshua 18:19 | implemented: a bullet in item 7 of the `verse-links` skill's section (Ben's 295-4 A, 2026-12-18); 5.4 |
 | The Simanim Tanakh's Psalms: the wide he, the lines with only "hallelujah", printed page 1097 | 296-7 A (Ben, 2026-12-18, section 1) | implemented: the locator changed for the Simanim Tanakh alone, and its 73 changed pages rerun; section 11 |
+| The lesson that a Koren box at a ketiv/qere frames the accented ketiv, in both places | 293-1 A (Ben, 2026-12-17, section 1) | implemented: the word locator's docstring and 5.6's notice |
+| Koren's verse numbers, and where the Simanim editions have theirs | 296-1 A (Ben, 2026-12-17, section 1) | implemented: item 8 of the `verse-links` skill's section (5.4) |
+| A box the locator doubts is reported as doubtful | 296-2 A (Ben, 2026-12-17, section 1) | implemented: 5.1's doubtful boxes, 5.4's hints, the notice, the `verse-links` skill |
+| Measure Koren's lines against its verse numbers | 296-3 A (Ben, 2026-12-17, section 1) | not this plan's: session 296's measurement; nothing here changed for it |
+| OCR checks the locator's boxes, and flags where the two disagree | 296-8 A (Ben, 2026-12-18, section 1) | implemented: 5.7, with two rules found by looking at its flags; the three editions regenerated; section 11 |
+| Where OCR's Hebrew model lives | 295-5, from 296-8 A | unresolved: put to Ben on 2026-12-18; until he answers, the model is in no tracked file, and `words` needs a copy of it in `in/tessdata/` (5.7) |
+| Genesis 33:4, atom 7, in the Simanim Tiqqun's qere font | session 306's finding of 2026-12-18 | unresolved: the scan (`C038.jpg`, line 17) shows the atom in the qere font, which `tiqqun.type_spans` lacks; the span waits on word from the commander, since the Sheva-dagesh comparison reads those spans |
 
 ### 11. What the execution measured
 
@@ -2672,6 +2689,72 @@ and the Simanim Tiqqun's boxes are as before.
 6. **Not carried over.** In a trial on the Simanim Tiqqun's first 49 pages, the same rescue
    changed 6 pages, and on 4 of them more boxes were doubtful than before, 92 against 23 on
    `C007.jpg`; so it stays the Simanim Tanakh's alone.
+
+**296-8 A, 2026-12-18.** Session 295e added OCR beside the word locator for Ben's 296-8 A
+(section 1, 5.7) and regenerated the three editions with it at `0d46e109`, the three runs at
+once, in 65 minutes: 3.2 s a page for Koren, 2.7 s for the Simanim Tanakh and 4.9 s for the
+Simanim Tiqqun. No page failed, and OCR failed on none.
+
+1. **The dry run and the two rules.** Before the code was committed, a scratch script ran the
+   pass over all 3,036 pages beside the boxes as committed, and flagged 5,010 slots. Subagents
+   of session 295e looked at tiles of samples of the flags on boxes that the locator did not
+   doubt, each tile showing both boxes, and judged each box by what it holds.
+   1. Of 20 flags drawn from those where fewer than half of the atom's letters matched MAM's
+      exactly, OCR's box was on the atom at 1 and the locator's at 17, mostly where OCR put the
+      atom on a word of the Simanim Tiqqun's notes or headings. Of 15 where only one letter of
+      a two-letter atom matched, OCR's box was on the atom at 3 and the locator's at 11. Hence
+      `words_ocr.strong`.
+   2. A random sample of 45 flags, 15 from each edition, held 5 at a ketiv/qere of the Simanim
+      Tanakh; at all 5, OCR's box was on the grey unpointed ketiv and the locator's on the
+      pointed qere. Hence `words_ocr.checked`.
+   3. Of the 20 flags of that sample that both rules keep, the locator's box was on the atom at
+      9 and not at 11: OCR's alone was on it at 7, and neither at 4. At 9 of the 11 the
+      locator's box still took in part of the atom, as where it holds a dalet's stem without
+      its roof.
+2. **What the pass flags.** The regenerated files have exactly the dry run's 3,658 flags under
+   both rules. Every page's lines, boxes and locator codes are as before, as a scratch script
+   checked.
+
+   | | Koren | Simanim Tanakh | Simanim Tiqqun |
+   | --- | ---: | ---: | ---: |
+   | Slots with `ocr` | 813 | 656 | 2,189 |
+   | of them on a box the locator did not doubt | 342 | 313 | 655 |
+   | on a box the locator doubted | 293 | 244 | 1,385 |
+   | on a slot the locator left unplaced | 178 | 99 | 149 |
+   | Pages with `ocr-line` | 52 | 71 | 112 |
+   | Doubtful boxes before the pass and the box verdicts | 8,358 | 6,352 | 16,046 |
+   | Doubtful boxes after | 8,701 | 6,665 | 16,701 |
+
+3. **The lines without a box.** On many of the Simanim Tiqqun's 112 pages with `ocr-line`,
+   such as `C014.jpg`, `C018.jpg` and `C063.jpg`, OCR placed the atoms of the last text lines
+   there, while the locator put them in the notes at the foot of the page. On Koren's page 36
+   (`A1-G-036.jpg`), the last atom of Genesis 25 stands alone on a short line; the locator
+   left it unplaced, and OCR found it there.
+4. **What OCR finds among the known-wrong boxes.** 56 of the 65 slots with a box verdict (step
+   5, below) have `ocr`. 24 of the 65 boxes were sure before, 2 of Koren's and 22 of the
+   Simanim Tiqqun's, and OCR flags 23 of those 24.
+
+**Step 5, 2026-12-18.** Session 295e and its subagents looked at 201 boxes on tiles cut from
+the scans, 104 of Koren's, 39 of the Simanim Tanakh's and 58 of the Simanim Tiqqun's, each
+named by one or more of these: Codex's 142 tiles judged wrong or unsure off the upside-down
+pages; the census disagreements without a flag (37 word and 8 line disagreements, step 4); the
+67 places that Ben's review of the 71 sites gives; the 20 places where session 296g's trial
+found OCR and the locator apart; and two single boxes that earlier sessions found wrong, one of
+them the Numbers 23:27 box on `C183.jpg` (5.5).
+
+1. **What the scan shows.** 136 boxes hold their atom, 2 of them with a little more. 56 hold
+   none of it, or almost none, and 9 hold only part of it, or take in much else with it. At the
+   67 places of Ben's review, every look agreed with the place found there by eye.
+2. **The verdicts.** `box-verdicts.json` records the 65, each with a note of what the box
+   holds: Koren's 12 (7 wrong, 5 doubtful), the Simanim Tanakh's 3 (2 wrong, 1 doubtful) and
+   the Simanim Tiqqun's 50 (47 wrong, 3 doubtful). `words` adds their codes.
+3. **Where the wrong boxes are.** Of the Simanim Tiqqun's 47, 15 are on the notes at the foot
+   of the page, 6 on the small note of the qere of the divine name beside the atom, 2 on a
+   boxed label or a note in smaller type, 15 on another line of the text, two to five lines
+   away as a rule, and 9 on another word of the atom's line. Koren's 7 and the Simanim
+   Tanakh's 2 are on another line or another word of the same line.
+4. **Koren's ketiv/qere.** The 49 of Koren's boxes with `kq` among Codex's tiles all frame the
+   accented ketiv (5.6), so none has a verdict, as 5.5 foresaw.
 
 ## Scope beyond the five editions
 
