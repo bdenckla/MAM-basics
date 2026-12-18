@@ -1,4 +1,17 @@
 {
   "description": "Box verdicts for the word index of Koren, the Simanim Tanakh and the Simanim Tiqqun (doc/scan-pages.md, 'Word-level index of Koren, the Simanim Tanakh and the Simanim Tiqqun', 5.5). Each entry names a slot of a word file, {edition, page, slot: [bkid, chapter, verse, atom], verdict, note}, with repeat: 2 for the second slot of an atom that a page has twice; verdict is 'wrong' or 'doubt', judged by looking at the scan, and note says what the scan shows there. A wrong box is kept and flagged, not redrawn. py/main_scan_pages.py words adds the verdict's code to the slot's flags.",
-  "verdicts": []
+  "verdicts": [
+    {"edition": "koren", "page": "A2-E-099.jpg", "slot": ["Exodus", 11, 7, 12], "verdict": "wrong", "note": "The box holds the last word of a line three lines above the atom's line, at its left end."},
+    {"edition": "koren", "page": "A2-E-099.jpg", "slot": ["Exodus", 11, 8, 1], "verdict": "wrong", "note": "The box takes in the left ends of the two lines two and three lines above the atom's line."},
+    {"edition": "koren", "page": "A3-L-193.jpg", "slot": ["Levit", 25, 4, 9], "verdict": "wrong", "note": "The box holds a word four atoms before the atom, on the same line."},
+    {"edition": "koren", "page": "A3-L-193.jpg", "slot": ["Levit", 25, 6, 9], "verdict": "doubt", "note": "The box spans two lines: the atom and most of the atom before it, and two words of the line above."},
+    {"edition": "koren", "page": "A3-L-193.jpg", "slot": ["Levit", 25, 6, 10], "verdict": "doubt", "note": "The box spans the left ends of two lines: most of the atom, the next atom, which ends the line, and the last words of the line above."},
+    {"edition": "koren", "page": "A3-L-193.jpg", "slot": ["Levit", 25, 12, 9], "verdict": "wrong", "note": "The box holds the two or three atoms before the atom, on the same line; the atom stands just to its left."},
+    {"edition": "koren", "page": "D1-Ps-039.jpg", "slot": ["Psalms", 73, 13, 1], "verdict": "doubt", "note": "The box holds the atom's first letter and only the edge of its second."},
+    {"edition": "koren", "page": "D1-Ps-039.jpg", "slot": ["Psalms", 74, 5, 4], "verdict": "wrong", "note": "The box is on the line above the atom's line, on part of a word of the verse before; the atom is joined by maqaf to the next atom."},
+    {"edition": "koren", "page": "FA-Er-245.jpg", "slot": ["Ezra", 10, 8, 16], "verdict": "wrong", "note": "The box holds the next atom, the first of the line below; the atom stands alone on a short line."},
+    {"edition": "koren", "page": "FA-Er-245.jpg", "slot": ["Ezra", 10, 9, 1], "verdict": "wrong", "note": "The box holds the next atom, with its maqaf and the start of the atom after it; the atom begins the line, at its right end."},
+    {"edition": "koren", "page": "FC-1C-285.jpg", "slot": ["1Chronicles", 7, 18, 5], "verdict": "doubt", "note": "Koren has the atom as two words with a space between them; the box holds the first of them and the atom before it, joined to it by maqaf, and not the second."},
+    {"edition": "koren", "page": "FC-1C-317.jpg", "slot": ["1Chronicles", 29, 19, 8], "verdict": "doubt", "note": "The box takes in the atom, the atom before it and parts of words on the line above."}
+  ]
 }
