@@ -127,6 +127,45 @@ same test checks Ben's policy at every entry: no entry may mark a varika shewa
 resting. A loosening of the policy, which its words allow, changes that check
 too.
 
+## The resting shewa at Isaiah 53:12
+
+Until 2026-12-18 an entry gave the atom חֵטְא at Isaiah 53:12, path [2, 0], offset
+148, a vocal shewa on its tet. MAM's data joins the atom by a maqaf to the next.
+That vocal shewa was the entry's one distinction: the rules give the shewa resting,
+since the tet is neither the atom's first letter nor its last, has no dot and
+follows a letter with no shewa. The comparison of the sidecar with printed
+editions, in [`sheva-dagesh-editions/`](../sheva-dagesh-editions/README.md),
+records that Koren and the Simanim Tanakh, the two editions it compares at this
+atom, both have a resting shewa there. Ben wrote on 2026-12-18, of the
+comparison's rows for this atom:
+
+> regarding that particular case of חֵטְא, to me SimTan is clearly correct in
+> having a resting shewa so we should record the plan to "demote" that shewa
+> to resting in the sidecar (if the sidecar is where it gets its current
+> vocality from).
+
+By his decision 304-5 A of that day the entry was deleted, so SDS's rules now give
+the shewa resting. Here, then, SDS's distinctions may differ from Al-Hatorah
+Mikraot Gedolot, on which the sidecar's are based. His paragraph went on:
+
+> Also study and report on this rare phenomenon of an unpointed letter (in
+> this case alef) ending an atom, where the previous letter has any kind of
+> shewa. My claim is that this should only ever be a silent shewa and this
+> letter is "more silent that a mater lectionis", i.e. in this case a true
+> silent alef, i.e. not just not representing a consonant sound, but
+> representing no sound at all. Indeed this feels like it should be a k/q, but
+> I take it that it is not?
+
+On 2026-12-18 MAM's data had 225 atoms whose last letter has no point and follows
+a letter with a shewa. Each of the 225 ends in an alef, none is in a ketiv/qere,
+and SDS gave the shewa resting at all of them but this one. By Ben's decision
+304-2 B of that day, his claim is a check rather than a rule:
+[`py/tests/test_sds_final_unpointed_letter.py`](../py/tests/test_sds_final_unpointed_letter.py)
+fails wherever SDS gives a vocal shewa on the letter before an atom's last letter,
+when that last letter keeps none of the marks among the sidecar's
+[dependencies](#dependencies). Before the entry was deleted, the check failed at
+this atom alone.
+
 ## Dependencies
 
 An entry's form, and the atom it is compared with, keep Hebrew letters; shin
