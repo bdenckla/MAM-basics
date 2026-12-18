@@ -11,8 +11,8 @@ the sidecar's. The page presents the comparison as recorded and judges no outcom
 | File | What it is |
 |---|---|
 | [`index.html`](index.html) | The page: a table of the 1,602 sites, with search, four filters (edition, outcome, shewa or dagesh, varika), sorting, MAM's atoms in Taamey D, and the crops. Open it from a clone. It takes `document.css` and Taamey D from `../gh-pages/` by relative paths, so it works offline, but GitHub shows only its source. |
-| [`sites.json`](sites.json) | The extract: one row for each site, with the four later records that change the check applied. Its `description` and `vocabulary` say what each field holds. |
-| `img/` | 474 crops of the scans, JPEG at quality 90. There is one at each site whose outcome is not agreement in the same notation, where the software placed the atom and Codex found the letter. A red bar above a crop marks the site's letter where Codex found the software's placement right. At a qere that Koren has, pointed, in its margin, the crop shows that margin beside the line. |
+| [`sites.json`](sites.json) | The extract: one row for each site, with the five later records that change the check applied. Its `description` and `vocabulary` say what each field holds. |
+| `img/` | 475 crops of the scans, JPEG at quality 90. There is one at each site whose outcome is not agreement in the same notation, where the software placed the atom and Codex found the letter. A red bar above a crop marks the site's letter where Codex found the software's placement right. At a qere that Koren has, pointed, in its margin, the crop shows that margin beside the line. |
 | [`controls.js`](controls.js), [`style.css`](style.css) | The page's controls and stylesheet, authored by hand after `gh-pages/stress-helpers/`'s. |
 
 `DATA-LICENSES.md` gives the terms of each, in its `sheva-dagesh-editions/` rows. The crops
@@ -48,7 +48,8 @@ study's record, as `morphhb-on-mam/` is.
   "I'm getting cold feet about putting it in gh-pages... somewhere else in MAM-basics might
   be okay". He then chose this folder, "289-5: A", with no link from the site's index.
 - The same day, "289-1: A": no crop at the 71 sites where Codex could not find the letter,
-  having found the software's placement wrong, since a crop there shows other words. Also
+  having found the software's placement wrong, since a crop there shows other words. After
+  the fifth later record, below, such sites are 68. Also
   "289-2: A" for the title and the folder's name, "289-3: A" for the Simanim Tiqqun's credit
   line, taken from its title page and copyright page, and "289-4: A" for the Outcome menu's
   labels.
@@ -65,3 +66,13 @@ study's record, as `morphhb-on-mam/` is.
   with the sidecar, as decision 281-1 A did at three other sites, since the dot has that
   dagesh's size and square shape. And "292-3: A": the page and the extract drop the outcome
   for the ketiv's letters, which no site has after the recheck.
+- The same day, Ben wrote to Claude's commander of 6 Koren sites among the 71 where Codex
+  could not find the letter: "3 of those 6 problem-sites are likely due to the whole "Koren
+  marginal qere" confusion". At those 3, Joshua 18:19, Ezekiel 25:9 and Psalms 74:11, Koren's
+  text has the accented ketiv, where the software placed the atom, and the pointed qere
+  stands in the page's outer margin beside the line. Codex checked the margins, blind, and
+  found each site's mark there: a vocal shewa, as the sidecar has, at Joshua 18:19 and Psalms
+  74:11, and a resting shewa at Ezekiel 25:9, where the sidecar has a vocal one. That check
+  is the fifth later record. At Joshua 18:19, Koren's qere has a vav after the tav, a ḥolam
+  male where MAM's atom has a ḥolam ḥaser, so the site's letter, the tsadi, is MAM's second
+  and Koren's third; the row's note says so.

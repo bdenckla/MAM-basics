@@ -36,6 +36,13 @@ keeps that outcome, so by Ben's answer to session 292's successor that day, "292
 page has none: a site with it would raise.  His "292-2: A" records one site of the recheck
 as agreeing with the sidecar, as decision 281-1 A did at three others.
 
+The fifth later record, koren-qere-293/outcomes.json, follows Ben's message to Claude's
+commander that day about 6 Koren sites among the 71 where Codex could not find the letter:
+"3 of those 6 problem-sites are likely due to the whole "Koren marginal qere" confusion".
+At those 3, Koren's text has the accented ketiv and its outer margin the pointed qere, and a
+row's note says that Codex found the mark in that qere, where the full check had recorded
+the site as undetermined.
+
 The extract holds only categorical marks, so it declares no character set: the edition's
 mark is a category that Codex chose, and the only Hebrew is MAM's atoms.  Every value the
 page shows is dispatched here, closed: an unknown edition, mark, outcome, reason, adjustment
@@ -152,6 +159,18 @@ _ADJUSTMENTS = {
     "decision-292-2": (
         "The scan was upside down. Turned right side up, Codex found a dagesh qal here in a"
         " later check, but the scan has the edition’s dagesh ḥazaq square at the letter."
+    ),
+    "marginal-qere-found": (
+        "First recorded as undetermined: Codex could not find the letter in Koren’s text,"
+        " which has the ketiv’s letters with their accents. Koren has the qere, pointed, in"
+        " its outer margin beside the line; Codex found the mark there."
+    ),
+    "marginal-qere-found-holam-male": (
+        "First recorded as undetermined: Codex could not find the letter in Koren’s text,"
+        " which has the ketiv’s letters with their accents. Koren has the qere, pointed, in"
+        " its outer margin beside the line; Codex found the mark there. Koren’s qere has a"
+        " vav after its first letter, a ḥolam male where MAM’s atom has a ḥolam ḥaser, so"
+        " the letter is one place later in Koren’s qere."
     ),
 }
 # Codex's verdict on the software's placement of the letter, said under the outcome of a

@@ -3,7 +3,7 @@
 The full check compared the Sheva-dagesh sidecar with Koren, the Simanim Tanakh and the
 Simanim Tiqqun at 1,602 chosen sites, and Codex confirmed each site, blind, on its scan. Its
 record is in MAM-private, ``shadow/Sheva-dagesh-sidecar/full-check-2026-12-16/``:
-``analysis.json`` holds the comparison as first recorded, and four later records change it,
+``analysis.json`` holds the comparison as first recorded, and five later records change it,
 each kept apart from ``analysis.json``:
 
 * ``turned-17/outcomes.json``: 17 pages had been scanned upside down. Turned, they were read
@@ -28,8 +28,17 @@ each kept apart from ``analysis.json``:
   the sidecar, as 281-1 A did, since the scan has the edition's dagesh ḥazaq square at
   the site's letter. No site keeps the outcome for the ketiv's letters, so by Ben's
   "292-3: A" the extract has no such outcome.
+* ``koren-qere-293/outcomes.json``: Codex's blind check of Koren's marginal qere at 3 of the
+  71 sites where it could not find the letter in the full check, after Ben's message to
+  Claude's commander on 2026-12-17 (``comparison_page`` gives his words). At each, Koren's
+  text has the accented ketiv, where the locator placed the atom, and the full check showed
+  Codex only the text; Koren has the qere, pointed, in its outer margin beside the line, and
+  Codex found the site's mark there. At Joshua 18:19 Koren's qere has a vav after the tav, a
+  ḥolam male where MAM's atom has a ḥolam ḥaser on the tav, so the site's letter, the tsadi,
+  is MAM's second and Koren's third; the row says so through its adjustment. 68 sites
+  remain where Codex could not find the letter.
 
-``export`` applies the four, checking each change against the state it changes, and
+``export`` applies the five, checking each change against the state it changes, and
 writes one row for each site into ``sheva-dagesh-editions/sites.json``, a study folder at
 this repository's top level. It also cuts a crop of the scan for each site whose outcome is
 not agreement in the same notation, whose word the locator placed and whose letter Codex
@@ -50,8 +59,9 @@ bar above the crop marks the site's letter; where Codex found it wrong or was un
 crop is wider, to take in the word's neighbours, and has no bar. A word the locator did not
 place has no crop, and neither has a site where Codex could not find the letter: Codex found
 the locator's placement wrong at each of those, and its box, even widened, can show other
-words only, as the Simanim Tiqqun's crops at E00106 and E00916 did. A Part B site of
-``recheck-289/outcomes.json`` has instead a crop of the margin where Codex found Koren's
+words only, as the Simanim Tiqqun's crops at E00106 and E00916 did. A site found in
+Koren's marginal qere, by Part B of ``recheck-289/outcomes.json`` or by
+``koren-qere-293/outcomes.json``, has instead a crop of the margin where Codex found the
 qere: the band and the strip of Codex's tile on that side, with no bar, since the locator
 placed the ketiv in the text and not the qere in the margin.
 """
@@ -99,6 +109,8 @@ QERE_FONT_DOT = "qere-font"
 TURNED_RECHECKED = "turned-rechecked"
 MARGINAL_QERE = "marginal-qere"
 DECISION_292_2 = "decision-292-2"
+MARGINAL_QERE_FOUND = "marginal-qere-found"
+MARGINAL_QERE_FOUND_HOLAM_MALE = "marginal-qere-found-holam-male"
 
 # Codex's verdict on the locator's placement of the word, and the three cases with none.
 RIGHT, WRONG, UNSURE = "right", "wrong", "unsure"
@@ -108,6 +120,20 @@ IN_MARGIN = "marginal qere"
 RECHECK = "recheck-289/outcomes.json"
 RECHECK_PART_A, RECHECK_PART_B = 130, 57
 RECHECK_292_2 = "recheck-289/decision-292-2.json"
+KOREN_QERE = "koren-qere-293/outcomes.json"
+KOREN_QERE_SITES = 3
+CANNOT_FIND_AFTER = (
+    68  # the sites where Codex could not find the letter, after the five
+)
+# The marginal qere's letters against MAM's atom, as koren-qere-293/outcomes.json records
+# them, and the adjustment each gives its row.
+KOREN_QERE_LETTERS = {
+    "MAM's atom's letters": MARGINAL_QERE_FOUND,
+    (
+        "MAM's atom's letters and a vav after the first: a ḥolam male where MAM's atom has"
+        " a ḥolam ḥaser on the first letter"
+    ): MARGINAL_QERE_FOUND_HOLAM_MALE,
+}
 
 MARGIN_EM = 0.6  # a crop's margin, in ems, as the review sheets' tiles have
 WIDE_MARGIN_EM = 2.0  # where Codex found the placement wrong or was unsure
@@ -294,19 +320,19 @@ def _apply_280_1(rows_by_key, folder):
         )
 
 
-def _recheck_mark(site, key):
+def _recheck_mark(site, key, record=RECHECK):
     """A recheck site's edition_has, outcome and reason, checked against its marks."""
     outcome = site["outcome"]
     if outcome not in (AGREES_SAME, AGREES_DIFFERENT, AGREES, DIFFERS, UNDETERMINED):
-        raise ValueError(f"{RECHECK}: {key}: unknown outcome {outcome!r}")
+        raise ValueError(f"{record}: {key}: unknown outcome {outcome!r}")
     if outcome == UNDETERMINED:
         if (
             site["undetermined_because"] != CANNOT_FIND
             or site["edition_has"] is not None
         ):
-            raise ValueError(f"{RECHECK}: {key}: an unknown reason, or a mark")
+            raise ValueError(f"{record}: {key}: an unknown reason, or a mark")
     elif site["undetermined_because"] is not None:
-        raise ValueError(f"{RECHECK}: {key}: a reason with no undetermined outcome")
+        raise ValueError(f"{record}: {key}: a reason with no undetermined outcome")
     return site["edition_has"], outcome, site["undetermined_because"]
 
 
@@ -390,6 +416,56 @@ def _apply_292_2(rows_by_key, folder):
         _expect(row, "sidecar_has", site["sidecar_has"], record)
         row.update(
             edition_has=site["sidecar_has"], outcome=AGREES, adjustment=DECISION_292_2
+        )
+
+
+def _apply_koren_qere_293(rows_by_key, folder):
+    """koren-qere-293/outcomes.json: 3 Koren sites where Codex could not find the letter
+    in the text, found in Koren's marginal qere."""
+    record = KOREN_QERE
+    sites = _load(folder, record)["sites"]
+    if len(sites) != KOREN_QERE_SITES:
+        raise ValueError(f"{record}: not {KOREN_QERE_SITES} sites")
+    for site in sites:
+        key = site["id"], site["edition"], site["letter_number"], site["mark"]
+        row = rows_by_key[key]
+        _expect(row, "edition", "koren", record)
+        _expect(row, "_full_check_mark", "shewa", record)
+        _expect(row, "outcome", UNDETERMINED, record)
+        _expect(row, "undetermined_because", CANNOT_FIND, record)
+        _expect(row, "placement", WRONG, record)
+        _expect(row, "adjustment", None, record)
+        _expect(row, "sidecar_has", site["sidecar_has"], record)
+        # This exporter handles the one place Codex found every marginal qere.
+        if site["codex"]["found"] != "beside the line":
+            raise ValueError(f"{record}: {key}: found {site['codex']['found']!r}")
+        margin = site["margin"]
+        if margin["side"] not in ("left", "right") or not margin["beside the line"]:
+            raise ValueError(f"{record}: {key}: unknown margin {margin!r}")
+        if site["qere_letters"] not in KOREN_QERE_LETTERS:
+            raise ValueError(
+                f"{record}: {key}: unknown letters {site['qere_letters']!r}"
+            )
+        adjustment = KOREN_QERE_LETTERS[site["qere_letters"]]
+        if adjustment == MARGINAL_QERE_FOUND_HOLAM_MALE and site["letter_number"] < 2:
+            raise ValueError(f"{record}: {key}: the site's letter is not after the vav")
+        has, outcome, because = _recheck_mark(site, key, record)
+        if outcome in (AGREES, UNDETERMINED):
+            raise ValueError(f"{record}: {key}: outcome {outcome!r} in a marginal qere")
+        row.update(
+            edition_has=has,
+            outcome=outcome,
+            undetermined_because=because,
+            adjustment=adjustment,
+            placement=IN_MARGIN,
+            _margin={"band_y": margin["band_y"], "x": margin["x"]},
+        )
+    cannot_find = sum(
+        r["undetermined_because"] == CANNOT_FIND for r in rows_by_key.values()
+    )
+    if cannot_find != CANNOT_FIND_AFTER:
+        raise ValueError(
+            f"{record}: {cannot_find} sites where Codex cannot find the letter"
         )
 
 
@@ -558,7 +634,7 @@ DESCRIPTION = (
     "The full check of the Sheva-dagesh sidecar against Koren, the Simanim Tanakh and the"
     " Simanim Tiqqun: one row for each of the 1,602 chosen sites, a letter of one of MAM's"
     " atoms in one edition, with what Codex found the edition has there, blind, on its scan,"
-    " and the outcome, after the four later records that change it. Written by"
+    " and the outcome, after the five later records that change it. Written by"
     " py/main_sd_editions.py export-comparison from MAM-private's"
     " shadow/Sheva-dagesh-sidecar/full-check-2026-12-16/, which holds the scans' crops and"
     " the agents' records."
@@ -642,6 +718,17 @@ VOCABULARY = {
             " edition's dagesh ḥazaq square at the site's letter"
             " (recheck-289/decision-292-2.json)"
         ),
+        MARGINAL_QERE_FOUND: (
+            "first recorded as undetermined, since Codex could not find the letter in"
+            " Koren's text, which has the accented ketiv; Codex found the mark in the qere"
+            " that Koren has, pointed, in its outer margin (koren-qere-293/outcomes.json)"
+        ),
+        MARGINAL_QERE_FOUND_HOLAM_MALE: (
+            "as marginal-qere-found, where Koren's qere also has a vav after its first"
+            " letter, a ḥolam male where MAM's atom has a ḥolam ḥaser, so the site's letter"
+            " is one place later in Koren's qere than letter_number, which counts MAM's"
+            " atom's letters"
+        ),
     },
     "crop": (
         "the crop of the scan beside the page, or null; at a site in Koren's marginal"
@@ -662,6 +749,7 @@ def export():
     _apply_280_1(rows_by_key, folder)
     _apply_recheck_289(rows_by_key, folder)
     _apply_292_2(rows_by_key, folder)
+    _apply_koren_qere_293(rows_by_key, folder)
     for row in rows:
         if row["outcome"] not in OUTCOMES:
             raise ValueError(f"{row['id']}: unknown outcome {row['outcome']!r}")
