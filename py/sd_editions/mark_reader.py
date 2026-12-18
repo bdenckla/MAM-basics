@@ -218,7 +218,7 @@ LETTER_WIDTHS = {
 }
 SHEWA, DOT = "shewa", "dot"
 # The letters whose dot the reader measures: a dagesh qal stands only in these, so only in
-# these can a dot's size say qal or ḥazaq (``sample._is_dot_site``, Ben's decision 306-1 A).
+# these can a dot's size say qal or xazaq (``sample._is_dot_site``, Ben's decision 306-1 A).
 DOT_LETTERS = ("bet", "gimel", "dalet", "kaf", "final kaf", "pe", "final pe", "tav")
 
 

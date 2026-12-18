@@ -474,7 +474,7 @@ VARIKA_KIND = "shewa vocal by the varika rule"
 # What the sidecar has at a site of each kind, or SDS's rules where the site's letter has a
 # varika: "vocal" or "resting" at a shewa, "hazaq" or "qal" at a dot. A dot site is in bet,
 # gimel, dalet, kaf, pe or tav (``_is_dot_site``), whose dot both the sidecar and the rules
-# have, so a dot there that the sidecar does not mark as a dagesh ḥazaq is a dagesh qal.
+# have, so a dot there that the sidecar does not mark as a dagesh xazaq is a dagesh qal.
 _SIDECAR_HAS = {
     "shewa vocal, rules resting": "vocal",
     "shewa resting, rules vocal": "resting",
