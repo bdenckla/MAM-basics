@@ -29,6 +29,9 @@ agree across both branches. A leading inverted nun has no Scripture atom; only
 its exact sign-plus-space payload is accepted at the start of a verse.
 The two Numbers signs retain their exact wrapper, verse context and adjacent
 paragraph marker. The silluq-before-meteg wrapper retains its validated atom.
+
+``book_atom_kq`` says which atoms are drawn from a ketiv/qere, by asking the same
+projection to mark the text it selects from each; the word index flags those slots.
 """
 
 import re
@@ -208,6 +211,17 @@ _MID_COMPOUND_KQ = {
 
 _WRITTEN_ONLY_MAQAF_FORMS = {("(אם)־", "אם"), ("(נא)־", "נא")}
 
+# Two private-use characters, which MAM's text never has, that ``book_atom_kq`` asks the
+# projection to put around the text it selects from each ketiv/qere. ``letters_atoms`` keeps
+# only letters, so the markers change no atom.
+_KQ_OPEN = chr(0xE000)
+_KQ_CLOSE = chr(0xE001)
+
+
+def _kq(selected, kq_marks):
+    """A ketiv/qere's selected text, between the markers when ``kq_marks`` asks for them."""
+    return f"{_KQ_OPEN}{selected}{_KQ_CLOSE}" if kq_marks else selected
+
 
 def letters_atoms(text):
     """Letters-only atoms between whitespace or maqaf; marks retain their atom."""
@@ -218,7 +232,7 @@ def letters_atoms(text):
     )
 
 
-def _body_text(elements, *, protected=None, context=None):
+def _body_text(elements, *, protected=None, context=None, kq_marks=False):
     if not isinstance(elements, (list, tuple)):
         raise TypeError(f"Scripture sequence expected, received {elements!r}")
     parts = []
@@ -232,14 +246,20 @@ def _body_text(elements, *, protected=None, context=None):
             if "1" not in params or not set(params) <= {"1", "2"}:
                 raise ValueError(f"Unexpected נוסח parameters: {params}")
             target = params["1"]
-            parts.append(_target_text(target, protected=protected, context=context))
+            parts.append(
+                _target_text(
+                    target, protected=protected, context=context, kq_marks=kq_marks
+                )
+            )
         elif (
             isinstance(element, dict)
             and element["tmpl_name"] == template_names.SCRDFF_TAR
         ):
             params = template_names.validate_current_plus_template(element)
             parts.append(
-                _target_text(params["1"], protected=protected, context=context)
+                _target_text(
+                    params["1"], protected=protected, context=context, kq_marks=kq_marks
+                )
             )
         elif (
             isinstance(element, dict)
@@ -254,7 +274,11 @@ def _body_text(elements, *, protected=None, context=None):
             and element["tmpl_name"] == template_names.DUAL_CANTILLATION
         ):
             params = template_names.validate_current_plus_template(element)
-            parts.append(_dual_text(params, protected=protected, context=context))
+            parts.append(
+                _dual_text(
+                    params, protected=protected, context=context, kq_marks=kq_marks
+                )
+            )
         elif isinstance(element, dict) and element["tmpl_name"] == "כתיב ולא קרי":
             params = template_names.validate_current_plus_template(element)
             if not all(isinstance(params[key], str) for key in ("1", "2")):
@@ -272,11 +296,11 @@ def _body_text(elements, *, protected=None, context=None):
                     raise ValueError("Unverified written-only following-maqaf form")
                 # The following maqaf contributes no atom, but omitting its
                 # boundary would join the written form to the next atom.
-                parts.append(params["2"] + " ")
+                parts.append(_kq(params["2"], kq_marks) + " ")
             else:
                 if any("\N{HEBREW PUNCTUATION MAQAF}" in params[k] for k in ("1", "2")):
                     raise ValueError("Written-only maqaf needs its explicit marker")
-                parts.append(params["2"])
+                parts.append(_kq(params["2"], kq_marks))
         elif isinstance(element, dict) and element["tmpl_name"] == "קרי ולא כתיב":
             params = template_names.validate_current_plus_template(element)
             if not all(isinstance(params[key], str) for key in ("1", "2")):
@@ -342,7 +366,7 @@ def _body_text(elements, *, protected=None, context=None):
         ):
             params = template_names.validate_current_plus_template(element)
             if any(isinstance(params[key], dict) for key in ("1", "3")):
-                parts.append(_nested_trivial_main(params))
+                parts.append(_kq(_nested_trivial_main(params), kq_marks))
                 continue
             forms = tuple(_trivial_form(params[key]) for key in ("1", "2", "3"))
             if any(not isinstance(params[key], str) for key in ("1", "2", "3")):
@@ -359,7 +383,7 @@ def _body_text(elements, *, protected=None, context=None):
                     raise ValueError("Unverified nested trivial ketiv/qere")
             # Match the existing MAM-simple kq-trivial body's main form, not
             # an alternative spelling or a reading assembled from other fields.
-            parts.append(forms[0])
+            parts.append(_kq(forms[0], kq_marks))
         elif isinstance(element, dict) and element["tmpl_name"] == "מ:כו״ק מיוחד":
             params = template_names.validate_current_plus_template(element)
             if params["סוג"] == 'כו"ק של שתי מילים בהערה אחת':
@@ -395,7 +419,7 @@ def _body_text(elements, *, protected=None, context=None):
                 raise ValueError("Unsupported special ketiv/qere subtype")
             # Every display order selects qere parameter 2. Only the named
             # one-written/two-qere cases above introduce protected pairs.
-            parts.append(qere)
+            parts.append(_kq(qere, kq_marks))
         elif isinstance(element, dict) and element["tmpl_name"] in {"כו״ק", "קו״כ"}:
             params = template_names.validate_current_plus_template(element)
             if (
@@ -408,7 +432,7 @@ def _body_text(elements, *, protected=None, context=None):
                 _ketiv, qere = (_ordinary_kq_form(params[key]) for key in ("1", "2"))
             # Both template orders store ketiv in 1 and qere in 2. Match
             # MAM-simple's selected qere; each source form has the same slot.
-            parts.append(qere)
+            parts.append(_kq(qere, kq_marks))
         elif isinstance(element, dict) and element["tmpl_name"] in {
             "מ:ששש",
             "פפ",
@@ -446,12 +470,16 @@ def _body_text(elements, *, protected=None, context=None):
     return "".join(parts)
 
 
-def _dual_text(params, *, protected=None, context=None):
+def _dual_text(params, *, protected=None, context=None, kq_marks=False):
     """Select canonical combined text after validating all named alternatives."""
     forms, traces = [], []
     for key in ("כפול", "א", "ב"):
         trace = []
-        forms.append(_target_text(params[key], protected=trace, context=context))
+        forms.append(
+            _target_text(
+                params[key], protected=trace, context=context, kq_marks=kq_marks
+            )
+        )
         traces.append(trace)
     populations = tuple(map(letters_atoms, forms))
     if populations[0] != populations[1] or populations[0] != populations[2]:
@@ -698,7 +726,7 @@ def _additional_unequal_qere(params, context):
     return qere
 
 
-def _verse_text(elements, *, protected=None, bcv=None):
+def _verse_text(elements, *, protected=None, bcv=None, kq_marks=False):
     context = (bcv, elements)
     if bcv in {("Numbers", 10, 35), ("Numbers", 10, 36)} and len(elements) >= 2:
         sign_index, break_index = (0, 1) if bcv[2] == 35 else (-1, -2)
@@ -723,7 +751,9 @@ def _verse_text(elements, *, protected=None, bcv=None):
                     raise ValueError("Numbers sign neighbor requires string metadata")
                 selected = list(elements)
                 selected[sign_index] = sign_params["1"]
-                rendered = _body_text(selected, protected=protected, context=context)
+                rendered = _body_text(
+                    selected, protected=protected, context=context, kq_marks=kq_marks
+                )
                 if not letters_atoms(rendered):
                     raise ValueError("Numbers inverted nun requires Scripture")
                 return rendered
@@ -736,11 +766,13 @@ def _verse_text(elements, *, protected=None, bcv=None):
         params = template_names.validate_current_plus_template(elements[0])
         if params != {"1": "\u05c6 "}:
             raise ValueError("Unverified leading inverted-nun payload")
-        rendered = _body_text(elements[1:], protected=protected, context=context)
+        rendered = _body_text(
+            elements[1:], protected=protected, context=context, kq_marks=kq_marks
+        )
         if not letters_atoms(rendered):
             raise ValueError("Leading inverted nun requires following Scripture")
         return rendered
-    return _body_text(elements, protected=protected, context=context)
+    return _body_text(elements, protected=protected, context=context, kq_marks=kq_marks)
 
 
 def _two_word_special_qere(form):
@@ -830,11 +862,13 @@ def _ordinary_kq_form(form):
     return selected
 
 
-def _target_text(target, *, protected=None, context=None):
+def _target_text(target, *, protected=None, context=None, kq_marks=False):
     if isinstance(target, (str, dict)):
-        return _body_text([target], protected=protected, context=context)
+        target = [target]
     if isinstance(target, (list, tuple)):
-        return _body_text(target, protected=protected, context=context)
+        return _body_text(
+            target, protected=protected, context=context, kq_marks=kq_marks
+        )
     raise TypeError(f"Unsupported Scripture target storage: {target!r}")
 
 
@@ -867,6 +901,43 @@ def book_atom_links(bkid, books=None):
             raise ValueError(f"{bkid} {cv}: maqaf links disagree with the atoms")
         links[cv] = tuple(pairs)
     return links
+
+
+def book_atom_kq(bkid, books=None):
+    """Return (chapter, verse) -> a flag for each of ``book_atoms``'s atoms: whether the
+    atom is drawn, wholly or in part, from a ketiv/qere of any kind.
+
+    The kinds are the ordinary ketiv/qere, the mater-lectionis template
+    (``template_names.TRIVIAL_QERE``), the special ones and a word written but not read; a
+    word read but not written has no atom. The projection is ``book_atoms``'s own, asked to
+    mark the text it selects from each ketiv/qere, so the flags cannot drift from the atoms.
+    """
+    if books is None:
+        books = plus.read_parsed_plus_bk39s(
+            [bkid], mam_parsed_path=paths.mam_parsed_path()
+        )
+    atoms = book_atoms(bkid, books)
+    flags = {}
+    for bcvt, minirow in books[bkid]["verses_plus"].items():
+        cv = tbn.bcvt_get_chnu(bcvt), tbn.bcvt_get_vrnu(bcvt)
+        verse = _verse_text(minirow.EP, protected=[], bcv=(bkid, *cv), kq_marks=True)
+        pairs, letters, inside, drawn = [], [], False, False
+        for ch in verse + " ":
+            if ch in (_KQ_OPEN, _KQ_CLOSE):
+                if inside == (ch == _KQ_OPEN):
+                    raise ValueError(f"{bkid} {cv}: unbalanced ketiv/qere markers")
+                inside = ch == _KQ_OPEN
+            elif ch.isspace() or ch == "\N{HEBREW PUNCTUATION MAQAF}":
+                if letters:
+                    pairs.append(("".join(letters), drawn))
+                letters, drawn = [], False
+            elif "א" <= ch <= "ת":
+                letters.append(ch)
+                drawn = drawn or inside
+        if inside or tuple(atom for atom, _ in pairs) != atoms[cv]:
+            raise ValueError(f"{bkid} {cv}: ketiv/qere flags disagree with the atoms")
+        flags[cv] = tuple(drawn for _, drawn in pairs)
+    return flags
 
 
 def book_alignment_spans(bkid, books=None):

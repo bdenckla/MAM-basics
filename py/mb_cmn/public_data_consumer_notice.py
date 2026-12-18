@@ -24,6 +24,71 @@ EVR_INDEX_DOCUMENTATION = (
     "https://github.com/bdenckla/MAM-basics/blob/main/"
     "evr-ii-b-55/README.md#consumer-guide"
 )
+WORD_INDEX_DOCUMENTATION = (
+    "https://github.com/bdenckla/MAM-basics/blob/main/doc/scan-pages.md"
+    "#word-level-index-of-koren-the-simanim-tanakh-and-the-simanim-tiqqun"
+)
+
+# What a Koren box at a ketiv/qere frames, and where Koren has the pointed qere: session
+# 293's words of 2026-12-17, in section 5.6 of the word index's plan in doc/scan-pages.md,
+# for Ben's answer to session 289's decision 289-6: "the hi-res indexing needs to be clear,
+# if it has only indexed the Koren body text, that what it has indexed, in k/q cases, is
+# the accented ketiv, not the pointed qere".
+KOREN_KETIV_QERE_RULE = (
+    "At a slot flagged kq, Koren's box frames the text, never the margin. Koren's text "
+    "there has the accented ketiv, the ketiv's letters with their accents and no vowel "
+    "points, and the pointed qere stands in the page's outer margin beside the line: the "
+    "right margin on an even printed page and the left on an odd one, a second qere "
+    "beside it in the verse's order, a third on a row just above or below. At some "
+    "ketiv/qere, including every one in MAM's mater-lectionis template, Koren's text has "
+    "the ketiv's letters with the qere's points, and the margin has nothing. A word read "
+    "but not written has no slot: Koren's text has a space for it, holding only the "
+    "qere's accent, and its pointed qere stands in the margin."
+)
+
+
+def word_index_notice(edition_title: str) -> dict[str, object]:
+    """Return the notice for one edition's word index, in in/scan-pages/words/.
+
+    ``edition_title`` is the edition's title in ``scan_pages.editions.TITLES``. Only Koren's
+    notice says what the edition has at a ketiv/qere: nobody has looked at the others'.
+    """
+    if edition_title == "Koren Classic Tanakh":
+        ketiv_qere = KOREN_KETIV_QERE_RULE
+    elif edition_title in ("Feldheim Simanim Tanakh", "Feldheim Simanim Tiqqun"):
+        ketiv_qere = (
+            "At a slot flagged kq, the box frames what the locator matched in the text "
+            "column. Nobody has looked at what this edition has at a ketiv/qere."
+        )
+    else:
+        raise ValueError(f"no word index for {edition_title!r}")
+    return {
+        "summary": (
+            f"This file gives the place on each scanned page of the {edition_title} of "
+            "every atom of MAM's text that the page index puts there, as MAM-basics' "
+            "word locator found it. It is not a transcription of the edition."
+        ),
+        "critical_rules": [
+            (
+                "A box is the word locator's alignment of the page's ink with MAM's "
+                "atoms, unchecked unless the verdict codes say otherwise. A flagged "
+                "slot, any slot on a page with a page flag, and an unplaced slot are "
+                "not statements about the printed page."
+            ),
+            (
+                "Boxes are in the stored JPEG's pixels, origin at the top left, after "
+                "the image is turned clockwise by the page's rotation_clockwise. The "
+                "scan's EXIF orientation is ignored."
+            ),
+            (
+                "A slot is an atom of MAM's text, as the page index projects it, and its "
+                "address is MAM's: the edition's word there can differ from MAM's atom, "
+                "and at a ketiv/qere the slot is spelled as MAM's qere."
+            ),
+            ketiv_qere,
+        ],
+        "documentation": WORD_INDEX_DOCUMENTATION,
+    }
 
 
 def _narpas_grouping_rule(label: str) -> str:

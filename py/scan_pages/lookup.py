@@ -1,11 +1,19 @@
-"""Resolve exact censused page records; never open a viewer or guess a page."""
+"""Resolve exact censused page records; never open a viewer or guess a page.
+
+``word_places`` adds, for Koren, the Simanim Tanakh and the Simanim Tiqqun, each atom's line
+and box from the word index (``scan_pages.words``).
+"""
+
+import json
 
 from scan_pages import census
 from scan_pages import decalogue
 from scan_pages import editions
+from scan_pages import index_io
 from scan_pages import page_kinds as pk
 from scan_pages import text
 from scan_pages import tiqqun
+from scan_pages import words
 
 
 class UncensusedError(ValueError):
@@ -67,6 +75,83 @@ def resolve(index, bkid, chapter, verse, phrase=None, strand=None, *, rite=None)
         if (rec["startc"], rec["startv"], rec["startp"]) <= high
         and (rec["stopc"], rec["stopv"], rec["stopp"]) >= low
     ]
+
+
+def _page_lines(edition, names):
+    """The word file's lines for the pages named, parsed: {page: line}."""
+    wanted = {
+        f'{{"page":{json.dumps(name, ensure_ascii=False)},': name for name in names
+    }
+    found = {}
+    with words.word_file_path(edition).open(encoding="utf-8") as source:
+        next(source)  # the header
+        for line in source:
+            name = wanted.get(line[: line.find(",") + 1])
+            if name is not None:
+                found[name] = json.loads(line)
+    return found
+
+
+def word_places(edition, bkid, chapter, verse, phrase=None, *, rite=None):
+    """Where the word index puts each atom of a verse, or of a phrase in it, in ``edition``.
+
+    For each page that ``resolve`` returns for the verse, in its order, the page's fields
+    from the word file (``scan_pages.words``) without its slots; its printed page, where the
+    page index records one; the y-range of each line that has a placed box; and ``atoms``,
+    each ``{slot, repeat, status, line, box, flags}`` for an atom of the query on that page:
+    status 'placed', 'unplaced', or 'unrecorded' where the word file lacks the page. A
+    phrase locates its atoms in the verse as ``resolve`` does. It renders nothing and opens
+    nothing.
+    """
+    if edition not in words.WORD_EDITIONS:
+        raise ValueError(f"no word index for {edition!r}")
+    index = index_io.read_index(edition)
+    recs = resolve(index, bkid, chapter, verse, rite=rite)
+    verses = text.book_atoms(bkid)
+    low, high = (chapter, verse, 1), (chapter, verse, len(verses[chapter, verse]))
+    if phrase is not None:
+        low, high = text.locate_phrase_span(verses, chapter, verse, phrase)
+        if high[:2] != (chapter, verse):
+            raise ValueError("a phrase that runs into the next verse is not supported")
+    names = list(dict.fromkeys(rec["page"] for rec in recs))
+    printed = {rec["page"]: rec.get("printed_page") for rec in recs}
+    lines = _page_lines(edition, names)
+    slots = words.Slots()
+    places = []
+    for name in names:
+        page = lines.get(name)
+        rows = page["slots"] if page else None
+        place = {"page": name, "printed_page": printed[name]}
+        if page:
+            place |= {key: page[key] for key in words.PAGE_KEYS if key != "page"}
+            place["line_bands"] = {
+                row[4]: [row[6], row[8]] for row in rows if row[4] is not None
+            }
+        atoms, seen = [], {}
+        for k, slot in enumerate(slots.page_slots(edition, name)):
+            address = slot["bkid"], slot["c"], slot["v"], slot["p"]
+            seen[address] = seen.get(address, 0) + 1
+            if slot["bkid"] != bkid or not low <= address[1:] <= high:
+                continue
+            atom = {"slot": list(address), "repeat": seen[address]}
+            if rows is None:
+                atom["status"] = "unrecorded"
+            else:
+                row = rows[k]
+                if tuple(row[:4]) != address:
+                    raise ValueError(
+                        f"{edition} {name}: the word file's slots are stale"
+                    )
+                atom |= {
+                    "status": "unplaced" if row[4] is None else "placed",
+                    "line": row[4],
+                    "box": None if row[4] is None else row[5:9],
+                    "flags": row[9],
+                }
+            atoms.append(atom)
+        if atoms:
+            places.append(place | {"atoms": atoms})
+    return places
 
 
 def resolve_printed_forms(index, bkid, chapter, verse, phrase):

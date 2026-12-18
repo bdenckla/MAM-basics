@@ -1,0 +1,4 @@
+{
+  "description": "Box verdicts for the word index of Koren, the Simanim Tanakh and the Simanim Tiqqun (doc/scan-pages.md, 'Word-level index of Koren, the Simanim Tanakh and the Simanim Tiqqun', 5.5). Each entry names a slot of a word file, {edition, page, slot: [bkid, chapter, verse, atom], verdict, note}, with repeat: 2 for the second slot of an atom that a page has twice; verdict is 'wrong' or 'doubt', judged by looking at the scan, and note says what the scan shows there. A wrong box is kept and flagged, not redrawn. py/main_scan_pages.py words adds the verdict's code to the slot's flags.",
+  "verdicts": []
+}

@@ -15,12 +15,24 @@ Subcommands:
     census
         census <edition> <book> <edge-json> adopts a whole book's observed
         edges after phrase and contiguity checks.
+    words
+        words <edition> [--page FILE ...] runs the word locator over every page of
+        Koren, the Simanim Tanakh or the Simanim Tiqqun that has a page record, or
+        only over the pages named, and writes in/scan-pages/words/<edition>.jsonl,
+        keeping the other pages' lines. Reads the scans; about 1.3 s a page.
+    crops
+        crops <book> <chapter>:<verse> [phrase] --out DIR writes, for each page of
+        Koren, the Simanim Tanakh and the Simanim Tiqqun that holds the query, a PNG
+        of its lines with the word index's boxes outlined, and crops.json beside them.
+        DIR must be a folder Git ignores or one outside every Git working tree. The
+        Simanim Tiqqun accepts --rite.
 """
 
 import argparse
 import sys
 import json
 import re
+from collections import Counter
 
 from scan_pages import check
 from scan_pages import survey
@@ -28,6 +40,7 @@ from scan_pages import census
 from scan_pages import editions
 from scan_pages import index_io
 from scan_pages import lookup
+from scan_pages import words
 from mb_cmn import bib_locales
 
 
@@ -53,10 +66,51 @@ def _run_check(_args):
     counts = check.check_all(density_warnings=density_warnings)
     for warning in density_warnings:
         print(f"  density advisory: {warning}")
+    for edition, tally in counts["words"].items():
+        print(
+            f"  word index {edition}: {tally['pages']} of {tally['recorded']} pages with"
+            f" a page record, {tally['slots']} slots checked, {tally['unplaced']}"
+            " unplaced"
+        )
     print(
         f"check: {counts['editions']} editions, {counts['pages']} pages re-classified,"
         f" {counts['recs']} recs, {counts['segments']} segments. No problems."
     )
+
+
+def _run_words(args):
+    # The locator needs numpy and the scans, which no other subcommand does.
+    from scan_pages import words_locate  # pylint: disable=import-outside-toplevel
+
+    return 1 if words_locate.run(args.edition, args.page) else 0
+
+
+def _run_crops(args):
+    match = re.fullmatch(r"([1-9][0-9]*):([1-9][0-9]*)", args.cv)
+    if match is None:
+        raise ValueError("Expected chapter:verse")
+    c, v = (int(n) for n in match.groups())
+    # The crops need Pillow, which no other subcommand does.
+    from scan_pages import words_crops  # pylint: disable=import-outside-toplevel
+
+    entries = words_crops.write_crops(
+        args.book, c, v, args.phrase, args.out, rite=args.rite
+    )
+    for entry in entries:
+        if "error" in entry:
+            print(f"{entry['edition']}: {entry['error']}")
+            continue
+        statuses = ", ".join(
+            f"{n} {status}"
+            for status, n in sorted(
+                Counter(atom["status"] for atom in entry["atoms"]).items()
+            )
+        )
+        print(
+            f"{entry['edition']} {entry['page']} (printed page"
+            f" {entry['printed_page']}): {entry['png'] or 'no crop'}; {statuses}"
+        )
+    return 0 if any(entry.get("png") for entry in entries) else 1
 
 
 def _run_lookup(args):
@@ -130,6 +184,19 @@ def build_parser():
     census_parser.add_argument("edition", choices=editions.ALL_EDITION_IDS)
     census_parser.add_argument("book", choices=bib_locales.ALL_BK39_IDS)
     census_parser.add_argument("edges")
+    words_parser = subparsers.add_parser(
+        "words", help="locate every word of an edition's pages on its scans"
+    )
+    words_parser.add_argument("edition", choices=words.WORD_EDITIONS)
+    words_parser.add_argument("--page", action="append", help="a scan's file name")
+    crops_parser = subparsers.add_parser(
+        "crops", help="crop a verse's lines from the word index's three editions"
+    )
+    crops_parser.add_argument("book", choices=bib_locales.ALL_BK39_IDS)
+    crops_parser.add_argument("cv")
+    crops_parser.add_argument("phrase", nargs="?")
+    crops_parser.add_argument("--rite", help="approved Simanim Tiqqun reading ID")
+    crops_parser.add_argument("--out", required=True, help="the folder for the crops")
     return parser
 
 
@@ -142,6 +209,8 @@ def main():
         "check": _run_check,
         "lookup": _run_lookup,
         "census": _run_census,
+        "words": _run_words,
+        "crops": _run_crops,
     }[args.subcommand](args)
 
 

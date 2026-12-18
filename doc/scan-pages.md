@@ -35,6 +35,18 @@ To show Ben what a lookup finds, follow the `verse-links` skill's
 ./.venv/Scripts/python.exe py/main_scan_pages.py lookup Exodus 20:9e --edition jc1
 ```
 
+For Koren, the Simanim Tanakh and the Simanim Tiqqun, `crops` writes, for each page
+that holds a verse or a phrase in it, a PNG of the lines that hold it with each atom's
+box from the word index outlined, and `crops.json` beside them. Its `--out` folder must
+be one that Git ignores or one outside every Git working tree, since the crops are copies
+of Ben's scans. The boxes are the word locator's and mostly unchecked: see
+[Word-level index of Koren, the Simanim Tanakh and the Simanim Tiqqun](#word-level-index-of-koren-the-simanim-tanakh-and-the-simanim-tiqqun).
+`words` regenerates an edition's word file from the scans, about 1.3 s a page.
+
+```powershell
+./.venv/Scripts/python.exe py/main_scan_pages.py crops Exodus 39:11 --out .novc/crops-exodus-39-11
+```
+
 Use `check` to validate the tracked catalogs and report page-density
 advisories. It uses the tracked MAM text. Use `survey` to refresh the inventory
 from the scan folder in `BOOK_SCANS_ROOT`, which defaults to
@@ -263,7 +275,8 @@ about a page's layout.
   model cannot hide it, because a gap, an overlap, or a skipped page is a lint failure
   (below). Page level only: the line/column fields those Leningrad records have as nulls
   — and the line-level depth the Aleppo repo's Job data goes to — are deliberately out of
-  scope here, at least for now.
+  scope here, at least for now. For Koren, the Simanim Tanakh and the Simanim Tiqqun,
+  Ben's approval of 2026-12-17 lifts this: see [Word-level index of Koren, the Simanim Tanakh and the Simanim Tiqqun](#word-level-index-of-koren-the-simanim-tanakh-and-the-simanim-tiqqun).
 - **Lookup is exact or it refuses.** Within a censused range (a book, or a segment such
   as one haftarah, whose every body page has its record), lookup returns the page the
   bcv starts on, plus the next page when the records show the verse continuing onto it. Outside a
@@ -1865,6 +1878,584 @@ The scoped integration applies the finished scan catalog and code changes to
 in the mega coverage lint. The original branch retains the interim research
 checkpoints and the separate Job 16:6 TEI documentation correction in
 `c81ddf9151ef46831ab8ef74c13cda92392038a0`.
+
+## Word-level index of Koren, the Simanim Tanakh and the Simanim Tiqqun
+
+This section is the plan that session 288 of the commander for Claude's forests wrote
+and Ben approved on 2026-12-17 (288-6 A), recorded here by session 295, which executes
+it, as its own section 9 asks. Two later changes, which session 295's brief applied
+before execution began, are folded in: section 5.6 is session 293's amended text, and
+the counts of Koren sites recorded as having the ketiv's letters follow Codex's recheck
+(section 3, item 6, and 5.5). Ben's answers to session 293's 293-1 and 293-2, given while
+the execution ran, are folded in too (section 1, 5.6 and section 10). The text is otherwise
+the approved plan's. What the
+execution has done stands in the requirement ledger, section 10, and in
+[Status](#status); this document's State is unchanged.
+
+### 1. Authority and provenance
+
+Written by Claude (Opus 5.5), session 288 of the commander for Claude's forests, between 12:40 and 13:20 New York time on 2026-12-17. Ben did not
+write this plan. Everything here except Ben's quoted words is session 288's reconstruction, from
+the commander's brief (`.novc/commander-session/word-index-plan-288-brief-2026-12-17.md` in the
+commander's checkout) and session 287's brief (`word-index-plan-brief-2026-12-17.md`, frozen in
+`.novc/commander-session/frozen-word-index-plan-2026-12-17/`).
+
+**Ben's instruction behind it**, in session 287 at 12:28 New York time on 2026-12-17:
+
+> I concur with your recommendations for 287-1: option A
+
+Option A of 287-1, as session 287's decision page put it to him: "a fresh session writes a plan
+for your approval, building nothing first. The plan settles what a record holds (atom, page, line,
+box, flags); which repository holds it ...; its size ...; its checks ...; the gaps ...; how flags
+and the Simanim Tiqqun's qere font show; and how the lookup uses it."
+
+**The same message set the priority:** "Right now the only goal is to get the comparison with
+other editions into git-tracked form." The commander places this plan's execution with that
+priority in view; this plan does not.
+
+**Earlier decisions it builds on:**
+
+- 257-2 A (Ben, 2026-12-15): the word locator records every word on each page it processes.
+- 258-4 A (Ben, 2026-12-16), as MAM-private's
+  `shadow/Sheva-dagesh-sidecar/full-check-2026-12-16/brief-claude-run.md` records it: "the run
+  keeps its record of every word's place on its pages with the check, in MAM-private. No tracked
+  index until a use for one appears." The use is now named: the `verse-links` skill's lookup
+  across Ben's scanned editions, whose step 2 has an agent find the verse on each page by eye.
+- The same brief, its last paragraph: "Nothing from MAM-private goes into MAM-basics, and no crop
+  of Koren or the Simanim editions goes into MAM-basics' tracked files." This plan keeps both:
+  under Ben's answer to 288-1, A, the tracked index is regenerated from the scans by
+  MAM-basics' own code, and no crop enters any tracked tree.
+
+**Koren's ketiv/qere** (section 5.6). Ben, in session 289 at 17:59 New York time on 2026-12-17,
+answering 289-6, point 2 in part: "the hi-res indexing needs to be clear, if it has only indexed
+the Koren body text, that what it has indexed, in k/q cases, is the accented ketiv, not the pointed
+qere". Ben, to session 288 at about 18:10 New York time the same day: "the Koren part of this plan
+likely needs to be informed by recent "revelations" regarding Koren's way of presenting ketiv/qere
+cases, namely, accented ketiv in body and fully pointed qere in outer margin (where "outer" means
+either left or right depending on whether the page is the left or right page of a spread)". Both
+messages are whole in the commander's `.novc/commander-session/words/words-ben-289-6-raw-2026-12-17.txt`
+and in `words-ben-to-288-2026-12-17.txt` beside this plan in the shared notes folder.
+
+**Ben's answers to 293-1 and 293-2**, on session 293's decision page, in session 293 at 20:27
+New York time on 2026-12-17: "293-1 A, both; 293-2 A, redo nothing". His message is whole in the
+commander's `.novc/commander-session/words/words-ben-293-answers-raw-2026-12-17.txt`.
+
+- **293-1 A:** "the hi-res indexing" means both the full check's word boxes and this plan's word
+  index, so the lesson stands in both places: the word locator's docstring and 5.6's notice.
+- **293-2 A:** no Koren box is redone and the marginal qere is not boxed. The index says what
+  each box frames.
+
+**Ben's answers to 288-1 to 288-6**, in session 288 at about 18:30 New York time on 2026-12-17,
+his whole message, with his link to a private page replaced by its title in square brackets:
+
+> 288-1 A, 288-2 A, 288-3 A, 288-4 A, 288-5 A, 288-6 A
+>
+> One further point regarding 288-4: work I'm doing regarding [session 289's page "The 71 sites
+> where Codex could not find the letter"] overlaps with this. Not sure how to manage information
+> flow between this general indexing task and improvements in general indexing that might come
+> from fixing "can't find the word" problems in the course of the specific SD (sheva/dagesh)
+> task. Maybe just reconcile once both are done, if it seems to hard to dynamically communicate
+> bidirectionally?
+
+The options he chose, as session 288's decision page put them: 288-1 A, MAM-basics, regenerated
+from the scans by MAM-basics' own locator; 288-2 A, refreshes of MAM's text are exempt from the
+hand-run rerun rule; 288-3 A, this plan also builds the crops for the `verse-links` lookup; 288-4
+A, each candidate box is looked at on the scan and the verdict recorded in a public list; 288-5 A,
+the census serves as a one-time comparison and its lost join files are not rebuilt; 288-6 A,
+approval. The page that Ben's further point names shows the full check's 71 sites where Codex
+found the locator's placement wrong and could not find the letter; 5.5 and step 5 say how this
+plan reconciles with that work.
+
+### 2. What the plan delivers
+
+1. **The word index**: for each of Koren, the Simanim Tanakh and the Simanim Tiqqun, one tracked
+   file that gives, for every atom slot on every text page that has a page record, its line on the
+   page and its box in the scan's pixels, or says that the locator could not place it.
+2. **A generator** that makes those files from the scans with MAM-basics' existing word locator,
+   and **a lint** over them in the existing `check`.
+3. **A consumer** (288-3 A): the lookup library returns lines and boxes, a `crops`
+   subcommand writes crops of a verse or phrase, and the `verse-links` skill's step 2 uses it for
+   the three editions.
+4. **Box verdicts** (288-4 A): a small hand-made list of boxes checked on the scans.
+
+**Not in scope:** Jerusalem Crown and Dotan BHL (no word boxes exist); the Decalogue appendix
+pages that have only named ranges (Koren `V-038.jpg`, `V-039.jpg`; Simanim Tanakh
+`A9-A2-10C-0350.jpg`, `A9-A5-10C-0351.jpg`), for which lookup stays page-level; the Simanim Tiqqun's
+unpointed column and unpointed D section; any change to the page index's records; any change to
+the SD check, its records in MAM-private, or the sidecar.
+
+### 3. What exists: dated observations
+
+Measured by session 288's subagents on 2026-12-17 at MAM-basics `b4870476` and MAM-private
+`3e70aa11` (D:/GitRepos6 clones), with throwaway scripts kept only in the commander's notes folder,
+`word-index-plan-288/`. These are dated observations for deciding; the executor re-measures what
+it relies on in step 4.
+
+1. **The tracked page index** (`in/scan-pages/<edition>.json`, `py/scan_pages/`,
+   `doc/scan-pages.md`) is page level. `doc/scan-pages.md`, Decisions, bullet beginning "Ben's
+   decision, 2026-08-07: no page error is ever acceptable", says the line and column fields are
+   "deliberately out of scope here, at least for now". This plan lifts that for three editions.
+   The only finer entries today are the Simanim Tiqqun's `tiqqun.type_spans`, 7 atoms in its qere
+   font.
+2. **The full check's word records** are tracked in MAM-private, added by `5a3c5dd7`:
+   `shadow/Sheva-dagesh-sidecar/full-check-2026-12-16/page-words-koren.jsonl`, `-simtan`,
+   `-simtiq` (27.5, 27.5 and 11.3 MB). **The best record** is those three files with the 17 pages
+   of `turned-17/page-words.jsonl` substituted (the 17 scans were turned in place on 2026-12-16).
+   `reread-simanim-dots-2026-12-16/`, `type-scale-280-1/` and the pilots change no box.
+3. **Record shape** (written by `py/sd_editions/pilot.py`, `_write_page_words`): one line per
+   page with `page`, `rotation_clockwise` (90 on Simanim Tiqqun `C272`, `C273`, `C304`, `C305`),
+   `column` [x0, x1], `lines`, `atoms`, and `words`, each word `atom` [bkid, chapter, verse,
+   atom-in-verse], `line`, `box` [x0, y0, x1, y1], `flags`. Atoms are exactly the page index's
+   (`scan_pages.text.book_atoms`). `line` counts the lines `geometry.text_lines` detected, running
+   heads included. Boxes are in the stored JPEG's pixels after `rotation_clockwise`, EXIF ignored;
+   all words on a line share y0 and y1. Unplaced atoms are absent.
+4. **Coverage of the best record:**
+
+   | | Koren | Simanim Tanakh | Simanim Tiqqun |
+   | --- | ---: | ---: | ---: |
+   | Pages recorded / pages with a page record | 1,207 / 1,240 | 1,360 / 1,398 | 387 / 398 |
+   | Boxes | 297,871 | 298,159 | 116,057 |
+   | Unplaced atoms (pages) | 183 (71) | 199 (133) | 111 (58) |
+   | Boxes with a flag | 2.6% | 2.4% | 13.3% |
+
+   The run located only pages holding one of its 9,392 population words, so 82 text pages
+   (17,240 atom slots) have no record. The flags are: width outside 0.8 to 1.25 of the
+   prediction; the line has unmatched ink or an unplaced atom; merged with a neighbour that no
+   maqaf joins; and, since `ce94ea21`, a page-level cost flag.
+5. **The locator is deterministic.** Later runs at `3a5e35d7`, `ce94ea21` and `86d4953c`
+   reproduced the boxes byte for byte on every shared page whose scan had not changed. It reads
+   the scans, `in/scan-pages/` and MAM-parsed, and nothing in MAM-private; only its driver,
+   `py/main_sd_editions.py run`, needs MAM-private's `sample.json`. The full run located 2,954
+   pages in 7,663 s, 2.59 s a page, so all 3,036 pages with a page record would take about 2.2
+   hours plus OneDrive downloads.
+6. **Quality.** Codex judged 1,572 tiles chosen for cause: 1,298 right, 272 wrong, 2 unsure (132 on
+   the upside-down pages, now superseded; 90 where the box or bar missed the letter; 52 at a ketiv/qere,
+   judged as though Koren's text there had the ketiv's letters with nothing more). The
+   full check recorded 57 Koren sites as having the ketiv's letters; Codex's recheck of
+   2026-12-17 found the pointed qere in Koren's outer margin beside the line at all 57, 31
+   in the right margin and 26 in the left (5.6). "Wrong" there mixes a wrong word box with a wrong letter bar. All 600
+   random sites were right, drawn from agreeing sites. Session 274 found an unflagged wrong box at
+   Numbers 23:27, Simanim Tiqqun `C183.jpg` line 31. Codex's verdicts are in MAM-private
+   (`analysis.json`, "placement") and are private content.
+7. **The census oracle** (`D:/codex-census-2026-11`, outside every clone, on the desktop's D:
+   drive only; Tesseract OCR, independent of the locator's ink geometry): Koren word boxes for 16,693
+   atoms (padded crop rectangles, median 493 by 207 px); line boxes for 16,507 Koren and 16,268
+   Simanim Tanakh atoms; nothing for the Simanim Tiqqun. Against the best record, the box centre
+   falls inside the census box for 16,220 of 16,320 Koren word boxes (100 outside, 46 unflagged)
+   and for 16,099 of 16,132 Koren and 15,826 of 15,901 Simanim Tanakh line boxes (8 and 18
+   unflagged outside). Which side is right in each case is undetermined. **The lost join files**
+   are a pure merge of these sets and drop the OCR word boxes, so rebuilding them adds no boxes.
+8. **The Simanim Tiqqun specifics.** Only its pointed column is boxed. 2,262 atoms lie on more
+   than one page (haftarot and other repeated readings), and on `C265.jpg` the page index lists
+   Hosea 12:13 to 14 (17 atoms) twice, which the locator places but `_read_page`'s atom-keyed
+   dictionary collapses. One box is degenerate: `C132.jpg`, Leviticus 16:11 atom 17, zero width.
+9. **Two-book pages and two-column pages.** On 9 two-book pages the locator puts the continuing
+   book first, which is reading order and differs from the page index's listing. Two-column pages
+   are read across each line, so a line spans both columns.
+10. **Size.** The best record is 66.2 MB as stored. With each word as an array of integers it is
+    31.2 MB (Koren 13.1, Simanim Tanakh 13.0, Simanim Tiqqun 5.1), 7.1 MB gzipped. MAM-basics'
+    pack is 513 MiB today.
+
+### 4. Repositories, checkouts and owner
+
+- **Repositories:** MAM-basics (writes, under 288-1 A); MAM-private (read only, for the one-time
+  reproduction check in step 4). The commander chooses the clones, in a forest Claude owns. The
+  work is worktree-compatible, but a full clone is the default.
+- **Machine:** the generator reads the scans at `mb_cmn.paths.book_scans_root()`
+  (`$HOME/OneDrive/Documents/ScansOfBooks`), so the run is on a machine of Ben's. Step 4's census
+  comparison reads `D:/codex-census-2026-11`, which exists only on the desktop; on the laptop that
+  comparison is skipped and the skip recorded.
+- **Baseline:** the development clone's `HEAD` must contain MAM-basics `b4870476` (check with
+  `git merge-base --is-ancestor b4870476 HEAD`), and MAM-private's `HEAD` must contain `5a3c5dd7`.
+  Record both exact `HEAD`s before the first edit.
+- **Interpreter:** the clone's own `./.venv/Scripts/python.exe`, run from the repository root; in a
+  linked worktree, the home clone's interpreter by absolute path.
+- **Skills and instructions:** MAM-basics `AGENTS.md`; `doc/review-trial.md`, "Focused work and
+  nightly checks"; `iterative-document-editing`; `verse-links` (for step 6); `text-with-images`
+  before showing Ben any box or crop; `github-issues` only if an issue comes up.
+- **Owner of final integration:** the executing session the commander places. It commits and
+  pushes MAM-basics `main`; the commander tracks it. Nothing waits on another session.
+
+### 5. Design
+
+#### 5.1 The files
+
+`in/scan-pages/words/<edition-id>.jsonl` for `koren`, `simanim-tanakh` and `simanim-tiqqun`,
+UTF-8, LF line endings, one JSON value per line:
+
+1. **Line 1, the header:** `edition`; `description`; `consumer_notice`, saying that boxes are
+   locator output, that a flagged or null box is not a statement about the print, and naming this
+   section of `doc/scan-pages.md`; `generated_by` (the subcommand and the tool commit); and
+   `column_dictionary`, naming each field below. This follows the entry indexes'
+   `{header, body}` contract in `doc/scan-pages.md`, "Codex entry indexes", adapted to one page a
+   line so that a regenerated page shows as one changed line.
+2. **One line per page**, in the page index's `pages` order: `page`, `size` [width, height] of
+   the image the boxes are in, `rotation_clockwise`, `column` [x0, x1], `lines`, `page_flags`
+   (the cost flag or none), and `slots`.
+3. **`slots`** lists every atom slot the page carries, in reading order, once each, including
+   repeated slots such as `C265.jpg`'s, each as `[bkid, chapter, verse, atom, line, x0, y0, x1, y1,
+   flags]`, with `line` and the four coordinates `null` for an unplaced atom. `flags` is a list of
+   short codes: `width`, `line`, `merged`, `kq` (the slot is a ketiv/qere's; see 5.6), and
+   `verdict-wrong` or `verdict-doubt` from 288-4. A degenerate box such as `C132.jpg`'s is written
+   as unplaced with the code `degenerate`. Session 295 added, on 2026-12-17, that so is a box
+   not inside the image: step 4 found ten such boxes on the Simanim Tanakh's `C3-Ee-0923.jpg`,
+   the last page of Ezekiel, where the locator took a narrow column for two lines that run the
+   page's full width.
+
+Boxes keep the locator's frame: the stored JPEG's pixels, origin top-left, after rotating by
+`rotation_clockwise`, EXIF orientation ignored. The header says so. Expected size: about 31 MB
+for the three files, a few MB compressed per regeneration in Git's history.
+
+#### 5.2 The generator
+
+`py/main_scan_pages.py words <edition> [--page FILE ...]`, a new subcommand in the existing
+entry point. It runs `sd_editions.word_locator.locate_page` unchanged on every page that has a page
+record or a Simanim Tiqqun occurrence interval, or only on the named pages, and writes the
+edition's file, replacing only the pages it ran when `--page` is given. It reads the scans,
+`in/scan-pages/` and MAM-parsed, and **never MAM-private**: it must not call
+`sd_editions.pilot.sidecar_shadow()` or anything that requires the sibling. It takes each slot
+from the locator's page model by position, not through `_read_page`'s atom-keyed dictionary, so
+repeated slots survive. It refuses an edition other than the three. It prints progress per page
+and a final count of pages, slots, unplaced slots and flags.
+
+Declare it in `py/tests/test_mega_coverage.py`'s `NOT_IN_MEGA` beside the other `scan_pages`
+entries, with Ben's answer to 288-2, A, as its reason: refreshes of MAM's text are exempt, and a
+change to the locator or to a scan owes a rerun of the pages it affects. `py/tests/test_entry_point_subcommands.py`,
+`test_every_subcommand_is_documented_and_every_entry_registered`, then requires the subcommand to
+be documented and registered; satisfy it, don't loosen it.
+
+#### 5.3 The lint
+
+Extend `py/scan_pages/check.py`'s `check_all` (run by `py/main_scan_pages.py check` and by
+`py/tests/test_scan_pages_index.py`, `test_tracked_indexes_pass_every_lint`). It reads only the
+tracked word files, the tracked page index and MAM-parsed, so it runs in any clone, the cloud's
+included. For each edition with a word file:
+
+1. Every page line names a text page of that edition's page index; no page appears twice.
+2. **Slots:** each page's slots equal, in order, the atom slots that the page index assigns to that
+   page, in reading order, derived by one function in `py/scan_pages/` that the generator also
+   uses. Reading order is the locator's: on a two-book page the continuing book first.
+3. **Boxes:** for each placed slot, `0 <= x0 < x1 <= width` and `0 <= y0 < y1 <= height`, and the
+   box lies within the page's `column`; all boxes on one line share y0 and y1; along the slots,
+   line numbers never decrease.
+4. **Verdicts:** every entry of the verdict list names a slot that exists.
+   **`kq`:** a slot has the flag exactly when the shared slot function says it stands for a
+   ketiv/qere (5.6).
+5. It prints, per edition, pages and slots checked and unplaced slots, so a green run that checked
+   nothing is visible.
+
+Before relying on rule 3's column and line rules, step 3 measures them over the generated data;
+any breach is a finding to report, not a rule to loosen silently.
+
+#### 5.4 The consumer
+
+- `py/scan_pages/lookup.py`: the resolution returns, for each edition that has a word file, the
+  line and box of each atom of the query (a verse, or a phrase-qualified verse), or says the atom
+  is unplaced or its page unrecorded. It renders nothing and opens nothing. `lookup`'s CLI output
+  is unchanged: still one link per scan.
+- `py/main_scan_pages.py crops <book> <c:v> [<phrase>] --out <dir>`: for each page the resolution
+  returns in the three editions, writes one PNG of the lines holding the query, padded 1.0 line
+  height above and 0.5 below (the padding `py/accgram/zoom_line.py` uses), plus one line of
+  context, after rotating as the boxes require, with the atoms' boxes outlined; and a small JSON
+  beside them naming each crop's scan, printed page, lines and boxes. At a Koren slot flagged
+  `kq`, the crop also takes in the page's outer margin beside the line and half a line above and
+  below it, so that it shows the pointed qere where Koren has one (5.6). `--out` is required and
+  must lie outside every tracked tree. It opens nothing. Declared in `NOT_IN_MEGA` as an
+  interactive, on-demand command like `lookup`.
+- The `verse-links` skill's canonical copy, `dot-claude/skills/verse-links/SKILL.md`, "Showing a
+  verse or word in Ben's scanned editions", step 2: for Koren, the Simanim Tanakh and the
+  Simanim Tiqqun, run `crops`, read every crop, and fall back to opening the page where a slot is
+  unplaced, flagged or unrecorded; Jerusalem Crown and Dotan BHL stay as today. Step 3's table
+  says how each crop was found. Deploy with `./.venv/Scripts/python.exe py/main_repo_util.py
+  --sync-user-config` from a full clone, after the commit is on `origin/main`.
+
+#### 5.5 Box verdicts
+
+`in/scan-pages/words/box-verdicts.json`, hand-made: a list of `{edition, page, slot address,
+verdict, note}` where verdict is `wrong` or `doubt`, each judged by looking at the scan. The
+generator applies it by adding `verdict-wrong` or `verdict-doubt` to the slot's flags; a wrong
+box is kept, flagged, not redrawn. The candidates are Codex's 142 wrong or unsure tiles off the
+upside-down pages, the Numbers 23:27 case at `C183.jpg`, and the census disagreements left
+unflagged by the locator (step 4). The list records what the scan shows and never why a word was
+chosen for a look, so nothing of the SD check's findings enters MAM-basics. Codex's 52 tiles
+judged wrong at a ketiv/qere are not box errors: Codex's recheck found the pointed qere in
+Koren's outer margin at every such site, and the box frames the accented ketiv, as 5.6 says
+it should, so such a tile gets a verdict only if its box misses the accented ketiv.
+
+**Reconciling with the SD check's work on the 71 sites** (Ben's further point on 288-4, quoted in
+section 1: "Maybe just reconcile once both are done"). Ben is separately working on the full
+check's 71 sites where Codex found the locator's placement wrong and could not find the letter.
+That work may change the locator, `py/sd_editions/word_locator.py`, or settle by eye where a word
+stands. The two pieces of work meet at two points, and neither needs messages back and forth
+while both run:
+
+1. **The locator belongs to that work, not to this plan.** This plan runs the locator unchanged
+   and never edits it. A locator change that lands before step 4 is in the index from the start.
+   One that lands later owes a rerun of the pages it affects with `words --page`, with the diff
+   read, as Ben's 288-2 A already requires of a locator change.
+2. **Step 5 comes after that work is done.** Its candidates include the 71 sites, and what that
+   work found at each is read before looking. If that work is not done when step 4 is, step 6
+   runs first and step 5 waits; the executor asks the commander when that work is done.
+
+#### 5.6 Koren at a ketiv/qere
+
+Session 293 wrote this section's text in
+`koren-qere-293/plan-288-section-5.6-revision-2026-12-17.md` in the shared notes folder.
+Session 288 folded an earlier version into the plan before Ben approved it; this is 293's
+amended text, which the commander froze at 18:44 New York time on 2026-12-17, with its last
+paragraph as session 293 amended it after Ben's answer to 293-2, at 20:27. It says what
+Koren's space at a word read but not written holds, and words its notice so that
+MAM-basics' prose lint accepts it.
+
+**What Koren has.** Session 293 looked at Koren's scans on 2026-12-17, deciding each side from a
+separate crop of each margin. Session 292's look at 57 sites, in
+`sd-comparison-289/koren-findings-from-292.md` in the shared notes folder, agrees.
+
+- **The text has the accented ketiv**, Ben's term: the ketiv's letters with their accents and
+  no vowel points (1 Kings 8:26, Joshua 15:63, Genesis 30:11, Judges 16:25, and session 292's
+  three).
+- **The pointed qere**, with its points and accents, stands in the **outer margin** beside the
+  ketiv's line: the right margin on an even printed page, the left on an odd one. The verse
+  numbers stand in the inner margin. The printed page number stands at the outer foot corner
+  (bottom right on page 206, bottom left on page 27). Odd pages are the left-hand pages of a
+  book bound on the right, so this is the outer margin, as Ben said.
+- **Two ketiv/qere on one line:** both qeres stand side by side beside the line, in the verse's
+  order, the first on the right, sometimes with a vertical bar between them (Ezekiel 36:13 and
+  36:14, page 506; the second of Jeremiah 51:34's two lines, page 446) and sometimes with only
+  a space (2 Samuel 23:9, page 182; the first of Jeremiah 51:34's lines).
+- **Three on one line:** the margin takes a second row, set just below the line's row (Jeremiah
+  51:34, page 446; 2 Samuel 23:9, page 182) or, with the rows straddling the line, half a line
+  above and half below (Jeremiah 50:11, page 442). Measured from the rows of ink in the margin,
+  every qere at these places stands within about half a line of its own line.
+- **Ben's "traffic jam"**, two or more on line N and one or more on line N+1, occurs at 13 places
+  in the records (counts below). At the four looked at (Jeremiah 51:34 to 35, page 446;
+  Jeremiah 50:11 to 12, page 442; Ezekiel 36:13 to 15, page 506; Daniel 2:42 to 43, page 207),
+  line N+1's qeres stand beside line N+1, below line N's rows.
+- **No marginal qere.** At some ketiv/qere, Koren's text has the ketiv's letters with the qere's
+  points, and the margin has nothing: every one that MAM's data records with its
+  mater-lectionis template (`TRIVIAL_QERE`), such as Genesis 49:11 (page 77) and Deuteronomy
+  22:15 (page 306), and about one in twenty of the ordinary ones, mostly where the qere adds a
+  letter at the word's end, such as Genesis 27:29 (page 39) and 1 Samuel 24:18 (page 130).
+- **A word read but not written** leaves a space in the text that holds only the qere's accent
+  (a tipḥa at Ruth 3:5, a zaqef qatan at Ruth 3:17, page 160), with its pointed qere in the
+  margin. **A word written but not read** stands unpointed in the text,
+  with nothing in the margin (Ruth 3:12, page 160).
+- **Unequal ketiv/qere.** At Genesis 30:11 (page 44) the text has the one accented ketiv and the
+  margin the two-word qere. At Judges 16:25 (page 75) the text has the two-word accented ketiv
+  and the margin the one-word qere.
+- **The outer margin holds more than qeres:** Hebrew numerals that are not verse numbers,
+  perhaps the sedarim's (beside Ezekiel 33:16, page 501, and three other lines), and, in the
+  Torah, aliyah notes such as מפטיר (session 292, page 304).
+
+**What the index records.** The page index's atom projection, `py/scan_pages/text.py`, spells a
+slot at a ketiv/qere as the qere, and gives the unequal kinds their slots as its module
+docstring says; a word read but not written has no slot. The locator places each slot on ink in
+Koren's text column, and the index boxes nothing in a margin. So **a Koren box at a ketiv/qere
+frames the text: the accented ketiv where the qere is in the margin, and the ketiv's letters
+with the qere's points where it is not; never the pointed qere.** At an unequal ketiv/qere the
+slots and the ink disagree in number: at Genesis 30:11 the locator put the first of the qere's
+two slots on the whole ketiv and left the second unplaced, and at Judges 16:25 the one slot's
+box covers part of the two-word ketiv, flagged.
+
+The generator marks every slot drawn from a ketiv/qere of any kind `kq` (5.1), from the shared
+slot function that the lint also uses. The flag does not say whether Koren has a marginal qere
+there: that follows from MAM's template only in part (the mater-lectionis template never has
+one; an ordinary ketiv/qere usually does).
+
+**The words for the notice.** The header's `consumer_notice` for Koren, and the new section of
+`doc/scan-pages.md`, say:
+
+> At a slot flagged `kq`, Koren's box frames the text, never the margin. Koren's text there has
+> the accented ketiv, the ketiv's letters with their accents and no vowel points, and the
+> pointed qere stands in the page's outer margin beside the line: the right margin on an even
+> printed page and the left on an odd one, a second qere beside it in the verse's order, a third
+> on a row just above or below. At some ketiv/qere, including every one in MAM's
+> mater-lectionis template, Koren's text has the ketiv's letters with the qere's points, and the
+> margin has nothing. A word read but not written has no slot: Koren's text has a space for it,
+> holding only the qere's accent, and its pointed qere stands in the margin.
+
+The Simanim Tanakh's and the Simanim Tiqqun's notices say only that a `kq` box frames what the
+locator matched in the text column: nobody has looked at what either has at a ketiv/qere.
+
+**The column rule of 5.3 stays as it is.**
+
+**The measurement** (session 293, 2026-12-17, MAM-basics `e0f27e7f`, MAM-private `3a5b5eb5`;
+the full check's Koren records with the 17 turned pages substituted, as section 3, item 2,
+says). A throwaway script marked each slot by the template it came from and checked that its
+atoms equal `scan_pages.text.book_atoms` in every verse of MAM's data.
+
+| | Count |
+| --- | ---: |
+| Ketiv/qere in MAM's data that take a slot | 1,204 (1,233 slots) |
+| … of which ordinary / mater-lectionis template / unequal and special / written but not read | 1,013 / 146 / 37 / 8 |
+| Words read but not written (no slot) | 9 |
+| Ketiv/qere slots on Koren's 1,207 recorded pages | 1,206 |
+| … placed | 1,201 |
+| Placed boxes at an ordinary ketiv/qere with a flag | 138 of 995 (all Koren boxes: 7,609 of 297,871) |
+| Ketiv/qere whose slots are all placed | 1,172, on 1,094 lines |
+| Lines with one / two / three / four ketiv/qere | 1,022 / 67 / 4 / 1 |
+| Two or more on line N and one or more on N+1 | 13 places |
+| Lines of ordinary ketiv/qere with ink in the outer margin beside them / without | 875 / 50 |
+| Lines of mater-lectionis ketiv/qere with a marginal qere | 0 of 123 (11 have other ink: 7 running heads, 4 other numerals) |
+
+**Not in this plan, by Ben's 293-2 A of 2026-12-17 ("redo nothing"):** boxing the marginal qere,
+and redoing any Koren box.
+
+### 6. Steps
+
+Each step ends with a commit unless it says otherwise, and the executor reports to the commander
+at each step's end.
+
+1. **Preconditions.** Verify the checkout (`git rev-parse --show-toplevel`, `git rev-parse HEAD`,
+   the branch, `git status --porcelain`) and the baseline ancestry in section 4. Confirm
+   `MAM-parsed/` is present and `py/main_scan_pages.py check` passes before any edit. Run the
+   focused tests once and record their counts:
+   `./.venv/Scripts/python.exe py/main_test.py py/tests/test_scan_pages_index.py py/tests/test_mega_coverage.py py/tests/test_entry_point_subcommands.py`.
+   Check by script that no scan of the three editions carries an EXIF orientation other than 1
+   (read the tag only); a scan that does is a finding to report before step 3.
+2. **Record the plan.** Add this plan, with Ben's 288 answers, as a new section of
+   `doc/scan-pages.md` (see "Where the plan is committed"). Amend the Decisions bullet that calls
+   line depth out of scope so it points to the new section. Commit: "Plan the word index of three
+   scanned editions (Ben's 288 answers)".
+3. **The generator and the lint.** Write 5.1 to 5.3. Run `words` with `--page` on a trial set:
+   Koren `A1-G-001.jpg` to `A1-G-010.jpg`; a two-book page (find one in the page index); Simanim
+   Tiqqun `C265.jpg`, `C272.jpg` and `C132.jpg`; one of the 17 turned pages. Confirm by reading the
+   output that repeated slots, rotation, the degenerate box and reading order come out as 5.1
+   says. Run `check`. Commit the code and these trial pages' lines.
+4. **Generate the three editions and compare.** Run `words` on each whole edition in the
+   background, one edition at a time (about 2.2 hours in all). Then, with throwaway scripts in a
+   gitignored scratch folder:
+   1. **Reproduction:** on the 2,954 pages of the best record (section 3, item 2), every placed
+      slot's line and box must equal the best record's, and the same atoms must be unplaced,
+      apart from `C265.jpg`'s repeated slots and `C132.jpg`'s degenerate box. The page-level cost
+      flag, added after the full run, may appear on 8 pages (section 3, item 5). Any other
+      difference is a finding: stop and report it.
+   2. **Census:** for every atom the census boxes, whether the index's box centre lies inside the
+      census's word box (Koren) or line box (Koren and the Simanim Tanakh). List each
+      disagreement that carries no locator flag. Expect about 46 + 8 + 18 at most, given section
+      3, item 7, plus new pages.
+   3. Read `check`'s counts, the 82 newly recorded pages' unplaced and flagged slots, and every
+      diff of `in/scan-pages/`. The page index's five JSON files must be byte-identical.
+   Commit one edition's file per commit. Record the counts of 1 and 2 in `doc/scan-pages.md` as a
+   dated observation, stating only counts: MAM-private may be named but not its contents or path.
+5. **Box verdicts**, once the SD check's work on the 71 sites is done (5.5). Read what that work
+   found at each of the 71 sites. Then render tiles of each candidate with its box outlined, with
+   `py/sd_editions/sheets.py` or a scratch script, into a gitignored folder, never a tracked tree.
+   Look at each; write `box-verdicts.json`; rerun `words --page` on the affected pages; run
+   `check`. Commit.
+6. **The consumer.** It may run before step 5 (5.5). Write 5.4. Try `crops` on: Exodus 39:11 (Ben's example of
+   2026-12-02); a verse across a page break; a verse on a two-book page; a haftarah verse that the
+   Simanim Tiqqun prints on more than one page; a verse on `C272.jpg`; a verse with an unplaced
+   atom; and, for 5.6, Koren at 1 Kings 8:26 (page 206, an even page), Joshua 15:63 (page 27, an
+   odd page), Jeremiah 48:20 (page 438, two qeres on one line), Jeremiah 51:34 (page 446, three on
+   one line and two on the next) and Genesis 49:11 (page 77, no marginal qere). Each crop must show
+   the text's word boxed and, where Koren has one, the pointed qere in its outer margin. Read every
+   crop before claiming it worked. Item 7 of the same skill section, on Koren's marginal qere, now
+   exists (session 293, Ben's 289-6 A); keep it when rewriting step 2. Update the skill, commit,
+   push, deploy, and check the deployed copy matches.
+7. **Close.** Update `doc/scan-pages.md`'s "Using the index" with the new commands and its status
+   list with a dated entry; reconcile every requirement of this plan as implemented, superseded,
+   deferred or unresolved. Report to the commander.
+
+### 7. Checks a commit owes
+
+Under `doc/review-trial.md`, "Focused work and nightly checks", which controls during the trial:
+
+- **Every commit:** `git diff --check`; Black at defaults on each changed Python file; `py/main_scan_pages.py
+  check`; the three focused test files of step 1, with counts compared to step 1's.
+- **Data commits (step 4 and 5):** the regenerated file's diff read and explained; the page
+  index byte-identical.
+- **Skill commit (step 6):** the deployed live copy compared with the canonical copy.
+- **Broad checks:** the mega and the full suite are the nightly default; this work has no
+  consequence that cannot wait for them. The last commit pushed states, as MAM-basics `AGENTS.md`
+  requires, which broad checks were skipped and why: the word files are read by no mega step and
+  by no product.
+
+**Expected unchanged:** every product, every mega output, the five `in/scan-pages/<edition>.json`
+files, MAM-private entirely. Any other diff is a finding.
+
+### 8. Integration and commit discipline
+
+The executor works on MAM-basics `main` in its full clone, commits each step as above, and before
+each push fetches `origin`, merges `origin/main` if it moved, reruns step 1's focused checks, and
+pushes normally. It never rewrites history. Data commits are separate from code commits. If the
+clone is a linked worktree, the `linked-worktrees` skill governs its integration. No Pages
+dispatch, no issue edits, no message to anyone outside these sessions.
+
+### 9. Where the plan is committed
+
+In MAM-basics `doc/scan-pages.md`, as a new section "Word-level index of
+Koren, the Simanim Tanakh and the Simanim Tiqqun" just before "Scope beyond the five editions":
+that document is "the single plan-and-findings document for the undertaking (per Ben's
+one-tracked-plan rule)".
+
+### 10. Requirement ledger
+
+| Requirement | Source | State |
+| --- | --- | --- |
+| What a record holds | 287-1 A | active: 5.1 |
+| Which repository | 287-1 A | active: MAM-basics, regenerated from the scans (288-1 A); 5.1, 5.2 |
+| Size | 287-1 A | active: section 3 item 10, 5.1 |
+| Checks: slot lint and census comparison | 287-1 A | active: 5.3, step 4; the census as a one-time comparison (288-5 A) |
+| Whether to rebuild the lost join files | 287-1 A | superseded: not rebuilt (288-5 A) |
+| The gaps: unrecorded pages and the 17 turned pages | 287-1 A | active: step 4 regenerates all pages; turned pages as scanned now |
+| How flags and the qere font show | 287-1 A | active: 5.1 flags; the qere font stays in `tiqqun.type_spans`, joined by atom |
+| How the lookup uses it | 287-1 A | active: 5.4, step 6 (288-3 A) |
+| Rerun obligation | AGENTS.md hand-run rule | active: refreshes of MAM's text exempt (288-2 A); 5.2 |
+| Known-wrong boxes | quality record | active: 5.5, step 5 (288-4 A) |
+| Reconcile with the SD check's work on the 71 sites | Ben's further point on 288-4 | active: 5.5, step 5 |
+| Koren at a ketiv/qere: say what the box frames and where the pointed qere stands | Ben's answer to 289-6, point 2; Ben to session 288, 2026-12-17 (section 1) | active: 5.6 as revised by session 293, 5.1 `kq`, 5.3 rule 4, 5.4 crop margin |
+| Whether any Koren box is redone, or the marginal qere boxed | Ben's answer to 289-6, point 2 | decided: neither (Ben's 293-2 A, 2026-12-17, "redo nothing") |
+
+### 11. What the execution measured
+
+Dated observations of session 295, which executes this plan. They are counts from the word
+files as committed and from throwaway scripts in a gitignored scratch folder; nothing here
+regenerates them.
+
+**Step 4, 2026-12-17.** `words` ran over the three editions at `2fc0df8e`, one edition after
+another, in 66 minutes, 1.3 s a page; no page failed. The Simanim Tanakh's `C3-Ee-0923.jpg` was
+then rerun at `082bd3ce`, which writes a box outside its image as unplaced (5.1).
+
+| | Koren | Simanim Tanakh | Simanim Tiqqun |
+| --- | ---: | ---: | ---: |
+| Pages | 1,240 | 1,398 | 398 |
+| Slots | 305,451 | 305,451 | 118,935 |
+| Slots flagged `kq` | 1,233 | 1,233 | 237 |
+| Unplaced (of them `degenerate`) | 191 (0) | 223 (12) | 155 (1) |
+| Placed with a flag other than `kq`, or on a page with the cost flag | 8,358 | 7,460 | 16,046 |
+| Pages with the cost flag | 5 | 8 | 2 |
+
+1. **Reproduction.** On the 2,954 pages that the full check located (section 3, item 4), with
+   its 17 turned pages taken from its later run, every box has the full check's line, box and
+   locator flags, and the same atoms are unplaced: 297,871, 298,159 and 116,056 boxes, with
+   183, 199 and 111 unplaced. The exceptions are those this plan names: `C132.jpg`'s
+   zero-width box, now unplaced with `degenerate`; `C265.jpg`'s 17 earlier repeats, which now
+   have boxes of their own; and the page cost flag, which the locator added after the full run,
+   on 8 of these pages, 4 of Koren's and 4 of the Simanim Tanakh's.
+2. **Census.** Against Codex's census of 2026-11, the index's box centre lies outside the
+   census's line box for 17 of Koren's 16,495 atoms that have one, 11 of the 17 flagged, and for
+   5 of the Simanim Tanakh's 16,268, 3 flagged. It lies outside the census's word box for 59 of
+   Koren's 16,683, 22 flagged. So 6, 37 and 2 disagreements carry no flag, within the bound of
+   step 4. Session 295's script took as word boxes the census's "cached OCR crop" locators and
+   as line boxes any census box at least 2,000 px wide, and counts an atom outside when its
+   centre is outside any one of them; section 3, item 7's counts, made by session 288's own
+   selection, differ. Which side is right in each case is undetermined.
+3. **The 82 pages the full check never located** (33, 38 and 11) hold 17,240 slots, as section 3
+   counted: 75 of them unplaced (8, 24 and 43) and 1,123 placed with a flag (256, 309 and 558).
+   Seven have the cost flag. On Koren's `B1-Js-021.jpg`, Joshua 12's list of kings, which
+   stands in two columns, the locator's boxes stay in the right-hand column, so the words at
+   the far left have wrong boxes. On the Simanim Tanakh's `C3-Ee-0923.jpg`, the last page of
+   Ezekiel, the locator took a narrow column for two lines that run the page's full width and
+   drew ten boxes partly outside the image; they are now unplaced, with the page's other three
+   slots.
+4. **The page index** (`in/scan-pages/<edition>.json`, five files) is unchanged.
+5. **The locator does not read Koren's verse numbers.** Ben, on 2026-12-17, of the box for
+   Psalms 74:5 on Koren's page 39, one line above its word: "The marginal verse number
+   corresponds (or numbers plural correspond) to the verses that start on that line." The
+   locator aligns MAM's letters with the ink line by line and reads no verse number, so a
+   stretch of words can land on the wrong line, as there, where every box carries the `line`
+   flag.
 
 ## Scope beyond the five editions
 
