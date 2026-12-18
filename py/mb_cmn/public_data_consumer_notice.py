@@ -47,15 +47,32 @@ KOREN_KETIV_QERE_RULE = (
 )
 
 
+# What the Simanim Tanakh's text has at the ketiv/qere that step 6 of the word
+# index's plan looked at, as section 11 of that plan in doc/scan-pages.md records it,
+# for Ben's 295-3 A of 2026-12-18. Nobody has looked at its other ketiv/qere.
+SIMANIM_TANAKH_KETIV_QERE_RULE = (
+    "At a slot flagged kq, the box frames what the locator matched in the text column. "
+    "At the four ordinary ketiv/qere looked at, 1 Kings 8:26, Joshua 15:63, Jeremiah "
+    "48:20 and Jeremiah 51:34, the Simanim Tanakh's text has the pointed qere, which "
+    "the box frames, and beside it, before or after it, the ketiv's letters unpointed "
+    "in grey type, which no box frames. At Genesis 49:11, in MAM's mater-lectionis "
+    "template, its text has the ketiv's letters with the qere's points and no grey "
+    "ketiv. Nobody has looked at its other ketiv/qere."
+)
+
+
 def word_index_notice(edition_title: str) -> dict[str, object]:
     """Return the notice for one edition's word index, in in/scan-pages/words/.
 
-    ``edition_title`` is the edition's title in ``scan_pages.editions.TITLES``. Only Koren's
-    notice says what the edition has at a ketiv/qere: nobody has looked at the others'.
+    ``edition_title`` is the edition's title in ``scan_pages.editions.TITLES``. Koren's and
+    the Simanim Tanakh's notices say what the edition has at a ketiv/qere; nobody has
+    looked at the Simanim Tiqqun's.
     """
     if edition_title == "Koren Classic Tanakh":
         ketiv_qere = KOREN_KETIV_QERE_RULE
-    elif edition_title in ("Feldheim Simanim Tanakh", "Feldheim Simanim Tiqqun"):
+    elif edition_title == "Feldheim Simanim Tanakh":
+        ketiv_qere = SIMANIM_TANAKH_KETIV_QERE_RULE
+    elif edition_title == "Feldheim Simanim Tiqqun":
         ketiv_qere = (
             "At a slot flagged kq, the box frames what the locator matched in the text "
             "column. Nobody has looked at what this edition has at a ketiv/qere."

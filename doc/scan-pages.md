@@ -1965,6 +1965,15 @@ session 295's successor, which applies them here.
 - **296-3 A** asks session 296 to measure, before any change to the locator, how many of
   Koren's lines disagree with its verse numbers. Nothing here changes for it.
 
+**Ben's answers to 295-3 and 295-4**, on the decision page of session 295 and its successors,
+in session 295c at about 07:34 New York time on 2026-12-18, his whole message: "295-3 A, 295-4
+A". Added by session 295c, which applies them here.
+
+- **295-3 A:** the Simanim Tanakh's word file notice says what its text has at the five
+  ketiv/qere that step 6 looked at, and that nobody has looked at its other ketiv/qere (5.6).
+- **295-4 A:** item 7 of the `verse-links` skill's section on Ben's scanned editions says that
+  Koren's marginal qere can differ in its letters from MAM's qere, as at Joshua 18:19.
+
 **Ben's answers to 288-1 to 288-6**, in session 288 at about 18:30 New York time on 2026-12-17,
 his whole message, with his link to a private page replaced by its title in square brackets:
 
@@ -2323,6 +2332,9 @@ one; an ordinary ketiv/qere usually does).
 
 The Simanim Tanakh's and the Simanim Tiqqun's notices say only that a `kq` box frames what the
 locator matched in the text column: nobody has looked at what either has at a ketiv/qere.
+Session 295c added, on 2026-12-18, for Ben's 295-3 A (section 1): the Simanim Tanakh's notice now
+says what its text has at the five ketiv/qere that step 6 looked at (section 11, step 6, item 3),
+and that nobody has looked at its other ketiv/qere. The Simanim Tiqqun's notice is unchanged.
 
 **The column rule of 5.3 stays as it is.**
 
@@ -2453,6 +2465,7 @@ one-tracked-plan rule)".
 | Reconcile with the SD check's work on the 71 sites | Ben's further point on 288-4 | active: 5.5, step 5 |
 | Koren at a ketiv/qere: say what the box frames and where the pointed qere stands | Ben's answer to 289-6, point 2; Ben to session 288, 2026-12-17 (section 1) | active: 5.6 as revised by session 293, 5.1 `kq`, 5.3 rule 4, 5.4 crop margin |
 | Whether any Koren box is redone, or the marginal qere boxed | Ben's answer to 289-6, point 2 | decided: neither (Ben's 293-2 A, 2026-12-17, "redo nothing") |
+| What the Simanim Tanakh's notice says at a ketiv/qere | 295-3, from step 6's trial crops | implemented: the five places looked at (Ben's 295-3 A, 2026-12-18); 5.6 |
 
 ### 11. What the execution measured
 
@@ -2521,8 +2534,8 @@ subagent read all 31 crops.
    unpointed in grey type, which no box frames: before the qere at 1 Kings 8:26, Jeremiah 48:20
    and Jeremiah 51:34, and after it at Joshua 15:63, where the qere is joined by maqaf to the
    atom before it. At Genesis 49:11, in MAM's mater-lectionis template, its text has the
-   ketiv's letters with the qere's points and no grey ketiv. Whether its word file's notice
-   says so was put to Ben on 2026-12-17; until he answers, it says that nobody has looked.
+   ketiv's letters with the qere's points and no grey ketiv. Its word file's notice says so,
+   naming these five places, since Ben's 295-3 A of 2026-12-18 (5.6).
 
 ## Scope beyond the five editions
 
