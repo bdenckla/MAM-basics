@@ -30,6 +30,11 @@ body.centered-page table {
     font-feature-settings: 'ss01'; /* ss01 = xataf qamats qatan */
     font-style: normal; /* never italicize Hebrew, even inside italic context */
 }
+/* Never bold pointed Hebrew in a heading (Ben, 2026-12-18): Taamey D has no bold face, so a
+   heading's bold weight would be faked by thickening every glyph, points and accents included.
+   The hebrew-prose skill's references/rendered-prose.md, "No bold on pointed Hebrew", has the
+   rule; py/mb_misc/styles_authored.css has the same one for its own pages. */
+h1 [lang="hbo"], h2 [lang="hbo"], h3 [lang="hbo"] { font-weight: normal; font-synthesis: none; }
 /* post-stress-meteg.html: the examples preserve vowels because a syllable and its vowel are
    the subject of the comparison. The shared Hebrew rule above selects Taamey D at 19.6pt from
    the 14pt body; these table cells need about 24pt for their vowels and accents to remain
@@ -412,7 +417,9 @@ table.strand-table td.vc-grad {
    lang="hbo" rule is 140%, too tall inside these bordered range cells; tune down here. */
 table.strand-table td[lang="hbo"] { font-size: 120%; }
 
-.lemma { font-weight: bold; }
+/* The Psalms 17:14 notes' lemma is pointed Hebrew, so it is never bold (Ben's decision 300-1,
+   2026-12-18); its heading's words, "Note 1 — on", already mark it. */
+.lemma { font-weight: normal; font-synthesis: none; }
 /* SimTiq p. 246 lemma (printed-decalogue-simanim.html): coloured instead of bold, since
    bold renders many Hebrew fonts' points/accents hard to read. light-dark() gives dark blue
    on a light background, light blue on a dark one. */
