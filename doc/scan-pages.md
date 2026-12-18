@@ -2223,7 +2223,10 @@ any breach is a finding to report, not a rule to loosen silently.
   session 296c's paragraph on where the Simanim Tanakh and the Simanim Tiqqun have their verse
   numbers, which 296c checked on the Simanim Tanakh's printed pages 177, 380, 1050 and 1431 and
   the Simanim Tiqqun's 14, 89, 117, 168, 300 and 385; step 2 now finds a doubtful word with the
-  verse numbers in all three editions.
+  verse numbers in all three editions. For Ben's 295-4 A of 2026-12-18 (section 1), session 295c
+  added a bullet to item 7: Koren's marginal qere can differ in its letters from MAM's qere, as at
+  Joshua 18:19, so an agent reads the qere's letters from the margin. The word index needs no
+  change for it: nothing in it compares MAM's letters with Koren's margin.
 
 #### 5.5 Box verdicts
 
@@ -2466,6 +2469,7 @@ one-tracked-plan rule)".
 | Koren at a ketiv/qere: say what the box frames and where the pointed qere stands | Ben's answer to 289-6, point 2; Ben to session 288, 2026-12-17 (section 1) | active: 5.6 as revised by session 293, 5.1 `kq`, 5.3 rule 4, 5.4 crop margin |
 | Whether any Koren box is redone, or the marginal qere boxed | Ben's answer to 289-6, point 2 | decided: neither (Ben's 293-2 A, 2026-12-17, "redo nothing") |
 | What the Simanim Tanakh's notice says at a ketiv/qere | 295-3, from step 6's trial crops | implemented: the five places looked at (Ben's 295-3 A, 2026-12-18); 5.6 |
+| That Koren's marginal qere can differ in its letters from MAM's qere | 295-4, from session 297's finding at Joshua 18:19 | implemented: a bullet in item 7 of the `verse-links` skill's section (Ben's 295-4 A, 2026-12-18); 5.4 |
 
 ### 11. What the execution measured
 

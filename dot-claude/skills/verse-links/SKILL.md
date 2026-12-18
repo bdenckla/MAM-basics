@@ -181,6 +181,10 @@ level"*.
      second row of the margin, just above or below the first, so look half a line up and down
      too (Jeremiah 50:11, page 442; Jeremiah 51:34, page 446). A bar beside a single qere can
      be the paseq of the qere's own legarmeh, not a separator (Joshua 18:19, page 30).
+   - **Koren's marginal qere can differ in its letters from MAM's qere.** At Joshua 18:19 (page 30)
+     Koren's qere has a ḥolam male, a vav with its dot, after the tav, where MAM's qere has a ḥolam
+     ḥaser on the tav. Read the qere's letters from the margin, and never take them from MAM's
+     qere.
    - **Not every ketiv/qere has a marginal qere.** Where MAM's data uses its mater-lectionis
      ketiv/qere template (`TRIVIAL_QERE` in `py/mb_cmn/template_names.py`), and at about one
      ordinary ketiv/qere in twenty, mostly where the qere adds a letter at the word's end,
