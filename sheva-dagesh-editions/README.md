@@ -12,8 +12,8 @@ outcome.
 
 | File | What it is |
 |---|---|
-| [`index.html`](index.html) | The page: a table of the 1,521 sites, with search, four filters (edition, outcome, shewa or dagesh, varika), sorting, MAM's atoms in Taamey D, and the crops. Its introduction and counts start closed, and its table starts with only the atom and the verse, until Show all columns. Each atom is followed by a slash and its letters alone, with a shewa only where the sidecar has a vocal shewa and a dagesh only where it has a dagesh ḥazaq. Open it from a clone. It takes `document.css` and Taamey D from `../gh-pages/` by relative paths, so it works offline, but GitHub shows only its source. |
-| [`sites.json`](sites.json) | The extract: one row for each site, with the ten later records that change the check applied. Its `description` and `vocabulary` say what each field holds. Its `sidecar_word` is the atom with the sidecar's distinctions, in the sidecar's own notation, for the page's slash notation. |
+| [`index.html`](index.html) | The page: a table of the 1,521 sites, with search, four filters (edition, outcome, shewa or dagesh, varika), sorting, MAM's atoms in Taamey D, and the crops. Its introduction and counts start closed, and its table starts with only the atom and the verse, until Show all columns. Under each atom stand its letters alone, with a shewa only where the sidecar has a vocal shewa and a dagesh only where it has a dagesh ḥazaq. Open it from a clone. It takes `document.css` and Taamey D from `../gh-pages/` by relative paths, so it works offline, but GitHub shows only its source. |
+| [`sites.json`](sites.json) | The extract: one row for each site, with the ten later records that change the check applied. Its `description` and `vocabulary` say what each field holds. Its `sidecar_word` is the atom with the sidecar's distinctions, in the sidecar's own notation, for the letters that the page shows under each atom. |
 | `img/` | 468 crops of the scans, JPEG at quality 90. There is one at each site whose outcome is not agreement in the same notation, where the software placed the atom and Codex found the letter. A red bar above a crop marks the site's letter where Codex found the software's placement right. At a qere that Koren has, pointed, in its margin, the crop shows that margin beside the line. |
 | [`controls.js`](controls.js), [`style.css`](style.css) | The page's controls and stylesheet, authored by hand after `gh-pages/stress-helpers/`'s. |
 
@@ -105,10 +105,10 @@ study's record, as `morphhb-on-mam/` is.
   vocal shewa.
 - The same day, answering session 304's decision page, he chose for the dagesh too: "304-1
   A: show both dagesh and shewa distinctions, not just shewa distinctions, in slash
-  notation." So each atom is followed by a slash and its letters alone, with a shewa where
-  the sidecar has a vocal shewa and a dagesh where it has a dagesh ḥazaq, and nothing else: a
-  letter with a resting shewa, a dagesh qal, a shuruq dot or a mapiq stands bare after the
-  slash.
+  notation." So each atom is shown with its letters alone, with a shewa where the sidecar
+  has a vocal shewa and a dagesh where it has a dagesh ḥazaq, and nothing else: a letter
+  with a resting shewa, a dagesh qal, a shuruq dot or a mapiq stands bare there. A slash
+  joined the two until his message about stacking them, below.
 - In the same answer, "304-3 A": MAM-basics' tests check that SDS, the sidecar's decoder,
   gives a resting shewa on every letter after a qamats qatan, unless that letter has a
   dagesh ḥazaq (`py/tests/test_sds_qamats_qatan.py`). Ben had asked, in his message to
@@ -174,3 +174,8 @@ study's record, as `morphhb-on-mam/` is.
   which no site has after the tenth later record, stays in the extract and on the page, with
   its count of 0. The question was whether to drop it, as "292-3: A" dropped the outcome for
   the ketiv's letters once no site had it.
+- The same day, Ben asked Claude's commander for a session that "in
+  MAM-basics/sheva-dagesh-editions/index.html, will show the two words of slash notation
+  without a slash: rather, stacked". So each atom's letters with the sidecar's distinctions
+  stand under the atom, with no slash, in the order that the slash had them, and the label
+  MAM stands beside the two.

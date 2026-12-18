@@ -92,8 +92,8 @@ own rather than in the published site, "289-5: A" (``comparison_page`` gives his
 The extract holds only categorical marks, no transcription of the editions' text: MAM's
 atom, the site's letter, and the sidecar's and the edition's marks. Each row also has
 MAM's atom with the sidecar's distinctions, ``sidecar_word``, from the check's
-``key.json``, for the page's slash notation (``comparison_page`` gives Ben's words of
-2026-12-18 that asked for it).
+``key.json``, for the letters that the page shows under each atom, with those distinctions
+(``comparison_page`` gives Ben's words of 2026-12-18 that asked for them).
 
 Every crop is a word's box from the locator with a margin, at the scan's own resolution,
 from the run whose tile Codex looked at: ``confirm/results.json``, or, on the 17 turned
