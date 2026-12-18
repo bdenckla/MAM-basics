@@ -2489,7 +2489,7 @@ one-tracked-plan rule)".
 | Whether any Koren box is redone, or the marginal qere boxed | Ben's answer to 289-6, point 2 | decided: neither (Ben's 293-2 A, 2026-12-17, "redo nothing") |
 | What the Simanim Tanakh's notice says at a ketiv/qere | 295-3, from step 6's trial crops | implemented: the five places looked at (Ben's 295-3 A, 2026-12-18); 5.6 |
 | That Koren's marginal qere can differ in its letters from MAM's qere | 295-4, from session 297's finding at Joshua 18:19 | implemented: a bullet in item 7 of the `verse-links` skill's section (Ben's 295-4 A, 2026-12-18); 5.4 |
-| The Simanim Tanakh's Psalms: the wide he, the lines with only "hallelujah", printed page 1097 | 296-7 A (Ben, 2026-12-18, section 1) | active: the locator changed for the Simanim Tanakh alone; the rerun and its counts, section 11 |
+| The Simanim Tanakh's Psalms: the wide he, the lines with only "hallelujah", printed page 1097 | 296-7 A (Ben, 2026-12-18, section 1) | implemented: the locator changed for the Simanim Tanakh alone, and its 73 changed pages rerun; section 11 |
 
 ### 11. What the execution measured
 
@@ -2560,6 +2560,46 @@ subagent read all 31 crops.
    atom before it. At Genesis 49:11, in MAM's mater-lectionis template, its text has the
    ketiv's letters with the qere's points and no grey ketiv. Its word file's notice says so,
    naming these five places, since Ben's 295-3 A of 2026-12-18 (5.6).
+
+**296-7 A, 2026-12-18.** Session 295d changed the word locator for the Simanim Tanakh alone,
+for Ben's 296-7 A (section 1), and reran that edition's pages that the change moves; Koren's
+and the Simanim Tiqqun's boxes are as before.
+
+1. **The faults.** On a line holding only the two words הללו יה, with or without a maqaf, the
+   strongest rows of the row profile are the roofs of its few letters, the he's roof above
+   all, so on printed page 1084 its band was 18 or 19 rows against the page's median of 86,
+   and the line finder's test of height dropped it; the alignment then put the line's words on
+   a line nearby. On printed page 1097, in Psalm 119, so many lines have a letter below the
+   line that the median band rose to 109 rows against a median core of 74, and five lines, the
+   page's first among them, were dropped; the alignment fell out of step on the whole page,
+   which carried the cost flag, as printed page 1103 did. And the edition has the he of the
+   divine name יה about twice as wide as an ordinary he: 2.54 ems for the yod, the he and the
+   space between them in Psalms 150:6.
+2. **The change.** `geometry.text_lines` keeps, below the ruled line under the running head
+   (`geometry.head_rule`), a dropped line whose core is at least 0.9 of the page's median core,
+   and a thin line whose band, measured again by the level of its own letters, is as tall as a
+   line's (`geometry._rescue`). `word_locator.atom_em` takes the he of the divine name, alone or
+   after a bet, as 2.0 ems in the Simanim Tanakh. The edition's running head is in letters
+   about as tall as the text's and spaced apart, and a first trial kept it as a line on pages
+   of Genesis to Psalms, renumbering every line below it; the ruled line keeps it out.
+3. **The rerun.** A dry run over all 1,398 pages changed 73 of them, in 24 books, 26 of them in
+   Psalms, and `words simanim-tanakh --page` reran those 73 at the code commit, giving each as
+   the dry run did. Over the edition, doubtful boxes went from 7,460 to 6,352, unplaced atoms
+   from 223 to 124, and pages with the cost flag from 8 to 5. No page changed only its count of
+   lines, so no running head became a line. Of the edition's 49 atoms of the divine name, alone
+   or after a bet, 38 had a doubtful box and 5 none before; now none is doubtful and 1 is
+   unplaced.
+4. **The 26 Psalms sites of Ben's review of the 71 sites.** 24 boxes are now sure and on their
+   atom, and session 295d looked at each; one is on its atom but doubtful, and one is still off
+   it.
+5. **What remains.** One page has more doubtful boxes than before, printed page 1094, in
+   Psalms, 29 against 28. Its text column takes in the margin notes beside some lines, whose
+   ink then matches no word, so boxes there stay doubtful, one atom's box stays on the wrong
+   line and the atom after it is unplaced. That is a fault of `geometry.text_column`, outside
+   296-7 A.
+6. **Not carried over.** In a trial on the Simanim Tiqqun's first 49 pages, the same rescue
+   changed 6 pages, and on 4 of them more boxes were doubtful than before, 92 against 23 on
+   `C007.jpg`; so it stays the Simanim Tanakh's alone.
 
 ## Scope beyond the five editions
 
