@@ -115,12 +115,65 @@ def text_column(stroke, dark, pointed_of_two):
     return blocks[first][0], blocks[last][1]
 
 
-def text_lines(stroke, x0, x1, commonest):
+# With ``rescue`` (``_rescue``): a dropped line is in the page's type if its core is at
+# least this share of the page's median core. The Simanim Tanakh's running heads are at
+# 0.71 to 0.79 of it on printed pages 60, 1084 and 1097, and stay out.
+CORE_SHARE = 0.9
+# A line whose band is under this share of the median core is only its letters' roofs.
+THIN = 0.4
+# Rows whose ink is under this share of the reference strength are blank.
+BLANK = 0.02
+# A short line's band is the rows whose ink exceeds this share of its letters' level.
+BODY = 0.2
+# A short line's band is at least this share of the median core and at most this many
+# times the median band.
+SHORT_MIN = 0.75
+SHORT_MAX = 1.3
+# The ruled line under a running head (``head_rule``) is one run of ink across at least
+# this share of the column, in a window of this many rows, in this top share of the page.
+RULE_SHARE = 0.5
+RULE_ROWS = 15
+RULE_TOP = 0.2
+
+
+def head_rule(dark, x0, x1):
+    """Return the last row of the ruled line under the page's running head, or None.
+
+    The Simanim Tanakh has its running head, the book's name, above a ruled line that runs
+    across the column. The head is in letters about as tall as the text's, spaced apart, so
+    it can look like a short line of text (``_rescue``). No line of letters has one run of
+    ink across half the column, since its letters have gaps between them. The window of
+    rows lets a rule that the scan has tilted, or that a ruled line's ornament has curled,
+    count as one run. Session 295d found the rule this way, with these settings, on twelve
+    of the edition's pages, 2026-12-18.
+    """
+    top = dark[: int(RULE_TOP * dark.shape[0]), x0:x1]
+    if top.shape[0] <= RULE_ROWS:
+        return None
+    filled = np.concatenate(
+        [np.zeros((1, top.shape[1]), dtype=np.int32), np.cumsum(top, 0)]
+    )
+    windows = filled[RULE_ROWS:] - filled[:-RULE_ROWS] > 0
+    need = RULE_SHARE * (x1 - x0)
+    # The last window that holds the rule starts on the rule's last row.
+    for y in np.nonzero(windows.sum(axis=1) >= need)[0][::-1]:
+        if max(b - a for a, b in runs(windows[y])) >= need:
+            return int(y)
+    return None
+
+
+def text_lines(stroke, x0, x1, commonest, rescue=False, head_rule_row=None):
     """Return the column's lines of letters, top to bottom, each with its band of rows.
 
     A line's band (``lo`` to ``hi``) holds its letters from their tops to their baseline;
     vowels and accents lie outside it. Lines in a smaller type, such as notes at the foot
     of a Simanim Tiqqun page, are dropped.
+
+    With ``rescue``, two kinds of line that the test of height drops are kept (``_rescue``),
+    but none at or above ``head_rule_row``, the ruled line under a running head
+    (``head_rule``). Ben chose this for the Simanim Tanakh on 2026-12-18 (his 296-7 A): its
+    Psalms had lines holding only הללו יה that got no box, and a page of Psalm 119 on which
+    five lines were dropped.
     """
     sp = smooth(stroke[:, x0:x1].sum(axis=1).astype(float), max(3, commonest // 4))
     peaks = []
@@ -134,10 +187,10 @@ def text_lines(stroke, x0, x1, commonest):
     if not peaks:
         raise ValueError("no lines found")
     strengths = np.array([sp[p] for p in peaks])
-    ref = float(np.median(np.sort(strengths)[-max(1, len(strengths) // 2) :]))
+    peak_ref = float(np.median(np.sort(strengths)[-max(1, len(strengths) // 2) :]))
     bands = []
     for p in peaks:
-        if sp[p] < 0.25 * ref:
+        if sp[p] < 0.25 * peak_ref:
             continue
         lo = p
         while lo > 0 and sp[lo - 1] > 0.2 * sp[p]:
@@ -145,7 +198,9 @@ def text_lines(stroke, x0, x1, commonest):
         hi = p
         while hi < len(sp) - 1 and sp[hi + 1] > 0.2 * sp[p]:
             hi += 1
-        bands.append({"peak": p, "lo": lo, "hi": hi, "strength": float(sp[p])})
+        bands.append(
+            {"peak": p, "lo": lo, "hi": hi, "strength": float(sp[p]), "core": (lo, hi)}
+        )
     bands.sort(key=lambda b: b["lo"])
     lines = []
     for b in bands:
@@ -154,13 +209,78 @@ def text_lines(stroke, x0, x1, commonest):
             last["lo"], last["hi"] = min(last["lo"], b["lo"]), max(last["hi"], b["hi"])
             if b["strength"] > last["strength"]:
                 last["strength"], last["peak"] = b["strength"], b["peak"]
+                last["core"] = b["core"]
         else:
             lines.append(dict(b))
     ref = float(np.median([l["strength"] for l in lines]))
     lines = [l for l in lines if l["strength"] >= 0.08 * ref]
-    tall = [l["hi"] - l["lo"] for l in lines if l["strength"] >= 0.5 * ref]
-    height = float(np.median(tall))
-    return [l for l in lines if l["hi"] - l["lo"] >= 0.75 * height]
+    strong = [l for l in lines if l["strength"] >= 0.5 * ref]
+    height = float(np.median([l["hi"] - l["lo"] for l in strong]))
+    kept = [l for l in lines if l["hi"] - l["lo"] >= 0.75 * height]
+    if rescue:
+        below = [l for l in lines if head_rule_row is None or l["lo"] > head_rule_row]
+        kept = _rescue(sp, below, kept, strong, height, peak_ref)
+    # A line's core is the band of its strongest peak alone (``_rescue``).
+    return [{k: v for k, v in l.items() if k != "core"} for l in kept]
+
+
+def _rescue(sp, lines, kept, strong, height, peak_ref):
+    """Return ``kept`` with two kinds of dropped line from ``lines`` added, top to bottom.
+
+    The test of height compares a line's band with the median band of the page's strong
+    lines. A band runs from a line's peak to where the row profile falls to 0.2 of that
+    peak, and a line's peaks are merged, so a line with many descenders has a taller band.
+    On the Simanim Tanakh's printed page 1097, in Psalm 119, so many lines had one that
+    the median rose by half, and five ordinary lines, among them the page's first, fell
+    below 0.75 of it; the alignment then ran out of step on the whole page. So:
+
+    1. A dropped line is kept if its core, the band of its strongest peak alone, is at
+       least ``CORE_SHARE`` of the median core of the strong lines: its letters are as tall
+       as the page's. Since a dropped line's band, and so its core, is under 0.75 of the
+       median band, this can happen only on a page whose median band is more than 1.2
+       times its median core, as on page 1097, and not on a page whose bands are as usual.
+    2. A line holding few letters, such as one holding only הללו יה, has a profile whose
+       strongest rows are its letters' roofs, the he's roof above all: its other rows fall
+       short of 0.25 of the page's reference strength and start no band, so its band is
+       only its roofs, under ``THIN`` of the median core. Such a line's band is taken
+       again, from its peak, by the level of its own letters: the median of its rows from
+       the peak down to where its ink ends (``BLANK`` of the reference strength), and the
+       band is the run of rows around the peak above ``BODY`` of that level, as a full
+       line's band is the run above 0.2 of its peak. It is kept if that band is between
+       ``SHORT_MIN`` of the median core and ``SHORT_MAX`` of the median band and meets no
+       kept line.
+
+    A line in a smaller type, such as a note, passes neither test. The Simanim Tanakh's
+    running head, its letters about as tall as the text's and spaced apart, can pass the
+    second; ``text_lines`` passes only the lines below the ruled line under it. A line that
+    passed the test of height keeps its band, so a page with no dropped line of these two
+    kinds comes out as before.
+    """
+    core = float(np.median([l["core"][1] - l["core"][0] for l in strong]))
+    kept = list(kept)
+    dropped = [l for l in lines if not any(l is k for k in kept)]
+    for l in dropped:
+        if l["core"][1] - l["core"][0] >= CORE_SHARE * core:
+            kept.append(l)
+    rescued = []
+    for l in dropped:
+        if any(l is k for k in kept) or l["hi"] - l["lo"] >= THIN * core:
+            continue
+        p = end = l["peak"]
+        while end < len(sp) - 1 and sp[end + 1] > BLANK * peak_ref:
+            end += 1
+        level = BODY * float(np.median(sp[p : end + 1]))
+        lo = hi = p
+        while lo > 0 and sp[lo - 1] > level:
+            lo -= 1
+        while hi < len(sp) - 1 and sp[hi + 1] > level:
+            hi += 1
+        if not SHORT_MIN * core <= hi - lo <= SHORT_MAX * height:
+            continue
+        if any(k["lo"] <= hi and lo <= k["hi"] for k in kept + rescued):
+            continue
+        rescued.append({**l, "lo": lo, "hi": hi})
+    return sorted(kept + rescued, key=lambda l: l["lo"])
 
 
 def line_pieces(gray, lines, x0, x1, min_gap):

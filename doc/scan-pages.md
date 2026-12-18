@@ -1974,6 +1974,23 @@ A". Added by session 295c, which applies them here.
 - **295-4 A:** item 7 of the `verse-links` skill's section on Ben's scanned editions says that
   Koren's marginal qere can differ in its letters from MAM's qere, as at Joshua 18:19.
 
+**Ben's answer to 296-7**, on session 296f's decision page, in session 296f at 11:12 New York time
+on 2026-12-18, his whole message: "296-6 A, 296-7 A. but also please do some historical research
+about how in the past we've used tesseract or other OCR to complement AI vision, and consider using
+it here, as a complement to the "weird but usually effective, but sometimes dramatically wrong"
+locator algorithm." The commander's addendum to session 295d's brief,
+`.novc/commander-session/locator-295d-addendum-2026-12-18.md`, copies it from session 296f's
+transcript. Added by session 295d, which applies 296-7 A here.
+
+- **296-7 A:** a targeted change to the word locator, by the session that owns it, for the
+  Simanim Tanakh's Psalms: expect the Simanim Tanakh's wide he in the divine name's two letters;
+  find why a line that holds only the two words of "hallelujah", with or without a maqaf, gets no
+  box; find why printed page 1097, in Psalm 119, fell apart; rerun the pages the change affects;
+  and show Ben the boxes at the 26 Psalms sites of his review before and after. Everything else
+  stays as his 296-4 D left it. Section 11 says what changed (5.5, item 1).
+- **296-6 A** and the OCR research are session 296f's, in its review of the 71 sites; nothing here
+  changes for them.
+
 **Ben's answers to 288-1 to 288-6**, in session 288 at about 18:30 New York time on 2026-12-17,
 his whole message, with his link to a private page replaced by its title in square brackets:
 
@@ -2251,7 +2268,9 @@ while both run:
 1. **The locator belongs to that work, not to this plan.** This plan runs the locator unchanged
    and never edits it. A locator change that lands before step 4 is in the index from the start.
    One that lands later owes a rerun of the pages it affects with `words --page`, with the diff
-   read, as Ben's 288-2 A already requires of a locator change.
+   read, as Ben's 288-2 A already requires of a locator change. Ben's 296-7 A of 2026-12-18
+   (section 1) gave this plan's executor one such change, for the Simanim Tanakh; section 11 says
+   what it changed and which pages were rerun.
 2. **Step 5 comes after that work is done.** Its candidates include the 71 sites, and what that
    work found at each is read before looking. If that work is not done when step 4 is, step 6
    runs first and step 5 waits; the executor asks the commander when that work is done.
@@ -2470,6 +2489,7 @@ one-tracked-plan rule)".
 | Whether any Koren box is redone, or the marginal qere boxed | Ben's answer to 289-6, point 2 | decided: neither (Ben's 293-2 A, 2026-12-17, "redo nothing") |
 | What the Simanim Tanakh's notice says at a ketiv/qere | 295-3, from step 6's trial crops | implemented: the five places looked at (Ben's 295-3 A, 2026-12-18); 5.6 |
 | That Koren's marginal qere can differ in its letters from MAM's qere | 295-4, from session 297's finding at Joshua 18:19 | implemented: a bullet in item 7 of the `verse-links` skill's section (Ben's 295-4 A, 2026-12-18); 5.4 |
+| The Simanim Tanakh's Psalms: the wide he, the lines with only "hallelujah", printed page 1097 | 296-7 A (Ben, 2026-12-18, section 1) | active: the locator changed for the Simanim Tanakh alone; the rerun and its counts, section 11 |
 
 ### 11. What the execution measured
 

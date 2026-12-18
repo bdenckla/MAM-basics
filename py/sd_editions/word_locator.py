@@ -20,6 +20,15 @@ Every word on a page whose alignment cost per atom is far above its edition's ty
 (``FAR_ABOVE``) carries a flag too, as does the page's record: in the full check of
 2026-12-16, each page scanned upside down had such a cost.
 
+In the Simanim Tanakh's Psalms, the boxes were off their words at lines holding only the
+two words הללו יה, which the line finder dropped, and on printed page 1097, in Psalm 119,
+where it dropped five lines; and most boxes of the divine name יה were flagged, since the
+edition has its he about twice as wide as an ordinary he. Ben chose a targeted change on
+2026-12-18, his 296-7 A. So for the Simanim Tanakh alone the line finder keeps those lines
+below the ruled line under the running head (``RESCUE_LINES``, ``geometry.text_lines``),
+and the alignment expects the wide he (``WIDE_HE_OF_YAH``). Koren and the Simanim Tiqqun
+are located as before.
+
 At a ketiv/qere the scan-pages index spells the slot as the qere (``scan_pages.text``), but
 Koren's text has the accented ketiv, Ben's term: the ketiv's letters with their accents and
 no vowel points. Koren has the pointed qere in the page's outer margin, which this module
@@ -34,8 +43,11 @@ says where Koren has the marginal qere. Ben asked for this on 2026-12-17, answer
 289's decision 289-6: "the hi-res indexing needs to be clear, if it has only indexed the
 Koren body text, that what it has indexed, in k/q cases, is the accented ketiv, not the
 pointed qere". Answering session 293's decision 293-2 later that day, Ben chose that no
-Koren box be redone and the marginal qere not be boxed: "293-2 A, redo nothing". Nobody has
-looked yet at what the Simanim Tanakh and the Simanim Tiqqun have at a ketiv/qere.
+Koren box be redone and the marginal qere not be boxed: "293-2 A, redo nothing". At the five
+ketiv/qere that session 295b looked at, the Simanim Tanakh's text has the pointed qere, which
+the box frames, with the ketiv's letters unpointed in gray beside it, which no box frames
+(doc/scan-pages.md, "Word-level index of Koren, the Simanim Tanakh and the Simanim Tiqqun",
+section 11). Nobody has looked at its other ketiv/qere, or at the Simanim Tiqqun's.
 """
 
 import math
@@ -87,6 +99,20 @@ REL_W = {
 LETTER_GAP = 0.12  # the space between two letters of a word, in ems
 MAQAF_W = 0.55  # a maqaf with its side bearings, in ems
 EDITIONS = (editions.KOREN, editions.SIMANIM_TANAKH, editions.SIMANIM_TIQQUN)
+# The Simanim Tanakh has the he of the divine name יה, alone or after a bet, about twice
+# as wide as an ordinary he: in 150:6, at the end of Psalms, 2.54 ems for the yod, the
+# he and the space between them. Session 296e found it in every יה it looked at; session
+# 295d found it at Exodus 15:2, Isaiah 26:4 and Psalms 68:5. Before Ben's 296-7 A of
+# 2026-12-18, 36 of the locator's 42 boxes of יה in that edition were flagged. The
+# edition's width of that he, in ems, for the atoms whose letters are these.
+WIDE_HE_OF_YAH = {editions.SIMANIM_TANAKH: 2.0}
+YAH_ATOMS = (
+    "\N{HEBREW LETTER YOD}\N{HEBREW LETTER HE}",
+    "\N{HEBREW LETTER BET}\N{HEBREW LETTER YOD}\N{HEBREW LETTER HE}",
+)
+# The editions whose line finder keeps the lines that Ben's 296-7 A was about
+# (``geometry.text_lines``, ``rescue``).
+RESCUE_LINES = (editions.SIMANIM_TANAKH,)
 
 
 # How far below the letters' band a word's box reaches, as a share of the space between
@@ -118,9 +144,12 @@ TYPICAL_COST = {
 FAR_ABOVE = 5.0
 
 
-def atom_em(letters):
-    """An atom's predicted width in ems."""
-    return sum(REL_W[ch] for ch in letters) + LETTER_GAP * (len(letters) - 1)
+def atom_em(letters, edition=None):
+    """An atom's predicted width in ems in ``edition``, or in no edition in particular."""
+    ems = [REL_W[ch] for ch in letters]
+    if edition in WIDE_HE_OF_YAH and letters in YAH_ATOMS:
+        ems[-1] = WIDE_HE_OF_YAH[edition]
+    return sum(ems) + LETTER_GAP * (len(letters) - 1)
 
 
 def letter_range(letters, number, x0, x1):
@@ -336,7 +365,7 @@ def _split_compound(dark, band, x0, x1, ems, em):
     return [(edges[2 * k + 1], edges[2 * k]) for k in range(len(ems))]
 
 
-def _align(pieces, units, em):
+def _align(pieces, units, em, edition):
     """Align the page's pieces of ink with its atoms; return the cost and the path.
 
     A path step is (first piece, end piece, first atom, end atom, kind), ends exclusive,
@@ -344,7 +373,9 @@ def _align(pieces, units, em):
     "skipline" (a whole line left unmatched) or "miss" (an atom left unplaced).
     """
     n_p, n_u = len(pieces), len(units)
-    cum = np.concatenate([[0.0], np.cumsum([atom_em(u["letters"]) for u in units])])
+    cum = np.concatenate(
+        [[0.0], np.cumsum([atom_em(u["letters"], edition) for u in units])]
+    )
     not_linked = np.concatenate(
         [[0], np.cumsum([0 if u["maqaf"] else 1 for u in units])]
     )
@@ -483,21 +514,29 @@ def locate_page(texts, edition, page, rotation_clockwise=0):
     dark = gray < geometry.INK
     stroke, commonest = geometry.stroke_mask(dark)
     x0, x1 = geometry.text_column(stroke, dark, edition == editions.SIMANIM_TIQQUN)
-    lines = geometry.text_lines(stroke, x0, x1, commonest)
+    rescue = edition in RESCUE_LINES
+    lines = geometry.text_lines(
+        stroke,
+        x0,
+        x1,
+        commonest,
+        rescue=rescue,
+        head_rule_row=geometry.head_rule(dark, x0, x1) if rescue else None,
+    )
     core = float(np.median([l["hi"] - l["lo"] + 1 for l in lines]))
     pitch = float(np.median(np.diff([l["peak"] for l in lines])))
     pieces = geometry.line_pieces(gray, lines, x0, x1, 0.25 * core)
     units = texts.page_units(edition, page)
     em = sum(p["x1"] - p["x0"] for p in pieces) / sum(
-        atom_em(u["letters"]) for u in units
+        atom_em(u["letters"], edition) for u in units
     )
     t1 = time.perf_counter()
     for _ in range(2):
-        total, path = _align(pieces, units, em)
+        total, path = _align(pieces, units, em, edition)
         ratios = [
             (pieces[pi]["x1"] - pieces[i - 1]["x0"])
             / (
-                sum(atom_em(units[t]["letters"]) for t in range(pj, j))
+                sum(atom_em(units[t]["letters"], edition) for t in range(pj, j))
                 + MAQAF_W * (j - pj - 1)
             )
             for pi, i, pj, j, kind in path
@@ -531,7 +570,7 @@ def locate_page(texts, edition, page, rotation_clockwise=0):
         line_no = pieces[pi]["line"]
         line = lines[line_no]
         bx0, bx1 = pieces[i - 1]["x0"], pieces[pi]["x1"]
-        ems = [atom_em(units[t]["letters"]) for t in range(pj, j)]
+        ems = [atom_em(units[t]["letters"], edition) for t in range(pj, j)]
         ratio = (bx1 - bx0) / ((sum(ems) + MAQAF_W * (len(ems) - 1)) * em)
         flags = []
         if not 0.8 <= ratio <= 1.25:
