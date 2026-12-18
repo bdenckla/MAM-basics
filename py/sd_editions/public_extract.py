@@ -3,7 +3,7 @@
 The full check compared the Sheva-dagesh sidecar with Koren, the Simanim Tanakh and the
 Simanim Tiqqun at 1,602 chosen sites, and Codex confirmed each site, blind, on its scan. Its
 record is in MAM-private, ``shadow/Sheva-dagesh-sidecar/full-check-2026-12-16/``:
-``analysis.json`` holds the comparison as first recorded, and seven later records change it,
+``analysis.json`` holds the comparison as first recorded, and eight later records change it,
 each kept apart from ``analysis.json``:
 
 * ``turned-17/outcomes.json``: 17 pages had been scanned upside down. Turned, they were read
@@ -51,8 +51,17 @@ each kept apart from ``analysis.json``:
   its line is the locator's only where the tile's box is on the locator's line: at Psalms
   74:5 the review found the atom a line lower, so that row has no line. That leaves 65 sites
   where Codex could not find the letter, none of them in Koren.
+* ``qamats-304/outcomes.json``: Ben's decision 304-4 C of 2026-12-18 at Jeremiah 37:1, with
+  his flag (``comparison_page`` gives his words). At the 2 sites on the nun of MAM's atom,
+  Koren's and the Simanim Tanakh's, the sidecar's entry makes the shewa vocal and each
+  edition has it resting, and the outcome stays "differs". The record gives the reason, a
+  qamats: each edition has a qamats qatan under the kaf, where MAM's data has a plain
+  qamats, as session 304 saw on the scans, and the nun has no dagesh ḥazaq, so in each
+  edition the nun, with its resting shewa, closes the qamats qatan's syllable. Each row gains
+  ``differs_because``, null at every other site, and the adjustment decision-304-4. Both rows
+  keep their crops.
 
-``export`` applies the seven, checking each change against the state it changes, and
+``export`` applies the eight, checking each change against the state it changes, and
 writes one row for each site into ``sheva-dagesh-editions/sites.json``, a study folder at
 this repository's top level. It also cuts a crop of the scan for each site whose outcome is
 not agreement in the same notation, whose word the locator placed and whose letter Codex
@@ -130,6 +139,14 @@ DIVIDED_ATOM = "Koren divides MAM's atom into two atoms with a space"
 INCOMPARABLE_BECAUSE = {
     "Koren's word division differs from MAM's": DIVIDED_ATOM,  # prose-ok: the record's value
 }
+QAMATS_QATAN_BEFORE = (
+    "the edition has a qamats qatan on the letter before, where MAM's data has a plain"
+    " qamats, and the shewa's letter has no dagesh ḥazaq, so the edition's shewa is resting,"
+    " to close the qamats qatan's syllable"
+)
+# Each reason that qamats-304/outcomes.json gives for a difference that flows from another,
+# and the extract's wording of it.
+DIFFERS_BECAUSE = {"qamats": QAMATS_QATAN_BEFORE}
 
 # What a later record did to a site; the page's generator says each in prose.
 TURNED_CONFIRMED = "turned-confirmed"
@@ -144,6 +161,7 @@ MARGINAL_QERE_FOUND = "marginal-qere-found"
 MARGINAL_QERE_FOUND_HOLAM_MALE = "marginal-qere-found-holam-male"
 DECISION_301_2 = "decision-301-2"
 REVIEW_FOUND = "review-found"
+DECISION_304_4 = "decision-304-4"
 
 # Codex's verdict on the locator's placement of the word, and the three cases with none.
 RIGHT, WRONG, UNSURE = "right", "wrong", "unsure"
@@ -160,6 +178,11 @@ KOREN_SIX = "koren-six-301/outcomes.json"
 KOREN_SIX_SITES = 1
 KOREN_ATOMS = "koren-atoms-301/outcomes.json"
 KOREN_ATOMS_SITES = 2
+QAMATS_304 = "qamats-304/outcomes.json"
+# Decision 304-4 C: the two sites, Koren's and the Simanim Tanakh's, on the nun of one atom
+# at Jeremiah 37:1.
+QAMATS_304_ID = "E04939"
+QAMATS_304_EDITIONS = ("koren", "simanim-tanakh")
 # The sites where Codex could not find the letter, after the fifth later record, the sixth
 # and the seventh.
 CANNOT_FIND_AFTER_KOREN_QERE = 68
@@ -271,6 +294,7 @@ def _base_rows(folder):
                 "outcome": site["outcome"],
                 "undetermined_because": site["undetermined_because"],
                 "incomparable_because": None,
+                "differs_because": None,
                 "adjustment": None,
                 "_full_check_mark": site["mark"],
                 "_upside_down": site["upside_down_page"],
@@ -672,6 +696,85 @@ def _apply_koren_atoms_301(rows_by_key, folder):
         raise ValueError(f"{record}: a Koren site where Codex cannot find the letter")
 
 
+_QAMATS = "\N{HEBREW POINT QAMATS}"
+_QAMATS_QATAN = "\N{HEBREW POINT QAMATS QATAN}"
+# The letter that qamats-304/outcomes.json names as having the qamats.
+_QAMATS_LETTERS = {"kaf": "\N{HEBREW LETTER KAF}"}
+
+
+def _letters(atom):
+    return [cluster for cluster in sds.clusters(atom) if sds.is_letter(cluster[0])]
+
+
+def _apply_qamats_304(rows_by_key, folder):
+    """qamats-304/outcomes.json: decision 304-4 C, 2 sites whose shewa differs from the
+    sidecar's since each edition has a qamats qatan on the letter before, where MAM's data
+    has a plain qamats.
+
+    The outcome stays differs.  What the record says of MAM's atom is checked against it:
+    a plain qamats on the letter before the site's, no dagesh ḥazaq at the site's letter in
+    the sidecar's distinctions, and a resting shewa there by SDS's rules alone, so that the
+    sidecar's vocal shewa is its entry's.  What it says of the editions' qamats is session
+    304's, from the scans, and is not checked here."""
+    record = QAMATS_304
+    sites = _load(folder, record)["sites"]
+    if tuple(site["edition"] for site in sites) != QAMATS_304_EDITIONS:
+        raise ValueError(f"{record}: not the sites of {QAMATS_304_EDITIONS}")
+    for site in sites:
+        key = site["id"], site["edition"], site["letter_number"], site["mark"]
+        if site["id"] != QAMATS_304_ID or key not in rows_by_key:
+            raise ValueError(f"{record}: {key}: not a site at {QAMATS_304_ID}")
+        row = rows_by_key[key]
+        _expect(row, "_full_check_mark", "shewa", record)
+        verse = f"{row['book']} {row['chapter']}:{row['verse']}"
+        if verse != site["verse"]:
+            raise ValueError(f"{record}: {key}: {site['verse']!r}, not {verse!r}")
+        _expect(row, "scan", site["page"], record)
+        _expect(row, "printed_page", site["printed_page"], record)
+        _expect(row, "letter", site["letter"], record)
+        _expect(row, "varika", site["varika"], record)
+        _expect(row, "sidecar_has", site["sidecar_has"], record)
+        _expect(row, "adjustment", None, record)
+        _expect(row, "differs_because", None, record)
+        before = site["before"]
+        _expect(row, "outcome", before["outcome"], record)
+        _expect(row, "edition_has", before["edition_has"], record)
+        _expect(row, "placement", before["placed"], record)
+        _expect(row, "outcome", DIFFERS, record)
+        _expect(row, "sidecar_has", "vocal", record)
+        _expect(row, "edition_has", "resting", record)
+        if site["outcome"] != DIFFERS or site["edition_has"] != row["edition_has"]:
+            raise ValueError(f"{record}: {key}: an outcome or a mark changed")
+        if site["differs_because"] not in DIFFERS_BECAUSE:
+            raise ValueError(
+                f"{record}: {key}: unknown reason {site['differs_because']!r}"
+            )
+        qamats = site["qamats"]
+        if (qamats["mam_has"], qamats["edition_has"]) != ("qamats", "qamats qatan"):
+            raise ValueError(f"{record}: {key}: unknown qamats {qamats!r}")
+        if qamats["letter_number"] != row["letter_number"] - 1:
+            raise ValueError(f"{record}: {key}: the qamats is not on the letter before")
+        before_letter = _letters(row["word"])[qamats["letter_number"] - 1]
+        if (
+            before_letter[0] != _QAMATS_LETTERS[qamats["letter"]]
+            or _QAMATS not in before_letter
+            or _QAMATS_QATAN in before_letter
+        ):
+            raise ValueError(f"{record}: {key}: MAM's atom has no plain qamats there")
+        n = row["letter_number"] - 1
+        if sds.DAGESH_XAZAQ in _letters(row["sidecar_word"])[n]:
+            raise ValueError(f"{record}: {key}: a dagesh ḥazaq at the site's letter")
+        if sds.SHEVA_NA in _letters(sds.apply_rules(row["word"]))[n]:
+            raise ValueError(f"{record}: {key}: SDS's rules make the shewa vocal")
+        row.update(
+            differs_because=DIFFERS_BECAUSE[site["differs_because"]],
+            adjustment=DECISION_304_4,
+        )
+    flagged = sum(r["differs_because"] is not None for r in rows_by_key.values())
+    if flagged != len(QAMATS_304_EDITIONS):
+        raise ValueError(f"{record}: {flagged} sites with a reason they differ")
+
+
 def _placements(folder):
     """(id, edition) -> the locator's record of the word, from the run Codex looked at."""
     out = {}
@@ -853,6 +956,7 @@ FIELDS = (
     "outcome",
     "undetermined_because",
     "incomparable_because",
+    "differs_because",
     "adjustment",
     "crop",
 )
@@ -861,9 +965,12 @@ DESCRIPTION = (
     "The full check of the Sheva-dagesh sidecar against Koren, the Simanim Tanakh and the"
     " Simanim Tiqqun: one row for each of the 1,602 chosen sites, a letter of one of MAM's"
     " atoms in one edition, with what Codex found the edition has there, blind, on its scan,"
-    " and the outcome, after the seven later records that change it. Where the edition's"
+    " and the outcome, after the eight later records that change it. Where the edition's"
     " text cannot be compared with MAM's atom, the outcome is incomparable, and the row"
-    " gives the reason and no mark of the edition's. Written by"
+    " gives the reason and no mark of the edition's. Where the edition's shewa differs from"
+    " the sidecar's because of another difference between the edition and MAM's atom, such"
+    " as a qamats qatan where MAM's data has a plain qamats, the outcome is still differs,"
+    " and differs_because gives the reason. Written by"
     " py/main_sd_editions.py export-comparison from MAM-private's"
     " shadow/Sheva-dagesh-sidecar/full-check-2026-12-16/, which holds the scans' crops and"
     " the agents' records."
@@ -925,7 +1032,10 @@ VOCABULARY = {
             " ruling of 2026-12-16 that a ḥataf is a notation for a vocal shewa"
         ),
         AGREES: "a dagesh where the edition has the sidecar's dagesh",
-        DIFFERS: "any other combination of the two marks",
+        DIFFERS: (
+            "any other combination of the two marks; where the difference flows from another"
+            " difference between the edition and MAM's atom, differs_because says how"
+        ),
         UNDETERMINED: "what the edition has is not known",
         INCOMPARABLE: (
             "the edition's text cannot be compared with MAM's atom at the site, for the"
@@ -935,6 +1045,7 @@ VOCABULARY = {
     },
     "undetermined_because": [CANNOT_FIND, WAS_UPSIDE_DOWN, QERE_FONT],
     "incomparable_because": list(INCOMPARABLE_BECAUSE.values()),
+    "differs_because": list(DIFFERS_BECAUSE.values()),
     "adjustment": {
         TURNED_CONFIRMED: (
             "on a page scanned upside down and then turned; Codex confirmed the site on the"
@@ -992,6 +1103,11 @@ VOCABULARY = {
             " on a tile of the atom where Ben's review found it"
             " (koren-atoms-301/outcomes.json)"
         ),
+        DECISION_304_4: (
+            "decision 304-4 C: the outcome stays differs, with the reason that"
+            " differs_because gives; the sidecar's vocal shewa is its entry's, which stays,"
+            " and SDS's rules alone give the shewa resting (qamats-304/outcomes.json)"
+        ),
     },
     "crop": (
         "the crop of the scan beside the page, or null; at a site in Koren's marginal"
@@ -1015,9 +1131,15 @@ def export():
     _apply_koren_qere_293(rows_by_key, folder)
     _apply_koren_six_301(rows_by_key, folder)
     _apply_koren_atoms_301(rows_by_key, folder)
+    _apply_qamats_304(rows_by_key, folder)
     for row in rows:
         if row["outcome"] not in OUTCOMES:
             raise ValueError(f"{row['id']}: unknown outcome {row['outcome']!r}")
+        flagged = row["differs_because"] is not None
+        if flagged != (row["adjustment"] == DECISION_304_4):
+            raise ValueError(f"{row['id']}: a reason it differs by no known decision")
+        if flagged and (row["outcome"] != DIFFERS or row["mark"] != "shewa"):
+            raise ValueError(f"{row['id']}: a reason it differs at no shewa difference")
         if (row["outcome"] == UNDETERMINED) != (
             row["undetermined_because"] is not None
         ):

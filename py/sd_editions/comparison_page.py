@@ -55,6 +55,20 @@ last 2 of those 6 Koren sites, Psalms 74:5 and Ezra 10:9, Codex found the mark, 
 tile of the atom where his review of the 71 sites had found it, the software's box being off
 the atom.  Each row's note says so; both agree with the sidecar, so neither has a crop.
 
+The eighth, qamats-304/outcomes.json, carries Ben's decision 304-4 C at Jeremiah 37:1, from
+his answer of 2026-12-18 to session 304's decision page: "304-4 C except flag it as s
+special kind of "shewa disagreement flowing from qamats disagreement" form of difference".
+Option C left the sidecar's entry for the atom, which makes the nun's shewa vocal, as it is.
+At that nun Koren and the Simanim Tanakh have a resting shewa, and each has a qamats qatan
+under the kaf, as session 304 saw on the scans, where MAM's data has a plain qamats; the nun
+has no dagesh ḥazaq, so after a qamats qatan its shewa is resting, to close the syllable.
+The two rows keep the outcome "differs", and the extract's differs_because gives that
+reason.  The page gives them an entry of their own in the Outcome menu and in the summary
+table, "Differs, flowing from a qamats difference", so that Ben can see them alone, and the
+row's Outcome cell says it with the reason.  His answer to 304-3 explains the name: "So
+really this needs to form a different category of disagreement, since we should consider
+this a shewa quality difference flowing from a qamats size difference."
+
 Ben's message to Claude's commander on 2026-12-18 set the page's layout: "For this
 document and indeed all future documents with some introductory material followed by a
 big table, make all that introductory material collapsible and collapsed by default. I.e.
@@ -64,11 +78,12 @@ default, hide the "edition" column and all after it: letter, sidecard, "edition 
 "outcome"."  So the table shows only the atom and its verse until "Show all columns".  And
 "for MAM, show MAM's SD distinctions using "slash notation"", which shows "a vocal shewa via
 a kind of doubling of the shewa, i.e. by its appearance on the otherwise-unpointed version
-of the atom."  So MAM's atom is followed by a slash and its letters alone, with a shewa
-where the sidecar has a vocal shewa and a dagesh where it has a dagesh ḥazaq, from the
-extract's sidecar_word.  His words cover a vocal shewa; that a resting shewa and a dagesh
-qal leave their letter bare follows the sidecar's own notation, which marks only a vocal
-shewa and a dagesh ḥazaq, and session 304's decision 304-1 asks him to confirm it.
+of the atom."  His words cover a vocal shewa.  For the dagesh he chose, answering session
+304's decision page the same day: "304-1 A: show both dagesh and shewa distinctions, not
+just shewa distinctions, in slash notation."  So MAM's atom is followed by a slash and its
+letters alone, with a shewa where the sidecar has a vocal shewa and a dagesh where it has a
+dagesh ḥazaq, from the extract's sidecar_word, and nothing else: a letter with a resting
+shewa, a dagesh qal, a shuruq dot or a mapiq stands bare after the slash.
 
 The extract holds only categorical marks, so it declares no character set: the edition's
 mark is a category that Codex chose, and the only Hebrew is MAM's atoms.  Every value the
@@ -166,6 +181,21 @@ _INCOMPARABLE_BECAUSE = {
         " compared with MAM’s atom here."
     ),
 }
+# Each kind of difference that a later record flags, by the extract's differs_because: its
+# key in the Outcome menu, its label there, in the summary table and in a row, and its note.
+_DIFFERS_BECAUSE = {
+    (
+        "the edition has a qamats qatan on the letter before, where MAM's data has a plain"
+        " qamats, and the shewa's letter has no dagesh ḥazaq, so the edition's shewa is"
+        " resting, to close the qamats qatan's syllable"
+    ): (
+        "differs-qamats",
+        "Differs, flowing from a qamats difference",
+        "The edition has a qamats qatan on the letter before this one, where MAM’s data has"
+        " a plain qamats. This letter has no dagesh ḥazaq, so after a qamats qatan its"
+        " shewa is resting, to close the syllable.",
+    ),
+}
 # A later record's change, said under the outcome.  None where the reason above says it.
 _ADJUSTMENTS = {
     "turned-confirmed": (
@@ -215,6 +245,10 @@ _ADJUSTMENTS = {
         "First recorded as undetermined: the software’s box was off the atom, and Codex"
         " could not find the letter. A later review found the atom on the scan, and Codex"
         " found the mark on a tile of the atom there."
+    ),
+    "decision-304-4": (
+        "The sidecar’s vocal shewa here is from its entry for this atom, which stays;"
+        " without the entry, the sidecar’s rules give a resting shewa."
     ),
 }
 # Codex's verdict on the software's placement of the letter, said under the outcome of a
@@ -299,6 +333,20 @@ def _check(site, output_dir):
         raise ValueError(
             f"An incomparable site by no known decision, or the reverse: {key}"
         )
+    flagged = site["differs_because"] is not None
+    if flagged and site["differs_because"] not in _DIFFERS_BECAUSE:
+        raise ValueError(f"Unknown reason it differs: {key}")
+    if flagged != (site["adjustment"] == "decision-304-4"):
+        raise ValueError(
+            f"A reason it differs by no known decision, or the reverse: {key}"
+        )
+    # The reason's wording says that the edition's shewa is resting and the sidecar's not.
+    if flagged and (
+        site["outcome"] != "differs"
+        or mark != "shewa"
+        or (site["sidecar_has"], site["edition_has"]) != ("vocal", "resting")
+    ):
+        raise ValueError(f"A reason it differs where no shewa differs so: {key}")
     if site["placement"] not in _PLACEMENTS or not isinstance(site["varika"], bool):
         raise ValueError(f"Unknown placement or varika: {key}")
     by_review = site["placement"] == _BY_REVIEW
@@ -388,6 +436,15 @@ def _location(site):
     return f'<span class="source" title="{scan}">{where}</span>'
 
 
+def _outcome(site):
+    """The site's key in the Outcome menu, and its label there and in its row."""
+    if site["differs_because"] is not None:
+        key, label, _ = _DIFFERS_BECAUSE[site["differs_because"]]
+    else:
+        key, label, _ = _OUTCOMES[site["outcome"]]
+    return key, label
+
+
 def _cells(site):
     _, column, short = _EDITIONS[site["edition"]]
     reference = _reference(site)
@@ -415,7 +472,7 @@ def _cells(site):
         letter += "<br><small>with a varika</small>"
     has = site["edition_has"]
     edition_has = escape(_MARK_NAMES[has]) if has else "—"
-    _, outcome_label, _ = _OUTCOMES[site["outcome"]]
+    _, outcome_label = _outcome(site)
     if site["outcome"] in _NO_CROP:
         placement = None
     elif site["outcome"] == "incomparable":
@@ -424,9 +481,11 @@ def _cells(site):
         placement = _CROP_NOTES[site["placement"]]
     else:
         placement = _NO_CROP_NOTES[site["placement"]]
+    differs = _DIFFERS_BECAUSE.get(site["differs_because"])
     notes = [
         _UNDETERMINED_BECAUSE.get(site["undetermined_because"]),
         _INCOMPARABLE_BECAUSE.get(site["incomparable_because"]),
+        differs[2] if differs else None,
         _ADJUSTMENTS.get(site["adjustment"]),
         placement,
     ]
@@ -449,7 +508,7 @@ def _letters(word):
 
 
 def _row(site, order):
-    key, _, _ = _OUTCOMES[site["outcome"]]
+    key, _ = _outcome(site)
     varika, _ = _VARIKA[site["varika"]]
     attrs = (
         f'data-edition="{site["edition"]}" data-outcome="{key}"'
@@ -473,6 +532,17 @@ def _menu(name, label, all_label, choices, sites, field):
     return f'<label>{label} <select id="{name}">{"".join(options)}</select></label>'
 
 
+def _outcome_choices():
+    """The Outcome menu's choices: each outcome, and after "Differs" each kind of
+    difference that a later record flags."""
+    choices = []
+    for key, label, _ in _OUTCOMES.values():
+        choices.append((key, label))
+        if key == "differs":
+            choices += [(kind, text) for kind, text, _ in _DIFFERS_BECAUSE.values()]
+    return choices
+
+
 def _controls(sites):
     menus = (
         _menu(
@@ -487,9 +557,9 @@ def _controls(sites):
             "outcome",
             "Outcome",
             "All outcomes",
-            [(key, label) for key, label, _ in _OUTCOMES.values()],
+            _outcome_choices(),
             sites,
-            lambda s: _OUTCOMES[s["outcome"]][0],
+            lambda s: _outcome(s)[0],
         ),
         _menu(
             "mark",
@@ -541,11 +611,22 @@ _SUMMARY = (
         "Shewa: differs, on a letter without a varika",
         lambda s: s["mark"] == "shewa"
         and s["outcome"] == "differs"
+        and s["differs_because"] is None
         and not s["varika"],
     ),
     (
         "Shewa: differs, on a letter with a varika",
-        lambda s: s["mark"] == "shewa" and s["outcome"] == "differs" and s["varika"],
+        lambda s: s["mark"] == "shewa"
+        and s["outcome"] == "differs"
+        and s["differs_because"] is None
+        and s["varika"],
+    ),
+    *(
+        (
+            f"Shewa: {label[0].lower()}{label[1:]}",
+            lambda s, why=why: s["differs_because"] == why,
+        )
+        for why, (_, label, _) in _DIFFERS_BECAUSE.items()
     ),
     (
         "Shewa: undetermined",
@@ -625,8 +706,11 @@ has a ḥataf and the sidecar a vocal shewa, the two agree in a different notati
 with a varika, the sidecar’s side is a vocal shewa, by the rule that a shewa with a varika is
 vocal. Koren was compared at shewa marks only. Where the outcome is “Incomparable”, Koren
 divides MAM’s atom into two atoms, so its text cannot be compared with MAM’s atom, and the
-table gives no mark for Koren. A note under an outcome says where a later check changed
-it.</p>
+table gives no mark for Koren. Where it is “Differs, flowing from a qamats difference”, the
+edition has a qamats qatan on the letter before the site’s, where MAM’s data has a plain
+qamats. The site’s letter has no dagesh ḥazaq, so after a qamats qatan its shewa is resting,
+to close the syllable, and the edition’s resting shewa flows from its qamats qatan. A note
+under an outcome says where a later check changed it.</p>
 <p>Show images adds a crop of the scan above MAM’s atom at {crops:,} sites: every site whose
 outcome is neither “Agrees, same notation”, at a shewa, nor “Agrees”, at a dagesh, where the
 software placed the atom and Codex found the letter. A red bar above a crop marks the site’s

@@ -11,7 +11,7 @@ the sidecar's. The page presents the comparison as recorded and judges no outcom
 | File | What it is |
 |---|---|
 | [`index.html`](index.html) | The page: a table of the 1,602 sites, with search, four filters (edition, outcome, shewa or dagesh, varika), sorting, MAM's atoms in Taamey D, and the crops. Its introduction and counts start closed, and its table starts with only the atom and the verse, until Show all columns. Each atom is followed by a slash and its letters alone, with a shewa only where the sidecar has a vocal shewa and a dagesh only where it has a dagesh ḥazaq. Open it from a clone. It takes `document.css` and Taamey D from `../gh-pages/` by relative paths, so it works offline, but GitHub shows only its source. |
-| [`sites.json`](sites.json) | The extract: one row for each site, with the seven later records that change the check applied. Its `description` and `vocabulary` say what each field holds. Its `sidecar_word` is the atom with the sidecar's distinctions, in the sidecar's own notation, for the page's slash notation. |
+| [`sites.json`](sites.json) | The extract: one row for each site, with the eight later records that change the check applied. Its `description` and `vocabulary` say what each field holds. Its `sidecar_word` is the atom with the sidecar's distinctions, in the sidecar's own notation, for the page's slash notation. |
 | `img/` | 475 crops of the scans, JPEG at quality 90. There is one at each site whose outcome is not agreement in the same notation, where the software placed the atom and Codex found the letter. A red bar above a crop marks the site's letter where Codex found the software's placement right. At a qere that Koren has, pointed, in its margin, the crop shows that margin beside the line. |
 | [`controls.js`](controls.js), [`style.css`](style.css) | The page's controls and stylesheet, authored by hand after `gh-pages/stress-helpers/`'s. |
 
@@ -99,8 +99,34 @@ study's record, as `morphhb-on-mam/` is.
   "outcome"." So the page's introduction and counts start closed, and its table starts
   with the atom and its verse alone. He also asked, "for MAM, show MAM's SD distinctions
   using "slash notation"", which shows "a vocal shewa via a kind of doubling of the shewa,
-  i.e. by its appearance on the otherwise-unpointed version of the atom." So each atom is
-  followed by a slash and its letters alone, with a shewa where the sidecar has a vocal
-  shewa and a dagesh where it has a dagesh ḥazaq. His words cover a vocal shewa; that a
-  resting shewa and a dagesh qal leave their letter bare follows the sidecar's own notation,
-  which marks only a vocal shewa and a dagesh ḥazaq, and awaits his confirmation.
+  i.e. by its appearance on the otherwise-unpointed version of the atom." His words cover a
+  vocal shewa.
+- The same day, answering session 304's decision page, he chose for the dagesh too: "304-1
+  A: show both dagesh and shewa distinctions, not just shewa distinctions, in slash
+  notation." So each atom is followed by a slash and its letters alone, with a shewa where
+  the sidecar has a vocal shewa and a dagesh where it has a dagesh ḥazaq, and nothing else: a
+  letter with a resting shewa, a dagesh qal, a shuruq dot or a mapiq stands bare after the
+  slash.
+- In the same answer, "304-3 A": MAM-basics' tests check that SDS, the sidecar's decoder,
+  gives a resting shewa on every letter after a qamats qatan, unless that letter has a
+  dagesh ḥazaq (`py/tests/test_sds_qamats_qatan.py`). Ben had asked, in his message to
+  Claude's commander that day, "I though we had a condition that by definition a qamats
+  qatan is only on a closed syllable?" No such condition existed, but SDS's distinctions
+  already meet it: on 2026-12-18, of 2,004 shewas on a letter after a qamats qatan, 6 were
+  vocal, each on a letter with a dagesh ḥazaq. With 304-3 A he asked that his note on
+  Jeremiah 37:1 be recorded: "In particular I think I was assuming that MAM had qamats qatan
+  under the kaf, but it does not. So really this needs to form a different category of
+  disagreement, since we should consider this a shewa quality difference flowing from a
+  qamats size difference." For example, "in this case since the letter with the shewa (nun)
+  has no dagxaz, the shewa must be resting if the qamats is qatan, in order to close the
+  syllable."
+- In the same answer, "304-4 C except flag it as s special kind of "shewa disagreement
+  flowing from qamats disagreement" form of difference". Option C leaves the sidecar's entry
+  for the atom at Jeremiah 37:1, which makes the nun's shewa vocal. Koren, printed page 422,
+  and the Simanim Tanakh, printed page 806, have a resting shewa on the nun. Under the kaf,
+  where MAM's data has a plain qamats, each edition has the longer-stemmed qamats that it has
+  where MAM's data has a qamats qatan, as at Jeremiah 22:24; session 304 saw it on the scans.
+  The two rows keep the outcome "differs" and gain the reason in `differs_because`, with the
+  adjustment `decision-304-4`, and the page lists them as "Differs, flowing from a qamats
+  difference" in its Outcome menu and its summary table. That flag is the eighth later
+  record.
