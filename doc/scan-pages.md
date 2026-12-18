@@ -2085,7 +2085,10 @@ UTF-8, LF line endings, one JSON value per line:
    flags]`, with `line` and the four coordinates `null` for an unplaced atom. `flags` is a list of
    short codes: `width`, `line`, `merged`, `kq` (the slot is a ketiv/qere's; see 5.6), and
    `verdict-wrong` or `verdict-doubt` from 288-4. A degenerate box such as `C132.jpg`'s is written
-   as unplaced with the code `degenerate`.
+   as unplaced with the code `degenerate`. Session 295 added, on 2026-12-17, that so is a box
+   not inside the image: step 4 found ten such boxes on the Simanim Tanakh's `C3-Ee-0923.jpg`,
+   the last page of Ezekiel, where the locator took a narrow column for two lines that run the
+   page's full width.
 
 Boxes keep the locator's frame: the stored JPEG's pixels, origin top-left, after rotating by
 `rotation_clockwise`, EXIF orientation ignored. The header says so. Expected size: about 31 MB

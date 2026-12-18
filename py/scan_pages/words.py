@@ -89,7 +89,8 @@ COLUMN_DICTIONARY = {
         " unmatched or an atom it left unplaced; 'merged', its box was split from ink"
         " shared with a neighbour that no maqaf joins to it; 'kq', the slot is drawn"
         " from a ketiv/qere of any kind; 'degenerate', the locator gave the slot a box"
-        " with no width or no height, so it is written as unplaced; 'verdict-wrong' and"
+        " with no width or no height, or not inside the image, so it is written as"
+        " unplaced; 'verdict-wrong' and"
         " 'verdict-doubt', the box was looked at on the scan and judged wrong or"
         " doubtful (in/scan-pages/words/box-verdicts.json) (list of str)"
     ),

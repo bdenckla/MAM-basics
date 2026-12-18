@@ -109,7 +109,9 @@ def locate(texts, slots, edition, page, rotation, verdicts):
             rows.append(_row(slot, None, [None] * 4, [], verdicts, key))
             continue
         x0, y0, x1, y1 = place["box"]
-        if x1 <= x0 or y1 <= y0:
+        if not (0 <= x0 < x1 <= width and 0 <= y0 < y1 <= height):
+            # No extent, as on the Simanim Tiqqun's C132.jpg, or not inside the image, as
+            # on the Simanim Tanakh's C3-Ee-0923.jpg.
             rows.append(_row(slot, None, [None] * 4, [words.DEGENERATE], verdicts, key))
             continue
         codes = _codes(place["flags"], model["flags"])
