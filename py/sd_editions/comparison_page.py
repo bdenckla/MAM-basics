@@ -1,9 +1,9 @@
 """Render the comparison of the Sheva-dagesh sidecar with three printed editions.
 
 index.html, in the study folder sheva-dagesh-editions/ at the repository's top level, is a
-table with one row for each of the 1,602 sites of the full check: a letter of one of MAM's
-atoms in Koren, the Simanim Tanakh or the Simanim Tiqqun, with the sidecar's mark there, the
-edition's and the outcome.  Its controls search, filter (edition, outcome, shewa or dagesh,
+table with one row for each site of the full check that the comparison keeps, 1,521 of its
+1,602: a letter of one of MAM's atoms in Koren, the Simanim Tanakh or the Simanim Tiqqun,
+with the sidecar's mark there, the edition's and the outcome.  Its controls search, filter (edition, outcome, shewa or dagesh,
 varika) and sort the rows, set the Hebrew's size, and show the crops of the scans.  The page
 reads only the public extract beside it, sites.json, and the crops in img/, both of which
 sd_editions.public_extract writes from MAM-private just before it calls render.  controls.js
@@ -68,6 +68,17 @@ table, "Differs, flowing from a qamats difference", so that Ben can see them alo
 row's Outcome cell says it with the reason.  His answer to 304-3 explains the name: "So
 really this needs to form a different category of disagreement, since we should consider
 this a shewa quality difference flowing from a qamats size difference."
+
+The ninth, bgdkft-306/outcomes.json, follows Ben's message to Claude's commander on
+2026-12-18: "there's no such thing as dagesh qal on a vav, because there's no such thing as
+a dagesh qal on a non BGDKFT letter!"  A dot in a vav is a shuruq dot or a dagesh ḥazaq, so
+by his 306-1 A, answering session 306's decision page that day, no site at a dot in a vav is
+compared, and the page has none; by his 306-4 A a dagesh site on any letter but bet, gimel,
+dalet, kaf, pe and tav raises here.  The same message asked of an atom in the Simanim
+Tiqqun's qere font whether "the comparison is not possible here", and by his 306-2 A the
+qere font's 2 dagesh sites are "Incomparable": the qere font has one size of dagesh.  Each
+row gives that reason and no mark of the edition's, and keeps its crop, which shows the atom
+in the qere font.
 
 Ben's message to Claude's commander on 2026-12-18 set the page's layout: "For this
 document and indeed all future documents with some introductory material followed by a
@@ -166,7 +177,7 @@ _OUTCOMES = {
     "agrees": ("agrees", "Agrees", ("dagesh",)),
     "differs": ("differs", "Differs", ("shewa", "dagesh")),
     "undetermined": ("undetermined", "Undetermined", ("shewa", "dagesh")),
-    "incomparable": ("incomparable", "Incomparable", ("shewa",)),
+    "incomparable": ("incomparable", "Incomparable", ("shewa", "dagesh")),
 }
 _UNDETERMINED_BECAUSE = {
     "Codex cannot find the letter": "Codex cannot find the letter on the scan.",
@@ -180,7 +191,14 @@ _INCOMPARABLE_BECAUSE = {
         "Koren divides MAM’s atom into two atoms with a space, so its text cannot be"
         " compared with MAM’s atom here."
     ),
+    "the Simanim Tiqqun has the atom in its qere font, which has one size of dagesh": (
+        "The Simanim Tiqqun has this atom in its qere font, which has one size of dagesh,"
+        " so its dagesh cannot be compared with the sidecar’s here."
+    ),
 }
+# The adjustments of an incomparable site, whose notes say why it has no mark of the
+# edition's.
+_INCOMPARABLE_BY = ("decision-301-2", "decision-306-2")
 # Each kind of difference that a later record flags, by the extract's differs_because: its
 # key in the Outcome menu, its label there, in the summary table and in a row, and its note.
 _DIFFERS_BECAUSE = {
@@ -249,6 +267,10 @@ _ADJUSTMENTS = {
     "decision-304-4": (
         "The sidecar’s vocal shewa here is from its entry for this atom, which stays;"
         " without the entry, the sidecar’s rules give a resting shewa."
+    ),
+    "decision-306-2": (
+        "First recorded as undetermined, for the same reason; the table gives no mark of"
+        " the Simanim Tiqqun’s here."
     ),
 }
 # Codex's verdict on the software's placement of the letter, said under the outcome of a
@@ -328,8 +350,8 @@ def _check(site, output_dir):
         raise ValueError(f"Unknown or misplaced reason it is incomparable: {key}")
     if site["adjustment"] is not None and site["adjustment"] not in _ADJUSTMENTS:
         raise ValueError(f"Unknown adjustment: {key}")
-    # The adjustment's note says why an incomparable site has no mark and no crop.
-    if incomparable != (site["adjustment"] == "decision-301-2"):
+    # The adjustment's note says why an incomparable site has no mark.
+    if incomparable != (site["adjustment"] in _INCOMPARABLE_BY):
         raise ValueError(
             f"An incomparable site by no known decision, or the reverse: {key}"
         )
@@ -360,7 +382,8 @@ def _check(site, output_dir):
     cannot_find = site["undetermined_because"] == _CANNOT_FIND
     if cannot_find and site["placement"] != "wrong":
         raise ValueError(f"Codex cannot find a letter it found well placed: {key}")
-    if site["outcome"] in _NO_CROP or incomparable:
+    # Decision 301-2 A's site has no crop, which would show what Koren has there.
+    if site["outcome"] in _NO_CROP or site["adjustment"] == "decision-301-2":
         wants_crop = False
     else:
         wants_crop = not (cannot_find or site["placement"] == "not placed")
@@ -383,15 +406,21 @@ def _letter_clusters(word):
 
 def _check_sidecar_word(site, key):
     """The atom with the sidecar's distinctions must be the atom, folded, and must have
-    the sidecar's mark at the site's letter."""
+    the sidecar's mark at the site's letter.  A dagesh site's letter is bet, gimel, dalet,
+    kaf, pe or tav, the only letters where a dagesh qal stands; a dagesh site on any other
+    letter raises (Ben's decision 306-4 A)."""
     marked = site["sidecar_word"]
     if sds.fold(marked) != site["word"]:
         raise ValueError(f"The sidecar's atom is not MAM's: {key}")
     cluster = _letter_clusters(marked)[site["letter_number"] - 1]
     if site["mark"] == "shewa":
         has = "vocal" if sds.SHEVA_NA in cluster else "resting"
-    else:
+    elif cluster[0] in sds.BGDKPT:
         has = "hazaq" if sds.DAGESH_XAZAQ in cluster else "qal"
+    else:
+        raise ValueError(
+            f"A dagesh site outside bet, gimel, dalet, kaf, pe and tav: {key}"
+        )
     if has != site["sidecar_has"]:
         raise ValueError(f"The sidecar's atom does not have its mark: {key}")
     if not uni_denorm.has_std_mark_order(_after_slash(marked)):
@@ -475,10 +504,10 @@ def _cells(site):
     _, outcome_label = _outcome(site)
     if site["outcome"] in _NO_CROP:
         placement = None
-    elif site["outcome"] == "incomparable":
-        placement = None  # the adjustment's note says why there is no crop
     elif site["crop"] is not None:
         placement = _CROP_NOTES[site["placement"]]
+    elif site["outcome"] == "incomparable":
+        placement = None  # the adjustment's note says why there is no crop
     else:
         placement = _NO_CROP_NOTES[site["placement"]]
     differs = _DIFFERS_BECAUSE.get(site["differs_because"])
@@ -632,7 +661,10 @@ _SUMMARY = (
         "Shewa: undetermined",
         lambda s: s["mark"] == "shewa" and s["outcome"] == "undetermined",
     ),
-    ("Shewa: incomparable", lambda s: s["outcome"] == "incomparable"),
+    (
+        "Shewa: incomparable",
+        lambda s: s["mark"] == "shewa" and s["outcome"] == "incomparable",
+    ),
     ("Dagesh: agrees", lambda s: s["outcome"] == "agrees"),
     (
         "Dagesh: differs",
@@ -641,6 +673,10 @@ _SUMMARY = (
     (
         "Dagesh: undetermined",
         lambda s: s["mark"] == "dagesh" and s["outcome"] == "undetermined",
+    ),
+    (
+        "Dagesh: incomparable",
+        lambda s: s["mark"] == "dagesh" and s["outcome"] == "incomparable",
     ),
 )
 
@@ -704,13 +740,17 @@ others at random. Codex, an AI agent, then found the edition’s mark at each ch
 without being told the sidecar’s, and the outcome compares the two marks. Where the edition
 has a ḥataf and the sidecar a vocal shewa, the two agree in a different notation. At a letter
 with a varika, the sidecar’s side is a vocal shewa, by the rule that a shewa with a varika is
-vocal. Koren was compared at shewa marks only. Where the outcome is “Incomparable”, Koren
-divides MAM’s atom into two atoms, so its text cannot be compared with MAM’s atom, and the
-table gives no mark for Koren. Where it is “Differs, flowing from a qamats difference”, the
-edition has a qamats qatan on the letter before the site’s, where MAM’s data has a plain
-qamats. The site’s letter has no dagesh ḥazaq, so after a qamats qatan its shewa is resting,
-to close the syllable, and the edition’s resting shewa flows from its qamats qatan. A note
-under an outcome says where a later check changed it.</p>
+vocal. Koren was compared at shewa marks only. A dagesh was compared only in bet, gimel,
+dalet, kaf, pe and tav, the letters where a dagesh qal stands: a dot in a vav is a shuruq
+dot or a dagesh ḥazaq, never a dagesh qal, so the table leaves out the sites that the check
+chose at a dot in a vav. Where the outcome is “Incomparable”, the edition’s text cannot be
+compared with MAM’s atom at the site, and the table gives no mark of the edition’s: at a
+shewa, Koren divides MAM’s atom into two atoms; at a dagesh, the Simanim Tiqqun has the atom
+in its qere font, which has one size of dagesh. Where it is “Differs, flowing from a qamats
+difference”, the edition has a qamats qatan on the letter before the site’s, where MAM’s
+data has a plain qamats. The site’s letter has no dagesh ḥazaq, so after a qamats qatan its
+shewa is resting, to close the syllable, and the edition’s resting shewa flows from its
+qamats qatan. A note under an outcome says where a later check changed it.</p>
 <p>Show images adds a crop of the scan above MAM’s atom at {crops:,} sites: every site whose
 outcome is neither “Agrees, same notation”, at a shewa, nor “Agrees”, at a dagesh, where the
 software placed the atom and Codex found the letter. A red bar above a crop marks the site’s

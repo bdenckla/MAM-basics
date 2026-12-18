@@ -3,7 +3,7 @@
 The full check compared the Sheva-dagesh sidecar with Koren, the Simanim Tanakh and the
 Simanim Tiqqun at 1,602 chosen sites, and Codex confirmed each site, blind, on its scan. Its
 record is in MAM-private, ``shadow/Sheva-dagesh-sidecar/full-check-2026-12-16/``:
-``analysis.json`` holds the comparison as first recorded, and eight later records change it,
+``analysis.json`` holds the comparison as first recorded, and nine later records change it,
 each kept apart from ``analysis.json``:
 
 * ``turned-17/outcomes.json``: 17 pages had been scanned upside down. Turned, they were read
@@ -60,10 +60,19 @@ each kept apart from ``analysis.json``:
   edition the nun, with its resting shewa, closes the qamats qatan's syllable. Each row gains
   ``differs_because``, null at every other site, and the adjustment decision-304-4. Both rows
   keep their crops.
+* ``bgdkft-306/outcomes.json``: Ben's decisions 306-1 A and 306-2 A of 2026-12-18, after
+  his message to Claude's commander that day (``comparison_page`` gives his words). A
+  dagesh qal stands only in bet, gimel, dalet, kaf, pe and tav, and a dot in a vav is a
+  shuruq dot or a dagesh ḥazaq, so by 306-1 A no site at a dot in a vav is compared: the
+  extract drops its 81 such rows, 42 in the Simanim Tanakh and 39 in the Simanim Tiqqun,
+  and their 7 crops. That leaves 1,521 rows, and 58 sites where Codex could not find the
+  letter. By 306-2 A the 2 Simanim Tiqqun sites in its qere font, which has one size of
+  dagesh, are incomparable, with that reason and no mark of the edition's. By 306-4 A a
+  dagesh site on any other letter than the six raises (``_sidecar_mark``).
 
-``export`` applies the eight, checking each change against the state it changes, and
-writes one row for each site into ``sheva-dagesh-editions/sites.json``, a study folder at
-this repository's top level. It also cuts a crop of the scan for each site whose outcome is
+``export`` applies the nine, checking each change against the state it changes, and
+writes one row for each site that stays into ``sheva-dagesh-editions/sites.json``, a study
+folder at this repository's top level. It also cuts a crop of the scan for each site whose outcome is
 not agreement in the same notation, whose word the locator placed and whose letter Codex
 found, into ``sheva-dagesh-editions/img/``, and removes any other crop there. Then
 ``comparison_page`` renders the page, ``sheva-dagesh-editions/index.html``, from the extract
@@ -92,11 +101,14 @@ qere: the band and the strip of Codex's tile on that side, with no bar, since th
 placed the ketiv in the text and not the qere in the margin. The site that
 ``koren-six-301/outcomes.json`` makes incomparable has no crop either: Codex could not find
 its letter, and a crop would show what Koren has there, which decision 301-2 A leaves
-unsaid. The 2 sites of ``koren-atoms-301/outcomes.json`` agree with the sidecar in the same
+unsaid. The 2 sites that ``bgdkft-306/outcomes.json`` makes incomparable keep their crops,
+since Codex found each letter: the crop shows the atom in the qere font that makes the site
+incomparable. The 2 sites of ``koren-atoms-301/outcomes.json`` agree with the sidecar in the same
 notation, so they have no crop; a site found by review whose outcome wanted one would raise,
 since the locator's box is off its atom.
 """
 
+from collections import Counter
 import json
 
 from PIL import Image
@@ -114,6 +126,8 @@ from sd_editions import word_locator
 FULL_CHECK = "full-check-2026-12-16"
 EDITIONS = ("koren", "simanim-tanakh", "simanim-tiqqun")
 SITES_BY_EDITION = {"koren": 742, "simanim-tanakh": 579, "simanim-tiqqun": 281}
+# The sites that stay, after bgdkft-306/outcomes.json takes out every site at a dot in a vav.
+SITES_KEPT_BY_EDITION = {"koren": 742, "simanim-tanakh": 537, "simanim-tiqqun": 242}
 
 AGREES_SAME = "agrees, same notation"
 AGREES_DIFFERENT = "agrees, different notation"
@@ -133,11 +147,15 @@ UPSIDE_DOWN = "the scan is upside down"
 WAS_UPSIDE_DOWN = "the scan was upside down"
 QERE_FONT = "in the qere font, which has one size of dagesh"
 DIVIDED_ATOM = "Koren divides MAM's atom into two atoms with a space"
-# Each reason that koren-six-301/outcomes.json gives for incomparable, and the extract's
-# wording of it, which follows the house prose that py/tests/test_prose_conventions.py
-# checks.
+IN_QERE_FONT = (
+    "the Simanim Tiqqun has the atom in its qere font, which has one size of dagesh"
+)
+# Each reason that koren-six-301/outcomes.json or bgdkft-306/outcomes.json gives for
+# incomparable, and the extract's wording of it, which follows the house prose that
+# py/tests/test_prose_conventions.py checks.
 INCOMPARABLE_BECAUSE = {
     "Koren's word division differs from MAM's": DIVIDED_ATOM,  # prose-ok: the record's value
+    IN_QERE_FONT: IN_QERE_FONT,
 }
 QAMATS_QATAN_BEFORE = (
     "the edition has a qamats qatan on the letter before, where MAM's data has a plain"
@@ -162,6 +180,9 @@ MARGINAL_QERE_FOUND_HOLAM_MALE = "marginal-qere-found-holam-male"
 DECISION_301_2 = "decision-301-2"
 REVIEW_FOUND = "review-found"
 DECISION_304_4 = "decision-304-4"
+DECISION_306_2 = "decision-306-2"
+# The adjustments of an incomparable site.
+INCOMPARABLE_BY = (DECISION_301_2, DECISION_306_2)
 
 # Codex's verdict on the locator's placement of the word, and the three cases with none.
 RIGHT, WRONG, UNSURE = "right", "wrong", "unsure"
@@ -183,11 +204,28 @@ QAMATS_304 = "qamats-304/outcomes.json"
 # at Jeremiah 37:1.
 QAMATS_304_ID = "E04939"
 QAMATS_304_EDITIONS = ("koren", "simanim-tanakh")
-# The sites where Codex could not find the letter, after the fifth later record, the sixth
-# and the seventh.
+BGDKFT_306 = "bgdkft-306/outcomes.json"
+# Decision 306-1 A: the population's sites at a dot in a vav, the extract's rows among them
+# by edition, and those rows where Codex could not find the letter.
+BGDKFT_306_POPULATION = 857
+BGDKFT_306_LEAVING = {"simanim-tanakh": 42, "simanim-tiqqun": 39}
+BGDKFT_306_CANNOT_FIND = (
+    "E00549",
+    "E00911",
+    "E00913",
+    "E00916",
+    "E05680",
+    "E07145",
+    "E07991",
+)
+# Decision 306-2 A: the 2 Simanim Tiqqun sites in its qere font.
+BGDKFT_306_SITES = 2
+# The sites where Codex could not find the letter, after the fifth later record, the
+# sixth, the seventh and the ninth.
 CANNOT_FIND_AFTER_KOREN_QERE = 68
 CANNOT_FIND_AFTER_KOREN_SIX = 67
 CANNOT_FIND_AFTER = 65
+CANNOT_FIND_AFTER_BGDKFT = 58
 # The least share of the shorter box's height by which a review's box and the locator's
 # must overlap for the review's atom to be on the locator's line.
 SAME_LINE_OVERLAP = 0.5
@@ -213,7 +251,8 @@ def _load(folder, rel):
 
 
 def _site_key(row):
-    return row["id"], row["edition"], row["letter_number"], row["mark"]
+    """A row's key in the check's records, which name the mark shewa or dot."""
+    return row["id"], row["edition"], row["letter_number"], row["_full_check_mark"]
 
 
 def _page_record(word, edition, scan):
@@ -227,7 +266,9 @@ def _sidecar_word(word, key, site):
     That is the sidecar's entry for the atom, or, at an atom with a varika and no entry,
     SDS's rules, in the sidecar's own notation: HEBREW POINT SHEVA NA MUDGASH for a vocal
     shewa and HEBREW POINT DAGESH HAZAQ MUDGASH for a dagesh ḥazaq.  Folded, it must be
-    the atom that word gives, and at the site's letter it must have the sidecar's mark.
+    the atom that word gives.  ``export`` checks that it has the sidecar's mark at the
+    site's letter (``_sidecar_mark``) once the ninth later record has taken out every site
+    at a dot in a vav.
     """
     marked = (
         key["sidecar_form"] if key["sidecar_form"] is not None else key["rules_form"]
@@ -236,17 +277,26 @@ def _sidecar_word(word, key, site):
         raise ValueError(f"{site['id']}: key.json's atom is not sample.json's")
     if not uni_denorm.has_std_mark_order(marked):
         raise ValueError(f"{site['id']}: key.json's atom is not in MAM-normal order")
-    letters = [c for c in sds.clusters(marked) if sds.is_letter(c[0])]
-    cluster = letters[site["letter_number"] - 1]
-    if site["mark"] == "shewa":
-        has = "vocal" if sds.SHEVA_NA in cluster else "resting"
-    else:
-        has = "hazaq" if sds.DAGESH_XAZAQ in cluster else "qal"
-    if has != site["sidecar_has"]:
-        raise ValueError(
-            f"{site['id']}: key.json's atom has {has} at the site's letter"
-        )
     return marked
+
+
+def _sidecar_mark(row):
+    """The sidecar's mark at the row's letter, from its sidecar_word.
+
+    A dagesh site's letter is bet, gimel, dalet, kaf, pe or tav, the only letters where a
+    dagesh qal stands; a dagesh site on any other letter raises (Ben's decision 306-4 A).
+    """
+    cluster = _letters(row["sidecar_word"])[row["letter_number"] - 1]
+    if row["mark"] == "shewa":
+        return "vocal" if sds.SHEVA_NA in cluster else "resting"
+    if row["mark"] != "dagesh":
+        raise ValueError(f"{row['id']}: unknown mark {row['mark']!r}")
+    if cluster[0] not in sds.BGDKPT:
+        raise ValueError(
+            f"{row['id']}: a dagesh site on {row['letter']}, outside bet, gimel, dalet,"
+            " kaf, pe and tav"
+        )
+    return "hazaq" if sds.DAGESH_XAZAQ in cluster else "qal"
 
 
 def _base_rows(folder):
@@ -308,7 +358,7 @@ def _base_rows(folder):
 def _by_key(rows):
     out = {}
     for row in rows:
-        key = row["id"], row["edition"], row["letter_number"], row["_full_check_mark"]
+        key = _site_key(row)
         if key in out:
             raise ValueError(f"two rows for {key}")
         out[key] = row
@@ -775,6 +825,119 @@ def _apply_qamats_304(rows_by_key, folder):
         raise ValueError(f"{record}: {flagged} sites with a reason they differ")
 
 
+def _had_crop(row):
+    """The crop a row has by the rule that ``_write_crops`` and the page keep: none at
+    agreement in the same notation, at the site that decision 301-2 A makes incomparable,
+    where the locator did not place the atom, or where Codex could not find the letter.
+    """
+    if (
+        row["outcome"] in NO_CROP
+        or row["adjustment"] == DECISION_301_2
+        or row["placement"] == NOT_PLACED
+        or row["undetermined_because"] == CANNOT_FIND
+    ):
+        return None
+    return f"img/{_crop_name(row)}"
+
+
+def _apply_bgdkft_306(rows, rows_by_key, folder):
+    """bgdkft-306/outcomes.json: decisions 306-1 A and 306-2 A.  Return the rows that stay.
+
+    By 306-1 A every site at a dot in a vav leaves the comparison, since a dot in a vav is
+    a shuruq dot or a dagesh ḥazaq and never a dagesh qal: the extract drops its 81 such
+    rows, each checked against its state before.  The rows that leave must be exactly the
+    rows at a dot outside bet, gimel, dalet, kaf, pe and tav.  By 306-2 A the 2 Simanim
+    Tiqqun sites in its qere font, which decision 280-1 A left undetermined, are
+    incomparable, with no mark of the edition's."""
+    record = BGDKFT_306
+    doc = _load(folder, record)
+    population = {
+        (site["id"], site["letter_number"])
+        for site in doc["sites_leaving_the_comparison"]
+        if site["letter"] == "vav"
+    }
+    if len(population) != BGDKFT_306_POPULATION:
+        raise ValueError(f"{record}: not {BGDKFT_306_POPULATION} sites in a vav")
+    leaving = doc["extract_rows_leaving"]
+    if Counter(site["edition"] for site in leaving) != BGDKFT_306_LEAVING:
+        raise ValueError(f"{record}: not the rows of {BGDKFT_306_LEAVING}")
+    gone = set()
+    for site in leaving:
+        key = site["id"], site["edition"], site["letter_number"], site["mark"]
+        row = rows_by_key[key]
+        if (site["id"], site["letter_number"]) not in population:
+            raise ValueError(f"{record}: {key}: not a site of the population")
+        _expect(row, "_full_check_mark", "dot", record)
+        _expect(row, "letter", "vav", record)
+        verse = f"{row['book']} {row['chapter']}:{row['verse']}"
+        if verse != site["verse"]:
+            raise ValueError(f"{record}: {key}: {site['verse']!r}, not {verse!r}")
+        _expect(row, "scan", site["scan"], record)
+        _expect(row, "sidecar_has", site["sidecar_has"], record)
+        before = site["before"]
+        _expect(row, "outcome", before["outcome"], record)
+        _expect(row, "undetermined_because", before["undetermined_because"], record)
+        _expect(row, "edition_has", before["edition_has"], record)
+        if _had_crop(row) != before["crop"]:
+            raise ValueError(f"{record}: {key}: had the crop {before['crop']!r}")
+        gone.add(key)
+    outside = {
+        key
+        for key, row in rows_by_key.items()
+        if row["_full_check_mark"] == "dot"
+        and _letters(row["word"])[row["letter_number"] - 1][0] not in sds.BGDKPT
+    }
+    if outside != gone:
+        raise ValueError(f"{record}: the rows leaving are not the rows outside the six")
+    cannot_find = sorted(
+        key[0]
+        for key in gone
+        if rows_by_key[key]["undetermined_because"] == CANNOT_FIND
+    )
+    if tuple(cannot_find) != BGDKFT_306_CANNOT_FIND:
+        raise ValueError(f"{record}: Codex cannot find the letter at {cannot_find}")
+    for key in gone:
+        del rows_by_key[key]
+    sites = doc["sites"]
+    if len(sites) != BGDKFT_306_SITES:
+        raise ValueError(f"{record}: not {BGDKFT_306_SITES} sites")
+    for site in sites:
+        key = site["id"], site["edition"], site["letter_number"], site["mark"]
+        row = rows_by_key[key]
+        _expect(row, "edition", "simanim-tiqqun", record)
+        _expect(row, "_full_check_mark", "dot", record)
+        verse = f"{row['book']} {row['chapter']}:{row['verse']}"
+        if verse != site["verse"]:
+            raise ValueError(f"{record}: {key}: {site['verse']!r}, not {verse!r}")
+        _expect(row, "scan", site["page"], record)
+        _expect(row, "letter", site["letter"], record)
+        _expect(row, "sidecar_has", site["sidecar_has"], record)
+        _expect(row, "adjustment", QERE_FONT_DOT, record)
+        before = site["before"]
+        _expect(row, "outcome", before["outcome"], record)
+        _expect(row, "undetermined_because", before["undetermined_because"], record)
+        _expect(row, "outcome", UNDETERMINED, record)
+        _expect(row, "undetermined_because", QERE_FONT, record)
+        if site["outcome"] != INCOMPARABLE:
+            raise ValueError(f"{record}: {key}: unknown outcome {site['outcome']!r}")
+        if site["incomparable_because"] not in INCOMPARABLE_BECAUSE:
+            raise ValueError(
+                f"{record}: {key}: unknown reason {site['incomparable_because']!r}"
+            )
+        if site["edition_has"] is not None or site["undetermined_because"] is not None:
+            raise ValueError(f"{record}: {key}: a mark, or a reason it is undetermined")
+        row.update(
+            outcome=INCOMPARABLE,
+            undetermined_because=None,
+            incomparable_because=INCOMPARABLE_BECAUSE[site["incomparable_because"]],
+            adjustment=DECISION_306_2,
+        )
+    if any(r["adjustment"] == QERE_FONT_DOT for r in rows_by_key.values()):
+        raise ValueError(f"{record}: a site in the qere font is not in it")
+    _expect_cannot_find(rows_by_key, CANNOT_FIND_AFTER_BGDKFT, record)
+    return [row for row in rows if _site_key(row) not in gone]
+
+
 def _placements(folder):
     """(id, edition) -> the locator's record of the word, from the run Codex looked at."""
     out = {}
@@ -878,10 +1041,13 @@ def _write_crops(rows, img_dir, folder):
         if row["outcome"] in NO_CROP or row["_place"] is None:
             continue
         if row["outcome"] == INCOMPARABLE:
-            # Decision 301-2 A: the extract does not say what the edition has there.
-            if row["adjustment"] != DECISION_301_2:
+            if row["adjustment"] not in INCOMPARABLE_BY:
                 raise ValueError(f"{row['id']}: incomparable by no known decision")
-            continue
+            if row["adjustment"] == DECISION_301_2:
+                # Decision 301-2 A: the extract does not say what the edition has there.
+                continue
+            # Decision 306-2 A: Codex found the letter, and the crop shows the atom in the
+            # qere font.
         if row["placement"] == BY_REVIEW:
             # The locator's box is off the atom; this exporter cuts no crop elsewhere.
             raise ValueError(f"{row['id']}: a site found by review wants a crop")
@@ -963,9 +1129,12 @@ FIELDS = (
 
 DESCRIPTION = (
     "The full check of the Sheva-dagesh sidecar against Koren, the Simanim Tanakh and the"
-    " Simanim Tiqqun: one row for each of the 1,602 chosen sites, a letter of one of MAM's"
-    " atoms in one edition, with what Codex found the edition has there, blind, on its scan,"
-    " and the outcome, after the eight later records that change it. Where the edition's"
+    " Simanim Tiqqun: one row for each of the 1,521 chosen sites that the comparison keeps,"
+    " a letter of one of MAM's atoms in one edition, with what Codex found the edition has"
+    " there, blind, on its scan, and the outcome, after the nine later records that change"
+    " it. A dagesh is compared only in bet, gimel, dalet, kaf, pe and tav, the letters where"
+    " a dagesh qal stands, so the 81 chosen sites at a dot in a vav, which is a shuruq dot"
+    " or a dagesh ḥazaq, have no row. Where the edition's"
     " text cannot be compared with MAM's atom, the outcome is incomparable, and the row"
     " gives the reason and no mark of the edition's. Where the edition's shewa differs from"
     " the sidecar's because of another difference between the edition and MAM's atom, such"
@@ -992,7 +1161,10 @@ VOCABULARY = {
         " no entry, from the rules of SDS, the sidecar's decoder"
     ),
     "letter_number": "the site's letter, counting the atom's letters from 1",
-    "mark": "shewa or dagesh; Koren was compared at shewa marks only",
+    "mark": (
+        "shewa or dagesh; Koren was compared at shewa marks only, and a dagesh only in bet,"
+        " gimel, dalet, kaf, pe or tav"
+    ),
     "varika": (
         "whether the site's letter has a varika; there the sidecar's side is a vocal"
         " shewa, by the rule that a shewa with a varika is vocal (decision 263-1 B)"
@@ -1108,6 +1280,12 @@ VOCABULARY = {
             " differs_because gives; the sidecar's vocal shewa is its entry's, which stays,"
             " and SDS's rules alone give the shewa resting (qamats-304/outcomes.json)"
         ),
+        DECISION_306_2: (
+            "decision 306-2 A: first recorded as undetermined, by decision 280-1 A, since"
+            " the Simanim Tiqqun has the atom in its qere font, which has one size of"
+            " dagesh; the site is incomparable, and the extract gives no mark of the"
+            " edition's there (bgdkft-306/outcomes.json)"
+        ),
     },
     "crop": (
         "the crop of the scan beside the page, or null; at a site in Koren's marginal"
@@ -1132,9 +1310,17 @@ def export():
     _apply_koren_six_301(rows_by_key, folder)
     _apply_koren_atoms_301(rows_by_key, folder)
     _apply_qamats_304(rows_by_key, folder)
+    rows = _apply_bgdkft_306(rows, rows_by_key, folder)
     for row in rows:
         if row["outcome"] not in OUTCOMES:
             raise ValueError(f"{row['id']}: unknown outcome {row['outcome']!r}")
+        has = _sidecar_mark(row)
+        if has != row["sidecar_has"]:
+            raise ValueError(
+                f"{row['id']}: key.json's atom has {has} at the site's letter"
+            )
+        if (row["outcome"] == INCOMPARABLE) != (row["adjustment"] in INCOMPARABLE_BY):
+            raise ValueError(f"{row['id']}: incomparable by no known decision")
         flagged = row["differs_because"] is not None
         if flagged != (row["adjustment"] == DECISION_304_4):
             raise ValueError(f"{row['id']}: a reason it differs by no known decision")
@@ -1154,9 +1340,11 @@ def export():
             raise ValueError(f"{row['id']}: a reason with no incomparable outcome")
         if row["outcome"] == INCOMPARABLE and row["edition_has"] is not None:
             raise ValueError(f"{row['id']}: an incomparable site with a mark")
-    for edition, count in SITES_BY_EDITION.items():
+    for edition, count in SITES_KEPT_BY_EDITION.items():
         if sum(r["edition"] == edition for r in rows) != count:
             raise ValueError(f"{edition}: not {count} sites")
+    if len(rows) != sum(SITES_KEPT_BY_EDITION.values()):
+        raise ValueError(f"{len(rows)} sites kept")
     _with_places(rows, folder)
     study = paths.repo_root() / page.DIRECTORY
     crops = _write_crops(rows, study / "img", folder)
