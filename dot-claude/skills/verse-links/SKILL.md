@@ -146,10 +146,15 @@ level"*.
      which raised his decision 296-2 A of 2026-12-17: *"I would prefer an algorithm that "admitted"
      its uncertainty and for instance just said "I think it is only this line" rather than
      make such terrible/embarrassing guesses."*
+   - **OCR's box is a hint too.** Where OCR, reading each line by itself, put the atom
+     elsewhere (Ben's 296-8 A of 2026-12-18), the atom is doubtful, `crops.json` gives OCR's
+     box as `ocr_hint` beside the locator's, and the crop takes it in, outlined dashed in blue.
+     The word may be there, or on one of the five lines, or neither: look at both, and report
+     neither box as where the word is until you have found the word in it by eye.
    - **Open the page** where `crops.json` lists an atom as unplaced or its page as
-     unrecorded, where a doubtful word is on none of its five lines, and where a crop shows a
-     red box off its word: the red boxes are the word locator's too, and nobody has looked at
-     most of them.
+     unrecorded, where a doubtful word is neither on its five lines nor at OCR's hint, and
+     where a crop shows a red box off its word: the red boxes are the word locator's too, and
+     nobody has looked at most of them.
    - **For Jerusalem Crown and Dotan BHL, and wherever the index falls short,** open every
      page and find the verse on it. Crop the lines that hold it, with a line of context, at a
      scale where points and accents read. A position read off a downscaled overview is
@@ -159,8 +164,8 @@ level"*.
    and never retyped, in Taamey D. Below it, the crops stacked one above the other, each under
    a Latin label naming the edition and its printed page. Last, a table with each scan's
    `file:///` link, printed page, where on the page the verse is, and how it was found: by
-   `crops` from a red box, by eye on the lines around a doubtful hint, or by eye on the
-   opened page.
+   `crops` from a red box, by eye on the lines around a doubtful hint or at OCR's hint, or by
+   eye on the opened page.
 4. **Leave out the Simanim Tiqqun's unpointed text**: its scroll-text column and its unpointed
    D section. Its pointed column is the one to show.
 5. **Lead the report with the page's link.** Ben opens one link and sees every edition; the
