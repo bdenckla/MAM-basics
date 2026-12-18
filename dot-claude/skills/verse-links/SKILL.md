@@ -131,14 +131,36 @@ level"*.
 
 1. **Find the pages with the scan-pages lookup**, `py/main_scan_pages.py lookup <book> <c:v>`,
    as `doc/scan-pages.md` describes. A verse across a page break returns two pages: show both.
-2. **Open every page and find the verse on it.** Crop the lines that hold it, with a line of
-   context, at a scale where points and accents read. A position read off a downscaled
-   overview is approximate: crop generously, read the crop, then tighten. Show no page you
-   have not opened.
+2. **Crop Koren, the Simanim Tanakh and the Simanim Tiqqun with the word index, and open the
+   rest.** For those three editions, run `py/main_scan_pages.py crops <book> <c:v> [<phrase>]
+   --out <dir>`, with `<dir>` a folder that item 6 allows. For each of their pages that holds
+   the query, it writes a PNG of the lines that hold it, each placed atom's box outlined in
+   red, with a line of context above and below; and `crops.json` beside them, naming each
+   crop's scan, printed page and the lines it shows, and each atom's status and box. At a
+   Koren ketiv/qere the crop also takes in the outer margin (item 7). Read every crop.
+   - **A doubtful box is only a hint.** Where the word locator flagged a box, or its page,
+     `crops.json` calls the atom `doubtful` and gives its box as `hint`, and the crop outlines
+     the hint dashed in orange and shows the hint's line with two lines above and two below:
+     the word is on one of them. Find it there by eye, in Koren with the verse numbers (item
+     8), and never report the hint as where the word is. Ben's note on a box at Ezra 10:9,
+     which raised his decision 296-2 A of 2026-12-17: *"I would prefer an algorithm that "admitted"
+     its uncertainty and for instance just said "I think it is only this line" rather than
+     make such terrible/embarrassing guesses."*
+   - **Open the page** where `crops.json` lists an atom as unplaced or its page as
+     unrecorded, where a doubtful word is on none of its five lines, and where a crop shows a
+     red box off its word: the red boxes are the word locator's too, and nobody has looked at
+     most of them.
+   - **For Jerusalem Crown and Dotan BHL, and wherever the index falls short,** open every
+     page and find the verse on it. Crop the lines that hold it, with a line of context, at a
+     scale where points and accents read. A position read off a downscaled overview is
+     approximate: crop generously, read the crop, then tighten. Show no page you have not
+     opened.
 3. **Make one local page.** At the top, MAM's form of the verse or word, lifted from MAM's data
    and never retyped, in Taamey D. Below it, the crops stacked one above the other, each under
    a Latin label naming the edition and its printed page. Last, a table with each scan's
-   `file:///` link, printed page, where on the page the verse is, and how it was found.
+   `file:///` link, printed page, where on the page the verse is, and how it was found: by
+   `crops` from a red box, by eye on the lines around a doubtful hint, or by eye on the
+   opened page.
 4. **Leave out the Simanim Tiqqun's unpointed text**: its scroll-text column and its unpointed
    D section. Its pointed column is the one to show.
 5. **Lead the report with the page's link.** Ben opens one link and sees every edition; the
@@ -174,6 +196,14 @@ level"*.
      margin alone, never from a view of the whole page or line. On 2026-12-17 sessions 292 and
      293 each read a whole view of a Koren page with its sides swapped, and a separate crop of
      each margin corrected both.
+8. **Koren's verse numbers say which line each verse begins on.** Beside a line, in the margin
+   opposite the pointed qere, Koren has the number of every verse that begins on that line,
+   stacked when two or more begin there. So a verse's first atom is on the line beside its
+   number, and a verse whose number stands beside the same line as the next verse's number lies
+   wholly on that line, as Psalms 74:5 does on printed page 39, beside ה and ו. Find a word's
+   line from the verse numbers before looking for the word on it. Ben, 2026-12-17, of a word box
+   a line too high there:
+   *"Does Claude and/or Codex not know how to read the marginal verse numbers in Koren? The marginal verse number corresponds (or numbers plural correspond) to the verses that start on that line. So in this case with marginal verse numbers ה and ו (meaning 5 and 6) tightly stacked next to a line, we know that line wholly contains verse 5 (Ps 74:5), so we know that line (and not the one above it) contains the word we're looking for, בִּסְﬞבׇךְ."*
 
 ## Where each piece lives in MAM-basics
 

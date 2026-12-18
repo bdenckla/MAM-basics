@@ -2200,7 +2200,11 @@ any breach is a finding to report, not a rule to loosen silently.
   Simanim Tiqqun, run `crops`, read every crop, and fall back to opening the page where a slot is
   unplaced, flagged or unrecorded; Jerusalem Crown and Dotan BHL stay as today. Step 3's table
   says how each crop was found. Deploy with `./.venv/Scripts/python.exe py/main_repo_util.py
-  --sync-user-config` from a full clone, after the commit is on `origin/main`.
+  --sync-user-config` from a full clone, after the commit is on `origin/main`. Session 295's
+  successor added, on 2026-12-17, for Ben's 296-2 A: step 2 finds a doubtful atom's word by eye
+  on the five lines its crop shows, never reports the hint as its place, and opens the page only
+  where the word is on none of them. For 296-1 A, item 8 of that section says that Koren's verse
+  numbers give the line each verse begins on.
 
 #### 5.5 Box verdicts
 
@@ -2489,6 +2493,26 @@ then rerun at `082bd3ce`, which writes a box outside its image as unplaced (5.1)
    locator aligns MAM's letters with the ink line by line and reads no verse number, so a
    stretch of words can land on the wrong line, as there, where every box carries the `line`
    flag.
+
+**Step 6, 2026-12-17.** `crops` was tried on the plan's ten trial verses, and session 295 and a
+subagent read all 31 crops.
+
+1. **The trials:** Exodus 39:11; Genesis 1:21, across Koren's pages 1 and 2; 2 Samuel 1:1, on
+   pages that end 1 Samuel; Isaiah 54:1, on the Simanim Tiqqun's `C258.jpg` and `C321.jpg`;
+   Isaiah 28:1, on the turned `C272.jpg`; Psalms 74:5; and Koren at 1 Kings 8:26 (page 206),
+   Joshua 15:63 (27), Jeremiah 48:20 (438) and Jeremiah 51:34 (446), where the crop shows the
+   pointed qeres in the outer margin, and Genesis 49:11 (77 and 78), where the margin is empty.
+2. **The boxes:** every box sits on its word, apart from Koren's Psalms 74:5 on page 39, whose
+   three placed boxes, each with the `line` flag, are on the line above the verse, beside verse
+   4's number; its other three atoms are unplaced. Since 296-2 A those boxes are doubtful hints,
+   and the crop shows the verse's own line, beside the numbers of verses 5 and 6, below them.
+3. **The Simanim Tanakh at a ketiv/qere:** at the four ordinary ketiv/qere among the trials,
+   its text has the pointed qere, which the box frames, and beside it the ketiv's letters
+   unpointed in grey type, which no box frames: before the qere at 1 Kings 8:26, Jeremiah 48:20
+   and Jeremiah 51:34, and after it at Joshua 15:63, where the qere is joined by maqaf to the
+   atom before it. At Genesis 49:11, in MAM's mater-lectionis template, its text has the
+   ketiv's letters with the qere's points and no grey ketiv. Whether its word file's notice
+   says so was put to Ben on 2026-12-17; until he answers, it says that nobody has looked.
 
 ## Scope beyond the five editions
 
