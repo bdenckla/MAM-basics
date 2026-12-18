@@ -31,7 +31,10 @@ we go ahead and revisit those pages?", and "Regarding "Koren, printed page 206, 
 Kings 8:26, atom 6, letter 3, resh.", you (Claude) and Codex need to learn to look for
 Koren's marginal pointed qere in such cases."  So a row's note may say that Codex found the
 mark on a turned scan in that recheck, or in the qere that Koren has, pointed, in its margin,
-where the full check had recorded Koren's text as having the ketiv's letters.
+where the full check had recorded Koren's text as having the ketiv's letters.  No site
+keeps that outcome, so by Ben's answer to session 292's successor that day, "292-3: A", the
+page has none: a site with it would raise.  His "292-2: A" records one site of the recheck
+as agreeing with the sidecar, as decision 281-1 A did at three others.
 
 The extract holds only categorical marks, so it declares no character set: the edition's
 mark is a category that Codex chose, and the only Hebrew is MAM's atoms.  Every value the
@@ -112,11 +115,6 @@ _OUTCOMES = {
     ),
     "agrees": ("agrees", "Agrees", ("dagesh",)),
     "differs": ("differs", "Differs", ("shewa", "dagesh")),
-    "no mark at the letter: the edition has the ketiv's letters there": (
-        "ketiv",
-        "The edition has the ketiv’s letters",
-        ("shewa",),
-    ),
     "undetermined": ("undetermined", "Undetermined", ("shewa", "dagesh")),
 }
 _UNDETERMINED_BECAUSE = {
@@ -150,6 +148,10 @@ _ADJUSTMENTS = {
     "marginal-qere": (
         "First recorded as the ketiv’s letters, from Koren’s text. Koren has the qere,"
         " pointed, in its margin beside the line; Codex found the mark there."
+    ),
+    "decision-292-2": (
+        "The scan was upside down. Turned right side up, Codex found a dagesh qal here in a"
+        " later check, but the scan has the edition’s dagesh ḥazaq square at the letter."
     ),
 }
 # Codex's verdict on the software's placement of the letter, said under the outcome of a
@@ -420,10 +422,6 @@ _SUMMARY = (
     (
         "Shewa: differs, on a letter with a varika",
         lambda s: s["mark"] == "shewa" and s["outcome"] == "differs" and s["varika"],
-    ),
-    (
-        "Shewa: the edition has the ketiv’s letters",
-        lambda s: _OUTCOMES[s["outcome"]][0] == "ketiv",
     ),
     (
         "Shewa: undetermined",
