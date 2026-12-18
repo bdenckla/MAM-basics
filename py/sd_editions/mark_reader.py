@@ -217,7 +217,9 @@ LETTER_WIDTHS = {
     },
 }
 SHEWA, DOT = "shewa", "dot"
-VAV = "vav"
+# The letters whose dot the reader measures: a dagesh qal stands only in these, so only in
+# these can a dot's size say qal or ḥazaq (``sample._is_dot_site``, Ben's decision 306-1 A).
+DOT_LETTERS = ("bet", "gimel", "dalet", "kaf", "final kaf", "pe", "final pe", "tav")
 
 
 def _fill(c):
@@ -495,14 +497,15 @@ def read_dot(
 ):
     """Return (form, measure, boxes) for the dot in the letter spanning lx0..lx1.
 
-    The dot is inside the letter, except in a vav: the Simanim editions have a vav's dot
-    left of its stroke, so there the reader takes the dot nearest the stroke's left edge
-    and none right of the stroke. The dot's centre lies above ``bottom``, the foot of the
-    letter's ink (``letter_foot``), or the dot is flagged unreadable where no foot is
-    found. ``scale`` is the type's (height, width) scale at the word (``type_scale``); a
-    factor that is None or near 1 (``TYPE_NEAR``) is taken as 1. Where the type has one
-    size of dagesh (``one_size``), a dot found is UNDISTINGUISHED.
+    The letter is one of ``DOT_LETTERS``; any other raises. The dot is inside the letter,
+    its centre above ``bottom``, the foot of the letter's ink (``letter_foot``), or the dot
+    is flagged unreadable where no foot is found. ``scale`` is the type's (height, width)
+    scale at the word (``type_scale``); a factor that is None or near 1 (``TYPE_NEAR``) is
+    taken as 1. Where the type has one size of dagesh (``one_size``), a dot found is
+    UNDISTINGUISHED.
     """
+    if letter not in DOT_LETTERS:
+        raise ValueError(f"a dot site on {letter}, which has no dagesh qal")
     if bottom is None:
         return "unreadable", "letter's ink not found", []
     lo, hi = band
@@ -511,7 +514,7 @@ def read_dot(
         gray,
         lo,
         hi + 1,
-        int(lx0 - (0.6 if letter == VAV else 0.15) * em),
+        int(lx0 - 0.15 * em),
         int(lx1 + 0.15 * em),
     )
     cands = [
@@ -524,12 +527,10 @@ def read_dot(
         and c["x1"] < x1
         and lo + 0.15 * h <= c["cy"] <= hi - 0.1 * h
         and c["cy"] < bottom
-        and (letter != VAV or c["cx"] <= lx1)
     ]
     if not cands:
-        where = "left of the vav" if letter == VAV else "inside the letter"
-        return "unreadable", f"no dot {where}", []
-    target = lx0 if letter == VAV else (lx0 + lx1) / 2
+        return "unreadable", "no dot inside the letter", []
+    target = (lx0 + lx1) / 2
     c = min(cands, key=lambda c: abs(c["cx"] - target))
     measure = f"area {c['area']}"
     if one_size:

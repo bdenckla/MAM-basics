@@ -2,9 +2,10 @@
 
 A site is a letter of an entry's atom whose shewa or dot the sidecar marks otherwise than
 the rules in ``phonetic_mam.sds.apply_rules`` would: a vocal shewa the rules call resting,
-or the reverse; a dagesh ḥazaq the rules call qal or none, or the reverse. An entry's kind
-is its sites' kind, with the dot's letter class (vav, begadkefat, or he or alef), or
-"mixed" when its sites differ in kind.
+or the reverse; a dagesh ḥazaq in bet, gimel, dalet, kaf, pe or tav that the rules call
+qal, or the reverse. A dot that the sidecar marks otherwise in a vav, he or alef is no
+site, since such a dot is never a dagesh qal (``entry_sites``). An entry's kind is its
+sites' kind, or "mixed" when its sites differ in kind.
 
 A sample is blind: ``sample.json`` says what to read and where, without the sidecar's
 answers, which go to ``key.json``. Koren is read only at a shewa, since it has one size
@@ -64,25 +65,39 @@ LETTER_NAMES = {
 }
 
 
-def _letter_class(letter):
-    if letter == sds.VAV:
-        return "vav"
+def _is_dot_site(letter):
+    """Whether a dot the sidecar marks otherwise than the rules is a site.
+
+    It is in bet, gimel, dalet, kaf, pe or tav, whose dot is a dagesh qal or a dagesh ḥazaq.
+    It is not in a vav, whose dot is a shuruq dot or a dagesh ḥazaq, nor in a he or alef,
+    whose dot is a mapiq or a dagesh ḥazaq: a dagesh qal stands only in the six letters, so
+    no edition's mark there can be compared as qal or ḥazaq. Ben's message of 2026-12-18:
+    "there's no such thing as dagesh qal on a vav, because there's no such thing as a
+    dagesh qal on a non BGDKFT letter!", and his decision 306-1 A, which took every such
+    dot out of the full check's comparison. A dot on any other letter raises, since SDS's
+    rules make every such dot a dagesh ḥazaq.
+    """
     if letter in sds.BGDKPT:
-        return "begadkefat"
-    if letter in sds.HE_ALEF:
-        return "he or alef"
-    raise ValueError(f"no letter class for a sidecar dot on {LETTER_NAMES[letter]}")
+        return True
+    if letter == sds.VAV or letter in sds.HE_ALEF:
+        return False
+    raise ValueError(f"a sidecar dot unlike the rules' on {LETTER_NAMES[letter]}")
 
 
 def entry_sites(form):
-    """Return the entry's sites as (letter number from 1, letter, mark, kind)."""
+    """Return the entry's sites as (letter number from 1, letter, mark, kind).
+
+    An entry whose only departures from the rules are dots that are no site
+    (``_is_dot_site``) has no site, and the list is empty.
+    """
     predicted = sds.clusters(sds.apply_rules(sds.fold(form)))
-    sites, number = [], 0
+    sites, departures, number = [], 0, 0
     for actual, expected in zip(sds.clusters(form), predicted, strict=True):
         if not sds.is_letter(actual[0]):
             continue
         number += 1
         if (sds.SHEVA_NA in actual) != (sds.SHEVA_NA in expected):
+            departures += 1
             kind = (
                 "shewa vocal, rules resting"
                 if sds.SHEVA_NA in actual
@@ -90,16 +105,17 @@ def entry_sites(form):
             )
             sites.append((number, actual[0], "shewa", kind))
         if (sds.DAGESH_XAZAQ in actual) != (sds.DAGESH_XAZAQ in expected):
-            base = (
-                "dot hazaq, rules qal or none"
+            departures += 1
+            if not _is_dot_site(actual[0]):
+                continue
+            kind = (
+                "dot hazaq, rules qal or none [begadkefat]"
                 if sds.DAGESH_XAZAQ in actual
-                else "dot qal or none, rules hazaq"
+                else "dot qal or none, rules hazaq [begadkefat]"
             )
-            sites.append(
-                (number, actual[0], "dot", f"{base} [{_letter_class(actual[0])}]")
-            )
-    if not sites:
-        raise ValueError(f"sidecar entry with no site: {form!r}")
+            sites.append((number, actual[0], "dot", kind))
+    if not departures:
+        raise ValueError(f"sidecar entry with no departure from the rules: {form!r}")
     return sites
 
 
@@ -116,6 +132,8 @@ def sidecar_entries():
         for item in doc["book39s"]:
             for e in item["entries"]:
                 sites = entry_sites(e["form"])
+                if not sites:
+                    continue
                 rows.append(
                     {
                         "book": item["book"],
@@ -453,17 +471,16 @@ def draw_left_out(total, absent_share, seed):
 
 
 VARIKA_KIND = "shewa vocal by the varika rule"
-_LETTER_CLASSES = ("vav", "begadkefat", "he or alef")
 # What the sidecar has at a site of each kind, or SDS's rules where the site's letter has a
-# varika: "vocal" or "resting" at a shewa, "hazaq" or "qal" at a dot. A dot the sidecar
-# marks "qal or none" is a dagesh qal, since a site is a letter whose dot both the sidecar
-# and the rules have, in one form or the other.
+# varika: "vocal" or "resting" at a shewa, "hazaq" or "qal" at a dot. A dot site is in bet,
+# gimel, dalet, kaf, pe or tav (``_is_dot_site``), whose dot both the sidecar and the rules
+# have, so a dot there that the sidecar does not mark as a dagesh ḥazaq is a dagesh qal.
 _SIDECAR_HAS = {
     "shewa vocal, rules resting": "vocal",
     "shewa resting, rules vocal": "resting",
     VARIKA_KIND: "vocal",
-    **{f"dot hazaq, rules qal or none [{c}]": "hazaq" for c in _LETTER_CLASSES},
-    **{f"dot qal or none, rules hazaq [{c}]": "qal" for c in _LETTER_CLASSES},
+    "dot hazaq, rules qal or none [begadkefat]": "hazaq",
+    "dot qal or none, rules hazaq [begadkefat]": "qal",
 }
 
 
