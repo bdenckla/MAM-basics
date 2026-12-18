@@ -11,7 +11,7 @@ the sidecar's. The page presents the comparison as recorded and judges no outcom
 | File | What it is |
 |---|---|
 | [`index.html`](index.html) | The page: a table of the 1,602 sites, with search, four filters (edition, outcome, shewa or dagesh, varika), sorting, MAM's atoms in Taamey D, and the crops. Open it from a clone. It takes `document.css` and Taamey D from `../gh-pages/` by relative paths, so it works offline, but GitHub shows only its source. |
-| [`sites.json`](sites.json) | The extract: one row for each site, with the five later records that change the check applied. Its `description` and `vocabulary` say what each field holds. |
+| [`sites.json`](sites.json) | The extract: one row for each site, with the six later records that change the check applied. Its `description` and `vocabulary` say what each field holds. |
 | `img/` | 475 crops of the scans, JPEG at quality 90. There is one at each site whose outcome is not agreement in the same notation, where the software placed the atom and Codex found the letter. A red bar above a crop marks the site's letter where Codex found the software's placement right. At a qere that Koren has, pointed, in its margin, the crop shows that margin beside the line. |
 | [`controls.js`](controls.js), [`style.css`](style.css) | The page's controls and stylesheet, authored by hand after `gh-pages/stress-helpers/`'s. |
 
@@ -49,7 +49,7 @@ study's record, as `morphhb-on-mam/` is.
   be okay". He then chose this folder, "289-5: A", with no link from the site's index.
 - The same day, "289-1: A": no crop at the 71 sites where Codex could not find the letter,
   having found the software's placement wrong, since a crop there shows other words. After
-  the fifth later record, below, such sites are 68. Also
+  the fifth and sixth later records, below, such sites are 67. Also
   "289-2: A" for the title and the folder's name, "289-3: A" for the Simanim Tiqqun's credit
   line, taken from its title page and copyright page, and "289-4: A" for the Outcome menu's
   labels.
@@ -76,3 +76,11 @@ study's record, as `morphhb-on-mam/` is.
   is the fifth later record. At Joshua 18:19, Koren's qere has a vav after the tav, a ḥolam
   male where MAM's atom has a ḥolam ḥaser, so the site's letter, the tsadi, is MAM's second
   and Koren's third; the row's note says so.
+- 2026-12-18, answering session 301's decision page, "301-1 A; 301-2 A; 301-3 A;". By
+  "301-2 A", the site's outcome at 1 Chronicles 7:18, one of the other 3 of those 6 Koren
+  sites, carries Ben's verdict that Koren's text there cannot be compared with MAM's atom:
+  Koren divides the atom into two atoms with a space. The extract gives the site a new
+  outcome, incomparable, with that division as its reason, in `incomparable_because`.
+  It gives no mark of Koren's there and no crop, since Codex did not find the letter. That
+  verdict is the sixth later record. The other two of the 3, Psalms 74:5 and Ezra 10:9,
+  remain undetermined.

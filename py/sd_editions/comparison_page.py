@@ -43,6 +43,13 @@ At those 3, Koren's text has the accented ketiv and its outer margin the pointed
 row's note says that Codex found the mark in that qere, where the full check had recorded
 the site as undetermined.
 
+The sixth later record, koren-six-301/outcomes.json, carries Ben's verdict at 1 Chronicles
+7:18, one of the other 3 of those 6 Koren sites, as he chose on 2026-12-18, answering
+session 301's decision page, "301-1 A; 301-2 A; 301-3 A;".  By 301-2 A, the site has a new
+outcome, "Incomparable": Koren divides MAM's atom into two atoms with a space, so its text
+cannot be compared with MAM's atom.  The row gives that reason, and no mark and no crop of
+Koren's, since Codex did not find the letter.
+
 The extract holds only categorical marks, so it declares no character set: the edition's
 mark is a category that Codex chose, and the only Hebrew is MAM's atoms.  Every value the
 page shows is dispatched here, closed: an unknown edition, mark, outcome, reason, adjustment
@@ -123,12 +130,19 @@ _OUTCOMES = {
     "agrees": ("agrees", "Agrees", ("dagesh",)),
     "differs": ("differs", "Differs", ("shewa", "dagesh")),
     "undetermined": ("undetermined", "Undetermined", ("shewa", "dagesh")),
+    "incomparable": ("incomparable", "Incomparable", ("shewa",)),
 }
 _UNDETERMINED_BECAUSE = {
     "Codex cannot find the letter": "Codex cannot find the letter on the scan.",
     "the scan was upside down": "The scan was upside down.",
     "in the qere font, which has one size of dagesh": (
         "The Simanim Tiqqun has this atom in its qere font, which has one size of dagesh."
+    ),
+}
+_INCOMPARABLE_BECAUSE = {
+    "Koren divides MAM's atom into two atoms with a space": (
+        "Koren divides MAM’s atom into two atoms with a space, so its text cannot be"
+        " compared with MAM’s atom here."
     ),
 }
 # A later record's change, said under the outcome.  None where the reason above says it.
@@ -171,6 +185,10 @@ _ADJUSTMENTS = {
         " its outer margin beside the line; Codex found the mark there. Koren’s qere has a"
         " vav after its first letter, a ḥolam male where MAM’s atom has a ḥolam ḥaser, so"
         " the letter is one place later in Koren’s qere."
+    ),
+    "decision-301-2": (
+        "First recorded as undetermined: Codex could not find the letter on the scan, so"
+        " the table gives no mark for Koren here and has no crop."
     ),
 }
 # Codex's verdict on the software's placement of the letter, said under the outcome of a
@@ -233,14 +251,25 @@ def _check(site, output_dir):
     if site["sidecar_has"] not in _SIDECAR_MARKS[mark]:
         raise ValueError(f"Unknown sidecar mark: {key}")
     undetermined = site["outcome"] == "undetermined"
-    if undetermined != (site["edition_has"] is None):
-        raise ValueError(f"An undetermined site has a mark, or a site has none: {key}")
-    if not undetermined and site["edition_has"] not in _EDITION_MARKS[mark]:
+    incomparable = site["outcome"] == "incomparable"
+    if (undetermined or incomparable) != (site["edition_has"] is None):
+        raise ValueError(f"A site has a mark it should not, or lacks one: {key}")
+    if (
+        site["edition_has"] is not None
+        and site["edition_has"] not in _EDITION_MARKS[mark]
+    ):
         raise ValueError(f"Unknown edition mark: {key}")
     if undetermined != (site["undetermined_because"] in _UNDETERMINED_BECAUSE):
         raise ValueError(f"Unknown or misplaced reason: {key}")
+    if incomparable != (site["incomparable_because"] in _INCOMPARABLE_BECAUSE):
+        raise ValueError(f"Unknown or misplaced reason it is incomparable: {key}")
     if site["adjustment"] is not None and site["adjustment"] not in _ADJUSTMENTS:
         raise ValueError(f"Unknown adjustment: {key}")
+    # The adjustment's note says why an incomparable site has no mark and no crop.
+    if incomparable != (site["adjustment"] == "decision-301-2"):
+        raise ValueError(
+            f"An incomparable site by no known decision, or the reverse: {key}"
+        )
     if site["placement"] not in _PLACEMENTS or not isinstance(site["varika"], bool):
         raise ValueError(f"Unknown placement or varika: {key}")
     if not site["word"] or not uni_denorm.has_std_mark_order(site["word"]):
@@ -248,9 +277,10 @@ def _check(site, output_dir):
     cannot_find = site["undetermined_because"] == _CANNOT_FIND
     if cannot_find and site["placement"] != "wrong":
         raise ValueError(f"Codex cannot find a letter it found well placed: {key}")
-    wants_crop = site["outcome"] not in _NO_CROP and not (
-        cannot_find or site["placement"] == "not placed"
-    )
+    if site["outcome"] in _NO_CROP or incomparable:
+        wants_crop = False
+    else:
+        wants_crop = not (cannot_find or site["placement"] == "not placed")
     if wants_crop != (site["crop"] is not None):
         raise ValueError(f"A crop where none belongs, or none where one does: {key}")
     if site["crop"] is not None:
@@ -317,12 +347,15 @@ def _cells(site):
     _, outcome_label, _ = _OUTCOMES[site["outcome"]]
     if site["outcome"] in _NO_CROP:
         placement = None
+    elif site["outcome"] == "incomparable":
+        placement = None  # the adjustment's note says why there is no crop
     elif site["crop"] is not None:
         placement = _CROP_NOTES[site["placement"]]
     else:
         placement = _NO_CROP_NOTES[site["placement"]]
     notes = [
         _UNDETERMINED_BECAUSE.get(site["undetermined_because"]),
+        _INCOMPARABLE_BECAUSE.get(site["incomparable_because"]),
         _ADJUSTMENTS.get(site["adjustment"]),
         placement,
     ]
@@ -446,6 +479,7 @@ _SUMMARY = (
         "Shewa: undetermined",
         lambda s: s["mark"] == "shewa" and s["outcome"] == "undetermined",
     ),
+    ("Shewa: incomparable", lambda s: s["outcome"] == "incomparable"),
     ("Dagesh: agrees", lambda s: s["outcome"] == "agrees"),
     (
         "Dagesh: differs",
@@ -513,8 +547,10 @@ others at random. Codex, an AI agent, then found the edition’s mark at each ch
 without being told the sidecar’s, and the outcome compares the two marks. Where the edition
 has a ḥataf and the sidecar a vocal shewa, the two agree in a different notation. At a letter
 with a varika, the sidecar’s side is a vocal shewa, by the rule that a shewa with a varika is
-vocal. Koren was compared at shewa marks only. A note under an outcome says where a later check
-changed it.</p>
+vocal. Koren was compared at shewa marks only. Where the outcome is “Incomparable”, Koren
+divides MAM’s atom into two atoms, so its text cannot be compared with MAM’s atom, and the
+table gives no mark for Koren. A note under an outcome says where a later check changed
+it.</p>
 <p>Show images adds a crop of the scan above MAM’s atom at {crops:,} sites: every site whose
 outcome is neither “Agrees, same notation”, at a shewa, nor “Agrees”, at a dagesh, where the
 software placed the atom and Codex found the letter. A red bar above a crop marks the site’s

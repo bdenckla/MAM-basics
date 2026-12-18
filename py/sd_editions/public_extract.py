@@ -3,7 +3,7 @@
 The full check compared the Sheva-dagesh sidecar with Koren, the Simanim Tanakh and the
 Simanim Tiqqun at 1,602 chosen sites, and Codex confirmed each site, blind, on its scan. Its
 record is in MAM-private, ``shadow/Sheva-dagesh-sidecar/full-check-2026-12-16/``:
-``analysis.json`` holds the comparison as first recorded, and five later records change it,
+``analysis.json`` holds the comparison as first recorded, and six later records change it,
 each kept apart from ``analysis.json``:
 
 * ``turned-17/outcomes.json``: 17 pages had been scanned upside down. Turned, they were read
@@ -35,10 +35,16 @@ each kept apart from ``analysis.json``:
   Codex only the text; Koren has the qere, pointed, in its outer margin beside the line, and
   Codex found the site's mark there. At Joshua 18:19 Koren's qere has a vav after the tav, a
   ḥolam male where MAM's atom has a ḥolam ḥaser on the tav, so the site's letter, the tsadi,
-  is MAM's second and Koren's third; the row says so through its adjustment. 68 sites
-  remain where Codex could not find the letter.
+  is MAM's second and Koren's third; the row says so through its adjustment. That leaves 68
+  sites where Codex could not find the letter.
+* ``koren-six-301/outcomes.json``: Ben's verdict at 1 Chronicles 7:18, one of the other 3
+  Koren sites among the 71, as his decision 301-2 A of 2026-12-18 has the extract carry it
+  (``comparison_page`` gives his words). Koren divides MAM's atom into two atoms with a
+  space, so the site is incomparable with MAM's atom: a new outcome, with that division as
+  its reason. The extract does not say what Koren has there, since Codex did not find the
+  letter. That leaves 67 sites where Codex could not find the letter.
 
-``export`` applies the five, checking each change against the state it changes, and
+``export`` applies the six, checking each change against the state it changes, and
 writes one row for each site into ``sheva-dagesh-editions/sites.json``, a study folder at
 this repository's top level. It also cuts a crop of the scan for each site whose outcome is
 not agreement in the same notation, whose word the locator placed and whose letter Codex
@@ -63,7 +69,10 @@ words only, as the Simanim Tiqqun's crops at E00106 and E00916 did. A site found
 Koren's marginal qere, by Part B of ``recheck-289/outcomes.json`` or by
 ``koren-qere-293/outcomes.json``, has instead a crop of the margin where Codex found the
 qere: the band and the strip of Codex's tile on that side, with no bar, since the locator
-placed the ketiv in the text and not the qere in the margin.
+placed the ketiv in the text and not the qere in the margin. The site that
+``koren-six-301/outcomes.json`` makes incomparable has no crop either: Codex could not find
+its letter, and a crop would show what Koren has there, which decision 301-2 A leaves
+unsaid.
 """
 
 import json
@@ -88,7 +97,8 @@ AGREES_DIFFERENT = "agrees, different notation"
 AGREES = "agrees"
 DIFFERS = "differs"
 UNDETERMINED = "undetermined"
-OUTCOMES = (AGREES_SAME, AGREES_DIFFERENT, AGREES, DIFFERS, UNDETERMINED)
+INCOMPARABLE = "incomparable"
+OUTCOMES = (AGREES_SAME, AGREES_DIFFERENT, AGREES, DIFFERS, UNDETERMINED, INCOMPARABLE)
 # analysis.json's outcome at the 57 Koren sites in a qere, each of which the recheck
 # changes; decision 292-3 A keeps it out of the extract.
 KETIV = "no mark at the letter: the edition has the ketiv's letters there"
@@ -99,6 +109,13 @@ CANNOT_FIND = "Codex cannot find the letter"
 UPSIDE_DOWN = "the scan is upside down"
 WAS_UPSIDE_DOWN = "the scan was upside down"
 QERE_FONT = "in the qere font, which has one size of dagesh"
+DIVIDED_ATOM = "Koren divides MAM's atom into two atoms with a space"
+# Each reason that koren-six-301/outcomes.json gives for incomparable, and the extract's
+# wording of it, which follows the house prose that py/tests/test_prose_conventions.py
+# checks.
+INCOMPARABLE_BECAUSE = {
+    "Koren's word division differs from MAM's": DIVIDED_ATOM,  # prose-ok: the record's value
+}
 
 # What a later record did to a site; the page's generator says each in prose.
 TURNED_CONFIRMED = "turned-confirmed"
@@ -111,6 +128,7 @@ MARGINAL_QERE = "marginal-qere"
 DECISION_292_2 = "decision-292-2"
 MARGINAL_QERE_FOUND = "marginal-qere-found"
 MARGINAL_QERE_FOUND_HOLAM_MALE = "marginal-qere-found-holam-male"
+DECISION_301_2 = "decision-301-2"
 
 # Codex's verdict on the locator's placement of the word, and the three cases with none.
 RIGHT, WRONG, UNSURE = "right", "wrong", "unsure"
@@ -122,9 +140,12 @@ RECHECK_PART_A, RECHECK_PART_B = 130, 57
 RECHECK_292_2 = "recheck-289/decision-292-2.json"
 KOREN_QERE = "koren-qere-293/outcomes.json"
 KOREN_QERE_SITES = 3
-CANNOT_FIND_AFTER = (
-    68  # the sites where Codex could not find the letter, after the five
-)
+KOREN_SIX = "koren-six-301/outcomes.json"
+KOREN_SIX_SITES = 1
+# The sites where Codex could not find the letter, after the fifth later record and after
+# the sixth.
+CANNOT_FIND_AFTER_KOREN_QERE = 68
+CANNOT_FIND_AFTER = 67
 # The marginal qere's letters against MAM's atom, as koren-qere-293/outcomes.json records
 # them, and the adjustment each gives its row.
 KOREN_QERE_LETTERS = {
@@ -197,6 +218,7 @@ def _base_rows(folder):
                 "edition_has": site["edition_has"],
                 "outcome": site["outcome"],
                 "undetermined_because": site["undetermined_because"],
+                "incomparable_because": None,
                 "adjustment": None,
                 "_full_check_mark": site["mark"],
                 "_upside_down": site["upside_down_page"],
@@ -323,6 +345,9 @@ def _apply_280_1(rows_by_key, folder):
 def _recheck_mark(site, key, record=RECHECK):
     """A recheck site's edition_has, outcome and reason, checked against its marks."""
     outcome = site["outcome"]
+    if outcome == INCOMPARABLE:
+        # Only Ben's verdict, through koren-six-301/outcomes.json, makes a site so.
+        raise ValueError(f"{record}: {key}: incomparable in a check by Codex")
     if outcome not in (AGREES_SAME, AGREES_DIFFERENT, AGREES, DIFFERS, UNDETERMINED):
         raise ValueError(f"{record}: {key}: unknown outcome {outcome!r}")
     if outcome == UNDETERMINED:
@@ -460,13 +485,65 @@ def _apply_koren_qere_293(rows_by_key, folder):
             placement=IN_MARGIN,
             _margin={"band_y": margin["band_y"], "x": margin["x"]},
         )
+    _expect_cannot_find(rows_by_key, CANNOT_FIND_AFTER_KOREN_QERE, record)
+
+
+def _expect_cannot_find(rows_by_key, count, record):
     cannot_find = sum(
         r["undetermined_because"] == CANNOT_FIND for r in rows_by_key.values()
     )
-    if cannot_find != CANNOT_FIND_AFTER:
+    if cannot_find != count:
         raise ValueError(
             f"{record}: {cannot_find} sites where Codex cannot find the letter"
         )
+
+
+def _apply_koren_six_301(rows_by_key, folder):
+    """koren-six-301/outcomes.json: decision 301-2 A, 1 Koren site where Codex could not
+    find the letter, incomparable with MAM's atom since Koren divides it into two atoms.
+
+    The record also holds Ben's verdict on what Koren has at the site's letter; by decision
+    301-2 A the extract does not say it, so this reads none of it, and edition_has stays
+    null. The placement stays Codex's."""
+    record = KOREN_SIX
+    sites = _load(folder, record)["sites"]
+    if len(sites) != KOREN_SIX_SITES:
+        raise ValueError(f"{record}: not {KOREN_SIX_SITES} site")
+    for site in sites:
+        key = site["id"], site["edition"], site["letter_number"], site["mark"]
+        row = rows_by_key[key]
+        _expect(row, "edition", "koren", record)
+        _expect(row, "_full_check_mark", "shewa", record)
+        verse = f"{row['book']} {row['chapter']}:{row['verse']}"
+        if verse != site["verse"]:
+            raise ValueError(f"{record}: {key}: {site['verse']!r}, not {verse!r}")
+        _expect(row, "scan", site["page"], record)
+        _expect(row, "letter", site["letter"], record)
+        _expect(row, "varika", site["varika"], record)
+        _expect(row, "sidecar_has", site["sidecar_has"], record)
+        _expect(row, "adjustment", None, record)
+        before = site["before"]
+        _expect(row, "outcome", before["outcome"], record)
+        _expect(row, "undetermined_because", before["undetermined_because"], record)
+        _expect(row, "placement", before["placed"], record)
+        _expect(row, "outcome", UNDETERMINED, record)
+        _expect(row, "undetermined_because", CANNOT_FIND, record)
+        _expect(row, "placement", WRONG, record)
+        if site["outcome"] != INCOMPARABLE:
+            raise ValueError(f"{record}: {key}: unknown outcome {site['outcome']!r}")
+        if site["incomparable_because"] not in INCOMPARABLE_BECAUSE:
+            raise ValueError(
+                f"{record}: {key}: unknown reason {site['incomparable_because']!r}"
+            )
+        if site["edition_has"] is not None or site["undetermined_because"] is not None:
+            raise ValueError(f"{record}: {key}: a mark, or a reason it is undetermined")
+        row.update(
+            outcome=INCOMPARABLE,
+            undetermined_because=None,
+            incomparable_because=INCOMPARABLE_BECAUSE[site["incomparable_because"]],
+            adjustment=DECISION_301_2,
+        )
+    _expect_cannot_find(rows_by_key, CANNOT_FIND_AFTER, record)
 
 
 def _placements(folder):
@@ -557,6 +634,11 @@ def _write_crops(rows, img_dir, folder):
         row["crop"] = None
         if row["outcome"] in NO_CROP or row["_place"] is None:
             continue
+        if row["outcome"] == INCOMPARABLE:
+            # Decision 301-2 A: the extract does not say what the edition has there.
+            if row["adjustment"] != DECISION_301_2:
+                raise ValueError(f"{row['id']}: incomparable by no known decision")
+            continue
         if row["undetermined_because"] == CANNOT_FIND:
             if row["placement"] != WRONG:
                 raise ValueError(f"{row['id']}: Codex cannot find a well-placed letter")
@@ -626,6 +708,7 @@ FIELDS = (
     "edition_has",
     "outcome",
     "undetermined_because",
+    "incomparable_because",
     "adjustment",
     "crop",
 )
@@ -634,7 +717,9 @@ DESCRIPTION = (
     "The full check of the Sheva-dagesh sidecar against Koren, the Simanim Tanakh and the"
     " Simanim Tiqqun: one row for each of the 1,602 chosen sites, a letter of one of MAM's"
     " atoms in one edition, with what Codex found the edition has there, blind, on its scan,"
-    " and the outcome, after the five later records that change it. Written by"
+    " and the outcome, after the six later records that change it. Where the edition's"
+    " text cannot be compared with MAM's atom, the outcome is incomparable, and the row"
+    " gives the reason and no mark of the edition's. Written by"
     " py/main_sd_editions.py export-comparison from MAM-private's"
     " shadow/Sheva-dagesh-sidecar/full-check-2026-12-16/, which holds the scans' crops and"
     " the agents' records."
@@ -671,7 +756,7 @@ VOCABULARY = {
     "sidecar_has": "the sidecar's mark: vocal or resting, a shewa; hazaq or qal, a dagesh",
     "edition_has": (
         "the edition's mark as Codex found it: vocal, resting, hataf patah, hataf qamats or"
-        " no shewa; hazaq, qal or no dagesh; null where undetermined"
+        " no shewa; hazaq, qal or no dagesh; null where undetermined or incomparable"
     ),
     "outcome": {
         AGREES_SAME: "a shewa where the edition has the sidecar's vocal or resting shewa",
@@ -682,8 +767,14 @@ VOCABULARY = {
         AGREES: "a dagesh where the edition has the sidecar's dagesh",
         DIFFERS: "any other combination of the two marks",
         UNDETERMINED: "what the edition has is not known",
+        INCOMPARABLE: (
+            "the edition's text cannot be compared with MAM's atom at the site, for the"
+            " reason incomparable_because gives; the extract gives no mark of the"
+            " edition's there"
+        ),
     },
     "undetermined_because": [CANNOT_FIND, WAS_UPSIDE_DOWN, QERE_FONT],
+    "incomparable_because": list(INCOMPARABLE_BECAUSE.values()),
     "adjustment": {
         TURNED_CONFIRMED: (
             "on a page scanned upside down and then turned; Codex confirmed the site on the"
@@ -729,6 +820,12 @@ VOCABULARY = {
             " is one place later in Koren's qere than letter_number, which counts MAM's"
             " atom's letters"
         ),
+        DECISION_301_2: (
+            "decision 301-2 A: first recorded as undetermined, since Codex could not find"
+            " the letter; Koren divides MAM's atom into two atoms there, so the site is"
+            " incomparable; the extract does not say what Koren has there, since Codex did"
+            " not find the letter, and has no crop (koren-six-301/outcomes.json)"
+        ),
     },
     "crop": (
         "the crop of the scan beside the page, or null; at a site in Koren's marginal"
@@ -750,6 +847,7 @@ def export():
     _apply_recheck_289(rows_by_key, folder)
     _apply_292_2(rows_by_key, folder)
     _apply_koren_qere_293(rows_by_key, folder)
+    _apply_koren_six_301(rows_by_key, folder)
     for row in rows:
         if row["outcome"] not in OUTCOMES:
             raise ValueError(f"{row['id']}: unknown outcome {row['outcome']!r}")
@@ -759,6 +857,14 @@ def export():
             if row["undetermined_because"] is None:
                 raise ValueError(f"{row['id']}: undetermined with no reason")
             raise ValueError(f"{row['id']}: a reason with no undetermined outcome")
+        if (row["outcome"] == INCOMPARABLE) != (
+            row["incomparable_because"] is not None
+        ):
+            if row["incomparable_because"] is None:
+                raise ValueError(f"{row['id']}: incomparable with no reason")
+            raise ValueError(f"{row['id']}: a reason with no incomparable outcome")
+        if row["outcome"] == INCOMPARABLE and row["edition_has"] is not None:
+            raise ValueError(f"{row['id']}: an incomparable site with a mark")
     for edition, count in SITES_BY_EDITION.items():
         if sum(r["edition"] == edition for r in rows) != count:
             raise ValueError(f"{edition}: not {count} sites")
