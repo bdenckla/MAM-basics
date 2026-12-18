@@ -18,13 +18,15 @@ Subcommands:
     words
         words <edition> [--page FILE ...] runs the word locator over every page of
         Koren, the Simanim Tanakh or the Simanim Tiqqun that has a page record, or
-        only over the pages named, and writes in/scan-pages/words/<edition>.jsonl,
-        keeping the other pages' lines. Reads the scans; about 1.3 s a page.
+        only over the pages named, checks each page's boxes with OCR (Tesseract), and
+        writes in/scan-pages/words/<edition>.jsonl, keeping the other pages' lines.
+        Reads the scans and in/tessdata/; about 2 to 4 s a page.
     crops
         crops <book> <chapter>:<verse> [phrase] --out DIR writes, for each page of
         Koren, the Simanim Tanakh and the Simanim Tiqqun that holds the query, a PNG
         of its lines with the word index's boxes outlined, a doubtful box dashed and
-        shown with two lines above and below its line, and crops.json beside them.
+        shown with two lines above and below its line, OCR's box dashed in blue where
+        OCR put the atom elsewhere, and crops.json beside them.
         DIR must be a folder Git ignores or one outside every Git working tree. The
         Simanim Tiqqun accepts --rite.
 """
@@ -186,7 +188,8 @@ def build_parser():
     census_parser.add_argument("book", choices=bib_locales.ALL_BK39_IDS)
     census_parser.add_argument("edges")
     words_parser = subparsers.add_parser(
-        "words", help="locate every word of an edition's pages on its scans"
+        "words",
+        help="locate every word of an edition's pages on its scans, checked by OCR",
     )
     words_parser.add_argument("edition", choices=words.WORD_EDITIONS)
     words_parser.add_argument("--page", action="append", help="a scan's file name")

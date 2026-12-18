@@ -31,28 +31,36 @@ from scan_pages import text
 
 WORD_EDITIONS = (editions.KOREN, editions.SIMANIM_TANAKH, editions.SIMANIM_TIQQUN)
 
-# A slot's flag codes. The first three are the word locator's own flags.
+# A slot's flag codes. The first three are the word locator's own flags; 'ocr' is the
+# second pass's (``words_ocr``; Ben's 296-8 A of 2026-12-18).
 WIDTH = "width"
 LINE = "line"
 MERGED = "merged"
+OCR = "ocr"
 KQ = "kq"
 DEGENERATE = "degenerate"
 VERDICT_WRONG = "verdict-wrong"
 VERDICT_DOUBT = "verdict-doubt"
-SLOT_FLAGS = (WIDTH, LINE, MERGED, KQ, DEGENERATE, VERDICT_WRONG, VERDICT_DOUBT)
+SLOT_FLAGS = (WIDTH, LINE, MERGED, OCR, KQ, DEGENERATE, VERDICT_WRONG, VERDICT_DOUBT)
 VERDICT_CODES = {"wrong": VERDICT_WRONG, "doubt": VERDICT_DOUBT}
-# A page's flag codes, which apply to every slot on the page.
+# A page's flag codes. 'cost' and 'error' apply to every slot on the page.
 COST = "cost"
 ERROR = "error"
-PAGE_FLAGS = (COST, ERROR)
+OCR_LINE = "ocr-line"
+OCR_ERROR = "ocr-error"
+PAGE_FLAGS = (COST, ERROR, OCR_LINE, OCR_ERROR)
 # A box is doubtful where its slot or its page has one of these codes (Ben's 296-2 A of
 # 2026-12-17, in doc/scan-pages.md, 5.1): the word is on or near the slot's line, within
 # NEAR_LINES lines, and the box is only a hint, never a find. The locator's own three slot
-# codes and its page cost code are 296-2 A's; a box judged wrong or doubtful on the scan
-# is no find either. 'kq' says what the slot is, not that its box is in doubt.
-DOUBT_FLAGS = (WIDTH, LINE, MERGED, VERDICT_WRONG, VERDICT_DOUBT)
+# codes and its page cost code are 296-2 A's; 'ocr' is 296-8 A's, and where a slot has it
+# the word may instead be at OCR's box, in the page's ocr_boxes; a box judged wrong or
+# doubtful on the scan is no find either. 'kq' says what the slot is, not that its box is
+# in doubt.
+DOUBT_FLAGS = (WIDTH, LINE, MERGED, OCR, VERDICT_WRONG, VERDICT_DOUBT)
 DOUBT_PAGE_FLAGS = (COST,)
 NEAR_LINES = 2
+# What generated_by records of the OCR (``words_ocr.Reader.provenance``).
+OCR_PROVENANCE_KEYS = {"engine", "binding", "model", "model_sha256"}
 
 
 def doubtful(flags, page_flags):
@@ -62,11 +70,20 @@ def doubtful(flags, page_flags):
     )
 
 
-PAGE_KEYS = ("page", "size", "rotation_clockwise", "column", "lines", "page_flags")
+PAGE_KEYS = (
+    "page",
+    "size",
+    "rotation_clockwise",
+    "column",
+    "lines",
+    "page_flags",
+    "ocr_boxes",
+)
 COLUMN_DICTIONARY = {
     "generated_by": (
-        "the command that writes this file, and MAM-basics' commit at its last run,"
-        " which may have rerun only some pages (object)"
+        "the command that writes this file, MAM-basics' commit at its last run, which"
+        " may have rerun only some pages, and the OCR engine, its Python binding and its"
+        " model, with the model's SHA-256 (object)"
     ),
     "page": "the scan's file name, as in the page index (str)",
     "size": (
@@ -86,11 +103,18 @@ COLUMN_DICTIONARY = {
         " included (int; null on a page with 'error')"
     ),
     "page_flags": (
-        "codes that apply to every slot on the page: 'cost', the locator's alignment"
-        " cost per atom is at least five times its edition's typical cost, as on a"
-        " page scanned upside down, so every box on the page is doubtful (see flags);"
-        " 'error', the locator failed on the page, and every slot is unplaced (list of"
-        " str)"
+        "the page's codes: 'cost', the locator's alignment cost per atom is at least"
+        " five times its edition's typical cost, as on a page scanned upside down, so"
+        " every box on the page is doubtful (see flags); 'error', the locator failed on"
+        " the page, and every slot is unplaced; 'ocr-line', OCR placed atoms, as 'ocr'"
+        " counts them (see flags), on a line of the page on which the locator drew no box; 'ocr-error', OCR failed on the"
+        " page, so no slot was checked by OCR (list of str)"
+    ),
+    "ocr_boxes": (
+        "for each slot with the code 'ocr', in the order of the slots, [k, x0, y0, x1,"
+        " y1]: k counts the page's slots from 0, and the box is where OCR, reading the"
+        " line by itself, put the slot's atom, from the ink of the letters it aligned"
+        " with the atom's, as tall as the band OCR read (list)"
     ),
     "slots": (
         "every atom slot that the page index puts on the page, in the order of the"
@@ -104,16 +128,19 @@ COLUMN_DICTIONARY = {
         "a slot's codes: 'width', the box's width is outside 0.8 to 1.25 of the width"
         " predicted from MAM's letters; 'line', its line has ink the locator left"
         " unmatched or an atom it left unplaced; 'merged', its box was split from ink"
-        " shared with a neighbour that no maqaf joins to it; 'kq', the slot is drawn"
-        " from a ketiv/qere of any kind; 'degenerate', the locator gave the slot a box"
-        " with no width or no height, or not inside the image, so it is written as"
-        " unplaced; 'verdict-wrong' and"
-        " 'verdict-doubt', the box was looked at on the scan and judged wrong or"
-        " doubtful (in/scan-pages/words/box-verdicts.json). A box is doubtful where its"
-        " slot has 'width', 'line', 'merged', 'verdict-wrong' or 'verdict-doubt', or its"
-        " page has 'cost': the word is on the slot's line or within two lines of it,"
-        " and the box is only a hint, which no check takes as the word's place (list"
-        " of str)"
+        " shared with a neighbour that no maqaf joins to it; 'ocr', OCR put the atom"
+        " elsewhere, with at least two of its letters, and half of them, exactly as MAM"
+        " has them: the centre of OCR's box (ocr_boxes) lies outside the locator's box,"
+        " or the locator left the slot unplaced (OCR does not check the Simanim Tanakh's"
+        " slots with 'kq'); 'kq', the slot is drawn from a"
+        " ketiv/qere of any kind; 'degenerate', the locator gave the slot a box with no"
+        " width or no height, or not inside the image, so it is written as unplaced;"
+        " 'verdict-wrong' and 'verdict-doubt', the box was looked at on the scan and"
+        " judged wrong or doubtful (in/scan-pages/words/box-verdicts.json). A box is"
+        " doubtful where its slot has 'width', 'line', 'merged', 'ocr', 'verdict-wrong'"
+        " or 'verdict-doubt', or its page has 'cost': the word is on the slot's line or"
+        " within two lines of it, or, where the slot has 'ocr', at OCR's box, and the"
+        " box is only a hint, which no check takes as the word's place (list of str)"
     ),
 }
 _DESCRIPTION = (
@@ -318,10 +345,44 @@ class Slots:
         return slots
 
 
+def _check_ocr(where, page, rows, problems):
+    """Lint a page's OCR codes and ocr_boxes against its slots."""
+    flags = page["page_flags"]
+    ocr_rows = page["ocr_boxes"]
+    flagged = [
+        k
+        for k, row in enumerate(rows)
+        if len(row) == 10 and isinstance(row[9], list) and OCR in row[9]
+    ]
+    unchecked = ERROR in flags or OCR_ERROR in flags
+    if (
+        not isinstance(ocr_rows, list)
+        or any(not isinstance(r, list) or len(r) != 5 for r in ocr_rows)
+        or [r[0] for r in ocr_rows] != flagged
+        or (unchecked and (flagged or OCR_LINE in flags))
+        or (ERROR in flags and OCR_ERROR in flags)
+    ):
+        problems.append(f"{where}: ocr_boxes or OCR codes do not match the slots")
+        return
+    if ocr_rows:
+        width, height = page["size"]
+        for _, x0, y0, x1, y1 in ocr_rows:
+            if not all(type(n) is int for n in (x0, y0, x1, y1)) or not (
+                0 <= x0 < x1 <= width and 0 <= y0 < y1 <= height
+            ):
+                problems.append(
+                    f"{where}: OCR box {[x0, y0, x1, y1]} outside the image"
+                )
+
+
 def _check_page(edition, page, expected, rotation, verdicts, problems):
     """Lint one page's line; return (slots, unplaced, verdict keys found)."""
     where = f"{edition} {page['page']}"
-    if set(page) != {*PAGE_KEYS, "slots"}:
+    # A page line written before the OCR pass (Ben's 296-8 A) has no ocr_boxes and no OCR
+    # code; the editions are regenerated one at a time.
+    checked_by_ocr = "ocr_boxes" in page
+    keys = set(PAGE_KEYS) if checked_by_ocr else set(PAGE_KEYS) - {"ocr_boxes"}
+    if set(page) != {*keys, "slots"}:
         problems.append(f"{where}: keys {sorted(page)}")
         return 0, 0, set()
     flags = page["page_flags"]
@@ -332,6 +393,7 @@ def _check_page(edition, page, expected, rotation, verdicts, problems):
         or not set(flags) <= set(PAGE_FLAGS)
         or len(set(flags)) != len(flags)
         or (failed and any(page[k] is not None for k in ("size", "column", "lines")))
+        or (not checked_by_ocr and set(flags) & {OCR_LINE, OCR_ERROR})
     ):
         problems.append(f"{where}: bad rotation, page flags or error record")
         return 0, 0, set()
@@ -341,6 +403,10 @@ def _check_page(edition, page, expected, rotation, verdicts, problems):
     ]:
         problems.append(f"{where}: its slots are not the page index's, in order")
         return len(rows), 0, set()
+    if checked_by_ocr:
+        _check_ocr(where, page, rows, problems)
+    elif any(len(row) == 10 and OCR in row[9] for row in rows):
+        problems.append(f"{where}: a slot has 'ocr' on a page with no ocr_boxes")
     if not failed:
         (width, height), (left, right), lines = (
             page["size"],
@@ -420,7 +486,9 @@ def check_word_files(books, problems):
         generated = head.get("generated_by")
         if head != header(edition, generated) or not (
             isinstance(generated, dict)
-            and set(generated) == {"command", "commit", "uncommitted_changes"}
+            and set(generated) == {"command", "commit", "uncommitted_changes", "ocr"}
+            and isinstance(generated["ocr"], dict)
+            and set(generated["ocr"]) == OCR_PROVENANCE_KEYS
         ):
             problems.append(
                 f"{edition}: the word file's header is not the canonical one"

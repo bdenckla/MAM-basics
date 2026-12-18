@@ -71,7 +71,11 @@ def word_index_notice(edition_title: str) -> dict[str, object]:
     if edition_title == "Koren Classic Tanakh":
         ketiv_qere = KOREN_KETIV_QERE_RULE
     elif edition_title == "Feldheim Simanim Tanakh":
-        ketiv_qere = SIMANIM_TANAKH_KETIV_QERE_RULE
+        # Session 295e, 2026-12-18, for Ben's 296-8 A (doc/scan-pages.md, 5.7).
+        ketiv_qere = (
+            f"{SIMANIM_TANAKH_KETIV_QERE_RULE} OCR does not check a slot flagged kq: "
+            "it reads letters only, and cannot tell the grey ketiv from the qere."
+        )
     elif edition_title == "Feldheim Simanim Tiqqun":
         ketiv_qere = (
             "At a slot flagged kq, the box frames what the locator matched in the text "
@@ -83,18 +87,22 @@ def word_index_notice(edition_title: str) -> dict[str, object]:
         "summary": (
             f"This file gives the place on each scanned page of the {edition_title} of "
             "every atom of MAM's text that the page index puts there, as MAM-basics' "
-            "word locator found it. It is not a transcription of the edition."
+            "word locator found it, checked by OCR. It is not a transcription of the "
+            "edition."
         ),
         "critical_rules": [
             (
                 "A box is the word locator's alignment of the page's ink with MAM's "
-                "atoms, unchecked unless the verdict codes say otherwise. A box is "
-                "doubtful where its slot has the code width, line, merged, "
-                "verdict-wrong or verdict-doubt, or its page has the code cost: the "
-                "word is on the slot's line or within two lines of it, and the box is "
-                "only a hint, which no check takes as the word's place. Neither a "
-                "doubtful box nor an unplaced slot is a statement about the printed "
-                "page."
+                "atoms, unchecked by eye unless the verdict codes say otherwise. OCR, "
+                "reading each line by itself, checks the boxes: where it found the atom "
+                "elsewhere, with at least two of its letters, and half of them, exactly "
+                "as MAM has them, the slot has the code ocr and the page's ocr_boxes give "
+                "OCR's box. A box is doubtful where its slot has the code width, line, "
+                "merged, ocr, verdict-wrong or verdict-doubt, or its page has the code "
+                "cost: the word is on the slot's line or within two lines of it, or, "
+                "where the slot has ocr, at OCR's box, and the box is only a hint, "
+                "which no check takes as the word's place. Neither a doubtful box, nor "
+                "OCR's box, nor an unplaced slot is a statement about the printed page."
             ),
             (
                 "Boxes are in the stored JPEG's pixels, origin at the top left, after "

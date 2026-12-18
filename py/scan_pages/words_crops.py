@@ -9,8 +9,10 @@ scan, printed page, the lines it shows and boxes, and each atom that is doubtful
 or on a page the word index lacks. A placed box is outlined in red, with a line of context
 above and below. A doubtful box (``lookup.word_places``; Ben's 296-2 A of 2026-12-17) is
 only a hint: its word is shown with its line and two lines above and two below, and the hint
-is outlined in dashed orange. At a Koren slot flagged 'kq', the crop takes in the page's
-outer margin, where Koren has the pointed qere if it has one.
+is outlined in dashed orange. Where OCR put the atom elsewhere (the code 'ocr'; Ben's 296-8 A
+of 2026-12-18), the crop also takes in OCR's box, outlined in dashed blue, as another hint.
+At a Koren slot flagged 'kq', the crop takes in the page's outer margin, where Koren has the
+pointed qere if it has one.
 
 The crops are Ben's private copies of his scans, so the output folder must be one that Git
 ignores or one outside every Git working tree. Nothing is opened.
@@ -41,6 +43,7 @@ CONTEXT_LINES = 1
 SIDE = 1.0
 RED = (220, 0, 0)  # a placed box
 ORANGE = (255, 140, 0)  # a doubtful box's hint, dashed
+BLUE = (0, 90, 230)  # OCR's hint, where OCR put the atom elsewhere, dashed
 DASH = (
     4  # the length of a dash of a hint's outline, and of the gap after it, in strokes
 )
@@ -108,19 +111,26 @@ def _crop(edition, place, out_dir, number):
         "lines_shown": None,
         "margin": None,
     }
-    shown = [a for a in place["atoms"] if a["status"] in ("placed", "doubtful")]
+    lined = [a for a in place["atoms"] if a["status"] in ("placed", "doubtful")]
+    hinted = [a for a in place["atoms"] if "ocr_hint" in a]
+    shown = lined + [a for a in hinted if a not in lined]
     if not shown:
         return entry
     bands = {int(line): band for line, band in place["line_bands"].items()}
     pitch = _pitch(bands)
     width, height = place["size"]
     left, right = place["column"]
-    top = min(bands[a["line"]][0] - (_reach(a) + PAD_ABOVE) * pitch for a in shown)
-    bottom = max(bands[a["line"]][1] + (_reach(a) + PAD_BELOW) * pitch for a in shown)
-    entry["lines_shown"] = [
-        max(1, min(a["line"] - _reach(a) for a in shown)),
-        min(place["lines"], max(a["line"] + _reach(a) for a in shown)),
-    ]
+    tops = [bands[a["line"]][0] - (_reach(a) + PAD_ABOVE) * pitch for a in lined]
+    bottoms = [bands[a["line"]][1] + (_reach(a) + PAD_BELOW) * pitch for a in lined]
+    # OCR's hint is shown with its own padding, wherever it is (Ben's 296-8 A).
+    tops += [a["ocr_hint"][1] - PAD_ABOVE * pitch for a in hinted]
+    bottoms += [a["ocr_hint"][3] + PAD_BELOW * pitch for a in hinted]
+    top, bottom = min(tops), max(bottoms)
+    if lined:
+        entry["lines_shown"] = [
+            max(1, min(a["line"] - _reach(a) for a in lined)),
+            min(place["lines"], max(a["line"] + _reach(a) for a in lined)),
+        ]
     x0, x1 = left - SIDE * pitch, right + SIDE * pitch
     if edition == editions.KOREN and any(words.KQ in a["flags"] for a in shown):
         # The outer margin: the right on an even printed page, the left on an odd one.
@@ -145,13 +155,17 @@ def _crop(edition, place, out_dir, number):
         crop = image.crop(box)
     draw = ImageDraw.Draw(crop)
     stroke = max(3, int(pitch / 40))
-    for atom in shown:
+    for atom in lined:
         bx0, by0, bx1, by1 = atom["box"] or atom["hint"]
         rect = [bx0 - box[0], by0 - box[1], bx1 - box[0], by1 - box[1]]
         if atom["status"] == "placed":
             draw.rectangle(rect, outline=RED, width=stroke)
         else:
             _dashed(draw, rect, ORANGE, stroke)
+    for atom in hinted:
+        bx0, by0, bx1, by1 = atom["ocr_hint"]
+        rect = [bx0 - box[0], by0 - box[1], bx1 - box[0], by1 - box[1]]
+        _dashed(draw, rect, BLUE, stroke)
     name = f"{number:02d}-{edition}-{Path(place['page']).stem}.png"
     crop.save(out_dir / name)
     return entry | {"png": name, "crop": box}

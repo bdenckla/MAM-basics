@@ -109,6 +109,10 @@ def word_places(edition, bkid, chapter, verse, phrase=None, *, rite=None):
     - 'unplaced': ``line`` and ``box`` None, and ``flags``;
     - 'unrecorded', where the word file lacks the page.
 
+    Where the slot has 'ocr' (Ben's 296-8 A, 2026-12-18), the atom also has ``ocr_hint``,
+    the box where OCR put it, from the page's ``ocr_boxes``: the word is on or near
+    ``line`` or at the OCR hint, and neither box is a find.
+
     A phrase locates its atoms in the verse as ``resolve`` does. It renders nothing and
     opens nothing.
     """
@@ -131,11 +135,17 @@ def word_places(edition, bkid, chapter, verse, phrase=None, *, rite=None):
         page = lines.get(name)
         rows = page["slots"] if page else None
         place = {"page": name, "printed_page": printed[name]}
+        ocr_hints = {}
         if page:
-            place |= {key: page[key] for key in words.PAGE_KEYS if key != "page"}
+            place |= {
+                key: page[key]
+                for key in words.PAGE_KEYS
+                if key not in ("page", "ocr_boxes")
+            }
             place["line_bands"] = {
                 row[4]: [row[6], row[8]] for row in rows if row[4] is not None
             }
+            ocr_hints = {k: box for k, *box in page.get("ocr_boxes", [])}
         atoms, seen = [], {}
         for k, slot in enumerate(slots.page_slots(edition, name)):
             address = slot["bkid"], slot["c"], slot["v"], slot["p"]
@@ -171,6 +181,8 @@ def word_places(edition, bkid, chapter, verse, phrase=None, *, rite=None):
                         "box": box,
                     }
                 atom["flags"] = flags
+                if k in ocr_hints:
+                    atom["ocr_hint"] = ocr_hints[k]
             atoms.append(atom)
         if atoms:
             places.append(place | {"atoms": atoms})

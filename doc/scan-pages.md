@@ -43,8 +43,10 @@ of Ben's scans. The boxes are the word locator's and mostly unchecked: see
 [Word-level index of Koren, the Simanim Tanakh and the Simanim Tiqqun](#word-level-index-of-koren-the-simanim-tanakh-and-the-simanim-tiqqun).
 A box with one of the codes its section 5.1 names is doubtful, only a hint: `crops` outlines it
 dashed in orange and shows its word's line with two lines above and two below, since the word
-may be on any of them.
-`words` regenerates an edition's word file from the scans, about 1.3 s a page.
+may be on any of them. Where OCR put the word elsewhere (the code `ocr`), `crops` also takes in
+OCR's box and outlines it dashed in blue, another hint.
+`words` regenerates an edition's word file from the scans, with the word locator and then OCR,
+which checks each box, about 2 to 4 s a page.
 
 ```powershell
 ./.venv/Scripts/python.exe py/main_scan_pages.py crops Exodus 39:11 --out .novc/crops-exodus-39-11
@@ -1991,6 +1993,26 @@ transcript. Added by session 295d, which applies 296-7 A here.
 - **296-6 A** and the OCR research are session 296f's, in its review of the 71 sites; nothing here
   changes for them.
 
+**Ben's answer to 296-8**, on session 296g's decision page, in session 296g at 12:47 New York time
+on 2026-12-18, his whole message: "decision 296-8: Should OCR check the word locator's boxes?
+yes". The commander copied it by script from session 296g's transcript into
+`.novc/commander-session/words/words-ben-296-8-raw-2026-12-18.txt`. His "yes" chose option A,
+which that page headed "OCR checks every box, and flags where the two disagree." Added by session
+295e, which applies it here (5.7).
+
+- **296-8 A:** the session that owns the word locator adds OCR as a second pass beside it:
+  Tesseract reads each line, a script aligns its letters with MAM's, and every atom whose two
+  boxes disagree gets a flag under 296-2 A, as does every line that OCR reads and the locator
+  leaves without a box. The locator's boxes stay its own. Tesseract is a new dependency of
+  MAM-basics' Python environment, added in a commit of its own, and an agent settles each flag by
+  eye.
+
+**The end of Ben's review of the 71 sites**, in session 296g at 13:26 New York time on 2026-12-18,
+his whole message: "Oh wait, I see, to my pleasant surprise, that none of the 71 are now open, so
+I am done, since there are none I either need or want to review!" The commander copied it by
+script into `.novc/commander-session/words/words-ben-296g-review-done-raw-2026-12-18.txt`. Step 5
+waited for it (5.5).
+
 **Ben's answers to 288-1 to 288-6**, in session 288 at about 18:30 New York time on 2026-12-17,
 his whole message, with his link to a private page replaced by its title in square brackets:
 
@@ -2165,6 +2187,8 @@ codes and its cost flag; the two verdict codes join them because a box judged wr
 doubtful on the scan is no find either. `kq` says what a slot is, not that its box is in
 doubt. The header's `consumer_notice` and `column_dictionary` say so; no slot changes. One
 function, `scan_pages.words.doubtful`, decides it for the consumer and the generator's counts.
+Since Ben's 296-8 A of 2026-12-18, `ocr` makes a box doubtful too, each page has `ocr_boxes`,
+and the page codes include `ocr-line` and `ocr-error` (5.7).
 
 #### 5.2 The generator
 
@@ -2205,7 +2229,8 @@ included. For each edition with a word file:
    nothing is visible.
 
 Before relying on rule 3's column and line rules, step 3 measures them over the generated data;
-any breach is a finding to report, not a rule to loosen silently.
+any breach is a finding to report, not a rule to loosen silently. Ben's 296-8 A adds the OCR
+pass's rules (5.7).
 
 #### 5.4 The consumer
 
@@ -2227,6 +2252,8 @@ any breach is a finding to report, not a rule to loosen silently.
   as `hint`, and `lines`, the lines within two of its line. `crops` shows a doubtful atom's line
   with two lines above and two below, in place of one, outlines its hint dashed in orange and a
   placed box in red, and names in `crops.json` the lines each crop shows (`lines_shown`).
+  Since Ben's 296-8 A of 2026-12-18, an atom whose slot has `ocr` also has OCR's box as
+  `ocr_hint`, which `crops` takes in and outlines dashed in blue (5.7).
 - The `verse-links` skill's canonical copy, `dot-claude/skills/verse-links/SKILL.md`, "Showing a
   verse or word in Ben's scanned editions", step 2: for Koren, the Simanim Tanakh and the
   Simanim Tiqqun, run `crops`, read every crop, and fall back to opening the page where a slot is
@@ -2381,6 +2408,51 @@ atoms equal `scan_pages.text.book_atoms` in every verse of MAM's data.
 
 **Not in this plan, by Ben's 293-2 A of 2026-12-17 ("redo nothing"):** boxing the marginal qere,
 and redoing any Koren box.
+
+#### 5.7 OCR beside the word locator
+
+Added by session 295e on 2026-12-18, for Ben's 296-8 A (section 1).
+
+**The pass.** `words` (5.2) runs `py/scan_pages/words_ocr.py` on each page after the locator.
+It is session 296g's trial of 2026-12-18 unchanged, and its module docstring gives the method:
+Tesseract reads the text column, from 60 pixels beyond it on each side, one line at a time,
+from a scan turned black and white, and its letters are aligned with MAM's letters of the page's
+slots, letters only, with no point or accent. Each slot whose letters it aligns gets OCR's own
+box: the ink of those letters on the line that holds most of them, as tall as the band OCR read.
+Run on the trial's 38 pages, the pass gave the trial's letters and boxes exactly, all 9,078 boxes.
+Two rules are new, added by session 295e on 2026-12-18, when a look at OCR's flags on all pages
+found many to be OCR's own mistakes (section 11). OCR's box counts only where at least two of
+the atom's letters, and at least half of them, are aligned with the same letter
+(`words_ocr.strong`). And OCR does not check the Simanim Tanakh's slots with `kq`
+(`words_ocr.checked`): its text has the ketiv's letters unpointed in grey type beside the
+pointed qere (5.6), and OCR, which reads letters only, often aligned the atom with the ketiv.
+
+**What the files record.** A slot gets the code `ocr` where OCR placed its atom, by those rules,
+and either the centre of OCR's box lies outside the locator's box or the locator left the slot
+unplaced. The page's `ocr_boxes` gives OCR's box for each such slot, in the slots' order, as
+`[k, x0, y0, x1, y1]`, with k counting the page's slots from 0. A page gets `ocr-line` where OCR
+placed atoms, by the same rules, on a line on which the locator drew no box, and `ocr-error`
+where OCR failed, so
+that no slot was checked. The locator's lines, boxes and codes are unchanged, and `generated_by`
+names the OCR engine, its binding and its model. Under 296-2 A, `ocr` makes a box doubtful
+(5.1): the word is on its slot's line, within two lines of it, or at OCR's box. OCR's box is a
+hint too, never a find: an agent settles each flag by eye when it looks at the word, and a box
+verdict (5.5) can record what it saw.
+
+**The lint** (5.3) adds: `ocr_boxes` names exactly the slots with `ocr`, in order, each box
+inside the image, and a page with `error` or `ocr-error` has neither `ocr` nor `ocr-line`.
+
+**The consumer** (5.4): `word_places` gives a slot with `ocr` its OCR box as `ocr_hint`, and
+`crops` takes it into the crop, outlined dashed in blue.
+
+**The dependency and the model.** tesserocr 2.13.0, whose wheels carry Tesseract 5.5.4, is in
+`requirements.txt` and `constraints.txt` from a commit of its own. Its Hebrew model is
+tessdata_best's `heb.traineddata`, 3.7 MB, Apache 2.0, Git blob `0fc27335` in
+tesseract-ocr/tessdata_best, where it is unchanged since 2017; the pass checks its SHA-256 at
+every run.
+
+**Reruns.** A change to `words_ocr`, to tesserocr or to the model owes a rerun of every page with
+`words`, with the diff read, as a change to the locator does (5.2).
 
 ### 6. Steps
 

@@ -3,11 +3,13 @@
 doc/scan-pages.md, "Word-level index of Koren, the Simanim Tanakh and the Simanim Tiqqun",
 5.2, is the design. ``sd_editions.word_locator.locate_page`` runs unchanged on every page
 that has a page record, or on the pages named, and its boxes, lines and flags are written
-as ``scan_pages.words`` defines them. It reads the scans, ``in/scan-pages/`` and MAM-parsed,
-and never MAM-private.
+as ``scan_pages.words`` defines them. Then OCR checks the page's boxes (``words_ocr``, 5.7;
+Ben's 296-8 A of 2026-12-18), adding its codes and its own boxes where the two disagree. It
+reads the scans, ``in/scan-pages/``, ``in/tessdata/`` and MAM-parsed, and never MAM-private.
 
-A change to the locator, or to a scan, owes a rerun of the pages it affects, with the diff
-read; a refresh of MAM's text does not (Ben's answer to session 288's decision 288-2, "A").
+A change to the locator, to the OCR pass or its model, or to a scan, owes a rerun of the
+pages it affects, with the diff read; a refresh of MAM's text does not (Ben's answer to
+session 288's decision 288-2, "A").
 """
 
 import subprocess
@@ -17,6 +19,7 @@ from collections import Counter
 from mb_cmn import paths
 from mb_cmn.git_process import git_command
 from scan_pages import words
+from scan_pages import words_ocr
 from sd_editions import word_locator
 
 COMMAND = "py/main_scan_pages.py words"
@@ -83,8 +86,33 @@ def _row(slot, line, box, codes, verdicts, key):
     return [slot["bkid"], slot["c"], slot["v"], slot["p"], line, *box, codes]
 
 
-def locate(texts, slots, edition, page, rotation, verdicts):
-    """Locate one page; return its line of the word file."""
+def _check_with_ocr(reader, edition, model, expected, rows, page_flags):
+    """Add OCR's codes to a located page's rows and flags; return its ocr_boxes.
+
+    A slot whose boxes disagree (``words_ocr.compare``) gets 'ocr' after the locator's
+    codes, and OCR's box, clipped to the image, goes in ocr_boxes.
+    """
+    height, width = model["gray"].shape
+    ocr = reader.read_page(model["gray"], model["column"], edition)
+    placed = words_ocr.align(ocr, expected, edition)
+    disagree, missed = words_ocr.compare(ocr, placed, rows, edition)
+    ocr_boxes = []
+    for k, (x0, y0, x1, y1) in disagree:
+        box = [max(0, x0), max(0, y0), min(width, x1), min(height, y1)]
+        if not (box[0] < box[2] and box[1] < box[3]):
+            continue
+        codes = rows[k][9]
+        after = [c for c in codes if c in (words.KQ, words.DEGENERATE)]
+        after += [c for c in codes if c.startswith("verdict-")]
+        rows[k][9] = [c for c in codes if c not in after] + [words.OCR] + after
+        ocr_boxes.append([k, *box])
+    if missed:
+        page_flags.append(words.OCR_LINE)
+    return ocr_boxes
+
+
+def locate(texts, slots, edition, page, rotation, verdicts, reader, progress=print):
+    """Locate one page and check it with OCR; return its line of the word file."""
     expected = slots.page_slots(edition, page)
     fields = ("bkid", "c", "v", "p", "letters", "maqaf")
     own = word_locator.Texts.page_units(texts, edition, page)
@@ -116,6 +144,15 @@ def locate(texts, slots, edition, page, rotation, verdicts):
             continue
         codes = _codes(place["flags"], model["flags"])
         rows.append(_row(slot, place["line"], [x0, y0, x1, y1], codes, verdicts, key))
+    try:
+        ocr_boxes = _check_with_ocr(reader, edition, model, expected, rows, page_flags)
+    except Exception as error:  # pylint: disable=broad-exception-caught
+        # The locator's boxes stand; the page says that OCR did not check them.
+        for row in rows:
+            row[9] = [c for c in row[9] if c != words.OCR]
+        page_flags = [*_page_codes(model), words.OCR_ERROR]
+        ocr_boxes = []
+        progress(f"{edition} {page}: OCR failed: {type(error).__name__}: {error}")
     return {
         "page": page,
         "size": [width, height],
@@ -123,6 +160,7 @@ def locate(texts, slots, edition, page, rotation, verdicts):
         "column": list(model["column"]),
         "lines": model["lines"],
         "page_flags": page_flags,
+        "ocr_boxes": ocr_boxes,
         "slots": rows,
     }
 
@@ -142,11 +180,12 @@ def _failed(slots, edition, page, rotation, verdicts):
         "column": None,
         "lines": None,
         "page_flags": [words.ERROR],
+        "ocr_boxes": [],
         "slots": rows,
     }
 
 
-def _generated_by():
+def _generated_by(reader):
     root = paths.repo_root()
     head = subprocess.run(
         git_command(root, "rev-parse", "HEAD"),
@@ -160,7 +199,12 @@ def _generated_by():
     ).returncode
     if dirty not in (0, 1):
         raise RuntimeError("git diff failed")
-    return {"command": COMMAND, "commit": head, "uncommitted_changes": dirty == 1}
+    return {
+        "command": COMMAND,
+        "commit": head,
+        "uncommitted_changes": dirty == 1,
+        "ocr": reader.provenance(),
+    }
 
 
 def _tally(page):
@@ -172,6 +216,7 @@ def _tally(page):
             row[4] is not None and words.doubtful(row[9], page["page_flags"])
             for row in rows
         ),
+        ocr=sum(words.OCR in row[9] for row in rows),
     )
 
 
@@ -196,7 +241,8 @@ def run(edition, pages=None, progress=print):
         todo, old = list(known), {}
     verdicts = words.read_verdicts()
     texts = _SlotTexts()
-    generated_by = _generated_by()
+    reader = words_ocr.Reader()
+    generated_by = _generated_by(reader)
     done, totals, errors, t0 = {}, Counter(), 0, time.perf_counter()
 
     def save():
@@ -210,7 +256,9 @@ def run(edition, pages=None, progress=print):
     for n, name in enumerate(todo, 1):
         start = time.perf_counter()
         try:
-            done[name] = locate(texts, slots, edition, name, known[name], verdicts)
+            done[name] = locate(
+                texts, slots, edition, name, known[name], verdicts, reader, progress
+            )
         except Exception as error:  # pylint: disable=broad-exception-caught
             errors += 1
             done[name] = _failed(slots, edition, name, known[name], verdicts)
@@ -221,15 +269,17 @@ def run(edition, pages=None, progress=print):
         totals += tally
         progress(
             f"{n}/{len(todo)} {name}: {tally['slots']} slots, {tally['unplaced']}"
-            f" unplaced, {tally['doubtful']} doubtful,"
+            f" unplaced, {tally['doubtful']} doubtful, {tally['ocr']} with 'ocr',"
             f" {time.perf_counter() - start:.1f} s"
         )
         if n % SAVE_EVERY == 0:
             save()
     save()
+    reader.close()
     progress(
         f"{edition}: {len(todo)} pages located in {time.perf_counter() - t0:.0f} s;"
         f" {totals['slots']} slots, {totals['unplaced']} unplaced,"
-        f" {totals['doubtful']} doubtful; {errors} pages failed"
+        f" {totals['doubtful']} doubtful, {totals['ocr']} with 'ocr';"
+        f" {errors} pages failed"
     )
     return errors
