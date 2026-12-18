@@ -33,3 +33,7 @@ fonttools
 # thresholded ink as filled Bezier outlines, the representation's level 1 (Ben's approval,
 # 2026-10-30).
 potracer
+# The word index's OCR pass, py/scan_pages/words_ocr.py: Tesseract, which tesserocr's wheels
+# carry, reads each line of a scan's text column so that its letters can check the word
+# locator's boxes (Ben's 296-8 A, 2026-12-18). That module names its Hebrew model.
+tesserocr
