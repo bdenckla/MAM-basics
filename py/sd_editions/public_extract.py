@@ -3,7 +3,7 @@
 The full check compared the Sheva-dagesh sidecar with Koren, the Simanim Tanakh and the
 Simanim Tiqqun at 1,602 chosen sites, and Codex confirmed each site, blind, on its scan. Its
 record is in MAM-private, ``shadow/Sheva-dagesh-sidecar/full-check-2026-12-16/``:
-``analysis.json`` holds the comparison as first recorded, and six later records change it,
+``analysis.json`` holds the comparison as first recorded, and seven later records change it,
 each kept apart from ``analysis.json``:
 
 * ``turned-17/outcomes.json``: 17 pages had been scanned upside down. Turned, they were read
@@ -43,8 +43,16 @@ each kept apart from ``analysis.json``:
   space, so the site is incomparable with MAM's atom: a new outcome, with that division as
   its reason. The extract does not say what Koren has there, since Codex did not find the
   letter. That leaves 67 sites where Codex could not find the letter.
+* ``koren-atoms-301/outcomes.json``: Codex's blind check of Koren at the last 2 of those 6
+  Koren sites, Psalms 74:5 and Ezra 10:9, by Ben's decision 301-1 A of the same message.
+  At each, the locator's box was off the atom, and Ben's review of the 71 sites found where
+  the atom is; Codex was shown a tile of the atom there, with a bar over the site's letter,
+  and found the site's mark. Each row's placement says that a review found the atom, and
+  its line is the locator's only where the tile's box is on the locator's line: at Psalms
+  74:5 the review found the atom a line lower, so that row has no line. That leaves 65 sites
+  where Codex could not find the letter, none of them in Koren.
 
-``export`` applies the six, checking each change against the state it changes, and
+``export`` applies the seven, checking each change against the state it changes, and
 writes one row for each site into ``sheva-dagesh-editions/sites.json``, a study folder at
 this repository's top level. It also cuts a crop of the scan for each site whose outcome is
 not agreement in the same notation, whose word the locator placed and whose letter Codex
@@ -72,7 +80,9 @@ qere: the band and the strip of Codex's tile on that side, with no bar, since th
 placed the ketiv in the text and not the qere in the margin. The site that
 ``koren-six-301/outcomes.json`` makes incomparable has no crop either: Codex could not find
 its letter, and a crop would show what Koren has there, which decision 301-2 A leaves
-unsaid.
+unsaid. The 2 sites of ``koren-atoms-301/outcomes.json`` agree with the sidecar in the same
+notation, so they have no crop; a site found by review whose outcome wanted one would raise,
+since the locator's box is off its atom.
 """
 
 import json
@@ -129,12 +139,14 @@ DECISION_292_2 = "decision-292-2"
 MARGINAL_QERE_FOUND = "marginal-qere-found"
 MARGINAL_QERE_FOUND_HOLAM_MALE = "marginal-qere-found-holam-male"
 DECISION_301_2 = "decision-301-2"
+REVIEW_FOUND = "review-found"
 
 # Codex's verdict on the locator's placement of the word, and the three cases with none.
 RIGHT, WRONG, UNSURE = "right", "wrong", "unsure"
 NOT_PLACED = "not placed"
 UNCONFIRMED = "unconfirmed"
 IN_MARGIN = "marginal qere"
+BY_REVIEW = "found by review"
 RECHECK = "recheck-289/outcomes.json"
 RECHECK_PART_A, RECHECK_PART_B = 130, 57
 RECHECK_292_2 = "recheck-289/decision-292-2.json"
@@ -142,10 +154,16 @@ KOREN_QERE = "koren-qere-293/outcomes.json"
 KOREN_QERE_SITES = 3
 KOREN_SIX = "koren-six-301/outcomes.json"
 KOREN_SIX_SITES = 1
-# The sites where Codex could not find the letter, after the fifth later record and after
-# the sixth.
+KOREN_ATOMS = "koren-atoms-301/outcomes.json"
+KOREN_ATOMS_SITES = 2
+# The sites where Codex could not find the letter, after the fifth later record, the sixth
+# and the seventh.
 CANNOT_FIND_AFTER_KOREN_QERE = 68
-CANNOT_FIND_AFTER = 67
+CANNOT_FIND_AFTER_KOREN_SIX = 67
+CANNOT_FIND_AFTER = 65
+# The least share of the shorter box's height by which a review's box and the locator's
+# must overlap for the review's atom to be on the locator's line.
+SAME_LINE_OVERLAP = 0.5
 # The marginal qere's letters against MAM's atom, as koren-qere-293/outcomes.json records
 # them, and the adjustment each gives its row.
 KOREN_QERE_LETTERS = {
@@ -223,6 +241,7 @@ def _base_rows(folder):
                 "_full_check_mark": site["mark"],
                 "_upside_down": site["upside_down_page"],
                 "_margin": None,
+                "_review": None,
             }
         )
     return rows
@@ -543,7 +562,80 @@ def _apply_koren_six_301(rows_by_key, folder):
             incomparable_because=INCOMPARABLE_BECAUSE[site["incomparable_because"]],
             adjustment=DECISION_301_2,
         )
+    _expect_cannot_find(rows_by_key, CANNOT_FIND_AFTER_KOREN_SIX, record)
+
+
+def _shewa_outcome(sidecar_has, edition_has):
+    """The outcome of a shewa site, from its two marks, as VOCABULARY defines it."""
+    if sidecar_has not in ("vocal", "resting"):
+        raise ValueError(f"unknown sidecar mark {sidecar_has!r}")
+    if edition_has == sidecar_has:
+        return AGREES_SAME
+    if edition_has in ("hataf patah", "hataf qamats"):
+        return AGREES_DIFFERENT if sidecar_has == "vocal" else DIFFERS
+    if edition_has in ("vocal", "resting", "no shewa"):
+        return DIFFERS
+    raise ValueError(f"unknown edition mark {edition_has!r}")
+
+
+def _apply_koren_atoms_301(rows_by_key, folder):
+    """koren-atoms-301/outcomes.json: decision 301-1 A, 2 Koren sites where Codex could not
+    find the letter, found on a tile of the atom where Ben's review found it."""
+    record = KOREN_ATOMS
+    sites = _load(folder, record)["sites"]
+    if len(sites) != KOREN_ATOMS_SITES:
+        raise ValueError(f"{record}: not {KOREN_ATOMS_SITES} sites")
+    for site in sites:
+        key = site["id"], site["edition"], site["letter_number"], site["mark"]
+        row = rows_by_key[key]
+        _expect(row, "edition", "koren", record)
+        _expect(row, "_full_check_mark", "shewa", record)
+        verse = f"{row['book']} {row['chapter']}:{row['verse']}"
+        if verse != site["verse"]:
+            raise ValueError(f"{record}: {key}: {site['verse']!r}, not {verse!r}")
+        _expect(row, "scan", site["page"], record)
+        _expect(row, "letter", site["letter"], record)
+        _expect(row, "varika", site["varika"], record)
+        _expect(row, "sidecar_has", site["sidecar_has"], record)
+        _expect(row, "adjustment", None, record)
+        before = site["before"]
+        _expect(row, "outcome", before["outcome"], record)
+        _expect(row, "undetermined_because", before["undetermined_because"], record)
+        _expect(row, "placement", before["placed"], record)
+        _expect(row, "outcome", UNDETERMINED, record)
+        _expect(row, "undetermined_because", CANNOT_FIND, record)
+        _expect(row, "placement", WRONG, record)
+        codex = site["codex"]
+        # This exporter handles only a tile that Codex found well placed.
+        if codex["placed"] != RIGHT:
+            raise ValueError(
+                f"{record}: {key}: Codex placed the tile {codex['placed']!r}"
+            )
+        has, outcome, because = _recheck_mark(site, key, record)
+        if codex["own"] != has:
+            raise ValueError(
+                f"{record}: {key}: Codex has {codex['own']!r}, not {has!r}"
+            )
+        if outcome != _shewa_outcome(row["sidecar_has"], has):
+            raise ValueError(f"{record}: {key}: outcome {outcome!r} for {has!r}")
+        x0, y0, x1, y1 = site["box"]
+        lx0, lx1 = site["letter_x"]
+        if not (x0 <= lx0 < lx1 <= x1 and y0 < y1):
+            raise ValueError(f"{record}: {key}: the letter is outside the tile's box")
+        row.update(
+            edition_has=has,
+            outcome=outcome,
+            undetermined_because=because,
+            adjustment=REVIEW_FOUND,
+            placement=BY_REVIEW,
+            _review={"box": site["box"], "full_check_line": site["full_check_line"]},
+        )
     _expect_cannot_find(rows_by_key, CANNOT_FIND_AFTER, record)
+    if any(
+        r["edition"] == "koren" and r["undetermined_because"] == CANNOT_FIND
+        for r in rows_by_key.values()
+    ):
+        raise ValueError(f"{record}: a Koren site where Codex cannot find the letter")
 
 
 def _placements(folder):
@@ -587,11 +679,25 @@ def _with_places(rows, folder):
             s for s in result["sites"] if s["letter_number"] == row["letter_number"]
         ]
         row["line"] = result["line"]
+        if row["_review"] is not None:
+            if row["_review"]["full_check_line"] != result["line"]:
+                raise ValueError(
+                    f"{row['id']}: the review's record of the line differs"
+                )
+            if not _same_line(row["_review"]["box"], result["box"]):
+                row["line"] = None  # the review found the atom off the locator's line
         row["_place"] = {
             "box": result["box"],
             "rotation_clockwise": result["rotation_clockwise"],
             "letter_x": read.get("letter_x"),
         }
+
+
+def _same_line(box, other):
+    """Whether two boxes overlap in height by SAME_LINE_OVERLAP of the shorter's."""
+    overlap = min(box[3], other[3]) - max(box[1], other[1])
+    shorter = min(box[3] - box[1], other[3] - other[1])
+    return overlap >= SAME_LINE_OVERLAP * shorter
 
 
 def _crop_name(row):
@@ -639,6 +745,9 @@ def _write_crops(rows, img_dir, folder):
             if row["adjustment"] != DECISION_301_2:
                 raise ValueError(f"{row['id']}: incomparable by no known decision")
             continue
+        if row["placement"] == BY_REVIEW:
+            # The locator's box is off the atom; this exporter cuts no crop elsewhere.
+            raise ValueError(f"{row['id']}: a site found by review wants a crop")
         if row["undetermined_because"] == CANNOT_FIND:
             if row["placement"] != WRONG:
                 raise ValueError(f"{row['id']}: Codex cannot find a well-placed letter")
@@ -717,7 +826,7 @@ DESCRIPTION = (
     "The full check of the Sheva-dagesh sidecar against Koren, the Simanim Tanakh and the"
     " Simanim Tiqqun: one row for each of the 1,602 chosen sites, a letter of one of MAM's"
     " atoms in one edition, with what Codex found the edition has there, blind, on its scan,"
-    " and the outcome, after the six later records that change it. Where the edition's"
+    " and the outcome, after the seven later records that change it. Where the edition's"
     " text cannot be compared with MAM's atom, the outcome is incomparable, and the row"
     " gives the reason and no mark of the edition's. Written by"
     " py/main_sd_editions.py export-comparison from MAM-private's"
@@ -741,7 +850,10 @@ VOCABULARY = {
     ),
     "scan": "the scan's file name in the edition's folder of scans",
     "printed_page": "the edition's own page number; the Simanim Tiqqun's scans have none",
-    "line": "the line of the scan on which the locator placed the atom, or null",
+    "line": (
+        "the line of the scan on which the locator placed the atom, or null; null also"
+        " where a review found the atom off that line"
+    ),
     "placement": {
         RIGHT: "Codex found the locator's placement of the site's letter right",
         WRONG: "Codex found it wrong and looked for the letter nearby",
@@ -751,6 +863,12 @@ VOCABULARY = {
         IN_MARGIN: (
             "a site in a qere that Koren has, pointed, in its margin beside the line where"
             " the locator placed the ketiv; Codex found the letter there"
+        ),
+        BY_REVIEW: (
+            "the locator's box was off the atom, and Codex could not find the letter there;"
+            " Ben's review of the sites where Codex could not find the letter found the"
+            " atom, and Codex found the letter on a tile of the atom there"
+            " (koren-atoms-301/outcomes.json)"
         ),
     },
     "sidecar_has": "the sidecar's mark: vocal or resting, a shewa; hazaq or qal, a dagesh",
@@ -826,6 +944,12 @@ VOCABULARY = {
             " incomparable; the extract does not say what Koren has there, since Codex did"
             " not find the letter, and has no crop (koren-six-301/outcomes.json)"
         ),
+        REVIEW_FOUND: (
+            "decision 301-1 A: first recorded as undetermined, since the locator's box was"
+            " off the atom and Codex could not find the letter; Codex found the mark, blind,"
+            " on a tile of the atom where Ben's review found it"
+            " (koren-atoms-301/outcomes.json)"
+        ),
     },
     "crop": (
         "the crop of the scan beside the page, or null; at a site in Koren's marginal"
@@ -848,6 +972,7 @@ def export():
     _apply_292_2(rows_by_key, folder)
     _apply_koren_qere_293(rows_by_key, folder)
     _apply_koren_six_301(rows_by_key, folder)
+    _apply_koren_atoms_301(rows_by_key, folder)
     for row in rows:
         if row["outcome"] not in OUTCOMES:
             raise ValueError(f"{row['id']}: unknown outcome {row['outcome']!r}")

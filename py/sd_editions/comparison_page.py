@@ -50,6 +50,11 @@ outcome, "Incomparable": Koren divides MAM's atom into two atoms with a space, s
 cannot be compared with MAM's atom.  The row gives that reason, and no mark and no crop of
 Koren's, since Codex did not find the letter.
 
+The seventh, koren-atoms-301/outcomes.json, follows his 301-1 A in the same message: at the
+last 2 of those 6 Koren sites, Psalms 74:5 and Ezra 10:9, Codex found the mark, blind, on a
+tile of the atom where his review of the 71 sites had found it, the software's box being off
+the atom.  Each row's note says so; both agree with the sidecar, so neither has a crop.
+
 The extract holds only categorical marks, so it declares no character set: the edition's
 mark is a category that Codex chose, and the only Hebrew is MAM's atoms.  Every value the
 page shows is dispatched here, closed: an unknown edition, mark, outcome, reason, adjustment
@@ -190,6 +195,11 @@ _ADJUSTMENTS = {
         "First recorded as undetermined: Codex could not find the letter on the scan, so"
         " the table gives no mark for Koren here and has no crop."
     ),
+    "review-found": (
+        "First recorded as undetermined: the software’s box was off the atom, and Codex"
+        " could not find the letter. A later review found the atom on the scan, and Codex"
+        " found the mark on a tile of the atom there."
+    ),
 }
 # Codex's verdict on the software's placement of the letter, said under the outcome of a
 # site with a crop.
@@ -224,7 +234,10 @@ _NO_CROP_NOTES = {
         "Codex found the software’s placement of the letter wrong, so there is no crop."
     ),
 }
-_PLACEMENTS = {*_CROP_NOTES, *_NO_CROP_NOTES}
+# A site whose atom a review found off the software's box, which has no crop since its
+# outcome is agreement in the same notation; another outcome would raise.
+_BY_REVIEW = "found by review"
+_PLACEMENTS = {*_CROP_NOTES, *_NO_CROP_NOTES, _BY_REVIEW}
 # The outcomes whose sites have no crop: agreement in the same notation.
 _NO_CROP = ("agrees, same notation", "agrees")
 _CANNOT_FIND = "Codex cannot find the letter"
@@ -272,6 +285,11 @@ def _check(site, output_dir):
         )
     if site["placement"] not in _PLACEMENTS or not isinstance(site["varika"], bool):
         raise ValueError(f"Unknown placement or varika: {key}")
+    by_review = site["placement"] == _BY_REVIEW
+    if by_review != (site["adjustment"] == "review-found"):
+        raise ValueError(f"A site found by review with no note, or the reverse: {key}")
+    if by_review and site["outcome"] not in _NO_CROP:
+        raise ValueError(f"A site found by review that would want a crop: {key}")
     if not site["word"] or not uni_denorm.has_std_mark_order(site["word"]):
         raise ValueError(f"Missing or out-of-order atom: {key}")
     cannot_find = site["undetermined_because"] == _CANNOT_FIND
