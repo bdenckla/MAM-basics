@@ -80,6 +80,17 @@ qere font's 2 dagesh sites are "Incomparable": the qere font has one size of dag
 row gives that reason and no mark of the edition's, and keeps its crop, which shows the atom
 in the qere font.
 
+The tenth, simanim-atoms-296g/outcomes.json, follows Ben's answer of 2026-12-18 to the
+decisions page of his review of the 71 sites: "296-6 A, 296-7 A. but also please do some
+historical research about how in the past we've used tesseract or other OCR to complement AI
+vision, and consider using it here, as a complement to the "weird but usually effective, but
+sometimes dramatically wrong" locator algorithm."  By 296-6 A the sites still open were looked
+at again: Claude found each site's atom on the scan, by OCR checked by eye or by eye, and
+Codex, not told the sidecar's mark, found the mark on a tile of the atom there.  At all 58
+sites that the ninth record leaves, in the Simanim Tanakh and the Simanim Tiqqun, Codex found
+the tile on its atom and the sidecar's mark at the letter, so each agrees and none has a crop.
+Each row's note says so, and no site is left where Codex cannot find the letter.
+
 Ben's message to Claude's commander on 2026-12-18 set the page's layout: "For this
 document and indeed all future documents with some introductory material followed by a
 big table, make all that introductory material collapsible and collapsed by default. I.e.
@@ -272,6 +283,12 @@ _ADJUSTMENTS = {
         "First recorded as undetermined, for the same reason; the table gives no mark of"
         " the Simanim Tiqqun’s here."
     ),
+    "decision-296-6": (
+        "First recorded as undetermined: the software’s box was off the atom, and Codex"
+        " could not find the letter. A later review found the atom on the scan, by OCR"
+        " checked by eye or by eye alone, and Codex found the mark on a tile of the atom"
+        " there."
+    ),
 }
 # Codex's verdict on the software's placement of the letter, said under the outcome of a
 # site with a crop.
@@ -307,8 +324,10 @@ _NO_CROP_NOTES = {
     ),
 }
 # A site whose atom a review found off the software's box, which has no crop since its
-# outcome is agreement in the same notation; another outcome would raise.
+# outcome is agreement in the same notation; another outcome would raise.  The
+# adjustments whose notes say how the review found it.
 _BY_REVIEW = "found by review"
+_REVIEW_FOUND_BY = ("review-found", "decision-296-6")
 _PLACEMENTS = {*_CROP_NOTES, *_NO_CROP_NOTES, _BY_REVIEW}
 # The outcomes whose sites have no crop: agreement in the same notation.
 _NO_CROP = ("agrees, same notation", "agrees")
@@ -372,7 +391,7 @@ def _check(site, output_dir):
     if site["placement"] not in _PLACEMENTS or not isinstance(site["varika"], bool):
         raise ValueError(f"Unknown placement or varika: {key}")
     by_review = site["placement"] == _BY_REVIEW
-    if by_review != (site["adjustment"] == "review-found"):
+    if by_review != (site["adjustment"] in _REVIEW_FOUND_BY):
         raise ValueError(f"A site found by review with no note, or the reverse: {key}")
     if by_review and site["outcome"] not in _NO_CROP:
         raise ValueError(f"A site found by review that would want a crop: {key}")

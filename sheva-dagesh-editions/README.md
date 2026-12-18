@@ -13,7 +13,7 @@ outcome.
 | File | What it is |
 |---|---|
 | [`index.html`](index.html) | The page: a table of the 1,521 sites, with search, four filters (edition, outcome, shewa or dagesh, varika), sorting, MAM's atoms in Taamey D, and the crops. Its introduction and counts start closed, and its table starts with only the atom and the verse, until Show all columns. Each atom is followed by a slash and its letters alone, with a shewa only where the sidecar has a vocal shewa and a dagesh only where it has a dagesh ḥazaq. Open it from a clone. It takes `document.css` and Taamey D from `../gh-pages/` by relative paths, so it works offline, but GitHub shows only its source. |
-| [`sites.json`](sites.json) | The extract: one row for each site, with the nine later records that change the check applied. Its `description` and `vocabulary` say what each field holds. Its `sidecar_word` is the atom with the sidecar's distinctions, in the sidecar's own notation, for the page's slash notation. |
+| [`sites.json`](sites.json) | The extract: one row for each site, with the ten later records that change the check applied. Its `description` and `vocabulary` say what each field holds. Its `sidecar_word` is the atom with the sidecar's distinctions, in the sidecar's own notation, for the page's slash notation. |
 | `img/` | 468 crops of the scans, JPEG at quality 90. There is one at each site whose outcome is not agreement in the same notation, where the software placed the atom and Codex found the letter. A red bar above a crop marks the site's letter where Codex found the software's placement right. At a qere that Koren has, pointed, in its margin, the crop shows that margin beside the line. |
 | [`controls.js`](controls.js), [`style.css`](style.css) | The page's controls and stylesheet, authored by hand after `gh-pages/stress-helpers/`'s. |
 
@@ -51,8 +51,8 @@ study's record, as `morphhb-on-mam/` is.
   be okay". He then chose this folder, "289-5: A", with no link from the site's index.
 - The same day, "289-1: A": no crop at the 71 sites where Codex could not find the letter,
   having found the software's placement wrong, since a crop there shows other words. After
-  the fifth, sixth, seventh and ninth later records, below, such sites are 58, none of them
-  in Koren. Also
+  the fifth, sixth, seventh, ninth and tenth later records, below, no such site remains.
+  Also
   "289-2: A" for the title and the folder's name, "289-3: A" for the Simanim Tiqqun's credit
   line, taken from its title page and copyright page, and "289-4: A" for the Outcome menu's
   labels.
@@ -155,3 +155,18 @@ study's record, as `morphhb-on-mam/` is.
     so the 60 outcomes there stand.
   - By "306-3 A", these changes are the ninth later record, kept in MAM-private beside the
     others.
+- The same day, answering the decisions page of his review of the 71 sites: "296-6 A,
+  296-7 A. but also please do some historical research about how in the past we've used
+  tesseract or other OCR to complement AI vision, and consider using it here, as a complement
+  to the "weird but usually effective, but sometimes dramatically wrong" locator algorithm."
+  By "296-6 A", the sites still open were looked at again; after "306-1 A" they were 58, 27
+  in the Simanim Tanakh and 31 in the Simanim Tiqqun. Claude found each site's atom on the
+  scan, at 38 by OCR checked by eye and at 20 by eye, and cut a tile of it there with a red
+  bar over the site's letter. Codex, not told the sidecar's mark, found every tile on its atom
+  and the sidecar's mark at every letter: a vocal shewa at the 55 shewa sites, and in the
+  Simanim Tiqqun a dagesh ḥazaq at Genesis 15:2 and Deuteronomy 17:7 and a dagesh qal at
+  Genesis 24:23. So the 55 agree in the same notation and the 3 dagesh sites agree, and none
+  has a crop. That check is the tenth later record. Each row's placement is "found by
+  review", its adjustment is `decision-296-6`, and it gives the software's line only where
+  the atom is on that line: 25 rows keep their line and 33 give none. No site is left where
+  Codex could not find the letter, and no site in the comparison is undetermined.
