@@ -35,6 +35,18 @@ To show Ben what a lookup finds, follow the `verse-links` skill's
 ./.venv/Scripts/python.exe py/main_scan_pages.py lookup Exodus 20:9e --edition jc1
 ```
 
+For Koren, the Simanim Tanakh and the Simanim Tiqqun, `crops` writes, for each page
+that holds a verse or a phrase in it, a PNG of the lines that hold it with each atom's
+box from the word index outlined, and `crops.json` beside them. Its `--out` folder must
+be one that Git ignores or one outside every Git working tree, since the crops are copies
+of Ben's scans. The boxes are the word locator's and mostly unchecked: see
+[Word-level index of Koren, the Simanim Tanakh and the Simanim Tiqqun](#word-level-index-of-koren-the-simanim-tanakh-and-the-simanim-tiqqun).
+`words` regenerates an edition's word file from the scans, about 1.3 s a page.
+
+```powershell
+./.venv/Scripts/python.exe py/main_scan_pages.py crops Exodus 39:11 --out .novc/crops-exodus-39-11
+```
+
 Use `check` to validate the tracked catalogs and report page-density
 advisories. It uses the tracked MAM text. Use `survey` to refresh the inventory
 from the scan folder in `BOOK_SCANS_ROOT`, which defaults to

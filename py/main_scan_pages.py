@@ -19,13 +19,20 @@ Subcommands:
         words <edition> [--page FILE ...] runs the word locator over every page of
         Koren, the Simanim Tanakh or the Simanim Tiqqun that has a page record, or
         only over the pages named, and writes in/scan-pages/words/<edition>.jsonl,
-        keeping the other pages' lines. Reads the scans; about 2.6 s a page.
+        keeping the other pages' lines. Reads the scans; about 1.3 s a page.
+    crops
+        crops <book> <chapter>:<verse> [phrase] --out DIR writes, for each page of
+        Koren, the Simanim Tanakh and the Simanim Tiqqun that holds the query, a PNG
+        of its lines with the word index's boxes outlined, and crops.json beside them.
+        DIR must be a folder Git ignores or one outside every Git working tree. The
+        Simanim Tiqqun accepts --rite.
 """
 
 import argparse
 import sys
 import json
 import re
+from collections import Counter
 
 from scan_pages import check
 from scan_pages import survey
@@ -76,6 +83,34 @@ def _run_words(args):
     from scan_pages import words_locate  # pylint: disable=import-outside-toplevel
 
     return 1 if words_locate.run(args.edition, args.page) else 0
+
+
+def _run_crops(args):
+    match = re.fullmatch(r"([1-9][0-9]*):([1-9][0-9]*)", args.cv)
+    if match is None:
+        raise ValueError("Expected chapter:verse")
+    c, v = (int(n) for n in match.groups())
+    # The crops need Pillow, which no other subcommand does.
+    from scan_pages import words_crops  # pylint: disable=import-outside-toplevel
+
+    entries = words_crops.write_crops(
+        args.book, c, v, args.phrase, args.out, rite=args.rite
+    )
+    for entry in entries:
+        if "error" in entry:
+            print(f"{entry['edition']}: {entry['error']}")
+            continue
+        statuses = ", ".join(
+            f"{n} {status}"
+            for status, n in sorted(
+                Counter(atom["status"] for atom in entry["atoms"]).items()
+            )
+        )
+        print(
+            f"{entry['edition']} {entry['page']} (printed page"
+            f" {entry['printed_page']}): {entry['png'] or 'no crop'}; {statuses}"
+        )
+    return 0 if any(entry.get("png") for entry in entries) else 1
 
 
 def _run_lookup(args):
@@ -154,6 +189,14 @@ def build_parser():
     )
     words_parser.add_argument("edition", choices=words.WORD_EDITIONS)
     words_parser.add_argument("--page", action="append", help="a scan's file name")
+    crops_parser = subparsers.add_parser(
+        "crops", help="crop a verse's lines from the word index's three editions"
+    )
+    crops_parser.add_argument("book", choices=bib_locales.ALL_BK39_IDS)
+    crops_parser.add_argument("cv")
+    crops_parser.add_argument("phrase", nargs="?")
+    crops_parser.add_argument("--rite", help="approved Simanim Tiqqun reading ID")
+    crops_parser.add_argument("--out", required=True, help="the folder for the crops")
     return parser
 
 
@@ -167,6 +210,7 @@ def main():
         "lookup": _run_lookup,
         "census": _run_census,
         "words": _run_words,
+        "crops": _run_crops,
     }[args.subcommand](args)
 
 
