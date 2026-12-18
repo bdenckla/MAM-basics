@@ -141,8 +141,8 @@ level"*.
    - **A doubtful box is only a hint.** Where the word locator flagged a box, or its page,
      `crops.json` calls the atom `doubtful` and gives its box as `hint`, and the crop outlines
      the hint dashed in orange and shows the hint's line with two lines above and two below:
-     the word is on one of them. Find it there by eye, in Koren with the verse numbers (item
-     8), and never report the hint as where the word is. Ben's note on a box at Ezra 10:9,
+     the word is on one of them. Find it there by eye, with the verse numbers (item 8), and
+     never report the hint as where the word is. Ben's note on a box at Ezra 10:9,
      which raised his decision 296-2 A of 2026-12-17: *"I would prefer an algorithm that "admitted"
      its uncertainty and for instance just said "I think it is only this line" rather than
      make such terrible/embarrassing guesses."*
@@ -204,6 +204,15 @@ level"*.
    line from the verse numbers before looking for the word on it. Ben, 2026-12-17, of a word box
    a line too high there:
    *"Does Claude and/or Codex not know how to read the marginal verse numbers in Koren? The marginal verse number corresponds (or numbers plural correspond) to the verses that start on that line. So in this case with marginal verse numbers ה and ו (meaning 5 and 6) tightly stacked next to a line, we know that line wholly contains verse 5 (Ps 74:5), so we know that line (and not the one above it) contains the word we're looking for, בִּסְﬞבׇךְ."*
+
+   The Simanim Tanakh follows the same rule: its verse numbers stand in the inner margin, right of
+   the text on odd pages and left of it on even ones, stacked when two or more verses begin on a
+   line, with the chapter’s number beside verse 1; its topic headings stand in the other margin. In
+   the Torah, the Simanim Tiqqun has its verse numbers between its two columns, whose lines are the
+   same, beside the line on which each verse begins; when two or more begin there, it has their
+   numbers side by side with commas, as יג א,ב for chapter 13, verses 1 and 2, not stacked. In its
+   haftarot and megillot it has each verse’s number small, inside the line, just before the verse’s
+   first word.
 
 ## Where each piece lives in MAM-basics
 

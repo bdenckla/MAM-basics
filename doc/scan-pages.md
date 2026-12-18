@@ -1954,7 +1954,8 @@ commander's `.novc/commander-session/words/words-ben-293-answers-raw-2026-12-17.
 session 295's successor, which applies them here.
 
 - **296-1 A:** the `verse-links` skill teaches that Koren's verse numbers say which line each
-  verse begins on (section 11, item 5).
+  verse begins on (section 11, item 5), and, once session 296 had checked a few pages of each,
+  where the Simanim Tanakh and the Simanim Tiqqun have theirs (5.4).
 - **296-2 A:** a box the word locator doubts is reported as doubtful. The index records such a
   word as on or near its line, within two lines, and keeps the box only as a hint; a check
   never takes the box as a find; and an agent who checks the word is shown its line with two
@@ -2064,6 +2065,9 @@ it relies on in step 4.
    and for 16,099 of 16,132 Koren and 15,826 of 15,901 Simanim Tanakh line boxes (8 and 18
    unflagged outside). Which side is right in each case is undetermined. **The lost join files**
    are a pure merge of these sets and drop the OCR word boxes, so rebuilding them adds no boxes.
+   Session 298 deleted the folder and its OneDrive copy on 2026-12-17, once step 4 had used it
+   (a dated note of session 295c); step 5 reads the census's disagreements from step 4's output,
+   `.novc/sd295/census-compare.json`, gitignored, in the clone that ran step 4.
 8. **The Simanim Tiqqun specifics.** Only its pointed column is boxed. 2,262 atoms lie on more
    than one page (haftarot and other repeated readings), and on `C265.jpg` the page index lists
    Hosea 12:13 to 14 (17 atoms) twice, which the locator places but `_read_page`'s atom-keyed
@@ -2083,7 +2087,9 @@ it relies on in step 4.
 - **Machine:** the generator reads the scans at `mb_cmn.paths.book_scans_root()`
   (`$HOME/OneDrive/Documents/ScansOfBooks`), so the run is on a machine of Ben's. Step 4's census
   comparison reads `D:/codex-census-2026-11`, which exists only on the desktop; on the laptop that
-  comparison is skipped and the skip recorded.
+  comparison is skipped and the skip recorded. Session 298 deleted that folder on 2026-12-17,
+  once step 4 had used it (a dated note of session 295c); step 5 reads step 4's output,
+  `.novc/sd295/census-compare.json`, in its place.
 - **Baseline:** the development clone's `HEAD` must contain MAM-basics `b4870476` (check with
   `git merge-base --is-ancestor b4870476 HEAD`), and MAM-private's `HEAD` must contain `5a3c5dd7`.
   Record both exact `HEAD`s before the first edit.
@@ -2204,7 +2210,11 @@ any breach is a finding to report, not a rule to loosen silently.
   successor added, on 2026-12-17, for Ben's 296-2 A: step 2 finds a doubtful atom's word by eye
   on the five lines its crop shows, never reports the hint as its place, and opens the page only
   where the word is on none of them. For 296-1 A, item 8 of that section says that Koren's verse
-  numbers give the line each verse begins on.
+  numbers give the line each verse begins on. Session 295c added to item 8, on 2026-12-17,
+  session 296c's paragraph on where the Simanim Tanakh and the Simanim Tiqqun have their verse
+  numbers, which 296c checked on the Simanim Tanakh's printed pages 177, 380, 1050 and 1431 and
+  the Simanim Tiqqun's 14, 89, 117, 168, 300 and 385; step 2 now finds a doubtful word with the
+  verse numbers in all three editions.
 
 #### 5.5 Box verdicts
 
