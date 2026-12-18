@@ -26,7 +26,6 @@
    "agrees, different notation": "a shewa where the edition has a ḥataf and the sidecar a vocal shewa, by Ben's ruling of 2026-12-16 that a ḥataf is a notation for a vocal shewa",
    "agrees": "a dagesh where the edition has the sidecar's dagesh",
    "differs": "any other combination of the two marks",
-   "no mark at the letter: the edition has the ketiv's letters there": "a site in a qere where the edition has the ketiv's letters, with no shewa at the site's letter",
    "undetermined": "what the edition has is not known"
   },
   "undetermined_because": [
@@ -41,7 +40,8 @@
    "smaller-type": "decision 280-1 A: in smaller type; Codex confirmed it again, with no change",
    "qere-font": "decision 280-1 A: in the Simanim Tiqqun's qere font, which has one size of dagesh",
    "turned-rechecked": "on a page scanned upside down and then turned; Codex confirmed the site on the turned scan in a later recheck (recheck-289/outcomes.json)",
-   "marginal-qere": "first recorded as the ketiv's letters, from Koren's text; Codex found the mark in the qere that Koren has, pointed, in its margin (recheck-289/outcomes.json)"
+   "marginal-qere": "first recorded as the ketiv's letters, from Koren's text; Codex found the mark in the qere that Koren has, pointed, in its margin (recheck-289/outcomes.json)",
+   "decision-292-2": "decision 292-2 A: on a page scanned upside down and then turned; Codex found a dagesh qal on the turned scan in a later recheck, but the scan has the edition's dagesh ḥazaq square at the site's letter (recheck-289/decision-292-2.json)"
   },
   "crop": "the crop of the scan beside the page, or null; at a site in Koren's marginal qere, a crop of that margin beside the line"
  },
@@ -13725,11 +13725,11 @@
    "line": 26,
    "placement": "right",
    "sidecar_has": "hazaq",
-   "edition_has": "qal",
-   "outcome": "differs",
+   "edition_has": "hazaq",
+   "outcome": "agrees",
    "undetermined_because": null,
-   "adjustment": "turned-rechecked",
-   "crop": "img/stn-E02945-1.jpg"
+   "adjustment": "decision-292-2",
+   "crop": null
   },
   {
    "id": "E02953",

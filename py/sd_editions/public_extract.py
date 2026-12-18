@@ -17,13 +17,17 @@ each kept apart from ``analysis.json``:
   sites in smaller type, with no outcome changed (``outcomes.json``), and 2 Simanim Tiqqun
   dots in its qere font, which has one size of dagesh, are undetermined
   (``qere-font-outcomes.json``).
-* ``recheck-289/outcomes.json``: Codex's blind recheck of session 289's plan, after Ben's
-  message to session 289 on 2026-12-17 (``comparison_page`` gives his words). Part A: the
-  130 sites on the turned pages that ``turned-17/outcomes.json`` leaves undetermined, which
-  Codex has now confirmed on the turned scans. Part B: the 57 Koren sites that
-  ``analysis.json`` records as the ketiv's letters, since the full check looked only at
-  Koren's text there. Koren has each such qere, pointed, in its margin beside the line, and
-  Codex found the site's mark in it.
+* ``recheck-289/``: Codex's blind recheck of session 289's plan, after Ben's message to
+  session 289 on 2026-12-17 (``comparison_page`` gives his words), in ``outcomes.json``.
+  Part A: the 130 sites on the turned pages that ``turned-17/outcomes.json`` leaves
+  undetermined, which Codex has now confirmed on the turned scans. Part B: the 57 Koren
+  sites that ``analysis.json`` records as the ketiv's letters, since the full check looked
+  only at Koren's text there. Koren has each such qere, pointed, in its margin beside the
+  line, and Codex found the site's mark in it. Then decision 292-2 A
+  (``decision-292-2.json``) records 1 Part A Simanim Tanakh dagesh site as agreeing with
+  the sidecar, as 281-1 A did, since the scan has the edition's dagesh ḥazaq square at
+  the site's letter. No site keeps the outcome for the ketiv's letters, so by Ben's
+  "292-3: A" the extract has no such outcome.
 
 ``export`` applies the four, checking each change against the state it changes, and
 writes one row for each site into ``sheva-dagesh-editions/sites.json``, a study folder at
@@ -73,9 +77,11 @@ AGREES_SAME = "agrees, same notation"
 AGREES_DIFFERENT = "agrees, different notation"
 AGREES = "agrees"
 DIFFERS = "differs"
-KETIV = "no mark at the letter: the edition has the ketiv's letters there"
 UNDETERMINED = "undetermined"
-OUTCOMES = (AGREES_SAME, AGREES_DIFFERENT, AGREES, DIFFERS, KETIV, UNDETERMINED)
+OUTCOMES = (AGREES_SAME, AGREES_DIFFERENT, AGREES, DIFFERS, UNDETERMINED)
+# analysis.json's outcome at the 57 Koren sites in a qere, each of which the recheck
+# changes; decision 292-3 A keeps it out of the extract.
+KETIV = "no mark at the letter: the edition has the ketiv's letters there"
 # The outcomes whose sites get no crop: agreement in the same notation.
 NO_CROP = (AGREES_SAME, AGREES)
 
@@ -92,6 +98,7 @@ SMALLER_TYPE = "smaller-type"
 QERE_FONT_DOT = "qere-font"
 TURNED_RECHECKED = "turned-rechecked"
 MARGINAL_QERE = "marginal-qere"
+DECISION_292_2 = "decision-292-2"
 
 # Codex's verdict on the locator's placement of the word, and the three cases with none.
 RIGHT, WRONG, UNSURE = "right", "wrong", "unsure"
@@ -100,6 +107,7 @@ UNCONFIRMED = "unconfirmed"
 IN_MARGIN = "marginal qere"
 RECHECK = "recheck-289/outcomes.json"
 RECHECK_PART_A, RECHECK_PART_B = 130, 57
+RECHECK_292_2 = "recheck-289/decision-292-2.json"
 
 MARGIN_EM = 0.6  # a crop's margin, in ems, as the review sheets' tiles have
 WIDE_MARGIN_EM = 2.0  # where Codex found the placement wrong or was unsure
@@ -364,6 +372,27 @@ def _apply_recheck_289(rows_by_key, folder):
         raise ValueError(f"{RECHECK}: a ketiv site is not in it")
 
 
+def _apply_292_2(rows_by_key, folder):
+    """Decision 292-2 A: 1 Simanim Tanakh dagesh site of the recheck's Part A agrees with
+    the sidecar."""
+    record = RECHECK_292_2
+    sites = _load(folder, record)["sites recorded as agreeing with the sidecar"]
+    if len(sites) != 1:
+        raise ValueError(f"{record}: not 1 site")
+    for site in sites:
+        key = site["id"], site["edition"], site["letter_number"], site["mark"]
+        row = rows_by_key[key]
+        _expect(row, "edition", "simanim-tanakh", record)
+        _expect(row, "_full_check_mark", "dot", record)
+        _expect(row, "adjustment", TURNED_RECHECKED, record)
+        _expect(row, "outcome", DIFFERS, record)
+        _expect(row, "edition_has", site["codex_has"], record)
+        _expect(row, "sidecar_has", site["sidecar_has"], record)
+        row.update(
+            edition_has=site["sidecar_has"], outcome=AGREES, adjustment=DECISION_292_2
+        )
+
+
 def _placements(folder):
     """(id, edition) -> the locator's record of the word, from the run Codex looked at."""
     out = {}
@@ -576,10 +605,6 @@ VOCABULARY = {
         ),
         AGREES: "a dagesh where the edition has the sidecar's dagesh",
         DIFFERS: "any other combination of the two marks",
-        KETIV: (
-            "a site in a qere where the edition has the ketiv's letters, with no shewa at"
-            " the site's letter"
-        ),
         UNDETERMINED: "what the edition has is not known",
     },
     "undetermined_because": [CANNOT_FIND, WAS_UPSIDE_DOWN, QERE_FONT],
@@ -611,6 +636,12 @@ VOCABULARY = {
             "first recorded as the ketiv's letters, from Koren's text; Codex found the mark"
             " in the qere that Koren has, pointed, in its margin (recheck-289/outcomes.json)"
         ),
+        DECISION_292_2: (
+            "decision 292-2 A: on a page scanned upside down and then turned; Codex found a"
+            " dagesh qal on the turned scan in a later recheck, but the scan has the"
+            " edition's dagesh ḥazaq square at the site's letter"
+            " (recheck-289/decision-292-2.json)"
+        ),
     },
     "crop": (
         "the crop of the scan beside the page, or null; at a site in Koren's marginal"
@@ -630,6 +661,7 @@ def export():
     _apply_281_1(rows_by_key, folder)
     _apply_280_1(rows_by_key, folder)
     _apply_recheck_289(rows_by_key, folder)
+    _apply_292_2(rows_by_key, folder)
     for row in rows:
         if row["outcome"] not in OUTCOMES:
             raise ValueError(f"{row['id']}: unknown outcome {row['outcome']!r}")
