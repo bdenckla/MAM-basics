@@ -45,8 +45,8 @@ and tells the commander, if there is one, that it continues the work (Ben, 2026-
 ## Sidebar recap
 
 Make the first sentence of the `wrap_up` recap, which the sidebar shows as the session's
-status, match the archive status in the final report. See “Final messages begin with one H1
-report heading” in the common instructions.
+status, match the archive status in the final report, if the report has one. See “Final
+messages begin with one H1 report heading” in the common instructions.
 
 ## Read PDFs
 

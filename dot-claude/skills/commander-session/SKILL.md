@@ -132,12 +132,17 @@ meanwhile.
   or release, where it writes, what it pushed and the commander's check of that push are reported
   only when a check fails. A turn that changes neither what Ben must do nor whether a session can
   be archived ends with one line saying so.
-- **The report ends with the commander's own archive status, never with a list of the sessions
-  that can be archived,** as the user-wide section "Final messages begin with one H1 report
-  heading" says; a child's archive status appears only in its pointer line. Ben, 2026-12-17, of
-  such a list: "Stop giving "sessions ready to archive" lists. They are chronically out of date
-  (they frequently (as in this extreme example) list sessions already archived) and I don't pay
-  attention to them anyway so I won't miss them."
+- **The report ends with no archive status of the commander's own, and never with a list of the
+  sessions that can be archived,** as the user-wide section "Final messages begin with one H1
+  report heading" says. The active commander is never archived, so neither its report's last line
+  nor, in Claude desktop, the first sentence of its `wrap_up` recap says whether it can be; a
+  child's archive status appears only in its pointer line. Ben, 2026-12-18, of the commander's
+  closing "Keep this session open.": "It reads like maybe I shouldn't do a `/clear` followed by a
+  `/commander-session resume`, but I don't think that's what it means" and "it is obvious that one
+  never archives the active commander." Ben, 2026-12-17, of such a list: "Stop giving "sessions
+  ready to archive" lists. They are chronically out of date (they frequently (as in this extreme
+  example) list sessions already archived) and I don't pay attention to them anyway so I won't
+  miss them."
 - **Don't hand Ben a step the commander can take:** check the runtime's available tools and
   their authorization requirements first.
 - **Put an open decision to Ben once,** using the current agent's decision workflow. Carry no

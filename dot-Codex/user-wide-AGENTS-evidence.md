@@ -103,6 +103,18 @@ seventeen sessions it said could be archived now: "Stop giving "sessions ready t
 They are chronically out of date (they frequently (as in this extreme example) list sessions
 already archived) and I don't pay attention to them anyway so I won't miss them."
 
+> A session that coordinates others, such as Ben's commander, also ends with its own archive status
+> and lists no other sessions that can be archived (Ben, 2026-12-17).
+
+Ben replaced the first half of that sentence on 2026-12-18. The commander had ended each report
+with its own archive status, beginning "Keep this session open.", and Ben wrote to it: "Please stop
+saying "Keep this session open.":", for two reasons: "It reads like maybe I shouldn't do a `/clear`
+followed by a `/commander-session resume`, but I don't think that's what it means" and "Perhaps it
+is trying to say (in a weird way) "don't archive this session." First of all that's a weird way to
+say that and second of all it is obvious that one never archives the active commander." Session
+303 limited the exception to the active commander, of which Ben spoke: another session that
+coordinates others is archived in time, so its own archive status still tells Ben something.
+
 ## Questions go on a decision page
 
 > Ben, 2026-11-11: "The ergonomics of this workflow are terrible; I've been complaining about it
