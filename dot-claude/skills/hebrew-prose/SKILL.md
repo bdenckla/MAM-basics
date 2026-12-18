@@ -113,7 +113,8 @@ the repository-specific reference before writing. Load only the references neede
   Unicode text. Pointed Hebrew is never drawn bold unless its font has a bold face,
   which Taamey D lacks. A page or document that puts introductory material before a big table,
   on any subject, puts all of that material in one collapsible element that starts closed, so
-  that the table starts as high as it can.
+  that the table starts as high as it can. Every collapsible section shows whether it is open or
+  closed, as a `<summary>`'s own triangle does; read “Collapsible sections show that they open”.
 - **MAM-basics prose:** also read `references/mam-basics.md`. In particular, the pages in
   `gh-pages/post-stress-meteg/` deliberately use plain "word" because their
   introduction fixes the meaning; never change those pages to "chanted word".

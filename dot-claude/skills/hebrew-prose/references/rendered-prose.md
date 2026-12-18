@@ -289,6 +289,22 @@ documents with some introductory material followed by a big table, make all that
 material collapsible and collapsed by default. I.e. by default, take me to the table as early
 ("high") in the document as possible.”
 
+## Collapsible sections show that they open
+
+Every collapsible section in an authored page or document shows whether it is open or closed. In
+HTML that is the `<summary>`'s own disclosure triangle, which points right while its section is
+closed and down while it is open. Leave the summary's `display` at its default, `list-item`, and
+give it no `list-style: none`, `::marker` or `::-webkit-details-marker` rule that hides the
+triangle; for a taller click target, use padding, not `display: flex`. A style that cannot keep
+the triangle draws its own, which turns as the section opens. Any other control that opens or
+closes something shows a cue of its own too, unless Ben asks for none, as he did for the Cairo
+trial's lemma notes on 2026-12-01. Before handing a page over, look at each kind of collapsible
+section on it, closed and open.
+
+Ben, 2026-12-18, of a collapsed introduction that showed no triangle: “usually there would be a
+cue like a little triangle that shows the collapsed/expanded state, right? Come on, this is
+standard stuff, and we've been down this road many times before, even if it weren't standard.”
+
 ## No jargon, no previews
 
 The audience is Hebrew-Bible readers, not people who know what the checker does.
