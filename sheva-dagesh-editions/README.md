@@ -10,8 +10,8 @@ the sidecar's. The page presents the comparison as recorded and judges no outcom
 
 | File | What it is |
 |---|---|
-| [`index.html`](index.html) | The page: a table of the 1,602 sites, with search, four filters (edition, outcome, shewa or dagesh, varika), sorting, MAM's atoms in Taamey D, and the crops. Open it from a clone. It takes `document.css` and Taamey D from `../gh-pages/` by relative paths, so it works offline, but GitHub shows only its source. |
-| [`sites.json`](sites.json) | The extract: one row for each site, with the seven later records that change the check applied. Its `description` and `vocabulary` say what each field holds. |
+| [`index.html`](index.html) | The page: a table of the 1,602 sites, with search, four filters (edition, outcome, shewa or dagesh, varika), sorting, MAM's atoms in Taamey D, and the crops. Its introduction and counts start closed, and its table starts with only the atom and the verse, until Show all columns. Each atom is followed by a slash and its letters alone, with a shewa only where the sidecar has a vocal shewa and a dagesh only where it has a dagesh ḥazaq. Open it from a clone. It takes `document.css` and Taamey D from `../gh-pages/` by relative paths, so it works offline, but GitHub shows only its source. |
+| [`sites.json`](sites.json) | The extract: one row for each site, with the seven later records that change the check applied. Its `description` and `vocabulary` say what each field holds. Its `sidecar_word` is the atom with the sidecar's distinctions, in the sidecar's own notation, for the page's slash notation. |
 | `img/` | 475 crops of the scans, JPEG at quality 90. There is one at each site whose outcome is not agreement in the same notation, where the software placed the atom and Codex found the letter. A red bar above a crop marks the site's letter where Codex found the software's placement right. At a qere that Koren has, pointed, in its margin, the crop shows that margin beside the line. |
 | [`controls.js`](controls.js), [`style.css`](style.css) | The page's controls and stylesheet, authored by hand after `gh-pages/stress-helpers/`'s. |
 
@@ -91,3 +91,16 @@ study's record, as `morphhb-on-mam/` is.
   agree in the same notation. That check is the seventh later record. Each row's placement,
   "found by review", says how the atom was found. At Psalms 74:5 the atom is a line below
   the software's, so that row gives no line; at Ezra 10:9 it is on the software's line.
+- The same day, in a message to Claude's commander, Ben set the page's layout: "For this
+  document and indeed all future documents with some introductory material followed by a
+  big table, make all that introductory material collapsible and collapsed by default. I.e.
+  by default, take me to the table as early ("high") in the document as possible." And: "By
+  default, hide the "edition" column and all after it: letter, sidecard, "edition has", and
+  "outcome"." So the page's introduction and counts start closed, and its table starts
+  with the atom and its verse alone. He also asked, "for MAM, show MAM's SD distinctions
+  using "slash notation"", which shows "a vocal shewa via a kind of doubling of the shewa,
+  i.e. by its appearance on the otherwise-unpointed version of the atom." So each atom is
+  followed by a slash and its letters alone, with a shewa where the sidecar has a vocal
+  shewa and a dagesh where it has a dagesh ḥazaq. His words cover a vocal shewa; that a
+  resting shewa and a dagesh qal leave their letter bare follows the sidecar's own notation,
+  which marks only a vocal shewa and a dagesh ḥazaq, and awaits his confirmation.

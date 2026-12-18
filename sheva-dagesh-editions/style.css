@@ -11,6 +11,11 @@ body {
 }
 h1 { font-size: 1.65rem; line-height: 1.25; }
 p { text-align: start; }
+/* The introduction and the counts start closed, so that the table starts high. */
+details.intro { margin-block: .5rem 1rem; }
+details.intro > summary { cursor: pointer; font-weight: 600; }
+/* At first the table shows only its first two columns, the atom and its verse. */
+#observations.brief tr > :nth-child(n+3) { display: none; }
 .controls, .size-control, .controls label {
     display: flex;
     flex-wrap: wrap;
@@ -55,6 +60,7 @@ tbody th small, tbody th .source { font-weight: normal; }
 .item .hebrew {
     font-size: var(--hebrew-size);
     font-weight: 400;
+    font-synthesis: none;
     letter-spacing: normal;
     line-height: 1.55;
     white-space: nowrap;

@@ -55,6 +55,21 @@ last 2 of those 6 Koren sites, Psalms 74:5 and Ezra 10:9, Codex found the mark, 
 tile of the atom where his review of the 71 sites had found it, the software's box being off
 the atom.  Each row's note says so; both agree with the sidecar, so neither has a crop.
 
+Ben's message to Claude's commander on 2026-12-18 set the page's layout: "For this
+document and indeed all future documents with some introductory material followed by a
+big table, make all that introductory material collapsible and collapsed by default. I.e.
+by default, take me to the table as early ("high") in the document as possible."  So the
+introduction and the summary table are in a details element, closed at first.  "By
+default, hide the "edition" column and all after it: letter, sidecard, "edition has", and
+"outcome"."  So the table shows only the atom and its verse until "Show all columns".  And
+"for MAM, show MAM's SD distinctions using "slash notation"", which shows "a vocal shewa via
+a kind of doubling of the shewa, i.e. by its appearance on the otherwise-unpointed version
+of the atom."  So MAM's atom is followed by a slash and its letters alone, with a shewa
+where the sidecar has a vocal shewa and a dagesh where it has a dagesh ḥazaq, from the
+extract's sidecar_word.  His words cover a vocal shewa; that a resting shewa and a dagesh
+qal leave their letter bare follows the sidecar's own notation, which marks only a vocal
+shewa and a dagesh ḥazaq, and session 304's decision 304-1 asks him to confirm it.
+
 The extract holds only categorical marks, so it declares no character set: the edition's
 mark is a category that Codex chose, and the only Hebrew is MAM's atoms.  Every value the
 page shows is dispatched here, closed: an unknown edition, mark, outcome, reason, adjustment
@@ -72,6 +87,7 @@ from urllib.parse import quote
 
 from mb_cmn import bib_locales, uni_denorm
 from mb_misc.osis_book_abbrevs import BOOK_ABBREVS
+from phonetic_mam import sds
 
 DIRECTORY = "sheva-dagesh-editions"
 SITES_FILE = "sites.json"
@@ -292,6 +308,7 @@ def _check(site, output_dir):
         raise ValueError(f"A site found by review that would want a crop: {key}")
     if not site["word"] or not uni_denorm.has_std_mark_order(site["word"]):
         raise ValueError(f"Missing or out-of-order atom: {key}")
+    _check_sidecar_word(site, key)
     cannot_find = site["undetermined_because"] == _CANNOT_FIND
     if cannot_find and site["placement"] != "wrong":
         raise ValueError(f"Codex cannot find a letter it found well placed: {key}")
@@ -307,6 +324,42 @@ def _check(site, output_dir):
             raise ValueError(f"Unexpected crop path: {key}")
         if not (output_dir / crop).is_file():
             raise FileNotFoundError(output_dir / crop)
+
+
+def _letter_clusters(word):
+    clusters = sds.clusters(word)
+    if not all(sds.is_letter(cluster[0]) for cluster in clusters):
+        raise ValueError(f"An atom with a mark before its first letter: {word!r}")
+    return clusters
+
+
+def _check_sidecar_word(site, key):
+    """The atom with the sidecar's distinctions must be the atom, folded, and must have
+    the sidecar's mark at the site's letter."""
+    marked = site["sidecar_word"]
+    if sds.fold(marked) != site["word"]:
+        raise ValueError(f"The sidecar's atom is not MAM's: {key}")
+    cluster = _letter_clusters(marked)[site["letter_number"] - 1]
+    if site["mark"] == "shewa":
+        has = "vocal" if sds.SHEVA_NA in cluster else "resting"
+    else:
+        has = "hazaq" if sds.DAGESH_XAZAQ in cluster else "qal"
+    if has != site["sidecar_has"]:
+        raise ValueError(f"The sidecar's atom does not have its mark: {key}")
+    if not uni_denorm.has_std_mark_order(_after_slash(marked)):
+        raise ValueError(f"Out-of-order slash notation: {key}")
+
+
+def _after_slash(marked):
+    """The slash notation's second atom: the atom's letters alone, with a dagesh where
+    the sidecar has a dagesh ḥazaq and a shewa where it has a vocal shewa, in MAM-normal
+    order, the dagesh before the shewa."""
+    return "".join(
+        cluster[0]
+        + (sds.DAGESH if sds.DAGESH_XAZAQ in cluster else "")
+        + (sds.SHEVA if sds.SHEVA_NA in cluster else "")
+        for cluster in _letter_clusters(marked)
+    )
 
 
 def _abbr(text, title):
@@ -338,7 +391,7 @@ def _location(site):
 def _cells(site):
     _, column, short = _EDITIONS[site["edition"]]
     reference = _reference(site)
-    word = escape(site["word"])
+    word = escape(f"{site['word']}/{_after_slash(site['sidecar_word'])}")
     # The crop, hidden until Show images, stands directly above MAM's atom.
     stacked = ""
     if site["crop"]:
@@ -469,6 +522,7 @@ def _controls(sites):
 {chr(10).join(menus)}
 <label>Sort <select id="sort">{sorts}</select></label>
 <button id="toggle-images" type="button" aria-controls="observations" aria-expanded="false">Show images</button>
+<button id="toggle-columns" type="button" aria-controls="observations" aria-expanded="false">Show all columns</button>
 <output id="visible" aria-live="polite"></output>
 </div>"""
 
@@ -555,7 +609,11 @@ distinguish them too. Koren, the Simanim Tanakh and the Simanim Tiqqun have a la
 a vocal shewa than for a resting one, and the two Simanim editions have a larger dagesh for a
 dagesh ḥazaq than for a dagesh qal. This table compares the sidecar with the three editions at
 {len(sites):,} sites. A site is one letter of one of MAM’s atoms, in one edition. The table
-shows each atom with its points but not its accents.</p>
+shows each atom with its points but not its accents, followed by a slash and the atom’s
+letters alone, with a shewa only where the sidecar has a vocal shewa and a dagesh only where
+it has a dagesh ḥazaq. So a letter with a resting shewa or a dagesh qal stands bare after
+the slash. At first the table shows only the atom and its verse; Show all columns adds the
+edition, the site’s letter, the sidecar’s mark, the edition’s mark and the outcome.</p>
 <p>Software located the atoms on the editions’ scans and measured their marks at every letter
 that the sidecar records and at every letter with a varika. The sites chosen for checking are
 every site where its answer differed from the sidecar’s, where it saw another mark or could
@@ -605,11 +663,14 @@ def _document(sites, generated_comment):
 <body>
 <main>
 <h1>{escape(TITLE)}</h1>
+<details class="intro">
+<summary>About this comparison, with its counts</summary>
 {_intro(sites, crops)}
 {_summary(sites)}
+</details>
 {_controls(sites)}
 <div class="comparison-table">
-<table id="observations">
+<table id="observations" class="brief">
 <thead><tr><th scope="col">Atom</th><th scope="col">Verse</th><th scope="col">Edition</th>
 <th scope="col">Letter</th><th scope="col">Sidecar</th><th scope="col">Edition has</th>
 <th scope="col">Outcome</th></tr></thead>

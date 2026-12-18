@@ -20,6 +20,16 @@ toggle.addEventListener("click", () => {
     toggle.setAttribute("aria-expanded", show);
 });
 
+// At first the table has the class brief, which hides every column after the verse.
+const columns = document.querySelector("#toggle-columns");
+const table = document.querySelector("#observations");
+columns.addEventListener("click", () => {
+    const show = columns.getAttribute("aria-expanded") === "false";
+    table.classList.toggle("brief", !show);
+    columns.textContent = show ? "Show fewer columns" : "Show all columns";
+    columns.setAttribute("aria-expanded", show);
+});
+
 const input = document.querySelector("#find");
 const visible = document.querySelector("#visible");
 const body = document.querySelector("#observations tbody");

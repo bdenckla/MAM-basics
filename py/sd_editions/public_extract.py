@@ -64,7 +64,10 @@ Ben chose this public extract and page on 2026-12-17, answering session 287's de
 287-3, "287-3: A", and, before anything was committed, put them in a study folder of their
 own rather than in the published site, "289-5: A" (``comparison_page`` gives his words).
 The extract holds only categorical marks, no transcription of the editions' text: MAM's
-atom, the site's letter, and the sidecar's and the edition's marks.
+atom, the site's letter, and the sidecar's and the edition's marks. Each row also has
+MAM's atom with the sidecar's distinctions, ``sidecar_word``, from the check's
+``key.json``, for the page's slash notation (``comparison_page`` gives Ben's words of
+2026-12-18 that asked for it).
 
 Every crop is a word's box from the locator with a margin, at the scan's own resolution,
 from the run whose tile Codex looked at: ``confirm/results.json``, or, on the 17 turned
@@ -94,6 +97,7 @@ from mb_cmn import bib_locales
 from mb_cmn import paths
 from mb_cmn import provenance
 from mb_cmn import uni_denorm
+from phonetic_mam import sds
 from sd_editions import comparison_page as page
 from sd_editions import pilot
 from sd_editions import word_locator
@@ -194,10 +198,39 @@ def _page_record(word, edition, scan):
     return record
 
 
+def _sidecar_word(word, key, site):
+    """MAM's atom with the distinctions that the check compared, from key.json.
+
+    That is the sidecar's entry for the atom, or, at an atom with a varika and no entry,
+    SDS's rules, in the sidecar's own notation: HEBREW POINT SHEVA NA MUDGASH for a vocal
+    shewa and HEBREW POINT DAGESH HAZAQ MUDGASH for a dagesh ḥazaq.  Folded, it must be
+    the atom that word gives, and at the site's letter it must have the sidecar's mark.
+    """
+    marked = (
+        key["sidecar_form"] if key["sidecar_form"] is not None else key["rules_form"]
+    )
+    if sds.fold(marked) != word["word"]:
+        raise ValueError(f"{site['id']}: key.json's atom is not sample.json's")
+    if not uni_denorm.has_std_mark_order(marked):
+        raise ValueError(f"{site['id']}: key.json's atom is not in MAM-normal order")
+    letters = [c for c in sds.clusters(marked) if sds.is_letter(c[0])]
+    cluster = letters[site["letter_number"] - 1]
+    if site["mark"] == "shewa":
+        has = "vocal" if sds.SHEVA_NA in cluster else "resting"
+    else:
+        has = "hazaq" if sds.DAGESH_XAZAQ in cluster else "qal"
+    if has != site["sidecar_has"]:
+        raise ValueError(
+            f"{site['id']}: key.json's atom has {has} at the site's letter"
+        )
+    return marked
+
+
 def _base_rows(folder):
     """One row per site of analysis.json, as first recorded."""
     analysis = _load(folder, "analysis.json")
     words = {w["id"]: w for w in _load(folder, "sample.json")["words"]}
+    keys = {w["id"]: w for w in _load(folder, "key.json")["words"]}
     rows = []
     for site in analysis["sites"]:
         word = words[site["id"]]
@@ -224,6 +257,7 @@ def _base_rows(folder):
                 "verse": word["verse"],
                 "atom": word["atom_in_verse"],
                 "word": word["word"],
+                "sidecar_word": _sidecar_word(word, keys[site["id"]], site),
                 "letter_number": site["letter_number"],
                 "letter": sample_site["letter"],
                 "mark": {"shewa": "shewa", "dot": "dagesh"}[site["mark"]],
@@ -804,6 +838,7 @@ FIELDS = (
     "verse",
     "atom",
     "word",
+    "sidecar_word",
     "letter_number",
     "letter",
     "mark",
@@ -841,6 +876,13 @@ VOCABULARY = {
         "MAM's atom, its letters and its points, meteg and varika among them, but not"
         " its accents, as the sidecar records it with its distinctions folded to ordinary"
         " shewa and dagesh, in MAM-normal mark order"
+    ),
+    "sidecar_word": (
+        "word with the sidecar's distinctions, as the check recorded them, in the sidecar's"
+        " own notation: HEBREW POINT SHEVA NA MUDGASH (U+05C8) in place of each vocal"
+        " shewa and HEBREW POINT DAGESH HAZAQ MUDGASH (U+05C9) in place of each dagesh"
+        " ḥazaq; from the sidecar's entry for the atom, or, at an atom with a varika and"
+        " no entry, from the rules of SDS, the sidecar's decoder"
     ),
     "letter_number": "the site's letter, counting the atom's letters from 1",
     "mark": "shewa or dagesh; Koren was compared at shewa marks only",
