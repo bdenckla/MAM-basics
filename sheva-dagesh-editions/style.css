@@ -66,6 +66,8 @@ tbody th small, tbody th .source { font-weight: normal; }
     white-space: nowrap;
     text-align: right;
 }
+/* MAM's atom, and under it its letters with the sidecar's distinctions. */
+.item .hebrew .line { display: block; }
 .item.scan a { justify-self: end; }
 .item.scan img { display: block; max-height: 7rem; max-width: 24rem; }
 .outcome { min-width: 12rem; }

@@ -116,16 +116,86 @@ repository, path, commit and commit time. Each copy holds MAM's text as
 downloaded before its commit, so MAM's data gained the varika before the
 second copy's commit and after the download behind the first.
 
-The file is in a subfolder because each JSON file at the sidecar's top level
-has the name of a MAM-parsed-plus file. SDS and its clients do not read it.
+The file is in a subfolder, `provenance/`, because each JSON file at the
+sidecar's top level has the name of a MAM-parsed-plus file. The subfolder also
+holds the record of [the resting shewa at Isaiah 53:12](#the-resting-shewa-at-isaiah-5312).
+SDS and its clients read neither file.
 [`py/tests/test_sds_varika_provenance.py`](../py/tests/test_sds_varika_provenance.py)
-checks it against MAM-parsed plus: at each record's address the atom's letter
+checks varika-shewas.json against MAM-parsed plus: at each record's address the atom's letter
 must still be the one recorded, with a varika and a shewa, and SDS must mark
 that shewa vocal. A Wikisource refresh that moves or changes one of the four
 fails the check, which names the record; a record moves as an entry does. The
 same test checks Ben's policy at every entry: no entry may mark a varika shewa
 resting. A loosening of the policy, which its words allow, changes that check
 too.
+
+## The resting shewa at Isaiah 53:12
+
+From
+[`5775c3bc`](https://github.com/bdenckla/MAM-basics/tree/5775c3bcb62f5978b6cfbeca773dbd2cffefd172/Sheva-dagesh-sidecar),
+where the sidecar was first distributed, through
+[`28b50097`](https://github.com/bdenckla/MAM-basics/tree/28b50097efa04b45e30fd96c65c95694446d7201/Sheva-dagesh-sidecar),
+an entry gave the atom חֵטְא at Isaiah 53:12, path [2, 0], offset
+148, a vocal shewa on its tet. MAM's data joins the atom by a maqaf to the next.
+That vocal shewa was the entry's one distinction: the rules give the shewa resting,
+since the tet is neither the atom's first letter nor its last, has no dot and
+follows a letter with no shewa. The comparison of the sidecar with printed
+editions, in [`sheva-dagesh-editions/`](../sheva-dagesh-editions/README.md),
+records that Koren and the Simanim Tanakh, the two editions it compares at this
+atom, both have a resting shewa there. Ben wrote on 2026-12-18, of the
+comparison's rows for this atom:
+
+> regarding that particular case of חֵטְא, to me SimTan is clearly correct in
+> having a resting shewa so we should record the plan to "demote" that shewa
+> to resting in the sidecar (if the sidecar is where it gets its current
+> vocality from).
+
+By his decision 304-5 A of that day,
+[`ed2ce624`](https://github.com/bdenckla/MAM-basics/commit/ed2ce624d676cc36934cff3ec9fa91ae2a561643)
+deleted the entry, so SDS's rules now give the shewa resting. The sidecar's
+initial data is based on Al-Hatorah Mikraot Gedolot, and Al-Hatorah's text, in
+the copy from which that data was made, annotates this shewa as vocal. So here
+SDS now differs from Al-Hatorah.
+
+By Ben's answer of the same day to session 304's decision 304-6, "304-6 A",
+[provenance/changed-shewas.json](provenance/changed-shewas.json) records the
+change. Its record names the letter as the
+[varika records](#the-four-varika-shewas) do, by its atom's address and the
+letter's number in the atom, counting from 1. It gives the mark before the
+change, vocal, with whether an entry or the rules gave it and the first and
+last commits that had it, `5775c3bc` and `28b50097`; the mark after the change,
+resting, with whether an entry or the rules give it and the change's commit,
+`ed2ce624`; and the reason, Ben's paragraph about this atom and his decision
+304-5 A. A later change of a shewa's mark by Ben's decision, from vocal to
+resting or from resting to vocal, takes a record in the same file.
+
+[`py/tests/test_sds_changed_shewas_provenance.py`](../py/tests/test_sds_changed_shewas_provenance.py)
+checks the file against MAM-parsed plus and the sidecar: at each record's
+address the atom's letter must still be the one recorded, with a shewa; SDS
+must give that shewa the mark recorded after the change; and an entry must be
+at the address if the record says an entry gives that mark, and none if it says
+the rules do. A Wikisource refresh that moves or changes the letter fails the
+check, which names the record; a record moves as an entry does.
+
+Ben's paragraph about this atom went on:
+
+> Also study and report on this rare phenomenon of an unpointed letter (in
+> this case alef) ending an atom, where the previous letter has any kind of
+> shewa. My claim is that this should only ever be a silent shewa and this
+> letter is "more silent that a mater lectionis", i.e. in this case a true
+> silent alef, i.e. not just not representing a consonant sound, but
+> representing no sound at all. Indeed this feels like it should be a k/q, but
+> I take it that it is not?
+
+On 2026-12-18 MAM's data had 225 atoms whose last letter has no point and follows
+a letter with a shewa. Each of the 225 ends in an alef, none is in a ketiv/qere,
+and SDS gave the shewa resting at all of them but this one. By Ben's decision
+304-2 B of that day, his claim is a check rather than a rule:
+[`py/tests/test_sds_final_unpointed_letter.py`](../py/tests/test_sds_final_unpointed_letter.py)
+fails wherever SDS gives a vocal shewa on the letter before an atom's last letter,
+when that last letter keeps none of the marks among the sidecar's
+[dependencies](#dependencies). Before the entry was deleted, the check failed at
+this atom alone.
 
 ## Dependencies
 

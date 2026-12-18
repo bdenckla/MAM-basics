@@ -80,6 +80,17 @@ qere font's 2 dagesh sites are "Incomparable": the qere font has one size of dag
 row gives that reason and no mark of the edition's, and keeps its crop, which shows the atom
 in the qere font.
 
+The tenth, simanim-atoms-296g/outcomes.json, follows Ben's answer of 2026-12-18 to the
+decisions page of his review of the 71 sites: "296-6 A, 296-7 A. but also please do some
+historical research about how in the past we've used tesseract or other OCR to complement AI
+vision, and consider using it here, as a complement to the "weird but usually effective, but
+sometimes dramatically wrong" locator algorithm."  By 296-6 A the sites still open were looked
+at again: Claude found each site's atom on the scan, by OCR checked by eye or by eye, and
+Codex, not told the sidecar's mark, found the mark on a tile of the atom there.  At all 58
+sites that the ninth record leaves, in the Simanim Tanakh and the Simanim Tiqqun, Codex found
+the tile on its atom and the sidecar's mark at the letter, so each agrees and none has a crop.
+Each row's note says so, and no site is left where Codex cannot find the letter.
+
 Ben's message to Claude's commander on 2026-12-18 set the page's layout: "For this
 document and indeed all future documents with some introductory material followed by a
 big table, make all that introductory material collapsible and collapsed by default. I.e.
@@ -91,10 +102,13 @@ default, hide the "edition" column and all after it: letter, sidecard, "edition 
 a kind of doubling of the shewa, i.e. by its appearance on the otherwise-unpointed version
 of the atom."  His words cover a vocal shewa.  For the dagesh he chose, answering session
 304's decision page the same day: "304-1 A: show both dagesh and shewa distinctions, not
-just shewa distinctions, in slash notation."  So MAM's atom is followed by a slash and its
-letters alone, with a shewa where the sidecar has a vocal shewa and a dagesh where it has a
-dagesh ḥazaq, from the extract's sidecar_word, and nothing else: a letter with a resting
-shewa, a dagesh qal, a shuruq dot or a mapiq stands bare after the slash.
+just shewa distinctions, in slash notation."  So MAM's atom is shown with its letters
+alone, with a shewa where the sidecar has a vocal shewa and a dagesh where it has a dagesh
+ḥazaq, from the extract's sidecar_word, and nothing else: a letter with a resting shewa, a
+dagesh qal, a shuruq dot or a mapiq stands bare there.  Later that day he asked Claude's
+commander to "show the two words of slash notation without a slash: rather, stacked".  So
+the letters stand under the atom, in the order that the slash had them, with no slash and
+with MAM's one label beside the two.
 
 The extract holds only categorical marks, so it declares no character set: the edition's
 mark is a category that Codex chose, and the only Hebrew is MAM's atoms.  Every value the
@@ -272,6 +286,12 @@ _ADJUSTMENTS = {
         "First recorded as undetermined, for the same reason; the table gives no mark of"
         " the Simanim Tiqqun’s here."
     ),
+    "decision-296-6": (
+        "First recorded as undetermined: the software’s box was off the atom, and Codex"
+        " could not find the letter. A later review found the atom on the scan, by OCR"
+        " checked by eye or by eye alone, and Codex found the mark on a tile of the atom"
+        " there."
+    ),
 }
 # Codex's verdict on the software's placement of the letter, said under the outcome of a
 # site with a crop.
@@ -307,8 +327,10 @@ _NO_CROP_NOTES = {
     ),
 }
 # A site whose atom a review found off the software's box, which has no crop since its
-# outcome is agreement in the same notation; another outcome would raise.
+# outcome is agreement in the same notation; another outcome would raise.  The
+# adjustments whose notes say how the review found it.
 _BY_REVIEW = "found by review"
+_REVIEW_FOUND_BY = ("review-found", "decision-296-6")
 _PLACEMENTS = {*_CROP_NOTES, *_NO_CROP_NOTES, _BY_REVIEW}
 # The outcomes whose sites have no crop: agreement in the same notation.
 _NO_CROP = ("agrees, same notation", "agrees")
@@ -372,7 +394,7 @@ def _check(site, output_dir):
     if site["placement"] not in _PLACEMENTS or not isinstance(site["varika"], bool):
         raise ValueError(f"Unknown placement or varika: {key}")
     by_review = site["placement"] == _BY_REVIEW
-    if by_review != (site["adjustment"] == "review-found"):
+    if by_review != (site["adjustment"] in _REVIEW_FOUND_BY):
         raise ValueError(f"A site found by review with no note, or the reverse: {key}")
     if by_review and site["outcome"] not in _NO_CROP:
         raise ValueError(f"A site found by review that would want a crop: {key}")
@@ -423,14 +445,14 @@ def _check_sidecar_word(site, key):
         )
     if has != site["sidecar_has"]:
         raise ValueError(f"The sidecar's atom does not have its mark: {key}")
-    if not uni_denorm.has_std_mark_order(_after_slash(marked)):
-        raise ValueError(f"Out-of-order slash notation: {key}")
+    if not uni_denorm.has_std_mark_order(_distinctions(marked)):
+        raise ValueError(f"Out-of-order distinctions under the atom: {key}")
 
 
-def _after_slash(marked):
-    """The slash notation's second atom: the atom's letters alone, with a dagesh where
-    the sidecar has a dagesh ḥazaq and a shewa where it has a vocal shewa, in MAM-normal
-    order, the dagesh before the shewa."""
+def _distinctions(marked):
+    """What stands under MAM's atom: the atom's letters alone, with a dagesh where the
+    sidecar has a dagesh ḥazaq and a shewa where it has a vocal shewa, in MAM-normal order,
+    the dagesh before the shewa."""
     return "".join(
         cluster[0]
         + (sds.DAGESH if sds.DAGESH_XAZAQ in cluster else "")
@@ -477,7 +499,13 @@ def _outcome(site):
 def _cells(site):
     _, column, short = _EDITIONS[site["edition"]]
     reference = _reference(site)
-    word = escape(f"{site['word']}/{_after_slash(site['sidecar_word'])}")
+    # MAM's atom, and under it its letters with the sidecar's distinctions.  The space
+    # between the two lines, which style.css does not draw, keeps the search box from
+    # matching letters across them, as the slash once did.
+    word = (
+        f'<span class="line">{escape(site["word"])}</span> '
+        f'<span class="line">{escape(_distinctions(site["sidecar_word"]))}</span>'
+    )
     # The crop, hidden until Show images, stands directly above MAM's atom.
     stacked = ""
     if site["crop"]:
@@ -726,10 +754,10 @@ distinguish them too. Koren, the Simanim Tanakh and the Simanim Tiqqun have a la
 a vocal shewa than for a resting one, and the two Simanim editions have a larger dagesh for a
 dagesh ḥazaq than for a dagesh qal. This table compares the sidecar with the three editions at
 {len(sites):,} sites. A site is one letter of one of MAM’s atoms, in one edition. The table
-shows each atom with its points but not its accents, followed by a slash and the atom’s
-letters alone, with a shewa only where the sidecar has a vocal shewa and a dagesh only where
-it has a dagesh ḥazaq. So a letter with a resting shewa or a dagesh qal stands bare after
-the slash. At first the table shows only the atom and its verse; Show all columns adds the
+shows each atom with its points but not its accents, and under it the atom’s letters alone,
+with a shewa only where the sidecar has a vocal shewa and a dagesh only where it has a
+dagesh ḥazaq. So in that lower line a letter with a resting shewa or a dagesh qal stands
+bare. At first the table shows only the atom and its verse; Show all columns adds the
 edition, the site’s letter, the sidecar’s mark, the edition’s mark and the outcome.</p>
 <p>Software located the atoms on the editions’ scans and measured their marks at every letter
 that the sidecar records and at every letter with a varika. The sites chosen for checking are

@@ -3,7 +3,7 @@
 The full check compared the Sheva-dagesh sidecar with Koren, the Simanim Tanakh and the
 Simanim Tiqqun at 1,602 chosen sites, and Codex confirmed each site, blind, on its scan. Its
 record is in MAM-private, ``shadow/Sheva-dagesh-sidecar/full-check-2026-12-16/``:
-``analysis.json`` holds the comparison as first recorded, and nine later records change it,
+``analysis.json`` holds the comparison as first recorded, and ten later records change it,
 each kept apart from ``analysis.json``:
 
 * ``turned-17/outcomes.json``: 17 pages had been scanned upside down. Turned, they were read
@@ -69,8 +69,16 @@ each kept apart from ``analysis.json``:
   letter. By 306-2 A the 2 Simanim Tiqqun sites in its qere font, which has one size of
   dagesh, are incomparable, with that reason and no mark of the edition's. By 306-4 A a
   dagesh site on any other letter than the six raises (``_sidecar_mark``).
+* ``simanim-atoms-296g/outcomes.json``: Codex's blind check of those 58 sites, 27 in the
+  Simanim Tanakh and 31 in the Simanim Tiqqun, by Ben's decision 296-6 A of 2026-12-18
+  (``comparison_page`` gives his words). At each, the locator's box was off the atom; in
+  Ben's review of the sites where Codex could not find the letter, Claude found the atom on
+  the scan, by OCR checked by eye or by eye, and Codex was shown a tile of the atom there,
+  with a bar over the site's letter, and found the site's mark. Each row's placement and line
+  follow the seventh record's rule. That leaves no site where Codex could not find the
+  letter.
 
-``export`` applies the nine, checking each change against the state it changes, and
+``export`` applies the ten, checking each change against the state it changes, and
 writes one row for each site that stays into ``sheva-dagesh-editions/sites.json``, a study
 folder at this repository's top level. It also cuts a crop of the scan for each site whose outcome is
 not agreement in the same notation, whose word the locator placed and whose letter Codex
@@ -84,8 +92,8 @@ own rather than in the published site, "289-5: A" (``comparison_page`` gives his
 The extract holds only categorical marks, no transcription of the editions' text: MAM's
 atom, the site's letter, and the sidecar's and the edition's marks. Each row also has
 MAM's atom with the sidecar's distinctions, ``sidecar_word``, from the check's
-``key.json``, for the page's slash notation (``comparison_page`` gives Ben's words of
-2026-12-18 that asked for it).
+``key.json``, for the letters that the page shows under each atom, with those distinctions
+(``comparison_page`` gives Ben's words of 2026-12-18 that asked for them).
 
 Every crop is a word's box from the locator with a margin, at the scan's own resolution,
 from the run whose tile Codex looked at: ``confirm/results.json``, or, on the 17 turned
@@ -104,8 +112,9 @@ its letter, and a crop would show what Koren has there, which decision 301-2 A l
 unsaid. The 2 sites that ``bgdkft-306/outcomes.json`` makes incomparable keep their crops,
 since Codex found each letter: the crop shows the atom in the qere font that makes the site
 incomparable. The 2 sites of ``koren-atoms-301/outcomes.json`` agree with the sidecar in the same
-notation, so they have no crop; a site found by review whose outcome wanted one would raise,
-since the locator's box is off its atom.
+notation, and the 58 of ``simanim-atoms-296g/outcomes.json`` agree with it, 55 shewa sites in the
+same notation and 3 dagesh sites, so none of them has a crop; a site found by review whose
+outcome wanted one would raise, since the locator's box is off its atom.
 """
 
 from collections import Counter
@@ -181,6 +190,9 @@ DECISION_301_2 = "decision-301-2"
 REVIEW_FOUND = "review-found"
 DECISION_304_4 = "decision-304-4"
 DECISION_306_2 = "decision-306-2"
+DECISION_296_6 = "decision-296-6"
+# The adjustments of a site whose atom a review found off the locator's box.
+REVIEW_FOUND_BY = (REVIEW_FOUND, DECISION_296_6)
 # The adjustments of an incomparable site.
 INCOMPARABLE_BY = (DECISION_301_2, DECISION_306_2)
 
@@ -220,12 +232,33 @@ BGDKFT_306_CANNOT_FIND = (
 )
 # Decision 306-2 A: the 2 Simanim Tiqqun sites in its qere font.
 BGDKFT_306_SITES = 2
+SIMANIM_ATOMS = "simanim-atoms-296g/outcomes.json"
+# Decision 296-6 A: the 58 sites where Codex could not find the letter after the ninth
+# later record, by edition.
+SIMANIM_ATOMS_SITES = {"simanim-tanakh": 27, "simanim-tiqqun": 31}
+# The books that simanim-atoms-296g/outcomes.json names in its verses, by their English
+# names there.
+SIMANIM_ATOMS_BOOKS = {
+    "Genesis": bib_locales.BK_GENESIS,
+    "Exodus": bib_locales.BK_EXODUS,
+    "Leviticus": bib_locales.BK_LEVIT,
+    "Numbers": bib_locales.BK_NUMBERS,
+    "Deuteronomy": bib_locales.BK_DEUTER,
+    "Joshua": bib_locales.BK_JOSHUA,
+    "2 Kings": bib_locales.BK_SND_KGS,
+    "Jeremiah": bib_locales.BK_JEREM,
+    "Ezekiel": bib_locales.BK_EZEKIEL,
+    "Zechariah": bib_locales.BK_ZEKHAR,
+    "Psalms": bib_locales.BK_PSALMS,
+    "Esther": bib_locales.BK_ESTHER,
+}
 # The sites where Codex could not find the letter, after the fifth later record, the
-# sixth, the seventh and the ninth.
+# sixth, the seventh, the ninth and the tenth.
 CANNOT_FIND_AFTER_KOREN_QERE = 68
 CANNOT_FIND_AFTER_KOREN_SIX = 67
 CANNOT_FIND_AFTER = 65
 CANNOT_FIND_AFTER_BGDKFT = 58
+CANNOT_FIND_AFTER_SIMANIM_ATOMS = 0
 # The least share of the shorter box's height by which a review's box and the locator's
 # must overlap for the review's atom to be on the locator's line.
 SAME_LINE_OVERLAP = 0.5
@@ -686,6 +719,26 @@ def _shewa_outcome(sidecar_has, edition_has):
     raise ValueError(f"unknown edition mark {edition_has!r}")
 
 
+def _dagesh_outcome(sidecar_has, edition_has):
+    """The outcome of a dagesh site, from its two marks, as VOCABULARY defines it."""
+    if sidecar_has not in ("hazaq", "qal"):
+        raise ValueError(f"unknown sidecar mark {sidecar_has!r}")
+    if edition_has == sidecar_has:
+        return AGREES
+    if edition_has in ("hazaq", "qal", "no dagesh"):
+        return DIFFERS
+    raise ValueError(f"unknown edition mark {edition_has!r}")
+
+
+def _mark_outcome(row, edition_has):
+    """The outcome of the row's site, from the sidecar's mark and edition_has."""
+    if row["mark"] == "shewa":
+        return _shewa_outcome(row["sidecar_has"], edition_has)
+    if row["mark"] == "dagesh":
+        return _dagesh_outcome(row["sidecar_has"], edition_has)
+    raise ValueError(f"{row['id']}: unknown mark {row['mark']!r}")
+
+
 def _apply_koren_atoms_301(rows_by_key, folder):
     """koren-atoms-301/outcomes.json: decision 301-1 A, 2 Koren sites where Codex could not
     find the letter, found on a tile of the atom where Ben's review found it."""
@@ -938,6 +991,74 @@ def _apply_bgdkft_306(rows, rows_by_key, folder):
     return [row for row in rows if _site_key(row) not in gone]
 
 
+def _apply_simanim_atoms_296g(rows_by_key, folder):
+    """simanim-atoms-296g/outcomes.json: decision 296-6 A, the 58 sites where Codex could
+    not find the letter after the ninth later record, found on a tile of the atom where
+    Claude found it.
+
+    The record follows the ninth, whose 306-1 A took the 7 sites at a dot in a vav out
+    before Codex saw the tiles, so it is applied after it, to the rows that stay.  Its
+    verses name books in English, through SIMANIM_ATOMS_BOOKS."""
+    record = SIMANIM_ATOMS
+    sites = _load(folder, record)["sites"]
+    if Counter(site["edition"] for site in sites) != SIMANIM_ATOMS_SITES:
+        raise ValueError(f"{record}: not the sites of {SIMANIM_ATOMS_SITES}")
+    for site in sites:
+        key = site["id"], site["edition"], site["letter_number"], site["mark"]
+        if key not in rows_by_key:
+            raise ValueError(f"{record}: {key}: not a site the comparison keeps")
+        row = rows_by_key[key]
+        book, chapter_verse = site["verse"].rsplit(" ", 1)
+        if book not in SIMANIM_ATOMS_BOOKS:
+            raise ValueError(f"{record}: {key}: unknown book {book!r}")
+        if (SIMANIM_ATOMS_BOOKS[book], chapter_verse) != (
+            row["book"],
+            f"{row['chapter']}:{row['verse']}",
+        ):
+            raise ValueError(
+                f"{record}: {key}: {site['verse']!r} is not the row's verse"
+            )
+        _expect(row, "atom", site["atom"], record)
+        _expect(row, "scan", site["page"], record)
+        _expect(row, "letter", site["letter"], record)
+        _expect(row, "varika", site["varika"], record)
+        _expect(row, "sidecar_has", site["sidecar_has"], record)
+        _expect(row, "adjustment", None, record)
+        before = site["before"]
+        _expect(row, "outcome", before["outcome"], record)
+        _expect(row, "undetermined_because", before["undetermined_because"], record)
+        _expect(row, "placement", before["placed"], record)
+        _expect(row, "outcome", UNDETERMINED, record)
+        _expect(row, "undetermined_because", CANNOT_FIND, record)
+        _expect(row, "placement", WRONG, record)
+        codex = site["codex"]
+        # This exporter handles only a tile that Codex found well placed.
+        if codex["placed"] != RIGHT:
+            raise ValueError(
+                f"{record}: {key}: Codex placed the tile {codex['placed']!r}"
+            )
+        has, outcome, because = _recheck_mark(site, key, record)
+        if codex["own"] != has:
+            raise ValueError(
+                f"{record}: {key}: Codex has {codex['own']!r}, not {has!r}"
+            )
+        if outcome != _mark_outcome(row, has):
+            raise ValueError(f"{record}: {key}: outcome {outcome!r} for {has!r}")
+        x0, y0, x1, y1 = site["box"]
+        lx0, lx1 = site["letter_x"]
+        if not (x0 <= lx0 < lx1 <= x1 and y0 < y1):
+            raise ValueError(f"{record}: {key}: the letter is outside the tile's box")
+        row.update(
+            edition_has=has,
+            outcome=outcome,
+            undetermined_because=because,
+            adjustment=DECISION_296_6,
+            placement=BY_REVIEW,
+            _review={"box": site["box"], "full_check_line": site["full_check_line"]},
+        )
+    _expect_cannot_find(rows_by_key, CANNOT_FIND_AFTER_SIMANIM_ATOMS, record)
+
+
 def _placements(folder):
     """(id, edition) -> the locator's record of the word, from the run Codex looked at."""
     out = {}
@@ -1131,7 +1252,7 @@ DESCRIPTION = (
     "The full check of the Sheva-dagesh sidecar against Koren, the Simanim Tanakh and the"
     " Simanim Tiqqun: one row for each of the 1,521 chosen sites that the comparison keeps,"
     " a letter of one of MAM's atoms in one edition, with what Codex found the edition has"
-    " there, blind, on its scan, and the outcome, after the nine later records that change"
+    " there, blind, on its scan, and the outcome, after the ten later records that change"
     " it. A dagesh is compared only in bet, gimel, dalet, kaf, pe and tav, the letters where"
     " a dagesh qal stands, so the 81 chosen sites at a dot in a vav, which is a shuruq dot"
     " or a dagesh ḥazaq, have no row. Where the edition's"
@@ -1187,9 +1308,10 @@ VOCABULARY = {
         ),
         BY_REVIEW: (
             "the locator's box was off the atom, and Codex could not find the letter there;"
-            " Ben's review of the sites where Codex could not find the letter found the"
-            " atom, and Codex found the letter on a tile of the atom there"
-            " (koren-atoms-301/outcomes.json)"
+            " in Ben's review of the sites where Codex could not find the letter, Ben"
+            " (koren-atoms-301/outcomes.json) or Claude"
+            " (simanim-atoms-296g/outcomes.json) found the atom, and Codex found the"
+            " letter on a tile of the atom there; the adjustment says which"
         ),
     },
     "sidecar_has": "the sidecar's mark: vocal or resting, a shewa; hazaq or qal, a dagesh",
@@ -1286,6 +1408,13 @@ VOCABULARY = {
             " dagesh; the site is incomparable, and the extract gives no mark of the"
             " edition's there (bgdkft-306/outcomes.json)"
         ),
+        DECISION_296_6: (
+            "decision 296-6 A: first recorded as undetermined, since the locator's box was"
+            " off the atom and Codex could not find the letter; in Ben's review of those"
+            " sites, Claude found the atom on the scan, by OCR checked by eye or by eye,"
+            " and Codex found the mark, blind, on a tile of the atom there"
+            " (simanim-atoms-296g/outcomes.json)"
+        ),
     },
     "crop": (
         "the crop of the scan beside the page, or null; at a site in Koren's marginal"
@@ -1311,6 +1440,7 @@ def export():
     _apply_koren_atoms_301(rows_by_key, folder)
     _apply_qamats_304(rows_by_key, folder)
     rows = _apply_bgdkft_306(rows, rows_by_key, folder)
+    _apply_simanim_atoms_296g(rows_by_key, folder)
     for row in rows:
         if row["outcome"] not in OUTCOMES:
             raise ValueError(f"{row['id']}: unknown outcome {row['outcome']!r}")
@@ -1321,6 +1451,8 @@ def export():
             )
         if (row["outcome"] == INCOMPARABLE) != (row["adjustment"] in INCOMPARABLE_BY):
             raise ValueError(f"{row['id']}: incomparable by no known decision")
+        if (row["placement"] == BY_REVIEW) != (row["adjustment"] in REVIEW_FOUND_BY):
+            raise ValueError(f"{row['id']}: found by review by no known record")
         flagged = row["differs_because"] is not None
         if flagged != (row["adjustment"] == DECISION_304_4):
             raise ValueError(f"{row['id']}: a reason it differs by no known decision")
