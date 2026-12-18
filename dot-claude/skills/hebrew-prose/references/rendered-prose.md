@@ -273,6 +273,22 @@ that cell.
   and give the BCV column modest left padding. The padding should separate the two values without
   visually breaking the Hebrew/BCV pair.
 
+## A big table comes first; the material before it starts collapsed
+
+In a page or document that puts introductory material before a big table, put all of that
+material, its prose and any summary or count table alike, in one collapsible element that
+starts closed, so that the big table starts as high on the page as it can. In HTML, and in
+Markdown that GitHub renders, that is a `<details>` element without `open`, whose `<summary>`
+names what it holds. Only the title and the big table's own controls, such as its search,
+filters and buttons, stay above the table. This holds for every such page or document, of any
+subject, whether a generator writes it or an agent writes it by hand.
+
+Ben, 2026-12-18, of the Sheva-dagesh sidecar's comparison with three printed editions,
+MAM-basics' `sheva-dagesh-editions/index.html`: “For this document and indeed all future
+documents with some introductory material followed by a big table, make all that introductory
+material collapsible and collapsed by default. I.e. by default, take me to the table as early
+("high") in the document as possible.”
+
 ## No jargon, no previews
 
 The audience is Hebrew-Bible readers, not people who know what the checker does.

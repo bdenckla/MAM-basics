@@ -1,6 +1,6 @@
 ---
 name: hebrew-prose
-description: Ben's house rules for writing, editing, or reviewing any prose about Hebrew accentuation or cantillation, including rendered pages, docstrings, comments, commit messages, issue text, and chat. Use whenever text discusses accents, cantillation, maqaf, meteg, paseq or legarmeh, strands, the Decalogues' two cantillations, or the prose and poetic systems. Also use for terminology for unpointed Biblical Hebrew, for manuscript-versus-transcription prose beyond accentuation, for any prose that names a manuscript page or folio, such as "page F159A", and for any prose that names the parts of a MAM documentation note, which are doc-parts or clauses, never lines, and for any English rendering of a MAM documentation note, whose דפוסים is "the printed tradition".
+description: Ben's house rules for writing, editing, or reviewing any prose about Hebrew accentuation or cantillation, including rendered pages, docstrings, comments, commit messages, issue text, and chat. Use whenever text discusses accents, cantillation, maqaf, meteg, paseq or legarmeh, strands, the Decalogues' two cantillations, or the prose and poetic systems. Also use for terminology for unpointed Biblical Hebrew, for manuscript-versus-transcription prose beyond accentuation, for any prose that names a manuscript page or folio, such as "page F159A", and for any prose that names the parts of a MAM documentation note, which are doc-parts or clauses, never lines, and for any English rendering of a MAM documentation note, whose דפוסים is "the printed tradition". Also use for the layout of any page or document, on any subject, that puts introductory material before a big table.
 ---
 
 # Hebrew accentuation prose
@@ -111,7 +111,9 @@ the repository-specific reference before writing. Load only the references neede
   whole table already is. Pointed forms that a page invites its reader to compare are stacked,
   one above the other, each beside its label, and an image of a form stands directly above its
   Unicode text. Pointed Hebrew is never drawn bold unless its font has a bold face,
-  which Taamey D lacks.
+  which Taamey D lacks. A page or document that puts introductory material before a big table,
+  on any subject, puts all of that material in one collapsible element that starts closed, so
+  that the table starts as high as it can.
 - **MAM-basics prose:** also read `references/mam-basics.md`. In particular, the pages in
   `gh-pages/post-stress-meteg/` deliberately use plain "word" because their
   introduction fixes the meaning; never change those pages to "chanted word".
