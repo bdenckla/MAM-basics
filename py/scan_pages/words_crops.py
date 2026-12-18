@@ -3,11 +3,14 @@
 doc/scan-pages.md, "Word-level index of Koren, the Simanim Tanakh and the Simanim Tiqqun",
 5.4, is the design, for the ``verse-links`` skill's "Showing a verse or word in Ben's scanned
 editions". For each page of Koren, the Simanim Tanakh and the Simanim Tiqqun that has the
-query, one PNG of the lines that hold it, with a line of context and padding above and below
-(``PAD_ABOVE``, ``PAD_BELOW``), across the text column, each placed box of the query outlined;
-and ``crops.json`` beside them, naming each crop's scan, printed page, lines and boxes, and
-each atom that is unplaced or on a page the word index lacks. At a Koren slot flagged 'kq',
-the crop takes in the page's outer margin, where Koren has the pointed qere if it has one.
+query, one PNG of the lines that hold it, across the text column, with padding above and
+below (``PAD_ABOVE``, ``PAD_BELOW``); and ``crops.json`` beside them, naming each crop's
+scan, printed page, the lines it shows and boxes, and each atom that is doubtful, unplaced
+or on a page the word index lacks. A placed box is outlined in red, with a line of context
+above and below. A doubtful box (``lookup.word_places``; Ben's 296-2 A of 2026-12-17) is
+only a hint: its word is shown with its line and two lines above and two below, and the hint
+is outlined in dashed orange. At a Koren slot flagged 'kq', the crop takes in the page's
+outer margin, where Koren has the pointed qere if it has one.
 
 The crops are Ben's private copies of his scans, so the output folder must be one that Git
 ignores or one outside every Git working tree. Nothing is opened.
@@ -27,16 +30,20 @@ from scan_pages import words
 
 Image.MAX_IMAGE_PIXELS = None
 
-# Padding in line pitches, as py/accgram/zoom_line.py pads a line so that no accent is cut,
-# and one line of context above and below.
+# Padding in line pitches, as py/accgram/zoom_line.py pads a line so that no accent is cut.
 PAD_ABOVE = 1.0
 PAD_BELOW = 0.5
+# Lines of context above and below a placed box's line. A doubtful box's word is shown with
+# words.NEAR_LINES lines above and below its line.
 CONTEXT_LINES = 1
 # How far the crop reaches beyond the text column on each side, in line pitches: far
 # enough for the verse numbers.
 SIDE = 1.0
-RED = (220, 0, 0)  # a placed box with no flag
-ORANGE = (255, 140, 0)  # a placed box with a flag, or on a page with a page flag
+RED = (220, 0, 0)  # a placed box
+ORANGE = (255, 140, 0)  # a doubtful box's hint, dashed
+DASH = (
+    4  # the length of a dash of a hint's outline, and of the gap after it, in strokes
+)
 
 
 def _refuse_tracked(folder):
@@ -65,6 +72,27 @@ def _pitch(bands):
     return statistics.median(steps)
 
 
+def _reach(atom):
+    """How many lines above and below an atom's line its crop shows."""
+    return CONTEXT_LINES if atom["status"] == "placed" else words.NEAR_LINES
+
+
+def _dashed(draw, rect, colour, stroke):
+    """Outline ``rect`` in dashes, so that a hint does not look like a placed box."""
+    x0, y0, x1, y1 = rect
+    step = DASH * stroke
+    for start, stop, fixed, across in (
+        (x0, x1, y0, True),
+        (x0, x1, y1, True),
+        (y0, y1, x0, False),
+        (y0, y1, x1, False),
+    ):
+        for a in range(int(start), int(stop), 2 * step):
+            b = min(a + step, stop)
+            ends = [(a, fixed), (b, fixed)] if across else [(fixed, a), (fixed, b)]
+            draw.line(ends, fill=colour, width=stroke)
+
+
 def _crop(edition, place, out_dir, number):
     """Write one page's crop; return its entry in crops.json."""
     entry = {
@@ -77,21 +105,24 @@ def _crop(edition, place, out_dir, number):
         "atoms": place["atoms"],
         "png": None,
         "crop": None,
+        "lines_shown": None,
         "margin": None,
     }
-    placed = [atom for atom in place["atoms"] if atom["status"] == "placed"]
-    if not placed:
+    shown = [a for a in place["atoms"] if a["status"] in ("placed", "doubtful")]
+    if not shown:
         return entry
     bands = {int(line): band for line, band in place["line_bands"].items()}
     pitch = _pitch(bands)
     width, height = place["size"]
     left, right = place["column"]
-    first = min(atom["line"] for atom in placed)
-    last = max(atom["line"] for atom in placed)
-    top = bands[first][0] - (CONTEXT_LINES + PAD_ABOVE) * pitch
-    bottom = bands[last][1] + (CONTEXT_LINES + PAD_BELOW) * pitch
+    top = min(bands[a["line"]][0] - (_reach(a) + PAD_ABOVE) * pitch for a in shown)
+    bottom = max(bands[a["line"]][1] + (_reach(a) + PAD_BELOW) * pitch for a in shown)
+    entry["lines_shown"] = [
+        max(1, min(a["line"] - _reach(a) for a in shown)),
+        min(place["lines"], max(a["line"] + _reach(a) for a in shown)),
+    ]
     x0, x1 = left - SIDE * pitch, right + SIDE * pitch
-    if edition == editions.KOREN and any(words.KQ in a["flags"] for a in placed):
+    if edition == editions.KOREN and any(words.KQ in a["flags"] for a in shown):
         # The outer margin: the right on an even printed page, the left on an odd one.
         printed = place["printed_page"]
         if printed is None or printed % 2:
@@ -114,14 +145,13 @@ def _crop(edition, place, out_dir, number):
         crop = image.crop(box)
     draw = ImageDraw.Draw(crop)
     stroke = max(3, int(pitch / 40))
-    for atom in placed:
-        flagged = place["page_flags"] or set(atom["flags"]) - {words.KQ}
-        bx0, by0, bx1, by1 = atom["box"]
-        draw.rectangle(
-            [bx0 - box[0], by0 - box[1], bx1 - box[0], by1 - box[1]],
-            outline=ORANGE if flagged else RED,
-            width=stroke,
-        )
+    for atom in shown:
+        bx0, by0, bx1, by1 = atom["box"] or atom["hint"]
+        rect = [bx0 - box[0], by0 - box[1], bx1 - box[0], by1 - box[1]]
+        if atom["status"] == "placed":
+            draw.rectangle(rect, outline=RED, width=stroke)
+        else:
+            _dashed(draw, rect, ORANGE, stroke)
     name = f"{number:02d}-{edition}-{Path(place['page']).stem}.png"
     crop.save(out_dir / name)
     return entry | {"png": name, "crop": box}

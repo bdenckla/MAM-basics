@@ -168,8 +168,8 @@ def _tally(page):
     return Counter(
         slots=len(rows),
         unplaced=sum(row[4] is None for row in rows),
-        flagged=sum(
-            row[4] is not None and bool(page["page_flags"] or set(row[9]) - {words.KQ})
+        doubtful=sum(
+            row[4] is not None and words.doubtful(row[9], page["page_flags"])
             for row in rows
         ),
     )
@@ -221,7 +221,7 @@ def run(edition, pages=None, progress=print):
         totals += tally
         progress(
             f"{n}/{len(todo)} {name}: {tally['slots']} slots, {tally['unplaced']}"
-            f" unplaced, {tally['flagged']} flagged,"
+            f" unplaced, {tally['doubtful']} doubtful,"
             f" {time.perf_counter() - start:.1f} s"
         )
         if n % SAVE_EVERY == 0:
@@ -230,6 +230,6 @@ def run(edition, pages=None, progress=print):
     progress(
         f"{edition}: {len(todo)} pages located in {time.perf_counter() - t0:.0f} s;"
         f" {totals['slots']} slots, {totals['unplaced']} unplaced,"
-        f" {totals['flagged']} placed with a flag other than kq; {errors} pages failed"
+        f" {totals['doubtful']} doubtful; {errors} pages failed"
     )
     return errors

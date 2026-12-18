@@ -23,7 +23,8 @@ Subcommands:
     crops
         crops <book> <chapter>:<verse> [phrase] --out DIR writes, for each page of
         Koren, the Simanim Tanakh and the Simanim Tiqqun that holds the query, a PNG
-        of its lines with the word index's boxes outlined, and crops.json beside them.
+        of its lines with the word index's boxes outlined, a doubtful box dashed and
+        shown with two lines above and below its line, and crops.json beside them.
         DIR must be a folder Git ignores or one outside every Git working tree. The
         Simanim Tiqqun accepts --rite.
 """

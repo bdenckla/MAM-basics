@@ -45,6 +45,22 @@ VERDICT_CODES = {"wrong": VERDICT_WRONG, "doubt": VERDICT_DOUBT}
 COST = "cost"
 ERROR = "error"
 PAGE_FLAGS = (COST, ERROR)
+# A box is doubtful where its slot or its page has one of these codes (Ben's 296-2 A of
+# 2026-12-17, in doc/scan-pages.md, 5.1): the word is on or near the slot's line, within
+# NEAR_LINES lines, and the box is only a hint, never a find. The locator's own three slot
+# codes and its page cost code are 296-2 A's; a box judged wrong or doubtful on the scan
+# is no find either. 'kq' says what the slot is, not that its box is in doubt.
+DOUBT_FLAGS = (WIDTH, LINE, MERGED, VERDICT_WRONG, VERDICT_DOUBT)
+DOUBT_PAGE_FLAGS = (COST,)
+NEAR_LINES = 2
+
+
+def doubtful(flags, page_flags):
+    """Whether a placed box with these slot and page codes is doubtful."""
+    return bool(
+        set(flags) & set(DOUBT_FLAGS) or set(page_flags) & set(DOUBT_PAGE_FLAGS)
+    )
+
 
 PAGE_KEYS = ("page", "size", "rotation_clockwise", "column", "lines", "page_flags")
 COLUMN_DICTIONARY = {
@@ -72,8 +88,9 @@ COLUMN_DICTIONARY = {
     "page_flags": (
         "codes that apply to every slot on the page: 'cost', the locator's alignment"
         " cost per atom is at least five times its edition's typical cost, as on a"
-        " page scanned upside down; 'error', the locator failed on the page, and every"
-        " slot is unplaced (list of str)"
+        " page scanned upside down, so every box on the page is doubtful (see flags);"
+        " 'error', the locator failed on the page, and every slot is unplaced (list of"
+        " str)"
     ),
     "slots": (
         "every atom slot that the page index puts on the page, in the order of the"
@@ -92,7 +109,11 @@ COLUMN_DICTIONARY = {
         " with no width or no height, or not inside the image, so it is written as"
         " unplaced; 'verdict-wrong' and"
         " 'verdict-doubt', the box was looked at on the scan and judged wrong or"
-        " doubtful (in/scan-pages/words/box-verdicts.json) (list of str)"
+        " doubtful (in/scan-pages/words/box-verdicts.json). A box is doubtful where its"
+        " slot has 'width', 'line', 'merged', 'verdict-wrong' or 'verdict-doubt', or its"
+        " page has 'cost': the word is on the slot's line or within two lines of it,"
+        " and the box is only a hint, which no check takes as the word's place (list"
+        " of str)"
     ),
 }
 _DESCRIPTION = (

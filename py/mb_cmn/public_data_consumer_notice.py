@@ -71,9 +71,13 @@ def word_index_notice(edition_title: str) -> dict[str, object]:
         "critical_rules": [
             (
                 "A box is the word locator's alignment of the page's ink with MAM's "
-                "atoms, unchecked unless the verdict codes say otherwise. A flagged "
-                "slot, any slot on a page with a page flag, and an unplaced slot are "
-                "not statements about the printed page."
+                "atoms, unchecked unless the verdict codes say otherwise. A box is "
+                "doubtful where its slot has the code width, line, merged, "
+                "verdict-wrong or verdict-doubt, or its page has the code cost: the "
+                "word is on the slot's line or within two lines of it, and the box is "
+                "only a hint, which no check takes as the word's place. Neither a "
+                "doubtful box nor an unplaced slot is a statement about the printed "
+                "page."
             ),
             (
                 "Boxes are in the stored JPEG's pixels, origin at the top left, after "

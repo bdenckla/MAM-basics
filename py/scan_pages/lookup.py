@@ -98,10 +98,19 @@ def word_places(edition, bkid, chapter, verse, phrase=None, *, rite=None):
     For each page that ``resolve`` returns for the verse, in its order, the page's fields
     from the word file (``scan_pages.words``) without its slots; its printed page, where the
     page index records one; the y-range of each line that has a placed box; and ``atoms``,
-    each ``{slot, repeat, status, line, box, flags}`` for an atom of the query on that page:
-    status 'placed', 'unplaced', or 'unrecorded' where the word file lacks the page. A
-    phrase locates its atoms in the verse as ``resolve`` does. It renders nothing and opens
-    nothing.
+    one for each atom of the query on that page, with its ``slot``, its ``repeat`` and a
+    ``status``:
+
+    - 'placed': ``line``, ``box``, ``flags``, and ``lines``, [line, line];
+    - 'doubtful', where ``words.doubtful`` says the box is in doubt (Ben's 296-2 A,
+      2026-12-17): ``line``, ``flags``, the box as ``hint`` with ``box`` None, and
+      ``lines``, the lines within ``words.NEAR_LINES`` of ``line`` that the page has. The
+      word is on or near ``line``; the hint is no find;
+    - 'unplaced': ``line`` and ``box`` None, and ``flags``;
+    - 'unrecorded', where the word file lacks the page.
+
+    A phrase locates its atoms in the verse as ``resolve`` does. It renders nothing and
+    opens nothing.
     """
     if edition not in words.WORD_EDITIONS:
         raise ValueError(f"no word index for {edition!r}")
@@ -142,12 +151,26 @@ def word_places(edition, bkid, chapter, verse, phrase=None, *, rite=None):
                     raise ValueError(
                         f"{edition} {name}: the word file's slots are stale"
                     )
-                atom |= {
-                    "status": "unplaced" if row[4] is None else "placed",
-                    "line": row[4],
-                    "box": None if row[4] is None else row[5:9],
-                    "flags": row[9],
-                }
+                line, box, flags = row[4], row[5:9], row[9]
+                if line is None:
+                    atom |= {"status": "unplaced", "line": None, "box": None}
+                elif words.doubtful(flags, page["page_flags"]):
+                    near = words.NEAR_LINES
+                    atom |= {
+                        "status": "doubtful",
+                        "line": line,
+                        "lines": [max(1, line - near), min(page["lines"], line + near)],
+                        "box": None,
+                        "hint": box,
+                    }
+                else:
+                    atom |= {
+                        "status": "placed",
+                        "line": line,
+                        "lines": [line, line],
+                        "box": box,
+                    }
+                atom["flags"] = flags
             atoms.append(atom)
         if atoms:
             places.append(place | {"atoms": atoms})

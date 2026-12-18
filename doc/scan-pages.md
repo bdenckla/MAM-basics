@@ -41,6 +41,9 @@ box from the word index outlined, and `crops.json` beside them. Its `--out` fold
 be one that Git ignores or one outside every Git working tree, since the crops are copies
 of Ben's scans. The boxes are the word locator's and mostly unchecked: see
 [Word-level index of Koren, the Simanim Tanakh and the Simanim Tiqqun](#word-level-index-of-koren-the-simanim-tanakh-and-the-simanim-tiqqun).
+A box with one of the codes its section 5.1 names is doubtful, only a hint: `crops` outlines it
+dashed in orange and shows its word's line with two lines above and two below, since the word
+may be on any of them.
 `words` regenerates an edition's word file from the scans, about 1.3 s a page.
 
 ```powershell
@@ -1945,6 +1948,22 @@ commander's `.novc/commander-session/words/words-ben-293-answers-raw-2026-12-17.
 - **293-2 A:** no Koren box is redone and the marginal qere is not boxed. The index says what
   each box frames.
 
+**Ben's answers to 296-1 and 296-2**, on session 296's page of the 71 sites, in session 296 at
+22:24 New York time on 2026-12-17: "296-1A; 296-2A; 296-3A". Session 296's note
+`page71-296/decisions-296-2026-12-17.md`, in the shared notes folder, records them. Added by
+session 295's successor, which applies them here.
+
+- **296-1 A:** the `verse-links` skill teaches that Koren's verse numbers say which line each
+  verse begins on (section 11, item 5).
+- **296-2 A:** a box the word locator doubts is reported as doubtful. The index records such a
+  word as on or near its line, within two lines, and keeps the box only as a hint; a check
+  never takes the box as a find; and an agent who checks the word is shown its line with two
+  lines above and two below. Ben's note on Ezra 10:9 raised it: "I would prefer an algorithm
+  that "admitted" its uncertainty and for instance just said "I think it is only this line"
+  rather than make such terrible/embarrassing guesses." 5.1 and 5.4 say how.
+- **296-3 A** asks session 296 to measure, before any change to the locator, how many of
+  Koren's lines disagree with its verse numbers. Nothing here changes for it.
+
 **Ben's answers to 288-1 to 288-6**, in session 288 at about 18:30 New York time on 2026-12-17,
 his whole message, with his link to a private page replaced by its title in square brackets:
 
@@ -2106,6 +2125,15 @@ Boxes keep the locator's frame: the stored JPEG's pixels, origin top-left, after
 `rotation_clockwise`, EXIF orientation ignored. The header says so. Expected size: about 31 MB
 for the three files, a few MB compressed per regeneration in Git's history.
 
+**Doubtful boxes** (session 295's successor, 2026-12-17, for Ben's 296-2 A, section 1). A box
+is doubtful where its slot has `width`, `line`, `merged`, `verdict-wrong` or `verdict-doubt`,
+or its page has `cost`: the word is on its slot's line or within two lines of it, and the box
+is only a hint, which no check takes as the word's place. 296-2 A names the locator's three
+codes and its cost flag; the two verdict codes join them because a box judged wrong or
+doubtful on the scan is no find either. `kq` says what a slot is, not that its box is in
+doubt. The header's `consumer_notice` and `column_dictionary` say so; no slot changes. One
+function, `scan_pages.words.doubtful`, decides it for the consumer and the generator's counts.
+
 #### 5.2 The generator
 
 `py/main_scan_pages.py words <edition> [--page FILE ...]`, a new subcommand in the existing
@@ -2162,6 +2190,11 @@ any breach is a finding to report, not a rule to loosen silently.
   below it, so that it shows the pointed qere where Koren has one (5.6). `--out` is required and
   must lie outside every tracked tree. It opens nothing. Declared in `NOT_IN_MEGA` as an
   interactive, on-demand command like `lookup`.
+- **Doubtful boxes** (session 295's successor, 2026-12-17, for Ben's 296-2 A, section 1, as 5.1
+  defines them). The resolution gives such an atom the status `doubtful`, with no `box`, its box
+  as `hint`, and `lines`, the lines within two of its line. `crops` shows a doubtful atom's line
+  with two lines above and two below, in place of one, outlines its hint dashed in orange and a
+  placed box in red, and names in `crops.json` the lines each crop shows (`lines_shown`).
 - The `verse-links` skill's canonical copy, `dot-claude/skills/verse-links/SKILL.md`, "Showing a
   verse or word in Ben's scanned editions", step 2: for Koren, the Simanim Tanakh and the
   Simanim Tiqqun, run `crops`, read every crop, and fall back to opening the page where a slot is
