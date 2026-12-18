@@ -1,0 +1,26 @@
+{
+  "schema": "mam-sheva-dagesh-sidecar-changed-shewas-v1",
+  "changed_shewas": [
+    {
+      "book": "Isaiah",
+      "chapter": 53,
+      "verse": 12,
+      "path": [2, 0],
+      "offset": 148,
+      "letter_number": 2,
+      "letter": "ט",
+      "before": {
+        "first_commit": "5775c3bcb62f5978b6cfbeca773dbd2cffefd172",
+        "last_commit": "28b50097efa04b45e30fd96c65c95694446d7201",
+        "mark": "vocal",
+        "by": "entry"
+      },
+      "after": {
+        "commit": "ed2ce624d676cc36934cff3ec9fa91ae2a561643",
+        "mark": "resting",
+        "by": "rules"
+      },
+      "reason": "Ben's paragraph of 2026-12-18 about this atom, and his decision 304-5 A of that day"
+    }
+  ]
+}
