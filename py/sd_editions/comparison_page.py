@@ -131,6 +131,17 @@ letter has none, and controls.js sets every control from the page's address, as
 index.html?mark=shewa&next=dagesh-qal&images=show does.  The introduction lists the
 address's names and values, from the same tables as the controls.
 
+The same day, answering session 315's decision 315-1, Ben asked for those sites on a page of
+their own in the published site: "github issues need to be readable without access to a
+clone, so please make the standalone page we discussed, and put it in gh-pages, and do a
+pages deploy so the read of the github page can see it. (I'm still not feeling ready to make
+the full comparison page served by github pages)".  So render_subsets writes static pages of
+chosen sites, each in _SUBSETS, to gh-pages/sheva-dagesh-subsets/, with their crops and a
+copy of this study's stylesheet: no controls, every column shown, and each crop above MAM's
+atom, centred on one line with it, with letters of the same height, as the hebrew-prose
+skill's rule for an image above its Unicode text asks.  Its first page holds the shewa sites
+before a dagesh qal.
+
 The extract holds only categorical marks, so it declares no character set: the edition's
 mark is a category that Codex chose, and the only Hebrew is MAM's atoms.  Every value the
 page shows is dispatched here, closed: an unknown edition, mark, outcome, reason, adjustment
@@ -144,7 +155,10 @@ from html import escape
 import json
 from pathlib import Path
 import re
+import shutil
 from urllib.parse import quote
+
+from PIL import Image
 
 from mb_cmn import bib_locales, uni_denorm
 from mb_misc.osis_book_abbrevs import BOOK_ABBREVS
@@ -157,7 +171,13 @@ TITLE = "The Sheva-dagesh sidecar compared with three printed editions"
 DEFAULT_SIZE = 30
 # The page is in a top-level folder, so the site's files are one level up, in gh-pages/.
 _SITE = "../gh-pages"
-_SIDECAR_URL = "https://github.com/bdenckla/MAM-basics/tree/main/Sheva-dagesh-sidecar"
+_REPO_URL = "https://github.com/bdenckla/MAM-basics/tree/main"
+_SIDECAR_URL = f"{_REPO_URL}/Sheva-dagesh-sidecar"
+_STYLE = "style.css"
+# The folder of the published site, gh-pages/, that holds the static pages of chosen sites,
+# and the site's root as those pages see it.
+SUBSETS_DIRECTORY = "sheva-dagesh-subsets"
+_SUBSETS_SITE = ".."
 
 # Each edition's name in prose, in its column, and its abbreviation beside a crop.
 _EDITIONS = {
@@ -373,6 +393,27 @@ _NEXT = {
     True: ("dagesh-qal", "With a dagesh qal"),
     False: ("no-dagesh-qal", "Without a dagesh qal"),
 }
+# Each static page of chosen sites, by its file's stem: its title, which sites it shows, in
+# prose, the comparison page's address for the same sites, and whether a site is one of them.
+_SUBSETS = {
+    "shewa-before-dagesh-qal": (
+        "Shewa sites before a dagesh qal, in the comparison of the Sheva-dagesh sidecar"
+        " with printed editions",
+        "the site’s letter has a shewa and the next letter has a dagesh qal, as the"
+        " sidecar has it",
+        "?mark=shewa&next=dagesh-qal",
+        lambda s: s["mark"] == "shewa" and _next_has_dagesh_qal(s),
+    ),
+}
+# How high an edition's letters stand in its crops, in the crops' pixels: the median over
+# the 28 crops of the first static page, from the letter finder that session 307d wrote for
+# its figures, measured on 2026-12-20 (Koren 73 to 77, the Simanim Tanakh 65 to 68).  A
+# static page scales each crop so that its letters stand _LETTER_PX CSS pixels high, and sets
+# MAM's atom at _FONT_PX, at which Taamey D's letters, 1128 units of its 2048-unit em, stand
+# as high: Ben's rule for an image above its Unicode text, in the hebrew-prose skill.
+_CROP_LETTER_PX = {"koren": 75, "simanim-tanakh": 66}
+_LETTER_PX = 30
+_FONT_PX = round(_LETTER_PX * 2048 / 1128, 1)
 # The settings of the page's address that are not menus: each one's value, which
 # controls.js knows, and what it does.
 _SWITCHES = {
@@ -512,10 +553,10 @@ def _reference(site):
     return f'{BOOK_ABBREVS[site["book"]]} {site["chapter"]}:{site["verse"]}'
 
 
-def _verse_href(site):
+def _verse_href(site, site_root):
     osdf = bib_locales.ordered_short_dash_full_39(site["book"])
     page = quote(f"{osdf}.html")
-    return f"{_SITE}/MAM-with-doc/{page}#c{site['chapter']}v{site['verse']}"
+    return f"{site_root}/MAM-with-doc/{page}#c{site['chapter']}v{site['verse']}"
 
 
 def _location(site):
@@ -542,13 +583,6 @@ def _outcome(site):
 def _cells(site):
     _, column, short = _EDITIONS[site["edition"]]
     reference = _reference(site)
-    # MAM's atom, and under it its letters with the sidecar's distinctions.  The space
-    # between the two lines, which style.css does not draw, keeps the search box from
-    # matching letters across them, as the slash once did.
-    word = (
-        f'<span class="line">{escape(site["word"])}</span> '
-        f'<span class="line">{escape(_distinctions(site["sidecar_word"]))}</span>'
-    )
     # The crop, hidden until Show images, stands directly above MAM's atom.
     stacked = ""
     if site["crop"]:
@@ -561,10 +595,29 @@ def _cells(site):
         )
     stacked += (
         '<div class="item"><span class="edition" dir="ltr">MAM</span>'
-        f'<span class="hebrew" dir="rtl" lang="hbo">{word}</span></div>'
+        f'<span class="hebrew" dir="rtl" lang="hbo">{_mam_word(site)}</span></div>'
     )
+    return f'<td class="stacked" dir="rtl">{stacked}</td>' + _other_cells(site, _SITE)
+
+
+def _mam_word(site):
+    """MAM's atom, and under it its letters with the sidecar's distinctions.  The space
+    between the two lines, which the stylesheet does not draw, keeps the search box from
+    matching letters across them, as the slash once did."""
+    return (
+        f'<span class="line">{escape(site["word"])}</span> '
+        f'<span class="line">{escape(_distinctions(site["sidecar_word"]))}</span>'
+    )
+
+
+def _other_cells(site, site_root):
+    """Every cell of a row after the atom's: the verse, the edition, the letter, the two
+    marks and the outcome."""
+    _, column, _ = _EDITIONS[site["edition"]]
+    reference = _reference(site)
     verse = (
-        f'<a href="{escape(_verse_href(site), quote=True)}">{escape(reference)}</a>'
+        f'<a href="{escape(_verse_href(site, site_root), quote=True)}">'
+        f"{escape(reference)}</a>"
         f"<br><small>atom {site['atom']}</small><br>{_location(site)}"
     )
     letter = f"{site['letter_number']}, {escape(site['letter'])}"
@@ -593,7 +646,6 @@ def _cells(site):
         f"<p>{escape(note)}</p>" for note in notes if note
     )
     return (
-        f'<td class="stacked" dir="rtl">{stacked}</td>'
         f'<th scope="row">{verse}</th>'
         f"<td>{escape(column)}</td>"
         f"<td>{letter}</td>"
@@ -894,12 +946,15 @@ of the count of sites.</p>
 </ul>"""
 
 
-def _credits():
-    editions = "\n".join(
-        f'<p class="credit">{escape(credit)}</p>' for credit in _CREDITS.values()
+def _credits(site_root, editions):
+    """The credit line of each edition in editions, in _CREDITS's order, and MAM's."""
+    lines = "\n".join(
+        f'<p class="credit">{escape(credit)}</p>'
+        for edition, credit in _CREDITS.items()
+        if edition in editions
     )
-    mam_href = f"{_SITE}/MAM-with-doc/index.html"
-    return f"""{editions}
+    mam_href = f"{site_root}/MAM-with-doc/index.html"
+    return f"""{lines}
 <p class="credit">The crops show the editions at the sites compared in the table.</p>
 <p class="credit">MAM text from <a href="{mam_href}">MAM-with-doc</a>, based on
 Miqra according to the Masorah at Hebrew Wikisource, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>"""
@@ -939,11 +994,137 @@ def _document(sites, generated_comment):
 </tbody>
 </table>
 </div>
-{_credits()}
+{_credits(_SITE, _EDITIONS)}
 </main>
 </body>
 </html>
 """
+
+
+def _subset_atom_cell(site, folder):
+    """The crop, if the site has one, above MAM's atom, each beside its label: the crop
+    scaled so that its letters stand _LETTER_PX high, and the atom set in Taamey D at the
+    size at which its letters do, both centred on one vertical line."""
+    _, column, short = _EDITIONS[site["edition"]]
+    items = []
+    if site["crop"]:
+        if site["edition"] not in _CROP_LETTER_PX:
+            raise ValueError(f"No measured letter height for {site['edition']}'s crops")
+        scale = _LETTER_PX / _CROP_LETTER_PX[site["edition"]]
+        with Image.open(folder / site["crop"]) as crop:
+            width, height = crop.size
+        src = escape(site["crop"], quote=True)
+        alt = escape(f"{column} scan crop for {_reference(site)}", quote=True)
+        items.append(
+            (
+                _abbr(short, column),
+                f'<a href="{src}"><img src="{src}" alt="{alt}"'
+                f' width="{round(width * scale)}" height="{round(height * scale)}"></a>',
+            )
+        )
+    items.append(
+        ("MAM", f'<span class="hebrew" dir="rtl" lang="hbo">{_mam_word(site)}</span>')
+    )
+    cells = "".join(
+        f'<span class="label" dir="ltr">{label}</span><span class="it">{item}</span>'
+        for label, item in items
+    )
+    return f'<td class="figure"><div class="fig">{cells}</div></td>'
+
+
+def _subset_document(subset, sites, folder, generated_comment):
+    full_title, which, query, _ = subset
+    body = "\n".join(
+        f"<tr>{_subset_atom_cell(s, folder)}{_other_cells(s, _SUBSETS_SITE)}</tr>"
+        for s in sites
+    )
+    editions = {s["edition"] for s in sites}
+    letters = len(
+        {
+            (s["book"], s["chapter"], s["verse"], s["atom"], s["letter_number"])
+            for s in sites
+        }
+    )
+    study = f"{_REPO_URL}/{DIRECTORY}"
+    return f"""<!doctype html>
+<!-- {escape(generated_comment)} -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{escape(full_title)}</title>
+<link rel="stylesheet" href="{_SUBSETS_SITE}/document.css">
+<link rel="stylesheet" href="{_SUBSETS_SITE}/wlc/style.css">
+<link rel="stylesheet" href="style.css">
+<style>
+.fig {{ display: grid; grid-template-columns: auto auto; align-items: center; column-gap: .8rem; row-gap: .3rem; }}
+.fig .label {{ font-size: .85rem; justify-self: end; color: light-dark(#4b5762, #bcc8d0); }}
+.fig .it {{ justify-self: center; text-align: center; }}
+.fig img {{ display: block; }}
+.fig .hebrew {{ font-size: {_FONT_PX}px; font-weight: 400; font-synthesis: none; line-height: 1.3; white-space: nowrap; }}
+.fig .hebrew .line {{ display: block; }}
+</style>
+</head>
+<body>
+<main>
+<h1>{escape(full_title)}</h1>
+<details class="intro">
+<summary>About this page</summary>
+<p>This page shows the {len(sites)} sites, at {letters} letters, of the comparison of the
+<a href="{_SIDECAR_URL}">Sheva-dagesh sidecar</a> with printed editions where {escape(which)}.
+A site is one letter of one of MAM’s atoms, in one edition. Each row shows the crop of the
+edition’s scan above MAM’s atom, scaled so that their letters stand as high as each other’s,
+and under the atom its letters alone, with a shewa only where the sidecar has a vocal shewa
+and a dagesh only where it has a dagesh ḥazaq. The other columns give the verse, the
+edition, the site’s letter, the sidecar’s mark, the edition’s mark and the outcome. The whole
+comparison, with all its sites, is in MAM-basics’ study folder
+<a href="{study}">{DIRECTORY}/</a>, whose page opens from a clone; there the address
+<code>index.html{escape(query)}</code> shows these sites.</p>
+</details>
+<div class="comparison-table">
+<table id="observations">
+<thead><tr><th scope="col">Atom</th><th scope="col">Verse</th><th scope="col">Edition</th>
+<th scope="col">Letter</th><th scope="col">Sidecar</th><th scope="col">Edition has</th>
+<th scope="col">Outcome</th></tr></thead>
+<tbody>
+{body}
+</tbody>
+</table>
+</div>
+{_credits(_SUBSETS_SITE, editions)}
+</main>
+</body>
+</html>
+"""
+
+
+def render_subsets(folder, target, *, generated_comment):
+    """Write each static page of _SUBSETS into target, a folder of the published site,
+    from the extract and the crops in folder: the page, its crops in img/, and a copy of the
+    study's stylesheet.  Remove any other file there."""
+    sites = load_sites(folder)
+    for site in sites:
+        _check(site, folder)
+    pages = {}
+    crops = set()
+    for stem, subset in _SUBSETS.items():
+        chosen = [site for site in sites if subset[3](site)]
+        if not chosen:
+            raise ValueError(f"The static page {stem} has no site")
+        pages[f"{stem}.html"] = _subset_document(
+            subset, chosen, folder, generated_comment
+        )
+        crops |= {site["crop"] for site in chosen if site["crop"]}
+    (target / "img").mkdir(parents=True, exist_ok=True)
+    wanted = {*pages, _STYLE, *crops}
+    for path in target.rglob("*"):
+        if path.is_file() and path.relative_to(target).as_posix() not in wanted:
+            path.unlink()
+    for name, text in pages.items():
+        (target / name).write_text(text, encoding="utf-8", newline="\n")
+    for name in (_STYLE, *sorted(crops)):
+        shutil.copyfile(folder / name, target / name)
+    return [str(target / name) for name in pages]
 
 
 def load_sites(folder):

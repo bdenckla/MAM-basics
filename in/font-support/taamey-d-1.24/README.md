@@ -1,14 +1,14 @@
-# Taamey D 1.2 distribution support
+# Taamey D 1.24 distribution support
 
-These support inputs accompany the 22,484-byte Taamey D 1.2 font whose SHA-256 is
-`34e415bd2a28d4d0d407aa2138a43a1a87d9519a6df39933ec05976051032b2c`.
+These support inputs accompany the 22,336-byte Taamey D 1.24 font whose SHA-256 is
+`36bf444599abbcef7234735228509ef9e23faf19f5774cd52ba918084feee983`.
 The font itself is not an input in this directory: it is the site's one copy,
 [`gh-pages/woff2/Taamey_D.woff2`](../../../gh-pages/woff2/Taamey_D.woff2), which
 `py/py_html/taamey_d_assets.py` checks against that SHA-256. It is the
 `Taamey_D/Taamey_D.woff2` member of `Taamey_D.zip` in the Taamey D release snapshot
-`1.2-MAM-basics-1f1be97138d5`, which this repository publishes from
-[`gh-pages/taamey-d/downloads/snapshots/1.2-MAM-basics-1f1be97138d5/`](../../../gh-pages/taamey-d/downloads/snapshots/1.2-MAM-basics-1f1be97138d5/provenance.json),
-at <https://bdenckla.github.io/MAM-basics/taamey-d/downloads/snapshots/1.2-MAM-basics-1f1be97138d5/>.
+`1.24-MAM-basics-e3cbbd96ae99`, which this repository publishes from
+[`gh-pages/taamey-d/downloads/snapshots/1.24-MAM-basics-e3cbbd96ae99/`](../../../gh-pages/taamey-d/downloads/snapshots/1.24-MAM-basics-e3cbbd96ae99/provenance.json),
+at <https://bdenckla.github.io/MAM-basics/taamey-d/downloads/snapshots/1.24-MAM-basics-e3cbbd96ae99/>.
 [`SOURCE.txt`](SOURCE.txt) records the source-download details;
 [`SOURCE-INVENTORY.json`](SOURCE-INVENTORY.json) records the release identities and every
 archive member's size and SHA-256. [`BUILD.txt`](BUILD.txt) describes the build inputs, the
@@ -20,8 +20,8 @@ The asset publisher must make byte-for-byte copies, without reserializing JSON o
 
 | Canonical input | Published destination |
 |---|---|
-| `Taamey_D-1.2-sources.zip` | `gh-pages/font-sources/taamey-d-1.2/` with the same filename |
-| `FONT-NOTICE.txt`, `GPL-2.0.txt`, `SOURCE-INVENTORY.json`, `BUILD.txt`, `SOURCE.txt` | `gh-pages/font-sources/taamey-d-1.2/` with the same filenames |
+| `Taamey_D-1.24-sources.zip` | `gh-pages/font-sources/taamey-d-1.24/` with the same filename |
+| `FONT-NOTICE.txt`, `GPL-2.0.txt`, `SOURCE-INVENTORY.json`, `BUILD.txt`, `SOURCE.txt` | `gh-pages/font-sources/taamey-d-1.24/` with the same filenames |
 | `FONT-NOTICE.txt`, `GPL-2.0.txt` | `gh-pages/woff2/`, beside the font, with the same filenames |
 | `PRODUCT-WOFF2-SOURCE.txt` | `SOURCE.txt` in `gh-pages/woff2/` |
 
@@ -57,6 +57,6 @@ version 3 or CC0 grant over those bytes. The exception does not remove the distr
 requirements for the font itself.
 
 The snapshot's `provenance.json` lists the font archive and this source archive, with their
-members, under one source commit of this repository, `1f1be97138d5b9ac5464c2de912299828bf9fccb`.
+members, under one source commit of this repository, `e3cbbd96ae9947b9bde0b1210d6e022c20269178`.
 A build from nothing but the archive's nine files reproduced the font byte for byte in one
 environment, which `BUILD.txt` names; that is a check, not a pinned build environment.

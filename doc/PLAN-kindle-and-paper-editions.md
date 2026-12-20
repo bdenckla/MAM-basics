@@ -263,10 +263,10 @@ acting on it.
    (`in/mam-ws-intro-en/README.md`). With the hosting decision of 2026-12-10, the mirror is a
    reference and a source of sample text for the toolchain trial. The print and Kindle editions
    of the English introduction await the complete, reviewed offsite translation.
-7. **The font.** Taamey D 1.2, pinned in `in/font-support/taamey-d-1.2/` and loaded by the site
+7. **The font.** Taamey D 1.24, pinned in `in/font-support/taamey-d-1.24/` and loaded by the site
    from `gh-pages/woff2/Taamey_D.woff2`, is under the GNU GPL version 2 with a font-embedding
    exception: embedding the font, or unaltered portions of it, in a document does not by itself
-   bring the document under the GPL (`in/font-support/taamey-d-1.2/FONT-NOTICE.txt`). Its
+   bring the document under the GPL (`in/font-support/taamey-d-1.24/FONT-NOTICE.txt`). Its
    copyright is Ben's (2021), its Hebrew glyphs' Yoram Gnat's (2009 to 2010), and its Latin
    glyphs' (URW)++'s (1999). Its build is hand-run and needs FontForge (`Taamey-D/README.md`).
 8. **MAM's license.** MAM is under CC BY-SA 4.0, as “prepared by Seth (Avi) Kadish” with
@@ -1403,7 +1403,7 @@ stages found.
 | `in/mam-ws-intro/` | 13 pages, with `manifest.json` | the Hebrew introduction | refreshed at Stage 3; never edited |
 | `in/mam-ws-intro-en/` | 8 pages, with `manifest.json`, mirrored 2026-11-22 | sample English prose from the Wikisource draft | read for the Stage 1 toolchain trial |
 | Offsite English introduction | complete, reviewed English source described in the [web edition plan](PLAN-english-intro.md) | the English introduction for print and Kindle | record and read its source revision at Stage 4 |
-| Taamey D | the release pinned in `in/font-support/taamey-d-1.2/`; `Taamey-D/font-m-TaD/Taamey_D.ttf` | pointed Hebrew | embedded |
+| Taamey D | the release pinned in `in/font-support/taamey-d-1.24/`; `Taamey-D/font-m-TaD/Taamey_D.ttf` | pointed Hebrew | embedded |
 | `DATA-LICENSES.md` | “The MAM statement, repeated verbatim” | the editions' license and attribution | quoted on each copyright page |
 | opensiddur/opensiddur-processor | `main` at `474cb10e` and tag `v0.7.0` at `723b083c`, read on GitHub on 2026-11-23 | the design of the LuaLaTeX candidate (“Open Siddur's mechanism”) | read; adapted under its LGPL if Stage 1 chooses it; never run by the generator |
 | Open Siddur's released Humash | `chumash-opensiddur-he-annual-v20261108.pdf`, 9,439,943 bytes, opensiddur-projects' release `v20261108` | Stage 1's specimen | downloaded only on Ben's word; never tracked |

@@ -34,7 +34,27 @@ advance.
 1.2 keeps them as well. It changes only the font's version: a fontTools
 comparison of the 1.1 and 1.2 fonts on 2026-10-29 found every table but head
 and name byte-identical, and the feature source, Taamey_D.sym.fea, is 1.1's
-unchanged, so the line numbers cited below hold for both.
+unchanged, with the two kern lookups at lines 200 to 213 and the vowel-raising
+rule at line 419.
+
+1.24, the site's pinned font since 2026-12-20, keeps them too. A fontTools
+comparison of the 1.2 and 1.24 TTFs that day found the glyph order, advance widths
+and GDEF glyph classes unchanged, and every one of 1.2's 72 GPOS lookups in
+1.24 unchanged, with nested lookups and mark filtering sets resolved, the two
+kern lookups and the vowel-raising rule's lookups among them; the lines cited
+below are those of 1.24's Taamey_D.sym.fea. 1.24 adds one GPOS lookup,
+mark0SpaceDagesh, which widens the glyphs of zayin with dagesh, zayin with
+dagesh xazaq and yod with dagesh xazaq by 62, 102 and 125 units and shifts each
+of them, with its marks, by as much. Shaping every one of the 123,524 distinct
+atoms of those two trees with each font in HarfBuzz 15.0.0 found no other
+difference: only the 763 atoms with a zayin with dagesh shape differently, and
+the marks of every yod before qof have the same offsets in both. With either
+font the kern feature added advance in the same 1,726 atoms, exactly those
+whose font-added-space verdict this screen gives. The screen does not model
+mark0SpaceDagesh, which adds advance for a dagesh rather than for below marks,
+so with 1.24 its verdict matches whether the kern feature added advance, not
+whether the font did: 749 of the 763 atoms that gain advance from it are
+outside the screen's selection.
 
 HTML conversion sees contiguous text leaves after semantic rendering. Atoms split
 by special-letter or vowel-variant spans may be missed or only partly expanded;
@@ -135,8 +155,8 @@ def _font_below(marks, *, include_dehi=False):
 def _font_added_space(clusters):
     """The five kern1AddThin contexts and the observed second kern2AddThin rule.
 
-    Source: in/font-support/taamey-d-1.2/'s source archive,
-    Taamey-D/font-m-TaD/Taamey_D.sym.fea, lines 200–213. The first kern2AddThin
+    Source: in/font-support/taamey-d-1.24/'s source archive,
+    Taamey-D/font-m-TaD/Taamey_D.sym.fea, lines 221–234. The first kern2AddThin
     rule (two below marks before a narrow letter with three) remains a trial:
     the selected-Scripture investigation found no occurrence to judge visually.
     """
@@ -213,7 +233,7 @@ def _font_added_space(clusters):
 
 
 def _yod_before_qof(clusters):
-    """Screen the exact vowel-raising context at line 419 of the 1.2 source's .fea."""
+    """Screen the exact vowel-raising context at line 440 of the 1.24 source's .fea."""
     for (first, a), (second, b) in zip(clusters, clusters[1:]):
         if first != "י" or second != "ק":
             continue

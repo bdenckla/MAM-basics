@@ -115,13 +115,15 @@ The two Taamey D documentation pages are the explicit exception. Their authored
 `Taamey-doc-styles.css` loads `webfont/1.24/Taamey_D.woff2` relative to their own
 folder, copied from the immutable 1.24 release. Each page exposes the adjacent
 `SOURCE.txt`, with notices and corresponding source on the same host. This pin
-is maintained by `py/taamey_d/doc/webfont.py`; it leaves the shared 1.2 URL intact.
+is maintained by `py/taamey_d/doc/webfont.py`; it leaves the shared copy alone,
+which `py/py_html/taamey_d_assets.py` pins separately.
 
 A page outside MAM-basics with no copy of its own, such as a decision page, loads the
 published copy, `https://bdenckla.github.io/MAM-basics/woff2/Taamey_D.woff2`, through
 an `@font-face` rule with no `local()` source, since an installed Taamey D may be
 older than the copy MAM-basics pins: on 2026-11-08 the copy installed for Ben's
-Windows account was version 0.921, and the pinned copy 1.2. Software that draws the
+Windows account was version 0.921, when the pinned copy was 1.2; the pinned copy
+has been 1.24 since 2026-12-20. Software that draws the
 text itself, such as an image renderer, takes the font from a MAM-basics checkout's
 `Taamey-D/font-m-TaD/Taamey_D.ttf` rather than from an installed copy.
 

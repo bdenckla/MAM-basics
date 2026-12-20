@@ -92,7 +92,8 @@ folder at this repository's top level. It also cuts a crop of the scan for each 
 not agreement in the same notation, whose word the locator placed and whose letter Codex
 found, into ``sheva-dagesh-editions/img/``, and removes any other crop there. Then
 ``comparison_page`` renders the page, ``sheva-dagesh-editions/index.html``, from the extract
-and the crops, reading nothing else.
+and the crops, reading nothing else, and the static pages of chosen sites in the published
+site's ``gh-pages/sheva-dagesh-subsets/``, by Ben's answer to decision 315-1 of 2026-12-20.
 
 Ben chose this public extract and page on 2026-12-17, answering session 287's decision
 287-3, "287-3: A", and, before anything was committed, put them in a study folder of their
@@ -1645,9 +1646,15 @@ def export():
     rendered = page.render(
         study, generated_comment=provenance.generated_html_comment(page.__file__)
     )
+    subsets = page.render_subsets(
+        study,
+        paths.repo_root() / "gh-pages" / page.SUBSETS_DIRECTORY,
+        generated_comment=provenance.generated_html_comment(page.__file__),
+    )
     return {
         "sites": len(rows),
         "crops": crops,
         "extract": str(target),
         "page": rendered,
+        "subsets": subsets,
     }
