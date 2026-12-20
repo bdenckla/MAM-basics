@@ -20,6 +20,16 @@ pages as "everything pages", in particular including results as well as decision
 which I think is a bad idea". He put the rule here rather than in the user-wide body: "I don't
 want this stuff clogging the user-wide file."
 
+## An option's consequences are what bears on the choice
+
+The user-wide rule asks for each option and its consequences. An option's consequences are what
+bears on the choice. How the change would be carried out, such as the files, records and checks
+it touches, goes in the executor's notes, not on the page.
+
+Ben, 2026-12-20, of a paragraph listing the files, records and lints an option would touch: "Is
+there even a decision I need to make somewhere in that mess, or are you just talking to
+yourself?"
+
 ## Canonical copy
 
 This skill is canonical at `MAM-basics/dot-claude/skills/decision-pages/` and is shared with
