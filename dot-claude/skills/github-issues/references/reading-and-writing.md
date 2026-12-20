@@ -23,6 +23,29 @@ is essential, identify it and explain why. When reviewing Avi's edit for closure
 it accomplishes the stated goal. Avi may express the result differently from the example or
 leave supporting details in the relevant doc-note.
 
+### Qamats qatan
+
+Show every qamats qatan in an image of the source, or in styling that no reader can miss, or
+both. Ben, 2026-12-20, of [MAM-basics #398](https://github.com/bdenckla/MAM-basics/issues/398)
+as filed: “almost incomprehensible due to small font sizes and not much distinction between
+qamats (gadol) and qamats qatan in the default Hebrew font”. He asked that this be the standard
+for GitHub issues: “always show qamats qatan either by image, or by "knock the reader over the
+head with it" (obvious) styling, or both.”
+
+1. **Highlight with `<mark>`.** GitHub's renderer strips every `style` attribute, and `<font>`
+   and `<big>` with it, so text meant for GitHub can set neither a color nor a size. It keeps
+   `<mark>`, which it draws as a yellow highlight, in prose and in table cells alike. A session
+   checked both with `gh api markdown` on 2026-12-20.
+2. **Wrap the whole letter.** Put each letter that has a qamats qatan, with every mark it
+   carries, inside one `<mark>…</mark>`. Never wrap a mark alone. Do the wrapping with a
+   script, since the Write tool can reorder Hebrew marks.
+3. **Say what the highlight marks**, in a sentence before the first highlighted letter. #398's
+   body, as edited on 2026-12-20, has this form: “In this issue, a highlight marks every letter
+   that has a qamats qatan, since GitHub's Hebrew font draws a qamats qatan almost exactly like
+   a qamats gadol.”
+4. **Choose an image** where how an edition or manuscript draws the mark is part of the point,
+   and put the highlighted Unicode beside it.
+
 ## 1. Reading an issue in full
 
 1. Read an issue you are about to work on, comment on or edit with one command. In a Claude

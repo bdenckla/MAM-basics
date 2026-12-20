@@ -26,6 +26,10 @@ throughout:
    included, for such letters before it is posted, and show such an atom in an image of the
    source itself, with words beside it. `references/reading-and-writing.md`, section 3, gives
    the cases.
+6. Show every qamats qatan in text meant for GitHub in an image of the source, or in styling
+   that no reader can miss, or both. GitHub's Hebrew is small, and its font draws a qamats
+   qatan almost exactly like a qamats gadol. `references/reading-and-writing.md`, "Qamats
+   qatan", gives the styling that GitHub keeps and Ben's words.
 
 ## Route by operation
 
