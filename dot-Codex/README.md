@@ -53,7 +53,8 @@ retains a transaction backup until verification passes, and rolls back a failed 
 It never removes an unlisted personal skill. Forest layout and synchronization are documented
 in `doc/clone-forests.md` and `in/repo_maintenance_policy.json`, `clone_forests`.
 
-The cross-agent `commander-session`, `github-issues`, `hebrew-prose`, `iterative-document-editing`,
+The cross-agent `commander-session`, `decision-pages`, `github-issues`, `hebrew-prose`,
+`iterative-document-editing`,
 `leningrad-tei-checks`, `linked-worktrees`, `mam-repository-topology`, `mam-wikisource-refresh`,
 `text-with-images` and `verse-links` skills remain canonical
 under `dot-claude/skills`; `dot-claude/shared-skills.txt` declares their live Codex destinations
