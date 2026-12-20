@@ -1,0 +1,228 @@
+{
+  "_header": [
+    "Phonetic MAM's change log: its stored boundaries, oldest first. Ben's decisions of",
+    " 2026-12-20, 312-4 A and 312-6 A. Phonetic MAM's releases are MAM's releases, by the",
+    " same names: each boundary after the first is the end of the MAM release it names,",
+    " stored by py/main_diff.py mpplus --pin when it pins that release. The first boundary,",
+    " 7d6a9482 (2026-12-12), is where the log reaches back to, the commit at which the",
+    " Phonetic MAM exporter began taking its marks from the distributed sidecar; it ends no",
+    " release.",
+    " after_mam_release names the MAM release before it, so that Phonetic MAM's releases are",
+    " MAM's releases after that one. Each boundary's archive, <commit>.zip, holds the",
+    " display, data/<file> for each file of Phonetic-MAM/data/, and layer.jsonl, the marks",
+    " layer of py/phonetic_mam/change_log_layer.py; files lists each member's Git blob id.",
+    " See README.md."
+  ],
+  "schema": "phonetic-mam-change-log-snapshots-v1",
+  "repository": "https://github.com/bdenckla/MAM-basics",
+  "after_mam_release": "2026-09-17",
+  "boundaries": [
+    {
+      "commit": "7d6a9482341abd9bc26f9b80421d8e03a4f5023d",
+      "date": "2026-12-12",
+      "release": null,
+      "files": [
+        {
+          "path": "data/A1-Genesis.json",
+          "sha": "b4f9767d1ab0514dbde253da8aad2e116ae4e4a2",
+          "size": 3813476
+        },
+        {
+          "path": "data/A2-Exodus.json",
+          "sha": "b4fc91fae6ac186fd97f83ec37dc77be5fb6ffa9",
+          "size": 3139973
+        },
+        {
+          "path": "data/A3-Levit.json",
+          "sha": "b24d29ed78d7bce259a1bed9fe79ac19aa2b3b6b",
+          "size": 2212301
+        },
+        {
+          "path": "data/A4-Numbers.json",
+          "sha": "daddfa102abdac98d4fd134a21c937f719aae871",
+          "size": 3099493
+        },
+        {
+          "path": "data/A5-Deuter.json",
+          "sha": "d5b10011122b32318acd0014b9f22b32fbcd4b90",
+          "size": 2726862
+        },
+        {
+          "path": "data/B1-Joshua.json",
+          "sha": "1eb71ecc01f9d3c460bd4084b59249093f7ce25c",
+          "size": 1881560
+        },
+        {
+          "path": "data/B2-Judges.json",
+          "sha": "3d45558b6a2cd3b3d1c27329db3b53688e0d43db",
+          "size": 1841188
+        },
+        {
+          "path": "data/BA-1Samuel.json",
+          "sha": "3a743e044cb3e5f5c3cb93758efd21fc5c8a041e",
+          "size": 2469048
+        },
+        {
+          "path": "data/BB-2Samuel.json",
+          "sha": "f853a9b8e7ee68e400de2a034bd6a4116ac09eea",
+          "size": 2013416
+        },
+        {
+          "path": "data/BC-1Kings.json",
+          "sha": "fa384da8a356878764a5cf738cb7752cf60d7351",
+          "size": 2432166
+        },
+        {
+          "path": "data/BD-2Kings.json",
+          "sha": "a286cb40cb5e6d0936495607398fbeae81412fb6",
+          "size": 2236771
+        },
+        {
+          "path": "data/C1-Isaiah.json",
+          "sha": "27698089783997b12910b4922805374b40bf6484",
+          "size": 3299628
+        },
+        {
+          "path": "data/C2-Jeremiah.json",
+          "sha": "9759f961c26e07fed06b34c0da4c284fdc5f7ee4",
+          "size": 4050409
+        },
+        {
+          "path": "data/C3-Ezekiel.json",
+          "sha": "d24d4b0db965be3872d5c1a75d189b08c1c95f9f",
+          "size": 3609255
+        },
+        {
+          "path": "data/CA-Hosea.json",
+          "sha": "7afceb83cd5479b272969e1ab1daa185c394464e",
+          "size": 464960
+        },
+        {
+          "path": "data/CB-Joel.json",
+          "sha": "d34a4e4c0fd193dd27d4e356c15bcfa90fb2f482",
+          "size": 185915
+        },
+        {
+          "path": "data/CC-Amos.json",
+          "sha": "6c3870fe4ed1cef66f055a66156ac637a77107dc",
+          "size": 389837
+        },
+        {
+          "path": "data/CD-Obadiah.json",
+          "sha": "388a58b118c3c9eaaeff4a166321b433dbc54cbe",
+          "size": 55970
+        },
+        {
+          "path": "data/CE-Jonah.json",
+          "sha": "0d99a8c00b351b85c8db784e9ea3ee2b9609c9fb",
+          "size": 125774
+        },
+        {
+          "path": "data/CF-Micah.json",
+          "sha": "bc2df812d73cefa9ba2485451f96a5375dc08423",
+          "size": 273876
+        },
+        {
+          "path": "data/CG-Nahum.json",
+          "sha": "a2a7ed281ea39e07dad796a30d01418f15442961",
+          "size": 113301
+        },
+        {
+          "path": "data/CH-Habakkuk.json",
+          "sha": "15778d2902c9f2ff1f9c09f464ca42db2a97e314",
+          "size": 131684
+        },
+        {
+          "path": "data/CI-Tsefaniah.json",
+          "sha": "20e83ea88a0682d4ce26f9013fcff6ba5285decb",
+          "size": 144424
+        },
+        {
+          "path": "data/CJ-Haggai.json",
+          "sha": "60ba7f6bc3d62c202503aededd48bdfed8deab56",
+          "size": 111549
+        },
+        {
+          "path": "data/CK-Zechariah.json",
+          "sha": "4300a7347b49f2c5292ce424ab16d4e54dc9af7d",
+          "size": 600050
+        },
+        {
+          "path": "data/CL-Malachi.json",
+          "sha": "321f48f00015fb260d0bbdea5e4010db86105ce8",
+          "size": 168726
+        },
+        {
+          "path": "data/D1-Psalms.json",
+          "sha": "9b0b988abe6309a77cfbb411b67b078b9f235660",
+          "size": 3924139
+        },
+        {
+          "path": "data/D2-Proverbs.json",
+          "sha": "91dca99870ac99b03ae9eae9ea340e47af69a068",
+          "size": 1351153
+        },
+        {
+          "path": "data/D3-Job.json",
+          "sha": "29cbdff26aef6565cca5312e82829c12d26dc2f4",
+          "size": 1603499
+        },
+        {
+          "path": "data/E1-Song of Songs.json",
+          "sha": "d957183653585cfb824e2330954fbadce5ae5d49",
+          "size": 252273
+        },
+        {
+          "path": "data/E2-Ruth.json",
+          "sha": "448f903a24ee3c504c2cb2e25c2f45489a1048cb",
+          "size": 250264
+        },
+        {
+          "path": "data/E3-Lamentations.json",
+          "sha": "96465ef0a14bdf639239dd391d58f6e7e8dc65e7",
+          "size": 310174
+        },
+        {
+          "path": "data/E4-Ecclesiastes.json",
+          "sha": "03a4d2d817b7ea92d8e7bd368dd66d89ebf22ecf",
+          "size": 548583
+        },
+        {
+          "path": "data/E5-Esther.json",
+          "sha": "017168cff79e71c343c41b51be4e46a3b1c1062e",
+          "size": 566123
+        },
+        {
+          "path": "data/F1-Daniel.json",
+          "sha": "9c11496d63c7a3a7f753bab89fe4aba8ef82ce84",
+          "size": 1180581
+        },
+        {
+          "path": "data/FA-Ezra.json",
+          "sha": "a644603e847144089f6e6230cb15a5e882037359",
+          "size": 762671
+        },
+        {
+          "path": "data/FB-Nehemiah.json",
+          "sha": "3e2bcdcfec76e1c99b1d70f0b58deefdd44b0995",
+          "size": 1044734
+        },
+        {
+          "path": "data/FC-1Chronicles.json",
+          "sha": "abcec6e72a1496d27313e19865aaa30d1efb911c",
+          "size": 2115551
+        },
+        {
+          "path": "data/FD-2Chronicles.json",
+          "sha": "db83e98914c3feae3cf1ad9bba223386e4274607",
+          "size": 2532741
+        },
+        {
+          "path": "layer.jsonl",
+          "sha": "551da210a87cb1773d13eaa8ed3d378b3d01d41b",
+          "size": 22122851
+        }
+      ]
+    }
+  ]
+}

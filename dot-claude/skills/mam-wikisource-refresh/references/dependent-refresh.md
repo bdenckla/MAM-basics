@@ -53,6 +53,20 @@ checkout. Coordinate the existing entry points under the surrounding authorizati
    and step 5, `py/tests/test_diff_mpplus_unpinned_latest.py` and
    `py/tests/test_mpplus_alternative_oracle.py` fail by design.
 
+   The mega's `phonetic-mam-change-log` step, after `diff-mpplus` and the export, rewrites
+   Phonetic MAM's change log, `gh-pages/phonetic-mam/change-log/unpinned-latest.html` and
+   `.json` with `index.html`, from the working tree's Phonetic MAM and the marks SDS gives
+   now. It is one of the products: judge its diff with them and commit it with them. Each
+   changed word of `Phonetic-MAM/data/` must appear there, and a word whose verse changed in
+   MAM's text has the cause "MAM's text" and links to that verse's card in MAM's change log;
+   a word with any other cause, or a change of SDS's marks in the section of changes that
+   the display does not show, needs its own explanation before the commit. The link stays
+   correct when MAM's change log is restored below, since step 4 and step 5 write MAM's
+   cards again from the same data. Its named releases must not change;
+   `py/tests/test_phonetic_mam_change_log.py` checks the log against the stored boundaries,
+   and `./.venv/Scripts/python.exe py/main_phonetic_mam.py change-log --check` checks that the
+   tracked pages are current.
+
 2. **Recheck private ownership and inputs before writing.** Require the selected private
    checkout clean and assigned to this workflow. `REPO_MAM_BASICS_DIR` must name the just
    committed public checkout. Stop on stale input or an unrelated writer; do not borrow,

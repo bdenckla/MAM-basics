@@ -57,6 +57,8 @@ def render_index():
         html.unordered_list(sections),
         html.horizontal_rule(),
         html.para(_link("Phonetic testsuites", "testsuites.html")),
+        # The change log shows both pronunciations side by side, so its link carries none.
+        html.para(html.anchor("Change log", {"href": "change-log/index.html"})),
         html.para(
             html.anchor("Font license and source", {"href": "../woff2/SOURCE.txt"})
         ),

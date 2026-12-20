@@ -43,6 +43,14 @@ same way before it writes. Both commands list every entry that no longer
 matches, with its verse, path, offset, stored form and MAM's current form, and
 suggest a new address when exactly one other atom in the verse matches.
 
+[Phonetic MAM's change log](https://bdenckla.github.io/MAM-basics/phonetic-mam/change-log/)
+shows, release by release since 2026-12-12, each change to SDS's marks: a
+vocal or resting shewa, or a dagesh ḥazaq or another dot, at each letter. It
+says whether MAM's text, an entry, the rules or both made the change, shows the
+entries added, removed or changed, and gives the reason that a record in
+`provenance/` gives for the change, joined to it by the record's address and
+letter.
+
 The comparison of the sidecar with three printed editions, in
 [`sheva-dagesh-editions/`](../sheva-dagesh-editions/README.md), compares the
 sidecar's marks at the atoms of a full check of 2026-12-16 with Koren, the

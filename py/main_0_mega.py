@@ -205,6 +205,10 @@ def _run_phonetic_mam_render():
     main_phonetic_mam.almost_main(["render"])
 
 
+def _run_phonetic_mam_change_log():
+    main_phonetic_mam.almost_main(["change-log"])
+
+
 def _run_accgram_survey_meteg_before_stress():
     main_accgram.almost_main(["survey-meteg-before-stress"])
 
@@ -746,6 +750,17 @@ _STEPS = [
         " phonetic-mam site, the font's three notice and source files beside it in"
         " gh-pages/woff2/ and the shared gh-pages/font-sources/taamey-d-1.2/ package,"
         " which yeivin-itm-render also writes; runs in cloud",
+    ),
+    # Added 2026-12-20 by Ben's decision 312-1 A: Phonetic MAM's change log. It must come
+    # after diff-mpplus, whose change-log JSON it links into, and after
+    # phonetic-mam-export, whose release is the new side of unpinned-latest.
+    StepRecord(
+        "phonetic-mam-change-log",
+        _run_phonetic_mam_change_log,
+        "reads the stored boundaries in in/phonetic-mam-historical/, the tracked"
+        " Phonetic-MAM release, MAM-parsed plus, the source-shaped sidecar and its"
+        " provenance records, and MAM's change-log JSON; writes"
+        " gh-pages/phonetic-mam/change-log/; runs in cloud",
     ),
     StepRecord(
         "accgram-survey-meteg-before-stress",

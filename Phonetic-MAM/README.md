@@ -84,6 +84,22 @@ is transient computation metadata; it is not additional Scripture text or a
 new field in the public display schema. Calls without this annotation retain
 the ordinary final-U+05BD interpretation.
 
+## Change log
+
+[Phonetic MAM's change log](https://bdenckla.github.io/MAM-basics/phonetic-mam/change-log/)
+lists, release by release, each chanted word whose Hebrew or transcription
+changed, with its cause: MAM's text, the
+[sidecar](../Sheva-dagesh-sidecar/README.md), SDS's rules, or the code that makes
+the display. A word that changed with MAM's text links to its card in
+[MAM's change log](https://bdenckla.github.io/MAM-basics/MAM-with-doc/change-log/).
+A change to SDS's marks that leaves the display unchanged has a section of its
+own, and the reason that a record in the sidecar's `provenance/` gives for a
+change stands beside it. Phonetic MAM's releases are MAM's releases, by the same
+names. The log begins at 2026-12-12, when the Phonetic MAM exporter began taking
+its marks from the sidecar, and its unpinned-latest page compares the latest
+release's end with the current display and marks.
+`in/phonetic-mam-historical/README.md` describes the stored release boundaries.
+
 ## Commands
 
 Run the repository's `py/main_phonetic_mam.py` entry point from MAM-basics:
@@ -98,6 +114,12 @@ Run the repository's `py/main_phonetic_mam.py` entry point from MAM-basics:
   with its source support in `in/font-support/`; it writes
   `gh-pages/phonetic-mam/`, the font's notices beside it in `gh-pages/woff2/`
   and the shared font-source package in `gh-pages/font-sources/`
+- `change-log` writes the change log, `gh-pages/phonetic-mam/change-log/`, from
+  the stored release boundaries in `in/phonetic-mam-historical/`, this product's
+  display, MAM-parsed plus, the sidecar and its provenance records, and MAM's
+  change log; `--check` checks the tracked pages without writing, and
+  `--store "<name>"`, which `py/main_diff.py mpplus --pin` runs, stores HEAD as the
+  end of the named release
 - `check` validates all of Phonetic MAM and matches the source-shaped sidecar's
   entries against MAM without writing
 - `export-examples` regenerates `examples/display.json` from the private test-page fixtures

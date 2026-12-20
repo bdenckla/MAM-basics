@@ -32,7 +32,10 @@ a tracked copy differs.
 The --pin flag pins HEAD as the end of a new release with the given name, which
 it requires: it appends the release to releases.json, stores HEAD as a snapshot in
 MAM-parsed/historical/, regenerates the change log as --all does, and prints the
-paths to stage. It commits nothing, and run_pin lists what it refuses.
+paths to stage. It commits nothing, and run_pin lists what it refuses. Since Ben's
+decision 312-4 A of 2026-12-20, Phonetic MAM's releases are MAM's releases, so --pin
+also stores HEAD's Phonetic MAM display and SDS's marks in in/phonetic-mam-historical/
+and regenerates Phonetic MAM's change log, py/phonetic_mam/change_log.py.
 
 The --archive flag stores the MAM-basics commit that a boundary of releases.json
 names as a snapshot in MAM-parsed/historical/, so that generating the change log
@@ -459,10 +462,17 @@ def run_pin(name):
     that the appended line is the file's only change; when the name is taken or would
     overwrite another file of the change log; when MAM-parsed/plus/ has uncommitted
     changes; when the latest release's end is not a stored release; when HEAD's short
-    hash already begins a stored release's hash; or when the release would hold nothing,
+    hash already begins a stored release's hash; when the release would hold nothing,
     that is, when HEAD's MAM-parsed/plus/*.json blob ids are those of the latest
-    release's end.
+    release's end; or when Phonetic MAM could not store HEAD as the end of its release of
+    the same name (``phonetic_mam.change_log_store.refuse_unready_head``), as when Git
+    reports uncommitted changes under py/, MAM-parsed/plus/, Sheva-dagesh-sidecar/ or
+    Phonetic-MAM/data/. Once MAM's change log is written, the pin stores that Phonetic
+    MAM boundary and regenerates Phonetic MAM's change log, whose paths it lists too.
     """
+    from phonetic_mam import change_log as phonetic_change_log
+    from phonetic_mam import change_log_store as phonetic_store
+
     raw = Path(RELEASES_JSON).read_bytes()
     data = json.loads(raw.decode("utf-8"))
     if _releases_json_text(data).encode("utf-8") != raw:
@@ -501,6 +511,12 @@ def run_pin(name):
             f" release {latest['name']}, holds, so a release ending at HEAD would hold"
             " nothing"
         )
+    # Phonetic MAM's release of the same name ends at HEAD too (Ben's 312-4 A): refuse
+    # before writing anything if HEAD's display or marks could not be stored.
+    try:
+        phonetic_store.refuse_unready_head(name)
+    except phonetic_store.SnapshotError as error:
+        raise SystemExit(f"--pin {name!r}: {error}") from error
     mpplus_archive.archive_boundary(new, head)
     data["releases"].append({"old": old, "new": new, "name": name})
     with open(RELEASES_JSON, "w", encoding="utf-8", newline="") as out_fp:
@@ -509,6 +525,8 @@ def run_pin(name):
     mpplus_revisions.resolve.cache_clear()
     release_info = run_all()
     count = next(info["count"] for info in release_info if info["name"] == name)
+    # After MAM's change log, whose new <name>.json the Phonetic MAM log links into.
+    phonetic_written = phonetic_change_log.store_and_regenerate(name)
     change_log = Path(CHANGE_LOG_DIR)
     written = (
         Path(RELEASES_JSON),
@@ -520,6 +538,7 @@ def run_pin(name):
         change_log / "unpinned-latest.json",
         change_log / "contributors.html",
         change_log / "index.html",
+        *phonetic_written,
     )
     print(f"Pinned release {name}, {old} to {new}, with {count} changes.")
     print("Nothing is committed. Review the diff, then stage:")

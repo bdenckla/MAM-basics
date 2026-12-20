@@ -12,6 +12,11 @@ Subcommands:
         Generate disposable SDS golden cases for public inputs.
     export-examples
         Regenerate the example display from the private test-page fixtures.
+    change-log
+        Regenerate Phonetic MAM's change log, gh-pages/phonetic-mam/change-log/, from
+        the stored boundaries in in/phonetic-mam-historical/ and the current tree.
+        --check fails if a tracked file of it is stale; --store NAME stores HEAD as the
+        end of MAM's release NAME first, which py/main_diff.py mpplus --pin does itself.
     compute
         Serve transient, versioned NDJSON computations on stdin and stdout.
 """
@@ -54,6 +59,18 @@ def build_parser():
     )
     _golden_arguments(commands)
     commands.add_parser("export-examples", help="Export the maintained example display")
+    change_log = commands.add_parser(
+        "change-log", help="Regenerate Phonetic MAM's change log"
+    )
+    mode = change_log.add_mutually_exclusive_group()
+    mode.add_argument(
+        "--check", action="store_true", help="Fail if a tracked file of it is stale"
+    )
+    mode.add_argument(
+        "--store",
+        metavar="NAME",
+        help="Store HEAD as the end of MAM's release NAME, then regenerate",
+    )
     commands.add_parser(
         "compute", help="Serve transient NDJSON computations on stdin/stdout"
     )
@@ -99,6 +116,14 @@ def almost_main(argv=None):
         from phonetic_mam.private_source import export_examples
 
         return export_examples()
+    if args.command == "change-log":
+        from phonetic_mam import change_log
+
+        if args.check:
+            return change_log.check_all()
+        if args.store is not None:
+            return change_log.store_and_regenerate(args.store)
+        return change_log.run_all()
     raise ValueError("unknown Phonetic MAM operation")
 
 

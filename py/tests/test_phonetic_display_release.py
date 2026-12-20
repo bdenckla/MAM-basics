@@ -6,6 +6,7 @@ from lxml import html
 
 from mb_cmn import bib_locales, paths
 from phonetic_mam import (
+    change_log,
     display_corrections,
     display_schema,
     example_display,
@@ -23,9 +24,11 @@ def test_complete_release_and_display_corrections():
 def test_unified_site_controls_and_public_output_boundary():
     site = paths.gh_pages_dir() / "phonetic-mam"
     pages = list(site.rglob("*.html"))
-    # The site's pages are exactly those the renderer names, so that a stale page,
-    # which publication.render never deletes, fails too.
+    # The site's pages are exactly those the renderer and the change log name, so that a
+    # stale page, which publication.render never deletes, fails too.
     expected = {"index.html", *example_display.PAGE_NAMES}
+    change_log_pages = {f"change-log/{name}" for name in change_log.page_names()}
+    expected.update(change_log_pages)
     for book in release.iter_books():
         stem = renderer._book_stem(book["book"])
         expected.add(f"tnkh/{stem}.html")
@@ -41,7 +44,11 @@ def test_unified_site_controls_and_public_output_boundary():
         document = html.fromstring(text)
         ids = document.xpath("//@id")
         assert len(ids) == len(set(ids)), path
+        # Neither the examples nor the change log, which shows both pronunciations side by
+        # side, has the pronunciation controls.
         if path.name in example_display.PAGE_NAMES:
+            continue
+        if path.relative_to(site).as_posix() in change_log_pages:
             continue
         assert [
             value.strip() for value in document.xpath("//fieldset/legend/text()")

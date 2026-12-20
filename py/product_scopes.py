@@ -174,6 +174,7 @@ _MEGA_WRAPPER_DELEGATES = {
     "_run_accgram_survey_meteg_before_stress": "py/main_accgram.py",
     "_run_phonetic_mam_export": "py/main_phonetic_mam.py",
     "_run_phonetic_mam_render": "py/main_phonetic_mam.py",
+    "_run_phonetic_mam_change_log": "py/main_phonetic_mam.py",
     "_run_yeivin_itm_survey_meteg_claims": "py/main_yeivin_itm.py",
     "_run_yeivin_itm_render": "py/main_yeivin_itm.py",
     "_run_accgram_test_fixes": "py/main_accgram.py",

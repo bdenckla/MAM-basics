@@ -68,7 +68,12 @@ MAM-basics root:
 The command appends `{"old": <the latest release's end>, "new": <HEAD's
 7-character hash>, "name": <name>}` to `releases.json`, writes HEAD's snapshot
 and manifest entry, regenerates the change log, and prints the paths to stage.
-It commits nothing. The name is required and never derived: the earlier names
+It also closes Phonetic MAM's release of the same name, by Ben's decision of
+2026-12-20, 312-4 A: it stores HEAD's Phonetic MAM snapshot in
+`in/phonetic-mam-historical/` and regenerates Phonetic MAM's change log, and it
+refuses, before writing anything, when Git reports an uncommitted change to that
+snapshot's inputs; [that store's README](../../in/phonetic-mam-historical/README.md)
+says which. It commits nothing. The name is required and never derived: the earlier names
 begin with their end commit's New York date, but release 2026-09-17 ends at a
 commit dated 2026-09-16. The command refuses uncommitted changes under
 `MAM-parsed/plus/`, a name already in `releases.json`, a release whose
