@@ -345,8 +345,9 @@ _QAMATS_NOTES = {
     ),
     ("samekh", "follows"): (
         "MAM’s data has this atom in two variants, and they differ at this letter. The"
-        " edition has the samekh variant’s qamats gadol, as the Simanim editions usually do,"
-        " so the row compares the samekh variant (decision 307-5 C)."
+        " edition has the samekh variant’s qamats gadol, as the Simanim Tanakh and the"
+        " Simanim Tiqqun usually do, so the row compares the samekh variant (decision"
+        " 307-5 C)."
     ),
     ("samekh", "against"): (
         "MAM’s data has this atom in two variants, and they differ at this letter. The"
@@ -360,8 +361,8 @@ _QAMATS_NOTES = {
     ),
     ("samekh", None): (
         "MAM’s data has this atom in two variants, and both have the sidecar’s mark at this"
-        " letter, so the row compares the samekh variant, which the Simanim editions"
-        " usually have (decision 307-5 C)."
+        " letter, so the row compares the samekh variant, which the Simanim Tanakh and the"
+        " Simanim Tiqqun usually have (decision 307-5 C)."
     ),
 }
 # MAM's qamats template, as its wikitext has it.
@@ -1136,8 +1137,8 @@ outcome says where a later check, or a later change to the sidecar, changed it.<
 <p>MAM’s data has some atoms in its qamats template, <bdi>{escape(_TEMPLATE)}</bdi>, in two
 variants: a dalet variant, by the rules of grammar, with a qamats qatan, and a samekh
 variant, by the Sephardic system, with a qamats gadol on the same letter. Koren usually has
-the dalet variant’s qamats, and the Simanim editions the samekh variant’s: that is each
-edition’s pattern. At {letters} letters the two variants differ in the shewa compared here,
+the dalet variant’s qamats, and the Simanim Tanakh and the Simanim Tiqqun the samekh
+variant’s: that is each edition’s pattern. At {letters} letters the two variants differ in the shewa compared here,
 resting in the dalet variant and vocal in the samekh variant. There a row compares the
 variant whose qamats Codex found on the scan, without being told the sidecar’s, and the
 label beside MAM’s atom names that variant. The Qamats pattern menu picks the rows where that
@@ -1468,12 +1469,14 @@ variant, by the Sephardic system, with a qamats gadol on the same letter. In the
 the two variants differ at {letters} letters in the shewa compared, resting in the dalet
 variant, by SDS’s rules, and vocal in the samekh variant, by the sidecar’s entry. The check
 took its sites from the sidecar’s entries, so it compared every edition there with the
-samekh variant.</p>
+samekh variant. At every other letter of the template’s atoms the two variants have the same
+shewa and the same dagesh, as the sidecar has them, and the comparison compares no qamats, so
+there it cannot tell which variant an edition has.</p>
 <p>Ben decided on 2026-12-20 that the comparison be charitable: at each of those letters a
 row compares the variant whose qamats the edition has, as Codex, an AI agent, found it on the
 scan, without being told the sidecar’s (decision 307-5 C). Koren usually has the dalet
-variant’s qamats and the two Simanim editions the samekh variant’s: that is each edition’s
-pattern. For the rows where an edition strays from its pattern, and agrees only by charity,
+variant’s qamats and the Simanim Tanakh and the Simanim Tiqqun the samekh variant’s: that is
+each edition’s pattern. For the rows where an edition strays from its pattern, and agrees only by charity,
 he asked for “a filter plus a separate page”. This is the page; the filter is the
 comparison’s Qamats pattern menu, as in
 <a href="{_FNAME}?pattern=against&amp;images=show&amp;columns=all">against the pattern</a>

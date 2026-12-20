@@ -258,7 +258,7 @@ are part of the published site.
     filter plus a separate page)". So at each of the 12 letters a row compares the variant
     whose qamats the edition has, and `qamats_pattern` says whether that variant follows the
     edition's pattern, the dalet variant in Koren and the samekh variant in the Simanim
-    editions, or is against it. The filter is the Qamats pattern menu, beside the Outcome
+    Tanakh and the Simanim Tiqqun, or is against it. The filter is the Qamats pattern menu, beside the Outcome
     menu rather than a split of it; the separate page is `qamats-variants.html`. Koren's 6
     rows at those letters that compared the samekh variant compare the dalet variant and
     agree in the same notation; the Simanim Tanakh's row at Ezra 5:8 compares the samekh
