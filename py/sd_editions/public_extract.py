@@ -106,7 +106,21 @@ each kept apart from ``analysis.json``:
   adjustment decision-319-2, places from the check's run, ``results.json``, and crops: each
   agrees in the same notation, but only against Koren's pattern. That makes 1,527 rows.
   Each changed atom is checked against MAM's data and the live sidecar, and each answer of
-  Codex's against ``qamats-size-307-6/``.
+  Codex's against ``qamats-size-307-6/``. Session 320 extended the record by three more
+  answers of Ben's of 2026-12-20 (``comparison_page`` gives his words). By 307-6 A, Codex
+  checked, blind, the size of the qamats before the shewa at the comparison's other rows
+  where the sidecar has a vocal shewa after a qamats gadol in MAM's data and the edition a
+  resting one, and the flags give Jeremiah 37:1's reason to the 8 rows where it found a
+  qamats qatan: Koren's and the Simanim Tanakh's at 1 Chronicles 23:6 and 24:3, and
+  Koren's at 1 Chronicles 2:53 and 4:2, Isaiah 38:14 and Psalms 9:14. By 320-2 A, Koren's
+  3 rows where it found a pataḥ there, at Ezra 4:9, Nehemiah 12:22 and Daniel 6:29, take a
+  reason of their own, that the edition's resting shewa follows from its pataḥ; at Daniel
+  6:29 the flag stands beside the adjustment marginal-qere. And the record's notes give 9
+  rows ``notes``, as Ben asked, which tie each to rows like it or say what MAM's
+  documentation note at its atom says; each claim that a note makes of MAM's data or of
+  another row is checked (``_check_claim``), so that a change to an atom that a note names
+  raises. Psalms 9:14's 2 rows also give ``doc_note``, MAM's documentation note at the
+  atom, from MAM's data, which the record does not copy.
 
 ``export`` applies the twelve, checking each change against the state it changes, and
 writes one row for each site that stays into ``sheva-dagesh-editions/sites.json``, a study
@@ -221,9 +235,19 @@ QAMATS_QATAN_BEFORE = (
     " gadol, and the shewa's letter has no dagesh ḥazaq. The edition's qamats qatan and its"
     " resting shewa go together, as MAM's qamats gadol and the sidecar's vocal shewa do."
 )
+# Session 320's wording of decision 320-2 A's reason.  Ben's words of 2026-12-20 allow it to
+# say "follows from", as the qamats qatan's reason does not: "here with patax we can view the
+# vowel as fixed (since unlike qq vs qg, patax vs qamats is a manuscript distinction)"
+# (sheva-dagesh-editions/README.md quotes his words exactly).
+PATAH_BEFORE = (
+    "the edition has a pataḥ on the letter before, where MAM's data has a qamats gadol, and"
+    " the shewa's letter has no dagesh ḥazaq. The edition's resting shewa follows from its"
+    " pataḥ, as the sidecar's vocal shewa does from MAM's qamats gadol."
+)
 # Each reason that qamats-304/outcomes.json or the flags of qamats-variants-319/outcomes.json
-# give for a difference that another difference codetermines, and the extract's wording.
-DIFFERS_BECAUSE = {"qamats": QAMATS_QATAN_BEFORE}
+# give for a difference that another difference codetermines, or that follows from another
+# difference, and the extract's wording.
+DIFFERS_BECAUSE = {"qamats": QAMATS_QATAN_BEFORE, "patah": PATAH_BEFORE}
 
 # What a later record did to a site; the page's generator says each in prose.
 TURNED_CONFIRMED = "turned-confirmed"
@@ -252,8 +276,23 @@ DECISION_319_2 = "decision-319-2"
 # flagged_by: 304-4 C in qamats-304/outcomes.json, and those that the flags of
 # qamats-variants-319/outcomes.json may name.
 DECISION_307_5 = "decision-307-5"
-FLAGGED_BY = {"304-4 C": DECISION_304_4, "307-5 C": DECISION_307_5}
-QAMATS_FLAGGED_BY = ("307-5 C",)
+DECISION_307_6 = "decision-307-6"
+DECISION_320_2 = "decision-320-2"
+FLAGGED_BY = {
+    "304-4 C": DECISION_304_4,
+    "307-5 C": DECISION_307_5,
+    "307-6 A": DECISION_307_6,
+    "320-2 A": DECISION_320_2,
+}
+# Each reason that a flag of qamats-variants-319/outcomes.json may give, the decisions that
+# may give it, and what the flag says the edition has on the letter before, where MAM's
+# data has a qamats gadol, with Codex's answer there in qamats-size-307-6/.  Codex's prompt
+# (prompt-codex.md) offered it qamats gadol, qamats qatan or "other", which is "a vowel that
+# is neither, such as a ḥataf qamats or a pataḥ: say which in `note`", so at a pataḥ its
+# note must say CODEX_PATAH.
+QAMATS_FLAGGED_BY = {"qamats": ("307-5 C", "307-6 A"), "patah": ("320-2 A",)}
+FLAG_VOWELS = {"qamats": ("qamats qatan", "qamats qatan"), "patah": ("patah", "other")}
+CODEX_PATAH = "has a patah."
 # The adjustments of a site whose atom a review found off the locator's box.
 REVIEW_FOUND_BY = (REVIEW_FOUND, DECISION_296_6)
 # The adjustments of an incomparable site.
@@ -334,7 +373,45 @@ FOLLOWS, AGAINST, NEITHER = "follows", "against", "neither"
 # The decisions of the twelfth record's variants: by 319-2 A a line adds a row.
 QAMATS_VARIANT_DECISIONS = ("307-5 C", "307-8", "319-2 A")
 ADDED_BY = "319-2 A"
-QAMATS_VARIANT_ROWS, QAMATS_ADDED_ROWS, QAMATS_FLAGS = 16, 6, 2
+# The record's lines: its variants, the rows they add, its flags (2 by 307-5 C, 8 by 307-6 A
+# and 3 by 320-2 A), its notes, and the notes that give MAM's documentation note.
+QAMATS_VARIANT_ROWS, QAMATS_ADDED_ROWS, QAMATS_FLAGS = 16, 6, 13
+QAMATS_NOTES, QAMATS_DOC_NOTES = 9, 2
+# The fields of a line of the record's notes.
+NOTE_FIELDS = {
+    "id",
+    "edition",
+    "verse",
+    "atom",
+    "letter_number",
+    "letter",
+    "mark",
+    "note",
+    "doc_note",
+    "claims",
+}
+# What a note's claim may be, each with its fields, checked by _check_claim: a meteg on the
+# letter with the qamats gadol of MAM's atom at a place; MAM's atom at a place, which is the
+# row's own but for its meteg marks, or but for an accent; MAM's atom at a place, with its
+# points but not its accents, with a qamats qatan on a letter; a row with decision 304-4
+# C's, 307-5 C's or 307-6 A's reason, that the edition has a qamats qatan and a resting
+# shewa; and words that MAM's documentation note at the row's atom has.
+NOTE_CLAIMS = {
+    "meteg": ("verse", "atom", "letter_number"),
+    "same word": ("verse", "atom"),
+    "accent": ("verse", "atom", "here", "there"),
+    "qamats qatan": ("verse", "atom", "word", "letter_number"),
+    "flagged": ("id", "edition", "letter_number"),
+    "documentation note": ("says",),
+}
+# The accents that an accent claim may name.
+NOTE_ACCENTS = {
+    "merkha": "\N{HEBREW ACCENT MERKHA}",
+    "munaḥ": "\N{HEBREW ACCENT MUNAH}",
+}
+# MAM's template of a documentation note: its parameter 1 holds the text, and its parameter
+# 2 the note.
+DOC_NOTE_TEMPLATE = "נוסח"
 # The rows whose crop stays, or is cut, whatever their outcome: those at the 12 letters.
 CROPPED_PATTERNS = (FOLLOWS, AGAINST)
 SIDECAR_CHANGES = "sidecar-changes-311/outcomes.json"
@@ -472,6 +549,8 @@ def _base_rows(folder):
                 "qamats_atom": None,
                 "qamats_variants": None,
                 "qamats_pattern": None,
+                "notes": None,
+                "doc_note": None,
                 "_full_check_mark": site["mark"],
                 "_upside_down": site["upside_down_page"],
                 "_margin": None,
@@ -895,6 +974,7 @@ def _apply_koren_atoms_301(rows_by_key, folder):
 
 _QAMATS = "\N{HEBREW POINT QAMATS}"
 _QAMATS_QATAN = "\N{HEBREW POINT QAMATS QATAN}"
+_METEG = "\N{HEBREW POINT METEG}"
 # The letter that qamats-304/outcomes.json names as having the qamats.
 _QAMATS_LETTERS = {"kaf": "\N{HEBREW LETTER KAF}"}
 
@@ -943,7 +1023,7 @@ def _apply_qamats_304(rows_by_key, folder):
         _expect(row, "edition_has", "resting", record)
         if site["outcome"] != DIFFERS or site["edition_has"] != row["edition_has"]:
             raise ValueError(f"{record}: {key}: an outcome or a mark changed")
-        if site["differs_because"] not in DIFFERS_BECAUSE:
+        if site["differs_because"] != "qamats":
             raise ValueError(
                 f"{record}: {key}: unknown reason {site['differs_because']!r}"
             )
@@ -1421,6 +1501,8 @@ def _added_row(line, key, words, run, rows_by_key, tiles, record):
         "qamats_atom": None,
         "qamats_variants": None,
         "qamats_pattern": None,
+        "notes": None,
+        "doc_note": None,
         "_full_check_mark": "shewa",
         "_upside_down": False,
         "_margin": None,
@@ -1432,8 +1514,9 @@ def _added_row(line, key, words, run, rows_by_key, tiles, record):
 def _apply_qamats_variants(rows, rows_by_key, folder):
     """qamats-variants-319/outcomes.json: decisions 307-5 C, 307-8 and 319-2 A, the
     variants of MAM's qamats template that each row at the template's atoms compares, the
-    rows that 319-2 A adds, and the rows whose shewa a qamats size codetermines.  Return the
-    rows, with the added ones.
+    rows that 319-2 A adds, the rows whose shewa a qamats size codetermines or follows from
+    a pataḥ (decisions 307-5 C, 307-6 A and 320-2 A), and the notes that session 320 gives
+    some rows.  Return the rows, with the added ones.
 
     Each line of the record's variants is checked against the state it changes and against
     what it rests on: the row's state before, as the earlier records leave it; MAM's two
@@ -1445,7 +1528,8 @@ def _apply_qamats_variants(rows, rows_by_key, folder):
     and its pattern is NEITHER; where they agree with the edition, the row compares the
     edition's pattern, with no pattern.  A row at an atom whose variants differ with no line
     raises, as does a line at any other atom.  Each flag gives a row the reason that its
-    shewa differs, with the decision in flagged_by, beside whatever adjustment it has.
+    shewa differs, with the decision in flagged_by, beside whatever adjustment it has
+    (_apply_qamats_flags), and each note gives a row a note (_apply_qamats_notes).
     """
     record = QAMATS_VARIANTS
     doc = _load(folder, record)
@@ -1454,6 +1538,7 @@ def _apply_qamats_variants(rows, rows_by_key, folder):
     tiles = {t["tile"]: t for t in _load(folder, QAMATS_SIZE)["tiles"]}
     for tile in _load(folder, QAMATS_SIZE_TILES)["tiles"]:
         tiles[tile["tile"]]["where"] = tile["where"]
+        tiles[tile["tile"]]["letters"] = tile["letters"]
     lines = doc["variants"]
     if len(lines) != QAMATS_VARIANT_ROWS:
         raise ValueError(f"{record}: not {QAMATS_VARIANT_ROWS} variants")
@@ -1497,7 +1582,8 @@ def _apply_qamats_variants(rows, rows_by_key, folder):
     verses = {place[:3] for place in places} | {
         (r["book"], r["chapter"], r["verse"]) for r in rows
     }
-    templates = _template_variants(word_locator.Texts(), verses)
+    texts = word_locator.Texts()
+    templates = _template_variants(texts, verses)
     at_templates = {
         key
         for key, r in rows_by_key.items()
@@ -1579,15 +1665,18 @@ def _apply_qamats_variants(rows, rows_by_key, folder):
     for row in added:
         rows_by_key[_site_key(row)] = row
     _apply_qamats_flags(doc["flags"], rows_by_key, tiles, record)
+    _apply_qamats_notes(doc["notes"], rows_by_key, texts, record)
     return rows + added
 
 
 def _apply_qamats_flags(lines, rows_by_key, tiles, record):
     """The twelfth record's flags: each gives a row whose shewa differs, the sidecar's vocal
-    and the edition's resting, the reason that the edition has a qamats qatan on the letter
-    before, where MAM's data has a qamats gadol, as Codex found it in qamats-size-307-6/,
-    and the shewa's letter has no dagesh ḥazaq.  The flag's decision goes in flagged_by;
-    the row keeps its adjustment."""
+    and the edition's resting, a reason in what the edition has on the letter before, where
+    MAM's data has a qamats gadol and the shewa's letter has no dagesh ḥazaq, as Codex found
+    it in qamats-size-307-6/.  By the reason qamats (decisions 307-5 C and 307-6 A), the
+    edition has a qamats qatan there; by the reason patah (decision 320-2 A), a pataḥ,
+    where Codex answered "other" and its note says so (FLAG_VOWELS).  The flag's decision
+    goes in flagged_by; the row keeps its adjustment."""
     if len(lines) != QAMATS_FLAGS:
         raise ValueError(f"{record}: not {QAMATS_FLAGS} flags")
     for line in lines:
@@ -1600,8 +1689,9 @@ def _apply_qamats_flags(lines, rows_by_key, tiles, record):
             raise ValueError(f"{record}: {key}: {line['verse']!r}, not {verse!r}")
         _expect(row, "atom", line["atom"], record)
         _expect(row, "letter", line["letter"], record)
-        if line["decision"] not in QAMATS_FLAGGED_BY or line["reason"] not in (
-            DIFFERS_BECAUSE
+        reason = line["reason"]
+        if reason not in QAMATS_FLAGGED_BY or (
+            line["decision"] not in QAMATS_FLAGGED_BY[reason]
         ):
             raise ValueError(f"{record}: {key}: an unknown decision or reason")
         before = line["before"]
@@ -1613,14 +1703,26 @@ def _apply_qamats_flags(lines, rows_by_key, tiles, record):
         _expect(row, "flagged_by", None, record)
         tile = _check_tile(tiles, line, key, record)
         qamats = line["qamats"]
+        edition_has, codex_has = FLAG_VOWELS[reason]
         if (
             qamats["letter_number"] != tile["qamats_letter"]
+            or qamats["mam_has"] != tile["mam_has"]
             or (qamats["mam_has"], qamats["edition_has"])
-            != (tile["mam_has"], tile["codex"]["qamats"])
-            or (qamats["mam_has"], qamats["edition_has"])
-            != ("qamats gadol", "qamats qatan")
+            != ("qamats gadol", edition_has)
+            or tile["codex"]["qamats"] != codex_has
         ):
             raise ValueError(f"{record}: {key}: unknown qamats {qamats!r}")
+        if reason == "patah" and CODEX_PATAH not in tile["codex"]["note"]:
+            raise ValueError(f"{record}: {key}: Codex's note names no pataḥ")
+        # The letters that the tile's bars marked, by qamats-size-307-6/selection.json.
+        letters = [
+            f"{qamats['letter_number']} ({qamats['letter']})",
+            f"{row['letter_number']} ({row['letter']})",
+        ]
+        if tile["letters"] != letters:
+            raise ValueError(
+                f"{record}: {key}: tile {line['tile']} marks other letters"
+            )
         n = row["letter_number"] - 1
         atoms = [row["word"]]
         if row["qamats_atom"] == BOTH:
@@ -1637,6 +1739,221 @@ def _apply_qamats_flags(lines, rows_by_key, tiles, record):
             differs_because=DIFFERS_BECAUSE[line["reason"]],
             flagged_by=FLAGGED_BY[line["decision"]],
         )
+
+
+def _apply_qamats_notes(lines, rows_by_key, texts, record):
+    """The twelfth record's notes, which Ben asked session 320 for on 2026-12-20: each gives
+    a row a note, which joins its notes, and, where the line's doc_note is true, MAM's
+    documentation note at the row's atom, from MAM's data (_doc_note), which the record
+    does not copy.
+
+    The row's atom must be MAM's atom at its place as MAM's data has it now, its points
+    and its meteg marks but not its accents, and each claim that the note makes of MAM's
+    data or of another row is checked by its kind (NOTE_CLAIMS, _check_claim), so that a
+    change to an atom or a row that a note names raises here.  Notes come after the flags,
+    since a note may cite a row's flag."""
+    if len(lines) != QAMATS_NOTES:
+        raise ValueError(f"{record}: not {QAMATS_NOTES} notes")
+    verses = {}
+
+    def atom_at(place, where):
+        """MAM's atom at place, (book, chapter, verse, atom), with its accents, the paths
+        of its fragments in the raw verse, that verse, and whether the atom is the verse's
+        last."""
+        if place[:3] not in verses:
+            verses[place[:3]] = _verse_atoms(texts, place[:3])
+        source, atoms = verses[place[:3]]
+        found = atoms.get(place[3], [])
+        # No note here is at an atom that MAM's data holds in two parameters.
+        if len(found) != 1:
+            raise ValueError(f"{where}: {len(found)} atoms of MAM's at {place}")
+        text, paths = found[0]
+        return text, paths, source, place[3] == max(atoms)
+
+    for line in lines:
+        key = line["id"], line["edition"], line["letter_number"], line["mark"]
+        where = f"{record}: {key}"
+        if set(line) != NOTE_FIELDS:
+            raise ValueError(f"{where}: a note's fields are not {sorted(NOTE_FIELDS)}")
+        if key not in rows_by_key:
+            raise ValueError(f"{where}: not a row the comparison keeps")
+        row = rows_by_key[key]
+        place = _record_place(line["verse"], line["atom"], where)
+        if place != (row["book"], row["chapter"], row["verse"], row["atom"]):
+            raise ValueError(f"{where}: {line['verse']!r}, atom {line['atom']}")
+        _expect(row, "letter", line["letter"], record)
+        if row["qamats_atom"] is not None:
+            raise ValueError(f"{where}: a note at an atom of the qamats template")
+        text, paths, source, _ = atom_at(place, where)
+        if sds.reduce_form(text) != row["word"]:
+            raise ValueError(f"{where}: MAM's atom is {text!r} now")
+        note = line["note"]
+        if (
+            not isinstance(note, str)
+            or not note
+            or not isinstance(line["doc_note"], bool)
+        ):
+            raise ValueError(
+                f"{where}: no note, or a doc_note that is not true or false"
+            )
+        if line["doc_note"]:
+            if row["doc_note"] is not None:
+                raise ValueError(f"{where}: two documentation notes")
+            row["doc_note"] = _doc_note(source, paths, where)
+        if not line["claims"]:
+            raise ValueError(f"{where}: a note that makes no claim")
+        for claim in line["claims"]:
+            _check_claim(claim, row, text, note, atom_at, rows_by_key, where)
+        row["notes"] = [*(row["notes"] or ()), note]
+    noted = [r for r in rows_by_key.values() if r["notes"] is not None]
+    documented = [r for r in rows_by_key.values() if r["doc_note"] is not None]
+    if (len(noted), len(documented)) != (QAMATS_NOTES, QAMATS_DOC_NOTES):
+        raise ValueError(
+            f"{record}: {len(noted)} rows with notes, {len(documented)} with MAM's"
+            " documentation note"
+        )
+
+
+def _record_place(verse, atom, where):
+    """A record's verse, as "1Chronicles 2:54", and atom, as a place in MAM's data:
+    (book, chapter, verse, atom)."""
+    book, _, numbers = verse.rpartition(" ")
+    chapter, _, number = numbers.partition(":")
+    if (
+        book not in bib_locales.ALL_BK39_IDS
+        or not chapter.isdigit()
+        or not number.isdigit()
+        or type(atom) is not int
+    ):
+        raise ValueError(f"{where}: an unknown place {verse!r}, atom {atom!r}")
+    return book, int(chapter), int(number), atom
+
+
+def _verse_atoms(texts, verse):
+    """MAM's atoms in a verse, (book, chapter, verse), each with its accents, by its
+    number in the verse, as sample.atom_number numbers it: the raw verse, and, for each
+    number, each atom there, one for each parameter that holds it, with the paths of its
+    fragments in the raw verse."""
+    book, chapter, number = verse
+    source = texts.source_rows(book)[chapter, number]
+    found, _ = sds._source_atoms(source)
+    atoms = defaultdict(list)
+    for (path, offset), fragments, text in found:
+        entry = {
+            "book": book,
+            "chapter": chapter,
+            "verse": number,
+            "path": list(path),
+            "offset": offset,
+            "form": text,
+        }
+        atom, why = sample.atom_number(texts, entry)
+        if why:
+            raise ValueError(f"{book} {chapter}:{number} path {path}: {why}")
+        atoms[atom].append((text, [fragment.path for fragment in fragments]))
+    return source, atoms
+
+
+def _doc_note(source, paths, where):
+    """MAM's documentation note at an atom: parameter 2 of the one documentation-note
+    template (DOC_NOTE_TEMPLATE) whose parameter 1 holds every fragment of the atom, at
+    paths in the raw verse, source.  This exporter takes only a note that is one string,
+    in MAM-normal mark order; any other shape raises, as does an atom with no such note.
+    """
+    holders = []
+    for path in paths:
+        here = set()
+        for k in range(len(path) - 1):
+            if path[k : k + 2] != ("tmpl_params", "1"):
+                continue
+            node = source
+            for part in path[:k]:
+                node = node[part]
+            if isinstance(node, dict) and node.get("tmpl_name") == DOC_NOTE_TEMPLATE:
+                here.add(path[:k])
+        holders.append(here)
+    if (
+        not holders
+        or any(here != holders[0] for here in holders)
+        or (len(holders[0]) != 1)
+    ):
+        raise ValueError(f"{where}: no one documentation note holds the atom")
+    [path] = holders[0]
+    node = source
+    for part in path:
+        node = node[part]
+    note = node["tmpl_params"]["2"]
+    if isinstance(note, list) and len(note) == 1:
+        note = note[0]
+    if not isinstance(note, str) or not note:
+        raise ValueError(f"{where}: a documentation note that is not one string")
+    if not uni_denorm.has_std_mark_order(note):
+        raise ValueError(f"{where}: a documentation note not in MAM-normal mark order")
+    return note
+
+
+def _check_claim(claim, row, text, note, atom_at, rows_by_key, where):
+    """One claim of a note at row, whose atom with its accents is text, against MAM's data
+    or the comparison's rows, by its kind (NOTE_CLAIMS); an unknown kind or field raises.
+    """
+    kind = claim.get("claim")
+    if kind not in NOTE_CLAIMS or set(claim) != {"claim", *NOTE_CLAIMS[kind]}:
+        raise ValueError(f"{where}: an unknown claim {claim!r}")
+    if kind == "flagged":
+        other = claim["id"], claim["edition"], claim["letter_number"], "shewa"
+        if other not in rows_by_key or (
+            rows_by_key[other]["differs_because"] != QAMATS_QATAN_BEFORE
+        ):
+            raise ValueError(f"{where}: {other} has no qamats qatan and resting shewa")
+        return
+    if kind == "documentation note":
+        if row["doc_note"] is None or not all(
+            isinstance(words, str) and words and words in row["doc_note"]
+            for words in claim["says"]
+        ):
+            raise ValueError(f"{where}: MAM's documentation note does not say that")
+        return
+    place = _record_place(claim["verse"], claim["atom"], where)
+    there, _, _, last = atom_at(place, where)
+    if kind == "meteg":
+        clusters = _letters(there)
+        n = claim["letter_number"]
+        if not 0 < n <= len(clusters) or not (
+            _METEG in clusters[n - 1]
+            and _QAMATS in clusters[n - 1]
+            and _QAMATS_QATAN not in clusters[n - 1]
+        ):
+            raise ValueError(f"{where}: no meteg with a qamats gadol in {there!r}")
+        # In the verse's last atom, the last U+05BD is its silluq, not a meteg.
+        if last and not any(_METEG in cluster for cluster in clusters[n:]):
+            raise ValueError(f"{where}: the silluq, not a meteg, in {there!r}")
+    elif kind == "same word":
+        if place[:3] == (row["book"], row["chapter"], row["verse"]) or (
+            sds.reduce_form(there).replace(_METEG, "")
+            != row["word"].replace(_METEG, "")
+        ):
+            raise ValueError(f"{where}: {there!r} is not the row's atom")
+    elif kind == "accent":
+        here, other = (NOTE_ACCENTS.get(claim[side]) for side in ("here", "there"))
+        if (
+            here is None
+            or other is None
+            or text.count(here) != 1
+            or there != text.replace(here, other)
+        ):
+            raise ValueError(f"{where}: {there!r} is not {text!r} but for an accent")
+    elif kind == "qamats qatan":
+        word, n = claim["word"], claim["letter_number"]
+        clusters = _letters(word)
+        if (
+            sds.reduce_form(there) != word
+            or word not in note
+            or not 0 < n <= len(clusters)
+            or _QAMATS_QATAN not in clusters[n - 1]
+        ):
+            raise ValueError(f"{where}: MAM's data has {there!r}, not {word!r}")
+    else:
+        raise ValueError(f"{where}: no check for the claim {kind!r}")
 
 
 # The runs of the locator whose tiles Codex looked at: the confirmation's, the turned pages',
@@ -1843,6 +2160,8 @@ FIELDS = (
     "differs_because",
     "flagged_by",
     "adjustment",
+    "notes",
+    "doc_note",
     "crop",
 )
 
@@ -1860,8 +2179,11 @@ DESCRIPTION = (
     " text cannot be compared with MAM's atom, the outcome is incomparable, and the row"
     " gives the reason and no mark of the edition's. Where another difference between the"
     " edition and MAM's atom codetermines the edition's shewa, such as a qamats qatan where"
-    " MAM's data has a qamats gadol, the outcome is still differs, and differs_because"
-    " gives the reason. Where MAM's data holds the atom in its qamats template, in two"
+    " MAM's data has a qamats gadol, or the edition's shewa follows from one, such as a"
+    " pataḥ where MAM's data has a qamats gadol, the outcome is still differs, and"
+    " differs_because gives the reason. A few rows have notes, and two of them also have"
+    " MAM's documentation note at their atom, in doc_note. Where MAM's data holds the atom"
+    " in its qamats template, in two"
     " variants that differ, qamats_variants gives both, qamats_atom the one or both that the"
     " row compares, by the twelfth record, and qamats_pattern whether that is the edition's"
     " usual variant. Written by"
@@ -1958,7 +2280,8 @@ VOCABULARY = {
         AGREES: "a dagesh where the edition has the sidecar's dagesh",
         DIFFERS: (
             "any other combination of the two marks; where another difference between the"
-            " edition and MAM's atom codetermines it, differs_because says which"
+            " edition and MAM's atom codetermines the edition's mark, or the mark follows"
+            " from one, differs_because says which"
         ),
         UNDETERMINED: "what the edition has is not known",
         INCOMPARABLE: (
@@ -1996,6 +2319,16 @@ VOCABULARY = {
         DECISION_307_5: (
             "decision 307-5 C of 2026-12-20 gives the row its differs_because, from Codex's"
             " blind check of qamats size (qamats-variants-319/outcomes.json)"
+        ),
+        DECISION_307_6: (
+            "decision 307-6 A of 2026-12-20 gives the row its differs_because, from Codex's"
+            " blind check of qamats size, which found a qamats qatan on the letter before"
+            " (qamats-variants-319/outcomes.json)"
+        ),
+        DECISION_320_2: (
+            "decision 320-2 A of 2026-12-20 gives the row its differs_because, from Codex's"
+            " blind check of qamats size, which found a pataḥ on the letter before"
+            " (qamats-variants-319/outcomes.json)"
         ),
     },
     "adjustment": {
@@ -2092,6 +2425,17 @@ VOCABULARY = {
             " is the check's own run's, results.json (qamats-variants-319/outcomes.json)"
         ),
     },
+    "notes": (
+        "the row's notes, a list of English sentences, from the twelfth record, which Ben"
+        " asked for on 2026-12-20: each says how the row is like others or what MAM's"
+        " documentation note at its atom says, and may give a word of MAM's in Hebrew; null"
+        " at every other row (qamats-variants-319/outcomes.json)"
+    ),
+    "doc_note": (
+        "MAM's documentation note at the row's atom, in Hebrew, as MAM's data has it now,"
+        " where the twelfth record asks for it; null at every other row, whether or not its"
+        " atom has one"
+    ),
     "crop": (
         "the crop of the scan beside the page, or null; at a site in Koren's marginal"
         " qere, a crop of that margin beside the line; at a row whose qamats_pattern is"
@@ -2186,6 +2530,15 @@ def export():
             )
         if flagged and (row["outcome"] != DIFFERS or row["mark"] != "shewa"):
             raise ValueError(f"{row['id']}: a reason it differs at no shewa difference")
+        # Only the twelfth record's notes give a row notes, and a documentation note
+        # comes with them.
+        notes = row["notes"]
+        if notes is not None and (
+            not notes or not all(isinstance(n, str) and n for n in notes)
+        ):
+            raise ValueError(f"{row['id']}: notes that are not a list of texts")
+        if row["doc_note"] is not None and notes is None:
+            raise ValueError(f"{row['id']}: a documentation note with no note")
         _check_qamats(row)
         if (row["outcome"] == UNDETERMINED) != (
             row["undetermined_because"] is not None

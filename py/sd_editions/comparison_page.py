@@ -141,6 +141,36 @@ six samekh letters rows, with crops".  So the 6 letters among the 12 where Koren
 samekh variant's qamats gadol, where the full check chose no site, are rows, with crops, and
 the summary table counts them apart.
 
+Session 320 extended the twelfth record by three more answers of Ben's of 2026-12-20.  His
+answer to 307-6, A: "Regarding the question "307-6. Should a blind check say whether the
+qamats before the shewa is a qamats gadol or a qamats qatan at the comparison's other
+"differs" rows?", sure, let's do a blind check, with the codex prompt created in another
+session (following the theme of splitting this rather large set of questions each into
+their own session)".  So Codex checked qamats size, blind, at the rows where the sidecar
+has a vocal shewa after a qamats gadol in MAM's data and the edition a resting one, and the
+8 rows where it found a qamats qatan take Jeremiah 37:1's reason.  At 3 Koren rows it found
+a pataḥ there, and his answer to 320-2, A, gave them a reason of their own: "320-2: yes
+give a reason: good idea/good analogy with the qamats qatan reason (although as I mentioned
+I think that qamats qatan reason should be stated as 'codetermined by' not 'flowing from'
+so as not to imply a causality where one fixes the qamats size and lets shewa quality flow
+from it ) although ehre with patax we can view the vowel as fixed (since unlike qq vs qg,
+patax vs qamats is a manuscript distinction) and consider the shewa quality to flow from
+the patax vs qamats choice".  So those rows have an entry of their own in the Outcome menu and the
+summary table, "Differs, following from a pataḥ where MAM's data has a qamats gadol", whose
+reason says that the edition's resting shewa follows from its pataḥ.  And of the flagged
+rows he asked: "could the differences, although recorded as shewa-difference-motivated (and
+hopefully as recorded as "flowing from a qamats qatan difference" (really "codetermined by
+a qamat size difference", since there isn't really a causal flow"), could they also give
+some other info as discovered here, e.g. the 1Chr 2:53 row should reference the constrast
+with 2:54, the 1Chr 23:6 and 24:3 should point to each other since they are very similar
+(differening only in merkha vs munax?) and the 1C4:2 and Isa 38:14 ones should note their
+relationship to the Ps 9:14 case? (and the Ps 9:14 case should note its doc note, as should
+any row with a relevant doc-note)".  So 9 rows have notes from the extract, each one more
+paragraph under the outcome, and Psalms 9:14's 2 rows also have MAM's documentation note at
+the atom, labelled and right to left, with each word that has a point or an accent in
+Taamey D and the others in the surrounding font.  Which other rows give their atom's
+documentation note is still Ben's to decide.
+
 Ben's message to Claude's commander on 2026-12-18 set the page's layout: "For this
 document and indeed all future documents with some introductory material followed by a
 big table, make all that introductory material collapsible and collapsed by default. I.e.
@@ -194,6 +224,7 @@ import json
 from pathlib import Path
 import re
 import shutil
+import unicodedata
 from urllib.parse import quote
 
 from PIL import Image
@@ -308,11 +339,34 @@ _DIFFERS_BECAUSE = {
         " and its resting shewa go together, as MAM’s qamats gadol and the sidecar’s vocal"
         " shewa do.",
     ),
+    (
+        "the edition has a pataḥ on the letter before, where MAM's data has a qamats gadol,"
+        " and the shewa's letter has no dagesh ḥazaq. The edition's resting shewa follows"
+        " from its pataḥ, as the sidecar's vocal shewa does from MAM's qamats gadol."
+    ): (
+        "differs-patah",
+        "Differs, following from a pataḥ where MAM’s data has a qamats gadol",
+        "The edition has a pataḥ on the letter before this one, where MAM’s data has a"
+        " qamats gadol, and this letter has no dagesh ḥazaq. The edition’s resting shewa"
+        " follows from its pataḥ, as the sidecar’s vocal shewa does from MAM’s qamats"
+        " gadol.",
+    ),
 }
 # The decisions that give a row its differs_because, in the extract's flagged_by.  Decision
-# 304-4 C's flag goes with its adjustment; decision 307-5 C's stands beside whatever
-# adjustment the row has.
-_FLAGGED_BY = ("decision-304-4", "decision-307-5")
+# 304-4 C's flag goes with its adjustment; those of decisions 307-5 C, 307-6 A and 320-2 A
+# stand beside whatever adjustment the row has.
+_FLAGGED_BY = ("decision-304-4", "decision-307-5", "decision-307-6", "decision-320-2")
+# A run of Hebrew in a note, with the spaces inside it, and a word of Hebrew: letters,
+# points and accents, and the punctuation among them.
+_HEBREW = (
+    "\N{HEBREW ACCENT ETNAHTA}-\N{HEBREW LETTER TAV}"
+    "\N{HEBREW POINT JUDEO-SPANISH VARIKA}"
+)
+_HEBREW_RUN_RE = re.compile(f"[{_HEBREW}]+(?: [{_HEBREW}]+)*")
+_HEBREW_WORD_RE = re.compile(f"[{_HEBREW}]+")
+# An apostrophe between two Latin letters, as in "MAM's", which a note in the extract has in
+# ASCII and the page sets as a right single quotation mark.
+_APOSTROPHE_RE = re.compile("(?<=[A-Za-z])'(?=[A-Za-z])")
 # The variants of MAM's qamats template that a row may compare, by the extract's
 # qamats_atom: each one's label beside MAM's atom and its title there.
 _QAMATS_ATOMS = {
@@ -599,6 +653,24 @@ def _check(site, output_dir):
         or (site["sidecar_has"], site["edition_has"]) != ("vocal", "resting")
     ):
         raise ValueError(f"A reason it differs where no shewa differs so: {key}")
+    # A row's notes are a list of texts, and only a row with notes has MAM's documentation
+    # note, in MAM-normal mark order.
+    notes, doc_note = site["notes"], site["doc_note"]
+    if notes is not None and (
+        not isinstance(notes, list)
+        or not notes
+        or not all(isinstance(note, str) and note for note in notes)
+    ):
+        raise ValueError(f"Notes that are not a list of texts: {key}")
+    for note in notes or ():
+        _note_html(note)
+    if doc_note is not None and (
+        notes is None
+        or not isinstance(doc_note, str)
+        or not doc_note
+        or not uni_denorm.has_std_mark_order(doc_note)
+    ):
+        raise ValueError(f"A documentation note with no notes, or out of order: {key}")
     if site["placement"] not in _PLACEMENTS or not isinstance(site["varika"], bool):
         raise ValueError(f"Unknown placement or varika: {key}")
     by_review = site["placement"] == _BY_REVIEW
@@ -841,9 +913,16 @@ def _other_cells(site, site_root):
         _ADJUSTMENTS.get(site["adjustment"]),
         placement,
     ]
-    outcome = f"<strong>{escape(outcome_label)}</strong>" + "".join(
-        f"<p>{escape(note)}</p>" for note in notes if note
-    )
+    paragraphs = [f"<p>{escape(note)}</p>" for note in notes if note]
+    # The extract's notes of the row, and MAM's documentation note at its atom, labelled
+    # and right to left, as Ben asked of session 320 (the module docstring quotes him).
+    paragraphs += [f"<p>{_note_html(note)}</p>" for note in site["notes"] or ()]
+    if site["doc_note"] is not None:
+        paragraphs += [
+            "<p>MAM’s documentation note:</p>",
+            f'<p dir="rtl">{_doc_note_html(site["doc_note"])}</p>',
+        ]
+    outcome = f"<strong>{escape(outcome_label)}</strong>" + "".join(paragraphs)
     return (
         f'<th scope="row">{verse}</th>'
         f"<td>{escape(column)}</td>"
@@ -852,6 +931,48 @@ def _other_cells(site, site_root):
         f"<td>{edition_has}</td>"
         f'<td class="outcome">{outcome}</td>'
     )
+
+
+def _pointed(text):
+    """Whether Hebrew text has a point or an accent."""
+    return any(unicodedata.category(char) == "Mn" for char in text)
+
+
+def _note_html(note):
+    """A note of the extract's, in English, with each run of Hebrew isolated for direction,
+    in Taamey D where it is pointed and in the surrounding font where it is not (the
+    hebrew-prose skill's rule 9).  An apostrophe between Latin letters is set as a right
+    single quotation mark; any other ASCII quotation mark raises, since no note has one.
+    """
+    text = _APOSTROPHE_RE.sub("\N{RIGHT SINGLE QUOTATION MARK}", note)
+    if "'" in text or '"' in text:
+        raise ValueError(f"An ASCII quotation mark in a note: {note!r}")
+    out, end = [], 0
+    for match in _HEBREW_RUN_RE.finditer(text):
+        lang = ' lang="hbo"' if _pointed(match.group(0)) else ""
+        out += [
+            escape(text[end : match.start()]),
+            f"<bdi{lang}>{escape(match.group(0))}</bdi>",
+        ]
+        end = match.end()
+    out.append(escape(text[end:]))
+    return "".join(out)
+
+
+def _doc_note_html(note):
+    """MAM's documentation note, which is in Hebrew, for a paragraph that runs right to
+    left: each word with a point or an accent in Taamey D, and the others in the
+    surrounding font (the hebrew-prose skill's rule 9)."""
+    out, end = [], 0
+    for match in _HEBREW_WORD_RE.finditer(note):
+        if _pointed(match.group(0)):
+            out += [
+                escape(note[end : match.start()]),
+                f'<span lang="hbo">{escape(match.group(0))}</span>',
+            ]
+            end = match.end()
+    out.append(escape(note[end:]))
+    return "".join(out)
 
 
 def _letters(word):
@@ -1101,6 +1222,8 @@ def _intro(sites, crops):
     sidecar = f'<a href="{_SIDECAR_URL}">Sheva-dagesh sidecar</a>'
     letters = len(_variant_letters(sites))
     added = sum(1 for s in sites if s["adjustment"] == "decision-319-2")
+    noted = sum(1 for s in sites if s["notes"] is not None)
+    documented = sum(1 for s in sites if s["doc_note"] is not None)
     return f"""<p>The {sidecar} records which shewa marks of MAM’s text are vocal and which
 dagesh marks are dagesh ḥazaq, based on Al-Hatorah Mikraot Gedolot. Three printed editions
 distinguish them too. Koren, the Simanim Tanakh and the Simanim Tiqqun have a larger mark for
@@ -1132,8 +1255,13 @@ in its qere font, which has one size of dagesh. Where it is “Differs, codeterm
 difference in qamats size”, the edition has a qamats qatan on the letter before the site’s,
 where MAM’s data has a qamats gadol, and the site’s letter has no dagesh ḥazaq. The
 edition’s qamats qatan and its resting shewa go together, as MAM’s qamats gadol and the
-sidecar’s vocal shewa do. The sidecar’s side is the sidecar as it is now. A note under an
-outcome says where a later check, or a later change to the sidecar, changed it.</p>
+sidecar’s vocal shewa do. Where it is “Differs, following from a pataḥ where MAM’s data has
+a qamats gadol”, the edition has a pataḥ on that letter instead, and its resting shewa
+follows from its pataḥ, as the sidecar’s vocal shewa does from MAM’s qamats gadol. The
+sidecar’s side is the sidecar as it is now. A note under an outcome says where a later
+check, or a later change to the sidecar, changed it. At {noted} sites a further note says
+how the site is like others, or what MAM’s documentation note at the atom says, and at
+{documented} the outcome also gives that documentation note.</p>
 <p>MAM’s data has some atoms in its qamats template, <bdi>{escape(_TEMPLATE)}</bdi>, in two
 variants: a dalet variant, by the rules of grammar, with a qamats qatan, and a samekh
 variant, by the Sephardic system, with a qamats gadol on the same letter. Koren usually has

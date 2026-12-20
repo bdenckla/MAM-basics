@@ -16,7 +16,7 @@ outcome.
 |---|---|
 | [`index.html`](index.html) | The page: a table of the 1,527 sites, with search, six filters (edition, outcome, shewa or dagesh, varika, whether the next letter has a dagesh qal, and the edition's qamats pattern), sorting, MAM's atoms in Taamey D, and the crops. The page's address can set each control, as `index.html?mark=shewa&next=dagesh-qal&images=show` does; its introduction lists the names and values. Its introduction and counts start closed, and its table starts with only the atom and the verse, until Show all columns. Under each atom stand its letters alone, with a shewa only where the sidecar has a vocal shewa and a dagesh only where it has a dagesh ḥazaq. Open it from a clone. It takes `document.css` and Taamey D from `../gh-pages/` by relative paths, so it works offline, but GitHub shows only its source. |
 | [`qamats-variants.html`](qamats-variants.html) | The results page of MAM's qamats template's variants: the rows at the 12 letters where the template's two variants differ in the compared shewa, by whether the variant that each compares follows the edition's pattern or is against it, and the rows that compare both variants. Each row shows its crop above both variants, with the same letter height. `index.html` links to it from its introduction and its controls. Open it from a clone, as `index.html`. |
-| [`sites.json`](sites.json) | The extract: one row for each site, with the twelve later records that change the check applied. Its `description` and `vocabulary` say what each field holds. Its `sidecar_word` is the atom with the sidecar's distinctions, in the sidecar's own notation, for the letters that the page shows under each atom. Where MAM's data holds the atom in its qamats template, `qamats_variants` gives both variants, `qamats_atom` the variant or variants that the row compares, and `qamats_pattern` whether that is the edition's pattern. |
+| [`sites.json`](sites.json) | The extract: one row for each site, with the twelve later records that change the check applied. Its `description` and `vocabulary` say what each field holds. Its `sidecar_word` is the atom with the sidecar's distinctions, in the sidecar's own notation, for the letters that the page shows under each atom. Where MAM's data holds the atom in its qamats template, `qamats_variants` gives both variants, `qamats_atom` the variant or variants that the row compares, and `qamats_pattern` whether that is the edition's pattern. A few rows have `notes`, which say how the row is like others or what MAM's documentation note at its atom says, and two of them `doc_note`, that documentation note. |
 | `img/` | 471 crops of the scans, JPEG at quality 90. There is one at each site whose outcome is not agreement in the same notation, and at each site at the 12 letters where the qamats template's variants differ, where the software placed the atom and Codex found the letter. A red bar above a crop marks the site's letter where Codex found the software's placement right. At a qere that Koren has, pointed, in its margin, the crop shows that margin beside the line. |
 | [`controls.js`](controls.js), [`style.css`](style.css) | The page's controls and stylesheet, authored by hand after `gh-pages/stress-helpers/`'s. |
 
@@ -278,3 +278,43 @@ are part of the published site.
     Each is a row now, with the adjustment `decision-319-2`, the mark that Codex found on its
     tile, a vocal shewa, agreeing in the same notation, and a crop that the export cuts from
     the check's own run, the box of Codex's tile. The summary table counts them apart.
+- The same day, session 320 extended the twelfth later record by three more answers of
+  Ben's. Codex's blind check of qamats size at the comparison's other "differs" rows, those
+  where the sidecar has a vocal shewa after a qamats gadol in MAM's data and the edition a
+  resting shewa, is in MAM-private beside the others, as `qamats-size-307-6/`.
+  - His 307-6, A: "Regarding the question "307-6. Should a blind check say whether the qamats
+    before the shewa is a qamats gadol or a qamats qatan at the comparison's other "differs"
+    rows?", sure, let's do a blind check, with the codex prompt created in another session
+    (following the theme of splitting this rather large set of questions each into their
+    own session)". Codex found a qamats qatan at 8 such rows: Koren's and the Simanim
+    Tanakh's at 1 Chronicles 23:6 and 24:3, and Koren's at 1 Chronicles 2:53 and 4:2, Isaiah
+    38:14 and Psalms 9:14. They take Jeremiah 37:1's reason, with `flagged_by`
+    `decision-307-6`.
+  - His 320-2, of Koren's 3 rows where Codex found a pataḥ there instead, at Ezra 4:9,
+    Nehemiah 12:22 and Daniel 6:29: "320-2: yes give a reason: good idea/good analogy with
+    the qamats qatan reason (although as I mentioned I think that qamats qatan reason should
+    be stated as 'codetermined by' not 'flowing from' so as not to imply a causality where
+    one fixes the qamats size and lets shewa quality flow from it ) although ehre with patax
+    we can view the vowel as fixed (since unlike qq vs qg, patax vs qamats is a manuscript
+    distinction) and consider the shewa quality to flow from the patax vs qamats choice".
+    So those rows have a reason of their own, with `flagged_by` `decision-320-2`, and the
+    Outcome menu and the summary table list them as "Differs, following from a pataḥ where
+    MAM's data has a qamats gadol". The reason, in session 320's words, is: "the edition has
+    a pataḥ on the letter before, where MAM's data has a qamats gadol, and the shewa's letter
+    has no dagesh ḥazaq. The edition's resting shewa follows from its pataḥ, as the
+    sidecar's vocal shewa does from MAM's qamats gadol." At Daniel 6:29, in Koren's marginal
+    qere, the flag stands beside the adjustment `marginal-qere`.
+  - His question of the flagged rows: "could the differences, although recorded as
+    shewa-difference-motivated (and hopefully as recorded as "flowing from a qamats qatan
+    difference" (really "codetermined by a qamat size difference", since there isn't really
+    a causal flow"), could they also give some other info as discovered here, e.g. the 1Chr
+    2:53 row should reference the constrast with 2:54, the 1Chr 23:6 and 24:3 should point
+    to each other since they are very similar (differening only in merkha vs munax?) and the
+    1C4:2 and Isa 38:14 ones should note their relationship to the Ps 9:14 case? (and the Ps
+    9:14 case should note its doc note, as should any row with a relevant doc-note)". So 9
+    rows have `notes`, each one more paragraph under the outcome on the page, and Psalms
+    9:14's 2 rows also have `doc_note`, MAM's documentation note at the atom, which the
+    export takes from MAM's data and the page labels and shows right to left. The export
+    checks each claim that a note makes of MAM's data or of another row, and fails if an
+    atom that a note names changes. Which other rows give their atom's documentation note
+    is session 320's decision 320-5, still open.
