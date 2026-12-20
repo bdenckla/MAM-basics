@@ -32,19 +32,31 @@ qamats (gadol) and qamats qatan in the default Hebrew font”. He asked that thi
 for GitHub issues: “always show qamats qatan either by image, or by "knock the reader over the
 head with it" (obvious) styling, or both.”
 
-1. **Highlight with `<mark>`.** GitHub's renderer strips every `style` attribute, and `<font>`
-   and `<big>` with it, so text meant for GitHub can set neither a color nor a size. It keeps
-   `<mark>`, which it draws as a yellow highlight, in prose and in table cells alike. A session
-   checked both with `gh api markdown` on 2026-12-20.
+1. **Put a ▼ above the letter, never a highlight.** GitHub's renderer strips every `style`
+   attribute, and `<font>` and `<big>` with it, so text meant for GitHub can set neither a color
+   nor a size. It keeps `<mark>`, but draws it too faintly to serve: a 15% amber tint in its dark
+   theme and pale yellow in its light one. Ben's screenshot of #398 so highlighted, the same
+   day: “I see no difference”. He chose the marker over images in session 316's decision 316-2,
+   on 2026-12-20: “A: markers only”. The marker is a ruby annotation, a BLACK DOWN-POINTING
+   TRIANGLE above the letter: `<ruby>…<rt>▼</rt></ruby>`. GitHub keeps it in prose and in table
+   cells alike, as a session checked with `gh api markdown` on 2026-12-20.
 2. **Wrap the whole letter.** Put each letter that has a qamats qatan, with every mark it
-   carries, inside one `<mark>…</mark>`. Never wrap a mark alone. Do the wrapping with a
-   script, since the Write tool can reorder Hebrew marks.
-3. **Say what the highlight marks**, in a sentence before the first highlighted letter. #398's
-   body, as edited on 2026-12-20, has this form: “In this issue, a highlight marks every letter
-   that has a qamats qatan, since GitHub's Hebrew font draws a qamats qatan almost exactly like
-   a qamats gadol.”
-4. **Choose an image** where how an edition or manuscript draws the mark is part of the point,
-   and put the highlighted Unicode beside it.
+   carries, inside one `<ruby>`, before its `<rt>`. Never wrap a mark alone. Do the wrapping
+   with a script, since the Write tool can reorder Hebrew marks.
+3. **Wrap each marked word in `<span dir="rtl">…</span>`.** A browser lays a ruby out as one
+   neutral object, so in an English sentence or a table cell, which run left to right, a
+   marked letter at the start of a word, or two marked letters together, comes out in the
+   wrong place. GitHub strips `<bdi>` and `<bdo>`, but keeps a `<span>` with `dir="rtl"`. A
+   right-to-left wrapper around the whole Hebrew word puts every letter back in order.
+4. **Say what the marker marks**, in a sentence before the first marked letter. #398's body,
+   as edited on 2026-12-20, has this form: “In this issue, a ▼ above a letter marks that the
+   letter has a qamats qatan, since GitHub's Hebrew font draws a qamats qatan almost exactly
+   like a qamats gadol.”
+5. **Preview before posting.** Render the text with `gh api markdown`, put the HTML in a page
+   in GitHub's colors and fonts, and look at it: GitHub's renderer reports what it keeps, not
+   how a browser draws it.
+6. **Choose an image** where how an edition or manuscript draws the mark is part of the point,
+   and put the marked Unicode beside it.
 
 ## 1. Reading an issue in full
 
