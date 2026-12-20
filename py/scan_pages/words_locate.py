@@ -132,7 +132,7 @@ def locate(texts, slots, edition, page, rotation, verdicts, reader, progress=pri
         seen[atom] += 1
         verdict = verdicts.get((edition, page, atom, seen[atom]), {})
         place = found.get((*atom[:3], atom[3] + (seen[atom] - 1) * REPEAT_STEP))
-        own, doubt = None, cost or verdict.get("verdict") == "doubt"
+        own, doubt = None, cost
         if place is not None:
             x0, y0, x1, y1 = place["box"]
             # A box with no extent, as on the Simanim Tiqqun's C132.jpg, or not inside the
@@ -146,6 +146,7 @@ def locate(texts, slots, edition, page, rotation, verdicts, reader, progress=pri
             {
                 "locator": own,
                 "wrong": verdict.get("verdict") == "wrong",
+                "judged_doubt": verdict.get("verdict") == "doubt",
                 "doubt": doubt,
                 "eye": verdict.get("box"),
                 "letters": slot["letters"],

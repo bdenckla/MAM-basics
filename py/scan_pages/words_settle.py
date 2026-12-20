@@ -8,10 +8,10 @@ place. Session 313b measured the rules on the three editions on 2026-12-20 and l
 samples of every kind of word on the scans (section 11).
 
 1. A box drawn by eye on the scan (``words.read_verdicts``): sure.
-2. The locator's box, where OCR's box has its centre inside it: sure.
+2. The locator's box, where OCR's box has its centre inside it: sure. Where the locator's box
+   was judged doubtful on the scan, both boxes are only candidates.
 3. The locator's box alone, where the locator has no doubt of its own: likely. Where it has
-   (its flags on the word or the page, ``words_locate``, or a verdict of doubt), it is a
-   candidate.
+   (its flags on the word or the page, ``words_locate``), it is a candidate.
 4. Two boxes apart, or OCR's alone: candidates. No box: not found.
 5. The order test: the nearest sure words before and after a word bound where it can stand.
    Where exactly one candidate passes, likely.
@@ -90,6 +90,9 @@ def _first(slot):
         if ocr is not None and not agree:
             return _UNDECIDED, "judged wrong; OCR elsewhere", [ocr]
         return NOT_FOUND, "judged wrong; no other place", None
+    if slot["judged_doubt"]:
+        # A box judged doubtful on the scan is only a candidate, even where OCR agrees.
+        return _UNDECIDED, "judged doubtful", [b for b in (own, ocr) if b is not None]
     if agree:
         return SURE, "both agree", own
     if own is not None and ocr is None:
@@ -172,8 +175,9 @@ def settle_page(slots, ocr):
     """Label every slot of a page; return [(label, why, box, other), ...] in the slots' order.
 
     Each slot is a dict: ``locator``, the locator's box, or None where it placed none;
-    ``wrong``, whether the slot's box was judged wrong on the scan (``words.read_verdicts``);
-    ``doubt``, whether the locator, its page or a verdict doubts the box; ``ocr``, OCR's box
+    ``wrong`` and ``judged_doubt``, whether the slot's box was judged wrong or doubtful on the
+    scan (``words.read_verdicts``); ``doubt``, whether the locator or its page doubts the box;
+    ``ocr``, OCR's box
     (``words_ocr.counted``), or None; ``eye``, a box drawn on the scan by eye, or None;
     ``letters``, the atom's letters as MAM has them. ``ocr`` is ``Reader.read_page``'s
     result, or None where OCR failed, so that no letter test runs.
