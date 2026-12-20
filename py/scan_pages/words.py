@@ -116,10 +116,10 @@ COLUMN_DICTIONARY = {
         " two independent ways of finding a word, put it in the same place, or the box"
         " was drawn on the scan by eye (in/scan-pages/words/box-verdicts.json); 'likely',"
         " one place stands and nothing contradicts it; 'unsure', there are two places"
-        " and nothing chooses between them, or one place whose letters are not the"
-        " word's, and the word may be at either, on their lines or within two lines of"
-        " them, or elsewhere: neither box is its place; 'not found', neither way placed"
-        " it (str)"
+        " and nothing chooses between them, or one place that nothing confirms, and the"
+        " word may be at either, on their lines or within two lines of them, or"
+        " elsewhere: neither box is its place; 'not found', neither way placed it, or its"
+        " one box was judged wrong on the scan (str)"
     ),
 }
 _DESCRIPTION = (
