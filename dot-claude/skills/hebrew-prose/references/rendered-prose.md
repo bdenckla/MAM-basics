@@ -171,15 +171,20 @@ form and MAM's, a lemma and its body-text form, or a form before and after a cor
 them one above the other, each beside a Latin label naming its source, so that their letters and
 marks line up for the eye. Do not set them side by side in one line or row, and do not leave the
 second inside a sentence such as “MAM has” followed by the form. An image of a printed or
-written form and its Unicode text are stacked the same way, the image directly above the text.
-Until 2026-11-27 the rule lived only in single page families' own specifications, such as
-`doc/intro-doc-audit/METHODS.md`, after Ben's guidance of 2026-10-14, and
-`morphhb-on-mam/in/page-spec.md`, so a new page family could miss it. Ben, 2026-11-27, of a
+written form and its Unicode text are stacked the same way, the image directly above the text,
+both centred on one vertical line, the image cut to the form, and the image scaled or the text
+sized so that the letters of each stand as high as the other's, so that the eye goes straight
+down from one to the other. Until 2026-11-27 the rule lived only in single page families' own
+specifications, such as `doc/intro-doc-audit/METHODS.md`, after Ben's guidance of 2026-10-14,
+and `morphhb-on-mam/in/page-spec.md`, so a new page family could miss it. Ben, 2026-11-27, of a
 review page: “are the two pointed hebrew strings not stacked, as I have been asking for,
 consistently, for months, coming up on a year, in cases like this in which comparison is
 "invited"?” And of its images: “why ask my eye to fly back and forth with the image way over to
-the right and the unicode hebrew way over to the left.” The `text-with-images` skill gives the
-general rule: show what a reader would otherwise have to picture from words.
+the right and the unicode hebrew way over to the left.” Ben, 2026-12-20, of a figure that set its
+Unicode text at body size at the far right below a scan crop: “… is presented weirdly small, is
+presented weirdly far over to the right (which is far away from the edition scan crop image)....
+no visual thought was put into this.” The `text-with-images` skill gives the general rule: show
+what a reader would otherwise have to picture from words.
 
 ## Cite the two books as ITM and CoS, with the full title on hover
 
