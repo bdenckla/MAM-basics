@@ -380,6 +380,33 @@ def _card_ids(diffs):
     return ids
 
 
+def verse_anchor(book, chapter, verse):
+    """The id of the first card for a verse in a report, which other pages link to.
+
+    Phonetic MAM's change log (``py/phonetic_mam/change_log.py``) links each change in MAM's
+    text to its verse's card here, by Ben's decision 312-3 A of 2026-12-20. A card's own id
+    is its credit's, and most cards carry none, so the id is on the card's reference. A
+    book's spaces become hyphens, as in ``mpplus_credits.card_id``.
+    """
+    return f"verse-{book.replace(' ', '-')}-{chapter}-{verse}"
+
+
+def _verse_ids(diffs):
+    """Each card's verse anchor: ``verse_anchor`` for a verse's first card, else None."""
+    seen = set()
+    ids = []
+    for diff in diffs:
+        key = (diff["book"], diff["chapter"], diff["verse"])
+        ids.append(None if key in seen else verse_anchor(*key))
+        seen.add(key)
+    return ids
+
+
+def _ref_text_opening(verse_id):
+    id_attr = "" if verse_id is None else f' id="{_esc(verse_id)}"'
+    return f'<div class="verse-ref"><span class="ref-text"{id_attr}>'
+
+
 def _label_value_html(value):
     """A label's Hebrew value, isolated with a ``<bdi>``.
 
@@ -438,7 +465,7 @@ def _division_label_html(label, content):
     raise ValueError(f"unclassified division label {label!r}")
 
 
-def _entry_card_opening(diff, words, card_id):
+def _entry_card_opening(diff, words, card_id, verse_id):
     """The first two lines of a division-label or break card: its opening tag, and its
     verse-ref line, which ends with the change in words."""
     cat = diff["category"]
@@ -450,7 +477,7 @@ def _entry_card_opening(diff, words, card_id):
     id_attr = "" if card_id is None else f' id="{_esc(card_id)}"'
     return [
         f'<div class="diff-card"{id_attr} data-categories="{_esc(cat)}">',
-        f'<div class="verse-ref"><span class="ref-text">{_esc(ref)}'
+        f"{_ref_text_opening(verse_id)}{_esc(ref)}"
         f' <a class="ref-link" href="{_esc(mwd_href)}" target="_blank" rel="noopener">MwD</a>'
         f' <a class="ref-link" href="{_esc(ws_url)}" target="_blank" rel="noopener">WS</a>'
         f"</span>"
@@ -459,14 +486,14 @@ def _entry_card_opening(diff, words, card_id):
     ]
 
 
-def _render_label_card(diff, card_id=None):
+def _render_label_card(diff, card_id=None, verse_id=None):
     """A division-label entry's card: the verse, the change in words, and the label.
 
     A moved label is shown once, as it now stands; any other change shows the label's old
     side and new side, as a body card shows its forms.
     """
     change = diff["label_change"]
-    lines = _entry_card_opening(diff, mpplus_labels.describe(change), card_id)
+    lines = _entry_card_opening(diff, mpplus_labels.describe(change), card_id, verse_id)
     kind = change["kind"]
     new_html = _division_label_html(change["label"], change["new"])
     if kind == "moved":
@@ -512,11 +539,11 @@ def _break_html(side):
     return "; ".join(_marker_html(marker) for marker in held)
 
 
-def _render_break_card(diff, card_id=None):
+def _render_break_card(diff, card_id=None, verse_id=None):
     """A break entry's card: the verse, the change in words, and the break's old side and
     new side, as a body card shows its forms."""
     change = diff["break_change"]
-    lines = _entry_card_opening(diff, mpplus_breaks.describe(change), card_id)
+    lines = _entry_card_opening(diff, mpplus_breaks.describe(change), card_id, verse_id)
     lines.append(
         '<div class="change-display">'
         f'<span class="old-side">{_break_html(change["old"])}</span>'
@@ -529,11 +556,11 @@ def _render_break_card(diff, card_id=None):
     return "\n".join(lines)
 
 
-def _render_card(diff, card_id=None):
+def _render_card(diff, card_id=None, verse_id=None):
     if "label_change" in diff:
-        return _render_label_card(diff, card_id)
+        return _render_label_card(diff, card_id, verse_id)
     if "break_change" in diff:
-        return _render_break_card(diff, card_id)
+        return _render_break_card(diff, card_id, verse_id)
     cat = diff["category"]
     label, _ = CATEGORY_INFO.get(cat, (cat, "#888"))
     ref = ref_str(diff)
@@ -627,7 +654,7 @@ def _render_card(diff, card_id=None):
     id_attr = "" if card_id is None else f' id="{_esc(card_id)}"'
     lines = [f'<div class="diff-card"{id_attr} data-categories="{_esc(cat)}">']
     lines.append(
-        f'<div class="verse-ref"><span class="ref-text">{_esc(ref)}'
+        f"{_ref_text_opening(verse_id)}{_esc(ref)}"
         f' <a class="ref-link" href="{_esc(mwd_href)}" target="_blank" rel="noopener">MwD</a>'
         f' <a class="ref-link" href="{_esc(ws_url)}" target="_blank" rel="noopener">WS</a>'
         f"</span>"
@@ -667,7 +694,7 @@ def _render_cards(diffs):
     book_counts = Counter(d["book"] for d in diffs)
     parts = []
     current_book = None
-    for diff, card_id in zip(diffs, _card_ids(diffs)):
+    for diff, card_id, verse_id in zip(diffs, _card_ids(diffs), _verse_ids(diffs)):
         if diff["book"] != current_book:
             current_book = diff["book"]
             n = book_counts[current_book]
@@ -678,7 +705,7 @@ def _render_cards(diffs):
                 f"{_esc(current_book)} "
                 f'(<span class="book-count">{n} {suffix}</span>)</h2>'
             )
-        parts.append(_render_card(diff, card_id))
+        parts.append(_render_card(diff, card_id, verse_id))
     return "\n".join(parts)
 
 
