@@ -37,7 +37,7 @@ const visible = document.querySelector("#visible");
 const body = document.querySelector("#observations tbody");
 const rows = Array.from(body.rows);
 // Each menu filters on the data attribute of its own name.
-const menus = ["edition", "outcome", "mark", "varika", "next"].map(key => ({
+const menus = ["edition", "outcome", "mark", "varika", "next", "pattern"].map(key => ({
     key,
     select: document.querySelector("#" + key),
 }));

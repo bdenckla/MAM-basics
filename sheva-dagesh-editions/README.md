@@ -5,16 +5,19 @@ compared the [Sheva-dagesh sidecar](../Sheva-dagesh-sidecar/) with Koren, the Si
 Tanakh and the Simanim Tiqqun at 1,602 sites. A site is one letter of one of MAM's atoms,
 in one edition. At each site, Codex found the edition's mark on its scan, without being told
 the sidecar's. Of the 1,602, 1,521 stay in the comparison: a dot in a vav is not compared,
-by Ben's decision 306-1 A, below. The sidecar's side is the sidecar as it is now, by his
-decision 311-1 A, below. The page presents the comparison as recorded and judges no outcome.
+by Ben's decision 306-1 A, below. Ben added 6 Koren sites by hand, by his decision 319-2 A,
+below, so the comparison has 1,527 rows. The sidecar's side is the sidecar as it is now, by
+his decision 311-1 A, below. The page presents the comparison as recorded and judges no
+outcome.
 
 ## Files
 
 | File | What it is |
 |---|---|
-| [`index.html`](index.html) | The page: a table of the 1,521 sites, with search, five filters (edition, outcome, shewa or dagesh, varika, and whether the next letter has a dagesh qal), sorting, MAM's atoms in Taamey D, and the crops. The page's address can set each control, as `index.html?mark=shewa&next=dagesh-qal&images=show` does; its introduction lists the names and values. Its introduction and counts start closed, and its table starts with only the atom and the verse, until Show all columns. Under each atom stand its letters alone, with a shewa only where the sidecar has a vocal shewa and a dagesh only where it has a dagesh ḥazaq. Open it from a clone. It takes `document.css` and Taamey D from `../gh-pages/` by relative paths, so it works offline, but GitHub shows only its source. |
-| [`sites.json`](sites.json) | The extract: one row for each site, with the eleven later records that change the check applied. Its `description` and `vocabulary` say what each field holds. Its `sidecar_word` is the atom with the sidecar's distinctions, in the sidecar's own notation, for the letters that the page shows under each atom. |
-| `img/` | 465 crops of the scans, JPEG at quality 90. There is one at each site whose outcome is not agreement in the same notation, where the software placed the atom and Codex found the letter. A red bar above a crop marks the site's letter where Codex found the software's placement right. At a qere that Koren has, pointed, in its margin, the crop shows that margin beside the line. |
+| [`index.html`](index.html) | The page: a table of the 1,527 sites, with search, six filters (edition, outcome, shewa or dagesh, varika, whether the next letter has a dagesh qal, and the edition's qamats pattern), sorting, MAM's atoms in Taamey D, and the crops. The page's address can set each control, as `index.html?mark=shewa&next=dagesh-qal&images=show` does; its introduction lists the names and values. Its introduction and counts start closed, and its table starts with only the atom and the verse, until Show all columns. Under each atom stand its letters alone, with a shewa only where the sidecar has a vocal shewa and a dagesh only where it has a dagesh ḥazaq. Open it from a clone. It takes `document.css` and Taamey D from `../gh-pages/` by relative paths, so it works offline, but GitHub shows only its source. |
+| [`qamats-variants.html`](qamats-variants.html) | The results page of MAM's qamats template's variants: the rows at the 12 letters where the template's two variants differ in the compared shewa, by whether the variant that each compares follows the edition's pattern or is against it, and the rows that compare both variants. Each row shows its crop above both variants, with the same letter height. `index.html` links to it from its introduction and its controls. Open it from a clone, as `index.html`. |
+| [`sites.json`](sites.json) | The extract: one row for each site, with the twelve later records that change the check applied. Its `description` and `vocabulary` say what each field holds. Its `sidecar_word` is the atom with the sidecar's distinctions, in the sidecar's own notation, for the letters that the page shows under each atom. Where MAM's data holds the atom in its qamats template, `qamats_variants` gives both variants, `qamats_atom` the variant or variants that the row compares, and `qamats_pattern` whether that is the edition's pattern. |
+| `img/` | 471 crops of the scans, JPEG at quality 90. There is one at each site whose outcome is not agreement in the same notation, and at each site at the 12 letters where the qamats template's variants differ, where the software placed the atom and Codex found the letter. A red bar above a crop marks the site's letter where Codex found the software's placement right. At a qere that Koren has, pointed, in its margin, the crop shows that margin beside the line. |
 | [`controls.js`](controls.js), [`style.css`](style.css) | The page's controls and stylesheet, authored by hand after `gh-pages/stress-helpers/`'s. |
 
 `DATA-LICENSES.md` gives the terms of each, in its `sheva-dagesh-editions/` rows. The crops
@@ -31,8 +34,9 @@ has the sites that `index.html?mark=shewa&next=dagesh-qal` shows. `_SUBSETS` in
 
 ## Making it
 
-`py/main_sd_editions.py export-comparison` writes `sites.json`, `img/` and `index.html`, in
-that order, and then the static pages in `gh-pages/sheva-dagesh-subsets/`. It is run by
+`py/main_sd_editions.py export-comparison` writes `sites.json`, `img/`, `index.html` and
+`qamats-variants.html`, in that order, and then the static pages in
+`gh-pages/sheva-dagesh-subsets/`. It is run by
 hand, from a full clone on a machine that has MAM-private and the scan archive:
 
 ```powershell
@@ -42,8 +46,8 @@ hand, from a full clone on a machine that has MAM-private and the scan archive:
 It reads MAM-private's record of the check, `shadow/Sheva-dagesh-sidecar/full-check-2026-12-16/`,
 the [Sheva-dagesh sidecar](../Sheva-dagesh-sidecar/) as it is now, and the scans.
 `py/sd_editions/public_extract.py` writes the extract and the crops.
-`py/sd_editions/comparison_page.py` renders the page, and the static pages, from them and
-reads nothing else. The
+`py/sd_editions/comparison_page.py` renders the page, the results page and the static
+pages from them and reads nothing else. The
 mega does not run it, as `NOT_IN_MEGA` in `py/tests/test_mega_coverage.py` records. Rerun
 it after a change to the check's record, such as a decision about one of its sites, to the
 sidecar, or to either module, and read the diff. A change to the sidecar at an atom that the
@@ -141,12 +145,13 @@ are part of the published site.
   flowing from qamats disagreement" form of difference". Option C leaves the sidecar's entry
   for the atom at Jeremiah 37:1, which makes the nun's shewa vocal. Koren, printed page 422,
   and the Simanim Tanakh, printed page 806, have a resting shewa on the nun. Under the kaf,
-  where MAM's data has a plain qamats, each edition has the longer-stemmed qamats that it has
+  where MAM's data has a qamats gadol, each edition has the longer-stemmed qamats that it has
   where MAM's data has a qamats qatan, as at Jeremiah 22:24; session 304 saw it on the scans.
   The two rows keep the outcome "differs" and gain the reason in `differs_because`, with the
-  adjustment `decision-304-4`, and the page lists them as "Differs, flowing from a qamats
-  difference" in its Outcome menu and its summary table. That flag is the eighth later
-  record.
+  adjustment `decision-304-4`, and the page listed them as "Differs, flowing from a qamats
+  difference" in its Outcome menu and its summary table, until the rewording below. That
+  flag is the eighth later record. Since the twelfth, each flagged row also names its
+  decision in `flagged_by`.
 - The same day, Ben wrote to Claude's commander: "there's no such thing as dagesh qal on a
   vav, because there's no such thing as a dagesh qal on a non BGDKFT letter!" The six
   letters are bet, gimel, dalet, kaf, pe and tav. A dot in a vav is a shuruq dot or a dagesh
@@ -221,3 +226,55 @@ are part of the published site.
   feeling ready to make the full comparison page served by github pages)". So the export
   also writes static pages of chosen sites to `gh-pages/sheva-dagesh-subsets/`, and this
   folder stays outside the published site.
+- The same day, Ben asked session 320 that the reason of decision 304-4 C's flag be
+  reworded: "I think that qamats qatan reason should be stated as 'codetermined by' not
+  'flowing from' so as not to imply a causality where one fixes the qamats size and lets
+  shewa quality flow from it", and earlier, "really "codetermined by a qamat size
+  difference", since there isn't really a causal flow". So the Outcome menu's entry and the
+  summary table's row are "Differs, codetermined by a difference in qamats size", and the
+  reason, in session 320's words, is: "the edition has a qamats qatan on the letter before,
+  where MAM's data has a qamats gadol, and the shewa's letter has no dagesh ḥazaq. The
+  edition's qamats qatan and its resting shewa go together, as MAM's qamats gadol and the
+  sidecar's vocal shewa do."
+- The same day, three answers of Ben's about the atoms that MAM's data holds in its qamats
+  template, `{{מ:קמץ|ד=…|ס=…}}`, in a dalet variant, by the rules of grammar, with a qamats
+  qatan, and a samekh variant, by the Sephardic system, with a qamats gadol on the same
+  letter. At 12 letters the two variants differ in the shewa compared, resting in the dalet
+  variant, by SDS's rules, and vocal in the samekh variant, by the sidecar's entry, and the
+  check compared the samekh variant. Codex's blind check of qamats size, in MAM-private
+  beside the others, found which qamats each edition has there. These answers are the
+  twelfth later record.
+  - His 307-5, relayed by session 307c: "307-5C: charitable. but a separate result somewhere
+    (linked to from the general, git-tracked comparison page) should discuss cases where
+    Koren and/or Simanim stray from the general "Koren=dalet, Simanim=samekh"
+    pattern/trend. I.e. a separate result page should show the cases where we had to be
+    charitable. Or perhaps that could just be a filter: "agrees" splits into "agrees AcP"
+    (agrees according to [that editions' pattern]) and "agrees AgP" (agrees against that
+    edition's pattern). Your choice of how to impelement it (separate page or filter on main
+    page)". Later, in session 315: "btw I seem to recall asking for a filter (or a separate
+    page) (now I'm thinking both is the best idea) regarding agrees according to
+    expectations [for that edition] vs agrees against expectations [for that edition], i.e.
+    agrees only via charity. did I also suggest a filter for this? (and am now asking for a
+    filter plus a separate page)". So at each of the 12 letters a row compares the variant
+    whose qamats the edition has, and `qamats_pattern` says whether that variant follows the
+    edition's pattern, the dalet variant in Koren and the samekh variant in the Simanim
+    editions, or is against it. The filter is the Qamats pattern menu, beside the Outcome
+    menu rather than a split of it; the separate page is `qamats-variants.html`. Koren's 6
+    rows at those letters that compared the samekh variant compare the dalet variant and
+    agree in the same notation; the Simanim Tanakh's row at Ezra 5:8 compares the samekh
+    variant and still differs. Each such row keeps or gains a crop whatever its outcome, so
+    that the results page can show the edition's qamats. At 1 Samuel 28:14, where both
+    variants have the sidecar's dagesh ḥazaq, the Simanim Tanakh's row compares the samekh
+    variant, its pattern, with no pattern recorded.
+  - His 307-8, of a row where neither variant agrees with the edition: "when both of MAM's
+    variants disagree, show both vs Koren (or vs. the edition in question, i.e. again, we're
+    just using Koren as an example here)". At Ezra 4:15 both variants have a qamats gadol
+    under the ḥet and the sidecar's vocal shewa on the resh, and Koren and the Simanim Tanakh
+    have a qamats qatan and a resting shewa. So both rows show both variants, and, by 307-5
+    C, they take Jeremiah 37:1's reason, with `flagged_by` naming the decision beside
+    whatever adjustment the row has.
+  - His 319-2: "319-2: make Koren's six samekh letters rows, with crops". At the other 6 of
+    the 12 letters Koren has the samekh variant's qamats gadol, and the check chose no site.
+    Each is a row now, with the adjustment `decision-319-2`, the mark that Codex found on its
+    tile, a vocal shewa, agreeing in the same notation, and a crop that the export cuts from
+    the check's own run, the box of Codex's tile. The summary table counts them apart.

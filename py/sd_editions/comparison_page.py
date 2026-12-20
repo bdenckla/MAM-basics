@@ -2,12 +2,15 @@
 
 index.html, in the study folder sheva-dagesh-editions/ at the repository's top level, is a
 table with one row for each site of the full check that the comparison keeps, 1,521 of its
-1,602: a letter of one of MAM's atoms in Koren, the Simanim Tanakh or the Simanim Tiqqun,
-with the sidecar's mark there, the edition's and the outcome.  Its controls search, filter (edition, outcome, shewa or dagesh,
-varika, and whether the next letter has a dagesh qal) and sort the rows, set the Hebrew's
-size, and show the crops of the scans; the page's address can set each of them.  The page
-reads only the public extract beside it, sites.json, and the crops in img/, both of which
-sd_editions.public_extract writes from MAM-private just before it calls render.  controls.js
+1,602, and for 6 sites that Ben chose by hand, 1,527 rows: a letter of one of MAM's atoms in
+Koren, the Simanim Tanakh or the Simanim Tiqqun, with the sidecar's mark there, the
+edition's and the outcome.  Its controls search, filter (edition, outcome, shewa or dagesh,
+varika, whether the next letter has a dagesh qal, and the edition's qamats pattern) and sort
+the rows, set the Hebrew's size, and show the crops of the scans; the page's address can set
+each of them.  Beside it, qamats-variants.html, a results page, shows the letters where the
+variants of MAM's qamats template differ in the compared shewa (render_qamats_variants).  The
+pages read only the public extract beside them, sites.json, and the crops in img/, both of
+which sd_editions.public_extract writes from MAM-private just before it calls render.  controls.js
 and style.css beside it are authored by hand, as gh-pages/stress-helpers/'s are.  The page
 takes document.css and Taamey D from gh-pages/ by relative paths, so it is opened from a
 clone, as morphhb-on-mam/out/morphhb-on-mam.html is.
@@ -61,14 +64,20 @@ his answer of 2026-12-18 to session 304's decision page: "304-4 C except flag it
 special kind of "shewa disagreement flowing from qamats disagreement" form of difference".
 Option C left the sidecar's entry for the atom, which makes the nun's shewa vocal, as it is.
 At that nun Koren and the Simanim Tanakh have a resting shewa, and each has a qamats qatan
-under the kaf, as session 304 saw on the scans, where MAM's data has a plain qamats; the nun
-has no dagesh ḥazaq, so after a qamats qatan its shewa is resting, to close the syllable.
-The two rows keep the outcome "differs", and the extract's differs_because gives that
-reason.  The page gives them an entry of their own in the Outcome menu and in the summary
-table, "Differs, flowing from a qamats difference", so that Ben can see them alone, and the
-row's Outcome cell says it with the reason.  His answer to 304-3 explains the name: "So
-really this needs to form a different category of disagreement, since we should consider
-this a shewa quality difference flowing from a qamats size difference."
+under the kaf, as session 304 saw on the scans, where MAM's data has a qamats gadol; the nun
+has no dagesh ḥazaq.  The two rows keep the outcome "differs", and the extract's
+differs_because gives that reason.  The page gives them an entry of their own in the Outcome
+menu and in the summary table, so that Ben can see them alone, and the row's Outcome cell
+says it with the reason.  His answer to 304-3 explained the entry's first name, "Differs,
+flowing from a qamats difference": "So really this needs to form a different category of
+disagreement, since we should consider this a shewa quality difference flowing from a qamats
+size difference."  On 2026-12-20 he asked session 320 for "codetermined" instead: "I think
+that qamats qatan reason should be stated as 'codetermined by' not 'flowing from' so as not
+to imply a causality where one fixes the qamats size and lets shewa quality flow from it",
+and earlier, "really "codetermined by a qamat size difference", since there isn't really a
+causal flow".  So the entry is "Differs, codetermined by a difference in qamats size", and
+the reason, in session 320's words, says that the edition's qamats qatan and its resting
+shewa go together, as MAM's qamats gadol and the sidecar's vocal shewa do.
 
 The ninth, bgdkft-306/outcomes.json, follows Ben's message to Claude's commander on
 2026-12-18: "there's no such thing as dagesh qal on a vav, because there's no such thing as
@@ -102,6 +111,35 @@ from the check's own record, so it had not followed that change, nor his 282-2 B
 lists each change to the sidecar since the check at a compared atom, with the decision that
 made it, and the export checks every row against the live sidecar.  So the sidecar's side
 is the sidecar as it is now, and a row's note names the decision that changed it.
+
+The twelfth, qamats-variants-319/outcomes.json, carries three answers of Ben's of 2026-12-20
+about the atoms that MAM's data holds in its qamats template, {{מ:קמץ|ד=…|ס=…}}, in a dalet
+variant, by the rules of grammar, with a qamats qatan, and a samekh variant, by the
+Sephardic system, with a qamats gadol on the same letter.  At 12 letters the two variants
+differ in the shewa that the comparison compares, resting in the dalet variant and vocal in
+the samekh variant, and the full check compared the samekh variant.  His 307-5, relayed by
+session 307c: "307-5C: charitable. but a separate result somewhere (linked to from the
+general, git-tracked comparison page) should discuss cases where Koren and/or Simanim stray
+from the general "Koren=dalet, Simanim=samekh" pattern/trend. I.e. a separate result page
+should show the cases where we had to be charitable. Or perhaps that could just be a filter:
+"agrees" splits into "agrees AcP" (agrees according to [that editions' pattern]) and "agrees
+AgP" (agrees against that edition's pattern). Your choice of how to impelement it (separate
+page or filter on main page)"; and later, in session 315: "btw I seem to recall asking for a
+filter (or a separate page) (now I'm thinking both is the best idea) regarding agrees
+according to expectations [for that edition] vs agrees against expectations [for that
+edition], i.e. agrees only via charity. did I also suggest a filter for this? (and am now
+asking for a filter plus a separate page)".  So at those letters a row compares the variant
+whose qamats the edition has, as Codex found it, blind, on the scan; the Qamats pattern menu,
+a filter of its own rather than a split of the Outcome menu, picks the rows that follow the
+edition's pattern and those that agree only by charity, against it; and the results page,
+qamats-variants.html, linked from the introduction and the controls, shows the 12 letters.
+His 307-8, of the rows where neither variant agrees with the edition: "when both of MAM's
+variants disagree, show both vs Koren (or vs. the edition in question, i.e. again, we're
+just using Koren as an example here)".  So Ezra 4:15's two rows show both variants, each
+with its label, and they take Jeremiah 37:1's reason.  And his 319-2: "319-2: make Koren's
+six samekh letters rows, with crops".  So the 6 letters among the 12 where Koren has the
+samekh variant's qamats gadol, where the full check chose no site, are rows, with crops, and
+the summary table counts them apart.
 
 Ben's message to Claude's commander on 2026-12-18 set the page's layout: "For this
 document and indeed all future documents with some introductory material followed by a
@@ -258,17 +296,82 @@ _INCOMPARABLE_BY = ("decision-301-2", "decision-306-2")
 # key in the Outcome menu, its label there, in the summary table and in a row, and its note.
 _DIFFERS_BECAUSE = {
     (
-        "the edition has a qamats qatan on the letter before, where MAM's data has a plain"
-        " qamats, and the shewa's letter has no dagesh ḥazaq, so the edition's shewa is"
-        " resting, to close the qamats qatan's syllable"
+        "the edition has a qamats qatan on the letter before, where MAM's data has a qamats"
+        " gadol, and the shewa's letter has no dagesh ḥazaq. The edition's qamats qatan and"
+        " its resting shewa go together, as MAM's qamats gadol and the sidecar's vocal"
+        " shewa do."
     ): (
         "differs-qamats",
-        "Differs, flowing from a qamats difference",
+        "Differs, codetermined by a difference in qamats size",
         "The edition has a qamats qatan on the letter before this one, where MAM’s data has"
-        " a plain qamats. This letter has no dagesh ḥazaq, so after a qamats qatan its"
-        " shewa is resting, to close the syllable.",
+        " a qamats gadol, and this letter has no dagesh ḥazaq. The edition’s qamats qatan"
+        " and its resting shewa go together, as MAM’s qamats gadol and the sidecar’s vocal"
+        " shewa do.",
     ),
 }
+# The decisions that give a row its differs_because, in the extract's flagged_by.  Decision
+# 304-4 C's flag goes with its adjustment; decision 307-5 C's stands beside whatever
+# adjustment the row has.
+_FLAGGED_BY = ("decision-304-4", "decision-307-5")
+# The variants of MAM's qamats template that a row may compare, by the extract's
+# qamats_atom: each one's label beside MAM's atom and its title there.
+_QAMATS_ATOMS = {
+    "dalet": (
+        "MAM, dalet",
+        "MAM’s dalet variant, by the rules of grammar, with a qamats qatan",
+    ),
+    "samekh": (
+        "MAM, samekh",
+        "MAM’s samekh variant, by the Sephardic system, with a qamats gadol",
+    ),
+}
+# Decision 307-5 C: each edition's pattern, the variant whose qamats it usually has.
+_PATTERNS = {"koren": "dalet", "simanim-tanakh": "samekh", "simanim-tiqqun": "samekh"}
+# The Qamats pattern menu: each row's choice, by the extract's qamats_pattern, and its label;
+# "elsewhere" is a row with no choice of variant to make.
+_QAMATS_PATTERNS = {
+    "follows": ("follows", "Follows the edition’s pattern"),
+    "against": ("against", "Against the edition’s pattern"),
+    "neither": ("neither", "Neither of MAM’s variants"),
+    None: ("elsewhere", "No choice of variant"),
+}
+# The note under the outcome of a row that compares a variant of the qamats template, by
+# its qamats_atom and its qamats_pattern.
+_QAMATS_NOTES = {
+    ("dalet", "follows"): (
+        "MAM’s data has this atom in two variants, and they differ at this letter. The"
+        " edition has the dalet variant’s qamats qatan, as Koren usually does, so the row"
+        " compares the dalet variant (decision 307-5 C)."
+    ),
+    ("samekh", "follows"): (
+        "MAM’s data has this atom in two variants, and they differ at this letter. The"
+        " edition has the samekh variant’s qamats gadol, as the Simanim editions usually do,"
+        " so the row compares the samekh variant (decision 307-5 C)."
+    ),
+    ("samekh", "against"): (
+        "MAM’s data has this atom in two variants, and they differ at this letter. The"
+        " edition has the samekh variant’s qamats gadol, though Koren usually has the dalet"
+        " variant’s qamats qatan, so the row compares the samekh variant: against Koren’s"
+        " pattern, by charity (decision 307-5 C)."
+    ),
+    ("both", "neither"): (
+        "MAM’s data has this atom in two variants, and both have the sidecar’s mark at this"
+        " letter. The edition differs from both, so the row shows both (decision 307-8)."
+    ),
+    ("samekh", None): (
+        "MAM’s data has this atom in two variants, and both have the sidecar’s mark at this"
+        " letter, so the row compares the samekh variant, which the Simanim editions"
+        " usually have (decision 307-5 C)."
+    ),
+}
+# MAM's qamats template, as its wikitext has it.
+_TEMPLATE = "{{מ:קמץ|ד=…|ס=…}}"
+# The results page of the letters where the qamats template's variants differ.
+_VARIANTS_FNAME = "qamats-variants.html"
+_VARIANTS_TITLE = (
+    "Where the variants of MAM’s qamats template differ, in the comparison of the"
+    " Sheva-dagesh sidecar with printed editions"
+)
 # A later record's change, said under the outcome.  None where the reason above says it.
 _ADJUSTMENTS = {
     "turned-confirmed": (
@@ -343,6 +446,11 @@ _ADJUSTMENTS = {
         " vocal. By decision 304-5 A of 2026-12-18 the entry left the sidecar, whose rules"
         " give a resting shewa here."
     ),
+    "decision-319-2": (
+        "The check chose no site here. Codex found the edition’s marks on a tile of the"
+        " atom, without being told the sidecar’s, in a later check of qamats size, and Ben"
+        " added the site by hand (decision 319-2 A)."
+    ),
 }
 # Codex's verdict on the software's placement of the letter, said under the outcome of a
 # site with a crop.
@@ -414,6 +522,15 @@ _SUBSETS = {
 _CROP_LETTER_PX = {"koren": 75, "simanim-tanakh": 66}
 _LETTER_PX = 30
 _FONT_PX = round(_LETTER_PX * 2048 / 1128, 1)
+# The static pages' figures: each crop above MAM's atom, each beside its label.
+_FIG_STYLE = f"""<style>
+.fig {{ display: grid; grid-template-columns: auto auto; align-items: center; column-gap: .8rem; row-gap: .3rem; }}
+.fig .label {{ font-size: .85rem; justify-self: end; color: light-dark(#4b5762, #bcc8d0); }}
+.fig .it {{ justify-self: center; text-align: center; }}
+.fig img {{ display: block; }}
+.fig .hebrew {{ font-size: {_FONT_PX}px; font-weight: 400; font-synthesis: none; line-height: 1.3; white-space: nowrap; }}
+.fig .hebrew .line {{ display: block; }}
+</style>"""
 # The settings of the page's address that are not menus: each one's value, which
 # controls.js knows, and what it does.
 _SWITCHES = {
@@ -464,10 +581,16 @@ def _check(site, output_dir):
     flagged = site["differs_because"] is not None
     if flagged and site["differs_because"] not in _DIFFERS_BECAUSE:
         raise ValueError(f"Unknown reason it differs: {key}")
-    if flagged != (site["adjustment"] == "decision-304-4"):
+    if flagged != (site["flagged_by"] in _FLAGGED_BY):
         raise ValueError(
             f"A reason it differs by no known decision, or the reverse: {key}"
         )
+    if site["flagged_by"] is not None and site["flagged_by"] not in _FLAGGED_BY:
+        raise ValueError(f"Unknown decision that flags a site: {key}")
+    if (site["flagged_by"] == "decision-304-4") != (
+        site["adjustment"] == "decision-304-4"
+    ):
+        raise ValueError(f"Decision 304-4 C's flag without its adjustment: {key}")
     # The reason's wording says that the edition's shewa is resting and the sidecar's not.
     if flagged and (
         site["outcome"] != "differs"
@@ -485,11 +608,17 @@ def _check(site, output_dir):
     if not site["word"] or not uni_denorm.has_std_mark_order(site["word"]):
         raise ValueError(f"Missing or out-of-order atom: {key}")
     _check_sidecar_word(site, key)
+    _check_qamats(site, key)
     cannot_find = site["undetermined_because"] == _CANNOT_FIND
     if cannot_find and site["placement"] != "wrong":
         raise ValueError(f"Codex cannot find a letter it found well placed: {key}")
-    # Decision 301-2 A's site has no crop, which would show what Koren has there.
-    if site["outcome"] in _NO_CROP or site["adjustment"] == "decision-301-2":
+    # Decision 301-2 A's site has no crop, which would show what Koren has there.  A row at
+    # one of the letters where the qamats template's variants differ has a crop whatever
+    # its outcome, so that the results page can show the edition's qamats.
+    cropped_pattern = site["qamats_pattern"] in ("follows", "against")
+    if (site["outcome"] in _NO_CROP and not cropped_pattern) or site[
+        "adjustment"
+    ] == "decision-301-2":
         wants_crop = False
     else:
         wants_crop = not (cannot_find or site["placement"] == "not placed")
@@ -503,6 +632,68 @@ def _check(site, output_dir):
             raise FileNotFoundError(output_dir / crop)
 
 
+def _check_qamats(site, key):
+    """A row's qamats fields: either all null, or MAM's two variants, each folding from its
+    marked atom, the variant or variants that the row compares, whose marks at the site's
+    letter are the sidecar's mark there where the row compares both, and the edition's
+    pattern, which agrees with the edition and the variant compared."""
+    atom, variants, pattern = (
+        site["qamats_atom"],
+        site["qamats_variants"],
+        site["qamats_pattern"],
+    )
+    # Decision 319-2 A added Koren's rows at the samekh variant's letters.
+    if (site["adjustment"] == "decision-319-2") != (
+        site["edition"] == "koren" and pattern == "against"
+    ):
+        raise ValueError(
+            f"A row of decision 319-2 A that follows Koren's pattern: {key}"
+        )
+    if atom is None:
+        if variants is not None or pattern is not None:
+            raise ValueError(f"Qamats fields with no qamats_atom: {key}")
+        return
+    if (atom, pattern) not in _QAMATS_NOTES or set(variants) != set(_QAMATS_ATOMS):
+        raise ValueError(f"Unknown qamats_atom or qamats_pattern: {key}")
+    marks = {}
+    for name, variant in variants.items():
+        word, marked = variant["word"], variant["sidecar_word"]
+        if sds.fold(marked) != word or not uni_denorm.has_std_mark_order(word):
+            raise ValueError(f"MAM's {name} variant is not its marked atom: {key}")
+        marks[name] = _sidecar_has(marked, site, key)
+    if variants["dalet"]["word"] == variants["samekh"]["word"]:
+        raise ValueError(f"Two variants that do not differ: {key}")
+    shown = variants["dalet" if atom == "both" else atom]
+    if (site["word"], site["sidecar_word"]) != (shown["word"], shown["sidecar_word"]):
+        raise ValueError(f"The row's atom is not the variant it compares: {key}")
+    # The variants differ at the site's letter exactly where the row has a pattern that a
+    # variant follows or is against.
+    if (marks["dalet"] != marks["samekh"]) != (pattern in ("follows", "against")):
+        raise ValueError(f"A pattern where the variants agree, or the reverse: {key}")
+    if pattern in ("follows", "against"):
+        follows = atom == _PATTERNS[site["edition"]]
+        if follows != (pattern == "follows"):
+            raise ValueError(f"The edition's pattern is not {pattern}: {key}")
+    elif pattern == "neither":
+        if site["outcome"] != "differs":
+            raise ValueError(f"Neither variant, but the row does not differ: {key}")
+    elif atom != _PATTERNS[site["edition"]]:
+        raise ValueError(f"Not the edition's pattern, with no reason: {key}")
+
+
+def _sidecar_has(marked, site, key):
+    """The sidecar's mark at the site's letter in marked, an atom with the sidecar's
+    distinctions.  A dagesh site's letter is bet, gimel, dalet, kaf, pe or tav, the only
+    letters where a dagesh qal stands; a dagesh site on any other letter raises (Ben's
+    decision 306-4 A)."""
+    cluster = _letter_clusters(marked)[site["letter_number"] - 1]
+    if site["mark"] == "shewa":
+        return "vocal" if sds.SHEVA_NA in cluster else "resting"
+    if cluster[0] in sds.BGDKPT:
+        return "hazaq" if sds.DAGESH_XAZAQ in cluster else "qal"
+    raise ValueError(f"A dagesh site outside bet, gimel, dalet, kaf, pe and tav: {key}")
+
+
 def _letter_clusters(word):
     clusters = sds.clusters(word)
     if not all(sds.is_letter(cluster[0]) for cluster in clusters):
@@ -512,22 +703,11 @@ def _letter_clusters(word):
 
 def _check_sidecar_word(site, key):
     """The atom with the sidecar's distinctions must be the atom, folded, and must have
-    the sidecar's mark at the site's letter.  A dagesh site's letter is bet, gimel, dalet,
-    kaf, pe or tav, the only letters where a dagesh qal stands; a dagesh site on any other
-    letter raises (Ben's decision 306-4 A)."""
+    the sidecar's mark at the site's letter (``_sidecar_has``)."""
     marked = site["sidecar_word"]
     if sds.fold(marked) != site["word"]:
         raise ValueError(f"The sidecar's atom is not MAM's: {key}")
-    cluster = _letter_clusters(marked)[site["letter_number"] - 1]
-    if site["mark"] == "shewa":
-        has = "vocal" if sds.SHEVA_NA in cluster else "resting"
-    elif cluster[0] in sds.BGDKPT:
-        has = "hazaq" if sds.DAGESH_XAZAQ in cluster else "qal"
-    else:
-        raise ValueError(
-            f"A dagesh site outside bet, gimel, dalet, kaf, pe and tav: {key}"
-        )
-    if has != site["sidecar_has"]:
+    if _sidecar_has(marked, site, key) != site["sidecar_has"]:
         raise ValueError(f"The sidecar's atom does not have its mark: {key}")
     if not uni_denorm.has_std_mark_order(_distinctions(marked)):
         raise ValueError(f"Out-of-order distinctions under the atom: {key}")
@@ -593,20 +773,34 @@ def _cells(site):
             f'{_abbr(short, column)}</span><a href="{src}"><img src="{src}" alt="{alt}"'
             ' loading="lazy" decoding="async"></a></div>'
         )
-    stacked += (
-        '<div class="item"><span class="edition" dir="ltr">MAM</span>'
-        f'<span class="hebrew" dir="rtl" lang="hbo">{_mam_word(site)}</span></div>'
+    stacked += "".join(
+        f'<div class="item"><span class="edition" dir="ltr">{label}</span>'
+        f'<span class="hebrew" dir="rtl" lang="hbo">{_mam_word(atom)}</span></div>'
+        for label, atom in _mam_atoms(site)
     )
     return f'<td class="stacked" dir="rtl">{stacked}</td>' + _other_cells(site, _SITE)
 
 
-def _mam_word(site):
-    """MAM's atom, and under it its letters with the sidecar's distinctions.  The space
-    between the two lines, which the stylesheet does not draw, keeps the search box from
-    matching letters across them, as the slash once did."""
+def _mam_atoms(site):
+    """MAM's atom or atoms that the row compares, each with its label: "MAM", or, where
+    the row compares a variant of the qamats template, the variant's label, and both
+    variants where it compares both (decision 307-8)."""
+    if site["qamats_atom"] is None:
+        return [("MAM", site)]
+    return [
+        (_abbr(*_QAMATS_ATOMS[name]), site["qamats_variants"][name])
+        for name in _compared_variants(site)
+    ]
+
+
+def _mam_word(atom):
+    """MAM's atom, and under it its letters with the sidecar's distinctions, from atom's
+    word and sidecar_word.  The space between the two lines, which the stylesheet does not
+    draw, keeps the search box from matching letters across them, as the slash once did.
+    """
     return (
-        f'<span class="line">{escape(site["word"])}</span> '
-        f'<span class="line">{escape(_distinctions(site["sidecar_word"]))}</span>'
+        f'<span class="line">{escape(atom["word"])}</span> '
+        f'<span class="line">{escape(_distinctions(atom["sidecar_word"]))}</span>'
     )
 
 
@@ -626,18 +820,22 @@ def _other_cells(site, site_root):
     has = site["edition_has"]
     edition_has = escape(_MARK_NAMES[has]) if has else "—"
     _, outcome_label = _outcome(site)
-    if site["outcome"] in _NO_CROP:
-        placement = None
-    elif site["crop"] is not None:
+    if site["crop"] is not None:
         placement = _CROP_NOTES[site["placement"]]
+    elif site["outcome"] in _NO_CROP:
+        placement = None
     elif site["outcome"] == "incomparable":
         placement = None  # the adjustment's note says why there is no crop
     else:
         placement = _NO_CROP_NOTES[site["placement"]]
     differs = _DIFFERS_BECAUSE.get(site["differs_because"])
+    qamats = None
+    if site["qamats_atom"] is not None:
+        qamats = _QAMATS_NOTES[site["qamats_atom"], site["qamats_pattern"]]
     notes = [
         _UNDETERMINED_BECAUSE.get(site["undetermined_because"]),
         _INCOMPARABLE_BECAUSE.get(site["incomparable_because"]),
+        qamats,
         differs[2] if differs else None,
         _ADJUSTMENTS.get(site["adjustment"]),
         placement,
@@ -678,10 +876,11 @@ def _row(site, order):
     key, _ = _outcome(site)
     varika, _ = _VARIKA[site["varika"]]
     following, _ = _NEXT[_next_has_dagesh_qal(site)]
+    pattern, _ = _QAMATS_PATTERNS[site["qamats_pattern"]]
     attrs = (
         f'data-edition="{site["edition"]}" data-outcome="{key}"'
         f' data-mark="{site["mark"]}" data-varika="{varika}"'
-        f' data-next="{following}" data-order="{order}"'
+        f' data-next="{following}" data-pattern="{pattern}" data-order="{order}"'
         f' data-letters="{escape(_letters(site["word"]), quote=True)}"'
     )
     return f"<tr {attrs}>{_cells(site)}</tr>"
@@ -752,6 +951,13 @@ def _menu_specs():
             list(_NEXT.values()),
             lambda s: _NEXT[_next_has_dagesh_qal(s)][0],
         ),
+        (
+            "pattern",
+            "Qamats pattern",
+            "All sites",
+            list(_QAMATS_PATTERNS.values()),
+            lambda s: _QAMATS_PATTERNS[s["qamats_pattern"]][0],
+        ),
     )
 
 
@@ -775,6 +981,7 @@ def _controls(sites):
 <label>Sort <select id="sort">{sorts}</select></label>
 <button id="toggle-images" type="button" aria-controls="observations" aria-expanded="false">Show images</button>
 <button id="toggle-columns" type="button" aria-controls="observations" aria-expanded="false">Show all columns</button>
+<a href="{_VARIANTS_FNAME}">Results page: the qamats template’s variants</a>
 <output id="visible" aria-live="polite"></output>
 </div>"""
 
@@ -783,7 +990,14 @@ def _controls(sites):
 _SUMMARY = (
     (
         "Shewa: agrees, same notation",
-        lambda s: s["mark"] == "shewa" and s["outcome"] == "agrees, same notation",
+        lambda s: s["mark"] == "shewa"
+        and s["outcome"] == "agrees, same notation"
+        and s["adjustment"] != "decision-319-2",
+    ),
+    (
+        "Shewa: agrees, same notation, at a site added by hand (decision 319-2 A)",
+        lambda s: s["outcome"] == "agrees, same notation"
+        and s["adjustment"] == "decision-319-2",
     ),
     (
         "Shewa: agrees, different notation (a ḥataf)",
@@ -871,8 +1085,21 @@ def _summary(sites):
     )
 
 
+def _variant_letters(sites):
+    """The letters where the qamats template's variants differ in the compared mark: each
+    one's (book, chapter, verse, atom, letter number), from the rows whose pattern a
+    variant follows or is against."""
+    return {
+        (s["book"], s["chapter"], s["verse"], s["atom"], s["letter_number"])
+        for s in sites
+        if s["qamats_pattern"] in ("follows", "against")
+    }
+
+
 def _intro(sites, crops):
     sidecar = f'<a href="{_SIDECAR_URL}">Sheva-dagesh sidecar</a>'
+    letters = len(_variant_letters(sites))
+    added = sum(1 for s in sites if s["adjustment"] == "decision-319-2")
     return f"""<p>The {sidecar} records which shewa marks of MAM’s text are vocal and which
 dagesh marks are dagesh ḥazaq, based on Al-Hatorah Mikraot Gedolot. Three printed editions
 distinguish them too. Koren, the Simanim Tanakh and the Simanim Tiqqun have a larger mark for
@@ -889,7 +1116,8 @@ that the sidecar records and at every letter with a varika. The sites chosen for
 every site where its answer differed from the sidecar’s, where it saw another mark or could
 not tell, or where it did not place the atom; every site where it agreed with the sidecar on
 a dagesh qal in the Simanim Tiqqun, whose small dagesh ḥazaq can measure as a qal; and 600
-others at random. Codex, an AI agent, then found the edition’s mark at each chosen site on the scan,
+others at random. Ben added {added} sites by hand, as the next paragraph says. Codex, an AI
+agent, then found the edition’s mark at each chosen site on the scan,
 without being told the sidecar’s, and the outcome compares the two marks. Where the edition
 has a ḥataf and the sidecar a vocal shewa, the two agree in a different notation. At a letter
 with a varika, the sidecar’s side is a vocal shewa, by the rule that a shewa with a varika is
@@ -899,17 +1127,32 @@ dot or a dagesh ḥazaq, never a dagesh qal, so the table leaves out the sites t
 chose at a dot in a vav. Where the outcome is “Incomparable”, the edition’s text cannot be
 compared with MAM’s atom at the site, and the table gives no mark of the edition’s: at a
 shewa, Koren divides MAM’s atom into two atoms; at a dagesh, the Simanim Tiqqun has the atom
-in its qere font, which has one size of dagesh. Where it is “Differs, flowing from a qamats
-difference”, the edition has a qamats qatan on the letter before the site’s, where MAM’s
-data has a plain qamats. The site’s letter has no dagesh ḥazaq, so after a qamats qatan its
-shewa is resting, to close the syllable, and the edition’s resting shewa flows from its
-qamats qatan. The sidecar’s side is the sidecar as it is now. A note under an outcome says
-where a later check, or a later change to the sidecar, changed it.</p>
+in its qere font, which has one size of dagesh. Where it is “Differs, codetermined by a
+difference in qamats size”, the edition has a qamats qatan on the letter before the site’s,
+where MAM’s data has a qamats gadol, and the site’s letter has no dagesh ḥazaq. The
+edition’s qamats qatan and its resting shewa go together, as MAM’s qamats gadol and the
+sidecar’s vocal shewa do. The sidecar’s side is the sidecar as it is now. A note under an
+outcome says where a later check, or a later change to the sidecar, changed it.</p>
+<p>MAM’s data has some atoms in its qamats template, <bdi>{escape(_TEMPLATE)}</bdi>, in two
+variants: a dalet variant, by the rules of grammar, with a qamats qatan, and a samekh
+variant, by the Sephardic system, with a qamats gadol on the same letter. Koren usually has
+the dalet variant’s qamats, and the Simanim editions the samekh variant’s: that is each
+edition’s pattern. At {letters} letters the two variants differ in the shewa compared here,
+resting in the dalet variant and vocal in the samekh variant. There a row compares the
+variant whose qamats Codex found on the scan, without being told the sidecar’s, and the
+label beside MAM’s atom names that variant. The Qamats pattern menu picks the rows where that
+variant follows the edition’s pattern, and those where it is against the pattern, which
+agree, where they agree, only by charity. Where both variants have the sidecar’s mark and
+the edition differs from both, the row shows both. At Koren’s {added} letters among the {letters} where Koren has the samekh
+variant’s qamats gadol, the check had chosen no site, and Ben added them by hand. The
+<a href="{_VARIANTS_FNAME}">results page of the qamats template’s variants</a> shows the
+{letters} letters.</p>
 <p>Show images adds a crop of the scan above MAM’s atom at {crops:,} sites: every site whose
-outcome is neither “Agrees, same notation”, at a shewa, nor “Agrees”, at a dagesh, where the
-software placed the atom and Codex found the letter. A red bar above a crop marks the site’s
-letter where Codex found the software’s placement right. At a qere that Koren has, pointed,
-in its margin, the crop shows that margin beside the line.</p>
+outcome is neither “Agrees, same notation”, at a shewa, nor “Agrees”, at a dagesh, and every
+site at the {letters} letters, where the software placed the atom and Codex found the letter.
+A red bar above a crop marks the site’s letter where Codex found the software’s placement
+right. At a qere that Koren has, pointed, in its margin, the crop shows that margin beside
+the line.</p>
 <p>The Next letter menu picks the sites whose next letter has a dagesh qal, as the sidecar has
 it, or those whose next letter has none. A dagesh qal stands only in bet, gimel, dalet, kaf,
 pe and tav.</p>
@@ -1001,10 +1244,11 @@ def _document(sites, generated_comment):
 """
 
 
-def _subset_atom_cell(site, folder):
-    """The crop, if the site has one, above MAM's atom, each beside its label: the crop
-    scaled so that its letters stand _LETTER_PX high, and the atom set in Taamey D at the
-    size at which its letters do, both centred on one vertical line."""
+def _subset_atom_cell(site, folder, atoms=None):
+    """The crop, if the site has one, above MAM's atom or atoms (by default those that the
+    row compares, ``_mam_atoms``), each beside its label: the crop scaled so that its
+    letters stand _LETTER_PX high, and each atom set in Taamey D at the size at which its
+    letters do, all centred on one vertical line."""
     _, column, short = _EDITIONS[site["edition"]]
     items = []
     if site["crop"]:
@@ -1022,9 +1266,10 @@ def _subset_atom_cell(site, folder):
                 f' width="{round(width * scale)}" height="{round(height * scale)}"></a>',
             )
         )
-    items.append(
-        ("MAM", f'<span class="hebrew" dir="rtl" lang="hbo">{_mam_word(site)}</span>')
-    )
+    items += [
+        (label, f'<span class="hebrew" dir="rtl" lang="hbo">{_mam_word(atom)}</span>')
+        for label, atom in (_mam_atoms(site) if atoms is None else atoms)
+    ]
     cells = "".join(
         f'<span class="label" dir="ltr">{label}</span><span class="it">{item}</span>'
         for label, item in items
@@ -1056,14 +1301,7 @@ def _subset_document(subset, sites, folder, generated_comment):
 <link rel="stylesheet" href="{_SUBSETS_SITE}/document.css">
 <link rel="stylesheet" href="{_SUBSETS_SITE}/wlc/style.css">
 <link rel="stylesheet" href="style.css">
-<style>
-.fig {{ display: grid; grid-template-columns: auto auto; align-items: center; column-gap: .8rem; row-gap: .3rem; }}
-.fig .label {{ font-size: .85rem; justify-self: end; color: light-dark(#4b5762, #bcc8d0); }}
-.fig .it {{ justify-self: center; text-align: center; }}
-.fig img {{ display: block; }}
-.fig .hebrew {{ font-size: {_FONT_PX}px; font-weight: 400; font-synthesis: none; line-height: 1.3; white-space: nowrap; }}
-.fig .hebrew .line {{ display: block; }}
-</style>
+{_FIG_STYLE}
 </head>
 <body>
 <main>
@@ -1125,6 +1363,223 @@ def render_subsets(folder, target, *, generated_comment):
     for name in (_STYLE, *sorted(crops)):
         shutil.copyfile(folder / name, target / name)
     return [str(target / name) for name in pages]
+
+
+# The results page's sections, by the rows' qamats_pattern: each one's heading and what it
+# shows.
+_VARIANT_SECTIONS = {
+    "against": (
+        "Against the edition’s pattern: agreement only by charity",
+        "At these letters Koren has the samekh variant’s qamats gadol, though it usually"
+        " has the dalet variant’s qamats qatan, so each row compares the samekh variant."
+        " The check chose no site here; Ben added these rows by hand (decision 319-2 A).",
+    ),
+    "follows": (
+        "Following the edition’s pattern",
+        "At these letters the edition has the qamats of its pattern’s variant, and the row"
+        " compares that variant: the dalet variant in Koren, and the samekh variant in the"
+        " Simanim Tanakh.",
+    ),
+    "neither": (
+        "Neither of MAM’s variants",
+        "Both variants have the sidecar’s mark at the row’s letter, and the edition differs"
+        " from both, so the row compares both (decision 307-8).",
+    ),
+}
+# What each section's wording says of its rows: their editions, and the variant that the
+# rows of each edition compare.
+_VARIANT_SECTION_ROWS = {
+    "against": {"koren": "samekh"},
+    "follows": {"koren": "dalet", "simanim-tanakh": "samekh"},
+    "neither": {"koren": "both", "simanim-tanakh": "both", "simanim-tiqqun": "both"},
+}
+
+
+def _check_variant_row(site):
+    """A row of the results page is as its section's wording says, has a crop, and, at a
+    letter where the variants differ, has a resting shewa in the dalet variant by SDS's
+    rules and a vocal shewa in the samekh variant by the sidecar's entry, since SDS's
+    rules give it resting there too."""
+    key = f"{site['id']} {site['edition']} letter {site['letter_number']}"
+    wanted = _VARIANT_SECTION_ROWS[site["qamats_pattern"]].get(site["edition"])
+    if wanted != site["qamats_atom"] or site["crop"] is None:
+        raise ValueError(f"A row that its section does not describe: {key}")
+    if site["qamats_pattern"] == "neither":
+        return
+    dalet, samekh = (site["qamats_variants"][name] for name in ("dalet", "samekh"))
+    if (
+        site["mark"] != "shewa"
+        or dalet["sidecar_word"] != sds.apply_rules(dalet["word"])
+        or _sidecar_has(dalet["sidecar_word"], site, key) != "resting"
+        or _sidecar_has(samekh["sidecar_word"], site, key) != "vocal"
+        or _sidecar_has(sds.apply_rules(samekh["word"]), site, key) != "resting"
+    ):
+        raise ValueError(f"Not a resting shewa by rule and a vocal one by entry: {key}")
+
+
+def _compared_variants(site):
+    """The variants of the qamats template that the row compares."""
+    if site["qamats_atom"] == "both":
+        return ["dalet", "samekh"]
+    return [site["qamats_atom"]]
+
+
+def _variant_atoms(site):
+    """MAM's two variants for the results page's figure, each with its label: those that
+    the row compares first, under the crop, and then any it does not compare."""
+    compared = _compared_variants(site)
+    others = [name for name in _QAMATS_ATOMS if name not in compared]
+    return [
+        (_abbr(*_QAMATS_ATOMS[name]), site["qamats_variants"][name])
+        for name in compared
+    ] + [
+        (
+            f"{_abbr(*_QAMATS_ATOMS[name])}, not compared",
+            site["qamats_variants"][name],
+        )
+        for name in others
+    ]
+
+
+def _variants_intro(sites, letters, others):
+    by_edition = Counter(s["edition"] for s in sites)
+    editions = ", ".join(
+        f"{by_edition[e]} in {_EDITIONS[e][0]}" for e in _EDITIONS if by_edition[e]
+    )
+    where = "; ".join(
+        f"{_reference(s)}, {escape(_EDITIONS[s['edition']][0])}" for s in others
+    )
+    if len(others) == 1:
+        other = f"""<p>The comparison’s row at {where}, which this page leaves out, is at an atom that the
+template holds, where both variants have the sidecar’s mark at the row’s letter and the
+edition agrees with it, so that the choice of variant changes nothing; the row compares the
+variant of its edition’s pattern.</p>"""
+    elif others:
+        other = f"""<p>The comparison’s rows at {where}, which this page leaves out, are at atoms that the
+template holds, where both variants have the sidecar’s mark at the row’s letter and the
+edition agrees with it, so that the choice of variant changes nothing; each row compares the
+variant of its edition’s pattern.</p>"""
+    else:
+        other = ""
+    return f"""<p>MAM’s data has some atoms in its qamats template, <bdi>{escape(_TEMPLATE)}</bdi>,
+in two variants: a dalet variant, by the rules of grammar, with a qamats qatan, and a samekh
+variant, by the Sephardic system, with a qamats gadol on the same letter. In the
+<a href="{_FNAME}">comparison of the Sheva-dagesh sidecar with three printed editions</a>,
+the two variants differ at {letters} letters in the shewa compared, resting in the dalet
+variant, by SDS’s rules, and vocal in the samekh variant, by the sidecar’s entry. The check
+took its sites from the sidecar’s entries, so it compared every edition there with the
+samekh variant.</p>
+<p>Ben decided on 2026-12-20 that the comparison be charitable: at each of those letters a
+row compares the variant whose qamats the edition has, as Codex, an AI agent, found it on the
+scan, without being told the sidecar’s (decision 307-5 C). Koren usually has the dalet
+variant’s qamats and the two Simanim editions the samekh variant’s: that is each edition’s
+pattern. For the rows where an edition strays from its pattern, and agrees only by charity,
+he asked for “a filter plus a separate page”. This is the page; the filter is the
+comparison’s Qamats pattern menu, as in
+<a href="{_FNAME}?pattern=against&amp;images=show&amp;columns=all">against the pattern</a>
+and <a href="{_FNAME}?pattern=follows&amp;images=show&amp;columns=all">following it</a>.
+Where both variants have the sidecar’s mark at the row’s letter and the edition differs from
+both, a row compares both (decision 307-8).</p>
+<p>This page shows {len(sites)} rows, {editions}: those at the {letters} letters, and those
+that compare both variants. Each row shows the crop of the edition’s scan above the variant or variants that the row compares,
+scaled so that their letters stand as high as each other’s, and under each atom its letters
+alone, with a shewa only where the sidecar has a vocal shewa and a dagesh only where it has a
+dagesh ḥazaq. Below those stands the variant that the row does not compare. A red bar above a
+crop marks the row’s letter where Codex found the software’s placement right; at a qere that
+Koren has, pointed, in its margin, the crop shows that margin beside the line. The other
+columns give the verse, the edition, the row’s letter, the sidecar’s mark, the edition’s
+mark and the outcome.</p>
+{other}"""
+
+
+def _variants_document(sites, others, folder, generated_comment):
+    letters = len(_variant_letters(sites))
+    head = (
+        '<thead><tr><th scope="col">Atom</th><th scope="col">Verse</th>'
+        '<th scope="col">Edition</th><th scope="col">Letter</th>'
+        '<th scope="col">Sidecar</th><th scope="col">Edition has</th>'
+        '<th scope="col">Outcome</th></tr></thead>'
+    )
+    sections = []
+    for pattern, (heading, which) in _VARIANT_SECTIONS.items():
+        chosen = [s for s in sites if s["qamats_pattern"] == pattern]
+        if not chosen:
+            raise ValueError(f"The results page has no row {pattern} a pattern")
+        body = "\n".join(
+            f"<tr>{_subset_atom_cell(s, folder, _variant_atoms(s))}"
+            f"{_other_cells(s, _SITE)}</tr>"
+            for s in chosen
+        )
+        sections.append(f"""<section>
+<h2>{escape(heading)}, {len(chosen)} rows</h2>
+<p>{escape(which)}</p>
+<div class="comparison-table">
+<table>
+{head}
+<tbody>
+{body}
+</tbody>
+</table>
+</div>
+</section>""")
+    editions = {s["edition"] for s in sites}
+    return f"""<!doctype html>
+<!-- {escape(generated_comment)} -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{escape(_VARIANTS_TITLE)}</title>
+<link rel="stylesheet" href="{_SITE}/document.css">
+<link rel="stylesheet" href="{_SITE}/wlc/style.css">
+<link rel="stylesheet" href="style.css">
+{_FIG_STYLE}
+</head>
+<body>
+<main>
+<h1>{escape(_VARIANTS_TITLE)}</h1>
+<details class="intro">
+<summary>About this page</summary>
+{_variants_intro(sites, letters, others)}
+</details>
+{chr(10).join(sections)}
+{_credits(_SITE, editions)}
+</main>
+</body>
+</html>
+"""
+
+
+def render_qamats_variants(folder, *, generated_comment):
+    """Write the results page of the letters where the variants of MAM's qamats template
+    differ, qamats-variants.html, from the extract and the crops in folder, beside the
+    comparison's page: Ben's 307-5 C asked for "a separate result page" of "the cases where
+    we had to be charitable", and his message to session 315 for "a filter plus a separate
+    page"."""
+    sites = load_sites(folder)
+    for site in sites:
+        _check(site, folder)
+    chosen = [s for s in sites if s["qamats_pattern"] in _VARIANT_SECTIONS]
+    others = [
+        s
+        for s in sites
+        if s["qamats_atom"] is not None and s["qamats_pattern"] not in _VARIANT_SECTIONS
+    ]
+    for site in chosen:
+        _check_variant_row(site)
+    # The page says of the other rows that the edition agrees with the sidecar.
+    for site in others:
+        if site["qamats_pattern"] is not None or site["outcome"] not in _NO_CROP:
+            raise ValueError(
+                f"A row at the template's atoms that does not agree: {site['id']}"
+            )
+    target = folder / _VARIANTS_FNAME
+    target.write_text(
+        _variants_document(chosen, others, folder, generated_comment),
+        encoding="utf-8",
+        newline="\n",
+    )
+    return str(target)
 
 
 def load_sites(folder):

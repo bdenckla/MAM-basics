@@ -3,7 +3,7 @@
 The full check compared the Sheva-dagesh sidecar with Koren, the Simanim Tanakh and the
 Simanim Tiqqun at 1,602 chosen sites, and Codex confirmed each site, blind, on its scan. Its
 record is in MAM-private, ``shadow/Sheva-dagesh-sidecar/full-check-2026-12-16/``:
-``analysis.json`` holds the comparison as first recorded, and eleven later records change it,
+``analysis.json`` holds the comparison as first recorded, and twelve later records change it,
 each kept apart from ``analysis.json``:
 
 * ``turned-17/outcomes.json``: 17 pages had been scanned upside down. Turned, they were read
@@ -55,11 +55,12 @@ each kept apart from ``analysis.json``:
   his flag (``comparison_page`` gives his words). At the 2 sites on the nun of MAM's atom,
   Koren's and the Simanim Tanakh's, the sidecar's entry makes the shewa vocal and each
   edition has it resting, and the outcome stays "differs". The record gives the reason, a
-  qamats: each edition has a qamats qatan under the kaf, where MAM's data has a plain
-  qamats, as session 304 saw on the scans, and the nun has no dagesh ḥazaq, so in each
-  edition the nun, with its resting shewa, closes the qamats qatan's syllable. Each row gains
-  ``differs_because``, null at every other site, and the adjustment decision-304-4. Both rows
-  keep their crops.
+  qamats: each edition has a qamats qatan under the kaf, where MAM's data has a qamats gadol,
+  as session 304 saw on the scans, and the nun has no dagesh ḥazaq. The edition's qamats
+  qatan and its resting shewa go together, as MAM's qamats gadol and the sidecar's vocal
+  shewa do. Each row gains ``differs_because``, with that reason, ``flagged_by``, the
+  decision, and the adjustment decision-304-4; the first two are null at every other site
+  but those that the twelfth record flags. Both rows keep their crops.
 * ``bgdkft-306/outcomes.json``: Ben's decisions 306-1 A and 306-2 A of 2026-12-18, after
   his message to Claude's commander that day (``comparison_page`` gives his words). A
   dagesh qal stands only in bet, gimel, dalet, kaf, pe and tav, and a dot in a vav is a
@@ -85,15 +86,37 @@ each kept apart from ``analysis.json``:
   agree in the same notation. ``export`` then checks every row against the live sidecar
   (``_live_sidecar_words``) and raises at a row whose atom has changed with no line in the
   record, so that the extract's sidecar side is the live sidecar's.
+* ``qamats-variants-319/outcomes.json``: Ben's decisions 307-5 C, 307-8 and 319-2 A of
+  2026-12-20 (``comparison_page`` gives his words), and the shared record of the rows that
+  MAM's qamats template or a qamats size changes. MAM's data holds some atoms in its qamats
+  template, in a dalet variant with a qamats qatan and a samekh variant with a qamats gadol
+  on the same letter. At 12 letters the two variants differ in the shewa compared, resting
+  in the dalet variant and, by the sidecar's entry, vocal in the samekh variant, and the
+  full check compared the samekh variant. Each row at an atom whose variants differ gains
+  ``qamats_variants``, both variants with the live sidecar's distinctions, and
+  ``qamats_atom``, the variant or variants that the row compares. By 307-5 C, at the 12
+  letters a row compares the variant whose qamats the edition has, as Codex found it, blind,
+  in ``qamats-size-307-6/``, and ``qamats_pattern`` says whether that variant is the
+  edition's pattern, Koren's dalet variant or the Simanim Tanakh's and the Simanim
+  Tiqqun's samekh variant: so Koren's 6 rows there compare the dalet variant and agree in
+  the same notation. By 307-8, Ezra 4:15's 2 rows, where each edition differs from both
+  variants, compare both, and the record's flags give them Jeremiah 37:1's reason with the
+  decision in ``flagged_by``; a flag may stand beside any adjustment. By 319-2 A, Koren's 6
+  other letters among the 12, where the full check chose no site, become rows with the
+  adjustment decision-319-2, places from the check's run, ``results.json``, and crops: each
+  agrees in the same notation, but only against Koren's pattern. That makes 1,527 rows.
+  Each changed atom is checked against MAM's data and the live sidecar, and each answer of
+  Codex's against ``qamats-size-307-6/``.
 
-``export`` applies the eleven, checking each change against the state it changes, and
+``export`` applies the twelve, checking each change against the state it changes, and
 writes one row for each site that stays into ``sheva-dagesh-editions/sites.json``, a study
 folder at this repository's top level. It also cuts a crop of the scan for each site whose outcome is
 not agreement in the same notation, whose word the locator placed and whose letter Codex
 found, into ``sheva-dagesh-editions/img/``, and removes any other crop there. Then
-``comparison_page`` renders the page, ``sheva-dagesh-editions/index.html``, from the extract
-and the crops, reading nothing else, and the static pages of chosen sites in the published
-site's ``gh-pages/sheva-dagesh-subsets/``, by Ben's answer to decision 315-1 of 2026-12-20.
+``comparison_page`` renders the page, ``sheva-dagesh-editions/index.html``, and its results
+page of the qamats template's letters, ``qamats-variants.html``, from the extract and the
+crops, reading nothing else, and the static pages of chosen sites in the published site's
+``gh-pages/sheva-dagesh-subsets/``, by Ben's answer to decision 315-1 of 2026-12-20.
 
 Ben chose this public extract and page on 2026-12-17, answering session 287's decision
 287-3, "287-3: A", and, before anything was committed, put them in a study folder of their
@@ -102,8 +125,9 @@ The extract holds only categorical marks, no transcription of the editions' text
 atom, the site's letter, and the sidecar's and the edition's marks. Each row also has
 MAM's atom with the sidecar's distinctions, ``sidecar_word``, from the check's
 ``key.json`` or, where the sidecar has changed at the atom since, from the eleventh record,
-for the letters that the page shows under each atom, with those distinctions
-(``comparison_page`` gives Ben's words of 2026-12-18 that asked for them).
+or, where the twelfth record changes the atom, from the live sidecar, for the letters that
+the page shows under each atom, with those distinctions (``comparison_page`` gives Ben's
+words of 2026-12-18 that asked for them).
 
 Every crop is a word's box from the locator with a margin, at the scan's own resolution,
 from the run whose tile Codex looked at: ``confirm/results.json``, or, on the 17 turned
@@ -126,7 +150,14 @@ notation, and the 58 of ``simanim-atoms-296g/outcomes.json`` agree with it, 55 s
 same notation and 3 dagesh sites, so none of them has a crop; a site found by review whose
 outcome wanted one would raise, since the locator's box is off its atom. The 3 sites of
 ``sidecar-changes-311/outcomes.json`` agree in the same notation once the sidecar's change is
-applied, so their crops leave ``img/``.
+applied, so their crops leave ``img/``. The rows at the 12 letters of
+``qamats-variants-319/outcomes.json``, whose ``qamats_pattern`` is follows or against, are the
+one exception to the rule of agreement: each keeps or gets a crop whatever its outcome
+(``CROPPED_PATTERNS``): Koren's 6 new rows by 319-2 A, "with crops", and the 6 rows that the
+record turns to the dalet variant, which keep theirs, so that the results page can show each
+edition's qamats beside MAM's two variants. A new row's crop is cut from its box in the
+check's run, whose page gives the em, with a red bar over the site's letter, since Codex's
+tile there was that box.
 """
 
 from collections import Counter
@@ -139,6 +170,7 @@ from PIL import ImageDraw
 from mb_cmn import bib_locales
 from mb_cmn import paths
 from mb_cmn import provenance
+from mb_cmn import template_names
 from mb_cmn import uni_denorm
 from phonetic_mam import sds
 from sd_editions import comparison_page as page
@@ -151,6 +183,8 @@ EDITIONS = ("koren", "simanim-tanakh", "simanim-tiqqun")
 SITES_BY_EDITION = {"koren": 742, "simanim-tanakh": 579, "simanim-tiqqun": 281}
 # The sites that stay, after bgdkft-306/outcomes.json takes out every site at a dot in a vav.
 SITES_KEPT_BY_EDITION = {"koren": 742, "simanim-tanakh": 537, "simanim-tiqqun": 242}
+# The rows, after qamats-variants-319/outcomes.json adds Koren's 6 by decision 319-2 A.
+ROWS_BY_EDITION = {"koren": 748, "simanim-tanakh": 537, "simanim-tiqqun": 242}
 
 AGREES_SAME = "agrees, same notation"
 AGREES_DIFFERENT = "agrees, different notation"
@@ -180,13 +214,15 @@ INCOMPARABLE_BECAUSE = {
     "Koren's word division differs from MAM's": DIVIDED_ATOM,  # prose-ok: the record's value
     IN_QERE_FONT: IN_QERE_FONT,
 }
+# Session 320's wording, after Ben's words to it of 2026-12-20, that the reason be "stated as
+# 'codetermined by' not 'flowing from'" (sheva-dagesh-editions/README.md).
 QAMATS_QATAN_BEFORE = (
-    "the edition has a qamats qatan on the letter before, where MAM's data has a plain"
-    " qamats, and the shewa's letter has no dagesh ḥazaq, so the edition's shewa is resting,"
-    " to close the qamats qatan's syllable"
+    "the edition has a qamats qatan on the letter before, where MAM's data has a qamats"
+    " gadol, and the shewa's letter has no dagesh ḥazaq. The edition's qamats qatan and its"
+    " resting shewa go together, as MAM's qamats gadol and the sidecar's vocal shewa do."
 )
-# Each reason that qamats-304/outcomes.json gives for a difference that flows from another,
-# and the extract's wording of it.
+# Each reason that qamats-304/outcomes.json or the flags of qamats-variants-319/outcomes.json
+# give for a difference that another difference codetermines, and the extract's wording.
 DIFFERS_BECAUSE = {"qamats": QAMATS_QATAN_BEFORE}
 
 # What a later record did to a site; the page's generator says each in prose.
@@ -210,6 +246,14 @@ DECISION_296_6 = "decision-296-6"
 DECISION_282_2 = "decision-282-2"
 DECISION_304_5 = "decision-304-5"
 SIDECAR_CHANGED_BY = {"282-2 B": DECISION_282_2, "304-5 A": DECISION_304_5}
+# Decision 319-2 A: a row that qamats-variants-319/outcomes.json adds.
+DECISION_319_2 = "decision-319-2"
+# Each decision that gives a row its differs_because, as the records name it, and the row's
+# flagged_by: 304-4 C in qamats-304/outcomes.json, and those that the flags of
+# qamats-variants-319/outcomes.json may name.
+DECISION_307_5 = "decision-307-5"
+FLAGGED_BY = {"304-4 C": DECISION_304_4, "307-5 C": DECISION_307_5}
+QAMATS_FLAGGED_BY = ("307-5 C",)
 # The adjustments of a site whose atom a review found off the locator's box.
 REVIEW_FOUND_BY = (REVIEW_FOUND, DECISION_296_6)
 # The adjustments of an incomparable site.
@@ -271,6 +315,28 @@ SIMANIM_ATOMS_BOOKS = {
     "Psalms": bib_locales.BK_PSALMS,
     "Esther": bib_locales.BK_ESTHER,
 }
+QAMATS_VARIANTS = "qamats-variants-319/outcomes.json"
+# Codex's blind check of qamats size, whose answers the twelfth record gives, and the check's
+# run, whose boxes the rows that the twelfth record adds take.
+QAMATS_SIZE = "qamats-size-307-6/outcomes.json"
+QAMATS_SIZE_TILES = "qamats-size-307-6/selection.json"
+FULL_RUN = "results.json"
+# MAM's qamats template's two variants of an atom, by their parameters (sds's
+# _SOURCE_TEXT_FIELDS): the dalet variant, by the rules of grammar, and the samekh variant,
+# by the Sephardic system; and a row that compares both.
+DALET, SAMEKH, BOTH = "dalet", "samekh", "both"
+VARIANT_KEYS = {"\N{HEBREW LETTER DALET}": DALET, "\N{HEBREW LETTER SAMEKH}": SAMEKH}
+# Decision 307-5 C: each edition's pattern, the variant whose qamats it usually has.
+PATTERNS = {"koren": DALET, "simanim-tanakh": SAMEKH, "simanim-tiqqun": SAMEKH}
+# The variant whose qamats is each size that Codex can find before the letter.
+VARIANT_OF_QAMATS = {"qamats qatan": DALET, "qamats gadol": SAMEKH}
+FOLLOWS, AGAINST, NEITHER = "follows", "against", "neither"
+# The decisions of the twelfth record's variants: by 319-2 A a line adds a row.
+QAMATS_VARIANT_DECISIONS = ("307-5 C", "307-8", "319-2 A")
+ADDED_BY = "319-2 A"
+QAMATS_VARIANT_ROWS, QAMATS_ADDED_ROWS, QAMATS_FLAGS = 16, 6, 2
+# The rows whose crop stays, or is cut, whatever their outcome: those at the 12 letters.
+CROPPED_PATTERNS = (FOLLOWS, AGAINST)
 SIDECAR_CHANGES = "sidecar-changes-311/outcomes.json"
 # The one kind of change to the sidecar that this exporter applies: the atom's entry left
 # the sidecar, so that SDS's rules give its distinctions.
@@ -401,11 +467,16 @@ def _base_rows(folder):
                 "undetermined_because": site["undetermined_because"],
                 "incomparable_because": None,
                 "differs_because": None,
+                "flagged_by": None,
                 "adjustment": None,
+                "qamats_atom": None,
+                "qamats_variants": None,
+                "qamats_pattern": None,
                 "_full_check_mark": site["mark"],
                 "_upside_down": site["upside_down_page"],
                 "_margin": None,
                 "_review": None,
+                "_run": None,
             }
         )
     return rows
@@ -834,14 +905,15 @@ def _letters(atom):
 
 def _apply_qamats_304(rows_by_key, folder):
     """qamats-304/outcomes.json: decision 304-4 C, 2 sites whose shewa differs from the
-    sidecar's since each edition has a qamats qatan on the letter before, where MAM's data
-    has a plain qamats.
+    sidecar's where each edition has a qamats qatan on the letter before, and MAM's data a
+    qamats gadol.
 
     The outcome stays differs.  What the record says of MAM's atom is checked against it:
-    a plain qamats on the letter before the site's, no dagesh ḥazaq at the site's letter in
-    the sidecar's distinctions, and a resting shewa there by SDS's rules alone, so that the
-    sidecar's vocal shewa is its entry's.  What it says of the editions' qamats is session
-    304's, from the scans, and is not checked here."""
+    a qamats gadol on the letter before the site's, which the record calls a qamats, no
+    dagesh ḥazaq at the site's letter in the sidecar's distinctions, and a resting shewa
+    there by SDS's rules alone, so that the sidecar's vocal shewa is its entry's.  What it
+    says of the editions' qamats is session 304's, from the scans, and is not checked
+    here."""
     record = QAMATS_304
     sites = _load(folder, record)["sites"]
     if tuple(site["edition"] for site in sites) != QAMATS_304_EDITIONS:
@@ -886,7 +958,7 @@ def _apply_qamats_304(rows_by_key, folder):
             or _QAMATS not in before_letter
             or _QAMATS_QATAN in before_letter
         ):
-            raise ValueError(f"{record}: {key}: MAM's atom has no plain qamats there")
+            raise ValueError(f"{record}: {key}: MAM's atom has no qamats gadol there")
         n = row["letter_number"] - 1
         if sds.DAGESH_XAZAQ in _letters(row["sidecar_word"])[n]:
             raise ValueError(f"{record}: {key}: a dagesh ḥazaq at the site's letter")
@@ -894,6 +966,7 @@ def _apply_qamats_304(rows_by_key, folder):
             raise ValueError(f"{record}: {key}: SDS's rules make the shewa vocal")
         row.update(
             differs_because=DIFFERS_BECAUSE[site["differs_because"]],
+            flagged_by=FLAGGED_BY["304-4 C"],
             adjustment=DECISION_304_4,
         )
     flagged = sum(r["differs_because"] is not None for r in rows_by_key.values())
@@ -903,11 +976,12 @@ def _apply_qamats_304(rows_by_key, folder):
 
 def _had_crop(row):
     """The crop a row has by the rule that ``_write_crops`` and the page keep: none at
-    agreement in the same notation, at the site that decision 301-2 A makes incomparable,
+    agreement in the same notation, except at the 12 letters of the twelfth record
+    (``CROPPED_PATTERNS``), and none at the site that decision 301-2 A makes incomparable,
     where the locator did not place the atom, or where Codex could not find the letter.
     """
     if (
-        row["outcome"] in NO_CROP
+        (row["outcome"] in NO_CROP and row["qamats_pattern"] not in CROPPED_PATTERNS)
         or row["adjustment"] == DECISION_301_2
         or row["placement"] == NOT_PLACED
         or row["undetermined_because"] == CANNOT_FIND
@@ -1093,7 +1167,13 @@ def _live_sidecar_words(rows):
     parameters, the sidecar has an entry at each, and the two must agree.  Numbering by
     the atom, not by the address that ``key.json`` gives, lets a Wikisource refresh move
     an entry, as the sidecar's entries move, without a false change here."""
-    verses = {(row["book"], row["chapter"], row["verse"]) for row in rows}
+    forms = _live_forms({(row["book"], row["chapter"], row["verse"]) for row in rows})
+    return {_site_key(row): _live_form(forms, row, row["word"]) for row in rows}
+
+
+def _live_forms(verses):
+    """The live sidecar's entries in the verses, their forms by (book, chapter, verse,
+    atom), the atom numbered as ``_live_sidecar_words`` says."""
     texts = word_locator.Texts()
     forms = defaultdict(set)
     for entry in sample.sidecar_entries():
@@ -1107,17 +1187,20 @@ def _live_sidecar_words(rows):
                 f" {entry['offset']}: {why}"
             )
         forms[(*verse, atom)].add(entry["form"])
-    live = {}
-    for row in rows:
-        here = {
-            form
-            for form in forms[row["book"], row["chapter"], row["verse"], row["atom"]]
-            if sds.fold(form) == row["word"]
-        }
-        if len(here) > 1:
-            raise ValueError(f"{row['id']}: the live sidecar has two forms of the atom")
-        live[_site_key(row)] = here.pop() if here else sds.apply_rules(row["word"])
-    return live
+    return forms
+
+
+def _live_form(forms, row, word):
+    """word, one of MAM's atoms at the row's atom, with the live sidecar's distinctions:
+    the entry there whose folded form is word, or, with none, SDS's rules."""
+    here = {
+        form
+        for form in forms[row["book"], row["chapter"], row["verse"], row["atom"]]
+        if sds.fold(form) == word
+    }
+    if len(here) > 1:
+        raise ValueError(f"{row['id']}: the live sidecar has two forms of the atom")
+    return here.pop() if here else sds.apply_rules(word)
 
 
 def _apply_sidecar_changes(rows_by_key, folder, live):
@@ -1190,33 +1273,414 @@ def _apply_sidecar_changes(rows_by_key, folder, live):
             )
 
 
-def _placements(folder):
-    """(id, edition) -> the locator's record of the word, from the run Codex looked at."""
+def _variant_key(source, path):
+    """The variant, DALET or SAMEKH, of MAM's qamats template that holds the atom at path in
+    the raw verse source, or None."""
+    found = []
+    for k in range(len(path) - 1):
+        if path[k] != "tmpl_params" or path[k + 1] not in VARIANT_KEYS:
+            continue
+        node = source
+        for part in path[:k]:
+            node = node[part]
+        if (
+            isinstance(node, dict)
+            and node.get("tmpl_name") == template_names.QAMATS_VARIANT
+        ):
+            found.append(VARIANT_KEYS[path[k + 1]])
+    if len(found) > 1:
+        raise ValueError(f"an atom in two qamats templates, at path {path}")
+    return found[0] if found else None
+
+
+def _template_variants(texts, verses):
+    """MAM's two variants of each atom that the qamats template holds in the verses, by
+    (book, chapter, verse, atom), where the two differ: each as the sidecar records an atom
+    (``sds.reduce_form``), the atom numbered as ``sample.atom_number`` numbers it."""
     out = {}
-    turned = {}
-    for rel, target in (
-        ("confirm/results.json", out),
-        ("turned-17/results.json", turned),
+    for book, chapter, verse in verses:
+        source = texts.source_rows(book)[chapter, verse]
+        found, _ = sds._source_atoms(source)
+        here = defaultdict(dict)
+        for (path, offset), _fragments, text in found:
+            key = _variant_key(source, path)
+            if key is None:
+                continue
+            entry = {
+                "book": book,
+                "chapter": chapter,
+                "verse": verse,
+                "path": list(path),
+                "offset": offset,
+                "form": text,
+            }
+            atom, why = sample.atom_number(texts, entry)
+            if why or key in here[atom]:
+                raise ValueError(
+                    f"{book} {chapter}:{verse} path {path}: {why or 'a variant twice'}"
+                )
+            here[atom][key] = sds.reduce_form(text)
+        for atom, variants in here.items():
+            if set(variants) != {DALET, SAMEKH}:
+                raise ValueError(f"{book} {chapter}:{verse} atom {atom}: one variant")
+            if variants[DALET] != variants[SAMEKH]:
+                out[book, chapter, verse, atom] = variants
+    return out
+
+
+def _check_tile(tiles, line, key, record):
+    """Codex's answer that the record's line gives, against qamats-size-307-6/: the tile is
+    the row's, placed right, with its qamats on the letter before the row's letter."""
+    tile = tiles[line["tile"]]
+    if (tile["id"], tile["edition"]) != (line["id"], line["edition"]) or not tile[
+        "why"
+    ].startswith("test: "):
+        raise ValueError(f"{record}: {key}: tile {line['tile']} is not the row's")
+    codex = {field: tile["codex"][field] for field in ("placed", "qamats", "shewa")}
+    if line["codex"] != codex:
+        raise ValueError(f"{record}: {key}: Codex's answer is {codex!r}")
+    if codex["placed"] != RIGHT:
+        raise ValueError(f"{record}: {key}: Codex placed the tile {codex['placed']!r}")
+    if tile["qamats_letter"] != line["letter_number"] - 1:
+        raise ValueError(f"{record}: {key}: the qamats is not on the letter before")
+    return tile
+
+
+def _added_row(line, key, words, run, rows_by_key, tiles, record):
+    """A row that decision 319-2 A adds: a site of the check's population (words, from
+    sample.json) that the check did not choose, with its place in the check's run, which is
+    the box of Codex's tile."""
+    if key in rows_by_key:
+        raise ValueError(f"{record}: {key}: already a row")
+    if (
+        line["edition"] != "koren"
+        or line["mark"] != "shewa"
+        or line["before"] is not None
     ):
+        raise ValueError(f"{record}: {key}: this exporter adds only Koren's shewa rows")
+    word = words[line["id"]]
+    [site] = [s for s in word["sites"] if s["letter_number"] == line["letter_number"]]
+    if (site["mark"], site["letter"]) != ("shewa", line["letter"]):
+        raise ValueError(f"{record}: {key}: not the population's site")
+    [result] = [r for r in run["results"] if (r["id"], r["edition"]) == key[:2]]
+    if not result["located"]:
+        raise ValueError(f"{record}: {key}: the check's run did not place the atom")
+    [read] = [s for s in result["sites"] if s["letter_number"] == line["letter_number"]]
+    [page] = [
+        p
+        for p in run["pages"]
+        if (p["edition"], p["page"]) == (line["edition"], result["page"])
+    ]
+    record_page = _page_record(word, line["edition"], result["page"])
+    place = {
+        "run": f"../{FULL_RUN}",
+        "page": result["page"],
+        "printed_page": record_page["printed_page"],
+        "line": result["line"],
+        "box": result["box"],
+        "letter_x": read["letter_x"],
+        "rotation_clockwise": page["rotation_clockwise"],
+        "em": page["em"],
+    }
+    if line["place"] != place or place["rotation_clockwise"] != 0:
+        raise ValueError(f"{record}: {key}: not the place in the check's run")
+    where = tiles[line["tile"]]["where"]
+    if (where["box"], where["line"], where["blue_x"]) != (
+        place["box"],
+        place["line"],
+        place["letter_x"],
+    ):
+        raise ValueError(f"{record}: {key}: Codex's tile is not the run's box")
+    varika = sds.VARIKA in _letters(word["word"])[line["letter_number"] - 1]
+    if varika or line["varika"]:
+        raise ValueError(f"{record}: {key}: this exporter adds no letter with a varika")
+    return {
+        "id": line["id"],
+        "book": word["book"],
+        "chapter": word["chapter"],
+        "verse": word["verse"],
+        "atom": word["atom_in_verse"],
+        "word": word["word"],
+        "sidecar_word": None,
+        "letter_number": line["letter_number"],
+        "letter": site["letter"],
+        "mark": "shewa",
+        "varika": varika,
+        "edition": line["edition"],
+        "scan": place["page"],
+        "printed_page": place["printed_page"],
+        "placement": RIGHT,
+        "sidecar_has": None,
+        "edition_has": line["codex"]["shewa"],
+        "outcome": None,
+        "undetermined_because": None,
+        "incomparable_because": None,
+        "differs_because": None,
+        "flagged_by": None,
+        "adjustment": DECISION_319_2,
+        "qamats_atom": None,
+        "qamats_variants": None,
+        "qamats_pattern": None,
+        "_full_check_mark": "shewa",
+        "_upside_down": False,
+        "_margin": None,
+        "_review": None,
+        "_run": FULL_RUN,
+    }
+
+
+def _apply_qamats_variants(rows, rows_by_key, folder):
+    """qamats-variants-319/outcomes.json: decisions 307-5 C, 307-8 and 319-2 A, the
+    variants of MAM's qamats template that each row at the template's atoms compares, the
+    rows that 319-2 A adds, and the rows whose shewa a qamats size codetermines.  Return the
+    rows, with the added ones.
+
+    Each line of the record's variants is checked against the state it changes and against
+    what it rests on: the row's state before, as the earlier records leave it; MAM's two
+    variants at the row's atom, from MAM's data, and their distinctions, from the live
+    sidecar; and Codex's answer, from qamats-size-307-6/.  Where the two variants' marks at
+    the row's letter differ, the row compares the variant whose qamats Codex found before
+    the letter, and its pattern is FOLLOWS where that is the edition's pattern and AGAINST
+    otherwise.  Where they agree and the edition differs from both, the row compares BOTH,
+    and its pattern is NEITHER; where they agree with the edition, the row compares the
+    edition's pattern, with no pattern.  A row at an atom whose variants differ with no line
+    raises, as does a line at any other atom.  Each flag gives a row the reason that its
+    shewa differs, with the decision in flagged_by, beside whatever adjustment it has.
+    """
+    record = QAMATS_VARIANTS
+    doc = _load(folder, record)
+    if doc["patterns"] != PATTERNS:
+        raise ValueError(f"{record}: the editions' patterns are not {PATTERNS}")
+    tiles = {t["tile"]: t for t in _load(folder, QAMATS_SIZE)["tiles"]}
+    for tile in _load(folder, QAMATS_SIZE_TILES)["tiles"]:
+        tiles[tile["tile"]]["where"] = tile["where"]
+    lines = doc["variants"]
+    if len(lines) != QAMATS_VARIANT_ROWS:
+        raise ValueError(f"{record}: not {QAMATS_VARIANT_ROWS} variants")
+    words = {w["id"]: w for w in _load(folder, "sample.json")["words"]}
+    run = _load(folder, FULL_RUN)
+    added = []
+    changed = {}
+    for line in lines:
+        key = line["id"], line["edition"], line["letter_number"], line["mark"]
+        if key in changed or line["decision"] not in QAMATS_VARIANT_DECISIONS:
+            raise ValueError(f"{record}: {key}: twice, or an unknown decision")
+        if line["decision"] == ADDED_BY:
+            row = _added_row(line, key, words, run, rows_by_key, tiles, record)
+            added.append(row)
+        elif key in rows_by_key:
+            row = rows_by_key[key]
+            for field in (
+                "word",
+                "sidecar_word",
+                "sidecar_has",
+                "edition_has",
+                "outcome",
+                "adjustment",
+            ):
+                _expect(row, field, line["before"][field], record)
+            if _had_crop(row) != line["before"]["crop"]:
+                raise ValueError(f"{record}: {key}: had the crop {_had_crop(row)!r}")
+            for field in ("qamats_atom", "differs_because", "flagged_by"):
+                _expect(row, field, None, record)
+        else:
+            raise ValueError(f"{record}: {key}: not a row the comparison keeps")
+        verse = f"{row['book']} {row['chapter']}:{row['verse']}"
+        if verse != line["verse"]:
+            raise ValueError(f"{record}: {key}: {line['verse']!r}, not {verse!r}")
+        _expect(row, "atom", line["atom"], record)
+        _expect(row, "letter", line["letter"], record)
+        changed[key] = row, line
+    places = {
+        (r["book"], r["chapter"], r["verse"], r["atom"]) for r, _ in changed.values()
+    }
+    verses = {place[:3] for place in places} | {
+        (r["book"], r["chapter"], r["verse"]) for r in rows
+    }
+    templates = _template_variants(word_locator.Texts(), verses)
+    at_templates = {
+        key
+        for key, r in rows_by_key.items()
+        if (r["book"], r["chapter"], r["verse"], r["atom"]) in templates
+    }
+    kept = {key for key, (_, line) in changed.items() if line["decision"] != ADDED_BY}
+    if at_templates != kept:
+        raise ValueError(
+            f"{record}: rows at the template's atoms with no line, or the reverse:"
+            f" {sorted(at_templates ^ kept)}"
+        )
+    forms = _live_forms({place[:3] for place in places})
+    for key, (row, line) in changed.items():
+        place = row["book"], row["chapter"], row["verse"], row["atom"]
+        if place not in templates:
+            raise ValueError(f"{record}: {key}: not an atom whose variants differ")
+        variants = {}
+        for variant in (DALET, SAMEKH):
+            word = templates[place][variant]
+            if not uni_denorm.has_std_mark_order(word):
+                raise ValueError(
+                    f"{record}: {key}: MAM's {variant} variant's mark order"
+                )
+            marked = _live_form(forms, row, word)
+            atom = line["atoms"][variant]
+            if (atom["word"], atom["sidecar_word"]) != (word, marked):
+                raise ValueError(f"{record}: {key}: not MAM's {variant} variant")
+            has = _sidecar_mark({**row, "sidecar_word": marked})
+            if atom["sidecar_has"] != has:
+                raise ValueError(f"{record}: {key}: the {variant} variant has {has}")
+            variants[variant] = {"word": word, "sidecar_word": marked}
+        if row["word"] not in (variants[DALET]["word"], variants[SAMEKH]["word"]):
+            raise ValueError(f"{record}: {key}: the row's atom is neither variant")
+        marks = {v: line["atoms"][v]["sidecar_has"] for v in (DALET, SAMEKH)}
+        n = row["letter_number"] - 1
+        if marks[DALET] != marks[SAMEKH]:
+            tile = _check_tile(tiles, line, key, record)
+            if tile["codex"]["qamats"] not in VARIANT_OF_QAMATS:
+                raise ValueError(f"{record}: {key}: Codex's qamats is not one of two")
+            compared = VARIANT_OF_QAMATS[tile["codex"]["qamats"]]
+            pattern = FOLLOWS if compared == PATTERNS[row["edition"]] else AGAINST
+            dalet = _letters(variants[DALET]["word"])[n - 1]
+            samekh = _letters(variants[SAMEKH]["word"])[n - 1]
+            if _QAMATS_QATAN not in dalet or _QAMATS not in samekh:
+                raise ValueError(f"{record}: {key}: no qamats of the template's before")
+            if line["decision"] not in ("307-5 C", ADDED_BY):
+                raise ValueError(f"{record}: {key}: a variant by {line['decision']}")
+        elif row["outcome"] == DIFFERS:
+            tile = _check_tile(tiles, line, key, record)
+            if tile["codex"]["qamats"] != "qamats qatan" or line["decision"] != "307-8":
+                raise ValueError(f"{record}: {key}: both variants, by no known reason")
+            compared, pattern = BOTH, NEITHER
+        else:
+            if line["tile"] is not None or line["codex"] is not None:
+                raise ValueError(f"{record}: {key}: a tile where the variant is moot")
+            compared, pattern = PATTERNS[row["edition"]], None
+        if (line["compared"], line["pattern"]) != (compared, pattern):
+            raise ValueError(f"{record}: {key}: not {compared!r}, {pattern!r}")
+        shown = variants[DALET if compared == BOTH else compared]
+        row.update(
+            word=shown["word"],
+            sidecar_word=shown["sidecar_word"],
+            qamats_atom=compared,
+            qamats_variants=variants,
+            qamats_pattern=pattern,
+        )
+        row["sidecar_has"] = _sidecar_mark(row)
+        row["outcome"] = _mark_outcome(row, row["edition_has"])
+        after = line["after"]
+        for field in ("word", "sidecar_word", "sidecar_has", "outcome"):
+            _expect(row, field, after[field], record)
+        if row["adjustment"] == DECISION_319_2:
+            _expect(row, "edition_has", after["edition_has"], record)
+            _expect(row, "placement", after["placement"], record)
+        if _had_crop(row) != after["crop"]:
+            raise ValueError(f"{record}: {key}: wants the crop {_had_crop(row)!r}")
+    if len(added) != QAMATS_ADDED_ROWS:
+        raise ValueError(f"{record}: {len(added)} rows added")
+    for row in added:
+        rows_by_key[_site_key(row)] = row
+    _apply_qamats_flags(doc["flags"], rows_by_key, tiles, record)
+    return rows + added
+
+
+def _apply_qamats_flags(lines, rows_by_key, tiles, record):
+    """The twelfth record's flags: each gives a row whose shewa differs, the sidecar's vocal
+    and the edition's resting, the reason that the edition has a qamats qatan on the letter
+    before, where MAM's data has a qamats gadol, as Codex found it in qamats-size-307-6/,
+    and the shewa's letter has no dagesh ḥazaq.  The flag's decision goes in flagged_by;
+    the row keeps its adjustment."""
+    if len(lines) != QAMATS_FLAGS:
+        raise ValueError(f"{record}: not {QAMATS_FLAGS} flags")
+    for line in lines:
+        key = line["id"], line["edition"], line["letter_number"], line["mark"]
+        if key not in rows_by_key:
+            raise ValueError(f"{record}: {key}: not a row the comparison keeps")
+        row = rows_by_key[key]
+        verse = f"{row['book']} {row['chapter']}:{row['verse']}"
+        if verse != line["verse"]:
+            raise ValueError(f"{record}: {key}: {line['verse']!r}, not {verse!r}")
+        _expect(row, "atom", line["atom"], record)
+        _expect(row, "letter", line["letter"], record)
+        if line["decision"] not in QAMATS_FLAGGED_BY or line["reason"] not in (
+            DIFFERS_BECAUSE
+        ):
+            raise ValueError(f"{record}: {key}: an unknown decision or reason")
+        before = line["before"]
+        for field in ("sidecar_has", "edition_has", "outcome", "differs_because"):
+            _expect(row, field, before[field], record)
+        _expect(row, "outcome", DIFFERS, record)
+        _expect(row, "sidecar_has", "vocal", record)
+        _expect(row, "edition_has", "resting", record)
+        _expect(row, "flagged_by", None, record)
+        tile = _check_tile(tiles, line, key, record)
+        qamats = line["qamats"]
+        if (
+            qamats["letter_number"] != tile["qamats_letter"]
+            or (qamats["mam_has"], qamats["edition_has"])
+            != (tile["mam_has"], tile["codex"]["qamats"])
+            or (qamats["mam_has"], qamats["edition_has"])
+            != ("qamats gadol", "qamats qatan")
+        ):
+            raise ValueError(f"{record}: {key}: unknown qamats {qamats!r}")
+        n = row["letter_number"] - 1
+        atoms = [row["word"]]
+        if row["qamats_atom"] == BOTH:
+            atoms = [v["word"] for v in row["qamats_variants"].values()]
+        for atom in atoms:
+            before_letter = _letters(atom)[n - 1]
+            if _QAMATS not in before_letter or _QAMATS_QATAN in before_letter:
+                raise ValueError(
+                    f"{record}: {key}: MAM's atom has no qamats gadol there"
+                )
+        if sds.DAGESH_XAZAQ in _letters(row["sidecar_word"])[n]:
+            raise ValueError(f"{record}: {key}: a dagesh ḥazaq at the site's letter")
+        row.update(
+            differs_because=DIFFERS_BECAUSE[line["reason"]],
+            flagged_by=FLAGGED_BY[line["decision"]],
+        )
+
+
+# The runs of the locator whose tiles Codex looked at: the confirmation's, the turned pages',
+# and, at the rows that decision 319-2 A adds, the check's own run, whose box Codex's tile in
+# qamats-size-307-6/ was.
+CONFIRM_RUN = "confirm/results.json"
+TURNED_RUN = "turned-17/results.json"
+RUNS = (CONFIRM_RUN, TURNED_RUN, FULL_RUN)
+
+
+def _run(row):
+    """The run whose record of the row's word gives its line and its crop."""
+    if row["_run"] is not None:
+        if row["_run"] != FULL_RUN or row["adjustment"] != DECISION_319_2:
+            raise ValueError(f"{row['id']}: the run {row['_run']!r} by no decision")
+        return FULL_RUN
+    return TURNED_RUN if row["_upside_down"] else CONFIRM_RUN
+
+
+def _placements(folder):
+    """Each run's records of the words, by (id, edition): the locator's record of the word,
+    with its page's rotation."""
+    runs = {}
+    for rel in RUNS:
         doc = _load(folder, rel)
         rotations = {
             (p["edition"], p["page"]): p["rotation_clockwise"] for p in doc["pages"]
         }
+        target = runs[rel] = {}
         for result in doc["results"]:
             key = result["id"], result["edition"]
             if key in target:
                 raise ValueError(f"{rel}: two results for {key}")
             result["rotation_clockwise"] = rotations[result["edition"], result["page"]]
             target[key] = result
-    return out, turned
+    return runs
 
 
 def _with_places(rows, folder):
     """Each row's line and the locator's word record for its crop, or None."""
-    placed, turned = _placements(folder)
+    runs = _placements(folder)
     for row in rows:
-        source = turned if row["_upside_down"] else placed
-        result = source.get((row["id"], row["edition"]))
+        run = _run(row)
+        result = runs[run].get((row["id"], row["edition"]))
         if result is not None and result["page"] != row["scan"]:
             raise ValueError(f"{row['id']}: the run's page is not the row's")
         if row["_margin"] is not None and (result is None or not result["located"]):
@@ -1239,6 +1703,7 @@ def _with_places(rows, folder):
             if not _same_line(row["_review"]["box"], result["box"]):
                 row["line"] = None  # the review found the atom off the locator's line
         row["_place"] = {
+            "run": run,
             "box": result["box"],
             "rotation_clockwise": result["rotation_clockwise"],
             "letter_x": read.get("letter_x"),
@@ -1284,13 +1749,16 @@ def _cut_margin(gray, margin):
 def _write_crops(rows, img_dir, folder):
     """Cut each row's crop, page by page, and remove any other crop in img_dir."""
     pages_em = {}
-    for rel in ("confirm/results.json", "turned-17/results.json"):
+    for rel in RUNS:
         for p in _load(folder, rel)["pages"]:
             pages_em[rel, p["edition"], p["page"]] = p["em"]
     todo = {}
     for row in rows:
         row["crop"] = None
-        if row["outcome"] in NO_CROP or row["_place"] is None:
+        if row["_place"] is None:
+            continue
+        # The rows at the twelfth record's 12 letters have a crop whatever their outcome.
+        if row["outcome"] in NO_CROP and row["qamats_pattern"] not in CROPPED_PATTERNS:
             continue
         if row["outcome"] == INCOMPARABLE:
             if row["adjustment"] not in INCOMPARABLE_BY:
@@ -1314,13 +1782,8 @@ def _write_crops(rows, img_dir, folder):
     names = set()
     for (edition, scan, rotation), page_rows in sorted(todo.items()):
         gray = word_locator.load_page(edition, scan, rotation)
-        run = (
-            "turned-17/results.json"
-            if page_rows[0]["_upside_down"]
-            else "confirm/results.json"
-        )
-        em = pages_em[run, edition, scan]
         for row in page_rows:
+            em = pages_em[row["_place"]["run"], edition, scan]
             name = _crop_name(row)
             if row["_margin"] is not None:
                 # The recheck's tiles were cut from the scan as stored.
@@ -1360,6 +1823,8 @@ FIELDS = (
     "atom",
     "word",
     "sidecar_word",
+    "qamats_atom",
+    "qamats_variants",
     "letter_number",
     "letter",
     "mark",
@@ -1372,45 +1837,76 @@ FIELDS = (
     "sidecar_has",
     "edition_has",
     "outcome",
+    "qamats_pattern",
     "undetermined_because",
     "incomparable_because",
     "differs_because",
+    "flagged_by",
     "adjustment",
     "crop",
 )
 
 DESCRIPTION = (
     "The full check of the Sheva-dagesh sidecar against Koren, the Simanim Tanakh and the"
-    " Simanim Tiqqun: one row for each of the 1,521 chosen sites that the comparison keeps,"
-    " a letter of one of MAM's atoms in one edition, with what Codex found the edition has"
-    " there, blind, on its scan, and the outcome, after the eleven later records that change"
-    " it. The sidecar's side is the sidecar as it is now: the last record carries each"
+    " Simanim Tiqqun: one row for each of the 1,521 chosen sites that the comparison keeps"
+    " and for 6 sites that Ben chose by hand (decision 319-2 A), 1,527 rows, each a letter"
+    " of one of MAM's atoms in one edition, with what Codex found the edition has there,"
+    " blind, on its scan, and the outcome, after the twelve later records that change it."
+    " The sidecar's side is the sidecar as it is now: the eleventh record carries each"
     " change to the sidecar since the check at an atom compared here, with the decision"
-    " that made it. A dagesh is compared only in bet, gimel, dalet, kaf, pe and tav, the letters where"
-    " a dagesh qal stands, so the 81 chosen sites at a dot in a vav, which is a shuruq dot"
-    " or a dagesh ḥazaq, have no row. Where the edition's"
+    " that made it. A dagesh is compared only in bet, gimel, dalet, kaf, pe and tav, the"
+    " letters where a dagesh qal stands, so the 81 chosen sites at a dot in a vav, which is"
+    " a shuruq dot or a dagesh ḥazaq, have no row. Where the edition's"
     " text cannot be compared with MAM's atom, the outcome is incomparable, and the row"
-    " gives the reason and no mark of the edition's. Where the edition's shewa differs from"
-    " the sidecar's because of another difference between the edition and MAM's atom, such"
-    " as a qamats qatan where MAM's data has a plain qamats, the outcome is still differs,"
-    " and differs_because gives the reason. Written by"
+    " gives the reason and no mark of the edition's. Where another difference between the"
+    " edition and MAM's atom codetermines the edition's shewa, such as a qamats qatan where"
+    " MAM's data has a qamats gadol, the outcome is still differs, and differs_because"
+    " gives the reason. Where MAM's data holds the atom in its qamats template, in two"
+    " variants that differ, qamats_variants gives both, qamats_atom the one or both that the"
+    " row compares, by the twelfth record, and qamats_pattern whether that is the edition's"
+    " usual variant. Written by"
     " py/main_sd_editions.py export-comparison from MAM-private's"
     " shadow/Sheva-dagesh-sidecar/full-check-2026-12-16/, which holds the scans' crops and"
     " the agents' records."
 )
 
 VOCABULARY = {
-    "id": "the full check's id for MAM's atom",
+    "id": (
+        "the full check's id for MAM's atom; where the twelfth record changes the variant"
+        " of the qamats template that a row compares, the row keeps the id of the atom that"
+        " the check compared"
+    ),
     "atom": "the atom's place in its verse, counting MAM's atoms split on spaces and maqaf, from 1",
     "word": (
         "MAM's atom, its letters and its points, meteg and varika among them, but not"
         " its accents, as the sidecar records it with its distinctions folded to ordinary"
-        " shewa and dagesh, in MAM-normal mark order"
+        " shewa and dagesh, in MAM-normal mark order; where qamats_atom is not null, the"
+        " variant that the row compares, or the dalet variant where it compares both"
+    ),
+    "qamats_atom": {
+        DALET: (
+            "MAM's data holds the atom in its qamats template, {{מ:קמץ|ד=…|ס=…}}, in two"
+            " variants that differ, and the row compares the dalet variant, by the rules of"
+            " grammar, which has a qamats qatan where the samekh variant has a qamats gadol"
+        ),
+        SAMEKH: (
+            "as dalet, where the row compares the samekh variant, by the Sephardic system,"
+            " which has a qamats gadol where the dalet variant has a qamats qatan"
+        ),
+        BOTH: (
+            "as dalet, where the row compares both variants, which have the sidecar's mark"
+            " at the site's letter, by decision 307-8: the edition differs from both"
+        ),
+    },
+    "qamats_variants": (
+        "where qamats_atom is not null, MAM's two variants of the atom, dalet and samekh,"
+        " each with its word and its sidecar_word, as those fields are defined; null at"
+        " every other row"
     ),
     "sidecar_word": (
         "word with the sidecar's distinctions, as the check recorded them or, where the"
-        " sidecar has changed at the atom since, as it has them now, in the sidecar's"
-        " own notation: HEBREW POINT SHEVA NA MUDGASH (U+05C8) in place of each vocal"
+        " sidecar has changed at the atom since or the twelfth record changes the atom, as"
+        " it has them now, in the sidecar's own notation: HEBREW POINT SHEVA NA MUDGASH (U+05C8) in place of each vocal"
         " shewa and HEBREW POINT DAGESH HAZAQ MUDGASH (U+05C9) in place of each dagesh"
         " ḥazaq; from the sidecar's entry for the atom, or, at an atom with no entry,"
         " from the rules of SDS, the sidecar's decoder"
@@ -1461,8 +1957,8 @@ VOCABULARY = {
         ),
         AGREES: "a dagesh where the edition has the sidecar's dagesh",
         DIFFERS: (
-            "any other combination of the two marks; where the difference flows from another"
-            " difference between the edition and MAM's atom, differs_because says how"
+            "any other combination of the two marks; where another difference between the"
+            " edition and MAM's atom codetermines it, differs_because says which"
         ),
         UNDETERMINED: "what the edition has is not known",
         INCOMPARABLE: (
@@ -1471,9 +1967,37 @@ VOCABULARY = {
             " edition's there"
         ),
     },
+    "qamats_pattern": {
+        FOLLOWS: (
+            "at one of the 12 letters where the qamats template's two variants differ in the"
+            " shewa compared, resting in the dalet variant and vocal in the samekh variant,"
+            " the row compares the variant whose qamats Codex found before the letter,"
+            " blind, on the scan (qamats-size-307-6/), and that variant is the edition's"
+            " pattern, by decision 307-5 C: the dalet variant in Koren, the samekh variant in"
+            " the Simanim Tanakh and the Simanim Tiqqun"
+        ),
+        AGAINST: (
+            "as follows, where the variant is against the edition's pattern: the row agrees,"
+            " if it agrees, only by charity, comparing the variant that the edition has"
+        ),
+        NEITHER: (
+            "the row compares both variants (qamats_atom both), since the edition differs"
+            " from both"
+        ),
+    },
     "undetermined_because": [CANNOT_FIND, WAS_UPSIDE_DOWN, QERE_FONT],
     "incomparable_because": list(INCOMPARABLE_BECAUSE.values()),
     "differs_because": list(DIFFERS_BECAUSE.values()),
+    "flagged_by": {
+        DECISION_304_4: (
+            "decision 304-4 C of 2026-12-18 gives the row its differs_because"
+            " (qamats-304/outcomes.json)"
+        ),
+        DECISION_307_5: (
+            "decision 307-5 C of 2026-12-20 gives the row its differs_because, from Codex's"
+            " blind check of qamats size (qamats-variants-319/outcomes.json)"
+        ),
+    },
     "adjustment": {
         TURNED_CONFIRMED: (
             "on a page scanned upside down and then turned; Codex confirmed the site on the"
@@ -1561,12 +2085,54 @@ VOCABULARY = {
             " the sidecar, whose rules give a resting shewa"
             " (sidecar-changes-311/outcomes.json)"
         ),
+        DECISION_319_2: (
+            "decision 319-2 A of 2026-12-20: a site of the check's population that the check"
+            " did not choose, which Ben chose by hand; Codex found the edition's mark,"
+            " blind, on a tile of the atom in its check of qamats size, and the row's place"
+            " is the check's own run's, results.json (qamats-variants-319/outcomes.json)"
+        ),
     },
     "crop": (
         "the crop of the scan beside the page, or null; at a site in Koren's marginal"
-        " qere, a crop of that margin beside the line"
+        " qere, a crop of that margin beside the line; at a row whose qamats_pattern is"
+        " follows or against, a crop whatever the outcome"
     ),
 }
+
+
+def _check_qamats(row):
+    """A row's qamats fields are of their vocabularies and agree with each other: the
+    row's word is the variant it compares, a pattern of neither goes with both variants,
+    and a pattern of follows or against with one, whose pattern it says."""
+    atom, variants, pattern = (
+        row["qamats_atom"],
+        row["qamats_variants"],
+        row["qamats_pattern"],
+    )
+    if atom is None:
+        if variants is not None or pattern is not None:
+            raise ValueError(f"{row['id']}: qamats fields with no qamats_atom")
+        return
+    if atom not in (DALET, SAMEKH, BOTH) or pattern not in (
+        FOLLOWS,
+        AGAINST,
+        NEITHER,
+        None,
+    ):
+        raise ValueError(f"{row['id']}: an unknown qamats_atom or qamats_pattern")
+    if set(variants) != {DALET, SAMEKH}:
+        raise ValueError(f"{row['id']}: not MAM's two variants")
+    shown = variants[DALET if atom == BOTH else atom]
+    if (row["word"], row["sidecar_word"]) != (shown["word"], shown["sidecar_word"]):
+        raise ValueError(f"{row['id']}: the row's atom is not the variant it compares")
+    if (pattern == NEITHER) != (atom == BOTH):
+        raise ValueError(f"{row['id']}: both variants with no pattern of neither")
+    if pattern in (FOLLOWS, AGAINST):
+        expected = FOLLOWS if atom == PATTERNS[row["edition"]] else AGAINST
+        if pattern != expected:
+            raise ValueError(f"{row['id']}: the pattern is {expected}, not {pattern}")
+    if (row["adjustment"] == DECISION_319_2) and pattern != AGAINST:
+        raise ValueError(f"{row['id']}: a row of 319-2 A that follows the pattern")
 
 
 def export():
@@ -1588,6 +2154,12 @@ def export():
     rows = _apply_bgdkft_306(rows, rows_by_key, folder)
     _apply_simanim_atoms_296g(rows_by_key, folder)
     _apply_sidecar_changes(rows_by_key, folder, _live_sidecar_words(rows))
+    for edition, count in SITES_KEPT_BY_EDITION.items():
+        if sum(r["edition"] == edition for r in rows) != count:
+            raise ValueError(f"{edition}: not {count} sites")
+    if len(rows) != sum(SITES_KEPT_BY_EDITION.values()):
+        raise ValueError(f"{len(rows)} sites kept")
+    rows = _apply_qamats_variants(rows, rows_by_key, folder)
     for row in rows:
         if row["outcome"] not in OUTCOMES:
             raise ValueError(f"{row['id']}: unknown outcome {row['outcome']!r}")
@@ -1601,11 +2173,20 @@ def export():
             raise ValueError(f"{row['id']}: incomparable by no known decision")
         if (row["placement"] == BY_REVIEW) != (row["adjustment"] in REVIEW_FOUND_BY):
             raise ValueError(f"{row['id']}: found by review by no known record")
+        # A flag names its decision in flagged_by, beside whatever adjustment the row has;
+        # decision 304-4 C's flag goes with its adjustment.
         flagged = row["differs_because"] is not None
-        if flagged != (row["adjustment"] == DECISION_304_4):
+        if flagged != (row["flagged_by"] in FLAGGED_BY.values()):
             raise ValueError(f"{row['id']}: a reason it differs by no known decision")
+        if (row["flagged_by"] == DECISION_304_4) != (
+            row["adjustment"] == DECISION_304_4
+        ):
+            raise ValueError(
+                f"{row['id']}: decision 304-4 C's flag without its adjustment"
+            )
         if flagged and (row["outcome"] != DIFFERS or row["mark"] != "shewa"):
             raise ValueError(f"{row['id']}: a reason it differs at no shewa difference")
+        _check_qamats(row)
         if (row["outcome"] == UNDETERMINED) != (
             row["undetermined_because"] is not None
         ):
@@ -1620,14 +2201,17 @@ def export():
             raise ValueError(f"{row['id']}: a reason with no incomparable outcome")
         if row["outcome"] == INCOMPARABLE and row["edition_has"] is not None:
             raise ValueError(f"{row['id']}: an incomparable site with a mark")
-    for edition, count in SITES_KEPT_BY_EDITION.items():
+    for edition, count in ROWS_BY_EDITION.items():
         if sum(r["edition"] == edition for r in rows) != count:
-            raise ValueError(f"{edition}: not {count} sites")
-    if len(rows) != sum(SITES_KEPT_BY_EDITION.values()):
-        raise ValueError(f"{len(rows)} sites kept")
+            raise ValueError(f"{edition}: not {count} rows")
+    if len(rows) != sum(ROWS_BY_EDITION.values()):
+        raise ValueError(f"{len(rows)} rows")
     _with_places(rows, folder)
     study = paths.repo_root() / page.DIRECTORY
     crops = _write_crops(rows, study / "img", folder)
+    for row in rows:
+        if row["crop"] != _had_crop(row):
+            raise ValueError(f"{row['id']}: the crop {row['crop']!r} breaks its rule")
     rows.sort(key=_order)
     doc = provenance.with_json_provenance(
         {
@@ -1646,6 +2230,9 @@ def export():
     rendered = page.render(
         study, generated_comment=provenance.generated_html_comment(page.__file__)
     )
+    variants_page = page.render_qamats_variants(
+        study, generated_comment=provenance.generated_html_comment(page.__file__)
+    )
     subsets = page.render_subsets(
         study,
         paths.repo_root() / "gh-pages" / page.SUBSETS_DIRECTORY,
@@ -1656,5 +2243,6 @@ def export():
         "crops": crops,
         "extract": str(target),
         "page": rendered,
+        "results page": variants_page,
         "subsets": subsets,
     }
