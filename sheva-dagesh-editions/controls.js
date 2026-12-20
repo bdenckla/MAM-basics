@@ -13,29 +13,31 @@ applySize();
 
 const toggle = document.querySelector("#toggle-images");
 const crops = document.querySelectorAll("#observations .item.scan");
-toggle.addEventListener("click", () => {
-    const show = toggle.getAttribute("aria-expanded") === "false";
+function showImages(show) {
     for (const crop of crops) crop.hidden = !show;
     toggle.textContent = show ? "Hide images" : "Show images";
     toggle.setAttribute("aria-expanded", show);
-});
+}
+toggle.addEventListener("click", () =>
+    showImages(toggle.getAttribute("aria-expanded") === "false"));
 
 // At first the table has the class brief, which hides every column after the verse.
 const columns = document.querySelector("#toggle-columns");
 const table = document.querySelector("#observations");
-columns.addEventListener("click", () => {
-    const show = columns.getAttribute("aria-expanded") === "false";
+function showColumns(show) {
     table.classList.toggle("brief", !show);
     columns.textContent = show ? "Show fewer columns" : "Show all columns";
     columns.setAttribute("aria-expanded", show);
-});
+}
+columns.addEventListener("click", () =>
+    showColumns(columns.getAttribute("aria-expanded") === "false"));
 
 const input = document.querySelector("#find");
 const visible = document.querySelector("#visible");
 const body = document.querySelector("#observations tbody");
 const rows = Array.from(body.rows);
 // Each menu filters on the data attribute of its own name.
-const menus = ["edition", "outcome", "mark", "varika"].map(key => ({
+const menus = ["edition", "outcome", "mark", "varika", "next"].map(key => ({
     key,
     select: document.querySelector("#" + key),
 }));
@@ -90,7 +92,7 @@ const sortKeys = {
     letters: row => row.dataset.letters,
 };
 const sort = document.querySelector("#sort");
-sort.addEventListener("change", () => {
+function sortRows() {
     const key = sortKeys[sort.value];
     const order = row => Number(row.dataset.order);
     const sorted = rows.slice().sort((a, b) => {
@@ -100,4 +102,30 @@ sort.addEventListener("change", () => {
         return order(a) - order(b);
     });
     body.append(...sorted);
-});
+}
+sort.addEventListener("change", sortRows);
+
+// The page's address can set each control, so that a link shows a chosen view, as
+// index.html?mark=shewa&next=dagesh-qal&images=show does; the introduction lists the
+// names and values.  A name or value not listed stops here, with a message in place of
+// the count of sites, rather than show a view that the link did not ask for.
+const selects = new Map(menus.map(menu => [menu.key, menu.select]));
+selects.set("sort", sort);
+const switches = new Map([["images", ["show", showImages]], ["columns", ["all", showColumns]]]);
+for (const [name, value] of new URLSearchParams(location.search)) {
+    const select = selects.get(name);
+    const toggler = switches.get(name);
+    if (select && Array.from(select.options, o => o.value).includes(value)) {
+        select.value = value;
+    } else if (name === "find") {
+        input.value = value;
+    } else if (toggler && value === toggler[0]) {
+        toggler[1](true);
+    } else {
+        const message = `The page’s address has a setting this page does not know: ${name}=${value}`;
+        visible.textContent = message;
+        throw new Error(message);
+    }
+}
+choose();
+sortRows();

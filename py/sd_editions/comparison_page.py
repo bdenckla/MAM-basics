@@ -4,7 +4,8 @@ index.html, in the study folder sheva-dagesh-editions/ at the repository's top l
 table with one row for each site of the full check that the comparison keeps, 1,521 of its
 1,602: a letter of one of MAM's atoms in Koren, the Simanim Tanakh or the Simanim Tiqqun,
 with the sidecar's mark there, the edition's and the outcome.  Its controls search, filter (edition, outcome, shewa or dagesh,
-varika) and sort the rows, set the Hebrew's size, and show the crops of the scans.  The page
+varika, and whether the next letter has a dagesh qal) and sort the rows, set the Hebrew's
+size, and show the crops of the scans; the page's address can set each of them.  The page
 reads only the public extract beside it, sites.json, and the crops in img/, both of which
 sd_editions.public_extract writes from MAM-private just before it calls render.  controls.js
 and style.css beside it are authored by hand, as gh-pages/stress-helpers/'s are.  The page
@@ -120,6 +121,15 @@ dagesh qal, a shuruq dot or a mapiq stands bare there.  Later that day he asked 
 commander to "show the two words of slash notation without a slash: rather, stacked".  So
 the letters stand under the atom, in the order that the slash had them, with no slash and
 with MAM's one label beside the two.
+
+On 2026-12-20 Ben asked, of the letters where the sidecar has a vocal shewa before a dagesh
+qal, the subject of session 315's decision 307-2: "Create some sort of a way to filter on
+these in file:///D:/GitRepos5/MAM-basics/sheva-dagesh-editions/index.html, where that filter
+can be "reproducibly invoked" via URL with a query-string".  So the Next letter menu picks
+the sites whose next letter has a dagesh qal, as the sidecar has it, or those whose next
+letter has none, and controls.js sets every control from the page's address, as
+index.html?mark=shewa&next=dagesh-qal&images=show does.  The introduction lists the
+address's names and values, from the same tables as the controls.
 
 The extract holds only categorical marks, so it declares no character set: the edition's
 mark is a category that Codex chose, and the only Hebrew is MAM's atoms.  Every value the
@@ -357,6 +367,18 @@ _PLACEMENTS = {*_CROP_NOTES, *_NO_CROP_NOTES, _BY_REVIEW}
 _NO_CROP = ("agrees, same notation", "agrees")
 _CANNOT_FIND = "Codex cannot find the letter"
 _VARIKA = {True: ("with", "With a varika"), False: ("without", "Without a varika")}
+# The Next letter menu: whether the letter after the site's has a dagesh qal, as the
+# sidecar has it.
+_NEXT = {
+    True: ("dagesh-qal", "With a dagesh qal"),
+    False: ("no-dagesh-qal", "Without a dagesh qal"),
+}
+# The settings of the page's address that are not menus: each one's value, which
+# controls.js knows, and what it does.
+_SWITCHES = {
+    "images": ("show", "shows the crops, as Show images does"),
+    "columns": ("all", "shows every column, as Show all columns does"),
+}
 # The Sort menu: its values, which controls.js knows, and their labels.
 _SORTS = {
     "verse": "Verse",
@@ -585,12 +607,29 @@ def _letters(word):
     return "".join(_LETTERS_RE.findall(word))
 
 
+def _next_has_dagesh_qal(site):
+    """Whether the letter after the site's, in the sidecar's atom, is bet, gimel, dalet,
+    kaf, pe or tav with a dagesh that is not the sidecar's dagesh ḥazaq.  The site's letter
+    may be the atom's last, with no letter after it."""
+    clusters = _letter_clusters(site["sidecar_word"])
+    if site["letter_number"] == len(clusters):
+        return False
+    cluster = clusters[site["letter_number"]]
+    return (
+        cluster[0] in sds.BGDKPT
+        and sds.DAGESH in cluster
+        and sds.DAGESH_XAZAQ not in cluster
+    )
+
+
 def _row(site, order):
     key, _ = _outcome(site)
     varika, _ = _VARIKA[site["varika"]]
+    following, _ = _NEXT[_next_has_dagesh_qal(site)]
     attrs = (
         f'data-edition="{site["edition"]}" data-outcome="{key}"'
-        f' data-mark="{site["mark"]}" data-varika="{varika}" data-order="{order}"'
+        f' data-mark="{site["mark"]}" data-varika="{varika}"'
+        f' data-next="{following}" data-order="{order}"'
         f' data-letters="{escape(_letters(site["word"]), quote=True)}"'
     )
     return f"<tr {attrs}>{_cells(site)}</tr>"
@@ -621,40 +660,53 @@ def _outcome_choices():
     return choices
 
 
-def _controls(sites):
-    menus = (
-        _menu(
+def _menu_specs():
+    """Each filter menu: its name, which is also its name in the page's address and the
+    data attribute of a row that controls.js filters on, its label, its label for every
+    choice, its choices, and a site's choice."""
+    return (
+        (
             "edition",
             "Edition",
             "All editions",
             [(key, column) for key, (_, column, _) in _EDITIONS.items()],
-            sites,
             lambda s: s["edition"],
         ),
-        _menu(
+        (
             "outcome",
             "Outcome",
             "All outcomes",
             _outcome_choices(),
-            sites,
             lambda s: _outcome(s)[0],
         ),
-        _menu(
+        (
             "mark",
             "Mark",
             "Shewa and dagesh",
             [("shewa", "Shewa"), ("dagesh", "Dagesh")],
-            sites,
             lambda s: s["mark"],
         ),
-        _menu(
+        (
             "varika",
             "Varika",
             "With or without",
             list(_VARIKA.values()),
-            sites,
             lambda s: _VARIKA[s["varika"]][0],
         ),
+        (
+            "next",
+            "Next letter",
+            "With or without a dagesh qal",
+            list(_NEXT.values()),
+            lambda s: _NEXT[_next_has_dagesh_qal(s)][0],
+        ),
+    )
+
+
+def _controls(sites):
+    menus = tuple(
+        _menu(name, label, all_label, choices, sites, field)
+        for name, label, all_label, choices, field in _menu_specs()
     )
     sorts = "".join(
         f'<option value="{value}">{escape(label)}</option>'
@@ -805,7 +857,41 @@ where a later check, or a later change to the sidecar, changed it.</p>
 outcome is neither “Agrees, same notation”, at a shewa, nor “Agrees”, at a dagesh, where the
 software placed the atom and Codex found the letter. A red bar above a crop marks the site’s
 letter where Codex found the software’s placement right. At a qere that Koren has, pointed,
-in its margin, the crop shows that margin beside the line.</p>"""
+in its margin, the crop shows that margin beside the line.</p>
+<p>The Next letter menu picks the sites whose next letter has a dagesh qal, as the sidecar has
+it, or those whose next letter has none. A dagesh qal stands only in bet, gimel, dalet, kaf,
+pe and tav.</p>
+{_address()}"""
+
+
+def _address():
+    """The page's address can set each control: the names and values it takes."""
+
+    def setting(name, what, values):
+        listed = "; ".join(
+            f"<code>{value}</code> for “{escape(label)}”" for value, label in values
+        )
+        return f"<li><code>{name}</code>, {what}: {listed}</li>"
+
+    items = [
+        setting(name, f"the {label} menu", choices)
+        for name, label, _, choices, _ in _menu_specs()
+    ]
+    items.append(setting("sort", "the Sort menu", _SORTS.items()))
+    items.append("<li><code>find</code>, the search box: any text</li>")
+    items += [
+        f"<li><code>{name}</code>: <code>{value}</code>, which {escape(what)}</li>"
+        for name, (value, what) in _SWITCHES.items()
+    ]
+    example = "?mark=shewa&next=dagesh-qal&images=show"
+    return f"""<p>The page’s address can set each control, so that a link shows a chosen
+view: <a href="{escape(example, quote=True)}">{escape(example)}</a> after index.html, for
+instance, shows the shewa sites whose next letter has a dagesh qal, with their crops. These
+are the names, each with its values; a name or value not listed here shows an error in place
+of the count of sites.</p>
+<ul>
+{chr(10).join(items)}
+</ul>"""
 
 
 def _credits():

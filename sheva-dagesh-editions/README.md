@@ -12,7 +12,7 @@ decision 311-1 A, below. The page presents the comparison as recorded and judges
 
 | File | What it is |
 |---|---|
-| [`index.html`](index.html) | The page: a table of the 1,521 sites, with search, four filters (edition, outcome, shewa or dagesh, varika), sorting, MAM's atoms in Taamey D, and the crops. Its introduction and counts start closed, and its table starts with only the atom and the verse, until Show all columns. Under each atom stand its letters alone, with a shewa only where the sidecar has a vocal shewa and a dagesh only where it has a dagesh ḥazaq. Open it from a clone. It takes `document.css` and Taamey D from `../gh-pages/` by relative paths, so it works offline, but GitHub shows only its source. |
+| [`index.html`](index.html) | The page: a table of the 1,521 sites, with search, five filters (edition, outcome, shewa or dagesh, varika, and whether the next letter has a dagesh qal), sorting, MAM's atoms in Taamey D, and the crops. The page's address can set each control, as `index.html?mark=shewa&next=dagesh-qal&images=show` does; its introduction lists the names and values. Its introduction and counts start closed, and its table starts with only the atom and the verse, until Show all columns. Under each atom stand its letters alone, with a shewa only where the sidecar has a vocal shewa and a dagesh only where it has a dagesh ḥazaq. Open it from a clone. It takes `document.css` and Taamey D from `../gh-pages/` by relative paths, so it works offline, but GitHub shows only its source. |
 | [`sites.json`](sites.json) | The extract: one row for each site, with the eleven later records that change the check applied. Its `description` and `vocabulary` say what each field holds. Its `sidecar_word` is the atom with the sidecar's distinctions, in the sidecar's own notation, for the letters that the page shows under each atom. |
 | `img/` | 465 crops of the scans, JPEG at quality 90. There is one at each site whose outcome is not agreement in the same notation, where the software placed the atom and Codex found the letter. A red bar above a crop marks the site's letter where Codex found the software's placement right. At a qere that Koren has, pointed, in its margin, the crop shows that margin beside the line. |
 | [`controls.js`](controls.js), [`style.css`](style.css) | The page's controls and stylesheet, authored by hand after `gh-pages/stress-helpers/`'s. |
@@ -195,3 +195,11 @@ study's record, as `morphhb-on-mam/` is.
   gave way to the rules' resting one, so the 3 sites there, Koren's and the Simanim Tanakh's
   at Isaiah 53:12 and Koren's at Jeremiah 49:28, agree with the editions in the same notation,
   lose their crops, and have notes naming his decisions.
+- 2026-12-20, of the letters where the sidecar has a vocal shewa before a dagesh qal, the
+  subject of session 315's decision 307-2, Ben asked: "Create some sort of a way to filter
+  on these in file:///D:/GitRepos5/MAM-basics/sheva-dagesh-editions/index.html, where that
+  filter can be "reproducibly invoked" via URL with a query-string". So the page has a Next
+  letter menu, which picks the sites whose next letter has a dagesh qal, as the sidecar has
+  it, or those whose next letter has none, and the page's address can set each control.
+  `index.html?mark=shewa&next=dagesh-qal&images=show` shows those letters' sites with their
+  crops.
