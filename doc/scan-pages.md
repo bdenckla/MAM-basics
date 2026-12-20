@@ -2693,7 +2693,7 @@ one-tracked-plan rule)".
 | Genesis 33:4, atom 7, in the Simanim Tiqqun's qere font | session 306's finding of 2026-12-18 | implemented: the scan (`C038.jpg`, line 17) shows the atom in the qere font, and `tiqqun.type_spans` records it, with the commander's agreement of 2026-12-18, since the Sheva-dagesh comparison reads those spans; `words --page C038.jpg` rerun after it left that page's boxes unchanged |
 | The 15 boxes that step 5 left: 5 drawn by eye, 10 made from OCR's boxes | 313-3 A and 313-4 A (Ben, 2026-12-20, section 1) | implemented: each a box verdict's `box`, sure in the index (5.5) |
 | One label per word, in place of the codes | 313-5 A (Ben, 2026-12-20, section 1) | implemented: 5.8, the three editions regenerated; section 11 |
-| The unsure and not found words, and what else is left of the index | Ben's request of 2026-12-20 (section 1) | open: an issue, linked in section 11 |
+| The unsure and not found words, and what else is left of the index | Ben's request of 2026-12-20 (section 1) | open: #401 (section 11) |
 
 ### 11. What the execution measured
 
@@ -2916,6 +2916,9 @@ them the Numbers 23:27 box on `C183.jpg` (5.5).
 5. **Crops.** `crops` for Exodus 39:11 outlines its five words in red in all three editions;
    for Genesis 9:16, Koren's unsure word gets its two places dashed in orange, with two lines
    above and below.
+6. **What remains** is in #401, filed at Ben's request: the unsure and not found words; the
+   pages whose text column the locator takes wrongly; the Simanim Tiqqun's Decalogue pages,
+   where a word stands twice; and a larger look at the likely words.
 
 ## Scope beyond the five editions
 
