@@ -42,7 +42,9 @@ Subcommands:
         crop of the scan for each site that does not agree in the same notation, where
         the locator placed the word and Codex found the letter, into
         sheva-dagesh-editions/img/ (``public_extract``); and renders the page,
-        sheva-dagesh-editions/index.html, from them (``comparison_page``).
+        sheva-dagesh-editions/index.html, from them, and the static pages of chosen
+        sites in the published site's gh-pages/sheva-dagesh-subsets/
+        (``comparison_page``).
 """
 
 import argparse

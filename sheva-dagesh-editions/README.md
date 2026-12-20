@@ -20,11 +20,20 @@ decision 311-1 A, below. The page presents the comparison as recorded and judges
 `DATA-LICENSES.md` gives the terms of each, in its `sheva-dagesh-editions/` rows. The crops
 remain each rights holder's.
 
+The published site has static pages of chosen sites of this comparison, in
+`gh-pages/sheva-dagesh-subsets/`, for readers without a clone: each with its sites' rows,
+every column shown, each crop above MAM's atom with letters of the same height, no
+controls, and copies of its crops and of `style.css`. The first,
+[`shewa-before-dagesh-qal.html`](https://bdenckla.github.io/MAM-basics/sheva-dagesh-subsets/shewa-before-dagesh-qal.html),
+has the sites that `index.html?mark=shewa&next=dagesh-qal` shows. `_SUBSETS` in
+`py/sd_editions/comparison_page.py` lists them. `DATA-LICENSES.md` gives their terms in its
+`gh-pages/sheva-dagesh-subsets/` rows.
+
 ## Making it
 
 `py/main_sd_editions.py export-comparison` writes `sites.json`, `img/` and `index.html`, in
-that order. It is run by hand, from a full clone on a machine that has MAM-private and the
-scan archive:
+that order, and then the static pages in `gh-pages/sheva-dagesh-subsets/`. It is run by
+hand, from a full clone on a machine that has MAM-private and the scan archive:
 
 ```powershell
 ./.venv/Scripts/python.exe py/main_sd_editions.py export-comparison
@@ -33,7 +42,8 @@ scan archive:
 It reads MAM-private's record of the check, `shadow/Sheva-dagesh-sidecar/full-check-2026-12-16/`,
 the [Sheva-dagesh sidecar](../Sheva-dagesh-sidecar/) as it is now, and the scans.
 `py/sd_editions/public_extract.py` writes the extract and the crops.
-`py/sd_editions/comparison_page.py` renders the page from them and reads nothing else. The
+`py/sd_editions/comparison_page.py` renders the page, and the static pages, from them and
+reads nothing else. The
 mega does not run it, as `NOT_IN_MEGA` in `py/tests/test_mega_coverage.py` records. Rerun
 it after a change to the check's record, such as a decision about one of its sites, to the
 sidecar, or to either module, and read the diff. A change to the sidecar at an atom that the
@@ -42,7 +52,8 @@ comparison keeps takes a line, with its decision, in the check's eleventh later 
 every row against the sidecar and fails at a change that the record does not list.
 
 This folder is not one of the repository's products in `py/product_scopes.py`. It is a
-study's record, as `morphhb-on-mam/` is.
+study's record, as `morphhb-on-mam/` is. The static pages in `gh-pages/sheva-dagesh-subsets/`
+are part of the published site.
 
 ## Ben's decisions
 
@@ -203,3 +214,10 @@ study's record, as `morphhb-on-mam/` is.
   it, or those whose next letter has none, and the page's address can set each control.
   `index.html?mark=shewa&next=dagesh-qal&images=show` shows those letters' sites with their
   crops.
+- The same day, answering session 315's decision 315-1, which asked whether to file an issue
+  pointing at that address, Ben wrote: "actually, github issues need to be readable without
+  access to a clone, so please make the standalone page we discussed, and put it in
+  gh-pages, and do a pages deploy so the read of the github page can see it. (I'm still not
+  feeling ready to make the full comparison page served by github pages)". So the export
+  also writes static pages of chosen sites to `gh-pages/sheva-dagesh-subsets/`, and this
+  folder stays outside the published site.
