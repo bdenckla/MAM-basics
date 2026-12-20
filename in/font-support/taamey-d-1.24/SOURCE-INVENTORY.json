@@ -1,44 +1,44 @@
 {
   "font": "Taamey D",
-  "version": "1.2",
+  "version": "1.24",
   "release_snapshot": {
-    "identifier": "1.2-MAM-basics-1f1be97138d5",
-    "url": "https://bdenckla.github.io/MAM-basics/taamey-d/downloads/snapshots/1.2-MAM-basics-1f1be97138d5/",
-    "published_date": "2026-10-29",
+    "identifier": "1.24-MAM-basics-e3cbbd96ae99",
+    "url": "https://bdenckla.github.io/MAM-basics/taamey-d/downloads/snapshots/1.24-MAM-basics-e3cbbd96ae99/",
+    "published_date": "2026-12-14",
     "source_repository": "https://github.com/bdenckla/MAM-basics",
-    "source_commit": "1f1be97138d5b9ac5464c2de912299828bf9fccb",
-    "sha256sums_sha256": "2b700bf28600854eb2439e68ce7d4e5fdb9e89c290ae65dc76fdab11ea5fb4cc",
-    "provenance_sha256": "2170c564a1b01fbdd0395818f08ba1b932f54e949a71306aa2a62afb05ac3e7e"
+    "source_commit": "e3cbbd96ae9947b9bde0b1210d6e022c20269178",
+    "sha256sums_sha256": "c078f241d44abbc02663983d1a28ebc9dd1327eb106f3fb30446335ec4cdbbe2",
+    "provenance_sha256": "6eeb892e2daba6bcdfd8507d9f34c22d40fe58e3384b4c63648f2bb29b41b94b"
   },
   "binary": {
     "filename": "Taamey_D.woff2",
-    "size": 22484,
-    "sha256": "34e415bd2a28d4d0d407aa2138a43a1a87d9519a6df39933ec05976051032b2c",
-    "git_blob": "ba869a73a821e308d355613748cba0983328a417",
+    "size": 22336,
+    "sha256": "36bf444599abbcef7234735228509ef9e23faf19f5774cd52ba918084feee983",
+    "git_blob": "23beef4cc7c452370035467778118dcb956d31de",
     "release_archive": "Taamey_D.zip",
-    "release_archive_sha256": "e767581fb1373ac23308b9592d9ad74d5e5a11cc3e4c9bccf236ae7ccbae7501",
+    "release_archive_sha256": "67751758ab2a48194c8a343e5dcc2fba387125d1168917a61820b0bd434a90d9",
     "release_member": "Taamey_D/Taamey_D.woff2"
   },
   "source_archive": {
-    "filename": "Taamey_D-1.2-sources.zip",
+    "filename": "Taamey_D-1.24-sources.zip",
     "release_filename": "Taamey_D-sources.zip",
-    "size": 76197,
-    "sha256": "a4b6eaad0a7335d1e878ac874fe52b6305c9d5204fd7c54f7358ff95da49cb89",
+    "size": 77437,
+    "sha256": "a224e175e1be5952e26fb4862da660e98faa42a52c18679cb29cb18b6f56bcc4",
     "members": [
       {
         "path": "Taamey-D/font-m-TaD/Taamey_D-nofea.sym.sfd",
-        "sha256": "e2555f215630a84482b11ee454466a5cd2309a5ae5abc94f525ca791c24b4c70",
-        "size": 181510
+        "sha256": "00c7516e1819b68fe76398fc77516e07f2c87684a64694770b194d9a4f992ab0",
+        "size": 180263
       },
       {
         "path": "Taamey-D/font-m-TaD/Taamey_D.sym.fea",
-        "sha256": "d1cde5c68393d1188eda8fcab51b187ce13e6d16a304f8d967905c7fe67dd0a5",
-        "size": 52000
+        "sha256": "8b64b017ad5f486e8e7cec0ca1aaad2e62613d1e4a357e9220e2fc09c2d5185c",
+        "size": 57318
       },
       {
         "path": "Taamey-D/font-m-TaD/ffscript_generate_sfd_n_ttf.py",
-        "sha256": "8e7b97c8ddf0d7f9ef035007758f8a870bb8a6dcab1375b83258891ff87c08c9",
-        "size": 511
+        "sha256": "aa8aead27d8ea69c23f98e237c6ceca73e2d02159703cdc1a6d7192d3e38791d",
+        "size": 726
       },
       {
         "path": "Taamey-D/font-m-TaD/license.sym.txt",
@@ -57,13 +57,13 @@
       },
       {
         "path": "py/taamey_d_build/fill_in_template.py",
-        "sha256": "2713decbe7b2be4879226be92c36b0626204f54fcd7598d7a8ea2a073219f577",
-        "size": 15833
+        "sha256": "a4832b37769c45f62db6c88f77952562ec338a74cb6e2a6e19e6afaf97c29a20",
+        "size": 15499
       },
       {
         "path": "py/taamey_d_build/font_version.py",
-        "sha256": "de655563e53d4470d16e0f2db743be688e17552d12ac159943168e5f5850a7f7",
-        "size": 314
+        "sha256": "0c35288c9059cc7e84ca29f5a8617b40c644908a143dc342e0626556badf0a42",
+        "size": 315
       },
       {
         "path": "py/taamey_d_build/my_open.py",
@@ -73,7 +73,7 @@
     ]
   },
   "font_notice": {
-    "origin": "OpenType name ID 0 of the 1.2 TTF in the same Taamey_D.zip, identical to that of 1.1, 1.0 and 0.921",
+    "origin": "OpenType name ID 0 of the 1.24 TTF in the same Taamey_D.zip, identical to that of 1.2, 1.1, 1.0 and 0.921",
     "extracted_utf8_sha256": "a9f90ba574cebfe67c6941706daf03eaf5c49159c082c44adf3dc7b997060d62",
     "packaged_sha256": "25f37bd8a9785e2112994bb0583e6068aab610546b195dfbeb8b93c4ef79b9e1",
     "formatting": "Removed whitespace on otherwise blank lines and added a final LF; all copyright and license wording preserved."
@@ -87,9 +87,9 @@
     "release_archives": "Taamey_D.zip and Taamey_D-sources.zip match the snapshot's SHA256SUMS.txt and provenance.json, which py/main_taamey_d.py release-check verifies",
     "source_archive_members": "All nine members match provenance.json's paths, sizes and SHA-256 values, and the files of the source commit",
     "binary": "Taamey_D.woff2 is byte-identical to Taamey_D.zip's Taamey_D/Taamey_D.woff2 and has the Git blob of Taamey-D/font-m-TaD/Taamey_D.woff2 at the source commit",
-    "font_notice": "Name ID 0 of the 1.2 TTF, read with fontTools, is identical to that of the 1.1 TTF; FONT-NOTICE.txt is 1.1's, unchanged",
+    "font_notice": "Name ID 0 of the 1.24 TTF, read with fontTools, is identical to that of the 1.2 TTF; FONT-NOTICE.txt is 1.1's, unchanged",
     "source_input_closure": "The build's entry point and package import only each other and the Python standard library (py/tests/test_taamey_d_build_imports.py), and the outlines and features are entirely in the two templates",
-    "source_execution": "On 2026-10-29, on Windows, py/main_taamey_d_build.py with FontForge 20251009, run in a directory holding nothing but the archive's nine files",
+    "source_execution": "On 2026-12-20, on Windows, py/main_taamey_d_build.py with FontForge 20251009, run in a directory holding nothing but the archive's nine files",
     "exact_binary_rebuild": "Established for that environment: the build wrote all seven generated files byte for byte as the source commit holds them, Taamey_D.woff2 among them"
   }
 }

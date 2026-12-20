@@ -3,7 +3,7 @@
 The shared published text stylesheets load ``gh-pages/woff2/Taamey_D.woff2``
 by a relative URL; Taamey D documentation has a separate versioned pin in
 taamey_d.doc.webfont. This tracked file remains the shared font: no code writes it, and
-``font_bytes`` refuses it unless it is the pinned binary, Taamey D 1.2. ``site_font_assets``
+``font_bytes`` refuses it unless it is the pinned binary, Taamey D 1.24. ``site_font_assets``
 returns bytes and performs no writes: the notices and ``SOURCE.txt`` that stand beside the font
 in ``gh-pages/woff2/``, and the source package in ``gh-pages/font-sources/``. A publisher whose
 pages link that ``SOURCE.txt`` must include the complete returned mapping in the same
@@ -22,11 +22,11 @@ from mb_cmn import paths
 
 # The Pages-root-relative path of the site's one copy of the font.
 FONT = "woff2/Taamey_D.woff2"
-_VERSION = "taamey-d-1.2"
-_FONT_HASH = "34e415bd2a28d4d0d407aa2138a43a1a87d9519a6df39933ec05976051032b2c"
-# Taamey_D-sources.zip of the release snapshot 1.2-MAM-basics-1f1be97138d5, renamed.
-_ARCHIVE = "Taamey_D-1.2-sources.zip"
-_ARCHIVE_HASH = "a4b6eaad0a7335d1e878ac874fe52b6305c9d5204fd7c54f7358ff95da49cb89"
+_VERSION = "taamey-d-1.24"
+_FONT_HASH = "36bf444599abbcef7234735228509ef9e23faf19f5774cd52ba918084feee983"
+# Taamey_D-sources.zip of the release snapshot 1.24-MAM-basics-e3cbbd96ae99, renamed.
+_ARCHIVE = "Taamey_D-1.24-sources.zip"
+_ARCHIVE_HASH = "a224e175e1be5952e26fb4862da660e98faa42a52c18679cb29cb18b6f56bcc4"
 _SHARED_FILES = (
     _ARCHIVE,
     "FONT-NOTICE.txt",
@@ -39,10 +39,10 @@ _SHARED_FILES = (
 _SUPPORT_SHA256 = {
     "FONT-NOTICE.txt": "25f37bd8a9785e2112994bb0583e6068aab610546b195dfbeb8b93c4ef79b9e1",
     "GPL-2.0.txt": "edaef632cbb643e4e7a221717a6c441a4c1a7c918e6e4d56debc3d8739b233f6",
-    "SOURCE-INVENTORY.json": "4258f29e112e00b8a9ae912503f1c156841d40e7b80057c66dfeabcdf4ab1609",
-    "BUILD.txt": "3322c1acf9b80f399bd3a41b806207fd187983370abc8d8977a673479f52192d",
-    "SOURCE.txt": "88fbb9a955d8457f7952577b98cc952af4a18ba87a2d6b6cf55d3f76a04da34f",
-    "PRODUCT-WOFF2-SOURCE.txt": "0eef02ddce7ec009d1bffa2462bf9b88d524c901154ca10e6989315f86f8afc9",
+    "SOURCE-INVENTORY.json": "4c57fc10244cf0f589df256ed9e6377b6a70ccdb89251100510fcc061a3bd82d",
+    "BUILD.txt": "6fa44edb8b4de6babefe6c7f5df2cfe1253d9d82eba252938336576aabd7f524",
+    "SOURCE.txt": "42c64bb98568dcbbbd605f7b81b13f5bf4be7a9092af87f06c4c12d643cfe235",
+    "PRODUCT-WOFF2-SOURCE.txt": "a4e19d27a8e717266b82316e6eb635c64d59ab1a6031a46397684f9f85bcc796",
 }
 
 
@@ -55,7 +55,7 @@ def font_bytes():
     """Return the site's font, refusing any file that is not the pinned binary."""
     font = font_path().read_bytes()
     if hashlib.sha256(font).hexdigest() != _FONT_HASH:
-        raise ValueError(f"gh-pages/{FONT} differs from the pinned Taamey D 1.2")
+        raise ValueError(f"gh-pages/{FONT} differs from the pinned Taamey D 1.24")
     return font
 
 
