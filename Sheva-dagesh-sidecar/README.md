@@ -43,6 +43,18 @@ same way before it writes. Both commands list every entry that no longer
 matches, with its verse, path, offset, stored form and MAM's current form, and
 suggest a new address when exactly one other atom in the verse matches.
 
+The comparison of the sidecar with three printed editions, in
+[`sheva-dagesh-editions/`](../sheva-dagesh-editions/README.md), compares the
+sidecar's marks at the atoms of a full check of 2026-12-16 with Koren, the
+Simanim Tanakh and the Simanim Tiqqun. Its export,
+`py/main_sd_editions.py export-comparison`, is run by hand. It checks every row
+against these files, as they are now, and fails at an atom whose form here has
+changed since the check unless the check's eleventh later record, in
+MAM-private, lists the change with Ben's decision (his decision 311-1 A of
+2026-12-20). So a change to an entry at a compared atom, or an entry added or
+deleted there, takes a line in that record and a rerun of the export, in the
+same change.
+
 If a verse changes, compare its stored form and location with MAM. Move an
 entry when only its location changes. Preserve its distinctions when the
 correspondence is unambiguous, and review any newly changed dependency or
@@ -155,7 +167,10 @@ By his decision 304-5 A of that day,
 deleted the entry, so SDS's rules now give the shewa resting. The sidecar's
 initial data is based on Al-Hatorah Mikraot Gedolot, and Al-Hatorah's text, in
 the copy from which that data was made, annotates this shewa as vocal. So here
-SDS now differs from Al-Hatorah.
+SDS now differs from Al-Hatorah. The comparison's two rows for this atom kept
+the vocal shewa until Ben's decision 311-1 A of 2026-12-20, by which its export
+takes each change to the sidecar at a compared atom, as the paragraph on that
+comparison before [Rules](#rules) says; they now agree with both editions.
 
 By Ben's answer of the same day to session 304's decision 304-6, "304-6 A",
 [provenance/changed-shewas.json](provenance/changed-shewas.json) records the

@@ -3,7 +3,7 @@
 The full check compared the Sheva-dagesh sidecar with Koren, the Simanim Tanakh and the
 Simanim Tiqqun at 1,602 chosen sites, and Codex confirmed each site, blind, on its scan. Its
 record is in MAM-private, ``shadow/Sheva-dagesh-sidecar/full-check-2026-12-16/``:
-``analysis.json`` holds the comparison as first recorded, and ten later records change it,
+``analysis.json`` holds the comparison as first recorded, and eleven later records change it,
 each kept apart from ``analysis.json``:
 
 * ``turned-17/outcomes.json``: 17 pages had been scanned upside down. Turned, they were read
@@ -77,8 +77,16 @@ each kept apart from ``analysis.json``:
   with a bar over the site's letter, and found the site's mark. Each row's placement and line
   follow the seventh record's rule. That leaves no site where Codex could not find the
   letter.
+* ``sidecar-changes-311/outcomes.json``: Ben's decision 311-1 A of 2026-12-20
+  (``comparison_page`` gives his words). Each change to the sidecar since the check at an
+  atom that the comparison keeps, with the decision that made it: by 282-2 B of 2026-12-17
+  and 304-5 A of 2026-12-18 the entries at Jeremiah 49:28 and Isaiah 53:12 left the sidecar,
+  whose rules give each site's shewa resting, as the editions have it, so the 3 sites there
+  agree in the same notation. ``export`` then checks every row against the live sidecar
+  (``_live_sidecar_words``) and raises at a row whose atom has changed with no line in the
+  record, so that the extract's sidecar side is the live sidecar's.
 
-``export`` applies the ten, checking each change against the state it changes, and
+``export`` applies the eleven, checking each change against the state it changes, and
 writes one row for each site that stays into ``sheva-dagesh-editions/sites.json``, a study
 folder at this repository's top level. It also cuts a crop of the scan for each site whose outcome is
 not agreement in the same notation, whose word the locator placed and whose letter Codex
@@ -92,7 +100,8 @@ own rather than in the published site, "289-5: A" (``comparison_page`` gives his
 The extract holds only categorical marks, no transcription of the editions' text: MAM's
 atom, the site's letter, and the sidecar's and the edition's marks. Each row also has
 MAM's atom with the sidecar's distinctions, ``sidecar_word``, from the check's
-``key.json``, for the letters that the page shows under each atom, with those distinctions
+``key.json`` or, where the sidecar has changed at the atom since, from the eleventh record,
+for the letters that the page shows under each atom, with those distinctions
 (``comparison_page`` gives Ben's words of 2026-12-18 that asked for them).
 
 Every crop is a word's box from the locator with a margin, at the scan's own resolution,
@@ -114,10 +123,13 @@ since Codex found each letter: the crop shows the atom in the qere font that mak
 incomparable. The 2 sites of ``koren-atoms-301/outcomes.json`` agree with the sidecar in the same
 notation, and the 58 of ``simanim-atoms-296g/outcomes.json`` agree with it, 55 shewa sites in the
 same notation and 3 dagesh sites, so none of them has a crop; a site found by review whose
-outcome wanted one would raise, since the locator's box is off its atom.
+outcome wanted one would raise, since the locator's box is off its atom. The 3 sites of
+``sidecar-changes-311/outcomes.json`` agree in the same notation once the sidecar's change is
+applied, so their crops leave ``img/``.
 """
 
 from collections import Counter
+from collections import defaultdict
 import json
 
 from PIL import Image
@@ -130,6 +142,7 @@ from mb_cmn import uni_denorm
 from phonetic_mam import sds
 from sd_editions import comparison_page as page
 from sd_editions import pilot
+from sd_editions import sample
 from sd_editions import word_locator
 
 FULL_CHECK = "full-check-2026-12-16"
@@ -191,6 +204,11 @@ REVIEW_FOUND = "review-found"
 DECISION_304_4 = "decision-304-4"
 DECISION_306_2 = "decision-306-2"
 DECISION_296_6 = "decision-296-6"
+# Each decision by which the sidecar has changed at an atom since the check, as
+# sidecar-changes-311/outcomes.json names it, and the adjustment it gives the atom's rows.
+DECISION_282_2 = "decision-282-2"
+DECISION_304_5 = "decision-304-5"
+SIDECAR_CHANGED_BY = {"282-2 B": DECISION_282_2, "304-5 A": DECISION_304_5}
 # The adjustments of a site whose atom a review found off the locator's box.
 REVIEW_FOUND_BY = (REVIEW_FOUND, DECISION_296_6)
 # The adjustments of an incomparable site.
@@ -252,6 +270,10 @@ SIMANIM_ATOMS_BOOKS = {
     "Psalms": bib_locales.BK_PSALMS,
     "Esther": bib_locales.BK_ESTHER,
 }
+SIDECAR_CHANGES = "sidecar-changes-311/outcomes.json"
+# The one kind of change to the sidecar that this exporter applies: the atom's entry left
+# the sidecar, so that SDS's rules give its distinctions.
+ENTRY_DELETED = "entry deleted"
 # The sites where Codex could not find the letter, after the fifth later record, the
 # sixth, the seventh, the ninth and the tenth.
 CANNOT_FIND_AFTER_KOREN_QERE = 68
@@ -1059,6 +1081,114 @@ def _apply_simanim_atoms_296g(rows_by_key, folder):
     _expect_cannot_find(rows_by_key, CANNOT_FIND_AFTER_SIMANIM_ATOMS, record)
 
 
+def _live_sidecar_words(rows):
+    """Each row's atom with the live sidecar's distinctions, by the row's key.
+
+    The atom is found as the check found it (``sample.population``): every entry of the
+    live sidecar in a row's verse, from ``sample.sidecar_entries``, is numbered by its
+    address with ``sample.atom_number``, and the row's atom takes the entry at its number
+    whose folded form is the row's word, or, with none, SDS's rules, as ``key.json`` does at
+    an atom with a varika and no entry.  Where a template stores the atom in two
+    parameters, the sidecar has an entry at each, and the two must agree.  Numbering by
+    the atom, not by the address that ``key.json`` gives, lets a Wikisource refresh move
+    an entry, as the sidecar's entries move, without a false change here."""
+    verses = {(row["book"], row["chapter"], row["verse"]) for row in rows}
+    texts = word_locator.Texts()
+    forms = defaultdict(set)
+    for entry in sample.sidecar_entries():
+        verse = entry["book"], entry["chapter"], entry["verse"]
+        if verse not in verses:
+            continue
+        atom, why = sample.atom_number(texts, entry)
+        if why:
+            raise ValueError(
+                f"{verse}: the live sidecar's entry at path {entry['path']} offset"
+                f" {entry['offset']}: {why}"
+            )
+        forms[(*verse, atom)].add(entry["form"])
+    live = {}
+    for row in rows:
+        here = {
+            form
+            for form in forms[row["book"], row["chapter"], row["verse"], row["atom"]]
+            if sds.fold(form) == row["word"]
+        }
+        if len(here) > 1:
+            raise ValueError(f"{row['id']}: the live sidecar has two forms of the atom")
+        live[_site_key(row)] = here.pop() if here else sds.apply_rules(row["word"])
+    return live
+
+
+def _apply_sidecar_changes(rows_by_key, folder, live):
+    """sidecar-changes-311/outcomes.json: decision 311-1 A, each change to the sidecar since
+    the check at an atom the comparison keeps; then every row checked against the live
+    sidecar.
+
+    Each line is a site: the decision behind the change, and the site's state before it
+    and after.  The row takes the atom with the live sidecar's distinctions, which must be
+    the line's, and its mark there; the outcome is worked out again from the edition's
+    mark, which does not change.  This exporter applies only a change that deleted the
+    atom's entry, at a site with the edition's mark and no earlier adjustment, so at
+    Jeremiah 37:1 a change to the entry would raise here until the eighth record,
+    ``qamats-304/outcomes.json``, changes with it.  A row whose atom the live sidecar has
+    changed, with no line in the record, raises: the change takes a line, with its
+    decision, in the same change as the sidecar's."""
+    record = SIDECAR_CHANGES
+    listed = set()
+    for site in _load(folder, record)["sites"]:
+        key = site["id"], site["edition"], site["letter_number"], site["mark"]
+        if key not in rows_by_key or key in listed:
+            raise ValueError(
+                f"{record}: {key}: not a site the comparison keeps, or twice"
+            )
+        row = rows_by_key[key]
+        verse = f"{row['book']} {row['chapter']}:{row['verse']}"
+        if verse != site["verse"]:
+            raise ValueError(f"{record}: {key}: {site['verse']!r}, not {verse!r}")
+        _expect(row, "atom", site["atom"], record)
+        _expect(row, "scan", site["page"], record)
+        _expect(row, "letter", site["letter"], record)
+        _expect(row, "varika", site["varika"], record)
+        _expect(row, "adjustment", None, record)
+        _expect(row, "differs_because", None, record)
+        if site["decision"] not in SIDECAR_CHANGED_BY:
+            raise ValueError(f"{record}: {key}: unknown decision {site['decision']!r}")
+        if site["change"] != ENTRY_DELETED:
+            raise ValueError(f"{record}: {key}: unknown change {site['change']!r}")
+        before, after = site["before"], site["after"]
+        for field in ("sidecar_word", "sidecar_has", "edition_has", "outcome"):
+            _expect(row, field, before[field], record)
+        if row["edition_has"] is None:
+            raise ValueError(f"{record}: {key}: a site with no mark of the edition's")
+        if site["entry"]["form"] != before["sidecar_word"]:
+            raise ValueError(
+                f"{record}: {key}: the deleted entry is not the atom before"
+            )
+        if after["sidecar_word"] != live[key]:
+            raise ValueError(
+                f"{record}: {key}: the live sidecar has {live[key]!r} at the atom, not"
+                f" {after['sidecar_word']!r}"
+            )
+        if after["sidecar_word"] != sds.apply_rules(row["word"]):
+            raise ValueError(f"{record}: {key}: an entry is still at the atom")
+        row["sidecar_word"] = after["sidecar_word"]
+        row["sidecar_has"] = _sidecar_mark(row)
+        _expect(row, "sidecar_has", after["sidecar_has"], record)
+        outcome = _mark_outcome(row, row["edition_has"])
+        if outcome != after["outcome"]:
+            raise ValueError(f"{record}: {key}: outcome {outcome!r}, not the record's")
+        row.update(outcome=outcome, adjustment=SIDECAR_CHANGED_BY[site["decision"]])
+        listed.add(key)
+    for key, row in rows_by_key.items():
+        if row["sidecar_word"] != live[key]:
+            raise ValueError(
+                f"{row['id']} {row['edition']} letter {row['letter_number']}: the live"
+                f" sidecar has {live[key]!r} at the atom, not {row['sidecar_word']!r},"
+                f" and {record} has no line for it; add one, with the decision that"
+                " changed the sidecar"
+            )
+
+
 def _placements(folder):
     """(id, edition) -> the locator's record of the word, from the run Codex looked at."""
     out = {}
@@ -1252,8 +1382,10 @@ DESCRIPTION = (
     "The full check of the Sheva-dagesh sidecar against Koren, the Simanim Tanakh and the"
     " Simanim Tiqqun: one row for each of the 1,521 chosen sites that the comparison keeps,"
     " a letter of one of MAM's atoms in one edition, with what Codex found the edition has"
-    " there, blind, on its scan, and the outcome, after the ten later records that change"
-    " it. A dagesh is compared only in bet, gimel, dalet, kaf, pe and tav, the letters where"
+    " there, blind, on its scan, and the outcome, after the eleven later records that change"
+    " it. The sidecar's side is the sidecar as it is now: the last record carries each"
+    " change to the sidecar since the check at an atom compared here, with the decision"
+    " that made it. A dagesh is compared only in bet, gimel, dalet, kaf, pe and tav, the letters where"
     " a dagesh qal stands, so the 81 chosen sites at a dot in a vav, which is a shuruq dot"
     " or a dagesh ḥazaq, have no row. Where the edition's"
     " text cannot be compared with MAM's atom, the outcome is incomparable, and the row"
@@ -1275,11 +1407,12 @@ VOCABULARY = {
         " shewa and dagesh, in MAM-normal mark order"
     ),
     "sidecar_word": (
-        "word with the sidecar's distinctions, as the check recorded them, in the sidecar's"
+        "word with the sidecar's distinctions, as the check recorded them or, where the"
+        " sidecar has changed at the atom since, as it has them now, in the sidecar's"
         " own notation: HEBREW POINT SHEVA NA MUDGASH (U+05C8) in place of each vocal"
         " shewa and HEBREW POINT DAGESH HAZAQ MUDGASH (U+05C9) in place of each dagesh"
-        " ḥazaq; from the sidecar's entry for the atom, or, at an atom with a varika and"
-        " no entry, from the rules of SDS, the sidecar's decoder"
+        " ḥazaq; from the sidecar's entry for the atom, or, at an atom with no entry,"
+        " from the rules of SDS, the sidecar's decoder"
     ),
     "letter_number": "the site's letter, counting the atom's letters from 1",
     "mark": (
@@ -1415,6 +1548,18 @@ VOCABULARY = {
             " and Codex found the mark, blind, on a tile of the atom there"
             " (simanim-atoms-296g/outcomes.json)"
         ),
+        DECISION_282_2: (
+            "decision 282-2 B of 2026-12-17: first recorded as differing, with the vocal"
+            " shewa that the sidecar's entry for the atom gave; the entry has since left"
+            " the sidecar, whose rules give a resting shewa"
+            " (sidecar-changes-311/outcomes.json)"
+        ),
+        DECISION_304_5: (
+            "decision 304-5 A of 2026-12-18: first recorded as differing, with the vocal"
+            " shewa that the sidecar's entry for the atom gave; the entry has since left"
+            " the sidecar, whose rules give a resting shewa"
+            " (sidecar-changes-311/outcomes.json)"
+        ),
     },
     "crop": (
         "the crop of the scan beside the page, or null; at a site in Koren's marginal"
@@ -1441,13 +1586,15 @@ def export():
     _apply_qamats_304(rows_by_key, folder)
     rows = _apply_bgdkft_306(rows, rows_by_key, folder)
     _apply_simanim_atoms_296g(rows_by_key, folder)
+    _apply_sidecar_changes(rows_by_key, folder, _live_sidecar_words(rows))
     for row in rows:
         if row["outcome"] not in OUTCOMES:
             raise ValueError(f"{row['id']}: unknown outcome {row['outcome']!r}")
         has = _sidecar_mark(row)
         if has != row["sidecar_has"]:
             raise ValueError(
-                f"{row['id']}: key.json's atom has {has} at the site's letter"
+                f"{row['id']}: the atom with the sidecar's distinctions has {has} at the"
+                " site's letter"
             )
         if (row["outcome"] == INCOMPARABLE) != (row["adjustment"] in INCOMPARABLE_BY):
             raise ValueError(f"{row['id']}: incomparable by no known decision")

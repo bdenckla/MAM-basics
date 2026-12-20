@@ -5,16 +5,16 @@ compared the [Sheva-dagesh sidecar](../Sheva-dagesh-sidecar/) with Koren, the Si
 Tanakh and the Simanim Tiqqun at 1,602 sites. A site is one letter of one of MAM's atoms,
 in one edition. At each site, Codex found the edition's mark on its scan, without being told
 the sidecar's. Of the 1,602, 1,521 stay in the comparison: a dot in a vav is not compared,
-by Ben's decision 306-1 A, below. The page presents the comparison as recorded and judges no
-outcome.
+by Ben's decision 306-1 A, below. The sidecar's side is the sidecar as it is now, by his
+decision 311-1 A, below. The page presents the comparison as recorded and judges no outcome.
 
 ## Files
 
 | File | What it is |
 |---|---|
 | [`index.html`](index.html) | The page: a table of the 1,521 sites, with search, four filters (edition, outcome, shewa or dagesh, varika), sorting, MAM's atoms in Taamey D, and the crops. Its introduction and counts start closed, and its table starts with only the atom and the verse, until Show all columns. Under each atom stand its letters alone, with a shewa only where the sidecar has a vocal shewa and a dagesh only where it has a dagesh ḥazaq. Open it from a clone. It takes `document.css` and Taamey D from `../gh-pages/` by relative paths, so it works offline, but GitHub shows only its source. |
-| [`sites.json`](sites.json) | The extract: one row for each site, with the ten later records that change the check applied. Its `description` and `vocabulary` say what each field holds. Its `sidecar_word` is the atom with the sidecar's distinctions, in the sidecar's own notation, for the letters that the page shows under each atom. |
-| `img/` | 468 crops of the scans, JPEG at quality 90. There is one at each site whose outcome is not agreement in the same notation, where the software placed the atom and Codex found the letter. A red bar above a crop marks the site's letter where Codex found the software's placement right. At a qere that Koren has, pointed, in its margin, the crop shows that margin beside the line. |
+| [`sites.json`](sites.json) | The extract: one row for each site, with the eleven later records that change the check applied. Its `description` and `vocabulary` say what each field holds. Its `sidecar_word` is the atom with the sidecar's distinctions, in the sidecar's own notation, for the letters that the page shows under each atom. |
+| `img/` | 465 crops of the scans, JPEG at quality 90. There is one at each site whose outcome is not agreement in the same notation, where the software placed the atom and Codex found the letter. A red bar above a crop marks the site's letter where Codex found the software's placement right. At a qere that Koren has, pointed, in its margin, the crop shows that margin beside the line. |
 | [`controls.js`](controls.js), [`style.css`](style.css) | The page's controls and stylesheet, authored by hand after `gh-pages/stress-helpers/`'s. |
 
 `DATA-LICENSES.md` gives the terms of each, in its `sheva-dagesh-editions/` rows. The crops
@@ -31,11 +31,15 @@ scan archive:
 ```
 
 It reads MAM-private's record of the check, `shadow/Sheva-dagesh-sidecar/full-check-2026-12-16/`,
-and the scans. `py/sd_editions/public_extract.py` writes the extract and the crops.
+the [Sheva-dagesh sidecar](../Sheva-dagesh-sidecar/) as it is now, and the scans.
+`py/sd_editions/public_extract.py` writes the extract and the crops.
 `py/sd_editions/comparison_page.py` renders the page from them and reads nothing else. The
 mega does not run it, as `NOT_IN_MEGA` in `py/tests/test_mega_coverage.py` records. Rerun
-it after a change to the check's record, such as a decision about one of its sites, or to
-either module, and read the diff.
+it after a change to the check's record, such as a decision about one of its sites, to the
+sidecar, or to either module, and read the diff. A change to the sidecar at an atom that the
+comparison keeps takes a line, with its decision, in the check's eleventh later record,
+`sidecar-changes-311/outcomes.json`, in the same change as the sidecar's: the export checks
+every row against the sidecar and fails at a change that the record does not list.
 
 This folder is not one of the repository's products in `py/product_scopes.py`. It is a
 study's record, as `morphhb-on-mam/` is.
@@ -179,3 +183,15 @@ study's record, as `morphhb-on-mam/` is.
   without a slash: rather, stacked". So each atom's letters with the sidecar's distinctions
   stand under the atom, with no slash, in the order that the slash had them, and the label
   MAM stands beside the two.
+- The same day, after his decision 304-5 A had taken the sidecar's entry for the atom at
+  Isaiah 53:12 out of the sidecar, Ben asked Claude's commander: "I thought initially I said
+  just plan/queue the change, but I thought later I approved it. If so, why do I still see
+  the difference in MAM-basics/sheva-dagesh-editions/index.html?" The extract had taken every
+  row's sidecar side from the check's own record, and so had followed neither that change
+  nor his 282-2 B of 2026-12-17 at Jeremiah 49:28. On 2026-12-20 he answered session 311's
+  decision page, "311-1 A": the eleventh later record lists each change to the sidecar since
+  the check at an atom that the comparison keeps, with the decision that made it, and the
+  export checks every row against the sidecar. At those two atoms the entry's vocal shewa
+  gave way to the rules' resting one, so the 3 sites there, Koren's and the Simanim Tanakh's
+  at Isaiah 53:12 and Koren's at Jeremiah 49:28, agree with the editions in the same notation,
+  lose their crops, and have notes naming his decisions.

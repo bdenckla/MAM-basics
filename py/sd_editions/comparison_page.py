@@ -91,6 +91,17 @@ sites that the ninth record leaves, in the Simanim Tanakh and the Simanim Tiqqun
 the tile on its atom and the sidecar's mark at the letter, so each agrees and none has a crop.
 Each row's note says so, and no site is left where Codex cannot find the letter.
 
+The eleventh, sidecar-changes-311/outcomes.json, follows Ben's message to Claude's commander
+on 2026-12-18, after his decision 304-5 A had taken the sidecar's entry for the atom at
+Isaiah 53:12 out of the sidecar: "I thought initially I said just plan/queue the change, but
+I thought later I approved it. If so, why do I still see the difference in
+MAM-basics/sheva-dagesh-editions/index.html?"  The extract had taken every row's sidecar side
+from the check's own record, so it had not followed that change, nor his 282-2 B at Jeremiah
+49:28.  By his answer of 2026-12-20 to session 311's decision page, "311-1 A", the record
+lists each change to the sidecar since the check at a compared atom, with the decision that
+made it, and the export checks every row against the live sidecar.  So the sidecar's side
+is the sidecar as it is now, and a row's note names the decision that changed it.
+
 Ben's message to Claude's commander on 2026-12-18 set the page's layout: "For this
 document and indeed all future documents with some introductory material followed by a
 big table, make all that introductory material collapsible and collapsed by default. I.e.
@@ -291,6 +302,16 @@ _ADJUSTMENTS = {
         " could not find the letter. A later review found the atom on the scan, by OCR"
         " checked by eye or by eye alone, and Codex found the mark on a tile of the atom"
         " there."
+    ),
+    "decision-282-2": (
+        "First recorded as differing: the sidecar’s entry for this atom made this shewa"
+        " vocal. By decision 282-2 B of 2026-12-17 the entry left the sidecar, whose rules"
+        " give a resting shewa here."
+    ),
+    "decision-304-5": (
+        "First recorded as differing: the sidecar’s entry for this atom made this shewa"
+        " vocal. By decision 304-5 A of 2026-12-18 the entry left the sidecar, whose rules"
+        " give a resting shewa here."
     ),
 }
 # Codex's verdict on the software's placement of the letter, said under the outcome of a
@@ -778,7 +799,8 @@ in its qere font, which has one size of dagesh. Where it is “Differs, flowing 
 difference”, the edition has a qamats qatan on the letter before the site’s, where MAM’s
 data has a plain qamats. The site’s letter has no dagesh ḥazaq, so after a qamats qatan its
 shewa is resting, to close the syllable, and the edition’s resting shewa flows from its
-qamats qatan. A note under an outcome says where a later check changed it.</p>
+qamats qatan. The sidecar’s side is the sidecar as it is now. A note under an outcome says
+where a later check, or a later change to the sidecar, changed it.</p>
 <p>Show images adds a crop of the scan above MAM’s atom at {crops:,} sites: every site whose
 outcome is neither “Agrees, same notation”, at a shewa, nor “Agrees”, at a dagesh, where the
 software placed the atom and Codex found the letter. A red bar above a crop marks the site’s

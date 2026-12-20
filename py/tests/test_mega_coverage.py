@@ -515,14 +515,16 @@ NOT_IN_MEGA: dict[str, str] = {
     ),
     "py/main_sd_editions.py export-comparison": (
         "The page Ben chose on 2026-12-17 (decisions 287-3, A, and 289-5, A): it reads"
-        " MAM-private's record of the full check of 2026-12-16 and the personal scan"
-        " archive, which is on no other machine, and writes the study folder"
-        " sheva-dagesh-editions/: the public extract, the crops and the page rendered"
-        " from them, outside the published site.  The full check is a finished, dated"
-        " record, so the folder lags only a later change to that record, such as a"
-        " decision about one of its sites, or to the page's generator; rerun it then."
-        "  Recorded in py/sd_editions/public_extract.py and"
-        " sheva-dagesh-editions/README.md."
+        " MAM-private's record of the full check of 2026-12-16, the Sheva-dagesh sidecar"
+        " and the personal scan archive, which is on no other machine, and writes the study"
+        " folder sheva-dagesh-editions/: the public extract, the crops and the page"
+        " rendered from them, outside the published site.  The full check is a finished,"
+        " dated record, so the folder lags only a later change to that record, such as a"
+        " decision about one of its sites, to the sidecar, or to the page's generator;"
+        " rerun it then.  By Ben's decision 311-1 A of 2026-12-20 the export checks every"
+        " row against the sidecar, so a change to the sidecar at a compared atom takes a"
+        " line in the full check's eleventh later record in the same change.  Recorded in"
+        " py/sd_editions/public_extract.py and sheva-dagesh-editions/README.md."
     ),
     "py/main_parse.py ws --write-fmt-1": (
         "Claude-written, accepted by Ben on 2026-09-10: debugging output to .novc/;"
