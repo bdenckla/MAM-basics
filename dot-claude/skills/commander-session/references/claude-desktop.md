@@ -106,6 +106,18 @@ Allocation rules:
    before its next Git-impacting change there. The release stays out of its report to Ben. The
    commander may give the clone to queued work. Ben approved this on 2026-10-31: "Yes, fine,
    please implement." Every brief states the rule.
+8. **A new task gets a session of its own.** Work that Ben did not give an existing child, such as a
+   repair the commander finds or a breakage a child reports outside its own task, is never handed to
+   a session because that session is idle, holds a clone or has just released one. The commander
+   dedicates a new session to it: it starts one on a turn that Ben's own words began, and otherwise
+   proposes one as an "own_initiative" card. The new session waits for a clone to be free, or the
+   commander asks the holder of a clone to give it back, as rule 7 provides for a writer that waits
+   only on Ben. A follow-up that belongs to a child's own task stays with that child. Ben,
+   2026-12-20, after the commander gave session 313, which was waiting on his answers, a lint repair
+   that session 295e's push had made necessary: "commander should not give "random little tasks" to
+   sessions that happen to have a clone. It should dedicate a new session to such a task, and either
+   wait for a clone to be free or attempt to revoke a clone lease, etc. what ever gave it the idea
+   to farm out little random tasks to a session that has a clone?"
 
 **One owner for each outward act.** When two children could take the same outward act, such as
 filing an issue, the commander names one of them as its owner and tells the other, in so many
