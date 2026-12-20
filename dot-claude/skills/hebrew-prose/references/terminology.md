@@ -799,6 +799,30 @@ data for other manuscripts count IB; the UXLC's change records count NIB.
 - **For these two code points, ASCII internal labels use `sheva-na` and `dagesh-xazaq`.**
   These are Unicode-close names; they do not establish terminology for the abstract concepts.
 
+## Qamats gadol and qamats qatan
+
+In an edition or dataset that distinguishes the two sizes of qamats, as MAM's data, Koren, the
+Simanim Tanakh and the Simanim Tiqqun all do, its two qamats vowels are the qamats gadol and the
+qamats qatan. Never call the qamats gadol a "plain qamats" there, and never let a bare "qamats"
+stand for either; a difference between them is a difference in qamats size. "Plain qamats"
+describes a glyph, and names a vowel only where an edition is known not to mark qamats qatan, so
+that every qamats is generic.
+
+Ben, 2026-12-20, of a decision page's "plain qamats": *"in editions we know to (try to) make
+qamats size distinction, there really isn't such a thing as a plain qamats. a plain qamats is a
+qamats gadol in such editions. and all the editions in question here try to make qamats size
+distinctions, so there is no such thing as a "plain qamats' in them: (MAM (well, really a dataset
+not an edition, but that distinction doesn't matter here), Koren, SimTan, and SimTiq. In other
+words "plain qamats" is a description of a glyph, which may be used in one of two ways: as a
+generic qamats, in contexts (e.g. editions) known to not use qamats qatan, and the other way is as
+qamats gadol."* Earlier that day, of a bare "qamats" that stood for a qamats qatan, he wrote: *"in
+this context you could say that the differnce "flows from the difference in qamats size""*. He
+added the rule here the same day: *"yes, Add this rule to the skill's terms"*.
+
+**New and reworded text follows the rule; it is not a sweep.** Text already written, such as
+maintained text that says "plain qamats" of MAM's data or of these editions, keeps its words until
+it is next reworded. Ben chose that on 2026-12-20 over rewording such text at once.
+
 ## Conjunctive vav
 
 Ben's decision, 2026-12-14: use **conjunctive vav** for the ordinary prefixed conjunction in
