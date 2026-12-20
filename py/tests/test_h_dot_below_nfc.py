@@ -136,6 +136,10 @@ _BINARY_EXTENSIONS = {
     # holman-ketiv-qere and book-of-job scopes were. Without it the merged scope
     # reads a zip container as text and raises UnicodeDecodeError.
     ".xlsx",
+    # Tesseract's Hebrew model for the word index's OCR pass, tracked on 2026-12-18 as
+    # in/tessdata/heb.traineddata, which .gitattributes marks binary; read as text it
+    # raises UnicodeDecodeError.
+    ".traineddata",
 }
 
 # Files owned by the concurrent, unrelated #189 effort -- not in scope here.
