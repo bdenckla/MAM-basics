@@ -77,9 +77,10 @@ FontForge must be installed separately, with its Python scripting support and WO
 The build uses the executable or batch file that `--fontforge` names, else `fontforge` on PATH,
 else, on Windows, `FontForgeBuilds/fontforge.bat` under `ProgramFiles` or `ProgramFiles(x86)`.
 It runs a Windows batch file through the Windows command processor. FontForge 20251009
-reproduces the tracked outputs byte for byte (checked 2026-10-28, and on 2026-10-29 for 1.2,
-also from nothing but the files of its source archive). A different FontForge can change the
-built bytes: explain such a difference rather than accepting it.
+reproduces the tracked outputs byte for byte (checked 2026-10-28, and on 2026-10-29 for 1.2
+and on 2026-12-20 for 1.24, also from nothing but the files of each one's source archive). A
+different FontForge can change the built bytes: explain such a difference rather than
+accepting it.
 
 The build is a hand-run generator, which the mega does not run. Ben's decision of 2026-10-28:
 "Yes, keep FontForge run out of MAM-basics mega." So after a change to a source or to the build,
@@ -252,8 +253,11 @@ manual's guidance and SBL Hebrew's own drawing of the circle.
 ## Publication
 
 The site's shared Taamey D font remains `gh-pages/woff2/Taamey_D.woff2`, pinned to
-version 1.2 through `in/font-support/taamey-d-1.2/` and checked by
-`py/py_html/taamey_d_assets.py`. The build never writes that shared copy.
+version 1.24 through `in/font-support/taamey-d-1.24/` and checked by
+`py/py_html/taamey_d_assets.py`. The build never writes that shared copy. It moved from 1.2
+to 1.24 on 2026-12-20 by Ben's decision of that day: "Yes, Move it to 1.24, in a session of
+its own. Every published page that uses it changes at the next Pages dispatch, and decision
+pages follow with no rule change."
 
 The two documentation pages use their own versioned release pin instead:
 `gh-pages/taamey-d/webfont/1.24/Taamey_D.woff2`. It is byte-identical to the WOFF2

@@ -58,7 +58,7 @@ def assets():
         ).encode()
     _checked(notice, _NOTICE_HASH, "copyright and embedding-exception notice")
     gpl = _checked(
-        (paths.repo_root() / "in/font-support/taamey-d-1.2/GPL-2.0.txt").read_bytes(),
+        (paths.repo_root() / "in/font-support/taamey-d-1.24/GPL-2.0.txt").read_bytes(),
         _GPL_HASH,
         "GPL version 2 text",
     )
@@ -82,7 +82,8 @@ Release provenance, archive members and checksums:
   ../../downloads/snapshots/{_SNAPSHOT}/SHA256SUMS.txt
 
 Keep this source download and these notices available while distributing
-the font. The shared site webfont remains pinned independently at version 1.2.
+the font. The shared site webfont is pinned independently; its version,
+notices and source are given in ../../../woff2/SOURCE.txt.
 """.encode()
     directory = FONT.rsplit("/", 1)[0]
     return {

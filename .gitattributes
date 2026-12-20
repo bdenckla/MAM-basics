@@ -39,8 +39,8 @@ hbce-psalms/out/*.tsv whitespace=-trailing-space
 MAM-parsed/historical/*.zip binary
 in/phonetic-mam-historical/*.zip binary
 doc/mam-morphhb-pull-requests/*/*.zip binary
-in/font-support/taamey-d-1.2/*.zip binary
-gh-pages/font-sources/taamey-d-1.2/*.zip binary
+in/font-support/taamey-d-1.24/*.zip binary
+gh-pages/font-sources/taamey-d-1.24/*.zip binary
 aleppo/aleppo-wiki/precursors/*.docx binary
 aleppo/aleppo-wiki/precursors/*.xlsx binary
 gh-pages/MAM-with-doc/misc/img/*.gif binary

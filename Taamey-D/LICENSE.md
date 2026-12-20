@@ -6,9 +6,9 @@ root.
 - `Taamey-D/font-m-TaD/`: the Taamey D font, its sources and the files its build generates from
   them, under the GNU General Public License, version 2, with the font-embedding exception that
   the font's OpenType name table states.
-  [`in/font-support/taamey-d-1.2/FONT-NOTICE.txt`](../in/font-support/taamey-d-1.2/FONT-NOTICE.txt)
+  [`in/font-support/taamey-d-1.24/FONT-NOTICE.txt`](../in/font-support/taamey-d-1.24/FONT-NOTICE.txt)
   transcribes that notice, and
-  [`in/font-support/taamey-d-1.2/GPL-2.0.txt`](../in/font-support/taamey-d-1.2/GPL-2.0.txt)
+  [`in/font-support/taamey-d-1.24/GPL-2.0.txt`](../in/font-support/taamey-d-1.24/GPL-2.0.txt)
   holds the complete GPL v2 text. The exception says that embedding the font in a document does
   not by itself cause the document to be covered by the GPL. The FontForge script in that
   directory, `ffscript_generate_sfd_n_ttf.py`, is under the GNU General Public License, version 2
@@ -48,5 +48,5 @@ Taamey D's files elsewhere in this repository:
   text. Each `SOURCE.txt` points to the matching immutable same-host source release. The font
   files carry only the existing GPL v2 terms with the font-embedding exception.
 - `gh-pages/woff2/Taamey_D.woff2`, the copy of the font that the site's pages load, and the
-  pinned release in `in/font-support/taamey-d-1.2/`: the terms that `DATA-LICENSES.md` states
+  pinned release in `in/font-support/taamey-d-1.24/`: the terms that `DATA-LICENSES.md` states
   for them.

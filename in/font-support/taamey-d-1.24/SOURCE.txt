@@ -1,14 +1,14 @@
-Taamey D 1.2: license, source, and provenance
-=============================================
+Taamey D 1.24: license, source, and provenance
+==============================================
 
 This directory provides the source package and notices for the unmodified
-22,484-byte Taamey_D.woff2 that MAM-basics' published pages load.
-Font SHA-256: 34e415bd2a28d4d0d407aa2138a43a1a87d9519a6df39933ec05976051032b2c
+22,336-byte Taamey_D.woff2 that MAM-basics' published pages load.
+Font SHA-256: 36bf444599abbcef7234735228509ef9e23faf19f5774cd52ba918084feee983
 
 Download the complete Taamey D build inputs from this directory:
-  Taamey_D-1.2-sources.zip
-Archive size: 76197 bytes
-Archive SHA-256: a4b6eaad0a7335d1e878ac874fe52b6305c9d5204fd7c54f7358ff95da49cb89
+  Taamey_D-1.24-sources.zip
+Archive size: 77437 bytes
+Archive SHA-256: a224e175e1be5952e26fb4862da660e98faa42a52c18679cb29cb18b6f56bcc4
 
 Companion files in this directory:
   FONT-NOTICE.txt: copyright, GNU GPL version 2 grant, and embedding exception
@@ -17,14 +17,14 @@ Companion files in this directory:
   BUILD.txt: source scope, build procedure, dependencies, and the rebuild check
 
 The downloadable ZIP is Taamey_D-sources.zip from the Taamey D release snapshot
-1.2-MAM-basics-1f1be97138d5, unchanged except for its file name. It holds nine
+1.24-MAM-basics-e3cbbd96ae99, unchanged except for its file name. It holds nine
 source and build files and contains no font binary and none of the companion
 files above. The font is the Taamey_D/Taamey_D.woff2 member of the same
 snapshot's Taamey_D.zip. The snapshot is published at:
-  https://bdenckla.github.io/MAM-basics/taamey-d/downloads/snapshots/1.2-MAM-basics-1f1be97138d5/
+  https://bdenckla.github.io/MAM-basics/taamey-d/downloads/snapshots/1.24-MAM-basics-e3cbbd96ae99/
 
 The maintained MAM-basics copy of this directory is published alongside the font
-under font-sources/taamey-d-1.2/. Its purpose is to provide same-host, no-charge
+under font-sources/taamey-d-1.24/. Its purpose is to provide same-host, no-charge
 access to the source under GNU GPL version 2 section 3. Keep the source ZIP and
 notices publicly available whenever the associated font is distributed.
 
