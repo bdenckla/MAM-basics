@@ -3,12 +3,13 @@
 doc/scan-pages.md, "Word-level index of Koren, the Simanim Tanakh and the Simanim Tiqqun",
 is the plan and the record. For each of the three editions, ``in/scan-pages/words/<edition
 id>.jsonl`` gives, for every atom slot on every text page that has a page record, its line
-on the page and its box in the scan's pixels, or says that the word locator could not place
-it. Line 1 is the header; each later line is one page, in the page index's ``pages`` order,
-so a regenerated page shows in Git as one changed line.
+on the page, its box in the scan's pixels and one label, how sure that place is (Ben's 313-5
+A of 2026-12-20). Line 1 is the header; each later line is one page, in the page index's
+``pages`` order, so a regenerated page shows in Git as one changed line.
 
-``words_locate`` writes the files with the word locator (``main_scan_pages.py words``). This
-module says which slots a page has, reads the files and lints them. It reads only the tracked
+``words_locate`` writes the files with the word locator and OCR (``main_scan_pages.py
+words``), and ``words_settle`` gives the labels. This module says which slots a page has,
+reads the files and lints them. It reads only the tracked
 files, the tracked page index and MAM-parsed, so its lint runs in any clone.
 
 A page's slots are the atoms that the page index puts on it, in the order of the text, as
@@ -31,43 +32,34 @@ from scan_pages import text
 
 WORD_EDITIONS = (editions.KOREN, editions.SIMANIM_TANAKH, editions.SIMANIM_TIQQUN)
 
-# A slot's flag codes. The first three are the word locator's own flags; 'ocr' is the
-# second pass's (``words_ocr``; Ben's 296-8 A of 2026-12-18).
-WIDTH = "width"
-LINE = "line"
-MERGED = "merged"
-OCR = "ocr"
-KQ = "kq"
-DEGENERATE = "degenerate"
-VERDICT_WRONG = "verdict-wrong"
-VERDICT_DOUBT = "verdict-doubt"
-SLOT_FLAGS = (WIDTH, LINE, MERGED, OCR, KQ, DEGENERATE, VERDICT_WRONG, VERDICT_DOUBT)
-VERDICT_CODES = {"wrong": VERDICT_WRONG, "doubt": VERDICT_DOUBT}
-# A page's flag codes. 'cost' and 'error' apply to every slot on the page.
-COST = "cost"
-ERROR = "error"
-OCR_LINE = "ocr-line"
-OCR_ERROR = "ocr-error"
-PAGE_FLAGS = (COST, ERROR, OCR_LINE, OCR_ERROR)
-# A box is doubtful where its slot or its page has one of these codes (Ben's 296-2 A of
-# 2026-12-17, in doc/scan-pages.md, 5.1): the word is on or near the slot's line, within
-# NEAR_LINES lines, and the box is only a hint, never a find. The locator's own three slot
-# codes and its page cost code are 296-2 A's; 'ocr' is 296-8 A's, and where a slot has it
-# the word may instead be at OCR's box, in the page's ocr_boxes; a box judged wrong or
-# doubtful on the scan is no find either. 'kq' says what the slot is, not that its box is
-# in doubt.
-DOUBT_FLAGS = (WIDTH, LINE, MERGED, OCR, VERDICT_WRONG, VERDICT_DOUBT)
-DOUBT_PAGE_FLAGS = (COST,)
+# A slot's label (Ben's 313-5 A of 2026-12-20, in doc/scan-pages.md, 5.8): how sure the
+# index is of the word's place, the only thing it keeps of how the place was found.
+SURE = "sure"
+LIKELY = "likely"
+UNSURE = "unsure"
+NOT_FOUND = "not found"
+LABELS = (SURE, LIKELY, UNSURE, NOT_FOUND)
+# What box-verdicts.json may say of a box of the locator's (5.5).
+VERDICTS = ("wrong", "doubt")
+# An unsure word may be on its place's line or within this many lines of it, so its crop
+# shows them (Ben's 296-2 A of 2026-12-17).
 NEAR_LINES = 2
 # What generated_by records of the OCR (``words_ocr.Reader.provenance``).
 OCR_PROVENANCE_KEYS = {"engine", "binding", "model", "model_sha256"}
 
 
-def doubtful(flags, page_flags):
-    """Whether a placed box with these slot and page codes is doubtful."""
-    return bool(
-        set(flags) & set(DOUBT_FLAGS) or set(page_flags) & set(DOUBT_PAGE_FLAGS)
-    )
+def line_of(box, line_bands):
+    """The line of a box: the line whose band (a page's ``line_bands``) holds the box's
+    centre, else the line of the nearest band; None on a page with no band."""
+    if not line_bands:
+        return None
+    y = (box[1] + box[3]) / 2
+
+    def gap(band):
+        _, y0, y1 = band
+        return 0 if y0 <= y <= y1 else min(abs(y - y0), abs(y - y1))
+
+    return min(line_bands, key=gap)[0]
 
 
 PAGE_KEYS = (
@@ -76,8 +68,7 @@ PAGE_KEYS = (
     "rotation_clockwise",
     "column",
     "lines",
-    "page_flags",
-    "ocr_boxes",
+    "line_bands",
 )
 COLUMN_DICTIONARY = {
     "generated_by": (
@@ -88,7 +79,8 @@ COLUMN_DICTIONARY = {
     "page": "the scan's file name, as in the page index (str)",
     "size": (
         "[width, height] in pixels of the image the boxes are in: the stored JPEG"
-        " turned clockwise by rotation_clockwise (ints; null on a page with 'error')"
+        " turned clockwise by rotation_clockwise (ints; null on a page that the locator"
+        " could not read, where every slot is not found)"
     ),
     "rotation_clockwise": (
         "the degrees by which the stored JPEG is turned clockwise before its boxes"
@@ -96,58 +88,46 @@ COLUMN_DICTIONARY = {
     ),
     "column": (
         "[x0, x1], the text column the locator read; in the Simanim Tiqqun, its"
-        " pointed column (ints; null on a page with 'error')"
+        " pointed column (ints; null where size is)"
     ),
     "lines": (
         "the number of lines of text the locator found on the page, running heads"
-        " included (int; null on a page with 'error')"
+        " included (int; null where size is)"
     ),
-    "page_flags": (
-        "the page's codes: 'cost', the locator's alignment cost per atom is at least"
-        " five times its edition's typical cost, as on a page scanned upside down, so"
-        " every box on the page is doubtful (see flags); 'error', the locator failed on"
-        " the page, and every slot is unplaced; 'ocr-line', OCR placed atoms, as 'ocr'"
-        " counts them (see flags), on a line of the page on which the locator drew no box; 'ocr-error', OCR failed on the"
-        " page, so no slot was checked by OCR (list of str)"
-    ),
-    "ocr_boxes": (
-        "for each slot with the code 'ocr', in the order of the slots, [k, x0, y0, x1,"
-        " y1]: k counts the page's slots from 0, and the box is where OCR, reading the"
-        " line by itself, put the slot's atom, from the ink of the letters it aligned"
-        " with the atom's, as tall as the band OCR read (list)"
+    "line_bands": (
+        "for each line on which the locator drew a box, in order, [line, y0, y1], the"
+        " band its boxes on that line share; a crop of a line shows its band (list;"
+        " null where size is)"
     ),
     "slots": (
         "every atom slot that the page index puts on the page, in the order of the"
-        " text, each [bkid, chapter, verse, atom, line, x0, y0, x1, y1, flags]. The"
-        " atom counts from 1 within the verse, as in the page index; the line counts"
-        " from 1 at the top of the page, running heads included; the box's corners are"
-        " in pixels, and every box on one line has the same y0 and y1. The line and the"
-        " box are null for a slot the locator did not place (list)"
+        " text, each [bkid, chapter, verse, atom, label, line, box, other, kq]. The"
+        " atom counts from 1 within the verse, as in the page index. label: see label."
+        " box: [x0, y0, x1, y1] in pixels, the word's box where label is sure or"
+        " likely, and one place where it may be where label is unsure; null where label"
+        " is not found. other: where label is unsure, a second place where the word may"
+        " be, else null. line: the line of box, whose band in line_bands holds the"
+        " box's centre, or else the nearest band's; lines count from 1 at the top of the"
+        " page, running heads included; null with no box. kq: true where the slot is"
+        " drawn from a ketiv/qere of any kind (list)"
     ),
-    "flags": (
-        "a slot's codes: 'width', the box's width is outside 0.8 to 1.25 of the width"
-        " predicted from MAM's letters; 'line', its line has ink the locator left"
-        " unmatched or an atom it left unplaced; 'merged', its box was split from ink"
-        " shared with a neighbour that no maqaf joins to it; 'ocr', OCR put the atom"
-        " elsewhere, with at least two of its letters, and half of them, exactly as MAM"
-        " has them: the centre of OCR's box (ocr_boxes) lies outside the locator's box,"
-        " or the locator left the slot unplaced (OCR does not check the Simanim Tanakh's"
-        " slots with 'kq'); 'kq', the slot is drawn from a"
-        " ketiv/qere of any kind; 'degenerate', the locator gave the slot a box with no"
-        " width or no height, or not inside the image, so it is written as unplaced;"
-        " 'verdict-wrong' and 'verdict-doubt', the box was looked at on the scan and"
-        " judged wrong or doubtful (in/scan-pages/words/box-verdicts.json). A box is"
-        " doubtful where its slot has 'width', 'line', 'merged', 'ocr', 'verdict-wrong'"
-        " or 'verdict-doubt', or its page has 'cost': the word is on the slot's line or"
-        " within two lines of it, or, where the slot has 'ocr', at OCR's box, and the"
-        " box is only a hint, which no check takes as the word's place (list of str)"
+    "label": (
+        "how sure the index is of the word's place: 'sure', the word locator and OCR,"
+        " two independent ways of finding a word, put it in the same place, or the box"
+        " was drawn on the scan by eye (in/scan-pages/words/box-verdicts.json); 'likely',"
+        " one place stands and nothing contradicts it; 'unsure', there are two places"
+        " and nothing chooses between them, or one place whose letters are not the"
+        " word's, and the word may be at either, on their lines or within two lines of"
+        " them, or elsewhere: neither box is its place; 'not found', neither way placed"
+        " it (str)"
     ),
 }
 _DESCRIPTION = (
     "Word index of the {title}: for every atom slot of MAM's text that the page index"
-    " (in/scan-pages/{edition}.json) puts on a text page, the line and the box where"
-    " MAM-basics' word locator placed it on the scan. Line 1 is this header; each later"
-    " line is one page, in the page index's order of pages."
+    " (in/scan-pages/{edition}.json) puts on a text page, the line and the box of its"
+    " word on the scan, as MAM-basics' word locator and OCR found it, and how sure that"
+    " place is. Line 1 is this header; each later line is one page, in the page index's"
+    " order of pages."
 )
 
 
@@ -203,10 +183,13 @@ def write_word_file(edition, head, pages):
 
 
 def read_verdicts():
-    """Return the box verdicts: {(edition, page, (bkid, c, v, atom), repeat): code}.
+    """Return the box verdicts: {(edition, page, (bkid, c, v, atom), repeat): {"verdict",
+    "box"}}.
 
     ``repeat`` is 1, or 2 for the second slot of an atom that a page has twice. Each entry
-    is ``{edition, page, slot, verdict, note}``, with ``repeat`` only where it is not 1.
+    is ``{edition, page, slot, verdict, note}``, with ``repeat`` only where it is not 1, and
+    ``box``, [x0, y0, x1, y1], where the word's box was drawn on the scan (Ben's 313-3 A and
+    313-4 A of 2026-12-20); the value's ``box`` is None elsewhere.
     """
     data = json.loads(verdicts_path().read_text(encoding="utf-8"))
     if set(data) != {"description", "verdicts"} or not isinstance(
@@ -217,10 +200,21 @@ def read_verdicts():
     for entry in data["verdicts"]:
         keys = {"edition", "page", "slot", "verdict", "note"}
         repeat = entry.get("repeat", 1)
+        box = entry.get("box")
         if (
-            not keys <= set(entry) <= keys | {"repeat"}
+            not keys <= set(entry) <= keys | {"repeat", "box"}
             or entry["edition"] not in WORD_EDITIONS
-            or entry["verdict"] not in VERDICT_CODES
+            or entry["verdict"] not in VERDICTS
+            or (
+                "box" in entry
+                and not (
+                    isinstance(box, list)
+                    and len(box) == 4
+                    and all(type(n) is int for n in box)
+                    and 0 <= box[0] < box[2]
+                    and 0 <= box[1] < box[3]
+                )
+            )
             or not isinstance(entry["note"], str)
             or not entry["note"].strip()
             or type(repeat) is not int
@@ -234,7 +228,7 @@ def read_verdicts():
         key = entry["edition"], entry["page"], tuple(entry["slot"]), repeat
         if key in codes:
             raise ValueError(f"two box verdicts for one slot: {entry}")
-        codes[key] = VERDICT_CODES[entry["verdict"]]
+        codes[key] = {"verdict": entry["verdict"], "box": box}
     return codes
 
 
@@ -345,126 +339,119 @@ class Slots:
         return slots
 
 
-def _check_ocr(where, page, rows, problems):
-    """Lint a page's OCR codes and ocr_boxes against its slots."""
-    flags = page["page_flags"]
-    ocr_rows = page["ocr_boxes"]
-    flagged = [
-        k
-        for k, row in enumerate(rows)
-        if len(row) == 10 and isinstance(row[9], list) and OCR in row[9]
-    ]
-    unchecked = ERROR in flags or OCR_ERROR in flags
-    if (
-        not isinstance(ocr_rows, list)
-        or any(not isinstance(r, list) or len(r) != 5 for r in ocr_rows)
-        or [r[0] for r in ocr_rows] != flagged
-        or (unchecked and (flagged or OCR_LINE in flags))
-        or (ERROR in flags and OCR_ERROR in flags)
-    ):
-        problems.append(f"{where}: ocr_boxes or OCR codes do not match the slots")
-        return
-    if ocr_rows:
-        width, height = page["size"]
-        for _, x0, y0, x1, y1 in ocr_rows:
-            if not all(type(n) is int for n in (x0, y0, x1, y1)) or not (
-                0 <= x0 < x1 <= width and 0 <= y0 < y1 <= height
-            ):
-                problems.append(
-                    f"{where}: OCR box {[x0, y0, x1, y1]} outside the image"
-                )
+def _box_ok(box, size):
+    """Whether ``box`` is [x0, y0, x1, y1], integers, with extent, inside the image."""
+    width, height = size
+    return (
+        isinstance(box, list)
+        and len(box) == 4
+        and all(type(n) is int for n in box)
+        and 0 <= box[0] < box[2] <= width
+        and 0 <= box[1] < box[3] <= height
+    )
+
+
+def _bands_ok(page):
+    """Whether a read page's line_bands are [line, y0, y1], integers, in order of line and
+    of height, within the page's lines and its image."""
+    bands, lines, (_, height) = page["line_bands"], page["lines"], page["size"]
+    if not isinstance(bands, list) or type(lines) is not int:
+        return False
+    last_line, last_y = 0, -1
+    for band in bands:
+        if not (
+            isinstance(band, list)
+            and len(band) == 3
+            and all(type(n) is int for n in band)
+            and last_line < band[0] <= lines
+            and last_y < band[1] < band[2] <= height
+        ):
+            return False
+        last_line, last_y = band[0], band[1]
+    return True
+
+
+def _check_slot(say, row, slot, page, verdict, problems):
+    """Lint one slot; return its label, or None where the slot is malformed."""
+    if len(row) != 9 or row[4] not in LABELS or not isinstance(row[8], bool):
+        problems.append(f"{say}: malformed slot {row}")
+        return None
+    label, line, box, other, kq = row[4:]
+    if kq != slot["kq"]:
+        problems.append(f"{say}: kq differs from the slot's ketiv/qere flag")
+    if verdict is not None and verdict["box"] is not None:
+        if label != SURE or box != verdict["box"]:
+            problems.append(f"{say}: not sure at the box drawn by eye")
+    if label == NOT_FOUND:
+        if (line, box, other) != (None, None, None):
+            problems.append(f"{say}: a word not found has a line or a box")
+    elif page["size"] is None:
+        problems.append(f"{say}: a word found on a page the locator could not read")
+    elif not _box_ok(box, page["size"]):
+        problems.append(f"{say}: box {box} is not a box inside the image")
+    elif other is not None and (label != UNSURE or not _box_ok(other, page["size"])):
+        problems.append(f"{say}: other {other} is not a second place of an unsure word")
+    elif line != line_of(box, page["line_bands"]):
+        problems.append(f"{say}: line {line} is not its box's")
+    return label
 
 
 def _check_page(edition, page, expected, rotation, verdicts, problems):
-    """Lint one page's line; return (slots, unplaced, verdict keys found)."""
+    """Lint one page's line; return (slots, label counts, verdict keys found)."""
     where = f"{edition} {page['page']}"
     if set(page) != {*PAGE_KEYS, "slots"}:
         problems.append(f"{where}: keys {sorted(page)}")
-        return 0, 0, set()
-    flags = page["page_flags"]
-    failed = ERROR in flags
-    if (
-        page["rotation_clockwise"] != rotation
-        or not isinstance(flags, list)
-        or not set(flags) <= set(PAGE_FLAGS)
-        or len(set(flags)) != len(flags)
-        or (failed and any(page[k] is not None for k in ("size", "column", "lines")))
+        return 0, Counter(), set()
+    unread = page["size"] is None
+    if page["rotation_clockwise"] != rotation or (
+        any(page[k] is not None for k in ("column", "lines", "line_bands"))
+        if unread
+        else not (
+            isinstance(page["size"], list)
+            and len(page["size"]) == 2
+            and isinstance(page["column"], list)
+            and _bands_ok(page)
+        )
     ):
-        problems.append(f"{where}: bad rotation, page flags or error record")
-        return 0, 0, set()
+        problems.append(f"{where}: bad rotation, size, column, lines or line bands")
+        return 0, Counter(), set()
     rows = page["slots"]
     if [row[:4] for row in rows] != [
         [s["bkid"], s["c"], s["v"], s["p"]] for s in expected
     ]:
         problems.append(f"{where}: its slots are not the page index's, in order")
-        return len(rows), 0, set()
-    _check_ocr(where, page, rows, problems)
-    if not failed:
-        (width, height), (left, right), lines = (
-            page["size"],
-            page["column"],
-            page["lines"],
-        )
-    unplaced, last_line, line_rows, found, repeats = 0, 0, {}, set(), Counter()
+        return len(rows), Counter(), set()
+    labels, found, repeats, last_line = Counter(), set(), Counter(), 0
     for row, slot in zip(rows, expected):
         atom = tuple(row[:4])
         repeats[atom] += 1
-        line, box, codes = row[4], row[5:9], row[9]
         say = f"{where} {' '.join(map(str, atom))}"
-        if (
-            len(row) != 10
-            or not isinstance(codes, list)
-            or not set(codes) <= set(SLOT_FLAGS)
-            or len(set(codes)) != len(codes)
-        ):
-            problems.append(f"{say}: malformed slot {row}")
-            continue
-        if (KQ in codes) != slot["kq"]:
-            problems.append(f"{say}: 'kq' differs from the slot's ketiv/qere flag")
-        if edition == editions.SIMANIM_TANAKH and {KQ, OCR} <= set(codes):
-            # words_ocr.checked: OCR leaves the Simanim Tanakh's ketiv/qere alone.
-            problems.append(f"{say}: 'ocr' at a ketiv/qere of the Simanim Tanakh")
         key = edition, page["page"], atom, repeats[atom]
-        verdict = verdicts.get(key)
-        if verdict is not None:
+        if key in verdicts:
             found.add(key)
-        if {c for c in codes if c.startswith("verdict-")} != (
-            {verdict} if verdict else set()
-        ):
-            problems.append(f"{say}: verdict codes differ from box-verdicts.json")
-        if line is None:
-            unplaced += 1
-            if any(n is not None for n in box) or {WIDTH, LINE, MERGED} & set(codes):
-                problems.append(f"{say}: an unplaced slot has a box or a locator flag")
+        label = _check_slot(say, row, slot, page, verdicts.get(key), problems)
+        if label is None:
             continue
-        x0, y0, x1, y1 = box
-        if failed or DEGENERATE in codes:
-            problems.append(f"{say}: a placed slot on a failed page or with no extent")
-        elif not all(type(n) is int for n in (line, *box)):
-            problems.append(f"{say}: line and box are integers")
-        elif not (0 <= x0 < x1 <= width and 0 <= y0 < y1 <= height):
-            problems.append(f"{say}: box {box} outside the image {width}x{height}")
-        elif not left <= x0 < x1 <= right:
-            problems.append(f"{say}: box {box} outside the column {left}-{right}")
-        elif not last_line <= line <= lines:
-            problems.append(f"{say}: line {line} after line {last_line} of {lines}")
-        elif line_rows.setdefault(line, (y0, y1)) != (y0, y1):
-            problems.append(f"{say}: its y0 and y1 differ from its line's")
-        else:
-            last_line = line
-    return len(rows), unplaced, found
+        labels[label] += 1
+        if label == SURE and type(row[5]) is int:
+            # Sure words are in the order of the text, line by line.
+            if row[5] < last_line:
+                problems.append(
+                    f"{say}: a sure word on line {row[5]} after {last_line}"
+                )
+            last_line = row[5]
+    return len(rows), labels, found
 
 
 def check_word_files(books, problems):
     """Lint the three editions' word files and the verdict list; return their counts.
 
     Every page line names a page that has a page record, once, in the page index's order;
-    its slots are the page index's (``Slots.page_slots``), in order; each placed box lies in
-    the image and in the page's column, every box on a line has that line's y0 and y1, and
-    lines never decrease along the slots; 'kq' marks exactly the slots drawn from a
-    ketiv/qere; every page has been checked by OCR, its ocr_boxes naming exactly the slots
-    with 'ocr', and no ketiv/qere of the Simanim Tanakh has 'ocr'; and the verdict codes
-    are exactly box-verdicts.json's, each of whose entries names a slot that exists.
+    its slots are the page index's (``Slots.page_slots``), in order; each slot has a label,
+    and a box inside the image unless it is not found, a second place only if it is unsure,
+    and its box's line (``line_of``); sure words never go back a line; kq marks exactly the
+    slots drawn from a ketiv/qere; a box drawn by eye in box-verdicts.json is its slot's,
+    as sure; and every entry of box-verdicts.json names a slot that exists.
     """
     slots = Slots(books)
     try:
@@ -498,7 +485,7 @@ def check_word_files(books, problems):
             continue
         totals = Counter(pages=len(pages), recorded=len(known))
         for page in pages:
-            n, unplaced, keys = _check_page(
+            n, labels, keys = _check_page(
                 edition,
                 page,
                 slots.page_slots(edition, page["page"]),
@@ -507,9 +494,9 @@ def check_word_files(books, problems):
                 problems,
             )
             totals["slots"] += n
-            totals["unplaced"] += unplaced
+            totals += labels
             found |= keys
-        counts[edition] = dict(totals)
+        counts[edition] = {**{label: 0 for label in LABELS}, **totals}
     for key in sorted(set(verdicts) - found):
         problems.append(f"box-verdicts.json: {key} names no slot in a word file")
     return counts

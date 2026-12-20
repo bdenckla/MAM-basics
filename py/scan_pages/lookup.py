@@ -97,21 +97,15 @@ def word_places(edition, bkid, chapter, verse, phrase=None, *, rite=None):
 
     For each page that ``resolve`` returns for the verse, in its order, the page's fields
     from the word file (``scan_pages.words``) without its slots; its printed page, where the
-    page index records one; the y-range of each line that has a placed box; and ``atoms``,
-    one for each atom of the query on that page, with its ``slot``, its ``repeat`` and a
-    ``status``:
+    page index records one; and ``atoms``, one for each atom of the query on that page, with
+    its ``slot``, its ``repeat`` and a ``status``:
 
-    - 'placed': ``line``, ``box``, ``flags``, and ``lines``, [line, line];
-    - 'doubtful', where ``words.doubtful`` says the box is in doubt (Ben's 296-2 A,
-      2026-12-17): ``line``, ``flags``, the box as ``hint`` with ``box`` None, and
-      ``lines``, the lines within ``words.NEAR_LINES`` of ``line`` that the page has. The
-      word is on or near ``line``; the hint is no find;
-    - 'unplaced': ``line`` and ``box`` None, and ``flags``;
+    - the slot's label (Ben's 313-5 A of 2026-12-20), with ``line``, ``box`` and ``kq`` as
+      the word file has them: 'sure' and 'likely', the word's box; 'unsure', one place
+      where the word may be, and ``other`` and ``other_line``, a second place or None; the
+      word may be at either, on their lines or within ``words.NEAR_LINES`` of them, or
+      elsewhere, and neither box is its place; 'not found', ``line`` and ``box`` None;
     - 'unrecorded', where the word file lacks the page.
-
-    Where the slot has 'ocr' (Ben's 296-8 A, 2026-12-18), the atom also has ``ocr_hint``,
-    the box where OCR put it, from the page's ``ocr_boxes``: the word is on or near
-    ``line`` or at the OCR hint, and neither box is a find.
 
     A phrase locates its atoms in the verse as ``resolve`` does. It renders nothing and
     opens nothing.
@@ -135,17 +129,8 @@ def word_places(edition, bkid, chapter, verse, phrase=None, *, rite=None):
         page = lines.get(name)
         rows = page["slots"] if page else None
         place = {"page": name, "printed_page": printed[name]}
-        ocr_hints = {}
         if page:
-            place |= {
-                key: page[key]
-                for key in words.PAGE_KEYS
-                if key not in ("page", "ocr_boxes")
-            }
-            place["line_bands"] = {
-                row[4]: [row[6], row[8]] for row in rows if row[4] is not None
-            }
-            ocr_hints = {k: box for k, *box in page.get("ocr_boxes", [])}
+            place |= {key: page[key] for key in words.PAGE_KEYS if key != "page"}
         atoms, seen = [], {}
         for k, slot in enumerate(slots.page_slots(edition, name)):
             address = slot["bkid"], slot["c"], slot["v"], slot["p"]
@@ -161,28 +146,15 @@ def word_places(edition, bkid, chapter, verse, phrase=None, *, rite=None):
                     raise ValueError(
                         f"{edition} {name}: the word file's slots are stale"
                     )
-                line, box, flags = row[4], row[5:9], row[9]
-                if line is None:
-                    atom |= {"status": "unplaced", "line": None, "box": None}
-                elif words.doubtful(flags, page["page_flags"]):
-                    near = words.NEAR_LINES
-                    atom |= {
-                        "status": "doubtful",
-                        "line": line,
-                        "lines": [max(1, line - near), min(page["lines"], line + near)],
-                        "box": None,
-                        "hint": box,
-                    }
-                else:
-                    atom |= {
-                        "status": "placed",
-                        "line": line,
-                        "lines": [line, line],
-                        "box": box,
-                    }
-                atom["flags"] = flags
-                if k in ocr_hints:
-                    atom["ocr_hint"] = ocr_hints[k]
+                label, line, box, other, kq = row[4:]
+                atom |= {"status": label, "line": line, "box": box, "kq": kq}
+                if label == words.UNSURE:
+                    atom["other"] = other
+                    atom["other_line"] = (
+                        None
+                        if other is None
+                        else words.line_of(other, page["line_bands"])
+                    )
             atoms.append(atom)
         if atoms:
             places.append(place | {"atoms": atoms})

@@ -18,8 +18,9 @@ Subcommands:
     words
         words <edition> [--page FILE ...] runs the word locator over every page of
         Koren, the Simanim Tanakh or the Simanim Tiqqun that has a page record, or
-        only over the pages named, checks each page's boxes with OCR (Tesseract), and
-        writes in/scan-pages/words/<edition>.jsonl, keeping the other pages' lines.
+        only over the pages named, reads each page with OCR (Tesseract), gives each word
+        its box and one label, sure, likely, unsure or not found, and writes
+        in/scan-pages/words/<edition>.jsonl, keeping the other pages' lines.
         Reads the scans and in/tessdata/; about 2 to 4 s a page.
     crops
         crops <book> <chapter>:<verse> [phrase] --out DIR writes, for each page of
@@ -72,8 +73,8 @@ def _run_check(_args):
     for edition, tally in counts["words"].items():
         print(
             f"  word index {edition}: {tally['pages']} of {tally['recorded']} pages with"
-            f" a page record, {tally['slots']} slots checked, {tally['unplaced']}"
-            " unplaced"
+            f" a page record, {tally['slots']} slots checked: "
+            + ", ".join(f"{tally[label]} {label}" for label in words.LABELS)
         )
     print(
         f"check: {counts['editions']} editions, {counts['pages']} pages re-classified,"

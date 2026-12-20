@@ -35,7 +35,7 @@ WORD_INDEX_DOCUMENTATION = (
 # if it has only indexed the Koren body text, that what it has indexed, in k/q cases, is
 # the accented ketiv, not the pointed qere".
 KOREN_KETIV_QERE_RULE = (
-    "At a slot flagged kq, Koren's box frames the text, never the margin. Koren's text "
+    "At a slot whose kq is true, Koren's box frames the text, never the margin. Koren's text "
     "there has the accented ketiv, the ketiv's letters with their accents and no vowel "
     "points, and the pointed qere stands in the page's outer margin beside the line: the "
     "right margin on an even printed page and the left on an odd one, a second qere "
@@ -51,7 +51,7 @@ KOREN_KETIV_QERE_RULE = (
 # index's plan looked at, as section 11 of that plan in doc/scan-pages.md records it,
 # for Ben's 295-3 A of 2026-12-18. Nobody has looked at its other ketiv/qere.
 SIMANIM_TANAKH_KETIV_QERE_RULE = (
-    "At a slot flagged kq, the box frames what the locator matched in the text column. "
+    "At a slot whose kq is true, the box frames what the locator matched in the text column. "
     "At the four ordinary ketiv/qere looked at, 1 Kings 8:26, Joshua 15:63, Jeremiah "
     "48:20 and Jeremiah 51:34, the Simanim Tanakh's text has the pointed qere, which "
     "the box frames, and beside it, before or after it, the ketiv's letters unpointed "
@@ -73,12 +73,12 @@ def word_index_notice(edition_title: str) -> dict[str, object]:
     elif edition_title == "Feldheim Simanim Tanakh":
         # Session 295e, 2026-12-18, for Ben's 296-8 A (doc/scan-pages.md, 5.7).
         ketiv_qere = (
-            f"{SIMANIM_TANAKH_KETIV_QERE_RULE} OCR does not check a slot flagged kq: "
+            f"{SIMANIM_TANAKH_KETIV_QERE_RULE} OCR does not check a slot whose kq is true: "
             "it reads letters only, and cannot tell the grey ketiv from the qere."
         )
     elif edition_title == "Feldheim Simanim Tiqqun":
         ketiv_qere = (
-            "At a slot flagged kq, the box frames what the locator matched in the text "
+            "At a slot whose kq is true, the box frames what the locator matched in the text "
             "column. Nobody has looked at what this edition has at a ketiv/qere."
         )
     else:
@@ -87,22 +87,20 @@ def word_index_notice(edition_title: str) -> dict[str, object]:
         "summary": (
             f"This file gives the place on each scanned page of the {edition_title} of "
             "every atom of MAM's text that the page index puts there, as MAM-basics' "
-            "word locator found it, checked by OCR. It is not a transcription of the "
-            "edition."
+            "word locator and OCR found it, with how sure that place is. It is not a "
+            "transcription of the edition."
         ),
         "critical_rules": [
             (
-                "A box is the word locator's alignment of the page's ink with MAM's "
-                "atoms, unchecked by eye unless the verdict codes say otherwise. OCR, "
-                "reading each line by itself, checks the boxes: where it found the atom "
-                "elsewhere, with at least two of its letters, and half of them, exactly "
-                "as MAM has them, the slot has the code ocr and the page's ocr_boxes give "
-                "OCR's box. A box is doubtful where its slot has the code width, line, "
-                "merged, ocr, verdict-wrong or verdict-doubt, or its page has the code "
-                "cost: the word is on the slot's line or within two lines of it, or, "
-                "where the slot has ocr, at OCR's box, and the box is only a hint, "
-                "which no check takes as the word's place. Neither a doubtful box, nor "
-                "OCR's box, nor an unplaced slot is a statement about the printed page."
+                "Each slot has one label. sure: two independent ways of finding the "
+                "word put it in the same place, or its box was drawn on the scan by eye. "
+                "likely: one place stands and nothing contradicts it. unsure: two places "
+                "and nothing chooses between them, or one place whose letters are not the "
+                "word's; the word may be in box or in other, or elsewhere, and neither "
+                "is its place. not found: no place. Few boxes have been looked at by "
+                "eye; a sample of each kind was, on 2026-12-20 (doc/scan-pages.md, the "
+                "word index's section 11). No box, and no slot that is not found, is a "
+                "statement about the printed page."
             ),
             (
                 "Boxes are in the stored JPEG's pixels, origin at the top left, after "
