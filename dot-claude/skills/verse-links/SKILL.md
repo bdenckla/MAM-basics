@@ -134,27 +134,26 @@ level"*.
 2. **Crop Koren, the Simanim Tanakh and the Simanim Tiqqun with the word index, and open the
    rest.** For those three editions, run `py/main_scan_pages.py crops <book> <c:v> [<phrase>]
    --out <dir>`, with `<dir>` a folder that item 6 allows. For each of their pages that holds
-   the query, it writes a PNG of the lines that hold it, each placed atom's box outlined in
-   red, with a line of context above and below; and `crops.json` beside them, naming each
-   crop's scan, printed page and the lines it shows, and each atom's status and box. At a
-   Koren ketiv/qere the crop also takes in the outer margin (item 7). Read every crop.
-   - **A doubtful box is only a hint.** Where the word locator flagged a box, or its page,
-     `crops.json` calls the atom `doubtful` and gives its box as `hint`, and the crop outlines
-     the hint dashed in orange and shows the hint's line with two lines above and two below:
-     the word is on one of them. Find it there by eye, with the verse numbers (item 8), and
-     never report the hint as where the word is. Ben's note on a box at Ezra 10:9,
-     which raised his decision 296-2 A of 2026-12-17: *"I would prefer an algorithm that "admitted"
-     its uncertainty and for instance just said "I think it is only this line" rather than
-     make such terrible/embarrassing guesses."*
-   - **OCR's box is a hint too.** Where OCR, reading each line by itself, put the atom
-     elsewhere (Ben's 296-8 A of 2026-12-18), the atom is doubtful, `crops.json` gives OCR's
-     box as `ocr_hint` beside the locator's, and the crop takes it in, outlined dashed in blue.
-     The word may be there, or on one of the five lines, or neither: look at both, and report
-     neither box as where the word is until you have found the word in it by eye.
-   - **Open the page** where `crops.json` lists an atom as unplaced or its page as
-     unrecorded, where a doubtful word is neither on its five lines nor at OCR's hint, and
-     where a crop shows a red box off its word: the red boxes are the word locator's too, and
-     nobody has looked at most of them.
+   the query, it writes a PNG of the lines that hold it, and `crops.json` beside them, naming
+   each crop's scan, printed page and the lines it shows, and each atom's `status`, its label
+   in the word index, and its box. At a Koren ketiv/qere the crop also takes in the outer
+   margin (item 7). Read every crop. The four labels are Ben's 313-5 A of 2026-12-20:
+   - **A sure or likely word's box is outlined in red**, with a line of context above and
+     below. `sure`: the word locator and OCR put the word in the same place, or the box was
+     drawn on the scan by eye. `likely`: one place stands and nothing contradicts it. Every
+     sure and likely box in a sample of 2026-12-20 was on its word, but few boxes have been
+     looked at: check the word in the box by eye before reporting it.
+   - **An unsure word's places are only hints.** `crops.json` gives one place as `box` and a
+     second, where there is one, as `other`, and the crop outlines each dashed in orange and
+     shows its line with two lines above and two below. The word may be at either, on one of
+     those lines, or neither. Find it there by eye, with the verse numbers (item 8), and never
+     report a hint as where the word is. Ben's note on a box at Ezra 10:9, which raised his
+     decision 296-2 A of 2026-12-17: *"I would prefer an algorithm that "admitted" its
+     uncertainty and for instance just said "I think it is only this line" rather than make
+     such terrible/embarrassing guesses."*
+   - **Open the page** where `crops.json` lists an atom as `not found` or its page as
+     `unrecorded`, where an unsure word is in none of the places and lines its crop shows,
+     and where a red box is off its word.
    - **For Jerusalem Crown and Dotan BHL, and wherever the index falls short,** open every
      page and find the verse on it. Crop the lines that hold it, with a line of context, at a
      scale where points and accents read. A position read off a downscaled overview is
@@ -164,8 +163,8 @@ level"*.
    and never retyped, in Taamey D. Below it, the crops stacked one above the other, each under
    a Latin label naming the edition and its printed page. Last, a table with each scan's
    `file:///` link, printed page, where on the page the verse is, and how it was found: by
-   `crops` from a red box, by eye on the lines around a doubtful hint or at OCR's hint, or by
-   eye on the opened page.
+   `crops` from a red box, by eye at or around an unsure word's places, or by eye on the
+   opened page.
 4. **Leave out the Simanim Tiqqun's unpointed text**: its scroll-text column and its unpointed
    D section. Its pointed column is the one to show.
 5. **Lead the report with the page's link.** Ben opens one link and sees every edition; the

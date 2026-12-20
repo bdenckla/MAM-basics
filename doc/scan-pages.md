@@ -39,14 +39,15 @@ For Koren, the Simanim Tanakh and the Simanim Tiqqun, `crops` writes, for each p
 that holds a verse or a phrase in it, a PNG of the lines that hold it with each atom's
 box from the word index outlined, and `crops.json` beside them. Its `--out` folder must
 be one that Git ignores or one outside every Git working tree, since the crops are copies
-of Ben's scans. The boxes are the word locator's and mostly unchecked: see
+of Ben's scans. Each word in the index has one label, sure, likely, unsure or not found:
+see section 5.8 of
 [Word-level index of Koren, the Simanim Tanakh and the Simanim Tiqqun](#word-level-index-of-koren-the-simanim-tanakh-and-the-simanim-tiqqun).
-A box with one of the codes its section 5.1 names is doubtful, only a hint: `crops` outlines it
-dashed in orange and shows its word's line with two lines above and two below, since the word
-may be on any of them. Where OCR put the word elsewhere (the code `ocr`), `crops` also takes in
-OCR's box and outlines it dashed in blue, another hint.
-`words` regenerates an edition's word file from the scans, with the word locator and then OCR,
-which checks each box, about 3 to 5 s a page with the three editions run at once.
+`crops` outlines a sure or likely word's box in red. An unsure word's places are only
+hints: `crops` outlines each dashed in orange and shows its line with two lines above and
+two below, since the word may be on any of them.
+`words` regenerates an edition's word file from the scans, with the word locator and
+OCR, which together label each word, about 3 to 5 s a page with the three editions run at
+once.
 
 ```powershell
 ./.venv/Scripts/python.exe py/main_scan_pages.py crops Exodus 39:11 --out .novc/crops-exodus-39-11
@@ -2022,6 +2023,28 @@ which that page headed "OCR checks every box, and flags where the two disagree."
 - **295-5 A:** OCR's Hebrew model, tessdata_best's `heb.traineddata`, is tracked in MAM-basics as
   `in/tessdata/heb.traineddata`, with its license and a README naming its source (5.7).
 
+**Ben's answers to 313-3, 313-4 and 313-5**, on the decision page of session 313 and its
+successor 313b. Added by session 313b, which applies them here (5.5, 5.8).
+
+- **313-3 A and 313-4 A**, in session 313 at 09:52 New York time on 2026-12-20, in part: "313-3.
+  Is each green box on its word? yes / 313-4. Should the index also get a correct box at the other
+  10? yes". The 15 boxes are those of the 15 box verdicts that step 5 left: 5 drawn by eye on the
+  scan and checked by Ben, and 10 made from OCR's boxes. The index takes each as its word's box,
+  in box-verdicts.json (5.5). The same message asked for what 5.8 does: "I want a resulting, flat
+  index of words in these editions, where by "flat" I mean either not bothering me with
+  provenance info ("ink" algorithm vs OCR refinements to "ink" results) but retaining it, if you
+  think it is useful, or just straight up getting rid of provenance info. What is useful is
+  *uncertainty* info, particularly if it results in a small number for me to review, but also
+  retained in general so that future uses of this index dont' rely too heavily on results known
+  to be uncertain."
+- **313-5 A**, in session 313b at 14:15 New York time on 2026-12-20, his whole message: "Decision
+  313-5. Should the index carry one label per word, in place of today's codes?: yes please". The
+  index gives each word one label, sure, likely, unsure or not found; an unsure word keeps up to
+  two places; and the codes of how a box was found leave the index (5.8).
+- **The issue**, in session 313b at 14:16 New York time on 2026-12-20: "also please record a
+  github issue to continue work on this index, where remaining work includes (but mention if you
+  think it is not limited to) addressing the unsure and not found words". Section 11 links it.
+
 **The end of Ben's review of the 71 sites**, in session 296g at 13:26 New York time on 2026-12-18,
 his whole message: "Oh wait, I see, to my pleasant surprise, that none of the 71 are now open, so
 I am done, since there are none I either need or want to review!" The commander copied it by
@@ -2205,6 +2228,12 @@ function, `scan_pages.words.doubtful`, decides it for the consumer and the gener
 Since Ben's 296-8 A of 2026-12-18, `ocr` makes a box doubtful too, each page has `ocr_boxes`,
 and the page codes include `ocr-line` and `ocr-error` (5.7).
 
+**Labels in place of codes** (session 313b, 2026-12-20, for Ben's 313-5 A, section 1). The
+files now give each slot one label, sure, likely, unsure or not found, with its box and, for an
+unsure word, a second place; `page_flags`, `ocr_boxes` and the slots' codes are gone, and each
+page has `line_bands` in their place. 5.8 gives the format and the rules. What this section, 5.3,
+5.4 and 5.7 say of codes, doubtful boxes and hints describes the files before then.
+
 #### 5.2 The generator
 
 `py/main_scan_pages.py words <edition> [--page FILE ...]`, a new subcommand in the existing
@@ -2245,7 +2274,8 @@ included. For each edition with a word file:
 
 Before relying on rule 3's column and line rules, step 3 measures them over the generated data;
 any breach is a finding to report, not a rule to loosen silently. Ben's 296-8 A adds the OCR
-pass's rules (5.7).
+pass's rules (5.7). Ben's 313-5 A replaces rules 3 and 5 and the OCR pass's rules with the
+labels' (5.8).
 
 #### 5.4 The consumer
 
@@ -2268,7 +2298,9 @@ pass's rules (5.7).
   with two lines above and two below, in place of one, outlines its hint dashed in orange and a
   placed box in red, and names in `crops.json` the lines each crop shows (`lines_shown`).
   Since Ben's 296-8 A of 2026-12-18, an atom whose slot has `ocr` also has OCR's box as
-  `ocr_hint`, which `crops` takes in and outlines dashed in blue (5.7).
+  `ocr_hint`, which `crops` takes in and outlines dashed in blue (5.7). Since Ben's 313-5 A of
+  2026-12-20, an atom's status is its label, and an unsure word's places take the place of both
+  hints (5.8).
 - The `verse-links` skill's canonical copy, `dot-claude/skills/verse-links/SKILL.md`, "Showing a
   verse or word in Ben's scanned editions", step 2: for Koren, the Simanim Tanakh and the
   Simanim Tiqqun, run `crops`, read every crop, and fall back to opening the page where a slot is
@@ -2299,6 +2331,12 @@ chosen for a look, so nothing of the SD check's findings enters MAM-basics. Code
 judged wrong at a ketiv/qere are not box errors: Codex's recheck found the pointed qere in
 Koren's outer margin at every such site, and the box frames the accented ketiv, as 5.6 says
 it should, so such a tile gets a verdict only if its box misses the accented ketiv.
+
+**Boxes drawn by eye** (session 313b, 2026-12-20, for Ben's 313-3 A and 313-4 A, section 1). An
+entry may also have `box`, [x0, y0, x1, y1], the word's box drawn on the scan; such a word is
+sure at that box (5.8). The 15 verdicts that step 5 left have one each. Since Ben's 313-5 A, the
+generator applies a verdict through the labels, not by adding a code: a box judged wrong is never
+a place of its word, and one judged doubtful is no more than a candidate.
 
 **Reconciling with the SD check's work on the 71 sites** (Ben's further point on 288-4, quoted in
 section 1: "Maybe just reconcile once both are done"). Ben is separately working on the full
@@ -2472,6 +2510,72 @@ repository's `LICENSE` and a README that gives its exact source; the pass reads 
 **Reruns.** A change to `words_ocr`, to tesserocr or to the model owes a rerun of every page with
 `words`, with the diff read, as a change to the locator does (5.2).
 
+**Since Ben's 313-5 A** of 2026-12-20 the files keep no code and no OCR box: OCR's box is one of
+the two ways that 5.8's labels weigh, and OCR's letters are its letter test's. `words_ocr` reads
+and aligns as before, with the same two rules.
+
+#### 5.8 One label per word
+
+Added by session 313b on 2026-12-20, for Ben's 313-5 A (section 1).
+`py/scan_pages/words_settle.py` gives the labels; its docstring and code are the rules in full.
+Session 313b measured them on all three editions with a scratch script, and the module gave that
+script's labels and boxes on the 15 pages compared before the files were regenerated, apart from
+the change that "What changed from the codes" below names (section 11).
+
+**A page line** holds `page`, `size`, `rotation_clockwise`, `column`, `lines`, `line_bands` and
+`slots`. `line_bands` gives, for each line on which the locator drew a box, `[line, y0, y1]`, the
+band its boxes on that line share. On a page that the locator could not read, `size`, `column`,
+`lines` and `line_bands` are null and every word is not found. Each slot is `[bkid, chapter,
+verse, atom, label, line, box, other, kq]`: `box` is `[x0, y0, x1, y1]`; `other` is an unsure
+word's second place; `line` is the line of `box`, the line whose band holds the box's centre or
+else the nearest band's (`words.line_of`); and `kq` is true where the slot is drawn from a
+ketiv/qere (5.6).
+
+**The labels.** Two independent ways find a word: the word locator, from the ink, and OCR, from
+the letters (5.7).
+
+1. **sure:** the two put the word in the same place (the centre of OCR's box lies inside the
+   locator's box, which is the box kept), unless that box was judged doubtful on the scan; or
+   the box was drawn on the scan by eye (5.5).
+2. **likely:** one place stands and nothing contradicts it. It is the locator's box, where OCR
+   did not place the word and the locator has no doubt of its own (its codes `width`, `line` and
+   `merged`, or its page's cost); or the one place that the order test lets stand; or the place
+   that the letter test picks or confirms.
+3. **unsure:** two places and nothing chooses between them, or one place that nothing confirms.
+   `box` and `other` give them. Under 296-2 A the word may be at either, on their lines or within
+   two lines of them, or elsewhere; neither box is its place.
+4. **not found:** neither way placed the word, or its one box was judged wrong on the scan.
+
+**The order test.** The nearest sure words before and after a word bound where it can stand,
+right to left on a line and lines top to bottom, and a place whose centre lies in another word's
+sure box is out. Where exactly one place passes, the word is likely there.
+
+**The letter test,** at an unsure word and at one that the order test placed, scores OCR's letters
+inside each place against MAM's letters of the atom: 1 less their edit distance, with letters
+Tesseract confuses at half cost, over the longer length. A place wins with at least 0.5 and a lead
+of 0.25; a lone place is confirmed at 0.6. Where the locator's box and OCR's overlap and each
+holds part of the word, as at an עד whose locator box holds only the ayin, the word is likely at
+their union. On a page where fewer than half the words are sure, a likely word that the letter
+test did not support is unsure.
+
+**What changed from the codes.** A box judged wrong on the scan is now never a place: where OCR
+put the word elsewhere, OCR's box is its one candidate, and otherwise the word is not found,
+where the scratch script had called it unsure with no place. A box judged doubtful on the scan
+is a candidate beside OCR's box even where the two agree, so the order and letter tests choose
+between them. A page where OCR failed is labelled from the locator alone.
+
+**The lint** (5.3) checks that each slot has a label; that a word not found has no line and no
+box, and every other word a box inside the image; that only an unsure word has `other`; that
+`line` is its box's; that sure words never go back a line; that `kq` is the slot's; that a box
+drawn by eye is its word's, as sure; and that `line_bands` run in order within the page's lines
+and its image. It prints the count of each label per edition. The old rule that a box lies within
+`column` is dropped: an OCR box can reach past it.
+
+**The consumer** (5.4): `word_places` gives each atom its label as `status`, with `line`, `box`
+and `kq`, and for an unsure word `other` and `other_line`. `crops` outlines a sure or likely box
+in red with a line of context above and below, and each place of an unsure word dashed in orange
+with two lines above and two below; a word not found is in `crops.json` only.
+
 ### 6. Steps
 
 Each step ends with a commit unless it says otherwise, and the executor reports to the commander
@@ -2587,6 +2691,9 @@ one-tracked-plan rule)".
 | OCR checks the locator's boxes, and flags where the two disagree | 296-8 A (Ben, 2026-12-18, section 1) | implemented: 5.7, with two rules found by looking at its flags; the three editions regenerated; section 11 |
 | Where OCR's Hebrew model lives | 295-5, from 296-8 A | implemented: tracked in `in/tessdata/`, with tessdata_best's `LICENSE` and a README (Ben's 295-5 A, 2026-12-18, section 1); 5.7 |
 | Genesis 33:4, atom 7, in the Simanim Tiqqun's qere font | session 306's finding of 2026-12-18 | implemented: the scan (`C038.jpg`, line 17) shows the atom in the qere font, and `tiqqun.type_spans` records it, with the commander's agreement of 2026-12-18, since the Sheva-dagesh comparison reads those spans; `words --page C038.jpg` rerun after it left that page's boxes unchanged |
+| The 15 boxes that step 5 left: 5 drawn by eye, 10 made from OCR's boxes | 313-3 A and 313-4 A (Ben, 2026-12-20, section 1) | implemented: each a box verdict's `box`, sure in the index (5.5) |
+| One label per word, in place of the codes | 313-5 A (Ben, 2026-12-20, section 1) | implemented: 5.8, the three editions regenerated; section 11 |
+| The unsure and not found words, and what else is left of the index | Ben's request of 2026-12-20 (section 1) | open: #401 (section 11) |
 
 ### 11. What the execution measured
 
@@ -2763,6 +2870,55 @@ them the Numbers 23:27 box on `C183.jpg` (5.5).
    Tanakh's 2 are on another line or another word of the same line.
 4. **Koren's ketiv/qere.** The 49 of Koren's boxes with `kq` among Codex's tiles all frame the
    accented ketiv (5.6), so none has a verdict, as 5.5 foresaw.
+
+**One label per word, 2026-12-20.** Session 313b, for Ben's 313-3 A, 313-4 A and 313-5 A
+(section 1, 5.5, 5.8).
+
+1. **The measurement.** Scratch scripts labelled every word of the three editions from the
+   committed word files and a fresh OCR reading of every page, and their rules became
+   `words_settle`. A look at 66 words on the scans, chosen at random from each kind of label
+   and reason, found: sure, 7 of 7 on their words; likely from the locator alone, 12 of 12;
+   likely by the order test, 7 of 7; likely where the letter test picked one of two places, 10
+   of 11, the eleventh a Koren box at Leviticus 25:5 that holds ספיח and also the word before
+   it, את; likely at the union of two overlapping boxes, 7 of 7. Of 22 words then left unsure
+   with two places, 21 had their word at one of the places or across both, and the 22nd is on
+   the Simanim Tiqqun's Decalogue pages, `C246.jpg` and `C247.jpg`, which print the Decalogue
+   in both cantillations, so that a word stands there twice.
+2. **The regeneration.** `words` ran over the three editions at once, Koren and the Simanim
+   Tanakh at `44cdce25`, in 90 and 84 minutes, and the Simanim Tiqqun again at `3e9c6bab`,
+   which keeps a box judged doubtful on the scan a candidate even where OCR agrees with it
+   (5.8); no page failed. One page of each edition was then rerun at `b51d5391`, which only
+   rewords the notice and the column dictionary, so the headers name that commit. Koren's
+   labels and boxes equal the measurement's at every word; the Simanim Tanakh's do too, except
+   one OCR box, now cut at the image's edge; the Simanim Tiqqun's do too, except two words whose
+   one box was judged wrong on the scan, now not found rather than unsure (5.8).
+
+   | | Koren | Simanim Tanakh | Simanim Tiqqun |
+   | --- | ---: | ---: | ---: |
+   | sure | 296,796 | 299,704 | 106,902 |
+   | likely | 8,475 | 5,591 | 11,771 |
+   | unsure | 167 | 131 | 254 |
+   | not found | 13 | 25 | 8 |
+   | Before: doubtful boxes and unplaced words | 8,892 | 6,789 | 16,856 |
+
+3. **Where the unsure and not found words are.** Koren's 180 are on 113 pages, 36 of them on
+   `B1-Js-021.jpg`, the list of kings in Joshua 12, set in two columns. The Simanim Tanakh's 156
+   are on 59 pages, 73 of them on `D1-Ps-1111.jpg`, Psalm 136, set in two columns, 11 on
+   `C3-Ee-0923.jpg` and 9 on `C1-I-0740.jpg`, the ends of Ezekiel and Isaiah, whose last lines
+   run wider than the text column the locator took. On those pages the locator's column misses
+   part of the text, which is the locator's to fix. The Simanim Tiqqun's 262 are on 131 pages,
+   59 of them on its Decalogue pages, `C246.jpg` (38) and `C247.jpg` (21), and 25 on
+   `C306.jpg`, where one haftarah ends and the next begins under its heading.
+4. **The widest boxes.** No sure box, and no likely box in Koren or the Simanim Tiqqun, is more
+   than four times as wide as its page's typical sure box. Two likely boxes of the Simanim
+   Tanakh are, at Ezekiel 36:15 and Hosea 2:25: each holds the verse's last word, alone on a
+   short line, and blank space beside it.
+5. **Crops.** `crops` for Exodus 39:11 outlines its five words in red in all three editions;
+   for Genesis 9:16, Koren's unsure word gets its two places dashed in orange, with two lines
+   above and below.
+6. **What remains** is in #401, filed at Ben's request: the unsure and not found words; the
+   pages whose text column the locator takes wrongly; the Simanim Tiqqun's Decalogue pages,
+   where a word stands twice; and a larger look at the likely words.
 
 ## Scope beyond the five editions
 

@@ -4,12 +4,11 @@ doc/scan-pages.md, "Word-level index of Koren, the Simanim Tanakh and the Simani
 5.7, is the design. After the word locator has placed a page's slots, Tesseract reads the
 page's text column one line at a time, and the letters it reads are aligned with MAM's letters
 of the page's slots. Each slot that OCR places gets OCR's own box, from the ink of its aligned
-letters. Where at least two of the slot's letters, and at least half of them, are aligned with
-the same letter (``strong``), and the slot is not one OCR leaves alone (``checked``), and
-that box's centre lies outside the locator's box, or the locator left the slot unplaced,
-the slot gets the code 'ocr' and OCR's box is kept beside it as a hint; where OCR places such
-atoms on a line on which the locator drew no box, the page gets the code 'ocr-line'. The
-locator's boxes stay its own.
+letters. That box counts where at least two of the slot's letters, and at least half of them,
+are aligned with the same letter (``strong``), and the slot is not one OCR leaves alone
+(``checked``) (``counted``). ``words_settle`` weighs it against the locator's box, and reads
+OCR's letters inside each candidate box (``letters_in``, ``letter_score``) to choose between
+them (Ben's 313-5 A of 2026-12-20, 5.8).
 
 The method is session 296g's trial of 2026-12-18 on the 38 pages of the 71 sites' open sites,
 unchanged: the scan turned black and white at gray level ``INK``, which drops the ink showing
@@ -31,7 +30,6 @@ from PIL import Image
 
 from mb_cmn import paths
 from scan_pages import editions
-from scan_pages import words
 
 # The model: tessdata_best's heb.traineddata, Git blob 0fc27335b628e0e7992c58804c0437662ec54b06
 # in github.com/tesseract-ocr/tessdata_best, unchanged there since its first commit of
@@ -316,9 +314,43 @@ def align(ocr, slots, edition):
     return out
 
 
-def _centre_inside(box, other):
+def centre_inside(box, other):
+    """Whether the centre of ``box`` lies inside ``other``."""
     x, y = (box[0] + box[2]) / 2, (box[1] + box[3]) / 2
     return other[0] <= x <= other[2] and other[1] <= y <= other[3]
+
+
+def letters_of(text):
+    """The Hebrew letters of ``text``, final forms folded, every mark dropped."""
+    return "".join(ch.translate(_FOLD) for ch in text if is_letter(ch))
+
+
+def letters_in(ocr, box):
+    """The letters OCR read (``Reader.read_page``) whose centres lie inside ``box``, right
+    to left, as ``letters_of`` gives them."""
+    inside = [
+        sym
+        for sym in ocr["symbols"]
+        if box[0] <= (sym["box"][0] + sym["box"][2]) / 2 <= box[2]
+        and box[1] <= (sym["box"][1] + sym["box"][3]) / 2 <= box[3]
+    ]
+    inside.sort(key=lambda sym: -(sym["box"][0] + sym["box"][2]) / 2)
+    return "".join(letters_of(sym["text"]) for sym in inside)
+
+
+def letter_score(want, read):
+    """How well the letters ``read`` in a box match a word's letters ``want``, both from
+    ``letters_of``: 1 less their edit distance, with ``SIMILAR`` letters at half cost, over the
+    longer length, rounded to three places; 0 where either is empty."""
+    if not want or not read:
+        return 0.0
+    prev = list(range(len(read) + 1))
+    for i, a in enumerate(want, 1):
+        cur = [i]
+        for j, b in enumerate(read, 1):
+            cur.append(min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + _sub_cost(a, b)))
+        prev = cur
+    return round(1 - prev[-1] / max(len(want), len(read)), 3)
 
 
 def strong(mine):
@@ -334,42 +366,31 @@ def strong(mine):
     return mine["exact"] >= 2 and 2 * mine["exact"] >= mine["letters"]
 
 
-def checked(edition, row):
-    """Whether OCR checks a slot of an edition's page, given its row of the word file.
+def checked(edition, kq):
+    """Whether OCR checks a slot of an edition's page, given whether the slot is drawn from
+    a ketiv/qere.
 
     At a ketiv/qere the Simanim Tanakh's text has the pointed qere and, beside it, the
     ketiv's letters unpointed in grey type (doc/scan-pages.md, 5.6). OCR, which reads
-    letters only, cannot tell the two apart, so it does not check a slot with 'kq' there:
+    letters only, cannot tell the two apart, so it does not check such a slot there:
     session 295e's random sample of 2026-12-18 found OCR's box on the grey ketiv, and the
     locator's on the qere, at all 5 such slots where the two disagreed (section 11).
     """
-    return not (edition == editions.SIMANIM_TANAKH and words.KQ in row[9])
+    return not (edition == editions.SIMANIM_TANAKH and kq)
 
 
-def compare(ocr, placed, rows, edition):
-    """Compare OCR's boxes (``align``) with a page's rows of the word file.
-
-    Returns (slot indexes whose boxes disagree, with OCR's box for each; whether OCR placed
-    atoms on a line on which the locator drew no box). Only a ``strong`` box of OCR's, for a
-    slot that OCR has ``checked``, counts. A slot disagrees where OCR has such a box for it
-    and the locator either left it unplaced or drew a box that does not hold the centre of
-    OCR's.
-    """
-    counted = [
-        mine if mine is not None and strong(mine) and checked(edition, row) else None
-        for mine, row in zip(placed, rows)
-    ]
-    disagree = []
-    for k, (mine, row) in enumerate(zip(counted, rows)):
-        if mine is None:
-            continue
-        box = row[5:9]
-        if row[4] is None or not _centre_inside(mine["box"], box):
-            disagree.append((k, mine["box"]))
-    rows_held = [(row[6], row[8]) for row in rows if row[4] is not None]
-    peaks = {line["line"]: line["peak"] for line in ocr["lines"]}
-    missed = any(
-        not any(y0 <= peaks[line] <= y1 for y0, y1 in rows_held)
-        for line in {mine["line"] for mine in counted if mine is not None}
-    )
-    return disagree, missed
+def counted(placed, slots, edition, size):
+    """OCR's box for each of a page's slots (``align``), in the slots' order, where it is
+    ``strong`` and the slot ``checked``, clipped to the image of ``size`` [width, height];
+    None elsewhere, and where clipping leaves no box."""
+    width, height = size
+    out = []
+    for mine, slot in zip(placed, slots):
+        box = None
+        if mine is not None and strong(mine) and checked(edition, slot["kq"]):
+            x0, y0, x1, y1 = mine["box"]
+            x0, y0, x1, y1 = max(0, x0), max(0, y0), min(width, x1), min(height, y1)
+            if x0 < x1 and y0 < y1:
+                box = [x0, y0, x1, y1]
+        out.append(box)
+    return out
