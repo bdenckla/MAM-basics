@@ -16,7 +16,7 @@ details.intro { margin-block: .5rem 1rem; }
 details.intro > summary { cursor: pointer; font-weight: 600; }
 /* At first the table shows only its first two columns, the atom and its verse. */
 #observations.brief tr > :nth-child(n+3) { display: none; }
-.controls, .size-control, .controls label {
+.controls, .controls label {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -25,7 +25,6 @@ details.intro > summary { cursor: pointer; font-weight: 600; }
 .controls { margin: 1rem 0; gap: .65rem 1.1rem; }
 .controls input, .controls button, .controls select { font: inherit; }
 #find { width: 10rem; }
-#size-value { font-variant-numeric: tabular-nums; }
 #visible, .credit, .edition, .source { color: light-dark(#4b5762, #bcc8d0); }
 .comparison-table { overflow-x: auto; }
 table { border-collapse: collapse; margin-inline: auto; }

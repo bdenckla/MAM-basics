@@ -1424,13 +1424,9 @@ def _controls(sites):
         for value, label in _SORTS.items()
     )
     return f"""<div class="controls">
-<div class="size-control">
-<label for="hebrew-size">Taamey D size <output id="size-value" for="hebrew-size">{_DEFAULT_SIZE_PX} px</output></label>
-<input id="hebrew-size" type="range" min="20" max="72" step="1" value="{_DEFAULT_SIZE_PX}">
-<button id="size-reset" type="button">Reset</button>
-</div>
 <label>Search <input id="find" type="search" placeholder="Verse or Hebrew"></label>
 {chr(10).join(menus)}
+<button id="reset-filters" type="button">Reset filters</button>
 <label>Sort <select id="sort">{sorts}</select></label>
 <button id="toggle-images" type="button" aria-controls="observations" aria-expanded="false">Show images</button>
 <a href="{_VARIANTS_FNAME}">Results page: the qamats template’s variants</a>
