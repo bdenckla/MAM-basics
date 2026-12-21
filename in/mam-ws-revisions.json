@@ -266,8 +266,8 @@
         "resolved_title": "בראשית לח/טעמים",
         "page_id": 236089,
         "requested_title": "בראשית_לח/טעמים",
-        "revision_id": 2987625,
-        "sha256": "36be191aae8aa6a03013eeb97cf0acf4c2b7c72fae0c197dbcc72d457461827c"
+        "revision_id": 3108908,
+        "sha256": "9f86228bf1ac91b13fad88c331c5910a998df9ff32c068c4ddc61f298ba09728"
       },
       "לט": {
         "resolved_title": "בראשית לט/טעמים",
@@ -1121,8 +1121,8 @@
         "resolved_title": "דברים ו/טעמים",
         "page_id": 236575,
         "requested_title": "דברים_ו/טעמים",
-        "revision_id": 2987745,
-        "sha256": "5ba16e01ad47e080b992f10770147fc059c7f7dbf46aa66bfeab7602da8eb23f"
+        "revision_id": 3108622,
+        "sha256": "63ac29c82fb8db6d6ee43400fdf1deff30a159fa7ecfccb2c2e25b09d6309978"
       },
       "ז": {
         "resolved_title": "דברים ז/טעמים",
@@ -2542,8 +2542,8 @@
         "resolved_title": "ישעיהו כו/טעמים",
         "page_id": 237380,
         "requested_title": "ישעיהו_כו/טעמים",
-        "revision_id": 3108095,
-        "sha256": "0b933b6aafad8e59ba8dd0d3a315d4bcf4ac3351838c5466e117b1b2e75b860b"
+        "revision_id": 3108508,
+        "sha256": "86afa9ddb00e6ce96b2738366c460de4ad3fe32e88146b0ca95248cee36193e0"
       },
       "כז": {
         "resolved_title": "ישעיהו כז/טעמים",
@@ -3083,8 +3083,8 @@
         "resolved_title": "ירמיהו לז/טעמים",
         "page_id": 237714,
         "requested_title": "ירמיהו_לז/טעמים",
-        "revision_id": 3101084,
-        "sha256": "9d7e003524bd7e03e432826c01950c108dee7479d2cf570445489a16c5ecfbed"
+        "revision_id": 3109549,
+        "sha256": "57f88d6c5e115670dee4231930c7c31319333e7a9ef289ea64d912c537a06dcd"
       },
       "לח": {
         "resolved_title": "ירמיהו לח/טעמים",
@@ -5720,8 +5720,8 @@
         "resolved_title": "קהלת א/טעמים",
         "page_id": 239195,
         "requested_title": "קהלת_א/טעמים",
-        "revision_id": 2988393,
-        "sha256": "36c9e4cfbfa7a04955bcc5782f18b488008febc241d41d56c4199c6ed17854e2"
+        "revision_id": 3108478,
+        "sha256": "658ee74ba520995401b2fef29788c5424ef5c5ba5ba4244b2c794ddd3b3f43ae"
       },
       "ב": {
         "resolved_title": "קהלת ב/טעמים",
@@ -5985,8 +5985,8 @@
         "resolved_title": "עזרא ד/טעמים",
         "page_id": 239346,
         "requested_title": "עזרא_ד/טעמים",
-        "revision_id": 2988428,
-        "sha256": "c0a17d4013209a0615246e50cf53098ecb1afe028856cd55ffa888f0531bbb0d"
+        "revision_id": 3109552,
+        "sha256": "0d1e41d8fd5d8682a9de2c3f80ac5ef9be95c6f045277db96dd3b68b141c737d"
       },
       "ה": {
         "resolved_title": "עזרא ה/טעמים",
@@ -6027,8 +6027,8 @@
         "resolved_title": "עזרא י/טעמים",
         "page_id": 239370,
         "requested_title": "עזרא_י/טעמים",
-        "revision_id": 2988434,
-        "sha256": "1e915c63a462e84a2a1fa75976a03fed1c845131ae5a3d9fa659670da8056335"
+        "revision_id": 3108910,
+        "sha256": "ba6f3023a0bdb1736d846bfa2f5f32972cb597e960e1d3ac40c64fd6f230bcfd"
       }
     },
     "Nehemiah": {
