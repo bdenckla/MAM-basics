@@ -13,8 +13,11 @@ applySize();
 
 const toggle = document.querySelector("#toggle-images");
 const crops = document.querySelectorAll("#observations .item.scan");
+const observationsWithCrops = document.querySelectorAll(
+    "#observations .item.scan + .item.observation");
 function showImages(show) {
     for (const crop of crops) crop.hidden = !show;
+    for (const observation of observationsWithCrops) observation.hidden = show;
     toggle.textContent = show ? "Hide images" : "Show images";
     toggle.setAttribute("aria-expanded", show);
 }

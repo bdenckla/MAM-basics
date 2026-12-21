@@ -359,6 +359,17 @@ _EDITION_MARKS = {
     "dagesh": ("hazaq", "qal", "no dagesh"),
     "qamats": ("qamats gadol", "qamats qatan"),
 }
+# The edition's recorded category on its one compared letter, in the study's SD notation.
+_EDITION_SD_POINTS = {
+    "vocal": sds.SHEVA,
+    "resting": "",
+    "hataf patah": "\N{HEBREW POINT HATAF PATAH}",
+    "hataf qamats": "\N{HEBREW POINT HATAF QAMATS}",
+    "no shewa": "",
+    "hazaq": sds.DAGESH,
+    "qal": "",
+    "no dagesh": "",
+}
 # The points of the two sizes of qamats, by which MAM's data has them.
 _QAMATS_POINTS = {
     "qamats gadol": "\N{HEBREW POINT QAMATS}",
@@ -975,12 +986,40 @@ def _cells(site):
             f'{_abbr(short, column)}</span><a href="{src}"><img src="{src}" alt="{alt}"'
             ' loading="lazy" decoding="async"></a></div>'
         )
+    stacked += _edition_observation(site, _abbr(short, column))
     stacked += "".join(
         f'<div class="item"><span class="edition" dir="ltr">{label}</span>'
         f'<span class="hebrew" dir="rtl" lang="hbo">{_mam_word(atom)}</span></div>'
         for label, atom in _mam_atoms(site)
     )
     return f'<td class="stacked" dir="rtl">{stacked}</td>' + _other_cells(site, _SITE)
+
+
+def _edition_observation(site, label):
+    observed = site["edition_has"]
+    if observed is None:
+        _, status = _outcome(site)
+        content = f'<span class="edition">{escape(status)}</span>'
+    elif site["mark"] == "qamats":
+        status = f"{_MARK_NAMES[observed]} (qamats size only)"
+        content = f'<span class="edition">{escape(status)}</span>'
+    else:
+        # The row's word and letter number are on MAM's side, including where Koren's
+        # qere has a vav that shifts the observed letter's place in that edition.
+        letters = _letters(site["word"])
+        index = site["letter_number"] - 1
+        letter = escape(letters[index] + _EDITION_SD_POINTS[observed])
+        label += f"<br>{escape(_MARK_NAMES[observed])}"
+        if site["adjustment"] == "marginal-qere-found-holam-male":
+            label += f"<br>Qere letter {site['letter_number'] + 1}"
+        content = (
+            f'<span class="hebrew" dir="rtl" lang="hbo">{escape(letters[:index])}'
+            f"<mark>{letter}</mark>{escape(letters[index + 1:])}</span>"
+        )
+    return (
+        f'<div class="item observation"><span class="edition" dir="ltr">{label}'
+        f"</span> {content}</div>"
+    )
 
 
 def _mam_atoms(site):
@@ -1413,6 +1452,11 @@ with a shewa only where the sidecar has a vocal shewa and a dagesh only where it
 dagesh ḥazaq. So in that lower line a letter with a resting shewa or a dagesh qal stands
 bare. At first the table shows only the atom and its verse; Show all columns adds the
 edition, the site’s letter, the sidecar’s mark, the edition’s mark and the outcome.</p>
+<p>In the edition’s line, muted letters from MAM’s atom provide alignment. The highlighted
+letter carries the edition’s observation. A vocal shewa, a dagesh ḥazaq or a ḥataf appears
+as its point. A resting shewa, a dagesh qal or an absent mark leaves the letter bare, with
+the category beside the edition’s name. At a qamats-only or incomparable site, the
+edition’s line gives the result in words.</p>
 <p>Software located the atoms on the editions’ scans and measured their marks at every letter
 that the sidecar records and at every letter with a varika. The sites chosen for checking are
 every site where its answer differed from the sidecar’s, where it saw another mark or could
@@ -1467,9 +1511,7 @@ letters, after a qamats gadol in MAM’s data, and the edition agrees with the s
 320-4 A). Where it found a qamats qatan, a row compares the qamats: at {qamats}. There the
 Sidecar column gives MAM’s data’s qamats, which the sidecar does not change. The Mark menu’s
 “Qamats size” picks those rows.</p>
-<p>Show images adds a crop of the scan above MAM’s atom at {crops:,} sites: every site whose
-outcome is neither “Agrees, same notation”, at a shewa, nor “Agrees”, at a dagesh, and every
-site at the {letters} letters, where the software placed the atom and Codex found the letter.
+<p>Show images replaces the edition’s line wherever a scan crop is available ({crops:,} sites).
 A red bar above a crop marks the site’s letter where Codex found the software’s placement
 right. At a qere that Koren has, pointed, in its margin, the crop shows that margin beside
 the line.</p>
@@ -1540,6 +1582,14 @@ def _document(sites, generated_comment):
 <link rel="stylesheet" href="{_SITE}/document.css">
 <link rel="stylesheet" href="{_SITE}/wlc/style.css">
 <link rel="stylesheet" href="style.css">
+<style>
+.observation .hebrew {{ color: light-dark(#626c75, #aeb8c2); }}
+.observation mark {{
+    background: light-dark(#ffe5a0, #6c5122);
+    color: CanvasText;
+    font-weight: normal;
+}}
+</style>
 <script src="controls.js" defer></script>
 </head>
 <body>
