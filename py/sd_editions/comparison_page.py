@@ -438,7 +438,8 @@ _DIFFERS_BECAUSE = {
         " gadol.",
     ),
 }
-_DIFFERS_MENU_LABELS = {
+_OUTCOME_MENU_LABELS = {
+    "different": "Agrees, different notation (ḥataf)",
     "differs-qamats": "Differs: codetermined by qamats",
     "differs-patah": "Differs: determined by pataḥ",
 }
@@ -1287,11 +1288,15 @@ def _outcome_choices():
     difference that a later record flags."""
     choices = []
     for key, label, _ in _OUTCOMES.values():
+        label = _OUTCOME_MENU_LABELS.get(key, label)
         if (key, label) in choices:
             continue
         choices.append((key, label))
         if key == "differs":
-            choices.extend(_DIFFERS_MENU_LABELS.items())
+            choices.extend(
+                (kind, _OUTCOME_MENU_LABELS[kind])
+                for kind, _, _ in _DIFFERS_BECAUSE.values()
+            )
     return choices
 
 
@@ -1544,9 +1549,9 @@ chose at a dot in a vav. Where the outcome is “Incomparable”, the edition’
 compared with MAM’s atom at the site, and the table gives no mark of the edition’s: at a
 shewa, Koren divides MAM’s atom into two atoms; at a dagesh, the Simanim Tiqqun has the atom
 in its qere font, which has one size of dagesh.</p>
-<p>In the Outcome menu, “{escape(_DIFFERS_MENU_LABELS["differs-qamats"])}” picks sites where
+<p>In the Outcome menu, “{escape(_OUTCOME_MENU_LABELS["differs-qamats"])}” picks sites where
 the edition’s qamats qatan and resting shewa go together, as MAM’s qamats gadol and the
-sidecar’s vocal shewa do. “{escape(_DIFFERS_MENU_LABELS["differs-patah"])}” picks sites where
+sidecar’s vocal shewa do. “{escape(_OUTCOME_MENU_LABELS["differs-patah"])}” picks sites where
 the edition has a pataḥ where MAM has a qamats gadol. The edition’s resting shewa
 follows from its pataḥ. At both kinds of site, the letter with the shewa has no dagesh
 ḥazaq.</p>
