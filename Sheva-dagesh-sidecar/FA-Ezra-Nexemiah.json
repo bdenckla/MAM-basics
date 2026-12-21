@@ -45,8 +45,6 @@
         {"chapter": 4, "verse": 15, "path": [2, 0], "offset": 209, "form": "עָב׈דִין"},
         {"chapter": 4, "verse": 15, "path": [2, 0], "offset": 219, "form": "בּ׈גַו׉ַהּ"},
         {"chapter": 4, "verse": 15, "path": [2, 0], "offset": 243, "form": "עָל׈מָא"},
-        {"chapter": 4, "verse": 15, "path": [2, 1, "tmpl_params", "ד"], "offset": 0, "form": "הׇֽחָר׈בַֽת"},
-        {"chapter": 4, "verse": 15, "path": [2, 1, "tmpl_params", "ס"], "offset": 0, "form": "הָֽחָר׈בַֽת"},
         {"chapter": 4, "verse": 16, "path": [2, 0], "offset": 0, "form": "מ׈הוֹד׈עִין"},
         {"chapter": 4, "verse": 17, "path": [2, 0], "offset": 69, "form": "סָֽפ׈רָא"},
         {"chapter": 4, "verse": 17, "path": [2, 0], "offset": 89, "form": "כּ׈נָוָת׈הוֹן"},
