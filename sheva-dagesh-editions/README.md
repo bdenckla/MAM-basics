@@ -18,6 +18,11 @@ the sidecar's Ezra 4:15 entries. Koren and the Simanim Tanakh have a resting she
 the guttural at all eight. The Simanim Tiqqun has resting shewa at the five in its pointed
 sections. The sidecar rules give resting shewa in both qamats variants of all eight.
 
+After the 2026-12-21 Wikisource refresh, the sidecar rules give resting shewa in both
+variants at Ezra 4:15 and in the name at Jeremiah 37:1. Koren and the Simanim Tanakh
+agree with the sidecar at all four sites. MAM's documentation note accompanies the two
+Ezra rows.
+
 ## Files
 
 | File | What it is |

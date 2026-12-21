@@ -60,7 +60,8 @@ each kept apart from ``analysis.json``:
   qatan and its resting shewa go together, as MAM's qamats gadol and the sidecar's vocal
   shewa do. Each row gains ``differs_because``, with that reason, ``flagged_by``, the
   decision, and the adjustment decision-304-4; the first two are null at every other site
-  but those that the twelfth record flags. Both rows keep their crops.
+  but those that the twelfth record flags. Both rows keep their crops at this stage.
+  The qamats refresh below applies the recorded correction to both rows.
 * ``bgdkft-306/outcomes.json``: Ben's decisions 306-1 A and 306-2 A of 2026-12-18, after
   his message to Claude's commander that day (``comparison_page`` gives his words). A
   dagesh qal stands only in bet, gimel, dalet, kaf, pe and tav, and a dot in a vav is a
@@ -85,7 +86,10 @@ each kept apart from ``analysis.json``:
   whose rules give each site's shewa resting, as the editions have it, so the 3 sites there
   agree in the same notation. ``export`` then checks every row against the live sidecar
   (``_live_sidecar_words``) and raises at a row whose atom has changed with no line in the
-  record, so that the extract's sidecar side is the live sidecar's.
+  record, so that the extract's sidecar side is the live sidecar's. Its qamats refresh
+  entries update the four Ezra 4:15 and Jeremiah 37:1 rows after applying their
+  earlier qamats judgments. The current variants and their source addresses are checked
+  against MAM's data, and the rules give resting shewa as the two editions have it.
 * ``qamats-variants-319/outcomes.json``: Ben's decisions 307-5 C, 307-8 and 319-2 A of
   2026-12-20 (``comparison_page`` gives his words), and the shared record of the rows that
   MAM's qamats template or a qamats size changes. MAM's data holds some atoms in its qamats
@@ -315,6 +319,7 @@ DECISION_296_6 = "decision-296-6"
 DECISION_282_2 = "decision-282-2"
 DECISION_304_5 = "decision-304-5"
 SIDECAR_CHANGED_BY = {"282-2 B": DECISION_282_2, "304-5 A": DECISION_304_5}
+QAMATS_REFRESH = "qamats-refresh"
 # Decision 319-2 A: a row that qamats-variants-319/outcomes.json adds.
 DECISION_319_2 = "decision-319-2"
 # Each decision that gives a row its differs_because, as the records name it, and the row's
@@ -485,7 +490,7 @@ DOC_NOTE_TEMPLATE = "נוסח"
 # rows of those letters, which give the note.
 DOC_NOTES = "doc-notes-320-5/judgments.json"
 DECISION_320_5 = "320-5 B"
-DOC_NOTE_LINES, DOC_NOTE_RELEVANT, DOC_NOTE_ROWS = 344, 318, 382
+DOC_NOTE_LINES, DOC_NOTE_RELEVANT, DOC_NOTE_ROWS = 345, 319, 384
 # The record's top-level keys, and the fields of one of its lines.
 DOC_NOTE_KEYS = {"description", "written_ny", "inputs", "lines"}
 DOC_NOTE_FIELDS = {
@@ -1419,7 +1424,7 @@ def _live_form(forms, row, word):
     return here.pop() if here else sds.apply_rules(word)
 
 
-def _apply_sidecar_changes(rows_by_key, folder, live):
+def _apply_sidecar_changes(rows_by_key, sites, live):
     """sidecar-changes-311/outcomes.json: decision 311-1 A, each change to the sidecar since
     the check at an atom the comparison keeps; then every row checked against the live
     sidecar.
@@ -1428,14 +1433,12 @@ def _apply_sidecar_changes(rows_by_key, folder, live):
     and after.  The row takes the atom with the live sidecar's distinctions, which must be
     the line's, and its mark there; the outcome is worked out again from the edition's
     mark, which does not change.  This exporter applies only a change that deleted the
-    atom's entry, at a site with the edition's mark and no earlier adjustment, so at
-    Jeremiah 37:1 a change to the entry would raise here until the eighth record,
-    ``qamats-304/outcomes.json``, changes with it.  A row whose atom the live sidecar has
-    changed, with no line in the record, raises: the change takes a line, with its
-    decision, in the same change as the sidecar's."""
+    atom's entry at a site with unchanged MAM text and no earlier adjustment. The
+    refreshes that also change MAM text are applied after the qamats judgments, in
+    _apply_qamats_refreshes."""
     record = SIDECAR_CHANGES
     listed = set()
-    for site in _load(folder, record)["sites"]:
+    for site in sites:
         key = site["id"], site["edition"], site["letter_number"], site["mark"]
         if key not in rows_by_key or key in listed:
             raise ValueError(
@@ -1479,8 +1482,9 @@ def _apply_sidecar_changes(rows_by_key, folder, live):
             raise ValueError(f"{record}: {key}: outcome {outcome!r}, not the record's")
         row.update(outcome=outcome, adjustment=SIDECAR_CHANGED_BY[site["decision"]])
         listed.add(key)
-    for key, row in rows_by_key.items():
-        if row["sidecar_word"] != live[key]:
+    for key, word in live.items():
+        row = rows_by_key[key]
+        if row["sidecar_word"] != word:
             raise ValueError(
                 f"{row['id']} {row['edition']} letter {row['letter_number']}: the live"
                 f" sidecar has {live[key]!r} at the atom, not {row['sidecar_word']!r},"
@@ -1648,7 +1652,7 @@ def _added_row(line, key, words, run, rows_by_key, tiles, record):
     }
 
 
-def _apply_qamats_variants(rows, rows_by_key, folder):
+def _apply_qamats_variants(rows, rows_by_key, folder, refreshed):
     """qamats-variants-319/outcomes.json: decisions 307-5 C, 307-8 and 319-2 A, the
     variants of MAM's qamats template that each row at the template's atoms compares, the
     rows that 319-2 A adds, the rows whose shewa a qamats size codetermines or follows from
@@ -1658,7 +1662,9 @@ def _apply_qamats_variants(rows, rows_by_key, folder):
     Each line of the record's variants is checked against the state it changes and against
     what it rests on: the row's state before, as the earlier records leave it; MAM's two
     variants at the row's atom, from MAM's data, and their distinctions, from the live
-    sidecar; and Codex's answer, from qamats-size-307-6/.  Where the two variants' marks at
+    sidecar; and Codex's answer, from qamats-size-307-6/. For a recorded refresh, this
+    stage uses the earlier variants and _apply_qamats_refreshes checks the live ones.
+    Where the two variants' marks at
     the row's letter differ, the row compares the variant whose qamats Codex found before
     the letter, and its pattern is FOLLOWS where that is the edition's pattern and AGAINST
     otherwise.  Where they agree and the edition differs from both, the row compares BOTH,
@@ -1739,13 +1745,16 @@ def _apply_qamats_variants(rows, rows_by_key, folder):
             raise ValueError(f"{record}: {key}: not an atom whose variants differ")
         variants = {}
         for variant in (DALET, SAMEKH):
-            word = templates[place][variant]
+            atom = line["atoms"][variant]
+            if key in refreshed:
+                word, marked = atom["word"], atom["sidecar_word"]
+            else:
+                word = templates[place][variant]
+                marked = _live_form(forms, row, word)
             if not uni_denorm.has_std_mark_order(word):
                 raise ValueError(
                     f"{record}: {key}: MAM's {variant} variant's mark order"
                 )
-            marked = _live_form(forms, row, word)
-            atom = line["atoms"][variant]
             if (atom["word"], atom["sidecar_word"]) != (word, marked):
                 raise ValueError(f"{record}: {key}: not MAM's {variant} variant")
             has = _sidecar_mark({**row, "sidecar_word": marked})
@@ -1804,6 +1813,84 @@ def _apply_qamats_variants(rows, rows_by_key, folder):
     _apply_qamats_flags(doc["flags"], rows_by_key, tiles, record)
     _apply_qamats_notes(doc["notes"], rows_by_key, texts, record)
     return rows + added
+
+
+def _apply_qamats_refreshes(rows_by_key, refreshed):
+    """Apply the qamats corrections after the historical comparison judgments.
+
+    Check each updated variant at its refreshed source address. The edition keeps
+    its recorded mark and the sidecar takes its mark from the rules.
+    """
+    texts = word_locator.Texts()
+    places = {
+        key: _record_place(site["verse"], site["atom"], SIDECAR_CHANGES)
+        for key, site in refreshed.items()
+    }
+    live = _live_forms({place[:3] for place in places.values()})
+    for key, site in refreshed.items():
+        where = f"{SIDECAR_CHANGES}: {key}"
+        row = rows_by_key[key]
+        place = places[key]
+        if place != (row["book"], row["chapter"], row["verse"], row["atom"]):
+            raise ValueError(f"{where}: the comparison site moved")
+        if site["change"] != "entry deleted after qamats correction":
+            raise ValueError(f"{where}: unknown change {site['change']!r}")
+        for field, expected in site["before"].items():
+            _expect(row, field, expected, where)
+        _expect(row, "sidecar_has", "vocal", where)
+        _expect(row, "edition_has", "resting", where)
+        _expect(row, "outcome", DIFFERS, where)
+
+        previous = row["qamats_variants"] or {"base": row}
+        if previous.keys() != site["atoms"].keys():
+            raise ValueError(f"{where}: the recorded variants differ")
+        book, chapter, verse, number = place
+        source = texts.source_rows(book)[chapter, verse]
+        found, _ = sds._source_atoms(source)
+        by_address = {anchor: text for anchor, _, text in found}
+        variants = {}
+        for variant, change in site["atoms"].items():
+            if previous[variant]["sidecar_word"] != change["removed_entry"]["form"]:
+                raise ValueError(f"{where}: the entry did not give the old distinction")
+            path, offset = tuple(change["path"]), change["offset"]
+            text = by_address.get((path, offset))
+            if text is None:
+                raise ValueError(f"{where}: no atom at {path}, offset {offset}")
+            if (variant != (_variant_key(source, path) or "base")) or (
+                _atom_number(texts, place[:3], (path, offset), text) != number
+            ):
+                raise ValueError(f"{where}: the refreshed address has a different atom")
+            word = sds.reduce_form(text)
+            if word != change["word"]:
+                raise ValueError(f"{where}: MAM's atom is now {word!r}")
+            letters = _letters(previous[variant]["word"])
+            vowel_letter = row["letter_number"] - 2
+            old_letter = letters[vowel_letter]
+            if _QAMATS not in old_letter:
+                raise ValueError(f"{where}: the old atom has no preceding qamats gadol")
+            letters[vowel_letter] = old_letter.replace(_QAMATS, _QAMATS_QATAN)
+            if _letters(word) != letters:
+                raise ValueError(f"{where}: the preceding qamats correction differs")
+            if any(sds.fold(form) == word for form in live[place]):
+                raise ValueError(f"{where}: an entry still marks the refreshed atom")
+            marked = sds.apply_rules(word)
+            if _sidecar_mark({**row, "sidecar_word": marked}) != "resting":
+                raise ValueError(f"{where}: the rules give a vocal shewa")
+            variants[variant] = {"word": word, "sidecar_word": marked}
+
+        compared = PATTERNS[row["edition"]] if row["qamats_variants"] else None
+        row.update(
+            **variants[compared or "base"],
+            qamats_atom=compared,
+            qamats_variants=variants if compared else None,
+            qamats_pattern=None,
+            sidecar_has="resting",
+            adjustment=QAMATS_REFRESH,
+            differs_because=None,
+            flagged_by=None,
+        )
+        row["outcome"] = _mark_outcome(row, row["edition_has"])
+        _expect(row, "outcome", site["outcome"], where)
 
 
 def _apply_qamats_flags(lines, rows_by_key, tiles, record):
@@ -3106,6 +3193,11 @@ VOCABULARY = {
             " the sidecar, whose rules give a resting shewa"
             " (sidecar-changes-311/outcomes.json)"
         ),
+        QAMATS_REFRESH: (
+            "a Wikisource revision gave the vowel before the shewa a qamats qatan."
+            " The vocal-shewa entry was removed and the sidecar's rules give a resting"
+            " shewa (sidecar-changes-311/outcomes.json)."
+        ),
         DECISION_319_2: (
             "decision 319-2 A of 2026-12-20: a site of the check's population that the check"
             " did not choose, which Ben chose by hand; Codex found the edition's mark,"
@@ -3288,13 +3380,24 @@ def export():
     _apply_qamats_304(rows_by_key, folder)
     rows = _apply_bgdkft_306(rows, rows_by_key, folder)
     _apply_simanim_atoms_296g(rows_by_key, folder)
-    _apply_sidecar_changes(rows_by_key, folder, _live_sidecar_words(rows))
+    changes = _load(folder, SIDECAR_CHANGES)
+    refreshed = {}
+    for site in changes["qamats_refreshes"]:
+        key = site["id"], site["edition"], site["letter_number"], site["mark"]
+        if key not in rows_by_key or key in refreshed:
+            raise ValueError(f"{SIDECAR_CHANGES}: {key}: unknown or repeated site")
+        refreshed[key] = site
+    unchanged_text = [row for row in rows if _site_key(row) not in refreshed]
+    _apply_sidecar_changes(
+        rows_by_key, changes["sites"], _live_sidecar_words(unchanged_text)
+    )
     for edition, count in SITES_KEPT_BY_EDITION.items():
         if sum(r["edition"] == edition for r in rows) != count:
             raise ValueError(f"{edition}: not {count} sites")
     if len(rows) != sum(SITES_KEPT_BY_EDITION.values()):
         raise ValueError(f"{len(rows)} sites kept")
-    rows = _apply_qamats_variants(rows, rows_by_key, folder)
+    rows = _apply_qamats_variants(rows, rows_by_key, folder, refreshed)
+    _apply_qamats_refreshes(rows_by_key, refreshed)
     rows = _apply_qamats_size_320_4(rows, rows_by_key, folder)
     _apply_doc_notes(rows_by_key, folder)
     _apply_weinberg(rows_by_key, folder)

@@ -489,6 +489,10 @@ _QAMATS_NOTES = {
         "MAM’s data has this atom in two variants, and both have the sidecar’s mark at this"
         " letter. The edition differs from both, so the row shows both (decision 307-8)."
     ),
+    ("dalet", None): (
+        "Both MAM variants have the same sidecar mark at this letter. The row shows the"
+        " dalet variant, which Koren usually has (decision 307-5 C)."
+    ),
     ("samekh", None): (
         "MAM’s data has this atom in two variants, and both have the sidecar’s mark at this"
         " letter, so the row compares the samekh variant, which the Simanim Tanakh and the"
@@ -505,6 +509,10 @@ _VARIANTS_TITLE = (
 )
 # A later record's change, said under the outcome.  None where the reason above says it.
 _ADJUSTMENTS = {
+    "qamats-refresh": (
+        "A Wikisource revision gave the preceding vowel a qamats qatan."
+        " The sidecar’s rules now give a resting shewa."
+    ),
     "ezra-4-15-analogue": (
         "An analogue of Ezra 4:15. The shewa is resting in both qamats variants under the"
         " sidecar rules. The row shows MAM’s dalet variant."
@@ -1895,6 +1903,11 @@ def _variants_intro(sites, letters, others):
     editions = ", ".join(
         f"{by_edition[e]} in {_EDITIONS[e][0]}" for e in _EDITIONS if by_edition[e]
     )
+    both_variants = (
+        ", and those that compare both variants"
+        if any(s["qamats_atom"] == "both" for s in sites)
+        else ""
+    )
     where = "; ".join(
         f"{_reference(s)}, {escape(_EDITIONS[s['edition']][0])}" for s in others
     )
@@ -1931,8 +1944,8 @@ comparison’s Qamats pattern menu, as in
 and <a href="{_FNAME}?pattern=follows&amp;images=show&amp;columns=all">following it</a>.
 Where both variants have the sidecar’s mark at the row’s letter and the edition differs from
 both, a row compares both (decision 307-8).</p>
-<p>This page shows {len(sites)} rows, {editions}: those at the {letters} letters, and those
-that compare both variants. Each row shows the crop of the edition’s scan above the variant or variants that the row compares,
+<p>This page shows {len(sites)} rows, {editions}: those at the {letters} letters{both_variants}.
+Each row shows the crop of the edition’s scan above the variant or variants that the row compares,
 scaled so that their letters stand as high as each other’s, and under each atom its letters
 alone, with a shewa only where the sidecar has a vocal shewa and a dagesh only where it has a
 dagesh ḥazaq. Below those stands the variant that the row does not compare. A red bar above a
@@ -1955,7 +1968,7 @@ def _variants_document(sites, others, folder, generated_comment):
     for pattern, (heading, which) in _VARIANT_SECTIONS.items():
         chosen = [s for s in sites if s["qamats_pattern"] == pattern]
         if not chosen:
-            raise ValueError(f"The results page has no row {pattern} a pattern")
+            continue
         body = "\n".join(
             f"<tr>{_subset_atom_cell(s, folder, _variant_atoms(s))}"
             f"{_other_cells(s, _SITE)}</tr>"
