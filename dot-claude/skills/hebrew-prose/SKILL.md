@@ -109,8 +109,9 @@ the repository-specific reference before writing. Load only the references neede
 - **Rendered HTML, tables, captions, headings, tooltips, or alt text:** read
   `references/rendered-prose.md`. Every table cell holding Hebrew is `dir="rtl"` unless the
   whole table already is. Pointed forms that a page invites its reader to compare are stacked,
-  one above the other, each beside its label, and an image of a form stands directly above its
-  Unicode text. Pointed Hebrew is never drawn bold unless its font has a bold face,
+  one above the other, each beside its label; a form that repeats an earlier one is named, as
+  “[same as Claude]”, not shown again; and an image of a form stands directly above its Unicode
+  text. Pointed Hebrew is never drawn bold unless its font has a bold face,
   which Taamey D lacks. A page or document that puts introductory material before a big table,
   on any subject, puts all of that material in one collapsible element that starts closed, so
   that the table starts as high as it can. Every collapsible section shows whether it is open or
