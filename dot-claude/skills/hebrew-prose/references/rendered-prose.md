@@ -186,6 +186,14 @@ presented weirdly far over to the right (which is far away from the edition scan
 no visual thought was put into this.” The `text-with-images` skill gives the general rule: show
 what a reader would otherwise have to picture from words.
 
+A form that repeats an earlier form of the stack exactly, code point for code point once both are
+in MAM-normal mark order, is not shown again: its cell names the first row that has it, as
+“[same as Claude]”, so that the reader need not compare identical strings to find the one that
+differs. MAM-private's BHL publication pages already do this, as “[same as BHLB]”. Ben,
+2026-12-20, of a results page whose tables stacked Claude's, Codex's and MAM's Hebrew and the
+transcription's: “don't make it a gamefor the reader to see what is the same, when a string
+appears again, name it after the first occurence”, and “we've done this in many projects”.
+
 ## Cite the two books as ITM and CoS, with the full title on hover
 
 Ben, 2026-07-28: *"'Breuer, Chapter 9' doesn't say what breuer book … use CoS and ITM

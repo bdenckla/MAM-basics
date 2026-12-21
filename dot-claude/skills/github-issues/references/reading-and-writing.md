@@ -58,6 +58,25 @@ head with it" (obvious) styling, or both.”
 6. **Choose an image** where how an edition or manuscript draws the mark is part of the point,
    and put the marked Unicode beside it.
 
+### Images
+
+Leave Ben no image to paste into an issue (Ben, 2026-12-20). Show each image by linking a file
+that a public repository tracks and has on origin, pinned to a commit that holds it, as
+[MAM-basics #398](https://github.com/bdenckla/MAM-basics/issues/398) does:
+`<img src="https://raw.githubusercontent.com/bdenckla/<repo>/<commit>/<path>" width="300">`. The
+comparison's crops in MAM-basics' `sheva-dagesh-editions/img/` are such files. The link works in
+an issue or pull request in anyone's repository, such as charlesLoder's, since the file need
+only be public: no fork is needed. A file in a private repository, such as MAM-private, does not
+display. Where an image that the issue needs is tracked nowhere public, such as a new crop of
+one of Ben's scans, leave no placeholder for him to fill: ask him on the decision page whether
+to commit the image first, since committing it publishes it. Ben, of a draft whose placeholders
+a linked image replaced: “that's a great idea to avoid having to do the whole awkward thing
+where I have to place the image crop in manually, on top of placeholder text”, and “please
+record that as our new standard for github issues (the avoidance of me having to paste)”. He
+asked, the same day, whether it works in other people's repositories “unless there is a way to
+link to my fork of them”; `gh api markdown`, given charlesLoder/leningrad-codex-tei as its
+context, kept such a link to a MAM-basics file unchanged.
+
 ## 1. Reading an issue in full
 
 1. Read an issue you are about to work on, comment on or edit with one command. In a Claude
