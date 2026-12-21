@@ -2467,7 +2467,7 @@ q,i,r,:,y,:,τ,a,(mer),α
 SPACE
 d,a,(tip),k.,:
 SPACE
-h,oa,(mos),x,a,r,:,b,_,(mos),τ,(sopa)
+h,oa,(mos),x,oa,r,:,b,_,(mos),τ,(sopa)
 
 Ezra 4:16 in vtrad vtmam
 m,:,h,v,o,d,:,3,i,(mah),y,n.

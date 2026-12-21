@@ -12463,7 +12463,7 @@
       "wtel_subtype": "נוסח",
       "count_C": 274,
       "count_D": 35,
-      "count_E": 3597
+      "count_E": 3598
     },
     {
       "wtel_type": "tmpl",
@@ -12816,7 +12816,7 @@
     },
     {
       "stack": "E/מ:קמץ",
-      "count": 330
+      "count": 329
     },
     {
       "stack": "E/מ:קמץ/מ:דחי",
@@ -12828,7 +12828,7 @@
     },
     {
       "stack": "E/נוסח",
-      "count": 3555
+      "count": 3556
     },
     {
       "stack": "E/נוסח/כו״ק",
@@ -12952,7 +12952,7 @@
     },
     {
       "stack": "E/נוסח/מ:קמץ",
-      "count": 28
+      "count": 29
     },
     {
       "stack": "E/נוסח/מ:קמץ/מ:מקף אפור",
@@ -13295,7 +13295,7 @@
     {
       "wtel_subtype": "נוסח",
       "arg_count": 2,
-      "count": 3906,
+      "count": 3907,
       "variations": 1
     },
     {
@@ -13415,10 +13415,10 @@
       "total": 568
     },
     "plus-E": {
-      "fully_checked": 4209,
+      "fully_checked": 4210,
       "partially_checked": 0,
       "totally_unchecked": 0,
-      "total": 4209
+      "total": 4210
     }
   },
   "normal_order_cov_top_paths_by_case": {

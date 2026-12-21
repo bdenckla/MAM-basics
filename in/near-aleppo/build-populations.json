@@ -7,7 +7,7 @@
     "מ:לגרמיה-2": 1785,
     "מ:פסק": 508,
     "מ:מקף אפור": 116,
-    "נוסח": 3597,
+    "נוסח": 3598,
     "מ:הערה-2": 27,
     "מ:כפול": 34,
     "מ:קו״כ-אם-2": 146,
@@ -38,7 +38,7 @@
     "ר3": 170
   },
   "phase3_counts": {
-    "HEBREW POINT QAMATS QATAN changed to HEBREW POINT QAMATS": 7431,
+    "HEBREW POINT QAMATS QATAN changed to HEBREW POINT QAMATS": 7433,
     "HEBREW POINT QAMATS QATAN changed to HEBREW POINT QAMATS (unselected parameter)": 1,
     "Elohim reading: sheva for the hataf segol on the yod": 304,
     "Elohim reading: sheva for the hataf segol on the yod (unselected parameter)": 0,
@@ -290,7 +290,7 @@
     ]
   },
   "phase5_counts": {
-    "codex readings: notes walked": 3597,
+    "codex readings: notes walked": 3598,
     "codex readings: empty clauses in note bodies": 1,
     "codex readings: direct codex siglum elements": 1152,
     "codex readings: direct differing clauses": 1144,
@@ -619,9 +619,9 @@
     ]
   },
   "phase6_counts": {
-    "נוסח: notes reached": 3597,
+    "נוסח: notes reached": 3598,
     "מ:הערה-2: notes reached": 27,
-    "נוסח: notes given MAM's target": 1553,
+    "נוסח: notes given MAM's target": 1554,
     "מ:הערה-2: notes given MAM's target": 5
   },
   "flag_counts": {

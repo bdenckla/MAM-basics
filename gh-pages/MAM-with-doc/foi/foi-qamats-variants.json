@@ -3661,17 +3661,6 @@
     "gsp": true
   },
   {
-    "bcv_short": "Er4:15",
-    "accent": "(mos)",
-    "qq_count": "1",
-    "stack_str": null,
-    "m2_lett": "ח",
-    "m3_zmnl": "a",
-    "fp": "accent-1-(mos)-qq-count-1",
-    "r": "ד=הׇֽחָרְבַֽת ס=הָֽחָרְבַֽת",
-    "gsp": true
-  },
-  {
     "bcv_short": "2C31:6",
     "accent": "(mos)",
     "qq_count": "1",
@@ -3771,6 +3760,17 @@
     "m3_zmnl": "oa",
     "fp": "accent-1-(mos)-qq-count-2",
     "r": "ד=פׇּֽעׇלְךָ֙ ס=פָּֽעׇלְךָ֙"
+  },
+  {
+    "bcv_short": "Er4:15",
+    "accent": "(mos)",
+    "qq_count": "2",
+    "stack_str": null,
+    "m2_lett": "ח",
+    "m3_zmnl": "oa",
+    "fp": "accent-1-(mos)-qq-count-2",
+    "r": "ד=הׇֽחׇרְבַֽת ס=הָֽחׇרְבַֽת",
+    "gsp": true
   },
   {
     "bcv_short": "Js3:14",
@@ -7334,12 +7334,12 @@
   {
     "bcv_short": "Er4:15",
     "accent": "(mos)",
-    "qq_count": "1",
+    "qq_count": "2",
     "stack_str": null,
     "m2_lett": "ח",
-    "m3_zmnl": "a",
+    "m3_zmnl": "oa",
     "fp": "all",
-    "r": "ד=הׇֽחָרְבַֽת ס=הָֽחָרְבַֽת",
+    "r": "ד=הׇֽחׇרְבַֽת ס=הָֽחׇרְבַֽת",
     "gsp": true
   },
   {

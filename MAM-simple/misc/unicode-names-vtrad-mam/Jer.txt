@@ -26744,7 +26744,7 @@ b,·,∵,n.,-,y,o,α,$,·sh,i,y,·,a,(atn),h,v,·
 SPACE
 τ,·,_,(rev),x,_,τ
 SPACE
-k,·,a,n,:,y,a,(pash),h,v,·,(pash)
+k,·,oa,n,:,y,a,(pash),h,v,·,(pash)
 SPACE
 b,·,∵,n.,-,y,:,h,(mun),v,o,y,a,q,i,(zaq_q),y,m.
 SPACE

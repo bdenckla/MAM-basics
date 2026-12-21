@@ -11,7 +11,7 @@
   "date": null
  },
  "counts": {
-  "words": 6,
+  "words": 8,
   "sd_only": 4,
   "bookkeeping": 628
  },
@@ -254,6 +254,202 @@
          "ט",
          "resting",
          null
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "book": "Jeremiah",
+   "chapter": 37,
+   "verse": 1,
+   "mam_text_changed": true,
+   "mam_card": "../../MAM-with-doc/change-log/unpinned-latest.html#verse-Jeremiah-37-1",
+   "words": [
+    {
+     "old": {
+      "hebrew": [
+       [
+        "כָּנְיָ֙הוּ֙"
+       ]
+      ],
+      "transcriptions": {
+       "sephardic": [
+        [
+         "ka·n",
+         {
+          "kind": "superscript-e"
+         },
+         "·",
+         {
+          "kind": "stressed",
+          "content": [
+           "ya"
+          ]
+         },
+         "·hu"
+        ]
+       ],
+       "ashkenazic": [
+        [
+         "ko·n",
+         {
+          "kind": "superscript-e"
+         },
+         "·",
+         {
+          "kind": "stressed",
+          "content": [
+           "yo"
+          ]
+         },
+         "·hu"
+        ]
+       ]
+      }
+     },
+     "new": {
+      "hebrew": [
+       [
+        "כׇּנְיָ֙הוּ֙"
+       ]
+      ],
+      "transcriptions": {
+       "sephardic": [
+        [
+         "kon·",
+         {
+          "kind": "stressed",
+          "content": [
+           "ya"
+          ]
+         },
+         "·hu"
+        ]
+       ],
+       "ashkenazic": [
+        [
+         "kon·",
+         {
+          "kind": "stressed",
+          "content": [
+           "yo"
+          ]
+         },
+         "·hu"
+        ]
+       ]
+      }
+     },
+     "causes": [
+      "text",
+      "sidecar"
+     ],
+     "atoms": [
+      {
+       "causes": [
+        "text",
+        "sidecar"
+       ],
+       "address": [
+        [
+         2,
+         0
+        ],
+        62
+       ],
+       "old_atom": "כָּנְיָהוּ",
+       "new_atom": "כׇּנְיָהוּ",
+       "letters": [
+        {
+         "letter_number": 2,
+         "letter": "נ",
+         "point": "shewa",
+         "old": "vocal",
+         "new": "resting"
+        }
+       ],
+       "marked_by": [
+        "sidecar",
+        "rules"
+       ],
+       "entry": "removed",
+       "reasons": [
+        "Wikisource revision 3109549 gives the preceding kaf a qamats qatan. The vocal-shewa entry was removed for MAM-basics #402 with Ben's approval on 2026-12-21."
+       ]
+      }
+     ]
+    }
+   ],
+   "sd_only": [],
+   "row_edits": [
+    {
+     "old_start": 5,
+     "old_end": 6,
+     "new_rows": [
+      {
+       "hebrew": [
+        [
+         "כׇּנְיָ֙הוּ֙"
+        ]
+       ],
+       "transcriptions": {
+        "sephardic": [
+         [
+          "kon·",
+          {
+           "kind": "stressed",
+           "content": [
+            "ya"
+           ]
+          },
+          "·hu"
+         ]
+        ],
+        "ashkenazic": [
+         [
+          "kon·",
+          {
+           "kind": "stressed",
+           "content": [
+            "yo"
+           ]
+          },
+          "·hu"
+         ]
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "sd_edits": [
+    {
+     "old_start": 6,
+     "old_end": 7,
+     "new_atoms": [
+      {
+       "generic": "כׇּנְיָהוּ",
+       "states": [
+        [
+         1,
+         "כ",
+         null,
+         "not hazaq"
+        ],
+        [
+         2,
+         "נ",
+         "resting",
+         null
+        ],
+        [
+         5,
+         "ו",
+         null,
+         "not hazaq"
         ]
        ]
       }
@@ -1307,6 +1503,374 @@
          3,
          "ז",
          "vocal",
+         null
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "book": "Ezra",
+   "chapter": 4,
+   "verse": 15,
+   "mam_text_changed": true,
+   "mam_card": "../../MAM-with-doc/change-log/unpinned-latest.html#verse-Ezra-4-15",
+   "words": [
+    {
+     "old": {
+      "hebrew": [
+       [
+        {
+         "kind": "reading",
+         "label": "קמץ-ד",
+         "content": [
+          "הׇֽחָרְבַֽת׃"
+         ]
+        }
+       ],
+       [
+        {
+         "kind": "reading",
+         "label": "קמץ-ס",
+         "content": [
+          "הָֽחָרְבַֽת׃"
+         ]
+        }
+       ]
+      ],
+      "transcriptions": {
+       "sephardic": [
+        [
+         {
+          "kind": "reading",
+          "label": "קמץ-ד",
+          "content": [
+           "ho·ḥa·r",
+           {
+            "kind": "superscript-e"
+           },
+           "·",
+           {
+            "kind": "stressed",
+            "content": [
+             "vat"
+            ]
+           }
+          ]
+         }
+        ],
+        [
+         {
+          "kind": "reading",
+          "label": "קמץ-ס",
+          "content": [
+           "ha·ḥa·r",
+           {
+            "kind": "superscript-e"
+           },
+           "·",
+           {
+            "kind": "stressed",
+            "content": [
+             "vat"
+            ]
+           }
+          ]
+         }
+        ]
+       ],
+       "ashkenazic": [
+        [
+         {
+          "kind": "reading",
+          "label": "קמץ-ד",
+          "content": [
+           "ho·ḥo·r",
+           {
+            "kind": "superscript-e"
+           },
+           "·",
+           {
+            "kind": "stressed",
+            "content": [
+             "vas"
+            ]
+           }
+          ]
+         }
+        ],
+        [
+         "—"
+        ]
+       ]
+      }
+     },
+     "new": {
+      "hebrew": [
+       [
+        {
+         "kind": "reading",
+         "label": "קמץ-ד",
+         "content": [
+          "הׇֽחׇרְבַֽת׃"
+         ]
+        }
+       ],
+       [
+        {
+         "kind": "reading",
+         "label": "קמץ-ס",
+         "content": [
+          "הָֽחׇרְבַֽת׃"
+         ]
+        }
+       ]
+      ],
+      "transcriptions": {
+       "sephardic": [
+        [
+         {
+          "kind": "reading",
+          "label": "קמץ-ד",
+          "content": [
+           "ho·ḥor·",
+           {
+            "kind": "stressed",
+            "content": [
+             "vat"
+            ]
+           }
+          ]
+         }
+        ],
+        [
+         {
+          "kind": "reading",
+          "label": "קמץ-ס",
+          "content": [
+           "ha·ḥor·",
+           {
+            "kind": "stressed",
+            "content": [
+             "vat"
+            ]
+           }
+          ]
+         }
+        ]
+       ],
+       "ashkenazic": [
+        [
+         {
+          "kind": "reading",
+          "label": "קמץ-ד",
+          "content": [
+           "ho·ḥor·",
+           {
+            "kind": "stressed",
+            "content": [
+             "vas"
+            ]
+           }
+          ]
+         }
+        ],
+        [
+         "—"
+        ]
+       ]
+      }
+     },
+     "causes": [
+      "text",
+      "sidecar"
+     ],
+     "atoms": [
+      {
+       "causes": [
+        "text",
+        "sidecar"
+       ],
+       "address": [
+        [
+         2,
+         1,
+         "tmpl_params",
+         "1",
+         "tmpl_params",
+         "ד"
+        ],
+        0
+       ],
+       "old_atom": "הׇֽחָרְבַֽת",
+       "new_atom": "הׇֽחׇרְבַֽת",
+       "letters": [
+        {
+         "letter_number": 3,
+         "letter": "ר",
+         "point": "shewa",
+         "old": "vocal",
+         "new": "resting"
+        }
+       ],
+       "marked_by": [
+        "sidecar",
+        "rules"
+       ],
+       "entry": "removed",
+       "reasons": [
+        "Wikisource revision 3109552 gives the preceding ḥet a qamats qatan in both variants. The vocal-shewa entry was removed for MAM-basics #398 with Ben's approval on 2026-12-21."
+       ]
+      },
+      {
+       "causes": [
+        "text",
+        "sidecar"
+       ],
+       "address": [
+        [
+         2,
+         1,
+         "tmpl_params",
+         "1",
+         "tmpl_params",
+         "ס"
+        ],
+        0
+       ],
+       "old_atom": "הָֽחָרְבַֽת",
+       "new_atom": "הָֽחׇרְבַֽת",
+       "letters": [
+        {
+         "letter_number": 3,
+         "letter": "ר",
+         "point": "shewa",
+         "old": "vocal",
+         "new": "resting"
+        }
+       ],
+       "marked_by": [
+        "sidecar",
+        "rules"
+       ],
+       "entry": "removed",
+       "reasons": [
+        "Wikisource revision 3109552 gives the preceding ḥet a qamats qatan in both variants. The vocal-shewa entry was removed for MAM-basics #398 with Ben's approval on 2026-12-21."
+       ]
+      }
+     ]
+    }
+   ],
+   "sd_only": [],
+   "row_edits": [
+    {
+     "old_start": 25,
+     "old_end": 26,
+     "new_rows": [
+      {
+       "hebrew": [
+        [
+         {
+          "kind": "reading",
+          "label": "קמץ-ד",
+          "content": [
+           "הׇֽחׇרְבַֽת׃"
+          ]
+         }
+        ],
+        [
+         {
+          "kind": "reading",
+          "label": "קמץ-ס",
+          "content": [
+           "הָֽחׇרְבַֽת׃"
+          ]
+         }
+        ]
+       ],
+       "transcriptions": {
+        "sephardic": [
+         [
+          {
+           "kind": "reading",
+           "label": "קמץ-ד",
+           "content": [
+            "ho·ḥor·",
+            {
+             "kind": "stressed",
+             "content": [
+              "vat"
+             ]
+            }
+           ]
+          }
+         ],
+         [
+          {
+           "kind": "reading",
+           "label": "קמץ-ס",
+           "content": [
+            "ha·ḥor·",
+            {
+             "kind": "stressed",
+             "content": [
+              "vat"
+             ]
+            }
+           ]
+          }
+         ]
+        ],
+        "ashkenazic": [
+         [
+          {
+           "kind": "reading",
+           "label": "קמץ-ד",
+           "content": [
+            "ho·ḥor·",
+            {
+             "kind": "stressed",
+             "content": [
+              "vas"
+             ]
+            }
+           ]
+          }
+         ],
+         [
+          "—"
+         ]
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "sd_edits": [
+    {
+     "old_start": 24,
+     "old_end": 26,
+     "new_atoms": [
+      {
+       "generic": "הׇֽחׇרְבַֽת",
+       "states": [
+        [
+         3,
+         "ר",
+         "resting",
+         null
+        ]
+       ]
+      },
+      {
+       "generic": "הָֽחׇרְבַֽת",
+       "states": [
+        [
+         3,
+         "ר",
+         "resting",
          null
         ]
        ]
