@@ -1,5 +1,6 @@
 """Complete-release validation and mechanical lints for the public display."""
 
+from collections import Counter
 import json
 
 from lxml import html
@@ -12,6 +13,7 @@ from phonetic_mam import (
     example_display,
     release,
     renderer,
+    source_sidecar,
 )
 from py_html.forbidden_phonetic_marks import refuse_forbidden_phonetic_marks
 
@@ -19,6 +21,43 @@ from py_html.forbidden_phonetic_marks import refuse_forbidden_phonetic_marks
 def test_complete_release_and_display_corrections():
     release.validate_complete_release()
     display_corrections.read()
+
+
+def _selected_note_reasons():
+    selected = Counter()
+    for record in source_sidecar.read_changed_shewas():
+        if record.get("publish_on_verse_page") is True:
+            stem = renderer._book_stem(record["book"])
+            chapter = renderer._chapter_filename(record["chapter"])
+            selected[
+                f"tnkh/{stem}/{chapter}", f"v{record['verse']}", record["reason"]
+            ] += 1
+    return selected
+
+
+def _published_note_reasons(document, page):
+    for note in document.xpath('//details[@class="pronunciation-note"]'):
+        assert note[0].tag == "summary" and "open" not in note.attrib, page
+        table = note.getprevious()
+        assert table.tag == "table" and table.getparent().tag == "main", page
+        heading = table.getprevious()
+        assert heading.tag == "h2" and heading.get("class") == "verse-number", page
+        atoms = {
+            atom
+            for cell in table.xpath('.//td[@lang="hbo"]')
+            for atom in cell.text_content()
+            .replace("\N{HEBREW PUNCTUATION MAQAF}", " ")
+            .split()
+        }
+        for paragraph in note.xpath("./p"):
+            labels = paragraph.xpath("./bdi")
+            assert labels, page
+            (rationale,) = paragraph.xpath('./span[@class="pronunciation-rationale"]')
+            reason = " ".join(rationale.text_content().split())
+            for label in labels:
+                assert label.get("lang") == "hbo" and label.get("dir") == "rtl", page
+                assert label.text in atoms, page
+                yield page, heading.get("id"), reason
 
 
 def test_unified_site_controls_and_public_output_boundary():
@@ -38,17 +77,20 @@ def test_unified_site_controls_and_public_output_boundary():
         )
     assert {path.relative_to(site).as_posix() for path in pages} == expected
     assert not (site / "tnkh-ashkenaz").exists()
+    published_notes = Counter()
     for path in pages:
         text = path.read_text(encoding="utf-8")
         refuse_forbidden_phonetic_marks(text, str(path))
         document = html.fromstring(text)
+        page = path.relative_to(site).as_posix()
+        published_notes.update(_published_note_reasons(document, page))
         ids = document.xpath("//@id")
         assert len(ids) == len(set(ids)), path
         # Neither the examples nor the change log, which shows both pronunciations side by
         # side, has the pronunciation controls.
         if path.name in example_display.PAGE_NAMES:
             continue
-        if path.relative_to(site).as_posix() in change_log_pages:
+        if page in change_log_pages:
             continue
         assert [
             value.strip() for value in document.xpath("//fieldset/legend/text()")
@@ -63,6 +105,7 @@ def test_unified_site_controls_and_public_output_boundary():
         assert "</input>" not in text
         for link in document.xpath("//a[@data-pronunciation-link]"):
             assert "?pronunciation=sephardic" in link.get("href"), path
+    assert published_notes == _selected_note_reasons()
 
 
 def test_example_pages_match_their_display_input():

@@ -88,6 +88,22 @@ def source_directory():
     return paths.repo_root() / "Sheva-dagesh-sidecar"
 
 
+def read_changed_shewas():
+    """Read the public provenance records for editorial shewa changes."""
+    path = source_directory() / "provenance" / "changed-shewas.json"
+    data = json.loads(
+        path.read_text(encoding="utf-8"), object_pairs_hook=_unique_object
+    )
+    sds._keys(data, ("schema", "changed_shewas"), path.name)
+    sds._require(
+        data["schema"] == "mam-sheva-dagesh-sidecar-changed-shewas-v1",
+        f"{path.name}: unknown schema",
+    )
+    records = data["changed_shewas"]
+    sds._require(isinstance(records, list) and records, f"{path.name}: missing records")
+    return records
+
+
 def file_name(bk24id):
     """Name a book24's sidecar file as MAM-parsed plus names its file."""
     return bib_locales.ordered_short_dash_full_24(bk24id) + ".json"

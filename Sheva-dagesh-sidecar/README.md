@@ -192,6 +192,10 @@ resting, with whether an entry or the rules give it and the change's commit,
 304-5 A. A later change of a shewa's mark by Ben's decision, from vocal to
 resting or from resting to vocal, takes a record in the same file.
 
+A record with `"publish_on_verse_page": true` supplies its reason to a
+**Pronunciation note** on the Phonetic MAM chapter page. Select reasons that
+explain an editorial choice readers may encounter in another edition.
+
 [`py/tests/test_sds_changed_shewas_provenance.py`](../py/tests/test_sds_changed_shewas_provenance.py)
 checks the file against MAM-parsed plus and the sidecar: at each record's
 address the atom's letter must still be the one recorded, with a shewa; SDS

@@ -6,7 +6,8 @@ sidecar changed by Ben's decision, from vocal to resting or from resting to voca
 on 2026-12-18, answering session 304's decision 304-6: "304-6 A". Each record names a letter
 by the address of its atom, as an entry gives it, and by its number in the atom, and gives
 the mark before the change and the mark after it, each with whether an entry or SDS's rules
-gave it.
+gave it. An optional ``publish_on_verse_page`` value of true selects the
+record's reason for a Phonetic MAM pronunciation note.
 
 The check finds that letter in MAM-parsed plus and checks that it is the recorded letter,
 with a shewa; that SDS gives the shewa the mark recorded after the change; and that an entry
@@ -21,7 +22,6 @@ import re
 from mb_cmn import bib_locales
 from phonetic_mam import sds, source_sidecar
 
-_SCHEMA = "mam-sheva-dagesh-sidecar-changed-shewas-v1"
 _RECORD_KEYS = {
     "book",
     "chapter",
@@ -39,19 +39,13 @@ _GIVERS = ("entry", "rules")
 _COMMIT = re.compile(r"[0-9a-f]{40}")
 
 
-def _records():
-    path = source_sidecar.source_directory() / "provenance" / "changed-shewas.json"
-    record = json.loads(path.read_text(encoding="utf-8"))
-    assert set(record) == {"schema", "changed_shewas"}
-    assert record["schema"] == _SCHEMA
-    records = record["changed_shewas"]
-    assert isinstance(records, list) and records, "no changed shewa is recorded"
-    return records
-
-
 def _check_shape(record):
     where = f'{record.get("book")} {record.get("chapter")}:{record.get("verse")}'
-    assert set(record) == _RECORD_KEYS, where
+    keys = set(record)
+    if "publish_on_verse_page" in keys:
+        assert record["publish_on_verse_page"] is True, where
+        keys.remove("publish_on_verse_page")
+    assert keys == _RECORD_KEYS, where
     assert record["book"] in bib_locales.ALL_BK39_IDS, where
     assert isinstance(record["path"], list) and type(record["offset"]) is int, where
     assert sds.is_letter(record["letter"]) and len(record["letter"]) == 1, where
@@ -86,7 +80,7 @@ def _letter(atom, number):
 
 def test_recorded_changed_shewas_keep_their_marks():
     """Each record's letter has a shewa, and SDS gives it the mark after the change."""
-    records = _records()
+    records = source_sidecar.read_changed_shewas()
     wanted = {(r["book"], r["chapter"], r["verse"]) for r in records}
     books = [
         book for book in bib_locales.ALL_BK39_IDS if book in {w[0] for w in wanted}

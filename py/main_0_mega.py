@@ -743,7 +743,8 @@ _STEPS = [
     StepRecord(
         "phonetic-mam-render",
         _run_phonetic_mam_render,
-        "reads the tracked public release, its stylesheet and script in"
+        "reads the tracked public release, MAM-parsed plus and sidecar provenance"
+        " for pronunciation notes, its stylesheet and script in"
         " py/phonetic_mam/assets/, the five example images in in/phonetic-mam-images/,"
         " the site's one font, gh-pages/woff2/Taamey_D.woff2 (Taamey D 1.24), which it"
         " checks against its pin, and in/font-support/taamey-d-1.24/; writes the unified"

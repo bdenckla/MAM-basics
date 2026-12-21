@@ -4,10 +4,12 @@ The renderer has no source-record reader and writes no files. Its caller validat
 the complete release and publishes the returned pages and the maintained assets.
 """
 
+from collections import defaultdict
 from pathlib import Path
 from urllib.parse import quote
 
 from mb_cmn import bib_locales
+from mb_cmn.my_utils import intersperse
 from mb_misc import mam_attribution
 from phonetic_mam import display_schema
 from py_html import legacy_html as html
@@ -79,25 +81,26 @@ def render_index():
     return _page("Phonetic MAM: Book Links", heading, contents, "./")
 
 
-def render_book_pages(book):
+def render_book_pages(book, *, notes=None):
     """Return a book's index and chapters, with paths relative to the site root."""
     display_schema.validate_book(book)
+    notes = {} if notes is None else notes
     stem = _book_stem(book["book"])
     pages = {f"tnkh/{stem}.html": _book_page(book)}
     for chapter in book["chapters"]:
         filename = _chapter_filename(chapter["number"])
-        pages[f"tnkh/{stem}/{filename}"] = _chapter_page(book, chapter)
+        pages[f"tnkh/{stem}/{filename}"] = _chapter_page(book, chapter, notes)
     return pages
 
 
-def render_chapter(book, chapter_number):
+def render_chapter(book, chapter_number, *, notes=None):
     """Render one chapter from a validated public book, with no I/O."""
     display_schema.validate_book(book)
     display_schema.require(
         type(chapter_number) is int and 1 <= chapter_number <= len(book["chapters"]),
         "unknown chapter",
     )
-    return _chapter_page(book, book["chapters"][chapter_number - 1])
+    return _chapter_page(book, book["chapters"][chapter_number - 1], notes or {})
 
 
 def _book_stem(book_id):
@@ -143,7 +146,7 @@ def _book_page(book):
     )
 
 
-def _chapter_page(book, chapter):
+def _chapter_page(book, chapter, notes):
     book_id, number = book["book"], chapter["number"]
     links = [
         _link("Home", "../../index.html"),
@@ -162,8 +165,37 @@ def _chapter_page(book, chapter):
             )
         )
         content.append(html.table([_row(row, verse) for row in verse["rows"]]))
+        verse_notes = notes.get((chapter["number"], number))
+        if verse_notes:
+            content.append(_pronunciation_note(verse_notes))
     title = f"{book_id} {chapter['number']}"
     return _page(title, title, content, "../../")
+
+
+def _pronunciation_note(notes):
+    by_reason = defaultdict(list)
+    for atom, letter_number, reason in notes:
+        by_reason[reason].append(
+            [
+                f"letter {letter_number} of ",
+                html.bdi(atom, {"dir": "rtl", "lang": "hbo"}),
+            ]
+        )
+    contents = [html.summary("Pronunciation note")]
+    for reason, locations in by_reason.items():
+        if len(locations) == 1:
+            intro = ["The affected shewa is on ", locations[0], ". "]
+        else:
+            intro = [
+                "The affected shewas are on ",
+                intersperse(", ", locations[:-1]),
+                " and ",
+                locations[-1],
+                ". The same reasoning applies to each shewa. ",
+            ]
+        rationale = html.span(reason, {"class": "pronunciation-rationale"})
+        contents.append(html.para([intro, rationale]))
+    return html.details(contents, {"class": "pronunciation-note"})
 
 
 def _row(row, verse):

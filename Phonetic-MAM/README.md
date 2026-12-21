@@ -113,7 +113,9 @@ Run the repository's `py/main_phonetic_mam.py` entry point from MAM-basics:
   `in/phonetic-mam-images/`, and the site's Taamey D font in `gh-pages/woff2/`
   with its source support in `in/font-support/`; it writes
   `gh-pages/phonetic-mam/`, the font's notices beside it in `gh-pages/woff2/`
-  and the shared font-source package in `gh-pages/font-sources/`
+  and the shared font-source package in `gh-pages/font-sources/`. For
+  **Pronunciation notes**, it reads selected reasons from the sidecar's
+  provenance records and identifies their atoms in MAM-parsed plus.
 - `change-log` writes the change log, `gh-pages/phonetic-mam/change-log/`, from
   the stored release boundaries in `in/phonetic-mam-historical/`, this product's
   display, MAM-parsed plus, the sidecar and its provenance records, and MAM's
