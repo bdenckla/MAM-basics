@@ -205,10 +205,16 @@ clone, so please make the standalone page we discussed, and put it in gh-pages, 
 pages deploy so the read of the github page can see it. (I'm still not feeling ready to make
 the full comparison page served by github pages)".  So render_subsets writes static pages of
 chosen sites, each in _SUBSETS, to gh-pages/sheva-dagesh-subsets/, with their crops and a
-copy of this study's stylesheet: no controls, every column shown, and each crop above MAM's
-atom, centred on one line with it, with letters of the same height, as the hebrew-prose
-skill's rule for an image above its Unicode text asks.  Its first page holds the shewa sites
-before a dagesh qal.
+copy of this study's stylesheet: no controls, and each crop above MAM's atom, centred on one
+line with it, with letters of the same height, as the hebrew-prose skill's rule for an image
+above its Unicode text asks.  Its first page holds the shewa sites before a dagesh qal.  Of
+that page Ben then asked, the same day, to remove its Edition, Letter, Sidecar, Edition has
+and Outcome columns ("please remove columns ... from
+sheva-dagesh-subsets/shewa-before-dagesh-qal.html") and: "please combine rows for multiple
+editions, showing mam only once".  So a static page has one row
+for each letter, with every edition's crop and MAM's atom once, and only the atom's and the
+verse's columns; its introduction says in a sentence which marks its sites have, and it
+raises at a site with a note that it would not show.
 
 The extract holds only categorical marks, so it declares no character set: the edition's
 mark is a category that Codex chose, and the only Hebrew is MAM's atoms.  Every value the
@@ -562,8 +568,8 @@ _SUBSETS = {
     "shewa-before-dagesh-qal": (
         "Shewa sites before a dagesh qal, in the comparison of the Sheva-dagesh sidecar"
         " with printed editions",
-        "the site’s letter has a shewa and the next letter has a dagesh qal, as the"
-        " sidecar has it",
+        "the letter has a shewa and the next letter has a dagesh qal, as the sidecar"
+        " has it",
         "?mark=shewa&next=dagesh-qal",
         lambda s: s["mark"] == "shewa" and _next_has_dagesh_qal(s),
     ),
@@ -1373,32 +1379,35 @@ def _document(sites, generated_comment):
 """
 
 
-def _subset_atom_cell(site, folder, atoms=None):
-    """The crop, if the site has one, above MAM's atom or atoms (by default those that the
-    row compares, ``_mam_atoms``), each beside its label: the crop scaled so that its
-    letters stand _LETTER_PX high, and each atom set in Taamey D at the size at which its
-    letters do, all centred on one vertical line."""
+def _crop_item(site, folder):
+    """The site's crop with its label, the edition's abbreviation: the crop scaled so that
+    its letters stand _LETTER_PX high."""
     _, column, short = _EDITIONS[site["edition"]]
-    items = []
-    if site["crop"]:
-        if site["edition"] not in _CROP_LETTER_PX:
-            raise ValueError(f"No measured letter height for {site['edition']}'s crops")
-        scale = _LETTER_PX / _CROP_LETTER_PX[site["edition"]]
-        with Image.open(folder / site["crop"]) as crop:
-            width, height = crop.size
-        src = escape(site["crop"], quote=True)
-        alt = escape(f"{column} scan crop for {_reference(site)}", quote=True)
-        items.append(
-            (
-                _abbr(short, column),
-                f'<a href="{src}"><img src="{src}" alt="{alt}"'
-                f' width="{round(width * scale)}" height="{round(height * scale)}"></a>',
-            )
-        )
-    items += [
+    if site["edition"] not in _CROP_LETTER_PX:
+        raise ValueError(f"No measured letter height for {site['edition']}'s crops")
+    scale = _LETTER_PX / _CROP_LETTER_PX[site["edition"]]
+    with Image.open(folder / site["crop"]) as crop:
+        width, height = crop.size
+    src = escape(site["crop"], quote=True)
+    alt = escape(f"{column} scan crop for {_reference(site)}", quote=True)
+    return (
+        _abbr(short, column),
+        f'<a href="{src}"><img src="{src}" alt="{alt}"'
+        f' width="{round(width * scale)}" height="{round(height * scale)}"></a>',
+    )
+
+
+def _atom_items(atoms):
+    """Each of MAM's atoms, from ``_mam_atoms`` or the like, with its label, set in Taamey
+    D at the size at which its letters stand _LETTER_PX high."""
+    return [
         (label, f'<span class="hebrew" dir="rtl" lang="hbo">{_mam_word(atom)}</span>')
-        for label, atom in (_mam_atoms(site) if atoms is None else atoms)
+        for label, atom in atoms
     ]
+
+
+def _fig_cell(items):
+    """A figure's cell: each item beside its label, all centred on one vertical line."""
     cells = "".join(
         f'<span class="label" dir="ltr">{label}</span><span class="it">{item}</span>'
         for label, item in items
@@ -1406,19 +1415,155 @@ def _subset_atom_cell(site, folder, atoms=None):
     return f'<td class="figure"><div class="fig">{cells}</div></td>'
 
 
+def _subset_atom_cell(site, folder, atoms=None):
+    """The crop, if the site has one, above MAM's atom or atoms (by default those that the
+    row compares, ``_mam_atoms``), each beside its label: the crop scaled so that its
+    letters stand _LETTER_PX high, and each atom set in Taamey D at the size at which its
+    letters do, all centred on one vertical line."""
+    items = [_crop_item(site, folder)] if site["crop"] else []
+    items += _atom_items(_mam_atoms(site) if atoms is None else atoms)
+    return _fig_cell(items)
+
+
+# The fields of a site that a static page does not show: it shows no outcome, none of the
+# comparison page's notes under one, and no varika, so it raises at a site that has any of
+# them, rather than leave it out.
+_SUBSET_UNSHOWN = (
+    "notes",
+    "doc_note",
+    "adjustment",
+    "differs_because",
+    "undetermined_because",
+    "incomparable_because",
+    "varika",
+)
+
+
+def _letter_key(site):
+    return (
+        site["book"],
+        site["chapter"],
+        site["verse"],
+        site["atom"],
+        site["letter_number"],
+    )
+
+
+def _subset_groups(sites):
+    """The sites by letter, in the extract's order: a static page's rows, one for each
+    letter, each with every edition's site there.  Raises at a site with something that a
+    static page does not show."""
+    groups = {}
+    for site in sites:
+        for field in _SUBSET_UNSHOWN:
+            if site[field]:
+                raise ValueError(
+                    f"{site['id']}: a static page does not show its {field}"
+                )
+        if site["crop"] is None or site["edition_has"] is None:
+            raise ValueError(f"{site['id']}: a static page shows only cropped sites")
+        groups.setdefault(_letter_key(site), []).append(site)
+    return list(groups.values())
+
+
+def _letter_cell(group, folder):
+    """Each edition's crop, labelled with the edition and the scan's page and line, and
+    MAM's atom once: under the crops where every edition is compared with the same atom,
+    or else each crop above the atom that its edition is compared with (Ben, 2026-12-20:
+    "please combine rows for multiple editions, showing mam only once")."""
+    crops = []
+    for site in group:
+        label, image = _crop_item(site, folder)
+        crops.append((f"{label}<br>{_location(site)}", image))
+    atoms = [_mam_atoms(site) for site in group]
+    keys = [
+        [(label, atom["word"], atom["sidecar_word"]) for label, atom in pairs]
+        for pairs in atoms
+    ]
+    if all(key == keys[0] for key in keys):
+        return _fig_cell(crops + _atom_items(atoms[0]))
+    items = []
+    for crop, pairs in zip(crops, atoms):
+        items += [crop, *_atom_items(pairs)]
+    return _fig_cell(items)
+
+
+def _letter_verse(group, site_root):
+    """The verse and the atom's number, and the note of any crop whose bar is missing."""
+    site = group[0]
+    notes = "".join(
+        f'<p class="crop-note">{escape(_EDITIONS[s["edition"]][0])}’s crop: '
+        f'{escape(_CROP_NOTES[s["placement"]])}</p>'
+        for s in group
+        if _CROP_NOTES[s["placement"]] is not None
+    )
+    return (
+        f'<th scope="row"><a href="{escape(_verse_href(site, site_root), quote=True)}">'
+        f"{escape(_reference(site))}</a><br><small>atom {site['atom']}</small>{notes}</th>"
+    )
+
+
+def _with_article(mark):
+    name = _MARK_NAMES[mark]
+    return name if name.startswith("no ") else f"a {name}"
+
+
+def _and_list(items):
+    if len(items) < 3:
+        return " and ".join(items)
+    return ", ".join(items[:-1]) + " and " + items[-1]
+
+
+def _subset_marks(sites):
+    """A sentence saying which marks the sidecar and the edition have at the page's sites,
+    naming the sites of any pair of marks that only three or fewer have."""
+    counts = Counter((s["sidecar_has"], s["edition_has"]) for s in sites)
+    parts = []
+    for (sidecar, edition), count in counts.most_common():
+        at = f"at {count} {'site' if count == 1 else 'sites'}"
+        if count <= 3:
+            named = [
+                f"{_EDITIONS[s['edition']][0]}’s at {_reference(s)}"
+                for s in sites
+                if (s["sidecar_has"], s["edition_has"]) == (sidecar, edition)
+            ]
+            at += f", {_and_list(named)},"
+        if sidecar == edition:
+            parts.append(f"{at} both have {_with_article(sidecar)}")
+        else:
+            parts.append(
+                f"{at} the sidecar has {_with_article(sidecar)} and the edition"
+                f" {_with_article(edition)}"
+            )
+    text = "; ".join(parts)
+    return escape(text[0].upper() + text[1:] + ".")
+
+
+def _subset_qamats(sites):
+    """A sentence on the atoms that MAM's data has in two variants, if the page has any."""
+    references = list(
+        dict.fromkeys(_reference(s) for s in sites if s["qamats_atom"] is not None)
+    )
+    if not references:
+        return ""
+    return escape(
+        f" At {_and_list(references)} MAM’s data has the atom in two variants, with its"
+        " qamats template, and the comparison compares each edition with one of them,"
+        " which the row shows under that edition’s crop, with the variant’s label."
+    )
+
+
 def _subset_document(subset, sites, folder, generated_comment):
     full_title, which, query, _ = subset
+    groups = _subset_groups(sites)
     body = "\n".join(
-        f"<tr>{_subset_atom_cell(s, folder)}{_other_cells(s, _SUBSETS_SITE)}</tr>"
-        for s in sites
+        f"<tr>{_letter_cell(group, folder)}{_letter_verse(group, _SUBSETS_SITE)}</tr>"
+        for group in groups
     )
     editions = {s["edition"] for s in sites}
-    letters = len(
-        {
-            (s["book"], s["chapter"], s["verse"], s["atom"], s["letter_number"])
-            for s in sites
-        }
-    )
+    bar = "A red bar above a crop marks the site’s letter"
+    if any(_CROP_NOTES[s["placement"]] is not None for s in sites):
+        bar += ", except where a note under the verse says otherwise"
     study = f"{_REPO_URL}/{DIRECTORY}"
     return f"""<!doctype html>
 <!-- {escape(generated_comment)} -->
@@ -1431,28 +1576,31 @@ def _subset_document(subset, sites, folder, generated_comment):
 <link rel="stylesheet" href="{_SUBSETS_SITE}/wlc/style.css">
 <link rel="stylesheet" href="style.css">
 {_FIG_STYLE}
+<style>
+.fig .label .source {{ font-size: .8rem; }}
+.crop-note {{ white-space: normal; font-weight: normal; font-size: .85rem; max-width: 16rem; margin: .4rem 0 0; }}
+</style>
 </head>
 <body>
 <main>
 <h1>{escape(full_title)}</h1>
 <details class="intro">
 <summary>About this page</summary>
-<p>This page shows the {len(sites)} sites, at {letters} letters, of the comparison of the
-<a href="{_SIDECAR_URL}">Sheva-dagesh sidecar</a> with printed editions where {escape(which)}.
-A site is one letter of one of MAM’s atoms, in one edition. Each row shows the crop of the
-edition’s scan above MAM’s atom, scaled so that their letters stand as high as each other’s,
-and under the atom its letters alone, with a shewa only where the sidecar has a vocal shewa
-and a dagesh only where it has a dagesh ḥazaq. The other columns give the verse, the
-edition, the site’s letter, the sidecar’s mark, the edition’s mark and the outcome. The whole
-comparison, with all its sites, is in MAM-basics’ study folder
+<p>This page shows the {len(groups)} letters of the comparison of the
+<a href="{_SIDECAR_URL}">Sheva-dagesh sidecar</a> with printed editions where
+{escape(which)}, one row for each letter. The comparison counts {len(sites)} sites at them,
+since a site is one letter of one of MAM’s atoms, in one edition. Each row shows each
+edition’s crop of its scan, labelled with the edition and the scan’s page and line, above
+MAM’s atom, scaled so that their letters stand as high as each other’s, and under the atom
+its letters alone, with a shewa only where the sidecar has a vocal shewa and a dagesh only
+where it has a dagesh ḥazaq. {escape(bar)}.{_subset_qamats(sites)} {_subset_marks(sites)}
+The whole comparison, with all its sites, is in MAM-basics’ study folder
 <a href="{study}">{DIRECTORY}/</a>, whose page opens from a clone; there the address
-<code>index.html{escape(query)}</code> shows these sites.</p>
+<code>index.html{escape(query)}</code> shows these sites, one row for each.</p>
 </details>
 <div class="comparison-table">
 <table id="observations">
-<thead><tr><th scope="col">Atom</th><th scope="col">Verse</th><th scope="col">Edition</th>
-<th scope="col">Letter</th><th scope="col">Sidecar</th><th scope="col">Edition has</th>
-<th scope="col">Outcome</th></tr></thead>
+<thead><tr><th scope="col">Atom</th><th scope="col">Verse</th></tr></thead>
 <tbody>
 {body}
 </tbody>

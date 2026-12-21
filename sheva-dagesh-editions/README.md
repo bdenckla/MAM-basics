@@ -24,9 +24,12 @@ outcome.
 remain each rights holder's.
 
 The published site has static pages of chosen sites of this comparison, in
-`gh-pages/sheva-dagesh-subsets/`, for readers without a clone: each with its sites' rows,
-every column shown, each crop above MAM's atom with letters of the same height, no
-controls, and copies of its crops and of `style.css`. The first,
+`gh-pages/sheva-dagesh-subsets/`, for readers without a clone: each with one row for each
+letter, in which every edition's crop stands above MAM's atom, shown once, with letters of
+the same height, and only the atom's and the verse's columns, no controls, and copies of
+its crops and of `style.css`. Its introduction says which marks the sidecar and the
+editions have at its sites, and it raises at a site with an outcome note it would not
+show. The first,
 [`shewa-before-dagesh-qal.html`](https://bdenckla.github.io/MAM-basics/sheva-dagesh-subsets/shewa-before-dagesh-qal.html),
 has the sites that `index.html?mark=shewa&next=dagesh-qal` shows. `_SUBSETS` in
 `py/sd_editions/comparison_page.py` lists them. `DATA-LICENSES.md` gives their terms in its
@@ -225,7 +228,12 @@ are part of the published site.
   gh-pages, and do a pages deploy so the read of the github page can see it. (I'm still not
   feeling ready to make the full comparison page served by github pages)". So the export
   also writes static pages of chosen sites to `gh-pages/sheva-dagesh-subsets/`, and this
-  folder stays outside the published site.
+  folder stays outside the published site. Later that day he asked, of the first one, to
+  remove its Edition, Letter, Sidecar, Edition has and Outcome columns, and "please combine
+  rows for multiple editions, showing mam only once". So a static page has one row for each
+  letter, with the Atom and Verse columns only, and MAM's atom once, under the editions'
+  crops, or, where the comparison compares the editions with different variants of MAM's
+  qamats template, each crop above its own variant.
 - The same day, Ben asked session 320 that the reason of decision 304-4 C's flag be
   reworded: "I think that qamats qatan reason should be stated as 'codetermined by' not
   'flowing from' so as not to imply a causality where one fixes the qamats size and lets
