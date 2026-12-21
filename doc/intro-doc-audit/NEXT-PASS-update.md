@@ -366,3 +366,11 @@ Ben’s bot then saved [revision 3108576](https://he.wikisource.org/w/index.php?
 The revision’s only source change is the accent on ayin in the alternative.
 The entry preserves the starred preferred pointing, the uncertainty and the
 parenthetical as Avi left them. The Introduction mirror holds revision 3108576.
+
+## 2026-12-21 — Deuteronomy 6:21 correction applied
+
+[Deuteronomy 6:21](review.html#deuteronomy-leningrad-spelling) is recorded as applied in
+[revision 3108622](https://he.wikisource.org/w/index.php?curid=236575&diff=3108622&oldid=2987745).
+The refreshed mirror confirms that the revision removed the bare lamed siglum and comma
+from the beginning of the first clause as proposed in #316. Ben approved recording the
+application on 2026-12-21.

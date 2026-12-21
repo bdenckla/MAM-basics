@@ -1,6 +1,6 @@
 # Deuteronomy 6:21 — Ben’s adjudication of the opening source list
 
-State: live; Ben adjudicated 2026-10-14; proposed source correction not applied; proposal submitted in #316.
+State: live
 
 Ben requests removing only bare ל from the opening defective-vav list in
 `Sentinel_4e66eddc6bf48191ba19bb417ae3ae7f`. His manuscript assessment is attributed
@@ -23,7 +23,7 @@ The edit removes U+05DC HEBREW LETTER LAMED and the following U+002C COMMA
 immediately after the initial equals sign. It retains that equals sign, the
 distinct sigil ל1 for Firkovich B17, the Masorah reference מסורת-ל, and all other
 source characters, clauses and punctuation. It does not remove every lamed or
-every reference to Leningrad. No source correction has been applied.
+every reference to Leningrad.
 
 ## Why this direction
 
@@ -66,4 +66,13 @@ do not edit a cache, dataset, Wikisource page, issue/comment or main.
 
 ## Submitted to Avi
 
-On 2026-10-17 at 20:20 UTC Ben asked for an issue for each correction he had approved in this review: “Sure, go ahead and file those 12 issues”. #316 proposes this correction to Avi; it is not applied.
+On 2026-10-17 at 20:20 UTC Ben asked for an issue for each correction he had approved in this review: “Sure, go ahead and file those 12 issues”. #316 proposed this correction to Avi.
+
+## Applied on Wikisource
+
+Avi reported the correction done in
+[MAM-basics #316](https://github.com/bdenckla/MAM-basics/issues/316#issuecomment-7758697725).
+[Revision 3108622](https://he.wikisource.org/w/index.php?curid=236575&diff=3108622&oldid=2987745)
+removes the bare lamed siglum and its comma from the beginning of the first clause.
+MAM-basics' 2026-12-21 mirror and parser output confirm that the saved clause matches
+the proposal. Ben approved recording the application on 2026-12-21.

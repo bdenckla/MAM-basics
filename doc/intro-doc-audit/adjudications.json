@@ -339,7 +339,7 @@
       "transcript_evidence": "Sentinel_4e66eddc6bf48191ba19bb417ae3ae7f",
       "source_thread_id": "01a0fe66-3397-70d3-b313-4f1dfaa190c4"
     },
-    "status": "opening-list-correction-adjudicated-by-Ben; proposed-source-correction-not-applied; submitted-in-issue-316",
+    "status": "opening-list-correction-adjudicated-by-Ben; submitted-in-issue-316; applied-in-revision-3108622",
     "source_base_commit": "89cb865729b0876f1fd32a8a3579eaec80b4fc0c",
     "chapter_revision": {
       "resolved_title": "דברים ו/טעמים",
@@ -407,7 +407,37 @@
         "quotation": "Sure, go ahead and file those 12 issues"
       }
     },
-    "application_status": "unapplied"
+    "application_status": "applied",
+    "application": {
+      "revision_id": 3108622,
+      "parent_revision_id": 2987745,
+      "diff_url": "https://he.wikisource.org/w/index.php?curid=236575&diff=3108622&oldid=2987745",
+      "report": {
+        "by": "skadish1",
+        "url": "https://github.com/bdenckla/MAM-basics/issues/316#issuecomment-7758697725",
+        "created_at": "2026-12-16T03:59:45Z"
+      },
+      "applied_changes": [
+        0
+      ],
+      "quote": "=ל1,ש,ש1,ק3[אחרי תיקון],ו,ל3,ל9,פטרבורג-EVR-II-B-8[טקסט בין השורות] ומסורת-ל וטברניות ורמ\"ה (כתיב חסר וי\"ו)",
+      "mirror_commit": "d0fb90f82d018963782fa83f754ec92fbaae1ea9",
+      "mirror_path": "MAM-parsed/plus/A5-Deuter.json",
+      "mirror_revision_id": 3108622,
+      "label": "Applied opening clause, as MAM-basics mirrors it",
+      "explanation": "Revision 3108622 removes the bare lamed and its comma from the beginning of the first clause, as proposed in MAM-basics #316.",
+      "recorded": {
+        "date": "2026-12-21",
+        "authority": {
+          "person": "Ben",
+          "date": "2026-12-21",
+          "source_agent": "Codex",
+          "source_thread_id": "01a29906-3618-7031-bcf2-a20d74231223",
+          "question": "Record revision 3108622 as applying the Deuteronomy 6:21 correction?",
+          "quotation": "A. Record the application (recommended)."
+        }
+      }
+    }
   },
   {
     "id": "DEUT-HATAF-COUNT-BEN-20261014",
