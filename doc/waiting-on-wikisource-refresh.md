@@ -44,27 +44,28 @@ does not read this list.
 - **Added:** 2026-12-16, by Claude session 283 for Ben's commander. Ben asked the commander to
   “store it somewhere guaranteed to be picked up later (e.g. at the next wikisource referesh)”.
 
-### MAM-basics #398: if Avi gives the ḥet at Ezra 4:15 a qamats qatan, change the sidecar
+### MAM-basics #398: change the sidecar for Ezra 4:15
 
 - **Page:** עזרא ד/טעמים, the accents page of Ezra 4, page id 239346. `in/mam-ws-revisions.json`
   records its revision under Ezra, chapter ד, and `in/mam-ws/FA-Ezra.json` holds its text.
-- **Waits for:** a revision by skadish1 (Avi Kadish) that answers
-  [MAM-basics #398](https://github.com/bdenckla/MAM-basics/issues/398), filed on 2026-12-20. No
-  revision answers it yet. The mirror holds revision 2988428. If Avi answers that the qamats
-  gadol stays, delete this item in a commit that cites his answer.
-- **What the revision would do:** in the qamats template at Ezra 4:15, give the ḥet a qamats
-  qatan in both parameters, ד and ס, as #398 suggests, and change nothing else. The shewa under
-  the resh then follows a qamats qatan and is resting, as Koren and the Simanim Tanakh have it.
+- **Waits for:** revision 3109552, which skadish1 (Avi Kadish)
+  [reported done](https://github.com/bdenckla/MAM-basics/issues/398#issuecomment-7903280255) on
+  2026-12-21. The mirror holds revision 2988428.
+- **What the revision does:** it gives the ḥet a qamats qatan in both qamats variants, keeps
+  the variant-specific qamats sizes under the he, and wraps the qamats template in a
+  documentation note citing Ezekiel 26:2, Weinberg §3.5 and Davidson. The shewa under the
+  resh then follows a qamats qatan and is resting, as Koren and the Simanim Tanakh have it.
 - **Work:** check the revision against revision 2988428. Then, in one push:
   1. Delete the sidecar's two entries at Ezra 4:15, one for each variant, which make the shewa
      under the resh vocal.
   2. Record the change in `Sheva-dagesh-sidecar/provenance/changed-shewas.json` (Ben's 304-6 A).
-  3. Add a line to MAM-private's
-     `shadow/Sheva-dagesh-sidecar/full-check-2026-12-16/sidecar-changes-311/` and rerun
-     `py/main_sd_editions.py export-comparison` (Ben's 311-1 A).
+  3. In MAM-private's `shadow/Sheva-dagesh-sidecar/full-check-2026-12-16/`, record the deletions
+     in `sidecar-changes-311/`, reconcile the earlier comparison judgments and apply the
+     documentation-note display policy. Rerun `py/main_sd_editions.py export-comparison`
+     (Ben's 311-1 A).
   4. Keep `py/tests/test_sds_samekh_qamats.py` passing (Ben's 307-1 B).
-- **Approval:** the four steps follow Ben's decisions named in them. If the revision does
-  something other than what #398 suggests, such as changing only one variant, put it to Ben on a
-  decision page before changing the sidecar.
+- **Approval:** Ben authorized applying revision 3109552 with its documentation note and both
+  sidecar deletions on 2026-12-21. Refer a materially different incoming revision to Ben before
+  applying changed editorial policy.
 - **Added:** 2026-12-20, by Claude session 316, after Ben approved #398's text: “yes, file it as
   it is”.
