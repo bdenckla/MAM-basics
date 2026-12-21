@@ -441,8 +441,9 @@ _OUTCOME_MENU_LABELS = {
     "differs-qamats": "Differs: codetermined by qamats",
     "differs-patah": "Differs: determined by pataḥ",
 }
+_GENERIC_KOREN_DAGESH = ("koren-generic-dagesh", "generic dagesh (Koren)")
 _PAIRED_OUTCOMES = {
-    paired_observations.SCAN: ("scan-observation", "Mark checked on scan"),
+    paired_observations.SCAN: ("scan-observation", "Mark read, qamats size unchecked"),
     paired_observations.SOFTWARE: ("measured", "Agrees (but only via AMR)"),
     paired_observations.UNAVAILABLE: ("unavailable", "Comparison unavailable"),
 }
@@ -926,7 +927,10 @@ def _location(site):
 def _outcome(site):
     """The site's key in the Outcome menu and its full label in the row."""
     if site["outcome"] is None:
-        return _PAIRED_OUTCOMES[site["evidence"]]
+        evidence = site["evidence"]
+        if evidence == paired_observations.SCAN and site["edition_has"] == "dagesh":
+            return _GENERIC_KOREN_DAGESH
+        return _PAIRED_OUTCOMES[evidence]
     if site["differs_because"] is not None:
         key, label, _ = _DIFFERS_BECAUSE[site["differs_because"]]
     else:
@@ -1102,8 +1106,10 @@ def _site_outcome(site, *, variant_page=False):
         note = site.get("reason")
         if evidence == paired_observations.SCAN and site["outcome"] is not None:
             note = "Checked on the scan in the paired comparison."
-        elif site["paired_variant_unknown"] and site["edition_has"] is not None:
-            note = "The edition’s qamats variant has yet to be checked."
+        elif (
+            evidence == paired_observations.SOFTWARE and site["paired_variant_unknown"]
+        ):
+            note = "The edition’s qamats size has yet to be checked."
         return f"<strong>{escape(outcome_label)}</strong>" + (
             f"<p>{escape(note)}</p>" if note else ""
         )
@@ -1340,7 +1346,7 @@ def _outcome_choices():
                 (kind, _OUTCOME_MENU_LABELS[kind])
                 for kind, _, _ in _DIFFERS_BECAUSE.values()
             )
-    return choices + list(_PAIRED_OUTCOMES.values())
+    return choices + [_GENERIC_KOREN_DAGESH, *_PAIRED_OUTCOMES.values()]
 
 
 def _menu_specs():
@@ -1585,6 +1591,8 @@ def _intro(sites, companions, crops):
     ):
         raise ValueError("An AMR reading differs from the sidecar mark shown")
     amr_outcome = escape(_PAIRED_OUTCOMES[paired_observations.SOFTWARE][1])
+    generic_dagesh = escape(_GENERIC_KOREN_DAGESH[1])
+    unchecked_qamats = escape(_PAIRED_OUTCOMES[paired_observations.SCAN][1])
     return f"""<p>The {sidecar} records which shewa marks of MAM’s text are vocal and which
 dagesh marks are dagesh ḥazaq, based on Al-Hatorah Mikraot Gedolot. Three printed editions
 distinguish them too. Koren, the Simanim Tanakh and the Simanim Tiqqun have a larger mark for
@@ -1606,6 +1614,9 @@ bare. Each observation identifies the printed source, the compared letter and it
 as the sidecar shows. The table uses these AMR readings without a separate Codex scan
 check. Where both the mark and MAM variant can be compared, a Codex scan check can give
 an agreement or difference. The summary counts these checked comparisons.</p>
+<p>“{generic_dagesh}” means Codex saw a dagesh in Koren, which prints one size for both
+kinds of dagesh. “{unchecked_qamats}” means Codex read the mark, and the comparison still
+needs a reading of the printed qamats size to choose the matching MAM variant.</p>
 <p>In the Overlap menu, “{escape(_OVERLAP_CHOICE[1])}” selects sites where both editions
 differ from MAM at the same mark on the same letter of the same atom and variant. Each
 edition’s observation counts as one site. Under “All editions”, a pair contributes two
@@ -1625,9 +1636,7 @@ agent, then found each mark on the corresponding scan, blind to the
 sidecar’s mark. The outcome compares the two marks. A printed ḥataf and a vocal shewa
 in the sidecar agree in a different notation. At a letter
 with a varika, the sidecar’s side is a vocal shewa, by the rule that a shewa with a varika is
-vocal. The full run read only shewa in Koren. The paired scan checks identify where
-Koren has a dagesh at the compared letter. Koren uses a single size, so those marks
-have no strength outcome. A dagesh was compared only in bet, gimel,
+vocal. The AMR read only shewa in Koren. A dagesh was compared only in bet, gimel,
 dalet, kaf, pe and tav, the letters where a dagesh qal stands: a dot in a vav is a shuruq
 dot or a dagesh ḥazaq, never a dagesh qal, so the table leaves out the sites that the check
 chose at a dot in a vav. The table gives the outcome “Incomparable” and leaves the mark
