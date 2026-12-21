@@ -84,6 +84,279 @@
         "by": "rules"
       },
       "reason": "Wikisource revision 3109552 gives the preceding ḥet a qamats qatan in both variants. The vocal-shewa entry was removed for MAM-basics #398 with Ben's approval on 2026-12-21."
+    },
+    {
+      "book": "Psalms",
+      "chapter": 8,
+      "verse": 3,
+      "path": [2, 4],
+      "offset": 0,
+      "letter_number": 3,
+      "letter": "ד",
+      "before": {
+        "first_commit": "5775c3bcb62f5978b6cfbeca773dbd2cffefd172",
+        "last_commit": "25941d9655f71346c7e4155f2a80041117621709",
+        "mark": "vocal",
+        "by": "entry"
+      },
+      "after": {
+        "commit": "ea1d9ae2a3fc4fbf0bcd454c955389bcfb139c9a",
+        "mark": "resting",
+        "by": "rules"
+      },
+      "reason": "Avi Kadish confirms resting shewa here, as printed by Koren and the Simanim Tanakh."
+    },
+    {
+      "book": "Psalms",
+      "chapter": 56,
+      "verse": 9,
+      "path": [2, 0],
+      "offset": 7,
+      "letter_number": 3,
+      "letter": "ר",
+      "before": {
+        "first_commit": "5775c3bcb62f5978b6cfbeca773dbd2cffefd172",
+        "last_commit": "25941d9655f71346c7e4155f2a80041117621709",
+        "mark": "vocal",
+        "by": "entry"
+      },
+      "after": {
+        "commit": "ea1d9ae2a3fc4fbf0bcd454c955389bcfb139c9a",
+        "mark": "resting",
+        "by": "rules"
+      },
+      "reason": "Avi Kadish confirms resting shewa here, as printed by Koren and the Simanim Tanakh."
+    },
+    {
+      "book": "Daniel",
+      "chapter": 2,
+      "verse": 49,
+      "path": [2, 0],
+      "offset": 50,
+      "letter_number": 4,
+      "letter": "ד",
+      "before": {
+        "first_commit": "5775c3bcb62f5978b6cfbeca773dbd2cffefd172",
+        "last_commit": "25941d9655f71346c7e4155f2a80041117621709",
+        "mark": "vocal",
+        "by": "entry"
+      },
+      "after": {
+        "commit": "ea1d9ae2a3fc4fbf0bcd454c955389bcfb139c9a",
+        "mark": "resting",
+        "by": "rules"
+      },
+      "reason": "Phonetic MAM follows Koren and the Simanim Tanakh in treating this shewa as resting. Avi Kadish suggests that a fully spelled long vowel, sometimes accompanied by meteg, may explain Al-Hatorah’s vocal shewa in several of the Aramaic cases."
+    },
+    {
+      "book": "Daniel",
+      "chapter": 3,
+      "verse": 5,
+      "path": [2, 7, "tmpl_params", "1"],
+      "offset": 0,
+      "letter_number": 3,
+      "letter": "מ",
+      "before": {
+        "first_commit": "5775c3bcb62f5978b6cfbeca773dbd2cffefd172",
+        "last_commit": "25941d9655f71346c7e4155f2a80041117621709",
+        "mark": "vocal",
+        "by": "entry"
+      },
+      "after": {
+        "commit": "ea1d9ae2a3fc4fbf0bcd454c955389bcfb139c9a",
+        "mark": "resting",
+        "by": "entry"
+      },
+      "reason": "Phonetic MAM follows Koren and the Simanim Tanakh in treating this shewa as resting. Avi Kadish suggests that a fully spelled long vowel, sometimes accompanied by meteg, may explain Al-Hatorah’s vocal shewa in several of the Aramaic cases."
+    },
+    {
+      "book": "Daniel",
+      "chapter": 3,
+      "verse": 15,
+      "path": [2, 2],
+      "offset": 28,
+      "letter_number": 4,
+      "letter": "מ",
+      "before": {
+        "first_commit": "5775c3bcb62f5978b6cfbeca773dbd2cffefd172",
+        "last_commit": "25941d9655f71346c7e4155f2a80041117621709",
+        "mark": "vocal",
+        "by": "entry"
+      },
+      "after": {
+        "commit": "ea1d9ae2a3fc4fbf0bcd454c955389bcfb139c9a",
+        "mark": "resting",
+        "by": "entry"
+      },
+      "reason": "Phonetic MAM follows Koren and the Simanim Tanakh in treating this shewa as resting. Avi Kadish suggests that a fully spelled long vowel, sometimes accompanied by meteg, may explain Al-Hatorah’s vocal shewa in several of the Aramaic cases."
+    },
+    {
+      "book": "Ezra",
+      "chapter": 1,
+      "verse": 8,
+      "path": [2, 0],
+      "offset": 90,
+      "letter_number": 3,
+      "letter": "ש",
+      "before": {
+        "first_commit": "5775c3bcb62f5978b6cfbeca773dbd2cffefd172",
+        "last_commit": "25941d9655f71346c7e4155f2a80041117621709",
+        "mark": "vocal",
+        "by": "entry"
+      },
+      "after": {
+        "commit": "ea1d9ae2a3fc4fbf0bcd454c955389bcfb139c9a",
+        "mark": "resting",
+        "by": "rules"
+      },
+      "reason": "Phonetic MAM follows Koren and the Simanim Tanakh in treating this shewa as resting. Avi Kadish suggests that a fully spelled long vowel, sometimes accompanied by meteg, may explain Al-Hatorah’s vocal shewa in several of the Aramaic cases."
+    },
+    {
+      "book": "Ezra",
+      "chapter": 1,
+      "verse": 11,
+      "path": [2, 0],
+      "offset": 93,
+      "letter_number": 2,
+      "letter": "ש",
+      "before": {
+        "first_commit": "5775c3bcb62f5978b6cfbeca773dbd2cffefd172",
+        "last_commit": "25941d9655f71346c7e4155f2a80041117621709",
+        "mark": "vocal",
+        "by": "entry"
+      },
+      "after": {
+        "commit": "ea1d9ae2a3fc4fbf0bcd454c955389bcfb139c9a",
+        "mark": "resting",
+        "by": "rules"
+      },
+      "reason": "Phonetic MAM follows Koren and the Simanim Tanakh in treating this shewa as resting. Avi Kadish suggests that a fully spelled long vowel, sometimes accompanied by meteg, may explain Al-Hatorah’s vocal shewa in several of the Aramaic cases."
+    },
+    {
+      "book": "Ezra",
+      "chapter": 4,
+      "verse": 12,
+      "path": [2, 0],
+      "offset": 121,
+      "letter_number": 3,
+      "letter": "ד",
+      "before": {
+        "first_commit": "5775c3bcb62f5978b6cfbeca773dbd2cffefd172",
+        "last_commit": "25941d9655f71346c7e4155f2a80041117621709",
+        "mark": "vocal",
+        "by": "entry"
+      },
+      "after": {
+        "commit": "ea1d9ae2a3fc4fbf0bcd454c955389bcfb139c9a",
+        "mark": "resting",
+        "by": "rules"
+      },
+      "reason": "Phonetic MAM follows Koren and the Simanim Tanakh in treating this shewa as resting. Avi Kadish suggests that a fully spelled long vowel, sometimes accompanied by meteg, may explain Al-Hatorah’s vocal shewa in several of the Aramaic cases."
+    },
+    {
+      "book": "Ezra",
+      "chapter": 5,
+      "verse": 8,
+      "path": [2, 2],
+      "offset": 48,
+      "letter_number": 4,
+      "letter": "נ",
+      "before": {
+        "first_commit": "5775c3bcb62f5978b6cfbeca773dbd2cffefd172",
+        "last_commit": "25941d9655f71346c7e4155f2a80041117621709",
+        "mark": "vocal",
+        "by": "entry"
+      },
+      "after": {
+        "commit": "ea1d9ae2a3fc4fbf0bcd454c955389bcfb139c9a",
+        "mark": "resting",
+        "by": "rules"
+      },
+      "reason": "Phonetic MAM follows Koren and the Simanim Tanakh in treating this shewa as resting. Avi Kadish suggests that a fully spelled long vowel, sometimes accompanied by meteg, may explain Al-Hatorah’s vocal shewa in several of the Aramaic cases."
+    },
+    {
+      "book": "Ezra",
+      "chapter": 5,
+      "verse": 8,
+      "path": [2, 2],
+      "offset": 155,
+      "letter_number": 5,
+      "letter": "ד",
+      "before": {
+        "first_commit": "5775c3bcb62f5978b6cfbeca773dbd2cffefd172",
+        "last_commit": "25941d9655f71346c7e4155f2a80041117621709",
+        "mark": "vocal",
+        "by": "entry"
+      },
+      "after": {
+        "commit": "ea1d9ae2a3fc4fbf0bcd454c955389bcfb139c9a",
+        "mark": "resting",
+        "by": "rules"
+      },
+      "reason": "Phonetic MAM follows Koren and the Simanim Tanakh in treating this shewa as resting. Avi Kadish suggests that a fully spelled long vowel, sometimes accompanied by meteg, may explain Al-Hatorah’s vocal shewa in several of the Aramaic cases."
+    },
+    {
+      "book": "Ezra",
+      "chapter": 5,
+      "verse": 14,
+      "path": [2, 0],
+      "offset": 255,
+      "letter_number": 3,
+      "letter": "ש",
+      "before": {
+        "first_commit": "5775c3bcb62f5978b6cfbeca773dbd2cffefd172",
+        "last_commit": "25941d9655f71346c7e4155f2a80041117621709",
+        "mark": "vocal",
+        "by": "entry"
+      },
+      "after": {
+        "commit": "ea1d9ae2a3fc4fbf0bcd454c955389bcfb139c9a",
+        "mark": "resting",
+        "by": "rules"
+      },
+      "reason": "Phonetic MAM follows Koren and the Simanim Tanakh in treating this shewa as resting. Avi Kadish suggests that a fully spelled long vowel, sometimes accompanied by meteg, may explain Al-Hatorah’s vocal shewa in several of the Aramaic cases."
+    },
+    {
+      "book": "Ezra",
+      "chapter": 5,
+      "verse": 16,
+      "path": [2, 0],
+      "offset": 10,
+      "letter_number": 2,
+      "letter": "ש",
+      "before": {
+        "first_commit": "5775c3bcb62f5978b6cfbeca773dbd2cffefd172",
+        "last_commit": "25941d9655f71346c7e4155f2a80041117621709",
+        "mark": "vocal",
+        "by": "entry"
+      },
+      "after": {
+        "commit": "ea1d9ae2a3fc4fbf0bcd454c955389bcfb139c9a",
+        "mark": "resting",
+        "by": "rules"
+      },
+      "reason": "Phonetic MAM follows Koren and the Simanim Tanakh in treating this shewa as resting. Avi Kadish suggests that a fully spelled long vowel, sometimes accompanied by meteg, may explain Al-Hatorah’s vocal shewa in several of the Aramaic cases."
+    },
+    {
+      "book": "Ezra",
+      "chapter": 6,
+      "verse": 2,
+      "path": [2, 3, "tmpl_params", "1"],
+      "offset": 0,
+      "letter_number": 4,
+      "letter": "נ",
+      "before": {
+        "first_commit": "5775c3bcb62f5978b6cfbeca773dbd2cffefd172",
+        "last_commit": "25941d9655f71346c7e4155f2a80041117621709",
+        "mark": "vocal",
+        "by": "entry"
+      },
+      "after": {
+        "commit": "ea1d9ae2a3fc4fbf0bcd454c955389bcfb139c9a",
+        "mark": "resting",
+        "by": "rules"
+      },
+      "reason": "Phonetic MAM follows Koren and the Simanim Tanakh in treating this shewa as resting. Avi Kadish suggests that a fully spelled long vowel, sometimes accompanied by meteg, may explain Al-Hatorah’s vocal shewa in several of the Aramaic cases."
     }
   ]
 }

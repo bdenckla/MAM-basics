@@ -11,7 +11,7 @@
   "date": null
  },
  "counts": {
-  "words": 8,
+  "words": 21,
   "sd_only": 4,
   "bookkeeping": 628
  },
@@ -973,6 +973,200 @@
   },
   {
    "book": "Psalms",
+   "chapter": 8,
+   "verse": 3,
+   "mam_text_changed": false,
+   "mam_card": null,
+   "words": [
+    {
+     "old": {
+      "hebrew": [
+       [
+        "יִסַּ֢דְתָּ֫"
+       ]
+      ],
+      "transcriptions": {
+       "sephardic": [
+        [
+         "yis·",
+         {
+          "kind": "stressed",
+          "content": [
+           "sa"
+          ]
+         },
+         "·d",
+         {
+          "kind": "superscript-e"
+         },
+         "·ta"
+        ]
+       ],
+       "ashkenazic": [
+        [
+         "yis·",
+         {
+          "kind": "stressed",
+          "content": [
+           "sa"
+          ]
+         },
+         "·d",
+         {
+          "kind": "superscript-e"
+         },
+         "·to"
+        ]
+       ]
+      }
+     },
+     "new": {
+      "hebrew": [
+       [
+        "יִסַּ֢דְתָּ֫"
+       ]
+      ],
+      "transcriptions": {
+       "sephardic": [
+        [
+         "yis·",
+         {
+          "kind": "stressed",
+          "content": [
+           "sad"
+          ]
+         },
+         "·ta"
+        ]
+       ],
+       "ashkenazic": [
+        [
+         "yis·",
+         {
+          "kind": "stressed",
+          "content": [
+           "sad"
+          ]
+         },
+         "·to"
+        ]
+       ]
+      }
+     },
+     "causes": [
+      "sidecar"
+     ],
+     "atoms": [
+      {
+       "causes": [
+        "sidecar"
+       ],
+       "address": [
+        [
+         2,
+         4
+        ],
+        0
+       ],
+       "old_atom": "יִסַּדְתָּ",
+       "new_atom": "יִסַּדְתָּ",
+       "letters": [
+        {
+         "letter_number": 3,
+         "letter": "ד",
+         "point": "shewa",
+         "old": "vocal",
+         "new": "resting"
+        }
+       ],
+       "marked_by": [
+        "sidecar",
+        "rules"
+       ],
+       "entry": "removed",
+       "reasons": [
+        "Avi Kadish confirms resting shewa here, as printed by Koren and the Simanim Tanakh."
+       ]
+      }
+     ]
+    }
+   ],
+   "sd_only": [],
+   "row_edits": [
+    {
+     "old_start": 3,
+     "old_end": 4,
+     "new_rows": [
+      {
+       "hebrew": [
+        [
+         "יִסַּ֢דְתָּ֫"
+        ]
+       ],
+       "transcriptions": {
+        "sephardic": [
+         [
+          "yis·",
+          {
+           "kind": "stressed",
+           "content": [
+            "sad"
+           ]
+          },
+          "·ta"
+         ]
+        ],
+        "ashkenazic": [
+         [
+          "yis·",
+          {
+           "kind": "stressed",
+           "content": [
+            "sad"
+           ]
+          },
+          "·to"
+         ]
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "sd_edits": [
+    {
+     "old_start": 3,
+     "old_end": 4,
+     "new_atoms": [
+      {
+       "generic": "יִסַּדְתָּ",
+       "states": [
+        [
+         2,
+         "ס",
+         null,
+         "hazaq"
+        ],
+        [
+         3,
+         "ד",
+         "resting",
+         null
+        ],
+        [
+         4,
+         "ת",
+         null,
+         "not hazaq"
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "book": "Psalms",
    "chapter": 14,
    "verse": 1,
    "mam_text_changed": false,
@@ -1512,6 +1706,1432 @@
    ]
   },
   {
+   "book": "Psalms",
+   "chapter": 56,
+   "verse": 9,
+   "mam_text_changed": false,
+   "mam_card": null,
+   "words": [
+    {
+     "old": {
+      "hebrew": [
+       [
+        "סָפַ֢רְתָּ֫ה"
+       ]
+      ],
+      "transcriptions": {
+       "sephardic": [
+        [
+         "sa·",
+         {
+          "kind": "stressed",
+          "content": [
+           "fa"
+          ]
+         },
+         "·r",
+         {
+          "kind": "superscript-e"
+         },
+         "·ta"
+        ]
+       ],
+       "ashkenazic": [
+        [
+         "so·",
+         {
+          "kind": "stressed",
+          "content": [
+           "fa"
+          ]
+         },
+         "·r",
+         {
+          "kind": "superscript-e"
+         },
+         "·to"
+        ]
+       ]
+      }
+     },
+     "new": {
+      "hebrew": [
+       [
+        "סָפַ֢רְתָּ֫ה"
+       ]
+      ],
+      "transcriptions": {
+       "sephardic": [
+        [
+         "sa·",
+         {
+          "kind": "stressed",
+          "content": [
+           "far"
+          ]
+         },
+         "·ta"
+        ]
+       ],
+       "ashkenazic": [
+        [
+         "so·",
+         {
+          "kind": "stressed",
+          "content": [
+           "far"
+          ]
+         },
+         "·to"
+        ]
+       ]
+      }
+     },
+     "causes": [
+      "sidecar"
+     ],
+     "atoms": [
+      {
+       "causes": [
+        "sidecar"
+       ],
+       "address": [
+        [
+         2,
+         0
+        ],
+        7
+       ],
+       "old_atom": "סָפַרְתָּה",
+       "new_atom": "סָפַרְתָּה",
+       "letters": [
+        {
+         "letter_number": 3,
+         "letter": "ר",
+         "point": "shewa",
+         "old": "vocal",
+         "new": "resting"
+        }
+       ],
+       "marked_by": [
+        "sidecar",
+        "rules"
+       ],
+       "entry": "removed",
+       "reasons": [
+        "Avi Kadish confirms resting shewa here, as printed by Koren and the Simanim Tanakh."
+       ]
+      }
+     ]
+    }
+   ],
+   "sd_only": [],
+   "row_edits": [
+    {
+     "old_start": 1,
+     "old_end": 2,
+     "new_rows": [
+      {
+       "hebrew": [
+        [
+         "סָפַ֢רְתָּ֫ה"
+        ]
+       ],
+       "transcriptions": {
+        "sephardic": [
+         [
+          "sa·",
+          {
+           "kind": "stressed",
+           "content": [
+            "far"
+           ]
+          },
+          "·ta"
+         ]
+        ],
+        "ashkenazic": [
+         [
+          "so·",
+          {
+           "kind": "stressed",
+           "content": [
+            "far"
+           ]
+          },
+          "·to"
+         ]
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "sd_edits": [
+    {
+     "old_start": 0,
+     "old_end": 1,
+     "new_atoms": [
+      {
+       "generic": "סָפַרְתָּה",
+       "states": [
+        [
+         3,
+         "ר",
+         "resting",
+         null
+        ],
+        [
+         4,
+         "ת",
+         null,
+         "not hazaq"
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "book": "Daniel",
+   "chapter": 2,
+   "verse": 49,
+   "mam_text_changed": false,
+   "mam_card": null,
+   "words": [
+    {
+     "old": {
+      "hebrew": [
+       [
+        "עֲבִֽידְתָּא֙"
+       ]
+      ],
+      "transcriptions": {
+       "sephardic": [
+        [
+         "‘ă·ví·d",
+         {
+          "kind": "superscript-e"
+         },
+         "·",
+         {
+          "kind": "stressed",
+          "content": [
+           "ta"
+          ]
+         }
+        ]
+       ],
+       "ashkenazic": [
+        [
+         "‘ă·ví·d",
+         {
+          "kind": "superscript-e"
+         },
+         "·",
+         {
+          "kind": "stressed",
+          "content": [
+           "to"
+          ]
+         }
+        ]
+       ]
+      }
+     },
+     "new": {
+      "hebrew": [
+       [
+        "עֲבִֽידְתָּא֙"
+       ]
+      ],
+      "transcriptions": {
+       "sephardic": [
+        [
+         "‘ă·víd·",
+         {
+          "kind": "stressed",
+          "content": [
+           "ta"
+          ]
+         }
+        ]
+       ],
+       "ashkenazic": [
+        [
+         "‘ă·víd·",
+         {
+          "kind": "stressed",
+          "content": [
+           "to"
+          ]
+         }
+        ]
+       ]
+      }
+     },
+     "causes": [
+      "sidecar"
+     ],
+     "atoms": [
+      {
+       "causes": [
+        "sidecar"
+       ],
+       "address": [
+        [
+         2,
+         0
+        ],
+        50
+       ],
+       "old_atom": "עֲבִֽידְתָּא",
+       "new_atom": "עֲבִֽידְתָּא",
+       "letters": [
+        {
+         "letter_number": 4,
+         "letter": "ד",
+         "point": "shewa",
+         "old": "vocal",
+         "new": "resting"
+        }
+       ],
+       "marked_by": [
+        "sidecar",
+        "rules"
+       ],
+       "entry": "removed",
+       "reasons": [
+        "Phonetic MAM follows Koren and the Simanim Tanakh in treating this shewa as resting. Avi Kadish suggests that a fully spelled long vowel, sometimes accompanied by meteg, may explain Al-Hatorah’s vocal shewa in several of the Aramaic cases."
+       ]
+      }
+     ]
+    }
+   ],
+   "sd_only": [],
+   "row_edits": [
+    {
+     "old_start": 5,
+     "old_end": 6,
+     "new_rows": [
+      {
+       "hebrew": [
+        [
+         "עֲבִֽידְתָּא֙"
+        ]
+       ],
+       "transcriptions": {
+        "sephardic": [
+         [
+          "‘ă·víd·",
+          {
+           "kind": "stressed",
+           "content": [
+            "ta"
+           ]
+          }
+         ]
+        ],
+        "ashkenazic": [
+         [
+          "‘ă·víd·",
+          {
+           "kind": "stressed",
+           "content": [
+            "to"
+           ]
+          }
+         ]
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "sd_edits": [
+    {
+     "old_start": 4,
+     "old_end": 5,
+     "new_atoms": [
+      {
+       "generic": "עֲבִֽידְתָּא",
+       "states": [
+        [
+         4,
+         "ד",
+         "resting",
+         null
+        ],
+        [
+         5,
+         "ת",
+         null,
+         "not hazaq"
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "book": "Daniel",
+   "chapter": 3,
+   "verse": 5,
+   "mam_text_changed": false,
+   "mam_card": null,
+   "words": [
+    {
+     "old": {
+      "hebrew": [
+       [
+        "סוּמְפֹּ֣נְיָ֔א"
+       ]
+      ],
+      "transcriptions": {
+       "sephardic": [
+        [
+         "su·m",
+         {
+          "kind": "superscript-e"
+         },
+         "·pó·n",
+         {
+          "kind": "superscript-e"
+         },
+         "·",
+         {
+          "kind": "stressed",
+          "content": [
+           "ya"
+          ]
+         }
+        ]
+       ],
+       "ashkenazic": [
+        [
+         "su·m",
+         {
+          "kind": "superscript-e"
+         },
+         "·pó·n",
+         {
+          "kind": "superscript-e"
+         },
+         "·",
+         {
+          "kind": "stressed",
+          "content": [
+           "yo"
+          ]
+         }
+        ]
+       ]
+      }
+     },
+     "new": {
+      "hebrew": [
+       [
+        "סוּמְפֹּ֣נְיָ֔א"
+       ]
+      ],
+      "transcriptions": {
+       "sephardic": [
+        [
+         "sum·pó·n",
+         {
+          "kind": "superscript-e"
+         },
+         "·",
+         {
+          "kind": "stressed",
+          "content": [
+           "ya"
+          ]
+         }
+        ]
+       ],
+       "ashkenazic": [
+        [
+         "sum·pó·n",
+         {
+          "kind": "superscript-e"
+         },
+         "·",
+         {
+          "kind": "stressed",
+          "content": [
+           "yo"
+          ]
+         }
+        ]
+       ]
+      }
+     },
+     "causes": [
+      "sidecar"
+     ],
+     "atoms": [
+      {
+       "causes": [
+        "sidecar"
+       ],
+       "address": [
+        [
+         2,
+         7,
+         "tmpl_params",
+         "1"
+        ],
+        0
+       ],
+       "old_atom": "סוּמְפֹּנְיָא",
+       "new_atom": "סוּמְפֹּנְיָא",
+       "letters": [
+        {
+         "letter_number": 3,
+         "letter": "מ",
+         "point": "shewa",
+         "old": "vocal",
+         "new": "resting"
+        }
+       ],
+       "marked_by": [
+        "sidecar",
+        "sidecar"
+       ],
+       "entry": "changed",
+       "reasons": [
+        "Phonetic MAM follows Koren and the Simanim Tanakh in treating this shewa as resting. Avi Kadish suggests that a fully spelled long vowel, sometimes accompanied by meteg, may explain Al-Hatorah’s vocal shewa in several of the Aramaic cases."
+       ]
+      }
+     ]
+    }
+   ],
+   "sd_only": [],
+   "row_edits": [
+    {
+     "old_start": 8,
+     "old_end": 9,
+     "new_rows": [
+      {
+       "hebrew": [
+        [
+         "סוּמְפֹּ֣נְיָ֔א"
+        ]
+       ],
+       "transcriptions": {
+        "sephardic": [
+         [
+          "sum·pó·n",
+          {
+           "kind": "superscript-e"
+          },
+          "·",
+          {
+           "kind": "stressed",
+           "content": [
+            "ya"
+           ]
+          }
+         ]
+        ],
+        "ashkenazic": [
+         [
+          "sum·pó·n",
+          {
+           "kind": "superscript-e"
+          },
+          "·",
+          {
+           "kind": "stressed",
+           "content": [
+            "yo"
+           ]
+          }
+         ]
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "sd_edits": [
+    {
+     "old_start": 8,
+     "old_end": 9,
+     "new_atoms": [
+      {
+       "generic": "סוּמְפֹּנְיָא",
+       "states": [
+        [
+         2,
+         "ו",
+         null,
+         "not hazaq"
+        ],
+        [
+         3,
+         "מ",
+         "resting",
+         null
+        ],
+        [
+         4,
+         "פ",
+         null,
+         "not hazaq"
+        ],
+        [
+         5,
+         "נ",
+         "vocal",
+         null
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "book": "Daniel",
+   "chapter": 3,
+   "verse": 15,
+   "mam_text_changed": false,
+   "mam_card": null,
+   "words": [
+    {
+     "old": {
+      "hebrew": [
+       [
+        "וְסוּמְפֹּ֨נְיָ֜ה"
+       ]
+      ],
+      "transcriptions": {
+       "sephardic": [
+        [
+         "v",
+         {
+          "kind": "superscript-e"
+         },
+         "·su·m",
+         {
+          "kind": "superscript-e"
+         },
+         "·pó·n",
+         {
+          "kind": "superscript-e"
+         },
+         "·",
+         {
+          "kind": "stressed",
+          "content": [
+           "ya"
+          ]
+         }
+        ]
+       ],
+       "ashkenazic": [
+        [
+         "v",
+         {
+          "kind": "superscript-e"
+         },
+         "·su·m",
+         {
+          "kind": "superscript-e"
+         },
+         "·pó·n",
+         {
+          "kind": "superscript-e"
+         },
+         "·",
+         {
+          "kind": "stressed",
+          "content": [
+           "yo"
+          ]
+         }
+        ]
+       ]
+      }
+     },
+     "new": {
+      "hebrew": [
+       [
+        "וְסוּמְפֹּ֨נְיָ֜ה"
+       ]
+      ],
+      "transcriptions": {
+       "sephardic": [
+        [
+         "v",
+         {
+          "kind": "superscript-e"
+         },
+         "·sum·pó·n",
+         {
+          "kind": "superscript-e"
+         },
+         "·",
+         {
+          "kind": "stressed",
+          "content": [
+           "ya"
+          ]
+         }
+        ]
+       ],
+       "ashkenazic": [
+        [
+         "v",
+         {
+          "kind": "superscript-e"
+         },
+         "·sum·pó·n",
+         {
+          "kind": "superscript-e"
+         },
+         "·",
+         {
+          "kind": "stressed",
+          "content": [
+           "yo"
+          ]
+         }
+        ]
+       ]
+      }
+     },
+     "causes": [
+      "sidecar"
+     ],
+     "atoms": [
+      {
+       "causes": [
+        "sidecar"
+       ],
+       "address": [
+        [
+         2,
+         2
+        ],
+        28
+       ],
+       "old_atom": "וְסוּמְפֹּנְיָה",
+       "new_atom": "וְסוּמְפֹּנְיָה",
+       "letters": [
+        {
+         "letter_number": 4,
+         "letter": "מ",
+         "point": "shewa",
+         "old": "vocal",
+         "new": "resting"
+        }
+       ],
+       "marked_by": [
+        "sidecar",
+        "sidecar"
+       ],
+       "entry": "changed",
+       "reasons": [
+        "Phonetic MAM follows Koren and the Simanim Tanakh in treating this shewa as resting. Avi Kadish suggests that a fully spelled long vowel, sometimes accompanied by meteg, may explain Al-Hatorah’s vocal shewa in several of the Aramaic cases."
+       ]
+      }
+     ]
+    }
+   ],
+   "sd_only": [],
+   "row_edits": [
+    {
+     "old_start": 13,
+     "old_end": 14,
+     "new_rows": [
+      {
+       "hebrew": [
+        [
+         "וְסוּמְפֹּ֨נְיָ֜ה"
+        ]
+       ],
+       "transcriptions": {
+        "sephardic": [
+         [
+          "v",
+          {
+           "kind": "superscript-e"
+          },
+          "·sum·pó·n",
+          {
+           "kind": "superscript-e"
+          },
+          "·",
+          {
+           "kind": "stressed",
+           "content": [
+            "ya"
+           ]
+          }
+         ]
+        ],
+        "ashkenazic": [
+         [
+          "v",
+          {
+           "kind": "superscript-e"
+          },
+          "·sum·pó·n",
+          {
+           "kind": "superscript-e"
+          },
+          "·",
+          {
+           "kind": "stressed",
+           "content": [
+            "yo"
+           ]
+          }
+         ]
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "sd_edits": [
+    {
+     "old_start": 10,
+     "old_end": 11,
+     "new_atoms": [
+      {
+       "generic": "וְסוּמְפֹּנְיָה",
+       "states": [
+        [
+         1,
+         "ו",
+         "vocal",
+         null
+        ],
+        [
+         3,
+         "ו",
+         null,
+         "not hazaq"
+        ],
+        [
+         4,
+         "מ",
+         "resting",
+         null
+        ],
+        [
+         5,
+         "פ",
+         null,
+         "not hazaq"
+        ],
+        [
+         6,
+         "נ",
+         "vocal",
+         null
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "book": "Ezra",
+   "chapter": 1,
+   "verse": 8,
+   "mam_text_changed": false,
+   "mam_card": null,
+   "words": [
+    {
+     "old": {
+      "hebrew": [
+       [
+        "לְשֵׁשְׁבַּצַּ֔ר"
+       ]
+      ],
+      "transcriptions": {
+       "sephardic": [
+        [
+         "l",
+         {
+          "kind": "superscript-e"
+         },
+         "·shé·sh",
+         {
+          "kind": "superscript-e"
+         },
+         "·bats·",
+         {
+          "kind": "stressed",
+          "content": [
+           "tsar"
+          ]
+         }
+        ]
+       ],
+       "ashkenazic": [
+        [
+         "l",
+         {
+          "kind": "superscript-e"
+         },
+         "·shé·sh",
+         {
+          "kind": "superscript-e"
+         },
+         "·bats·",
+         {
+          "kind": "stressed",
+          "content": [
+           "tsar"
+          ]
+         }
+        ]
+       ]
+      }
+     },
+     "new": {
+      "hebrew": [
+       [
+        "לְשֵׁשְׁבַּצַּ֔ר"
+       ]
+      ],
+      "transcriptions": {
+       "sephardic": [
+        [
+         "l",
+         {
+          "kind": "superscript-e"
+         },
+         "·shésh·bats·",
+         {
+          "kind": "stressed",
+          "content": [
+           "tsar"
+          ]
+         }
+        ]
+       ],
+       "ashkenazic": [
+        [
+         "l",
+         {
+          "kind": "superscript-e"
+         },
+         "·shésh·bats·",
+         {
+          "kind": "stressed",
+          "content": [
+           "tsar"
+          ]
+         }
+        ]
+       ]
+      }
+     },
+     "causes": [
+      "sidecar"
+     ],
+     "atoms": [
+      {
+       "causes": [
+        "sidecar"
+       ],
+       "address": [
+        [
+         2,
+         0
+        ],
+        90
+       ],
+       "old_atom": "לְשֵׁשְׁבַּצַּר",
+       "new_atom": "לְשֵׁשְׁבַּצַּר",
+       "letters": [
+        {
+         "letter_number": 3,
+         "letter": "ש",
+         "point": "shewa",
+         "old": "vocal",
+         "new": "resting"
+        }
+       ],
+       "marked_by": [
+        "sidecar",
+        "rules"
+       ],
+       "entry": "removed",
+       "reasons": [
+        "Phonetic MAM follows Koren and the Simanim Tanakh in treating this shewa as resting. Avi Kadish suggests that a fully spelled long vowel, sometimes accompanied by meteg, may explain Al-Hatorah’s vocal shewa in several of the Aramaic cases."
+       ]
+      }
+     ]
+    }
+   ],
+   "sd_only": [],
+   "row_edits": [
+    {
+     "old_start": 8,
+     "old_end": 9,
+     "new_rows": [
+      {
+       "hebrew": [
+        [
+         "לְשֵׁשְׁבַּצַּ֔ר"
+        ]
+       ],
+       "transcriptions": {
+        "sephardic": [
+         [
+          "l",
+          {
+           "kind": "superscript-e"
+          },
+          "·shésh·bats·",
+          {
+           "kind": "stressed",
+           "content": [
+            "tsar"
+           ]
+          }
+         ]
+        ],
+        "ashkenazic": [
+         [
+          "l",
+          {
+           "kind": "superscript-e"
+          },
+          "·shésh·bats·",
+          {
+           "kind": "stressed",
+           "content": [
+            "tsar"
+           ]
+          }
+         ]
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "sd_edits": [
+    {
+     "old_start": 7,
+     "old_end": 8,
+     "new_atoms": [
+      {
+       "generic": "לְשֵׁשְׁבַּצַּר",
+       "states": [
+        [
+         1,
+         "ל",
+         "vocal",
+         null
+        ],
+        [
+         3,
+         "ש",
+         "resting",
+         null
+        ],
+        [
+         4,
+         "ב",
+         null,
+         "not hazaq"
+        ],
+        [
+         5,
+         "צ",
+         null,
+         "hazaq"
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "book": "Ezra",
+   "chapter": 1,
+   "verse": 11,
+   "mam_text_changed": false,
+   "mam_card": null,
+   "words": [
+    {
+     "old": {
+      "hebrew": [
+       [
+        "שֵׁשְׁבַּצַּ֗ר"
+       ]
+      ],
+      "transcriptions": {
+       "sephardic": [
+        [
+         "shé·sh",
+         {
+          "kind": "superscript-e"
+         },
+         "·bats·",
+         {
+          "kind": "stressed",
+          "content": [
+           "tsar"
+          ]
+         }
+        ]
+       ],
+       "ashkenazic": [
+        [
+         "shé·sh",
+         {
+          "kind": "superscript-e"
+         },
+         "·bats·",
+         {
+          "kind": "stressed",
+          "content": [
+           "tsar"
+          ]
+         }
+        ]
+       ]
+      }
+     },
+     "new": {
+      "hebrew": [
+       [
+        "שֵׁשְׁבַּצַּ֗ר"
+       ]
+      ],
+      "transcriptions": {
+       "sephardic": [
+        [
+         "shésh·bats·",
+         {
+          "kind": "stressed",
+          "content": [
+           "tsar"
+          ]
+         }
+        ]
+       ],
+       "ashkenazic": [
+        [
+         "shésh·bats·",
+         {
+          "kind": "stressed",
+          "content": [
+           "tsar"
+          ]
+         }
+        ]
+       ]
+      }
+     },
+     "causes": [
+      "sidecar"
+     ],
+     "atoms": [
+      {
+       "causes": [
+        "sidecar"
+       ],
+       "address": [
+        [
+         2,
+         0
+        ],
+        93
+       ],
+       "old_atom": "שֵׁשְׁבַּצַּר",
+       "new_atom": "שֵׁשְׁבַּצַּר",
+       "letters": [
+        {
+         "letter_number": 2,
+         "letter": "ש",
+         "point": "shewa",
+         "old": "vocal",
+         "new": "resting"
+        }
+       ],
+       "marked_by": [
+        "sidecar",
+        "rules"
+       ],
+       "entry": "removed",
+       "reasons": [
+        "Phonetic MAM follows Koren and the Simanim Tanakh in treating this shewa as resting. Avi Kadish suggests that a fully spelled long vowel, sometimes accompanied by meteg, may explain Al-Hatorah’s vocal shewa in several of the Aramaic cases."
+       ]
+      }
+     ]
+    }
+   ],
+   "sd_only": [],
+   "row_edits": [
+    {
+     "old_start": 9,
+     "old_end": 10,
+     "new_rows": [
+      {
+       "hebrew": [
+        [
+         "שֵׁשְׁבַּצַּ֗ר"
+        ]
+       ],
+       "transcriptions": {
+        "sephardic": [
+         [
+          "shésh·bats·",
+          {
+           "kind": "stressed",
+           "content": [
+            "tsar"
+           ]
+          }
+         ]
+        ],
+        "ashkenazic": [
+         [
+          "shésh·bats·",
+          {
+           "kind": "stressed",
+           "content": [
+            "tsar"
+           ]
+          }
+         ]
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "sd_edits": [
+    {
+     "old_start": 6,
+     "old_end": 7,
+     "new_atoms": [
+      {
+       "generic": "שֵׁשְׁבַּצַּר",
+       "states": [
+        [
+         2,
+         "ש",
+         "resting",
+         null
+        ],
+        [
+         3,
+         "ב",
+         null,
+         "not hazaq"
+        ],
+        [
+         4,
+         "צ",
+         null,
+         "hazaq"
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "book": "Ezra",
+   "chapter": 4,
+   "verse": 12,
+   "mam_text_changed": false,
+   "mam_card": null,
+   "words": [
+    {
+     "old": {
+      "hebrew": [
+       [
+        "מָֽרָדְתָּ֤א"
+       ]
+      ],
+      "transcriptions": {
+       "sephardic": [
+        [
+         "ma·ra·d",
+         {
+          "kind": "superscript-e"
+         },
+         "·",
+         {
+          "kind": "stressed",
+          "content": [
+           "ta"
+          ]
+         }
+        ]
+       ],
+       "ashkenazic": [
+        [
+         "mo·ro·d",
+         {
+          "kind": "superscript-e"
+         },
+         "·",
+         {
+          "kind": "stressed",
+          "content": [
+           "to"
+          ]
+         }
+        ]
+       ]
+      }
+     },
+     "new": {
+      "hebrew": [
+       [
+        "מָֽרָדְתָּ֤א"
+       ]
+      ],
+      "transcriptions": {
+       "sephardic": [
+        [
+         "ma·rad·",
+         {
+          "kind": "stressed",
+          "content": [
+           "ta"
+          ]
+         }
+        ]
+       ],
+       "ashkenazic": [
+        [
+         "mo·rod·",
+         {
+          "kind": "stressed",
+          "content": [
+           "to"
+          ]
+         }
+        ]
+       ]
+      }
+     },
+     "causes": [
+      "sidecar"
+     ],
+     "atoms": [
+      {
+       "causes": [
+        "sidecar"
+       ],
+       "address": [
+        [
+         2,
+         0
+        ],
+        121
+       ],
+       "old_atom": "מָֽרָדְתָּא",
+       "new_atom": "מָֽרָדְתָּא",
+       "letters": [
+        {
+         "letter_number": 3,
+         "letter": "ד",
+         "point": "shewa",
+         "old": "vocal",
+         "new": "resting"
+        }
+       ],
+       "marked_by": [
+        "sidecar",
+        "rules"
+       ],
+       "entry": "removed",
+       "reasons": [
+        "Phonetic MAM follows Koren and the Simanim Tanakh in treating this shewa as resting. Avi Kadish suggests that a fully spelled long vowel, sometimes accompanied by meteg, may explain Al-Hatorah’s vocal shewa in several of the Aramaic cases."
+       ]
+      }
+     ]
+    }
+   ],
+   "sd_only": [],
+   "row_edits": [
+    {
+     "old_start": 13,
+     "old_end": 14,
+     "new_rows": [
+      {
+       "hebrew": [
+        [
+         "מָֽרָדְתָּ֤א"
+        ]
+       ],
+       "transcriptions": {
+        "sephardic": [
+         [
+          "ma·rad·",
+          {
+           "kind": "stressed",
+           "content": [
+            "ta"
+           ]
+          }
+         ]
+        ],
+        "ashkenazic": [
+         [
+          "mo·rod·",
+          {
+           "kind": "stressed",
+           "content": [
+            "to"
+           ]
+          }
+         ]
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "sd_edits": [
+    {
+     "old_start": 9,
+     "old_end": 10,
+     "new_atoms": [
+      {
+       "generic": "מָֽרָדְתָּא",
+       "states": [
+        [
+         3,
+         "ד",
+         "resting",
+         null
+        ],
+        [
+         4,
+         "ת",
+         null,
+         "not hazaq"
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
    "book": "Ezra",
    "chapter": 4,
    "verse": 15,
@@ -1872,6 +3492,1030 @@
          "ר",
          "resting",
          null
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "book": "Ezra",
+   "chapter": 5,
+   "verse": 8,
+   "mam_text_changed": false,
+   "mam_card": null,
+   "words": [
+    {
+     "old": {
+      "hebrew": [
+       null,
+       [
+        "מְדִֽינְתָּא֙"
+       ]
+      ],
+      "transcriptions": {
+       "sephardic": [
+        [
+         "m",
+         {
+          "kind": "superscript-e"
+         },
+         "·dí·n",
+         {
+          "kind": "superscript-e"
+         },
+         "·",
+         {
+          "kind": "stressed",
+          "content": [
+           "ta"
+          ]
+         }
+        ],
+        null
+       ],
+       "ashkenazic": [
+        [
+         "m",
+         {
+          "kind": "superscript-e"
+         },
+         "·dí·n",
+         {
+          "kind": "superscript-e"
+         },
+         "·",
+         {
+          "kind": "stressed",
+          "content": [
+           "to"
+          ]
+         }
+        ],
+        null
+       ]
+      }
+     },
+     "new": {
+      "hebrew": [
+       null,
+       [
+        "מְדִֽינְתָּא֙"
+       ]
+      ],
+      "transcriptions": {
+       "sephardic": [
+        [
+         "m",
+         {
+          "kind": "superscript-e"
+         },
+         "·dín·",
+         {
+          "kind": "stressed",
+          "content": [
+           "ta"
+          ]
+         }
+        ],
+        null
+       ],
+       "ashkenazic": [
+        [
+         "m",
+         {
+          "kind": "superscript-e"
+         },
+         "·dín·",
+         {
+          "kind": "stressed",
+          "content": [
+           "to"
+          ]
+         }
+        ],
+        null
+       ]
+      }
+     },
+     "causes": [
+      "sidecar"
+     ],
+     "atoms": [
+      {
+       "causes": [
+        "sidecar"
+       ],
+       "address": [
+        [
+         2,
+         2
+        ],
+        48
+       ],
+       "old_atom": "מְדִֽינְתָּא",
+       "new_atom": "מְדִֽינְתָּא",
+       "letters": [
+        {
+         "letter_number": 4,
+         "letter": "נ",
+         "point": "shewa",
+         "old": "vocal",
+         "new": "resting"
+        }
+       ],
+       "marked_by": [
+        "sidecar",
+        "rules"
+       ],
+       "entry": "removed",
+       "reasons": [
+        "Phonetic MAM follows Koren and the Simanim Tanakh in treating this shewa as resting. Avi Kadish suggests that a fully spelled long vowel, sometimes accompanied by meteg, may explain Al-Hatorah’s vocal shewa in several of the Aramaic cases."
+       ]
+      }
+     ]
+    },
+    {
+     "old": {
+      "hebrew": [
+       null,
+       [
+        "וַעֲבִ֥ידְתָּא"
+       ]
+      ],
+      "transcriptions": {
+       "sephardic": [
+        [
+         "va·‘ă·",
+         {
+          "kind": "stressed",
+          "content": [
+           "ví"
+          ]
+         },
+         "·d",
+         {
+          "kind": "superscript-e"
+         },
+         "·ta"
+        ],
+        null
+       ],
+       "ashkenazic": [
+        [
+         "va·‘ă·",
+         {
+          "kind": "stressed",
+          "content": [
+           "ví"
+          ]
+         },
+         "·d",
+         {
+          "kind": "superscript-e"
+         },
+         "·to"
+        ],
+        null
+       ]
+      }
+     },
+     "new": {
+      "hebrew": [
+       null,
+       [
+        "וַעֲבִ֥ידְתָּא"
+       ]
+      ],
+      "transcriptions": {
+       "sephardic": [
+        [
+         "va·‘ă·",
+         {
+          "kind": "stressed",
+          "content": [
+           "víd"
+          ]
+         },
+         "·ta"
+        ],
+        null
+       ],
+       "ashkenazic": [
+        [
+         "va·‘ă·",
+         {
+          "kind": "stressed",
+          "content": [
+           "víd"
+          ]
+         },
+         "·to"
+        ],
+        null
+       ]
+      }
+     },
+     "causes": [
+      "sidecar"
+     ],
+     "atoms": [
+      {
+       "causes": [
+        "sidecar"
+       ],
+       "address": [
+        [
+         2,
+         2
+        ],
+        155
+       ],
+       "old_atom": "וַעֲבִידְתָּא",
+       "new_atom": "וַעֲבִידְתָּא",
+       "letters": [
+        {
+         "letter_number": 5,
+         "letter": "ד",
+         "point": "shewa",
+         "old": "vocal",
+         "new": "resting"
+        }
+       ],
+       "marked_by": [
+        "sidecar",
+        "rules"
+       ],
+       "entry": "removed",
+       "reasons": [
+        "Phonetic MAM follows Koren and the Simanim Tanakh in treating this shewa as resting. Avi Kadish suggests that a fully spelled long vowel, sometimes accompanied by meteg, may explain Al-Hatorah’s vocal shewa in several of the Aramaic cases."
+       ]
+      }
+     ]
+    }
+   ],
+   "sd_only": [],
+   "row_edits": [
+    {
+     "old_start": 6,
+     "old_end": 7,
+     "new_rows": [
+      {
+       "hebrew": [
+        null,
+        [
+         "מְדִֽינְתָּא֙"
+        ]
+       ],
+       "transcriptions": {
+        "sephardic": [
+         [
+          "m",
+          {
+           "kind": "superscript-e"
+          },
+          "·dín·",
+          {
+           "kind": "stressed",
+           "content": [
+            "ta"
+           ]
+          }
+         ],
+         null
+        ],
+        "ashkenazic": [
+         [
+          "m",
+          {
+           "kind": "superscript-e"
+          },
+          "·dín·",
+          {
+           "kind": "stressed",
+           "content": [
+            "to"
+           ]
+          }
+         ],
+         null
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "old_start": 17,
+     "old_end": 18,
+     "new_rows": [
+      {
+       "hebrew": [
+        null,
+        [
+         "וַעֲבִ֥ידְתָּא"
+        ]
+       ],
+       "transcriptions": {
+        "sephardic": [
+         [
+          "va·‘ă·",
+          {
+           "kind": "stressed",
+           "content": [
+            "víd"
+           ]
+          },
+          "·ta"
+         ],
+         null
+        ],
+        "ashkenazic": [
+         [
+          "va·‘ă·",
+          {
+           "kind": "stressed",
+           "content": [
+            "víd"
+           ]
+          },
+          "·to"
+         ],
+         null
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "sd_edits": [
+    {
+     "old_start": 5,
+     "old_end": 6,
+     "new_atoms": [
+      {
+       "generic": "מְדִֽינְתָּא",
+       "states": [
+        [
+         1,
+         "מ",
+         "vocal",
+         null
+        ],
+        [
+         4,
+         "נ",
+         "resting",
+         null
+        ],
+        [
+         5,
+         "ת",
+         null,
+         "not hazaq"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "old_start": 14,
+     "old_end": 15,
+     "new_atoms": [
+      {
+       "generic": "וַעֲבִידְתָּא",
+       "states": [
+        [
+         5,
+         "ד",
+         "resting",
+         null
+        ],
+        [
+         6,
+         "ת",
+         null,
+         "not hazaq"
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "book": "Ezra",
+   "chapter": 5,
+   "verse": 14,
+   "mam_text_changed": false,
+   "mam_card": null,
+   "words": [
+    {
+     "old": {
+      "hebrew": [
+       [
+        "לְשֵׁשְׁבַּצַּ֣ר"
+       ]
+      ],
+      "transcriptions": {
+       "sephardic": [
+        [
+         "l",
+         {
+          "kind": "superscript-e"
+         },
+         "·shé·sh",
+         {
+          "kind": "superscript-e"
+         },
+         "·bats·",
+         {
+          "kind": "stressed",
+          "content": [
+           "tsar"
+          ]
+         }
+        ]
+       ],
+       "ashkenazic": [
+        [
+         "l",
+         {
+          "kind": "superscript-e"
+         },
+         "·shé·sh",
+         {
+          "kind": "superscript-e"
+         },
+         "·bats·",
+         {
+          "kind": "stressed",
+          "content": [
+           "tsar"
+          ]
+         }
+        ]
+       ]
+      }
+     },
+     "new": {
+      "hebrew": [
+       [
+        "לְשֵׁשְׁבַּצַּ֣ר"
+       ]
+      ],
+      "transcriptions": {
+       "sephardic": [
+        [
+         "l",
+         {
+          "kind": "superscript-e"
+         },
+         "·shésh·bats·",
+         {
+          "kind": "stressed",
+          "content": [
+           "tsar"
+          ]
+         }
+        ]
+       ],
+       "ashkenazic": [
+        [
+         "l",
+         {
+          "kind": "superscript-e"
+         },
+         "·shésh·bats·",
+         {
+          "kind": "stressed",
+          "content": [
+           "tsar"
+          ]
+         }
+        ]
+       ]
+      }
+     },
+     "causes": [
+      "sidecar"
+     ],
+     "atoms": [
+      {
+       "causes": [
+        "sidecar"
+       ],
+       "address": [
+        [
+         2,
+         0
+        ],
+        255
+       ],
+       "old_atom": "לְשֵׁשְׁבַּצַּר",
+       "new_atom": "לְשֵׁשְׁבַּצַּר",
+       "letters": [
+        {
+         "letter_number": 3,
+         "letter": "ש",
+         "point": "shewa",
+         "old": "vocal",
+         "new": "resting"
+        }
+       ],
+       "marked_by": [
+        "sidecar",
+        "rules"
+       ],
+       "entry": "removed",
+       "reasons": [
+        "Phonetic MAM follows Koren and the Simanim Tanakh in treating this shewa as resting. Avi Kadish suggests that a fully spelled long vowel, sometimes accompanied by meteg, may explain Al-Hatorah’s vocal shewa in several of the Aramaic cases."
+       ]
+      }
+     ]
+    }
+   ],
+   "sd_only": [],
+   "row_edits": [
+    {
+     "old_start": 25,
+     "old_end": 26,
+     "new_rows": [
+      {
+       "hebrew": [
+        [
+         "לְשֵׁשְׁבַּצַּ֣ר"
+        ]
+       ],
+       "transcriptions": {
+        "sephardic": [
+         [
+          "l",
+          {
+           "kind": "superscript-e"
+          },
+          "·shésh·bats·",
+          {
+           "kind": "stressed",
+           "content": [
+            "tsar"
+           ]
+          }
+         ]
+        ],
+        "ashkenazic": [
+         [
+          "l",
+          {
+           "kind": "superscript-e"
+          },
+          "·shésh·bats·",
+          {
+           "kind": "stressed",
+           "content": [
+            "tsar"
+           ]
+          }
+         ]
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "sd_edits": [
+    {
+     "old_start": 21,
+     "old_end": 22,
+     "new_atoms": [
+      {
+       "generic": "לְשֵׁשְׁבַּצַּר",
+       "states": [
+        [
+         1,
+         "ל",
+         "vocal",
+         null
+        ],
+        [
+         3,
+         "ש",
+         "resting",
+         null
+        ],
+        [
+         4,
+         "ב",
+         null,
+         "not hazaq"
+        ],
+        [
+         5,
+         "צ",
+         null,
+         "hazaq"
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "book": "Ezra",
+   "chapter": 5,
+   "verse": 16,
+   "mam_text_changed": false,
+   "mam_card": null,
+   "words": [
+    {
+     "old": {
+      "hebrew": [
+       [
+        "שֵׁשְׁבַּצַּ֣ר"
+       ]
+      ],
+      "transcriptions": {
+       "sephardic": [
+        [
+         "shé·sh",
+         {
+          "kind": "superscript-e"
+         },
+         "·bats·",
+         {
+          "kind": "stressed",
+          "content": [
+           "tsar"
+          ]
+         }
+        ]
+       ],
+       "ashkenazic": [
+        [
+         "shé·sh",
+         {
+          "kind": "superscript-e"
+         },
+         "·bats·",
+         {
+          "kind": "stressed",
+          "content": [
+           "tsar"
+          ]
+         }
+        ]
+       ]
+      }
+     },
+     "new": {
+      "hebrew": [
+       [
+        "שֵׁשְׁבַּצַּ֣ר"
+       ]
+      ],
+      "transcriptions": {
+       "sephardic": [
+        [
+         "shésh·bats·",
+         {
+          "kind": "stressed",
+          "content": [
+           "tsar"
+          ]
+         }
+        ]
+       ],
+       "ashkenazic": [
+        [
+         "shésh·bats·",
+         {
+          "kind": "stressed",
+          "content": [
+           "tsar"
+          ]
+         }
+        ]
+       ]
+      }
+     },
+     "causes": [
+      "sidecar"
+     ],
+     "atoms": [
+      {
+       "causes": [
+        "sidecar"
+       ],
+       "address": [
+        [
+         2,
+         0
+        ],
+        10
+       ],
+       "old_atom": "שֵׁשְׁבַּצַּר",
+       "new_atom": "שֵׁשְׁבַּצַּר",
+       "letters": [
+        {
+         "letter_number": 2,
+         "letter": "ש",
+         "point": "shewa",
+         "old": "vocal",
+         "new": "resting"
+        }
+       ],
+       "marked_by": [
+        "sidecar",
+        "rules"
+       ],
+       "entry": "removed",
+       "reasons": [
+        "Phonetic MAM follows Koren and the Simanim Tanakh in treating this shewa as resting. Avi Kadish suggests that a fully spelled long vowel, sometimes accompanied by meteg, may explain Al-Hatorah’s vocal shewa in several of the Aramaic cases."
+       ]
+      }
+     ]
+    }
+   ],
+   "sd_only": [],
+   "row_edits": [
+    {
+     "old_start": 2,
+     "old_end": 3,
+     "new_rows": [
+      {
+       "hebrew": [
+        [
+         "שֵׁשְׁבַּצַּ֣ר"
+        ]
+       ],
+       "transcriptions": {
+        "sephardic": [
+         [
+          "shésh·bats·",
+          {
+           "kind": "stressed",
+           "content": [
+            "tsar"
+           ]
+          }
+         ]
+        ],
+        "ashkenazic": [
+         [
+          "shésh·bats·",
+          {
+           "kind": "stressed",
+           "content": [
+            "tsar"
+           ]
+          }
+         ]
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "sd_edits": [
+    {
+     "old_start": 0,
+     "old_end": 1,
+     "new_atoms": [
+      {
+       "generic": "שֵׁשְׁבַּצַּר",
+       "states": [
+        [
+         2,
+         "ש",
+         "resting",
+         null
+        ],
+        [
+         3,
+         "ב",
+         null,
+         "not hazaq"
+        ],
+        [
+         4,
+         "צ",
+         null,
+         "hazaq"
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "book": "Ezra",
+   "chapter": 6,
+   "verse": 2,
+   "mam_text_changed": false,
+   "mam_card": null,
+   "words": [
+    {
+     "old": {
+      "hebrew": [
+       [
+        "מְדִינְתָּ֖א"
+       ]
+      ],
+      "transcriptions": {
+       "sephardic": [
+        [
+         "m",
+         {
+          "kind": "superscript-e"
+         },
+         "·dí·n",
+         {
+          "kind": "superscript-e"
+         },
+         "·",
+         {
+          "kind": "stressed",
+          "content": [
+           "ta"
+          ]
+         }
+        ]
+       ],
+       "ashkenazic": [
+        [
+         "m",
+         {
+          "kind": "superscript-e"
+         },
+         "·dí·n",
+         {
+          "kind": "superscript-e"
+         },
+         "·",
+         {
+          "kind": "stressed",
+          "content": [
+           "to"
+          ]
+         }
+        ]
+       ]
+      }
+     },
+     "new": {
+      "hebrew": [
+       [
+        "מְדִינְתָּ֖א"
+       ]
+      ],
+      "transcriptions": {
+       "sephardic": [
+        [
+         "m",
+         {
+          "kind": "superscript-e"
+         },
+         "·dín·",
+         {
+          "kind": "stressed",
+          "content": [
+           "ta"
+          ]
+         }
+        ]
+       ],
+       "ashkenazic": [
+        [
+         "m",
+         {
+          "kind": "superscript-e"
+         },
+         "·dín·",
+         {
+          "kind": "stressed",
+          "content": [
+           "to"
+          ]
+         }
+        ]
+       ]
+      }
+     },
+     "causes": [
+      "sidecar"
+     ],
+     "atoms": [
+      {
+       "causes": [
+        "sidecar"
+       ],
+       "address": [
+        [
+         2,
+         3,
+         "tmpl_params",
+         "1"
+        ],
+        0
+       ],
+       "old_atom": "מְדִינְתָּא",
+       "new_atom": "מְדִינְתָּא",
+       "letters": [
+        {
+         "letter_number": 4,
+         "letter": "נ",
+         "point": "shewa",
+         "old": "vocal",
+         "new": "resting"
+        }
+       ],
+       "marked_by": [
+        "sidecar",
+        "rules"
+       ],
+       "entry": "removed",
+       "reasons": [
+        "Phonetic MAM follows Koren and the Simanim Tanakh in treating this shewa as resting. Avi Kadish suggests that a fully spelled long vowel, sometimes accompanied by meteg, may explain Al-Hatorah’s vocal shewa in several of the Aramaic cases."
+       ]
+      }
+     ]
+    }
+   ],
+   "sd_only": [],
+   "row_edits": [
+    {
+     "old_start": 5,
+     "old_end": 6,
+     "new_rows": [
+      {
+       "hebrew": [
+        [
+         "מְדִינְתָּ֖א"
+        ]
+       ],
+       "transcriptions": {
+        "sephardic": [
+         [
+          "m",
+          {
+           "kind": "superscript-e"
+          },
+          "·dín·",
+          {
+           "kind": "stressed",
+           "content": [
+            "ta"
+           ]
+          }
+         ]
+        ],
+        "ashkenazic": [
+         [
+          "m",
+          {
+           "kind": "superscript-e"
+          },
+          "·dín·",
+          {
+           "kind": "stressed",
+           "content": [
+            "to"
+           ]
+          }
+         ]
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "sd_edits": [
+    {
+     "old_start": 5,
+     "old_end": 6,
+     "new_atoms": [
+      {
+       "generic": "מְדִינְתָּא",
+       "states": [
+        [
+         1,
+         "מ",
+         "vocal",
+         null
+        ],
+        [
+         4,
+         "נ",
+         "resting",
+         null
+        ],
+        [
+         5,
+         "ת",
+         null,
+         "not hazaq"
         ]
        ]
       }

@@ -299,6 +299,7 @@ DEFAULT_SIZE = 30
 _SITE = "../gh-pages"
 _REPO_URL = "https://github.com/bdenckla/MAM-basics/tree/main"
 _SIDECAR_URL = f"{_REPO_URL}/Sheva-dagesh-sidecar"
+ISSUE_400 = "issue-400"
 _STYLE = "style.css"
 # The folder of the published site, gh-pages/, that holds the static pages of chosen sites,
 # and the site's root as those pages see it.
@@ -589,6 +590,10 @@ _ADJUSTMENTS = {
         " vocal. By decision 304-5 A of 2026-12-18 the entry left the sidecar, whose rules"
         " give a resting shewa here."
     ),
+    ISSUE_400: (
+        "For MAM-basics #400, the sidecar gives the shewa before the dagesh qal in this"
+        " atom as resting, following Koren and the Simanim Tanakh."
+    ),
     "decision-319-2": (
         "The check chose no site here. Codex found the edition’s marks on a tile of the"
         " atom, without being told the sidecar’s, in a later check of qamats size, and Ben"
@@ -804,10 +809,8 @@ def _check(site, output_dir):
     if cannot_find and site["placement"] != "wrong":
         raise ValueError(f"Codex cannot find a letter it found well placed: {key}")
     # Decision 301-2 A's site has no crop, which would show what Koren has there.  A row at
-    # one of the letters where the qamats template's variants differ has a crop whatever
-    # its outcome, so that the results page can show the edition's qamats.
-    cropped_pattern = site["qamats_pattern"] in ("follows", "against")
-    if (site["outcome"] in _NO_CROP and not cropped_pattern) or site[
+    # letter shown on the comparison's results page or the #400 subset page keeps its crop.
+    if (site["outcome"] in _NO_CROP and not crop_on_agreement(site)) or site[
         "adjustment"
     ] == "decision-301-2":
         wants_crop = False
@@ -1125,6 +1128,13 @@ def _next_has_dagesh_qal(site):
         cluster[0] in sds.BGDKPT
         and sds.DAGESH in cluster
         and sds.DAGESH_XAZAQ not in cluster
+    )
+
+
+def crop_on_agreement(site):
+    """Keep crops for the qamats results and the #400 shewa subset after agreement."""
+    return site["qamats_pattern"] in ("follows", "against") or (
+        site["adjustment"] == ISSUE_400 and _SUBSETS["shewa-before-dagesh-qal"][3](site)
     )
 
 
@@ -1611,7 +1621,6 @@ _SUBSET_UNSHOWN = (
     "notes",
     "doc_note",
     "weinberg_1968",
-    "adjustment",
     "differs_because",
     "undetermined_because",
     "incomparable_because",
@@ -1640,6 +1649,10 @@ def _subset_groups(sites):
                 raise ValueError(
                     f"{site['id']}: a static page does not show its {field}"
                 )
+        if site["adjustment"] not in (None, ISSUE_400):
+            raise ValueError(
+                f"{site['id']}: a static page has no note for its adjustment"
+            )
         if site["crop"] is None or site["edition_has"] is None:
             raise ValueError(f"{site['id']}: a static page shows only cropped sites")
         groups.setdefault(_letter_key(site), []).append(site)
@@ -1744,6 +1757,13 @@ def _subset_document(subset, sites, folder, generated_comment):
     bar = "A red bar above a crop marks the site’s letter"
     if any(_CROP_NOTES[s["placement"]] is not None for s in sites):
         bar += ", except where a note under the verse says otherwise"
+    adjustment_note = ""
+    if any(site["adjustment"] == ISSUE_400 for site in sites):
+        adjustment_note = (
+            " The sidecar follows Avi Kadish’s recommendation in"
+            ' <a href="https://github.com/bdenckla/MAM-basics/issues/400">MAM-basics #400</a>'
+            " at the letters whose shewas changed to resting."
+        )
     study = f"{_REPO_URL}/{DIRECTORY}"
     return f"""<!doctype html>
 <!-- {escape(generated_comment)} -->
@@ -1773,7 +1793,7 @@ since a site is one letter of one of MAM’s atoms, in one edition. Each row sho
 edition’s crop of its scan, labelled with the edition and the scan’s page and line, above
 MAM’s atom, scaled so that their letters stand as high as each other’s, and under the atom
 its letters alone, with a shewa only where the sidecar has a vocal shewa and a dagesh only
-where it has a dagesh ḥazaq. {escape(bar)}.{_subset_qamats(sites)} {_subset_marks(sites)}
+where it has a dagesh ḥazaq. {escape(bar)}.{_subset_qamats(sites)} {_subset_marks(sites)}{adjustment_note}
 The whole comparison, with all its sites, is in MAM-basics’ study folder
 <a href="{study}">{DIRECTORY}/</a>, whose page opens from a clone; there the address
 <code>index.html{escape(query)}</code> shows these sites, one row for each.</p>

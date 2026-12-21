@@ -209,11 +209,10 @@ same notation and 3 dagesh sites, so none of them has a crop; a site found by re
 outcome wanted one would raise, since the locator's box is off its atom. The 3 sites of
 ``sidecar-changes-311/outcomes.json`` agree in the same notation once the sidecar's change is
 applied, so their crops leave ``img/``. The rows at the 12 letters of
-``qamats-variants-319/outcomes.json``, whose ``qamats_pattern`` is follows or against, are the
-one exception to the rule of agreement: each keeps or gets a crop whatever its outcome
-(``CROPPED_PATTERNS``): Koren's 6 new rows by 319-2 A, "with crops", and the 6 rows that the
-record turns to the dalet variant, which keep theirs, so that the results page can show each
-edition's qamats beside MAM's two variants. A new row's crop is cut from its box in the
+``qamats-variants-319/outcomes.json``, whose ``qamats_pattern`` is follows or against, keep or
+get crops whatever their outcome so the results page can show each edition's qamats beside
+MAM's two variants. The #400 rows whose shewa now agrees keep their crops for the static
+shewa-before-dagesh-qal page. A new row's crop is cut from its box in the
 check's run, whose page gives the em, with a red bar over the site's letter, since Codex's
 tile there was that box. The row of ``qamats-size-320-4/outcomes.json`` differs, so it has a
 crop, cut from the box of its site's row, with a red bar over the letter of the qamats, where
@@ -318,7 +317,11 @@ DECISION_296_6 = "decision-296-6"
 # sidecar-changes-311/outcomes.json names it, and the adjustment it gives the atom's rows.
 DECISION_282_2 = "decision-282-2"
 DECISION_304_5 = "decision-304-5"
-SIDECAR_CHANGED_BY = {"282-2 B": DECISION_282_2, "304-5 A": DECISION_304_5}
+SIDECAR_CHANGED_BY = {
+    "282-2 B": DECISION_282_2,
+    "304-5 A": DECISION_304_5,
+    "MAM-basics #400": page.ISSUE_400,
+}
 QAMATS_REFRESH = "qamats-refresh"
 # Decision 319-2 A: a row that qamats-variants-319/outcomes.json adds.
 DECISION_319_2 = "decision-319-2"
@@ -541,12 +544,10 @@ WEINBERG_FIRST_PAGE = 151
 # notes cite him.
 WEINBERG_CITED = "Weinberg 1968, "
 WEINBERG_HEBREW = "ויינברג"
-# The rows whose crop stays, or is cut, whatever their outcome: those at the 12 letters.
-CROPPED_PATTERNS = (FOLLOWS, AGAINST)
 SIDECAR_CHANGES = "sidecar-changes-311/outcomes.json"
-# The one kind of change to the sidecar that this exporter applies: the atom's entry left
-# the sidecar, so that SDS's rules give its distinctions.
+# The atom takes its distinctions from the rules after deletion, or from the edited entry.
 ENTRY_DELETED = "entry deleted"
+ENTRY_EDITED = "entry edited"
 # The sites where Codex could not find the letter, after the fifth later record, the
 # sixth, the seventh, the ninth and the tenth.
 CANNOT_FIND_AFTER_KOREN_QERE = 68
@@ -1197,12 +1198,12 @@ def _apply_qamats_304(rows_by_key, folder):
 
 def _had_crop(row):
     """The crop a row has by the rule that ``_write_crops`` and the page keep: none at
-    agreement in the same notation, except at the 12 letters of the twelfth record
-    (``CROPPED_PATTERNS``), and none at the site that decision 301-2 A makes incomparable,
+    agreement in the same notation except for the results and subset pages, and
+    none at the site that decision 301-2 A makes incomparable,
     where the locator did not place the atom, or where Codex could not find the letter.
     """
     if (
-        (row["outcome"] in NO_CROP and row["qamats_pattern"] not in CROPPED_PATTERNS)
+        (row["outcome"] in NO_CROP and not page.crop_on_agreement(row))
         or row["adjustment"] == DECISION_301_2
         or row["placement"] == NOT_PLACED
         or row["undetermined_because"] == CANNOT_FIND
@@ -1432,8 +1433,9 @@ def _apply_sidecar_changes(rows_by_key, sites, live):
     Each line is a site: the decision behind the change, and the site's state before it
     and after.  The row takes the atom with the live sidecar's distinctions, which must be
     the line's, and its mark there; the outcome is worked out again from the edition's
-    mark, which does not change.  This exporter applies only a change that deleted the
-    atom's entry at a site with unchanged MAM text and no earlier adjustment. The
+    mark, which does not change. At an atom with unchanged MAM text and no earlier
+    adjustment, the exporter applies deletion of an entry or the change of one
+    shewa to resting in an entry with other distinctions (MAM-basics #400). The
     refreshes that also change MAM text are applied after the qamats judgments, in
     _apply_qamats_refreshes."""
     record = SIDECAR_CHANGES
@@ -1456,7 +1458,12 @@ def _apply_sidecar_changes(rows_by_key, sites, live):
         _expect(row, "differs_because", None, record)
         if site["decision"] not in SIDECAR_CHANGED_BY:
             raise ValueError(f"{record}: {key}: unknown decision {site['decision']!r}")
-        if site["change"] != ENTRY_DELETED:
+        adjustment = SIDECAR_CHANGED_BY[site["decision"]]
+        change = site["change"]
+        if change != ENTRY_DELETED and (change, adjustment) != (
+            ENTRY_EDITED,
+            page.ISSUE_400,
+        ):
             raise ValueError(f"{record}: {key}: unknown change {site['change']!r}")
         before, after = site["before"], site["after"]
         for field in ("sidecar_word", "sidecar_has", "edition_has", "outcome"):
@@ -1464,23 +1471,26 @@ def _apply_sidecar_changes(rows_by_key, sites, live):
         if row["edition_has"] is None:
             raise ValueError(f"{record}: {key}: a site with no mark of the edition's")
         if site["entry"]["form"] != before["sidecar_word"]:
-            raise ValueError(
-                f"{record}: {key}: the deleted entry is not the atom before"
-            )
+            raise ValueError(f"{record}: {key}: the old entry is not the atom before")
         if after["sidecar_word"] != live[key]:
             raise ValueError(
                 f"{record}: {key}: the live sidecar has {live[key]!r} at the atom, not"
                 f" {after['sidecar_word']!r}"
             )
-        if after["sidecar_word"] != sds.apply_rules(row["word"]):
-            raise ValueError(f"{record}: {key}: an entry is still at the atom")
+        by_rules = after["sidecar_word"] == sds.apply_rules(row["word"])
+        if by_rules != (change == ENTRY_DELETED):
+            raise ValueError(
+                f"{record}: {key}: the form's rules disagree with {change}"
+            )
+        if adjustment == page.ISSUE_400:
+            _check_resting_shewa_edit(site, key)
         row["sidecar_word"] = after["sidecar_word"]
         row["sidecar_has"] = _sidecar_mark(row)
         _expect(row, "sidecar_has", after["sidecar_has"], record)
         outcome = _mark_outcome(row, row["edition_has"])
         if outcome != after["outcome"]:
             raise ValueError(f"{record}: {key}: outcome {outcome!r}, not the record's")
-        row.update(outcome=outcome, adjustment=SIDECAR_CHANGED_BY[site["decision"]])
+        row.update(outcome=outcome, adjustment=adjustment)
         listed.add(key)
     for key, word in live.items():
         row = rows_by_key[key]
@@ -1491,6 +1501,19 @@ def _apply_sidecar_changes(rows_by_key, sites, live):
                 f" and {record} has no line for it; add one, with the decision that"
                 " changed the sidecar"
             )
+
+
+def _check_resting_shewa_edit(site, key):
+    """Check that #400 changes only the named shewa, including on another row of the atom."""
+    clusters = sds.clusters(site["before"]["sidecar_word"])
+    index = site["changed_letter_number"] - 1
+    if not 0 <= index < len(clusters) or sds.SHEVA_NA not in clusters[index]:
+        raise ValueError(
+            f"{SIDECAR_CHANGES}: {key}: no vocal shewa at the changed letter"
+        )
+    clusters[index] = clusters[index].replace(sds.SHEVA_NA, sds.SHEVA)
+    if "".join(clusters) != site["after"]["sidecar_word"]:
+        raise ValueError(f"{SIDECAR_CHANGES}: {key}: expected just one shewa to rest")
 
 
 def _variant_key(source, path):
@@ -2832,8 +2855,7 @@ def _write_crops(rows, img_dir, folder):
         row["crop"] = None
         if row["_place"] is None:
             continue
-        # The rows at the twelfth record's 12 letters have a crop whatever their outcome.
-        if row["outcome"] in NO_CROP and row["qamats_pattern"] not in CROPPED_PATTERNS:
+        if row["outcome"] in NO_CROP and not page.crop_on_agreement(row):
             continue
         if row["outcome"] == INCOMPARABLE:
             if row["adjustment"] not in INCOMPARABLE_BY:
@@ -3191,6 +3213,11 @@ VOCABULARY = {
             "decision 304-5 A of 2026-12-18: first recorded as differing, with the vocal"
             " shewa that the sidecar's entry for the atom gave; the entry has since left"
             " the sidecar, whose rules give a resting shewa"
+            " (sidecar-changes-311/outcomes.json)"
+        ),
+        page.ISSUE_400: (
+            "for MAM-basics #400, the sidecar gives the shewa before the dagesh qal"
+            " in this atom as resting, following Koren and the Simanim Tanakh"
             " (sidecar-changes-311/outcomes.json)"
         ),
         QAMATS_REFRESH: (
