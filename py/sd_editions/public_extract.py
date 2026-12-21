@@ -232,6 +232,7 @@ from mb_cmn import template_names
 from mb_cmn import uni_denorm
 from phonetic_mam import sds
 from sd_editions import comparison_page as page
+from sd_editions import paired_observations
 from sd_editions import pilot
 from sd_editions import sample
 from sd_editions import word_locator
@@ -2921,9 +2922,8 @@ def _placements(folder):
     return runs
 
 
-def _with_places(rows, folder):
+def _with_places(rows, runs):
     """Each row's line and the locator's word record for its crop, or None."""
-    runs = _placements(folder)
     for row in rows:
         if row["adjustment"] == EZRA_ANALOGUE:
             row["_place"] = None
@@ -3685,7 +3685,8 @@ def export():
     if len(rows) != sum(ROWS_BY_EDITION.values()):
         raise ValueError(f"{len(rows)} rows")
     accented = _accented_atoms(rows)
-    _with_places(rows, folder)
+    runs = _placements(folder)
+    _with_places(rows, runs)
     _apply_crop_corrections(rows_by_key)
     site_root = paths.repo_root() / "gh-pages"
     study = site_root / page.DIRECTORY
@@ -3694,11 +3695,25 @@ def export():
         if row["crop"] != _had_crop(row):
             raise ValueError(f"{row['id']}: the crop {row['crop']!r} breaks its rule")
     rows.sort(key=_order)
+    words = {word["id"]: word for word in _load(folder, "sample.json")["words"]}
+    scan_checks = _load(
+        paths.repo_root() / "sheva-dagesh-editions", "paired-scan-checks.json"
+    )["observations"]
+    companions = paired_observations.derive(rows, words, runs[FULL_RUN], scan_checks)
     doc = provenance.with_json_provenance(
         {
             "description": DESCRIPTION,
             "vocabulary": VOCABULARY,
             "sites": [{k: row[k] for k in FIELDS} for row in rows],
+            "paired_observations_description": (
+                "Counterparts at the sites in this extract, joined by book, chapter, "
+                "verse, atom, letter number and mark. The paired page includes both "
+                "Koren and the Simanim Tanakh at every atom and the Simanim Tiqqun "
+                "where it has a site in the check. Evidence 'scan' gives a mark "
+                "checked on its printed source, 'software' a mark measured in the "
+                "full run, and 'unavailable' the reason a comparison is unavailable."
+            ),
+            "paired_observations": companions,
         },
         __file__,
     )
@@ -3723,6 +3738,7 @@ def export():
     )
     return {
         "sites": len(rows),
+        "paired observations": len(companions),
         "crops": crops,
         "extract": str(target),
         "page": rendered,

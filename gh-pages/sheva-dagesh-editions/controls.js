@@ -119,14 +119,15 @@ function rank(key) {
 }
 const outcomeRank = rank("outcome");
 const editionRank = rank("edition");
+function matchingRank(row, rankSite) {
+    const sites = rowSites.get(row);
+    const matching = sites.filter(site => passes(site, null));
+    return Math.min(...(matching.length ? matching : sites).map(rankSite));
+}
 const sortKeys = {
     verse: () => 0,
-    edition: row => editionRank(rowSites.get(row)[0]),
-    outcome: row => {
-        const sites = rowSites.get(row);
-        const matching = sites.filter(site => passes(site, null));
-        return Math.min(...(matching.length ? matching : sites).map(outcomeRank));
-    },
+    edition: row => matchingRank(row, editionRank),
+    outcome: row => matchingRank(row, outcomeRank),
     letters: row => row.dataset.letters,
 };
 const sort = document.querySelector("#sort");

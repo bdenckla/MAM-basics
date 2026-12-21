@@ -9,8 +9,8 @@ in one edition. At each site, Codex found the edition's mark on its scan, withou
 the sidecar's. Of the 1,602, 1,521 stay in the comparison: a dot in a vav is not compared,
 by Ben's decision 306-1 A, below. Ben added 6 Koren sites by hand, by his decision 319-2 A,
 below, and by his decisions 320-3 A and 320-4 A, below, 1 row compares qamats size. Ben
-also added 21 shewa sites in the eight analogues of Ezra 4:15, so the comparison has
-1,549 sites. The sidecar's side is the
+also added 21 shewa sites in the eight analogues of Ezra 4:15. These make up the 1,549
+sites in the original comparison. The sidecar's side is the
 sidecar as it is now, by his decision 311-1 A, below. At Ezra 5:8, the outcome
 “Agree to Disagree” records a retained difference with the Simanim Tanakh.
 
@@ -29,11 +29,36 @@ Ezra rows.
 
 | File | What it is |
 |---|---|
-| [`index.html`](../gh-pages/sheva-dagesh-editions/index.html) | The comparison table groups sites by atom and edition. The URL records the active filters, search, sort order and image setting. The introduction lists the names and values, including the Pattern filter for a shewa on resh in the name Darius. The introduction and site counts start closed. The Outcome column gives the Weinberg annotations and a disclosure for each relevant MAM documentation note. The page works on GitHub Pages or offline from a clone. |
+| [`index.html`](../gh-pages/sheva-dagesh-editions/index.html) | The comparison table puts all editions' observations at a MAM atom in one row. The URL records the active filters, search, sort order and image setting. The introduction lists the names and values, including the Pattern filter for a shewa on resh in the name Darius. The introduction and site counts start closed. The Outcome column gives the Weinberg annotations and a disclosure for each relevant MAM documentation note. The page works on GitHub Pages or offline from a clone. |
 | [`qamats-variants.html`](../gh-pages/sheva-dagesh-editions/qamats-variants.html) | Results for the letters where the two variants of MAM's qamats template differ in the compared shewa, grouped by the edition's pattern, and for the rows that compare both variants. Each row shows its crop above the variants, with the same letter height. |
 | [`sites.json`](../gh-pages/sheva-dagesh-editions/sites.json) | The extract: one row for each site, with the sixteen later records that change the check applied. Its `description` and `vocabulary` say what each field holds. Its `sidecar_word` is the atom with the sidecar's distinctions, in the sidecar's own notation, for the letters that the page shows under each atom. Where MAM's data holds the atom in its qamats template, `qamats_variants` gives both variants, `qamats_atom` the variant or variants that the row compares, and `qamats_pattern` whether that is the edition's pattern. A few rows have `notes`, which say how the row is like others or what MAM's documentation note at its atom says. `doc_note` gives MAM's documentation note at the row's atom where the thirteenth later record judges that it bears on the row's letter, on the shewa or the dagesh there, on the vowel before it or, at a row that compares a qamats, on that qamats. A row whose `mark` is `qamats` compares the size of a qamats, MAM's data's, in `sidecar_has`, against the edition's. `weinberg_1968` says what Werner Weinberg's article “The Qamāṣ Qāṭān Structures” (1968) says of the row's letter, with the article's section or note and printed page, where the fourteenth later record finds that the article bears on the letter and the row gives no documentation note that cites it. |
 | [`img/`](../gh-pages/sheva-dagesh-editions/img/) | 469 crops of the scans, JPEG at quality 90. There is one at each site whose outcome is not agreement in the same notation, and at each site at the 12 letters where the qamats template's variants differ, where the atom and letter have been located. The export also keeps crops where the sidecar's shewa changed to resting before a dagesh qal for MAM-basics #400. A red bar marks the site's letter in checked crops. Koren's marginal qere crops are trimmed so they display at approximately the body type's size. |
 | [`controls.js`](../gh-pages/sheva-dagesh-editions/controls.js), [`style.css`](../gh-pages/sheva-dagesh-editions/style.css) | The page's controls and stylesheet, authored by hand after `gh-pages/stress-helpers/`'s. |
+| [`paired-scan-checks.json`](paired-scan-checks.json) | Counterpart marks inspected on the scans on 2026-12-21, including the 24 Koren Darius shewas outside the original selection. Each record identifies the full-check site and scan location. |
+
+## Paired coverage
+
+On 2026-12-21 Ben asked for Koren and the Simanim Tanakh to cover the same atoms, so that
+a difference in one edition can be inspected alongside what the other prints. The page
+groups Koren's two printed atoms at 1 Chronicles 7:18 under MAM's single atom address.
+The Simanim Tiqqun appears at sites covered by its scans in the check.
+
+The full machine run took every sidecar entry and included every varika site. The
+selection for the original comparison operated by site in each edition. It took
+apparent differences, uncertain sites and specified special cases, plus 600 other sites
+at random. Most machine agreements stayed in the full-run records. All 25 Simanim Tanakh
+Darius shewas were selected as differences, and Koren's one selected agreement was the
+random sample's Ezra 5:6. The additional scan check found vocal shewa in Koren at the
+other 24.
+
+The export keeps the original comparison in `sites` and supplies missing edition
+observations at its atoms in `paired_observations`. Each counterpart records either a
+mark checked on the scan, a definite measurement from the full run, or the reason that a
+comparison is unavailable. At the dagesh sites the paired check gives the presence of
+the dot in Koren, which uses one size. At 2 Kings 4:16 and 4:23 the dot is in Koren's
+pointed marginal qere. When a row meets a filter through one edition, the other
+editions' observations stay visible. The menus count matching sites, and the summary
+counts checked comparisons.
 
 With images hidden, the edition's observations stand above MAM's atom. The highlighted
 letter carries the observed point where the edition has a vocal shewa, a dagesh ḥazaq,

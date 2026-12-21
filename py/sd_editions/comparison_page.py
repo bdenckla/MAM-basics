@@ -281,6 +281,7 @@ from PIL import Image
 from mb_cmn import bib_locales, uni_denorm
 from mb_misc.osis_book_abbrevs import BOOK_ABBREVS
 from phonetic_mam import sds
+from sd_editions import paired_observations
 
 DIRECTORY = "sheva-dagesh-editions"
 SITES_FILE = "sites.json"
@@ -335,6 +336,7 @@ _MARK_NAMES = {
     "no shewa": "no shewa",
     "hazaq": "dagesh ḥazaq",
     "qal": "dagesh qal",
+    "dagesh": "dagesh (one size)",
     "no dagesh": "no dagesh",
     "qamats gadol": "qamats gadol",
     "qamats qatan": "qamats qatan",
@@ -360,6 +362,7 @@ _EDITION_SD_POINTS = {
     "no shewa": "",
     "hazaq": sds.DAGESH,
     "qal": "",
+    "dagesh": sds.DAGESH,
     "no dagesh": "",
 }
 # The points of the two sizes of qamats, by which MAM's data has them.
@@ -437,6 +440,11 @@ _OUTCOME_MENU_LABELS = {
     "different": "Agrees, different notation (ḥataf)",
     "differs-qamats": "Differs: codetermined by qamats",
     "differs-patah": "Differs: determined by pataḥ",
+}
+_PAIRED_OUTCOMES = {
+    paired_observations.SCAN: ("scan-observation", "Mark checked on scan"),
+    paired_observations.SOFTWARE: ("measured", "Measured by software"),
+    paired_observations.UNAVAILABLE: ("unavailable", "Comparison unavailable"),
 }
 # The decisions that give a row its differs_because, in the extract's flagged_by.  Decision
 # 304-4 C's flag goes with its adjustment; those of decisions 307-5 C, 307-6 A and 320-2 A
@@ -903,6 +911,8 @@ def _verse_href(site, site_root):
 
 def _location(site):
     """The scan, page and line, under the verse."""
+    if site["scan"] is None:
+        return ""
     scan = escape(site["scan"], quote=True)
     if site["printed_page"] is not None:
         where = f"p. {site['printed_page']}"
@@ -915,6 +925,8 @@ def _location(site):
 
 def _outcome(site):
     """The site's key in the Outcome menu and its full label in the row."""
+    if site["outcome"] is None:
+        return _PAIRED_OUTCOMES[site["evidence"]]
     if site["differs_because"] is not None:
         key, label, _ = _DIFFERS_BECAUSE[site["differs_because"]]
     else:
@@ -1085,6 +1097,16 @@ def _mam_word(atom):
 def _site_outcome(site, *, variant_page=False):
     """The outcome, remarks and annotations for an individual site."""
     _, outcome_label = _outcome(site)
+    evidence = site.get("evidence")
+    if evidence is not None:
+        note = site.get("reason")
+        if evidence == paired_observations.SCAN and site["outcome"] is not None:
+            note = "Checked on the scan in the paired comparison."
+        elif site["paired_variant_unknown"] and site["edition_has"] is not None:
+            note = "The edition’s qamats variant has yet to be checked."
+        return f"<strong>{escape(outcome_label)}</strong>" + (
+            f"<p>{escape(note)}</p>" if note else ""
+        )
     _, column, short = _EDITIONS[site["edition"]]
     note_edition = column if site["edition"] == "koren" else short
     if site["crop"] is not None:
@@ -1133,10 +1155,6 @@ def _site_outcome(site, *, variant_page=False):
     return f"<strong>{escape(outcome_label)}</strong>" + "".join(paragraphs)
 
 
-def _letter_label(site):
-    return f'<small class="letter-label">Letter {site["letter_number"]}</small>'
-
-
 def _verse_link(site):
     return (
         f'<a href="{escape(_verse_href(site, _SITE), quote=True)}">'
@@ -1146,16 +1164,7 @@ def _verse_link(site):
 
 def _verse_cell(group):
     site = group[0]
-    verse = f'<div class="reference">{_verse_link(site)}'
-    locations = [_location(s) for s in group]
-    shared_location = len(set(locations)) == 1
-    if shared_location:
-        verse += f"<br>{locations[0]}"
-    verse += "</div>"
-    for index, (s, location) in enumerate(zip(group, locations)):
-        if not shared_location:
-            verse += f'<div data-site="{index}">{_letter_label(s)}{location}</div>'
-    return f'<th scope="row">{verse}</th>'
+    return f'<th scope="row"><div class="reference">{_verse_link(site)}</div></th>'
 
 
 def _variant_details(site):
@@ -1233,6 +1242,7 @@ def _darius_shewa(site):
         site["mark"] == "shewa"
         and letters in (name, "ל" + name, "ו" + name)
         and site["letter_number"] == len(letters) - len(name) + 2
+        and (site["book"], site["chapter"], site["verse"]) != ("Ezra", 10, 16)
     )
 
 
@@ -1264,11 +1274,17 @@ def _row(group, order, accented):
     stacked = "".join(_edition_site(s, i) for i, s in enumerate(group))
     outcomes = []
     for index, s in enumerate(group):
-        label = _letter_label(s) if len(group) > 1 else ""
-        outcomes.append(f'<div data-site="{index}">{label}{_site_outcome(s)}</div>')
+        edition = _EDITIONS[s["edition"]][1]
+        label = f'<small class="letter-label">{escape(edition)}, letter {s["letter_number"]}</small>'
+        location = _location(s)
+        location = f"<div>{location}</div>" if location else ""
+        outcomes.append(
+            f'<div data-site="{index}">{label}{_site_outcome(s)}{location}</div>'
+        )
+    mam = _mam_display([s for s in group if "evidence" not in s], accented)
     return (
         f'<tr data-order="{order}" data-letters="{letters}">'
-        f'<td class="stacked" dir="rtl">{stacked}{_mam_display(group, accented)}</td>'
+        f'<td class="stacked" dir="rtl">{stacked}{mam}</td>'
         f'{_verse_cell(group)}<td class="outcome">{"".join(outcomes)}</td></tr>'
     )
 
@@ -1304,7 +1320,7 @@ def _outcome_choices():
                 (kind, _OUTCOME_MENU_LABELS[kind])
                 for kind, _, _ in _DIFFERS_BECAUSE.values()
             )
-    return choices
+    return choices + list(_PAIRED_OUTCOMES.values())
 
 
 def _menu_specs():
@@ -1352,7 +1368,11 @@ def _menu_specs():
             "Qamats pattern",
             "All sites",
             list(_QAMATS_PATTERNS.values()),
-            lambda s: _QAMATS_PATTERNS[s["qamats_pattern"]][0],
+            lambda s: (
+                None
+                if s.get("paired_variant_unknown")
+                else _QAMATS_PATTERNS[s["qamats_pattern"]][0]
+            ),
         ),
         (
             "atom-pattern",
@@ -1518,7 +1538,7 @@ def _variant_letters(sites):
     }
 
 
-def _intro(sites, crops):
+def _intro(sites, companions, crops):
     sidecar = f'<a href="{_SIDECAR_URL}">Sheva-dagesh sidecar</a>'
     letters = len(_variant_letters(sites))
     added = sum(1 for s in sites if s["adjustment"] == "decision-319-2")
@@ -1538,20 +1558,28 @@ def _intro(sites, crops):
     qamats = _and_list(
         [f"{_reference(s)} in {_EDITIONS[s['edition']][0]}" for s in qamats_rows]
     )
+    status = Counter(s["evidence"] for s in companions)
     return f"""<p>The {sidecar} records which shewa marks of MAM’s text are vocal and which
 dagesh marks are dagesh ḥazaq, based on Al-Hatorah Mikraot Gedolot. Three printed editions
 distinguish them too. Koren, the Simanim Tanakh and the Simanim Tiqqun have a larger mark for
 a vocal shewa than for a resting one, and the two Simanim editions have a larger dagesh for a
-dagesh ḥazaq than for a dagesh qal. This table compares MAM’s data with the three editions at
-{len(sites):,} sites: at a shewa or a dagesh, the sidecar’s distinctions, and at a qamats, as a
-paragraph below says, the size of MAM’s data’s qamats. A site is one letter of one of MAM’s
-atoms, in one edition. Each row covers one atom in one edition and includes every site at
-that atom in that edition. Menu counts are by site. A row appears when a site in it meets
-all the selected filters. The table shows each atom with its points and accents, and under it
+dagesh ḥazaq than for a dagesh qal. Each row brings the printed editions together at one
+MAM atom. Koren and the Simanim Tanakh cover the same rows, and the Simanim Tiqqun appears
+at sites covered by its scans in the check. A site is one letter and mark in one edition. Menu
+counts are by site. A row appears when a site in it meets all the selected filters,
+and the other editions’ observations stay visible for comparison.
+The table shows each atom with its points and accents, and under it
 the atom’s letters alone,
 with a shewa only where the sidecar has a vocal shewa and a dagesh only where it has a
 dagesh ḥazaq. So in that lower line a letter with a resting shewa or a dagesh qal stands
 bare. Each observation identifies the printed source, the compared letter and its mark.</p>
+<p>The original comparison has {len(sites):,} sites. The paired comparison adds
+{status[paired_observations.SCAN]:,} observations checked on the scans and
+{status[paired_observations.SOFTWARE]:,} measurements from the full run. Software
+measurements identify the mark the reader found. The Outcome
+menu lists them as “Measured by software”. Where both the mark and MAM variant can be
+compared, a scan check can give an agreement or difference. The summary counts these
+checked comparisons.</p>
 <p>In the Overlap menu, “{escape(_OVERLAP_CHOICE[1])}” selects sites where both editions
 differ from MAM at the same mark on the same letter of the same atom and variant. Each
 edition’s observation counts as one site. Under “All editions”, a pair contributes two
@@ -1571,7 +1599,9 @@ agent, then found each mark on the corresponding scan, blind to the
 sidecar’s mark. The outcome compares the two marks. A printed ḥataf and a vocal shewa
 in the sidecar agree in a different notation. At a letter
 with a varika, the sidecar’s side is a vocal shewa, by the rule that a shewa with a varika is
-vocal. Koren was compared at shewa marks only. A dagesh was compared only in bet, gimel,
+vocal. The full run read only shewa in Koren. The paired scan checks identify where
+Koren prints a dagesh at the compared letter. Koren uses a single size, so those marks
+have no strength outcome. A dagesh was compared only in bet, gimel,
 dalet, kaf, pe and tav, the letters where a dagesh qal stands: a dot in a vav is a shuruq
 dot or a dagesh ḥazaq, never a dagesh qal, so the table leaves out the sites that the check
 chose at a dot in a vav. The table gives the outcome “Incomparable” and leaves the mark
@@ -1678,21 +1708,75 @@ def _credits(site_root, editions):
 Miqra according to the Masorah at Hebrew Wikisource, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>"""
 
 
-def _document(sites, accented, generated_comment):
-    sites = _with_overlap(sites)
+def _paired_sites(sites, companions):
+    anchors = {}
+    for site in sites:
+        anchors.setdefault(paired_observations.mark_address(site), site)
+    seen = {(paired_observations.mark_address(s), s["edition"]) for s in sites}
+    pairs = []
+    for companion in companions:
+        key = paired_observations.mark_address(companion)
+        address = key, companion["edition"]
+        if address in seen:
+            raise ValueError(f"Repeated paired observation at {address}")
+        seen.add(address)
+        anchor = anchors[key]
+        has = companion.get("edition_has")
+        mark = companion["mark"]
+        outcome = None
+        if (
+            companion["evidence"] == paired_observations.SCAN
+            and anchor["qamats_atom"] is None
+            and has != "dagesh"
+        ):
+            if has == anchor["sidecar_has"]:
+                outcome = "agrees" if mark == "dagesh" else "agrees, same notation"
+            else:
+                outcome = "differs"
+        pairs.append(
+            {
+                "adjustment": None,
+                "crop": None,
+                "differs_because": None,
+                "edition_has": None,
+                "line": None,
+                "outcome": outcome,
+                "paired_variant_unknown": anchor["qamats_atom"] is not None,
+                "placement": None,
+                "printed_page": None,
+                "qamats_atom": None,
+                "qamats_pattern": None,
+                "scan": None,
+                "weinberg_1968": None,
+                **{
+                    name: anchor[name]
+                    for name in ("letter", "sidecar_has", "varika", "word")
+                },
+                **companion,
+            }
+        )
+    for key in anchors:
+        if any((key, edition) not in seen for edition in paired_observations.EDITIONS):
+            raise ValueError(f"Missing paired observation at {key}")
+    return pairs
+
+
+def _paired_order(site):
+    return site["letter_number"], site["mark"], tuple(_EDITIONS).index(site["edition"])
+
+
+def _document(sites, companions, accented, generated_comment):
+    paired = _paired_sites(sites, companions)
+    checked = sites + [s for s in paired if s["outcome"] is not None]
+    observations = _with_overlap(sites + paired)
     crops = sum(1 for s in sites if s["crop"])
     groups = defaultdict(list)
-    for site in sites:
-        key = (
-            site["book"],
-            site["chapter"],
-            site["verse"],
-            site["atom"],
-            site["edition"],
-        )
+    for site in observations:
+        key = paired_observations.atom_address(site)
         groups[key].append(site)
     body = "\n".join(
-        _row(group, n, accented) for n, group in enumerate(groups.values())
+        _row(sorted(group, key=_paired_order), n, accented)
+        for n, group in enumerate(groups.values())
     )
     return f"""<!doctype html>
 <!-- {escape(generated_comment)} -->
@@ -1737,10 +1821,10 @@ details.intro > summary {{
 <h1>{escape(TITLE)}</h1>
 <details class="intro">
 <summary>About this comparison, with its counts</summary>
-{_intro(sites, crops)}
-{_summary(sites)}
+{_intro(sites, paired, crops)}
+{_summary(checked)}
 </details>
-{_controls(sites)}
+{_controls(observations)}
 <div class="comparison-table">
 <table id="observations">
 <thead><tr><th scope="col">Atom</th><th scope="col">Verse</th><th scope="col">Outcome</th></tr></thead>
@@ -2267,7 +2351,8 @@ def load_sites(folder):
 
 def render(folder, accented, *, generated_comment):
     """Write the page from the extract, the source text and the crops already in folder."""
-    sites = load_sites(folder)
+    doc = json.loads((folder / SITES_FILE).read_text(encoding="utf-8"))
+    sites = doc["sites"]
     for site in sites:
         _check(site, folder)
     crops = {s["crop"] for s in sites if s["crop"]}
@@ -2276,6 +2361,8 @@ def render(folder, accented, *, generated_comment):
         raise ValueError(f"Crops not in the extract: {sorted(present - crops)[:5]}")
     target = folder / _FNAME
     target.write_text(
-        _document(sites, accented, generated_comment), encoding="utf-8", newline="\n"
+        _document(sites, doc["paired_observations"], accented, generated_comment),
+        encoding="utf-8",
+        newline="\n",
     )
     return str(target)
