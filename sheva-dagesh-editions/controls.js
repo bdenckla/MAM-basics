@@ -29,7 +29,7 @@ const visible = document.querySelector("#visible");
 const body = document.querySelector("#observations tbody");
 const rows = Array.from(body.rows);
 // Each site's data attributes carry the choices for the filter menus.
-const menus = ["edition", "outcome", "mark", "varika", "next", "pattern", "weinberg"].map(key => ({
+const menus = ["edition", "outcome", "mark", "varika", "pattern", "weinberg"].map(key => ({
     key,
     select: document.querySelector("#" + key),
 }));
@@ -54,6 +54,7 @@ for (const row of rows) {
 const allSites = Array.from(rowSites.values()).flat();
 const formatCount = new Intl.NumberFormat("en");
 let legacyDagesh = false;
+let retiredNext = false;
 function passes(site, except) {
     if (legacyDagesh && except?.key !== "outcome" && site.dataset.mark !== "dagesh") {
         return false;
@@ -86,6 +87,7 @@ function filter() {
     }
     visible.textContent = `${formatCount.format(rowCount)} ${rowCount === 1 ? "row" : "rows"}`
         + ` · ${formatCount.format(siteCount)} ${siteCount === 1 ? "site" : "sites"}`;
+    if (retiredNext) visible.textContent += " · Next letter filter retired";
 }
 function choose() {
     for (const menu of menus) recount(menu);
@@ -133,7 +135,7 @@ function sortRows() {
 sort.addEventListener("change", sortRows);
 
 // The page's address can set each control, so that a link shows a chosen view, as
-// index.html?mark=shewa&next=dagesh-qal&images=show does; the introduction lists the
+// index.html?mark=shewa&images=show does; the introduction lists the
 // names and values.  A name or value not listed stops here, with a message in place of
 // the count of sites, rather than show a view that the link did not ask for.
 const selects = new Map(menus.map(menu => [menu.key, menu.select]));
@@ -150,6 +152,8 @@ for (const [name, value] of new URLSearchParams(location.search)) {
         showImages(true);
     } else if (name === "columns" && value === "all") {
         continue; // All remaining columns are always visible.
+    } else if (name === "next" && ["dagesh-qal", "no-dagesh-qal"].includes(value)) {
+        retiredNext = true;
     } else {
         const message = `The page’s address has a setting this page does not know: ${name}=${value}`;
         visible.textContent = message;

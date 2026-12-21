@@ -199,11 +199,9 @@ with MAM's one label beside the two.
 On 2026-12-20 Ben asked, of the letters where the sidecar has a vocal shewa before a dagesh
 qal, the subject of session 315's decision 307-2: "Create some sort of a way to filter on
 these in file:///D:/GitRepos5/MAM-basics/sheva-dagesh-editions/index.html, where that filter
-can be "reproducibly invoked" via URL with a query-string".  So the Next letter menu picks
-the sites whose next letter has a dagesh qal, as the sidecar has it, or those whose next
-letter has none, and controls.js sets every control from the page's address, as
-index.html?mark=shewa&next=dagesh-qal&images=show does.  The introduction lists the
-address's names and values, from the same tables as the controls.
+can be "reproducibly invoked" via URL with a query-string". The Next letter menu picked
+those sites. Ben removed the menu after the work for MAM-basics #400. The page's address
+can still set its other controls, whose names and values the introduction lists.
 
 The same day, answering session 315's decision 315-1, Ben asked for those sites on a page of
 their own in the published site: "github issues need to be readable without access to a
@@ -463,8 +461,8 @@ _QAMATS_ATOMS = {
         "MAM’s dalet variant, by the rules of grammar, with a qamats qatan",
     ),
     "samekh": (
-        "MAM, samekh",
-        "MAM’s samekh variant, by the Sephardic system, with a qamats gadol",
+        "MAM, Sephardic",
+        "MAM’s Sephardic variant, with a qamats gadol",
     ),
 }
 # Decision 307-5 C: each edition's pattern, the variant whose qamats it usually has.
@@ -479,36 +477,38 @@ _QAMATS_PATTERNS = {
 }
 # The note under the outcome of a row that compares a variant of the qamats template, by
 # its qamats_atom and its qamats_pattern.
+_DIFFERING_VARIANT_MARKS = (
+    "The sidecar gives the {letter} {dalet_mark} in the dalet variant and"
+    " {samekh_mark} in the Sephardic variant. "
+)
 _QAMATS_NOTES = {
-    ("dalet", "follows"): (
-        "MAM’s data has this atom in two variants, and they differ at this letter. The"
-        " edition has the dalet variant’s qamats qatan, as Koren usually does, so the row"
-        " compares the dalet variant (decision 307-5 C)."
+    ("dalet", "follows"): _DIFFERING_VARIANT_MARKS
+    + (
+        "{edition} has a qamats qatan, so the row compares the dalet variant"
+        " (decision 307-5 C)."
     ),
-    ("samekh", "follows"): (
-        "MAM’s data has this atom in two variants, and they differ at this letter. The"
-        " edition has the samekh variant’s qamats gadol, as the Simanim Tanakh and the"
-        " Simanim Tiqqun usually do, so the row compares the samekh variant (decision"
-        " 307-5 C)."
+    ("samekh", "follows"): _DIFFERING_VARIANT_MARKS
+    + (
+        "{edition} has the Sephardic variant’s qamats gadol, so the row compares that variant"
+        " (decision 307-5 C)."
     ),
-    ("samekh", "against"): (
-        "MAM’s data has this atom in two variants, and they differ at this letter. The"
-        " edition has the samekh variant’s qamats gadol, though Koren usually has the dalet"
-        " variant’s qamats qatan, so the row compares the samekh variant: against Koren’s"
-        " pattern, by charity (decision 307-5 C)."
+    ("samekh", "against"): _DIFFERING_VARIANT_MARKS
+    + (
+        "{edition} usually has the dalet variant’s qamats qatan. Here {edition} has a"
+        " qamats gadol, so the row compares the Sephardic variant (decision 307-5 C)."
     ),
     ("both", "neither"): (
-        "MAM’s data has this atom in two variants, and both have the sidecar’s mark at this"
-        " letter. The edition differs from both, so the row shows both (decision 307-8)."
+        "The sidecar gives the {letter} {dalet_mark} in both MAM variants."
+        " {edition} differs from both, so the row shows both (decision 307-8)."
     ),
     ("dalet", None): (
-        "Both MAM variants have the same sidecar mark at this letter. The row shows the"
-        " dalet variant, which Koren usually has (decision 307-5 C)."
+        "The sidecar gives the {letter} {dalet_mark} in both MAM variants. The row"
+        " shows the dalet variant because it follows {edition}’s pattern (decision 307-5 C)."
     ),
     ("samekh", None): (
-        "MAM’s data has this atom in two variants, and both have the sidecar’s mark at this"
-        " letter, so the row compares the samekh variant, which the Simanim Tanakh and the"
-        " Simanim Tiqqun usually have (decision 307-5 C)."
+        "The sidecar gives the {letter} {samekh_mark} in both MAM variants. The row"
+        " shows the Sephardic variant because it follows {edition}’s pattern"
+        " (decision 307-5 C)."
     ),
 }
 # MAM's qamats template, as its wikitext has it.
@@ -661,12 +661,6 @@ _PLACEMENTS = {*_CROP_NOTES, *_NO_CROP_NOTES, _BY_REVIEW}
 _NO_CROP = ("agrees, same notation", "agrees")
 _CANNOT_FIND = "Codex cannot find the letter"
 _VARIKA = {True: ("with", "With a varika"), False: ("without", "Without a varika")}
-# The Next letter menu: whether the letter after the site's has a dagesh qal, as the
-# sidecar has it.
-_NEXT = {
-    True: ("dagesh-qal", "With a dagesh qal"),
-    False: ("no-dagesh-qal", "Without a dagesh qal"),
-}
 # The Weinberg 1968 menu: whether the row gives an annotation of Weinberg 1968's, which
 # begins with _WEINBERG_CITED.
 _WEINBERG = {
@@ -675,15 +669,13 @@ _WEINBERG = {
 }
 _WEINBERG_CITED = "Weinberg 1968, "
 _WEINBERG_PATH = "masorah-books/books/weinberg1968/weinberg1968.md"
-# Each static page of chosen sites, by its file's stem: its title, which sites it shows, in
-# prose, the comparison page's address for the same sites, and whether a site is one of them.
+# Each static page's title, description of its sites, and predicate for choosing them.
 _SUBSETS = {
     "shewa-before-dagesh-qal": (
         "Shewa sites before a dagesh qal, in the comparison of the Sheva-dagesh sidecar"
         " with printed editions",
         "the letter has a shewa and the next letter has a dagesh qal, as the sidecar"
         " has it",
-        "?mark=shewa&next=dagesh-qal",
         lambda s: s["mark"] == "shewa" and _next_has_dagesh_qal(s),
     ),
 }
@@ -1107,7 +1099,16 @@ def _site_outcome(site, *, variant_page=False):
     differs = _DIFFERS_BECAUSE.get(site["differs_because"])
     qamats = None
     if site["qamats_atom"] is not None:
-        qamats = _QAMATS_NOTES[site["qamats_atom"], site["qamats_pattern"]]
+        marks = {
+            name: _with_article(_sidecar_has(variant["sidecar_word"], site, site["id"]))
+            for name, variant in site["qamats_variants"].items()
+        }
+        qamats = _QAMATS_NOTES[site["qamats_atom"], site["qamats_pattern"]].format(
+            letter=site["letter"],
+            edition=_EDITIONS[site["edition"]][2],
+            dalet_mark=marks["dalet"],
+            samekh_mark=marks["samekh"],
+        )
     notes = [
         _UNDETERMINED_BECAUSE.get(site["undetermined_because"]),
         _INCOMPARABLE_BECAUSE.get(site["incomparable_because"]),
@@ -1244,7 +1245,7 @@ def _next_has_dagesh_qal(site):
 def crop_on_agreement(site):
     """Keep crops for the qamats results and the #400 shewa subset after agreement."""
     return site["qamats_pattern"] in ("follows", "against") or (
-        site["adjustment"] == ISSUE_400 and _SUBSETS["shewa-before-dagesh-qal"][3](site)
+        site["adjustment"] == ISSUE_400 and _SUBSETS["shewa-before-dagesh-qal"][2](site)
     )
 
 
@@ -1322,13 +1323,6 @@ def _menu_specs():
             "With or without",
             list(_VARIKA.values()),
             lambda s: _VARIKA[s["varika"]][0],
-        ),
-        (
-            "next",
-            "Next letter",
-            "With or without a dagesh qal",
-            list(_NEXT.values()),
-            lambda s: _NEXT[_next_has_dagesh_qal(s)][0],
         ),
         (
             "pattern",
@@ -1553,8 +1547,8 @@ sidecar’s vocal shewa do. Where it is “Differs, following from a pataḥ whe
 a qamats gadol”, the edition has a pataḥ on that letter instead, and its resting shewa
 follows from its pataḥ, as the sidecar’s vocal shewa does from MAM’s qamats gadol. The
 sidecar’s side is the sidecar as it is now. A note under an outcome says where a later
-check, or a later change to the sidecar, changed it. At {noted} sites a further note says
-how the site is like others, or what MAM’s documentation note at the atom says. At
+check, or a later change to the sidecar, changed it. At {noted} sites a further note
+discusses related sites, MAM’s documentation note, or why the sidecar retains a distinction. At
 {documented} sites the outcome has a disclosure for MAM’s documentation note, where the
 note bears on the site’s shewa or dagesh, the vowel before it, or the qamats being compared.</p>
 <p>MAM’s data has some atoms in its qamats template, <bdi>{escape(_TEMPLATE)}</bdi>, in two
@@ -1586,9 +1580,8 @@ MAM line gives MAM’s data’s qamats. The Mark menu’s
 A red bar above a crop marks the site’s letter where Codex found the software’s placement
 right. At a qere that Koren has, pointed, in its margin, the crop shows that margin beside
 the line.</p>
-<p>The Next letter menu picks the sites whose next letter has a dagesh qal, as the sidecar has
-it, or those whose next letter has none. A dagesh qal stands only in bet, gimel, dalet, kaf,
-pe and tav.</p>
+<p>The <a href="{_SITE}/{SUBSETS_DIRECTORY}/shewa-before-dagesh-qal.html">static page of
+shewa sites before a dagesh qal</a> shows the sites discussed in MAM-basics #400.</p>
 <p>Weinberg 1968 is Werner Weinberg, “The Qamāṣ Qāṭān Structures”, <i>Journal of Biblical
 Literature</i> 87 (1968), pp. 151–165, transcribed in MAM-private,
 <code>{_WEINBERG_PATH}</code>. {annotated} sites cite it, where MAM’s documentation note at
@@ -1615,17 +1608,18 @@ def _address():
         f"<li><code>{name}</code>: <code>{value}</code>, which {escape(what)}</li>"
         for name, (value, what) in _SWITCHES.items()
     ]
-    example = "?mark=shewa&next=dagesh-qal&images=show"
+    example = "?mark=shewa&images=show"
     return f"""<p>The page’s address can set each control, so that a link shows a chosen
 view: <a href="{escape(example, quote=True)}">{escape(example)}</a> after index.html, for
-instance, shows the shewa sites whose next letter has a dagesh qal, with their crops. These
+instance, shows the shewa sites with their crops. These
 are the names, each with its values; a name or value not listed here shows an error in place
 of the count of sites.</p>
 <ul>
 {chr(10).join(items)}
 </ul>
 <p>Older links with <code>outcome=agrees</code> select “Agrees, same notation” for dagesh.
-Links with <code>columns=all</code> show the current table with all three columns.</p>"""
+Links with <code>columns=all</code> show the current table with all three columns. Links
+that used the Next letter filter still apply their other settings.</p>"""
 
 
 def _credits(site_root, editions):
@@ -1760,11 +1754,8 @@ def _subset_atom_cell(site, folder, atoms=None):
     return _fig_cell(items)
 
 
-# The fields of a site that a static page does not show: it shows no outcome, none of the
-# comparison page's notes under one, and no varika, so it raises at a site that has any of
-# them, rather than leave it out.
+# A static page raises when a site has any of these fields.
 _SUBSET_UNSHOWN = (
-    "notes",
     "doc_note",
     "weinberg_1968",
     "differs_because",
@@ -1828,13 +1819,18 @@ def _letter_cell(group, folder):
 
 
 def _letter_verse(group, site_root):
-    """The verse and the atom's number, and the note of any crop whose bar is missing."""
+    """The verse, atom number, crop remarks and site notes."""
     site = group[0]
     notes = "".join(
         f'<p class="crop-note">{escape(_EDITIONS[s["edition"]][0])}’s crop: '
         f'{escape(_CROP_NOTES[s["placement"]])}</p>'
         for s in group
         if _CROP_NOTES[s["placement"]] is not None
+    )
+    notes += "".join(
+        f'<p class="crop-note">{escape(_EDITIONS[s["edition"]][1])}. {_note_html(note)}</p>'
+        for s in group
+        for note in s["notes"] or ()
     )
     return (
         f'<th scope="row"><a href="{escape(_verse_href(site, site_root), quote=True)}">'
@@ -1893,7 +1889,7 @@ def _subset_qamats(sites):
 
 
 def _subset_document(subset, sites, folder, generated_comment):
-    full_title, which, query, _ = subset
+    full_title, which, _ = subset
     groups = _subset_groups(sites)
     body = "\n".join(
         f"<tr>{_letter_cell(group, folder)}{_letter_verse(group, _SUBSETS_SITE)}</tr>"
@@ -1908,7 +1904,7 @@ def _subset_document(subset, sites, folder, generated_comment):
         adjustment_note = (
             " The sidecar follows Avi Kadish’s recommendation in"
             ' <a href="https://github.com/bdenckla/MAM-basics/issues/400">MAM-basics #400</a>'
-            " at the letters whose shewas changed to resting."
+            " at the letters whose shewa marks changed to resting."
         )
     study = f"{_REPO_URL}/{DIRECTORY}"
     return f"""<!doctype html>
@@ -1941,8 +1937,7 @@ MAM’s atom, scaled so that their letters stand as high as each other’s, and 
 its letters alone, with a shewa only where the sidecar has a vocal shewa and a dagesh only
 where it has a dagesh ḥazaq. {escape(bar)}.{_subset_qamats(sites)} {_subset_marks(sites)}{adjustment_note}
 The whole comparison, with all its sites, is in MAM-basics’ study folder
-<a href="{study}">{DIRECTORY}/</a>, whose page opens from a clone; there the address
-<code>index.html{escape(query)}</code> shows these sites, one row for each.</p>
+<a href="{study}">{DIRECTORY}/</a>, whose comparison page opens from a clone.</p>
 </details>
 <div class="comparison-table">
 <table id="observations">
@@ -1969,7 +1964,7 @@ def render_subsets(folder, target, *, generated_comment):
     pages = {}
     crops = set()
     for stem, subset in _SUBSETS.items():
-        chosen = [site for site in sites if subset[3](site)]
+        chosen = [site for site in sites if subset[2](site)]
         if not chosen:
             raise ValueError(f"The static page {stem} has no site")
         pages[f"{stem}.html"] = _subset_document(

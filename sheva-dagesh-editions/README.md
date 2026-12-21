@@ -27,7 +27,7 @@ Ezra rows.
 
 | File | What it is |
 |---|---|
-| [`index.html`](index.html) | The comparison table groups sites by atom and edition. It has search, seven filters, sorting, and scan crops. The page's address can set each control, as `index.html?mark=shewa&next=dagesh-qal&images=show` does. The introduction lists the names and values. The introduction and site counts start closed. The Outcome column gives the Weinberg annotations and a disclosure for each relevant MAM documentation note. MAM's atoms have their points and accents and use Taamey D at 45 CSS pixels by default. Under each atom stand its letters, with a shewa only where the sidecar has a vocal shewa and a dagesh only where it has a dagesh ḥazaq. Open the page from a clone. It takes `document.css` and Taamey D from `../gh-pages/` by relative paths and works offline. |
+| [`index.html`](index.html) | The comparison table groups sites by atom and edition. It has search, six filters, sorting, and scan crops. The page's address can set each control, as `index.html?mark=shewa&images=show` does. The introduction lists the names and values. The introduction and site counts start closed. The Outcome column gives the Weinberg annotations and a disclosure for each relevant MAM documentation note. MAM's atoms have their points and accents and use Taamey D at 45 CSS pixels by default. Under each atom stand its letters, with a shewa only where the sidecar has a vocal shewa and a dagesh only where it has a dagesh ḥazaq. Open the page from a clone. It takes `document.css` and Taamey D from `../gh-pages/` by relative paths and works offline. |
 | [`qamats-variants.html`](qamats-variants.html) | The results page of MAM's qamats template's variants: the rows at the 12 letters where the template's two variants differ in the compared shewa, by whether the variant that each compares follows the edition's pattern or is against it, and the rows that compare both variants. Each row shows its crop above both variants, with the same letter height. `index.html` links to it from its introduction and its controls. Open it from a clone, as `index.html`. |
 | [`sites.json`](sites.json) | The extract: one row for each site, with the sixteen later records that change the check applied. Its `description` and `vocabulary` say what each field holds. Its `sidecar_word` is the atom with the sidecar's distinctions, in the sidecar's own notation, for the letters that the page shows under each atom. Where MAM's data holds the atom in its qamats template, `qamats_variants` gives both variants, `qamats_atom` the variant or variants that the row compares, and `qamats_pattern` whether that is the edition's pattern. A few rows have `notes`, which say how the row is like others or what MAM's documentation note at its atom says. `doc_note` gives MAM's documentation note at the row's atom where the thirteenth later record judges that it bears on the row's letter, on the shewa or the dagesh there, on the vowel before it or, at a row that compares a qamats, on that qamats. A row whose `mark` is `qamats` compares the size of a qamats, MAM's data's, in `sidecar_has`, against the edition's. `weinberg_1968` says what Werner Weinberg's article “The Qamāṣ Qāṭān Structures” (1968) says of the row's letter, with the article's section or note and printed page, where the fourteenth later record finds that the article bears on the letter and the row gives no documentation note that cites it. |
 | `img/` | 468 crops of the scans, JPEG at quality 90. There is one at each site whose outcome is not agreement in the same notation, and at each site at the 12 letters where the qamats template's variants differ, where the software placed the atom and Codex found the letter. The export also keeps crops where the sidecar's shewa changed to resting before a dagesh qal for MAM-basics #400. A red bar above a crop marks the site's letter where Codex found the software's placement right. At a qere that Koren has, pointed, in its margin, the crop shows that margin beside the line. |
@@ -51,7 +51,7 @@ its crops and of `style.css`. Its introduction says which marks the sidecar and 
 editions have at its sites, and it raises at a site with an outcome note it would not
 show. The first,
 [`shewa-before-dagesh-qal.html`](https://bdenckla.github.io/MAM-basics/sheva-dagesh-subsets/shewa-before-dagesh-qal.html),
-has the sites that `index.html?mark=shewa&next=dagesh-qal` shows. `_SUBSETS` in
+has the sites discussed in MAM-basics #400. `_SUBSETS` in
 `py/sd_editions/comparison_page.py` lists them. `DATA-LICENSES.md` gives their terms in its
 `gh-pages/sheva-dagesh-subsets/` rows.
 
@@ -237,11 +237,9 @@ are part of the published site.
 - 2026-12-20, of the letters where the sidecar has a vocal shewa before a dagesh qal, the
   subject of session 315's decision 307-2, Ben asked: "Create some sort of a way to filter
   on these in file:///D:/GitRepos5/MAM-basics/sheva-dagesh-editions/index.html, where that
-  filter can be "reproducibly invoked" via URL with a query-string". So the page has a Next
-  letter menu, which picks the sites whose next letter has a dagesh qal, as the sidecar has
-  it, or those whose next letter has none, and the page's address can set each control.
-  `index.html?mark=shewa&next=dagesh-qal&images=show` shows those letters' sites with their
-  crops.
+  filter can be "reproducibly invoked" via URL with a query-string". The Next letter menu
+  picked those sites. Ben removed it after the work for MAM-basics #400. Older addresses
+  that use `next` still apply their other settings and say that the filter has been retired.
 - The same day, answering session 315's decision 315-1, which asked whether to file an issue
   pointing at that address, Ben wrote: "actually, github issues need to be readable without
   access to a clone, so please make the standalone page we discussed, and put it in
@@ -290,7 +288,9 @@ are part of the published site.
     menu rather than a split of it; the separate page is `qamats-variants.html`. Koren's 6
     rows at those letters that compared the samekh variant compare the dalet variant and
     agree in the same notation; the Simanim Tanakh's row at Ezra 5:8 compares the samekh
-    variant and still differs. Each such row keeps or gains a crop whatever its outcome, so
+    variant and still differs. The site carries an “Agree to disagree” note since Avi Kadish
+    accepted both MAM variants. [Avi's judgment in MAM-basics #400](https://github.com/bdenckla/MAM-basics/issues/400#issuecomment-7904613406)
+    Each such row keeps or gains a crop whatever its outcome, so
     that the results page can show the edition's qamats. At 1 Samuel 28:14, where both
     variants have the sidecar's dagesh ḥazaq, the Simanim Tanakh's row compares the samekh
     variant, its pattern, with no pattern recorded.

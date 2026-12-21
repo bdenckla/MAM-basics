@@ -2051,6 +2051,34 @@ def _apply_qamats_notes(lines, rows_by_key, texts, record):
         raise ValueError(f"{record}: {len(noted)} rows with notes")
 
 
+def _annotate_ezra_5_8(rows_by_key):
+    """Record the retained difference after Avi Kadish accepted both MAM variants."""
+    record = "MAM-basics #400"
+    row = rows_by_key["E08483", "simanim-tanakh", 2, "shewa"]
+    expected = {
+        "book": "Ezra",
+        "chapter": 5,
+        "verse": 8,
+        "atom": 20,
+        "letter": "samekh",
+        "qamats_atom": SAMEKH,
+        "qamats_pattern": FOLLOWS,
+        "sidecar_has": "vocal",
+        "edition_has": "resting",
+        "outcome": DIFFERS,
+    }
+    for field, value in expected.items():
+        _expect(row, field, value, record)
+    resting_variant = rows_by_key["E08483", "koren", 2, "shewa"]
+    _expect(resting_variant, "qamats_atom", DALET, record)
+    _expect(resting_variant, "sidecar_has", "resting", record)
+    row["notes"] = [
+        *(row["notes"] or ()),
+        "Agree to disagree. Avi Kadish accepted both MAM variants in MAM-basics #400."
+        " The sidecar retains a vocal shewa on the samekh in the Sephardic variant.",
+    ]
+
+
 def _check_qamats_size_tile(tile, rows_by_key, record):
     """One tile of the fifteenth record, against what it rests on: Codex placed it right; a
     control's qamats is MAM's data's; and a comparison site's row is as the record says it
@@ -3334,10 +3362,9 @@ VOCABULARY = {
         ),
     },
     "notes": (
-        "the row's notes, a list of English sentences, from the twelfth record, which Ben"
-        " asked for on 2026-12-20: each says how the row is like others or what MAM's"
-        " documentation note at its atom says, and may give a word of MAM's in Hebrew; null"
-        " at every other row (qamats-variants-319/outcomes.json)"
+        "the site's notes, or null if it has none. The notes on related sites and MAM's"
+        " documentation notes come from qamats-variants-319/outcomes.json. The note on"
+        " the retained difference at Ezra 5:8 comes from MAM-basics #400."
     ),
     "doc_note": (
         "MAM's documentation note at the row's atom, in Hebrew, as MAM's data has it now,"
@@ -3517,6 +3544,7 @@ def export():
     _apply_doc_notes(rows_by_key, folder)
     _apply_weinberg(rows_by_key, folder)
     rows.extend(_apply_ezra_analogues(rows_by_key, folder))
+    _annotate_ezra_5_8(rows_by_key)
     for row in rows:
         if row["outcome"] not in OUTCOMES:
             raise ValueError(f"{row['id']}: unknown outcome {row['outcome']!r}")
@@ -3546,7 +3574,6 @@ def export():
         # Only the fifteenth record adds a row that compares a qamats (decision 320-3 A).
         if (row["mark"] == QAMATS_MARK) != (row["adjustment"] == DECISION_320_4):
             raise ValueError(f"{row['id']}: a qamats compared by no known decision")
-        # Only the twelfth record's notes give a row notes.
         notes = row["notes"]
         if notes is not None and (
             not notes or not all(isinstance(n, str) and n for n in notes)
