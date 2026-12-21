@@ -287,9 +287,9 @@ FLAGGED_BY = {
 # Each reason that a flag of qamats-variants-319/outcomes.json may give, the decisions that
 # may give it, and what the flag says the edition has on the letter before, where MAM's
 # data has a qamats gadol, with Codex's answer there in qamats-size-307-6/.  Codex's prompt
-# (prompt-codex.md) offered it qamats gadol, qamats qatan or "other", which is "a vowel that
-# is neither, such as a ḥataf qamats or a pataḥ: say which in `note`", so at a pataḥ its
-# note must say CODEX_PATAH.
+# (prompt-codex.md) offered it qamats gadol, qamats qatan or "other": a vowel that is
+# neither, such as a xataf qamats or a patax, named in Codex's note. So at a patax its note
+# must say CODEX_PATAH.
 QAMATS_FLAGGED_BY = {"qamats": ("307-5 C", "307-6 A"), "patah": ("320-2 A",)}
 FLAG_VOWELS = {"qamats": ("qamats qatan", "qamats qatan"), "patah": ("patah", "other")}
 CODEX_PATAH = "has a patah."
