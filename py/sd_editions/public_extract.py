@@ -2050,6 +2050,9 @@ def _apply_qamats_notes(lines, rows_by_key, texts, record):
             doc_note = _doc_note(source, paths, where)
         for claim in line["claims"]:
             _check_claim(claim, row, text, note, doc_note, atom_at, rows_by_key, where)
+        if key == ("E06412", "simanim-tanakh", 2, "shewa"):
+            # Keep the name MAM uses for the printing described in its note.
+            note = note.replace("the edition it calls ", "", 1)
         row["notes"] = [*(row["notes"] or ()), note]
     noted = [r for r in rows_by_key.values() if r["notes"] is not None]
     if len(noted) != QAMATS_NOTES:

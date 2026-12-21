@@ -415,8 +415,8 @@ _DIFFERS_BECAUSE = {
     ): (
         "differs-qamats",
         "Differs, codetermined by a difference in qamats size",
-        "The edition has a qamats qatan on the letter before this one, where MAM’s data has"
-        " a qamats gadol, and this letter has no dagesh ḥazaq. The edition’s qamats qatan"
+        "{edition} has a qamats qatan on the letter before this one, where MAM’s data has"
+        " a qamats gadol, and this letter has no dagesh ḥazaq. {edition}’s qamats qatan"
         " and its resting shewa go together, as MAM’s qamats gadol and the sidecar’s vocal"
         " shewa do.",
     ),
@@ -427,8 +427,8 @@ _DIFFERS_BECAUSE = {
     ): (
         "differs-patah",
         "Differs, following from a pataḥ where MAM’s data has a qamats gadol",
-        "The edition has a pataḥ on the letter before this one, where MAM’s data has a"
-        " qamats gadol, and this letter has no dagesh ḥazaq. The edition’s resting shewa"
+        "{edition} has a pataḥ on the letter before this one, where MAM’s data has a"
+        " qamats gadol, and this letter has no dagesh ḥazaq. {edition}’s resting shewa"
         " follows from its pataḥ, as the sidecar’s vocal shewa does from MAM’s qamats"
         " gadol.",
     ),
@@ -470,8 +470,8 @@ _PATTERNS = {"koren": "dalet", "simanim-tanakh": "samekh", "simanim-tiqqun": "sa
 # The Qamats pattern menu: each row's choice, by the extract's qamats_pattern, and its label;
 # "elsewhere" is a row with no choice of variant to make.
 _QAMATS_PATTERNS = {
-    "follows": ("follows", "Follows the edition’s pattern"),
-    "against": ("against", "Against the edition’s pattern"),
+    "follows": ("follows", "Follows the usual pattern"),
+    "against": ("against", "Against the usual pattern"),
     "neither": ("neither", "Neither of MAM’s variants"),
     None: ("elsewhere", "No choice of variant"),
 }
@@ -536,7 +536,7 @@ _ADJUSTMENTS = {
         "Turned right side up, the software agrees with the sidecar here, but no agent has"
         " confirmed it."
     ),
-    "decision-281-1": ("The scan has the edition’s dagesh ḥazaq square at the letter."),
+    "decision-281-1": "The scan shows {edition}’s square dagesh ḥazaq at the letter.",
     "smaller-type": (
         "The atom’s type is smaller than the page’s; Codex found the same mark again."
     ),
@@ -548,7 +548,7 @@ _ADJUSTMENTS = {
     "marginal-qere": None,
     "decision-292-2": (
         "The scan was upside down. Turned right side up, Codex found a dagesh qal here in a"
-        " later check, but the scan has the edition’s dagesh ḥazaq square at the letter."
+        " later check, but the scan shows {edition}’s square dagesh ḥazaq at the letter."
     ),
     "marginal-qere-found": None,
     "marginal-qere-found-holam-male": (
@@ -570,14 +570,14 @@ _ADJUSTMENTS = {
         " atom as resting, following Koren and the Simanim Tanakh."
     ),
     "decision-319-2": (
-        "The check chose no site here. Codex found the edition’s marks on a tile of the"
+        "The check chose no site here. Codex found {edition}’s marks on a tile of the"
         " atom in a later check of qamats size conducted blind to the sidecar’s marks, and Ben"
         " added the site by hand (decision 319-2 A)."
     ),
     "decision-320-4": (
-        "This row compares a qamats, MAM’s data’s against the edition’s, and the Sidecar"
-        " column gives MAM’s data’s, which the sidecar does not change. Codex found the"
-        " edition’s qamats on a tile of the atom, blind to MAM’s qamats, in a later check"
+        "This row compares the size of a qamats in MAM’s data with its size in {edition}."
+        " The Sidecar column gives the qamats directly from MAM’s data. Codex found"
+        " {edition}’s qamats on a tile of the atom, blind to MAM’s qamats, in a later check"
         " of qamats size before a shewa on the first of two identical letters (decisions"
         " 320-4 A and 320-3 A)."
     ),
@@ -1085,6 +1085,8 @@ def _mam_word(atom):
 def _site_outcome(site, *, variant_page=False):
     """The outcome, remarks and annotations for an individual site."""
     _, outcome_label = _outcome(site)
+    _, column, short = _EDITIONS[site["edition"]]
+    note_edition = column if site["edition"] == "koren" else short
     if site["crop"] is not None:
         placement = _CROP_NOTES[site["placement"]]
     elif site["outcome"] in _NO_CROP:
@@ -1092,6 +1094,7 @@ def _site_outcome(site, *, variant_page=False):
     else:
         placement = _NO_CROP_NOTES[site["placement"]]
     differs = _DIFFERS_BECAUSE.get(site["differs_because"])
+    adjustment = _ADJUSTMENTS.get(site["adjustment"])
     qamats = None
     if site["qamats_atom"] is not None:
         marks = {
@@ -1100,7 +1103,7 @@ def _site_outcome(site, *, variant_page=False):
         }
         qamats = _QAMATS_NOTES[site["qamats_atom"], site["qamats_pattern"]].format(
             letter=site["letter"],
-            edition=_EDITIONS[site["edition"]][2],
+            edition=short,
             dalet_mark=marks["dalet"],
             samekh_mark=marks["samekh"],
         )
@@ -1108,8 +1111,8 @@ def _site_outcome(site, *, variant_page=False):
         _UNDETERMINED_BECAUSE.get(site["undetermined_because"]),
         _INCOMPARABLE_BECAUSE.get(site["incomparable_because"]),
         qamats,
-        differs[2] if differs else None,
-        _ADJUSTMENTS.get(site["adjustment"]),
+        differs[2].format(edition=note_edition) if differs else None,
+        adjustment.format(edition=note_edition) if adjustment else None,
         placement,
     ]
     paragraphs = [f"<p>{escape(note)}</p>" for note in notes if note]
@@ -1548,38 +1551,38 @@ all the selected filters. The table shows each atom with its points and accents,
 the atom’s letters alone,
 with a shewa only where the sidecar has a vocal shewa and a dagesh only where it has a
 dagesh ḥazaq. So in that lower line a letter with a resting shewa or a dagesh qal stands
-bare. The edition, compared letter and edition’s mark accompany each observation.</p>
+bare. Each observation identifies the printed source, the compared letter and its mark.</p>
 <p>In the Overlap menu, “{escape(_OVERLAP_CHOICE[1])}” selects sites where both editions
 differ from MAM at the same mark on the same letter of the same atom and variant. Each
 edition’s observation counts as one site. Under “All editions”, a pair contributes two
 sites.</p>
-<p>In the edition’s line, muted letters from MAM’s atom provide alignment. The highlighted
-letter carries the edition’s observation. A vocal shewa, a dagesh ḥazaq or a ḥataf appears
+<p>In the observation line, muted letters from MAM’s atom provide alignment. The highlighted
+letter carries the observed mark. A vocal shewa, a dagesh ḥazaq or a ḥataf appears
 as its point. A resting shewa, a dagesh qal or an absent mark leaves the letter bare, with
-the category beside the edition’s name. At a qamats site, the highlighted letter carries
-the edition’s qamats.</p>
+the category beside the source name. At a qamats site, the highlighted letter carries
+the observed qamats.</p>
 <p>Software located the atoms on the editions’ scans and measured their marks at every letter
 that the sidecar records and at every letter with a varika. The sites chosen for checking are
 every site where its answer differed from the sidecar’s, where it saw another mark or could
 not tell, or where it did not place the atom; every site where it agreed with the sidecar on
 a dagesh qal in the Simanim Tiqqun, whose small dagesh ḥazaq can measure as a qal; and 600
 others at random. Ben added {added} sites by hand, as the next paragraph says. Codex, an AI
-agent, then found the edition’s mark at each chosen site on the scan, blind to the
-sidecar’s mark. The outcome compares the two marks. Where the edition
-has a ḥataf and the sidecar a vocal shewa, the two agree in a different notation. At a letter
+agent, then found each mark on the corresponding scan, blind to the
+sidecar’s mark. The outcome compares the two marks. A printed ḥataf and a vocal shewa
+in the sidecar agree in a different notation. At a letter
 with a varika, the sidecar’s side is a vocal shewa, by the rule that a shewa with a varika is
 vocal. Koren was compared at shewa marks only. A dagesh was compared only in bet, gimel,
 dalet, kaf, pe and tav, the letters where a dagesh qal stands: a dot in a vav is a shuruq
 dot or a dagesh ḥazaq, never a dagesh qal, so the table leaves out the sites that the check
-chose at a dot in a vav. Where the outcome is “Incomparable”, the edition’s text cannot be
-compared with MAM’s atom at the site, and the table gives no mark of the edition’s: at a
-shewa, Koren divides MAM’s atom into two atoms; at a dagesh, the Simanim Tiqqun has the atom
-in its qere font, which has one size of dagesh.</p>
+chose at a dot in a vav. The table gives the outcome “Incomparable” and leaves the mark
+blank at the shewa site where Koren divides MAM’s atom into two atoms and at the dagesh
+sites where the Simanim Tiqqun has the atom in its qere font, which has one size of
+dagesh.</p>
 <p>In the Outcome menu, “{escape(_OUTCOME_MENU_LABELS["differs-qamats"])}” picks sites where
-the edition’s qamats qatan and resting shewa go together, as MAM’s qamats gadol and the
+a printed qamats qatan and a resting shewa go together, as MAM’s qamats gadol and the
 sidecar’s vocal shewa do. “{escape(_OUTCOME_MENU_LABELS["differs-patah"])}” picks sites where
-the edition has a pataḥ where MAM has a qamats gadol. The edition’s resting shewa
-follows from its pataḥ. At both kinds of site, the letter with the shewa has no dagesh
+a printed pataḥ corresponds to a qamats gadol in MAM. The resting shewa
+follows from that pataḥ. At both kinds of site, the letter with the shewa has no dagesh
 ḥazaq.</p>
 <p>“Agree to Disagree” marks a difference where the sidecar deliberately retains its mark.
 The sidecar’s side is the sidecar as it is now. A note under an outcome says where a later
@@ -1595,10 +1598,12 @@ variant’s: that is each edition’s pattern. At {letters} letters the two vari
 resting in the dalet variant and vocal in the samekh variant. There a row compares the
 variant whose qamats Codex found on the scan, blind to the sidecar’s marks, and the
 label beside MAM’s atom names that variant. The Qamats pattern menu picks the rows where that
-variant follows the edition’s pattern, and those where it is against the pattern, which
-agree, where they agree, only by charity. Where both variants have the sidecar’s mark and
-the edition differs from both, the row shows both. At Koren’s {added} letters among the {letters} where Koren has the samekh
-variant’s qamats gadol, the check had chosen no site, and Ben added them by hand. The
+variant follows the usual pattern for the printed source and those where it goes against
+that pattern. Where a row goes against the usual pattern and agrees with the sidecar,
+the agreement is only by charity. Where both variants have the sidecar’s mark and the
+printed mark differs from both, the row shows both. At Koren’s {added} letters among
+the {letters} where Koren has the samekh variant’s qamats gadol, the check had chosen
+no site, and Ben added them by hand. The
 <a href="{_VARIANTS_FNAME}">results page of the qamats template’s variants</a> shows the
 {letters} letters.</p>
 <p>The comparison also includes the eight analogues of Ezra 4:15 from
@@ -1607,14 +1612,15 @@ variant’s qamats gadol, the check had chosen no site, and Ben added them by ha
 shewa at all eight. The Simanim Tiqqun has resting shewa at all five in its pointed sections.</p>
 <p>In the Pattern menu, “Darius, shewa on resh” selects comparisons of the shewa on the
 resh in <bdi>דריוש</bdi>, <bdi>לדריוש</bdi> and <bdi>ודריוש</bdi>.</p>
-<p>A row may also compare another mark, MAM’s data’s against the edition’s, at a letter that a
-check looked at (decision 320-3 A). Codex checked, blind to MAM’s qamats, the size of the
-qamats on the letter before each site where the shewa is on the first of two identical
-letters, after a qamats gadol in MAM’s data, and the edition agrees with the sidecar (decision
-320-4 A). Where it found a qamats qatan, a row compares the qamats: at {qamats}. There the
-MAM line gives MAM’s data’s qamats. The SD-Mark menu’s
+<p>A row may also compare another mark in MAM’s data with the corresponding printed mark
+at a letter examined in a check (decision 320-3 A). Codex checked the size of the qamats
+on the letter before each site where the shewa is on the first of two identical letters,
+after a qamats gadol in MAM’s data, and the printed shewa agrees with the sidecar (decision
+320-4 A). Codex checked blind to MAM’s qamats and found a qamats qatan at {qamats}.
+The comparison includes the qamats at those sites. The MAM line gives MAM’s data’s qamats.
+The SD-Mark menu’s
 “Qamats size” picks those rows.</p>
-<p>Show images replaces the edition’s line wherever a scan crop is available ({crops:,} sites).
+<p>Show images replaces the observation line wherever a scan crop is available ({crops:,} sites).
 A red bar above a crop marks the site’s letter. Koren’s marginal qere crops are trimmed
 and enlarged to approximate the body type.</p>
 <p>The <a href="{_SITE}/{SUBSETS_DIRECTORY}/shewa-before-dagesh-qal.html">static page of
@@ -1636,7 +1642,7 @@ def _address():
         return f"<li><code>{name}</code>, {what}: {listed}</li>"
 
     items = [
-        setting(name, f"the {label} menu", choices)
+        setting(name, f"{label} menu", choices)
         for name, label, _, choices, _ in _menu_specs()
     ]
     items.append(setting("sort", "the Sort menu", _SORTS.items()))
