@@ -399,7 +399,7 @@ are part of the published site.
     unexpected)". Option A lets a row compare any mark or letter, MAM's data against the
     edition, at a letter that a check or a look has examined, and keeps a difference that
     explains a difference in the shewa as that row's reason. The page's title and
-    introduction now speak of MAM's data, and the Mark menu's "Qamats size" picks the rows
+    introduction now speak of MAM's data, and the SD-Mark menu's "Qamats size" picks the rows
     that compare a qamats.
   - "320-4, sure, these codex checks are low-cost, let's do it". Codex placed all 41 tiles
     right, found every control's qamats as MAM's data has it, and found at every one of the

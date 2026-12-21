@@ -261,7 +261,7 @@ where the shewa is on the first of two identical letters, after a qamats gadol i
 and the edition agrees with the sidecar; at Psalms 9:14 it found a qamats qatan in the
 Simanim Tanakh.  So the extract's fifteenth later record adds a row there that compares the
 qamats: its Sidecar column gives MAM's data's qamats, which the sidecar does not change; the
-Mark menu's "Qamats size" picks it; the summary table counts it apart; and the page's title
+SD-Mark menu's "Qamats size" picks it; the summary table counts it apart; and the page's title
 names MAM's data.  The published static pages keep their own titles.
 
 The extract holds only categorical marks, so it declares no character set: the edition's
@@ -1278,7 +1278,10 @@ def _menu(name, label, all_label, choices, sites, field):
     counts = Counter(field(site) for site in sites)
     options = [_option("", all_label, len(sites))]
     options += [_option(value, text, counts[value]) for value, text in choices]
-    return f'<label>{label} <select id="{name}">{"".join(options)}</select></label>'
+    content = "".join(options)
+    if name == "edition":
+        return f'<select id="{name}" aria-label="{label}">{content}</select>'
+    return f'<label>{label} <select id="{name}">{content}</select></label>'
 
 
 def _outcome_choices():
@@ -1319,7 +1322,7 @@ def _menu_specs():
         ),
         (
             "mark",
-            "Mark",
+            "SD-Mark",
             "All marks",
             [("shewa", "Shewa"), ("dagesh", "Dagesh"), ("qamats", "Qamats size")],
             lambda s: s["mark"],
@@ -1581,7 +1584,7 @@ check looked at (decision 320-3 A). Codex checked, without being told MAM’s, t
 qamats on the letter before each site where the shewa is on the first of two identical
 letters, after a qamats gadol in MAM’s data, and the edition agrees with the sidecar (decision
 320-4 A). Where it found a qamats qatan, a row compares the qamats: at {qamats}. There the
-MAM line gives MAM’s data’s qamats. The Mark menu’s
+MAM line gives MAM’s data’s qamats. The SD-Mark menu’s
 “Qamats size” picks those rows.</p>
 <p>Show images replaces the edition’s line wherever a scan crop is available ({crops:,} sites).
 A red bar above a crop marks the site’s letter where Codex found the software’s placement
