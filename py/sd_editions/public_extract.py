@@ -3,7 +3,7 @@
 The full check compared the Sheva-dagesh sidecar with Koren, the Simanim Tanakh and the
 Simanim Tiqqun at 1,602 chosen sites, and Codex confirmed each site, blind, on its scan. Its
 record is in MAM-private, ``shadow/Sheva-dagesh-sidecar/full-check-2026-12-16/``:
-``analysis.json`` holds the comparison as first recorded, and fifteen later records change it,
+``analysis.json`` holds the comparison as first recorded, and sixteen later records change it,
 each kept apart from ``analysis.json``:
 
 * ``turned-17/outcomes.json``: 17 pages had been scanned upside down. Turned, they were read
@@ -157,7 +157,12 @@ each kept apart from ``analysis.json``:
   after the twelfth and before the thirteenth, which judges the documentation note at the
   new row's letter too.
 
-``export`` applies the fifteen, checking each change against the state it changes, and
+* ``ezra-4-15-analogues/outcomes.json``: Ben asked on 2026-12-21 to include the eight
+  analogues of Ezra 4:15 from MAM-basics #398. The printed editions have resting shewa
+  after the guttural at all 21 available sites. These are follow-up observations outside
+  the original population. The rules give resting shewa in both variants of each atom.
+
+``export`` applies the later records, checking each change against the state it changes, and
 writes one row for each site that stays into ``sheva-dagesh-editions/sites.json``, a study
 folder at this repository's top level. It also cuts a crop of the scan for each site whose outcome is
 not agreement in the same notation, whose word the locator placed and whose letter Codex
@@ -238,7 +243,7 @@ SITES_BY_EDITION = {"koren": 742, "simanim-tanakh": 579, "simanim-tiqqun": 281}
 SITES_KEPT_BY_EDITION = {"koren": 742, "simanim-tanakh": 537, "simanim-tiqqun": 242}
 # The rows, after qamats-variants-319/outcomes.json adds Koren's 6 by decision 319-2 A and
 # qamats-size-320-4/outcomes.json the Simanim Tanakh's 1 by decision 320-3 A.
-ROWS_BY_EDITION = {"koren": 748, "simanim-tanakh": 538, "simanim-tiqqun": 242}
+ROWS_BY_EDITION = {"koren": 756, "simanim-tanakh": 546, "simanim-tiqqun": 247}
 
 AGREES_SAME = "agrees, same notation"
 AGREES_DIFFERENT = "agrees, different notation"
@@ -334,7 +339,9 @@ QAMATS_FLAGGED_BY = {"qamats": ("307-5 C", "307-6 A"), "patah": ("320-2 A",)}
 FLAG_VOWELS = {"qamats": ("qamats qatan", "qamats qatan"), "patah": ("patah", "other")}
 CODEX_PATAH = "has a patah."
 # The adjustments of a site whose atom a review found off the locator's box.
-REVIEW_FOUND_BY = (REVIEW_FOUND, DECISION_296_6)
+EZRA_ANALOGUE = "ezra-4-15-analogue"
+EZRA_ANALOGUES = "ezra-4-15-analogues/outcomes.json"
+REVIEW_FOUND_BY = (REVIEW_FOUND, DECISION_296_6, EZRA_ANALOGUE)
 # The adjustments of an incomparable site.
 INCOMPARABLE_BY = (DECISION_301_2, DECISION_306_2)
 
@@ -2637,6 +2644,9 @@ def _with_places(rows, folder):
     """Each row's line and the locator's word record for its crop, or None."""
     runs = _placements(folder)
     for row in rows:
+        if row["adjustment"] == EZRA_ANALOGUE:
+            row["_place"] = None
+            continue
         run = _run(row)
         result = runs[run].get((row["id"], row["edition"]))
         if result is not None and result["page"] != row["scan"]:
@@ -2831,9 +2841,9 @@ DESCRIPTION = (
     "The full check of the Sheva-dagesh sidecar against Koren, the Simanim Tanakh and the"
     " Simanim Tiqqun: one row for each of the 1,521 chosen sites that the comparison keeps,"
     " for 6 sites that Ben chose by hand (decision 319-2 A), and for 1 qamats (decision"
-    " 320-3 A), 1,528 rows, each a letter of one of MAM's atoms in one edition, with what"
-    " Codex found the edition has there, blind, on its scan, and the outcome, after the"
-    " fifteen later records that change it. By decision 320-3 A a row may compare another"
+    " 320-3 A), and for 21 shewas in eight analogues of Ezra 4:15. The 1,549 rows each"
+    " record what an edition has at a letter of one of MAM's atoms and the outcome. The"
+    " sixteen later records are applied. By decision 320-3 A a row may compare another"
     " mark, MAM's data's against the edition's, at a letter that a check examined: by the"
     " fifteenth record, Codex's blind check of qamats size before a shewa on the first of"
     " two identical letters, one row compares a qamats, whose mark is qamats."
@@ -3109,6 +3119,12 @@ VOCABULARY = {
             " check of qamats size, and the row's atom, scan and place are the site's row's,"
             " with its letter where the tile placed it (qamats-size-320-4/outcomes.json)"
         ),
+        EZRA_ANALOGUE: (
+            "a shewa in one of the eight analogues of Ezra 4:15 (MAM-basics #398),"
+            " checked on the scan outside the original population. Both qamats variants"
+            " have resting shewa under the sidecar rules. The row shows the dalet variant"
+            " (ezra-4-15-analogues/outcomes.json)"
+        ),
     },
     "notes": (
         "the row's notes, a list of English sentences, from the twelfth record, which Ben"
@@ -3177,6 +3193,83 @@ def _check_qamats(row):
         raise ValueError(f"{row['id']}: a row of 319-2 A that follows the pattern")
 
 
+def _apply_ezra_analogues(rows_by_key, folder):
+    """Add the scan observations for the eight analogues of Ezra 4:15."""
+    texts = word_locator.Texts()
+    records = _load(folder, EZRA_ANALOGUES)["atoms"]
+    verses = {(r["book"], r["chapter"], r["verse"]) for r in records}
+    live = _live_forms(verses)
+    added = []
+    for record in records:
+        ref = record["book"], record["chapter"], record["verse"]
+        position = (*ref, record["atom"])
+        where = f"{EZRA_ANALOGUES}: {position}"
+        number = record["letter_number"]
+        if texts.links(ref[0])[ref[1:]][record["atom"] - 1][0] != record["letters"]:
+            raise ValueError(f"{where}: the atom's letters differ")
+        source, atoms = _verse_atoms(texts, ref)
+        variants = defaultdict(set)
+        for atom, paths in atoms[record["atom"]]:
+            keys = {_variant_key(source, path) for path in paths} - {None}
+            if len(keys) != 1 or not keys <= {DALET, SAMEKH}:
+                raise ValueError(f"{where}: atom outside the qamats variants")
+            variants[keys.pop()].add(sds.reduce_form(atom))
+        if set(variants) != {DALET, SAMEKH} or any(
+            len(forms) != 1 for forms in variants.values()
+        ):
+            raise ValueError(f"{where}: expected one form of each qamats variant")
+        [word] = variants[DALET]
+        marked = _live_form(live, record, word)
+        for [form] in variants.values():
+            letters = _letters(_live_form(live, record, form))
+            if (
+                _QAMATS_QATAN not in letters[number - 2]
+                or sds.SHEVA not in letters[number - 1]
+                or sds.SHEVA not in _letters(sds.apply_rules(form))[number - 1]
+            ):
+                raise ValueError(
+                    f"{where}: expected resting shewa after a qamats qatan"
+                )
+        for site in record["sites"]:
+            edition, scan = site["edition"], site["scan"]
+            if not any(
+                page["page"] == scan
+                for page in sample._pages(texts, edition, ref[0], position[1:])
+            ):
+                raise ValueError(f"{where}: {edition} {scan} does not contain the atom")
+            if site["edition_has"] != "resting":
+                raise ValueError(f"{where}: expected the edition's resting shewa")
+            row = dict.fromkeys(FIELDS) | {
+                "id": record["id"],
+                "book": ref[0],
+                "chapter": ref[1],
+                "verse": ref[2],
+                "atom": record["atom"],
+                "word": word,
+                "sidecar_word": marked,
+                "letter_number": number,
+                "letter": sample.LETTER_NAMES[record["letters"][number - 1]],
+                "mark": "shewa",
+                "varika": False,
+                "edition": edition,
+                "scan": scan,
+                "printed_page": site["printed_page"],
+                "line": site["line"],
+                "placement": BY_REVIEW,
+                "sidecar_has": "resting",
+                "edition_has": site["edition_has"],
+                "outcome": AGREES_SAME,
+                "adjustment": EZRA_ANALOGUE,
+                "_full_check_mark": "shewa",
+            }
+            key = _site_key(row)
+            if key in rows_by_key:
+                raise ValueError(f"{where}: duplicate site {key}")
+            rows_by_key[key] = row
+            added.append(row)
+    return added
+
+
 def export():
     """Write the extract and the crops; return a summary of what was written."""
     folder = pilot.sidecar_shadow() / FULL_CHECK
@@ -3205,6 +3298,7 @@ def export():
     rows = _apply_qamats_size_320_4(rows, rows_by_key, folder)
     _apply_doc_notes(rows_by_key, folder)
     _apply_weinberg(rows_by_key, folder)
+    rows.extend(_apply_ezra_analogues(rows_by_key, folder))
     for row in rows:
         if row["outcome"] not in OUTCOMES:
             raise ValueError(f"{row['id']}: unknown outcome {row['outcome']!r}")

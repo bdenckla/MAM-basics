@@ -2,7 +2,8 @@
 
 index.html, in the study folder sheva-dagesh-editions/ at the repository's top level, is a
 table with one row for each site of the full check that the comparison keeps, 1,521 of its
-1,602, for 6 sites that Ben chose by hand, and for 1 that compares a qamats, 1,528 rows: a
+1,602, for 6 sites that Ben chose by hand, for 1 that compares a qamats, and for 21 shewas
+in the eight analogues of Ezra 4:15. Each of its 1,549 rows gives a
 letter of one of MAM's atoms in Koren, the Simanim Tanakh or the Simanim Tiqqun, with the
 sidecar's mark there, or MAM's data's qamats, the edition's and the outcome.  Its controls
 search, filter (edition, outcome, the mark compared, varika, whether the next letter has a
@@ -504,6 +505,10 @@ _VARIANTS_TITLE = (
 )
 # A later record's change, said under the outcome.  None where the reason above says it.
 _ADJUSTMENTS = {
+    "ezra-4-15-analogue": (
+        "An analogue of Ezra 4:15. The shewa is resting in both qamats variants under the"
+        " sidecar rules. The row shows MAM’s dalet variant."
+    ),
     "turned-confirmed": (
         "The scan was upside down; Codex found the mark on the scan turned right side up."
     ),
@@ -626,7 +631,7 @@ _NO_CROP_NOTES = {
 # outcome is agreement in the same notation; another outcome would raise.  The
 # adjustments whose notes say how the review found it.
 _BY_REVIEW = "found by review"
-_REVIEW_FOUND_BY = ("review-found", "decision-296-6")
+_REVIEW_FOUND_BY = ("review-found", "decision-296-6", "ezra-4-15-analogue")
 _PLACEMENTS = {*_CROP_NOTES, *_NO_CROP_NOTES, _BY_REVIEW}
 # The outcomes whose sites have no crop: agreement in the same notation.
 _NO_CROP = ("agrees, same notation", "agrees")
@@ -1244,12 +1249,17 @@ _SUMMARY = (
         "Shewa: agrees, same notation",
         lambda s: s["mark"] == "shewa"
         and s["outcome"] == "agrees, same notation"
-        and s["adjustment"] != "decision-319-2",
+        and s["adjustment"] not in ("decision-319-2", "ezra-4-15-analogue"),
     ),
     (
         "Shewa: agrees, same notation, at a site added by hand (decision 319-2 A)",
         lambda s: s["outcome"] == "agrees, same notation"
         and s["adjustment"] == "decision-319-2",
+    ),
+    (
+        "Shewa: agrees, same notation, at an analogue of Ezra 4:15",
+        lambda s: s["outcome"] == "agrees, same notation"
+        and s["adjustment"] == "ezra-4-15-analogue",
     ),
     (
         "Shewa: agrees, different notation (a ḥataf)",
@@ -1428,6 +1438,10 @@ the edition differs from both, the row shows both. At Koren’s {added} letters 
 variant’s qamats gadol, the check had chosen no site, and Ben added them by hand. The
 <a href="{_VARIANTS_FNAME}">results page of the qamats template’s variants</a> shows the
 {letters} letters.</p>
+<p>The comparison also includes the eight analogues of Ezra 4:15 from
+<a href="https://github.com/bdenckla/MAM-basics/issues/398">MAM-basics #398</a>. They add
+21 observations of the shewa after the guttural. Koren and the Simanim Tanakh have resting
+shewa at all eight. The Simanim Tiqqun has resting shewa at all five in its pointed sections.</p>
 <p>A row may also compare another mark, MAM’s data’s against the edition’s, at a letter that a
 check looked at (decision 320-3 A). Codex checked, without being told MAM’s, the size of the
 qamats on the letter before each site where the shewa is on the first of two identical
