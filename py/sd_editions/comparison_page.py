@@ -970,7 +970,7 @@ def _edition_observation(site, label):
         letters = _letters(site["word"])
         end = site["letter_number"]
         content = (
-            f'<bdi class="hebrew" dir="rtl">{escape(letters[:end - 1])}'
+            f'<bdi class="hebrew" dir="rtl" lang="hbo">{escape(letters[:end - 1])}'
             f"<mark>{escape(letters[end - 1])}</mark> {escape(letters[end:])}</bdi>"
         )
     elif observed is None:
