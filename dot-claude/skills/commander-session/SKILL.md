@@ -91,7 +91,11 @@ meanwhile.
    `git diff --check`, Black on changed Python, the directly relevant tests and focused
    regeneration of the products the change reaches, with every tracked diff read.
 2. No daytime mega or full suite: Codex's nightly run is the broad check. The exception is a
-   consequence Ben names that cannot wait for that night, a Pages dispatch being the usual one.
+   consequence Ben names that cannot wait for that night. A Pages dispatch is no exception in
+   itself: before one, run only the checks that cover what it publishes that has changed since the
+   last deploy. Ben, 2026-12-20, after the commander had told session 315 to run the mega and the
+   full suite before a Pages dispatch, as this item then allowed: ""Run the mega and the full
+   suite": why on earth would you do either of those time consuming things?"
 3. After merging a moved `origin/main` before a push, focused checks again, not the mega, unless
    the merged commits touch what the child changed.
 4. Wikisource refreshes are batched into one a day, with the checks the `mam-wikisource-refresh`
