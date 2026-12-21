@@ -1,4 +1,4 @@
-# The Sheva-dagesh sidecar compared with three printed editions
+# MAM's data and the Sheva-dagesh sidecar compared with three printed editions
 
 This folder holds the full check of 2026-12-16 in public, git-tracked form. The check
 compared the [Sheva-dagesh sidecar](../Sheva-dagesh-sidecar/) with Koren, the Simanim
@@ -6,18 +6,19 @@ Tanakh and the Simanim Tiqqun at 1,602 sites. A site is one letter of one of MAM
 in one edition. At each site, Codex found the edition's mark on its scan, without being told
 the sidecar's. Of the 1,602, 1,521 stay in the comparison: a dot in a vav is not compared,
 by Ben's decision 306-1 A, below. Ben added 6 Koren sites by hand, by his decision 319-2 A,
-below, so the comparison has 1,527 rows. The sidecar's side is the sidecar as it is now, by
-his decision 311-1 A, below. The page presents the comparison as recorded and judges no
-outcome.
+below, and by his decisions 320-3 A and 320-4 A, below, 1 row compares a qamats, MAM's
+data's against the edition's, so the comparison has 1,528 rows. The sidecar's side is the
+sidecar as it is now, by his decision 311-1 A, below. The page presents the comparison as
+recorded and judges no outcome.
 
 ## Files
 
 | File | What it is |
 |---|---|
-| [`index.html`](index.html) | The page: a table of the 1,527 sites, with search, seven filters (edition, outcome, shewa or dagesh, varika, whether the next letter has a dagesh qal, the edition's qamats pattern, and whether the row has an annotation of Weinberg 1968's), sorting, MAM's atoms in Taamey D, and the crops. The page's address can set each control, as `index.html?mark=shewa&next=dagesh-qal&images=show` does; its introduction lists the names and values. Its introduction and counts start closed, and its table starts with only the atom and the verse, until Show all columns. Under each atom stand its letters alone, with a shewa only where the sidecar has a vocal shewa and a dagesh only where it has a dagesh ḥazaq. Open it from a clone. It takes `document.css` and Taamey D from `../gh-pages/` by relative paths, so it works offline, but GitHub shows only its source. |
+| [`index.html`](index.html) | The page: a table of the 1,528 sites, with search, seven filters (edition, outcome, the mark compared, varika, whether the next letter has a dagesh qal, the edition's qamats pattern, and whether the row has an annotation of Weinberg 1968's), sorting, MAM's atoms in Taamey D, and the crops. The page's address can set each control, as `index.html?mark=shewa&next=dagesh-qal&images=show` does; its introduction lists the names and values. Its introduction and counts start closed, and its table starts with only the atom and the verse, until Show all columns. Under each atom stand its letters alone, with a shewa only where the sidecar has a vocal shewa and a dagesh only where it has a dagesh ḥazaq. Open it from a clone. It takes `document.css` and Taamey D from `../gh-pages/` by relative paths, so it works offline, but GitHub shows only its source. |
 | [`qamats-variants.html`](qamats-variants.html) | The results page of MAM's qamats template's variants: the rows at the 12 letters where the template's two variants differ in the compared shewa, by whether the variant that each compares follows the edition's pattern or is against it, and the rows that compare both variants. Each row shows its crop above both variants, with the same letter height. `index.html` links to it from its introduction and its controls. Open it from a clone, as `index.html`. |
-| [`sites.json`](sites.json) | The extract: one row for each site, with the fourteen later records that change the check applied. Its `description` and `vocabulary` say what each field holds. Its `sidecar_word` is the atom with the sidecar's distinctions, in the sidecar's own notation, for the letters that the page shows under each atom. Where MAM's data holds the atom in its qamats template, `qamats_variants` gives both variants, `qamats_atom` the variant or variants that the row compares, and `qamats_pattern` whether that is the edition's pattern. A few rows have `notes`, which say how the row is like others or what MAM's documentation note at its atom says. `doc_note` gives MAM's documentation note at the row's atom where the thirteenth later record judges that it bears on the row's letter, on the shewa or the dagesh there or on the vowel before it. `weinberg_1968` says what Werner Weinberg's article “The Qamāṣ Qāṭān Structures” (1968) says of the row's letter, with the article's section or note and printed page, where the fourteenth later record finds that the article bears on the letter and the row gives no documentation note that cites it. |
-| `img/` | 471 crops of the scans, JPEG at quality 90. There is one at each site whose outcome is not agreement in the same notation, and at each site at the 12 letters where the qamats template's variants differ, where the software placed the atom and Codex found the letter. A red bar above a crop marks the site's letter where Codex found the software's placement right. At a qere that Koren has, pointed, in its margin, the crop shows that margin beside the line. |
+| [`sites.json`](sites.json) | The extract: one row for each site, with the fifteen later records that change the check applied. Its `description` and `vocabulary` say what each field holds. Its `sidecar_word` is the atom with the sidecar's distinctions, in the sidecar's own notation, for the letters that the page shows under each atom. Where MAM's data holds the atom in its qamats template, `qamats_variants` gives both variants, `qamats_atom` the variant or variants that the row compares, and `qamats_pattern` whether that is the edition's pattern. A few rows have `notes`, which say how the row is like others or what MAM's documentation note at its atom says. `doc_note` gives MAM's documentation note at the row's atom where the thirteenth later record judges that it bears on the row's letter, on the shewa or the dagesh there, on the vowel before it or, at a row that compares a qamats, on that qamats. A row whose `mark` is `qamats` compares the size of a qamats, MAM's data's, in `sidecar_has`, against the edition's. `weinberg_1968` says what Werner Weinberg's article “The Qamāṣ Qāṭān Structures” (1968) says of the row's letter, with the article's section or note and printed page, where the fourteenth later record finds that the article bears on the letter and the row gives no documentation note that cites it. |
+| `img/` | 472 crops of the scans, JPEG at quality 90. There is one at each site whose outcome is not agreement in the same notation, and at each site at the 12 letters where the qamats template's variants differ, where the software placed the atom and Codex found the letter. A red bar above a crop marks the site's letter where Codex found the software's placement right. At a qere that Koren has, pointed, in its margin, the crop shows that margin beside the line. |
 | [`controls.js`](controls.js), [`style.css`](style.css) | The page's controls and stylesheet, authored by hand after `gh-pages/stress-helpers/`'s. |
 
 `DATA-LICENSES.md` gives the terms of each, in its `sheva-dagesh-editions/` rows. The crops
@@ -366,3 +367,26 @@ are part of the published site.
   against the transcription, that the transcription has it on that printed page with the
   citation that the record names there, and fails if a row with an annotation gives a
   documentation note that cites Weinberg.
+- The same day, of the 6 rows that 319-2 added, Ben wrote to session 320: "This suggests
+  that the scope of what can be a row should be expanded to any pointing (or I suppose
+  spelling) that we want to highlight/study thathappens to have been turned up in the course
+  of the SD research". Session 320 asked him, as its decisions 320-3 and 320-4, whether a row
+  may compare such a difference, and whether Codex should check qamats size, blind, before
+  the comparison's 21 agreeing sites whose shewa is on the first of two identical letters,
+  where a qamats qatan in the edition would not show in the shewa. He answered:
+  - "320-3 yes but we need to ignore meteg differences unless they are relevant to the shewa
+    difference because that would turn up huge numbers of irreelvant differences, i.e. most
+    meteg differences are expected (and we don't want to try to sort out which ones are
+    unexpected)". Option A lets a row compare any mark or letter, MAM's data against the
+    edition, at a letter that a check or a look has examined, and keeps a difference that
+    explains a difference in the shewa as that row's reason. The page's title and
+    introduction now speak of MAM's data, and the Mark menu's "Qamats size" picks the rows
+    that compare a qamats.
+  - "320-4, sure, these codex checks are low-cost, let's do it". Codex placed all 41 tiles
+    right, found every control's qamats as MAM's data has it, and found at every one of the
+    21 sites the shewa that the comparison has, so no outcome changed. At Psalms 9:14 in the
+    Simanim Tanakh it found a qamats qatan on the ḥet, where MAM's data has a qamats gadol.
+    That row, with the adjustment `decision-320-4`, its crop and MAM's documentation note
+    there, which says that a Simanim edition has a qamats qatan on the ḥet, is the check's
+    fifteenth later record, in MAM-private beside the others; the thirteenth gained a line
+    for its letter.

@@ -3,7 +3,7 @@
 The full check compared the Sheva-dagesh sidecar with Koren, the Simanim Tanakh and the
 Simanim Tiqqun at 1,602 chosen sites, and Codex confirmed each site, blind, on its scan. Its
 record is in MAM-private, ``shadow/Sheva-dagesh-sidecar/full-check-2026-12-16/``:
-``analysis.json`` holds the comparison as first recorded, and fourteen later records change it,
+``analysis.json`` holds the comparison as first recorded, and fifteen later records change it,
 each kept apart from ``analysis.json``:
 
 * ``turned-17/outcomes.json``: 17 pages had been scanned upside down. Turned, they were read
@@ -123,9 +123,10 @@ each kept apart from ``analysis.json``:
 * ``doc-notes-320-5/judgments.json``: Ben's decision 320-5 B of 2026-12-20, "320-5: B, only
   the relevant doc-notes" (``comparison_page`` gives his words). For each compared letter at
   an atom with a documentation note in MAM's data, it judges whether the note bears on the
-  letter: on the shewa or the dagesh there, or on the vowel before it. The extract gives the
+  letter: on the shewa or the dagesh there, on the vowel before it, or, at the row that the
+  fifteenth record adds, on its qamats. The extract gives the
   note, from MAM's data, which the record does not copy, in ``doc_note`` at the rows of each
-  letter it bears on, 381 rows. Each line's ``says``, the words of the note that its
+  letter it bears on, 382 rows. Each line's ``says``, the words of the note that its
   judgment rests on, must still be in the note, and a row whose atom gains or loses a note
   raises (``_apply_doc_notes``), so that every note at a compared atom is judged.
 * ``weinberg-1968-326/annotations.json``: Ben's request of 2026-12-20, that the rows be
@@ -141,8 +142,22 @@ each kept apart from ``analysis.json``:
   and the citation the line names there.  A row whose ``doc_note`` cites Weinberg raises
   (``_apply_weinberg``): if MAM's data gives an annotated letter a note that bears on it
   and cites the article, the annotation is no longer needed there.
+* ``qamats-size-320-4/outcomes.json``: Ben's decisions 320-4 A and 320-3 A of 2026-12-20
+  (``comparison_page`` gives his words). Codex checked, blind, the size of the qamats, and
+  the shewa after it, at the comparison's 21 sites where the shewa is on the first of two
+  identical letters, after a qamats gadol in MAM's data, and the edition agrees with the
+  sidecar, and at 20 controls. At every site it found the shewa that the row has, so no
+  outcome changes. By 320-3 A a row may compare another mark, MAM's data's against the
+  edition's, at a letter that a check examined, so where Codex found a qamats qatan, at
+  Psalms 9:14 in the Simanim Tanakh, a row compares the qamats on the letter before the
+  site's: mark qamats, MAM's data's qamats gadol in ``sidecar_has`` and the edition's qamats
+  qatan, differing, with the adjustment decision-320-4. That makes 1,528 rows. The row takes
+  its atom, scan and placement from the site's row, and the place of its letter from Codex's
+  tile, whose box ``_with_places`` checks against the run's. ``export`` applies this record
+  after the twelfth and before the thirteenth, which judges the documentation note at the
+  new row's letter too.
 
-``export`` applies the fourteen, checking each change against the state it changes, and
+``export`` applies the fifteen, checking each change against the state it changes, and
 writes one row for each site that stays into ``sheva-dagesh-editions/sites.json``, a study
 folder at this repository's top level. It also cuts a crop of the scan for each site whose outcome is
 not agreement in the same notation, whose word the locator placed and whose letter Codex
@@ -191,7 +206,9 @@ one exception to the rule of agreement: each keeps or gets a crop whatever its o
 record turns to the dalet variant, which keep theirs, so that the results page can show each
 edition's qamats beside MAM's two variants. A new row's crop is cut from its box in the
 check's run, whose page gives the em, with a red bar over the site's letter, since Codex's
-tile there was that box.
+tile there was that box. The row of ``qamats-size-320-4/outcomes.json`` differs, so it has a
+crop, cut from the box of its site's row, with a red bar over the letter of the qamats, where
+Codex's tile had it.
 """
 
 from collections import Counter
@@ -219,8 +236,9 @@ EDITIONS = ("koren", "simanim-tanakh", "simanim-tiqqun")
 SITES_BY_EDITION = {"koren": 742, "simanim-tanakh": 579, "simanim-tiqqun": 281}
 # The sites that stay, after bgdkft-306/outcomes.json takes out every site at a dot in a vav.
 SITES_KEPT_BY_EDITION = {"koren": 742, "simanim-tanakh": 537, "simanim-tiqqun": 242}
-# The rows, after qamats-variants-319/outcomes.json adds Koren's 6 by decision 319-2 A.
-ROWS_BY_EDITION = {"koren": 748, "simanim-tanakh": 537, "simanim-tiqqun": 242}
+# The rows, after qamats-variants-319/outcomes.json adds Koren's 6 by decision 319-2 A and
+# qamats-size-320-4/outcomes.json the Simanim Tanakh's 1 by decision 320-3 A.
+ROWS_BY_EDITION = {"koren": 748, "simanim-tanakh": 538, "simanim-tiqqun": 242}
 
 AGREES_SAME = "agrees, same notation"
 AGREES_DIFFERENT = "agrees, different notation"
@@ -399,6 +417,28 @@ ADDED_BY = "319-2 A"
 # and 3 by 320-2 A), and its notes.
 QAMATS_VARIANT_ROWS, QAMATS_ADDED_ROWS, QAMATS_FLAGS = 16, 6, 13
 QAMATS_NOTES = 9
+# The fifteenth record, by decisions 320-4 A and 320-3 A: Codex's blind check of qamats size,
+# and of the shewa after it, at 41 tiles, the tiles' geometry, and the decision by which the
+# record's rows compare a qamats, MAM's data's against the edition's, at a letter the check
+# examined.  The tiles: 21 comparison sites and 20 controls, of three kinds.
+QAMATS_SIZE_320_4 = "qamats-size-320-4/outcomes.json"
+QAMATS_SIZE_320_4_TILES = "qamats-size-320-4/selection.json"
+DECISION_320_3 = "320-3 A"
+DECISION_320_4 = "decision-320-4"
+QAMATS_SIZE_320_4_SITE = (
+    "test: an agreeing site whose shewa is on the first of two identical letters"
+)
+QAMATS_SIZE_320_4_CONTROLS = (
+    "control: a qamats qatan in MAM's data before a shewa on the first of two identical"
+    " letters",
+    "control: a qamats qatan in MAM's data before a letter with a shewa",
+    "control: the comparison agrees on a vocal shewa after a qamats gadol",
+)
+QAMATS_SIZE_320_4_COUNTS = {"tiles": 41, "sites": 21, "rows": 1}
+# The mark of a row that compares a qamats, and the two sizes that it may have: in MAM's
+# data, by its point, and in the edition, as Codex found it.
+QAMATS_MARK = "qamats"
+QAMATS_GADOL, QAMATS_QATAN = "qamats gadol", "qamats qatan"
 # The fields of a line of the record's notes.
 NOTE_FIELDS = {
     "id",
@@ -438,7 +478,7 @@ DOC_NOTE_TEMPLATE = "נוסח"
 # rows of those letters, which give the note.
 DOC_NOTES = "doc-notes-320-5/judgments.json"
 DECISION_320_5 = "320-5 B"
-DOC_NOTE_LINES, DOC_NOTE_RELEVANT, DOC_NOTE_ROWS = 343, 317, 381
+DOC_NOTE_LINES, DOC_NOTE_RELEVANT, DOC_NOTE_ROWS = 344, 318, 382
 # The record's top-level keys, and the fields of one of its lines.
 DOC_NOTE_KEYS = {"description", "written_ny", "inputs", "lines"}
 DOC_NOTE_FIELDS = {
@@ -454,8 +494,9 @@ DOC_NOTE_FIELDS = {
     "says",
 }
 # What a note that bears on the letter may bear on: the shewa or the dagesh at the letter,
-# or the vowel before it.
-BEARS_ON = ("shewa", "dagesh", "vowel before")
+# the vowel before it, or, at a row that compares a qamats (the fifteenth record), the
+# qamats.
+BEARS_ON = ("shewa", "dagesh", "vowel before", "qamats")
 # The fourteenth record, by Ben's request of 2026-12-20 and his answers to session 326's
 # decisions: its lines, one for each compared letter that Weinberg 1968 bears on, and the
 # rows of those letters, which give the annotation.
@@ -560,10 +601,21 @@ def _sidecar_mark(row):
 
     A dagesh site's letter is bet, gimel, dalet, kaf, pe or tav, the only letters where a
     dagesh qal stands; a dagesh site on any other letter raises (Ben's decision 306-4 A).
+    At a row that compares a qamats (decision 320-3 A), the mark is MAM's data's qamats,
+    which the sidecar does not change: a qamats gadol or a qamats qatan, by its point.
     """
     cluster = _letters(row["sidecar_word"])[row["letter_number"] - 1]
     if row["mark"] == "shewa":
         return "vocal" if sds.SHEVA_NA in cluster else "resting"
+    if row["mark"] == QAMATS_MARK:
+        sizes = [
+            size
+            for size, point in ((QAMATS_GADOL, _QAMATS), (QAMATS_QATAN, _QAMATS_QATAN))
+            if point in cluster
+        ]
+        if len(sizes) != 1:
+            raise ValueError(f"{row['id']}: not one qamats at the row's letter")
+        return sizes[0]
     if row["mark"] != "dagesh":
         raise ValueError(f"{row['id']}: unknown mark {row['mark']!r}")
     if cluster[0] not in sds.BGDKPT:
@@ -1882,6 +1934,196 @@ def _apply_qamats_notes(lines, rows_by_key, texts, record):
         raise ValueError(f"{record}: {len(noted)} rows with notes")
 
 
+def _check_qamats_size_tile(tile, rows_by_key, record):
+    """One tile of the fifteenth record, against what it rests on: Codex placed it right; a
+    control's qamats is MAM's data's; and a comparison site's row is as the record says it
+    was when the tile was cut, with the shewa that Codex found, on the letter after the
+    qamats, so that no outcome changes.  Return the site's row, or None at a control."""
+    where = f"{record}: {tile['tile']}"
+    codex = tile["codex"]
+    if codex["placed"] != RIGHT:
+        raise ValueError(f"{where}: Codex placed the tile {codex['placed']!r}")
+    if codex["qamats"] not in (QAMATS_GADOL, QAMATS_QATAN):
+        raise ValueError(f"{where}: Codex found {codex['qamats']!r}")
+    if tile["why"] in QAMATS_SIZE_320_4_CONTROLS:
+        if codex["qamats"] != tile["mam_has"]:
+            raise ValueError(f"{where}: a control that is not as MAM's data has it")
+        return None
+    if tile["why"] != QAMATS_SIZE_320_4_SITE:
+        raise ValueError(f"{where}: chosen for an unknown reason")
+    key = tile["id"], tile["edition"], tile["qamats_letter"] + 1, "shewa"
+    row = rows_by_key.get(key)
+    if row is None:
+        raise ValueError(f"{where}: not a row the comparison keeps")
+    for field in (
+        "sidecar_has",
+        "edition_has",
+        "outcome",
+        "differs_because",
+        "adjustment",
+        "placement",
+        "scan",
+    ):
+        _expect(row, field, tile["row"][field], record)
+    if _had_crop(row) != tile["row"]["crop"]:
+        raise ValueError(f"{where}: the site's row had the crop {_had_crop(row)!r}")
+    verse = f"{row['book']} {row['chapter']}:{row['verse']}"
+    if (verse, row["atom"]) != (tile["verse"], tile["atom_in_verse"]):
+        raise ValueError(f"{where}: not the site's verse and atom")
+    if _sidecar_mark(
+        {**row, "letter_number": tile["qamats_letter"], "mark": QAMATS_MARK}
+    ) != (tile["mam_has"]):
+        raise ValueError(f"{where}: MAM's data's qamats is not {tile['mam_has']!r}")
+    if codex["shewa"] != row["edition_has"]:
+        raise ValueError(f"{where}: Codex found the shewa {codex['shewa']!r}")
+    return row
+
+
+def _qamats_size_row(line, tile, site_row, where, record):
+    """The row that the fifteenth record's line adds, beside its tile's site's row, whose
+    atom, scan and placement it takes: it compares the qamats on the letter before the
+    site's, MAM's data's against what Codex found, blind, on the tile."""
+    if (line["decision"], line["mark"], line["outcome"]) != (
+        DECISION_320_3,
+        QAMATS_MARK,
+        DIFFERS,
+    ):
+        raise ValueError(f"{where}: not a qamats that differs, by {DECISION_320_3}")
+    expected = (
+        tile["id"],
+        tile["edition"],
+        tile["qamats_letter"],
+        tile["verse"],
+        tile["atom_in_verse"],
+        tile["mam_has"],
+        tile["codex"]["qamats"],
+    )
+    if (
+        line["id"],
+        line["edition"],
+        line["letter_number"],
+        line["verse"],
+        line["atom"],
+        line["mam_has"],
+        line["edition_has"],
+    ) != expected:
+        raise ValueError(f"{where}: not its tile's site and answer")
+    if any(
+        site_row[field] is not None
+        for field in ("qamats_atom", "_margin", "_review", "_run")
+    ):
+        raise ValueError(
+            f"{where}: this exporter adds a row only beside a plain site's"
+        )
+    cluster = _letters(site_row["word"])[line["letter_number"] - 1]
+    if sample.LETTER_NAMES[cluster[0]] != line["letter"]:
+        raise ValueError(f"{where}: not the {line['letter']}")
+    if sds.VARIKA in cluster:
+        raise ValueError(f"{where}: this exporter adds no letter with a varika")
+    row = {
+        **{
+            field: site_row[field]
+            for field in (
+                "id",
+                "book",
+                "chapter",
+                "verse",
+                "atom",
+                "word",
+                "sidecar_word",
+                "edition",
+                "scan",
+                "printed_page",
+                "placement",
+                "_upside_down",
+            )
+        },
+        "letter_number": line["letter_number"],
+        "letter": line["letter"],
+        "mark": QAMATS_MARK,
+        "varika": False,
+        "sidecar_has": None,
+        "edition_has": line["edition_has"],
+        "outcome": DIFFERS,
+        "undetermined_because": None,
+        "incomparable_because": None,
+        "differs_because": None,
+        "flagged_by": None,
+        "adjustment": DECISION_320_4,
+        "qamats_atom": None,
+        "qamats_variants": None,
+        "qamats_pattern": None,
+        "notes": None,
+        "doc_note": None,
+        "weinberg_1968": None,
+        "_full_check_mark": QAMATS_MARK,
+        "_margin": None,
+        "_review": None,
+        "_run": None,
+    }
+    row["sidecar_has"] = _sidecar_mark(row)
+    if row["sidecar_has"] != line["mam_has"]:
+        raise ValueError(f"{where}: MAM's data has {row['sidecar_has']!r}")
+    return row
+
+
+def _apply_qamats_size_320_4(rows, rows_by_key, folder):
+    """qamats-size-320-4/outcomes.json, the fifteenth record: Ben's decisions 320-4 A and
+    320-3 A of 2026-12-20 (``comparison_page`` gives his words).  Codex checked, blind, the
+    size of the qamats, and the shewa after it, at the comparison's 21 sites where the
+    edition agrees with the sidecar on a vocal shewa after a qamats gadol in MAM's data, on
+    the first of two identical letters, and at 20 controls.  By 320-3 A a row may compare
+    any mark at a letter that a check examined, MAM's data against the edition, so the
+    record's rows give a row that compares the qamats at each site where Codex found it of
+    another size than MAM's data's.  Return the rows, with the added ones.
+
+    Each tile is checked (``_check_qamats_size_tile``), and the record's rows must be
+    exactly the sites where Codex's qamats is not MAM's data's.  An added row's letter is
+    placed as its tile placed it (selection.json); ``_with_places`` checks that the tile's
+    box is the run's."""
+    record = QAMATS_SIZE_320_4
+    doc = _load(folder, record)
+    wheres = {
+        t["tile"]: t["where"] for t in _load(folder, QAMATS_SIZE_320_4_TILES)["tiles"]
+    }
+    tiles = {t["tile"]: t for t in doc["tiles"]}
+    if set(wheres) != set(tiles) or len(tiles) != QAMATS_SIZE_320_4_COUNTS["tiles"]:
+        raise ValueError(f"{record}: not the selection's tiles")
+    sites = {}
+    for name, tile in tiles.items():
+        row = _check_qamats_size_tile(tile, rows_by_key, record)
+        if row is not None:
+            sites[name] = row
+    if len(sites) != QAMATS_SIZE_320_4_COUNTS["sites"]:
+        raise ValueError(f"{record}: {len(sites)} comparison sites")
+    differ = {
+        name
+        for name in sites
+        if tiles[name]["codex"]["qamats"] != tiles[name]["mam_has"]
+    }
+    lines = doc["rows"]
+    if len(lines) != QAMATS_SIZE_320_4_COUNTS["rows"] or (
+        {line["tile"] for line in lines} != differ
+    ):
+        raise ValueError(
+            f"{record}: rows that are not the sites where the qamats differs"
+        )
+    added = []
+    for line in lines:
+        key = line["id"], line["edition"], line["letter_number"], line["mark"]
+        where = f"{record}: {key}"
+        if key in rows_by_key:
+            raise ValueError(f"{where}: already a row")
+        row = _qamats_size_row(
+            line, tiles[line["tile"]], sites[line["tile"]], where, record
+        )
+        row["_tile"] = wheres[line["tile"]]
+        added.append(row)
+    for row in added:
+        rows_by_key[_site_key(row)] = row
+    return rows + added
+
+
 def _record_place(verse, atom, where):
     """A record's verse, as "1Chronicles 2:54", and atom, as a place in MAM's data:
     (book, chapter, verse, atom)."""
@@ -2407,9 +2649,29 @@ def _with_places(rows, folder):
             row["line"] = None
             row["_place"] = None
             continue
-        [read] = [
-            s for s in result["sites"] if s["letter_number"] == row["letter_number"]
-        ]
+        if row["mark"] == QAMATS_MARK:
+            # The run read no qamats.  The fifteenth record's tile is the run's box, and
+            # placed the site's letter, the one after the qamats, where the run did; it
+            # gives the letter of the qamats.
+            tile = row["_tile"]
+            [after] = [
+                s
+                for s in result["sites"]
+                if s["letter_number"] == row["letter_number"] + 1
+            ]
+            if (tile["box"], tile["line"], tile["blue_x"]) != (
+                result["box"],
+                result["line"],
+                after["letter_x"],
+            ):
+                raise ValueError(
+                    f"{row['id']}: the fifteenth record's tile is not the run's"
+                )
+            read = {"letter_x": tile["red_x"]}
+        else:
+            [read] = [
+                s for s in result["sites"] if s["letter_number"] == row["letter_number"]
+            ]
         row["line"] = result["line"]
         if row["_review"] is not None:
             if row["_review"]["full_check_line"] != result["line"]:
@@ -2567,10 +2829,14 @@ FIELDS = (
 
 DESCRIPTION = (
     "The full check of the Sheva-dagesh sidecar against Koren, the Simanim Tanakh and the"
-    " Simanim Tiqqun: one row for each of the 1,521 chosen sites that the comparison keeps"
-    " and for 6 sites that Ben chose by hand (decision 319-2 A), 1,527 rows, each a letter"
-    " of one of MAM's atoms in one edition, with what Codex found the edition has there,"
-    " blind, on its scan, and the outcome, after the fourteen later records that change it."
+    " Simanim Tiqqun: one row for each of the 1,521 chosen sites that the comparison keeps,"
+    " for 6 sites that Ben chose by hand (decision 319-2 A), and for 1 qamats (decision"
+    " 320-3 A), 1,528 rows, each a letter of one of MAM's atoms in one edition, with what"
+    " Codex found the edition has there, blind, on its scan, and the outcome, after the"
+    " fifteen later records that change it. By decision 320-3 A a row may compare another"
+    " mark, MAM's data's against the edition's, at a letter that a check examined: by the"
+    " fifteenth record, Codex's blind check of qamats size before a shewa on the first of"
+    " two identical letters, one row compares a qamats, whose mark is qamats."
     " The sidecar's side is the sidecar as it is now: the eleventh record carries each"
     " change to the sidecar since the check at an atom compared here, with the decision"
     " that made it. A dagesh is compared only in bet, gimel, dalet, kaf, pe and tav, the"
@@ -2582,8 +2848,9 @@ DESCRIPTION = (
     " MAM's data has a qamats gadol, or the edition's shewa follows from one, such as a"
     " pataḥ where MAM's data has a qamats gadol, the outcome is still differs, and"
     " differs_because gives the reason. A few rows have notes. Where MAM's documentation"
-    " note at a row's atom bears on the row's letter, on the shewa or the dagesh there or"
-    " on the vowel before it, as the thirteenth record judges, doc_note gives that note."
+    " note at a row's atom bears on the row's letter, on the shewa or the dagesh there, on"
+    " the vowel before it or, at a row that compares a qamats, on that qamats, as the"
+    " thirteenth record judges, doc_note gives that note."
     " Where Werner Weinberg's article “The Qamāṣ Qāṭān Structures” (1968) bears on a row's"
     " letter, and the row gives no documentation note that cites it, weinberg_1968 says"
     " what the article says there, by the fourteenth record."
@@ -2640,7 +2907,8 @@ VOCABULARY = {
     "letter_number": "the site's letter, counting the atom's letters from 1",
     "mark": (
         "shewa or dagesh; Koren was compared at shewa marks only, and a dagesh only in bet,"
-        " gimel, dalet, kaf, pe or tav"
+        " gimel, dalet, kaf, pe or tav; or qamats, at a row that compares the size of a"
+        " qamats, MAM's data's against the edition's (decision 320-3 A)"
     ),
     "varika": (
         "whether the site's letter has a varika; there the sidecar's side is a vocal"
@@ -2670,10 +2938,15 @@ VOCABULARY = {
             " letter on a tile of the atom there; the adjustment says which"
         ),
     },
-    "sidecar_has": "the sidecar's mark: vocal or resting, a shewa; hazaq or qal, a dagesh",
+    "sidecar_has": (
+        "the sidecar's mark: vocal or resting, a shewa; hazaq or qal, a dagesh; at a row"
+        " that compares a qamats, MAM's data's, qamats gadol or qamats qatan, from"
+        " sidecar_word, since the sidecar does not change a qamats"
+    ),
     "edition_has": (
         "the edition's mark as Codex found it: vocal, resting, hataf patah, hataf qamats or"
-        " no shewa; hazaq, qal or no dagesh; null where undetermined or incomparable"
+        " no shewa; hazaq, qal or no dagesh; qamats gadol or qamats qatan; null where"
+        " undetermined or incomparable"
     ),
     "outcome": {
         AGREES_SAME: "a shewa where the edition has the sidecar's vocal or resting shewa",
@@ -2683,9 +2956,10 @@ VOCABULARY = {
         ),
         AGREES: "a dagesh where the edition has the sidecar's dagesh",
         DIFFERS: (
-            "any other combination of the two marks; where another difference between the"
-            " edition and MAM's atom codetermines the edition's mark, or the mark follows"
-            " from one, differs_because says which"
+            "any other combination of the two marks, and at a row that compares a qamats, a"
+            " qamats of the other size; where another difference between the edition and"
+            " MAM's atom codetermines the edition's mark, or the mark follows from one,"
+            " differs_because says which"
         ),
         UNDETERMINED: "what the edition has is not known",
         INCOMPARABLE: (
@@ -2828,6 +3102,13 @@ VOCABULARY = {
             " blind, on a tile of the atom in its check of qamats size, and the row's place"
             " is the check's own run's, results.json (qamats-variants-319/outcomes.json)"
         ),
+        DECISION_320_4: (
+            "decisions 320-4 A and 320-3 A of 2026-12-20: a row that compares a qamats, at"
+            " the letter before a site where the shewa is on the first of two identical"
+            " letters; Codex found the edition's qamats, blind, on a tile of the atom in its"
+            " check of qamats size, and the row's atom, scan and place are the site's row's,"
+            " with its letter where the tile placed it (qamats-size-320-4/outcomes.json)"
+        ),
     },
     "notes": (
         "the row's notes, a list of English sentences, from the twelfth record, which Ben"
@@ -2838,7 +3119,8 @@ VOCABULARY = {
     "doc_note": (
         "MAM's documentation note at the row's atom, in Hebrew, as MAM's data has it now,"
         " where the thirteenth record (doc-notes-320-5/judgments.json) judges that it bears"
-        " on the row's letter, on the shewa or the dagesh there or on the vowel before it;"
+        " on the row's letter, on the shewa or the dagesh there, on the vowel before it or,"
+        " at a row that compares a qamats, on that qamats;"
         " null at every other row, whether or not its atom has one. It is the note's"
         " visible text, one doc-part a line, separated by a newline, with each template in"
         " the note given as the text it shows"
@@ -2920,6 +3202,7 @@ def export():
     if len(rows) != sum(SITES_KEPT_BY_EDITION.values()):
         raise ValueError(f"{len(rows)} sites kept")
     rows = _apply_qamats_variants(rows, rows_by_key, folder)
+    rows = _apply_qamats_size_320_4(rows, rows_by_key, folder)
     _apply_doc_notes(rows_by_key, folder)
     _apply_weinberg(rows_by_key, folder)
     for row in rows:
@@ -2948,6 +3231,9 @@ def export():
             )
         if flagged and (row["outcome"] != DIFFERS or row["mark"] != "shewa"):
             raise ValueError(f"{row['id']}: a reason it differs at no shewa difference")
+        # Only the fifteenth record adds a row that compares a qamats (decision 320-3 A).
+        if (row["mark"] == QAMATS_MARK) != (row["adjustment"] == DECISION_320_4):
+            raise ValueError(f"{row['id']}: a qamats compared by no known decision")
         # Only the twelfth record's notes give a row notes.
         notes = row["notes"]
         if notes is not None and (
