@@ -443,7 +443,7 @@ _OUTCOME_MENU_LABELS = {
 }
 _PAIRED_OUTCOMES = {
     paired_observations.SCAN: ("scan-observation", "Mark checked on scan"),
-    paired_observations.SOFTWARE: ("measured", "Measured by software"),
+    paired_observations.SOFTWARE: ("measured", "Agrees (but only via AMR)"),
     paired_observations.UNAVAILABLE: ("unavailable", "Comparison unavailable"),
 }
 # The decisions that give a row its differs_because, in the extract's flagged_by.  Decision
@@ -1578,6 +1578,13 @@ def _intro(sites, companions, crops):
         [f"{_reference(s)} in {_EDITIONS[s['edition']][0]}" for s in qamats_rows]
     )
     status = Counter(s["evidence"] for s in companions)
+    if any(
+        s["evidence"] == paired_observations.SOFTWARE
+        and s["edition_has"] != s["sidecar_has"]
+        for s in companions
+    ):
+        raise ValueError("An AMR reading differs from the sidecar mark shown")
+    amr_outcome = escape(_PAIRED_OUTCOMES[paired_observations.SOFTWARE][1])
     return f"""<p>The {sidecar} records which shewa marks of MAM’s text are vocal and which
 dagesh marks are dagesh ḥazaq, based on Al-Hatorah Mikraot Gedolot. Three printed editions
 distinguish them too. Koren, the Simanim Tanakh and the Simanim Tiqqun have a larger mark for
@@ -1594,11 +1601,11 @@ dagesh ḥazaq. So in that lower line a letter with a resting shewa or a dagesh 
 bare. Each observation identifies the printed source, the compared letter and its mark.</p>
 <p>The original comparison has {len(sites):,} sites. The paired comparison adds
 {status[paired_observations.SCAN]:,} observations checked on the scans and
-{status[paired_observations.SOFTWARE]:,} measurements from the full run. Software
-measurements identify the mark the reader found. The Outcome
-menu lists them as “Measured by software”. Where both the mark and MAM variant can be
-compared, a scan check can give an agreement or difference. The summary counts these
-checked comparisons.</p>
+{status[paired_observations.SOFTWARE]:,} readings from the automatic mark reader (AMR).
+“{amr_outcome}” means the AMR measured the mark on the scan and found the same mark
+as the sidecar shows. The table uses these AMR readings without a separate Codex scan
+check. Where both the mark and MAM variant can be compared, a Codex scan check can give
+an agreement or difference. The summary counts these checked comparisons.</p>
 <p>In the Overlap menu, “{escape(_OVERLAP_CHOICE[1])}” selects sites where both editions
 differ from MAM at the same mark on the same letter of the same atom and variant. Each
 edition’s observation counts as one site. Under “All editions”, a pair contributes two
@@ -1608,12 +1615,12 @@ letter carries the observed mark. A vocal shewa, a dagesh ḥazaq or a ḥataf a
 as its point. A resting shewa, a dagesh qal or an absent mark leaves the letter bare, with
 the category beside the source name. At a qamats site, the highlighted letter carries
 the observed qamats.</p>
-<p>Software located the atoms on the editions’ scans and measured their marks at every letter
-that the sidecar records and at every letter with a varika. The sites chosen for checking are
-every site where its answer differed from the sidecar’s, where it saw another mark or could
-not tell, or where it did not place the atom; every site where it agreed with the sidecar on
-a dagesh qal in the Simanim Tiqqun, whose small dagesh ḥazaq can measure as a qal; and 600
-others at random. Ben added {added} sites by hand, as the next paragraph says. Codex, an AI
+<p>The word locator found the atoms on the editions’ scans. The AMR measured their marks at
+every letter that the sidecar records and at every letter with a varika. The check selected
+every site where the AMR differed from the sidecar, where the AMR found another mark or had
+no definite reading, or where the word locator did not place the atom. The check also selected
+every site where the AMR agreed with the sidecar on a dagesh qal in the Simanim Tiqqun+because a small dagesh ḥazaq there can measure as a qal. The check chose another 600 sites
+at random. Ben added {added} sites by hand, as the next paragraph says. Codex, an AI
 agent, then found each mark on the corresponding scan, blind to the
 sidecar’s mark. The outcome compares the two marks. A printed ḥataf and a vocal shewa
 in the sidecar agree in a different notation. At a letter
