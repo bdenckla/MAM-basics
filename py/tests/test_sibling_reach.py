@@ -207,6 +207,9 @@ _NOT_A_SIBLING_PATH: dict[tuple[str, str], str] = {
     ("py/author_misc/mam4sef_ajf_index.py", "f'../{mc.LISTINGS_DIR}/index.html'"): (
         "a site-relative href; LISTINGS_DIR is a directory of the MAM-for-Sefaria pages"
     ),
+    ("py/sd_editions/public_extract.py", "f'../{FULL_RUN}'"): (
+        "a relative run path in local receipt metadata; FULL_RUN is results.json"
+    ),
 }
 
 # Files whose sibling_repo/require_sibling calls name no clone.  Only one qualifies,
