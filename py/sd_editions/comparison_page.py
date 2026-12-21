@@ -6,8 +6,7 @@ table with one row for each site of the full check that the comparison keeps, 1,
 in the eight analogues of Ezra 4:15. Each of its 1,549 rows gives a
 letter of one of MAM's atoms in Koren, the Simanim Tanakh or the Simanim Tiqqun, with the
 sidecar's mark there, or MAM's data's qamats, the edition's and the outcome.  Its controls
-search, filter (edition, outcome, the mark compared, varika, whether the next letter has a
-dagesh qal, the edition's qamats pattern and Weinberg 1968) and sort
+search, filter (edition, outcome, the mark compared, varika, qamats pattern and Weinberg) and sort
 the rows, set the Hebrew's size, and show the crops of the scans; the page's address can set
 each of them.  Beside it, qamats-variants.html, a results page, shows the letters where the
 variants of MAM's qamats template differ in the compared shewa (render_qamats_variants).  The
@@ -242,7 +241,7 @@ nothing be filed, he said what his words had meant: "by "presumably that doc-not
 be added" I didn't mean that presumably MAM will add a documentation note, I meant
 presumably if MAM already has a documentation note mentioning Weinberg, we need not add our
 (presumably redundant) weinberg mention".  The introduction names the article and its
-transcription in MAM-private, with no link, and the Weinberg 1968 menu picks the annotated
+transcription in MAM-private, with no link, and the Weinberg menu picks the annotated
 rows.
 
 Of the 6 rows that 319-2 added, Ben wrote to session 320 on 2026-12-20: "This suggests that
@@ -666,8 +665,7 @@ _PLACEMENTS = {*_CROP_NOTES, *_NO_CROP_NOTES, _BY_REVIEW}
 _NO_CROP = ("agrees, same notation", "agrees")
 _CANNOT_FIND = "Codex cannot find the letter"
 _VARIKA = {True: ("with", "With a varika"), False: ("without", "Without a varika")}
-# The Weinberg 1968 menu: whether the row gives an annotation of Weinberg 1968's, which
-# begins with _WEINBERG_CITED.
+# The Weinberg menu filters by whether the site has an annotation of Weinberg's article.
 _WEINBERG = {
     True: ("with", "With an annotation"),
     False: ("without", "Without an annotation"),
@@ -1342,7 +1340,7 @@ def _menu_specs():
         ),
         (
             "weinberg",
-            "Weinberg 1968",
+            "Weinberg",
             "With or without",
             list(_WEINBERG.values()),
             lambda s: _WEINBERG[s["weinberg_1968"] is not None][0],
@@ -1591,10 +1589,10 @@ right. At a qere that Koren has, pointed, in its margin, the crop shows that mar
 the line.</p>
 <p>The <a href="{_SITE}/{SUBSETS_DIRECTORY}/shewa-before-dagesh-qal.html">static page of
 shewa sites before a dagesh qal</a> shows the sites discussed in MAM-basics #400.</p>
-<p>Weinberg 1968 is Werner Weinberg, “The Qamāṣ Qāṭān Structures”, <i>Journal of Biblical
-Literature</i> 87 (1968), pp. 151–165, transcribed in MAM-private,
-<code>{_WEINBERG_PATH}</code>. {annotated} sites cite it, where MAM’s documentation note at
-the atom does not. The Weinberg 1968 menu picks those sites.</p>
+<p>The Weinberg menu picks the {annotated} sites that cite Werner Weinberg’s “The Qamāṣ
+Qāṭān Structures”, <i>Journal of Biblical Literature</i> 87 (1968), pp. 151–165, where MAM’s
+documentation note at the atom does not cite it. The transcription is in MAM-private,
+<code>{_WEINBERG_PATH}</code>.</p>
 {_address()}"""
 
 
