@@ -9,6 +9,8 @@
 <link rel="stylesheet" href="../gh-pages/wlc/style.css">
 <link rel="stylesheet" href="style.css">
 <style>
+:root { --hebrew-size: 52px; }
+.item.scan img { zoom: 0.7; }
 .observation .hebrew { color: light-dark(#626c75, #aeb8c2); }
 .observation mark {
     background: light-dark(#ffe5a0, #6c5122);
@@ -128,8 +130,8 @@ of the count of sites.</p>
 </details>
 <div class="controls">
 <div class="size-control">
-<label for="hebrew-size">Hebrew size <output id="size-value" for="hebrew-size">30 px</output></label>
-<input id="hebrew-size" type="range" min="20" max="48" step="1" value="30">
+<label for="hebrew-size">Hebrew size <output id="size-value" for="hebrew-size">52 px</output></label>
+<input id="hebrew-size" type="range" min="20" max="72" step="1" value="52">
 <button id="size-reset" type="button">Reset</button>
 </div>
 <label>Search <input id="find" type="search" placeholder="Verse or Hebrew"></label>

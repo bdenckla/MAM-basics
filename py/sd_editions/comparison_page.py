@@ -294,7 +294,9 @@ DIRECTORY = "sheva-dagesh-editions"
 SITES_FILE = "sites.json"
 _FNAME = "index.html"
 TITLE = "MAM’s data and the Sheva-dagesh sidecar compared with three printed editions"
-DEFAULT_SIZE = 30
+# The comparison's crops at 70% have a median letter height of about 28.5 CSS pixels.
+# At 52px, Taamey D's 1128-unit letters in a 2048-unit em stand about 28.6 pixels high.
+DEFAULT_SIZE = 52
 # The page is in a top-level folder, so the site's files are one level up, in gh-pages/.
 _SITE = "../gh-pages"
 _REPO_URL = "https://github.com/bdenckla/MAM-basics/tree/main"
@@ -1287,7 +1289,7 @@ def _controls(sites):
     return f"""<div class="controls">
 <div class="size-control">
 <label for="hebrew-size">Hebrew size <output id="size-value" for="hebrew-size">{DEFAULT_SIZE} px</output></label>
-<input id="hebrew-size" type="range" min="20" max="48" step="1" value="{DEFAULT_SIZE}">
+<input id="hebrew-size" type="range" min="20" max="72" step="1" value="{DEFAULT_SIZE}">
 <button id="size-reset" type="button">Reset</button>
 </div>
 <label>Search <input id="find" type="search" placeholder="Verse or Hebrew"></label>
@@ -1583,6 +1585,8 @@ def _document(sites, generated_comment):
 <link rel="stylesheet" href="{_SITE}/wlc/style.css">
 <link rel="stylesheet" href="style.css">
 <style>
+:root {{ --hebrew-size: {DEFAULT_SIZE}px; }}
+.item.scan img {{ zoom: 0.7; }}
 .observation .hebrew {{ color: light-dark(#626c75, #aeb8c2); }}
 .observation mark {{
     background: light-dark(#ffe5a0, #6c5122);
