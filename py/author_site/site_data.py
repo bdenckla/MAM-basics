@@ -245,6 +245,10 @@ _POINTING_AND_CANTILLATION = Section(
         _entry(POST_STRESS_METEG_TITLE, POST_STRESS_METEG_HREF),
         _entry(stress_helper_comparison.TITLE, stress_helper_comparison.HREF),
         _entry(
+            "Shewa and dagesh in three printed editions",
+            "sheva-dagesh-editions/index.html",
+        ),
+        _entry(
             (
                 "Excerpts from ",
                 Italic("Introduction to the Tiberian Masorah"),

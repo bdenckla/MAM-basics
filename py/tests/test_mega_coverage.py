@@ -516,9 +516,9 @@ NOT_IN_MEGA: dict[str, str] = {
     "py/main_sd_editions.py export-comparison": (
         "The page Ben chose on 2026-12-17 (decisions 287-3, A, and 289-5, A): it reads"
         " MAM-private's record of the full check of 2026-12-16, the Sheva-dagesh sidecar"
-        " and the personal scan archive, which is on no other machine, and writes the study"
-        " folder sheva-dagesh-editions/: the public extract, the crops, and the page and"
-        " its results page rendered from them, outside the published site; and, by Ben's"
+        " and the personal scan archive, which is on no other machine, and writes"
+        " the public extract, scan crops and both comparison pages to"
+        " gh-pages/sheva-dagesh-editions/ by Ben's decision of 2026-12-21; and, by Ben's"
         " answer to"
         " decision 315-1 of 2026-12-20, the static pages of chosen sites, with their"
         " crops, in the published site's gh-pages/sheva-dagesh-subsets/.  The full check"

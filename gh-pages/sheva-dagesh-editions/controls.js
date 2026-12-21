@@ -21,18 +21,22 @@ function showImages(show) {
     toggle.textContent = show ? "Hide images" : "Show images";
     toggle.setAttribute("aria-expanded", show);
 }
-toggle.addEventListener("click", () =>
-    showImages(toggle.getAttribute("aria-expanded") === "false"));
+toggle.addEventListener("click", () => {
+    showImages(toggle.getAttribute("aria-expanded") === "false");
+    updateAddress();
+});
 
 const input = document.querySelector("#find");
 const visible = document.querySelector("#visible");
 const body = document.querySelector("#observations tbody");
 const rows = Array.from(body.rows);
 // Each site's data attributes carry the choices for the filter menus.
-const menus = ["edition", "outcome", "mark", "varika", "pattern", "weinberg"].map(key => ({
-    key,
-    select: document.querySelector("#" + key),
-}));
+const menus = ["edition", "outcome", "mark", "varika", "pattern", "atom-pattern", "weinberg"]
+    .map(key => ({
+        key,
+        select: document.querySelector("#" + key),
+        valueAt: site => site.getAttribute("data-" + key),
+    }));
 function searchKey(text) {
     return text.toLowerCase().replace(/[֑-ֽֿ-ׇ]/g, "");
 }
@@ -60,7 +64,7 @@ function passes(site, except) {
         return false;
     }
     return menus.every(menu => menu === except || !menu.select.value
-        || site.dataset[menu.key] === menu.select.value);
+        || menu.valueAt(site) === menu.select.value);
 }
 // Each menu counts the sites that the other menus' choices leave, and greys out a choice
 // that would leave none.  The search box affects only the table and the readout.
@@ -68,7 +72,7 @@ function recount(menu) {
     const pool = allSites.filter(site => passes(site, menu));
     for (const option of menu.select.options) {
         const count = option.value
-            ? pool.filter(site => site.dataset[menu.key] === option.value).length
+            ? pool.filter(site => menu.valueAt(site) === option.value).length
             : pool.length;
         option.textContent = `${option.dataset.label} (${count})`;
         option.disabled = option.value !== "" && count === 0;
@@ -94,11 +98,15 @@ function choose() {
     filter();
     sortRows();
 }
-input.addEventListener("input", filter);
+input.addEventListener("input", () => {
+    filter();
+    updateAddress();
+});
 for (const menu of menus) {
     menu.select.addEventListener("change", () => {
         if (menu.key === "outcome" || menu.key === "mark") legacyDagesh = false;
         choose();
+        updateAddress();
     });
 }
 
@@ -132,7 +140,26 @@ function sortRows() {
     });
     body.append(...sorted);
 }
-sort.addEventListener("change", sortRows);
+sort.addEventListener("change", () => {
+    sortRows();
+    updateAddress();
+});
+
+function updateAddress() {
+    const address = new URL(location.href);
+    const settings = address.searchParams;
+    function set(key, value) {
+        if (value) settings.set(key, value);
+        else settings.delete(key);
+    }
+    for (const {key, select} of menus) {
+        set(key, key === "outcome" && legacyDagesh ? "agrees" : select.value);
+    }
+    set("find", input.value.trim());
+    set("sort", sort.value === "verse" ? "" : sort.value);
+    set("images", toggle.getAttribute("aria-expanded") === "true" ? "show" : "");
+    if (address.href !== location.href) history.replaceState(history.state, "", address);
+}
 
 // The page's address can set each control, so that a link shows a chosen view, as
 // index.html?mark=shewa&images=show does; the introduction lists the

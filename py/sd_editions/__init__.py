@@ -18,8 +18,9 @@ every site the mark reader flags, and have Codex confirm the sites. None of the 
 scan archive and write only to MAM-private, and none of them makes a product, with one
 exception. ``public_extract``, by Ben's answers of 2026-12-17 to session 287's decision
 287-3, "287-3: A", and to session 289's 289-5, "289-5: A", writes the full check's
-comparison as a public extract, crops of the scans and a page (``comparison_page``), in
-this repository's study folder ``sheva-dagesh-editions/``, outside the published site.
+comparison as a public extract, crops of the scans and a page (``comparison_page``).
+The export writes these to ``gh-pages/sheva-dagesh-editions/`` by Ben's decision of
+2026-12-21 to publish the full comparison on Pages.
 
 Ben chose on 2026-12-15 to have the tools built before a second pilot: "2A: Build the tools
 first, then pilot again." They live here, beside the scan-pages index they read

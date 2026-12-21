@@ -37,15 +37,10 @@ Subcommands:
         the tools with sheets on that sample into confirm/, and lists the word-editions
         not placed in confirm/not-placed.md.
     export-comparison
-        Writes the full check's comparison, with the fifteen later records that change
-        it, as a public extract, MAM-basics' sheva-dagesh-editions/sites.json; cuts a
-        crop of the scan for each site that does not agree in the same notation, and for
-        each site at the letters where the variants of MAM's qamats template differ,
-        where the locator placed the word and Codex found the letter, into
-        sheva-dagesh-editions/img/ (``public_extract``); and renders the page,
-        sheva-dagesh-editions/index.html, and its results page of the qamats template's
-        variants, qamats-variants.html, from them, and the static pages of chosen sites
-        in the published site's gh-pages/sheva-dagesh-subsets/ (``comparison_page``).
+        Applies the later records to the full check and writes its comparison to
+        gh-pages/sheva-dagesh-editions/. The public extract is sites.json, the scan
+        crops are in img/, and the pages are index.html and qamats-variants.html.
+        It also writes static pages of chosen sites to gh-pages/sheva-dagesh-subsets/.
 """
 
 import argparse

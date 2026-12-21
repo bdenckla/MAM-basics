@@ -1,20 +1,15 @@
 """Render the comparison of MAM's data and the Sheva-dagesh sidecar with three printed editions.
 
-index.html, in the study folder sheva-dagesh-editions/ at the repository's top level, is a
-table with one row for each site of the full check that the comparison keeps, 1,521 of its
-1,602, for 6 sites that Ben chose by hand, for 1 that compares a qamats, and for 21 shewas
-in the eight analogues of Ezra 4:15. Each of its 1,549 rows gives a
-letter of one of MAM's atoms in Koren, the Simanim Tanakh or the Simanim Tiqqun, with the
-sidecar's mark there, or MAM's data's qamats, the edition's and the outcome.  Its controls
-search, filter (edition, outcome, the mark compared, varika, qamats pattern and Weinberg) and sort
-the rows, set the Hebrew's size, and show the crops of the scans; the page's address can set
-each of them.  Beside it, qamats-variants.html, a results page, shows the letters where the
+The table in gh-pages/sheva-dagesh-editions/index.html groups the compared sites by atom
+and edition. Each site gives the sidecar's mark or MAM's data's qamats, the edition's
+mark and the outcome. The controls search, filter and sort the rows, set the Hebrew's
+size, and show the scan crops. The page's address can set each control. Beside it,
+qamats-variants.html shows the letters where the
 variants of MAM's qamats template differ in the compared shewa (render_qamats_variants).  The
 pages read only the public extract beside them, sites.json, and the crops in img/, both of
 which sd_editions.public_extract writes from MAM-private just before it calls render.  controls.js
-and style.css beside it are authored by hand, as gh-pages/stress-helpers/'s are.  The page
-takes document.css and Taamey D from gh-pages/ by relative paths, so it is opened from a
-clone, as morphhb-on-mam/out/morphhb-on-mam.html is.
+and style.css beside it are authored by hand. The pages take their shared stylesheets and
+Taamey D from the site by relative paths that also work offline in a clone.
 
 Ben chose the page on 2026-12-17, answering session 287's decision 287-3, "287-3: A": a
 public extract and a page with search, filters and sorting, MAM's atom in Taamey D, and a
@@ -292,16 +287,14 @@ SITES_FILE = "sites.json"
 _FNAME = "index.html"
 TITLE = "MAM’s data and the Sheva-dagesh sidecar compared with three printed editions"
 _DEFAULT_SIZE_PX = 45
-# The page is in a top-level folder, so the site's files are one level up, in gh-pages/.
-_SITE = "../gh-pages"
+# The comparison and subset pages are each one level below the site's root.
+_SITE = ".."
 _REPO_URL = "https://github.com/bdenckla/MAM-basics/tree/main"
 _SIDECAR_URL = f"{_REPO_URL}/Sheva-dagesh-sidecar"
 ISSUE_400 = "issue-400"
 _STYLE = "style.css"
-# The folder of the published site, gh-pages/, that holds the static pages of chosen sites,
-# and the site's root as those pages see it.
+# The folder that holds the static pages of chosen sites.
 SUBSETS_DIRECTORY = "sheva-dagesh-subsets"
-_SUBSETS_SITE = ".."
 
 # Each edition's name in prose, in its column, and its abbreviation beside a crop.
 _EDITIONS = {
@@ -385,6 +378,7 @@ _OUTCOMES = {
     ),
     "agrees": ("same", "Agrees, same notation", ("dagesh",)),
     "differs": ("differs", "Differs", ("shewa", "dagesh", "qamats")),
+    "agree to disagree": ("agree-to-disagree", "Agree to Disagree", ("shewa",)),
     "undetermined": ("undetermined", "Undetermined", ("shewa", "dagesh")),
     "incomparable": ("incomparable", "Incomparable", ("shewa", "dagesh")),
 }
@@ -583,7 +577,7 @@ _ADJUSTMENTS = {
     ),
     "decision-304-4": (
         "The sidecar’s vocal shewa here is from its entry for this atom, which stays;"
-        " without the entry, the sidecar’s rules give a resting shewa."
+        " sans the entry, the sidecar’s rules give a resting shewa."
     ),
     "decision-306-2": (
         "First recorded as undetermined, for the same reason; the table gives no mark of"
@@ -611,13 +605,13 @@ _ADJUSTMENTS = {
     ),
     "decision-319-2": (
         "The check chose no site here. Codex found the edition’s marks on a tile of the"
-        " atom, without being told the sidecar’s, in a later check of qamats size, and Ben"
+        " atom in a later check of qamats size conducted blind to the sidecar’s marks, and Ben"
         " added the site by hand (decision 319-2 A)."
     ),
     "decision-320-4": (
         "This row compares a qamats, MAM’s data’s against the edition’s, and the Sidecar"
         " column gives MAM’s data’s, which the sidecar does not change. Codex found the"
-        " edition’s qamats on a tile of the atom, without being told MAM’s, in a later check"
+        " edition’s qamats on a tile of the atom, blind to MAM’s qamats, in a later check"
         " of qamats size before a shewa on the first of two identical letters (decisions"
         " 320-4 A and 320-3 A)."
     ),
@@ -626,6 +620,7 @@ _ADJUSTMENTS = {
 # site with a crop.
 _CROP_NOTES = {
     "right": None,
+    "corrected crop": None,
     "wrong": (
         "Codex found the software’s placement of the letter wrong, so this crop is wider"
         " and has no bar."
@@ -665,11 +660,11 @@ _PLACEMENTS = {*_CROP_NOTES, *_NO_CROP_NOTES, _BY_REVIEW}
 _NO_CROP = ("agrees, same notation", "agrees")
 _CANNOT_FIND = "Codex cannot find the letter"
 _VARIKA_ALL = "wos varika"
-_VARIKA = {True: ("with", "With a varika"), False: ("without", "Without a varika")}
+_VARIKA = {True: ("with", "With varika"), False: ("without", "Sans varika")}
 # The Weinberg menu filters by whether the site has an annotation of Weinberg's article.
 _WEINBERG = {
-    True: ("with", "With an annotation"),
-    False: ("without", "Without an annotation"),
+    True: ("with", "With annotation"),
+    False: ("without", "Sans annotation"),
 }
 _WEINBERG_CITED = "Weinberg 1968, "
 _WEINBERG_PATH = "masorah-books/books/weinberg1968/weinberg1968.md"
@@ -1231,6 +1226,17 @@ def _letters(word):
     return "".join(_LETTERS_RE.findall(word))
 
 
+def _darius_shewa(site):
+    """The shewa on the resh of Darius, including atoms with a prefix."""
+    letters = _letters(site["word"])
+    name = "דריוש"
+    return (
+        site["mark"] == "shewa"
+        and letters in (name, "ל" + name, "ו" + name)
+        and site["letter_number"] == len(letters) - len(name) + 2
+    )
+
+
 def _next_has_dagesh_qal(site):
     """Whether the letter after the site's, in the sidecar's atom, is bet, gimel, dalet,
     kaf, pe or tav with a dagesh that is not the sidecar's dagesh ḥazaq.  The site's letter
@@ -1343,9 +1349,16 @@ def _menu_specs():
             lambda s: _QAMATS_PATTERNS[s["qamats_pattern"]][0],
         ),
         (
+            "atom-pattern",
+            "Pattern",
+            "All patterns",
+            [("darius", "Darius, shewa on resh")],
+            lambda s: "darius" if _darius_shewa(s) else "",
+        ),
+        (
             "weinberg",
             "Weinberg",
-            "With or without",
+            "wos annotation",
             list(_WEINBERG.values()),
             lambda s: _WEINBERG[s["weinberg_1968"] is not None][0],
         ),
@@ -1399,7 +1412,7 @@ _SUMMARY = (
         lambda s: s["outcome"] == "agrees, different notation",
     ),
     (
-        "Shewa: differs, on a letter without a varika",
+        "Shewa: differs, sans varika",
         lambda s: s["mark"] == "shewa"
         and s["outcome"] == "differs"
         and s["differs_because"] is None
@@ -1418,6 +1431,10 @@ _SUMMARY = (
             lambda s, why=why: s["differs_because"] == why,
         )
         for why, (_, label, _) in _DIFFERS_BECAUSE.items()
+    ),
+    (
+        "Shewa: Agree to Disagree",
+        lambda s: s["outcome"] == "agree to disagree",
     ),
     (
         "Shewa: undetermined",
@@ -1540,8 +1557,8 @@ every site where its answer differed from the sidecar’s, where it saw another 
 not tell, or where it did not place the atom; every site where it agreed with the sidecar on
 a dagesh qal in the Simanim Tiqqun, whose small dagesh ḥazaq can measure as a qal; and 600
 others at random. Ben added {added} sites by hand, as the next paragraph says. Codex, an AI
-agent, then found the edition’s mark at each chosen site on the scan,
-without being told the sidecar’s, and the outcome compares the two marks. Where the edition
+agent, then found the edition’s mark at each chosen site on the scan, blind to the
+sidecar’s mark. The outcome compares the two marks. Where the edition
 has a ḥataf and the sidecar a vocal shewa, the two agree in a different notation. At a letter
 with a varika, the sidecar’s side is a vocal shewa, by the rule that a shewa with a varika is
 vocal. Koren was compared at shewa marks only. A dagesh was compared only in bet, gimel,
@@ -1557,7 +1574,8 @@ sidecar’s vocal shewa do. “{escape(_OUTCOME_MENU_LABELS["differs-patah"])}�
 the edition has a pataḥ where MAM has a qamats gadol. The edition’s resting shewa
 follows from its pataḥ. At both kinds of site, the letter with the shewa has no dagesh
 ḥazaq.</p>
-<p>The sidecar’s side is the sidecar as it is now. A note under an outcome says where a later
+<p>“Agree to Disagree” marks a difference where the sidecar deliberately retains its mark.
+The sidecar’s side is the sidecar as it is now. A note under an outcome says where a later
 check, or a later change to the sidecar, changed it. At {noted} sites a further note
 discusses related sites, MAM’s documentation note, or why the sidecar retains a distinction. At
 {documented} sites the outcome has a disclosure for MAM’s documentation note, where the
@@ -1568,7 +1586,7 @@ variant, by the Sephardic system, with a qamats gadol on the same letter. Koren 
 the dalet variant’s qamats, and the Simanim Tanakh and the Simanim Tiqqun the samekh
 variant’s: that is each edition’s pattern. At {letters} letters the two variants differ in the shewa compared here,
 resting in the dalet variant and vocal in the samekh variant. There a row compares the
-variant whose qamats Codex found on the scan, without being told the sidecar’s, and the
+variant whose qamats Codex found on the scan, blind to the sidecar’s marks, and the
 label beside MAM’s atom names that variant. The Qamats pattern menu picks the rows where that
 variant follows the edition’s pattern, and those where it is against the pattern, which
 agree, where they agree, only by charity. Where both variants have the sidecar’s mark and
@@ -1580,20 +1598,21 @@ variant’s qamats gadol, the check had chosen no site, and Ben added them by ha
 <a href="https://github.com/bdenckla/MAM-basics/issues/398">MAM-basics #398</a>. They add
 21 observations of the shewa after the guttural. Koren and the Simanim Tanakh have resting
 shewa at all eight. The Simanim Tiqqun has resting shewa at all five in its pointed sections.</p>
+<p>In the Pattern menu, “Darius, shewa on resh” selects comparisons of the shewa on the
+resh in <bdi>דריוש</bdi>, <bdi>לדריוש</bdi> and <bdi>ודריוש</bdi>.</p>
 <p>A row may also compare another mark, MAM’s data’s against the edition’s, at a letter that a
-check looked at (decision 320-3 A). Codex checked, without being told MAM’s, the size of the
+check looked at (decision 320-3 A). Codex checked, blind to MAM’s qamats, the size of the
 qamats on the letter before each site where the shewa is on the first of two identical
 letters, after a qamats gadol in MAM’s data, and the edition agrees with the sidecar (decision
 320-4 A). Where it found a qamats qatan, a row compares the qamats: at {qamats}. There the
 MAM line gives MAM’s data’s qamats. The SD-Mark menu’s
 “Qamats size” picks those rows.</p>
 <p>Show images replaces the edition’s line wherever a scan crop is available ({crops:,} sites).
-A red bar above a crop marks the site’s letter where Codex found the software’s placement
-right. At a qere that Koren has, pointed, in its margin, the crop shows that margin beside
+A red bar above a crop marks the site’s letter. At a qere that Koren has, pointed,
+in its margin, the crop shows that margin beside
 the line.</p>
 <p>The <a href="{_SITE}/{SUBSETS_DIRECTORY}/shewa-before-dagesh-qal.html">static page of
 shewa sites before a dagesh qal</a> shows the sites discussed in MAM-basics #400.</p>
-<p>“{_VARIKA_ALL}” includes sites with or without a varika.</p>
 <p>The Weinberg menu picks the {annotated} sites that cite Werner Weinberg’s “The Qamāṣ
 Qāṭān Structures”, <i>Journal of Biblical Literature</i> 87 (1968), pp. 151–165, where MAM’s
 documentation note at the atom does not cite it. The transcription is in MAM-private,
@@ -1621,11 +1640,10 @@ def _address():
         for name, (value, what) in _SWITCHES.items()
     ]
     example = "?mark=shewa&images=show"
-    return f"""<p>The page’s address can set each control, so that a link shows a chosen
-view: <a href="{escape(example, quote=True)}">{escape(example)}</a> after index.html, for
-instance, shows the shewa sites with their crops. These
-are the names, each with its values; a name or value not listed here shows an error in place
-of the count of sites.</p>
+    return f"""<p>Copy the page’s address to share your filters, search, sort order and
+image setting. For example, <a href="{escape(example, quote=True)}">{escape(example)}</a>
+shows the shewa sites with their crops. An unrecognized name or value shows an error in
+place of the count of sites.</p>
 <ul>
 {chr(10).join(items)}
 </ul>
@@ -1904,7 +1922,7 @@ def _subset_document(subset, sites, folder, generated_comment):
     full_title, which, _ = subset
     groups = _subset_groups(sites)
     body = "\n".join(
-        f"<tr>{_letter_cell(group, folder)}{_letter_verse(group, _SUBSETS_SITE)}</tr>"
+        f"<tr>{_letter_cell(group, folder)}{_letter_verse(group, _SITE)}</tr>"
         for group in groups
     )
     editions = {s["edition"] for s in sites}
@@ -1918,7 +1936,7 @@ def _subset_document(subset, sites, folder, generated_comment):
             ' <a href="https://github.com/bdenckla/MAM-basics/issues/400">MAM-basics #400</a>'
             " at the letters whose shewa marks changed to resting."
         )
-    study = f"{_REPO_URL}/{DIRECTORY}"
+    comparison = f"{_SITE}/{DIRECTORY}/{_FNAME}"
     return f"""<!doctype html>
 <!-- {escape(generated_comment)} -->
 <html lang="en">
@@ -1926,8 +1944,8 @@ def _subset_document(subset, sites, folder, generated_comment):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{escape(full_title)}</title>
-<link rel="stylesheet" href="{_SUBSETS_SITE}/document.css">
-<link rel="stylesheet" href="{_SUBSETS_SITE}/wlc/style.css">
+<link rel="stylesheet" href="{_SITE}/document.css">
+<link rel="stylesheet" href="{_SITE}/wlc/style.css">
 <link rel="stylesheet" href="style.css">
 {_FIG_STYLE}
 <style>
@@ -1948,8 +1966,7 @@ edition’s crop of its scan, labelled with the edition and the scan’s page an
 MAM’s atom, scaled so that their letters stand as high as each other’s, and under the atom
 its letters alone, with a shewa only where the sidecar has a vocal shewa and a dagesh only
 where it has a dagesh ḥazaq. {escape(bar)}.{_subset_qamats(sites)} {_subset_marks(sites)}{adjustment_note}
-The whole comparison, with all its sites, is in MAM-basics’ study folder
-<a href="{study}">{DIRECTORY}/</a>, whose comparison page opens from a clone.</p>
+See the <a href="{comparison}">full printed-edition comparison</a>.</p>
 </details>
 <div class="comparison-table">
 <table id="observations">
@@ -1959,7 +1976,7 @@ The whole comparison, with all its sites, is in MAM-basics’ study folder
 </tbody>
 </table>
 </div>
-{_credits(_SUBSETS_SITE, editions)}
+{_credits(_SITE, editions)}
 </main>
 </body>
 </html>
@@ -2108,7 +2125,7 @@ shewa and the same dagesh, as the sidecar has them, and the comparison compares 
 there it cannot tell which variant an edition has.</p>
 <p>Ben decided on 2026-12-20 that the comparison be charitable: at each of those letters a
 row compares the variant whose qamats the edition has, as Codex, an AI agent, found it on the
-scan, without being told the sidecar’s (decision 307-5 C). Koren usually has the dalet
+scan, blind to the sidecar’s marks (decision 307-5 C). Koren usually has the dalet
 variant’s qamats and the Simanim Tanakh and the Simanim Tiqqun the samekh variant’s: that is
 each edition’s pattern. For the rows where an edition strays from its pattern, and agrees only by charity,
 he asked for “a filter plus a separate page”. This is the page; the filter is the

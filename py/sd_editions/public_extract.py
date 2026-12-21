@@ -167,18 +167,16 @@ each kept apart from ``analysis.json``:
   the original population. The rules give resting shewa in both variants of each atom.
 
 ``export`` applies the later records, checking each change against the state it changes, and
-writes one row for each site that stays into ``sheva-dagesh-editions/sites.json``, a study
-folder at this repository's top level. It also cuts a crop of the scan for each site whose outcome is
-not agreement in the same notation, whose word the locator placed and whose letter Codex
-found, into ``sheva-dagesh-editions/img/``, and removes any other crop there. Then
-``comparison_page`` renders the page, ``sheva-dagesh-editions/index.html``, and its results
-page of the qamats template's letters, ``qamats-variants.html``, from the extract and the
-crops, reading nothing else, and the static pages of chosen sites in the published site's
+writes one row for each site that stays into ``gh-pages/sheva-dagesh-editions/sites.json``.
+It also writes the scan crops in ``img/`` beside the extract. Then ``comparison_page``
+renders the comparison as ``index.html`` and the results of the qamats template's
+variants as ``qamats-variants.html``. It also renders the static pages of chosen sites in
 ``gh-pages/sheva-dagesh-subsets/``, by Ben's answer to decision 315-1 of 2026-12-20.
 
 Ben chose this public extract and page on 2026-12-17, answering session 287's decision
 287-3, "287-3: A", and, before anything was committed, put them in a study folder of their
-own rather than in the published site, "289-5: A" (``comparison_page`` gives his words).
+own outside the published site, "289-5: A" (``comparison_page`` gives his words).
+On 2026-12-21 he moved the full comparison to Pages.
 The extract holds only categorical marks, no transcription of the editions' text: MAM's
 atom, the site's letter, and the sidecar's and the edition's marks. Each row also has
 MAM's atom with the sidecar's distinctions, ``sidecar_word``, from the check's
@@ -187,11 +185,13 @@ or, where the twelfth record changes the atom, from the live sidecar, for the le
 the page shows under each atom, with those distinctions (``comparison_page`` gives Ben's
 words of 2026-12-18 that asked for them).
 
-Every crop is a word's box from the locator with a margin, at the scan's own resolution,
+The locator supplies each crop's initial box, at the scan's own resolution,
 from the run whose tile Codex looked at: ``confirm/results.json``, or, on the 17 turned
 pages, ``turned-17/results.json``. Where Codex found the locator's placement right, a red
 bar above the crop marks the site's letter; where Codex found it wrong or was unsure, the
-crop is wider, to take in the word's neighbours, and has no bar. A word the locator did not
+crop is wider, to take in the word's neighbours, and has no bar. The Koren crops at
+Leviticus 26:12 and Daniel 3:5 use the corrected boxes and letter spans in
+``_KOREN_CROP_CORRECTIONS``. A word the locator did not
 place has no crop, and neither has a site where Codex could not find the letter: Codex found
 the locator's placement wrong at each of those, and its box, even widened, can show other
 words only, as the Simanim Tiqqun's crops at E00106 and E00916 did. A site found in
@@ -252,9 +252,18 @@ AGREES_SAME = "agrees, same notation"
 AGREES_DIFFERENT = "agrees, different notation"
 AGREES = "agrees"
 DIFFERS = "differs"
+AGREE_TO_DISAGREE = "agree to disagree"
 UNDETERMINED = "undetermined"
 INCOMPARABLE = "incomparable"
-OUTCOMES = (AGREES_SAME, AGREES_DIFFERENT, AGREES, DIFFERS, UNDETERMINED, INCOMPARABLE)
+OUTCOMES = (
+    AGREES_SAME,
+    AGREES_DIFFERENT,
+    AGREES,
+    DIFFERS,
+    AGREE_TO_DISAGREE,
+    UNDETERMINED,
+    INCOMPARABLE,
+)
 # analysis.json's outcome at the 57 Koren sites in a qere, each of which the recheck
 # changes; decision 292-3 A keeps it out of the extract.
 KETIV = "no mark at the letter: the edition has the ketiv's letters there"
@@ -355,6 +364,7 @@ INCOMPARABLE_BY = (DECISION_301_2, DECISION_306_2)
 
 # Codex's verdict on the locator's placement of the word, and the three cases with none.
 RIGHT, WRONG, UNSURE = "right", "wrong", "unsure"
+CORRECTED_CROP = "corrected crop"
 NOT_PLACED = "not placed"
 UNCONFIRMED = "unconfirmed"
 IN_MARGIN = "marginal qere"
@@ -2052,7 +2062,7 @@ def _apply_qamats_notes(lines, rows_by_key, texts, record):
 
 
 def _annotate_ezra_5_8(rows_by_key):
-    """Record the retained difference after Avi Kadish accepted both MAM variants."""
+    """Classify the retained difference after Avi Kadish accepted both MAM variants."""
     record = "MAM-basics #400"
     row = rows_by_key["E08483", "simanim-tanakh", 2, "shewa"]
     expected = {
@@ -2072,9 +2082,10 @@ def _annotate_ezra_5_8(rows_by_key):
     resting_variant = rows_by_key["E08483", "koren", 2, "shewa"]
     _expect(resting_variant, "qamats_atom", DALET, record)
     _expect(resting_variant, "sidecar_has", "resting", record)
+    row["outcome"] = AGREE_TO_DISAGREE
     row["notes"] = [
         *(row["notes"] or ()),
-        "Agree to disagree. Avi Kadish accepted both MAM variants in MAM-basics #400."
+        "Avi Kadish accepted both MAM variants in MAM-basics #400."
         " The sidecar retains a vocal shewa on the samekh in the Sephardic variant.",
     ]
 
@@ -2837,6 +2848,14 @@ CONFIRM_RUN = "confirm/results.json"
 TURNED_RUN = "turned-17/results.json"
 RUNS = (CONFIRM_RUN, TURNED_RUN, FULL_RUN)
 
+# Crop edges and letter spans in the upright Koren scans, checked on 2026-12-21.
+# Leviticus 26:12 marks the first khaf. Daniel 3:5 marks the mem and the nun.
+_KOREN_CROP_CORRECTIONS = (
+    ("E01052", 4, "A3-L-196.jpg", 16, (1470, 3014, 1834, 3179), (1602, 1658)),
+    ("E08204", 3, "F1-Da-208.jpg", 2, (954, 612, 1334, 806), (1160, 1223)),
+    ("E08204", 5, "F1-Da-208.jpg", 2, (954, 612, 1334, 806), (1056, 1094)),
+)
+
 
 def _run(row):
     """The run whose record of the row's word gives its line and its crop."""
@@ -2931,15 +2950,29 @@ def _same_line(box, other):
     return overlap >= SAME_LINE_OVERLAP * shorter
 
 
+def _apply_crop_corrections(rows_by_key):
+    for site_id, letter, scan, line, box, span in _KOREN_CROP_CORRECTIONS:
+        row = rows_by_key[site_id, "koren", letter, "shewa"]
+        record = "Koren scan crop corrections"
+        _expect(row, "scan", scan, record)
+        _expect(row, "line", line, record)
+        _expect(row, "placement", WRONG, record)
+        if row["_place"] is None or row["_place"]["rotation_clockwise"] != 0:
+            raise ValueError(
+                f"{record}: {site_id} letter {letter} needs an upright scan"
+            )
+        row["_place"].update(box=box, letter_x=span)
+        row["placement"] = CORRECTED_CROP
+
+
 def _crop_name(row):
     short = {"koren": "kor", "simanim-tanakh": "stn", "simanim-tiqqun": "stq"}
     return f"{short[row['edition']]}-{row['id']}-{row['letter_number']}.jpg"
 
 
-def _cut(gray, em, place, bar):
+def _cut(gray, place, bar, margin):
     x0, y0, x1, y1 = place["box"]
-    mx = int((MARGIN_EM if bar else WIDE_MARGIN_EM) * em)
-    cx0, cx1 = max(0, x0 - mx), min(gray.shape[1], x1 + mx)
+    cx0, cx1 = max(0, x0 - margin), min(gray.shape[1], x1 + margin)
     cy0, cy1 = max(0, y0), min(gray.shape[0], y1)
     crop = Image.fromarray(gray[cy0:cy1, cx0:cx1]).convert("RGB")
     out = Image.new("RGB", (crop.width, crop.height + BAR_H), "white")
@@ -3004,10 +3037,14 @@ def _write_crops(rows, img_dir, folder):
                     raise ValueError(f"{row['id']}: a marginal qere on a turned scan")
                 crop = _cut_margin(gray, row["_margin"])
             else:
-                bar = (
+                corrected = row["placement"] == CORRECTED_CROP
+                bar = corrected or (
                     row["placement"] == RIGHT and row["_place"]["letter_x"] is not None
                 )
-                crop = _cut(gray, em, row["_place"], bar)
+                margin = (
+                    0 if corrected else int((MARGIN_EM if bar else WIDE_MARGIN_EM) * em)
+                )
+                crop = _cut(gray, row["_place"], bar, margin)
             crop.save(img_dir / name, quality=JPEG_QUALITY, optimize=True)
             row["crop"] = f"img/{name}"
             names.add(name)
@@ -3157,6 +3194,7 @@ VOCABULARY = {
     ),
     "placement": {
         RIGHT: "Codex found the locator's placement of the site's letter right",
+        CORRECTED_CROP: "Codex checked and recut the image around the atom and its letter",
         WRONG: "Codex found it wrong and looked for the letter nearby",
         UNSURE: "Codex was unsure of it",
         NOT_PLACED: "the locator did not place the atom; Codex found it on the scan",
@@ -3191,10 +3229,14 @@ VOCABULARY = {
         ),
         AGREES: "a dagesh where the edition has the sidecar's dagesh",
         DIFFERS: (
-            "any other combination of the two marks, and at a row that compares a qamats, a"
+            "the two marks differ, and at a row that compares a qamats, the edition has a"
             " qamats of the other size; where another difference between the edition and"
             " MAM's atom codetermines the edition's mark, or the mark follows from one,"
             " differs_because says which"
+        ),
+        AGREE_TO_DISAGREE: (
+            "the sidecar deliberately retains a vocal shewa where the edition has a resting"
+            " shewa in the same variant of MAM's atom"
         ),
         UNDETERMINED: "what the edition has is not known",
         INCOMPARABLE: (
@@ -3605,7 +3647,9 @@ def export():
         raise ValueError(f"{len(rows)} rows")
     accented = _accented_atoms(rows)
     _with_places(rows, folder)
-    study = paths.repo_root() / page.DIRECTORY
+    _apply_crop_corrections(rows_by_key)
+    site_root = paths.repo_root() / "gh-pages"
+    study = site_root / page.DIRECTORY
     crops = _write_crops(rows, study / "img", folder)
     for row in rows:
         if row["crop"] != _had_crop(row):
@@ -3635,7 +3679,7 @@ def export():
     )
     subsets = page.render_subsets(
         study,
-        paths.repo_root() / "gh-pages" / page.SUBSETS_DIRECTORY,
+        site_root / page.SUBSETS_DIRECTORY,
         generated_comment=provenance.generated_html_comment(page.__file__),
     )
     return {

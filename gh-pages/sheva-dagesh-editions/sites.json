@@ -20,6 +20,7 @@
   "line": "the line of the scan on which the locator placed the atom, or null; null also where a review found the atom off that line",
   "placement": {
    "right": "Codex found the locator's placement of the site's letter right",
+   "corrected crop": "Codex checked and recut the image around the atom and its letter",
    "wrong": "Codex found it wrong and looked for the letter nearby",
    "unsure": "Codex was unsure of it",
    "not placed": "the locator did not place the atom; Codex found it on the scan",
@@ -33,7 +34,8 @@
    "agrees, same notation": "a shewa where the edition has the sidecar's vocal or resting shewa",
    "agrees, different notation": "a shewa where the edition has a ḥataf and the sidecar a vocal shewa, by Ben's ruling of 2026-12-16 that a ḥataf is a notation for a vocal shewa",
    "agrees": "a dagesh where the edition has the sidecar's dagesh",
-   "differs": "any other combination of the two marks, and at a row that compares a qamats, a qamats of the other size; where another difference between the edition and MAM's atom codetermines the edition's mark, or the mark follows from one, differs_because says which",
+   "differs": "the two marks differ, and at a row that compares a qamats, the edition has a qamats of the other size; where another difference between the edition and MAM's atom codetermines the edition's mark, or the mark follows from one, differs_because says which",
+   "agree to disagree": "the sidecar deliberately retains a vocal shewa where the edition has a resting shewa in the same variant of MAM's atom",
    "undetermined": "what the edition has is not known",
    "incomparable": "the edition's text cannot be compared with MAM's atom at the site, for the reason incomparable_because gives; the extract gives no mark of the edition's there"
   },
@@ -8467,7 +8469,7 @@
    "scan": "A3-L-196.jpg",
    "printed_page": 196,
    "line": 16,
-   "placement": "wrong",
+   "placement": "corrected crop",
    "sidecar_has": "vocal",
    "edition_has": "hataf patah",
    "outcome": "agrees, different notation",
@@ -44203,7 +44205,7 @@
    "scan": "F1-Da-208.jpg",
    "printed_page": 208,
    "line": 2,
-   "placement": "wrong",
+   "placement": "corrected crop",
    "sidecar_has": "resting",
    "edition_has": "resting",
    "outcome": "agrees, same notation",
@@ -44269,7 +44271,7 @@
    "scan": "F1-Da-208.jpg",
    "printed_page": 208,
    "line": 2,
-   "placement": "wrong",
+   "placement": "corrected crop",
    "sidecar_has": "vocal",
    "edition_has": "resting",
    "outcome": "differs",
@@ -47320,7 +47322,7 @@
    "placement": "right",
    "sidecar_has": "vocal",
    "edition_has": "resting",
-   "outcome": "differs",
+   "outcome": "agree to disagree",
    "qamats_pattern": "follows",
    "undetermined_because": null,
    "incomparable_because": null,
@@ -47328,7 +47330,7 @@
    "flagged_by": null,
    "adjustment": null,
    "notes": [
-    "Agree to disagree. Avi Kadish accepted both MAM variants in MAM-basics #400. The sidecar retains a vocal shewa on the samekh in the Sephardic variant."
+    "Avi Kadish accepted both MAM variants in MAM-basics #400. The sidecar retains a vocal shewa on the samekh in the Sephardic variant."
    ],
    "doc_note": null,
    "weinberg_1968": null,
