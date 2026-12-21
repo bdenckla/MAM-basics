@@ -429,9 +429,7 @@ FULL_RUN = "results.json"
 DALET, SAMEKH, BOTH = "dalet", "samekh", "both"
 VARIANT_KEYS = {"\N{HEBREW LETTER DALET}": DALET, "\N{HEBREW LETTER SAMEKH}": SAMEKH}
 # Decision 307-5 C: each edition's pattern, the variant whose qamats it usually has.
-PATTERNS = {"koren": DALET, "simanim-tanakh": SAMEKH, "simanim-tiqqun": SAMEKH}
-# The variant whose qamats is each size that Codex can find before the letter.
-VARIANT_OF_QAMATS = {"qamats qatan": DALET, "qamats gadol": SAMEKH}
+PATTERNS = page.EDITION_QAMATS_VARIANTS
 FOLLOWS, AGAINST, NEITHER = "follows", "against", "neither"
 # The decisions of the twelfth record's variants: by 319-2 A a line adds a row.
 QAMATS_VARIANT_DECISIONS = ("307-5 C", "307-8", "319-2 A")
@@ -1796,10 +1794,11 @@ def _apply_qamats_variants(rows, rows_by_key, folder, refreshed):
         n = row["letter_number"] - 1
         if marks[DALET] != marks[SAMEKH]:
             tile = _check_tile(tiles, line, key, record)
-            if tile["codex"]["qamats"] not in VARIANT_OF_QAMATS:
+            if tile["codex"]["qamats"] not in page.VARIANT_OF_QAMATS:
                 raise ValueError(f"{record}: {key}: Codex's qamats is not one of two")
-            compared = VARIANT_OF_QAMATS[tile["codex"]["qamats"]]
-            pattern = FOLLOWS if compared == PATTERNS[row["edition"]] else AGAINST
+            compared, pattern = page.qamats_variant(
+                row["edition"], tile["codex"]["qamats"]
+            )
             dalet = _letters(variants[DALET]["word"])[n - 1]
             samekh = _letters(variants[SAMEKH]["word"])[n - 1]
             if _QAMATS_QATAN not in dalet or _QAMATS not in samekh:
@@ -2406,7 +2405,13 @@ def _accented_atoms(rows):
     """
     wanted = defaultdict(lambda: defaultdict(set))
     for row in rows:
-        for name, atom in page.compared_atoms(row):
+        # A scan-checked counterpart can select either variant at these letters.
+        atoms = (
+            row["qamats_variants"].items()
+            if row["qamats_pattern"] in (FOLLOWS, AGAINST)
+            else page.compared_atoms(row)
+        )
+        for name, atom in atoms:
             key = page.display_key(row, name, atom)
             wanted[key[:3]][key[3:]].add(row["letter_number"])
 
@@ -3711,7 +3716,9 @@ def export():
                 "Koren and the Simanim Tanakh at every atom and the Simanim Tiqqun "
                 "where it has a site in the check. Evidence 'scan' gives a mark "
                 "checked on its printed source, 'software' a mark measured in the "
-                "full run, and 'unavailable' the reason a comparison is unavailable."
+                "full run, and 'unavailable' the reason a comparison is unavailable. "
+                "At a shewa where the MAM variants differ, preceding_qamats gives the "
+                "letter number and qamats size checked at the same scan location."
             ),
             "paired_observations": companions,
         },

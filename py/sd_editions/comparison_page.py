@@ -475,7 +475,12 @@ _QAMATS_ATOMS = {
     ),
 }
 # Decision 307-5 C: each edition's pattern, the variant whose qamats it usually has.
-_PATTERNS = {"koren": "dalet", "simanim-tanakh": "samekh", "simanim-tiqqun": "samekh"}
+EDITION_QAMATS_VARIANTS = {
+    "koren": "dalet",
+    "simanim-tanakh": "samekh",
+    "simanim-tiqqun": "samekh",
+}
+VARIANT_OF_QAMATS = {"qamats qatan": "dalet", "qamats gadol": "samekh"}
 # The Qamats pattern menu: each row's choice, by the extract's qamats_pattern, and its label;
 # "elsewhere" is a row with no choice of variant to make.
 _QAMATS_PATTERNS = {
@@ -505,6 +510,11 @@ _QAMATS_NOTES = {
     + (
         "{edition} usually has the dalet variant’s qamats qatan. Here {edition} has a"
         " qamats gadol, so the row compares the Sephardic variant (decision 307-5 C)."
+    ),
+    ("dalet", "against"): _DIFFERING_VARIANT_MARKS
+    + (
+        "{edition} usually has the Sephardic variant’s qamats gadol. Here {edition} has a"
+        " qamats qatan, so the row compares the dalet variant (decision 307-5 C)."
     ),
     ("both", "neither"): (
         "The sidecar gives the {letter} {dalet_mark} in both MAM variants."
@@ -834,13 +844,13 @@ def _check_qamats(site, key):
     if (marks["dalet"] != marks["samekh"]) != (pattern in ("follows", "against")):
         raise ValueError(f"A pattern where the variants agree, or the reverse: {key}")
     if pattern in ("follows", "against"):
-        follows = atom == _PATTERNS[site["edition"]]
+        follows = atom == EDITION_QAMATS_VARIANTS[site["edition"]]
         if follows != (pattern == "follows"):
             raise ValueError(f"The edition's pattern is not {pattern}: {key}")
     elif pattern == "neither":
         if site["outcome"] != "differs":
             raise ValueError(f"Neither variant, but the row does not differ: {key}")
-    elif atom != _PATTERNS[site["edition"]]:
+    elif atom != EDITION_QAMATS_VARIANTS[site["edition"]]:
         raise ValueError(f"Not the edition's pattern, with no reason: {key}")
 
 
@@ -992,20 +1002,25 @@ def _edition_observation(site, label):
     elif observed is None:
         content = ""
     else:
-        # The row's word and letter number are on MAM's side, including where Koren's
-        # qere has a vav that shifts the observed letter's place in that edition.
-        letters = _letters(site["word"])
-        index = site["letter_number"] - 1
-        points = _QAMATS_POINTS if site["mark"] == "qamats" else _EDITION_SD_POINTS
-        letter = escape(letters[index] + points[observed])
-        content = (
-            f'<span class="hebrew" dir="rtl" lang="hbo">{escape(letters[:index])}'
-            f"<mark>{letter}</mark>{escape(letters[index + 1:])}</span>"
-        )
+        content = _observed_atom(site)
     return (
         f'<div class="item observation"><span class="edition" dir="ltr">{label}'
         f"</span> {content}</div>"
     )
+
+
+def _observed_atom(site):
+    # The letters and their numbers come from MAM, including where Koren's qere
+    # has a vav that shifts the observed letter's place in that edition.
+    letters = list(_letters(site["word"]))
+    index = site["letter_number"] - 1
+    points = _QAMATS_POINTS if site["mark"] == "qamats" else _EDITION_SD_POINTS
+    letters[index] += points[site["edition_has"]]
+    if qamats := site.get("preceding_qamats"):
+        letters[index - 1] += _QAMATS_POINTS[qamats["edition_has"]]
+    letters = [escape(letter) for letter in letters]
+    letters[index] = f"<mark>{letters[index]}</mark>"
+    return f'<span class="hebrew" dir="rtl" lang="hbo">{"".join(letters)}</span>'
 
 
 def _mam_atoms(site):
@@ -1098,13 +1113,28 @@ def _mam_word(atom):
     )
 
 
+def _qamats_note(site, edition):
+    marks = {
+        name: _with_article(_sidecar_has(variant["sidecar_word"], site, site["id"]))
+        for name, variant in site["qamats_variants"].items()
+    }
+    return _QAMATS_NOTES[site["qamats_atom"], site["qamats_pattern"]].format(
+        letter=site["letter"],
+        edition=edition,
+        dalet_mark=marks["dalet"],
+        samekh_mark=marks["samekh"],
+    )
+
+
 def _site_outcome(site, *, variant_page=False):
     """The outcome, remarks and annotations for an individual site."""
     _, outcome_label = _outcome(site)
     evidence = site.get("evidence")
     if evidence is not None:
         note = site.get("reason")
-        if evidence == paired_observations.SCAN and site["outcome"] is not None:
+        if site.get("preceding_qamats"):
+            note = _qamats_note(site, _EDITIONS[site["edition"]][2])
+        elif evidence == paired_observations.SCAN and site["outcome"] is not None:
             note = "Checked on the scan in the paired comparison."
         elif (
             evidence == paired_observations.SOFTWARE and site["paired_variant_unknown"]
@@ -1123,22 +1153,10 @@ def _site_outcome(site, *, variant_page=False):
         placement = _NO_CROP_NOTES[site["placement"]]
     differs = _DIFFERS_BECAUSE.get(site["differs_because"])
     adjustment = _ADJUSTMENTS.get(site["adjustment"])
-    qamats = None
-    if site["qamats_atom"] is not None:
-        marks = {
-            name: _with_article(_sidecar_has(variant["sidecar_word"], site, site["id"]))
-            for name, variant in site["qamats_variants"].items()
-        }
-        qamats = _QAMATS_NOTES[site["qamats_atom"], site["qamats_pattern"]].format(
-            letter=site["letter"],
-            edition=short,
-            dalet_mark=marks["dalet"],
-            samekh_mark=marks["samekh"],
-        )
     notes = [
         _UNDETERMINED_BECAUSE.get(site["undetermined_because"]),
         _INCOMPARABLE_BECAUSE.get(site["incomparable_because"]),
-        qamats,
+        _qamats_note(site, short) if site["qamats_atom"] is not None else None,
         differs[2].format(edition=note_edition) if differs else None,
         adjustment.format(edition=note_edition) if adjustment else None,
         placement,
@@ -1307,7 +1325,9 @@ def _row(group, order, accented):
         outcomes.append(
             f'<div data-site="{index}">{label}{_site_outcome(s)}{location}</div>'
         )
-    mam = _mam_display([s for s in group if "evidence" not in s], accented)
+    mam = _mam_display(
+        [s for s in group if "evidence" not in s or s.get("preceding_qamats")], accented
+    )
     return (
         f'<tr data-order="{order}" data-letters="{letters}">'
         f'<td class="stacked" dir="rtl">{stacked}{mam}</td>'
@@ -1332,7 +1352,7 @@ def _menu(name, label, all_label, choices, sites, field):
     return f'<label>{label} <select id="{name}">{content}</select></label>'
 
 
-def _outcome_choices():
+def _outcome_choices(show_unchecked):
     """The Outcome menu's choices: each outcome, and after "Differs" each kind of
     difference that a later record flags."""
     choices = []
@@ -1346,10 +1366,18 @@ def _outcome_choices():
                 (kind, _OUTCOME_MENU_LABELS[kind])
                 for kind, _, _ in _DIFFERS_BECAUSE.values()
             )
-    return choices + [_GENERIC_KOREN_DAGESH, *_PAIRED_OUTCOMES.values()]
+    return (
+        choices
+        + [_GENERIC_KOREN_DAGESH]
+        + [
+            choice
+            for evidence, choice in _PAIRED_OUTCOMES.items()
+            if evidence != paired_observations.SCAN or show_unchecked
+        ]
+    )
 
 
-def _menu_specs():
+def _menu_specs(show_unchecked=False):
     """Each filter menu: its name, which is also its name in the page's address and the
     data attribute of a site that controls.js filters on, its label, its label for every
     choice, its choices, and a site's choice."""
@@ -1365,7 +1393,7 @@ def _menu_specs():
             "outcome",
             "Outcome",
             "All outcomes",
-            _outcome_choices(),
+            _outcome_choices(show_unchecked),
             lambda s: _outcome(s)[0],
         ),
         (
@@ -1420,10 +1448,10 @@ def _menu_specs():
     )
 
 
-def _controls(sites):
+def _controls(sites, show_unchecked):
     menus = tuple(
         _menu(name, label, all_label, choices, sites, field)
-        for name, label, all_label, choices, field in _menu_specs()
+        for name, label, all_label, choices, field in _menu_specs(show_unchecked)
     )
     sorts = "".join(
         f'<option value="{value}">{escape(label)}</option>'
@@ -1563,7 +1591,7 @@ def _variant_letters(sites):
     }
 
 
-def _intro(sites, companions, crops):
+def _intro(sites, companions, crops, show_unchecked):
     sidecar = f'<a href="{_SIDECAR_URL}">Sheva-dagesh sidecar</a>'
     letters = len(_variant_letters(sites))
     added = sum(1 for s in sites if s["adjustment"] == "decision-319-2")
@@ -1592,7 +1620,13 @@ def _intro(sites, companions, crops):
         raise ValueError("An AMR reading differs from the sidecar mark shown")
     amr_outcome = escape(_PAIRED_OUTCOMES[paired_observations.SOFTWARE][1])
     generic_dagesh = escape(_GENERIC_KOREN_DAGESH[1])
-    unchecked_qamats = escape(_PAIRED_OUTCOMES[paired_observations.SCAN][1])
+    unchecked = ""
+    if show_unchecked:
+        label = escape(_PAIRED_OUTCOMES[paired_observations.SCAN][1])
+        unchecked = (
+            f" “{label}” means the mark was checked on the scan. The comparison still"
+            " needs the printed qamats size to choose the matching MAM variant."
+        )
     return f"""<p>The {sidecar} records which shewa marks of MAM’s text are vocal and which
 dagesh marks are dagesh ḥazaq, based on Al-Hatorah Mikraot Gedolot. Three printed editions
 distinguish them too. Koren, the Simanim Tanakh and the Simanim Tiqqun have a larger mark for
@@ -1615,8 +1649,7 @@ as the sidecar shows. The table uses these AMR readings without a separate Codex
 check. Where both the mark and MAM variant can be compared, a Codex scan check can give
 an agreement or difference. The summary counts these checked comparisons.</p>
 <p>“{generic_dagesh}” means Codex saw a dagesh in Koren, which prints one size for both
-kinds of dagesh. “{unchecked_qamats}” means Codex read the mark, and the comparison still
-needs a reading of the printed qamats size to choose the matching MAM variant.</p>
+kinds of dagesh.{unchecked}</p>
 <p>In the Overlap menu, “{escape(_OVERLAP_CHOICE[1])}” selects sites where both editions
 differ from MAM at the same mark on the same letter of the same atom and variant. Each
 edition’s observation counts as one site. Under “All editions”, a pair contributes two
@@ -1697,10 +1730,10 @@ shewa sites before a dagesh qal</a> shows the sites discussed in MAM-basics #400
 Qāṭān Structures”, <i>Journal of Biblical Literature</i> 87 (1968), pp. 151–165, where MAM’s
 documentation note at the atom does not cite it. The transcription is in MAM-private,
 <code>{_WEINBERG_PATH}</code>.</p>
-{_address()}"""
+{_address(show_unchecked)}"""
 
 
-def _address():
+def _address(show_unchecked):
     """The page's address can set each control: the names and values it takes."""
 
     def setting(name, what, values):
@@ -1711,7 +1744,7 @@ def _address():
 
     items = [
         setting(name, f"{label} menu", choices)
-        for name, label, _, choices, _ in _menu_specs()
+        for name, label, _, choices, _ in _menu_specs(show_unchecked)
     ]
     items.append(setting("sort", "the Sort menu", _SORTS.items()))
     items.append("<li><code>find</code>, the search box: any text</li>")
@@ -1746,6 +1779,49 @@ def _credits(site_root, editions):
 Miqra according to the Masorah at Hebrew Wikisource, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>"""
 
 
+def _paired_qamats_site(site, anchor):
+    """Compare the shewa in the variant whose preceding qamats is on the scan."""
+    qamats = site["preceding_qamats"]
+    key = paired_observations.mark_address(site), site["edition"]
+    if (
+        site["evidence"] != paired_observations.SCAN
+        or site["mark"] != "shewa"
+        or anchor["qamats_pattern"] not in ("follows", "against")
+        or qamats["letter_number"] != site["letter_number"] - 1
+        or qamats["letter_number"] < 1
+    ):
+        raise ValueError(f"Unexpected preceding qamats observation at {key}")
+    variants = anchor["qamats_variants"]
+    vowel_site = {"mark": "qamats", "letter_number": qamats["letter_number"]}
+    if {
+        _sidecar_has(atom["word"], vowel_site, key): name
+        for name, atom in variants.items()
+    } != VARIANT_OF_QAMATS:
+        raise ValueError(f"Qamats sizes do not identify the two variants at {key}")
+    variant, pattern = qamats_variant(site["edition"], qamats["edition_has"])
+    shown = variants[variant]
+    return (
+        site
+        | shown
+        | {
+            "id": anchor["id"],
+            "qamats_atom": variant,
+            "qamats_pattern": pattern,
+            "qamats_variants": variants,
+            "sidecar_has": _sidecar_has(shown["sidecar_word"], site, key),
+            "paired_variant_unknown": False,
+        }
+    )
+
+
+def qamats_variant(edition, size):
+    """The matching variant and its relation to the edition's pattern (307-5 C)."""
+    variant = VARIANT_OF_QAMATS[size]
+    return variant, (
+        "follows" if variant == EDITION_QAMATS_VARIANTS[edition] else "against"
+    )
+
+
 def _paired_sites(sites, companions):
     anchors = {}
     for site in sites:
@@ -1759,40 +1835,40 @@ def _paired_sites(sites, companions):
             raise ValueError(f"Repeated paired observation at {address}")
         seen.add(address)
         anchor = anchors[key]
-        has = companion.get("edition_has")
-        mark = companion["mark"]
-        outcome = None
+        paired = {
+            "adjustment": None,
+            "crop": None,
+            "differs_because": None,
+            "edition_has": None,
+            "line": None,
+            "outcome": None,
+            "paired_variant_unknown": anchor["qamats_atom"] is not None,
+            "placement": None,
+            "printed_page": None,
+            "qamats_atom": None,
+            "qamats_pattern": None,
+            "scan": None,
+            "weinberg_1968": None,
+            **{
+                name: anchor[name]
+                for name in ("letter", "sidecar_has", "varika", "word")
+            },
+            **companion,
+        }
+        if paired.get("preceding_qamats"):
+            paired = _paired_qamats_site(paired, anchor)
         if (
-            companion["evidence"] == paired_observations.SCAN
-            and anchor["qamats_atom"] is None
-            and has != "dagesh"
+            paired["evidence"] == paired_observations.SCAN
+            and not paired["paired_variant_unknown"]
+            and paired["edition_has"] != "dagesh"
         ):
-            if has == anchor["sidecar_has"]:
-                outcome = "agrees" if mark == "dagesh" else "agrees, same notation"
+            if paired["edition_has"] != paired["sidecar_has"]:
+                paired["outcome"] = "differs"
+            elif paired["mark"] == "dagesh":
+                paired["outcome"] = "agrees"
             else:
-                outcome = "differs"
-        pairs.append(
-            {
-                "adjustment": None,
-                "crop": None,
-                "differs_because": None,
-                "edition_has": None,
-                "line": None,
-                "outcome": outcome,
-                "paired_variant_unknown": anchor["qamats_atom"] is not None,
-                "placement": None,
-                "printed_page": None,
-                "qamats_atom": None,
-                "qamats_pattern": None,
-                "scan": None,
-                "weinberg_1968": None,
-                **{
-                    name: anchor[name]
-                    for name in ("letter", "sidecar_has", "varika", "word")
-                },
-                **companion,
-            }
-        )
+                paired["outcome"] = "agrees, same notation"
+        pairs.append(paired)
     for key in anchors:
         if any((key, edition) not in seen for edition in paired_observations.EDITIONS):
             raise ValueError(f"Missing paired observation at {key}")
@@ -1805,6 +1881,9 @@ def _paired_order(site):
 
 def _document(sites, companions, accented, generated_comment):
     paired = _paired_sites(sites, companions)
+    show_unchecked = any(
+        _outcome(s) == _PAIRED_OUTCOMES[paired_observations.SCAN] for s in paired
+    )
     checked = sites + [s for s in paired if s["outcome"] is not None]
     observations = _with_overlap(sites + paired)
     crops = sum(1 for s in sites if s["crop"])
@@ -1859,10 +1938,10 @@ details.intro > summary {{
 <h1>{escape(TITLE)}</h1>
 <details class="intro">
 <summary>About this comparison, with its counts</summary>
-{_intro(sites, paired, crops)}
+{_intro(sites, paired, crops, show_unchecked)}
 {_summary(checked)}
 </details>
-{_controls(observations)}
+{_controls(observations, show_unchecked)}
 <div class="comparison-table">
 <table id="observations">
 <thead><tr><th scope="col">Atom</th><th scope="col">Verse</th><th scope="col">Outcome</th></tr></thead>
@@ -1925,6 +2004,9 @@ def _subset_atom_cell(site, folder, atoms=None):
     letters stand _LETTER_PX high, and each atom set in Taamey D at the size at which its
     letters do, all centred on one vertical line."""
     items = [_crop_item(site, folder)] if site["crop"] else []
+    if site.get("preceding_qamats"):
+        _, edition, short = _EDITIONS[site["edition"]]
+        items.append((_abbr(short, edition), _observed_atom(site)))
     items += _atom_items(_mam_atoms(site) if atoms is None else atoms)
     return _fig_cell(items)
 
@@ -2161,10 +2243,10 @@ def render_subsets(folder, target, *, generated_comment):
 # shows.
 _VARIANT_SECTIONS = {
     "against": (
-        "Against the edition’s pattern: agreement only by charity",
-        "At these letters Koren has the samekh variant’s qamats gadol, though it usually"
-        " has the dalet variant’s qamats qatan, so each row compares the samekh variant."
-        " The check chose no site here; Ben added these rows by hand (decision 319-2 A).",
+        "Against the edition’s pattern",
+        "Each row compares the variant whose qamats the edition has. Where the edition"
+        " agrees with that variant, the agreement is by charity. Ben added the Koren rows"
+        " by hand (decision 319-2 A).",
     ),
     "follows": (
         "Following the edition’s pattern",
@@ -2188,13 +2270,16 @@ _VARIANT_SECTION_ROWS = {
 
 
 def _check_variant_row(site):
-    """A row of the results page is as its section's wording says, has a crop, and, at a
-    letter where the variants differ, has a resting shewa in the dalet variant by SDS's
-    rules and a vocal shewa in the samekh variant by the sidecar's entry, since SDS's
-    rules give it resting there too."""
+    """Check the scan evidence and the compared variants.
+
+    Where the variants differ, the dalet variant has a resting shewa by rule and the
+    samekh variant has a vocal shewa by entry. The rules give it resting there too.
+    """
     key = f"{site['id']} {site['edition']} letter {site['letter_number']}"
     wanted = _VARIANT_SECTION_ROWS[site["qamats_pattern"]].get(site["edition"])
-    if wanted != site["qamats_atom"] or site["crop"] is None:
+    if site.get("preceding_qamats"):
+        _check_sidecar_word(site, key)
+    elif wanted != site["qamats_atom"] or site["crop"] is None:
         raise ValueError(f"A row that its section does not describe: {key}")
     if site["qamats_pattern"] == "neither":
         return
@@ -2280,11 +2365,13 @@ and <a href="{_FNAME}?pattern=follows&amp;images=show&amp;columns=all">following
 Where both variants have the sidecar’s mark at the row’s letter and the edition differs from
 both, a row compares both (decision 307-8).</p>
 <p>This page shows {len(sites)} rows, {editions}: those at the {letters} letters{both_variants}.
-Each row shows the crop of the edition’s scan above the variant or variants that the row compares,
-scaled so that their letters stand as high as each other’s, and under each atom its letters
-alone, with a shewa only where the sidecar has a vocal shewa and a dagesh only where it has a
-dagesh ḥazaq. Below those stands the variant that the row does not compare. A red bar above a
-crop marks the row’s letter. Koren’s marginal qere crops are trimmed and enlarged.
+Each row shows the edition above the variant or variants it compares. Where a scan crop is
+available, the crop and the Hebrew text have the same letter height. For a scan-checked
+counterpart, the edition line gives the observed qamats and shewa on letters from MAM.
+Beneath each MAM atom are its letters with a shewa only where the sidecar has a
+vocal shewa and a dagesh only where it has a dagesh ḥazaq. Below those stands the other
+variant where the comparison uses one. A red bar above a crop marks the row’s letter.
+Koren’s marginal qere crops are trimmed and enlarged.
 The other
 columns give the verse, the edition, the row’s letter, the sidecar’s mark, the edition’s
 mark and the outcome.</p>
@@ -2355,10 +2442,25 @@ def render_qamats_variants(folder, *, generated_comment):
     comparison's page: Ben's 307-5 C asked for "a separate result page" of "the cases where
     we had to be charitable", and his message to session 315 for "a filter plus a separate
     page"."""
-    sites = load_sites(folder)
+    doc = json.loads((folder / SITES_FILE).read_text(encoding="utf-8"))
+    sites = doc["sites"]
     for site in sites:
         _check(site, folder)
     chosen = [s for s in sites if s["qamats_pattern"] in _VARIANT_SECTIONS]
+    chosen += [
+        s
+        for s in _paired_sites(sites, doc["paired_observations"])
+        if s.get("preceding_qamats")
+    ]
+    chosen.sort(
+        key=lambda s: (
+            bib_locales.get_bknu(s["book"]),
+            s["chapter"],
+            s["verse"],
+            s["atom"],
+            _paired_order(s),
+        )
+    )
     others = [
         s
         for s in sites

@@ -51383,7 +51383,7 @@
    "crop": null
   }
  ],
- "paired_observations_description": "Counterparts at the sites in this extract, joined by book, chapter, verse, atom, letter number and mark. The paired page includes both Koren and the Simanim Tanakh at every atom and the Simanim Tiqqun where it has a site in the check. Evidence 'scan' gives a mark checked on its printed source, 'software' a mark measured in the full run, and 'unavailable' the reason a comparison is unavailable.",
+ "paired_observations_description": "Counterparts at the sites in this extract, joined by book, chapter, verse, atom, letter number and mark. The paired page includes both Koren and the Simanim Tanakh at every atom and the Simanim Tiqqun where it has a site in the check. Evidence 'scan' gives a mark checked on its printed source, 'software' a mark measured in the full run, and 'unavailable' the reason a comparison is unavailable. At a shewa where the MAM variants differ, preceding_qamats gives the letter number and qamats size checked at the same scan location.",
  "paired_observations": [
   {
    "book": "Genesis",
@@ -53211,7 +53211,11 @@
    "edition_has": "vocal",
    "scan": "A1-G-0052.jpg",
    "printed_page": 52,
-   "line": 9
+   "line": 9,
+   "preceding_qamats": {
+    "letter_number": 3,
+    "edition_has": "qamats gadol"
+   }
   },
   {
    "book": "Genesis",
@@ -63108,7 +63112,11 @@
    "edition_has": "vocal",
    "scan": "BA-1S-0469.jpg",
    "printed_page": 469,
-   "line": 19
+   "line": 19,
+   "preceding_qamats": {
+    "letter_number": 2,
+    "edition_has": "qamats gadol"
+   }
   },
   {
    "book": "1Samuel",
@@ -65006,7 +65014,11 @@
    "edition_has": "vocal",
    "scan": "BD-2K-0656.jpg",
    "printed_page": 656,
-   "line": 11
+   "line": 11,
+   "preceding_qamats": {
+    "letter_number": 2,
+    "edition_has": "qamats gadol"
+   }
   },
   {
    "book": "2Kings",
@@ -69090,7 +69102,11 @@
    "edition_has": "vocal",
    "scan": "CE-Jn-0953.jpg",
    "printed_page": 953,
-   "line": 3
+   "line": 3,
+   "preceding_qamats": {
+    "letter_number": 2,
+    "edition_has": "qamats gadol"
+   }
   },
   {
    "book": "Obadiah",
@@ -69272,7 +69288,11 @@
    "edition_has": "vocal",
    "scan": "CF-Mi-0958.jpg",
    "printed_page": 958,
-   "line": 11
+   "line": 11,
+   "preceding_qamats": {
+    "letter_number": 1,
+    "edition_has": "qamats gadol"
+   }
   },
   {
    "book": "Micah",
@@ -69286,7 +69306,11 @@
    "edition_has": "vocal",
    "scan": "CF-Mi-0958.jpg",
    "printed_page": 958,
-   "line": 14
+   "line": 14,
+   "preceding_qamats": {
+    "letter_number": 2,
+    "edition_has": "qamats gadol"
+   }
   },
   {
    "book": "Micah",
@@ -70015,7 +70039,11 @@
    "edition_has": "vocal",
    "scan": "D1-Ps-1005.jpg",
    "printed_page": 1005,
-   "line": 15
+   "line": 15,
+   "preceding_qamats": {
+    "letter_number": 1,
+    "edition_has": "qamats gadol"
+   }
   },
   {
    "book": "Psalms",
@@ -70169,7 +70197,11 @@
    "edition_has": "vocal",
    "scan": "D1-Ps-1017.jpg",
    "printed_page": 1017,
-   "line": 9
+   "line": 9,
+   "preceding_qamats": {
+    "letter_number": 2,
+    "edition_has": "qamats gadol"
+   }
   },
   {
    "book": "Psalms",
@@ -70239,7 +70271,11 @@
    "edition_has": "vocal",
    "scan": "D1-Ps-1026.jpg",
    "printed_page": 1026,
-   "line": 4
+   "line": 4,
+   "preceding_qamats": {
+    "letter_number": 1,
+    "edition_has": "qamats gadol"
+   }
   },
   {
    "book": "Psalms",
@@ -71331,7 +71367,11 @@
    "edition_has": "vocal",
    "scan": "D1-Ps-1066.jpg",
    "printed_page": 1066,
-   "line": 22
+   "line": 22,
+   "preceding_qamats": {
+    "letter_number": 1,
+    "edition_has": "qamats gadol"
+   }
   },
   {
    "book": "Psalms",
@@ -74701,7 +74741,11 @@
    "edition_has": "vocal",
    "scan": "FA-Er-1312.jpg",
    "printed_page": 1312,
-   "line": 22
+   "line": 22,
+   "preceding_qamats": {
+    "letter_number": 1,
+    "edition_has": "qamats gadol"
+   }
   },
   {
    "book": "Ezra",

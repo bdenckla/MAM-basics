@@ -111,6 +111,22 @@ def _observation(site, edition, measurements, reviewed):
         form, observed = reviewed.pop((address, edition))
         if form not in _forms(site):
             raise ValueError(f"{address} in {edition}: scan check names another form")
+        if mark == "shewa" and site["qamats_pattern"] in ("follows", "against"):
+            number = site["letter_number"] - 1
+            qamats_key = (*atom_address(site), number, "qamats"), edition
+            if qamats_key in reviewed:
+                qamats_form, qamats = reviewed.pop(qamats_key)
+                if qamats_form != form or any(
+                    qamats.get(field) != observed.get(field)
+                    for field in ("scan", "line", "placement")
+                ):
+                    raise ValueError(
+                        f"{qamats_key}: qamats and shewa have different locations"
+                    )
+                observed["preceding_qamats"] = {
+                    "letter_number": number,
+                    "edition_has": qamats["edition_has"],
+                }
     elif mark == "dagesh" and edition == "koren":
         observed = {"evidence": UNAVAILABLE, "reason": ONE_DAGESH_SIZE}
     elif mark == "qamats":

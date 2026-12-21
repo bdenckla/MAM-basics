@@ -30,7 +30,7 @@ Ezra rows.
 | File | What it is |
 |---|---|
 | [`index.html`](../gh-pages/sheva-dagesh-editions/index.html) | The comparison table puts all editions' observations at a MAM atom in one row. The URL records the active filters, search, sort order and image setting. The introduction lists the names and values, including the Pattern filters for the shewa on resh in Darius and the shewa on the first of two adjacent kaf letters in a verb of the root ברך. The introduction and site counts start closed. The Outcome column gives the Weinberg annotations and a disclosure for each relevant MAM documentation note. The page works on GitHub Pages or offline from a clone. |
-| [`qamats-variants.html`](../gh-pages/sheva-dagesh-editions/qamats-variants.html) | Results for the letters where the two variants of MAM's qamats template differ in the compared shewa, grouped by the edition's pattern, and for the rows that compare both variants. Each row shows its crop above the variants, with the same letter height. |
+| [`qamats-variants.html`](../gh-pages/sheva-dagesh-editions/qamats-variants.html) | Results for the letters where the two variants of MAM's qamats template differ in the compared shewa, grouped by the edition's pattern, and for the rows that compare both variants. Each row puts the edition's crop or observed points above the variants. |
 | [`sites.json`](../gh-pages/sheva-dagesh-editions/sites.json) | The extract: one row for each site, with the sixteen later records that change the check applied. Its `description` and `vocabulary` say what each field holds. Its `sidecar_word` is the atom with the sidecar's distinctions, in the sidecar's own notation, for the letters that the page shows under each atom. Where MAM's data holds the atom in its qamats template, `qamats_variants` gives both variants, `qamats_atom` the variant or variants that the row compares, and `qamats_pattern` whether that is the edition's pattern. A few rows have `notes`, which say how the row is like others or what MAM's documentation note at its atom says. `doc_note` gives MAM's documentation note at the row's atom where the thirteenth later record judges that it bears on the row's letter, on the shewa or the dagesh there, on the vowel before it or, at a row that compares a qamats, on that qamats. A row whose `mark` is `qamats` compares the size of a qamats, MAM's data's, in `sidecar_has`, against the edition's. `weinberg_1968` says what Werner Weinberg's article “The Qamāṣ Qāṭān Structures” (1968) says of the row's letter, with the article's section or note and printed page, where the fourteenth later record finds that the article bears on the letter and the row gives no documentation note that cites it. |
 | [`img/`](../gh-pages/sheva-dagesh-editions/img/) | 469 crops of the scans, JPEG at quality 90. There is one at each site whose outcome is not agreement in the same notation, and at each site at the 12 letters where the qamats template's variants differ, where the atom and letter have been located. The export also keeps crops where the sidecar's shewa changed to resting before a dagesh qal for MAM-basics #400. A red bar marks the site's letter in checked crops. Koren's marginal qere crops are trimmed so they display at approximately the body type's size. |
 | [`controls.js`](../gh-pages/sheva-dagesh-editions/controls.js), [`style.css`](../gh-pages/sheva-dagesh-editions/style.css) | The page's controls and stylesheet, authored by hand after `gh-pages/stress-helpers/`'s. |
@@ -59,6 +59,29 @@ the dot in Koren, which uses one size. At 2 Kings 4:16 and 4:23 the dot is in Ko
 pointed marginal qere. When a row meets a filter through one edition, the other
 editions' observations stay visible. The menus count matching sites, and the summary
 counts checked comparisons.
+
+On 2026-12-21 Codex checked the qamats before the shewa at the eleven paired Simanim
+Tanakh sites where MAM's two variants give different shewas. Each qamats has the same
+short stem as the same-line control listed below. In Micah 2:12 the bet of בצרה has a
+visibly longer stem, the edition's qamats qatan. The scan checks give the filename,
+line and qamats letter number for each site. Codex checked the scans before consulting
+the sidecar. All eleven sites compare the Sephardic variant under decision 307-5 C and
+agree with its vocal shewa. In Psalms 30:4 and 38:21 the checked atom is the pointed qere
+beside the shaded unpointed ketiv.
+
+| Site | Qamats letter | Same-line qamats gadol control |
+|---|---|---|
+| E00285, Genesis 32:18 | Gimel of יפגשך | Tav of תשימו |
+| E02799, 1 Samuel 13:21 | Dalet of הדרבן | He of והיה |
+| E03744, 2 Kings 22:1 | Bet of מבצקת | Dalet of עדיה |
+| E06043, Obadiah 1:11 | Mem of עמדך | Zayin of זרים |
+| E06092, Micah 2:10 | Tet of טמאה | Alef of טמאה |
+| E06093, Micah 2:12 | Dalet of הדברו | Resh of בצרה |
+| E06436, Psalms 16:1 | Shin of שמרני | Ḥet of חסיתי |
+| E06533, Psalms 30:4 | Yod of מירדי | Tav of העלית |
+| E06618, Psalms 38:21 | Resh of רדפי | Bet of טובה |
+| E06935, Psalms 86:2 | Shin of שמרה | Ḥet of חסיד |
+| E08446, Ezra 4:10 | Alef of אסנפר | Bet of רבא |
 
 With images hidden, the edition's observations stand above MAM's atom. The highlighted
 letter carries the observed point where the edition has a vocal shewa, a dagesh ḥazaq,
