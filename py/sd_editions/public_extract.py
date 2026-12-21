@@ -2089,7 +2089,7 @@ def _annotate_ezra_5_8(rows_by_key):
 
 
 def _annotate_scan_findings(rows_by_key):
-    """Explain what the checked scans and pronunciation evidence support."""
+    """Explain what the checked scans and the MAM census support."""
     chronicles = rows_by_key["E08879", "koren", 3, "shewa"]
     _expect(chronicles, "adjustment", DECISION_301_2, "1 Chronicles 7:18")
     _expect(chronicles, "sidecar_has", "vocal", "1 Chronicles 7:18")
@@ -2104,15 +2104,13 @@ def _annotate_scan_findings(rows_by_key):
         _expect(kings, "adjustment", DECISION_306_2, "2 Kings 4")
         _expect(kings, "sidecar_has", "qal", "2 Kings 4")
         kings["notes"] = [
-            "The Simanim Tanakh prints a small dagesh qal in the tav here. Khan’s"
-            " Tiberian pronunciation study (§ I.2.5.9.3) independently supports qal"
-            " for this pronoun. Final position alone cannot settle the dagesh. Khan"
-            " documents a geminated final tav with resting shewa in the verb at"
-            " Ezekiel 16:36.",
-            "The small shewa is resting. The Simanim Tiqqun’s qere type uses two"
-            " sizes of shewa, as at Ecclesiastes 4:17. The tav closes the atom, as it"
-            " does before maqaf in the same pronoun at Numbers 11:15. That position"
-            " supports a resting shewa independently of the print distinction.",
+            "The Simanim Tanakh prints a dagesh qal in the tav here. Across MAM’s"
+            " pointed Scripture with the sidecar’s distinctions, no dagesh ḥazaq"
+            " shares an atom-final letter with a shewa, including before maqaf."
+            " This supports taking the Simanim Tiqqun’s dagesh as qal.",
+            "The shewa is resting. The same check found no vocal shewa on an"
+            " atom-final letter, including before maqaf. Yeivin gives resting shewa"
+            " as the general rule at the end of a word (ITM §378).",
         ]
 
 

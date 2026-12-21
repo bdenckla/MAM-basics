@@ -388,7 +388,7 @@ _UNDETERMINED_BECAUSE = {
     "Codex cannot find the letter": "Codex cannot find the letter on the scan.",
     "the scan was upside down": "The scan was upside down.",
     "in the qere font, which has one size of dagesh": (
-        "The Simanim Tiqqun has this atom in its qere font, which has one size of dagesh."
+        "The Simanim Tiqqun has this atom in its qere font, which has only one size of dagesh."
     ),
 }
 _INCOMPARABLE_BECAUSE = {
@@ -397,8 +397,8 @@ _INCOMPARABLE_BECAUSE = {
         " compared with MAM’s atom here."
     ),
     "the Simanim Tiqqun has the atom in its qere font, which has one size of dagesh": (
-        "The Simanim Tiqqun has this atom in its qere font, which has one size of dagesh,"
-        " so its dagesh cannot be compared with the sidecar’s here."
+        "The Simanim Tiqqun has this atom in its qere font, which has only one size of"
+        " dagesh, so its dagesh cannot be compared with the sidecar’s here."
     ),
 }
 # The adjustments of an incomparable site, whose notes say why it has no mark of the
@@ -1576,7 +1576,7 @@ dalet, kaf, pe and tav, the letters where a dagesh qal stands: a dot in a vav is
 dot or a dagesh ḥazaq, never a dagesh qal, so the table leaves out the sites that the check
 chose at a dot in a vav. The table gives the outcome “Incomparable” and leaves the mark
 blank at the shewa site where Koren divides MAM’s atom into two atoms and at the dagesh
-sites where the Simanim Tiqqun has the atom in its qere font, which has one size of
+sites where the Simanim Tiqqun has the atom in its qere font, which has only one size of
 dagesh.</p>
 <p>In the Outcome menu, “{escape(_OUTCOME_MENU_LABELS["differs-qamats"])}” picks sites where
 a printed qamats qatan and a resting shewa go together, as MAM’s qamats gadol and the

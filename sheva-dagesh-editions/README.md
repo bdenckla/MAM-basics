@@ -100,31 +100,31 @@ and the sidecar marks it vocal. Koren's shin can be understood as closing a syll
 an implicit resting shewa. The direct comparison of marks remains incomparable because
 the atom boundaries differ.
 
-At 2 Kings 4:16 and 4:23, Koren p. 246 prints the pointed qere in the outer margin, with
-its ordinary round dagesh dot and a small shewa. The Simanim Tanakh pp. 618 and 619 prints
-a small dagesh qal and a small shewa in the pointed qere. The Simanim Tiqqun p. 261
-prints the qere in lighter type with a round dagesh dot and a small shewa. The round dot
-in that type encodes either dagesh, as the qere at Exodus 16:2 and 16:7 on p. 79 shows
-for dagesh ḥazaq. The shewas in the qere at Ecclesiastes 4:17 on p. 371 differ visibly
-in size, small under the gimel and large under the lamed.
+At 2 Kings 4:16 and 4:23, Koren p. 246 prints the pointed qere in the outer margin. The
+Simanim Tanakh pp. 618 and 619 prints a dagesh qal in the tav. The Simanim Tiqqun p. 261
+prints the qere in type that has only one size of dagesh. In MAM's data the sidecar gives
+the final tav a dagesh qal and a resting shewa at both sites.
 
-MAM's data records a dagesh and a shewa on the final tav at both Kings sites. The sidecar's
-entries classify the marks as qal and resting. The same pronoun also ends an atom before
-maqaf at Numbers 11:15, where MAM's data and all three printed editions have a shewa and
-the Simanim Tanakh and the Simanim Tiqqun print the small dagesh. Koren prints one size
-of dagesh. These observations support resting shewa in the atom-final tav whether a space
-or maqaf follows. The checked sites are a sample of the editions' pointing.
+The MAM census of 2026-12-21 used `source_sidecar.iter_marked_verses` across all 39 books
+and 23,202 verses of MAM-parsed plus. In each verse `sds._source_atoms` supplied the same
+atoms that the sidecar marks, including qere, the Scripture alternatives that the sidecar
+supports, and atoms ending before maqaf. The census joined each atom's marked fragments
+and checked its last Hebrew letter. It counted 308,884 atoms and found 7,740 final
+shewas, all classified as resting. Of those 7,740, 267 also have a dagesh dot, all
+classified as qal. The count includes 543 final shewas immediately before a written
+maqaf in the same source string, nine of them with a dot. The rules alone would give
+dagesh ḥazaq at 97 of the 267 dots. The sidecar's entries give qal in those cases.
 
-Geoffrey Khan, [*The Tiberian Pronunciation Tradition of Biblical Hebrew*, vol. 1](https://www.openbookpublishers.com/books/10.11647/obp.0163),
-§ I.2.5.9.3, pp. 414–416, independently identifies the pronoun's tav as an ungeminated
-stop from Karaite transcriptions. The Tiberian evidence also limits the claim about final
-dagesh. Khan documents a geminated tav with resting shewa in the verb at Ezekiel 16:36.
-MAM's data and Koren p. 473 print a dot and a shewa there. The sidecar classifies that dot
-as qal, and the Simanim Tanakh p. 862 prints its small dagesh. Ezekiel 16:36 is outside
-the Simanim Tiqqun's pointed selections. Khan's § I.2.5.9.1 also reports that some western
-medieval sources vocalize the last shewa in a final cluster away from major pause. The
-evidence for the Kings pronoun applies without a general claim across traditions or every
-atom in the four sources.
+The vocality count describes the sidecar and its rules. In particular, no final shewa
+in the census has a varika, and the entries supply no vocal shewa at an atom's end.
+The same projection has no final ḥataf. A separate check found neither shewa nor ḥataf
+on the last letter of any of the 11 atoms in the pointed ketiv and ketiv-only parameters
+omitted by the sidecar. The printed-edition evidence is limited to checked sites.
+
+Yeivin, *Introduction to the Tiberian Masorah*, §378, gives resting shewa as the general
+rule at the end of a word. He also reports disagreement among sources about the second
+of two successive shewas at the end of a word. In §354 he describes a shewa on an
+atom-final guttural before maqaf as closing the syllable.
 
 ## Ben's decisions
 
