@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "inventory_sha256": "c3fdfb0cc3e017e3d94553d041e9fd9dfe7de6e7719a8e7c2879e2b7c7c7fa1f",
+  "inventory_sha256": "e6cf1dae19c0fbfb7b949883d4c5e7c200351f54af9c86623b04a09c9117c8a7",
   "notes": [
     {
       "id": "A1-Genesis 1:1 note 1 נוסח",
@@ -30934,7 +30934,7 @@
       ],
       "note_ordinal": 2,
       "source_template": "נוסח",
-      "source_note_sha256": "dcbdb75fd65218134df7d08312a93645dcd368738467f2da29a44653ea34ccde",
+      "source_note_sha256": "bf68c139a1fe3fdd48ab1ed19ab1fbf96a3f3c68fc87d5117a64a4d0bdb42116",
       "original_target": {
         "tmpl_name": "מ:כו״ק מיוחד",
         "tmpl_params": {
@@ -30953,10 +30953,10 @@
             "2": "יעבור"
           }
         },
-        " יַעֲבׇר־זָֽעַם\"."
+        " יַֽעֲבׇר־זָֽעַם\" (הכתיב \"יעבור\" בצבע אפור כשיטתם)."
       ],
       "clauses": [
-        "=א-כתיב אבל כדרכו אין הערת \"קרי\" (מ\"ק-א=<ז' מל'>) וכך במג\"ה; ל-קרי=יעבור, וכך אצל דותן וברויאר, וכמו כן בדפוסים וקורן, סימנים ומכון ממרא. בסימנים היו מוכרחים לפי שיטתם להפסיק בין המקפים: \"עַד־יעבור יַעֲבׇר־זָֽעַם\"."
+        "=א-כתיב אבל כדרכו אין הערת \"קרי\" (מ\"ק-א=<ז' מל'>) וכך במג\"ה; ל-קרי=יעבור, וכך אצל דותן וברויאר, וכמו כן בדפוסים וקורן, סימנים ומכון ממרא. בסימנים היו מוכרחים לפי שיטתם להפסיק בין המקפים: \"עַד־יעבור יַֽעֲבׇר־זָֽעַם\" (הכתיב \"יעבור\" בצבע אפור כשיטתם)."
       ],
       "change_causes": [
         "representation policies"
@@ -30970,11 +30970,11 @@
       },
       "candidate_clause": null,
       "proposal_reason": "No unique plain clause quoting the complete target; retain the source note.",
-      "evidence_sha256": "3d7eefcfee6c229e37fddc12f4bb74eaac87efdfa137e908399478523cfb6068",
+      "evidence_sha256": "4f1eac6f5e5235c5066700b6285a877be604b11bb21816e0a185d0aafb386896",
       "review": {
         "status": "reviewed",
         "presentation": "framed-mam",
-        "reason": "No unique plain clause quoting the complete target; retain the source note. Individual clause review confirms that explicit MAM context preserves the source's claims and qualifications without a new interpretation.",
+        "reason": "No unique plain clause quoting the complete target; retain the source note.",
         "proposed_parts": {
           "near_clause": null,
           "mam_clauses": [
@@ -30987,7 +30987,7 @@
                   "2": "יעבור"
                 }
               },
-              " יַעֲבׇר־זָֽעַם\"."
+              " יַֽעֲבׇר־זָֽעַם\" (הכתיב \"יעבור\" בצבע אפור כשיטתם)."
             ]
           ]
         },
@@ -30995,7 +30995,7 @@
           {
             "index": 0,
             "disposition": "mam-context",
-            "reason": "Keep this source clause verbatim with its original MAM subject, explanations, alternatives and cross-references. No unique plain clause quoting the complete target; retain the source note. Individual clause review confirms that explicit MAM context preserves the source's claims and qualifications without a new interpretation."
+            "reason": "Retain MAM's context. The revised clause still describes the ketiv and qere and the Simanim edition's treatment of the maqaf compound. The meteg and the explanation of the gray ketiv belong to that quotation."
           }
         ]
       }
@@ -85552,6 +85552,61 @@
             "index": 1,
             "disposition": "mam-context",
             "reason": "Retain the exact yod-less qere typo, explanatory missing-yod parenthesis and versioned correction as source history. Do not equate it with the new yod-less written ketiv."
+          }
+        ]
+      }
+    },
+    {
+      "id": "FA-Ezra-Nexemiah עזרא 4:15 note 1 נוסח",
+      "ref": [
+        "FA-Ezra-Nexemiah עזרא",
+        "4",
+        "15"
+      ],
+      "note_ordinal": 1,
+      "source_template": "נוסח",
+      "source_note_sha256": "f40b32ad1380071e6aa854e85254a71ee6de3eae762612e8db14d89a7430d800",
+      "original_target": {
+        "tmpl_name": "מ:קמץ",
+        "tmpl_params": {
+          "ד": "הׇֽחׇרְבַֽת",
+          "ס": "הָֽחׇרְבַֽת"
+        }
+      },
+      "near_target": "הָֽחָרְבַֽת",
+      "original_body": "השוו יחזקאל כו,ב וראו ויינברג 3.5 (עמ' 162) ודוידזון.",
+      "clauses": [
+        "השוו יחזקאל כו,ב וראו ויינברג 3.5 (עמ' 162) ודוידזון."
+      ],
+      "change_causes": [
+        "template resolution",
+        "representation policies"
+      ],
+      "coverage": {
+        "category": "missing",
+        "pages": [],
+        "partial_gap_boundaries": []
+      },
+      "candidate_clause": null,
+      "proposal_reason": "No unique plain clause quoting the complete target; retain the source note.",
+      "evidence_sha256": "5824aa57595d05addfcbcd2addf3b3e7770962f6b6d3cbc9367c5d2a0c6d0ddd",
+      "review": {
+        "status": "reviewed",
+        "presentation": "framed-mam",
+        "reason": "No unique plain clause quoting the complete target; retain the source note.",
+        "proposed_parts": {
+          "near_clause": null,
+          "mam_clauses": [
+            [
+              "השוו יחזקאל כו,ב וראו ויינברג 3.5 (עמ' 162) ודוידזון."
+            ]
+          ]
+        },
+        "clauses": [
+          {
+            "index": 0,
+            "disposition": "mam-context",
+            "reason": "Retain MAM's context. The note points to Ezekiel, Weinberg and Davidson for MAM's qamats variants. It supplies no complete alternative pointing for the near-Aleppo target."
           }
         ]
       }
