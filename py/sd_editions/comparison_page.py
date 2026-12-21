@@ -1706,6 +1706,11 @@ def _document(sites, accented, generated_comment):
 <link rel="stylesheet" href="style.css">
 <style>
 :root {{ --hebrew-size: {_DEFAULT_SIZE_PX}px; }}
+details.intro > summary {{
+    inline-size: fit-content;
+    display: inline list-item;
+    padding-block: .125em;
+}}
 .item.scan img {{ zoom: 0.7; }}
 .observation .hebrew {{ color: light-dark(#626c75, #aeb8c2); }}
 .observation mark {{
