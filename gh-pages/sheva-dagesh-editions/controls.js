@@ -31,7 +31,9 @@ const visible = document.querySelector("#visible");
 const body = document.querySelector("#observations tbody");
 const rows = Array.from(body.rows);
 // Each site's data attributes carry the choices for the filter menus.
-const menus = ["edition", "outcome", "mark", "varika", "pattern", "atom-pattern", "weinberg"]
+const menus = [
+    "edition", "outcome", "overlap", "mark", "varika", "pattern", "atom-pattern", "weinberg",
+]
     .map(key => ({
         key,
         select: document.querySelector("#" + key),

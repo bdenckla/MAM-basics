@@ -42,6 +42,12 @@ qal and an absent mark, which all leave the highlighted letter bare. The muted l
 come from MAM's atom for alignment. Show images replaces an edition observation wherever a
 crop is available.
 
+The Overlap menu selects the sites where Koren and the Simanim Tanakh both have the
+outcome “Differs” at the same mark on the same letter of the same MAM atom and variant.
+The count is by edition observation, so a match with one observation in each edition
+counts as two sites with both editions visible. The Edition and Outcome filters can
+narrow that view.
+
 `DATA-LICENSES.md` gives the terms in its `gh-pages/sheva-dagesh-editions/` rows. The
 crops remain each rights holder's. Koren's three corrected crops at Leviticus 26:12 and
 Daniel 3:5 use boxes and letter positions checked on the scans.

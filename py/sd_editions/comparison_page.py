@@ -324,6 +324,8 @@ _CREDITS = {
 # or, by decision 320-3 A, a qamats, MAM's data's against the edition's, at a letter that a
 # check looked at.
 _MARKS = {"shewa": "shewa", "dagesh": "dagesh", "qamats": "qamats"}
+_OVERLAP_EDITIONS = {"koren", "simanim-tanakh"}
+_OVERLAP_CHOICE = ("koren-simanim-tanakh", "Koren and the Simanim Tanakh both differ")
 # A mark, as the sidecar, MAM's data or the edition has it, in prose.
 _MARK_NAMES = {
     "vocal": "vocal shewa",
@@ -990,8 +992,9 @@ def _edition_site(site, index):
         )
     stacked += _edition_observation(site, label)
     attrs = " ".join(
-        f'data-{name}="{escape(field(site), quote=True)}"'
+        f'data-{name}="{escape(value, quote=True)}"'
         for name, _, _, _, field in _menu_specs()
+        if (value := field(site)) is not None
     )
     return (
         f'<div class="site" data-site="{index}" {attrs} '
@@ -1047,6 +1050,33 @@ def display_key(site, name, atom):
         name,
         atom["word"],
     )
+
+
+def _with_overlap(sites):
+    """Tag each edition's observation once when both differ at the same mark."""
+    by_mark = defaultdict(list)
+    for index, site in enumerate(sites):
+        if site["edition"] not in _OVERLAP_EDITIONS or site["outcome"] != "differs":
+            continue
+        for name, atom in compared_atoms(site):
+            key = (
+                display_key(site, name, atom),
+                site["letter_number"],
+                site["letter"],
+                site["mark"],
+                site["sidecar_has"],
+            )
+            by_mark[key].append(index)
+    overlapping = {
+        index
+        for indices in by_mark.values()
+        if {sites[i]["edition"] for i in indices} == _OVERLAP_EDITIONS
+        for index in indices
+    }
+    return [
+        {**site, "overlap": _OVERLAP_CHOICE[0]} if index in overlapping else site
+        for index, site in enumerate(sites)
+    ]
 
 
 def _mam_display(group, accented):
@@ -1328,6 +1358,13 @@ def _menu_specs():
             lambda s: _outcome(s)[0],
         ),
         (
+            "overlap",
+            "Overlap",
+            "All sites",
+            [_OVERLAP_CHOICE],
+            lambda s: s.get("overlap"),
+        ),
+        (
             "mark",
             "SD-Mark",
             "All marks",
@@ -1546,6 +1583,10 @@ the atom’s letters alone,
 with a shewa only where the sidecar has a vocal shewa and a dagesh only where it has a
 dagesh ḥazaq. So in that lower line a letter with a resting shewa or a dagesh qal stands
 bare. The edition, compared letter and edition’s mark accompany each observation.</p>
+<p>In the Overlap menu, “{escape(_OVERLAP_CHOICE[1])}” selects sites where both editions
+differ from MAM at the same mark on the same letter of the same atom and variant. Each
+edition’s observation counts as one site. Under “All editions”, a pair contributes two
+sites.</p>
 <p>In the edition’s line, muted letters from MAM’s atom provide alignment. The highlighted
 letter carries the edition’s observation. A vocal shewa, a dagesh ḥazaq or a ḥataf appears
 as its point. A resting shewa, a dagesh qal or an absent mark leaves the letter bare, with
@@ -1667,6 +1708,7 @@ Miqra according to the Masorah at Hebrew Wikisource, <a href="https://creativeco
 
 
 def _document(sites, accented, generated_comment):
+    sites = _with_overlap(sites)
     crops = sum(1 for s in sites if s["crop"])
     groups = defaultdict(list)
     for site in sites:
