@@ -14,9 +14,9 @@ outcome.
 
 | File | What it is |
 |---|---|
-| [`index.html`](index.html) | The page: a table of the 1,527 sites, with search, six filters (edition, outcome, shewa or dagesh, varika, whether the next letter has a dagesh qal, and the edition's qamats pattern), sorting, MAM's atoms in Taamey D, and the crops. The page's address can set each control, as `index.html?mark=shewa&next=dagesh-qal&images=show` does; its introduction lists the names and values. Its introduction and counts start closed, and its table starts with only the atom and the verse, until Show all columns. Under each atom stand its letters alone, with a shewa only where the sidecar has a vocal shewa and a dagesh only where it has a dagesh ḥazaq. Open it from a clone. It takes `document.css` and Taamey D from `../gh-pages/` by relative paths, so it works offline, but GitHub shows only its source. |
+| [`index.html`](index.html) | The page: a table of the 1,527 sites, with search, seven filters (edition, outcome, shewa or dagesh, varika, whether the next letter has a dagesh qal, the edition's qamats pattern, and whether the row has an annotation of Weinberg 1968's), sorting, MAM's atoms in Taamey D, and the crops. The page's address can set each control, as `index.html?mark=shewa&next=dagesh-qal&images=show` does; its introduction lists the names and values. Its introduction and counts start closed, and its table starts with only the atom and the verse, until Show all columns. Under each atom stand its letters alone, with a shewa only where the sidecar has a vocal shewa and a dagesh only where it has a dagesh ḥazaq. Open it from a clone. It takes `document.css` and Taamey D from `../gh-pages/` by relative paths, so it works offline, but GitHub shows only its source. |
 | [`qamats-variants.html`](qamats-variants.html) | The results page of MAM's qamats template's variants: the rows at the 12 letters where the template's two variants differ in the compared shewa, by whether the variant that each compares follows the edition's pattern or is against it, and the rows that compare both variants. Each row shows its crop above both variants, with the same letter height. `index.html` links to it from its introduction and its controls. Open it from a clone, as `index.html`. |
-| [`sites.json`](sites.json) | The extract: one row for each site, with the thirteen later records that change the check applied. Its `description` and `vocabulary` say what each field holds. Its `sidecar_word` is the atom with the sidecar's distinctions, in the sidecar's own notation, for the letters that the page shows under each atom. Where MAM's data holds the atom in its qamats template, `qamats_variants` gives both variants, `qamats_atom` the variant or variants that the row compares, and `qamats_pattern` whether that is the edition's pattern. A few rows have `notes`, which say how the row is like others or what MAM's documentation note at its atom says. `doc_note` gives MAM's documentation note at the row's atom where the thirteenth later record judges that it bears on the row's letter, on the shewa or the dagesh there or on the vowel before it. |
+| [`sites.json`](sites.json) | The extract: one row for each site, with the fourteen later records that change the check applied. Its `description` and `vocabulary` say what each field holds. Its `sidecar_word` is the atom with the sidecar's distinctions, in the sidecar's own notation, for the letters that the page shows under each atom. Where MAM's data holds the atom in its qamats template, `qamats_variants` gives both variants, `qamats_atom` the variant or variants that the row compares, and `qamats_pattern` whether that is the edition's pattern. A few rows have `notes`, which say how the row is like others or what MAM's documentation note at its atom says. `doc_note` gives MAM's documentation note at the row's atom where the thirteenth later record judges that it bears on the row's letter, on the shewa or the dagesh there or on the vowel before it. `weinberg_1968` says what Werner Weinberg's article “The Qamāṣ Qāṭān Structures” (1968) says of the row's letter, with the article's section or note and printed page, where the fourteenth later record finds that the article bears on the letter and the row gives no documentation note that cites it. |
 | `img/` | 471 crops of the scans, JPEG at quality 90. There is one at each site whose outcome is not agreement in the same notation, and at each site at the 12 letters where the qamats template's variants differ, where the software placed the atom and Codex found the letter. A red bar above a crop marks the site's letter where Codex found the software's placement right. At a qere that Koren has, pointed, in its margin, the crop shows that margin beside the line. |
 | [`controls.js`](controls.js), [`style.css`](style.css) | The page's controls and stylesheet, authored by hand after `gh-pages/stress-helpers/`'s. |
 
@@ -336,3 +336,33 @@ are part of the published site.
   shows with each doc-part on its own line. The export checks that each note still has
   the words that its judgment rests on, and fails if a compared atom gains a note or loses
   one, so that every note at a compared atom is judged.
+- The same day Ben asked session 324b, of the question whether Werner Weinberg's article
+  “The Qamāṣ Qāṭān Structures” (1968) bears on the qamats sessions' decisions: "please start
+  a session that will annotate the rows of sheva-dagesh-editions/index.html to reflect where
+  Weinberg is relevant (if Weinberg is not already mentioned in a relevant doc-note, since
+  presumably that doc-note will now be added). we can't actually link to our weinberg
+  adaptation because it is in mam-private but we can reference it". Session 326 read the
+  article in its transcription in MAM-private, `masorah-books/books/weinberg1968/weinberg1968.md`,
+  and checked every verse it names against the comparison's rows. MAM's documentation note
+  cites the article at 9 rows, which need no annotation. Ben answered session 326's
+  decisions "326-1 A", "326-2 A", "326-3 A", "326-4 A", "326-5 A" and "326-6 A":
+  - 326-1 A: a row whose word, a proper name, the article names only at another verse gets
+    an annotation, which says at which verse.
+  - 326-2 A: a row whose word, a common word, the article names only at another verse, as an
+    example of a pattern, gets none.
+  - 326-3 A: 1 Samuel 28:14 gets one, since the article gives its atom a qamats qatan, which
+    the row's qamats variants put before the reader, but Psalms 55:22 gets none, since the
+    article speaks there of a letter after the row's.
+  - 326-4 A: the annotation is a paragraph among the row's notes, and the Weinberg 1968 menu
+    picks the annotated rows.
+  - 326-5 A: the annotations are in the words that session 326 showed him.
+  - 326-6 A: nothing is filed. Of his own words, he wrote: "by "presumably that doc-note will
+    now be added" I didn't mean that presumably MAM will add a documentation note, I meant
+    presumably if MAM already has a documentation note mentioning Weinberg, we need not add
+    our (presumably redundant) weinberg mention".
+
+  So 22 rows, at 19 letters, have `weinberg_1968`, from the check's fourteenth later record,
+  in MAM-private beside the others. The export checks each place that an annotation cites
+  against the transcription, that the transcription has it on that printed page with the
+  citation that the record names there, and fails if a row with an annotation gives a
+  documentation note that cites Weinberg.

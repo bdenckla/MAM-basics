@@ -3,7 +3,7 @@
 The full check compared the Sheva-dagesh sidecar with Koren, the Simanim Tanakh and the
 Simanim Tiqqun at 1,602 chosen sites, and Codex confirmed each site, blind, on its scan. Its
 record is in MAM-private, ``shadow/Sheva-dagesh-sidecar/full-check-2026-12-16/``:
-``analysis.json`` holds the comparison as first recorded, and thirteen later records change it,
+``analysis.json`` holds the comparison as first recorded, and fourteen later records change it,
 each kept apart from ``analysis.json``:
 
 * ``turned-17/outcomes.json``: 17 pages had been scanned upside down. Turned, they were read
@@ -128,8 +128,21 @@ each kept apart from ``analysis.json``:
   letter it bears on, 381 rows. Each line's ``says``, the words of the note that its
   judgment rests on, must still be in the note, and a row whose atom gains or loses a note
   raises (``_apply_doc_notes``), so that every note at a compared atom is judged.
+* ``weinberg-1968-326/annotations.json``: Ben's request of 2026-12-20, that the rows be
+  annotated where Werner Weinberg's article "The Qamāṣ Qāṭān Structures" (Journal of
+  Biblical Literature 87, 1968) bears on them, unless a relevant documentation note already
+  cites it, and his answers to session 326's decisions (``comparison_page`` gives his words).
+  Each line names a compared letter, keyed as the thirteenth record keys them, the places of
+  the article that bear on it, each a section, an item of one or a note, on its printed
+  page, and what the article says there, in English.  The extract gives the line's
+  annotation, its citation and its words, in ``weinberg_1968`` at the letter's rows.  Each
+  place is checked against the article's transcription in MAM-private,
+  ``masorah-books/books/weinberg1968/weinberg1968.md``: that it has the place on that page,
+  and the citation the line names there.  A row whose ``doc_note`` cites Weinberg raises
+  (``_apply_weinberg``): if MAM's data gives an annotated letter a note that bears on it
+  and cites the article, the annotation is no longer needed there.
 
-``export`` applies the thirteen, checking each change against the state it changes, and
+``export`` applies the fourteen, checking each change against the state it changes, and
 writes one row for each site that stays into ``sheva-dagesh-editions/sites.json``, a study
 folder at this repository's top level. It also cuts a crop of the scan for each site whose outcome is
 not agreement in the same notation, whose word the locator placed and whose letter Codex
@@ -184,6 +197,7 @@ tile there was that box.
 from collections import Counter
 from collections import defaultdict
 import json
+import re
 
 from PIL import Image
 from PIL import ImageDraw
@@ -442,6 +456,38 @@ DOC_NOTE_FIELDS = {
 # What a note that bears on the letter may bear on: the shewa or the dagesh at the letter,
 # or the vowel before it.
 BEARS_ON = ("shewa", "dagesh", "vowel before")
+# The fourteenth record, by Ben's request of 2026-12-20 and his answers to session 326's
+# decisions: its lines, one for each compared letter that Weinberg 1968 bears on, and the
+# rows of those letters, which give the annotation.
+WEINBERG = "weinberg-1968-326/annotations.json"
+WEINBERG_LINES, WEINBERG_ROWS = 19, 22
+# The record's top-level keys, and the fields of one of its lines.
+WEINBERG_KEYS = {"description", "written_ny", "inputs", "lines"}
+WEINBERG_FIELDS = {
+    "id",
+    "verse",
+    "atom",
+    "letter_number",
+    "letter",
+    "mark",
+    "places",
+    "says",
+}
+# The fields that a place of the article may have: a section, or an item of one, with the
+# citation that it has, or a note, with or without one; each on its printed page.
+WEINBERG_PLACES = (
+    {"section", "page", "cites"},
+    {"section", "item", "page", "cites"},
+    {"note", "page"},
+    {"note", "page", "cites"},
+)
+# The article's transcription in MAM-private, and the printed page it begins on.
+WEINBERG_TRANSCRIPTION = ("masorah-books", "books", "weinberg1968", "weinberg1968.md")
+WEINBERG_FIRST_PAGE = 151
+# How each annotation begins, and the article's author in Hebrew, as MAM's documentation
+# notes cite him.
+WEINBERG_CITED = "Weinberg 1968, "
+WEINBERG_HEBREW = "ויינברג"
 # The rows whose crop stays, or is cut, whatever their outcome: those at the 12 letters.
 CROPPED_PATTERNS = (FOLLOWS, AGAINST)
 SIDECAR_CHANGES = "sidecar-changes-311/outcomes.json"
@@ -581,6 +627,7 @@ def _base_rows(folder):
                 "qamats_pattern": None,
                 "notes": None,
                 "doc_note": None,
+                "weinberg_1968": None,
                 "_full_check_mark": site["mark"],
                 "_upside_down": site["upside_down_page"],
                 "_margin": None,
@@ -1533,6 +1580,7 @@ def _added_row(line, key, words, run, rows_by_key, tiles, record):
         "qamats_pattern": None,
         "notes": None,
         "doc_note": None,
+        "weinberg_1968": None,
         "_full_check_mark": "shewa",
         "_upside_down": False,
         "_margin": None,
@@ -2085,6 +2133,162 @@ def _apply_doc_notes(rows_by_key, folder):
         raise ValueError(f"{record}: {documented} rows with MAM's documentation note")
 
 
+_PAGE_MARK_RE = re.compile(r"<!-- page (\d+) -->")
+_HEADING_RE = re.compile(r"(?m)^(\d+(?:\.\d+)*)\. |^#+ ")
+_ITEM_RE = re.compile(r"(?m)^([a-z])\) ")
+_NOTE_RE = re.compile(r"(?m)^\[\^([^\]]+)\]: ")
+
+
+def _weinberg_article():
+    """The places of Weinberg 1968 that the fourteenth record may cite, from its
+    transcription in MAM-private (WEINBERG_TRANSCRIPTION): each section's text by its
+    number, each item's of a section by (number, letter), and each note's by its number,
+    with a function giving the printed page of an offset in the body, and each note's
+    pages, those of its references in the body.  The page marks must count up by one from
+    WEINBERG_FIRST_PAGE, and each section and note must be numbered once."""
+    private = paths.require_sibling("MAM-private", paths.sibling_repo("MAM-private"))
+    text = private.joinpath(*WEINBERG_TRANSCRIPTION).read_text(encoding="utf-8")
+    first_note = _NOTE_RE.search(text)
+    body = text[: first_note.start()]
+    marks = [(m.start(), int(m.group(1))) for m in _PAGE_MARK_RE.finditer(body)]
+    expected = list(range(WEINBERG_FIRST_PAGE, WEINBERG_FIRST_PAGE + len(marks)))
+    if [page_number for _, page_number in marks] != expected or marks[0][0] != 0:
+        raise ValueError(f"{WEINBERG}: the transcription's page marks are out of order")
+
+    def page_at(offset):
+        return [page_number for start, page_number in marks if start <= offset][-1]
+
+    heads = list(_HEADING_RE.finditer(body))
+    sections, items = {}, {}
+    for head, after in zip(heads, [*heads[1:], None]):
+        number = head.group(1)
+        if number is None:
+            continue
+        if number in sections:
+            raise ValueError(f"{WEINBERG}: section {number} twice in the transcription")
+        span = (head.start(), after.start() if after else len(body))
+        sections[number] = span
+        found = list(_ITEM_RE.finditer(body, *span))
+        for item, next_item in zip(found, [*found[1:], None]):
+            end = next_item.start() if next_item else span[1]
+            items[number, item.group(1)] = (item.start(), end)
+    defs = list(_NOTE_RE.finditer(text))
+    notes, note_pages = {}, {}
+    for definition, after in zip(defs, [*defs[1:], None]):
+        name = definition.group(1)
+        if not name.isdigit():
+            continue
+        number = int(name)
+        if number in notes:
+            raise ValueError(f"{WEINBERG}: note {number} twice in the transcription")
+        notes[number] = text[definition.end() : after.start() if after else len(text)]
+        references = [m.start() for m in re.finditer(re.escape(f"[^{name}]"), body)]
+        if not references:
+            raise ValueError(f"{WEINBERG}: note {number} has no reference")
+        note_pages[number] = {page_at(reference) for reference in references}
+    return body, page_at, sections, items, notes, note_pages
+
+
+def _weinberg_annotation(line, article, where):
+    """A line's annotation: WEINBERG_CITED, its places, each a section, an item of one or a
+    note, with its page unless the place before it is on the same page, and what the line
+    says.  Each place must be in the transcription (_weinberg_article) on its page: a
+    section or an item with the citation that the place names in it on that page, and a
+    note whose reference is on that page, and which has the citation the place names, if it
+    names one."""
+    body, page_at, sections, items, notes, note_pages = article
+    places, says = line["places"], line["says"]
+    if not isinstance(says, str) or not says.endswith(".") or not places:
+        raise ValueError(f"{where}: no places, or says is not a sentence")
+    parts, page_before = [], None
+    for place in places:
+        if set(place) not in WEINBERG_PLACES or type(place["page"]) is not int:
+            raise ValueError(f"{where}: a place with fields {sorted(place)}")
+        cites = place.get("cites")
+        if cites is not None and (not isinstance(cites, str) or not cites):
+            raise ValueError(f"{where}: a place that cites {cites!r}")
+        if "note" in place:
+            number = place["note"]
+            if number not in notes or place["page"] not in note_pages[number]:
+                raise ValueError(f"{where}: no note {number} on p. {place['page']}")
+            if cites is not None and cites not in notes[number]:
+                raise ValueError(f"{where}: note {number} does not cite {cites}")
+            part = f"note {number}"
+        else:
+            number, item = place["section"], place.get("item")
+            span = sections.get(number) if item is None else items.get((number, item))
+            if span is None:
+                raise ValueError(f"{where}: no section {number}, item {item}")
+            offsets = [
+                m.start() for m in re.finditer(re.escape(cites), body[: span[1]])
+            ]
+            if not any(o >= span[0] and page_at(o) == place["page"] for o in offsets):
+                raise ValueError(
+                    f"{where}: section {number}, item {item}, does not cite {cites} on"
+                    f" p. {place['page']}"
+                )
+            part = f"§{number}" if item is None else f"§{number} {item}"
+        if place["page"] != page_before:
+            part += f", p. {place['page']}"
+        page_before = place["page"]
+        parts.append(part)
+    return f"{WEINBERG_CITED}{', and '.join(parts)}: {says}"
+
+
+def _apply_weinberg(rows_by_key, folder):
+    """weinberg-1968-326/annotations.json: Ben's request of 2026-12-20 that the rows be
+    annotated where Weinberg 1968 bears on them, unless a relevant documentation note
+    already cites the article, and his answers to session 326's decisions.
+
+    Each line names one compared letter, keyed as the thirteenth record keys them, for
+    every edition's row there, the places of the article that bear on it, and what the
+    article says there, in English (says).  Each line must name rows that the comparison
+    keeps, at its verse, atom and letter, and each place must be in the transcription, on
+    its page (_weinberg_annotation).  Each of the letter's rows gives the annotation in
+    weinberg_1968, unless the row gives MAM's documentation note and the note cites
+    Weinberg (WEINBERG_HEBREW): that raises, since the note then does what the annotation
+    did.  This runs after _apply_doc_notes, which gives the rows their notes."""
+    record = WEINBERG
+    doc = _load(folder, record)
+    if set(doc) != WEINBERG_KEYS:
+        raise ValueError(f"{record}: its keys are not {sorted(WEINBERG_KEYS)}")
+    lines = doc["lines"]
+    if len(lines) != WEINBERG_LINES:
+        raise ValueError(f"{record}: not {WEINBERG_LINES} lines")
+    article = _weinberg_article()
+    letters = defaultdict(list)
+    for row in rows_by_key.values():
+        letters[row["id"], row["letter_number"], row["mark"]].append(row)
+    annotated = set()
+    for line in lines:
+        if set(line) != WEINBERG_FIELDS:
+            raise ValueError(f"{record}: fields that are not {sorted(WEINBERG_FIELDS)}")
+        key = line["id"], line["letter_number"], line["mark"]
+        where = f"{record}: {key}"
+        if key in annotated:
+            raise ValueError(f"{where}: twice")
+        if key not in letters:
+            raise ValueError(f"{where}: not a letter the comparison keeps")
+        place = _record_place(line["verse"], line["atom"], where)
+        annotation = _weinberg_annotation(line, article, where)
+        for row in letters[key]:
+            if place != (row["book"], row["chapter"], row["verse"], row["atom"]):
+                raise ValueError(f"{where}: {line['verse']!r}, atom {line['atom']}")
+            _expect(row, "letter", line["letter"], record)
+            if row["doc_note"] is not None and WEINBERG_HEBREW in row["doc_note"]:
+                raise ValueError(
+                    f"{where}: {row['edition']}'s row gives MAM's documentation note,"
+                    " which cites Weinberg; remove the line, whose annotation the note"
+                    " now makes needless"
+                )
+            _expect(row, "weinberg_1968", None, record)
+            row["weinberg_1968"] = annotation
+        annotated.add(key)
+    count = sum(row["weinberg_1968"] is not None for row in rows_by_key.values())
+    if count != WEINBERG_ROWS:
+        raise ValueError(f"{record}: {count} rows with an annotation")
+
+
 def _check_claim(claim, row, text, note, doc_note, atom_at, rows_by_key, where):
     """One claim of a note at row, whose atom with its accents is text, against MAM's data
     or the comparison's rows, by its kind (NOTE_CLAIMS); an unknown kind or field raises.
@@ -2357,6 +2561,7 @@ FIELDS = (
     "adjustment",
     "notes",
     "doc_note",
+    "weinberg_1968",
     "crop",
 )
 
@@ -2365,7 +2570,7 @@ DESCRIPTION = (
     " Simanim Tiqqun: one row for each of the 1,521 chosen sites that the comparison keeps"
     " and for 6 sites that Ben chose by hand (decision 319-2 A), 1,527 rows, each a letter"
     " of one of MAM's atoms in one edition, with what Codex found the edition has there,"
-    " blind, on its scan, and the outcome, after the thirteen later records that change it."
+    " blind, on its scan, and the outcome, after the fourteen later records that change it."
     " The sidecar's side is the sidecar as it is now: the eleventh record carries each"
     " change to the sidecar since the check at an atom compared here, with the decision"
     " that made it. A dagesh is compared only in bet, gimel, dalet, kaf, pe and tav, the"
@@ -2379,6 +2584,9 @@ DESCRIPTION = (
     " differs_because gives the reason. A few rows have notes. Where MAM's documentation"
     " note at a row's atom bears on the row's letter, on the shewa or the dagesh there or"
     " on the vowel before it, as the thirteenth record judges, doc_note gives that note."
+    " Where Werner Weinberg's article “The Qamāṣ Qāṭān Structures” (1968) bears on a row's"
+    " letter, and the row gives no documentation note that cites it, weinberg_1968 says"
+    " what the article says there, by the fourteenth record."
     " Where MAM's data holds the atom in its qamats template, in two"
     " variants that differ, qamats_variants gives both, qamats_atom the one or both that the"
     " row compares, by the twelfth record, and qamats_pattern whether that is the edition's"
@@ -2635,6 +2843,15 @@ VOCABULARY = {
         " visible text, one doc-part a line, separated by a newline, with each template in"
         " the note given as the text it shows"
     ),
+    "weinberg_1968": (
+        "an annotation, in English, where Weinberg 1968 bears on the row's letter: Werner"
+        " Weinberg, “The Qamāṣ Qāṭān Structures”, Journal of Biblical Literature 87 (1968),"
+        " pp. 151–165, transcribed in MAM-private, masorah-books/books/weinberg1968/"
+        "weinberg1968.md. It gives the article's places, each a section, an item of one or"
+        " a note, on its printed page, and says in a few words what the article says there,"
+        " by the fourteenth record (weinberg-1968-326/annotations.json); null at every other"
+        " row, and at a row whose doc_note cites the article"
+    ),
     "crop": (
         "the crop of the scan beside the page, or null; at a site in Koren's marginal"
         " qere, a crop of that margin beside the line; at a row whose qamats_pattern is"
@@ -2704,6 +2921,7 @@ def export():
         raise ValueError(f"{len(rows)} sites kept")
     rows = _apply_qamats_variants(rows, rows_by_key, folder)
     _apply_doc_notes(rows_by_key, folder)
+    _apply_weinberg(rows_by_key, folder)
     for row in rows:
         if row["outcome"] not in OUTCOMES:
             raise ValueError(f"{row['id']}: unknown outcome {row['outcome']!r}")
@@ -2736,6 +2954,10 @@ def export():
             not notes or not all(isinstance(n, str) and n for n in notes)
         ):
             raise ValueError(f"{row['id']}: notes that are not a list of texts")
+        # Only the fourteenth record gives a row an annotation of Weinberg 1968's.
+        annotation = row["weinberg_1968"]
+        if annotation is not None and not annotation.startswith(WEINBERG_CITED):
+            raise ValueError(f"{row['id']}: an annotation that does not cite Weinberg")
         _check_qamats(row)
         if (row["outcome"] == UNDETERMINED) != (
             row["undetermined_because"] is not None

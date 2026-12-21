@@ -220,6 +220,31 @@ for each letter, with every edition's crop and MAM's atom once, and only the ato
 verse's columns; its introduction says in a sentence which marks its sites have, and it
 raises at a site with a note that it would not show.
 
+On 2026-12-20 Ben asked session 324b, of the question whether Werner Weinberg's article
+"The Qamāṣ Qāṭān Structures" (1968) bears on the qamats sessions' decisions: "please start a
+session that will annotate the rows of sheva-dagesh-editions/index.html to reflect where
+Weinberg is relevant (if Weinberg is not already mentioned in a relevant doc-note, since
+presumably that doc-note will now be added). we can't actually link to our weinberg
+adaptation because it is in mam-private but we can reference it".  So a row whose letter
+the article bears on, by the extract's fourteenth later record, gives an annotation under
+its outcome, after its notes: the article's section or note and printed page, and in a few
+words what the article says there.  A row that gives MAM's documentation note, where the
+note cites the article, has none.  Session 326 asked him which rows those are and how the
+page shows them, and he answered the same day "326-1 A", "326-2 A", "326-3 A", "326-4 A"
+and "326-5 A".  So a row gets an annotation where the article names its word, a proper
+name, only at another verse, and the annotation says at which verse (326-1 A); none where
+the article names a common word only at another verse, as an example of a pattern
+(326-2 A); and one at 1 Samuel 28:14, where the article speaks of the qamats of the atom
+whose dagesh the row compares, but none at Psalms 55:22, where it speaks of a letter after
+the row's (326-3 A).  The annotation is a paragraph among the row's notes, with a menu
+(326-4 A), in the words that session 326 showed him (326-5 A).  With "326-6 A", that
+nothing be filed, he said what his words had meant: "by "presumably that doc-note will now
+be added" I didn't mean that presumably MAM will add a documentation note, I meant
+presumably if MAM already has a documentation note mentioning Weinberg, we need not add our
+(presumably redundant) weinberg mention".  The introduction names the article and its
+transcription in MAM-private, with no link, and the Weinberg 1968 menu picks the annotated
+rows.
+
 The extract holds only categorical marks, so it declares no character set: the edition's
 mark is a category that Codex chose, and the only Hebrew is MAM's atoms.  Every value the
 page shows is dispatched here, closed: an unknown edition, mark, outcome, reason, adjustment
@@ -566,6 +591,14 @@ _NEXT = {
     True: ("dagesh-qal", "With a dagesh qal"),
     False: ("no-dagesh-qal", "Without a dagesh qal"),
 }
+# The Weinberg 1968 menu: whether the row gives an annotation of Weinberg 1968's, which
+# begins with _WEINBERG_CITED.
+_WEINBERG = {
+    True: ("with", "With an annotation"),
+    False: ("without", "Without an annotation"),
+}
+_WEINBERG_CITED = "Weinberg 1968, "
+_WEINBERG_PATH = "masorah-books/books/weinberg1968/weinberg1968.md"
 # Each static page of chosen sites, by its file's stem: its title, which sites it shows, in
 # prose, the comparison page's address for the same sites, and whether a site is one of them.
 _SUBSETS = {
@@ -674,6 +707,14 @@ def _check(site, output_dir):
         raise ValueError(f"Notes that are not a list of texts: {key}")
     for note in notes or ():
         _note_html(note)
+    # An annotation of Weinberg 1968's is a text that cites the article first.
+    annotation = site["weinberg_1968"]
+    if annotation is not None:
+        if not isinstance(annotation, str) or not annotation.startswith(
+            _WEINBERG_CITED
+        ):
+            raise ValueError(f"An annotation that does not cite Weinberg 1968: {key}")
+        _note_html(annotation)
     if doc_note is not None and (
         not isinstance(doc_note, str)
         or not all(part.strip() for part in doc_note.split("\n"))
@@ -928,6 +969,10 @@ def _other_cells(site, site_root):
     # The extract's notes of the row, and MAM's documentation note at its atom, labelled
     # and right to left, as Ben asked of session 320 (the module docstring quotes him).
     paragraphs += [f"<p>{_note_html(note)}</p>" for note in site["notes"] or ()]
+    # The annotation of Weinberg 1968's, which Ben asked for (the module docstring quotes
+    # him), beside the extract's notes, before MAM's documentation note.
+    if site["weinberg_1968"] is not None:
+        paragraphs.append(f"<p>{_note_html(site['weinberg_1968'])}</p>")
     if site["doc_note"] is not None:
         paragraphs += [
             "<p>MAM’s documentation note:</p>",
@@ -1014,10 +1059,12 @@ def _row(site, order):
     varika, _ = _VARIKA[site["varika"]]
     following, _ = _NEXT[_next_has_dagesh_qal(site)]
     pattern, _ = _QAMATS_PATTERNS[site["qamats_pattern"]]
+    weinberg, _ = _WEINBERG[site["weinberg_1968"] is not None]
     attrs = (
         f'data-edition="{site["edition"]}" data-outcome="{key}"'
         f' data-mark="{site["mark"]}" data-varika="{varika}"'
-        f' data-next="{following}" data-pattern="{pattern}" data-order="{order}"'
+        f' data-next="{following}" data-pattern="{pattern}"'
+        f' data-weinberg="{weinberg}" data-order="{order}"'
         f' data-letters="{escape(_letters(site["word"]), quote=True)}"'
     )
     return f"<tr {attrs}>{_cells(site)}</tr>"
@@ -1094,6 +1141,13 @@ def _menu_specs():
             "All sites",
             list(_QAMATS_PATTERNS.values()),
             lambda s: _QAMATS_PATTERNS[s["qamats_pattern"]][0],
+        ),
+        (
+            "weinberg",
+            "Weinberg 1968",
+            "With or without",
+            list(_WEINBERG.values()),
+            lambda s: _WEINBERG[s["weinberg_1968"] is not None][0],
         ),
     )
 
@@ -1239,6 +1293,7 @@ def _intro(sites, crops):
     added = sum(1 for s in sites if s["adjustment"] == "decision-319-2")
     noted = sum(1 for s in sites if s["notes"] is not None)
     documented = sum(1 for s in sites if s["doc_note"] is not None)
+    annotated = sum(1 for s in sites if s["weinberg_1968"] is not None)
     return f"""<p>The {sidecar} records which shewa marks of MAM’s text are vocal and which
 dagesh marks are dagesh ḥazaq, based on Al-Hatorah Mikraot Gedolot. Three printed editions
 distinguish them too. Koren, the Simanim Tanakh and the Simanim Tiqqun have a larger mark for
@@ -1302,6 +1357,10 @@ the line.</p>
 <p>The Next letter menu picks the sites whose next letter has a dagesh qal, as the sidecar has
 it, or those whose next letter has none. A dagesh qal stands only in bet, gimel, dalet, kaf,
 pe and tav.</p>
+<p>Weinberg 1968 is Werner Weinberg, “The Qamāṣ Qāṭān Structures”, <i>Journal of Biblical
+Literature</i> 87 (1968), pp. 151–165, transcribed in MAM-private,
+<code>{_WEINBERG_PATH}</code>. {annotated} sites cite it, where MAM’s documentation note at
+the atom does not. The Weinberg 1968 menu picks those sites.</p>
 {_address()}"""
 
 
@@ -1442,6 +1501,7 @@ def _subset_atom_cell(site, folder, atoms=None):
 _SUBSET_UNSHOWN = (
     "notes",
     "doc_note",
+    "weinberg_1968",
     "adjustment",
     "differs_because",
     "undetermined_because",

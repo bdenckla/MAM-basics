@@ -37,7 +37,7 @@ Subcommands:
         the tools with sheets on that sample into confirm/, and lists the word-editions
         not placed in confirm/not-placed.md.
     export-comparison
-        Writes the full check's comparison, with the thirteen later records that change
+        Writes the full check's comparison, with the fourteen later records that change
         it, as a public extract, MAM-basics' sheva-dagesh-editions/sites.json; cuts a
         crop of the scan for each site that does not agree in the same notation, and for
         each site at the letters where the variants of MAM's qamats template differ,
