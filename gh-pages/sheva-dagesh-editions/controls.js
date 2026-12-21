@@ -1,16 +1,3 @@
-const slider = document.querySelector("#hebrew-size");
-const sizeValue = document.querySelector("#size-value");
-function applySize() {
-    document.documentElement.style.setProperty("--hebrew-size", slider.value + "px");
-    sizeValue.textContent = slider.value + " px";
-}
-slider.addEventListener("input", applySize);
-document.querySelector("#size-reset").addEventListener("click", () => {
-    slider.value = slider.defaultValue;
-    applySize();
-});
-applySize();
-
 const toggle = document.querySelector("#toggle-images");
 const crops = document.querySelectorAll("#observations .item.scan");
 const observationsWithCrops = document.querySelectorAll(
@@ -112,6 +99,15 @@ for (const menu of menus) {
     });
 }
 
+document.querySelector("#reset-filters").addEventListener("click", () => {
+    for (const {select} of menus) select.selectedIndex = 0;
+    input.value = input.defaultValue;
+    legacyDagesh = false;
+    retiredNext = false;
+    choose();
+    updateAddress();
+});
+
 // The Sort menu orders the rows by one key and then by verse, the extract's order.
 function rank(key) {
     const values = Array.from(document.querySelector("#" + key).options, o => o.value);
@@ -158,6 +154,7 @@ function updateAddress() {
     for (const {key, select} of menus) {
         set(key, key === "outcome" && legacyDagesh ? "agrees" : select.value);
     }
+    if (!retiredNext) settings.delete("next");
     set("find", input.value.trim());
     set("sort", sort.value === "verse" ? "" : sort.value);
     set("images", toggle.getAttribute("aria-expanded") === "true" ? "show" : "");
