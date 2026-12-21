@@ -410,7 +410,7 @@ _INCOMPARABLE_BECAUSE = {
 # edition's.
 _INCOMPARABLE_BY = ("decision-301-2", "decision-306-2")
 # Each kind of difference that a later record flags, by the extract's differs_because: its
-# key in the Outcome menu, its label there, in the summary table and in a row, and its note.
+# key in the Outcome menu, its full label in the summary and in a row, and its note.
 _DIFFERS_BECAUSE = {
     (
         "the edition has a qamats qatan on the letter before, where MAM's data has a qamats"
@@ -437,6 +437,10 @@ _DIFFERS_BECAUSE = {
         " follows from its pataḥ, as the sidecar’s vocal shewa does from MAM’s qamats"
         " gadol.",
     ),
+}
+_DIFFERS_MENU_LABELS = {
+    "differs-qamats": "Differs: codetermined by qamats",
+    "differs-patah": "Differs: determined by pataḥ",
 }
 # The decisions that give a row its differs_because, in the extract's flagged_by.  Decision
 # 304-4 C's flag goes with its adjustment; those of decisions 307-5 C, 307-6 A and 320-2 A
@@ -954,7 +958,7 @@ def _location(site):
 
 
 def _outcome(site):
-    """The site's key in the Outcome menu, and its label there and in its row."""
+    """The site's key in the Outcome menu and its full label in the row."""
     if site["differs_because"] is not None:
         key, label, _ = _DIFFERS_BECAUSE[site["differs_because"]]
     else:
@@ -1287,7 +1291,7 @@ def _outcome_choices():
             continue
         choices.append((key, label))
         if key == "differs":
-            choices += [(kind, text) for kind, text, _ in _DIFFERS_BECAUSE.values()]
+            choices.extend(_DIFFERS_MENU_LABELS.items())
     return choices
 
 
@@ -1539,14 +1543,14 @@ dot or a dagesh ḥazaq, never a dagesh qal, so the table leaves out the sites t
 chose at a dot in a vav. Where the outcome is “Incomparable”, the edition’s text cannot be
 compared with MAM’s atom at the site, and the table gives no mark of the edition’s: at a
 shewa, Koren divides MAM’s atom into two atoms; at a dagesh, the Simanim Tiqqun has the atom
-in its qere font, which has one size of dagesh. Where it is “Differs, codetermined by a
-difference in qamats size”, the edition has a qamats qatan on the letter before the site’s,
-where MAM’s data has a qamats gadol, and the site’s letter has no dagesh ḥazaq. The
-edition’s qamats qatan and its resting shewa go together, as MAM’s qamats gadol and the
-sidecar’s vocal shewa do. Where it is “Differs, following from a pataḥ where MAM’s data has
-a qamats gadol”, the edition has a pataḥ on that letter instead, and its resting shewa
-follows from its pataḥ, as the sidecar’s vocal shewa does from MAM’s qamats gadol. The
-sidecar’s side is the sidecar as it is now. A note under an outcome says where a later
+in its qere font, which has one size of dagesh.</p>
+<p>In the Outcome menu, “{escape(_DIFFERS_MENU_LABELS["differs-qamats"])}” picks sites where
+the edition’s qamats qatan and resting shewa go together, as MAM’s qamats gadol and the
+sidecar’s vocal shewa do. “{escape(_DIFFERS_MENU_LABELS["differs-patah"])}” picks sites where
+the edition has a pataḥ where MAM has a qamats gadol. The edition’s resting shewa
+follows from its pataḥ. At both kinds of site, the letter with the shewa has no dagesh
+ḥazaq.</p>
+<p>The sidecar’s side is the sidecar as it is now. A note under an outcome says where a later
 check, or a later change to the sidecar, changed it. At {noted} sites a further note
 discusses related sites, MAM’s documentation note, or why the sidecar retains a distinction. At
 {documented} sites the outcome has a disclosure for MAM’s documentation note, where the
