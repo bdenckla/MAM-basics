@@ -1246,6 +1246,26 @@ def _darius_shewa(site):
     )
 
 
+def _barakh_shewa(site):
+    """The root kaf before the kaf of the masculine singular object suffix."""
+    letters = _letters(site["word"])
+    if site["mark"] != "shewa" or not re.fullmatch(r"ו?[איתנ]?ברכ(?:ך|כה)", letters):
+        return False
+    kaf_index = letters.index("כ")
+    resh = _letter_clusters(site["word"])[kaf_index - 1]
+    return site["letter_number"] == kaf_index + 1 and any(
+        vowel in resh for vowel in ("\N{HEBREW POINT SEGOL}", "\N{HEBREW POINT PATAH}")
+    )
+
+
+def _atom_pattern(site):
+    if _darius_shewa(site):
+        return "darius"
+    if _barakh_shewa(site):
+        return "barakh"
+    return ""
+
+
 def _next_has_dagesh_qal(site):
     """Whether the letter after the site's, in the sidecar's atom, is bet, gimel, dalet,
     kaf, pe or tav with a dagesh that is not the sidecar's dagesh ḥazaq.  The site's letter
@@ -1378,8 +1398,11 @@ def _menu_specs():
             "atom-pattern",
             "Pattern",
             "All patterns",
-            [("darius", "Darius, shewa on resh")],
-            lambda s: "darius" if _darius_shewa(s) else "",
+            [
+                ("darius", "Darius, shewa on resh"),
+                ("barakh", "Shewa on first kaf in ברך"),
+            ],
+            _atom_pattern,
         ),
         (
             "weinberg",
@@ -1600,7 +1623,7 @@ sidecar’s mark. The outcome compares the two marks. A printed ḥataf and a vo
 in the sidecar agree in a different notation. At a letter
 with a varika, the sidecar’s side is a vocal shewa, by the rule that a shewa with a varika is
 vocal. The full run read only shewa in Koren. The paired scan checks identify where
-Koren prints a dagesh at the compared letter. Koren uses a single size, so those marks
+Koren has a dagesh at the compared letter. Koren uses a single size, so those marks
 have no strength outcome. A dagesh was compared only in bet, gimel,
 dalet, kaf, pe and tav, the letters where a dagesh qal stands: a dot in a vav is a shuruq
 dot or a dagesh ḥazaq, never a dagesh qal, so the table leaves out the sites that the check
@@ -1641,7 +1664,10 @@ no site, and Ben added them by hand. The
 21 observations of the shewa after the guttural. Koren and the Simanim Tanakh have resting
 shewa at all eight. The Simanim Tiqqun has resting shewa at all five in its pointed sections.</p>
 <p>In the Pattern menu, “Darius, shewa on resh” selects comparisons of the shewa on the
-resh in <bdi>דריוש</bdi>, <bdi>לדריוש</bdi> and <bdi>ודריוש</bdi>.</p>
+resh in <bdi>דריוש</bdi>, <bdi>לדריוש</bdi> and <bdi>ודריוש</bdi>.
+“Shewa on first kaf in <bdi>ברך</bdi>” selects the shewa on the first of two adjacent kaf
+letters in verbs of that root with a masculine singular object suffix, after a resh with
+segol or pataḥ.</p>
 <p>A row may also compare another mark in MAM’s data with the corresponding printed mark
 at a letter examined in a check (decision 320-3 A). Codex checked the size of the qamats
 on the letter before each site where the shewa is on the first of two identical letters,

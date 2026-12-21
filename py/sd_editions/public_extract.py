@@ -2095,7 +2095,7 @@ def _annotate_scan_findings(rows_by_key):
     _expect(chronicles, "adjustment", DECISION_301_2, "1 Chronicles 7:18")
     _expect(chronicles, "sidecar_has", "vocal", "1 Chronicles 7:18")
     chronicles["notes"] = [
-        "Koren prints a shin dot and leaves the shin without a vowel point at the end of"
+        "Koren has a shin dot and no vowel point on the shin at the end of"
         " the first atom. The shin can be understood as closing a syllable with an"
         " implicit resting shewa. On that interpretation Koren’s two atoms differ in"
         " pronunciation from MAM’s single atom, whose written shewa the sidecar marks vocal."
