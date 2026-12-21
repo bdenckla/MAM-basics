@@ -24,22 +24,11 @@ function showImages(show) {
 toggle.addEventListener("click", () =>
     showImages(toggle.getAttribute("aria-expanded") === "false"));
 
-// At first the table has the class brief, which hides every column after the verse.
-const columns = document.querySelector("#toggle-columns");
-const table = document.querySelector("#observations");
-function showColumns(show) {
-    table.classList.toggle("brief", !show);
-    columns.textContent = show ? "Show fewer columns" : "Show all columns";
-    columns.setAttribute("aria-expanded", show);
-}
-columns.addEventListener("click", () =>
-    showColumns(columns.getAttribute("aria-expanded") === "false"));
-
 const input = document.querySelector("#find");
 const visible = document.querySelector("#visible");
 const body = document.querySelector("#observations tbody");
 const rows = Array.from(body.rows);
-// Each menu filters on the data attribute of its own name.
+// Each site's data attributes carry the choices for the filter menus.
 const menus = ["edition", "outcome", "mark", "varika", "next", "pattern", "weinberg"].map(key => ({
     key,
     select: document.querySelector("#" + key),
@@ -47,19 +36,38 @@ const menus = ["edition", "outcome", "mark", "varika", "next", "pattern", "weinb
 function searchKey(text) {
     return text.toLowerCase().replace(/[֑-ֽֿ-ׇ]/g, "");
 }
-const searchable = new Map(
-    rows.map(row => [row, Array.from(row.cells, cell => searchKey(cell.textContent))]));
-function passes(row, except) {
-    return menus.every(menu => menu === except || !menu.select.value
-        || row.dataset[menu.key] === menu.select.value);
+const rowSites = new Map();
+const searchable = new Map();
+for (const row of rows) {
+    const sites = Array.from(row.querySelectorAll(".site"));
+    const shared = Array.from(row.querySelectorAll(".mam, .reference"),
+        element => searchKey(element.textContent));
+    for (const site of sites) {
+        searchable.set(site, [...shared, searchKey(site.dataset.editionName),
+            searchKey(site.dataset.sidecarHas)]);
+    }
+    for (const element of row.querySelectorAll("[data-site]")) {
+        searchable.get(sites[Number(element.dataset.site)]).push(searchKey(element.textContent));
+    }
+    rowSites.set(row, sites);
 }
-// Each menu counts the rows that the other menus' choices leave, and greys out a choice
+const allSites = Array.from(rowSites.values()).flat();
+const formatCount = new Intl.NumberFormat("en");
+let legacyDagesh = false;
+function passes(site, except) {
+    if (legacyDagesh && except?.key !== "outcome" && site.dataset.mark !== "dagesh") {
+        return false;
+    }
+    return menus.every(menu => menu === except || !menu.select.value
+        || site.dataset[menu.key] === menu.select.value);
+}
+// Each menu counts the sites that the other menus' choices leave, and greys out a choice
 // that would leave none.  The search box affects only the table and the readout.
 function recount(menu) {
-    const pool = rows.filter(row => passes(row, menu));
+    const pool = allSites.filter(site => passes(site, menu));
     for (const option of menu.select.options) {
         const count = option.value
-            ? pool.filter(row => row.dataset[menu.key] === option.value).length
+            ? pool.filter(site => site.dataset[menu.key] === option.value).length
             : pool.length;
         option.textContent = `${option.dataset.label} (${count})`;
         option.disabled = option.value !== "" && count === 0;
@@ -67,39 +75,55 @@ function recount(menu) {
 }
 function filter() {
     const query = searchKey(input.value.trim());
-    let count = 0;
+    let rowCount = 0;
+    let siteCount = 0;
     for (const row of rows) {
-        row.hidden = !searchable.get(row).some(cell => cell.includes(query))
-            || !passes(row, null);
-        if (!row.hidden) count++;
+        const matches = rowSites.get(row).filter(site => passes(site, null)
+            && searchable.get(site).some(text => text.includes(query)));
+        row.hidden = matches.length === 0;
+        if (!row.hidden) rowCount++;
+        siteCount += matches.length;
     }
-    visible.textContent = count + (count === 1 ? " site" : " sites");
+    visible.textContent = `${formatCount.format(rowCount)} ${rowCount === 1 ? "row" : "rows"}`
+        + ` · ${formatCount.format(siteCount)} ${siteCount === 1 ? "site" : "sites"}`;
 }
 function choose() {
     for (const menu of menus) recount(menu);
     filter();
+    sortRows();
 }
 input.addEventListener("input", filter);
-for (const menu of menus) menu.select.addEventListener("change", choose);
-choose();
+for (const menu of menus) {
+    menu.select.addEventListener("change", () => {
+        if (menu.key === "outcome" || menu.key === "mark") legacyDagesh = false;
+        choose();
+    });
+}
 
 // The Sort menu orders the rows by one key and then by verse, the extract's order.
 function rank(key) {
     const values = Array.from(document.querySelector("#" + key).options, o => o.value);
-    return row => values.indexOf(row.dataset[key]);
+    return site => values.indexOf(site.dataset[key]);
 }
+const outcomeRank = rank("outcome");
+const editionRank = rank("edition");
 const sortKeys = {
     verse: () => 0,
-    edition: rank("edition"),
-    outcome: rank("outcome"),
+    edition: row => editionRank(rowSites.get(row)[0]),
+    outcome: row => {
+        const sites = rowSites.get(row);
+        const matching = sites.filter(site => passes(site, null));
+        return Math.min(...(matching.length ? matching : sites).map(outcomeRank));
+    },
     letters: row => row.dataset.letters,
 };
 const sort = document.querySelector("#sort");
 function sortRows() {
     const key = sortKeys[sort.value];
     const order = row => Number(row.dataset.order);
+    const ranks = new Map(rows.map(row => [row, key(row)]));
     const sorted = rows.slice().sort((a, b) => {
-        const ka = key(a), kb = key(b);
+        const ka = ranks.get(a), kb = ranks.get(b);
         if (ka < kb) return -1;
         if (ka > kb) return 1;
         return order(a) - order(b);
@@ -114,21 +138,26 @@ sort.addEventListener("change", sortRows);
 // the count of sites, rather than show a view that the link did not ask for.
 const selects = new Map(menus.map(menu => [menu.key, menu.select]));
 selects.set("sort", sort);
-const switches = new Map([["images", ["show", showImages]], ["columns", ["all", showColumns]]]);
 for (const [name, value] of new URLSearchParams(location.search)) {
     const select = selects.get(name);
-    const toggler = switches.get(name);
-    if (select && Array.from(select.options, o => o.value).includes(value)) {
-        select.value = value;
+    const choice = name === "outcome" && value === "agrees" ? "same" : value;
+    if (select && Array.from(select.options, o => o.value).includes(choice)) {
+        select.value = choice;
+        if (name === "outcome") legacyDagesh = value === "agrees";
     } else if (name === "find") {
         input.value = value;
-    } else if (toggler && value === toggler[0]) {
-        toggler[1](true);
+    } else if (name === "images" && value === "show") {
+        showImages(true);
+    } else if (name === "columns" && value === "all") {
+        continue; // All remaining columns are always visible.
     } else {
         const message = `The page’s address has a setting this page does not know: ${name}=${value}`;
         visible.textContent = message;
         throw new Error(message);
     }
 }
+if (legacyDagesh && !selects.get("mark").value) {
+    selects.get("mark").value = "dagesh";
+    legacyDagesh = false;
+}
 choose();
-sortRows();

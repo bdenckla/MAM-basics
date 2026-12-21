@@ -2271,10 +2271,7 @@ def _verse_atoms(texts, verse):
     return source, atoms
 
 
-def _atom_number(texts, verse, anchor, text):
-    """The number in its verse, (book, chapter, verse), of MAM's atom whose anchor in the
-    raw verse is (path, offset) and whose text, with its accents, is text, as
-    sample.atom_number numbers it; an atom that it cannot number raises."""
+def _numbered_source_atom(texts, verse, anchor, text, letter_numbers):
     book, chapter, number = verse
     path, offset = anchor
     entry = {
@@ -2284,11 +2281,102 @@ def _atom_number(texts, verse, anchor, text):
         "path": list(path),
         "offset": offset,
         "form": text,
+        "sites": [(number,) for number in letter_numbers],
     }
-    atom, why = sample.atom_number(texts, entry)
+    return sample.atom_number(texts, entry)
+
+
+def _atom_number(texts, verse, anchor, text):
+    """The number of a source atom, as sample.atom_number numbers it."""
+    atom, why = _numbered_source_atom(texts, verse, anchor, text, ())
     if why:
-        raise ValueError(f"{book} {chapter}:{number} path {path}: {why}")
+        raise ValueError(f"{verse} path {anchor[0]}: {why}")
     return atom
+
+
+_ACCENT_BRANCHES = {
+    template_names.DUAL_CANTILLATION: {
+        "\N{HEBREW LETTER ALEF}": (1, "תחתון"),
+        "\N{HEBREW LETTER BET}": (2, "עליון"),
+    },
+    **dict.fromkeys(
+        template_names.STRESS_HELPER_TMPL_NAMES,
+        {"1": (3, "Without stress helper"), "2": (4, "With stress helper")},
+    ),
+}
+
+
+def _accent_branches(source, fragments):
+    """Identify the source alternatives that contribute text to this atom."""
+    branches = set()
+    for fragment in fragments:
+        node = source
+        for i, part in enumerate(fragment.path):
+            if part == "tmpl_params" and node["tmpl_name"] in _ACCENT_BRANCHES:
+                branches.add(_ACCENT_BRANCHES[node["tmpl_name"]][fragment.path[i + 1]])
+            node = node[part]
+    return tuple(sorted(branches))
+
+
+def _display_alternatives(candidates, key):
+    """Deduplicate source copies and retain distinct cantillations or stress helpers."""
+    texts = {text for _, text in candidates}
+    if len(texts) == 1:
+        (text,) = texts
+        return (("", text),)
+    labels = {branches: text for branches, text in candidates}
+    if () in labels or len(labels) != len(candidates):
+        raise ValueError(f"{key}: source alternatives without distinct labels")
+    return tuple(
+        (" · ".join(label for _, label in branches), text)
+        for branches, text in sorted(labels.items())
+    )
+
+
+def _accented_atoms(rows):
+    """Match the comparison's atoms in MAM-parsed plus for display.
+
+    Use the comparison's verse, atom number, reduced text and selected qamats variant.
+    Number only candidates for the compared text. The comparison's letter numbers are
+    needed where the scan index and a trivial qere differ by a yod.
+    """
+    wanted = defaultdict(lambda: defaultdict(set))
+    for row in rows:
+        for name, atom in page.compared_atoms(row):
+            key = page.display_key(row, name, atom)
+            wanted[key[:3]][key[3:]].add(row["letter_number"])
+
+    texts = word_locator.Texts()
+    accented = {}
+    for verse, wanted_atoms in wanted.items():
+        book, chapter, number = verse
+        source = texts.source_rows(book)[chapter, number]
+        letters_by_form = defaultdict(set)
+        for (_, name, word), numbers in wanted_atoms.items():
+            letters_by_form[name, word].update(numbers)
+        matches = defaultdict(set)
+        for anchor, fragments, text in sds._source_atoms(source)[0]:
+            word = sds.reduce_form(text)
+            variant = _variant_key(source, anchor[0])
+            numbers = letters_by_form.get((variant, word)) or letters_by_form.get(
+                (None, word)
+            )
+            if numbers is None:
+                continue
+            atom, why = _numbered_source_atom(texts, verse, anchor, text, numbers)
+            if why is not None:
+                continue
+            candidate = (_accent_branches(source, fragments), text)
+            for name in {None, variant}:
+                key = atom, name, word
+                if key in wanted_atoms:
+                    matches[key].add(candidate)
+        for key in wanted_atoms:
+            address = (*verse, *key)
+            if not matches[key]:
+                raise ValueError(f"{address}: no matching source atom for display")
+            accented[address] = _display_alternatives(matches[key], address)
+    return accented
 
 
 def _doc_note_templates(source):
@@ -3488,6 +3576,7 @@ def export():
             raise ValueError(f"{edition}: not {count} rows")
     if len(rows) != sum(ROWS_BY_EDITION.values()):
         raise ValueError(f"{len(rows)} rows")
+    accented = _accented_atoms(rows)
     _with_places(rows, folder)
     study = paths.repo_root() / page.DIRECTORY
     crops = _write_crops(rows, study / "img", folder)
@@ -3510,7 +3599,9 @@ def export():
         newline="\n",
     )
     rendered = page.render(
-        study, generated_comment=provenance.generated_html_comment(page.__file__)
+        study,
+        accented,
+        generated_comment=provenance.generated_html_comment(page.__file__),
     )
     variants_page = page.render_qamats_variants(
         study, generated_comment=provenance.generated_html_comment(page.__file__)

@@ -275,7 +275,7 @@ or placement raises.
 
 from __future__ import annotations
 
-from collections import Counter
+from collections import Counter, defaultdict
 from html import escape
 import json
 from pathlib import Path
@@ -294,9 +294,7 @@ DIRECTORY = "sheva-dagesh-editions"
 SITES_FILE = "sites.json"
 _FNAME = "index.html"
 TITLE = "MAM’s data and the Sheva-dagesh sidecar compared with three printed editions"
-# The comparison's crops at 70% have a median letter height of about 28.5 CSS pixels.
-# At 52px, Taamey D's 1128-unit letters in a 2048-unit em stand about 28.6 pixels high.
-DEFAULT_SIZE = 52
+_DEFAULT_SIZE_PX = 45
 # The page is in a top-level folder, so the site's files are one level up, in gh-pages/.
 _SITE = "../gh-pages"
 _REPO_URL = "https://github.com/bdenckla/MAM-basics/tree/main"
@@ -388,7 +386,7 @@ _OUTCOMES = {
         "Agrees, different notation (a ḥataf)",
         ("shewa",),
     ),
-    "agrees": ("agrees", "Agrees", ("dagesh",)),
+    "agrees": ("same", "Agrees, same notation", ("dagesh",)),
     "differs": ("differs", "Differs", ("shewa", "dagesh", "qamats")),
     "undetermined": ("undetermined", "Undetermined", ("shewa", "dagesh")),
     "incomparable": ("incomparable", "Incomparable", ("shewa", "dagesh")),
@@ -709,10 +707,7 @@ _FIG_STYLE = f"""<style>
 </style>"""
 # The settings of the page's address that are not menus: each one's value, which
 # controls.js knows, and what it does.
-_SWITCHES = {
-    "images": ("show", "shows the crops, as Show images does"),
-    "columns": ("all", "shows every column, as Show all columns does"),
-}
+_SWITCHES = {"images": ("show", "shows the crops, as Show images does")}
 # The Sort menu: its values, which controls.js knows, and their labels.
 _SORTS = {
     "verse": "Verse",
@@ -975,45 +970,56 @@ def _outcome(site):
     return key, label
 
 
-def _cells(site):
+def _edition_site(site, index):
     _, column, short = _EDITIONS[site["edition"]]
     reference = _reference(site)
-    # The crop, hidden until Show images, stands directly above MAM's atom.
+    sidecar_has = escape(_MARK_NAMES[site["sidecar_has"]], quote=True)
+    label = (
+        f"{_abbr(short, column)}<br>"
+        f'<span title="MAM and sidecar: {sidecar_has}">Letter {site["letter_number"]}, '
+        f'<bdi>{escape(site["letter"])}</bdi></span>'
+    )
+    if site["varika"]:
+        label += "<br>With a varika"
+    if site["edition_has"] is not None:
+        label += f'<br>{escape(_MARK_NAMES[site["edition_has"]])}'
+    if site["adjustment"] == "marginal-qere-found-holam-male":
+        label += f"<br>Qere letter {site['letter_number'] + 1}"
     stacked = ""
     if site["crop"]:
         src = escape(site["crop"], quote=True)
-        alt = escape(f"{column} scan crop for {reference}", quote=True)
+        alt = escape(
+            f"{column} scan crop for {reference}, letter {site['letter_number']}",
+            quote=True,
+        )
         stacked += (
             f'<div class="item scan" hidden><span class="edition" dir="ltr">'
-            f'{_abbr(short, column)}</span><a href="{src}"><img src="{src}" alt="{alt}"'
+            f'{label}</span><a href="{src}"><img src="{src}" alt="{alt}"'
             ' loading="lazy" decoding="async"></a></div>'
         )
-    stacked += _edition_observation(site, _abbr(short, column))
-    stacked += "".join(
-        f'<div class="item"><span class="edition" dir="ltr">{label}</span>'
-        f'<span class="hebrew" dir="rtl" lang="hbo">{_mam_word(atom)}</span></div>'
-        for label, atom in _mam_atoms(site)
+    stacked += _edition_observation(site, label)
+    attrs = " ".join(
+        f'data-{name}="{escape(field(site), quote=True)}"'
+        for name, _, _, _, field in _menu_specs()
     )
-    return f'<td class="stacked" dir="rtl">{stacked}</td>' + _other_cells(site, _SITE)
+    return (
+        f'<div class="site" data-site="{index}" {attrs} '
+        f'data-edition-name="{escape(column, quote=True)}" '
+        f'data-sidecar-has="{sidecar_has}">{stacked}</div>'
+    )
 
 
 def _edition_observation(site, label):
     observed = site["edition_has"]
     if observed is None:
-        _, status = _outcome(site)
-        content = f'<span class="edition">{escape(status)}</span>'
-    elif site["mark"] == "qamats":
-        status = f"{_MARK_NAMES[observed]} (qamats size only)"
-        content = f'<span class="edition">{escape(status)}</span>'
+        content = ""
     else:
         # The row's word and letter number are on MAM's side, including where Koren's
         # qere has a vav that shifts the observed letter's place in that edition.
         letters = _letters(site["word"])
         index = site["letter_number"] - 1
-        letter = escape(letters[index] + _EDITION_SD_POINTS[observed])
-        label += f"<br>{escape(_MARK_NAMES[observed])}"
-        if site["adjustment"] == "marginal-qere-found-holam-male":
-            label += f"<br>Qere letter {site['letter_number'] + 1}"
+        points = _QAMATS_POINTS if site["mark"] == "qamats" else _EDITION_SD_POINTS
+        letter = escape(letters[index] + points[observed])
         content = (
             f'<span class="hebrew" dir="rtl" lang="hbo">{escape(letters[:index])}'
             f"<mark>{letter}</mark>{escape(letters[index + 1:])}</span>"
@@ -1028,12 +1034,52 @@ def _mam_atoms(site):
     """MAM's atom or atoms that the row compares, each with its label: "MAM", or, where
     the row compares a variant of the qamats template, the variant's label, and both
     variants where it compares both (decision 307-8)."""
-    if site["qamats_atom"] is None:
-        return [("MAM", site)]
     return [
-        (_abbr(*_QAMATS_ATOMS[name]), site["qamats_variants"][name])
-        for name in _compared_variants(site)
+        ("MAM" if name is None else _abbr(*_QAMATS_ATOMS[name]), atom)
+        for name, atom in compared_atoms(site)
     ]
+
+
+def compared_atoms(site):
+    """The compared qamats variants and their data, or the site's atom on its own."""
+    if site["qamats_atom"] is None:
+        return [(None, site)]
+    return [(name, site["qamats_variants"][name]) for name in _compared_variants(site)]
+
+
+def display_key(site, name, atom):
+    return (
+        site["book"],
+        site["chapter"],
+        site["verse"],
+        site["atom"],
+        name,
+        atom["word"],
+    )
+
+
+def _mam_display(group, accented):
+    """Show the shared MAM atom once, with separate lines for its source alternatives."""
+    displays = {}
+    for site in group:
+        for name, atom in compared_atoms(site):
+            key = display_key(site, name, atom)
+            displays[key, atom["sidecar_word"]] = name
+    items = []
+    for (key, marked), name in displays.items():
+        label = "MAM" if name is None else _abbr(*_QAMATS_ATOMS[name])
+        lines = "".join(
+            f'<span class="line">{escape(text)}'
+            + (f' <bdi class="accent-source">{escape(branch)}</bdi>' if branch else "")
+            + "</span> "
+            for branch, text in accented[key]
+        )
+        lines += f'<span class="line">{escape(_distinctions(marked))}</span>'
+        items.append(
+            f'<div class="item mam"><span class="edition" dir="ltr">{label}</span>'
+            f'<span class="hebrew" dir="rtl" lang="hbo">{lines}</span></div>'
+        )
+    return "".join(items)
 
 
 def _mam_word(atom):
@@ -1047,21 +1093,8 @@ def _mam_word(atom):
     )
 
 
-def _other_cells(site, site_root):
-    """Every cell of a row after the atom's: the verse, the edition, the letter, the two
-    marks and the outcome."""
-    _, column, _ = _EDITIONS[site["edition"]]
-    reference = _reference(site)
-    verse = (
-        f'<a href="{escape(_verse_href(site, site_root), quote=True)}">'
-        f"{escape(reference)}</a>"
-        f"<br><small>atom {site['atom']}</small><br>{_location(site)}"
-    )
-    letter = f"{site['letter_number']}, {escape(site['letter'])}"
-    if site["varika"]:
-        letter += "<br><small>with a varika</small>"
-    has = site["edition_has"]
-    edition_has = escape(_MARK_NAMES[has]) if has else "—"
+def _site_outcome(site, *, variant_page=False):
+    """The outcome, remarks and annotations for an individual site."""
     _, outcome_label = _outcome(site)
     if site["crop"] is not None:
         placement = _CROP_NOTES[site["placement"]]
@@ -1087,23 +1120,59 @@ def _other_cells(site, site_root):
     # The extract's notes of the row, and MAM's documentation note at its atom, labelled
     # and right to left, as Ben asked of session 320 (the module docstring quotes him).
     paragraphs += [f"<p>{_note_html(note)}</p>" for note in site["notes"] or ()]
-    # The annotation of Weinberg 1968's, which Ben asked for (the module docstring quotes
-    # him), beside the extract's notes, before MAM's documentation note.
     if site["weinberg_1968"] is not None:
         paragraphs.append(f"<p>{_note_html(site['weinberg_1968'])}</p>")
     if site["doc_note"] is not None:
-        paragraphs += [
-            "<p>MAM’s documentation note:</p>",
-            f'<p dir="rtl">{_doc_note_html(site["doc_note"])}</p>',
-        ]
-    outcome = f"<strong>{escape(outcome_label)}</strong>" + "".join(paragraphs)
+        note = f'<p dir="rtl">{_doc_note_html(site["doc_note"])}</p>'
+        if variant_page:
+            paragraphs += ["<p>MAM’s documentation note:</p>", note]
+        else:
+            paragraphs.append(
+                '<details class="doc-note"><summary>MAM documentation note</summary>'
+                f"{note}</details>"
+            )
+    return f"<strong>{escape(outcome_label)}</strong>" + "".join(paragraphs)
+
+
+def _letter_label(site):
+    return f'<small class="letter-label">Letter {site["letter_number"]}</small>'
+
+
+def _verse_link(site):
     return (
-        f'<th scope="row">{verse}</th>'
-        f"<td>{escape(column)}</td>"
-        f"<td>{letter}</td>"
-        f'<td>{escape(_MARK_NAMES[site["sidecar_has"]])}</td>'
-        f"<td>{edition_has}</td>"
-        f'<td class="outcome">{outcome}</td>'
+        f'<a href="{escape(_verse_href(site, _SITE), quote=True)}">'
+        f"{escape(_reference(site))}</a><br><small>atom {site['atom']}</small>"
+    )
+
+
+def _verse_cell(group):
+    site = group[0]
+    verse = f'<div class="reference">{_verse_link(site)}'
+    locations = [_location(s) for s in group]
+    shared_location = len(set(locations)) == 1
+    if shared_location:
+        verse += f"<br>{locations[0]}"
+    verse += "</div>"
+    for index, (s, location) in enumerate(zip(group, locations)):
+        if not shared_location:
+            verse += f'<div data-site="{index}">{_letter_label(s)}{location}</div>'
+    return f'<th scope="row">{verse}</th>'
+
+
+def _variant_details(site):
+    """The details beside a single site on the qamats variants page."""
+    _, edition, _ = _EDITIONS[site["edition"]]
+    letter = f"{site['letter_number']}, {escape(site['letter'])}"
+    if site["varika"]:
+        letter += "<br><small>with a varika</small>"
+    sidecar_has = escape(_MARK_NAMES[site["sidecar_has"]])
+    has = site["edition_has"]
+    edition_has = escape(_MARK_NAMES[has]) if has else "—"
+    outcome = _site_outcome(site, variant_page=True)
+    return (
+        f'<th scope="row">{_verse_link(site)}<br>{_location(site)}</th>'
+        f"<td>{escape(edition)}</td><td>{letter}</td><td>{sidecar_has}</td>"
+        f'<td>{edition_has}</td><td class="outcome">{outcome}</td>'
     )
 
 
@@ -1179,24 +1248,23 @@ def crop_on_agreement(site):
     )
 
 
-def _row(site, order):
-    key, _ = _outcome(site)
-    varika, _ = _VARIKA[site["varika"]]
-    following, _ = _NEXT[_next_has_dagesh_qal(site)]
-    pattern, _ = _QAMATS_PATTERNS[site["qamats_pattern"]]
-    weinberg, _ = _WEINBERG[site["weinberg_1968"] is not None]
-    attrs = (
-        f'data-edition="{site["edition"]}" data-outcome="{key}"'
-        f' data-mark="{site["mark"]}" data-varika="{varika}"'
-        f' data-next="{following}" data-pattern="{pattern}"'
-        f' data-weinberg="{weinberg}" data-order="{order}"'
-        f' data-letters="{escape(_letters(site["word"]), quote=True)}"'
+def _row(group, order, accented):
+    site = group[0]
+    letters = escape(_letters(site["word"]), quote=True)
+    stacked = "".join(_edition_site(s, i) for i, s in enumerate(group))
+    outcomes = []
+    for index, s in enumerate(group):
+        label = _letter_label(s) if len(group) > 1 else ""
+        outcomes.append(f'<div data-site="{index}">{label}{_site_outcome(s)}</div>')
+    return (
+        f'<tr data-order="{order}" data-letters="{letters}">'
+        f'<td class="stacked" dir="rtl">{stacked}{_mam_display(group, accented)}</td>'
+        f'{_verse_cell(group)}<td class="outcome">{"".join(outcomes)}</td></tr>'
     )
-    return f"<tr {attrs}>{_cells(site)}</tr>"
 
 
 def _option(value, label, count):
-    """A menu choice showing its count of rows; controls.js recounts it from data-label
+    """A menu choice showing its count of sites; controls.js recounts it from data-label
     for the other menus' choices, as the stress-helper study's controls do."""
     label = escape(label)
     return f'<option value="{value}" data-label="{label}">{label} ({count})</option>'
@@ -1214,6 +1282,8 @@ def _outcome_choices():
     difference that a later record flags."""
     choices = []
     for key, label, _ in _OUTCOMES.values():
+        if (key, label) in choices:
+            continue
         choices.append((key, label))
         if key == "differs":
             choices += [(kind, text) for kind, text, _ in _DIFFERS_BECAUSE.values()]
@@ -1222,7 +1292,7 @@ def _outcome_choices():
 
 def _menu_specs():
     """Each filter menu: its name, which is also its name in the page's address and the
-    data attribute of a row that controls.js filters on, its label, its label for every
+    data attribute of a site that controls.js filters on, its label, its label for every
     choice, its choices, and a site's choice."""
     return (
         (
@@ -1288,15 +1358,14 @@ def _controls(sites):
     )
     return f"""<div class="controls">
 <div class="size-control">
-<label for="hebrew-size">Hebrew size <output id="size-value" for="hebrew-size">{DEFAULT_SIZE} px</output></label>
-<input id="hebrew-size" type="range" min="20" max="72" step="1" value="{DEFAULT_SIZE}">
+<label for="hebrew-size">Taamey D size <output id="size-value" for="hebrew-size">{_DEFAULT_SIZE_PX} px</output></label>
+<input id="hebrew-size" type="range" min="20" max="72" step="1" value="{_DEFAULT_SIZE_PX}">
 <button id="size-reset" type="button">Reset</button>
 </div>
 <label>Search <input id="find" type="search" placeholder="Verse or Hebrew"></label>
 {chr(10).join(menus)}
 <label>Sort <select id="sort">{sorts}</select></label>
 <button id="toggle-images" type="button" aria-controls="observations" aria-expanded="false">Show images</button>
-<button id="toggle-columns" type="button" aria-controls="observations" aria-expanded="false">Show all columns</button>
 <a href="{_VARIANTS_FNAME}">Results page: the qamats template’s variants</a>
 <output id="visible" aria-live="polite"></output>
 </div>"""
@@ -1353,7 +1422,7 @@ _SUMMARY = (
         "Shewa: incomparable",
         lambda s: s["mark"] == "shewa" and s["outcome"] == "incomparable",
     ),
-    ("Dagesh: agrees", lambda s: s["outcome"] == "agrees"),
+    ("Dagesh: agrees, same notation", lambda s: s["outcome"] == "agrees"),
     (
         "Dagesh: differs",
         lambda s: s["mark"] == "dagesh" and s["outcome"] == "differs",
@@ -1448,17 +1517,18 @@ a vocal shewa than for a resting one, and the two Simanim editions have a larger
 dagesh ḥazaq than for a dagesh qal. This table compares MAM’s data with the three editions at
 {len(sites):,} sites: at a shewa or a dagesh, the sidecar’s distinctions, and at a qamats, as a
 paragraph below says, the size of MAM’s data’s qamats. A site is one letter of one of MAM’s
-atoms, in one edition. The table
-shows each atom with its points but not its accents, and under it the atom’s letters alone,
+atoms, in one edition. Each row covers one atom in one edition and includes every site at
+that atom in that edition. Menu counts are by site. A row appears when a site in it meets
+all the selected filters. The table shows each atom with its points and accents, and under it
+the atom’s letters alone,
 with a shewa only where the sidecar has a vocal shewa and a dagesh only where it has a
 dagesh ḥazaq. So in that lower line a letter with a resting shewa or a dagesh qal stands
-bare. At first the table shows only the atom and its verse; Show all columns adds the
-edition, the site’s letter, the sidecar’s mark, the edition’s mark and the outcome.</p>
+bare. The edition, compared letter and edition’s mark accompany each observation.</p>
 <p>In the edition’s line, muted letters from MAM’s atom provide alignment. The highlighted
 letter carries the edition’s observation. A vocal shewa, a dagesh ḥazaq or a ḥataf appears
 as its point. A resting shewa, a dagesh qal or an absent mark leaves the letter bare, with
-the category beside the edition’s name. At a qamats-only or incomparable site, the
-edition’s line gives the result in words.</p>
+the category beside the edition’s name. At a qamats site, the highlighted letter carries
+the edition’s qamats.</p>
 <p>Software located the atoms on the editions’ scans and measured their marks at every letter
 that the sidecar records and at every letter with a varika. The sites chosen for checking are
 every site where its answer differed from the sidecar’s, where it saw another mark or could
@@ -1485,9 +1555,8 @@ follows from its pataḥ, as the sidecar’s vocal shewa does from MAM’s qamat
 sidecar’s side is the sidecar as it is now. A note under an outcome says where a later
 check, or a later change to the sidecar, changed it. At {noted} sites a further note says
 how the site is like others, or what MAM’s documentation note at the atom says. At
-{documented} sites the outcome gives MAM’s documentation note at the site’s atom, where the
-note bears on the site’s letter: on the shewa or the dagesh there, on the vowel before it,
-or, at a row that compares a qamats, on that qamats.</p>
+{documented} sites the outcome has a disclosure for MAM’s documentation note, where the
+note bears on the site’s shewa or dagesh, the vowel before it, or the qamats being compared.</p>
 <p>MAM’s data has some atoms in its qamats template, <bdi>{escape(_TEMPLATE)}</bdi>, in two
 variants: a dalet variant, by the rules of grammar, with a qamats qatan, and a samekh
 variant, by the Sephardic system, with a qamats gadol on the same letter. Koren usually has
@@ -1511,7 +1580,7 @@ check looked at (decision 320-3 A). Codex checked, without being told MAM’s, t
 qamats on the letter before each site where the shewa is on the first of two identical
 letters, after a qamats gadol in MAM’s data, and the edition agrees with the sidecar (decision
 320-4 A). Where it found a qamats qatan, a row compares the qamats: at {qamats}. There the
-Sidecar column gives MAM’s data’s qamats, which the sidecar does not change. The Mark menu’s
+MAM line gives MAM’s data’s qamats. The Mark menu’s
 “Qamats size” picks those rows.</p>
 <p>Show images replaces the edition’s line wherever a scan crop is available ({crops:,} sites).
 A red bar above a crop marks the site’s letter where Codex found the software’s placement
@@ -1554,7 +1623,9 @@ are the names, each with its values; a name or value not listed here shows an er
 of the count of sites.</p>
 <ul>
 {chr(10).join(items)}
-</ul>"""
+</ul>
+<p>Older links with <code>outcome=agrees</code> select “Agrees, same notation” for dagesh.
+Links with <code>columns=all</code> show the current table with all three columns.</p>"""
 
 
 def _credits(site_root, editions):
@@ -1571,9 +1642,21 @@ def _credits(site_root, editions):
 Miqra according to the Masorah at Hebrew Wikisource, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>"""
 
 
-def _document(sites, generated_comment):
+def _document(sites, accented, generated_comment):
     crops = sum(1 for s in sites if s["crop"])
-    body = "\n".join(_row(s, n) for n, s in enumerate(sites))
+    groups = defaultdict(list)
+    for site in sites:
+        key = (
+            site["book"],
+            site["chapter"],
+            site["verse"],
+            site["atom"],
+            site["edition"],
+        )
+        groups[key].append(site)
+    body = "\n".join(
+        _row(group, n, accented) for n, group in enumerate(groups.values())
+    )
     return f"""<!doctype html>
 <!-- {escape(generated_comment)} -->
 <html lang="en">
@@ -1585,7 +1668,7 @@ def _document(sites, generated_comment):
 <link rel="stylesheet" href="{_SITE}/wlc/style.css">
 <link rel="stylesheet" href="style.css">
 <style>
-:root {{ --hebrew-size: {DEFAULT_SIZE}px; }}
+:root {{ --hebrew-size: {_DEFAULT_SIZE_PX}px; }}
 .item.scan img {{ zoom: 0.7; }}
 .observation .hebrew {{ color: light-dark(#626c75, #aeb8c2); }}
 .observation mark {{
@@ -1593,6 +1676,17 @@ def _document(sites, generated_comment):
     color: CanvasText;
     font-weight: normal;
 }}
+.accent-source {{
+    color: light-dark(#4b5762, #bcc8c2);
+    font: 400 .85rem system-ui, sans-serif;
+    margin-inline-start: .5rem;
+}}
+.letter-label {{ display: block; font-weight: normal; }}
+#observations td > [data-site] + [data-site] {{ margin-top: .55rem; }}
+.site + .mam {{ margin-top: .3rem; }}
+.outcome {{ max-width: 38rem; }}
+.doc-note {{ margin-top: .25rem; font-size: .9rem; }}
+.doc-note summary {{ cursor: pointer; }}
 </style>
 <script src="controls.js" defer></script>
 </head>
@@ -1606,10 +1700,8 @@ def _document(sites, generated_comment):
 </details>
 {_controls(sites)}
 <div class="comparison-table">
-<table id="observations" class="brief">
-<thead><tr><th scope="col">Atom</th><th scope="col">Verse</th><th scope="col">Edition</th>
-<th scope="col">Letter</th><th scope="col">Sidecar</th><th scope="col">Edition has</th>
-<th scope="col">Outcome</th></tr></thead>
+<table id="observations">
+<thead><tr><th scope="col">Atom</th><th scope="col">Verse</th><th scope="col">Outcome</th></tr></thead>
 <tbody>
 {body}
 </tbody>
@@ -2045,7 +2137,7 @@ def _variants_document(sites, others, folder, generated_comment):
             continue
         body = "\n".join(
             f"<tr>{_subset_atom_cell(s, folder, _variant_atoms(s))}"
-            f"{_other_cells(s, _SITE)}</tr>"
+            f"{_variant_details(s)}</tr>"
             for s in chosen
         )
         sections.append(f"""<section>
@@ -2126,8 +2218,8 @@ def load_sites(folder):
     return doc["sites"]
 
 
-def render(folder, *, generated_comment):
-    """Write the page from the extract and the crops already in folder."""
+def render(folder, accented, *, generated_comment):
+    """Write the page from the extract, the source text and the crops already in folder."""
     sites = load_sites(folder)
     for site in sites:
         _check(site, folder)
@@ -2137,6 +2229,6 @@ def render(folder, *, generated_comment):
         raise ValueError(f"Crops not in the extract: {sorted(present - crops)[:5]}")
     target = folder / _FNAME
     target.write_text(
-        _document(sites, generated_comment), encoding="utf-8", newline="\n"
+        _document(sites, accented, generated_comment), encoding="utf-8", newline="\n"
     )
     return str(target)

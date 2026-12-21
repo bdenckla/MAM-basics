@@ -8,7 +8,7 @@ the sidecar's. Of the 1,602, 1,521 stay in the comparison: a dot in a vav is not
 by Ben's decision 306-1 A, below. Ben added 6 Koren sites by hand, by his decision 319-2 A,
 below, and by his decisions 320-3 A and 320-4 A, below, 1 row compares qamats size. Ben
 also added 21 shewa sites in the eight analogues of Ezra 4:15, so the comparison has
-1,549 rows. The sidecar's side is the
+1,549 sites. The sidecar's side is the
 sidecar as it is now, by his decision 311-1 A, below. The page presents the comparison as
 recorded and judges no outcome.
 
@@ -27,18 +27,18 @@ Ezra rows.
 
 | File | What it is |
 |---|---|
-| [`index.html`](index.html) | The page: a table of the 1,549 sites, with search, seven filters (edition, outcome, the mark compared, varika, whether the next letter has a dagesh qal, the edition's qamats pattern, and whether the row has an annotation of Weinberg 1968's), sorting, MAM's atoms in Taamey D, and the crops. The page's address can set each control, as `index.html?mark=shewa&next=dagesh-qal&images=show` does; its introduction lists the names and values. Its introduction and counts start closed, and its table starts with only the atom and the verse, until Show all columns. Under each atom stand its letters alone, with a shewa only where the sidecar has a vocal shewa and a dagesh only where it has a dagesh ḥazaq. Open it from a clone. It takes `document.css` and Taamey D from `../gh-pages/` by relative paths, so it works offline, but GitHub shows only its source. |
+| [`index.html`](index.html) | The comparison table groups sites by atom and edition. It has search, seven filters, sorting, and scan crops. The page's address can set each control, as `index.html?mark=shewa&next=dagesh-qal&images=show` does. The introduction lists the names and values. The introduction and site counts start closed. The Outcome column gives the Weinberg annotations and a disclosure for each relevant MAM documentation note. MAM's atoms have their points and accents and use Taamey D at 45 CSS pixels by default. Under each atom stand its letters, with a shewa only where the sidecar has a vocal shewa and a dagesh only where it has a dagesh ḥazaq. Open the page from a clone. It takes `document.css` and Taamey D from `../gh-pages/` by relative paths and works offline. |
 | [`qamats-variants.html`](qamats-variants.html) | The results page of MAM's qamats template's variants: the rows at the 12 letters where the template's two variants differ in the compared shewa, by whether the variant that each compares follows the edition's pattern or is against it, and the rows that compare both variants. Each row shows its crop above both variants, with the same letter height. `index.html` links to it from its introduction and its controls. Open it from a clone, as `index.html`. |
 | [`sites.json`](sites.json) | The extract: one row for each site, with the sixteen later records that change the check applied. Its `description` and `vocabulary` say what each field holds. Its `sidecar_word` is the atom with the sidecar's distinctions, in the sidecar's own notation, for the letters that the page shows under each atom. Where MAM's data holds the atom in its qamats template, `qamats_variants` gives both variants, `qamats_atom` the variant or variants that the row compares, and `qamats_pattern` whether that is the edition's pattern. A few rows have `notes`, which say how the row is like others or what MAM's documentation note at its atom says. `doc_note` gives MAM's documentation note at the row's atom where the thirteenth later record judges that it bears on the row's letter, on the shewa or the dagesh there, on the vowel before it or, at a row that compares a qamats, on that qamats. A row whose `mark` is `qamats` compares the size of a qamats, MAM's data's, in `sidecar_has`, against the edition's. `weinberg_1968` says what Werner Weinberg's article “The Qamāṣ Qāṭān Structures” (1968) says of the row's letter, with the article's section or note and printed page, where the fourteenth later record finds that the article bears on the letter and the row gives no documentation note that cites it. |
 | `img/` | 468 crops of the scans, JPEG at quality 90. There is one at each site whose outcome is not agreement in the same notation, and at each site at the 12 letters where the qamats template's variants differ, where the software placed the atom and Codex found the letter. The export also keeps crops where the sidecar's shewa changed to resting before a dagesh qal for MAM-basics #400. A red bar above a crop marks the site's letter where Codex found the software's placement right. At a qere that Koren has, pointed, in its margin, the crop shows that margin beside the line. |
 | [`controls.js`](controls.js), [`style.css`](style.css) | The page's controls and stylesheet, authored by hand after `gh-pages/stress-helpers/`'s. |
 
-With images hidden, the edition's observation stands above MAM's atom. The highlighted
-letter carries the observed point where the edition has a vocal shewa, a dagesh ḥazaq or
-a ḥataf. The category beside the edition's name distinguishes a resting shewa, a dagesh
+With images hidden, the edition's observations stand above MAM's atom. The highlighted
+letter carries the observed point where the edition has a vocal shewa, a dagesh ḥazaq,
+a ḥataf or a qamats under comparison. The category beside the edition's name distinguishes a resting shewa, a dagesh
 qal and an absent mark, which all leave the highlighted letter bare. The muted letters
-come from MAM's atom for alignment. Show images replaces the edition's line wherever a
-crop is available. Show all columns works independently.
+come from MAM's atom for alignment. Show images replaces an edition observation wherever a
+crop is available.
 
 `DATA-LICENSES.md` gives the terms of each, in its `sheva-dagesh-editions/` rows. The crops
 remain each rights holder's.
