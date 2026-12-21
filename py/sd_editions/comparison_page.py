@@ -664,6 +664,7 @@ _PLACEMENTS = {*_CROP_NOTES, *_NO_CROP_NOTES, _BY_REVIEW}
 # The outcomes whose sites have no crop: agreement in the same notation.
 _NO_CROP = ("agrees, same notation", "agrees")
 _CANNOT_FIND = "Codex cannot find the letter"
+_VARIKA_ALL = "wos varika"
 _VARIKA = {True: ("with", "With a varika"), False: ("without", "Without a varika")}
 # The Weinberg menu filters by whether the site has an annotation of Weinberg's article.
 _WEINBERG = {
@@ -1279,7 +1280,7 @@ def _menu(name, label, all_label, choices, sites, field):
     options = [_option("", all_label, len(sites))]
     options += [_option(value, text, counts[value]) for value, text in choices]
     content = "".join(options)
-    if name == "edition":
+    if name in ("edition", "varika"):
         return f'<select id="{name}" aria-label="{label}">{content}</select>'
     return f'<label>{label} <select id="{name}">{content}</select></label>'
 
@@ -1330,7 +1331,7 @@ def _menu_specs():
         (
             "varika",
             "Varika",
-            "With or without",
+            _VARIKA_ALL,
             list(_VARIKA.values()),
             lambda s: _VARIKA[s["varika"]][0],
         ),
@@ -1592,6 +1593,7 @@ right. At a qere that Koren has, pointed, in its margin, the crop shows that mar
 the line.</p>
 <p>The <a href="{_SITE}/{SUBSETS_DIRECTORY}/shewa-before-dagesh-qal.html">static page of
 shewa sites before a dagesh qal</a> shows the sites discussed in MAM-basics #400.</p>
+<p>“{_VARIKA_ALL}” includes sites with or without a varika.</p>
 <p>The Weinberg menu picks the {annotated} sites that cite Werner Weinberg’s “The Qamāṣ
 Qāṭān Structures”, <i>Journal of Biblical Literature</i> 87 (1968), pp. 151–165, where MAM’s
 documentation note at the atom does not cite it. The transcription is in MAM-private,
