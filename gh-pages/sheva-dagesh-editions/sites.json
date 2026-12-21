@@ -74,7 +74,7 @@
    "decision-292-2": "decision 292-2 A: on a page scanned upside down and then turned; Codex found a dagesh qal on the turned scan in a later recheck, but the scan has the edition's dagesh ḥazaq square at the site's letter (recheck-289/decision-292-2.json)",
    "marginal-qere-found": "first recorded as undetermined, since Codex could not find the letter in Koren's text, which has the accented ketiv; Codex found the mark in the qere that Koren has, pointed, in its outer margin (koren-qere-293/outcomes.json)",
    "marginal-qere-found-holam-male": "as marginal-qere-found, where Koren's qere also has a vav after its first letter, a ḥolam male where MAM's atom has a ḥolam ḥaser, so the site's letter is one place later in Koren's qere than letter_number, which counts MAM's atom's letters",
-   "decision-301-2": "decision 301-2 A: first recorded as undetermined, since Codex could not find the letter; Koren divides MAM's atom into two atoms there, so the site is incomparable; the extract does not say what Koren has there, since Codex did not find the letter, and has no crop (koren-six-301/outcomes.json)",
+   "decision-301-2": "decision 301-2 A: first recorded as undetermined, since Codex could not find the letter; Koren divides MAM's atom into two atoms there, so the site is incomparable (koren-six-301/outcomes.json). The checked crop shows both atoms and marks the shin with a bar",
    "review-found": "decision 301-1 A: first recorded as undetermined, since the locator's box was off the atom and Codex could not find the letter; Codex found the mark, blind, on a tile of the atom where Ben's review found it (koren-atoms-301/outcomes.json)",
    "decision-304-4": "decision 304-4 C: the outcome stays differs, with the reason that differs_because gives; the sidecar's vocal shewa is its entry's, which stays, and SDS's rules alone give the shewa resting (qamats-304/outcomes.json)",
    "decision-306-2": "decision 306-2 A: first recorded as undetermined, by decision 280-1 A, since the Simanim Tiqqun has the atom in its qere font, which has one size of dagesh; the site is incomparable, and the extract gives no mark of the edition's there (bgdkft-306/outcomes.json)",
@@ -90,7 +90,7 @@
   "notes": "the site's notes, or null if it has none. The notes on related sites and MAM's documentation notes come from qamats-variants-319/outcomes.json. The note on the retained difference at Ezra 5:8 comes from MAM-basics #400.",
   "doc_note": "MAM's documentation note at the row's atom, in Hebrew, as MAM's data has it now, where the thirteenth record (doc-notes-320-5/judgments.json) judges that it bears on the row's letter, on the shewa or the dagesh there, on the vowel before it or, at a row that compares a qamats, on that qamats; null at every other row, whether or not its atom has one. It is the note's visible text, one doc-part a line, separated by a newline, with each template in the note given as the text it shows",
   "weinberg_1968": "an annotation, in English, where Weinberg 1968 bears on the row's letter: Werner Weinberg, “The Qamāṣ Qāṭān Structures”, Journal of Biblical Literature 87 (1968), pp. 151–165, transcribed in MAM-private, masorah-books/books/weinberg1968/weinberg1968.md. It gives the article's places, each a section, an item of one or a note, on its printed page, and says in a few words what the article says there, by the fourteenth record (weinberg-1968-326/annotations.json); null at every other row, and at a row whose doc_note cites the article",
-  "crop": "the crop of the scan beside the page, or null; at a site in Koren's marginal qere, a crop of that margin beside the line; at a row whose qamats_pattern is follows or against, a crop whatever the outcome"
+  "crop": "the crop of the scan beside the page, or null; at a site in Koren's marginal qere, a crop of the pointed qere; at a row whose qamats_pattern is follows or against, a crop whatever the outcome"
  },
  "sites": [
   {
@@ -21532,7 +21532,10 @@
    "differs_because": null,
    "flagged_by": null,
    "adjustment": "decision-306-2",
-   "notes": null,
+   "notes": [
+    "The Simanim Tanakh prints a small dagesh qal in the tav here. Khan’s Tiberian pronunciation study (§ I.2.5.9.3) independently supports qal for this pronoun. Final position alone cannot settle the dagesh. Khan documents a geminated final tav with resting shewa in the verb at Ezekiel 16:36.",
+    "The small shewa is resting. The Simanim Tiqqun’s qere type uses two sizes of shewa, as at Ecclesiastes 4:17. The tav closes the atom, as it does before maqaf in the same pronoun at Numbers 11:15. That position supports a resting shewa independently of the print distinction."
+   ],
    "doc_note": null,
    "weinberg_1968": null,
    "crop": "img/stq-E03511-2.jpg"
@@ -21565,7 +21568,10 @@
    "differs_because": null,
    "flagged_by": null,
    "adjustment": "decision-306-2",
-   "notes": null,
+   "notes": [
+    "The Simanim Tanakh prints a small dagesh qal in the tav here. Khan’s Tiberian pronunciation study (§ I.2.5.9.3) independently supports qal for this pronoun. Final position alone cannot settle the dagesh. Khan documents a geminated final tav with resting shewa in the verb at Ezekiel 16:36.",
+    "The small shewa is resting. The Simanim Tiqqun’s qere type uses two sizes of shewa, as at Ecclesiastes 4:17. The tav closes the atom, as it does before maqaf in the same pronoun at Numbers 11:15. That position supports a resting shewa independently of the print distinction."
+   ],
    "doc_note": null,
    "weinberg_1968": null,
    "crop": "img/stq-E03513-2.jpg"
@@ -49338,7 +49344,7 @@
    "scan": "FC-1C-285.jpg",
    "printed_page": 285,
    "line": 7,
-   "placement": "wrong",
+   "placement": "corrected crop",
    "sidecar_has": "vocal",
    "edition_has": null,
    "outcome": "incomparable",
@@ -49348,10 +49354,12 @@
    "differs_because": null,
    "flagged_by": null,
    "adjustment": "decision-301-2",
-   "notes": null,
+   "notes": [
+    "Koren prints a shin dot and leaves the shin without a vowel point at the end of the first atom. The shin can be understood as closing a syllable with an implicit resting shewa. On that interpretation Koren’s two atoms differ in pronunciation from MAM’s single atom, whose written shewa the sidecar marks vocal."
+   ],
    "doc_note": null,
    "weinberg_1968": null,
-   "crop": null
+   "crop": "img/kor-E08879-3.jpg"
   },
   {
    "id": "E08895",

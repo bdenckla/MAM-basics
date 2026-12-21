@@ -32,15 +32,15 @@ Ezra rows.
 | [`index.html`](../gh-pages/sheva-dagesh-editions/index.html) | The comparison table groups sites by atom and edition. The URL records the active filters, search, sort order and image setting. The introduction lists the names and values, including the Pattern filter for a shewa on resh in the name Darius. The introduction and site counts start closed. The Outcome column gives the Weinberg annotations and a disclosure for each relevant MAM documentation note. The page works on GitHub Pages or offline from a clone. |
 | [`qamats-variants.html`](../gh-pages/sheva-dagesh-editions/qamats-variants.html) | Results for the letters where the two variants of MAM's qamats template differ in the compared shewa, grouped by the edition's pattern, and for the rows that compare both variants. Each row shows its crop above the variants, with the same letter height. |
 | [`sites.json`](../gh-pages/sheva-dagesh-editions/sites.json) | The extract: one row for each site, with the sixteen later records that change the check applied. Its `description` and `vocabulary` say what each field holds. Its `sidecar_word` is the atom with the sidecar's distinctions, in the sidecar's own notation, for the letters that the page shows under each atom. Where MAM's data holds the atom in its qamats template, `qamats_variants` gives both variants, `qamats_atom` the variant or variants that the row compares, and `qamats_pattern` whether that is the edition's pattern. A few rows have `notes`, which say how the row is like others or what MAM's documentation note at its atom says. `doc_note` gives MAM's documentation note at the row's atom where the thirteenth later record judges that it bears on the row's letter, on the shewa or the dagesh there, on the vowel before it or, at a row that compares a qamats, on that qamats. A row whose `mark` is `qamats` compares the size of a qamats, MAM's data's, in `sidecar_has`, against the edition's. `weinberg_1968` says what Werner Weinberg's article “The Qamāṣ Qāṭān Structures” (1968) says of the row's letter, with the article's section or note and printed page, where the fourteenth later record finds that the article bears on the letter and the row gives no documentation note that cites it. |
-| [`img/`](../gh-pages/sheva-dagesh-editions/img/) | 468 crops of the scans, JPEG at quality 90. There is one at each site whose outcome is not agreement in the same notation, and at each site at the 12 letters where the qamats template's variants differ, where the software placed the atom and Codex found the letter. The export also keeps crops where the sidecar's shewa changed to resting before a dagesh qal for MAM-basics #400. A red bar above a crop marks the site's letter where Codex found the software's placement right. At a qere that Koren has, pointed, in its margin, the crop shows that margin beside the line. |
+| [`img/`](../gh-pages/sheva-dagesh-editions/img/) | 469 crops of the scans, JPEG at quality 90. There is one at each site whose outcome is not agreement in the same notation, and at each site at the 12 letters where the qamats template's variants differ, where the atom and letter have been located. The export also keeps crops where the sidecar's shewa changed to resting before a dagesh qal for MAM-basics #400. A red bar marks the site's letter in checked crops. Koren's marginal qere crops are trimmed so they display at approximately the body type's size. |
 | [`controls.js`](../gh-pages/sheva-dagesh-editions/controls.js), [`style.css`](../gh-pages/sheva-dagesh-editions/style.css) | The page's controls and stylesheet, authored by hand after `gh-pages/stress-helpers/`'s. |
 
 With images hidden, the edition's observations stand above MAM's atom. The highlighted
 letter carries the observed point where the edition has a vocal shewa, a dagesh ḥazaq,
 a ḥataf or a qamats under comparison. The category beside the edition's name distinguishes a resting shewa, a dagesh
 qal and an absent mark, which all leave the highlighted letter bare. The muted letters
-come from MAM's atom for alignment. Show images replaces an edition observation wherever a
-crop is available.
+come from MAM's atom for alignment. At 1 Chronicles 7:18, the letters retain the space
+observed in Koren. Show images replaces an edition observation wherever a crop is available.
 
 The Overlap menu selects the sites where Koren and the Simanim Tanakh both have the
 outcome “Differs” at the same mark on the same letter of the same MAM atom and variant.
@@ -49,8 +49,9 @@ counts as two sites with both editions visible. The Edition and Outcome filters 
 narrow that view.
 
 `DATA-LICENSES.md` gives the terms in its `gh-pages/sheva-dagesh-editions/` rows. The
-crops remain each rights holder's. Koren's three corrected crops at Leviticus 26:12 and
-Daniel 3:5 use boxes and letter positions checked on the scans.
+crops remain each rights holder's. Koren's corrected crops at Leviticus 26:12, Daniel 3:5
+and 1 Chronicles 7:18 and its marginal qere crops use boxes and letter positions checked
+on the scans.
 
 The published site has static pages of chosen sites of this comparison, in
 `gh-pages/sheva-dagesh-subsets/`, for readers without a clone: each with one row for each
@@ -90,6 +91,40 @@ every row against the sidecar and fails at a change that the record does not lis
 Both the full comparison and the subsets belong to the published site in
 `py/product_scopes.py`. Ben authorized the move on 2026-12-21. The
 `Deploy GitHub Pages` workflow publishes the files from `main`.
+
+## Evidence for the comparison notes at 1 Chronicles 7:18 and 2 Kings 4:16 and 4:23
+
+At 1 Chronicles 7:18, Koren p. 285, line 7, has a space after the shin and no vowel point
+on the shin. MAM's data has a written shewa at the corresponding letter inside one atom,
+and the sidecar marks it vocal. Koren's shin can be understood as closing a syllable with
+an implicit resting shewa. The direct comparison of marks remains incomparable because
+the atom boundaries differ.
+
+At 2 Kings 4:16 and 4:23, Koren p. 246 prints the pointed qere in the outer margin, with
+its ordinary round dagesh dot and a small shewa. The Simanim Tanakh pp. 618 and 619 prints
+a small dagesh qal and a small shewa in the pointed qere. The Simanim Tiqqun p. 261
+prints the qere in lighter type with a round dagesh dot and a small shewa. The round dot
+in that type encodes either dagesh, as the qere at Exodus 16:2 and 16:7 on p. 79 shows
+for dagesh ḥazaq. The shewas in the qere at Ecclesiastes 4:17 on p. 371 differ visibly
+in size, small under the gimel and large under the lamed.
+
+MAM's data records a dagesh and a shewa on the final tav at both Kings sites. The sidecar's
+entries classify the marks as qal and resting. The same pronoun also ends an atom before
+maqaf at Numbers 11:15, where MAM's data and all three printed editions have a shewa and
+the Simanim Tanakh and the Simanim Tiqqun print the small dagesh. Koren prints one size
+of dagesh. These observations support resting shewa in the atom-final tav whether a space
+or maqaf follows. The checked sites are a sample of the editions' pointing.
+
+Geoffrey Khan, [*The Tiberian Pronunciation Tradition of Biblical Hebrew*, vol. 1](https://www.openbookpublishers.com/books/10.11647/obp.0163),
+§ I.2.5.9.3, pp. 414–416, independently identifies the pronoun's tav as an ungeminated
+stop from Karaite transcriptions. The Tiberian evidence also limits the claim about final
+dagesh. Khan documents a geminated tav with resting shewa in the verb at Ezekiel 16:36.
+MAM's data and Koren p. 473 print a dot and a shewa there. The sidecar classifies that dot
+as qal, and the Simanim Tanakh p. 862 prints its small dagesh. Ezekiel 16:36 is outside
+the Simanim Tiqqun's pointed selections. Khan's § I.2.5.9.1 also reports that some western
+medieval sources vocalize the last shewa in a final cluster away from major pause. The
+evidence for the Kings pronoun applies without a general claim across traditions or every
+atom in the four sources.
 
 ## Ben's decisions
 
@@ -135,8 +170,8 @@ Both the full comparison and the subsets belong to the published site in
   sites, carries Ben's verdict that Koren's text there cannot be compared with MAM's atom:
   Koren divides the atom into two atoms with a space. The extract gives the site a new
   outcome, incomparable, with that division as its reason, in `incomparable_because`.
-  It gives no mark of Koren's there and no crop, since Codex did not find the letter. That
-  verdict is the sixth later record.
+  The sixth later record preserves that verdict. The comparison now includes a checked
+  crop and an explanation of what Koren's pointing implies for pronunciation.
 - The same day, by "301-1 A", Codex checked Koren, blind, at the last 2 of those 6 sites,
   Psalms 74:5 and Ezra 10:9. At each, the software's box was off the atom, and Ben's review
   of the 71 sites had found where the atom is. Codex was shown a tile of the atom there, with

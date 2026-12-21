@@ -47,8 +47,8 @@ The sixth later record, koren-six-301/outcomes.json, carries Ben's verdict at 1 
 7:18, one of the other 3 of those 6 Koren sites, as he chose on 2026-12-18, answering
 session 301's decision page, "301-1 A; 301-2 A; 301-3 A;".  By 301-2 A, the site has a new
 outcome, "Incomparable": Koren divides MAM's atom into two atoms with a space, so its text
-cannot be compared with MAM's atom.  The row gives that reason, and no mark and no crop of
-Koren's, since Codex did not find the letter.
+cannot be compared directly with MAM's atom. The row gives that reason, explains the
+pronunciation implied by Koren's division, and shows both of Koren's atoms in a checked crop.
 
 The seventh, koren-atoms-301/outcomes.json, follows his 301-1 A in the same message: at the
 last 2 of those 6 Koren sites, Psalms 74:5 and Ezra 10:9, Codex found the mark, blind, on a
@@ -536,10 +536,7 @@ _ADJUSTMENTS = {
         "Turned right side up, the software agrees with the sidecar here, but no agent has"
         " confirmed it."
     ),
-    "decision-281-1": (
-        "First recorded as differing: the software and Codex looked at another dot. The"
-        " scan has the edition’s dagesh ḥazaq square at the letter."
-    ),
+    "decision-281-1": ("The scan has the edition’s dagesh ḥazaq square at the letter."),
     "smaller-type": (
         "The atom’s type is smaller than the page’s; Codex found the same mark again."
     ),
@@ -548,59 +545,26 @@ _ADJUSTMENTS = {
         "The scan was upside down; Codex found the mark on the scan turned right side up,"
         " in a later check."
     ),
-    "marginal-qere": (
-        "First recorded as the ketiv’s letters, from Koren’s text. Koren has the qere,"
-        " pointed, in its margin beside the line; Codex found the mark there."
-    ),
+    "marginal-qere": None,
     "decision-292-2": (
         "The scan was upside down. Turned right side up, Codex found a dagesh qal here in a"
         " later check, but the scan has the edition’s dagesh ḥazaq square at the letter."
     ),
-    "marginal-qere-found": (
-        "First recorded as undetermined: Codex could not find the letter in Koren’s text,"
-        " which has the ketiv’s letters with their accents. Koren has the qere, pointed, in"
-        " its outer margin beside the line; Codex found the mark there."
-    ),
+    "marginal-qere-found": None,
     "marginal-qere-found-holam-male": (
-        "First recorded as undetermined: Codex could not find the letter in Koren’s text,"
-        " which has the ketiv’s letters with their accents. Koren has the qere, pointed, in"
-        " its outer margin beside the line; Codex found the mark there. Koren’s qere has a"
-        " vav after its first letter, a ḥolam male where MAM’s atom has a ḥolam ḥaser, so"
-        " the letter is one place later in Koren’s qere."
+        "Koren’s qere has a vav after its first letter, a ḥolam male where MAM’s atom has"
+        " a ḥolam ḥaser, so the letter is one place later in Koren’s qere."
     ),
-    "decision-301-2": (
-        "First recorded as undetermined: Codex could not find the letter on the scan, so"
-        " the table gives no mark for Koren here and has no crop."
-    ),
-    "review-found": (
-        "First recorded as undetermined: the software’s box was off the atom, and Codex"
-        " could not find the letter. A later review found the atom on the scan, and Codex"
-        " found the mark on a tile of the atom there."
-    ),
+    "decision-301-2": None,
+    "review-found": None,
     "decision-304-4": (
         "The sidecar’s vocal shewa here is from its entry for this atom, which stays;"
         " sans the entry, the sidecar’s rules give a resting shewa."
     ),
-    "decision-306-2": (
-        "First recorded as undetermined, for the same reason; the table gives no mark of"
-        " the Simanim Tiqqun’s here."
-    ),
-    "decision-296-6": (
-        "First recorded as undetermined: the software’s box was off the atom, and Codex"
-        " could not find the letter. A later review found the atom on the scan, by OCR"
-        " checked by eye or by eye alone, and Codex found the mark on a tile of the atom"
-        " there."
-    ),
-    "decision-282-2": (
-        "First recorded as differing: the sidecar’s entry for this atom made this shewa"
-        " vocal. By decision 282-2 B of 2026-12-17 the entry left the sidecar, whose rules"
-        " give a resting shewa here."
-    ),
-    "decision-304-5": (
-        "First recorded as differing: the sidecar’s entry for this atom made this shewa"
-        " vocal. By decision 304-5 A of 2026-12-18 the entry left the sidecar, whose rules"
-        " give a resting shewa here."
-    ),
+    "decision-306-2": None,
+    "decision-296-6": None,
+    "decision-282-2": ("The sidecar’s rules give a resting shewa here."),
+    "decision-304-5": ("The sidecar’s rules give a resting shewa here."),
     ISSUE_400: (
         "For MAM-basics #400, the sidecar gives the shewa before the dagesh qal in this"
         " atom as resting, following Koren and the Simanim Tanakh."
@@ -635,10 +599,7 @@ _CROP_NOTES = {
         "No agent has looked at the software’s placement of the letter, so this crop is"
         " wider and has no bar."
     ),
-    "marginal qere": (
-        "The crop shows Koren’s margin beside the line, where Koren has the qere, so it"
-        " has no bar."
-    ),
+    "marginal qere": "Koren’s pointed marginal qere is enlarged to approximate the body type.",
 }
 # The same, at a site whose outcome would have a crop but which has none: one the software
 # did not place, and one where Codex could not find the letter, having found the
@@ -687,6 +648,7 @@ _SUBSETS = {
 # MAM's atom at _FONT_PX, at which Taamey D's letters, 1128 units of its 2048-unit em, stand
 # as high: Ben's rule for an image above its Unicode text, in the hebrew-prose skill.
 _CROP_LETTER_PX = {"koren": 75, "simanim-tanakh": 66}
+_KOREN_MARGIN_LETTER_PX = 68
 _LETTER_PX = 30
 _FONT_PX = round(_LETTER_PX * 2048 / 1128, 1)
 # The static pages' figures: each crop above MAM's atom, each beside its label.
@@ -809,11 +771,8 @@ def _check(site, output_dir):
     cannot_find = site["undetermined_because"] == _CANNOT_FIND
     if cannot_find and site["placement"] != "wrong":
         raise ValueError(f"Codex cannot find a letter it found well placed: {key}")
-    # Decision 301-2 A's site has no crop, which would show what Koren has there.  A row at
-    # letter shown on the comparison's results page or the #400 subset page keeps its crop.
-    if (site["outcome"] in _NO_CROP and not crop_on_agreement(site)) or site[
-        "adjustment"
-    ] == "decision-301-2":
+    # A row at a letter on the qamats results page or the #400 subset page keeps its crop.
+    if site["outcome"] in _NO_CROP and not crop_on_agreement(site):
         wants_crop = False
     else:
         wants_crop = not (cannot_find or site["placement"] == "not placed")
@@ -976,6 +935,8 @@ def _edition_site(site, index):
         label += "<br>With a varika"
     if site["edition_has"] is not None:
         label += f'<br>{escape(_MARK_NAMES[site["edition_has"]])}'
+    if site["placement"] == "marginal qere":
+        label += "<br>Marginal qere"
     if site["adjustment"] == "marginal-qere-found-holam-male":
         label += f"<br>Qere letter {site['letter_number'] + 1}"
     stacked = ""
@@ -1005,7 +966,14 @@ def _edition_site(site, index):
 
 def _edition_observation(site, label):
     observed = site["edition_has"]
-    if observed is None:
+    if site["adjustment"] == "decision-301-2":
+        letters = _letters(site["word"])
+        end = site["letter_number"]
+        content = (
+            f'<bdi class="hebrew" dir="rtl">{escape(letters[:end - 1])}'
+            f"<mark>{escape(letters[end - 1])}</mark> {escape(letters[end:])}</bdi>"
+        )
+    elif observed is None:
         content = ""
     else:
         # The row's word and letter number are on MAM's side, including where Koren's
@@ -1121,8 +1089,6 @@ def _site_outcome(site, *, variant_page=False):
         placement = _CROP_NOTES[site["placement"]]
     elif site["outcome"] in _NO_CROP:
         placement = None
-    elif site["outcome"] == "incomparable":
-        placement = None  # the adjustment's note says why there is no crop
     else:
         placement = _NO_CROP_NOTES[site["placement"]]
     differs = _DIFFERS_BECAUSE.get(site["differs_because"])
@@ -1649,9 +1615,8 @@ letters, after a qamats gadol in MAM’s data, and the edition agrees with the s
 MAM line gives MAM’s data’s qamats. The SD-Mark menu’s
 “Qamats size” picks those rows.</p>
 <p>Show images replaces the edition’s line wherever a scan crop is available ({crops:,} sites).
-A red bar above a crop marks the site’s letter. At a qere that Koren has, pointed,
-in its margin, the crop shows that margin beside
-the line.</p>
+A red bar above a crop marks the site’s letter. Koren’s marginal qere crops are trimmed
+and enlarged to approximate the body type.</p>
 <p>The <a href="{_SITE}/{SUBSETS_DIRECTORY}/shewa-before-dagesh-qal.html">static page of
 shewa sites before a dagesh qal</a> shows the sites discussed in MAM-basics #400.</p>
 <p>The Weinberg menu picks the {annotated} sites that cite Werner Weinberg’s “The Qamāṣ
@@ -1786,7 +1751,12 @@ def _crop_item(site, folder):
     _, column, short = _EDITIONS[site["edition"]]
     if site["edition"] not in _CROP_LETTER_PX:
         raise ValueError(f"No measured letter height for {site['edition']}'s crops")
-    scale = _LETTER_PX / _CROP_LETTER_PX[site["edition"]]
+    letter_px = (
+        _KOREN_MARGIN_LETTER_PX
+        if site["placement"] == "marginal qere"
+        else _CROP_LETTER_PX[site["edition"]]
+    )
+    scale = _LETTER_PX / letter_px
     with Image.open(folder / site["crop"]) as crop:
         width, height = crop.size
     src = escape(site["crop"], quote=True)
@@ -2181,8 +2151,8 @@ Each row shows the crop of the edition’s scan above the variant or variants th
 scaled so that their letters stand as high as each other’s, and under each atom its letters
 alone, with a shewa only where the sidecar has a vocal shewa and a dagesh only where it has a
 dagesh ḥazaq. Below those stands the variant that the row does not compare. A red bar above a
-crop marks the row’s letter where Codex found the software’s placement right; at a qere that
-Koren has, pointed, in its margin, the crop shows that margin beside the line. The other
+crop marks the row’s letter. Koren’s marginal qere crops are trimmed and enlarged.
+The other
 columns give the verse, the edition, the row’s letter, the sidecar’s mark, the edition’s
 mark and the outcome.</p>
 {other}"""

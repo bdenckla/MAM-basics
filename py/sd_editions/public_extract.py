@@ -190,18 +190,15 @@ from the run whose tile Codex looked at: ``confirm/results.json``, or, on the 17
 pages, ``turned-17/results.json``. Where Codex found the locator's placement right, a red
 bar above the crop marks the site's letter; where Codex found it wrong or was unsure, the
 crop is wider, to take in the word's neighbours, and has no bar. The Koren crops at
-Leviticus 26:12 and Daniel 3:5 use the corrected boxes and letter spans in
+Leviticus 26:12, Daniel 3:5 and 1 Chronicles 7:18 use the corrected boxes and letter spans in
 ``_KOREN_CROP_CORRECTIONS``. A word the locator did not
 place has no crop, and neither has a site where Codex could not find the letter: Codex found
 the locator's placement wrong at each of those, and its box, even widened, can show other
 words only, as the Simanim Tiqqun's crops at E00106 and E00916 did. A site found in
 Koren's marginal qere, by Part B of ``recheck-289/outcomes.json`` or by
-``koren-qere-293/outcomes.json``, has instead a crop of the margin where Codex found the
-qere: the band and the strip of Codex's tile on that side, with no bar, since the locator
-placed the ketiv in the text and not the qere in the margin. The site that
-``koren-six-301/outcomes.json`` makes incomparable has no crop either: Codex could not find
-its letter, and a crop would show what Koren has there, which decision 301-2 A leaves
-unsaid. The 2 sites that ``bgdkft-306/outcomes.json`` makes incomparable keep their crops,
+``koren-qere-293/outcomes.json``, has a tight crop of the pointed marginal qere, with a red
+bar over the checked letter. At 1 Chronicles 7:18 the crop shows both of Koren's atoms
+with the bar over the shin. The 2 sites that ``bgdkft-306/outcomes.json`` makes incomparable keep their crops,
 since Codex found each letter: the crop shows the atom in the qere font that makes the site
 incomparable. The 2 sites of ``koren-atoms-301/outcomes.json`` agree with the sidecar in the same
 notation, and the 58 of ``simanim-atoms-296g/outcomes.json`` agree with it, 55 shewa sites in the
@@ -1209,12 +1206,10 @@ def _apply_qamats_304(rows_by_key, folder):
 def _had_crop(row):
     """The crop a row has by the rule that ``_write_crops`` and the page keep: none at
     agreement in the same notation except for the results and subset pages, and
-    none at the site that decision 301-2 A makes incomparable,
     where the locator did not place the atom, or where Codex could not find the letter.
     """
     if (
         (row["outcome"] in NO_CROP and not page.crop_on_agreement(row))
-        or row["adjustment"] == DECISION_301_2
         or row["placement"] == NOT_PLACED
         or row["undetermined_because"] == CANNOT_FIND
     ):
@@ -2090,6 +2085,34 @@ def _annotate_ezra_5_8(rows_by_key):
     ]
 
 
+def _annotate_scan_findings(rows_by_key):
+    """Explain what the checked scans and pronunciation evidence support."""
+    chronicles = rows_by_key["E08879", "koren", 3, "shewa"]
+    _expect(chronicles, "adjustment", DECISION_301_2, "1 Chronicles 7:18")
+    _expect(chronicles, "sidecar_has", "vocal", "1 Chronicles 7:18")
+    chronicles["notes"] = [
+        "Koren prints a shin dot and leaves the shin without a vowel point at the end of"
+        " the first atom. The shin can be understood as closing a syllable with an"
+        " implicit resting shewa. On that interpretation Koren’s two atoms differ in"
+        " pronunciation from MAM’s single atom, whose written shewa the sidecar marks vocal."
+    ]
+    for site_id in ("E03511", "E03513"):
+        kings = rows_by_key[site_id, "simanim-tiqqun", 2, "dot"]
+        _expect(kings, "adjustment", DECISION_306_2, "2 Kings 4")
+        _expect(kings, "sidecar_has", "qal", "2 Kings 4")
+        kings["notes"] = [
+            "The Simanim Tanakh prints a small dagesh qal in the tav here. Khan’s"
+            " Tiberian pronunciation study (§ I.2.5.9.3) independently supports qal"
+            " for this pronoun. Final position alone cannot settle the dagesh. Khan"
+            " documents a geminated final tav with resting shewa in the verb at"
+            " Ezekiel 16:36.",
+            "The small shewa is resting. The Simanim Tiqqun’s qere type uses two"
+            " sizes of shewa, as at Ecclesiastes 4:17. The tav closes the atom, as it"
+            " does before maqaf in the same pronoun at Numbers 11:15. That position"
+            " supports a resting shewa independently of the print distinction.",
+        ]
+
+
 def _check_qamats_size_tile(tile, rows_by_key, record):
     """One tile of the fifteenth record, against what it rests on: Codex placed it right; a
     control's qamats is MAM's data's; and a comparison site's row is as the record says it
@@ -2854,7 +2877,19 @@ _KOREN_CROP_CORRECTIONS = (
     ("E01052", 4, "A3-L-196.jpg", 16, (1470, 3014, 1834, 3179), (1602, 1658)),
     ("E08204", 3, "F1-Da-208.jpg", 2, (954, 612, 1334, 806), (1160, 1223)),
     ("E08204", 5, "F1-Da-208.jpg", 2, (954, 612, 1334, 806), (1056, 1094)),
+    ("E08879", 3, "FC-1C-285.jpg", 7, (1048, 1447, 1479, 1617), (1284, 1366)),
 )
+
+# Checked bounds and red bar spans, in pixels from the top left of the review band.
+_KOREN_MARGIN_CROPS = {
+    ("E05070", 2): ((249, 73, 693, 211), (382, 411)),
+    ("E05445", 6): ((44, 102, 496, 253), (204, 225)),
+    ("E06533", 3): ((253, 92, 565, 250), (397, 445)),
+    ("E06618", 2): ((249, 84, 526, 245), (407, 441)),
+    ("E07537", 3): ((245, 68, 495, 201), (337, 375)),
+    ("E08212", 5): ((251, 68, 523, 213), (339, 368)),
+    ("E08329", 2): ((48, 87, 323, 209), (217, 263)),
+}
 
 
 def _run(row):
@@ -2983,14 +3018,24 @@ def _cut(gray, place, bar, margin):
     return out
 
 
-def _cut_margin(gray, margin):
-    """The margin's strip of the band, under a blank strip as high as a bar's."""
+def _cut_margin(gray, row):
+    """Cut the checked part of the review band around the pointed marginal qere."""
+    margin = row["_margin"]
     x0, x1 = margin["x"]
     y0, y1 = margin["band_y"]
-    crop = Image.fromarray(gray[y0:y1, x0:x1]).convert("RGB")
-    out = Image.new("RGB", (crop.width, crop.height + BAR_H), "white")
-    out.paste(crop, (0, BAR_H))
-    return out
+    box, span = _KOREN_MARGIN_CROPS[row["id"], row["letter_number"]]
+    left, top, right, bottom = box
+    if not (
+        x0 + right <= x1 and y0 + bottom <= y1 and left <= span[0] < span[1] < right
+    ):
+        raise ValueError(
+            f"{row['id']}: checked crop extends outside the marginal qere band"
+        )
+    place = {
+        "box": (x0 + left, y0 + top, x0 + right, y0 + bottom),
+        "letter_x": (x0 + span[0], x0 + span[1]),
+    }
+    return _cut(gray, place, bar=True, margin=0)
 
 
 def _write_crops(rows, img_dir, folder):
@@ -3006,14 +3051,6 @@ def _write_crops(rows, img_dir, folder):
             continue
         if row["outcome"] in NO_CROP and not page.crop_on_agreement(row):
             continue
-        if row["outcome"] == INCOMPARABLE:
-            if row["adjustment"] not in INCOMPARABLE_BY:
-                raise ValueError(f"{row['id']}: incomparable by no known decision")
-            if row["adjustment"] == DECISION_301_2:
-                # Decision 301-2 A: the extract does not say what the edition has there.
-                continue
-            # Decision 306-2 A: Codex found the letter, and the crop shows the atom in the
-            # qere font.
         if row["placement"] == BY_REVIEW:
             # The locator's box is off the atom; this exporter cuts no crop elsewhere.
             raise ValueError(f"{row['id']}: a site found by review wants a crop")
@@ -3035,7 +3072,7 @@ def _write_crops(rows, img_dir, folder):
                 # The recheck's tiles were cut from the scan as stored.
                 if rotation != 0:
                     raise ValueError(f"{row['id']}: a marginal qere on a turned scan")
-                crop = _cut_margin(gray, row["_margin"])
+                crop = _cut_margin(gray, row)
             else:
                 corrected = row["placement"] == CORRECTED_CROP
                 bar = corrected or (
@@ -3334,8 +3371,8 @@ VOCABULARY = {
         DECISION_301_2: (
             "decision 301-2 A: first recorded as undetermined, since Codex could not find"
             " the letter; Koren divides MAM's atom into two atoms there, so the site is"
-            " incomparable; the extract does not say what Koren has there, since Codex did"
-            " not find the letter, and has no crop (koren-six-301/outcomes.json)"
+            " incomparable (koren-six-301/outcomes.json). The checked crop shows both"
+            " atoms and marks the shin with a bar"
         ),
         REVIEW_FOUND: (
             "decision 301-1 A: first recorded as undetermined, since the locator's box was"
@@ -3428,7 +3465,7 @@ VOCABULARY = {
     ),
     "crop": (
         "the crop of the scan beside the page, or null; at a site in Koren's marginal"
-        " qere, a crop of that margin beside the line; at a row whose qamats_pattern is"
+        " qere, a crop of the pointed qere; at a row whose qamats_pattern is"
         " follows or against, a crop whatever the outcome"
     ),
 }
@@ -3587,6 +3624,7 @@ def export():
     _apply_weinberg(rows_by_key, folder)
     rows.extend(_apply_ezra_analogues(rows_by_key, folder))
     _annotate_ezra_5_8(rows_by_key)
+    _annotate_scan_findings(rows_by_key)
     for row in rows:
         if row["outcome"] not in OUTCOMES:
             raise ValueError(f"{row['id']}: unknown outcome {row['outcome']!r}")
