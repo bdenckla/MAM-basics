@@ -21,6 +21,69 @@
         "by": "rules"
       },
       "reason": "Ben's paragraph of 2026-12-18 about this atom, and his decision 304-5 A of that day"
+    },
+    {
+      "book": "Jeremiah",
+      "chapter": 37,
+      "verse": 1,
+      "path": [2, 0],
+      "offset": 62,
+      "letter_number": 2,
+      "letter": "נ",
+      "before": {
+        "first_commit": "5775c3bcb62f5978b6cfbeca773dbd2cffefd172",
+        "last_commit": "332254cf20f67ccd14075d293d2f18ce795b689c",
+        "mark": "vocal",
+        "by": "entry"
+      },
+      "after": {
+        "commit": "f3d56959e6bff58b478fa08b1f5abd4797863fd3",
+        "mark": "resting",
+        "by": "rules"
+      },
+      "reason": "Wikisource revision 3109549 gives the preceding kaf a qamats qatan. The vocal-shewa entry was removed for MAM-basics #402 with Ben's approval on 2026-12-21."
+    },
+    {
+      "book": "Ezra",
+      "chapter": 4,
+      "verse": 15,
+      "path": [2, 1, "tmpl_params", "1", "tmpl_params", "ד"],
+      "offset": 0,
+      "letter_number": 3,
+      "letter": "ר",
+      "before": {
+        "first_commit": "5775c3bcb62f5978b6cfbeca773dbd2cffefd172",
+        "last_commit": "332254cf20f67ccd14075d293d2f18ce795b689c",
+        "mark": "vocal",
+        "by": "entry"
+      },
+      "after": {
+        "commit": "f3d56959e6bff58b478fa08b1f5abd4797863fd3",
+        "mark": "resting",
+        "by": "rules"
+      },
+      "reason": "Wikisource revision 3109552 gives the preceding ḥet a qamats qatan in both variants. The vocal-shewa entry was removed for MAM-basics #398 with Ben's approval on 2026-12-21."
+    },
+    {
+      "book": "Ezra",
+      "chapter": 4,
+      "verse": 15,
+      "path": [2, 1, "tmpl_params", "1", "tmpl_params", "ס"],
+      "offset": 0,
+      "letter_number": 3,
+      "letter": "ר",
+      "before": {
+        "first_commit": "5775c3bcb62f5978b6cfbeca773dbd2cffefd172",
+        "last_commit": "332254cf20f67ccd14075d293d2f18ce795b689c",
+        "mark": "vocal",
+        "by": "entry"
+      },
+      "after": {
+        "commit": "f3d56959e6bff58b478fa08b1f5abd4797863fd3",
+        "mark": "resting",
+        "by": "rules"
+      },
+      "reason": "Wikisource revision 3109552 gives the preceding ḥet a qamats qatan in both variants. The vocal-shewa entry was removed for MAM-basics #398 with Ben's approval on 2026-12-21."
     }
   ]
 }
