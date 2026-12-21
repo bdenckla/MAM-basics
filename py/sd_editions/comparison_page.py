@@ -168,8 +168,12 @@ relationship to the Ps 9:14 case? (and the Ps 9:14 case should note its doc note
 any row with a relevant doc-note)".  So 9 rows have notes from the extract, each one more
 paragraph under the outcome, and Psalms 9:14's 2 rows also have MAM's documentation note at
 the atom, labelled and right to left, with each word that has a point or an accent in
-Taamey D and the others in the surrounding font.  Which other rows give their atom's
-documentation note is still Ben's to decide.
+Taamey D and the others in the surrounding font.  Session 320 then asked him, as its
+decision 320-5, which other rows give their atom's documentation note, and he answered:
+"320-5: B, only the relevant doc-notes".  So a row gives MAM's documentation note at its
+atom, shown as Psalms 9:14's is, with each doc-part on its own line, where the extract's
+thirteenth later record judges that the note bears on the row's letter: on the shewa or the
+dagesh there, or on the vowel before it.
 
 Ben's message to Claude's commander on 2026-12-18 set the page's layout: "For this
 document and indeed all future documents with some introductory material followed by a
@@ -659,8 +663,8 @@ def _check(site, output_dir):
         or (site["sidecar_has"], site["edition_has"]) != ("vocal", "resting")
     ):
         raise ValueError(f"A reason it differs where no shewa differs so: {key}")
-    # A row's notes are a list of texts, and only a row with notes has MAM's documentation
-    # note, in MAM-normal mark order.
+    # A row's notes are a list of texts, and MAM's documentation note, where a row has one,
+    # is a text in MAM-normal mark order, one doc-part a line, with no empty doc-part.
     notes, doc_note = site["notes"], site["doc_note"]
     if notes is not None and (
         not isinstance(notes, list)
@@ -671,12 +675,13 @@ def _check(site, output_dir):
     for note in notes or ():
         _note_html(note)
     if doc_note is not None and (
-        notes is None
-        or not isinstance(doc_note, str)
-        or not doc_note
+        not isinstance(doc_note, str)
+        or not all(part.strip() for part in doc_note.split("\n"))
         or not uni_denorm.has_std_mark_order(doc_note)
     ):
-        raise ValueError(f"A documentation note with no notes, or out of order: {key}")
+        raise ValueError(
+            f"A documentation note that is not a text, or out of order: {key}"
+        )
     if site["placement"] not in _PLACEMENTS or not isinstance(site["varika"], bool):
         raise ValueError(f"Unknown placement or varika: {key}")
     by_review = site["placement"] == _BY_REVIEW
@@ -967,18 +972,22 @@ def _note_html(note):
 
 def _doc_note_html(note):
     """MAM's documentation note, which is in Hebrew, for a paragraph that runs right to
-    left: each word with a point or an accent in Taamey D, and the others in the
-    surrounding font (the hebrew-prose skill's rule 9)."""
-    out, end = [], 0
-    for match in _HEBREW_WORD_RE.finditer(note):
-        if _pointed(match.group(0)):
-            out += [
-                escape(note[end : match.start()]),
-                f'<span lang="hbo">{escape(match.group(0))}</span>',
-            ]
-            end = match.end()
-    out.append(escape(note[end:]))
-    return "".join(out)
+    left: each doc-part, a line of the extract's doc_note, on its own line, and each word
+    with a point or an accent in Taamey D, and the others in the surrounding font (the
+    hebrew-prose skill's rule 9)."""
+    lines = []
+    for part in note.split("\n"):
+        out, end = [], 0
+        for match in _HEBREW_WORD_RE.finditer(part):
+            if _pointed(match.group(0)):
+                out += [
+                    escape(part[end : match.start()]),
+                    f'<span lang="hbo">{escape(match.group(0))}</span>',
+                ]
+                end = match.end()
+        out.append(escape(part[end:]))
+        lines.append("".join(out))
+    return "<br>".join(lines)
 
 
 def _letters(word):
@@ -1266,8 +1275,10 @@ a qamats gadol”, the edition has a pataḥ on that letter instead, and its res
 follows from its pataḥ, as the sidecar’s vocal shewa does from MAM’s qamats gadol. The
 sidecar’s side is the sidecar as it is now. A note under an outcome says where a later
 check, or a later change to the sidecar, changed it. At {noted} sites a further note says
-how the site is like others, or what MAM’s documentation note at the atom says, and at
-{documented} the outcome also gives that documentation note.</p>
+how the site is like others, or what MAM’s documentation note at the atom says. At
+{documented} sites the outcome gives MAM’s documentation note at the site’s atom, where the
+note bears on the site’s letter: on the shewa or the dagesh there, or on the vowel before
+it.</p>
 <p>MAM’s data has some atoms in its qamats template, <bdi>{escape(_TEMPLATE)}</bdi>, in two
 variants: a dalet variant, by the rules of grammar, with a qamats qatan, and a samekh
 variant, by the Sephardic system, with a qamats gadol on the same letter. Koren usually has

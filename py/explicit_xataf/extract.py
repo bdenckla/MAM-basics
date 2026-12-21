@@ -73,19 +73,23 @@ def flatten_arg1_strings(arg1):
     return out
 
 
-def join_arg1_strings(arg1):
-    """Join the visible note text, collapsing across explicit line separators."""
+def join_arg1_strings(arg1, *, doc_part_break=""):
+    """Join the visible note text.  Each doc-part separator, the template ש, becomes
+    doc_part_break: by default nothing, which collapses the note across its doc-parts.
+    """
     if isinstance(arg1, str):
         return arg1
     if isinstance(arg1, list):
-        return "".join(join_arg1_strings(item) for item in arg1)
+        return "".join(
+            join_arg1_strings(item, doc_part_break=doc_part_break) for item in arg1
+        )
     if not isinstance(arg1, dict) or not wtp.is_template(arg1):
         raise TypeError(f"unclassified MAM note-body node: {type(arg1).__name__}")
 
     tmpln.validate_current_plus_template(arg1)
     tmpl_name = wtp.template_name(arg1)
     if tmpl_name == "ש":
-        return ""
+        return doc_part_break
     if tmpl_name in {
         "מודגש",
         "מ:אות-ג",
@@ -93,12 +97,18 @@ def join_arg1_strings(arg1):
         "מ:אות תלויה",
         tmpln.SLH_WORD,
     }:
-        return join_arg1_strings(wtp.template_param_val(arg1, "1"))
+        return join_arg1_strings(
+            wtp.template_param_val(arg1, "1"), doc_part_break=doc_part_break
+        )
     if tmpl_name in {"מ:קישור בהערה", "מ:קישור פנימי בהערה"}:
-        return join_arg1_strings(wtp.template_param_val(arg1, "2"))
+        return join_arg1_strings(
+            wtp.template_param_val(arg1, "2"), doc_part_break=doc_part_break
+        )
     if tmpl_name == tmpln.FONT_COLOR:
         # Parameter 1 names the color; parameter 2 is the note's colored text.
-        return join_arg1_strings(wtp.template_param_val(arg1, "2"))
+        return join_arg1_strings(
+            wtp.template_param_val(arg1, "2"), doc_part_break=doc_part_break
+        )
     if tmpl_name in {"מ:לגרמיה-2", "מ:פסק"}:
         return hpu.PASOLEG
     raise ValueError(f"unclassified MAM note-body template: {tmpl_name!r}")

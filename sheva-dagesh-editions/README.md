@@ -16,7 +16,7 @@ outcome.
 |---|---|
 | [`index.html`](index.html) | The page: a table of the 1,527 sites, with search, six filters (edition, outcome, shewa or dagesh, varika, whether the next letter has a dagesh qal, and the edition's qamats pattern), sorting, MAM's atoms in Taamey D, and the crops. The page's address can set each control, as `index.html?mark=shewa&next=dagesh-qal&images=show` does; its introduction lists the names and values. Its introduction and counts start closed, and its table starts with only the atom and the verse, until Show all columns. Under each atom stand its letters alone, with a shewa only where the sidecar has a vocal shewa and a dagesh only where it has a dagesh ḥazaq. Open it from a clone. It takes `document.css` and Taamey D from `../gh-pages/` by relative paths, so it works offline, but GitHub shows only its source. |
 | [`qamats-variants.html`](qamats-variants.html) | The results page of MAM's qamats template's variants: the rows at the 12 letters where the template's two variants differ in the compared shewa, by whether the variant that each compares follows the edition's pattern or is against it, and the rows that compare both variants. Each row shows its crop above both variants, with the same letter height. `index.html` links to it from its introduction and its controls. Open it from a clone, as `index.html`. |
-| [`sites.json`](sites.json) | The extract: one row for each site, with the twelve later records that change the check applied. Its `description` and `vocabulary` say what each field holds. Its `sidecar_word` is the atom with the sidecar's distinctions, in the sidecar's own notation, for the letters that the page shows under each atom. Where MAM's data holds the atom in its qamats template, `qamats_variants` gives both variants, `qamats_atom` the variant or variants that the row compares, and `qamats_pattern` whether that is the edition's pattern. A few rows have `notes`, which say how the row is like others or what MAM's documentation note at its atom says, and two of them `doc_note`, that documentation note. |
+| [`sites.json`](sites.json) | The extract: one row for each site, with the thirteen later records that change the check applied. Its `description` and `vocabulary` say what each field holds. Its `sidecar_word` is the atom with the sidecar's distinctions, in the sidecar's own notation, for the letters that the page shows under each atom. Where MAM's data holds the atom in its qamats template, `qamats_variants` gives both variants, `qamats_atom` the variant or variants that the row compares, and `qamats_pattern` whether that is the edition's pattern. A few rows have `notes`, which say how the row is like others or what MAM's documentation note at its atom says. `doc_note` gives MAM's documentation note at the row's atom where the thirteenth later record judges that it bears on the row's letter, on the shewa or the dagesh there or on the vowel before it. |
 | `img/` | 471 crops of the scans, JPEG at quality 90. There is one at each site whose outcome is not agreement in the same notation, and at each site at the 12 letters where the qamats template's variants differ, where the software placed the atom and Codex found the letter. A red bar above a crop marks the site's letter where Codex found the software's placement right. At a qere that Koren has, pointed, in its margin, the crop shows that margin beside the line. |
 | [`controls.js`](controls.js), [`style.css`](style.css) | The page's controls and stylesheet, authored by hand after `gh-pages/stress-helpers/`'s. |
 
@@ -324,5 +324,15 @@ are part of the published site.
     9:14's 2 rows also have `doc_note`, MAM's documentation note at the atom, which the
     export takes from MAM's data and the page labels and shows right to left. The export
     checks each claim that a note makes of MAM's data or of another row, and fails if an
-    atom that a note names changes. Which other rows give their atom's documentation note
-    is session 320's decision 320-5, still open.
+    atom that a note names changes.
+- The same day, session 320 asked Ben, as its decision 320-5, which other rows give their
+  atom's documentation note. Option B was "Only the rows whose note bears on the row's
+  letter: on the shewa or the dagesh there, or on the vowel before it." He answered:
+  "320-5: B, only the relevant doc-notes". Session 320 judged, at each compared letter whose
+  atom has a documentation note in MAM's data, whether the note bears on the letter, and
+  those judgments are the thirteenth later record, in MAM-private beside the others. The
+  note bears on 317 of the 343 letters, and their 381 rows have `doc_note`, which the export
+  takes from MAM's data, as it did Psalms 9:14's, one doc-part a line, and which the page
+  shows with each doc-part on its own line. The export checks that each note still has
+  the words that its judgment rests on, and fails if a compared atom gains a note or loses
+  one, so that every note at a compared atom is judged.

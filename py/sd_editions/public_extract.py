@@ -3,7 +3,7 @@
 The full check compared the Sheva-dagesh sidecar with Koren, the Simanim Tanakh and the
 Simanim Tiqqun at 1,602 chosen sites, and Codex confirmed each site, blind, on its scan. Its
 record is in MAM-private, ``shadow/Sheva-dagesh-sidecar/full-check-2026-12-16/``:
-``analysis.json`` holds the comparison as first recorded, and twelve later records change it,
+``analysis.json`` holds the comparison as first recorded, and thirteen later records change it,
 each kept apart from ``analysis.json``:
 
 * ``turned-17/outcomes.json``: 17 pages had been scanned upside down. Turned, they were read
@@ -119,10 +119,17 @@ each kept apart from ``analysis.json``:
   rows ``notes``, as Ben asked, which tie each to rows like it or say what MAM's
   documentation note at its atom says; each claim that a note makes of MAM's data or of
   another row is checked (``_check_claim``), so that a change to an atom that a note names
-  raises. Psalms 9:14's 2 rows also give ``doc_note``, MAM's documentation note at the
-  atom, from MAM's data, which the record does not copy.
+  raises.
+* ``doc-notes-320-5/judgments.json``: Ben's decision 320-5 B of 2026-12-20, "320-5: B, only
+  the relevant doc-notes" (``comparison_page`` gives his words). For each compared letter at
+  an atom with a documentation note in MAM's data, it judges whether the note bears on the
+  letter: on the shewa or the dagesh there, or on the vowel before it. The extract gives the
+  note, from MAM's data, which the record does not copy, in ``doc_note`` at the rows of each
+  letter it bears on, 381 rows. Each line's ``says``, the words of the note that its
+  judgment rests on, must still be in the note, and a row whose atom gains or loses a note
+  raises (``_apply_doc_notes``), so that every note at a compared atom is judged.
 
-``export`` applies the twelve, checking each change against the state it changes, and
+``export`` applies the thirteen, checking each change against the state it changes, and
 writes one row for each site that stays into ``sheva-dagesh-editions/sites.json``, a study
 folder at this repository's top level. It also cuts a crop of the scan for each site whose outcome is
 not agreement in the same notation, whose word the locator placed and whose letter Codex
@@ -181,6 +188,7 @@ import json
 from PIL import Image
 from PIL import ImageDraw
 
+from explicit_xataf import extract as note_extract
 from mb_cmn import bib_locales
 from mb_cmn import paths
 from mb_cmn import provenance
@@ -374,9 +382,9 @@ FOLLOWS, AGAINST, NEITHER = "follows", "against", "neither"
 QAMATS_VARIANT_DECISIONS = ("307-5 C", "307-8", "319-2 A")
 ADDED_BY = "319-2 A"
 # The record's lines: its variants, the rows they add, its flags (2 by 307-5 C, 8 by 307-6 A
-# and 3 by 320-2 A), its notes, and the notes that give MAM's documentation note.
+# and 3 by 320-2 A), and its notes.
 QAMATS_VARIANT_ROWS, QAMATS_ADDED_ROWS, QAMATS_FLAGS = 16, 6, 13
-QAMATS_NOTES, QAMATS_DOC_NOTES = 9, 2
+QAMATS_NOTES = 9
 # The fields of a line of the record's notes.
 NOTE_FIELDS = {
     "id",
@@ -387,7 +395,6 @@ NOTE_FIELDS = {
     "letter",
     "mark",
     "note",
-    "doc_note",
     "claims",
 }
 # What a note's claim may be, each with its fields, checked by _check_claim: a meteg on the
@@ -412,6 +419,29 @@ NOTE_ACCENTS = {
 # MAM's template of a documentation note: its parameter 1 holds the text, and its parameter
 # 2 the note.
 DOC_NOTE_TEMPLATE = "נוסח"
+# The thirteenth record, by decision 320-5 B: its lines, one for each compared letter at an
+# atom with a documentation note in MAM's data, those whose note bears on the letter, and the
+# rows of those letters, which give the note.
+DOC_NOTES = "doc-notes-320-5/judgments.json"
+DECISION_320_5 = "320-5 B"
+DOC_NOTE_LINES, DOC_NOTE_RELEVANT, DOC_NOTE_ROWS = 343, 317, 381
+# The record's top-level keys, and the fields of one of its lines.
+DOC_NOTE_KEYS = {"description", "written_ny", "inputs", "lines"}
+DOC_NOTE_FIELDS = {
+    "id",
+    "verse",
+    "atom",
+    "letter_number",
+    "letter",
+    "mark",
+    "relevant",
+    "bears_on",
+    "why",
+    "says",
+}
+# What a note that bears on the letter may bear on: the shewa or the dagesh at the letter,
+# or the vowel before it.
+BEARS_ON = ("shewa", "dagesh", "vowel before")
 # The rows whose crop stays, or is cut, whatever their outcome: those at the 12 letters.
 CROPPED_PATTERNS = (FOLLOWS, AGAINST)
 SIDECAR_CHANGES = "sidecar-changes-311/outcomes.json"
@@ -1743,15 +1773,16 @@ def _apply_qamats_flags(lines, rows_by_key, tiles, record):
 
 def _apply_qamats_notes(lines, rows_by_key, texts, record):
     """The twelfth record's notes, which Ben asked session 320 for on 2026-12-20: each gives
-    a row a note, which joins its notes, and, where the line's doc_note is true, MAM's
-    documentation note at the row's atom, from MAM's data (_doc_note), which the record
-    does not copy.
+    a row a note, which joins its notes.  MAM's documentation note at a row's atom is the
+    thirteenth record's to give (_apply_doc_notes), not the notes'.
 
     The row's atom must be MAM's atom at its place as MAM's data has it now, its points
     and its meteg marks but not its accents, and each claim that the note makes of MAM's
     data or of another row is checked by its kind (NOTE_CLAIMS, _check_claim), so that a
-    change to an atom or a row that a note names raises here.  Notes come after the flags,
-    since a note may cite a row's flag."""
+    change to an atom or a row that a note names raises here.  A claim of what MAM's
+    documentation note at the row's atom says is checked against the note as MAM's data
+    has it now (_doc_note), read only for a line that makes such a claim.  Notes come after
+    the flags, since a note may cite a row's flag."""
     if len(lines) != QAMATS_NOTES:
         raise ValueError(f"{record}: not {QAMATS_NOTES} notes")
     verses = {}
@@ -1788,30 +1819,19 @@ def _apply_qamats_notes(lines, rows_by_key, texts, record):
         if sds.reduce_form(text) != row["word"]:
             raise ValueError(f"{where}: MAM's atom is {text!r} now")
         note = line["note"]
-        if (
-            not isinstance(note, str)
-            or not note
-            or not isinstance(line["doc_note"], bool)
-        ):
-            raise ValueError(
-                f"{where}: no note, or a doc_note that is not true or false"
-            )
-        if line["doc_note"]:
-            if row["doc_note"] is not None:
-                raise ValueError(f"{where}: two documentation notes")
-            row["doc_note"] = _doc_note(source, paths, where)
+        if not isinstance(note, str) or not note:
+            raise ValueError(f"{where}: no note")
         if not line["claims"]:
             raise ValueError(f"{where}: a note that makes no claim")
+        doc_note = None
+        if any(claim.get("claim") == "documentation note" for claim in line["claims"]):
+            doc_note = _doc_note(source, paths, where)
         for claim in line["claims"]:
-            _check_claim(claim, row, text, note, atom_at, rows_by_key, where)
+            _check_claim(claim, row, text, note, doc_note, atom_at, rows_by_key, where)
         row["notes"] = [*(row["notes"] or ()), note]
     noted = [r for r in rows_by_key.values() if r["notes"] is not None]
-    documented = [r for r in rows_by_key.values() if r["doc_note"] is not None]
-    if (len(noted), len(documented)) != (QAMATS_NOTES, QAMATS_DOC_NOTES):
-        raise ValueError(
-            f"{record}: {len(noted)} rows with notes, {len(documented)} with MAM's"
-            " documentation note"
-        )
+    if len(noted) != QAMATS_NOTES:
+        raise ValueError(f"{record}: {len(noted)} rows with notes")
 
 
 def _record_place(verse, atom, where):
@@ -1838,63 +1858,238 @@ def _verse_atoms(texts, verse):
     source = texts.source_rows(book)[chapter, number]
     found, _ = sds._source_atoms(source)
     atoms = defaultdict(list)
-    for (path, offset), fragments, text in found:
-        entry = {
-            "book": book,
-            "chapter": chapter,
-            "verse": number,
-            "path": list(path),
-            "offset": offset,
-            "form": text,
-        }
-        atom, why = sample.atom_number(texts, entry)
-        if why:
-            raise ValueError(f"{book} {chapter}:{number} path {path}: {why}")
+    for anchor, fragments, text in found:
+        atom = _atom_number(texts, verse, anchor, text)
         atoms[atom].append((text, [fragment.path for fragment in fragments]))
     return source, atoms
 
 
+def _atom_number(texts, verse, anchor, text):
+    """The number in its verse, (book, chapter, verse), of MAM's atom whose anchor in the
+    raw verse is (path, offset) and whose text, with its accents, is text, as
+    sample.atom_number numbers it; an atom that it cannot number raises."""
+    book, chapter, number = verse
+    path, offset = anchor
+    entry = {
+        "book": book,
+        "chapter": chapter,
+        "verse": number,
+        "path": list(path),
+        "offset": offset,
+        "form": text,
+    }
+    atom, why = sample.atom_number(texts, entry)
+    if why:
+        raise ValueError(f"{book} {chapter}:{number} path {path}: {why}")
+    return atom
+
+
+def _doc_note_templates(source):
+    """The documentation-note templates (DOC_NOTE_TEMPLATE) in a raw verse, source, by
+    their ids: the topmost ones that explicit_xataf.extract.find_docnote_tmpls finds, the
+    repository's closed dispatch for documentation-note discovery, which validates every
+    other template and raises on one that it does not know."""
+    found = note_extract.find_docnote_tmpls(source)
+    if any(tmpl.get("tmpl_name") != DOC_NOTE_TEMPLATE for tmpl in found):
+        raise ValueError(f"a documentation note that is not {DOC_NOTE_TEMPLATE}")
+    return {id(tmpl) for tmpl in found}
+
+
+def _holders(source, docs, path):
+    """The paths of the documentation-note templates, of docs (_doc_note_templates), whose
+    parameter 1 holds the fragment at path in the raw verse, source."""
+    path = tuple(path)
+    holders = set()
+    node = source
+    for k, part in enumerate(path):
+        if path[k : k + 2] == ("tmpl_params", "1") and id(node) in docs:
+            holders.add(path[:k])
+        node = node[part]
+    return holders
+
+
+def _note_at(source, holder, where):
+    """MAM's documentation note: the text of parameter 2 of the documentation-note template
+    at holder in the raw verse, source, as explicit_xataf.extract.join_arg1_strings gives
+    it, the repository's closed dispatch for a note's visible text, which raises on a
+    template that it does not know.  Each doc-part separator becomes a newline, as in
+    sigils.inventory's text of a note, so that each doc-part is a line.  Each doc-part must
+    have text, and the note must be in MAM-normal mark order."""
+    node = source
+    for part in holder:
+        node = node[part]
+    note = note_extract.join_arg1_strings(node["tmpl_params"]["2"], doc_part_break="\n")
+    if not all(part.strip() for part in note.split("\n")):
+        raise ValueError(f"{where}: a documentation note with an empty doc-part")
+    if not uni_denorm.has_std_mark_order(note):
+        raise ValueError(f"{where}: a documentation note not in MAM-normal mark order")
+    return note
+
+
 def _doc_note(source, paths, where):
-    """MAM's documentation note at an atom: parameter 2 of the one documentation-note
-    template (DOC_NOTE_TEMPLATE) whose parameter 1 holds every fragment of the atom, at
-    paths in the raw verse, source.  This exporter takes only a note that is one string,
-    in MAM-normal mark order; any other shape raises, as does an atom with no such note.
-    """
-    holders = []
-    for path in paths:
-        here = set()
-        for k in range(len(path) - 1):
-            if path[k : k + 2] != ("tmpl_params", "1"):
-                continue
-            node = source
-            for part in path[:k]:
-                node = node[part]
-            if isinstance(node, dict) and node.get("tmpl_name") == DOC_NOTE_TEMPLATE:
-                here.add(path[:k])
-        holders.append(here)
+    """MAM's documentation note at an atom (_note_at): that of the one documentation-note
+    template whose parameter 1 holds every fragment of the atom, at paths in the raw verse,
+    source (_holders).  An atom with no such note raises."""
+    docs = _doc_note_templates(source)
+    holders = [_holders(source, docs, path) for path in paths]
     if (
         not holders
         or any(here != holders[0] for here in holders)
         or (len(holders[0]) != 1)
     ):
         raise ValueError(f"{where}: no one documentation note holds the atom")
-    [path] = holders[0]
-    node = source
-    for part in path:
-        node = node[part]
-    note = node["tmpl_params"]["2"]
-    if isinstance(note, list) and len(note) == 1:
-        note = note[0]
-    if not isinstance(note, str) or not note:
-        raise ValueError(f"{where}: a documentation note that is not one string")
-    if not uni_denorm.has_std_mark_order(note):
-        raise ValueError(f"{where}: a documentation note not in MAM-normal mark order")
-    return note
+    [holder] = holders[0]
+    return _note_at(source, holder, where)
 
 
-def _check_claim(claim, row, text, note, atom_at, rows_by_key, where):
+def _doc_notes(rows):
+    """MAM's documentation note at the atom of each row whose atom has one, by the row's
+    key (_site_key), from MAM's data as it is now, in one scan of the verses that have a
+    row.
+
+    In each such verse with a documentation-note template (_doc_note_templates), an atom's
+    holders are the templates whose parameter 1 holds one of its fragments (_holders).  An
+    atom with a holder is numbered as sample.atom_number numbers it (_atom_number), and a
+    row's atom has a note where an atom at the row's place, without its accents, is the
+    row's word.  All such atoms must share one holder, whose parameter 2 is the note
+    (_note_at); else the row raises."""
+    texts = word_locator.Texts()
+    words = defaultdict(set)
+    for row in rows:
+        words[row["book"], row["chapter"], row["verse"]].add(row["word"])
+    sources = {}
+    held = defaultdict(set)
+    for verse in sorted(words):
+        book, chapter, number = verse
+        source = texts.source_rows(book)[chapter, number]
+        docs = _doc_note_templates(source)
+        if not docs:
+            continue
+        sources[verse] = source
+        found, _ = sds._source_atoms(source)
+        for anchor, fragments, text in found:
+            holders = set()
+            for fragment in fragments:
+                holders |= _holders(source, docs, fragment.path)
+            form = sds.reduce_form(text)
+            # An atom that is the word of no row in its verse is not numbered: no row
+            # compares it, and sample.atom_number cannot number some such atoms, such as a
+            # ketiv alternative at Jeremiah 2:3.
+            if not holders or form not in words[verse]:
+                continue
+            atom = _atom_number(texts, verse, anchor, text)
+            held[(*verse, atom)].add((form, frozenset(holders)))
+    notes = {}
+    for row in rows:
+        place = row["book"], row["chapter"], row["verse"], row["atom"]
+        holders = {here for form, here in held.get(place, ()) if form == row["word"]}
+        if not holders:
+            continue
+        where = f"{DOC_NOTES}: {row['id']} {row['edition']}"
+        if len(holders) != 1:
+            raise ValueError(f"{where}: no one documentation note holds the atom")
+        [here] = holders
+        if len(here) != 1:
+            raise ValueError(f"{where}: no one documentation note holds the atom")
+        [holder] = here
+        notes[_site_key(row)] = _note_at(sources[place[:3]], holder, where)
+    return notes
+
+
+def _apply_doc_notes(rows_by_key, folder):
+    """doc-notes-320-5/judgments.json: Ben's decision 320-5 B of 2026-12-20, "320-5: B, only
+    the relevant doc-notes", by which a row gives MAM's documentation note at its atom where
+    the note bears on the row's letter: on the shewa or the dagesh there, or on the vowel
+    before it.
+
+    Each line judges one compared letter, keyed by id, letter number and mark, for every
+    edition's row there, at an atom with a documentation note in MAM's data: whether the
+    note bears on the letter (relevant), on what (bears_on), why, in English, and the words
+    of the note that the judgment rests on (says).  Each line must name rows that the
+    comparison keeps, at its verse, atom and letter.  The letters whose atom has a
+    documentation note in MAM's data now (_doc_notes) must be exactly the record's, so that
+    a row whose atom gains or loses a note raises until the note is judged here.  The note
+    at each row of a line must still have each of its says, and where the note bears on the
+    letter, each of the letter's rows gives it in doc_note, from MAM's data; the record
+    does not copy it."""
+    record = DOC_NOTES
+    doc = _load(folder, record)
+    if set(doc) != DOC_NOTE_KEYS:
+        raise ValueError(f"{record}: its keys are not {sorted(DOC_NOTE_KEYS)}")
+    lines = doc["lines"]
+    if len(lines) != DOC_NOTE_LINES:
+        raise ValueError(f"{record}: not {DOC_NOTE_LINES} lines")
+    letters = defaultdict(list)
+    for row in rows_by_key.values():
+        letters[row["id"], row["letter_number"], row["mark"]].append(row)
+    judged = {}
+    for line in lines:
+        if set(line) != DOC_NOTE_FIELDS:
+            raise ValueError(f"{record}: fields that are not {sorted(DOC_NOTE_FIELDS)}")
+        key = line["id"], line["letter_number"], line["mark"]
+        where = f"{record}: {key}"
+        if key in judged:
+            raise ValueError(f"{where}: twice")
+        relevant, bears_on, says = line["relevant"], line["bears_on"], line["says"]
+        if not isinstance(relevant, bool) or (
+            bears_on not in BEARS_ON if relevant else bears_on is not None
+        ):
+            raise ValueError(f"{where}: relevant {relevant!r}, bearing on {bears_on!r}")
+        if not isinstance(line["why"], str) or not line["why"]:
+            raise ValueError(f"{where}: no why")
+        if (
+            not isinstance(says, list)
+            or not says
+            or not all(isinstance(words, str) and words for words in says)
+        ):
+            raise ValueError(f"{where}: says is not a list of words")
+        if key not in letters:
+            raise ValueError(f"{where}: not a letter the comparison keeps")
+        place = _record_place(line["verse"], line["atom"], where)
+        for row in letters[key]:
+            if place != (row["book"], row["chapter"], row["verse"], row["atom"]):
+                raise ValueError(f"{where}: {line['verse']!r}, atom {line['atom']}")
+            _expect(row, "letter", line["letter"], record)
+        judged[key] = line
+    bearing = sum(line["relevant"] for line in lines)
+    if bearing != DOC_NOTE_RELEVANT:
+        raise ValueError(f"{record}: {bearing} lines bear on their letter")
+    notes = _doc_notes(list(rows_by_key.values()))
+    noted = {
+        (row["id"], row["letter_number"], row["mark"])
+        for key, row in rows_by_key.items()
+        if key in notes
+    }
+    if noted != set(judged):
+        raise ValueError(
+            f"{record}: by decision {DECISION_320_5}, every documentation note at a"
+            " compared atom is judged; letters whose atom has a note with no line:"
+            f" {sorted(noted - set(judged))}; lines at a letter whose atom has none:"
+            f" {sorted(set(judged) - noted)}"
+        )
+    for key, line in judged.items():
+        where = f"{record}: {key}"
+        for row in letters[key]:
+            note = notes.get(_site_key(row))
+            if note is None:
+                raise ValueError(
+                    f"{where}: no documentation note at the atom of {row['edition']}'s row"
+                )
+            if not all(words in note for words in line["says"]):
+                raise ValueError(f"{where}: MAM's documentation note does not say that")
+            if line["relevant"]:
+                _expect(row, "doc_note", None, record)
+                row["doc_note"] = note
+    documented = sum(row["doc_note"] is not None for row in rows_by_key.values())
+    if documented != DOC_NOTE_ROWS:
+        raise ValueError(f"{record}: {documented} rows with MAM's documentation note")
+
+
+def _check_claim(claim, row, text, note, doc_note, atom_at, rows_by_key, where):
     """One claim of a note at row, whose atom with its accents is text, against MAM's data
     or the comparison's rows, by its kind (NOTE_CLAIMS); an unknown kind or field raises.
+    doc_note is MAM's documentation note at the row's atom, from MAM's data (_doc_note),
+    where the note makes a claim of it, and None elsewhere.
     """
     kind = claim.get("claim")
     if kind not in NOTE_CLAIMS or set(claim) != {"claim", *NOTE_CLAIMS[kind]}:
@@ -1907,8 +2102,8 @@ def _check_claim(claim, row, text, note, atom_at, rows_by_key, where):
             raise ValueError(f"{where}: {other} has no qamats qatan and resting shewa")
         return
     if kind == "documentation note":
-        if row["doc_note"] is None or not all(
-            isinstance(words, str) and words and words in row["doc_note"]
+        if doc_note is None or not all(
+            isinstance(words, str) and words and words in doc_note
             for words in claim["says"]
         ):
             raise ValueError(f"{where}: MAM's documentation note does not say that")
@@ -2170,7 +2365,7 @@ DESCRIPTION = (
     " Simanim Tiqqun: one row for each of the 1,521 chosen sites that the comparison keeps"
     " and for 6 sites that Ben chose by hand (decision 319-2 A), 1,527 rows, each a letter"
     " of one of MAM's atoms in one edition, with what Codex found the edition has there,"
-    " blind, on its scan, and the outcome, after the twelve later records that change it."
+    " blind, on its scan, and the outcome, after the thirteen later records that change it."
     " The sidecar's side is the sidecar as it is now: the eleventh record carries each"
     " change to the sidecar since the check at an atom compared here, with the decision"
     " that made it. A dagesh is compared only in bet, gimel, dalet, kaf, pe and tav, the"
@@ -2181,9 +2376,10 @@ DESCRIPTION = (
     " edition and MAM's atom codetermines the edition's shewa, such as a qamats qatan where"
     " MAM's data has a qamats gadol, or the edition's shewa follows from one, such as a"
     " pataḥ where MAM's data has a qamats gadol, the outcome is still differs, and"
-    " differs_because gives the reason. A few rows have notes, and two of them also have"
-    " MAM's documentation note at their atom, in doc_note. Where MAM's data holds the atom"
-    " in its qamats template, in two"
+    " differs_because gives the reason. A few rows have notes. Where MAM's documentation"
+    " note at a row's atom bears on the row's letter, on the shewa or the dagesh there or"
+    " on the vowel before it, as the thirteenth record judges, doc_note gives that note."
+    " Where MAM's data holds the atom in its qamats template, in two"
     " variants that differ, qamats_variants gives both, qamats_atom the one or both that the"
     " row compares, by the twelfth record, and qamats_pattern whether that is the edition's"
     " usual variant. Written by"
@@ -2433,8 +2629,11 @@ VOCABULARY = {
     ),
     "doc_note": (
         "MAM's documentation note at the row's atom, in Hebrew, as MAM's data has it now,"
-        " where the twelfth record asks for it; null at every other row, whether or not its"
-        " atom has one"
+        " where the thirteenth record (doc-notes-320-5/judgments.json) judges that it bears"
+        " on the row's letter, on the shewa or the dagesh there or on the vowel before it;"
+        " null at every other row, whether or not its atom has one. It is the note's"
+        " visible text, one doc-part a line, separated by a newline, with each template in"
+        " the note given as the text it shows"
     ),
     "crop": (
         "the crop of the scan beside the page, or null; at a site in Koren's marginal"
@@ -2504,6 +2703,7 @@ def export():
     if len(rows) != sum(SITES_KEPT_BY_EDITION.values()):
         raise ValueError(f"{len(rows)} sites kept")
     rows = _apply_qamats_variants(rows, rows_by_key, folder)
+    _apply_doc_notes(rows_by_key, folder)
     for row in rows:
         if row["outcome"] not in OUTCOMES:
             raise ValueError(f"{row['id']}: unknown outcome {row['outcome']!r}")
@@ -2530,15 +2730,12 @@ def export():
             )
         if flagged and (row["outcome"] != DIFFERS or row["mark"] != "shewa"):
             raise ValueError(f"{row['id']}: a reason it differs at no shewa difference")
-        # Only the twelfth record's notes give a row notes, and a documentation note
-        # comes with them.
+        # Only the twelfth record's notes give a row notes.
         notes = row["notes"]
         if notes is not None and (
             not notes or not all(isinstance(n, str) and n for n in notes)
         ):
             raise ValueError(f"{row['id']}: notes that are not a list of texts")
-        if row["doc_note"] is not None and notes is None:
-            raise ValueError(f"{row['id']}: a documentation note with no note")
         _check_qamats(row)
         if (row["outcome"] == UNDETERMINED) != (
             row["undetermined_because"] is not None
