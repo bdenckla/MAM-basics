@@ -133,7 +133,6 @@ from author_misc import israel_bible_review_index as ib_review
 from author_misc import morphhb_corrections_index as mc_page
 from author_misc import he_ws_intro_to_mam_gray_maqaf_1 as gray_maqaf
 from author_misc import he_ws_intro_to_mam_pasleg as pasleg
-from author_misc import he_ws_intro_to_mam_gaya_text as gaya_text
 from author_misc import he_ws_intro_to_mam_qamats_qatan as qamats_qatan
 from author_misc import mam_parsed_docs_build
 from author_misc import mam4sef_ajf_index
@@ -146,6 +145,7 @@ from author_site import stress_helper_comparison
 from author_site import unicode_proposals
 from mam_intro import chapter_page as mam_intro_chapter_page
 from mam_intro import edition as mam_intro_edition
+from mam_intro import old_addresses as mam_intro_old_addresses
 from verify_mp import claims_doc
 from verify_mp import driver as verify_driver
 from verify_mp.corpus import Context, load_plus_corpus
@@ -189,7 +189,6 @@ def almost_main():
     hr_review.gen_html_file(tdm_ch)
     gray_maqaf.gen_html_file(tdm_ch, body_class="wide")
     pasleg.gen_html_file(tdm_ch, body_class="wide")
-    gaya_text.gen_html_file(tdm_ch, body_class="wide")
     qamats_qatan.gen_html_file(tdm_ch, body_class="wide")
 
 
@@ -286,12 +285,14 @@ def gen_mam_intro():
     """Write the English edition of MAM's introduction, facing its Hebrew, into its own
     folder, gh-pages/mam-intro/, with the stylesheet and the script that its pages load.
 
-    Each chapter has a module of its own, py/mam_intro/<its slug>.py.
+    Each chapter has a module of its own, py/mam_intro/<its slug>.py.  The addresses of the
+    excerpts that the edition took the place of are written too, each leading to its section.
     """
     mam_intro_chapter_page.write_shared_files()
     for slug in mam_intro_edition.CHAPTERS:
         chapter = importlib.import_module(f"mam_intro.{slug}")
         print(f"Generated {chapter.gen_html_file()}")
+    mam_intro_old_addresses.write_stubs(paths.repo_root() / "gh-pages")
 
 
 def cmd_gen_mam_intro(_args):

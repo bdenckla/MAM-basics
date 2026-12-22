@@ -283,6 +283,14 @@ Added 2026-12-22: a sixth page, `gh-pages/MAM-with-doc/misc/he_ws_intro_to_mam_q
 joined them on 2026-12-04. `py/author_misc/he_ws_intro_to_mam_qamats_qatan.py` writes it from `ch2`'s
 section on qamats qatan, and the page says that its English is AI-generated and awaits human review.
 
+Added 2026-12-22: Chapter 3 joined the edition, with a new translation of the two passages of `ch3`. The addresses
+of their two pages, `he_ws_intro_to_mam_gaya_text.html` and `missing_sections_torah.html`, now lead to the
+chapter's sections, and `py/author_misc/he_ws_intro_to_mam_gaya_text.py` is gone.
+The mistakes found in the chapter's Hebrew are [MAM-basics#410](https://github.com/bdenckla/MAM-basics/issues/410),
+which a session filed, unassigned, on Ben's word of that day: “Yes, file it, but leave it unassigned.” One section of
+the chapter, רשימת הדפים לעשרת הדברות, is not yet in English: it shows a table of Chapter 2's, and waits for that
+table's English.
+
 On 2026-11-22 the site index listed all five under "Excerpts from the Introduction to MAM". The
 gray-maqaf English was already in this repository's first commit, `d86e5779`, a history-free snapshot of
 an earlier repository, so its first author cannot be read here. Both of the first two pages'
