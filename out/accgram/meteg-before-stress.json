@@ -60142,6 +60142,18 @@
     "other_meteg_count": null
    },
    {
+    "bcv": "Da3:5",
+    "hebrew": "סוּמְפֹּ֣נְיָ֔א",
+    "transcription": "sum.pO.n^.!ya",
+    "qamats_variant": null,
+    "pattern": "AFR3",
+    "fine_pattern": "AFR3",
+    "accent_class": "disj",
+    "target_meteg": false,
+    "accent_on_target": null,
+    "other_meteg_count": null
+   },
+   {
     "bcv": "Da3:6",
     "hebrew": "בַּהּ־שַׁעֲתָ֣א",
     "transcription": "bah-sha.`8.!ta",
@@ -60157,6 +60169,18 @@
     "bcv": "Da3:10",
     "hebrew": "וְסוּפֹּ֣נְיָ֔ה",
     "transcription": "v^.sup.pO.n^.!ya",
+    "qamats_variant": null,
+    "pattern": "AFR3",
+    "fine_pattern": "AFR3",
+    "accent_class": "disj",
+    "target_meteg": false,
+    "accent_on_target": null,
+    "other_meteg_count": null
+   },
+   {
+    "bcv": "Da3:15",
+    "hebrew": "וְסוּמְפֹּ֨נְיָ֜ה",
+    "transcription": "v^.sum.pO.n^.!ya",
     "qamats_variant": null,
     "pattern": "AFR3",
     "fine_pattern": "AFR3",
@@ -72632,7 +72656,7 @@
    {
     "field": "fine_pattern",
     "value": "AFR3",
-    "count": 1656
+    "count": 1658
    },
    {
     "field": "fine_pattern",
@@ -72755,7 +72779,7 @@
     "cwg": 9,
     "csg": 577,
     "dwg": 25,
-    "dsg": 1045
+    "dsg": 1047
    },
    "AFR4": {
     "cwg": 3,
