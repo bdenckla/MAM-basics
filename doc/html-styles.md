@@ -137,7 +137,7 @@ text itself, such as an image renderer, takes the font from a MAM-basics checkou
 ## Caveats on AI-generated content
 
 Where a page carries a caveat that its AI-generated content has not been
-reviewed by a human, as `gh-pages/MAM-with-doc/misc/he_ws_intro_to_mam_gaya_text.html`
+reviewed by a human, as `gh-pages/MAM-with-doc/misc/he_ws_intro_to_mam_qamats_qatan.html`
 does in the box that `p.ai-caveat` in `py/mb_misc/styles_authored.css` draws, an
 index that links the page does not repeat the caveat beside the link. Ben,
 2026-11-11: "There is no need for this qualification at the index.html level;
@@ -164,6 +164,10 @@ builder, tables and view control. Each loads `document.css`, then the
 `py/main_authored.py gen-mam-intro` writes that sheet and a copy of the script beside
 the pages. A row there is one unit of the text, such as a paragraph or a list's item, so
 that the two sides stay level. Headings and the text's own tables stand across the page.
+The abstract's page, whose source is `py/mam_intro/abstract.py`, is the same, except that a
+section is one row where its two sides have different paragraphs or items.
+The edition's opening page, `index.html`, whose source is `py/mam_intro/contents_page.py`, has no view
+control: it loads only `document.css`, the edition's `style.css` and the arrow links' stylesheet.
 
 ## Regeneration and verification
 
