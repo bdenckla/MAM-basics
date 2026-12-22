@@ -105,14 +105,21 @@ _ABBREVIATIONS = {
 }
 _REFERENCE_RE = re.compile(r"(?P<book>.+) (?P<chapter>[0-9]+):(?P<verse>[0-9]+)")
 _HE_LABEL_RE = re.compile(
-    r"(?:(?P<book>.*[^ ]) )?\(?[א-ת]{1,3}(?:, ?| )[א-ת]{1,3}(?![א-ת])"
+    r"(?:(?P<book>.*[^ ]) )?\(?(?!פרק )[א-ת]{1,3}(?:, ?| )"
+    "(?:[א-ת]{1,3}(?![א-ת])|[0-9]+)"
 )
-# Names of weekly portions and of another passage that look like a chapter and a verse.
-_NAMES_OF_PASSAGES = frozenset(["לך לך", "כי תשא", "כי תצא", "עשרת בני המן"])
+# Names of weekly portions that look like a chapter and a verse.
+_NAMES_OF_PASSAGES = frozenset(["לך לך", "כי תשא", "כי תצא"])
 
 _HE_BOOKS = {mam_bknas_and_std_bknas.he_bk39_name(v): k for k, v in _BOOKS.items()}
-# The name of a verse's own page on Hebrew Wikisource, such as בראשית כב כ.
-HE_VERSE_PAGE = f"(?:{'|'.join(_HE_BOOKS)}) [א-ת]{{1,3}} [א-ת]{{1,3}}"
+# What a label gives for a book whole: its name, another spelling of it, or "the same".
+_HE_WHOLE_BOOKS = frozenset([*_HE_BOOKS, "ספר עזרא", "עבדיה", "ישיעהו", "שם"])
+# A short name, which may stand in parentheses after a whole one.
+_HE_SHORT_BOOK_RE = re.compile("(?:[א-ת ]+ \\()?[א-ת]{1,3}[\"״'׳][א-ת]?")
+_HE_POINT_RE = re.compile("[\N{HEBREW POINT SHEVA}-\N{HEBREW POINT METEG}]")
+# The name of a verse's own page on Hebrew Wikisource, such as בראשית כב כ, but not a chapter
+# of a Midrash, such as קהלת רבה ז.
+HE_VERSE_PAGE = f"(?:{'|'.join(_HE_BOOKS)}) (?!רבה )[א-ת]{{1,3}} [א-ת]{{1,3}}"
 # The books of which the introduction shows a whole verse: each one's file and name there.
 _MAM_SIMPLE = {"Ezra": ("Ezra-Neh.json", "Ezra")}
 _SOF_PASUQ = "\N{HEBREW PUNCTUATION SOF PASUQ}"
@@ -155,7 +162,9 @@ def label(reference, shown):
 
 
 def en_form(reference, shown=""):
-    """The form of an English link's label.  With no label, the link shows its reference."""
+    """The form of an English link's label, which may have bold in it.  With no label, the
+    link shows its reference."""
+    shown = _bare(shown)
     match = _match(reference)
     book, verse = match["book"], f"{match['chapter']}:{match['verse']}"
     if shown in ("", reference, f"{book} ({verse})"):
@@ -176,12 +185,22 @@ def en_form(reference, shown=""):
 def he_form(label_text):
     """The form of a Hebrew link's label, such as מל"ב טו,טו or יז,יב, or None for a label that
     is no reference to a verse, such as the name of a weekly portion."""
+    label_text = _bare(label_text)
     match = _HE_LABEL_RE.match(label_text)
     if match is None or label_text in _NAMES_OF_PASSAGES:
         return None
     if match["book"] is None:
         return "no book"
-    return "abbreviated" if re.search("[\"״'׳]", match["book"]) else "whole"
+    if _HE_POINT_RE.sub("", match["book"]) in _HE_WHOLE_BOOKS:
+        return "whole"
+    return "abbreviated" if _HE_SHORT_BOOK_RE.fullmatch(match["book"]) else None
+
+
+def _bare(label_text):
+    """A label without its bold and without parentheses around the whole of it."""
+    label_text = label_text.replace("'''", "")
+    match = re.fullmatch(r"\(([^()]+)\)", label_text)
+    return match[1] if match and " " in match[1] else label_text
 
 
 def _match(reference):
