@@ -15,7 +15,8 @@ HOW A SIGLUM IS FOUND.  The Hebrew text is Avi Kadish's and marks none of its si
 module finds them by their spelling, on both sides alike:
 
 * an abbreviation with gershayim in it, such as כתי״ל or מ״ק-ל, wherever it stands, after a
-  Hebrew prefix or not (gershayim.py has already put the gershayim in);
+  Hebrew prefix or not (gershayim.py has already put the gershayim in), but not מ״ג before
+  the name of a press other than Venice's, where it means any edition of its kind;
 * a letter, such as ל, or a letter with a number or a suffix, such as ש1 or ל-קרי, only in the
   notation of the variants: before an equals sign, with or without the signs ?, ! and *; in a
   list of sigla before one; or after one;
@@ -188,7 +189,7 @@ _LETTER = f"(?:{_alternation(_LETTER_SIGLA)})"
 _SIGNS = "[?!*]*"
 _ABBREVIATION_RE = re.compile(
     f'(?<![א-ת"״-])[ובהכלמש]{{0,3}}(?P<siglum>{_alternation(_ABBREVIATIONS)})'
-    '(?![א-ת0-9"״-])'
+    '(?![א-ת0-9"״-])(?!(?<=מ״ג) דפוס (?!ונציה))'
 )
 # A letter, or a list of them, before an equals sign.  One item of the Hebrew has its opening
 # bracket before the equals sign, not after it.
