@@ -145,7 +145,7 @@ _ACCENT_NAMES = {
     ha.ATN: "etnaḥta",
     ha.ATN_H: "atnaḥ hafukh",
     ha.YBY: "yeraḥ ben yomo",
-    ha.ILU: "iluy",
+    ha.ILU: "illuy",
     ha.OLE: "ole",
     ha.DEX: "deḥi",
     ha.GER_M: "geresh muqdam",

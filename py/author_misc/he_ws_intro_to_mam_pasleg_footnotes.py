@@ -562,7 +562,7 @@ FTNT_25_H = [
 ]
 FTNT_25_E = [
     "On the vertical line of the word לַמְנַצֵּ֬חַ ׀",
-    " with the illuy accent see Breuer, Ta'amei HaMiqra, 14.3,",
+    " with the $illuy accent see Breuer, Ta'amei HaMiqra, 14.3,",
     " end of p. 321.",
     " A $paseq vertical line in the Aleppo Codex",
     " that is not listed in Ginsburg's $paseq list",

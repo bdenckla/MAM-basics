@@ -149,9 +149,9 @@ _Y_030_E_1A = [
     ["... One has to distinguish, for example,"],
     [" between the different conjunctive accents"],
     [" found in $legarmeh words in the poetic books."],
-    [" You will find there $mahapakh, $iluy, and also $merkha."],
+    [" You will find there $mahapakh, $illuy, and also $merkha."],
     [" But these ", _ait("three"), " are not all the same."],
-    [" $Mahapakh and $iluy ", _ait("have the following features"), ":"],
+    [" $Mahapakh and $illuy ", _ait("have the following features"), ":"],
 ]
 _Y_030_E_1B = [
     [_ait("In $legarmeh words, they"), " are found only on"],
