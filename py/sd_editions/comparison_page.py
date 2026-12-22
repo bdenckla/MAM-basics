@@ -2,8 +2,8 @@
 
 The table in gh-pages/sheva-dagesh-editions/index.html groups the compared sites by atom
 and edition. Each site gives the sidecar's mark or MAM's data's qamats, the edition's
-mark and the outcome. The controls search, filter and sort the rows, set the Hebrew's
-size, and show the scan crops. The page's address can set each control. Beside it,
+mark and the outcome. The controls search and filter the rows and show the scan crops.
+The page's address can set each control. Beside it,
 qamats-variants.html shows the letters where the
 variants of MAM's qamats template differ in the compared shewa (render_qamats_variants).  The
 pages read only the public extract beside them, sites.json, and the crops in img/, both of
@@ -326,7 +326,7 @@ _CREDITS = {
 # check looked at.
 _MARKS = {"shewa": "shewa", "dagesh": "dagesh", "qamats": "qamats"}
 _OVERLAP_EDITIONS = {"koren", "simanim-tanakh"}
-_OVERLAP_CHOICE = ("koren-simanim-tanakh", "Koren and the Simanim Tanakh both differ")
+_OVERLAP_CHOICE = ("koren-simanim-tanakh", "Kor and SimTan both differ")
 # A mark, as the sidecar, MAM's data or the edition has it, in prose.
 _MARK_NAMES = {
     "vocal": "vocal shewa",
@@ -641,15 +641,14 @@ _PLACEMENTS = {*_CROP_NOTES, *_NO_CROP_NOTES, _BY_REVIEW}
 # The outcomes whose sites have no crop: agreement in the same notation.
 _NO_CROP = ("agrees, same notation", "agrees")
 _CANNOT_FIND = "Codex cannot find the letter"
-_VARIKA_ALL = "Any MAM varika status"
 _VARIKA = {
-    True: ("with", "MAM has a varika"),
-    False: ("without", "MAM has no varika"),
+    True: ("with", "with varika"),
+    False: ("without", "sans varika"),
 }
 # The Weinberg menu filters by whether the site has an annotation of Weinberg's article.
 _WEINBERG = {
-    True: ("with", "With annotation"),
-    False: ("without", "Sans annotation"),
+    True: ("with", "with Weinberg"),
+    False: ("without", "sans Weinberg"),
 }
 _WEINBERG_CITED = "Weinberg 1968, "
 _WEINBERG_PATH = "masorah-books/books/weinberg1968/weinberg1968.md"
@@ -685,13 +684,6 @@ _FIG_STYLE = f"""<style>
 # The settings of the page's address that are not menus: each one's value, which
 # controls.js knows, and what it does.
 _SWITCHES = {"images": ("show", "shows the crops, as Show images does")}
-# The Sort menu: its values, which controls.js knows, and their labels.
-_SORTS = {
-    "verse": "Verse",
-    "edition": "Edition, then verse",
-    "outcome": "Outcome, then verse",
-    "letters": "Atom’s letters, then verse",
-}
 _LETTERS_RE = re.compile("[\N{HEBREW LETTER ALEF}-\N{HEBREW LETTER TAV}]")
 
 
@@ -1324,9 +1316,8 @@ def crop_on_agreement(site):
     )
 
 
-def _row(group, order, accented):
+def _row(group, accented):
     site = group[0]
-    letters = escape(_letters(site["word"]), quote=True)
     stacked = "".join(_edition_site(s, i) for i, s in enumerate(group))
     outcomes = []
     for index, s in enumerate(group):
@@ -1341,25 +1332,29 @@ def _row(group, order, accented):
         [s for s in group if "evidence" not in s or s.get("preceding_qamats")], accented
     )
     return (
-        f'<tr data-order="{order}" data-letters="{letters}">'
+        "<tr>"
         f'<td class="stacked" dir="rtl">{stacked}{mam}</td>'
         f'{_verse_cell(group)}<td class="outcome">{"".join(outcomes)}</td></tr>'
     )
 
 
-def _option(value, label, count):
-    """A menu choice showing its count of sites; controls.js recounts it from data-label
-    for the other menus' choices, as the stress-helper study's controls do."""
+def _option(value, label, count=None):
+    """A menu choice, with data-label if controls.js should display a site count."""
     label = escape(label)
+    if count is None:
+        return f'<option value="{value}">{label}</option>'
     return f'<option value="{value}" data-label="{label}">{label} ({count})</option>'
 
 
 def _menu(name, label, all_label, choices, sites, field):
+    options = [("", all_label), *choices]
+    if name in ("varika", "weinberg"):
+        content = "".join(_option(value, text) for value, text in options)
+        return f'<select id="{name}" aria-label="{label}">{content}</select>'
     counts = Counter(field(site) for site in sites)
-    options = [_option("", all_label, len(sites))]
-    options += [_option(value, text, counts[value]) for value, text in choices]
-    content = "".join(options)
-    if name in ("edition", "varika"):
+    counts[""] = len(sites)
+    content = "".join(_option(value, text, counts[value]) for value, text in options)
+    if name == "edition":
         return f'<select id="{name}" aria-label="{label}">{content}</select>'
     return f'<label>{label} <select id="{name}">{content}</select></label>'
 
@@ -1425,7 +1420,7 @@ def _menu_specs(show_unchecked=False):
         (
             "varika",
             "MAM varika",
-            _VARIKA_ALL,
+            "wos varika",
             list(_VARIKA.values()),
             lambda s: _VARIKA[s["varika"]][0],
         ),
@@ -1453,7 +1448,7 @@ def _menu_specs(show_unchecked=False):
         (
             "weinberg",
             "Weinberg",
-            "wos annotation",
+            "wos Weinberg",
             list(_WEINBERG.values()),
             lambda s: _WEINBERG[s["weinberg_1968"] is not None][0],
         ),
@@ -1465,15 +1460,10 @@ def _controls(sites, show_unchecked):
         _menu(name, label, all_label, choices, sites, field)
         for name, label, all_label, choices, field in _menu_specs(show_unchecked)
     )
-    sorts = "".join(
-        f'<option value="{value}">{escape(label)}</option>'
-        for value, label in _SORTS.items()
-    )
     return f"""<div class="controls">
 <label>Search <input id="find" type="search" placeholder="Verse or Hebrew"></label>
 {chr(10).join(menus)}
 <button id="reset-filters" type="button">Reset filters</button>
-<label>Sort <select id="sort">{sorts}</select></label>
 <button id="toggle-images" type="button" aria-controls="observations" aria-expanded="false">Show images</button>
 <a href="{_VARIANTS_FNAME}">Results page: the qamats template’s variants</a>
 <output id="visible" aria-live="polite"></output>
@@ -1663,10 +1653,9 @@ check. Where both the mark and MAM variant can be compared, a Codex scan check c
 an agreement or difference. The summary counts these checked comparisons.</p>
 <p>“{generic_dagesh}” means Codex saw a dagesh in Koren, which prints one size for both
 kinds of dagesh.{unchecked}</p>
-<p>In the Overlap menu, “{escape(_OVERLAP_CHOICE[1])}” selects sites where both editions
-differ from MAM at the same mark on the same letter of the same atom and variant. Each
-edition’s observation counts as one site. Under “All editions”, a pair contributes two
-sites.</p>
+<p>The Overlap menu can select sites where Koren and the Simanim Tanakh both differ from
+MAM at the same mark on the same letter of the same atom and variant. Each edition’s
+observation counts as one site. Under “All editions”, a pair contributes two sites.</p>
 <p>In the observation line, muted letters from MAM’s atom provide alignment. The highlighted
 letter carries the observed mark. A vocal shewa, a dagesh ḥazaq or a ḥataf appears
 as its point. A resting shewa, a dagesh qal or an absent mark leaves the letter bare, with
@@ -1740,7 +1729,7 @@ A red bar above a crop marks the site’s letter. Koren’s marginal qere crops 
 and enlarged to approximate the body type.</p>
 <p>The <a href="{_SITE}/{SUBSETS_DIRECTORY}/shewa-before-dagesh-qal.html">static page of
 shewa sites before a dagesh qal</a> shows the sites discussed in MAM-basics #400.</p>
-<p>The Weinberg menu picks the {annotated} sites that cite Werner Weinberg’s “The Qamāṣ
+<p>“with Weinberg” selects the {annotated} sites that cite Werner Weinberg’s “The Qamāṣ
 Qāṭān Structures”, <i>Journal of Biblical Literature</i> 87 (1968), pp. 151–165, where MAM’s
 documentation note at the atom does not cite it. The transcription is in MAM-private,
 <code>{_WEINBERG_PATH}</code>.</p>
@@ -1750,25 +1739,30 @@ documentation note at the atom does not cite it. The transcription is in MAM-pri
 def _address(show_unchecked):
     """The page's address can set each control: the names and values it takes."""
 
-    def setting(name, what, values):
-        listed = "; ".join(
-            f"<code>{value}</code> for “{escape(label)}”" for value, label in values
-        )
-        return f"<li><code>{name}</code>, {what}: {listed}</li>"
+    def setting(name, label, choices):
+        if name == "overlap":
+            listed = (
+                f"<code>{_OVERLAP_CHOICE[0]}</code> for sites where "
+                "Koren and the Simanim Tanakh both differ"
+            )
+        else:
+            listed = "; ".join(
+                f"<code>{value}</code> for “{escape(text)}”" for value, text in choices
+            )
+        return f"<li><code>{name}</code>, {label} menu: {listed}</li>"
 
     items = [
-        setting(name, f"{label} menu", choices)
+        setting(name, label, choices)
         for name, label, _, choices, _ in _menu_specs(show_unchecked)
     ]
-    items.append(setting("sort", "the Sort menu", _SORTS.items()))
     items.append("<li><code>find</code>, the search box: any text</li>")
     items += [
         f"<li><code>{name}</code>: <code>{value}</code>, which {escape(what)}</li>"
         for name, (value, what) in _SWITCHES.items()
     ]
     example = "?mark=shewa&images=show"
-    return f"""<p>Copy the page’s address to share your filters, search, sort order and
-image setting. For example, <a href="{escape(example, quote=True)}">{escape(example)}</a>
+    return f"""<p>Copy the page’s address to share your filters, search and image setting.
+For example, <a href="{escape(example, quote=True)}">{escape(example)}</a>
 shows the shewa sites with their crops. An unrecognized name or value shows an error in
 place of the count of sites.</p>
 <ul>
@@ -1776,7 +1770,8 @@ place of the count of sites.</p>
 </ul>
 <p>Older links with <code>outcome=agrees</code> select “Agrees, same notation” for dagesh.
 Links with <code>columns=all</code> show the current table with all three columns. Links
-that used the Next letter filter still apply their other settings.</p>"""
+that used the Next letter filter still apply their other settings. Links with a saved
+sort order show rows in verse order.</p>"""
 
 
 def _credits(site_root, editions):
@@ -1906,8 +1901,7 @@ def _document(sites, companions, accented, generated_comment):
         key = paired_observations.atom_address(site)
         groups[key].append(site)
     body = "\n".join(
-        _row(sorted(group, key=_paired_order), n, accented)
-        for n, group in enumerate(groups.values())
+        _row(sorted(group, key=_paired_order), accented) for group in groups.values()
     )
     return f"""<!doctype html>
 <!-- {escape(generated_comment)} -->

@@ -63,7 +63,9 @@ function recount(menu) {
         const count = option.value
             ? pool.filter(site => menu.valueAt(site) === option.value).length
             : pool.length;
-        option.textContent = `${option.dataset.label} (${count})`;
+        if (option.dataset.label !== undefined) {
+            option.textContent = `${option.dataset.label} (${count})`;
+        }
         option.disabled = option.value !== "" && count === 0;
     }
 }
@@ -85,7 +87,6 @@ function filter() {
 function choose() {
     for (const menu of menus) recount(menu);
     filter();
-    sortRows();
 }
 input.addEventListener("input", () => {
     filter();
@@ -108,42 +109,6 @@ document.querySelector("#reset-filters").addEventListener("click", () => {
     updateAddress();
 });
 
-// The Sort menu orders the rows by one key and then by verse, the extract's order.
-function rank(key) {
-    const values = Array.from(document.querySelector("#" + key).options, o => o.value);
-    return site => values.indexOf(site.dataset[key]);
-}
-const outcomeRank = rank("outcome");
-const editionRank = rank("edition");
-function matchingRank(row, rankSite) {
-    const sites = rowSites.get(row);
-    const matching = sites.filter(site => passes(site, null));
-    return Math.min(...(matching.length ? matching : sites).map(rankSite));
-}
-const sortKeys = {
-    verse: () => 0,
-    edition: row => matchingRank(row, editionRank),
-    outcome: row => matchingRank(row, outcomeRank),
-    letters: row => row.dataset.letters,
-};
-const sort = document.querySelector("#sort");
-function sortRows() {
-    const key = sortKeys[sort.value];
-    const order = row => Number(row.dataset.order);
-    const ranks = new Map(rows.map(row => [row, key(row)]));
-    const sorted = rows.slice().sort((a, b) => {
-        const ka = ranks.get(a), kb = ranks.get(b);
-        if (ka < kb) return -1;
-        if (ka > kb) return 1;
-        return order(a) - order(b);
-    });
-    body.append(...sorted);
-}
-sort.addEventListener("change", () => {
-    sortRows();
-    updateAddress();
-});
-
 function updateAddress() {
     const address = new URL(location.href);
     const settings = address.searchParams;
@@ -156,7 +121,7 @@ function updateAddress() {
     }
     if (!retiredNext) settings.delete("next");
     set("find", input.value.trim());
-    set("sort", sort.value === "verse" ? "" : sort.value);
+    settings.delete("sort");
     set("images", toggle.getAttribute("aria-expanded") === "true" ? "show" : "");
     if (address.href !== location.href) history.replaceState(history.state, "", address);
 }
@@ -166,7 +131,6 @@ function updateAddress() {
 // names and values.  A name or value not listed stops here, with a message in place of
 // the count of sites, rather than show a view that the link did not ask for.
 const selects = new Map(menus.map(menu => [menu.key, menu.select]));
-selects.set("sort", sort);
 for (const [name, value] of new URLSearchParams(location.search)) {
     const select = selects.get(name);
     const choice = name === "outcome" && value === "agrees" ? "same" : value;
@@ -179,6 +143,8 @@ for (const [name, value] of new URLSearchParams(location.search)) {
         showImages(true);
     } else if (name === "columns" && value === "all") {
         continue; // All remaining columns are always visible.
+    } else if (name === "sort" && ["verse", "edition", "outcome", "letters"].includes(value)) {
+        continue; // Keep the rendered verse order for older links.
     } else if (name === "next" && ["dagesh-qal", "no-dagesh-qal"].includes(value)) {
         retiredNext = true;
     } else {
