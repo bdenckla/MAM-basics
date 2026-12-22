@@ -128,7 +128,10 @@ _ABBREVIATION_RE = re.compile(
 _LIST_RE = re.compile(
     f'(?<![א-ת0-9"״-]){_LETTER}{_SIGNS}(?:,{_LETTER}{_SIGNS})*(?=\\[?=)'
 )
-_AFTER_RE = re.compile(f'(?<=\\]=){_LETTER}(?![א-ת0-9"״\\[=-])')
+# Not the first letter of a pointed word, which has a mark after it.
+_AFTER_RE = re.compile(
+    f'(?<=\\]=){_LETTER}(?![א-ת0-9"״\\[=-]|[\N{HEBREW ACCENT ETNAHTA}-\N{HEBREW POINT QAMATS QATAN}])'
+)
 _PARENTHESIZED_RE = re.compile(f"(?<= \\()(?![אבד]\\)){_LETTER}(?=\\)(?![א-ת]))")
 _LONG_LIST_RE = re.compile(
     f'(?<![א-ת0-9"״-]){_LETTER}(?:, ?{_LETTER}){{2,}}(?![א-ת0-9"״=-])'
@@ -150,9 +153,9 @@ def split(text):
                 spans.append((start + letter.start(), start + letter.end()))
     for pattern in (_AFTER_RE, _PARENTHESIZED_RE):
         spans.extend(m.span() for m in pattern.finditer(text))
-    if text in _LETTER_SIGLA and "-" not in text and text != "ו":
+    if text in _LETTER_SIGLA and "-" not in text and text != "ו" and not spans:
         # A letter alone in its element, as the bold ד of a quotation from Breuer is.
-        spans.append((0, 1))
+        spans.append((0, len(text)))
     parts = []
     end = 0
     for start, stop in sorted(set(spans)):
