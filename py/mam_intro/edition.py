@@ -111,7 +111,11 @@ class Edition:
             for pair in self.pairs(slug):
                 if pair.english is not None:
                     where = f"{slug}, {pair.english.id}"
-                    found.extend(f"{where}: {x}" for x in self._disagreements(pair))
+                    may_translate = slug in _TRANSLATES_POINTED_HEBREW
+                    found.extend(
+                        f"{where}: {x}"
+                        for x in self._disagreements(pair, may_translate)
+                    )
         for slug, text in self.english.items():
             for number, line in enumerate(text.split("\n"), 1):
                 if not uni_denorm.has_std_mark_order(line):
@@ -120,7 +124,7 @@ class Edition:
                     )
         return found
 
-    def _disagreements(self, pair):
+    def _disagreements(self, pair, may_translate=False):
         english = self.units(pair.english, "en")
         hebrew = self.units(pair.followed, "followed")
         shapes = [[_shape(unit) for unit in units] for units in (english, hebrew)]
@@ -131,13 +135,18 @@ class Edition:
             if shapes[0][number - 1] != shapes[1][number - 1]:
                 yield f"unit {number}: {shapes[0][number - 1]} for {shapes[1][number - 1]}"
                 continue
-            for words in markup.corrected_hebrew(en_unit):
-                if words not in markup.all_text(he_unit):
+            corrected = markup.corrected_hebrew(en_unit)
+            he_text = _with_plain_spaces(markup.all_text(he_unit))
+            for words in corrected:
+                if _with_plain_spaces(words) not in he_text:
                     yield (
                         f"unit {number}: the English corrects {words!r}, which the"
                         " Hebrew does not have"
                     )
-            en_facts, he_facts = _facts(en_unit, "en"), _facts(he_unit, "he")
+            en_facts = _facts(en_unit, "en", corrected)
+            he_facts = _facts(he_unit, "he", corrected)
+            if may_translate:
+                _allow_translated(en_facts, he_facts)
             for what, en_fact in en_facts.items():
                 if en_fact != he_facts[what]:
                     only_en, only_he = (
@@ -214,6 +223,22 @@ def _aligned(english, followed, hebrew):
     return result
 
 
+# Chapters that quote the Sages and the medieval writers in pointed Hebrew.  Their English may
+# translate it and not show it, but it must still show every word that has an accent, since
+# such a word is the Bible's.
+_TRANSLATES_POINTED_HEBREW = frozenset(["ch1", "appendices"])
+_ACCENT_RE = re.compile("[\N{HEBREW ACCENT ETNAHTA}-\N{HEBREW ACCENT ZINOR}]")
+
+
+def _allow_translated(en_facts, he_facts):
+    """Take the words with no accent that only the Hebrew has out of its facts."""
+    shown, there = en_facts["pointed forms"], he_facts["pointed forms"]
+    for word in list(there):
+        if not _ACCENT_RE.search(word):
+            there[word] = min(there[word], shown[word])
+    en_facts["pointed forms"], he_facts["pointed forms"] = +shown, +there
+
+
 def _shape(unit):
     """What a unit and its translation must have alike."""
     rows = [
@@ -225,31 +250,39 @@ def _shape(unit):
 
 
 _LINK_RE = re.compile(r"\[\[([^\[\]|]+)(?:\||\]\])")
-_SOURCE_RE = re.compile(r"\{\{source\|([^{}|]+)(\|)?")
+_SOURCE_RE = re.compile(r"\{\{source\|([^{}|]+)(?:\|([^{}|]*))?")
 _ADDRESS_RE = re.compile(r"(?<!:)(https?://[^ \[\]<>{}|]+)")
 _NOTE_RE = {"he": re.compile(r"\{\{הערה\||<ref\b"), "en": re.compile(r"<ref\b")}
+# A link to a verse with its label, or with none, where it shows the name of the verse's page.
 _HE_VERSE_RE = re.compile(
-    rf"\[\[(?:[^\[\]|]+/טעמים(?:#[^\[\]|]*)?|{verse_refs.HE_VERSE_PAGE})\|([^\[\]]+)\]\]"
+    rf"\[\[(?:(?:[^\[\]|]+/טעמים(?:#[^\[\]|]*)?|{verse_refs.HE_VERSE_PAGE})\|"
+    rf"(?P<label>[^\[\]]+)|(?P<page>{verse_refs.HE_VERSE_PAGE}))\]\]"
 )
 _EN_VERSE_RE = re.compile(r"\{\{v\|([^{}|]+)(?:\|([^{}|]+))?\}\}")
 
 
-def _facts(unit, side):
+def _facts(unit, side, corrected=()):
     """What a unit and its translation must have the same of, as counters.
 
     The two sides write a link to a verse differently, so what is compared is whether it
     gives the book whole, abbreviated or not at all.  A link to a verse's page whose label is
     no reference, such as a weekly portion's name, is the same link on both sides.
+
+    corrected has the words of the Hebrew that the unit's English corrects.  A source that is
+    among them has another target in the English, so it counts by those words on both sides.
     """
     text = markup.all_text(unit)
     if side == "he":
-        labels = _HE_VERSE_RE.findall(text)
+        labels = map(_he_verse_label, _HE_VERSE_RE.finditer(text))
         verses = [form for form in map(verse_refs.he_form, labels) if form]
         links = _LINK_RE.findall(_HE_VERSE_RE.sub(_unless_a_reference, text))
     else:
         verses = _en_verse_forms(text)
         links = _LINK_RE.findall(text)
-    sources = [target if bar else "" for target, bar in _SOURCE_RE.findall(text)]
+    sources = [
+        label if label in corrected else target if label else ""
+        for target, label in _SOURCE_RE.findall(_with_corrected_sources(text))
+    ]
     return {
         "sources in parentheses": collections.Counter(sources),
         "pointed forms": collections.Counter(markup.pointed_forms(unit)),
@@ -261,8 +294,25 @@ def _facts(unit, side):
     }
 
 
+def _with_plain_spaces(text):
+    """text with each no-break space plain, since the Hebrew has either one before a paseq."""
+    return text.replace("\N{NO-BREAK SPACE}", " ")
+
+
+def _with_corrected_sources(text):
+    """The English with the words of the Hebrew in place of each source that corrects them."""
+    for english, hebrew in markup.corrections(text):
+        if english.startswith("{{source|"):
+            text = text.replace(english, "{{source|%s|%s}}" % (hebrew, hebrew))
+    return text
+
+
+def _he_verse_label(match):
+    return match["label"] or match["page"]
+
+
 def _unless_a_reference(match):
-    return "" if verse_refs.he_form(match[1]) else match[0]
+    return "" if verse_refs.he_form(_he_verse_label(match)) else match[0]
 
 
 def _en_verse_forms(text):
