@@ -74,6 +74,7 @@ _MANUSCRIPTS = {
         "St. Petersburg EVR II B 59 (Torah)",
     ),
     "ט3": ("כתב־יד טביליסי 3 (תורה)", "Tbilisi 3 (Torah)"),
+    "ק2": ("כתב־יד קהיר 27 (נביאים ראשונים)", "Cairo 27 (Former Prophets)"),
     "ק25": ("כתב־יד קהיר 25 (נביאים אחרונים)", "Cairo 25 (Latter Prophets)"),
     "ל13": (
         "כתב־יד סנקט פטרבורג, פירקוביץ' II 34",
@@ -123,7 +124,7 @@ _TESTIMONIES = {
     ),
     "א(ר)": (
         "נוסח הכתר לפי רשימותיו של משה דוד קאסוטו",
-        "the Aleppo Codex according to M. D. Cassuto’s lists",
+        "the Aleppo Codex according to M. D. Cassuto’s notes",
     ),
 }
 _LETTER_SIGLA = {
