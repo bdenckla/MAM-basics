@@ -11,7 +11,7 @@ English abstracts side by side, from the two mirrors, as `py/mam_intro/abstract.
 [`doc/PLAN-english-intro.md`](../../doc/PLAN-english-intro.md)
 records Ben's decisions on the edition, of 2026-12-22, and
 [`doc/english-translation-decisions.md`](../../doc/english-translation-decisions.md) his policies for
-its terms, sigla, abbreviations and references to verses. The edition has Chapter 4 so far. Its text is in three places:
+its terms, sigla, abbreviations and references to verses. The edition has Chapters 3 and 4 so far. Its text is in three places:
 
 | Files | What they hold | Who changes them |
 |---|---|---|
@@ -19,8 +19,8 @@ its terms, sigla, abbreviations and references to verses. The edition has Chapte
 | `hebrew-followed/*.mediawiki` | the Hebrew that the English follows, copied from the mirror | `mam-intro-mark-current`, apart from the hand changes listed under “Bringing a section up to date” |
 | [`in/mam-ws-intro/`](../mam-ws-intro/README.md) | the mirror, which has the current Hebrew | the refresh from Hebrew Wikisource |
 
-In both folders here, `ch4.mediawiki` is the whole chapter. `ch5.mediawiki` holds only the three
-passages of Chapter 5 that Chapter 4 shows. The two folders must have the same files.
+In both folders here, `ch3.mediawiki` and `ch4.mediawiki` are whole chapters. `ch5.mediawiki` holds only
+the passages of Chapter 5 that Chapters 3 and 4 show. The two folders must have the same files.
 
 `hebrew-followed/` copies the mirror's bytes, so, like the mirror, it is exempt from the rule of MAM's
 mark order, and its line-final blanks stay. Never repair or normalize it.
@@ -258,8 +258,8 @@ already there. Copy the Hebrew from the mirror unchanged:
    the list at the end of the chapter's page explains, and `_SIGN_TEXTS` there explains each one. Correct
    the chapter's own if its text uses them otherwise.
 3. If the chapter's English takes in an excerpt that this site translated earlier, make the excerpt's old
-   address lead to the section, and take the excerpt off `EXCERPTS` in `py/mam_intro/contents_page.py`.
-   `py/tests/test_site_index_links.py` fails if the excerpt is left there.
+   address lead to the section, in `py/mam_intro/old_addresses.py`, and take the excerpt off `EXCERPTS`
+   in `py/mam_intro/contents_page.py`. `py/tests/test_site_index_links.py` fails if the excerpt is left there.
 4. Generate the pages, as above. The site's index does not change.
 
 A chapter may join a few sections at a time. Put only the sections that have English into the two
