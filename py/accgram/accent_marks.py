@@ -49,7 +49,7 @@ from mb_cmn import hebrew_punctuation as hpu
 # the single source of truth).  Here we only alias them to the descriptive
 # spellings the scanners use; the trailing comment is the legacy M-C 2-digit code.
 
-ATNAX = ha.ATN  # etnaxta             (M-C 92)
+ATNAX = ha.ATN  # atnax               (M-C 92)
 SEGOLTA = ha.SEG_A  # segol (accent)      (01)
 SHALSHELET = ha.SHA  # shalshelet          (65)
 ZAQEF_QATAN = ha.ZAQ_Q  # zaqef qatan         (80)

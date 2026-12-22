@@ -15,7 +15,7 @@ strand wants an accent UXLC omitted, a note in lieu of inventing one**:
     intimately-tracking **punctuation** (a maqaf / sof-pasuq /
     legarmeh that goes only with that strand — so a sof-pasuq is *suppressed*
     when its silluq is, and never lands on a word whose last accent is e.g.
-    etnaḥta), and — where the two strands each mark one letter — the other
+    atnaḥ), and — where the two strands each mark one letter — the other
     strand's **vowel** (a QUPO word's patax vs. qamats) or **rafe/dagesh**. The
     cluster is replaced *by name at its exact site* (``str.replace(cluster,
     resolution, 1)``), so a mark that recurs elsewhere in the word as a *shared*
@@ -42,7 +42,7 @@ strand wants an accent UXLC omitted, a note in lieu of inventing one**:
     **note** instead. This is the sharpened §7.7 departure from the wlc-utils
     *detangler*, which (being a grammar-checker) *supplies* the missing accent from
     MAM so its strand parses. The Decalogue cases: Deut 5:6 (elyon's tipeḥa on אנכי
-    + etnaḥta on אלהיך), 5:13 (taḥton's pashta on ימים), 5:17 (elyon's silluq on
+    + atnaḥ on אלהיך), 5:13 (taḥton's pashta on ימים), 5:17 (elyon's silluq on
     תרצח — UXLC has the sof-pasuq but not its silluq).
 
 No letter is changed and no *shared* mark removed (a mark both strands keep
@@ -88,7 +88,7 @@ from clc.clc_dual_cant_oracle import (
 _LC_CORROBORATED = {
     ("Exodus", 20, 3, "taḥton", "merkha"),
     ("Deuter", 5, 6, "elyon", "tipeḥa"),
-    ("Deuter", 5, 6, "elyon", "etnaḥta"),
+    ("Deuter", 5, 6, "elyon", "atnaḥ"),
     ("Deuter", 5, 17, "elyon", "silluq"),
 }
 
@@ -116,7 +116,7 @@ _HAS_LONG_NOTE = {
     ("Deuter", 5, 7, "elyon", "meteg"),
     ("Exodus", 20, 3, "taḥton", "merkha"),
     ("Deuter", 5, 6, "elyon", "tipeḥa"),
-    ("Deuter", 5, 6, "elyon", "etnaḥta"),
+    ("Deuter", 5, 6, "elyon", "atnaḥ"),
     ("Deuter", 5, 17, "elyon", "silluq"),
     (
         "Deuter",

@@ -21,7 +21,7 @@ _SHORT_NAMES = {
     "\N{SPACE}": "space",  # 0020
     "\N{COMBINING GRAPHEME JOINER}": "combining-grapheme-joiner",  # 034f
     "\N{ZERO WIDTH JOINER}": "zero-width-joiner",  # 200d
-    ha.ATN: "etnaḥta",  # 0591
+    ha.ATN: "atnaḥ",  # 0591
     "\N{HEBREW ACCENT SEGOL}": "segol-accent",  # 0592
     "\N{HEBREW ACCENT SHALSHELET}": "shalshelet",  # 0593
     "\N{HEBREW ACCENT ZAQEF QATAN}": "zaqef-qatan",  # 0594

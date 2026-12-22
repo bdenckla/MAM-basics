@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from accgram.prose_ob_notes_shared import (
     BHS_TRANSCRIBES,
-    ETNAXTA,
+    ATNAX,
     MUNAX,
     NO_ACCENT,
     TIPEXA,
@@ -13,7 +13,7 @@ from accgram.prose_ob_notes_shared import (
 BY_REF: dict[str, dict[str, object]] = {
     "2c 22:12": {
         "st-source": "bhs",
-        "st-summary": f"BHS transcribes an {ETNAXTA} as a {TIPEXA}.",
+        "st-summary": f"BHS transcribes an {ATNAX} as a {TIPEXA}.",
         "wlc_focus": "שנ֖ים",
         "uxlc_change": "2024.04.01/2023.09.16-12",
         "comment": "See the image in the UXLC change to which we link above.",

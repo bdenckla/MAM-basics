@@ -101,7 +101,7 @@ _ROMANIZED = {
     for key, term in {
         "taxton": "taḥton",
         "elyon": "elyon",
-        "etnaxta": "etnaḥta",
+        "atnax": "atnaḥ",
         "sof_pasuq": "sof pasuq",
         "petuxah": "petuḥah",
         "setumah": "setumah",
@@ -168,7 +168,7 @@ fail to be a chanted verse — BHS simply does.
 BHS splits the chanted verse that MAM calls Num. 26:1 into
 a 25:19 span (a cv-label that does not exist in MAM)
 and a 26:1 span.
-BHS 26:1 starts right after an {etnaxta}.</p>
+BHS 26:1 starts right after an {atnax}.</p>
 
 <h2>The Decalogues: background</h2>
 
@@ -259,11 +259,11 @@ four {elyon} verses each containing only a "quarter" of a {taxton} verse.
 
 {late_table}
 
-<h2>Num. 25/26: a break at an {etnaxta}, not a {sof_pasuq}</h2>
+<h2>Num. 25/26: a break at an {atnax}, not a {sof_pasuq}</h2>
 
 <p>Here there is only one cantillation,
 and BHS starts a numbered verse in the middle of a chanted verse,
-right after an {etnaxta}.</p>
+right after an {atnax}.</p>
 
 <p>MAM keeps Num. 26:1 as a single chanted verse with a
 mid-verse paragraph break inside it
@@ -279,15 +279,15 @@ Both lines are part of a single chanted verse.</p>
 </blockquote>
 
 <p>The chanted verse ends, as always, at {sof_pasuq} (<span lang="hbo">{num_seg1_last}</span>).
-The word before the break, <span lang="hbo">{num_seg0_last}</span>, has only {etnaxta} —
+The word before the break, <span lang="hbo">{num_seg0_last}</span>, has only {atnax} —
 the strongest mid-verse disjunctive, but not a verse-ending accent.
 BHS further emphasizes that break by
 making its 25:19 end at <span lang="hbo">{num_seg0_last}</span> —
-on an {etnaxta}, <strong>not</strong> a {sof_pasuq}.
+on an {atnax}, <strong>not</strong> a {sof_pasuq}.
 So BHS's 25:19 is not a chanted verse.</p>
 
 <p>Why did BHS choose to start a numbered verse (and a chapter!) here?
-The {etnaxta} and its accompanying פסקא באמצע פסוק already signal a strong break here;
+The {atnax} and its accompanying פסקא באמצע פסוק already signal a strong break here;
 perhaps someone nonetheless felt that a chapter break was needed
 to emphasize the break at this point.
 Or perhaps this chapter break has its origin in a non-cantillated
@@ -310,7 +310,7 @@ For some reason, this rare type of break is overrepresented in the book of Samue
 <p>Why, then, does MAM not follow BHS here?
 Unlike the question of BHS's motive, this one cantillation can answer.
 BHS's break creates a numbered verse that is not a chanted verse:
-its 25:19, which ends at {etnaxta}.
+its 25:19, which ends at {atnax}.
 In the Decalogues no versification can avoid such a verse
 — that is the "impossible" situation described above —
 but here avoiding it is entirely possible, and MAM avoids it.

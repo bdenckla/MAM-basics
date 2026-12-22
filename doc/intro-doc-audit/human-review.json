@@ -143,7 +143,7 @@
     ],
     "section": "discrepancies",
     "title": "Jeremiah 31:37 — Ben’s correction of the doc-note quotation",
-    "issue": "Ben adjudicates the doc-note’s Unicode METEG (U+05BD) as an error: it should be etnaḥta, as in the Introduction’s chapter 5.",
+    "issue": "Ben adjudicates the doc-note’s Unicode METEG (U+05BD) as an error: it should be atnaḥ, as in the Introduction’s chapter 5.",
     "context": "His proposed quotation also omits the ḥolam dot and includes the orphan masorah circle in the gap. The circle is optional; its omission is not a correctness issue.",
     "panels": [
       {
@@ -170,7 +170,7 @@
     "reading_forms": [],
     "adjudication": "JER-31-37-BEN-20261014",
     "revision_history": {
-      "summary": "The first canonical MAM note in November 2015 already has U+05BD and ḥolam, while selected body text has etnaḥta throughout the 25 MAM revisions. The October 2026 restoration adds the missing atom but retains those marks. The Introduction has its etnaḥta/no-ḥolam example by February 2023. The earlier draft origin and Ben’s copying hypothesis remain unestablished; the February spacing edit does not date the example’s creation.",
+      "summary": "The first canonical MAM note in November 2015 already has U+05BD and ḥolam, while selected body text has atnaḥ throughout the 25 MAM revisions. The October 2026 restoration adds the missing atom but retains those marks. The Introduction has its atnaḥ/no-ḥolam example by February 2023. The earlier draft origin and Ben’s copying hypothesis remain unestablished; the February spacing edit does not date the example’s creation.",
       "links": [
         {
           "label": "First canonical MAM note",
@@ -1747,7 +1747,7 @@
         "label": "Doc-note, Ezekiel 28:3 — Aleppo ketiv",
         "note": "Ezekiel 28:3/2/0",
         "quote": "א-כתיב=מִדָּנִֵּ֑אל (חיריק, צירה, ואתנחתא מתחת לנו\"ן, בסדר הזה)",
-        "translation": "Aleppo ketiv: מִדָּנִֵּ֑אל (ḥiriq, tsere and etnaḥta below nun, in that order)."
+        "translation": "Aleppo ketiv: מִדָּנִֵּ֑אל (ḥiriq, tsere and atnaḥ below nun, in that order)."
       }
     ],
     "explanation": "Issue #306 records Ben’s conclusion that the doc-note was correct.",
@@ -4858,7 +4858,7 @@
         "translation": "The Leningrad Codex unexpectedly has אֵ֣לֶּ֣ה: merkha twice, on alef and lamed."
       }
     ],
-    "explanation": "WLC 4.22 also transcribes two munaḥ marks on the atom after the etnaḥta. The Leningrad Codex image remains unverified here.",
+    "explanation": "WLC 4.22 also transcribes two munaḥ marks on the atom after the atnaḥ. The Leningrad Codex image remains unverified here.",
     "decision": "Ben approved naming munaḥ in the Introduction on 2026-12-13.",
     "reading_forms": [
       {
@@ -7255,21 +7255,21 @@
       "NEXT-POETIC-QUOTES"
     ],
     "section": "questions",
-    "title": "Psalm 68:18: should the revia example include the explicitly retained rafe?",
-    "issue": "The revia list omits a rafe that the Introduction's rafe section and the verse note explicitly include.",
-    "context": "The Introduction's rafe section expressly names both Aleppo and Leningrad.",
+    "title": "Psalm 68:18: should the revia example include the explicitly retained rafeh?",
+    "issue": "The revia list omits a rafeh that the Introduction's rafeh section and the verse note explicitly include.",
+    "context": "The Introduction's rafeh section expressly names both Aleppo and Leningrad.",
     "panels": [
       {
-        "label": "Introduction, chapter 2: rafe",
+        "label": "Introduction, chapter 2: rafeh",
         "claim": "ch2:L334",
         "quote": "אֲדֹנָ֥י בָֿ֝֗ם",
         "kind": "scripture"
       },
       {
-        "label": "Introduction, chapter 2: explanation of these rafe examples",
+        "label": "Introduction, chapter 2: explanation of these rafeh examples",
         "claim": "ch2:L334",
         "quote": "בכל אחת מהן יש סימן רפה ברור בכתר ארם צובה ובכתי\"ל.",
-        "translation": "Each has a clear rafe sign in the Aleppo Codex and the Leningrad Codex."
+        "translation": "Each has a clear rafeh sign in the Aleppo Codex and the Leningrad Codex."
       },
       {
         "label": "Introduction, chapter 5: poetic accent design, revia mugrash",
@@ -7281,14 +7281,14 @@
         "label": "MAM note on Psalm 68:18",
         "note": "Psalms 68:18/2/0",
         "quote": "א=בָֿ֝ם (השמטת נקודת הרביע); השארנו כאן את סימן הרפה באות בי\"ת בעקבות דברי מנחת־שי על ישעיהו לד,יא.",
-        "translation": "The Aleppo Codex has בָֿ֝ם (omission of the revia dot); we retained the rafe sign over bet here following Minḥat Shay's discussion of Isaiah 34:11."
+        "translation": "The Aleppo Codex has בָֿ֝ם (omission of the revia dot); we retained the rafeh sign over bet here following Minḥat Shay's discussion of Isaiah 34:11."
       }
     ],
-    "explanation": "The chapter 2 example and the note agree about rafe. The chapter 5 example still illustrates the omitted revia dot correctly, but its Aleppo quotation lacks that separately emphasized rafe.",
-    "decision": "Should the revia list include the rafe, or explain that it omits signs unrelated to the accent feature being illustrated?",
+    "explanation": "The chapter 2 example and the note agree about rafeh. The chapter 5 example still illustrates the omitted revia dot correctly, but its Aleppo quotation lacks that separately emphasized rafeh.",
+    "decision": "Should the revia list include the rafeh, or explain that it omits signs unrelated to the accent feature being illustrated?",
     "reading_forms": [
       {
-        "label": "Introduction: rafe section",
+        "label": "Introduction: rafeh section",
         "source": "claim",
         "id": "ch2:L334",
         "text": "אֲדֹנָ֥י בָֿ֝֗ם"
@@ -7307,7 +7307,7 @@
       }
     ],
     "revision_history": {
-      "summary": "The 2016 chapter has no rafe in either selected-MAM text or its Aleppo quotation. On 13 July 2022 the actual parent-to-child edit adds rafe to both and explicitly explains its retention, citing Minḥat Shai. The revia-design illustration lacks rafe in retained 2019 and November 2020 Introduction snapshots before that edit, and still lacks it in January 2023 and October 2026 afterward. The pinned chapter 2 discussion separately and explicitly reports rafe in Aleppo and Leningrad. This establishes later quotation staleness concerning rafe.",
+      "summary": "The 2016 chapter has no rafeh in either selected-MAM text or its Aleppo quotation. On 13 July 2022 the actual parent-to-child edit adds rafeh to both and explicitly explains its retention, citing Minḥat Shai. The revia-design illustration lacks rafeh in retained 2019 and November 2020 Introduction snapshots before that edit, and still lacks it in January 2023 and October 2026 afterward. The pinned chapter 2 discussion separately and explicitly reports rafeh in Aleppo and Leningrad. This establishes later quotation staleness concerning rafeh.",
       "links": [
         {
           "label": "Chapter change 1412805",
@@ -7737,19 +7737,19 @@
       "navigation:ch2:L331:Exodus 20:8"
     ],
     "section": "discrepancies",
-    "title": "Exodus 20:8: the combined dagesh and rafe example is cited as 20:7",
-    "issue": "The Introduction assigns the combined dagesh and rafe example to Exodus 20:7; it is at 20:8 in the cached combined display.",
-    "context": "The example has both dagesh and rafe on the initial kaf in the combined Decalogue display.",
+    "title": "Exodus 20:8: the combined dagesh and rafeh example is cited as 20:7",
+    "issue": "The Introduction assigns the combined dagesh and rafeh example to Exodus 20:7; it is at 20:8 in the cached combined display.",
+    "context": "The example has both dagesh and rafeh on the initial kaf in the combined Decalogue display.",
     "panels": [
       {
-        "label": "Introduction, chapter 2: Rafe",
+        "label": "Introduction, chapter 2: Rafeh",
         "claim": "ch2:L331",
         "quote": "[[שמות כ/טעמים#כ ז|שמות כ,ז]]: \"כׇּֿל־מְלַאכְתֶּֽךָ֒\"",
         "kind": "scripture"
       }
     ],
     "explanation": "The cached combined page and both readings locate this example at 20:8, rather than 20:7.",
-    "decision": "Check that the reference is intended for the combined page, then change its displayed number and destination to Exodus 20:8. The combined dagesh and rafe do not need a new interpretation.",
+    "decision": "Check that the reference is intended for the combined page, then change its displayed number and destination to Exodus 20:8. The combined dagesh and rafeh do not need a new interpretation.",
     "reading_forms": []
   },
   {

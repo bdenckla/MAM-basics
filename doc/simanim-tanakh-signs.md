@@ -24,8 +24,8 @@ thing being named.
 
 Four things, and they are the reason to read this page at all.
 
-**The rafe (ma'ala 9) is not an accent.** A short zigzag stroke above a letter is this edition's
-rafe, restored where nearly every other printed Tanakh dropped it. It appears only in four listed
+**The rafeh (ma'ala 9) is not an accent.** A short zigzag stroke above a letter is this edition's
+rafeh, restored where nearly every other printed Tanakh dropped it. It appears only in four listed
 situations, all of them consonantal rather than musical, so it never competes with an accent for
 its slot — but it does sit in the accent zone, below the ring of a *telisha gedolah* on the same
 letter at Joshua 7:7 and Jeremiah 21:10, and it is easy to read as one. It is not transcribed.
@@ -111,11 +111,11 @@ downward — distinguishing it from ordinary broad kamatz, with xataf kamatz tre
 This is one of the three emphases R. Ovadia Yosef's approbation singles out, alongside shva na
 and dagesh xazak.
 
-**9. סימן הרפה** (pp. כא-כב). The rafe, dropped from every existing printed Tanakh, is restored
+**9. סימן הרפה** (pp. כא-כב). The rafeh, dropped from every existing printed Tanakh, is restored
 here **partially**, in four situations: on a word-initial bet/gimel/dalet/kaf/pe/tav after a word
 ending in alef, he, vav or yod; on the same letters after a shva na, the masorah's רפי; after the
 he of a question, and there even on letters outside that set; and anywhere a misreading is
-likely. Its worked example is Joshua 1:2 וכל־העם. Note that the edition files the rafe with the
+likely. Its worked example is Joshua 1:2 וכל־העם. Note that the edition files the rafeh with the
 pointing, not with the accents — it is the last ma'ala under this section heading.
 
 ### סימנים והדגשות בטעמים — signs and emphases in the accents (ma'alot 10-12, pp. כג-כד)
@@ -168,7 +168,7 @@ Ashkenazi and Sephardi, split into disjunctives and servi — with the footnote 
 ## The display-font trap
 
 The introduction draws its own signs in a display font, and that font need not match the body
-font. The rafe is the demonstrated case: the introduction sets it as a **solid horizontal bar**,
+font. The rafeh is the demonstrated case: the introduction sets it as a **solid horizontal bar**,
 including in the large Joshua 1:1-2 specimen on p. טו, while the body text at Joshua 1:2 (p. 357)
 has a **zigzag** over the kaf of that same word.
 
@@ -179,7 +179,7 @@ sign identified from the introduction's drawing alone may not be the thing you a
 ## See also
 
 - [`doc/edition-transcription-workflow.md`](edition-transcription-workflow.md) — the transcription
-  procedure these signs feed into, and where the rafe and the hollow/solid stroke are recorded as
+  procedure these signs feed into, and where the rafeh and the hollow/solid stroke are recorded as
   standing facts about the edition.
 - [`in/accgram/edition_transcriptions/simtan_ex_taxton.txt`](../in/accgram/edition_transcriptions/simtan_ex_taxton.txt)
   — the Exodus *taxton* transcription, whose header works out what ma'alot 9 and 16 mean for

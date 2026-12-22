@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from accgram.prose_ob_notes_shared import (
-    ETNAXTA,
+    ATNAX,
     MISSING_SOF_PASUQ_COMMENT,
     MISSING_SOF_PASUQ_SUMMARY,
     NO_ACCENT,
@@ -14,7 +14,7 @@ from accgram.prose_ob_notes_shared import (
 
 _NU_2509_01 = (
     "Compared to MAM, BHS starts chapter 26 “late”."
-    f" It only starts chapter 26 after the {ETNAXTA} of what MAM calls 26:1."
+    f" It only starts chapter 26 after the {ATNAX} of what MAM calls 26:1."
     " It labels the first part of what MAM calls 26:1 as 25:19, a verse number that does not exist in MAM."
 )
 

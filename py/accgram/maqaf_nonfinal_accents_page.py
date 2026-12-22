@@ -164,7 +164,7 @@ _ACCENT_DISPLAY = {
 #     across two separate words.  Naming the two marks asserts neither view, which is the point.
 
 # Where an accent has a name of its own in the position the pair puts it in, the row uses that
-# name.  A tipexa in the chanted word of an etnaxta or of a silluq is the MAYELA; a qadma in the
+# name.  A tipexa in the chanted word of an atnax or of a silluq is the MAYELA; a qadma in the
 # chanted word of a zaqef qatan is the METIGAH.  Ben's own analogy -- mayela is to tipexa as
 # metigah is to qadma -- and he asked the same question of both rows in turn: "what happened to
 # the terminology of mayela?", then the same of metigah.  The intro still glosses metigah-zaqef
@@ -2118,7 +2118,7 @@ def _scans_appendix_section() -> tuple[object, ...]:
 
 # The eight spreader pairs, split by which sections cover them.  ``_INVENTORIED_PAIRS`` are the
 # six the first paragraph after the table cites: ITM §210 the mayela before a silluq,
-# §216 the mayela before an etnaxta, §221 munax-zaqef, §223 metigah-zaqef, §233 the merkha before
+# §216 the mayela before an atnax, §221 munax-zaqef, §223 metigah-zaqef, §233 the merkha before
 # a tipexa, §241 the mahapakh before a pashta -- and CoS ch. 3 §§30, 20, 28, 38 and 40 with
 # ch. 5 §§4-6 over the same ground, per mafsik.  ``_MAQAF_AFTER_GAYA_ROWS`` are the two left
 # over, which both books cover elsewhere -- ITM §357 and CoS ch. 1 §43 -- and that is what the
@@ -2278,7 +2278,7 @@ def _prose_section(survey: dict, rows: list[dict]) -> tuple[object, ...]:
         # to put Yeivin section numbers in the table, just mention most of these pairs are
         # covered in Yeivin ITM sections blah").  "Most", not all.  The count follows the rows
         # the sentence stands under: eight, of which the six cited sections cover six -- §210
-        # the mayela before a silluq, §216 the mayela before an etnaxta, §221 munax-zaqef, §223
+        # the mayela before a silluq, §216 the mayela before an atnax, §221 munax-zaqef, §223
         # metigah-zaqef, §233 the merkha before a tipexa, §241 the mahapakh before a pashta.
         # The two rows left over, merkha before pashta and merkha before silluq, are on no list
         # of his: §233 is tipexa-only, and §209 gives the silluq one conjunctive and no
@@ -2308,7 +2308,7 @@ def _prose_section(survey: dict, rows: list[dict]) -> tuple[object, ...]:
         #     tipekha appears with it in its word".  # translit-ok: quotes CoS's spelling
         #   * the mahapakh before a pashta -- ch. 3 §20, whose servant "is
         #     mahpakh".  # translit-ok: quotes CoS's spelling
-        #   * the mayela before an etnaxta -- ch. 3 §38, "In eleven places".
+        #   * the mayela before an atnax -- ch. 3 §38, "In eleven places".
         #   * the mayela before a silluq -- ch. 3 §40, "In five places".
         # THE SAME SIX, AND THE SAME TWO LEFT OVER, which is why one sentence can carry both
         # books and the second sentence is worth its space: ch. 3 §20 gives the pashta's same-word
@@ -2319,7 +2319,7 @@ def _prose_section(survey: dict, rows: list[dict]) -> tuple[object, ...]:
         # pinning what those two sections DO say.
         #
         # Two of his counts fall out of this survey exactly -- eleven for the mayela in the
-        # etnaxta's chanted word (8 spreaders + 3 simple), five for the mayela in the silluq's
+        # atnax's chanted word (8 spreaders + 3 simple), five for the mayela in the silluq's
         # (1 + 4) -- and one does not: his eight for the merkha in the tipexa's against this
         # survey's twelve, and his ch. 3 §30 examples of munax-zaqef are all concentrators where
         # this survey has one spreader.  NONE of that is on the page; it is comment on issue wlc-utils#86,

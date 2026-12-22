@@ -82,7 +82,7 @@ LETTER_NAMES = {
 # ── Hebrew accent names (U+0591–U+05AF) ─────────────────────────────
 
 ACCENT_NAMES = {
-    ha.ATN: "etnaḥta",
+    ha.ATN: "atnaḥ",
     ha.SEG_A: "segol-accent",
     ha.SHA: "shalshelet",
     ha.ZAQ_Q: "zaqef-qatan",
@@ -112,7 +112,7 @@ ACCENT_NAMES = {
     ha.ILU: "illuy",
     ha.DEX: "deḥi",
     ha.Z_OR_TSOR: "zarqa",
-    hpu.MCIRC: "masora-circle",
+    hpu.MCIRC: "masorah-circle",
 }
 
 # ── Hebrew mark names (vowels, dagesh, meteg, rafeh, shin/sin dots) ──

@@ -409,6 +409,15 @@
       "count": 405,
       "examples": [
         {
+          "bcvp": "Psalms 137:6.11",
+          "notes": "",
+          "atom": "יְרוּשָׁלַ֑͏ִם",
+          "cluster-index": 5,
+          "sequence": "vav",
+          "mark names": "pataḥ, atnaḥ, combining-grapheme-joiner, ḥiriq",
+          "count": 1
+        },
+        {
           "bcvp": "Zechariah 12:2.5",
           "notes": "",
           "atom": "יְרוּשָׁלַ֧͏ִם",
@@ -416,15 +425,6 @@
           "sequence": "vav",
           "mark names": "pataḥ, darga, combining-grapheme-joiner, ḥiriq",
           "count": 2
-        },
-        {
-          "bcvp": "Psalms 137:6.11",
-          "notes": "",
-          "atom": "יְרוּשָׁלַ֑͏ִם",
-          "cluster-index": 5,
-          "sequence": "vav",
-          "mark names": "pataḥ, etnaḥta, combining-grapheme-joiner, ḥiriq",
-          "count": 1
         },
         {
           "bcvp": "Zechariah 12:6.23",
@@ -477,7 +477,7 @@
           "atom": "יְרוּשָׁלָ֑͏ְמָה",
           "cluster-index": 5,
           "sequence": "vav",
-          "mark names": "qamats, etnaḥta, combining-grapheme-joiner, sheva",
+          "mark names": "qamats, atnaḥ, combining-grapheme-joiner, sheva",
           "count": 1
         },
         {
@@ -486,7 +486,7 @@
           "atom": "יְרֽוּשָׁלָ֑͏ִם",
           "cluster-index": 5,
           "sequence": "vav",
-          "mark names": "qamats, etnaḥta, combining-grapheme-joiner, ḥiriq",
+          "mark names": "qamats, atnaḥ, combining-grapheme-joiner, ḥiriq",
           "count": 133
         },
         {

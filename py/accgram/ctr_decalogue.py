@@ -200,7 +200,7 @@ def _has_silluq(word: str) -> bool:
     The context rule, at the resolution this data supports: a silluq is the mark that CLOSES the
     word, so a U+05BD with no accent after it inside the word is a silluq, and one
     with an accent still to come is a meteg.  CTR's לְשֽׂנְאָ֑י is the case that needs the rule --
-    its U+05BD sits two letters in, before an etnaxta, so the word has a meteg and no silluq,
+    its U+05BD sits two letters in, before an atnax, so the word has a meteg and no silluq,
     and mere PRESENCE of U+05BD would have called it verse-final.  (Scoped to span-final words
     of these Decalogues; ``meteg_silluq_context.u05bd_is_silluq`` is the corpus-wide version.)
     """

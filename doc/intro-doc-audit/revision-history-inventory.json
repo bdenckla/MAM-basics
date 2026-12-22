@@ -3398,7 +3398,7 @@
     },
     {
       "case": "POETIC-PS68-RAFE",
-      "title": "Psalm 68:18: should the revia example include the explicitly retained rafe?",
+      "title": "Psalm 68:18: should the revia example include the explicitly retained rafeh?",
       "scope": "applicable",
       "scope_reason": "The Introduction's claim, example, attribution, list membership or coverage can be compared with dated MAM body/doc-note evidence.",
       "comparison_kind": "Introduction-MAM",
@@ -3811,7 +3811,7 @@
     },
     {
       "case": "NAV-EXOD-20-8",
-      "title": "Exodus 20:8: the combined dagesh and rafe example is cited as 20:7",
+      "title": "Exodus 20:8: the combined dagesh and rafeh example is cited as 20:7",
       "scope": "excluded-internal-or-control",
       "scope_reason": "Introduction navigation/reference defect, without a contradictory MAM reading or doc-note claim. Follow only if a content-history case needs this locator as context.",
       "comparison_kind": "Introduction-MAM",

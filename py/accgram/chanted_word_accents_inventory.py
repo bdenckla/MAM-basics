@@ -66,7 +66,7 @@ YEIVIN_ENTRIES: tuple[YeivinEntry, ...] = (
             " the full OCR on 2026-08-03, section by section: of the thirteen that name a"
             " secondary accent with a given disjunctive, silluq is in one. Two near misses"
             " are not it, §212's exceptional Micah 6:3, where a merkha is the only accent"
-            " between etnaxta and silluq but stands on a chanted word of its own, and"
+            " between atnax and silluq but stands on a chanted word of its own, and"
             " §373's poetic metigah, where the metigah is the secondary mark and the merkha"
             " an ordinary servus. Breuer is silent in the same place: CoS Ch. 3 §39 gives"
             " the silluq's servant across two separate words and §40, the same-word"
@@ -92,12 +92,12 @@ YEIVIN_ENTRIES: tuple[YeivinEntry, ...] = (
         exact=True,
         note=(
             "Yeivin adds that the Masorah treats the sign as a conjunctive under the name"
-            " mayela, and that the same sign occurs with etnaxta (§216)."
+            " mayela, and that the same sign occurs with atnax (§216)."
         ),
     ),
     YeivinEntry(
         section="§215",
-        names="munax with etnaxta",
+        names="munax with atnax",
         stated_count="in two cases",
         quote=(
             "In two cases munaḥ is used as a secondary accent in the same word as atnaḥ,"
@@ -109,7 +109,7 @@ YEIVIN_ENTRIES: tuple[YeivinEntry, ...] = (
     ),
     YeivinEntry(
         section="§216",
-        names="the mayela with etnaxta",
+        names="the mayela with atnax",
         stated_count="in ten or eleven cases",
         quote=(
             "In ten or eleven cases in the Bible, a sign of the same form as ṭifḥa appears"

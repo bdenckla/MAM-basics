@@ -1147,7 +1147,7 @@
     "by_configuration": {
      "metigah-zaqef (ITM §223)": 105,
      "unnamed": 10,
-     "mayela before an etnaxta (ITM §216)": 7,
+     "mayela before an atnax (ITM §216)": 7,
      "secondary merkha in the tipexa's chanted word (ITM §233)": 5,
      "munax-zaqef (ITM §221)": 3,
      "secondary mahapakh in the pashta's chanted word (ITM §241)": 3,
@@ -1156,7 +1156,7 @@
      "secondary munax in the revia's chanted word (ITM §236)": 1,
      "secondary merkha in the tevir's chanted word (ITM §253)": 1,
      "ITM §357's maqaf after gaʿya (Breuer CoS Ch. 1 §43)": 1,
-     "secondary munax in the etnaxta's chanted word (ITM §215)": 1
+     "secondary munax in the atnax's chanted word (ITM §215)": 1
     },
     "by_shape": {
      "qad-zaq": 102,
@@ -1331,7 +1331,7 @@
       "word": "וְעַ֣ד־עָלְמָ֑א",
       "shape": "mun-etn",
       "anfa_reason": "a: a secondary accent the compound inherits",
-      "configuration": "secondary munax in the etnaxta's chanted word (ITM §215)",
+      "configuration": "secondary munax in the atnax's chanted word (ITM §215)",
       "oracle": {
        "joined_letters_after_accent": 1,
        "free_letters_after_accent": 1,
@@ -2627,7 +2627,7 @@
       "word": "וַיֵּשְׁב֖וּ־בָ֑הּ",
       "shape": "tip-etn",
       "anfa_reason": "a: a secondary accent the compound inherits",
-      "configuration": "mayela before an etnaxta (ITM §216)",
+      "configuration": "mayela before an atnax (ITM §216)",
       "oracle": {
        "joined_letters_after_accent": 1,
        "free_letters_after_accent": 1,
@@ -2639,7 +2639,7 @@
       "word": "לְכֹ֖לָּא־בֵ֑הּ",
       "shape": "tip-etn",
       "anfa_reason": "a: a secondary accent the compound inherits",
-      "configuration": "mayela before an etnaxta (ITM §216)",
+      "configuration": "mayela before an atnax (ITM §216)",
       "oracle": {
        "joined_letters_after_accent": 2,
        "free_letters_after_accent": null,
@@ -2651,7 +2651,7 @@
       "word": "לְכֹ֖לָּא־בֵ֑הּ",
       "shape": "tip-etn",
       "anfa_reason": "a: a secondary accent the compound inherits",
-      "configuration": "mayela before an etnaxta (ITM §216)",
+      "configuration": "mayela before an atnax (ITM §216)",
       "oracle": {
        "joined_letters_after_accent": 2,
        "free_letters_after_accent": null,
@@ -2663,7 +2663,7 @@
       "word": "וּבָ֖אוּ־שָׁ֑מָּה",
       "shape": "tip-etn",
       "anfa_reason": "a: a secondary accent the compound inherits",
-      "configuration": "mayela before an etnaxta (ITM §216)",
+      "configuration": "mayela before an atnax (ITM §216)",
       "oracle": {
        "joined_letters_after_accent": 2,
        "free_letters_after_accent": 2,
@@ -2675,7 +2675,7 @@
       "word": "קְפָ֖דָה־בָ֑א",
       "shape": "tip-etn",
       "anfa_reason": "a: a secondary accent the compound inherits",
-      "configuration": "mayela before an etnaxta (ITM §216)",
+      "configuration": "mayela before an atnax (ITM §216)",
       "oracle": {
        "joined_letters_after_accent": 2,
        "free_letters_after_accent": null,
@@ -2687,7 +2687,7 @@
       "word": "וַיֵּ֖צֵא־נֹ֑חַ",
       "shape": "tip-etn",
       "anfa_reason": "a: a secondary accent the compound inherits",
-      "configuration": "mayela before an etnaxta (ITM §216)",
+      "configuration": "mayela before an atnax (ITM §216)",
       "oracle": {
        "joined_letters_after_accent": 2,
        "free_letters_after_accent": 1,
@@ -2699,7 +2699,7 @@
       "word": "וַתֹּאמַ֖רְנָה־לָּ֑הּ",
       "shape": "tip-etn",
       "anfa_reason": "a: a secondary accent the compound inherits",
-      "configuration": "mayela before an etnaxta (ITM §216)",
+      "configuration": "mayela before an atnax (ITM §216)",
       "oracle": {
        "joined_letters_after_accent": 3,
        "free_letters_after_accent": 3,
@@ -5103,7 +5103,7 @@
     },
     "by_configuration": {
      "metigah-zaqef (ITM §223)": 105,
-     "mayela before an etnaxta (ITM §216)": 7,
+     "mayela before an atnax (ITM §216)": 7,
      "unnamed": 5,
      "secondary mahapakh in the pashta's chanted word (ITM §241)": 2,
      "munax-zaqef (ITM §221)": 2,
@@ -6493,7 +6493,7 @@
       "word": "וַיֵּשְׁב֖וּ־בָ֑הּ",
       "shape": "tip-etn",
       "anfa_reason": "a: a secondary accent the compound inherits",
-      "configuration": "mayela before an etnaxta (ITM §216)",
+      "configuration": "mayela before an atnax (ITM §216)",
       "oracle": {
        "joined_letters_after_accent": 1,
        "free_letters_after_accent": 1,
@@ -6505,7 +6505,7 @@
       "word": "לְכֹ֖לָּא־בֵ֑הּ",
       "shape": "tip-etn",
       "anfa_reason": "a: a secondary accent the compound inherits",
-      "configuration": "mayela before an etnaxta (ITM §216)",
+      "configuration": "mayela before an atnax (ITM §216)",
       "oracle": {
        "joined_letters_after_accent": 2,
        "free_letters_after_accent": null,
@@ -6517,7 +6517,7 @@
       "word": "לְכֹ֖לָּא־בֵ֑הּ",
       "shape": "tip-etn",
       "anfa_reason": "a: a secondary accent the compound inherits",
-      "configuration": "mayela before an etnaxta (ITM §216)",
+      "configuration": "mayela before an atnax (ITM §216)",
       "oracle": {
        "joined_letters_after_accent": 2,
        "free_letters_after_accent": null,
@@ -6529,7 +6529,7 @@
       "word": "וּבָ֖אוּ־שָׁ֑מָּה",
       "shape": "tip-etn",
       "anfa_reason": "a: a secondary accent the compound inherits",
-      "configuration": "mayela before an etnaxta (ITM §216)",
+      "configuration": "mayela before an atnax (ITM §216)",
       "oracle": {
        "joined_letters_after_accent": 2,
        "free_letters_after_accent": 2,
@@ -6541,7 +6541,7 @@
       "word": "קְפָ֖דָה־בָ֑א",
       "shape": "tip-etn",
       "anfa_reason": "a: a secondary accent the compound inherits",
-      "configuration": "mayela before an etnaxta (ITM §216)",
+      "configuration": "mayela before an atnax (ITM §216)",
       "oracle": {
        "joined_letters_after_accent": 2,
        "free_letters_after_accent": null,
@@ -6553,7 +6553,7 @@
       "word": "וַיֵּ֖צֵא־נֹ֑חַ",
       "shape": "tip-etn",
       "anfa_reason": "a: a secondary accent the compound inherits",
-      "configuration": "mayela before an etnaxta (ITM §216)",
+      "configuration": "mayela before an atnax (ITM §216)",
       "oracle": {
        "joined_letters_after_accent": 2,
        "free_letters_after_accent": 1,
@@ -6565,7 +6565,7 @@
       "word": "וַתֹּאמַ֖רְנָה־לָּ֑הּ",
       "shape": "tip-etn",
       "anfa_reason": "a: a secondary accent the compound inherits",
-      "configuration": "mayela before an etnaxta (ITM §216)",
+      "configuration": "mayela before an atnax (ITM §216)",
       "oracle": {
        "joined_letters_after_accent": 3,
        "free_letters_after_accent": 3,
@@ -10112,7 +10112,7 @@
     "by_configuration": {
      "metigah-zaqef (ITM §223)": 211,
      "ITM §357's maqaf after gaʿya (Breuer CoS Ch. 1 §43)": 13,
-     "mayela before an etnaxta (ITM §216)": 8,
+     "mayela before an atnax (ITM §216)": 8,
      "mayela before a silluq (ITM §210)": 1
     },
     "by_shape": {
@@ -12665,7 +12665,7 @@
       "word": "וַיֵּשְׁב֖וּ־בָ֑הּ",
       "shape": "tip-etn",
       "anfa_reason": "a: a secondary accent the compound inherits",
-      "configuration": "mayela before an etnaxta (ITM §216)",
+      "configuration": "mayela before an atnax (ITM §216)",
       "oracle": {
        "joined_letters_after_accent": 1,
        "free_letters_after_accent": 1,
@@ -12677,7 +12677,7 @@
       "word": "וּבָ֖אתָ־שָּׁ֑מָּה",
       "shape": "tip-etn",
       "anfa_reason": "a: a secondary accent the compound inherits",
-      "configuration": "mayela before an etnaxta (ITM §216)",
+      "configuration": "mayela before an atnax (ITM §216)",
       "oracle": {
        "joined_letters_after_accent": 2,
        "free_letters_after_accent": 2,
@@ -12689,7 +12689,7 @@
       "word": "לְכֹ֖לָּא־בֵ֑הּ",
       "shape": "tip-etn",
       "anfa_reason": "a: a secondary accent the compound inherits",
-      "configuration": "mayela before an etnaxta (ITM §216)",
+      "configuration": "mayela before an atnax (ITM §216)",
       "oracle": {
        "joined_letters_after_accent": 2,
        "free_letters_after_accent": null,
@@ -12701,7 +12701,7 @@
       "word": "לְכֹ֖לָּא־בֵ֑הּ",
       "shape": "tip-etn",
       "anfa_reason": "a: a secondary accent the compound inherits",
-      "configuration": "mayela before an etnaxta (ITM §216)",
+      "configuration": "mayela before an atnax (ITM §216)",
       "oracle": {
        "joined_letters_after_accent": 2,
        "free_letters_after_accent": null,
@@ -12713,7 +12713,7 @@
       "word": "וּבָ֖אוּ־שָׁ֑מָּה",
       "shape": "tip-etn",
       "anfa_reason": "a: a secondary accent the compound inherits",
-      "configuration": "mayela before an etnaxta (ITM §216)",
+      "configuration": "mayela before an atnax (ITM §216)",
       "oracle": {
        "joined_letters_after_accent": 2,
        "free_letters_after_accent": 2,
@@ -12725,7 +12725,7 @@
       "word": "קְפָ֖דָה־בָ֑א",
       "shape": "tip-etn",
       "anfa_reason": "a: a secondary accent the compound inherits",
-      "configuration": "mayela before an etnaxta (ITM §216)",
+      "configuration": "mayela before an atnax (ITM §216)",
       "oracle": {
        "joined_letters_after_accent": 2,
        "free_letters_after_accent": null,
@@ -12737,7 +12737,7 @@
       "word": "וַיֵּ֖צֵא־נֹ֑חַ",
       "shape": "tip-etn",
       "anfa_reason": "a: a secondary accent the compound inherits",
-      "configuration": "mayela before an etnaxta (ITM §216)",
+      "configuration": "mayela before an atnax (ITM §216)",
       "oracle": {
        "joined_letters_after_accent": 2,
        "free_letters_after_accent": 1,
@@ -12749,7 +12749,7 @@
       "word": "וַתֹּאמַ֖רְנָה־לָּ֑הּ",
       "shape": "tip-etn",
       "anfa_reason": "a: a secondary accent the compound inherits",
-      "configuration": "mayela before an etnaxta (ITM §216)",
+      "configuration": "mayela before an atnax (ITM §216)",
       "oracle": {
        "joined_letters_after_accent": 3,
        "free_letters_after_accent": 3,

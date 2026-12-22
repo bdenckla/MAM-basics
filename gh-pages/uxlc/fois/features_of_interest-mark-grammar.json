@@ -74,7 +74,7 @@
         "cluster-index": 4,
         "cluster": "מ֑͏ִ",
         "sequence": "av",
-        "mark names": "etnaḥta, combining-grapheme-joiner, ḥiriq",
+        "mark names": "atnaḥ, combining-grapheme-joiner, ḥiriq",
         "mark names comment": null
       },
       {
@@ -133,7 +133,7 @@
         "cluster-index": 4,
         "cluster": "שׁ֑‍ִ",
         "sequence": "sav",
-        "mark names": "shin-dot, etnaḥta, zero-width-joiner, ḥiriq",
+        "mark names": "shin-dot, atnaḥ, zero-width-joiner, ḥiriq",
         "mark names comment": null
       }
     ],

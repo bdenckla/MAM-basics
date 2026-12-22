@@ -255,7 +255,7 @@ _LC_CORROBORATED_LINK = site_links.site_href_from_folder(
 _SUPPLIED_MARKS_ANCHOR = {
     ("Exodus", 20, 3, "taḥton", "merkha"): "supplied-ex20v3-alef-merkha",
     ("Deuter", 5, 6, "elyon", "tipeḥa"): "supplied-dt5v6-bet-tipexa",
-    ("Deuter", 5, 6, "elyon", "etnaḥta"): "supplied-dt5v6-bet-atnax",
+    ("Deuter", 5, 6, "elyon", "atnaḥ"): "supplied-dt5v6-bet-atnax",
     ("Deuter", 5, 17, "elyon", "silluq"): "supplied-dt5v17-alef-tipexa",
 }
 
@@ -904,7 +904,7 @@ _LONG_NOTE_SPECS = (
         5,
         6,
         "elyon",
-        "etnaḥta",
+        "atnaḥ",
         None,
         "",
         "",
@@ -981,7 +981,7 @@ def _build_long_note_entry(spec, book, notes, chapters):
         spec.book_id, spec.ch, spec.v, spec.strand, spec.kind
     )
     # The kind suffix disambiguates a verse+strand with more than one long note (Deut
-    # 5:6's elyon wants both a tipexa and an etnaxta) -- without it, both would show the
+    # 5:6's elyon wants both a tipexa and an atnax) -- without it, both would show the
     # identical heading "Deuter 5:6 — elyon strand" with nothing to tell them apart.
     heading = f"{spec.book_id} {spec.ch}:{spec.v} — {view.doc_label} ({spec.kind})"
     verse_recap = H.para(

@@ -31,13 +31,14 @@ _STRAND_SLUG = {
 # Same idea as _STRAND_SLUG, for an omitted-accent note's "kind" (clc_dual_cant's
 # describe_diff.accent_name spelling) -- needed since one (book, ch, v, strand) can carry
 # more than one omitted-accent long note (e.g. Deut 5:6's elyon wants both a tipexa and an
-# etnaxta), so kind must join strand in the anchor id to keep it unique.
+# atnax), so kind must join strand in the anchor id to keep it unique.
 _KIND_SLUG = {
     "pashta": "pashta",
     "meteg": "meteg",
     "merkha": "merkha",
     "tipeḥa": "tipeha",  # translit-ok: ASCII anchor-id slug
-    "etnaḥta": "etnahta",  # translit-ok: ASCII anchor-id slug
+    # The slug keeps the older name, so that links to it still work.
+    "atnaḥ": "etnahta",  # translit-ok: ASCII anchor-id slug
     "silluq": "silluq",
     "pataḥ": "patah",  # an omitted *vowel* (Deut 5:8's elyon מתחת), not an accent
 }

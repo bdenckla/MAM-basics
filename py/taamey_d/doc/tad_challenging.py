@@ -605,8 +605,8 @@ to mean “verse a in $MAM and verse b in $UXLC.”)"""
         )
         + unordered_list(
             "$qamats",
-            "under-accent ($silluq or $etnaxta) ($u_meteg used for $silluq)",
-            # italic-in-parens ($silluq or $etnaxta)
+            "under-accent ($silluq or $atnax) ($u_meteg used for $silluq)",
+            # italic-in-parens ($silluq or $atnax)
             # italic-close-paren (... $silluq)
             "$patax",
             "over-accent ($revia or $geresh)",

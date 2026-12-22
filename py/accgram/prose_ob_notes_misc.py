@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from accgram.prose_ob_notes_shared import (
     BHS_TRANSCRIBES,
-    ETNAXTA,
+    ATNAX,
     MINXAT,
     MISSING_SOF_PASUQ_COMMENT,
     MISSING_SOF_PASUQ_SUMMARY,
@@ -39,7 +39,7 @@ _LM_0505_03 = (
 _LM_0505_04 = (
     "This makes the chanted word הונח locally legal while rendering the second half of the verse illegal"
     f" by giving the silluq segment two chanted words accented with {TIPEXA}."
-    f" (This (short) verse has no {ETNAXTA} segment.)"
+    f" (This (short) verse has no {ATNAX} segment.)"
 )
 
 

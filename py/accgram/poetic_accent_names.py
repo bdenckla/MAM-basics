@@ -25,7 +25,6 @@ Spellings follow the canonical display names in ``py/mb_diff_mpu/describe_diff.p
     SILLUQ, PAZER, LEGARMEH, AZLA, GALGAL, REVIA, SHALSHELET.
 
 Maintainer overrides of describe_diff:
-  - ATNAX, not ETNAXTA (describe_diff calls the accent "etnaxta").
   - TARXA, not TARHA: describe_diff's plain "tarha" is a bug; the het takes X.  # translit-ok: cites describe_diff bug
   - OLEH_WEYORED keeps its "W": it is a code name.  Prose and labels say
     "oleh veyored" (Ben, 2026-12-22).
@@ -47,7 +46,7 @@ SOFPASUQ = "SOFPASUQ"
 
 # --- disjunctives (greatest -> least) ------------------------------------------
 SILLUQ = "SILLUQ"
-ATNAX = "ATNAX"  # etnaxta
+ATNAX = "ATNAX"
 OLEH_WEYORED = "OLEH_WEYORED"
 REVIA_GADOL = "REVIA_GADOL"
 REVIA_MUGRASH = "REVIA_MUGRASH"

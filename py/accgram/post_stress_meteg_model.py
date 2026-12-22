@@ -142,7 +142,7 @@ _ACCENT_NAMES = {
     ha.TIP: "tipeḥa",
     ha.TEL_Q: "telisha qetannah",
     ha.TEL_G: "telisha gedolah",
-    ha.ATN: "etnaḥta",
+    ha.ATN: "atnaḥ",
     ha.ATN_H: "atnaḥ hafukh",
     ha.YBY: "yeraḥ ben yomo",
     ha.ILU: "illuy",
@@ -841,7 +841,7 @@ def _bare(word: str) -> str:
 
 
 # What a join key drops, so that a Phonetic MAM chanted word can be matched to the MAM-simple
-# one it stands for: the accents, the masora circle, meteg, rafe, the punctuation and puncta
+# one it stands for: the accents, the masorah circle, meteg, rafeh, the punctuation and puncta
 # that can sit inside a chanted word, and the two invisibles.  What is left is letters and
 # points -- which is what the two sides have to agree on, the marks this survey is about being
 # exactly what it must not match on.  The same set

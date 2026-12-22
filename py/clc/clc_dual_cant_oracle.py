@@ -81,8 +81,8 @@ def _is_accent(ch):
 #    7    רְאוּבֵ֔֗ן        zaqef qatan  U+0594     revia        U+0597
 #    8    וַיִּשְׁכַּ֕ב֙      zaqef gadol  U+0595     pashta       U+0599
 #   10    בִּלְהָ֖ה֙         tipexa       U+0596     pashta       U+0599
-#   12    אָבִ֑֔יו          etnaxta      U+0591     zaqef qatan  U+0594
-#   14    יִשְׂרָאֵ֑͏ֽל       meteg/silluq U+05BD     etnaxta      U+0591  (CGJ dropped)
+#   12    אָבִ֑֔יו          atnax        U+0591     zaqef qatan  U+0594
+#   14    יִשְׂרָאֵ֑͏ֽל       meteg/silluq U+05BD     atnax        U+0591  (CGJ dropped)
 #         + alef ALSO gains a supplied sof-pasuq — peshutah chants this as a verse end.
 _ORACLE = {
     "Genesis": {
@@ -111,10 +111,10 @@ _ORACLE = {
     # MAM-simple's cant-alef / cant-bet strands (the oracle) diffed against UXLC's combined
     # atoms by a throwaway generator (since retired), then self-verified by simulating split_word.
     # Punctuation
-    # tracks accents: where a strand keeps a NON-silluq final accent (e.g. etnaxta) while
+    # tracks accents: where a strand keeps a NON-silluq final accent (e.g. atnax) while
     # the other keeps silluq, the sof-pasuq is SUPPRESSED in the non-silluq strand — it
     # appears only on a silluq word (e.g. ex 20:2 atom 9: elyon keeps silluq + sof-pasuq,
-    # taxton keeps etnaxta with the sof-pasuq removed; ex 20:5 atom 21 is the mirror).
+    # taxton keeps atnax with the sof-pasuq removed; ex 20:5 atom 21 is the mirror).
     # Encoded so far: the pure-accent (+ sof-pasuq-suppression) verses; ex 20:8 / ex 20:9
     # whose taxton verse-end SUPPLIES a sof-pasuq UXLC omitted (the additive charity); the
     # rafe/dagesh verses (ex 20:9,13–15; dt 5:13,17,18,19) where the two strands harden/soften a
@@ -636,8 +636,8 @@ _ORACLE = {
         # strands' accents, here it has only the taxton's — so elyon's are OMITTED, not present.
         # Atom 1 אנכי: taxton keeps its pashta; elyon wants a tipxa UXLC left untangled (noted, not
         # supplied) → elyon shows אנכי accent-less. Atom 3 אלהיך likewise: taxton zaqef kept, elyon's
-        # etnaxta omitted. Atoms 8/9 are the pure-subtraction shape of ex 20:2 (munax/merkha; then
-        # etnaxta vs. silluq+sof-pasuq at the verse end).
+        # atnax omitted. Atoms 8/9 are the pure-subtraction shape of ex 20:2 (munax/merkha; then
+        # atnax vs. silluq+sof-pasuq at the verse end).
         (5, 6): {
             1: {
                 "cluster": acc.PASH,

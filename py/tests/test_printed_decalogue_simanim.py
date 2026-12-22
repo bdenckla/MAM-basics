@@ -38,7 +38,7 @@ def test_four_readings_derive_expected_accents() -> None:
     readings = pds.resolve_readings(_results())
     got = {r.name: (r.anokhi_accent, r.avadim_accent) for r in readings}
     assert got == {
-        "m-trad taḥton": ("pashta", "etnaḥta"),
+        "m-trad taḥton": ("pashta", "atnaḥ"),
         "m-trad elyon": ("tipeḥa", "silluq"),
         "p-trad taḥton": ("tipeḥa", "silluq"),
         "p-trad elyon": ("pashta", "revia"),

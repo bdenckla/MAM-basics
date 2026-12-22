@@ -14,7 +14,7 @@ two research notes -- formerly issue wlc-utils#56 comments -- into a versioned, 
     own verse (silluq + *sof pasuq* at עבדים) to keep ten distinct commandments.
   * **p. 246** (appendix, *taḥton*): the mirror footnote, contrasting בטעם רגיל (= printed
     taḥton: אנכי...עבדים as its own verse, *sof pasuq* at עבדים) with כתר אר״ץ (= manuscript
-    taḥton: pashta...etnaḥta, merged).
+    taḥton: pashta...atnaḥ, merged).
 
 What actually establishes the answer is not these notes but SimTiq's *body text*: its main
 Decalogue (p. 83) and appendix Decalogue (p. 246) are compared, by the author, against what Hebrew

@@ -30,8 +30,8 @@ sorted into one of three ANFA-reasons:
   is a CLOSED LIST of configurations -- which accent sits on the non-final atom and which the
   compound has: metigah-zaqef (ITM §223), munax-zaqef (§221), a secondary merkha in the chanted word of a
   tipexa (§233) or of a tevir (§253), a secondary azla in that of a geresh (§268), a secondary
-  munax in that of an etnaxta (§215), a revia (§236) or a pazer (§276), a secondary mahapakh in
-  that of a pashta (§241), and the mayela before an etnaxta (§216) or a silluq (§210).  ("The
+  munax in that of an atnax (§215), a revia (§236) or a pazer (§276), a secondary mahapakh in
+  that of a pashta (§241), and the mayela before an atnax (§216) or a silluq (§210).  ("The
   mayela", never "the mayela tipexa": mayela is the name for what would otherwise be a tipexa
   there, so the pair reads as a kind of tipexa rather than as the accent's own name.  Mayela is
   to tipexa as metigah is to qadma, and nobody writes "metigah qadma".)
@@ -231,7 +231,7 @@ _STRIPPED_FOR_KEY = frozenset((METEG, PASEQ, SOF_PASUQ, NUN_HAFUKHA))
 _NAMED_CONFIGURATIONS: dict[tuple[str, str], str] = {
     (am.QADMA, am.ZAQEF_QATAN): "metigah-zaqef (ITM §223)",
     (am.MUNAX, am.ZAQEF_QATAN): "munax-zaqef (ITM §221)",
-    (am.TIPEXA, am.ATNAX): "mayela before an etnaxta (ITM §216)",
+    (am.TIPEXA, am.ATNAX): "mayela before an atnax (ITM §216)",
     (am.TIPEXA, SILLUQ): "mayela before a silluq (ITM §210)",
     (am.MERKHA, am.TIPEXA): "secondary merkha in the tipexa's chanted word (ITM §233)",
     (am.MERKHA, am.TEVIR): "secondary merkha in the tevir's chanted word (ITM §253)",
@@ -240,7 +240,7 @@ _NAMED_CONFIGURATIONS: dict[tuple[str, str], str] = {
         am.PASHTA,
     ): "secondary mahapakh in the pashta's chanted word (ITM §241)",
     (am.QADMA, am.GERESH): "secondary azla in the geresh's chanted word (ITM §268)",
-    (am.MUNAX, am.ATNAX): "secondary munax in the etnaxta's chanted word (ITM §215)",
+    (am.MUNAX, am.ATNAX): "secondary munax in the atnax's chanted word (ITM §215)",
     (am.MUNAX, am.REVIA): "secondary munax in the revia's chanted word (ITM §236)",
     (am.MUNAX, am.PAZER): "secondary munax in the pazer's chanted word (ITM §276)",
 }

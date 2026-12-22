@@ -452,7 +452,7 @@ _SPAN_COLUMNS: tuple[str, ...] = (pds.ANOKHI, pds.AVADIM, pds.AL_PENEI, pds.MITS
 def _word_at(r: pds.Reading, skeleton: str) -> str:
     """The strand's own pointed word at one column, matched by letter skeleton within the
     אנכי…מצותי span. Each strand keeps ITS OWN accent on a shared word (e.g. עבדים is
-    etnaḥta / silluq / revia across strands), which is the structure-deciding signal, so the cell
+    atnaḥ / silluq / revia across strands), which is the structure-deciding signal, so the cell
     must show the per-strand form rather than one canonical word per column.
 
     First match wins, which matters at exactly one column: אנכי occurs TWICE in the span — once as
@@ -1221,14 +1221,14 @@ def _pausal_table(results: list[pd.VersionResult]) -> object:
 # precisely where that recurs. Do not add a further claim about the pointing here without a pin.
 # The citation, in the trio's bare form -- "Yeivin §199", matching "(Yeivin §246)" on the
 # almost-errors page. The section is §199 of Yeivin's *Introduction to the Tiberian Masorah*, whose
-# §197 supplies the ranking the closing sentence leans on (tipexa sits one grade below etnaxta and
+# §197 supplies the ranking the closing sentence leans on (tipexa sits one grade below atnax and
 # silluq); §199 is where the pausal/contextual rule and its exceptions are stated.
 #
-# NAME BOTH ACCENTS THERE, DON'T SHORTEN TO ONE. Yeivin's §197 puts silluq and etnaxta in the SAME
-# grade (his grade I), so "weaker than etnaxta" alone would set the same threshold but would imply
+# NAME BOTH ACCENTS THERE, DON'T SHORTEN TO ONE. Yeivin's §197 puts silluq and atnax in the SAME
+# grade (his grade I), so "weaker than atnax" alone would set the same threshold but would imply
 # a ranking between the two that he does not make. It also replaced a "weaker than those two",
 # which made the reader hold two accents in mind from an earlier paragraph (Ben, 2026-07-25). The
-# order matches the rule as first stated above, etnaxta before silluq, so the back-reference is
+# order matches the rule as first stated above, atnax before silluq, so the back-reference is
 # unmistakable.
 #
 # "CONTEXTUAL" IS YEIVIN'S OWN TERM, NOT A COINAGE OF THIS PAGE (asked 2026-07-25; recorded so it

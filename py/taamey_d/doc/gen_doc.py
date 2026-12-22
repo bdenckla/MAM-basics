@@ -235,7 +235,6 @@ _ROMANIZATIONS_K = [
     "pazer",
     "pazer_gadol",
     "qarney_para",
-    "etnaxta",
     "atnax",
     "munax",
     "geresh",

@@ -43,5 +43,7 @@ _UXLC_UNS = {
     "tsinnor": "zinor",  # translit-ok: UXLC name
     "telisha-gedolah": "telisha-gedola",  # translit-ok: UXLC name
     "telisha-qetannah": "telisha-qetana",  # translit-ok: UXLC name
+    "atnah": "etnahta",  # translit-ok: UXLC name
+    "masorah-circle": "masora-circle",
     "rafeh": "rafe",
 }

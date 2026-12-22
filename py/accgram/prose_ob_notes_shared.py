@@ -15,7 +15,6 @@ TIPEXA = "tipe" + _XET + "a"
 MUNAX = "muna" + _XET
 DEXI = "de" + _XET + "i"
 ATNAX = "atna" + _XET
-ETNAXTA = "etna" + _XET + "ta"
 PETUXAH = "petu" + _XET + "ah"
 MINXAT = "Min" + _XET + "at"
 

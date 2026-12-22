@@ -89,7 +89,7 @@ English sentence with a Hebrew word.
   ``.txt`` comment block -- that is a primary observation about the edition, not something the
   harness establishes, and no test will defend it.
 * **Accent/mark romanizations are single-sourced as ``ROM_*`` constants** (pashta, tipeḥa,
-  etnaḥta, revia, segolta, silluq, sof pasuq, meteg, maqaf, legarmeh, paseq, the two vowels of
+  atnaḥ, revia, segolta, silluq, sof pasuq, meteg, maqaf, legarmeh, paseq, the two vowels of
   the pausal alternation, + a few compounds).
   They are shared by the ``_ACCENT_NAMES`` derivation table, the ``READING_SPECS``
   expected-accent pins, and the prose of all three pages -- so a printed name can't drift from
@@ -172,7 +172,7 @@ _CP_METEG = "\N{HEBREW POINT METEG}"
 # The x-form romanizations of the sound ח are written with precomposed h-with-dot-below U+1E25.
 ROM_PASHTA = "pashta"
 ROM_TIPEHA = "tipeḥa"
-ROM_ETNAHTA = "etnaḥta"
+ROM_ETNAHTA = "atnaḥ"
 ROM_REVIA = "revia"
 ROM_SEGOLTA = "segolta"
 ROM_SILLUQ = "silluq"
@@ -597,7 +597,7 @@ def resolve_readings(results: list[pd.VersionResult]) -> list[Reading]:
 # Why the main page's appendix wants these two words at all.  The appendix's one Exodus difference
 # between the two תחתון strands is a VOWEL -- qamats m-trad against patax p-trad at תרצח, on the
 # same tipexa -- and that pair of vowels is not arbitrary: it is the pausal alternation, the
-# general rule for which (Yeivin ITM §199) is that the pausal vowel goes with etnaxta and silluq
+# general rule for which (Yeivin ITM §199) is that the pausal vowel goes with atnax and silluq
 # and the contextual one with every other accent.  על־פני and מתחת are where the Decalogue shows
 # that rule doing exactly what it says: at both, the תחתון has the pausal qamats under the heavier
 # accent its own verse division gives the word, and the עליון the contextual patax under a lighter
