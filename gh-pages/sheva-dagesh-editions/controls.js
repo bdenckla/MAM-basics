@@ -36,8 +36,9 @@ for (const row of rows) {
     const shared = Array.from(row.querySelectorAll(".mam, .reference"),
         element => searchKey(element.textContent));
     for (const site of sites) {
+        // Shared searches can still use the number of a letter in MAM's atom.
         searchable.set(site, [...shared, searchKey(site.dataset.editionName),
-            searchKey(site.dataset.sidecarHas)]);
+            searchKey(site.dataset.sidecarHas), searchKey(site.dataset.letterAddress)]);
     }
     for (const element of row.querySelectorAll("[data-site]")) {
         searchable.get(sites[Number(element.dataset.site)]).push(searchKey(element.textContent));

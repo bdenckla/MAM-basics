@@ -279,6 +279,7 @@ from urllib.parse import quote
 from PIL import Image
 
 from mb_cmn import bib_locales, hebrew_punctuation, uni_denorm
+from mb_diff_mpu.describe_diff import letter_name, ordinal
 from mb_misc.osis_book_abbrevs import BOOK_ABBREVS
 from phonetic_mam import sds
 from sd_editions import paired_observations
@@ -686,6 +687,8 @@ _FIG_STYLE = f"""<style>
 # controls.js knows, and what it does.
 _SWITCHES = {"images": ("show", "shows the crops, as Show images does")}
 _LETTERS_RE = re.compile("[\N{HEBREW LETTER ALEF}-\N{HEBREW LETTER TAV}]")
+_NON_FINAL_LETTERS = str.maketrans("ךםןףץ", "כמנפצ")
+_ORDINAL_WORDS = ("first", "second", "third", "fourth", "fifth", "sixth")
 
 
 def _check(site, output_dir):
@@ -949,31 +952,52 @@ def _outcome(site):
     return key, label
 
 
-def _edition_site(site, index):
+def _letter_locator(site):
+    """Name the letter in MAM's atom, counting final and medial forms together."""
+    letters = _letters(site["word"]).translate(_NON_FINAL_LETTERS)
+    number = site["letter_number"]
+    letter = letters[number - 1]
+    name = letter_name(letter)
+    if letters.count(letter) == 1:
+        return name
+    occurrence = letters[:number].count(letter)
+    order = (
+        _ORDINAL_WORDS[occurrence - 1]
+        if occurrence <= len(_ORDINAL_WORDS)
+        else ordinal(occurrence)
+    )
+    return f"the {order} {name}"
+
+
+def _edition_site(site, index, locator):
     _, column, short = _EDITIONS[site["edition"]]
     reference = _reference(site)
     sidecar_has = escape(_MARK_NAMES[site["sidecar_has"]], quote=True)
     label = (
         f"{_abbr(short, column)}<br>"
-        f'<span title="MAM and sidecar: {sidecar_has}">Letter {site["letter_number"]}, '
-        f'<bdi>{escape(site["letter"])}</bdi></span>'
+        f'<span title="MAM and sidecar: {sidecar_has}">{escape(locator)}</span>'
     )
     if site["edition_has"] is not None:
         label += f'<br>{escape(_MARK_NAMES[site["edition_has"]])}'
     if site["placement"] == "marginal qere":
         label += "<br>Marginal qere"
+    qere_position = ""
     if site["adjustment"] == "marginal-qere-found-holam-male":
-        label += f"<br>Qere letter {site['letter_number'] + 1}"
+        qere_position = f"letter {site['letter_number'] + 1}"
+        label += f"<br>Qere {qere_position}"
     stacked = ""
     if site["crop"]:
         src = escape(site["crop"], quote=True)
-        alt = escape(
-            f"{column} scan crop for {reference}, letter {site['letter_number']}",
-            quote=True,
-        )
+        alt = f"{column} scan crop for {reference}, {locator}"
+        if site["placement"] == "marginal qere":
+            alt += " in the marginal qere"
+        if qere_position:
+            alt += f" ({qere_position})"
+        if site["adjustment"] == "decision-301-2":
+            alt += " at the end of the first atom"
         stacked += (
             f'<div class="item scan" hidden><span class="edition" dir="ltr">'
-            f'{label}</span><a href="{src}"><img src="{src}" alt="{alt}"'
+            f'{label}</span><a href="{src}"><img src="{src}" alt="{escape(alt, quote=True)}"'
             ' loading="lazy" decoding="async"></a></div>'
         )
     stacked += _edition_observation(site, label)
@@ -982,8 +1006,10 @@ def _edition_site(site, index):
         for name, _, _, _, field in _menu_specs()
         if (value := field(site)) is not None
     )
+    address = escape(f"letter {site['letter_number']}, {site['letter']}", quote=True)
     return (
         f'<div class="site" data-site="{index}" {attrs} '
+        f'data-letter-address="{address}" '
         f'data-edition-name="{escape(column, quote=True)}" '
         f'data-sidecar-has="{sidecar_has}">{stacked}</div>'
     )
@@ -1205,7 +1231,7 @@ def _verse_cell(group):
 def _variant_details(site):
     """The details beside a single site on the qamats variants page."""
     _, edition, _ = _EDITIONS[site["edition"]]
-    letter = f"{site['letter_number']}, {escape(site['letter'])}"
+    letter = escape(_letter_locator(site))
     if site["varika"]:
         letter += "<br><small>MAM has a varika</small>"
     sidecar_has = escape(_MARK_NAMES[site["sidecar_has"]])
@@ -1325,11 +1351,15 @@ def crop_on_agreement(site):
 
 def _row(group, accented):
     site = group[0]
-    stacked = "".join(_edition_site(s, i) for i, s in enumerate(group))
+    stacked = []
     outcomes = []
     for index, s in enumerate(group):
+        locator = _letter_locator(s)
+        stacked.append(_edition_site(s, index, locator))
         edition = _EDITIONS[s["edition"]][1]
-        label = f'<small class="letter-label">{escape(edition)}, letter {s["letter_number"]}</small>'
+        label = (
+            f'<small class="letter-label">{escape(edition)}, {escape(locator)}</small>'
+        )
         location = _location(s)
         location = f"<div>{location}</div>" if location else ""
         outcomes.append(
@@ -1340,7 +1370,7 @@ def _row(group, accented):
     )
     return (
         "<tr>"
-        f'<td class="stacked" dir="rtl">{stacked}{mam}</td>'
+        f'<td class="stacked" dir="rtl">{"".join(stacked)}{mam}</td>'
         f'{_verse_cell(group)}<td class="outcome">{"".join(outcomes)}</td></tr>'
     )
 
