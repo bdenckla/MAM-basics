@@ -89,8 +89,8 @@ I am putting this proposal before Wikisource’s learned contributors.
 **Posted:** 22:13 IDT, 30 September 2026. **Reply to:** comment 1.
 
 According to what was said in the [discussion above](https://he.wikisource.org/w/index.php?title=ויקיטקסט:מזנון&oldid=3086254#שווא_נע_ודגש_חזק_ביוניקוד),
-this has already happened. By the way, what about mapiq? There is admittedly no room
-for confusion here, but distinguishing dagesh from mapiq in digital editions might
+this has already happened. By the way, what about mappiq? There is admittedly no room
+for confusion here, but distinguishing dagesh from mappiq in digital editions might
 perhaps help search engines and the like.
 
 ### Comment 3 by Yosef Ometz
@@ -103,7 +103,7 @@ perhaps help search engines and the like.
 @Mo Yu Hu, what distinction do you mean? In all the editions of the Pentateuch,
 tiqqunim for Torah readers, and prayer books that I know, I am not aware of a
 distinction. The only exception is the Simanim Tiqqun, which elongated the letter
-he at the end of a word when it has mapiq, but that is not a change to the mapiq
+he at the end of a word when it has mappiq, but that is not a change to the mappiq
 itself [see translator’s note 2].
 
 ### Comment 4 by Ben Adriel
@@ -141,13 +141,13 @@ been accepted together. There is likewise a desire to add **dagesh ḥazaq** to 
 as well.
 
 @Mo Yu Hu, I agree with you: it would be good to have a separate character for
-“mapiq,” distinct from “dagesh” or “visually emphasized dagesh ḥazaq.” The same is
+“mappiq,” distinct from “dagesh” or “visually emphasized dagesh ḥazaq.” The same is
 true of gaʿya/meteg and “silluq”: they are the same Unicode character, but they are
 not the same thing. Ben Denckla wanted such a distinction for the few words in the
 Bible that have gaʿya **after** silluq, where automated software has difficulty
 determining which syllable is stressed. Unfortunately, however, this apparently
 cannot be done. The reason is what Yosef Ometz correctly wrote: there is no
-orthographic, that is, visual, distinction between dagesh and mapiq, or between
+orthographic, that is, visual, distinction between dagesh and mappiq, or between
 gaʿya and silluq. That is precisely Unicode’s criterion: only if the two things are
 **written** or **printed** differently will they have different characters. For
 “vocal shewa” and “dagesh ḥazaq,” it was necessary to send them photographs of many
@@ -160,7 +160,7 @@ examples from printed books to prove that these really are printed differently.
 Thank you, @Dovi! I learned something new. I assume this criterion also rules out
 other proposals that could have been made. That is a little unfortunate, but I
 assume software developers will generally be able to handle this limitation well.
-When I wrote about distinguishing dagesh from mapiq, I indeed meant a distinction
+When I wrote about distinguishing dagesh from mappiq, I indeed meant a distinction
 at the code level, rather than a visual distinction. Since we are already
 discussing search software and suggesting ideas, is there any chance of seeing
 such software based on the MAM edition?
