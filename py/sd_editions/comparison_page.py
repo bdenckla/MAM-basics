@@ -953,13 +953,15 @@ def _outcome(site):
 
 
 def _letter_locator(site):
-    """Name the letter in MAM's atom, counting final and medial forms together."""
+    """Name the letter in MAM's atom, using its final position or occurrence if repeated."""
     letters = _letters(site["word"]).translate(_NON_FINAL_LETTERS)
     number = site["letter_number"]
     letter = letters[number - 1]
     name = letter_name(letter)
     if letters.count(letter) == 1:
         return name
+    if number == len(letters):
+        return f"the final {name}"
     occurrence = letters[:number].count(letter)
     order = (
         _ORDINAL_WORDS[occurrence - 1]
