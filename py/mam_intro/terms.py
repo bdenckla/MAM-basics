@@ -85,6 +85,7 @@ HEBREW = {
     "$xataf_patax": "חטף פתח",
     "$xataf_qamats": "חטף קמץ",
     "$xataf_segol": "חטף סגול",
+    "$xataf_xiriq": "חטף חיריק",
     "$xiriq": "חיריק",
     "$xolam": "חולם",
     "$yby": "ירח בן יומו",
@@ -112,6 +113,7 @@ _ROMANIZED_HERE = {
     "$telisha_qetannah": "telisha qetannah",
     "$tiqqun_qorim": "tiqqun qorim",
     "$xataf_qamats": "ḥataf qamats",
+    "$xataf_xiriq": "ḥataf ḥiriq",
     "$zaqef": "zaqef",
     "$zaqef_qatan": "zaqef qatan",
 }

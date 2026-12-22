@@ -12,7 +12,7 @@ have unrelated refresh rhythms, and nothing downstream reparses when the introdu
 The partial English Wikisource translation is mirrored under the same slugs in
 [`in/mam-ws-intro-en/`](../mam-ws-intro-en/README.md). The full English translation is planned
 for a separate [GitHub Pages edition](../../doc/PLAN-english-intro.md#hosting-decision-2026-12-10),
-begun on 2026-12-22 with Chapter 4. Its pages, `gh-pages/mam-intro/`, show this mirror's Hebrew
+begun on 2026-12-22 with Chapters 3 and 4. Its pages, `gh-pages/mam-intro/`, show this mirror's Hebrew
 beside the English of [`in/mam-intro-edition/`](../mam-intro-edition/README.md).
 
 Since 2026-11-22 a refresh prints a **drift list** of sections of the English Wikisource draft
