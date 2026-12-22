@@ -496,7 +496,7 @@ def mam_residue(mam: dict) -> dict:
         "accounted_for_by_breuer_ch3_s2": {
             "what": (
                 "A legarmeh and its servant in one chanted word. Breuer CoS Ch. 3 §2 names"
-                " this by verse -- 'In one place, the servant of the legarmeih appears"
+                " this by verse -- 'In one place, the servant of the legarmeih appears"  # translit-ok: Breuer quotation
                 " with it in its word' -- and gives the servant as a merkha, on a syllable"
                 " fit for a light gaʿya, by Ch. 3 §1's rule that the servant next to a"
                 " legarmeh is a merkha. Yeivin does not name the pair anywhere: ITM cites"

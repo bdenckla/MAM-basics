@@ -57,8 +57,8 @@ _ADDITIONAL_PATTERN_DISPLAY_ITEMS = (
 )
 _ABBREVIATION_ROWS = (
     ("shsi-dot", "shin-dot or sin-dot"),
-    ("dms", "dagesh/mapiq/shuruq-dot"),
-    ("metuq", "meteg/siluq"),
+    ("dms", "dagesh/mappiq/shuruq-dot"),
+    ("metuq", "meteg/silluq"),
     ("ba-is", "below-accent (including silluq)"),
     ("CGJ", "combining grapheme joiner"),
     ("ZWJ", "zero-width joiner"),

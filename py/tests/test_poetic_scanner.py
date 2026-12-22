@@ -3,7 +3,7 @@
 Pins the decoded token stream of a few real Psalms verses whose Michigan-Claremont
 encoding was checked by hand against the M-C accent table (wlc420/supplmt.wts,
 column II) and Yeivin ITM #358-374.  These exercise the tricky cases: the
-revia mugrash geresh muqdam (11+81), oleh-we-yored (60 ole + 71 yored merkha),
+revia mugrash geresh muqdam (11+81), oleh-we-yored (60 oleh + 71 yored merkha),
 azla/mahapakh legarmeh (63/70 + 05 paseq), the galgal servus of oleh-we-yored
 (93), and the revia gadol/qatan/mugrash disambiguation.
 
@@ -63,7 +63,7 @@ def test_ps_2_2_azla_legarmeh():
 
 
 def test_ps_3_3_oleh_weyored_with_galgal_servus():
-    # )OM:RI93YM = galgal servus; L:/NA60P:$/I71Y = ole (60) + yored merkha (71).
+    # )OM:RI93YM = galgal servus; L:/NA60P:$/I71Y = oleh (60) + yored merkha (71).
     body = (
         r"RAB.IYM02 )OM:RI93YM L:/NA60P:$/I71Y )\"70YN "
         r"Y:75$W.(F65T/FH L./O64W B\"75/)LOHI64YM SE75LFH00"
@@ -94,7 +94,7 @@ def test_ps_37_28_revia_gadol_then_dexi_then_atnax():
 
 
 def test_unmarked_oleh_recovered_after_galgal():
-    # Ps 30:12: L omits the ole (#363), writing only the yored merkha (L/I71Y);
+    # Ps 30:12: L omits the oleh (#363), writing only the yored merkha (L/I71Y);
     # the galgal servus (93) immediately precedes it, so the bare merkha is
     # recovered as oleh-we-yored rather than read as a servus.  MAM-cross-checked.
     body = (
@@ -113,7 +113,7 @@ def test_unmarked_oleh_recovered_after_galgal():
 
 
 def test_galgal_then_marked_oleh_not_doubly_recovered():
-    # When the ole IS marked (60+71), the yored is already folded into
+    # When the oleh IS marked (60+71), the yored is already folded into
     # OLEH_WEYORED by the rule table, so there is no bare MERKHA after the galgal
     # to misread (Ps 1:1: B.A/(:ACA93T R:$F60(I71YM).
     body = r"B.A/(:ACA93T R:$F60(I71YM W./B:/DE74REK: LO74) YF$F75B00"
@@ -273,10 +273,10 @@ def test_whitelisted_pairs_not_flagged():
 
 def test_same_letter_oleh_weyored_fuses_not_banged():
     # Issue wlc-utils#42: MAM stacks oleh-we-yored on ONE base letter (stress word-initial), stored
-    # merkha-THEN-ole (e.g. Ps 30:12 לִ֥֫י), where WLC 4.22 writes it cross-letter (ole on
+    # merkha-THEN-oleh (e.g. Ps 30:12 לִ֥֫י), where WLC 4.22 writes it cross-letter (oleh on
     # the pre-stress letter, yored merkha on the stress letter -- 0 same-letter in WLC).
-    # The same-letter merkha+ole must fuse to the one OLEH_WEYORED disjunctive, not fall
-    # through to the bang guard as merkha!ole -> NO_PARSE.
+    # The same-letter merkha+oleh must fuse to the one OLEH_WEYORED disjunctive, not fall
+    # through to the bang guard as merkha!oleh -> NO_PARSE.
     # The head ends with no space, so the tail's first X is part of its atom: written after a
     # space, that X would be a chanted word with no accent, and scan_verse's NO_ACCENT token
     # for it would keep the verse from parsing (accgram.unaccented_chanted_words).
@@ -292,14 +292,14 @@ def test_same_letter_oleh_weyored_fuses_not_banged():
     parser = build_parser()
     toks = scan_verse("test 1:1", "X" + am.MERKHA + am.OLE + "X" + tail).tokens
     assert parse_tokens(parser, toks) is not None
-    # the ole-first same-letter order (already handled by the OLE...MERKHA rule) also fuses
+    # the oleh-first same-letter order (already handled by the OLE...MERKHA rule) also fuses
     same2 = _types_marks("X" + am.OLE + am.MERKHA + "X" + tail)
     assert pan.OLEH_WEYORED in same2 and pan.MERKHA not in same2
 
 
 def test_cross_letter_merkha_then_oleh_not_fused():
-    # The same-letter merkha+ole fusion is adjacency-only: a merkha servus on one letter
-    # followed by an ole (a separate oleh-we-yored) on the NEXT letter (an X between them)
+    # The same-letter merkha+oleh fusion is adjacency-only: a merkha servus on one letter
+    # followed by an oleh (a separate oleh-we-yored) on the NEXT letter (an X between them)
     # must stay a MERKHA servus + OLEH_WEYORED, never collapse into one token.
     tail = "X XX" + am.ATNAX + "X XX" + am.METEG + am.SOF_PASUQ
     cross = _types_marks("X" + am.MERKHA + "X" + am.OLE + "X " + tail)

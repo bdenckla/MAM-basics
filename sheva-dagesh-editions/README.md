@@ -255,7 +255,7 @@ atom-final guttural before maqaf as closing the syllable.
   A: show both dagesh and shewa distinctions, not just shewa distinctions, in slash
   notation." So each atom is shown with its letters alone, with a shewa where the sidecar
   has a vocal shewa and a dagesh where it has a dagesh ḥazaq, and nothing else: a letter
-  with a resting shewa, a dagesh qal, a shuruq dot or a mapiq stands bare there. A slash
+  with a resting shewa, a dagesh qal, a shuruq dot or a mappiq stands bare there. A slash
   joined the two until his message about stacking them, below.
 - In the same answer, "304-3 A": MAM-basics' tests check that SDS, the sidecar's decoder,
   gives a resting shewa on every letter after a qamats qatan, unless that letter has a

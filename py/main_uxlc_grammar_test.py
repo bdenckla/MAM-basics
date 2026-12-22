@@ -114,8 +114,8 @@ NAME2MARK = {
     "darga": am.DARGA,
     "qadma": am.QADMA,
     "yerah-ben-yomo": am.YERAX,  # translit-ok: UXLC name
-    "ole": am.OLE,
-    "iluy": am.ILUY,
+    "ole": am.OLE,  # translit-ok: UXLC's own accent names
+    "iluy": am.ILUY,  # translit-ok: UXLC's own accent names
     "dehi": am.DEXI,  # translit-ok: UXLC name
     "revia": am.REVIA,
     "zaqef-qatan": am.ZAQEF_QATAN,

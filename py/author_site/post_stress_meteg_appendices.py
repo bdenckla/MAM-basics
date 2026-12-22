@@ -250,7 +250,7 @@ def _oleh_meteg_overlap(survey: dict) -> list:
         for record in survey["diagnostics"][
             "sharing_a_letter_with_a_non_stress_marking_accent"
         ]
-        if "ole" in record["shares_its_letter_with"]
+        if "oleh" in record["shares_its_letter_with"]
     ]
     assert oleh_overlaps
     position_by_syllables_after_stress = {

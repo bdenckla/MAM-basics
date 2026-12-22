@@ -318,11 +318,11 @@ def _section_paseq(heading):
     the_head = heading_level_2(heading)
     the_para = para(
         (
-            "In MapM, unlike any other edition of MAM, legarmeih is "
+            "In MapM, unlike any other edition of MAM, legarmeh is "
             "distinguished "
             "from paseq by having each paseq followed by a note reading "
-            "פסק ולא לגרמיה (paseq velo legarmeih, i.e. “paseq and not "
-            "legarmeih”). Lev 10:6 shows both marks in close proximity:",
+            "פסק ולא לגרמיה (paseq velo legarmeh, i.e. “paseq and not "
+            "legarmeh”). Lev 10:6 shows both marks in close proximity:",
         )
     )
     the_img_br = _img_br("png/paseq.png")
@@ -506,7 +506,7 @@ HEADING_KQ = "Ketiv/qere, ketiv velo qere, & qere velo ketiv"
 HEADING_PAR = "Parashah setumah & petuḥah sections, each of types 1 & 2"
 HEADING_INVNUN = "Inverted nun markers (Numbers 10 & Psalm 107 types)"
 HEADING_SHIRAH = "Shirah spaces"
-HEADING_PASEQ = "Paseq marks (as distinct from legarmeih marks)"
+HEADING_PASEQ = "Paseq marks (as distinct from legarmeh marks)"
 HEADING_HUNG = "Hung letters"
 #
 HEADING_SLH = "Small, large, & hung letters"

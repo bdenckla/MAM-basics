@@ -70,7 +70,7 @@ def _is_dot_site(letter):
 
     It is in bet, gimel, dalet, kaf, pe or tav, whose dot is a dagesh qal or a dagesh ḥazaq.
     It is not in a vav, whose dot is a shuruq dot or a dagesh ḥazaq, nor in a he or alef,
-    whose dot is a mapiq or a dagesh ḥazaq: a dagesh qal stands only in the six letters, so
+    whose dot is a mappiq or a dagesh ḥazaq: a dagesh qal stands only in the six letters, so
     no edition's mark there can be compared as qal or ḥazaq. Ben's message of 2026-12-18:
     "there's no such thing as dagesh qal on a vav, because there's no such thing as a
     dagesh qal on a non BGDKFT letter!", and his decision 306-1 A, which took every such

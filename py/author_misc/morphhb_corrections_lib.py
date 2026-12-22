@@ -84,7 +84,7 @@ def letters(s):
 
 
 # What a form in a table of words is shown without: accents, meteg, paseq, sof pasuq, the
-# extraordinary dots and the invisible marks.  Vowels, dagesh and mapiq, the shin and sin dots
+# extraordinary dots and the invisible marks.  Vowels, dagesh and mappiq, the shin and sin dots
 # and rafeh stay, since an analysis can turn on any of them.
 _NOT_IN_ANALYSIS_FORMS = re.compile(
     "["
@@ -152,7 +152,7 @@ def explain(s):
 
 # The marks' and letters' names as the house romanizes them (hebrew-prose, terminology.md:
 # patax, xataf, xiriq, xolam and xet, where x stands for an h with a dot below; qubuts, shuruq,
-# mapiq and rafeh), in prose whose data spell them otherwise.  A quotation keeps its own spelling
+# mappiq and rafeh), in prose whose data spell them otherwise.  A quotation keeps its own spelling
 # (q, and commit's messages), and so does a Unicode name, which is in capitals.
 _DOT_H = "\N{LATIN SMALL LETTER H WITH DOT BELOW}"
 _ROMAN = {
@@ -163,7 +163,7 @@ _ROMAN = {
     "het": _DOT_H + "et",
     "qibbuts": "qubuts",
     "shureq": "shuruq",
-    "mappiq": "mapiq",
+    "mapiq": "mappiq",  # translit-ok: the key is the spelling replaced
     "rafe": "rafeh",
 }
 _ROMAN_RX = re.compile(r"(?<!\w)(" + "|".join(_ROMAN) + r")(?!\w)", re.I)

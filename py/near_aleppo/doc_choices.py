@@ -560,7 +560,7 @@ _CHOICES = (
         "2026-09-23",
         _EDITORIAL,
         "Forms marked as errors that restore what a convention removes",
-        "At Psalms 11:1 and 56:5 near-Aleppo has the ole and the yored on one letter, and at Ezekiel 28:22 the divine name with a ḥolam on the first he, as the bang-marked forms the notes give the codex have them, applied and flagged.",
+        "At Psalms 11:1 and 56:5 near-Aleppo has the oleh and the yored on one letter, and at Ezekiel 28:22 the divine name with a ḥolam on the first he, as the bang-marked forms the notes give the codex have them, applied and flagged.",
         (),
     ),
     Choice(

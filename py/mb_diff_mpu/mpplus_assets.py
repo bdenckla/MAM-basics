@@ -22,7 +22,10 @@ CATEGORY_INFO = {
     "accent-addition": ("Accent addition", "#e65100"),
     "accent-removal": ("Accent removal", "#f57c00"),
     "vowel-change": ("Vowel change", "#6a1b9a"),
-    "legarmeih-paseq": ("Legarmeh / paseq", "#ad1457"),
+    "legarmeih-paseq": (  # translit-ok: published category key
+        "Legarmeh / paseq",
+        "#ad1457",
+    ),
     "maqaf-afor": ("Gray maqaf", "#78909c"),
     "dexi-removal": ("Deḥi removal", "#c62828"),
     "tsinnor-removal": ("Tsinnor removal", "#0097a7"),

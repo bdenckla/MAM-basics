@@ -44,20 +44,20 @@ _MARK_CASE_HEADER_TOOLTIPS = {
 }
 _GRAMMAR_ORDER_ROWS = (
     ("shsi-dot", "shin-dot or sin-dot"),
-    ("dms", "dagesh/mapiq/shuruq-dot"),
+    ("dms", "dagesh/mappiq/shuruq-dot"),
     ("vowel", ""),
     ("aom", "accent or meteg"),
 )
 _ABBREVIATION_ROWS = (
-    ("metuq", "meteg/siluq"),
+    ("metuq", "meteg/silluq"),
     ("CGJ", "combining grapheme joiner"),
     ("ZWJ", "zero-width joiner"),
 )
 _ABBREVIATION_TOOLTIP_TITLES = {
     "shsi-dot": "shin-dot or sin-dot",
-    "dms": "dagesh/mapiq/shuruq-dot",
+    "dms": "dagesh/mappiq/shuruq-dot",
     "ba-is": "below-accents including silluq",
-    "metuq": "meteg/siluq",
+    "metuq": "meteg/silluq",
     "CGJ": "combining grapheme joiner",
     "ZWJ": "zero-width joiner",
     "xataf": "one of the three ḥataf vowels",

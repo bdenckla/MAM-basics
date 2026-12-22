@@ -320,7 +320,7 @@ $dis_stress_helper_dexi
     the other prepositive accent with a stress helper:
     it draws every $telisha_gedolah that is not on the first letter of an atom
     as a stress helper centered over the letter.
-    Though $pashta, $segolta, $telisha_qetana &amp; $tsinor are postpositive,
+    Though $pashta, $segolta, $telisha_qetana &amp; $tsinnor are postpositive,
     so the logic for them is not exactly the same,
     $Taamey_D uses analogous logic for them:
     it draws every one of them that is not on the last letter of an atom
@@ -367,7 +367,7 @@ def _stress_helper_zarqa(bcvi):
         """
 <h3 id="h3_stress_helper_zarqa">Stress-helper $zarqa</h3>
 <p>The $u_zinor code point is used for true (postpositive) $zarqa
-and the $sifrei_emet accent $tsinor.
+and the $sifrei_emet accent $tsinnor.
     It is slightly odd that this code point is named after
     its $sifrei_emet name.
     (E.g., Unicode uses $u_tipexa not $u_hypothetical_tarxa.)
@@ -449,7 +449,7 @@ $dis_zizi_zazi
     than the other fonts for $u_zarqa &amp; $u_zinor.
     $Ezra_SIL mimics the font used in the influential $BHS edition of the $LC.
     $cap_BHS, in turn, mimics the shape used in the $LC
-    for $zarqa, $tsinor, and $tsinnorit.
+    for $zarqa, $tsinnor, and $tsinnorit.
 </p>
 <p>
 $cap_UXLC uses $u_zarqa for more than just
@@ -605,9 +605,9 @@ to mean “verse a in $MAM and verse b in $UXLC.”)"""
         )
         + unordered_list(
             "$qamats",
-            "under-accent ($siluq or $etnaxta) ($u_meteg used for $siluq)",
-            # italic-in-parens ($siluq or $etnaxta)
-            # italic-close-paren (... $siluq)
+            "under-accent ($silluq or $etnaxta) ($u_meteg used for $silluq)",
+            # italic-in-parens ($silluq or $etnaxta)
+            # italic-close-paren (... $silluq)
             "$patax",
             "over-accent ($revia or $geresh)",
             # italic-in-parens ($revia or $geresh)

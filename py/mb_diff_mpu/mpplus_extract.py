@@ -334,7 +334,7 @@ def _diff_ep(old_ep, new_ep, book39id, chapter, verse):
 
     Compares flattened body text first (catches real text changes),
     then template structure (catches both count-changing and same-count
-    structural changes like legarmeih -> paseq or reordered templates).
+    structural changes like legarmeh -> paseq or reordered templates).
     Ignores format differences like tmpl_args vs tmpl_params.
     """
     old_ep = _ep_without_redundant_scrdff_notes(old_ep)

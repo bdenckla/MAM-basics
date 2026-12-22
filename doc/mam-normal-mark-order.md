@@ -7,7 +7,7 @@ This current reference carries the detailed repository-specific evidence and sco
 Two orders exist for the combining marks of one base-letter cluster, and they differ on where the
 dagesh sits:
 
-- **MAM-normal order**, the one this repo uses. Shin dot, sin dot, dagesh/mapiq/shuruq dot
+- **MAM-normal order**, the one this repo uses. Shin dot, sin dot, dagesh/mappiq/shuruq dot
   (U+05BC) and dagesh ḥazaq (U+05C9) at the same priority, rafe, then every
   other mark in the relative order it already had. Spelled out and implemented in
   `py/mb_cmn/uni_denorm.py` — `give_std_mark_order` is the authority, `has_std_mark_order` the
@@ -141,7 +141,7 @@ worth the tokens.
 HarfBuzz, the shaping engine that its `README.md` lists in Android, Chrome, Firefox and many
 other systems, sorts the marks after each letter before a font sees them. It sorts by a
 permutation of Unicode's combining classes for the Hebrew points, in `src/hb-unicode.hh`,
-unchanged from HarfBuzz 0.9.1 (2012) through 15.0.0 (2026): shin dot, sin dot, dagesh or mapiq,
+unchanged from HarfBuzz 0.9.1 (2012) through 15.0.0 (2026): shin dot, sin dot, dagesh or mappiq,
 rafeh, ḥolam, the three ḥataf vowels, tsere, segol, pataḥ, qamats, sheva, ḥiriq, qubuts, meteg
 and varika, then the accents in Unicode's order. Since 5.0.0 (2022), at Ben's request in
 https://github.com/harfbuzz/harfbuzz/issues/2947, it also puts a meteg, or an accent of class

@@ -141,7 +141,7 @@ GLYPH_CLASSES = {
     "gereshacc.pre": "eO",
     #
     "pashta": "oO",
-    "tsinor": "oO",
+    "tsinor": "oO",  # translit-ok: glyph name
     "segolta": "oO",
     "telishaqetana": "oO",
     #
@@ -149,7 +149,7 @@ GLYPH_CLASSES = {
     "pashta.hlp": "O",
     "telishagedola.hlp": "O",
     "zarqahlp": "O",
-    "tsinor.hlp": "O",
+    "tsinor.hlp": "O",  # translit-ok: glyph name
     "segolta.hlp": "O",
     "telishaqetana.hlp": "O",
     "topmeteg": "O",  # the dexi stress helper
@@ -160,9 +160,9 @@ GLYPH_CLASSES = {
     "zaqefgadol": "O",
     "revia": "O",
     "pazer": "O",
-    "ole": "O",
+    "ole": "O",  # translit-ok: glyph name
     "shalshelet": "O",
-    "iluy": "O",
+    "iluy": "O",  # translit-ok: glyph name
     "qarneypara": "O",
     "masoracircle": "O",  # the Masorah circle, centred above its letter
     #

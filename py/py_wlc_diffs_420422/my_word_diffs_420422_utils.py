@@ -93,7 +93,7 @@ MQ1 = hpo.SHEVA, hpo.XPATAX, hpo.XQAMATS, hpo.XSEGOL
 MQ2 = "", hpo.PATAX, hpo.QAMATS, hpo.SEGOL_V
 _DMS_EXAMPLE_1 = "וּלְרׇחְבָּ֑הּ"
 _DMS_EXAMPLE_2 = "וּלְרׇחְבָּ֑הּ".replace(hpo.DAGOMOSD, "")
-_DMS = "dagesh, mapiq, or shuruq dot"
+_DMS = "dagesh, mappiq, or shuruq dot"
 _DIFF_TYPES = {
     "-dms": _Example(f"remove {_DMS}", _DMS_EXAMPLE_1, _DMS_EXAMPLE_2),
     "+dms": _Example(f"add {_DMS}", _DMS_EXAMPLE_2, _DMS_EXAMPLE_1),

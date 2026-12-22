@@ -702,7 +702,7 @@
     <changeuni>pe dagesh shewa resh qamats meteg tav sof-pasuq</changeuni>
     <notes>
       <note>The manuscript’s pointed ketiv (MPK) is אְׄאָֽׄאׄ׃. (We use אׄ (א with an extraordinary upper dot) to hold marks not associated with a parent letter.)</note>
-      <note>The MPK has no letter to carry a dagesh for the qere’s פ. The MPK (points on no letters) is sheva, qamats, and siluq.</note>
+      <note>The MPK has no letter to carry a dagesh for the qere’s פ. The MPK (points on no letters) is sheva, qamats, and silluq.</note>
     </notes>
     <analysistags>
       <aBHL />
@@ -899,7 +899,7 @@
       <mail>bdenckla@alum.mit.edu</mail>
       <confirmed>true</confirmed>
     </author>
-    <description>Note that while creating the pointed qere, the transcriber added a mapiq to he</description>
+    <description>Note that while creating the pointed qere, the transcriber added a mappiq to he</description>
     <lc>
       <folio>Folio_274A</folio>
       <column>2</column>
@@ -913,7 +913,7 @@
     <notes>
       <note>The qere at issue is part of the compound אַל־יְהִי־לָהּ֙. The other parts of this compound are not part of this qere.</note>
       <note>The manuscript’s pointed ketiv (MPK) is אָׄאׄ֙. (We use אׄ (א with an extraordinary upper dot) to hold marks not associated with a parent letter.)</note>
-      <note>The MPK has no letter to carry a mapiq for the qere’s ה. The MPK (points on no letters) is qamats and pashta.</note>
+      <note>The MPK has no letter to carry a mappiq for the qere’s ה. The MPK (points on no letters) is qamats and pashta.</note>
     </notes>
     <analysistags>
       <aBHL />
@@ -1513,7 +1513,7 @@
       <note>The MPK’s ר does not carry a dagesh for the qere’s צ, perhaps because that would be illegal.</note>
       <note>Nor does the MPK’s צ carry a dagesh for the qere’s צ.</note>
       <note>More generally, the MPK is a mess, both in terms of neatness and in terms of what marks ended up on what letters.</note>
-      <note>The below-marks make sense, though one has to sort of squint to see what one expects to see. I.e. the below marks follow the expected order, i.e. the qere order: ḥiriq, siluq, sheva, qamats.</note>
+      <note>The below-marks make sense, though one has to sort of squint to see what one expects to see. I.e. the below marks follow the expected order, i.e. the qere order: ḥiriq, silluq, sheva, qamats.</note>
       <note>The above-marks is where it gets weird, since the qere צ’s ḥolam ḥaser dot is already present on the צ of the MPK. I would expect the ḥolam ḥaser dot to be on the ר of the MPK, i.e. I would expect it to be in its qere POSITION, not on its qere LETTER. I.e. I would expect תִּרֹֽצְנָה׃.</note>
       <note>Avi, in the MAM documentation, reports that the MPK of א follows this pattern more completely: for the two letters at issue in this ketiv/qere, i.e. for the two transposed letters, the pointing is already present on the LETTER it will “land on” in the qere, not in the POSITION it will land on in the qere. That is to say, א-כתיב is תִּרְצֹּֽנָה׃. I.e. to form the pointed qere from the pointed ketiv, all that needs to be done is to transpose the ר and the צ ALONG with their marks!</note>
       <note>Dotan’s Appendix A notes, as I have noted above, that the ḥolam ḥaser dot would be expected on (the left side of) the ר of the MPK, whereas it is on (the left side of) the צ. Dotan does not note anything about the creation ex nihilo of the dagesh on the qere’s צ.</note>

@@ -112,7 +112,7 @@ _XATAFS = (hpo.XSEGOL, hpo.XPATAX, hpo.XQAMATS)
 _NUCLEUS_POINTS = frozenset(_FULL_VOWELS + _XATAFS)
 
 # Accents written at a fixed EDGE of the chanted word rather than on its stress.  The set
-# ``final_stress.NOT_IMPOSITIVE`` names, plus ole, which is an Emet mark whose position says
+# ``final_stress.NOT_IMPOSITIVE`` names, plus oleh, which is an Emet mark whose position says
 # nothing about this chanted word's stress either.  A meteg sharing a letter with one of these
 # is classified rather than refused: the order of the two marks decides nothing.
 _NON_STRESS_ACCENTS = frozenset(
@@ -146,7 +146,7 @@ _ACCENT_NAMES = {
     ha.ATN_H: "atnaḥ hafukh",
     ha.YBY: "yeraḥ ben yomo",
     ha.ILU: "illuy",
-    ha.OLE: "ole",
+    ha.OLE: "oleh",
     ha.DEX: "deḥi",
     ha.GER_M: "geresh muqdam",
     ha.REV: "revia",
@@ -210,7 +210,7 @@ SYSTEM_POETIC = "poetic verses"
 
 # The regular conjunctives in the two cantillation systems.  The exceptions that concern the
 # stress-letter check are handled in ``stress_accent_classification``: narrow-sense paseq does
-# not change the accent that precedes it, and poetic U+05A5 with ole requires an explicit
+# not change the accent that precedes it, and poetic U+05A5 with oleh requires an explicit
 # oleh-we-yored analysis.
 _STRESS_ACCENT_CONJUNCTIVES = {
     SYSTEM_PROSE: frozenset(

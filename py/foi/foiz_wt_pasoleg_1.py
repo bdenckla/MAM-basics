@@ -126,8 +126,8 @@ def _feature(verse, runsdic_item):
     return []
 
 
-_MUNBAR = {"legarmeih": "⅃-leg", "paseq": "⅃-pas"}
-_PASOLEG = {hpu.PASOLEG: "legarmeih", sd.DOUB_VERT_LINE: "paseq"}
+_MUNBAR = {"legarmeh": "⅃-leg", "paseq": "⅃-pas"}
+_PASOLEG = {hpu.PASOLEG: "legarmeh", sd.DOUB_VERT_LINE: "paseq"}
 
 
 def _get_run_el_from_word(last, wordstr):
@@ -137,7 +137,7 @@ def _get_run_el_from_word(last, wordstr):
         munbar = _MUNBAR.get(pasoleg)
         tweaked_ans = *ans[:-1], munbar
         return _run_el_mk_nonfinal(munbar, tweaked_ans)
-    if pasoleg == "legarmeih":
+    if pasoleg == "legarmeh":
         assert len(ans) == 1 and ans[0] == u2.SHA
         tweaked_ans = ("sh-leg",)  # shalshelet
         return _run_el_mk_final(tweaked_ans)

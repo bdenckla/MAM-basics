@@ -63,13 +63,13 @@ body and each kind of atom the rule exempts; the poetic scanner reads the same m
 
 A fifth check (``stray_accents``) is the prose counterpart of the poetic scanner's
 ``STRAY_ACCENT``: an accent the prose scanner has no rule for, which its catch-all swallows as
-it swallows a letter.  Four of the poetic system's accents have none -- ole, illuy, dexi and
+it swallows a letter.  Four of the poetic system's accents have none -- oleh, illuy, dexi and
 atnax hafukh -- and the prose shalshelet is a shalshelet followed by a paseq in its atom, so a
 shalshelet with no paseq after it has none either.  Each would otherwise vanish from the token
 stream, and a chanted word whose only accent it is would drop out as a chanted word with no
 accent does, though the fourth check does not see it, the mark being an accent.  WLC 4.22's
 prose verses have none of them (measured 2026-10-20); a UXLC reading can, since
-``main_uxlc_grammar_test``'s ``NAME2MARK`` gives a mark to UXLC's names for ole, illuy and dexi.
+``main_uxlc_grammar_test``'s ``NAME2MARK`` gives a mark to UXLC's names for oleh, illuy and dexi.
 
 The module is self-contained: it reads the per-atom Unicode mark stream straight from
 the verse body (the scanner-ready marks ``uni_to_marks`` produces), with no dependency
@@ -174,7 +174,7 @@ _ACCENT_LEAF_NAME: dict[str, str] = {
 # The accents the prose scanner has no rule for (``stray_accents``), named as the poetic scanner
 # names them; atnax hafukh has no ``accent_marks`` alias, the mark being poetic only.
 _PROSE_TOKENLESS_ACCENTS: dict[str, str] = {
-    am.OLE: "ole",
+    am.OLE: "oleh",
     am.ILUY: "illuy",
     am.DEXI: "dexi",
     "\N{HEBREW ACCENT ATNAH HAFUKH}": "atnax hafukh",
@@ -323,7 +323,7 @@ def stray_accents(body: str) -> list[LexicalUngrammaticalMark]:
     """Every accent in a prose verse body that the prose scanner has no token for.
 
     The prose counterpart of the poetic scanner's ``STRAY_ACCENT``, coded ``stray <name>``:
-    an ole, illuy, dexi or atnax hafukh anywhere, and a shalshelet with no paseq after it in its
+    an oleh, illuy, dexi or atnax hafukh anywhere, and a shalshelet with no paseq after it in its
     atom, the prose scanner's shalshelet rule being shalshelet ``{TEXT}`` paseq, where
     ``{TEXT}`` stays within one atom.
     """

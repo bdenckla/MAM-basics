@@ -25,13 +25,13 @@ from mb_diff_mpu.mpplus_structure import (
 def _char_type(c):
     """Classify a single character by its role in Hebrew text."""
     cp = ord(c)
-    if cp == ord(hpo.MTGOSLQ):  # U+05BD meteg/siluq
+    if cp == ord(hpo.MTGOSLQ):  # U+05BD meteg/silluq
         return "meteg"
     if cp == ord(hpo.VARIKA):  # U+FB1E varika
         return "varika"
     if 0x0591 <= cp <= 0x05AF:  # cantillation marks (excluding meteg)
         return "accent"
-    if cp == ord(hpo.DAGOMOSD):  # U+05BC dagesh/mapiq
+    if cp == ord(hpo.DAGOMOSD):  # U+05BC dagesh/mappiq
         return "dagesh"
     if cp in (ord(hpo.SHIND), ord(hpo.SIND)):  # shin/sin dot
         return "shin-sin-dot"
@@ -150,12 +150,12 @@ def _classify_text_change(diff):
         return "accent-removal"
     # Any change involving paseq (legarmeh / paseq additions, removals, spacing)
     if "paseq" in non_space_added or "paseq" in non_space_removed:
-        return "legarmeih-paseq"
+        return "legarmeih-paseq"  # translit-ok: published category key
     # Gray maqaf: tilde added/removed (מ:מקף אפור template)
     if "gray-maqaf" in non_space_added or "gray-maqaf" in non_space_removed:
         return "maqaf-afor"
     if not non_space_added and not non_space_removed:
-        return "legarmeih-paseq"
+        return "legarmeih-paseq"  # translit-ok: published category key
     # Vowel change
     if non_space_added <= {"vowel"} and non_space_removed <= {"vowel"}:
         return "vowel-change"
@@ -170,13 +170,13 @@ def _classify_text_change(diff):
 
 def _classify_structural_change(diff):
     """Classify a diff where structure changed but body text didn't."""
-    # Check for legarmeih → paseq pattern by looking at template names
+    # Check for legarmeh → paseq pattern by looking at template names
     added, removed = template_name_multiset_delta(diff["old_ep"], diff["new_ep"])
     old_names = set(collect_template_names(diff["old_ep"]))
     new_names = set(collect_template_names(diff["new_ep"]))
     _LEGAR = {"מ:לגרמיה", "מ:לגרמיה-2"}
     if _LEGAR & (old_names ^ new_names):
-        return "legarmeih-paseq"
+        return "legarmeih-paseq"  # translit-ok: published category key
     if not added and removed == ["מ:דחי"]:
         return "dexi-removal"
     if not added and removed == ["מ:צינור"]:

@@ -28,7 +28,7 @@ from mb_diff_mpu.mpplus_flatten import (
 )
 from mb_diff_mpu.mpplus_param_access import MISSING, get_param
 
-# ── Paseq display (ruby annotations for legarmeih / narpas) ──
+# ── Paseq display (ruby annotations for legarmeh / narpas) ──
 
 _LEG_SENTINEL = "\ufdd0"
 _NAR_SENTINEL = "\ufdd1"
@@ -78,7 +78,7 @@ def _collect_paseq_types(obj, types):
         if is_parashah_template(name):
             return
         if name in ("מ:לגרמיה-2", "מ:לגרמיה"):
-            types.append("legarmeih")
+            types.append("legarmeh")
             return
         if name == "מ:פסק":
             types.append("narpas")
@@ -212,9 +212,7 @@ def display_text(text, ep):
             result.extend(kq_before[i])
         if ch == hpu.PASOLEG:
             result.append(
-                _LEG_SENTINEL
-                if paseq_types[paseq_idx] == "legarmeih"
-                else _NAR_SENTINEL
+                _LEG_SENTINEL if paseq_types[paseq_idx] == "legarmeh" else _NAR_SENTINEL
             )
             paseq_idx += 1
         elif ch == hpu.NU_GMAQ:
@@ -230,7 +228,7 @@ def display_text(text, ep):
 def normalize_paseq_spacing(text):
     """Normalize spacing around paseq sentinels for display.
 
-    Legarmeih: tight against preceding word, regular space after.
+    Legarmeh: tight against preceding word, regular space after.
     Narpas:    non-breaking space before, regular space after.
     """
     text = re.sub(r" ?" + _LEG_SENTINEL + r" ?", _LEG_SENTINEL + " ", text)

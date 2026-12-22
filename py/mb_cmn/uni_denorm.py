@@ -15,7 +15,7 @@ def give_std_mark_order(string):
     over all other marks:
         shin dot
         sin dot
-        dagesh/mapiq/shuruq dot
+        dagesh/mappiq/shuruq dot
         dagesh ḥazaq (U+05C9)
         rafe
     The two dagesh marks have the same priority; otherwise priorities

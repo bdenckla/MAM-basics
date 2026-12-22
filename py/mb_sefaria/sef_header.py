@@ -33,7 +33,7 @@ _VERSION_NOTES = (
     "vocalization of the text. For instance: When an accent is marked in an "
     "unstressed syllable, an extra accent is added in the proper place "
     "(<i>pashta</i>, <i>zarqa</i>, <i>segol</i>, <i>telisha</i>). "
-    "<i>Legarmeih</i> and <i>paseq</i> are visibly distinguished. <i>Qamaz "
+    "<i>Legarmeih</i> and <i>paseq</i> are visibly distinguished. <i>Qamaz "  # translit-ok: in the shipped CSV files
     "qatan</i> is indicated by its designated Unicode character "
     "(alternatives are documented where traditions differ about its "
     "application).<br>The text "

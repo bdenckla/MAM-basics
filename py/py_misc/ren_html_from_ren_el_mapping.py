@@ -61,7 +61,7 @@ _HT_SPANS_FOR_SLH_WORD_FOI = [
     "mam-letter-small",
     "mam-letter-large",
     "mam-letter-hung",
-    "mam-lp-legarmeih",  # why is legarmeih needed?
+    "mam-lp-legarmeih",  # why is legarmeh needed?
 ]
 _HT_SPANS_FOR_KETIV_QERE_FOI = [
     "mam-kq",

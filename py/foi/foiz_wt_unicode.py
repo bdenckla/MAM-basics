@@ -70,11 +70,11 @@ _SPECIALS = (
     ha.G1_TG,
     ha.G2_TG,
 )
-# Unlike the specials above, which are substrings, alef with mapiq is found through
+# Unlike the specials above, which are substrings, alef with mappiq is found through
 # the letter that carries the dot, since DAGESH OR MAPIQ alone is no rarity.  It
 # joins a word's specials after them, so that _SP_SUMMARY's keys cover it too and a
 # combination of it with another special raises.
-_ALEF_WITH_MAPIQ = "alef with mapiq"
+_ALEF_WITH_MAPIQ = "alef with mappiq"
 _SP_SUMMARY = {
     (_LU, _LU[0], _LU[1]): ("rare", "udot-with-ldot"),
     (_DR, _DR[1]): ("rare", "rafeh-with-dagesh"),
@@ -83,7 +83,7 @@ _SP_SUMMARY = {
     (_DR[1],): ("rare", "rafeh"),
     (ha.G1_TG,): ("rare", "geresh-telisha-gedolah"),
     (ha.G2_TG,): ("rare", "gershayim-telisha-gedolah"),
-    (_ALEF_WITH_MAPIQ,): ("rare", "alef-with-mapiq"),
+    (_ALEF_WITH_MAPIQ,): ("rare", "alef-with-mapiq"),  # translit-ok: page anchor
     tuple(): None,
 }
 

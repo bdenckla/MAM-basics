@@ -19,7 +19,7 @@ _LEGACY_NAME_SHORTS = {
     "\N{COMBINING GRAPHEME JOINER}": "combining-grapheme-joiner",
     "\N{ZERO WIDTH JOINER}": "zero-width-joiner",
     "\N{HEBREW PUNCTUATION MAQAF}": "maqaf",
-    "\N{HEBREW PUNCTUATION PASEQ}": "paseq/legarmeih",
+    "\N{HEBREW PUNCTUATION PASEQ}": "paseq/legarmeh",
     "\N{HEBREW PUNCTUATION SOF PASUQ}": "sof-pasuq",
     "\N{HEBREW MARK UPPER DOT}": "upper-dot",
     "\N{HEBREW MARK LOWER DOT}": "lower-dot",

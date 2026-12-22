@@ -69,7 +69,7 @@ ACC = {
     "darga",
     "qadma",
     "yerah-ben-yomo",  # translit-ok: UXLC accent names
-    "ole",
+    "ole",  # translit-ok: UXLC accent names
     "iluy",  # translit-ok: UXLC accent names
     "dehi",  # translit-ok: UXLC accent names
     "revia",

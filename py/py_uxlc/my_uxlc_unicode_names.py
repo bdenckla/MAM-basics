@@ -29,7 +29,7 @@ def name(string_len_1):
     # with a precomposed het) becomes just etnahta.  # translit-ok: illustrates UXLC output
     my_un_ndb = my_un.replace(H_LOWER, "h").replace(H_UPPER, "H")
     my_un_ndb_fn = my_un_ndb.split("/")[0]  # first name in a slash seq
-    # E.g., meteg/siluq becomes just meteg
+    # E.g., meteg/silluq becomes just meteg
     uxlc_un = _UXLC_UNS.get(my_un_ndb_fn) or my_un_ndb_fn
     return uxlc_un
 
@@ -38,6 +38,8 @@ _UXLC_UNS = {
     "zarqa-stress-helper": "zarqa",
     "segol-vowel": "segol",
     "holam-haser-for-vav": "holam-haser",
-    "tsinor": "zinor",  # translit-ok: UXLC name
+    "oleh": "ole",  # translit-ok: UXLC name
+    "illuy": "iluy",  # translit-ok: UXLC name
+    "tsinnor": "zinor",  # translit-ok: UXLC name
     "rafeh": "rafe",
 }

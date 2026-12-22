@@ -4,7 +4,7 @@ from mb_cmn import str_defs as sd
 
 MTGOSLQ = "\N{HEBREW POINT METEG}"
 VARIKA = "\N{HEBREW POINT JUDEO-SPANISH VARIKA}"
-DAGOMOSD = "\N{HEBREW POINT DAGESH OR MAPIQ}"  # dagesh or mapiq or shuruq dot
+DAGOMOSD = "\N{HEBREW POINT DAGESH OR MAPIQ}"  # dagesh or mappiq or shuruq dot
 RAFE = "\N{HEBREW POINT RAFE}"
 SHIND = "\N{HEBREW POINT SHIN DOT}"
 SIND = "\N{HEBREW POINT SIN DOT}"

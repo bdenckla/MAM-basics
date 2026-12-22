@@ -392,7 +392,7 @@ RECORD_15 = {
     ),
     "at issue": "פּ",
     "summary": "+dg",
-    "remarks": [_has_no_letters_at_all("פ", "sheva, qamats, and siluq")],
+    "remarks": [_has_no_letters_at_all("פ", "sheva, qamats, and silluq")],
 }
 RECORD_16 = {
     "wlc-index": 16,
@@ -722,7 +722,7 @@ RECORD_31 = {
     ),
     "at issue": "הּ",
     "summary": "הּ",
-    "remarks": [_has_no_letters_at_all("ה", "qamats and pashta", "mapiq")],
+    "remarks": [_has_no_letters_at_all("ה", "qamats and pashta", "mappiq")],
 }
 RECORD_32 = {
     "wlc-index": 32,
@@ -798,7 +798,7 @@ RECORD_35 = {
         "and in terms of what marks ended up on what letters.",
         #
         "The below-marks make sense, though one has to sort of squint to see what one expects to see. "
-        "I.e. the below marks follow the expected order, i.e. the qere order: ḥiriq, siluq, sheva, qamats.",
+        "I.e. the below marks follow the expected order, i.e. the qere order: ḥiriq, silluq, sheva, qamats.",
         #
         "The above-marks is where it gets weird, since the qere צ’s ḥolam ḥaser dot "
         "is already present on the צ of the MPK. "

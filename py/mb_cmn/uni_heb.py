@@ -222,7 +222,7 @@ _HE_AND_NONHE_ACC_PAIRS = (
     (ha.QOM, "(qom)"),  # qadma or metigah
     (ha.TEL_Q, "(tel_q)"),
     (ha.YBY, "(yby)"),
-    (ha.OLE, "(ole)"),
+    (ha.OLE, "(ole)"),  # translit-ok: short code
     (ha.ILU, "(ilu)"),
     (ha.DEX, "(dex)"),
 )

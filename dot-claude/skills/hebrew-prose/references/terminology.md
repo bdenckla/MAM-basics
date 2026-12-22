@@ -907,7 +907,7 @@ being drafted; the other rows were proposed for his approval.
 | Sheva | marks | | a silent sheva marks no vowel |
 | Meteg | marks | | |
 | Shin dot, sin dot | dots | | Ben |
-| Dagesh, mapiq | marks | dots | Ben, for "dots" |
+| Dagesh, mappiq | marks | dots | Ben, for "dots" |
 | Rafeh, varika | marks | | |
 | Maqaf, paseq, sof pasuq, inverted nun, and geresh or gershayim as punctuation | marks | | |
 | Pasoleg | marks | stroke, for technical pen-on-ink description | Ben |

@@ -3,7 +3,7 @@
 The public build guide is ``doc/near-aleppo-build.md``. The policies run at
 every verse, whether or not the codex survives there. This module implements
 ten representation policies: the qamats size, the YHVH-Elohim
-vowel, the divine-name holam, the Adonai holam, the revia mugrash, the ole on the
+vowel, the divine-name holam, the Adonai holam, the revia mugrash, the oleh on the
 yored's letter, the ketiv/qere apparatus, the hataf on a non-guttural, the
 stress helpers, and the maqaf.
 
@@ -43,7 +43,7 @@ any other character is passed over.
 Each population is re-derived on every build and recorded in
 in/near-aleppo/build-populations.json, whose diff shows any change. A note's
 quotation of the codex is independent of the list or the criterion a policy
-follows, so the removals of the revia mugrash and of the ole on the yored's letter
+follows, so the removals of the revia mugrash and of the oleh on the yored's letter
 are checked against the notes whose targets hold them, and the ketiv/qere
 apparatus's transplant is checked against the codex forms its notes quote and
 against MAM's pointed ketiv, and the pointed qere it takes at one site against the
@@ -184,8 +184,8 @@ _LIKE = "כמו"
 # is empty; a note that needed it would make _check_revia_removals raise.
 _NOTE_FORM_WITHOUT_GERESH_MUQDAM_VERSES = ()
 
-# The ole on the yored's letter. Chapter 5 of MAM's introduction,
-# section "עולה ויורד", part א, lists the 13 verses where MAM has the ole and the
+# The oleh on the yored's letter. Chapter 5 of MAM's introduction,
+# section "עולה ויורד", part א, lists the 13 verses where MAM has the oleh and the
 # yored on one letter, with the codex's form at each
 # (in/mam-ws-intro/ch5.mediawiki). The check of the removals against the notes
 # reads a clause as citing the codex where a siglum of its head, less any "!" or
@@ -564,11 +564,11 @@ _REMOVAL_AS_QUOTED = "revia mugrash: removal agreeing with a codex form its note
 _REMOVAL_QUOTED_WITHOUT_GERESH_MUQDAM = (
     "revia mugrash: removal whose note's codex form lacks the geresh muqdam too"
 )
-_OLE_REMOVED = "ole on the yored's letter: ole removed"
-_OLE_REMOVED_OUTSIDE_NOTES = "ole on the yored's letter: removal in no note's target"
-_OLE_WITHOUT_YORED = "ole on a letter without the yored, unchanged"
+_OLE_REMOVED = "oleh on the yored's letter: oleh removed"
+_OLE_REMOVED_OUTSIDE_NOTES = "oleh on the yored's letter: removal in no note's target"
+_OLE_WITHOUT_YORED = "oleh on a letter without the yored, unchanged"
 _OLE_REMOVAL_AS_QUOTED = (
-    "ole on the yored's letter: removal agreeing with the codex form its note quotes"
+    "oleh on the yored's letter: removal agreeing with the codex form its note quotes"
 )
 _KQ_FORM_FROM_NOTE = (
     "ketiv/qere apparatus: template replaced by the codex form its note quotes"
@@ -711,7 +711,7 @@ _KQ_SITES = _sites_by_verse(
 #
 # Policy effects have checks of their own: the qamats qatan that the ketiv/qere
 # apparatus removes at the verses of _KQ_QAMATS_QATAN_REMOVED_VERSES; the revia and
-# ole exceptions; note evidence for apparatus replacements, restored hataf vowels
+# oleh exceptions; note evidence for apparatus replacements, restored hataf vowels
 # and stress-helper decisions; and the maqaf table's outcomes. Every named note
 # check re-derives its evidence from current MAM-parsed-plus.
 
@@ -1095,15 +1095,15 @@ class Policies:
                     )
 
     def _ole_on_yored(self, text, verse, mode, note):
-        """Remove the ole from a letter that also has the yored.
+        """Remove the oleh from a letter that also has the yored.
 
         MAM's introduction, chapter 2, says that where the yored's syllable begins
         its atom and the atom before is stressed on its last syllable or has a
         disjunctive, the manuscripts have the yored alone, while the printed
-        editions have the ole on the yored's letter, as MAM has it for the reader.
+        editions have the oleh on the yored's letter, as MAM has it for the reader.
         Chapter 5 lists the 13 verses where MAM has both marks on one letter, with
-        the codex's form at each, and says that the codex lacks the ole in all of
-        them. The criterion is mechanical, so no table names a verse. An ole on a
+        the codex's form at each, and says that the codex lacks the oleh in all of
+        them. The criterion is mechanical, so no table names a verse. An oleh on a
         letter without the yored stays as it is. A removal in no note's target is
         recorded apart, and _check_ole_removals checks the others against their
         notes.
@@ -1113,25 +1113,25 @@ class Policies:
             for _, marks in atom:
                 if OLE not in [text[i] for i in marks]:
                     continue
-                ole = _lone_mark(text, marks, OLE, verse, "a letter")
+                oleh = _lone_mark(text, marks, OLE, verse, "a letter")
                 if YORED not in [text[i] for i in marks]:
                     if mode != _FORBID:
                         self.counts[_tally_label(_OLE_WITHOUT_YORED, mode)] += 1
                     continue
-                _lone_mark(text, marks, YORED, verse, "the ole's letter")
+                _lone_mark(text, marks, YORED, verse, "the oleh's letter")
                 self._found(_OLE_REMOVED, verse, mode)
                 self.sites[_OLE_REMOVED].append(verse)
                 if note is None:
                     self.sites[_OLE_REMOVED_OUTSIDE_NOTES].append(verse)
-                edits[ole] = ""
+                edits[oleh] = ""
         return _edited(text, edits)
 
     def _check_ole_removals(self, before, after, body, verse):
-        """Check each ole removal in a note's target against the note.
+        """Check each oleh removal in a note's target against the note.
 
         A clause citing the codex is MAM's statement of what the codex has,
         independent of the criterion the policy follows. So where the policy
-        removed an ole in the target, the note must have a clause whose head has a
+        removed an oleh in the target, the note must have a clause whose head has a
         siglum that, less any "!" or "?", is _OLE_CODEX_SIGLUM, and every such
         clause must quote the target as the policies leave it: the text after the
         clause's "=", less a leading "<", starts with that target's text, followed
@@ -1139,7 +1139,7 @@ class Policies:
         read up to its first space as _parsed_clauses reads one, because at Job 9:22
         the target and the form its clause quotes are two atoms. A clause opening
         with "=" whose sigla include that siglum raises as well, since it would give
-        the codex MAM's form, the ole included.
+        the codex MAM's form, the oleh included.
         """
         target = _selected_text(before, verse)
         removals = sum(
@@ -1152,7 +1152,7 @@ class Policies:
         for head, sigla, _ in _parsed_clauses(body, verse):
             if not head and _OLE_CODEX_SIGLUM in [s.rstrip("!?") for s in sigla]:
                 raise AssertionError(
-                    f"{verse}: an ole removed in the target of a note whose agreeing "
+                    f"{verse}: an oleh removed in the target of a note whose agreeing "
                     "clause cites the codex"
                 )
         result = _selected_text(after, verse)
@@ -1172,7 +1172,7 @@ class Policies:
             citing += 1
         if not citing:
             raise AssertionError(
-                f"{verse}: an ole removed in the target of a note with no clause "
+                f"{verse}: an oleh removed in the target of a note with no clause "
                 "citing the codex"
             )
         self.counts[_OLE_REMOVAL_AS_QUOTED] += removals

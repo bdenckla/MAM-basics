@@ -191,8 +191,8 @@ def _is_valid_targ_content(wtel):
     # Below, מ:פסק is needed:
     #     * only for משלי ל,טו (Proverbs 30:15)
     #     * on top of that, only when processing old versions of MAM
-    # I guess at some point that paseq was converted to a legarmeih.
-    # Similarly, מ:לגרמיה ("classic" legarmeih) is only needed for old versions of MAM.
+    # I guess at some point that paseq was converted to a legarmeh.
+    # Similarly, מ:לגרמיה ("classic" legarmeh) is only needed for old versions of MAM.
     return (
         isinstance(wtel, str)
         or wtp.is_template_with_name(wtel, "מ:לגרמיה-2")

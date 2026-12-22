@@ -40,7 +40,7 @@ _EXAMPLES = {
         "\N{HEBREW ACCENT REVIA}",
         "",
     ),
-    "ole": (
+    "oleh": (
         ("D1-Psalms", "30", "12"),
         "לי",
         "לי",

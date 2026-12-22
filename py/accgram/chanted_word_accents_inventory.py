@@ -475,7 +475,7 @@ BREUER_ENTRIES: tuple[BreuerEntry, ...] = (
         section="Ch. 3 §2",
         names="the legarmeh's servant in its own chanted word",
         quote=(
-            "In one place, the servant of the legarmeih appears with it in its word - in"
+            "In one place, the servant of the legarmeih appears with it in its word - in"  # translit-ok: Breuer quotation
             " a syllable fit for a light ga'aya: ... (Nehem. 8:7) ... The servant is a"
             " merkha according to the rule explained above, § 1."
         ),

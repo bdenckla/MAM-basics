@@ -118,7 +118,7 @@ def letter_states(marked):
     """Each letter of a marked atom that has a shewa or a dot: [number, letter, shewa, dot].
 
     ``shewa`` is "vocal", "resting" or None; ``dot`` is "hazaq" or "not hazaq" (a dagesh
-    qal, a mapiq or a shuruq dot) or None.
+    qal, a mappiq or a shuruq dot) or None.
     """
     states = []
     number = 0
@@ -606,7 +606,7 @@ _POINT_WORDS = {
     ("shewa", "resting"): "resting",
     ("shewa", None): "no shewa",
     ("dot", "hazaq"): "dagesh \N{LATIN SMALL LETTER H WITH DOT BELOW}azaq",
-    ("dot", "not hazaq"): "dagesh qal, mapiq or shuruq dot",
+    ("dot", "not hazaq"): "dagesh qal, mappiq or shuruq dot",
     ("dot", None): "no dot",
 }
 _BY_WORDS = {"sidecar": "the sidecar's entry", "rules": "SDS's rules", None: "none"}

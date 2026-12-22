@@ -6,7 +6,7 @@ _QQ_ACCENT_NAMES = {
     "(mer)": "merkha",
     "(mos)": "meteg or silluq",
     "(mun)": "munaḥ",
-    "(ole)": "oleh",
+    "(ole)": "oleh",  # translit-ok: short code
     "(qom)": "qadma or metigah",
     "(tel_g)": "telisha gedolah",
 }
@@ -88,7 +88,7 @@ def _xatef_on_non_gutt_explanation(path_parts):
 
 
 _RARE_EXPLANATIONS = {
-    ("alef-with-mapiq",): (
+    ("alef-with-mapiq",): (  # translit-ok: page anchor
         "that the word contains Unicode DAGESH OR MAPIQ on Hebrew letter alef"
     ),
     ("geresh-telisha-gedolah",): " ".join(
@@ -133,7 +133,7 @@ _XATEF_ON_NON_GUTT_EXPLANATIONS = {
 INDEX_DESCRIPTION = " ".join(
     (
         "unusual characters and mark sequences, such as varika, rafeh, alef with",
-        "mapiq, the extraordinary dots, and ḥataf vowels on non-guttural letters",
+        "mappiq, the extraordinary dots, and ḥataf vowels on non-guttural letters",
     )
 )
 
@@ -143,7 +143,7 @@ OVERALL_EXPLANATION = (
         (
             "This page collects assorted Unicode-oriented categories in the MAM",
             "corpus. Some highlight unusual but intentional characters or character",
-            "combinations, such as varika, rafeh, alef with mapiq, or the",
+            "combinations, such as varika, rafeh, alef with mappiq, or the",
             "extraordinary upper and lower dots. Others collect patterns that are",
             "most naturally described in Unicode terms, such as qamats qatan",
             "followed immediately by another non-letter mark or ḥataf vowels on",
@@ -157,7 +157,7 @@ OVERALL_EXPLANATION = (
             "The qq labels mean qamats qatan followed immediately by another",
             "non-letter mark. The parenthesized code names that following mark:",
             "dex = deḥi, ger_m = geresh muqdam, mer = merkha, mos = meteg or",
-            "silluq, mun = munaḥ, ole = oleh, qom = qadma or metigah, and tel_g =",
+            "silluq, mun = munaḥ, ole = oleh, qom = qadma or metigah, and tel_g =",  # translit-ok: short code
             "telisha gedolah. The xatef-on-non-gutt labels mean that a ḥataf vowel",
             "appears on a non-guttural consonant; patax×2 means the same word has",
             "two such ḥataf patah cases. The rafeh sublabels separate cases on",

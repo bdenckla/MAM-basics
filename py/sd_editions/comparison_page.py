@@ -186,7 +186,7 @@ of the atom."  His words cover a vocal shewa.  For the dagesh he chose, answerin
 just shewa distinctions, in slash notation."  So MAM's atom is shown with its letters
 alone, with a shewa where the sidecar has a vocal shewa and a dagesh where it has a dagesh
 ḥazaq, from the extract's sidecar_word, and nothing else: a letter with a resting shewa, a
-dagesh qal, a shuruq dot or a mapiq stands bare there.  Later that day he asked Claude's
+dagesh qal, a shuruq dot or a mappiq stands bare there.  Later that day he asked Claude's
 commander to "show the two words of slash notation without a slash: rather, stacked".  So
 the letters stand under the atom, in the order that the slash had them, with no slash and
 with MAM's one label beside the two.

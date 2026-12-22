@@ -60,8 +60,8 @@ PASOLEG_DESC0 = {
 
 def _slh_parts_for_tmpl(tmpl):
     # Below, מ:פסק is needed only for משלי ל,טו (Proverbs 30:15) in old
-    # versions of MAM. At some point that paseq was converted to a legarmeih.
-    # Similarly, מ:לגרמיה ("classic" legarmeih) is only needed for old versions of MAM.
+    # versions of MAM. At some point that paseq was converted to a legarmeh.
+    # Similarly, מ:לגרמיה ("classic" legarmeh) is only needed for old versions of MAM.
     tmpl_name = wtp.template_name(tmpl)
     if tmpl_name in PASOLEG_DESC0:
         return PASOLEG_DESC0[tmpl_name], ".", "", []

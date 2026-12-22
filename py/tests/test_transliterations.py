@@ -10,7 +10,8 @@ hiding half the hits, so it is gone.  The two checks:
 1. ``test_no_undesirable_transliterations`` -- a denylist of spelling variants
    that the wlc-utils#13 standardization retired: ``zinor``->``tsinnor`` (wlc-utils#30),
    ``merka``->``merkha``, ``atnach``->``atnax``, ``sinnor``->``tsinnor``, the
-   selected het-as-plain-``h`` accent forms, and a few Goerwitz/legacy capitalizations.  No
+   selected het-as-plain-``h`` accent forms, a few Goerwitz/legacy capitalizations, and the
+   spellings that Ben's decision 331-1 of 2026-12-22 retired, such as ``ole``.  No
    lookahead is needed to shield the good form: the preferred spellings are
    precomposed ``ḥ`` (U+1E25), which shares no ASCII substring with a pattern
    like ``munah``, so the good spelling can never trip it.
@@ -90,6 +91,14 @@ _DENYLIST: list[tuple[re.Pattern[str], str, str]] = [
     ),
     (re.compile(r"\b(?:ethnakhta|etnahta|etnachta)\b"), "atnaḥ / ATNAX", "etna*ta"),
     (re.compile(r"\batnach\b"), "atnaḥ (U+1E25)", "atnach"),
+    # Ben's decision 331-1 of 2026-12-22: the names respect the Hebrew's doubling, and
+    # oleh and legarmeh end in "-eh".  Short codes, UXLC's names and quotations opt out.
+    (re.compile(r"\b[Oo]le\b"), "oleh", "ole"),
+    (re.compile(r"\b[Ii]luy\b"), "illuy", "iluy"),
+    (re.compile(r"(?<![\w-])[Ll]egarmeih\b"), "legarmeh", "legarmeih"),
+    (re.compile(r"\b[Ss]iluq"), "silluq", "siluq"),
+    (re.compile(r"\b[Tt]sinor"), "tsinnor(it)", "tsinor"),
+    (re.compile(r"\b[Mm]apiq\b"), "mappiq", "mapiq"),
 ]
 
 

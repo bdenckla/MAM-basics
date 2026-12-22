@@ -28,7 +28,7 @@ _SHORT_NAMES = {
     "\N{HEBREW ACCENT ZAQEF GADOL}": "zaqef-gadol",  # 0595
     ha.TIP: "tipeḥa/tarḥa",  # 0596
     ha.REV: "revia",  # 0597
-    "\N{HEBREW ACCENT ZARQA}": "zarqa-stress-helper/tsinorit",  # 0598
+    "\N{HEBREW ACCENT ZARQA}": "zarqa-stress-helper/tsinnorit",  # 0598
     "\N{HEBREW ACCENT PASHTA}": "pashta",  # 0599
     "\N{HEBREW ACCENT YETIV}": "yetiv",  # 059a
     "\N{HEBREW ACCENT TEVIR}": "tevir",  # 059b
@@ -47,10 +47,10 @@ _SHORT_NAMES = {
     "\N{HEBREW ACCENT QADMA}": "qadma",  # 05a8
     "\N{HEBREW ACCENT TELISHA QETANA}": "telisha-qetana",  # 05a9
     ha.YBY: "yeraḥ-ben-yomo",  # 05aa
-    ha.OLE: "ole",  # 05ab
-    "\N{HEBREW ACCENT ILUY}": "iluy",  # 05ac
+    ha.OLE: "oleh",  # 05ab
+    "\N{HEBREW ACCENT ILUY}": "illuy",  # 05ac
     "\N{HEBREW ACCENT DEHI}": "deḥi",  # 05ad
-    "\N{HEBREW ACCENT ZINOR}": "tsinor",  # 05ae
+    "\N{HEBREW ACCENT ZINOR}": "tsinnor",  # 05ae
     hpo.SHEVA: "sheva",  # 05b0
     hpo.XSEGOL: "ḥataf-segol",  # 05b1
     hpo.XPATAX: "ḥataf-pataḥ",  # 05b2
@@ -63,8 +63,8 @@ _SHORT_NAMES = {
     hpo.XOLAM: "ḥolam",  # 05b9
     hpo.XOLAM_XFV: "ḥolam-ḥaser-for-vav",  # 05ba
     hpo.QUBUTS: "qubuts",  # 05bb
-    hpo.DAGOMOSD: "dagesh/mapiq/shuruq-dot",  # 05bc
-    hpo.MTGOSLQ: "meteg/siluq",  # 05bd
+    hpo.DAGOMOSD: "dagesh/mappiq/shuruq-dot",  # 05bc
+    hpo.MTGOSLQ: "meteg/silluq",  # 05bd
     "\N{HEBREW PUNCTUATION MAQAF}": "maqaf",  # 05be
     hpo.RAFE: "rafeh",  # 05bf
     "\N{HEBREW PUNCTUATION PASEQ}": "paseq/legarmeh",  # 05c0

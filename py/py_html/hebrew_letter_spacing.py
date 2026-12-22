@@ -13,7 +13,7 @@ fontTools comparison of the two fonts' GPOS tables on 2026-10-26 found the two
 kern lookups and the vowel-raising rule unchanged, except that their glyph
 classes gain sheva na (U+05C8) and the letters with dagesh xazaq (U+05C9),
 neither of which any atom in MAM-parsed/plus/ or out/near-aleppo/plus/ has, and
-that the glyph for he with mapiq has a new name. 1.0 also draws a dexi
+that the glyph for he with mappiq has a new name. 1.0 also draws a dexi
 stress helper, a dexi on a later letter of its atom, with a top-meteg glyph that
 the vowel-raising rule's mark filtering skips; for no atom in those two trees does
 skipping such a dexi change this screen's result.

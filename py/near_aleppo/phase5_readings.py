@@ -379,11 +379,11 @@ _EXPLICIT_TESTIMONY = "א(ו)"
 
 # The three bang-marked readings with a configuration that a phase 3 policy removes
 # from MAM's text, each note saying so in words. At Psalms 11:1 and 56:5 the codex has
-# the ole and the yored on one letter, which the ole on the yored's letter removes; at
+# the oleh and the yored on one letter, which the oleh on the yored's letter removes; at
 # Ezekiel 28:22 it has the divine name with the vowels of the Adonai reading and a
 # holam on the first he, which the divine-name holam removes. They are applied as quoted, and phase6_flags.py flags them. An applied
 # reading with either configuration at a site this table does not name raises.
-_OLE_AND_YORED = "the ole and the yored on one letter"
+_OLE_AND_YORED = "the oleh and the yored on one letter"
 _ADONAI_READING_HOLAM = "a holam on the first he of the divine name's Adonai reading"
 _PHASE3_CONFIGURATION_READINGS = {
     ("C3-Ezekiel", "28", "22"): (Site(1, 2), _ADONAI_READING_HOLAM),

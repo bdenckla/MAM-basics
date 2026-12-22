@@ -38,7 +38,7 @@ _PAGES = {
             "divine-title-holam",
             "elohim-vowel",
             "revia-mugrash",
-            "ole-and-yored",
+            "ole-and-yored",  # translit-ok: page anchor
             "ketiv-qere-apparatus",
             "maqaf",
             "hataf",

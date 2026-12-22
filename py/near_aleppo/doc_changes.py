@@ -32,7 +32,7 @@ DIVINE_NAME = ("divine-name-holam", "The ḥolam in the divine name")
 DIVINE_TITLE = ("divine-title-holam", "The ḥolam in the divine title")
 ELOHIM = ("elohim-vowel", "The divine name read Elohim")
 REVIA = ("revia-mugrash", "The revia mugrash")
-OLE = ("ole-and-yored", "The ole on the yored's letter")
+OLE = ("ole-and-yored", "The oleh on the yored's letter")  # translit-ok: page anchor
 KETIV_QERE = ("ketiv-qere-apparatus", "The ketiv/qere apparatus")
 MAQAF = ("maqaf", "The maqaf")
 HATAF = ("hataf", "The ḥataf on a letter that is not a guttural")
@@ -444,7 +444,7 @@ def _ole(numbers):
         _heading(OLE),
         mb_html.para(
             [
-                "Where MAM has an ole and a yored on one letter, near-Aleppo has the "
+                "Where MAM has an oleh and a yored on one letter, near-Aleppo has the "
                 "yored alone; the yored's Unicode name is HEBREW ACCENT MERKHA. "
                 "Chapter 2 of MAM's introduction says that the manuscripts have the "
                 "yored alone where its syllable begins its word and the word before "
@@ -452,20 +452,20 @@ def _ole(numbers):
                 "Yeivin does (",
                 itm(),
                 " §360). Chapter 5 lists the verses where MAM has both marks on one "
-                "letter, saying that the codex has no ole in any of them: ",
-                _sites(numbers, _P3S, "ole on the yored's letter: ole removed"),
+                "letter, saying that the codex has no oleh in any of them: ",
+                _sites(numbers, _P3S, "oleh on the yored's letter: oleh removed"),
                 ". Where the letter is in a note's target, near-Aleppo's word is the "
                 "form the note's clauses citing the codex give, at all ",
                 numbers.snap(
                     _P3,
-                    "ole on the yored's letter: removal agreeing with the codex form its note quotes",
+                    "oleh on the yored's letter: removal agreeing with the codex form its note quotes",
                 ),
                 " such letters. The other ",
-                numbers.snap(_P3, "ole on a letter without the yored, unchanged"),
-                " ole marks, each on a letter without a yored, are as MAM has them.",
+                numbers.snap(_P3, "oleh on a letter without the yored, unchanged"),
+                " oleh marks, each on a letter without a yored, are as MAM has them.",
             ]
         ),
-        *doc_policy_examples.comparison("ole"),
+        *doc_policy_examples.comparison("oleh"),
     ]
 
 

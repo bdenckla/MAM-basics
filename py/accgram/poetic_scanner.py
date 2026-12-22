@@ -13,12 +13,12 @@ accent -> poetic reading (the accents that matter in the Three Books):
     sof pasuq
     silluq        a meteg/silluq immediately before sof pasuq              II.1
     atnax                                                                  II.3
-    oleh-we-yored ole sign (above, pre-stress) plus the yored = merkha     II.2
+    oleh-we-yored oleh sign (above, pre-stress) plus the yored = merkha     II.2
                   below the stress; the merkha is consumed into the one
                   OLEH_WEYORED token, not emitted as a servus. Within one atom,
-                  WLC 4.22 writes the pair across letters (ole then, later, the
+                  WLC 4.22 writes the pair across letters (oleh then, later, the
                   yored merkha), while MAM stacks both marks on one base letter
-                  (stored merkha-then-ole) when the stress is initial. The pair can
+                  (stored merkha-then-oleh) when the stress is initial. The pair can
                   also cross atoms of one chanted word or two chanted words. A
                   cross-chanted-word token starts at the yored, so the yored's
                   chanted word receives the disjunctive.
@@ -44,7 +44,7 @@ accent -> poetic reading (the accents that matter in the Three Books):
                   chanted word -> one MAHAPAKH_METSUNNAR / MERKHA_METSUNNAR conjunctive
     shalshelet qetannah  bare shalshelet (no following paseq) -> emitted as a servus
     two adjacent accents on one letter that are not a WHITELISTED pair (revia+geresh
-                  muqdam, ole+yored, dexi+munax) -> one order-less a!b bang-pair (e.g.
+                  muqdam, oleh+yored, dexi+munax) -> one order-less a!b bang-pair (e.g.
                   merkha + azla -> merkha!azla); faithfully emitted but NOT a grammar
                   token (a non-whitelisted same-letter stack is a lexical anomaly ->
                   NO_PARSE)
@@ -67,7 +67,7 @@ viceroys (dexi etc.), parsing Breuer's revia-substitute-for-atnax verses (Ps
 105:45, 119:4, Job 14:4) without verse-level context.
 
 Known gaps (deferred to the validation pass, see the module's tests / notes):
-  - oleh-we-yored whose ole is unmarked (only the yored merkha is written -- #363):
+  - oleh-we-yored whose oleh is unmarked (only the yored merkha is written -- #363):
     recovered when the galgal servus immediately precedes it (see
     _recover_unmarked_oleh, MAM-cross-checked); the rarer "when a revia precedes"
     variant is still read as a servus (its signal is ambiguous -- see that helper).
@@ -98,7 +98,7 @@ _TEXT = am.TEXT  # within one maqqef/space-delimited atom (as in prose)
 # decision of 2026-10-21, "In most ways, including this way, a compound word should
 # be treated the same as a simple word."  Until then the run stopped at a maqaf too,
 # and a tsinnorit on the atom before a maqaf was a stray accent.  Excluding accents
-# keeps the fusion from reaching across an intervening divider (an ole, a
+# keeps the fusion from reaching across an intervening divider (an oleh, a
 # mahapakh-legarmeh) to a later conjunctive; in the omitted-maqaf rule it
 # additionally enforces a tsinnorit-*only* chanted word before the space (no main
 # accent of its own -- the cue that the chanted word continues across the space).
@@ -133,8 +133,8 @@ _POETIC_DISJUNCTIVES = pan.POETIC_DISJUNCTIVES
 #   - revia + geresh muqdam   -> revia mugrash      (fused by the rule above)
 #   - revia + (plain) geresh  -> revia mugrash      (the ps124:4 charity, fused above)
 #   - oleh   + yored (merkha) -> oleh-we-yored      (fused above; cross-letter in WLC
-#                                                    as ole...merkha, same-letter in MAM
-#                                                    as merkha+ole -- each consumed by its
+#                                                    as oleh...merkha, same-letter in MAM
+#                                                    as merkha+oleh -- each consumed by its
 #                                                    own fusion rule, neither reaches here)
 #   - dexi   + munax          -> a legit *sequence* (a prepositive dexi visually on its
 #                                munax servus's letter, not a shared syllable)
@@ -142,7 +142,7 @@ _POETIC_DISJUNCTIVES = pan.POETIC_DISJUNCTIVES
 # the guard; only dexi+munax reaches it as two adjacent marks, and is spared by name
 # (_WHITELISTED_ADJACENT_PAIRS).  Everything else -> bang.  (This whitelist supersedes an
 # earlier "two impositive accents" blacklist, which leaned on contested positional
-# classifications of marks -- tsinnorit, ole -- that, per the corpus, never share a letter
+# classifications of marks -- tsinnorit, oleh -- that, per the corpus, never share a letter
 # anyway; the whitelist is the honest rule and is also stricter.)
 _ANY_ACCENT = (
     "[֑-֮]"  # U+0591..U+05AE (as the stray-accent class; meteg U+05BD excluded)
@@ -167,7 +167,7 @@ _ACCENT_LEAF_NAME: dict[str, str] = {
     am.QADMA: "azla",
     am.YERAX: "galgal",
     am.ILUY: "illuy",
-    am.OLE: "ole",
+    am.OLE: "oleh",
     am.DEXI: "dexi",
     am.TSINNOR: "tsinnor",
     am.GERESH: "geresh",
@@ -203,23 +203,23 @@ _POETIC_GG_RULES: list[tuple[re.Pattern[str], str | None]] = [
     # silluq: meteg/silluq sign immediately before sof pasuq.
     (re.compile(am.METEG + _SILLUQ_LA), pan.SILLUQ),
     (re.compile(am.ATNAX), pan.ATNAX),
-    # oleh-we-yored: ole plus its yored merkha in the same atom; the merkha is
-    # consumed here so it is not also emitted as a servus. A bare ole still yields
+    # oleh-we-yored: oleh plus its yored merkha in the same atom; the merkha is
+    # consumed here so it is not also emitted as a servus. A bare oleh still yields
     # the accent; _fuse_cross_chanted_word_yored moves it when its yored is on the
     # next chanted word. Two graphical shapes:
-    #   - across letters of one atom (WLC 4.22): the ole sits on the pre-stress letter and the
-    #     yored merkha on a later stress letter, so the ole's codepoint comes first ->
+    #   - across letters of one atom (WLC 4.22): the oleh sits on the pre-stress letter and the
+    #     yored merkha on a later stress letter, so the oleh's codepoint comes first ->
     #     OLE ... MERKHA, matched by the first rule. This is WLC 4.22's only same-atom shape.
     #   - same letter (MAM, and any edition that stacks the pair): when the stress is on the
-    #     initial syllable, the yored merkha and ole share one base letter, stored
-    #     merkha-THEN-ole -> matched by the MERKHA+OLE rule. Thirteen MAM poetic verses have
+    #     initial syllable, the yored merkha and oleh share one base letter, stored
+    #     merkha-THEN-oleh -> matched by the MERKHA+OLE rule. Thirteen MAM poetic verses have
     #     this shape (e.g. Ps 30:12 לִ֥֫י); WLC 4.22 has none.
     #   - across atoms of one chanted word: matched by the second OLE rule. Across chanted
     #     words is handled by _fuse_cross_chanted_word_yored after the positioned scan, so
-    #     the token starts at the yored rather than at the ole.
+    #     the token starts at the yored rather than at the oleh.
     # Every shape fuses to one OLEH_WEYORED disjunctive -- the merkha is the yored, not a
-    # servus. Without the same-letter rule MAM's merkha+ole would fall through to the bang
-    # guard and be flagged merkha!ole -> NO_PARSE; this keeps the checker faithful to a wider
+    # servus. Without the same-letter rule MAM's merkha+oleh would fall through to the bang
+    # guard and be flagged merkha!oleh -> NO_PARSE; this keeps the checker faithful to a wider
     # range of texts (issue wlc-utils#42) while leaving WLC 4.22 output unchanged (the rule
     # never fires there). The MERKHA+OLE rule must precede both the bare MERKHA servus rule
     # and the bang guard, which it does (longest-match ties to the bang guard but wins by
@@ -275,7 +275,7 @@ _POETIC_GG_RULES: list[tuple[re.Pattern[str], str | None]] = [
     #     the bare MAHAPAKH / MERKHA rules.  Both shapes use _TSINNORIT_TAIL (no accent
     #     between the tsinnorit and its partner): the partner is the FIRST accent after
     #     the tsinnorit (Yeivin §372 "immediately before the stress"; corpus-confirmed
-    #     for all 198), so the rule cannot reach across an intervening divider (an ole,
+    #     for all 198), so the rule cannot reach across an intervening divider (an oleh,
     #     a mahapakh-legarmeh) to steal it, and the two shapes stay disjoint.
     (
         re.compile(am.TSINNORIT + _TSINNORIT_TAIL + am.MAHAPAKH),
@@ -298,8 +298,8 @@ _POETIC_GG_RULES: list[tuple[re.Pattern[str], str | None]] = [
     # pair via _bang_pair_token (merkha+qadma -> MERKHA_AZLA / merkha!azla, the poetic
     # sibling of prose ek20:31's mahapakh!azla).  The 2-mark match beats the bare
     # single-mark rules by longest-match.  The legit same-letter pairs are either FUSED by
-    # a rule above (revia+geresh muqdam / revia+geresh -> revia mugrash; ole+merkha and
-    # the MAM same-letter merkha+ole -> oleh-we-yored) and so never reach here, or are the dexi+munax sequence, which
+    # a rule above (revia+geresh muqdam / revia+geresh -> revia mugrash; oleh+merkha and
+    # the MAM same-letter merkha+oleh -> oleh-we-yored) and so never reach here, or are the dexi+munax sequence, which
     # _BANG_GUARD's lookahead spares.  The bang has no grammar terminal -> NO_PARSE ungrammatical verse.
     # Corpus-wide this fires only at Ps 56:10 (merkha+azla); the generality guards any
     # other / future same-letter stack.
@@ -370,7 +370,7 @@ _LEAF: dict[str, str] = {
 class Token:
     """One poetic grammar token and its starting offset in the scanned mark body.
 
-    A cross-chanted-word oleh-we-yored starts at its yored, not at its ole, so the
+    A cross-chanted-word oleh-we-yored starts at its yored, not at its oleh, so the
     offset assigns the token to the yored's chanted word.
     """
 
@@ -380,11 +380,11 @@ class Token:
 
 
 def _recover_unmarked_oleh(types: list[str]) -> list[str]:
-    """Recover an oleh-we-yored whose ole sign L leaves unmarked (ITM #363).
+    """Recover an oleh-we-yored whose oleh sign L leaves unmarked (ITM #363).
 
-    In the Leningrad codex the ole (the upper sign of oleh-we-yored) is sometimes
+    In the Leningrad codex the oleh (the upper sign of oleh-we-yored) is sometimes
     omitted, leaving only the yored -- a merkha -- written below the stress;
-    MAM-simple always supplies the ole, and the user confirms L/LC drops it.  Read
+    MAM-simple always supplies the oleh, and the user confirms L/LC drops it.  Read
     literally the lone merkha looks like a conjunctive servus, so the scanner misses
     the divider (the verse then fails to parse).
 
@@ -395,7 +395,7 @@ def _recover_unmarked_oleh(types: list[str]) -> list[str]:
     disjunctive oracle (accgram.poetic_xcheck): this recovers 9 Psalms/Job verses
     and introduces no new disagreements across the corpus.
 
-    The other unmarked-ole context #363 notes -- a *revia* preceding the yored --
+    The other unmarked-oleh context #363 notes -- a *revia* preceding the yored --
     is deliberately NOT recovered here: a revia followed by a merkha servus is an
     extremely common ordinary sequence, so that signal is unusable without
     word-level information (it breaks ~1400 verses against the oracle).  Those few
@@ -409,12 +409,12 @@ def _recover_unmarked_oleh(types: list[str]) -> list[str]:
 
 
 def _fuse_cross_chanted_word_yored(body: str, raw_tokens: list[Token]) -> list[Token]:
-    """Move a cross-chanted-word oleh-we-yored token from its ole to its yored.
+    """Move a cross-chanted-word oleh-we-yored token from its oleh to its yored.
 
-    The table emits a bare oleh-we-yored token at an ole that has no yored in the
+    The table emits a bare oleh-we-yored token at an oleh that has no yored in the
     same atom. When the next chanted word has the yored merkha and no intervening
     accent, the two marks are one disjunctive. The yored's chanted word receives
-    the token because its stress is marked by the yored; the ole is written on the
+    the token because its stress is marked by the yored; the oleh is written on the
     preceding chanted word when the yored's chanted word has no pre-stress letter.
     """
     fused: list[Token] = []

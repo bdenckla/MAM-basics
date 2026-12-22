@@ -435,7 +435,7 @@ def extract_change_ops(
             GenericTextReplace(old_fragment=intermediate, new_fragment=new_text)
         ]
 
-    if category == "legarmeih-paseq":
+    if category == "legarmeih-paseq":  # translit-ok: published category key
         return _extract_paseq_ops(old_text, new_text, old_ep, new_ep)
 
     if category in ACCENT_CATS:

@@ -36,7 +36,7 @@ pasoleg and ta'am were added on 2026-10-14, after the previous day's sweep of au
 outside the pages had found their plurals by hand.
 Suggested nouns follow the terminology reference's table: "letters" for a letter, "accents"
 for an accent, "vowels" for a vowel point, "dots" for ḥolam, "words" for ketiv and qere, and
-"marks" for any other mark, including legarmeh, ole and yored. Ḥiriq suggests both "vowels"
+"marks" for any other mark, including legarmeh, oleh and yored. Ḥiriq suggests both "vowels"
 and "dots", which Ben accepts equally, and the homonyms segol, geresh and gershayim suggest
 the noun of each sense. A compound's final component never overrides a full name's noun, so
 "vavs" suggests "vav letters" rather than the noun of `ḥolam-ḥaser-for-vav`. Suggested nouns

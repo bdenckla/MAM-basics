@@ -76,7 +76,7 @@ QADMA = (
 )  # qadma / azla        (63)  prose=qadma, poetic=azla (prose azla only before geresh)
 TELISHA_QETANA = ha.TEL_Q  # telisha qetana      (04 main / 24 helper)
 YERAX = ha.YBY  # yerax ben yomo / galgal (93)
-OLE = ha.OLE  # ole                 (60)
+OLE = ha.OLE  # oleh                 (60)
 ILUY = ha.ILU  # illuy               (64)
 DEXI = ha.DEX  # dexi                (13)
 TSINNOR = ha.Z_OR_TSOR  # tsinnor (zarqa/tsinnor main) (02)

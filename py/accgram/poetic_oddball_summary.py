@@ -174,7 +174,7 @@ def _wlc_letter_words(wlc_verse: object) -> list[str] | None:
 def _wlc_disjunctives_per_word(body: str) -> list[tuple[str, ...]]:
     """The M-C scanner's resolved disjunctives, partitioned per chanted word.
 
-    The scanner runs verse-level passes (unmarked-ole recovery, revia
+    The scanner runs verse-level passes (unmarked-oleh recovery, revia
     reclassification) that need context beyond one chanted word, so partition its
     positioned whole-verse token stream by each chanted word's offsets.  A chanted word
     with no accent has its NO_ACCENT token here, so the summary says it has no accent

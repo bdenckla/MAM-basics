@@ -55,7 +55,7 @@ infrastructure has changed enough to make them misleading examples:
   parentheses / brackets from the display text).
 - **Edit level:** Verse-body templates.
 
-### Dexnor (dehi / tsinor accent templates)
+### Dexnor (deḥi / tsinnor accent templates)
 - **Commit:** `881408b6`
 - **Purpose:** Handled `{{מ:דחי}}` and `{{מ:צינור}}` accent templates.
   When a template had only 2 elements (no explicit extra arg), unwrapped

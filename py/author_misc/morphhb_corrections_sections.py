@@ -601,7 +601,7 @@ def later_notes(ws):
 def uxlc_differs(ws):
     """{word's id: what UXLC 2.6 lacks there} for each word of ws that by_version records and
     whose form UXLC 2.6 has otherwise than WLC 4.20.  Closed dispatch: the one difference
-    described is a final he without WLC 4.20's mapiq; any other raises."""
+    described is a final he without WLC 4.20's mappiq; any other raises."""
     out = {}
     for w in ws:
         rec = by_version(w["id"])
@@ -628,7 +628,7 @@ def uxlc_differs(ws):
             and not extra
             and m20[last][0] == "\N{HEBREW LETTER HE}"
         ):
-            out[w["id"]] = "no mapiq there"
+            out[w["id"]] = "no mappiq there"
             continue
         raise ValueError(f"UXLC 2.6 differs at {w['osisID']}: {lacks}, {extra}")
     return out
@@ -1248,7 +1248,7 @@ def allowed_versions():
     name.  WLC 4.22: Ben's list of 2026-11-16 (notes 1 at Exodus 10:28, Joshua 22:19 and
     Jeremiah 47:6, note U at Genesis 39:19, the ketiv and qere at Daniel 2:39, the rafeh at
     2 Samuel 11:1), with every listed word at which later_notes or later_forms finds WLC 4.22
-    different.  UXLC 2.6: Genesis 39:19, where it lacks WLC 4.20's mapiq, Deuteronomy 5:17,
+    different.  UXLC 2.6: Genesis 39:19, where it lacks WLC 4.20's mappiq, Deuteronomy 5:17,
     where it has a tipexa that WLC 4.20's atom lacks, and Daniel 2:39, where it has a ketiv and
     a qere for WLC 4.20's one atom, each checked here."""
     listed = [w for v in LISTED for w in words(v)]

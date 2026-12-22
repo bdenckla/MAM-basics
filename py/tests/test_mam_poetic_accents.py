@@ -2,7 +2,7 @@
 
 These pin the disjunctive sequence ``mam_poetic_accents`` extracts from a few
 hand-built MAM-simple verse nodes, exercising the tricky encodings: oleh-we-yored
-(ole + yored merkha), revia mugrash (geresh muqdam + revia), legarmeh vs shalshelet
+(oleh + yored merkha), revia mugrash (geresh muqdam + revia), legarmeh vs shalshelet
 gedolah (both ``lp-legarmeih`` paseq nodes, told apart by the preceding sign), the
 generic-revia reclassification, and bare shalshelet (qetannah, swallowed).
 
@@ -41,9 +41,9 @@ def _verse(*nodes: dict) -> dict:
 
 
 def test_oleh_weyored_and_atnax_and_silluq():
-    # ole(+yored merkha) -> oleh-we-yored; etnaxta -> atnax; final word -> silluq.
+    # oleh(+yored merkha) -> oleh-we-yored; etnaxta -> atnax; final word -> silluq.
     node = _verse(
-        {"type": "text", "text": B + ha.OLE + B + ha.MER},  # one word: ole + yored
+        {"type": "text", "text": B + ha.OLE + B + ha.MER},  # one word: oleh + yored
         {"type": "text", "text": B + ha.ATN},
         {"type": "text", "text": B + ha.MER + SOF},
     )

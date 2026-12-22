@@ -99,7 +99,7 @@ kaf, pe, final pe and tav.
    vav, he, R1 to R3 make no shewa vocal. R4 and the varika rule still apply.
 7. **Defaults.** A shewa that no rule makes vocal is resting. No rule makes a
    dot in vav, he or alef a dagesh ḥazaq; Phonetic MAM's phonetic core takes
-   such a dot for a shuruq dot or a mapiq.
+   such a dot for a shuruq dot or a mappiq.
 
 ## The four varika shewas
 

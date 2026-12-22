@@ -3,7 +3,7 @@
      * L stands for letters (a somewhat vague concept).
          * In this case "letters" indicates a set we'll call the "pointed consonants".
          * I define the "pointed consonants" as the set of letters which:
-             * has *dagesh* or *mapiq* versions of all chars that can have them
+             * has *dagesh* or *mappiq* versions of all chars that can have them
              * has both *shin* and *sin*, but lacks "unpointed" (ambiguous) *shin*
              * has both of the *vav*-based vowels (*ḥolam male* & *shuruq*)
      * V for vowel points (a somewhat vague concept).
@@ -49,7 +49,7 @@
     * merekha, tippecha
 
 In the table below:
-* The "d" in "df" stands for "*dagesh* or *mapiq*".
+* The "d" in "df" stands for "*dagesh* or *mappiq*".
 * The "f" stands for "final".
 
 |--|d-|-f|df|notes|
@@ -87,7 +87,7 @@ In the table below:
     * 4 times in the *tanakh*.
     * Its meaning is not clear.
         * Probably not a *dagesh*.
-        * Maybe a *mapiq*.
+        * Maybe a *mappiq*.
         * Maybe something else entirely.
     * See Jacobson page 251.
 
@@ -100,7 +100,7 @@ In the table below:
     * shin dot and sin dot
     * the \[high\] point used with vav to form ḥolam male
     * the \[mid\] point used with vav to form shuruq
-    * all dagesh and mapiq points
+    * all dagesh and mappiq points
 * Another way of summarizing the "alphabet" of layer L:
     * Everything "in the middle" (consonants plus mid dots) plus:
         * shin dots & sin dots

@@ -114,7 +114,7 @@ SHALSHELET_QETANNAH = "SHALSHELET_QETANNAH"
 #
 # Unlike the metsunnar / shalshelet-qetannah servi, this is *not* a grammar token: two
 # accents sharing one letter is a lexical anomaly UNLESS the pair is whitelisted (revia +
-# geresh muqdam, ole + yored, dexi + munax), so the bang has no `conj` terminal and the
+# geresh muqdam, oleh + yored, dexi + munax), so the bang has no `conj` terminal and the
 # verse dead-ends to NO_PARSE (the poetic lexical-error surface), surfacing ps56:10 as a
 # flagged ungrammatical.  Manuscript rationale: MAM has azla alone and, according to Breuer,
 # so does the Aleppo Codex, while Sassoon 1053 has merkha alone -- L's double-marking

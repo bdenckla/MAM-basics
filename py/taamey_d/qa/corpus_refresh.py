@@ -211,8 +211,8 @@ def _reject_wacky_zwjs(provenance):
             )
 
 
-_UZARQA = "\N{HEBREW ACCENT ZARQA}"  # either zarqa helper or tsinorrit
-_UZINOR = "\N{HEBREW ACCENT ZINOR}"  # either true zarqa or tsinor
+_UZARQA = "\N{HEBREW ACCENT ZARQA}"  # either zarqa helper or tsinnorit
+_UZINOR = "\N{HEBREW ACCENT ZINOR}"  # either true zarqa or tsinnor
 _QUCPO_QMCPR = (
     "\N{HEBREW POINT QAMATS}"
     + "\N{HEBREW POINT METEG}"  # U (undermark) is M (meteg)

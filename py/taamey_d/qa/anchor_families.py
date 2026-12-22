@@ -38,7 +38,10 @@ _EXCEPTIONS = {
             " atom: it never has the prepositive yetiv, and a dexi on it is a stress"
             " helper, drawn as topmeteg",
         ),
-        ("vavxolam", frozenset(("pashta", "segolta", "telishaqetana", "tsinor"))): (
+        (
+            "vavxolam",
+            frozenset(("pashta", "segolta", "telishaqetana", "tsinor")),  # translit-ok
+        ): (
             (-75, 0),
             "vavxolam's postpositive anchor is 75 units left of the other vavs', to"
             " clear its xolam male dot",

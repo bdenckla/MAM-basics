@@ -42,7 +42,7 @@
         "atom": "לִֽֿי׃",
         "cluster-index": 1,
         "sequence": "dva",
-        "mark names": "rafeh, ḥiriq, meteg/siluq",
+        "mark names": "rafeh, ḥiriq, meteg/silluq",
         "count": 1
       }
     ]
@@ -60,7 +60,7 @@
           "atom": "וֽ͏ַיְהִי־",
           "cluster-index": 1,
           "sequence": "av",
-          "mark names": "meteg/siluq, combining-grapheme-joiner, pataḥ",
+          "mark names": "meteg/silluq, combining-grapheme-joiner, pataḥ",
           "count": 393
         },
         {
@@ -69,7 +69,7 @@
           "atom": "לֽ͏ַ֭יהוָה",
           "cluster-index": 1,
           "sequence": "ava",
-          "mark names": "meteg/siluq, combining-grapheme-joiner, pataḥ, deḥi",
+          "mark names": "meteg/silluq, combining-grapheme-joiner, pataḥ, deḥi",
           "count": 3
         },
         {
@@ -78,7 +78,7 @@
           "atom": "וֽ͏ַ֝יְגָרֲשֵׁ֗הוּ",
           "cluster-index": 1,
           "sequence": "ava",
-          "mark names": "meteg/siluq, combining-grapheme-joiner, pataḥ, geresh-muqdam",
+          "mark names": "meteg/silluq, combining-grapheme-joiner, pataḥ, geresh-muqdam",
           "count": 7
         },
         {
@@ -87,7 +87,7 @@
           "atom": "וֽ͏ַ֠יְהִי",
           "cluster-index": 1,
           "sequence": "ava",
-          "mark names": "meteg/siluq, combining-grapheme-joiner, pataḥ, telisha-gedola",
+          "mark names": "meteg/silluq, combining-grapheme-joiner, pataḥ, telisha-gedola",
           "count": 2
         },
         {
@@ -96,7 +96,7 @@
           "atom": "הֽ͏ָרֹמֵ֥שׂ",
           "cluster-index": 1,
           "sequence": "av",
-          "mark names": "meteg/siluq, combining-grapheme-joiner, qamats",
+          "mark names": "meteg/silluq, combining-grapheme-joiner, qamats",
           "count": 183
         },
         {
@@ -105,7 +105,7 @@
           "atom": "לָרֽ͏ֻאוּבֵנִ֖י",
           "cluster-index": 2,
           "sequence": "av",
-          "mark names": "meteg/siluq, combining-grapheme-joiner, qubuts",
+          "mark names": "meteg/silluq, combining-grapheme-joiner, qubuts",
           "count": 1
         },
         {
@@ -114,7 +114,7 @@
           "atom": "אֽ͏ֶעֱשֶׂהּ־",
           "cluster-index": 1,
           "sequence": "av",
-          "mark names": "meteg/siluq, combining-grapheme-joiner, segol-vowel",
+          "mark names": "meteg/silluq, combining-grapheme-joiner, segol-vowel",
           "count": 58
         },
         {
@@ -123,7 +123,7 @@
           "atom": "וֽ͏ְיָרְד֞וּ",
           "cluster-index": 1,
           "sequence": "av",
-          "mark names": "meteg/siluq, combining-grapheme-joiner, sheva",
+          "mark names": "meteg/silluq, combining-grapheme-joiner, sheva",
           "count": 3
         },
         {
@@ -132,7 +132,7 @@
           "atom": "וֽ͏ְ֠הָיָה",
           "cluster-index": 1,
           "sequence": "ava",
-          "mark names": "meteg/siluq, combining-grapheme-joiner, sheva, telisha-gedola",
+          "mark names": "meteg/silluq, combining-grapheme-joiner, sheva, telisha-gedola",
           "count": 1
         },
         {
@@ -141,7 +141,7 @@
           "atom": "אֽ͏ֵרְרָ֖הּ",
           "cluster-index": 1,
           "sequence": "av",
-          "mark names": "meteg/siluq, combining-grapheme-joiner, tsere",
+          "mark names": "meteg/silluq, combining-grapheme-joiner, tsere",
           "count": 35
         },
         {
@@ -150,7 +150,7 @@
           "atom": "לֽ͏ֵ֭אלֹהִים",
           "cluster-index": 1,
           "sequence": "ava",
-          "mark names": "meteg/siluq, combining-grapheme-joiner, tsere, deḥi",
+          "mark names": "meteg/silluq, combining-grapheme-joiner, tsere, deḥi",
           "count": 2
         },
         {
@@ -159,7 +159,7 @@
           "atom": "הֽ͏ֲלֹא־",
           "cluster-index": 1,
           "sequence": "av",
-          "mark names": "meteg/siluq, combining-grapheme-joiner, ḥataf-pataḥ",
+          "mark names": "meteg/silluq, combining-grapheme-joiner, ḥataf-pataḥ",
           "count": 2
         },
         {
@@ -168,7 +168,7 @@
           "atom": "לֽ͏ִהְי֥וֹת",
           "cluster-index": 1,
           "sequence": "av",
-          "mark names": "meteg/siluq, combining-grapheme-joiner, ḥiriq",
+          "mark names": "meteg/silluq, combining-grapheme-joiner, ḥiriq",
           "count": 28
         }
       ],
@@ -184,7 +184,7 @@
               "atom": "וֽ͏ַיְהִי־",
               "cluster-index": 1,
               "sequence": "av",
-              "mark names": "meteg/siluq, combining-grapheme-joiner, pataḥ",
+              "mark names": "meteg/silluq, combining-grapheme-joiner, pataḥ",
               "count": 393
             },
             {
@@ -193,7 +193,7 @@
               "atom": "הֽ͏ָרֹמֵ֥שׂ",
               "cluster-index": 1,
               "sequence": "av",
-              "mark names": "meteg/siluq, combining-grapheme-joiner, qamats",
+              "mark names": "meteg/silluq, combining-grapheme-joiner, qamats",
               "count": 183
             },
             {
@@ -202,7 +202,7 @@
               "atom": "לָרֽ͏ֻאוּבֵנִ֖י",
               "cluster-index": 2,
               "sequence": "av",
-              "mark names": "meteg/siluq, combining-grapheme-joiner, qubuts",
+              "mark names": "meteg/silluq, combining-grapheme-joiner, qubuts",
               "count": 1
             },
             {
@@ -211,7 +211,7 @@
               "atom": "אֽ͏ֶעֱשֶׂהּ־",
               "cluster-index": 1,
               "sequence": "av",
-              "mark names": "meteg/siluq, combining-grapheme-joiner, segol-vowel",
+              "mark names": "meteg/silluq, combining-grapheme-joiner, segol-vowel",
               "count": 58
             },
             {
@@ -220,7 +220,7 @@
               "atom": "וֽ͏ְיָרְד֞וּ",
               "cluster-index": 1,
               "sequence": "av",
-              "mark names": "meteg/siluq, combining-grapheme-joiner, sheva",
+              "mark names": "meteg/silluq, combining-grapheme-joiner, sheva",
               "count": 3
             },
             {
@@ -229,7 +229,7 @@
               "atom": "אֽ͏ֵרְרָ֖הּ",
               "cluster-index": 1,
               "sequence": "av",
-              "mark names": "meteg/siluq, combining-grapheme-joiner, tsere",
+              "mark names": "meteg/silluq, combining-grapheme-joiner, tsere",
               "count": 35
             },
             {
@@ -238,7 +238,7 @@
               "atom": "הֽ͏ֲלֹא־",
               "cluster-index": 1,
               "sequence": "av",
-              "mark names": "meteg/siluq, combining-grapheme-joiner, ḥataf-pataḥ",
+              "mark names": "meteg/silluq, combining-grapheme-joiner, ḥataf-pataḥ",
               "count": 2
             },
             {
@@ -247,7 +247,7 @@
               "atom": "לֽ͏ִהְי֥וֹת",
               "cluster-index": 1,
               "sequence": "av",
-              "mark names": "meteg/siluq, combining-grapheme-joiner, ḥiriq",
+              "mark names": "meteg/silluq, combining-grapheme-joiner, ḥiriq",
               "count": 28
             }
           ]
@@ -263,7 +263,7 @@
               "atom": "לֽ͏ַ֭יהוָה",
               "cluster-index": 1,
               "sequence": "ava",
-              "mark names": "meteg/siluq, combining-grapheme-joiner, pataḥ, deḥi",
+              "mark names": "meteg/silluq, combining-grapheme-joiner, pataḥ, deḥi",
               "count": 3
             },
             {
@@ -272,7 +272,7 @@
               "atom": "וֽ͏ַ֝יְגָרֲשֵׁ֗הוּ",
               "cluster-index": 1,
               "sequence": "ava",
-              "mark names": "meteg/siluq, combining-grapheme-joiner, pataḥ, geresh-muqdam",
+              "mark names": "meteg/silluq, combining-grapheme-joiner, pataḥ, geresh-muqdam",
               "count": 7
             },
             {
@@ -281,7 +281,7 @@
               "atom": "וֽ͏ַ֠יְהִי",
               "cluster-index": 1,
               "sequence": "ava",
-              "mark names": "meteg/siluq, combining-grapheme-joiner, pataḥ, telisha-gedola",
+              "mark names": "meteg/silluq, combining-grapheme-joiner, pataḥ, telisha-gedola",
               "count": 2
             },
             {
@@ -290,7 +290,7 @@
               "atom": "וֽ͏ְ֠הָיָה",
               "cluster-index": 1,
               "sequence": "ava",
-              "mark names": "meteg/siluq, combining-grapheme-joiner, sheva, telisha-gedola",
+              "mark names": "meteg/silluq, combining-grapheme-joiner, sheva, telisha-gedola",
               "count": 1
             },
             {
@@ -299,7 +299,7 @@
               "atom": "לֽ͏ֵ֭אלֹהִים",
               "cluster-index": 1,
               "sequence": "ava",
-              "mark names": "meteg/siluq, combining-grapheme-joiner, tsere, deḥi",
+              "mark names": "meteg/silluq, combining-grapheme-joiner, tsere, deḥi",
               "count": 2
             }
           ]
@@ -318,7 +318,7 @@
           "atom": "אֲ‍ֽשֶׁר־",
           "cluster-index": 1,
           "sequence": "va",
-          "mark names": "ḥataf-pataḥ, zero-width-joiner, meteg/siluq",
+          "mark names": "ḥataf-pataḥ, zero-width-joiner, meteg/silluq",
           "count": 47
         },
         {
@@ -327,7 +327,7 @@
           "atom": "עֲ‍ֽ֭צַבֵּיהֶם",
           "cluster-index": 1,
           "sequence": "vaa",
-          "mark names": "ḥataf-pataḥ, zero-width-joiner, meteg/siluq, deḥi",
+          "mark names": "ḥataf-pataḥ, zero-width-joiner, meteg/silluq, deḥi",
           "count": 4
         },
         {
@@ -336,7 +336,7 @@
           "atom": "הֲ‍ֽ֝לֹא־",
           "cluster-index": 1,
           "sequence": "vaa",
-          "mark names": "ḥataf-pataḥ, zero-width-joiner, meteg/siluq, geresh-muqdam",
+          "mark names": "ḥataf-pataḥ, zero-width-joiner, meteg/silluq, geresh-muqdam",
           "count": 1
         },
         {
@@ -345,7 +345,7 @@
           "atom": "אֱ‍ֽלֹֽהֵיהֶ֔ם",
           "cluster-index": 1,
           "sequence": "va",
-          "mark names": "ḥataf-segol, zero-width-joiner, meteg/siluq",
+          "mark names": "ḥataf-segol, zero-width-joiner, meteg/silluq",
           "count": 28
         }
       ],
@@ -361,7 +361,7 @@
               "atom": "אֲ‍ֽשֶׁר־",
               "cluster-index": 1,
               "sequence": "va",
-              "mark names": "ḥataf-pataḥ, zero-width-joiner, meteg/siluq",
+              "mark names": "ḥataf-pataḥ, zero-width-joiner, meteg/silluq",
               "count": 47
             },
             {
@@ -370,7 +370,7 @@
               "atom": "אֱ‍ֽלֹֽהֵיהֶ֔ם",
               "cluster-index": 1,
               "sequence": "va",
-              "mark names": "ḥataf-segol, zero-width-joiner, meteg/siluq",
+              "mark names": "ḥataf-segol, zero-width-joiner, meteg/silluq",
               "count": 28
             }
           ]
@@ -386,7 +386,7 @@
               "atom": "עֲ‍ֽ֭צַבֵּיהֶם",
               "cluster-index": 1,
               "sequence": "vaa",
-              "mark names": "ḥataf-pataḥ, zero-width-joiner, meteg/siluq, deḥi",
+              "mark names": "ḥataf-pataḥ, zero-width-joiner, meteg/silluq, deḥi",
               "count": 4
             },
             {
@@ -395,7 +395,7 @@
               "atom": "הֲ‍ֽ֝לֹא־",
               "cluster-index": 1,
               "sequence": "vaa",
-              "mark names": "ḥataf-pataḥ, zero-width-joiner, meteg/siluq, geresh-muqdam",
+              "mark names": "ḥataf-pataḥ, zero-width-joiner, meteg/silluq, geresh-muqdam",
               "count": 1
             }
           ]
@@ -504,7 +504,7 @@
           "atom": "יְרוּשָׁלָֽ͏ִם׃",
           "cluster-index": 5,
           "sequence": "vav",
-          "mark names": "qamats, meteg/siluq, combining-grapheme-joiner, ḥiriq",
+          "mark names": "qamats, meteg/silluq, combining-grapheme-joiner, ḥiriq",
           "count": 144
         },
         {
@@ -716,7 +716,7 @@
           "atom": "תֹּ֣֭אמְרוּ",
           "cluster-index": 1,
           "sequence": "vaa",
-          "mark names": "dagesh/mapiq/shuruq-dot, ḥolam, munaḥ, deḥi",
+          "mark names": "dagesh/mappiq/shuruq-dot, ḥolam, munaḥ, deḥi",
           "count": 1
         },
         {
@@ -742,7 +742,7 @@
           "atom": "וּֽ֝נְזַמְּרָה",
           "cluster-index": 1,
           "sequence": "aa",
-          "mark names": "dagesh/mapiq/shuruq-dot, meteg/siluq, geresh-muqdam",
+          "mark names": "dagesh/mappiq/shuruq-dot, meteg/silluq, geresh-muqdam",
           "count": 8
         },
         {
@@ -751,7 +751,7 @@
           "atom": "בָּֽ֠אַמָּה",
           "cluster-index": 1,
           "sequence": "vaa",
-          "mark names": "dagesh/mapiq/shuruq-dot, qamats, meteg/siluq, telisha-gedola",
+          "mark names": "dagesh/mappiq/shuruq-dot, qamats, meteg/silluq, telisha-gedola",
           "count": 1
         },
         {
@@ -760,7 +760,7 @@
           "atom": "הֽ֭וֹלְלִים",
           "cluster-index": 1,
           "sequence": "aa",
-          "mark names": "meteg/siluq, deḥi",
+          "mark names": "meteg/silluq, deḥi",
           "count": 9
         },
         {
@@ -769,7 +769,7 @@
           "atom": "וַֽ֭יהוָה",
           "cluster-index": 1,
           "sequence": "vaa",
-          "mark names": "pataḥ, meteg/siluq, deḥi",
+          "mark names": "pataḥ, meteg/silluq, deḥi",
           "count": 41
         },
         {
@@ -778,7 +778,7 @@
           "atom": "יַֽ֝מְשֵׁ֗נִי",
           "cluster-index": 1,
           "sequence": "vaa",
-          "mark names": "pataḥ, meteg/siluq, geresh-muqdam",
+          "mark names": "pataḥ, meteg/silluq, geresh-muqdam",
           "count": 21
         },
         {
@@ -787,7 +787,7 @@
           "atom": "הַֽ֠כְּנַעֲנִי",
           "cluster-index": 1,
           "sequence": "vaa",
-          "mark names": "pataḥ, meteg/siluq, telisha-gedola",
+          "mark names": "pataḥ, meteg/silluq, telisha-gedola",
           "count": 11
         },
         {
@@ -796,7 +796,7 @@
           "atom": "וָֽ֭אֲחַשְּׁבָה",
           "cluster-index": 1,
           "sequence": "vaa",
-          "mark names": "qamats, meteg/siluq, deḥi",
+          "mark names": "qamats, meteg/silluq, deḥi",
           "count": 3
         },
         {
@@ -805,7 +805,7 @@
           "atom": "עָֽ֝תְקָ֗ה",
           "cluster-index": 1,
           "sequence": "vaa",
-          "mark names": "qamats, meteg/siluq, geresh-muqdam",
+          "mark names": "qamats, meteg/silluq, geresh-muqdam",
           "count": 8
         },
         {
@@ -814,7 +814,7 @@
           "atom": "הֶֽ֭הָרִים",
           "cluster-index": 1,
           "sequence": "vaa",
-          "mark names": "segol-vowel, meteg/siluq, deḥi",
+          "mark names": "segol-vowel, meteg/silluq, deḥi",
           "count": 6
         },
         {
@@ -823,7 +823,7 @@
           "atom": "וֶֽ֝אֱוִילִ֗ים",
           "cluster-index": 1,
           "sequence": "vaa",
-          "mark names": "segol-vowel, meteg/siluq, geresh-muqdam",
+          "mark names": "segol-vowel, meteg/silluq, geresh-muqdam",
           "count": 1
         },
         {
@@ -832,7 +832,7 @@
           "atom": "נְֽ֭נַתְּקָה",
           "cluster-index": 1,
           "sequence": "vaa",
-          "mark names": "sheva, meteg/siluq, deḥi",
+          "mark names": "sheva, meteg/silluq, deḥi",
           "count": 39
         },
         {
@@ -841,7 +841,7 @@
           "atom": "וְֽ֠רָאִיתָ",
           "cluster-index": 1,
           "sequence": "vaa",
-          "mark names": "sheva, meteg/siluq, telisha-gedola",
+          "mark names": "sheva, meteg/silluq, telisha-gedola",
           "count": 11
         },
         {
@@ -850,7 +850,7 @@
           "atom": "מֵֽ֭הָעוֹלָם",
           "cluster-index": 1,
           "sequence": "vaa",
-          "mark names": "tsere, meteg/siluq, deḥi",
+          "mark names": "tsere, meteg/silluq, deḥi",
           "count": 9
         },
         {
@@ -859,7 +859,7 @@
           "atom": "מֵֽ֝עַתָּ֗ה",
           "cluster-index": 1,
           "sequence": "vaa",
-          "mark names": "tsere, meteg/siluq, geresh-muqdam",
+          "mark names": "tsere, meteg/silluq, geresh-muqdam",
           "count": 5
         },
         {
@@ -868,7 +868,7 @@
           "atom": "הֲֽ֭מִיִּרְאָ֣תְךָ",
           "cluster-index": 1,
           "sequence": "vaa",
-          "mark names": "ḥataf-pataḥ, meteg/siluq, deḥi",
+          "mark names": "ḥataf-pataḥ, meteg/silluq, deḥi",
           "count": 1
         },
         {
@@ -877,7 +877,7 @@
           "atom": "וִֽ֭ירוֹמִמְךָ",
           "cluster-index": 1,
           "sequence": "vaa",
-          "mark names": "ḥiriq, meteg/siluq, deḥi",
+          "mark names": "ḥiriq, meteg/silluq, deḥi",
           "count": 13
         },
         {
@@ -886,7 +886,7 @@
           "atom": "מִֽ֝ימִינִ֗י",
           "cluster-index": 1,
           "sequence": "vaa",
-          "mark names": "ḥiriq, meteg/siluq, geresh-muqdam",
+          "mark names": "ḥiriq, meteg/silluq, geresh-muqdam",
           "count": 21
         },
         {
@@ -895,7 +895,7 @@
           "atom": "לִֽ֠שְׁמַעְיָה",
           "cluster-index": 1,
           "sequence": "vaa",
-          "mark names": "ḥiriq, meteg/siluq, telisha-gedola",
+          "mark names": "ḥiriq, meteg/silluq, telisha-gedola",
           "count": 6
         },
         {
@@ -904,7 +904,7 @@
           "atom": "יֹֽ֭נַקְתּוֹ",
           "cluster-index": 1,
           "sequence": "vaa",
-          "mark names": "ḥolam, meteg/siluq, deḥi",
+          "mark names": "ḥolam, meteg/silluq, deḥi",
           "count": 1
         },
         {
@@ -913,7 +913,7 @@
           "atom": "אֹֽ֝הֲבֵ֗י",
           "cluster-index": 1,
           "sequence": "vaa",
-          "mark names": "ḥolam, meteg/siluq, geresh-muqdam",
+          "mark names": "ḥolam, meteg/silluq, geresh-muqdam",
           "count": 1
         },
         {
@@ -922,7 +922,7 @@
           "atom": "נֹֽ֠שְׂאֹת",
           "cluster-index": 1,
           "sequence": "vaa",
-          "mark names": "ḥolam, meteg/siluq, telisha-gedola",
+          "mark names": "ḥolam, meteg/silluq, telisha-gedola",
           "count": 2
         }
       ]
@@ -974,7 +974,7 @@
           "atom": "כֶּ֝֗לֶב",
           "cluster-index": 1,
           "sequence": "vaa",
-          "mark names": "dagesh/mapiq/shuruq-dot, segol-vowel, geresh-muqdam, revia",
+          "mark names": "dagesh/mappiq/shuruq-dot, segol-vowel, geresh-muqdam, revia",
           "count": 41
         },
         {
@@ -1045,7 +1045,7 @@
           "atom": "שֹׁמֵ֢עַֽ֫",
           "cluster-index": 3,
           "sequence": "vaa",
-          "mark names": "pataḥ, meteg/siluq, ole",
+          "mark names": "pataḥ, meteg/silluq, oleh",
           "count": 1
         },
         {
@@ -1054,7 +1054,7 @@
           "atom": "אֶֽ֫ל",
           "cluster-index": 1,
           "sequence": "vaa",
-          "mark names": "segol-vowel, meteg/siluq, ole",
+          "mark names": "segol-vowel, meteg/silluq, oleh",
           "count": 1
         },
         {
@@ -1063,7 +1063,7 @@
           "atom": "שֽׁ֫וּב־",
           "cluster-index": 1,
           "sequence": "aa",
-          "mark names": "shin-dot, meteg/siluq, ole",
+          "mark names": "shin-dot, meteg/silluq, oleh",
           "count": 1
         }
       ]

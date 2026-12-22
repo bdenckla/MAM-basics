@@ -231,7 +231,7 @@ _ROMANIZATIONS_K = [
     "pashta",
     "qadma",
     "meteg",
-    "siluq",
+    "silluq",
     "pazer",
     "pazer_gadol",
     "qarney_para",
@@ -242,7 +242,7 @@ _ROMANIZATIONS_K = [
     "gershayim",
     "geresh_muqdam",
     "zarqa",
-    "tsinor",
+    "tsinnor",
     "tsinnorit",
     "revia",
     "revia_mugrash",
@@ -420,7 +420,9 @@ _SYMDEFS = {
     "u_CGJ": _unicode_code_point("cgj"),
     "u_CGJ_expanded": _unicode_code_point("combining grapheme joiner"),
     "u_hypothetical_tarxa": _unicode_code_point("tarha"),  # translit-ok
-    "u_hypothetical_tsinor": _unicode_code_point("tsinor"),
+    "u_hypothetical_tsinor": _unicode_code_point(
+        "tsinor"  # translit-ok: hypothetical Unicode name
+    ),
     "u_hypothetical_zarqahlp": _unicode_code_point("zarqa stress helper"),
     "u_hypothetical_hhfa": _unicode_code_point("holam haser for alef"),
     "u_hypothetical_hhfml": _unicode_code_point("holam haser for matres lectionis"),

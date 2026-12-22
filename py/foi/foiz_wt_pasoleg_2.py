@@ -67,12 +67,12 @@ _FEATURE_PATH = {
     ("paseq",): ("lp-paseq",),
     ("paseq", "paseq"): ("lp-paseq×2",),
     ("paseq", "paseq", "paseq"): ("lp-paseq×3",),
-    ("legarmeih",): ("lp-legarmeih",),
-    ("legarmeih", "legarmeih"): ("lp-legarmeih×2",),
-    ("legarmeih", "paseq"): ("lp-legarmeih", "paseq-after"),
-    ("paseq", "legarmeih"): ("lp-paseq", "legarmeih-after"),
+    ("legarmeh",): ("lp-legarmeih",),
+    ("legarmeh", "legarmeh"): ("lp-legarmeih×2",),
+    ("legarmeh", "paseq"): ("lp-legarmeih", "paseq-after"),
+    ("paseq", "legarmeh"): ("lp-paseq", "legarmeih-after"),  # translit-ok: page anchor
 }
-_PASOLEG = {hpu.PASOLEG: "legarmeih", sd.DOUB_VERT_LINE: "paseq"}
+_PASOLEG = {hpu.PASOLEG: "legarmeh", sd.DOUB_VERT_LINE: "paseq"}
 
 
 def _feature(verse, runsdic_item):

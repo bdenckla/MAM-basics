@@ -60,7 +60,7 @@ KEPT_NON_ACCENT = frozenset(
 # Any other codepoint raises.  Until 2026-10-21 whatever was not classified was dropped
 # too, so Phonetic MAM's tilde for MAM's gray maqaf vanished and ran two atoms together.
 DROPPED_FILLER = frozenset(
-    [chr(cp) for cp in range(0x05B0, 0x05BD)]  # sheva through dagesh or mapiq
+    [chr(cp) for cp in range(0x05B0, 0x05BD)]  # sheva through dagesh or mappiq
     + [
         "\N{HEBREW POINT RAFE}",
         "\N{HEBREW POINT SHIN DOT}",

@@ -194,7 +194,7 @@ def _hb_class(char):
 _HB_CLASSES = {
     24: 10,  # shin dot
     25: 11,  # sin dot
-    21: 12,  # dagesh or mapiq, and dagesh xazaq
+    21: 12,  # dagesh or mappiq, and dagesh xazaq
     23: 13,  # rafeh
     19: 14,  # xolam, and xolam xaser for vav
     11: 15,  # xataf segol

@@ -30,7 +30,7 @@ INDEX_DESCRIPTION = " ".join(
 
 
 OVERALL_EXPLANATION = (
-    "This page groups pasoleg-related accent patterns, especially munaḥ legarmeih and munaḥ paseq sequences together with their most characteristic stopping accents.",
+    "This page groups pasoleg-related accent patterns, especially munaḥ legarmeh and munaḥ paseq sequences together with their most characteristic stopping accents.",
     "The compact labels summarize the starting pattern, the stopping pattern, and how many accents intervene. Prefixes such as dualcant/upper and dualcant/lower mark the upper and lower cantillation systems in the dual-cantillation passages.",
 )
 
@@ -132,7 +132,7 @@ _TOKEN_LONG_NAMES = {
     "rev": "revia",
     "tev": "tevir",
     "⅃": "munaḥ",
-    "⅃-leg": "munaḥ legarmeih",
+    "⅃-leg": "munaḥ legarmeh",
     "⅃-pas": "munaḥ paseq",
 }
 
@@ -171,6 +171,6 @@ _EXPLANATIONS_BY_LABEL = {
         "⅃-pas", ("plain", "paz"), _mid("bare", ("⅃-pas",))
     ),
     "⅃-pas,(rev)": "munaḥ paseq preceding revia",
-    "⅃-pas-⅃": "munaḥ paseq preceding munaḥ legarmeih",
-    "shalshelet": "shalshelet legarmeih",
+    "⅃-pas-⅃": "munaḥ paseq preceding munaḥ legarmeh",
+    "shalshelet": "shalshelet legarmeh",
 }

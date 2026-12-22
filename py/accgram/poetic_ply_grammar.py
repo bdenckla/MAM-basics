@@ -11,8 +11,8 @@ inline.  See also mb_cmn.hebrew_accents, whose poetic conjunctive list cites ITM
 Breuer, *Ta'amei ha-Miqra*, Ch 10 (English trans. "Cantillation of Scripture,
 Ch 10", the systematic theory of the Eme"t hierarchy: Emperor siluk -> Kings
 [oleh-we-yored, atnax, revia'] -> additional mafsiqim [revia mugrash, big
-shalshelet, mahapakh legarmeih] -> Viceroys [big revia, tsinnor, small revia, dexi]
--> military secretaries [pazer, legarmeih]) is the parallel systematic source, and
+shalshelet, mahapakh legarmeh] -> Viceroys [big revia, tsinnor, small revia, dexi]
+-> military secretaries [pazer, legarmeh]) is the parallel systematic source, and
 confirms this same skeleton term-for-term: dexi as the final viceroy of
 atnax/revia only (never under oleh-we-yored); tsinnor and small revia only
 under oleh-we-yored; and revia mugrash / big shalshelet as additional mafsiqim that
@@ -123,7 +123,7 @@ tokens = (
 )
 # NB: a same-letter bang (e.g. pan.MERKHA_AZLA, Plan D) is deliberately NOT a grammar
 # token.  The scanner still *emits* it (faithful representation), but a same-letter accent
-# pair outside the whitelist (revia+geresh muqdam, ole+yored, dexi+munax) is a lexical
+# pair outside the whitelist (revia+geresh muqdam, oleh+yored, dexi+munax) is a lexical
 # anomaly, not a licit servus: with no terminal for it the parser dead-ends -> NO_PARSE
 # (the poetic-native lexical-error surface, as STRAY_ACCENT and NO_ACCENT are), so ps56:10
 # surfaces as a flagged ungrammatical rather than a silently-clean parse.  See

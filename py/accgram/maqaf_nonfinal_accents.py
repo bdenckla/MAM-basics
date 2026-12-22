@@ -356,7 +356,7 @@ _ACCENT_SHORTHAND = {
     am.QADMA: "qad",
     am.TELISHA_QETANA: "telq",
     am.YERAX: "yby",
-    am.OLE: "ole",
+    am.OLE: "ole",  # translit-ok: short code, like "mun" and "mah"
     am.ILUY: "ilu",
     am.DEXI: "dex",
     am.TSINNOR: "tsor",

@@ -115,7 +115,7 @@ _Event = tuple[str, str | None, str | None, str | None, str | None, str | None]
 
 # MAM Unicode accent -> intermediate disjunctive marker (REVIA / SHALSHELET stay
 # provisional; resolved in the second pass).  Checked in this priority order so
-# composite words resolve correctly (geresh muqdam + revia -> mugrash; ole +
+# composite words resolve correctly (geresh muqdam + revia -> mugrash; oleh +
 # merkha -> oleh-weyored).
 _DISJ_PRIORITY: list[tuple[str, str]] = [
     (ha.OLE, pan.OLEH_WEYORED),
@@ -268,8 +268,8 @@ def _emit_word_event(word: str, events: list[_Event]) -> None:
     if marker is None:
         events.append(("WORD", None, _word_servus(word), None, letters, word))
         return
-    # Oleh-weyored is a two-mark sign (ole + a yored merkha); MAM sometimes
-    # encodes the yored merkha BEFORE the ole, so it would masquerade as a
+    # Oleh-weyored is a two-mark sign (oleh + a yored merkha); MAM sometimes
+    # encodes the yored merkha BEFORE the oleh, so it would masquerade as a
     # same-word servant.  It is part of the divider, and oleh-weyored's true
     # servant always sits on the preceding word, so it has no self_servus.
     self_servus = (

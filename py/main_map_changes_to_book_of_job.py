@@ -321,7 +321,7 @@ def extract_mark_refs(text):
     """Extract diacritical/accent mark names from text (English or Hebrew)."""
     marks_en = [
         "dagesh",
-        "mapiq",
+        "mapiq",  # translit-ok: the source texts' own mark names
         "meteg",
         "merkha",
         "dehi",  # translit-ok: the source texts' own mark names
@@ -330,7 +330,7 @@ def extract_mark_refs(text):
         "geresh",
         "munah",  # translit-ok: the source texts' own mark names
         "etnachta",  # translit-ok: the source texts' own mark names
-        "siluq",
+        "siluq",  # translit-ok: the source texts' own mark names
         "shuruq",
         "holam",
         "hiriq",
@@ -341,13 +341,13 @@ def extract_mark_refs(text):
         "hataf",
         "paseq",
         "maqaf",
-        "ole",
+        "ole",  # translit-ok: the source texts' own mark names
         "mahapakh",
         "geresh-muqdam",
     ]
     marks_he = {
         "דגש": "dagesh",
-        "מפיק": "mapiq",
+        "מפיק": "mapiq",  # translit-ok: the source texts' own mark names
         "געיה": "meteg",
         "מרכא": "merkha",
         "דחי": "dehi",  # translit-ok: the source texts' own mark names
@@ -356,7 +356,7 @@ def extract_mark_refs(text):
         "גרש": "geresh",
         "מונח": "munah",  # translit-ok: the source texts' own mark names
         "אתנח": "etnachta",  # translit-ok: the source texts' own mark names
-        "סילוק": "siluq",
+        "סילוק": "siluq",  # translit-ok: the source texts' own mark names
         "שורוק": "shuruq",
         "חולם": "holam",
         "חיריק": "hiriq",
@@ -367,10 +367,11 @@ def extract_mark_refs(text):
         "חטף": "hataf",
         "פסק": "paseq",
         "מקף": "maqaf",
-        "עולה": "ole",
+        "עולה": "ole",  # translit-ok: the source texts' own mark names
         "גרש מוקדם": "geresh-muqdam",
     }
-    low = text.lower()
+    # Our own auto-diffs say "mappiq".
+    low = text.lower().replace("mappiq", "mapiq")  # translit-ok: as the source texts
     found = {m for m in marks_en if m in low}
     for heb, eng in marks_he.items():
         if heb in text:

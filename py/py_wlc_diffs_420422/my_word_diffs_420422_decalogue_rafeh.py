@@ -16,12 +16,12 @@ DECALOGUE_RAFE = [
             "The utility of the other five ",
             rmn("rafeh"),
             " marks was debatable, since they merely marked letters where ",
-            rmn("dagesh/mapiq"),
+            rmn("dagesh/mappiq"),
             " might have been expected. Those ",
             rmn("rafeh"),
             " marks expressed something like “this letter is intentionally left blank” "
             "if “blank” is taken to mean “free of ",
-            rmn("dagesh/mapiq"),
+            rmn("dagesh/mappiq"),
             ".”",
         ]
     ),

@@ -60,7 +60,7 @@ def stress_accent_classification(post_stress: list[dict]) -> dict:
     The classification deliberately stops at conjunctive versus disjunctive.  A raw U+05C0
     cannot distinguish a narrow-sense paseq from legarmeh, so only the structurally identified
     ``misc-vayomer`` records are allowed to have it. A poetic U+05A5 whose chanted word or
-    preceding chanted word has ole is likewise refused as an oleh-we-yored question instead of
+    preceding chanted word has oleh is likewise refused as an oleh-we-yored question instead of
     being guessed to be normal merkha.
     """
     counts = {"conjunctive": 0, "disjunctive": 0}
@@ -99,7 +99,7 @@ def stress_accent_classification(post_stress: list[dict]) -> dict:
             and (ha.OLE in record["chanted_word"] or ha.OLE in preceding_chanted_word)
         ):
             raise SurveyProblem(
-                f"{record['bcv']}: poetic U+05A5 near ole needs an oleh-we-yored analysis"
+                f"{record['bcv']}: poetic U+05A5 near oleh needs an oleh-we-yored analysis"
             )
         if accent not in _STRESS_ACCENT_CONJUNCTIVES[record["system"]]:
             raise SurveyProblem(

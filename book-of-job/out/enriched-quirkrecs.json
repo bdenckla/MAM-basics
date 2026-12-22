@@ -37,7 +37,7 @@
     },
     "pgroup": "g:xbhq_and_n3",
     "qr-auto-diff": [
-      "remove dagesh/mapiq/shuruq-dot from yod",
+      "remove dagesh/mappiq/shuruq-dot from yod",
       "remove"
     ]
   },
@@ -82,7 +82,7 @@
     },
     "pgroup": "g:nbhq_and_n3",
     "qr-auto-diff": [
-      "remove dagesh/mapiq/shuruq-dot from mem",
+      "remove dagesh/mappiq/shuruq-dot from mem",
       "remove"
     ]
   },
@@ -296,7 +296,7 @@
     },
     "pgroup": "g:nbhq_and_n3",
     "qr-auto-diff": [
-      "remove dagesh/mapiq/shuruq-dot from he",
+      "remove dagesh/mappiq/shuruq-dot from he",
       "remove"
     ]
   },
@@ -340,7 +340,7 @@
     },
     "pgroup": "g:tbhq_and_n3",
     "qr-auto-diff": [
-      "remove dagesh/mapiq/shuruq-dot from he",
+      "remove dagesh/mappiq/shuruq-dot from he",
       "remove"
     ]
   },
@@ -420,7 +420,7 @@
     },
     "pgroup": "g:xbhq_and_n3",
     "qr-auto-diff": [
-      "remove dagesh/mapiq/shuruq-dot from tsadi",
+      "remove dagesh/mappiq/shuruq-dot from tsadi",
       "remove"
     ]
   },
@@ -508,7 +508,7 @@
     },
     "pgroup": "g:tbhq_and_n3",
     "qr-auto-diff": [
-      "remove dagesh/mapiq/shuruq-dot from the second lamed",
+      "remove dagesh/mappiq/shuruq-dot from the second lamed",
       "remove"
     ]
   },
@@ -1079,7 +1079,7 @@
     },
     "pgroup": "g:tbhq_and_n3",
     "qr-auto-diff": [
-      "move ole forward from he to alef",
+      "move oleh forward from he to alef",
       "move"
     ]
   },
@@ -1166,7 +1166,7 @@
     },
     "pgroup": "g:nbhq_and_n3",
     "qr-auto-diff": [
-      "remove dagesh/mapiq/shuruq-dot from yod",
+      "remove dagesh/mappiq/shuruq-dot from yod",
       "remove"
     ]
   },
@@ -1251,7 +1251,7 @@
     },
     "pgroup": "g:xbhq_and_n3",
     "qr-auto-diff": [
-      "add dagesh/mapiq/shuruq-dot to vav",
+      "add dagesh/mappiq/shuruq-dot to vav",
       "add non-varika"
     ]
   },
@@ -1428,7 +1428,7 @@
     },
     "pgroup": "g:tbhq_and_n3",
     "qr-auto-diff": [
-      "remove dagesh/mapiq/shuruq-dot from pe",
+      "remove dagesh/mappiq/shuruq-dot from pe",
       "remove"
     ]
   },
@@ -1932,7 +1932,7 @@
     },
     "pgroup": "g:tbhq_and_n3",
     "qr-auto-diff": [
-      "remove dagesh/mapiq/shuruq-dot from vav",
+      "remove dagesh/mappiq/shuruq-dot from vav",
       "remove"
     ]
   },
@@ -1977,7 +1977,7 @@
     },
     "pgroup": "g:nbhq_and_n3",
     "qr-auto-diff": [
-      "remove dagesh/mapiq/shuruq-dot from he",
+      "remove dagesh/mappiq/shuruq-dot from he",
       "remove"
     ]
   },
@@ -2021,7 +2021,7 @@
     },
     "pgroup": "g:tbhq_and_n3",
     "qr-auto-diff": [
-      "remove dagesh/mapiq/shuruq-dot from he",
+      "remove dagesh/mappiq/shuruq-dot from he",
       "remove"
     ]
   },
@@ -2398,7 +2398,7 @@
     },
     "pgroup": "g:xbhq_and_n3",
     "qr-auto-diff": [
-      "((None, (('dagesh/mapiq/shuruq-dot', 'yod', (1, 1)), ('patax', 'yod', (1, 1)))), ((('patax', 'xet', (1, 1)),), None))",
+      "((None, (('dagesh/mappiq/shuruq-dot', 'yod', (1, 1)), ('patax', 'yod', (1, 1)))), ((('patax', 'xet', (1, 1)),), None))",
       null
     ]
   },
@@ -2595,7 +2595,7 @@
     },
     "pgroup": "g:tbhq_and_n3",
     "qr-auto-diff": [
-      "remove dagesh/mapiq/shuruq-dot from he",
+      "remove dagesh/mappiq/shuruq-dot from he",
       "remove"
     ]
   },
@@ -2780,7 +2780,7 @@
     },
     "pgroup": "g:tbhq_and_n3",
     "qr-auto-diff": [
-      "remove dagesh/mapiq/shuruq-dot from the second mem",
+      "remove dagesh/mappiq/shuruq-dot from the second mem",
       "remove"
     ]
   },
@@ -2866,7 +2866,7 @@
     },
     "pgroup": "g:tbhq_and_n3",
     "qr-auto-diff": [
-      "remove dagesh/mapiq/shuruq-dot from he",
+      "remove dagesh/mappiq/shuruq-dot from he",
       "remove"
     ]
   },
@@ -3024,7 +3024,7 @@
     },
     "pgroup": "g:xbhq_and_n3",
     "qr-auto-diff": [
-      "add dagesh/mapiq/shuruq-dot to mem",
+      "add dagesh/mappiq/shuruq-dot to mem",
       "add non-varika"
     ]
   },
@@ -3069,7 +3069,7 @@
     },
     "pgroup": "g:nbhq_and_x3",
     "qr-auto-diff": [
-      "add dagesh/mapiq/shuruq-dot to the second tav",
+      "add dagesh/mappiq/shuruq-dot to the second tav",
       "add non-varika"
     ]
   },
@@ -3111,7 +3111,7 @@
     },
     "pgroup": "g:nbhq_and_x3",
     "qr-auto-diff": [
-      "add dagesh/mapiq/shuruq-dot to the second bet",
+      "add dagesh/mappiq/shuruq-dot to the second bet",
       "add non-varika"
     ]
   },
@@ -3221,7 +3221,7 @@
     },
     "pgroup": "g:nbhq_and_n3",
     "qr-auto-diff": [
-      "add dagesh/mapiq/shuruq-dot to mem",
+      "add dagesh/mappiq/shuruq-dot to mem",
       "add non-varika"
     ]
   },
@@ -3315,7 +3315,7 @@
     },
     "pgroup": "g:nbhq_and_x3",
     "qr-auto-diff": [
-      "add dagesh/mapiq/shuruq-dot to ayin",
+      "add dagesh/mappiq/shuruq-dot to ayin",
       "add non-varika"
     ]
   },
@@ -3554,7 +3554,7 @@
     },
     "pgroup": "g:xbhq_and_n3",
     "qr-auto-diff": [
-      "((None, (('dagesh/mapiq/shuruq-dot', 'tav', (1, 1)), ('rafeh', 'tav', (1, 1)))),)",
+      "((None, (('dagesh/mappiq/shuruq-dot', 'tav', (1, 1)), ('rafeh', 'tav', (1, 1)))),)",
       null
     ]
   },
@@ -3601,7 +3601,7 @@
     },
     "pgroup": "g:nbhq_and_n3",
     "qr-auto-diff": [
-      "add dagesh/mapiq/shuruq-dot to qof",
+      "add dagesh/mappiq/shuruq-dot to qof",
       "add non-varika"
     ]
   },
@@ -3891,7 +3891,7 @@
     },
     "pgroup": "g:tbhq_and_n3",
     "qr-auto-diff": [
-      "remove dagesh/mapiq/shuruq-dot from shin",
+      "remove dagesh/mappiq/shuruq-dot from shin",
       "remove"
     ]
   },
@@ -4526,7 +4526,7 @@
     },
     "pgroup": "g:nbhq_and_x3",
     "qr-auto-diff": [
-      "add dagesh/mapiq/shuruq-dot to nun",
+      "add dagesh/mappiq/shuruq-dot to nun",
       "add non-varika"
     ]
   },
@@ -4768,7 +4768,7 @@
     },
     "pgroup": "g:xbhq_and_nuxlc",
     "qr-auto-diff": [
-      "remove dagesh/mapiq/shuruq-dot from shin",
+      "remove dagesh/mappiq/shuruq-dot from shin",
       "remove"
     ]
   },
@@ -4949,7 +4949,7 @@
     },
     "pgroup": "g:nbhq_and_x3",
     "qr-auto-diff": [
-      "add dagesh/mapiq/shuruq-dot to dalet",
+      "add dagesh/mappiq/shuruq-dot to dalet",
       "add non-varika"
     ]
   },
@@ -5193,7 +5193,7 @@
     },
     "pgroup": "g:xbhq_and_n3",
     "qr-auto-diff": [
-      "(((('vav', 'vav', (1, 2)), ('dagesh/mapiq/shuruq-dot', 'vav', (1, 2))), (('vav', 'vav', (1, 3)), ('dagesh/mapiq/shuruq-dot', 'vav', (1, 3)))), ((('xolam', 'resh', (1, 1)),), (('vav', 'vav', (2, 3)), ('xolam', 'vav', (2, 3)))), ((('vav', 'vav', (2, 2)),), (('vav', 'vav', (3, 3)),)))",
+      "(((('vav', 'vav', (1, 2)), ('dagesh/mappiq/shuruq-dot', 'vav', (1, 2))), (('vav', 'vav', (1, 3)), ('dagesh/mappiq/shuruq-dot', 'vav', (1, 3)))), ((('xolam', 'resh', (1, 1)),), (('vav', 'vav', (2, 3)), ('xolam', 'vav', (2, 3)))), ((('vav', 'vav', (2, 2)),), (('vav', 'vav', (3, 3)),)))",
       "deep diff"
     ]
   },
@@ -5329,7 +5329,7 @@
     },
     "pgroup": "g:xbhq_and_nuxlc",
     "qr-auto-diff": [
-      "remove dagesh/mapiq/shuruq-dot from shin",
+      "remove dagesh/mappiq/shuruq-dot from shin",
       "remove"
     ]
   },
@@ -5806,7 +5806,7 @@
     },
     "pgroup": "g:tbhq_and_n3",
     "qr-auto-diff": [
-      "add paseq/legarmeih to he",
+      "add paseq/legarmeh to he",
       "add non-varika"
     ]
   },
@@ -6392,7 +6392,7 @@
     },
     "pgroup": "g:tbhq_and_zuxlc",
     "qr-auto-diff": [
-      "add dagesh/mapiq/shuruq-dot to dalet",
+      "add dagesh/mappiq/shuruq-dot to dalet",
       "add non-varika"
     ]
   },
@@ -6436,7 +6436,7 @@
     },
     "pgroup": "g:tbhq_and_n3",
     "qr-auto-diff": [
-      "remove paseq/legarmeih from yod",
+      "remove paseq/legarmeh from yod",
       "remove"
     ]
   },
@@ -6480,7 +6480,7 @@
     },
     "pgroup": "g:tbhq_and_n3",
     "qr-auto-diff": [
-      "remove dagesh/mapiq/shuruq-dot from he",
+      "remove dagesh/mappiq/shuruq-dot from he",
       "remove"
     ]
   },
@@ -6904,7 +6904,7 @@
     },
     "pgroup": "g:xbhq_and_n3",
     "qr-auto-diff": [
-      "add dagesh/mapiq/shuruq-dot to nun",
+      "add dagesh/mappiq/shuruq-dot to nun",
       "add non-varika"
     ]
   },
@@ -7168,7 +7168,7 @@
     },
     "pgroup": "g:tbhq_and_n3",
     "qr-auto-diff": [
-      "remove dagesh/mapiq/shuruq-dot from lamed",
+      "remove dagesh/mappiq/shuruq-dot from lamed",
       "remove"
     ]
   },
@@ -7217,7 +7217,7 @@
     },
     "pgroup": "g:tbhq_and_n3",
     "qr-auto-diff": [
-      "remove paseq/legarmeih from he",
+      "remove paseq/legarmeh from he",
       "remove"
     ]
   },
@@ -7265,7 +7265,7 @@
     },
     "pgroup": "g:tbhq_and_n3",
     "qr-auto-diff": [
-      "remove dagesh/mapiq/shuruq-dot from yod",
+      "remove dagesh/mappiq/shuruq-dot from yod",
       "remove"
     ]
   },
@@ -7353,7 +7353,7 @@
     },
     "pgroup": "g:tbhq_and_n3",
     "qr-auto-diff": [
-      "remove dagesh/mapiq/shuruq-dot from the second mem",
+      "remove dagesh/mappiq/shuruq-dot from the second mem",
       "remove"
     ]
   },
@@ -7483,7 +7483,7 @@
     },
     "pgroup": "g:xbhq_and_n3",
     "qr-auto-diff": [
-      "move ole forward from yod to ayin",
+      "move oleh forward from yod to ayin",
       "move"
     ]
   },
@@ -8441,7 +8441,7 @@
     },
     "pgroup": "g:nbhq_and_x3",
     "qr-auto-diff": [
-      "add dagesh/mapiq/shuruq-dot to mem",
+      "add dagesh/mappiq/shuruq-dot to mem",
       "add non-varika"
     ]
   },
@@ -8909,7 +8909,7 @@
     },
     "pgroup": "g:tbhq_and_n3",
     "qr-auto-diff": [
-      "add dagesh/mapiq/shuruq-dot to tav",
+      "add dagesh/mappiq/shuruq-dot to tav",
       "add non-varika"
     ]
   },
@@ -9386,7 +9386,7 @@
     },
     "pgroup": "g:nbhq_and_x3",
     "qr-auto-diff": [
-      "remove dagesh/mapiq/shuruq-dot from bet",
+      "remove dagesh/mappiq/shuruq-dot from bet",
       "remove"
     ]
   }

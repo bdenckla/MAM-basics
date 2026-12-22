@@ -23,7 +23,7 @@ def name(string_len_1):
         "\N{COMBINING DOT BELOW}", ""
     )
     my_un_ndb_fn = my_un_ndb.split("/")[0]  # first name in a slash seq
-    # E.g., meteg/siluq becomes just meteg
+    # E.g., meteg/silluq becomes just meteg
     uxlc_un = _UXLC_UNS.get(my_un_ndb_fn) or my_un_ndb_fn
     return uxlc_un
 
@@ -32,6 +32,8 @@ _UXLC_UNS = {
     "zarqa-stress-helper": "zarqa",
     "segol-vowel": "segol",
     "holam-haser-for-vav": "holam-haser",
-    "tsinor": "zinor",  # translit-ok: UXLC's own accent names
+    "oleh": "ole",  # translit-ok: UXLC's own accent names
+    "illuy": "iluy",  # translit-ok: UXLC's own accent names
+    "tsinnor": "zinor",  # translit-ok: UXLC's own accent names
     "rafeh": "rafe",
 }

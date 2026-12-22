@@ -64,11 +64,11 @@
     "geresh muqdam with the revia on another letter, unchanged (unselected parameter)": 3,
     "revia mugrash: removal agreeing with a codex form its note quotes": 230,
     "revia mugrash: removal whose note's codex form lacks the geresh muqdam too": 0,
-    "ole on the yored's letter: ole removed": 13,
-    "ole on the yored's letter: ole removed (unselected parameter)": 0,
-    "ole on a letter without the yored, unchanged": 410,
-    "ole on a letter without the yored, unchanged (unselected parameter)": 0,
-    "ole on the yored's letter: removal agreeing with the codex form its note quotes": 13,
+    "oleh on the yored's letter: oleh removed": 13,
+    "oleh on the yored's letter: oleh removed (unselected parameter)": 0,
+    "oleh on a letter without the yored, unchanged": 410,
+    "oleh on a letter without the yored, unchanged (unselected parameter)": 0,
+    "oleh on the yored's letter: removal agreeing with the codex form its note quotes": 13,
     "ketiv/qere apparatus: template replaced by the codex form its note quotes": 13,
     "ketiv/qere apparatus: template replaced by its pointed ketiv": 4,
     "ketiv/qere apparatus: template replaced by its pointed qere, the spelling its note's prose gives the codex": 1,
@@ -152,7 +152,7 @@
       ["D3-Job", "19", "16"]
     ],
     "revia mugrash: removal whose note's codex form lacks the geresh muqdam too": [],
-    "ole on the yored's letter: ole removed": [
+    "oleh on the yored's letter: oleh removed": [
       ["D1-Psalms", "30", "12"],
       ["D1-Psalms", "42", "3"],
       ["D1-Psalms", "55", "20"],
@@ -167,7 +167,7 @@
       ["D3-Job", "29", "25"],
       ["D3-Job", "34", "20"]
     ],
-    "ole on the yored's letter: removal in no note's target": [],
+    "oleh on the yored's letter: removal in no note's target": [],
     "ketiv/qere apparatus: template replaced by the codex form its note quotes": [
       ["A5-Deuter", "32", "13"],
       ["BA-Samuel שמ\"א", "10", "7"],

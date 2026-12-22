@@ -58,7 +58,7 @@ _SUMMARY_MAP = {
     "+mqf": "added a maqaf",
     "+dg": "added a dagesh",
     "-dg": "removed a dagesh",
-    "הּ": "added a mapiq to he",
+    "הּ": "added a mappiq to he",
     "+shrq dt": "added a shuruq dot",
     "+ḥlm dt": "added a ḥolam malei dot",
     "+shva": "added a sheva",

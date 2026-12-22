@@ -43,7 +43,7 @@ BACKING UP TO THE ONSET is the one place a syllable, rather than a nucleus, has 
 it is needed at both ends.  A xolam male or a shuruq writes the vowel on a VAV that is a mater, so
 the nucleus of שלום sits one letter after the consonant whose syllable it is -- and the accent is
 on that consonant.  Pulling the other way, an accent is sometimes written on a mater AFTER the
-vowel it belongs with: WLC has the ole of לא־היה on the final he, a letter with no point on it at
+vowel it belongs with: WLC has the oleh of לא־היה on the final he, a letter with no point on it at
 all.  Asking whether the accent is at or after the last syllable's ONSET reads both cases right,
 where asking about the nucleus itself misreads one or the other.
 

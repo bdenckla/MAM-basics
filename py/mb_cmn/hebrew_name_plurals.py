@@ -25,12 +25,12 @@ _ACCENT_ALIASES = (
     "legarmeh legarmeih etnaxta atnax atnah atnach atnakh atnahta etnahta etnachta "  # translit-ok
     "athnah munax munah munach munakh dexi dehi dekhi tipexa tipeha tiphcha tifcha "  # translit-ok
     "tifha tarxa tarha tarkha tsinnor tsinnorit tsinor zinor sinnor tzinnor segolta "  # translit-ok
-    "segol zaqef zakef revia rebia geresh azla metigah metiga oleh ole illuy iluy "
+    "segol zaqef zakef revia rebia geresh azla metigah metiga oleh ole illuy iluy "  # translit-ok: spelling aliases
     "yored galgal yerax yerah merka merkha merekha mahpakh mahapakh mehuppak mayela "  # translit-ok
     "ta'am taʿam taam"
 ).split()
 _MARK_ALIASES = (
-    "sheva shewa metheg meteg maqaf maqqef makaf makkeph dagesh dages mapiq mappiq "
+    "sheva shewa metheg meteg maqaf maqqef makaf makkeph dagesh dages mapiq mappiq "  # translit-ok: spelling aliases
     "shuruq shureq rafe rafeh paseq pasuq pasoleg hiriq hireq xiriq holam xolam "
     "patah patax qamets qamats qames qamatz kamats qubuts qibbuts qibbus qumus "
     "tsere sere hataf xataf ga'ya gaʿya ga'aya gaya"
@@ -55,7 +55,10 @@ _NAME_NOUNS = {
         "qibbus qumus shuruq shureq hataf xataf".split(),
         _VOWELS,
     ),
-    **dict.fromkeys(("legarmeh", "legarmeih", "ole", "oleh", "yored"), _MARKS),
+    **dict.fromkeys(
+        ("legarmeh", "legarmeih", "ole", "oleh", "yored"),  # translit-ok: aliases
+        _MARKS,
+    ),
     "silluq": _ACCENTS,  # shares U+05BD with meteg, which takes "marks"
 }
 # A compound vowel name takes the noun of its first component: hataf-segol,

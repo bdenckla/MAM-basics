@@ -43,7 +43,7 @@ _SHORT_NAMES = {
     ha.QOM: "qadma/metigah/azla",  # 05a8
     ha.TEL_Q: "telisha-qetana",  # 05a9
     ha.YBY: "yerax-ben-yomo/galgal",  # 05aa
-    ha.OLE: "ole",  # 05ab
+    ha.OLE: "oleh",  # 05ab
     ha.ILU: "illuy",  # 05ac
     ha.DEX: "dexi",  # 05ad
     ha.Z_OR_TSOR: "zarqa/tsinnor",  # 05ae
@@ -59,11 +59,11 @@ _SHORT_NAMES = {
     hpo.XOLAM: "xolam",  # 05b9
     hpo.XOLAM_XFV: "xolam-xaser-for-vav",  # 05ba
     hpo.QUBUTS: "qubuts",  # 05bb
-    hpo.DAGOMOSD: "dagesh/mapiq/shuruq-dot",  # 05bc
+    hpo.DAGOMOSD: "dagesh/mappiq/shuruq-dot",  # 05bc
     hpo.MTGOSLQ: "meteg/silluq",  # 05bd
     hpu.MAQ: "maqaf",  # 05be
     hpo.RAFE: "rafeh",  # 05bf
-    hpu.PASOLEG: "paseq/legarmeih",  # 05c0
+    hpu.PASOLEG: "paseq/legarmeh",  # 05c0
     hpo.SHIND: "shin-dot",  # 05c1
     hpo.SIND: "sin-dot",  # 05c2
     hpu.SOPA: "sof-pasuq",  # 05c3

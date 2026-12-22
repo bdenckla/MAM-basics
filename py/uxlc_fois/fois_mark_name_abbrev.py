@@ -2,8 +2,8 @@
 """Shared mark-name abbreviation helpers for FOI pages."""
 
 _MARK_NAME_REPLACEMENTS = (
-    ("dagesh/mapiq/shuruq-dot", "dms"),
-    ("meteg/siluq", "metuq"),
+    ("dagesh/mappiq/shuruq-dot", "dms"),
+    ("meteg/silluq", "metuq"),
     ("combining-grapheme-joiner", "CGJ"),
     ("zero-width-joiner", "ZWJ"),
 )

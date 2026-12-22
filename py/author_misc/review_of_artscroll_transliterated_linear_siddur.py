@@ -54,7 +54,7 @@ def _hbo_checked(word):
     """Hebrew lifted from the gist, guarded against a normalizing round trip.
 
     MAM-normal mark order gives priority to shin dot, sin dot,
-    dagesh/mapiq/shuruq dot, dagesh ḥazaq (U+05C9), and rafe. The two dagesh
+    dagesh/mappiq/shuruq dot, dagesh ḥazaq (U+05C9), and rafe. The two dagesh
     code points share a priority; every other mark keeps its relative order.
     Unicode-normal order sorts by canonical combining class instead, which puts
     the dagesh after the vowel and the rafe after the sheva. The two orders

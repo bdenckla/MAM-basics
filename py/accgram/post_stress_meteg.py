@@ -60,7 +60,7 @@ of U+05BD.
 A METEG AND AN ACCENT ON ONE LETTER HAVE NO DEFINED ORDER (Ben, 2026-09-03), so the run fails
 rather than guessing -- except where the accent sharing the letter marks no stress, since then
 nothing about the stress turns on which mark came first.  The prepositives, the postpositives,
-ole and geresh muqdam are written at a fixed edge of the chanted word rather than on its
+oleh and geresh muqdam are written at a fixed edge of the chanted word rather than on its
 stress, which is what ``final_stress.NOT_IMPOSITIVE`` says of the same set; such a meteg is
 classified by its syllable like any other and tallied separately as an overlap.
 
@@ -75,7 +75,7 @@ table read the accents on the initial Hebrew letter of the one ``jta`` syllable 
 conjunctive accent there, while verse-final MAS follows silluq. The four ``misc-vayomer``
 records have a narrow-sense
 paseq after the chanted word, so that stroke leaves the underlying accent conjunctive.  In a
-poetic verse, U+05A5 can be yored in an oleh-we-yored whose ole is in the same chanted word or
+poetic verse, U+05A5 can be yored in an oleh-we-yored whose oleh is in the same chanted word or
 the preceding chanted word.  The check refuses either future shape rather than silently calling
 U+05A5 either merkha or yored.
 """
