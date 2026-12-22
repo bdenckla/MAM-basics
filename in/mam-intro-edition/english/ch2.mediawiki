@@ -1,0 +1,20 @@
+{{chapter|Chapter 2. Designing the Bible for the reader}}
+
+==A short explanation of the design of the Bible in our edition==
+{{follows|id=short-explanation|revision=3108518|date=2026-12-15}}
+
+'''This edition of the Bible is designed to be [[ויקיטקסט:מבוא למקרא על פי המסורה/פרק א#"תיקון קוראים" במובן הרחב|“a reader’s edition” ({{h|תיקון קוראים}})]], for the convenience of one who reads by the points and accents.'''
+
+For a detailed description of the design method of our edition, see the following sections.
+
+==Between a codex and a reader’s edition==
+{{follows|id=codex-and-readers-edition|revision=3108518|date=2026-12-15}}
+
+'''A. Must an edition of the Bible “according to the text of the Aleppo Codex” hold to it in every detail?'''
+
+'''B. Can an edition of the Bible that is meant for reading and study, and that differs from the Aleppo Codex in certain matters of the points and accents, still be considered “according to the text of the Aleppo Codex”?'''
+
+In this section we discuss these two questions, by analyzing the editions of Rabbi Mordechai Breuer.
+
+==Notes==
+<references/>
