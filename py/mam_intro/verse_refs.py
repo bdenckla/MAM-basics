@@ -9,7 +9,8 @@ reference as the Hebrew does.  A second part says what the page shows: ``{{v|2 K
 15:15|2 Kgs. 15:15}}`` for the Hebrew's מל"ב טו,טו, and ``{{v|Psalms 17:12|17:12}}`` where the
 Hebrew, in the book's own list, gives only the chapter and the verse.  A reference's FORM is
 "whole", "abbreviated" or "no book", and edition.py compares the two sides'.  Parentheses
-around the chapter and the verse, as in Psalms (24:4), do not change the form.
+around the chapter and the verse, as in Psalms (24:4), do not change the form, nor does the end
+of a range, as in ``{{v|1 Kings 4:2|1 Kgs. 4:2–19}}``.
 """
 
 import re
@@ -164,8 +165,8 @@ def label(reference, shown):
 def en_form(reference, shown=""):
     """The form of an English link's label, which may have bold in it.  With no label, the
     link shows its reference."""
-    shown = _bare(shown)
     match = _match(reference)
+    shown = _without_range_end(_bare(shown), match)
     book, verse = match["book"], f"{match['chapter']}:{match['verse']}"
     if shown in ("", reference, f"{book} ({verse})"):
         return "whole"
@@ -180,6 +181,18 @@ def en_form(reference, shown=""):
     ):
         return "abbreviated"
     raise ValueError(f"not a way to show {reference!r}: {shown!r}")
+
+
+def _without_range_end(shown, match):
+    """A label that may show several verses, such as 1 Kgs. 4:2–19, as if it showed only the
+    first of them, to which its link leads."""
+    end = re.search(r"(?<=[0-9])–(?:([0-9]+):)?([0-9]+)(?=\)*$)", shown)
+    if end is None:
+        return shown
+    start = int(match["chapter"]), int(match["verse"])
+    if (int(end[1] or start[0]), int(end[2])) <= start:
+        raise ValueError(f"a range of verses that ends before it begins: {shown!r}")
+    return shown[: end.start()] + shown[end.end() :]
 
 
 def he_form(label_text):

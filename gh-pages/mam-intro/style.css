@@ -92,7 +92,23 @@ tr[id] { scroll-margin-top: 2.8em; }
 details { margin: 0.8em 0; }
 summary { cursor: pointer; font-weight: bold; }
 /* A reference to a verse stays on one line with its arrow. */
-.verse { white-space: nowrap; }
+.verse, .unbroken { white-space: nowrap; }
+/* Any other link may break within its label, but its arrow stays with the last word. The shared
+   stylesheet draws the arrow as an inline block, before which a line may always break, so here it
+   is a word joiner with room for the arrow. An inline box cannot be turned, so the arrow that
+   points up has a picture of its own. */
+@media not print {
+    body a[data-na-link]::after {
+        content: "\2060";
+        display: inline;
+        padding-inline-start: 0.72em;
+        mask-size: 0.72em 0.72em;
+        mask-position: 0 calc(100% - 0.16em);
+    }
+    body a[data-na-link="up"]::after {
+        mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 14V3M3 7l5-5 5 5' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    }
+}
 /* A line of the contents has the English at its left and the Hebrew at its right. */
 ul.contents li { text-align: start; margin: 0.25em 0; }
 .contents-line {
