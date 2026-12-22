@@ -361,16 +361,8 @@ _QUOTATIONS = {
 }
 
 _SOURCE_TITLES = {
-    **{
-        f"gh-pages/MAM-with-doc/misc/{name}.html": ("Miqra al pi ha-Masora edition",)
-        for name in (
-            "he_ws_intro_to_mam_gaya_text",
-            "he_ws_intro_to_mam_gray_maqaf_1",
-            "he_ws_intro_to_mam_pasleg",
-        )
-    },
-    "gh-pages/aleppo/missing_sections_torah.html": (
-        "Mavo le-Miqra ʿal pi ha-Masora, Pereq Gimel",
+    "gh-pages/MAM-with-doc/misc/he_ws_intro_to_mam_gray_maqaf_1.html": (
+        "Miqra al pi ha-Masora edition",
     ),
     "gh-pages/aleppo/missing_sections_nakh.html": (
         "Mavo le-Miqra ʿal pi ha-Masora, Pereq Dalet",
@@ -381,8 +373,11 @@ _SOURCE_TITLES = {
 # reader expands the edition's abbreviations MP and MM as "Masora Parva" and "Masora
 # Magna", CSIC's own terms in the Prefacio's glossary, which the trial copies.  Ben kept them
 # as source vocabulary on 2026-12-01, answering decision 5 of the copy's decision page: "5A".
+# Note 10 of the MAM introduction's Chapter 1 lists how European languages spell the word: its
+# Hebrew side has the word in straight quotation marks, its English side in curly ones.
 _SOURCE_TERMS = {
     "gh-pages/cairo1980/index.html": ("Masora Parva", "Masora Magna"),
+    "gh-pages/mam-intro/ch1.html": ('"Masora"', "“Masora”"),
 }
 
 # Ben permits aliyot in this technical document only.

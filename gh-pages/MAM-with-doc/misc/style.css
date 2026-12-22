@@ -21,7 +21,7 @@ h1 *[lang="hbo"], h2 *[lang="hbo"], h3 *[lang="hbo"] { font-weight: normal; }
     src: url("../../woff2/Taamey_D.woff2");
 }
 em { font-style: normal; font-weight: bold; }
-/* The box an AI-generated page opens with, e.g. he_ws_intro_to_mam_gaya_text.html's
+/* The box an AI-generated page opens with, e.g. morphhb-corrections/index.html's
    "not yet reviewed by a human". Ben asked, 2026-09-25, for that caveat to be
    prominently displayed. */
 p.ai-caveat {

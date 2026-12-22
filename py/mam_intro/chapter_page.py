@@ -12,11 +12,13 @@ because the hovers are not there.
 """
 
 import functools
+import hashlib
+import itertools
 import re
 from pathlib import Path
 
 from mam_intro import edition as edition_files
-from mam_intro import inline, markup, sigla, terms
+from mam_intro import contents_page, inline, markup, sigla, terms
 from mb_author import author
 from mb_cmn import he_wikisource_url, paths, provenance, site_links
 from mb_misc import mam_attribution, mb_html, styles_authored
@@ -25,7 +27,7 @@ from near_aleppo import link_presentation
 _OUT_DIR = paths.gh_pages_dir() / "mam-intro"
 _CSS_FNAME = "style.css"
 _CSS_SOURCE = Path(__file__).with_suffix(".css")
-_SITE_FOLDER = "mam-intro"
+_SITE_FOLDER = inline.SITE_FOLDER
 _UNDER_CONSTRUCTION = {"he": "בעבודה", "en": "Under construction"}
 _MONTHS = (
     "January February March April May June July August September October November December"
@@ -45,13 +47,12 @@ def write_shared_files():
 
 def write(py_file, slug):
     """Write a chapter's page for the module that is named for it, and return its path."""
-    edition = _edition()
-    if found := edition.disagreements():
+    if found := _edition().disagreements():
         raise ValueError(
             "the English edition does not go with the Hebrew that it follows:\n"
             + "\n".join(found)
         )
-    page = _Page(edition, slug)
+    page = _Page(_edition(), slug)
     css_hrefs = tuple(
         site_links.site_href_from_folder(_SITE_FOLDER, target)
         for target in (
@@ -91,6 +92,20 @@ def _edition():
     return edition_files.Edition()
 
 
+@functools.lru_cache(maxsize=None)
+def _linked_page(slug):
+    """A chapter's page for its addresses alone, since rendering a page numbers its notes."""
+    return _Page(_edition(), slug)
+
+
+def _chapter_href(side, slug, name):
+    """The address, on one side, of a named place in another chapter of the edition, or of the
+    chapter itself with no name, or None where the edition does not have the chapter."""
+    return (
+        _linked_page(slug).href(side, name) if slug in edition_files.CHAPTERS else None
+    )
+
+
 class _Page:
     """A chapter's page."""
 
@@ -106,16 +121,44 @@ class _Page:
         chapter_title = markup.CHAPTER_TITLES[slug]
         by_side = {
             "he": [p.hebrew.heading for p in self._pairs],
-            "en": [p.followed and p.followed.heading for p in self._pairs],
+            "en": [(p.followed or p.hebrew).heading for p in self._pairs],
+        }
+        anchors = self._anchors()
+        self._hrefs = {
+            side: {
+                **anchors,
+                **{
+                    markup.section_name(h): f"#{i}" for h, i in zip(headings, self._ids)
+                },
+            }
+            for side, headings in by_side.items()
         }
         self._render = {
             side: inline.Renderer(
-                side,
-                chapter_title,
-                {h: f"#{i}" for h, i in zip(headings, self._ids) if h},
+                side, chapter_title, hrefs, functools.partial(_chapter_href, side)
             )
-            for side, headings in by_side.items()
+            for side, hrefs in self._hrefs.items()
         }
+
+    def href(self, side, name):
+        """The address of this page, or of a named place on it, from the edition's folder."""
+        if name and name not in self._hrefs[side]:
+            raise inline.InlineError(f"{self._slug} has no place named {name!r}")
+        return f"{self._slug}.html{self._hrefs[side][name] if name else ''}"
+
+    def _anchors(self):
+        """Where each named place within a section stands.  That is its row, or, where the
+        English is behind the Hebrew or missing, its section.  The first place of a name
+        has it."""
+        hrefs = {}
+        for pair, section_id in zip(self._pairs, self._ids):
+            texts = {"he": pair.hebrew, "followed": pair.followed}
+            for text, section in texts.items():
+                for unit in self._edition.units(section, text) if section else ():
+                    row_id = _row_id(pair, section_id, unit) or section_id
+                    for name in unit.anchors:
+                        hrefs.setdefault(name, f"#{row_id}")
+        return hrefs
 
     def plain_title(self):
         """The page's title, for the browser's tab."""
@@ -133,77 +176,93 @@ class _Page:
             self._text("en", title_en),
         )
         headings = [
-            (
-                self._text("he", pair.hebrew.heading),
-                self._text("en", pair.english.heading if pair.english else _NEW),
-            )
+            (pair.hebrew.heading, pair.english.heading if pair.english else _NEW)
             for pair in self._pairs
         ]
+        contents = self._contents(headings)
+        signs = self._sign_list()
         sections = []
         for pair, section_id, (hebrew, english) in zip(
             self._pairs, self._ids, headings
         ):
-            make = {2: mb_html.heading_level_2, 3: mb_html.heading_level_3}
             sections.append(
-                _heading(make[pair.hebrew.level], hebrew, english, section_id)
+                _heading(
+                    _HEADING_MAKERS[pair.hebrew.level],
+                    self._text("he", hebrew),
+                    self._text("en", english),
+                    section_id,
+                )
             )
-            sections.extend(self._section(pair))
+            sections.extend(self._section(pair, section_id))
+        footnotes = self._footnotes()
+        lists = {
+            "terms": self._term_list(),
+            "sigla": self._siglum_list(),
+            "signs": signs,
+        }
         return [
+            contents_page.link_back(),
             title,
             *([_behind_note(None)] if title_followed != title_he else []),
             _caveat(),
-            _details("About this page", self._about()),
-            _details("Contents", [self._contents(headings)]),
+            _details("About this page", self._about([x for x in lists if lists[x]])),
+            _details("Contents", [contents]),
             *sections,
-            *self._footnotes(),
-            *self._term_list(),
-            *self._siglum_list(),
-            *_sign_list(),
+            *footnotes,
+            *(block for blocks in lists.values() for block in blocks),
         ]
 
     def _text(self, side, text):
         return self._render[side].text(markup.prepared(text, side))
 
-    def _section(self, pair):
+    def _section(self, pair, section_id):
         """A section's rows and tables."""
         hebrew = self._edition.units(pair.hebrew, "he")
         if pair.status == "untranslated":
             note = mb_html.para(_NEW, {"class": "behind-note"})
-            blocks = [self._block("he", unit) for unit in hebrew]
-            return [author.he_en_table_wct([(None, blocks, note)])]
+            return [author.he_en_table_wct([(None, self._blocks("he", hebrew), note)])]
         english = self._edition.units(pair.english, "en")
         if pair.status == "behind":
-            row = (
-                None,
-                [self._block("he", unit) for unit in hebrew],
-                [
-                    _behind_note(pair.english),
-                    *(self._block("en", unit) for unit in english),
-                ],
-            )
+            en_blocks = [_behind_note(pair.english), *self._blocks("en", english)]
+            row = (None, self._blocks("he", hebrew), en_blocks)
             return [author.he_en_table_wct([row])]
         blocks = []
-        rows = []
-        for he_unit, en_unit in zip(hebrew, english, strict=True):
-            he_block = self._block("he", he_unit)
-            en_block = self._block("en", en_unit)
+        rows, row_ids = [], []
+        he_blocks, en_blocks = self._blocks("he", hebrew), self._blocks("en", english)
+        for he_unit, he_block, en_block in zip(
+            hebrew, he_blocks, en_blocks, strict=True
+        ):
             if he_unit.kind != "table":
                 rows.append((None, he_block, en_block))
+                row_ids.append(_row_id(pair, section_id, he_unit))
                 continue
             if rows:
-                blocks.append(author.he_en_table_wct(rows))
-                rows = []
+                blocks.append(author.he_en_table_wct(rows, row_ids))
+                rows, row_ids = [], []
             # Its direction makes a table that is too wide open at its first column.
             he_attr = {"class": "wide-table he-side", "dir": "rtl"}
             blocks.append(mb_html.div(he_block, he_attr))
             blocks.append(mb_html.div(en_block, {"class": "wide-table en-side"}))
         if rows:
-            blocks.append(author.he_en_table_wct(rows))
+            blocks.append(author.he_en_table_wct(rows, row_ids))
         return blocks
 
-    def _block(self, side, unit):
+    def _blocks(self, side, units):
+        """The units of a section, each as an element.  The items of a list run one way."""
+        blocks = []
+        for kind, run in itertools.groupby(units, lambda unit: unit.kind):
+            run = list(run)
+            of_unit = [_is_all_hebrew(" ".join([x.text, *x.children])) for x in run]
+            if kind in ("item", "bullet"):
+                of_unit = [all(of_unit)] * len(run)
+            blocks.extend(map(functools.partial(self._block, side), run, of_unit))
+        return blocks
+
+    def _block(self, side, unit, is_all_hebrew):
         render = self._render[side]
         lang = {"lang": "he"} if side == "he" else None
+        if side == "en" and is_all_hebrew:
+            lang = {"dir": "rtl"}
         if unit.kind == "under construction":
             attr = {**(lang or {}), "class": "under-construction"}
             return mb_html.para(_UNDER_CONSTRUCTION[side], attr)
@@ -213,10 +272,12 @@ class _Page:
             return mb_html.blockquote(inline.paragraph(render.text(unit.text), lang))
         if unit.kind == "table":
             return self._table(side, unit)
+        if unit.kind == "image":
+            return _image(side, unit, render.text(unit.text))
         make = {"item": mb_html.ordered_list, "bullet": mb_html.unordered_list}
         text = render.text(unit.text)
         children = [inline.item(render.text(child)) for child in unit.children]
-        nested = [make[unit.kind](children)] if children else []
+        nested = [make[unit.children_kind](children)] if children else []
         attr = {**(lang or {})}
         if unit.number not in (None, 1):
             attr["start"] = str(unit.number)
@@ -225,6 +286,10 @@ class _Page:
     def _table(self, side, unit):
         rows = []
         for color, cells in unit.rows:
+            if color == markup.CAPTION:
+                caption = self._render[side].text(cells[0].text)
+                rows.append(mb_html.htel_mk("caption", None, inline.item(caption)))
+                continue
             attr = {"class": f"tint-{color}"} if color else None
             rows.append(mb_html.table_row([self._cell(side, x) for x in cells], attr))
         attr = {"class": "wiki-table", "dir": "rtl" if side == "he" else "ltr"}
@@ -234,37 +299,34 @@ class _Page:
 
     def _cell(self, side, cell):
         attr = {"colspan": str(cell.colspan)} if cell.colspan > 1 else {}
-        if side == "en" and re.search("[א-ת]", cell.text):
-            if not re.search("[A-Za-z]", cell.text):
-                attr["dir"] = "rtl"
+        if cell.rowspan > 1:
+            attr["rowspan"] = str(cell.rowspan)
+        if side == "en" and _is_all_hebrew(cell.text):
+            attr["dir"] = "rtl"
         make = mb_html.table_header if cell.is_header else mb_html.table_datum
         contents = inline.item(self._render[side].text(cell.text))
         return make(contents or None, attr or None)
 
     def _contents(self, headings):
-        """The contents list, with the h3 sections of an h2 section under it."""
+        """The contents list, with the sections of each section under it.  A heading's own
+        links are left out, since each entry is a link."""
         entries = []
         for pair, section_id, (hebrew, english) in zip(
             self._pairs, self._ids, headings
         ):
             to_en, to_he = (
-                mb_html.anchor(label, {**_side_attr(side), "href": f"#{section_id}"})
-                for side, label in (("en", english), ("he", hebrew))
+                mb_html.anchor(
+                    self._text(side, markup.without_links(heading)),
+                    {**_side_attr(side), "href": f"#{section_id}"},
+                )
+                for side, heading in (("en", english), ("he", hebrew))
             )
-            entry = [mb_html.div([to_en, " ", to_he], {"class": "contents-line"})]
-            if pair.hebrew.level == 2:
-                entries.append((entry, []))
-            else:
-                entries[-1][1].append(entry)
-        return mb_html.unordered_list(
-            [
-                [*entry, mb_html.unordered_list(subentries)] if subentries else entry
-                for entry, subentries in entries
-            ],
-            {"class": "contents"},
-        )
+            line = mb_html.div([to_en, " ", to_he], {"class": "contents-line"})
+            entries.append((pair.hebrew.level, line))
+        return mb_html.unordered_list(_nested(entries), {"class": "contents"})
 
-    def _about(self):
+    def _about(self, lists):
+        """The paragraphs about the page.  lists has the ids of the lists at its end."""
         manifest = self._edition.manifest
         chapters = [self._slug]
         for pair in self._pairs:
@@ -332,14 +394,8 @@ class _Page:
                     " transliteration. A siglum, such as ",
                     inline.explained_siglum("ל", "en"),
                     ", is the same on both sides. Point at one to see what it stands for,"
-                    " in Hebrew on the Hebrew side and in English on the English side."
-                    " The lists of ",
-                    mb_html.anchor_h("terms", "#terms"),
-                    ", ",
-                    mb_html.anchor_h("sigla", "#sigla"),
-                    " and ",
-                    mb_html.anchor_h("signs", "#signs"),
-                    " at the end of the page give the same explanations.",
+                    " in Hebrew on the Hebrew side and in English on the English side.",
+                    *_about_lists(lists),
                 ]
             ),
             *([_CORRECTIONS_NOTE] if self._render["en"].has_corrections else []),
@@ -360,8 +416,19 @@ class _Page:
         )
         return [heading, author.he_en_table_wct(rows)] if hebrew or english else []
 
+    def _sign_list(self):
+        """The signs of the chapter's lists, for the reader of the English, if it has any."""
+        items = [self._text("en", _SIGN_TEXTS[name]) for name in _SIGNS[self._slug]]
+        contents = [
+            mb_html.heading_level_2("Signs", {"id": "signs"}),
+            mb_html.unordered_list(items),
+        ]
+        return [mb_html.div(contents, {"class": "en-side"})] if items else []
+
     def _term_list(self):
         keys = sorted(self._render["en"].terms, key=terms.romanized)
+        if not keys:
+            return []
         rows = [
             mb_html.table_row_of_headers(["Term", "Transliteration"]),
             *(
@@ -387,6 +454,8 @@ class _Page:
 
     def _siglum_list(self):
         used = self._render["he"].sigla | self._render["en"].sigla
+        if not used:
+            return []
         he_attr = {"class": "he-side", "dir": "rtl", "lang": "he"}
         en_attr = {"class": "en-side"}
         rows = [
@@ -434,6 +503,92 @@ _CHAPTER_NAMES = {
     "ch5": "Chapter 5",
     "appendices": "the appendices",
 }
+
+
+_HEADING_MAKERS = {
+    2: mb_html.heading_level_2,
+    3: mb_html.heading_level_3,
+    4: mb_html.heading_level_4,
+}
+
+
+def _about_lists(ids):
+    """A sentence on the lists at the end of the page, with a link to each."""
+    links = [mb_html.anchor_h(x, f"#{x}") for x in ids]
+    if len(links) < 2:
+        return (
+            [
+                " The list of ",
+                *links,
+                " at the end of the page gives the same explanations.",
+            ]
+            if links
+            else []
+        )
+    joined = [y for x in links[:-2] for y in (x, ", ")]
+    return [
+        " The lists of ",
+        *joined,
+        links[-2],
+        " and ",
+        links[-1],
+        " at the end of the page give the same explanations.",
+    ]
+
+
+def _is_all_hebrew(text):
+    """Whether a unit or a cell of the English has only Hebrew to show, such as a verse in
+    lines.  What only a hover or a footnote shows does not count, nor do the names in markup.
+    """
+    shown = _NOT_SHOWN_RE.sub("", _HOVER_RE.sub(r"\1", text))
+    return bool(re.search("[א-ת]", shown)) and not re.search("[A-Za-z]", shown)
+
+
+# A text with a hover, whose explanation is its second part.
+_HOVER_RE = re.compile(r"\{\{(?:emended|glossed)\|([^{}|]*)\|[^{}]*\}\}")
+# A footnote, a tag, an entity, a construct's name, and how a letter is set apart in a word.
+_NOT_SHOWN_RE = re.compile(
+    r"<ref[^<>]*/>|<ref.*?</ref>|<[^<>]*>|&[a-z]+;|\{\{[a-z ]+(?=[|}])|(?<=\|)[a-z]+:",
+    re.DOTALL,
+)
+
+
+def _row_id(pair, section_id, unit):
+    """The id of the row of a unit that links lead to by a name in the Hebrew."""
+    if not unit.anchors or unit.kind == "table" or pair.status != "current":
+        return None
+    digest = hashlib.sha256(unit.anchors[0].encode()).hexdigest()[:6]
+    return f"{section_id}-{digest}"
+
+
+def _image(side, unit, caption):
+    """An image's caption in a frame, and a link to the image."""
+    fname, page = unit.image
+    url = he_wikisource_url.he_page_url(f"File:{fname}".replace(" ", "_"))
+    href = f"{url}?page={page}" if page else url
+    link = mb_html.anchor_h(_IMAGE_LINKS[side], href)
+    lang = {"lang": "he"} if side == "he" else {}
+    return inline.paragraph(
+        [*caption, " (", link, ")"], {**lang, "class": "image-caption"}
+    )
+
+
+_IMAGE_LINKS = {"he": "התמונה", "en": "the image"}
+
+
+def _nested(entries):
+    """The items of a list, from (level, element) pairs: each element, and under it a list of
+    the deeper ones that follow it."""
+    items = []
+    while entries:
+        level, element = entries[0]
+        end = 1
+        while end < len(entries) and entries[end][0] > level:
+            end += 1
+        under = _nested(entries[1:end])
+        items.append([element, *([mb_html.unordered_list(under)] if under else [])])
+        entries = entries[end:]
+    return items
 
 
 def _date(iso):
@@ -487,37 +642,91 @@ def _behind_note(english):
     return mb_html.para(text, {"class": "behind-note en-side"})
 
 
-def _sign_list():
-    """The signs of the chapter's lists, for the reader of the English."""
-    items = [
-        [
-            "An asterisk (*) marks the form that our edition has. In a list of points and"
-            " accents, where an item gives only the manuscript’s form, it means that our"
-            " edition has that form too."
-        ],
-        [
-            "An exclamation mark (!) marks a form of the manuscript that is an error or"
-            " unusual. In the list of letters, it marks a spelling that goes against the"
-            " manuscript’s own Masoretic notes. Next to an equals sign, as in !=, it still"
-            " means that the manuscript has the form. It does not mean “is not equal to”."
-        ],
-        ["A question mark (?) marks a form that is in doubt."],
-        [
-            "A number in square brackets, such as [2], says which of the verse’s"
-            " occurrences of the word is meant. An underlined one leads to a footnote."
-        ],
-        [
-            mb_html.span_c("This background", "doubt"),
-            " marks a spelling that the chapter also lists among the doubts and hard"
-            " decisions.",
-        ],
-    ]
-    return [
-        mb_html.div(
-            [
-                mb_html.heading_level_2("Signs", {"id": "signs"}),
-                mb_html.unordered_list(items),
-            ],
-            {"class": "en-side"},
-        )
-    ]
+# The signs of a chapter's lists, for the reader of the English: each sign's explanation, in the
+# wikitext of the edition's English files, by the name that _SIGNS has for it.
+_SIGN_TEXTS = {
+    "asterisk": (
+        "An asterisk (*) marks the form that our edition has. In a list of points and"
+        " accents, where an item gives only the manuscript’s form, it means that our"
+        " edition has that form too."
+    ),
+    "asterisk on a form": "An asterisk (*) marks the form that our edition has.",
+    "asterisk on a seder": (
+        "In the list of the numbers of the sedarim, an asterisk marks an additional"
+        " seder, according to the ancient sources."
+    ),
+    "exclamation mark": (
+        "An exclamation mark (!) marks a form of the manuscript that is an error or"
+        " unusual. Next to an equals sign, as in !=, it still means that the manuscript"
+        " has the form. It does not mean “is not equal to”."
+    ),
+    "exclamation mark on letters too": (
+        "An exclamation mark (!) marks a form of the manuscript that is an error or"
+        " unusual. In the list of letters, it marks a spelling that goes against the"
+        " manuscript’s own Masoretic notes. Next to an equals sign, as in !=, it still"
+        " means that the manuscript has the form. It does not mean “is not equal to”."
+    ),
+    "question mark": "A question mark (?) marks a form that is in doubt.",
+    "number": (
+        "A number in square brackets, such as [2], says which of the verse’s"
+        " occurrences of the word is meant. An underlined one leads to a footnote."
+    ),
+    "doubtful background": (
+        '<span style="background-color: orange">This background</span> marks a spelling'
+        " that the chapter also lists among the doubts and hard decisions."
+    ),
+    "letter in brackets": (
+        "A letter in square brackets directly after א, as in א[ס], is part of the siglum."
+    ),
+    "colors of the special notes": (
+        "In the table of special notes, a red row marks a clear difference in the text of"
+        " the letters, an orange one joined words, a yellow one a difference in the"
+        " division into parashot, and a green one a special letter."
+    ),
+    "gray $ketiv": "A word in gray next to a pointed one is the $ketiv, and the other the $qere.",
+    "gray $maqaf": (
+        "A gray $maqaf is one that our edition adds and the manuscript does not have."
+    ),
+    "gray for ל": (
+        "In a list of the forms of the Aleppo Codex, gray text is that of the Leningrad"
+        " Codex, given where the Aleppo Codex is not extant."
+    ),
+}
+# Which signs each chapter has, in the order of its list.
+_SIGNS = {
+    "ch1": (),
+    "ch2": (
+        "asterisk on a form",
+        "exclamation mark",
+        "question mark",
+        "gray $ketiv",
+        "gray $maqaf",
+    ),
+    "ch3": (
+        "asterisk",
+        "asterisk on a seder",
+        "exclamation mark on letters too",
+        "question mark",
+        "number",
+        "letter in brackets",
+        "colors of the special notes",
+    ),
+    "ch4": (
+        "asterisk",
+        "exclamation mark on letters too",
+        "question mark",
+        "number",
+        "doubtful background",
+    ),
+    "ch5": (
+        "asterisk",
+        "asterisk on a seder",
+        "exclamation mark",
+        "question mark",
+        "number",
+        "gray $ketiv",
+        "gray $maqaf",
+        "gray for ל",
+    ),
+    "appendices": (),
+}

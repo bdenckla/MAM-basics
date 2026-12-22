@@ -13,7 +13,7 @@
 .he-en-heading { display: flex; align-items: baseline; }
 .he-en-heading > .he-side { flex: 40 1 0; padding: 0 0.4em; }
 .he-en-heading > .en-side { flex: 60 1 0; padding: 0 0.4em; }
-body[data-view] :is(h2, h3)[id] { scroll-margin-top: 2.8em; }
+body[data-view] :is(h2, h3, h4)[id] { scroll-margin-top: 2.8em; }
 
 /* Each run of rows is a table of its own, so a fixed layout keeps the columns of all of them
    in line. An item of a list is a row, so the lists' own margins would push the items apart. */
@@ -38,15 +38,33 @@ table.he-en td { overflow-wrap: break-word; }
 .underlined { text-decoration: underline; }
 .large { font-size: 120%; }
 
-/* A letter that the source sets apart within a pointed word, in bold or as a large letter.
+/* A letter that the source sets apart within a pointed word, in bold or as a large or small one.
    Taamey D has no bold. */
 .marked-letter { color: light-dark(#8f2015, #ffb4a8); }
 .large-letter { font-size: 135%; }
+.small-letter { font-size: 70%; }
+.suspended-letter { position: relative; top: -0.3em; font-size: 80%; }
+.smaller { font-size: 85%; }
+/* The source's colors for text. */
+.color-gray { color: light-dark(#767676, #9a9a9a); }
+.color-red { color: light-dark(#b3261e, #ffb4a8); }
+.color-orange { color: light-dark(#a34a00, #ffb870); }
+.color-yellow { color: light-dark(#7a6500, #eadb6a); }
+.color-green { color: light-dark(#2c6e1f, #9fdc8c); }
+/* The lines of a poetic verse: a line's indent, in steps of the wiki's templates. */
+.indent-1, .indent-2, .indent-3, .indent-4 { display: inline-block; }
+.indent-1 { width: 2em; }
+.indent-2 { width: 4em; }
+.indent-3, .indent-4 { width: 0; }
+.ltr-quotation { display: block; text-align: start; margin: 0.4em 1.5em; }
+.image-caption { border: 1px solid light-dark(#ccc, #555); padding: 0.4em 0.6em; }
+tr[id] { scroll-margin-top: 2.8em; }
 /* Pointed Hebrew in the source's bold prose keeps its own weight, for the same reason. */
-b *[lang="hbo"], th *[lang="hbo"] { font-weight: normal; }
+:is(b, th, h4) *[lang="hbo"] { font-weight: normal; }
 
 /* The source's orange, lime, yellow and red, in tints that leave the points legible. */
 .doubt { background-color: light-dark(#ffe2b8, #553800); }
+.tint-orange { background-color: light-dark(#ffe2b8, #553800); }
 .tint-lime { background-color: light-dark(#dcf5cf, #1d3d12); }
 .tint-yellow { background-color: light-dark(#fbf5bd, #433d08); }
 .tint-red { background-color: light-dark(#fbdad5, #4c1c17); }
@@ -74,7 +92,23 @@ b *[lang="hbo"], th *[lang="hbo"] { font-weight: normal; }
 details { margin: 0.8em 0; }
 summary { cursor: pointer; font-weight: bold; }
 /* A reference to a verse stays on one line with its arrow. */
-.verse { white-space: nowrap; }
+.verse, .unbroken { white-space: nowrap; }
+/* Any other link may break within its label, but its arrow stays with the last word. The shared
+   stylesheet draws the arrow as an inline block, before which a line may always break, so here it
+   is a word joiner with room for the arrow. An inline box cannot be turned, so the arrow that
+   points up has a picture of its own. */
+@media not print {
+    body a[data-na-link]::after {
+        content: "\2060";
+        display: inline;
+        padding-inline-start: 0.72em;
+        mask-size: 0.72em 0.72em;
+        mask-position: 0 calc(100% - 0.16em);
+    }
+    body a[data-na-link="up"]::after {
+        mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 14V3M3 7l5-5 5 5' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    }
+}
 /* A line of the contents has the English at its left and the Hebrew at its right. */
 ul.contents li { text-align: start; margin: 0.25em 0; }
 .contents-line {

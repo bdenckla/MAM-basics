@@ -1,7 +1,7 @@
 # Plan: publish the English Introduction to MAM on GitHub Pages
 
 State: live. Hosting direction revised 2026-12-10. Ben authorized the offsite edition on
-2026-12-22, beginning with a Chapter 4 pilot.
+2026-12-22, beginning with a Chapter 4 pilot, and the other chapters later that day.
 Phases 1, 2 and 3 and the first two steps of Phase 6 were executed 2026-11-22.
 
 ## Hosting decision, 2026-12-10
@@ -87,8 +87,14 @@ time the same day. His whole message:
 
    > I file it myself; lately I'm liking the workflow where I do whatever editing is needed in the process of creating the issue myself; still sometimes when i'm in a rush I may ask you to "one-shot" file it for me though, I imagine.
 
-Decision 328-8, whether the other chapters may be drafted in the way of Chapter 4, is open. Nobody
-drafts another chapter before Ben answers it.
+   **For the later chapters Ben decided otherwise,** on 2026-12-22 at 11:49, New York time, in the session
+   that coordinates the translation. This replaces 328-10's wait for his word and 328-11 for every issue
+   after #407: the session that translates a chapter files the issue on it, unassigned, and Ben edits it
+   and then assigns Avi. His whole message:
+
+   > all the translation sessions should feel free to create github issues ultimately intended for avi but not yet assigned to avi. I.e. no draft or approval process needed. Or rather, my final assigning of avi will constitute approval, i.e. i'll do any desired editing before assigning.
+
+   Chapter 1's issue is [MAM-basics#408](https://github.com/bdenckla/MAM-basics/issues/408).
 
 Later on 2026-12-22 Ben gave his first input on Chapter 4. Two of its four points are policies for the
 translations, on gershayim and on abbreviated references, and
@@ -105,6 +111,62 @@ about the edition's pages:
    links, each with its arrow.
 2. **Footnote callouts** stand on the baseline at the text's size, after a no-break space, and are
    underlined. So does the number that opens each footnote and leads back to its callout.
+
+Ben then answered the last two decisions, still on 2026-12-22:
+
+1. **328-8, whether the other chapters may be drafted in the way of Chapter 4. Answered yes, with the
+   changes above.** His words:
+
+   > Yes, with the small feedback I've given (gershayim, link formatting, etc.) we can proceed, presumably in parallel, with translating other chapters (and updating existing translations)
+
+   “Drafting the other chapters” below divides the work. The site's index now links the edition. The
+   choices not taken were a yes to Chapter 4 as it stood before his input, and another look at a
+   corrected Chapter 4 first.
+2. **328-12, whether the `github-issues` skill should say that Ben usually files issues himself.
+   Answered: not yet.** The skill stays as it is. His words:
+
+   > I'm not sure enough about the new procedure (how often I'll want to file myself) to change this yet.
+
+### One page opens the edition
+
+Ben, 2026-12-22, at 11:37 New York time, of the site's index:
+
+> If it is not already the plan, I advise that, on the main "Miqra according to Denckla" page, i.e. MAM-basics/gh-pages/index.html, the links to the few individual passages translated before today go away, replaced by a single link to an overall page offering navigation of the Introduction. Or maybe even the Abstract or whatever the "landing page" is (if there is one) on wikisource (or is chapter 1 (with navigation links) just the "landing page" on wikisource?) BTW the Abstract should not be translated afresh, as it already has an official (where by "official" I mean Avi-authored) translation on (English? Hebrew?) wikisource. this is distinct from the initial stab at a translation of chapter 1 (or was it another chapter) done by someone else, which is not at all official and we will certainly make our own
+
+1. **One page opens the edition and navigates it,** `gh-pages/mam-intro/index.html`, whose source is
+   `py/mam_intro/contents_page.py`. The site's index links it, and no longer links any chapter or
+   excerpt. Hebrew Wikisource does have a landing page. It is the contents page, and neither the abstract
+   nor Chapter 1: it lists the abstract, the five chapters and the appendices. This page has the same list. A
+   chapter's page is linked when the chapter joins the edition, and until then the list says that it is not
+   yet translated.
+2. **The excerpts are listed under their chapters** until each chapter's English takes them in and their old
+   addresses lead there, as decision 328-4 says.
+3. **The abstract is not translated afresh.** Avi Kadish has written it in Hebrew, on Hebrew Wikisource, and in
+   English, on English Wikisource. “The abstract is a page of the edition” below says how the edition has it.
+4. **The other English is not official, and the edition makes its own.** On English Wikisource that is the
+   partial translation that this plan calls the draft. Its Chapter 1 is only a title. What it has is parts of
+   Chapters 2 and 3 and of the appendices, and the guide to the data sheet.
+
+### The abstract is a page of the edition
+
+Later on 2026-12-22 Ben answered Claude's line “We'll link to both and translate neither.”:
+
+> > We'll link to both and translate neither.
+>
+> We could consider *mirroring* both of them, for completeness, i.e. of course not adding our english translation but at least *having* both the hebrew and the original.
+
+1. **The page is `gh-pages/mam-intro/abstract.html`,** whose source is `py/mam_intro/abstract.py`. It has Avi
+   Kadish's Hebrew and English side by side, each as its mirror has it, with a link to each one's page and
+   revision. It translates nothing and corrects nothing. The page that opens the edition lists it first.
+2. **Ben wrote “could consider”,** so he may still drop the page once he has seen it.
+3. **The two abstracts are parallel versions of one text,** not a text and its translation, as the
+   [evaluation](intro-en-evaluation-2026-11-22.md) says. The section map of Phase 6 says which sections go
+   together. The check that holds each chapter's English to its Hebrew does not apply to them.
+4. **The page shows the mirrors as they are now,** so a refresh of either mirror can change it. When a refresh
+   changes a heading, the section map is brought up to date first. The generator raises until it is.
+5. **What the comparison of the two turned up for Avi** is in
+   [MAM-basics#409](https://github.com/bdenckla/MAM-basics/issues/409): seven mistakes, some questions
+   and some small slips, in the two abstracts, the two contents lists and the appendices.
 
 ## Offsite edition and upkeep
 
@@ -129,6 +191,68 @@ about the edition's pages:
    section follows, and each refresh prints the sections whose Hebrew has changed since.
 4. Automated alignment and suggestions for English revisions are possible future work. The
    periodic review process can begin manually, and a schedule and automation design are open.
+
+## Drafting the other chapters
+
+Ben's yes to 328-8 lets the other chapters be drafted at the same time. The division below is Claude's,
+of 2026-12-22, and so are its judgments of what to do first.
+
+| Piece | Hebrew, Chapter 4 being 1 | English that exists already |
+|:--:|:--:|:--:|
+| Chapter 5 | 2.1 | the three passages that Chapter 4 shows |
+| Chapter 2 | 4.3 | on this site, the excerpts on gray maqaf, on paseq and legarmeh, and on qamats qatan; on English Wikisource, two sections |
+| Chapter 3 | 3.2 | on this site, the excerpts on געיה and on the Torah's missing sections; on English Wikisource, a partial translation |
+| Appendices | 1.8 | on English Wikisource, a partial translation |
+| Chapter 1 | 1.2 | on English Wikisource, a title only |
+
+The sizes come from a count of unpointed Hebrew words by pattern, and are rough.
+
+1. **The parser comes first.** The other chapters have wiki constructs that Chapter 4 lacks, such as
+   headings of a fourth level, images, `{{מקור}}` quotations, gray maqaf, colored text, verse, links to
+   verses whose label is in parentheses, and links to a weekly portion. `py/mam_intro/markup.py` and
+   `inline.py` raise on each. One session teaches them all of these, and lists the English form of each
+   in [in/mam-intro-edition/README.md](../in/mam-intro-edition/README.md), so that no two sessions
+   change the parser at once. The page's list of signs, which describes Chapter 4's notation, is part of
+   that work. Drafting can begin before it is done, but a page cannot be generated.
+2. **Then the chapters, at the same time.** Each belongs to one session at a time, except that Chapter 2
+   is long enough for two, each with its own run of sections. The mistakes, questions and slips that the
+   second half's session found in its Hebrew are in
+   [MAM-basics#411](https://github.com/bdenckla/MAM-basics/issues/411). Chapter 1 starts with the others, though Avi
+   is still revising it. Ben, 2026-12-22:
+
+   > Don't delay work on chapter 1; we have to just go with what we have and incur the cost of updates as they come in (or batched up)
+3. **An excerpt is brought to today's policies when its chapter takes it in,** by whoever drafts that
+   chapter. Its old address then leads to the section, as decision 328-4 says. Chapter 4 is in the
+   edition, so `gh-pages/aleppo/missing_sections_nakh.html` is due for this now. So are the renderings of
+   single doc-notes that [english-translation-decisions.md](english-translation-decisions.md),
+   “Existing translations are kept up to date with the policy”, lists.
+4. **English Wikisource's partial translation** is a source to consult and credit, not a text to copy
+   unread: the evaluation of 2026-11-22 found mistakes of substance in it.
+5. **Not in the edition so far:** the technical guides and the manuscript indexes. Nobody has asked Ben
+   whether they should join. The abstract and a contents page of its own joined on 2026-12-22, as “One page
+   opens the edition” above and the section after it say.
+6. **The appendices joined the edition on 2026-12-22,** all 45 sections of them. They were translated afresh from
+   the Hebrew, and nothing of English Wikisource's partial translation was carried over. What the work turned up
+   in the Hebrew for Avi is in [MAM-basics#412](https://github.com/bdenckla/MAM-basics/issues/412).
+
+**The translation keeps its clones.** Ben, 2026-12-22, of a session that gave its clone up and then asked
+for it back:
+
+> I feel like this translation work should just monopolize one or more clones, if constantly giving up clones and asking for them back is likely to consume a lot of resources such as time and/or tokens.
+>
+> also, if it helps work to proceed in parallel, feel free to create additional clones and/or worktress on the d-drive, which has copious space
+
+So each chapter has a clone or worktree of its own, which passes from one of its sessions to the next.
+
+**What the sessions share.** Each chapter has its own text files and its own small module, and the pages
+and the links on the edition's opening page follow from those files. Sessions still meet in
+`py/mam_intro/terms.py` and `sigla.py`, which hold one table each, so that a term has one spelling in
+every chapter. On
+2026-12-22 the terms that the other chapters are likely to need were put in, with every book of the
+Bible in `verse_refs.py`. A session that needs another entry adds it in its alphabetical place, and
+pushes it soon. When two sessions' additions conflict in a merge, keep both, unless they are the same
+term under two keys: then keep the key that is on origin. Chapter 5 is shared too, because Chapter 4 shows
+three passages of it: whoever drafts Chapter 5 keeps those passages' markers, and regenerates both pages.
 
 ## Origin, and whose words are whose
 
@@ -214,6 +338,26 @@ English Wikisource pages holds them, as far as their section headings show:
 Added 2026-12-22: a sixth page, `gh-pages/MAM-with-doc/misc/he_ws_intro_to_mam_qamats_qatan.html`,
 joined them on 2026-12-04. `py/author_misc/he_ws_intro_to_mam_qamats_qatan.py` writes it from `ch2`'s
 section on qamats qatan, and the page says that its English is AI-generated and awaits human review.
+
+Added 2026-12-22: Chapter 3 joined the edition, with a new translation of the two passages of `ch3`. The addresses
+of their two pages, `he_ws_intro_to_mam_gaya_text.html` and `missing_sections_torah.html`, now lead to the
+chapter's sections, and `py/author_misc/he_ws_intro_to_mam_gaya_text.py` is gone.
+The mistakes found in the chapter's Hebrew are [MAM-basics#410](https://github.com/bdenckla/MAM-basics/issues/410),
+which a session filed, unassigned, on Ben's word of that day: “Yes, file it, but leave it unassigned.” All 47 of the
+chapter's sections have English. One of them, רשימת הדפים לעשרת הדברות, shows a table of Chapter 2's, and takes
+its English from there.
+
+Added 2026-12-22: the first half of Chapter 2 joined the edition: all of its sections before the one on the
+design of the poetic accents. Its sections on qamats qatan and on paseq and legarmeh are new translations, of which
+the second keeps some of the wording of the excerpt that the site had. The addresses of the excerpts'
+two pages, `he_ws_intro_to_mam_pasleg.html` and `he_ws_intro_to_mam_qamats_qatan.html`, now lead to
+the chapter's sections, and `py/author_misc/he_ws_intro_to_mam_pasleg.py`, its two companions and its copy of the
+Hebrew, and `py/author_misc/he_ws_intro_to_mam_qamats_qatan.py` are gone. The excerpt on paseq and legarmeh had three
+images of the Leningrad Codex and three links to lists that the Hebrew does not have. Where they are to stand is a
+question put to Ben that day. The images are still in `gh-pages/MAM-with-doc/misc/img/he_ws_intro_to_mam/`.
+The mistakes found in the Hebrew of that half are
+[MAM-basics#413](https://github.com/bdenckla/MAM-basics/issues/413), which a session filed, unassigned, on
+Ben's word of that day to all the translation sessions.
 
 On 2026-11-22 the site index listed all five under "Excerpts from the Introduction to MAM". The
 gray-maqaf English was already in this repository's first commit, `d86e5779`, a history-free snapshot of

@@ -151,9 +151,9 @@ is why the shared constant in `mb_cmn/hebrew_punctuation.py` is called `PASOLEG`
 - **Broad-sense paseq** = the Unicode character itself. Write "broad-sense paseq" or "Unicode
   PASEQ" (capitals significant). Always disambiguate unless context makes it 100% obvious.
 
-Canonical treatment: MAM-basics `py/author_misc/he_ws_intro_to_mam_pasleg.py` (+ its footnotes
-module), a bilingual essay adapted from Avi Kadish's introduction to *Miqra al pi ha-Masora*
-ch. 2 "פסק ולגרמיה", rendered at `gh-pages/MAM-with-doc/misc/he_ws_intro_to_mam_pasleg.html`. It
+Canonical treatment: the section “פסק and לגרמיה” of Chapter 2 of Avi Kadish's introduction to MAM,
+in English facing its Hebrew at MAM-basics' `gh-pages/mam-intro/ch2.html#paseq-and-legarmeh`, from
+`in/mam-intro-edition/english/ch2.mediawiki`. It
 has the rules (legarmeh almost always precedes *revia*; the sole Biblical exception is Isa. 42:5)
 and the manuscripts' own marginal `לג׳`/`פס׳` annotations. MAM-basics `uxlc/doc/clc-design.md` §7.16 is
 the design-doc summary; note its §2 "under-bar" is a *separate* ambiguous-vertical-bar problem —

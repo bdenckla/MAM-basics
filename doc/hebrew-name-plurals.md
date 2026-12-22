@@ -84,7 +84,9 @@ work-title phrases in `_SOURCE_TITLES` and the imported UXLC Genesis Masora-circ
 `_QUOTATIONS` retain their source spellings without exempting other prose on those pages.
 `_SOURCE_TERMS` keeps "Masora Parva" and "Masora Magna", CSIC's expansions of the Cairo
 edition's abbreviations MP and MM, in `gh-pages/cairo1980/index.html` only, by Ben's answer of
-2026-12-01 that they are source vocabulary.
+2026-12-01 that they are source vocabulary. It also keeps the word "Masora" in quotation marks in
+`gh-pages/mam-intro/ch1.html` only, where note 10 of the MAM introduction's Chapter 1 lists how
+European languages spell the word. Without quotation marks the word still fails on that page.
 The exact maintained Unicode name `HEBREW MARK MASORA CIRCLE` also remains literal vocabulary.
 
 All three retained `Ketib` uses in `urwotm_2_saying_the_quiet_part_out_loud.html` now have explicit

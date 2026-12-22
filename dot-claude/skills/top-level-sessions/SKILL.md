@@ -1,7 +1,7 @@
 ---
 name: top-level-sessions
-description: Start a Claude Code session that is top-level rather than nested under this session, when Ben asks to start, spawn or launch a session, a fresh session, a peer session, or a top-level or non-child session, including one to execute a plan; also move a session this one started, or this session itself, to top level. Claude desktop app only.
-when_to_use: Use whenever Ben asks for work to run in another session, including one that Ben starts himself from a prompt you give him, such as a cloud session. Subagents, which the Agent tool runs inside this session, need no skill.
+description: Start a Claude Code session that is top-level rather than nested under this session, when Ben asks to start, spawn or launch a session, a fresh session, a peer session, or a top-level or non-child session, including one to execute a plan, or when this session hands its remaining work to a fresh session; also move a session this one started, or this session itself, to top level. Claude desktop app only.
+when_to_use: Use whenever Ben asks for work to run in another session, including one that Ben starts himself from a prompt you give him, such as a cloud session. Use it too when the user-wide instructions have this session start a fresh session to continue its work, which needs no word from Ben. Subagents, which the Agent tool runs inside this session, need no skill.
 ---
 
 # Top-level sessions
@@ -25,8 +25,11 @@ app lacks the tool, and then name the missing tool to Ben.
 
 ## Prepare the start
 
-- **Initiation:** Ben's request is an instruction to start the session now. Pass
-  `initiation: "user_asked"`, never an `"offer"` card.
+- **Initiation:** Ben's request is an instruction to start the session now, and so is his
+  standing rule that a session starts its own continuation without asking him (the Claude
+  wrapper's “Subagent model selection and fresh sessions”). Pass `initiation: "user_asked"`,
+  never an `"offer"` card. If the app refuses to start a continuation, propose it with
+  `"own_initiative"` instead and tell Ben that it waits for his click.
 - **Context:** pass `context: "fresh"` with a `background` of at least 80 characters, unless Ben
   asks for this conversation to carry over.
 - **Checkout:** by default the new session works in this session's full clone, with

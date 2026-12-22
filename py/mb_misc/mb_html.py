@@ -225,6 +225,11 @@ def heading_level_3(contents, attr=None):
     return htel_mk("h3", attr, contents)
 
 
+def heading_level_4(contents, attr=None):
+    """Make an <h4> element."""
+    return htel_mk("h4", attr, contents)
+
+
 def anchor(contents, attr=None):
     """Make an <a> element."""
     return htel_mk("a", attr, contents)
@@ -468,12 +473,14 @@ _LB2 = {
     "h1": "\n",
     "h2": "\n",
     "h3": "\n",
+    "h4": "\n",
     "div": "\n",
     "p": "\n",
     "blockquote": "\n",
     "details": "\n",
     "summary": "\n",
     "table": "\n",
+    "caption": "\n",
     "colgroup": "\n",
     "tr": "\n",
     "td": "\n",
@@ -514,6 +521,7 @@ _LB1 = {
     "h1": "",
     "h2": "",
     "h3": "",
+    "h4": "",
     "p": "",
     "blockquote": "",
     "summary": "",

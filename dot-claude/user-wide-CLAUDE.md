@@ -38,9 +38,12 @@ names a model. A sub-agent whose work may be complex keeps the session's model e
 only reads (Ben, 2026-12-12).
 
 When “Delegate bounded work when it helps” in the common instructions calls for a fresh
-session to continue the work, ask Ben in the current session. When Ben says so, start the
-fresh session yourself at top level. The fresh session takes over its predecessor's checkouts
-and tells the commander, if there is one, that it continues the work (Ben, 2026-12-12).
+session to continue the work, start it yourself at top level, without asking Ben, and tell him
+in the final message (Ben, 2026-12-22). If the app refuses the start, as it does on a turn that
+another session's message or an app event began, offer the fresh session as a task chip. This
+covers only work that Ben has already asked for: a plan still waits for his word to execute, and
+a decision that the work needs is asked first. The fresh session takes over its predecessor's
+checkouts and tells the commander, if there is one, that it continues the work (Ben, 2026-12-12).
 
 ## Sidebar recap
 
