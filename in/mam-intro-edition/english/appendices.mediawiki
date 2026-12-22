@@ -431,7 +431,7 @@ There are two more technical templates that sometimes come within the notes on t
 #[[תבנית:אות-ג]] (for a large letter in the Bible)
 #[[תבנית:אות-ק]] (for a small letter in the Bible)
 #[[תבנית:מ:אות מנוקדת]] (see, for example, in the weekly portion “Behaʿalotekha”, {{v|Numbers 9:10}} “רְחֹקָ֜הׄ”)
-#[[תבנית:נו"ן הפוכה במקרא]] (see, for example, in the weekly portion “Behaʿalotekha”, {{v|Numbers 10:35}}–36)
+#[[תבנית:נו"ן הפוכה במקרא]] (see, for example, in the weekly portion “Behaʿalotekha”, {{v|Numbers 10:35|Numbers 10:35–36}})
 #[[תבנית:אות תלויה במקרא]] (see, for example, {{v|Judges 18:30}})
 
 ===Templates for points and accents===

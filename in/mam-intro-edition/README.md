@@ -130,6 +130,7 @@ A table runs from a `{|` line to a `|}` line.
 | `{{small\|ן}}` | a small letter within a pointed word: the Hebrew's `{{מ:אות-ק\|…}}`, `{{אות-ק\|…}}` or `{{ק\|…}}` |
 | `{{v\|Daniel 8:2}}` | a verse, linked to MAM on Hebrew Wikisource |
 | `{{v\|2 Kings 15:15\|2 Kgs. 15:15}}`, `{{v\|Psalms 17:12\|17:12}}` | the same, shown in a short form, where the Hebrew shortens it |
+| `{{v\|1 Kings 4:2\|1 Kgs. 4:2–19}}` | several verses, linked to the first |
 | `{{v\|Psalms 24:4\|Psalms (24:4)}}`, `{{v\|Genesis 1:1\|(1:1)}}`, `{{v\|2 Kings 17:13\|(2 Kgs. 17:13)}}` | the same, with the parentheses that the Hebrew's label has |
 | `{{v\|Psalms 2:7\|'''Psalms''' 2:7}}` | the same, with the bold that the Hebrew's label has |
 | `[[שמות כא/טעמים#כא א\|the portion {{h\|משפטים}}]]` | a link to a verse, a chapter or a book of MAM whose label in the Hebrew is no reference: the Hebrew's own target |
@@ -159,7 +160,7 @@ A table runs from a `{|` line to a `|}` line.
 | `<ref name="x">…</ref>`, `<ref name="x"/>` | a footnote referred to more than once: its text once, and its name alone elsewhere |
 | `'''bold'''`, `''italic''`, `<br>` | as in any wikitext. Bold left open closes at the line's end |
 | `[[target\|label]]` | a link to a section of the page, to a chapter of the edition or a section of one, or else to Hebrew Wikisource |
-| `[https://… label]` | a link elsewhere |
+| `[https://… label]` | a link elsewhere. An address of this site becomes relative |
 
 - **Corrections.** By Ben's decision 328-9 of 2026-12-22, the English corrects a mistake of substance
   in the Hebrew, such as a wrong verse, and a note on hover says what the Hebrew has. In
