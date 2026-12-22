@@ -134,6 +134,12 @@ class Edition:
             if shapes[0][number - 1] != shapes[1][number - 1]:
                 yield f"unit {number}: {shapes[0][number - 1]} for {shapes[1][number - 1]}"
                 continue
+            for words in markup.corrected_hebrew(en_unit):
+                if words not in markup.all_text(he_unit):
+                    yield (
+                        f"unit {number}: the English corrects {words!r}, which the"
+                        " Hebrew does not have"
+                    )
             en_facts, he_facts = _facts(en_unit, "en"), _facts(he_unit, "he")
             for what, en_fact in en_facts.items():
                 if en_fact != he_facts[what]:

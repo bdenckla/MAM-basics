@@ -105,6 +105,7 @@ class Renderer:
         self.notes = Notes(side)
         self.terms = set()
         self.sigla = set()
+        self.has_corrections = False
 
     def text(self, prepared):
         """A prepared text as a list of strings and elements."""
@@ -189,6 +190,13 @@ class Renderer:
                 return [mb_html.anchor_h(reference, verse_refs.href(reference))]
         if name == "emended" and set(given) == {"1", "2"}:
             return [_explained(str(given["1"]), str(given["2"]))]
+        if name == "corrected" and set(given) == {"1", "2", "3"}:
+            self.has_corrections = True
+            explanation = str(given["3"])
+            return _around(
+                lambda contents: _explained(contents, explanation),
+                self._code(given["1"], in_note),
+            )
         raise InlineError(f"unexpected template: {node}")
 
     def _note(self, name, contents, in_note):

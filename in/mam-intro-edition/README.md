@@ -6,7 +6,7 @@ Read this before writing or updating the English in this directory.
 
 `gh-pages/mam-intro/` publishes Hebrew Wikisource's introduction to MAM with an English
 translation beside it, one page a chapter. [`doc/PLAN-english-intro.md`](../../doc/PLAN-english-intro.md)
-records Ben's decisions on the edition, 328-4 to 328-7 of 2026-12-22, and
+records Ben's decisions on the edition, 328-4 to 328-10 of 2026-12-22, and
 [`doc/english-translation-decisions.md`](../../doc/english-translation-decisions.md) his policies for
 its terms and sigla. The edition has Chapter 4 so far. Its text is in three places:
 
@@ -108,6 +108,7 @@ A table runs from a `{|` line to a `|}` line.
 | `{{u\|…}}` | underlining: `{{קו תחתי\|…}}`. Pointed Hebrew in it raises |
 | `{{large\|…}}` | large text: `{{ג\|…}}` |
 | `{{emended\|text\|explanation}}` | text with an explanation on hover, both plain: `{{נוסח\|…\|…}}` |
+| `{{corrected\|text\|Hebrew\|note}}` | the correction of a mistake in the Hebrew, with a note on hover. The Hebrew has no counterpart |
 | `<span style="background-color: orange">…</span>` | the background of a doubtful spelling, and the only span allowed |
 | `<ref>…</ref>` | a footnote: `{{הערה\|…}}` |
 | `<ref name="x">…</ref>`, `<ref name="x"/>` | a footnote referred to more than once: its text once, and its name alone elsewhere |
@@ -115,6 +116,12 @@ A table runs from a `{|` line to a `|}` line.
 | `[[target\|label]]` | a link to Hebrew Wikisource, or to a section of the page |
 | `[https://… label]` | a link elsewhere |
 
+- **Corrections.** By Ben's decision 328-9 of 2026-12-22, the English corrects a mistake of substance
+  in the Hebrew, such as a wrong verse, and a note on hover says what the Hebrew has. In
+  `{{corrected|{{v|Daniel 12:2}}|יב,יב|The Hebrew has Daniel 12:12.}}`, the first part is the English,
+  the second the words of the followed Hebrew that it corrects, copied from it, and the third the
+  note, which is plain text. The check raises when the Hebrew no longer has those words, and it
+  compares their pointed Hebrew, not the correction's, with the Hebrew side.
 - **Terms.** `HEBREW` in `py/mam_intro/terms.py` lists the placeholders. An unknown one raises, and so
   does any listed term's transliteration or placeholder name without its `$`, capitalized or not and with
   or without a plural *s*. For a plural, pluralize an English noun: `$gaya marks`.
@@ -152,7 +159,8 @@ missing (decision 328-6). The work begins with a refresh of the mirror, as
    git diff --no-index in/mam-intro-edition/hebrew-followed/ch4.mediawiki in/mam-ws-intro/ch4.mediawiki
    ```
 
-3. **Edit the English** in `english/`.
+3. **Edit the English** in `english/`. Where the Hebrew now has a correction that the English already
+   had, replace the `{{corrected|…}}` with its first part.
 4. **Mark the section current**, once for each section on the list:
 
    ```powershell

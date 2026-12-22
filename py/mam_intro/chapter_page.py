@@ -323,6 +323,7 @@ class _Page:
                     " at the end of the page give the same explanations.",
                 ]
             ),
+            *([_CORRECTIONS_NOTE] if self._render["en"].has_corrections else []),
             mb_html.para(
                 "Links to verses and to other chapters lead to Hebrew Wikisource."
             ),
@@ -402,6 +403,10 @@ class _Page:
 
 
 _NEW = "Not yet translated"
+_CORRECTIONS_NOTE = mb_html.para(
+    "In a few places the English corrects a mistake in the Hebrew. Point at the correction"
+    " to see what the Hebrew has."
+)
 _CHAPTER_NAMES = {
     "ch1": "Chapter 1",
     "ch2": "Chapter 2",

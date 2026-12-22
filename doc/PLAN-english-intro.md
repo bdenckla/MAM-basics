@@ -61,6 +61,29 @@ Three of the four govern the edition:
 The fourth, 328-7, is about sigla, and
 [english-translation-decisions.md](english-translation-decisions.md) records it.
 
+The Chapter 4 pilot raised three more, 328-8 to 328-10. Ben answered two of them at 10:00 New York
+time the same day. His whole message:
+
+> 328-9: B
+>
+> 328-10: sort of like A, but draft a github issue, not an email (probably would be about the same as
+> an email, but the "medium" (email vs issue) may subtly influence the draft
+
+1. **328-9, what the English has where the Hebrew has a mistake. Answered 328-9 B:** the correction,
+   with a note on hover saying what the Hebrew has. The English is right at once. The two sides differ
+   until Avi corrects the Hebrew, and then the note comes out. The choice not taken, which was the
+   recommendation, was to keep the mistake until Avi corrects the Hebrew. The question arose from six
+   mistakes of substance in Chapter 4, such as a wrong verse.
+   [in/mam-intro-edition/README.md](../in/mam-intro-edition/README.md), “Corrections”, says how the
+   English writes a correction and how the generator checks it.
+2. **328-10, how the mistakes and slips reach Avi. Answered with a change to 328-10 A,** which was an
+   email that a session drafts and Ben sends: a session drafts a GitHub issue instead. Nothing is filed
+   until Ben has read the draft and said to file it. The choices not taken were that Ben tell Avi
+   himself, and that the list wait until more chapters are translated.
+
+Decision 328-8, whether the other chapters may be drafted in the way of Chapter 4, is open. Nobody
+drafts another chapter before Ben answers it.
+
 ## Offsite edition and upkeep
 
 1. The Chapter 4 pilot settles the source format, the edition's path on the site and the record of

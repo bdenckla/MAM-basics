@@ -197,7 +197,7 @@ This list includes all the places where the spelling in כתי"ל differs from o
 #{{v|Daniel 2:42}} [2]: [תֶּהֱוֵ֥א]* / ל=[תֶּהֱוֵ֥ה]!
 #{{v|Daniel 2:47}}: [רָזָ֥א]* / ל=[רָזָ֥ה]
 #{{v|Daniel 3:3}} [2]: [נְבֻכַדְנֶצַּֽר]* / ל=[נְבוּכַדְנֶצַּֽר]
-#<span style="background-color: orange">{{v|Daniel 3:5}}: [$ketiv קַיתְרֹ֨ס, $qere קַתְר֨וֹס]* / ל=[$ketiv קַיתְר֨וֹס, $qere קַתְר֨וֹס]<ref>The $ketiv here has a ו in כתי"ל, whereas in the three parallel verses that follow it lacks the ו: 3:6 ל=[$ketiv קַיתְרֹ֤ס, $qere קַתְרֹ֤ס]*; 3:10 ל=[$ketiv קַיתְרֹ֨ס, $qere קַתְרֹ֨ס]*; 3:15 ל=[$ketiv קַיתְרֹ֣ס, $qere קַתְרֹ֣ס]*</ref> ([[#ספקות והכרעות קשות בקביעת נוסח האותיות והתיבות|see the list of doubts]])</span>
+#<span style="background-color: orange">{{v|Daniel 3:5}}: [$ketiv קַיתְרֹ֨ס, $qere קַתְר֨וֹס]* / ל=[$ketiv קַיתְר֨וֹס, $qere קַתְר֨וֹס]<ref>The $ketiv here has a ו in כתי"ל, whereas in the three parallel verses that follow it lacks the ו: {{corrected|3:7|ג,ו|The Hebrew has 3:6.}} ל=[$ketiv קַיתְרֹ֤ס, $qere קַתְרֹ֤ס]*; 3:10 ל=[$ketiv קַיתְרֹ֨ס, $qere קַתְרֹ֨ס]*; 3:15 ל=[$ketiv קַיתְרֹ֣ס, $qere קַתְרֹ֣ס]*</ref> ([[#ספקות והכרעות קשות בקביעת נוסח האותיות והתיבות|see the list of doubts]])</span>
 #{{v|Daniel 3:5}}: [שַׂבְּכָ֤א]* / ל=[סַבְּכָ֤א]
 #{{v|Daniel 3:5}}: [סוּמְפֹּ֣נְיָ֔א]* / ל=[סוּמְפֹּ֣נְיָ֔ה]!
 #{{v|Daniel 3:13}}: [וַחֲמָ֔א]* / ל=[וַחֲמָ֔ה]
@@ -327,8 +327,8 @@ This list includes all the places where the spelling in כתי"ל differs from o
 #'''The Masorah is divided, in the book of Daniel:'''<ref>We decided long ago to establish the text according to the Masorah in כתי"ל (and against Rabbi Breuer’s opinion), and afterward we found that the digital edition of Mikra’ot Gedolot Haketer also decided the same way. For full details, see the note on the text at {{v|Daniel 3:25}}.</ref>
 ##'''{{v|Daniel 3:25}}:''' ל=[בְּגֽוֹא]* / [בְּגֽוֹ]
 ##'''{{v|Daniel 4:7}}:''' ל=[בְּג֥וֹא]* / [בְּג֥וֹ]
-##'''{{v|Daniel 7:15}}:''' ל=[בְּג֣וֹא]* / [בְּג֥וֹ]
-#'''{{v|Daniel 7:9}}:''' ל=[שְׁבִיבִ֣ין]* / [שְׁבִבִ֣ין]
+##'''{{v|Daniel 7:15}}:''' ל=[בְּג֣וֹא]* / {{corrected|[בְּג֣וֹ]|[בְּג֥וֹ]|The Hebrew has merkha instead of munaḥ.}}
+#'''{{v|Daniel 7:9}}:''' ל={{corrected|[שְׁבִיבִ֣ין] / [שְׁבִבִ֣ין]*|[שְׁבִיבִ֣ין]* / [שְׁבִבִ֣ין]|The Hebrew has the asterisk after the first form.}}
 #'''{{v|Nehemiah 7:57}}:''' ל=[סוֹפֶ֖רֶת] / [סֹפֶ֖רֶת]*
 #'''{{v|Nehemiah 9:32}}:''' ל=[וְלִנְבִיאֵ֥נוּ] / [וְלִנְבִיאֵ֥ינוּ]*
 #'''{{v|Nehemiah 9:37}}:''' ל=[גְּ֠וִיֹּתֵינוּ]* / [גְּ֠וִיָּתֵנוּ]<ref>Here the points differ, and the spelling differs to suit the points.</ref>
@@ -595,7 +595,7 @@ B. $metigah with $zaqef:
 #{{v|Ecclesiastes 9:2}} (ל=וְלַזֹּבֵ֔חַ): no $metigah
 
 C. The points in the $ketiv:
-#{{v|Ecclesiastes 4:16}} (ל-כתיב!=זְקֵנִ֖ים): lacks the three dots of a $shuruq before the ז (< ֻזְקֵנִ֖ים> for the $qere '''וּ'''זְקֵנִ֖ים)
+#{{corrected|{{v|Lamentations 4:16}}|ד,טז|The Hebrew has Ecclesiastes 4:16. This item belongs to Lamentations, where it also stands.}} (ל-כתיב!=זְקֵנִ֖ים): lacks the three dots of a $shuruq before the ז (< ֻזְקֵנִ֖ים> for the $qere '''וּ'''זְקֵנִ֖ים)
 #{{v|Ecclesiastes 9:4}} (ל-כתיב?!=יְבֻּחָ֔ר): $qamats in the ח?
 
 ===The scroll of Lamentations===
@@ -699,7 +699,7 @@ A. {{#lst:ch5|כותרת לרשימה עיקרית לניקוד וטעמים}}
 #{{v|Daniel 11:12}} (ל=וְהִפִּ֛יל): with a $tevir dot (instead of $merkha)
 #{{v|Daniel 11:14}} (ל?=וּבְנֵ֣י): lacks the line of the $legarmeh?
 #{{v|Daniel 11:45}} (ל!=אָהֳלֶ֣י): $segol in the ל
-#{{v|Daniel 12:12}} (ל?=מִיֲּשֵׁנֵ֥י): with $xataf_patax?
+#{{corrected|{{v|Daniel 12:2}}|יב,יב|The Hebrew has Daniel 12:12.}} (ל?=מִיֲּשֵׁנֵ֥י): with $xataf_patax?
 
 B. $metigah with $zaqef:
 #{{v|Daniel 1:15}} (ל=מִן־כָּל־הַיְלָדִ֔ים): no $metigah
@@ -744,7 +744,7 @@ A. {{#lst:ch5|כותרת לרשימה עיקרית לניקוד וטעמים}}
 #{{v|Nehemiah 2:13}} (ל!=בְשַֽׁעַר־הַגַּ֜יא): lacks $shewa in the י
 #{{v|Nehemiah 6:19}} (ל?=לְיָֽרֲאֵֽנִי): $patax in the ר?
 #{{v|Nehemiah 7:43}} (ל!=בְּנֵֽי־יֵשׁ֧וּע): lacks $furtive_patax in the ע
-#{{v|Nehemiah 9:5}} (ל!=הוֹדַ֣עַתָּ): the ע has $patax instead of $shewa
+#{{corrected|{{v|Nehemiah 9:14}}|ט,ה|The Hebrew has Nehemiah 9:5.}} (ל!=הוֹדַ֣עַתָּ): the ע has $patax instead of $shewa
 #{{v|Nehemiah 11:24}} (ל!=וּפְתַֽחְיָ֨ה בֶּן־מְשֵֽׁיזַבְאֵ֜ל): $dagesh in the first ב
 #{{v|Nehemiah 11:30}} (ל=עַד־גֵּֽיא־הִנֹּֽם): the atom {{h|גיא}} has $gaya and is followed by $maqaf (instead of having $merkha and not being followed by $maqaf)
 #{{v|Nehemiah 12:30}} (ל?=וְאֶֽת־הַחוֹמָֽה): $gaya on the א?

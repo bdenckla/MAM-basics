@@ -416,11 +416,30 @@ def all_text(unit):
     return "\n".join([unit.text, *unit.children, *cells])
 
 
+# {{corrected|the English|the words of the Hebrew that it corrects|the note on it}}
+_CORRECTED = "{{corrected|"
+_CORRECTED_RE = re.compile(
+    re.escape(_CORRECTED) + r"((?:[^{}|]|\{\{[^{}]*\}\})+)\|([^{}|]+)\|([^{}|]+)\}\}"
+)
+
+
+def corrected_hebrew(unit):
+    """The words of the Hebrew that each correction in a unit of the English replaces."""
+    text = all_text(unit)
+    found = [match[2] for match in _CORRECTED_RE.finditer(text)]
+    if len(found) != text.count(_CORRECTED):
+        raise MarkupError(f"a correction: {text!r}")
+    return found
+
+
 def pointed_forms(unit):
-    """Every pointed word that a unit quotes, in order, whichever side the unit is of."""
+    """Every pointed word that a unit quotes, in order, whichever side the unit is of.
+
+    Where the English corrects the Hebrew, these are the words of the Hebrew's mistake.
+    """
     joined = re.sub(
         r"\{\{hw\|\w+\|([^{}|]*)\|([^{}|]*)\|([^{}|]*)\}\}",
         r"\1\2\3",
-        all_text(unit),
+        _CORRECTED_RE.sub(r"\2", all_text(unit)),
     )
     return [word for word in WORD_RE.findall(joined) if is_pointed_quotation(word)]
