@@ -28,6 +28,7 @@ from mb_cmn import str_defs as sd
 
 from author_site import stress_helper_comparison
 from author_site.entries import Anchor, Entry, EntryGroup, Italic, Section
+from sd_editions import comparison_page
 
 _RSQM = "\N{RIGHT SINGLE QUOTATION MARK}"
 _EM_DASH = "\N{EM DASH}"
@@ -244,10 +245,7 @@ _POINTING_AND_CANTILLATION = Section(
     entries=(
         _entry(POST_STRESS_METEG_TITLE, POST_STRESS_METEG_HREF),
         _entry(stress_helper_comparison.TITLE, stress_helper_comparison.HREF),
-        _entry(
-            "Shewa and dagesh in three printed editions",
-            "sheva-dagesh-editions/index.html",
-        ),
+        _entry(comparison_page.TITLE, comparison_page.HREF),
         _entry(
             (
                 "Excerpts from ",

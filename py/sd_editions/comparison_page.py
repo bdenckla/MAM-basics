@@ -286,7 +286,8 @@ from sd_editions import paired_observations
 DIRECTORY = "sheva-dagesh-editions"
 SITES_FILE = "sites.json"
 _FNAME = "index.html"
-TITLE = "MAM’s data and the Sheva-dagesh sidecar compared with three printed editions"
+HREF = f"{DIRECTORY}/{_FNAME}"
+TITLE = "Shewa and dagesh in MAM, Koren, and Simanim"
 _DEFAULT_SIZE_PX = 45
 # The comparison and subset pages are each one level below the site's root.
 _SITE = ".."
