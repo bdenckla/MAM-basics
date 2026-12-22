@@ -81,7 +81,7 @@ THE REST IS HOUSE STYLE, not rewording:
   are big. The gray rows of the tables stay gray (author.span_gray), as the
   document has them.
 * each footnote's marker is a link to its note, and the note's marker a link
-  back, after he_ws_intro_to_mam_gray_maqaf_1.py's _footnote_marker. A marker
+  back, after the former he_ws_intro_to_mam_gray_maqaf_1.py's _footnote_marker. A marker
   in the text sits on the baseline rather than raised as in the document, by
   Ben's decision of 2026-11-08: "Superscript footnote callouts create weird
   line spacing." The notes follow a horizontal rule, as in the document.

@@ -30,7 +30,8 @@ mark order, and its line-final blanks stay. Never repair or normalize it.
 Avi Kadish is the author of the Hebrew, whose source is Hebrew Wikisource. The Hebrew and the English
 are both under CC BY-SA 4.0, as [`DATA-LICENSES.md`](../../DATA-LICENSES.md) says. Claude (Opus 5.6)
 drafted the English on 2026-12-22, and it awaits Ben's review. In Chapter 2, the English of the section on
-paseq and legarmeh keeps some wording of the excerpt that this site had before the edition, which
+paseq and legarmeh, and of the one on a secondary accent in a word that should have a maqaf, keeps some
+wording of the excerpts that this site had before the edition, which
 [`doc/PLAN-english-intro.md`](../../doc/PLAN-english-intro.md) describes.
 
 ## Generating the page

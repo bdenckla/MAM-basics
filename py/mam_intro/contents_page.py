@@ -42,9 +42,6 @@ _HE_MIRROR = "in/mam-ws-intro"
 # there, by decision 328-4 of doc/PLAN-english-intro.md, and takes the passage off this list.
 # py/tests/test_site_index_links.py compares each title with its page's.
 EXCERPTS = {
-    "ch2": (
-        Anchor("Gray maqaf", "MAM-with-doc/misc/he_ws_intro_to_mam_gray_maqaf_1.html"),
-    ),
     "ch4": (
         Anchor(
             "Missing Sections in the Aleppo Codex \N{EM DASH} Prophets and Writings",

@@ -13,6 +13,10 @@ from mb_author import forwarding_stub
 
 # Each old page, below the deploy root, with the chapter and the id of its section.
 MOVED = {
+    "MAM-with-doc/misc/he_ws_intro_to_mam_gray_maqaf_1.html": (
+        "ch2",
+        "secondary-accent",
+    ),
     "MAM-with-doc/misc/he_ws_intro_to_mam_pasleg.html": (
         "ch2",
         "paseq-and-legarmeh",

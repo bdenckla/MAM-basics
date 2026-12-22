@@ -71,7 +71,7 @@ clusters in the other order, all in `ch3.mediawiki`.
 follows, which `py/main_authored.py mam-intro-mark-current` copies byte for byte from
 `in/mam-ws-intro/`, was added 2026-12-22 with 531 clusters in the other order: 517 in
 `ch4.mediawiki` and 14 in `ch5.mediawiki`. Chapter 3 joined them the same day with 1,037 more, in
-`ch3.mediawiki`, and the first half of Chapter 2 with 310 more, in `ch2.mediawiki`. The English beside it, `in/mam-intro-edition/english/`,
+`ch3.mediawiki`, and Chapter 2 with 620 more, in `ch2.mediawiki`. The English beside it, `in/mam-intro-edition/english/`,
 is authored and in MAM-normal order, which `py/tests/test_mam_intro_edition.py` checks.
 
 `Taamey-D/qa-in/`, the corpus of Taamey D's shaping checks, moved here from hbofonts on

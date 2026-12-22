@@ -359,6 +359,15 @@ The mistakes found in the Hebrew of that half are
 [MAM-basics#413](https://github.com/bdenckla/MAM-basics/issues/413), which a session filed, unassigned, on
 Ben's word of that day to all the translation sessions.
 
+Added 2026-12-22: the second half of Chapter 2 joined the edition: its 35 sections from the one on the design of the
+poetic accents to the end, so the whole chapter has its English. The introduction and the first subsection of its
+section on a secondary accent in a word that should have a maqaf, which the site had as an excerpt, keep some of
+the excerpt's wording. The address of the excerpt's page, `he_ws_intro_to_mam_gray_maqaf_1.html`, now leads to
+the section. `py/author_misc/he_ws_intro_to_mam_gray_maqaf_1.py` and its companion with the footnotes are gone, and
+so are the five hand-saved copies of the Hebrew beside them, which the mirror has. The translator's own remarks in
+that page's English, in gray brackets, are not in the edition. The mistakes, questions and slips found in the
+Hebrew of this half are MAM-basics#411, which “Drafting the other chapters” above cites.
+
 On 2026-11-22 the site index listed all five under "Excerpts from the Introduction to MAM". The
 gray-maqaf English was already in this repository's first commit, `d86e5779`, a history-free snapshot of
 an earlier repository, so its first author cannot be read here. Both of the first two pages'

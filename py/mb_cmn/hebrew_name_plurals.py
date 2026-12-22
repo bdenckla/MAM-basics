@@ -358,9 +358,6 @@ _QUOTATIONS = {
 }
 
 _SOURCE_TITLES = {
-    "gh-pages/MAM-with-doc/misc/he_ws_intro_to_mam_gray_maqaf_1.html": (
-        "Miqra al pi ha-Masora edition",
-    ),
     "gh-pages/aleppo/missing_sections_nakh.html": (
         "Mavo le-Miqra ʿal pi ha-Masora, Pereq Dalet",
     ),

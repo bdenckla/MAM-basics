@@ -55,7 +55,7 @@ from author_misc import mam4sef_survey as ms
 
 _MAM_SIMPLE_GUIDE = "../MAM-simple/reading-mam-simple-json.html"
 _VERSIFICATION = "../MAM-simple/versification-differences.html"
-_GRAY_MAQAF = "../MAM-with-doc/misc/he_ws_intro_to_mam_gray_maqaf_1.html"
+_GRAY_MAQAF = "../mam-intro/ch2.html#secondary-accent"
 _LISTINGS_HREF = f"{mc.LISTINGS_DIR}/index.html"
 
 _PATAH = "\N{HEBREW POINT PATAH}"
