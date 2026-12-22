@@ -374,8 +374,11 @@ _SOURCE_TITLES = {
 # reader expands the edition's abbreviations MP and MM as "Masora Parva" and "Masora
 # Magna", CSIC's own terms in the Prefacio's glossary, which the trial copies.  Ben kept them
 # as source vocabulary on 2026-12-01, answering decision 5 of the copy's decision page: "5A".
+# Note 10 of the MAM introduction's Chapter 1 lists how European languages spell the word: its
+# Hebrew side has the word in straight quotation marks, its English side in curly ones.
 _SOURCE_TERMS = {
     "gh-pages/cairo1980/index.html": ("Masora Parva", "Masora Magna"),
+    "gh-pages/mam-intro/ch1.html": ('"Masora"', "“Masora”"),
 }
 
 # Ben permits aliyot in this technical document only.
