@@ -59,6 +59,33 @@ before it their present text: "258-6: A but please do it in a fresh session"
 > that had planned to carry on through sub-agents: "Why do I keep on having to manage this, i.e.
 > why didn't you come up with this yourself, at this obvious (to me) juncture?"
 
+> Before giving more work to a session that already exists, read how full its context window is:
+> past the threshold, the work goes to a fresh session instead. A session that finds itself past
+> the threshold with substantial work left does not wait to be told: it writes a standalone handoff
+> and asks for a fresh session to continue.
+
+Ben's answer to decision 335-1 replaced those sentences on 2026-12-22. Two sessions had been
+auto-compacted that day just after he told them to hand off, and he had asked one of them: "Do you
+not have instructions to try to do such hand-offs yourself, without my intervention, when you see
+context getting close to auto-compaction?" He then asked for a fix, "if indeed you agree that the
+benefit of avoiding auto-compaction is worth these costs of avoiding auto-compaction." Session 335
+measured the transcripts of 2026-12-07 to 2026-12-22 and did not agree. After a compaction, a
+session made its next file edit after a median of 6 tool calls, against 36 in a fresh continuation
+session. Of the 13 continuation sessions examined, 10 were auto-compacted anyway. Of 24 compactions
+examined, one may have done harm, 7 had a minor cost and 16 had none; a loss that nobody noticed
+would not have shown. Ben chose: "335-1: A stop avoiding it in the middle of a task, and hand off
+only at a break in the work."
+
+The two checks after a compaction come from the same measurements. One summary said that no tracked
+file had been edited when 88 had been. Skill reference files, which a compaction does not restore,
+had been read before 169 of 200 compactions and were reread after 23.
+
+The Claude wrapper's “Subagent model selection and fresh sessions” said, from 2026-12-12 to
+2026-12-22, that a session needing a fresh session to continue its work should “ask Ben in the
+current session” and start it “When Ben says so”. Ben, 2026-12-22, of that rule: "Please remove
+that restriction. With that restriction, it seems to me that sessions are only left with the
+sub-agent mechanism to manage work autonomously."
+
 > Ben, 2026-12-12, asking how to bring his token use back under control: "Perhaps "continuation
 > sessions" could interact much more lightly with the commander, merely telling them of their
 > existence, since they don't really constitute a new challenge to resource management which is the

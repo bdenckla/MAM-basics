@@ -179,13 +179,14 @@ words, to leave it alone, so that the act happens once, not twice and not never.
   the one choice to make in that dialog; only Ben answers it.
 - **Context:** the context threshold is about 80% of a session's window as `get_usage` reports it,
   the one threshold of the user-wide section "Delegate bounded work when it helps". Before giving
-  any session more work, read its context with `get_usage`; past the threshold, the work goes to a
-  fresh session. When a child past the threshold asks Ben something, the discussion and the
-  resulting work go to a fresh session, which that child briefs and starts as its successor.
-- **Successors:** a child past the threshold with substantial work left writes its successor's
-  brief and asks Ben in its own session for a fresh session, keeping its clones meanwhile; when he
-  says so, the child starts the successor itself with `top-level-sessions`, so that archiving the
-  child never archives the successor (`briefs-and-reports.md`, item 9's rule "Context"). The
+  any session a new task, read its context with `get_usage`; past the threshold, the task goes to a
+  fresh session. A child does not hand off in the middle of a task to avoid auto-compaction. When a
+  child past the threshold stops to ask Ben something, the work that his answer leads to goes to a
+  fresh session if it is a separate piece, and that child briefs and starts it as its successor.
+- **Successors:** a child past the threshold that reaches a break in its work, with a separate
+  piece of work left, writes its successor's brief and starts the successor itself, without asking
+  Ben, with `top-level-sessions`, so that archiving the child never archives the successor
+  (`briefs-and-reports.md`, item 9's rule "Context"). The child keeps its clones until then. The
   successor inherits the child's clones and tells the commander so in one SendMessage; the child
   sends the commander nothing. The commander starts nothing and checks neither the brief nor the
   successor's first prompt: it records the successor as the writer of those clones, with its
