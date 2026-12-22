@@ -52,6 +52,8 @@ b *[lang="hbo"], th *[lang="hbo"] { font-weight: normal; }
 .tint-yellow { background-color: light-dark(#fbf5bd, #433d08); }
 .tint-red { background-color: light-dark(#fbdad5, #4c1c17); }
 
+/* On a narrow screen the text's own tables scroll by themselves, not the page with them. */
+.wide-table { overflow-x: auto; }
 .wiki-table {
     border-collapse: collapse;
     width: 100%;
@@ -72,4 +74,13 @@ b *[lang="hbo"], th *[lang="hbo"] { font-weight: normal; }
 }
 details { margin: 0.8em 0; }
 summary { cursor: pointer; font-weight: bold; }
-ul.contents li { text-align: start; }
+/* A line of the contents has the English at its left and the Hebrew at its right. */
+ul.contents li { text-align: start; margin: 0.25em 0; }
+ul.contents a {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 1.5em;
+    justify-content: space-between;
+}
+ul.contents a > .he-side { margin-inline-end: auto; }
+body[data-view="he"] ul.contents { direction: rtl; }

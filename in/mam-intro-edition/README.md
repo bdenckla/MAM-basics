@@ -1,0 +1,186 @@
+# The text of the English edition of MAM's introduction
+
+Read this before writing or updating the English in this directory.
+
+## What this directory holds
+
+`gh-pages/mam-intro/` publishes Hebrew Wikisource's introduction to MAM with an English
+translation beside it, one page a chapter. [`doc/PLAN-english-intro.md`](../../doc/PLAN-english-intro.md)
+records Ben's decisions on the edition, 328-4 to 328-7 of 2026-12-22, and
+[`doc/english-translation-decisions.md`](../../doc/english-translation-decisions.md) his policies for
+its terms and sigla. The edition has Chapter 4 so far. Its text is in three places:
+
+| Files | What they hold | Who changes them |
+|---|---|---|
+| `english/*.mediawiki` | the English | a person: **these are the files to edit** |
+| `hebrew-followed/*.mediawiki` | the Hebrew that the English follows, copied from the mirror | `mam-intro-mark-current`, apart from the hand changes listed under “Bringing a section up to date” |
+| [`in/mam-ws-intro/`](../mam-ws-intro/README.md) | the mirror, which has the current Hebrew | the refresh from Hebrew Wikisource |
+
+In both folders here, `ch4.mediawiki` is the whole chapter. `ch5.mediawiki` holds only the three
+passages of Chapter 5 that Chapter 4 shows. The two folders must have the same files.
+
+`hebrew-followed/` copies the mirror's bytes, so, like the mirror, it is exempt from the rule of MAM's
+mark order, and its line-final blanks stay. Never repair or normalize it.
+
+Avi Kadish is the author of the Hebrew, whose source is Hebrew Wikisource. The Hebrew and the English
+are both under CC BY-SA 4.0, as [`DATA-LICENSES.md`](../../DATA-LICENSES.md) says. Claude (Opus 5.6)
+drafted the English on 2026-12-22, and it awaits Ben's review.
+
+## Generating the page
+
+Run this from the repository root after any change here:
+
+```powershell
+./.venv/Scripts/python.exe py/main_authored.py gen-mam-intro
+```
+
+The mega runs it too, as its `mam-intro` step. The command writes no page unless each English section
+goes with its followed Hebrew, unit by unit. A **unit** is a paragraph, a quotation, a list's top-level
+item with its subitems, a table, or an under-construction mark. The two sides must have:
+
+- the same sections, at the same levels;
+- the same units in each section, in the same order, with the same item numbers and numbers of
+  subitems, and tables with the same row colours, header cells and column spans;
+- in each unit, the same pointed Hebrew, the same link targets and external addresses, and as many verse
+  links and footnotes.
+
+Every line of the English must also have its Hebrew in MAM's mark order.
+`py/tests/test_mam_intro_edition.py` checks all of this in the suite. Lift pointed Hebrew from the
+Hebrew text with a script, through `give_std_mark_order` of `py/mb_cmn/uni_denorm.py`; do not type it or
+paste it from a browser.
+
+## The constructs of the English files
+
+The English is in the Hebrew's wiki markup, with English names for its templates.
+`py/mam_intro/markup.py` reads the lines and `py/mam_intro/inline.py` the text within them. Both are
+closed: **anything not listed here raises an error that quotes it**, rather than reaching the page as
+something else.
+
+### Chapter, sections and passages
+
+- **The chapter line**, `{{chapter|Title}}`, comes before the first heading, with nothing else but blank
+  lines. The title may have letters, digits, spaces and the punctuation `. , : ; ’ “ ” - —`. A file
+  that holds only passages, such as `ch5.mediawiki`, has neither this line nor headings.
+- **A heading** is `==Heading==` or `===Heading===`. There is no other level.
+- **The follows line** is the very next line:
+  `{{follows|id=unusual-letters|revision=3108506|date=2026-12-15}}`. The id is the section's anchor on
+  the page, so it does not change once published. It has lowercase letters, digits and hyphens, and is
+  unique in its chapter. The revision and date are those of the mirrored Hebrew page that the section
+  follows, and `mam-intro-mark-current` writes them.
+- **Footnotes' section:** a last section whose only text is `<references/>` stands for the footnotes. It
+  has no follows line, and the page makes its own heading.
+- **`{{under construction}}`**, alone on its line, is the Hebrew's `{{בעבודה}}`.
+- **A passage that another place shows** stands between `<section begin="label"/>` and
+  `<section end="label"/>`, and `{{#lst:ch5|label}}` shows it. The label is the Hebrew's own, unchanged,
+  and is marked exactly once in its chapter. A passage cannot itself show another. The Hebrew's forms
+  are `<קטע התחלה=…/>`, `<קטע סוף=…/>` and `{{#קטע:…|…}}`.
+
+### Lines
+
+- **A paragraph** is one line or several adjacent lines, and a blank line ends it.
+- **A quotation** is a line that opens with `:`.
+- **A numbered item** opens with `#`, and its subitem with `##`. **A bulleted item** opens with `*`, and
+  its subitem with `**`. A subitem follows an item or subitem of its own kind, and there is no third
+  level. Any line that is not a numbered item or its subitem, even a blank one, restarts the numbering.
+- An item, a quotation and a table's cell are each one line, footnotes included.
+- Outside a table, a line that opens with `;`, `|` or `!` raises.
+
+### Tables
+
+A table runs from a `{|` line to a `|}` line.
+
+- **A row** opens with `|-`, which may be followed by `bgcolor="lime"`, `"yellow"` or `"red"`, for a
+  tint, and by `align`, which is ignored. Another colour or attribute raises.
+- **A cell** is a line of its own, opening with `|`, or with `!` for a header. Two cells on one line,
+  with `||` or `!!`, raise. A cell may begin with `colspan=2` or `align=center`, without quotation
+  marks, and then another `|`; `align` is ignored.
+
+### Text
+
+| Write | For |
+|---|---|
+| `$dagesh` | a technical term: unpointed Hebrew, with its transliteration on hover |
+| no markup, as in `כתי"ל` and `ל=[…]` | a siglum that is a letter or an abbreviation, spelled as in the Hebrew |
+| no markup, as in `[כְּתוּבִ֗ים]` and `“בְּנוֹת צִיּוֹן”` | pointed Hebrew |
+| `{{h\|שהתקיף}}` | other unpointed Hebrew; pointed Hebrew in it raises |
+| `{{big\|ז}}` | a large letter within a pointed word: the Hebrew's `{{מ:אות-ג\|…}}` |
+| `{{v\|2 Kings 15:15}}` | a verse, linked to MAM on Hebrew Wikisource |
+| `{{u\|…}}` | underlining: `{{קו תחתי\|…}}`. Pointed Hebrew in it raises |
+| `{{large\|…}}` | large text: `{{ג\|…}}` |
+| `{{emended\|text\|explanation}}` | text with an explanation on hover, both plain: `{{נוסח\|…\|…}}` |
+| `<span style="background-color: orange">…</span>` | the background of a doubtful spelling, and the only span allowed |
+| `<ref>…</ref>` | a footnote: `{{הערה\|…}}` |
+| `<ref name="x">…</ref>`, `<ref name="x"/>` | a footnote referred to more than once: its text once, and its name alone elsewhere |
+| `'''bold'''`, `''italic''`, `<br>` | as in any wikitext. Bold left open closes at the line's end |
+| `[[target\|label]]` | a link to Hebrew Wikisource, or to a section of the page |
+| `[https://… label]` | a link elsewhere |
+
+- **Terms.** `HEBREW` in `py/mam_intro/terms.py` lists the placeholders. An unknown one raises, and so
+  does any listed term's transliteration or placeholder name without its `$`, capitalized or not and with
+  or without a plural *s*. For a plural, pluralize an English noun: `$gaya marks`.
+- **Sigla.** `py/mam_intro/sigla.py` has the table of them, and its docstring says how the text's sigla
+  are found. A siglum that is a whole word, such as דפוסים, is translated instead (decision 328-7).
+- **Hebrew.** A single letter may stand bare, as in “a doubtful ו”. Any longer unpointed Hebrew that is
+  neither a siglum nor in `{{h|…}}` raises. Bold, parentheses or `{{big|…}}` may set off some of a
+  pointed word's letters. Angle brackets may stand around Hebrew as text. The Hebrew's templates for a
+  mark, such as `{{מ:פסק}}` and `{{מ:לגרמיה}}`, have no English form: write the mark itself. For a paseq or
+  a legarmeh, that is a space, the paseq code point (U+05C0) and, before another atom, a space.
+- **Verses.** `_BOOKS` in `py/mam_intro/verse_refs.py` lists the books' names. Another book or another
+  form of reference raises.
+- **Footnotes.** A footnote inside a footnote raises, and so does one whose text is given twice or never.
+- **Links.** The target is the Hebrew's own, character for character, and the label is required. A target
+  in the same chapter, such as `[[#heading|label]]`, names a Hebrew heading, as `hebrew-followed/` has
+  it, and leads to that section of the page. Other targets are pages of Hebrew Wikisource in its ויקיטקסט
+  or משתמש namespace or in none, or an article of English Wikipedia, written `:w:en:Title`, whose title
+  has only unaccented Latin letters, digits and underscores. The Hebrew's links to verses become
+  `{{v|…}}`. Its `{{NNL|…}}` links to the National Library keep only their labels, and its `{{עוגן|…}}`
+  anchors have no counterpart.
+
+## Bringing a section up to date
+
+The page always shows the current Hebrew, and a note on each section whose English is behind it or
+missing (decision 328-6). The work begins with a refresh of the mirror, as
+[its README](../mam-ws-intro/README.md) says:
+
+1. **Read the refresh's list.** The refresh ends by printing each section whose Hebrew has changed, by
+   its chapter's slug and its id, or by its Hebrew heading if it is new. Every refresh prints a section
+   until step 4, or a change by hand as below, takes it off the list.
+2. **See what changed**, with a comparison of the followed Hebrew and the mirror. For a passage from
+   Chapter 5, read the mirror's own Git diff.
+
+   ```powershell
+   git diff --no-index in/mam-intro-edition/hebrew-followed/ch4.mediawiki in/mam-ws-intro/ch4.mediawiki
+   ```
+
+3. **Edit the English** in `english/`.
+4. **Mark the section current**, once for each section on the list:
+
+   ```powershell
+   ./.venv/Scripts/python.exe py/main_authored.py mam-intro-mark-current ch4 unusual-letters
+   ```
+
+   The command copies the section's Hebrew, and that of the passages it shows, from the mirror into
+   `hebrew-followed/`, and writes the revision and date of the chapter's page in the follows line. It
+   does not look at the English, so run it only when the English is done. It is not in the mega, since
+   only a person can say that.
+5. **Regenerate the page**, which checks the English against the Hebrew that it now follows, and read
+   the diffs.
+
+A passage that several sections show is one text, so marking any one of them current updates the
+passage's followed Hebrew for all of them.
+
+**Some changes to `hebrew-followed/` are made by hand**, because the command only replaces what is
+already there. Copy the Hebrew from the mirror unchanged:
+
+- A section that the Hebrew has added goes into both folders, at the same place. Its follows line takes
+  the revision and date of the chapter's page from `in/mam-ws-intro/manifest.json`. A section that the
+  Hebrew has dropped comes out of both folders.
+- A passage that a section newly shows goes, with its section markers, into both folders' file for the
+  passage's chapter. Do this before step 4.
+- A changed chapter title is changed in both folders.
+
+## Adding a chapter
+
+Put its files in both folders, list its slug in `CHAPTERS` of `py/mam_intro/edition.py`, add a module
+for it like `py/mam_intro/ch4.py`, and call that module in `gen_mam_intro` of `py/main_authored.py`.
+Add its new terms, sigla and books to `terms.py`, `sigla.py` and `verse_refs.py`.

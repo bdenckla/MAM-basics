@@ -11,6 +11,7 @@ in/mam-intro-edition/README.md lists the constructs for whoever writes the Engli
 """
 
 import re
+import unicodedata
 
 import mwparserfromhell
 from mwparserfromhell import nodes
@@ -220,8 +221,12 @@ class Renderer:
         namespace, colon, _rest = page.partition(":")
         if not page or (colon and namespace not in _WIKI_NAMESPACES):
             raise InlineError(f"a link to {target!r}")
-        anchor = fragment.replace(" ", "_") or None
-        return he_wikisource_url.he_page_url(page.replace(" ", "_"), anchor)
+        # A page's name and its headings' anchors have the wiki's order of marks, which is
+        # Unicode's.  markup.prepared has put the text around them in MAM's.
+        page, fragment = (
+            unicodedata.normalize("NFC", x).replace(" ", "_") for x in (page, fragment)
+        )
+        return he_wikisource_url.he_page_url(page, fragment or None)
 
     def _plain(self, text):
         if self._side == "he":

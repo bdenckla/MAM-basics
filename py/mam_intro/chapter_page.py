@@ -32,7 +32,8 @@ _MONTHS = (
 
 
 def write_shared_files():
-    """Write what every chapter's page loads from beside it."""
+    """Write what every chapter's page loads from beside it, making the folder if need be."""
+    _OUT_DIR.mkdir(exist_ok=True)
     banner = f"/* {provenance.generated_html_comment(__file__)} */\n"
     with open(_OUT_DIR / _CSS_FNAME, "w", encoding="utf-8", newline="\n") as out_fp:
         out_fp.write(banner + _CSS_SOURCE.read_text(encoding="utf-8"))
@@ -176,8 +177,10 @@ class _Page:
             if rows:
                 blocks.append(author.he_en_table_wct(rows))
                 rows = []
-            blocks.append(mb_html.div(he_block, {"class": "he-side"}))
-            blocks.append(mb_html.div(en_block, {"class": "en-side"}))
+            # Its direction makes a table that is too wide open at its first column.
+            he_attr = {"class": "wide-table he-side", "dir": "rtl"}
+            blocks.append(mb_html.div(he_block, he_attr))
+            blocks.append(mb_html.div(en_block, {"class": "wide-table en-side"}))
         if rows:
             blocks.append(author.he_en_table_wct(rows))
         return blocks
@@ -228,7 +231,7 @@ class _Page:
         for pair, section_id, (hebrew, english) in zip(
             self._pairs, self._ids, headings
         ):
-            label = [_side_span("he", hebrew), " ", _side_span("en", english)]
+            label = [_side_span("en", english), " ", _side_span("he", hebrew)]
             entry = [mb_html.anchor_h(label, f"#{section_id}")]
             if pair.hebrew.level == 2:
                 entries.append((entry, []))
@@ -265,7 +268,11 @@ class _Page:
                     f", {_date(page['timestamp'])})",
                 ]
             )
-        shown_from_elsewhere = [x for source in sources[1:] for x in ("; ", source)]
+        shown_from_elsewhere = [
+            x
+            for source in sources[1:]
+            for x in (" It shows passages from ", *source, ".")
+        ]
         followed = sorted({p.english.date for p in self._pairs if p.english})
         behind = [p for p in self._pairs if p.status != "current"]
         translation = (
@@ -281,16 +288,11 @@ class _Page:
                 [
                     "This is a chapter of Avi Kadish’s Introduction to MAM (Miqra"
                     " according to the Masorah), in Hebrew and in English. The Hebrew is"
-                    " from Hebrew Wikisource: ",
+                    " Hebrew Wikisource’s ",
                     *sources[0],
-                    *(
-                        ["; and, for passages that this chapter shows from it"]
-                        if shown_from_elsewhere
-                        else []
-                    ),
-                    *(", " if x == "; " else x for x in shown_from_elsewhere),
-                    ". ",
-                    translation,
+                    ".",
+                    *shown_from_elsewhere,
+                    f" {translation}",
                 ]
             ),
             mb_html.para(

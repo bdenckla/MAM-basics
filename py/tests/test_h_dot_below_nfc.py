@@ -208,6 +208,11 @@ _EXCLUDE_DIR_PREFIXES = (
     "in/mam-ws-bot-edits/",
     # Byte-verbatim captures that downloads rewrite; AGENTS.md: never repair them.
     "in/mam-ws-special/",
+    # The Hebrew that the English edition of MAM's introduction follows, copied byte for
+    # byte from the in/mam-ws-intro/ capture. The English and the README beside it stay in
+    # scope. Added 2026-12-22, when it held no decomposed cluster: excluded on the
+    # principle, not to hide a finding.
+    "in/mam-intro-edition/hebrew-followed/",
     # The old Google Sheet's changes tab, captured once, byte for byte, for the change
     # logs' credits, and the manifest that records the capture. The Sheet's own text
     # has an h followed by a COMBINING DOT BELOW; AGENTS.md: never repair a capture.

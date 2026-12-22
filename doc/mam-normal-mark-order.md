@@ -67,6 +67,12 @@ byte for byte, was added 2026-09-27 with 5,369 clusters in the other order in 25
 fr-ws-intro-en` mirrors byte for byte from English Wikisource, was added 2026-11-22 with 339
 clusters in the other order, all in `ch3.mediawiki`.
 
+`in/mam-intro-edition/hebrew-followed/`, the Hebrew that the English edition of the introduction
+follows, which `py/main_authored.py mam-intro-mark-current` copies byte for byte from
+`in/mam-ws-intro/`, was added 2026-12-22 with 531 clusters in the other order: 517 in
+`ch4.mediawiki` and 14 in `ch5.mediawiki`. The English beside it, `in/mam-intro-edition/english/`,
+is authored and in MAM-normal order, which `py/tests/test_mam_intro_edition.py` checks.
+
 `Taamey-D/qa-in/`, the corpus of Taamey D's shaping checks, moved here from hbofonts on
 2026-10-29 with 16 of its 556,525 clusters in the other order: 5 in five words from the UXLC's
 word list, in `bible_words_21.testcases.json`, and 11 in six test cases quoting MAM's

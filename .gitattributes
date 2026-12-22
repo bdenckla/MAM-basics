@@ -59,6 +59,9 @@ in/mam-ws-intro/*.mediawiki whitespace=-blank-at-eol
 # The mirrored English translation of that introduction, from English Wikisource, is a
 # verbatim download beside it, and keeps its line-final blanks by the same rule.
 in/mam-ws-intro-en/*.mediawiki whitespace=-blank-at-eol
+# The Hebrew that the English edition of that introduction follows is copied from the
+# mirror by py/main_authored.py mam-intro-mark-current, line-final blanks included.
+in/mam-intro-edition/hebrew-followed/*.mediawiki whitespace=-blank-at-eol
 
 # The UXLC change lists in uxlc/in/UXLC-misc/ are verbatim downloads: many of their
 # lines end in spaces, and the 2023.07.04 list indents some with a space before a tab.

@@ -35,6 +35,19 @@ Subcommands:
                 Write gh-pages/israel-bible-review/index.html, Ben's review of
                 the Israel Bible, and its style.css, from in/israel-bible-review/
                 (py/author_misc/israel_bible_review_index.py).
+    gen-mam-intro
+                Write gh-pages/mam-intro/ch4.html, Chapter 4 of the English
+                edition of MAM's introduction facing its Hebrew, and the
+                style.css and view-control script beside it, from
+                in/mam-ws-intro/ and in/mam-intro-edition/
+                (py/mam_intro/chapter_page.py).
+    mam-intro-mark-current
+                Record that one section of that edition, named by its chapter's
+                slug and its id, has been brought up to date with the Hebrew
+                mirror in in/mam-ws-intro/. Rewrites the section's follows line
+                under in/mam-intro-edition/english/ and its Hebrew under
+                in/mam-intro-edition/hebrew-followed/. Run by hand, as
+                in/mam-intro-edition/README.md says.
     gen-morphhb-corrections
                 Write gh-pages/morphhb-corrections/index.html, "Where morphhb
                 defies or resolves WLC", from the verdicts in
@@ -130,6 +143,9 @@ from author_site import site_data
 from author_site import site_index
 from author_site import stress_helper_comparison
 from author_site import unicode_proposals
+from mam_intro import ch4 as mam_intro_ch4
+from mam_intro import chapter_page as mam_intro_chapter_page
+from mam_intro import edition as mam_intro_edition
 from verify_mp import claims_doc
 from verify_mp import driver as verify_driver
 from verify_mp.corpus import Context, load_plus_corpus
@@ -266,6 +282,23 @@ def cmd_gen_israel_bible_review(_args):
     gen_israel_bible_review()
 
 
+def gen_mam_intro():
+    """Write the English edition of MAM's introduction, facing its Hebrew, into its own
+    folder, gh-pages/mam-intro/, with the stylesheet and the script that its pages load.
+    """
+    mam_intro_chapter_page.write_shared_files()
+    print(f"Generated {mam_intro_ch4.gen_html_file()}")
+
+
+def cmd_gen_mam_intro(_args):
+    gen_mam_intro()
+
+
+def cmd_mam_intro_mark_current(args):
+    mam_intro_edition.mark_current(args.chapter, args.section)
+    print(f"Marked {args.chapter}, {args.section}, as current")
+
+
 def gen_morphhb_corrections():
     """Write the page on where morphhb defies or resolves WLC into its own folder,
     gh-pages/morphhb-corrections/."""
@@ -355,6 +388,24 @@ def build_parser():
         ),
     )
     sub.add_parser(
+        "gen-mam-intro",
+        help=(
+            "Generate gh-pages/mam-intro/, the English edition of MAM's introduction facing"
+            " its Hebrew, from in/mam-ws-intro/ and in/mam-intro-edition/."
+        ),
+    )
+    mark_current = sub.add_parser(
+        "mam-intro-mark-current",
+        help=(
+            "Record that a section of the English edition of MAM's introduction has been"
+            " brought up to date with the Hebrew mirror in in/mam-ws-intro/."
+        ),
+    )
+    mark_current.add_argument("chapter", help="The chapter's slug, such as ch4.")
+    mark_current.add_argument(
+        "section", help="The section's id, from the follows line under its heading."
+    )
+    sub.add_parser(
         "gen-morphhb-corrections",
         help=(
             "Generate gh-pages/morphhb-corrections/index.html, the page on where morphhb"
@@ -388,6 +439,10 @@ def main():
         cmd_gen_mam_for_sefaria_doc(args)
     elif args.subcommand == "gen-israel-bible-review":
         cmd_gen_israel_bible_review(args)
+    elif args.subcommand == "gen-mam-intro":
+        cmd_gen_mam_intro(args)
+    elif args.subcommand == "mam-intro-mark-current":
+        cmd_mam_intro_mark_current(args)
     elif args.subcommand == "gen-morphhb-corrections":
         cmd_gen_morphhb_corrections(args)
     elif args.subcommand == "gen-mp-claims-index":

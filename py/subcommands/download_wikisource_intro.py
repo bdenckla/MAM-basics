@@ -75,10 +75,19 @@ the list in the refresh's commit message.  The list comes after the mirror is wr
 so a section map out of step with the mirror fails the run loudly without keeping the
 mirror from being refreshed.  A second run over an unchanged wiki prints an empty list,
 since it compares with what the first run wrote.
+
+THE EDITION'S LIST.  Last, a refresh prints ``drift_report()`` of
+``mam_intro/edition.py``: each section of the English edition, ``in/mam-intro-edition/``,
+whose Hebrew in the mirror as just written differs from the Hebrew that its English
+follows.  By Ben's decision 328-6 of 2026-12-22, each refresh lists them.  This list does
+not depend on what the run changed: every run prints a section until
+``py/main_authored.py mam-intro-mark-current`` records that its English has been brought
+up to date, as ``in/mam-intro-edition/README.md`` says.
 """
 
 import json
 
+from mam_intro import edition
 from mb_cmn import file_io
 from mb_cmn import paths
 from mb_cmn import polite_download
@@ -110,13 +119,16 @@ _SLUG_TO_TITLE = {
 
 
 def run() -> None:
-    """Download the MAM introduction, write the mirror, and print the drift list."""
+    """Download the MAM introduction, write the mirror, and print the drift list and the
+    English edition's list."""
     replaced = _mirrored_wikitexts()
     with polite_download.PoliteDownloader(_DOWNLOAD_CONFIG) as downloader:
         _assert_declared_set_is_live_set(downloader)
         slugs_to_revisions = _download_revisions(downloader)
     _write_mirror(slugs_to_revisions)
     _print_drift_list(replaced, slugs_to_revisions)
+    for line in edition.Edition().drift_report():
+        print(line)
 
 
 def run_from_args(_args) -> None:

@@ -249,9 +249,10 @@ def mark_current(slug, section_id):
     the English and to the followed Hebrew, or dropped from them, by hand.
     """
     edition = Edition()
-    (pair,) = [
-        p for p in edition.pairs(slug) if p.english and p.english.id == section_id
-    ]
+    pairs = {p.english.id: p for p in edition.pairs(slug) if p.english}
+    if section_id not in pairs:
+        raise ValueError(f"{slug}: no section {section_id!r} among {sorted(pairs)}")
+    pair = pairs[section_id]
     if pair.hebrew is None:
         raise ValueError(f"{slug}: the Hebrew no longer has the section {section_id}")
     followed = dict(edition.followed)

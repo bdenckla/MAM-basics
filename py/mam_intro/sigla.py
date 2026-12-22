@@ -58,7 +58,7 @@ _ABBREVIATIONS = {
         "מקראות גדולות דפוס ונציה, מהדורה שנייה (רפ״ד–רפ״ו)",
         "Miqraot Gedolot, Venice, second edition (1524–1526)",
     ),
-    'מ"ש': ("ספר מנחת שי", "Minhat Shay"),
+    'מ"ש': ("ספר מנחת שי", "Minḥat Shai"),
     'מ"ק-א': (
         "המסורה הקטנה בכתר ארם צובה",
         "the masorah qetanah of the Aleppo Codex",

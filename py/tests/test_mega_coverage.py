@@ -646,6 +646,12 @@ NOT_IN_MEGA: dict[str, str] = {
         " https://github.com/bdenckla/MAM-basics/blob/f72297084ab94aea6fd1274dc1bc3d7ce6acddd5/doc/PLAN-wikisource-derived-mam-products.md (update https://github.com/bdenckla/MAM-basics/blob/f72297084ab94aea6fd1274dc1bc3d7ce6acddd5/doc/PLAN-wikisource-derived-mam-products-update.md) records its move to the"
         " Wikisource product generation that the parse-ws step runs."
     ),
+    "py/main_authored.py mam-intro-mark-current": (
+        "Claude-written proposal, not yet reviewed by Ben: it records that a person has"
+        " brought one section of the English edition of MAM's introduction up to date with"
+        " the Hebrew, which no program can tell, and it rewrites two inputs of the mam-intro"
+        " step.  Recorded in in/mam-intro-edition/README.md."
+    ),
     "py/main_authored.py verify-mp": (
         "Claude-written, accepted by Ben on 2026-09-10: it runs the MAM-parsed claim"
         " verification alone, and the parse-ws step already runs it, since the step runs"
@@ -865,6 +871,8 @@ _RUNNER_CALLS: dict[str, tuple[str, ...]] = {
     "main_authored.gen_israel_bible_review": (
         "py/main_authored.py gen-israel-bible-review",
     ),
+    # What cmd_gen_mam_intro runs.
+    "main_authored.gen_mam_intro": ("py/main_authored.py gen-mam-intro",),
     # What cmd_gen_morphhb_corrections runs.
     "main_authored.gen_morphhb_corrections": (
         "py/main_authored.py gen-morphhb-corrections",

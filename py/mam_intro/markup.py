@@ -43,7 +43,7 @@ PHRASE_RE = re.compile(
 
 # Words of the introduction's own Hebrew prose that have a point to tell them from another
 # word, or a vav that is a shuruq.  They are prose, not quotations of the Bible's text.
-_POINTED_PROSE = frozenset(["קֹהלת", "עֹבדיה", "בֵּר", "שווּאה"])
+_POINTED_PROSE = frozenset(["קֹהלת", "עֹבדיה", "בֵּר", "שווּאה", "אֵם"])
 
 _TITLE_PREFIX = "ויקיטקסט:מבוא למקרא על פי המסורה/"
 CHAPTER_TITLES = {
@@ -347,6 +347,8 @@ def prepared(text, side):
         for template, mark in _HE_MARK_TEMPLATES.items():
             text = text.replace(template, mark)
         text = _NLI_LINK_RE.sub(r"\1", text)
+    else:
+        text = text.replace(f" {PASEQ}", f"{_NBSP}{PASEQ}")
     text = _BOLD_IN_WORD_RE.sub(_bold_in_word, text)
     text = _PARENTHESIZED_IN_WORD_RE.sub(r"{{hw|parenthesized|\1|\2|\3}}", text)
     text = _BIG_IN_WORD_RE[side].sub(r"{{hw|big|\1|\2|\3}}", text)

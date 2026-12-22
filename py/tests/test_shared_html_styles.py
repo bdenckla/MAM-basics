@@ -16,6 +16,7 @@ _PROSE_SHEETS = (
     "MAM-with-doc/misc/aliyot-styles.css",
     "book-of-job/style.css",
     "israel-bible-review/style.css",
+    "mam-intro/style.css",
     "near-aleppo/style.css",
     "phonetic-mam/style.css",
     "yeivin-itm/style.css",

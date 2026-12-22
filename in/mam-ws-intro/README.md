@@ -11,15 +11,23 @@ Refresh with `.venv/Scripts/python.exe py/main_download.py fr-ws-intro`, which i
 have unrelated refresh rhythms, and nothing downstream reparses when the introduction moves.
 The partial English Wikisource translation is mirrored under the same slugs in
 [`in/mam-ws-intro-en/`](../mam-ws-intro-en/README.md). The full English translation is planned
-for a separate [GitHub Pages edition](../../doc/PLAN-english-intro.md#hosting-decision-2026-12-10).
+for a separate [GitHub Pages edition](../../doc/PLAN-english-intro.md#hosting-decision-2026-12-10),
+begun on 2026-12-22 with Chapter 4. Its pages, `gh-pages/mam-intro/`, show this mirror's Hebrew
+beside the English of [`in/mam-intro-edition/`](../mam-intro-edition/README.md).
 
-Since 2026-11-22 a refresh ends with a **drift list** of sections of the English Wikisource draft
+Since 2026-11-22 a refresh prints a **drift list** of sections of the English Wikisource draft
 whose Hebrew counterpart, in the section map that
 [`in/mam-ws-intro-en/README.md`](../mam-ws-intro-en/README.md) describes, the refresh changed,
 compared with the mirror as the refresh found it. Copy the list into the refresh's commit
 message. Take it from the first refresh after the last commit, since a second run compares with
 what the first one wrote and prints an empty list. A refresh that renames or removes a heading
 that the map names fails `py/tests/test_intro_en_section_map.py` until the map follows it.
+
+After the drift list, a refresh prints the sections of the GitHub Pages edition whose Hebrew has
+changed since their English was made. This second list compares the mirror with the Hebrew that the
+English follows, so every refresh prints a section until its English is brought up to date, as
+[`in/mam-intro-edition/README.md`](../mam-intro-edition/README.md) says. The edition's pages show this
+mirror's Hebrew, so run `py/main_authored.py gen-mam-intro` after a refresh.
 
 | File under `in/mam-ws-intro/` | Wikisource subpage |
 |---|---|

@@ -516,6 +516,17 @@ _STEPS = [
         " gh-pages/israel-bible-review/index.html and its style.css from"
         " in/israel-bible-review/",
     ),
+    # Added 2026-12-22 with the pilot chapter of the English edition of MAM's introduction
+    # (doc/PLAN-english-intro.md, "Decisions of 2026-12-22").  It reads only in/mam-ws-intro/,
+    # in/mam-intro-edition/ and the stylesheet and script beside the modules that write them,
+    # which no step writes, so nothing orders it; it stands beside the other pages that have
+    # folders of their own.
+    StepRecord(
+        "mam-intro",
+        main_authored.gen_mam_intro,
+        "runs py/main_authored.py gen-mam-intro, which writes gh-pages/mam-intro/ from"
+        " in/mam-ws-intro/ and in/mam-intro-edition/",
+    ),
     # Added 2026-11-15, when Ben chose to track the page on morphhb and WLC and to have the
     # mega generate it as it generates the review of the Israel Bible.  Since 2026-11-16, when
     # Ben's decisions of that day cut the page's tie to the review, it reads only

@@ -79,8 +79,9 @@ The fourth, 328-7, is about sigla, and
    [refresh procedure](../in/mam-ws-intro/README.md), compare the Hebrew revisions and identify the
    sections of the offsite edition affected by each change. Bring the refreshed Hebrew into the
    edition and draft corresponding English revisions for a human to review before publishing.
-   Phase 6 shows how a section map can flag changes. Its existing map covers the partial English
-   Wikisource draft, so the offsite edition will need its own alignment to the Hebrew source.
+   The section map of Phase 6 covers only the partial English Wikisource draft. The offsite edition
+   has an alignment of its own since 2026-12-22: it keeps a copy of the Hebrew that each English
+   section follows, and each refresh prints the sections whose Hebrew has changed since.
 4. Automated alignment and suggestions for English revisions are possible future work. The
    periodic review process can begin manually, and a schedule and automation design are open.
 

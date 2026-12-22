@@ -149,6 +149,14 @@ control's script has its source beside that one, `py/mb_misc/he_en_view.js`, and
 script does not run, or whose address asks for `?view=both`, shows both sides;
 `?view=he` and `?view=en` show one.
 
+The pages of the introduction's English edition, `gh-pages/mam-intro/`, have the same
+builder, tables and view control. Each loads `document.css`, then the
+`MAM-with-doc/misc/style.css` just described, for the views, then the edition's own
+`style.css`, whose source is `py/mam_intro/chapter_page.css`.
+`py/main_authored.py gen-mam-intro` writes that sheet and a copy of the script beside
+the pages. A row there is one unit of the text, such as a paragraph or a list's item, so
+that the two sides stay level. Headings and the text's own tables stand across the page.
+
 ## Regeneration and verification
 
 Run the affected generators, then the mega and suite required by `AGENTS.md`.
