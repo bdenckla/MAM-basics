@@ -38,6 +38,11 @@ _HE_MIRROR = "in/mam-ws-intro"
 # there, by decision 328-4 of doc/PLAN-english-intro.md, and takes the passage off this list.
 # py/tests/test_site_index_links.py compares each title with its page's.
 EXCERPTS = {
+    # No caveat beside the last of these: its page opens with its own, saying that its
+    # translation is AI-generated and not yet reviewed by a human.  Ben, 2026-11-11, of the
+    # site's index: "There is no need for this qualification at the index.html level; the
+    # existing qualification if and when the reader gets to the document is fine".  This page
+    # gives the edition's chapters no caveat for the same reason.
     "ch2": (
         Anchor("Gray maqaf", "MAM-with-doc/misc/he_ws_intro_to_mam_gray_maqaf_1.html"),
         Anchor(
@@ -45,21 +50,6 @@ EXCERPTS = {
         ),
         Anchor(
             "Qamats qatan", "MAM-with-doc/misc/he_ws_intro_to_mam_qamats_qatan.html"
-        ),
-    ),
-    # No caveat beside the first of these: its page opens with its own, saying that its
-    # translation is AI-generated and not yet reviewed by a human.  Ben, 2026-11-11, of the
-    # site's index: "There is no need for this qualification at the index.html level; the
-    # existing qualification if and when the reader gets to the document is fine".  This page
-    # gives the edition's chapters no caveat for the same reason.
-    "ch3": (
-        Anchor(
-            "The געיה marks in MAM",
-            "MAM-with-doc/misc/he_ws_intro_to_mam_gaya_text.html",
-        ),
-        Anchor(
-            "Missing Sections in the Aleppo Codex \N{EM DASH} Torah",
-            "aleppo/missing_sections_torah.html",
         ),
     ),
     "ch4": (
@@ -74,7 +64,6 @@ EXCERPTS = {
 _TITLES_BEFORE_JOINING = {
     "ch1": "Chapter 1. General introduction",
     "ch2": "Chapter 2. Designing the Bible for the reader",
-    "ch3": "Chapter 3. Establishing the text of the Torah",
     "ch5": "Chapter 5. Establishing the text of the Prophets and Writings: the places"
     " extant in the Aleppo Codex",
     "appendices": "Appendices",

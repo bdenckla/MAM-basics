@@ -361,14 +361,10 @@ _SOURCE_TITLES = {
     **{
         f"gh-pages/MAM-with-doc/misc/{name}.html": ("Miqra al pi ha-Masora edition",)
         for name in (
-            "he_ws_intro_to_mam_gaya_text",
             "he_ws_intro_to_mam_gray_maqaf_1",
             "he_ws_intro_to_mam_pasleg",
         )
     },
-    "gh-pages/aleppo/missing_sections_torah.html": (
-        "Mavo le-Miqra ʿal pi ha-Masora, Pereq Gimel",
-    ),
     "gh-pages/aleppo/missing_sections_nakh.html": (
         "Mavo le-Miqra ʿal pi ha-Masora, Pereq Dalet",
     ),

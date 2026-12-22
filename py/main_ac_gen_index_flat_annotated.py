@@ -151,7 +151,7 @@ _BK39_OF_INDEX_BOOK = {
 # Each entry maps (leaf, "start"|"end") to True (whole) or False (partial).
 #
 # Sources:
-#   * gh-pages/aleppo/missing_sections_torah.html  — Torah gaps
+#   * gh-pages/mam-intro/ch3.html#foundations      — Torah gaps
 #   * gh-pages/aleppo/missing_sections_nakh.html   — Nakh gaps (incl. mgketer footnote)
 # ---------------------------------------------------------------------------
 _GAP_WHOLENESS = {
