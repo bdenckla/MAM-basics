@@ -142,15 +142,13 @@
       "crops": [
         "img/simanim-tanakh-jeremiah-22-23-C2-Je-0777-40535-1.png"
       ],
-      "comparison_crops": {
-        "koren": ["img/koren-jeremiah-22-23-C2-Je-395-margin-qere.png"]
-      },
       "notes": [
         {
-          "text": "The opening qere has pashta in MAM and the Simanim Tanakh, with a helper on shin in the Simanim Tanakh. Koren (p. 395) differs in the accent itself, with munaḥ on shin."
+          "text": "The Simanim Tanakh has a pashta helper on shin in the opening qere."
         }
       ],
-      "verse_href": "../MAM-with-doc/C2-Jeremiah.html#c22v23"
+      "verse_href": "../MAM-with-doc/C2-Jeremiah.html#c22v23",
+      "case": "jeremiah-22-23-opening-qere"
     },
     {
       "book": "Jeremiah",
@@ -307,15 +305,32 @@
       "crops": [
         "img/simanim-tanakh-ruth-2-9-E2-R-1228-43788-1.png"
       ],
-      "comparison_crops": {
-        "koren": ["img/koren-ruth-2-9-E2-R-158-second.png"]
-      },
       "notes": [
         {
-          "text": "At the second occurrence, after וצמת, the Simanim Tanakh has a pashta helper on lamed. MAM and Koren (p. 158) have a single pashta. In MAM’s prose verses, twelve other chanted words have a single pashta and a final syllable ending in two consonants with sheva. Koren has pashta in eleven of them, each with a helper, so Koren’s editors would likely consider the omission here an error. The first occurrence has munaḥ on lamed in all three sources."
+          "text": "At the second occurrence, after וְצָמִ֗ת, the Simanim Tanakh has a pashta helper on lamed. The first occurrence has munaḥ on lamed in MAM and both printed editions."
+        },
+        {
+          "text": "Compare the pashta helper in both printed editions at",
+          "href": "#ruth-3-7",
+          "label": "Ruth 3:7."
+        },
+        {
+          "text": "Koren has munaḥ on the opening qere at",
+          "href": "#jeremiah-22-23-opening-qere",
+          "label": "Jeremiah 22:23."
         }
       ],
-      "verse_href": "../MAM-with-doc/E2-Ruth.html#c2v9"
+      "verse_href": "../MAM-with-doc/E2-Ruth.html#c2v9",
+      "counterparts": {
+        "koren": {
+          "mark": "Single pashta, as in MAM",
+          "page": 158,
+          "scan": "E2-R-158.jpg",
+          "crops": [
+            "img/koren-ruth-2-9-E2-R-158-second.png"
+          ]
+        }
+      }
     },
     {
       "book": "Ruth",
@@ -335,7 +350,8 @@
           "text": "Kor and Sim have a pashta helper on yod within the final syllable. MAM indicates final stress with a single pashta."
         }
       ],
-      "verse_href": "../MAM-with-doc/E2-Ruth.html#c3v7"
+      "verse_href": "../MAM-with-doc/E2-Ruth.html#c3v7",
+      "case": "ruth-3-7"
     },
     {
       "book": "Numbers",

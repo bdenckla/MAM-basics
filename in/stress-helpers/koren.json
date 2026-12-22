@@ -105,10 +105,20 @@
       ],
       "notes": [
         {
-          "text": "Koren has the telisha gedolah helper on the final ḥet. This is almost certainly an error in Koren, since the helper belongs on the first letter of the stressed syllable. MAM and the Simanim Tanakh have the helper on qof, the first letter of the final syllable."
+          "text": "Koren has the telisha gedolah helper on ḥet. This is almost certainly an error in Koren, since the helper belongs on the first letter of the stressed syllable. MAM and the Simanim Tanakh have the helper on qof, the first letter of the final syllable. Both printed editions have a meteg on vav."
         }
       ],
-      "verse_href": "../MAM-with-doc/B1-Joshua.html#c24v3"
+      "verse_href": "../MAM-with-doc/B1-Joshua.html#c24v3",
+      "counterparts": {
+        "simanim-tanakh": {
+          "mark": "Same helper as MAM",
+          "page": 398,
+          "scan": "B1-Js-0398.jpg",
+          "crops": [
+            "img/simanim-tanakh-joshua-24-3-B1-Js-0398-counterpart.png"
+          ]
+        }
+      }
     },
     {
       "book": "Judges",
@@ -210,10 +220,13 @@
       ],
       "notes": [
         {
-          "text": "Koren also has a meteg on initial tav."
+          "text": "Koren also has a meteg on tav. The same difference occurs at",
+          "href": "#isaiah-47-5",
+          "label": "Isaiah 47:5."
         }
       ],
-      "verse_href": "../MAM-with-doc/C1-Isaiah.html#c47v1"
+      "verse_href": "../MAM-with-doc/C1-Isaiah.html#c47v1",
+      "case": "isaiah-47-1"
     },
     {
       "book": "Isaiah",
@@ -230,10 +243,13 @@
       ],
       "notes": [
         {
-          "text": "Koren also has a meteg on initial tav."
+          "text": "Koren also has a meteg on tav. The same difference occurs at",
+          "href": "#isaiah-47-1",
+          "label": "Isaiah 47:1."
         }
       ],
-      "verse_href": "../MAM-with-doc/C1-Isaiah.html#c47v5"
+      "verse_href": "../MAM-with-doc/C1-Isaiah.html#c47v5",
+      "case": "isaiah-47-5"
     },
     {
       "book": "Isaiah",
@@ -327,10 +343,14 @@
       ],
       "notes": [
         {
-          "text": "Koren has munaḥ on shin in both the opening ketiv in the text and the qere in the margin. MAM has a single pashta on the qere."
+          "text": "Koren has munaḥ on shin in both the opening ketiv in the body and the pointed qere in the margin. MAM’s qere has a single pashta."
         }
       ],
-      "verse_href": "../MAM-with-doc/C2-Jeremiah.html#c22v23"
+      "verse_href": "../MAM-with-doc/C2-Jeremiah.html#c22v23",
+      "case": "jeremiah-22-23-opening-qere",
+      "crop_labels": {
+        "img/koren-jeremiah-22-23-C2-Je-395-margin-qere.png": "Margin, pointed qere"
+      }
     },
     {
       "book": "Jeremiah",
@@ -468,6 +488,7 @@
       "page": 473,
       "scan": "C3-Ee-473.jpg",
       "crops": [
+        "img/koren-ezekiel-16-43-C3-Ee-473-body.png",
         "img/koren-ezekiel-16-43-C3-Ee-473-41717-1.png"
       ],
       "notes": [
@@ -475,10 +496,14 @@
           "text": "Kor and Sim have a pashta helper on kaf within the final syllable. MAM indicates final stress with a single pashta."
         },
         {
-          "text": "Koren has this form in its pointed margin qere."
+          "text": "Koren’s body has לֹֽא and the maqaf before the ketiv זכרתי. Koren’s pointed qere is in the margin. The displayed compound takes the preceding atom and maqaf from the body and the pointed qere from the margin."
         }
       ],
-      "verse_href": "../MAM-with-doc/C3-Ezekiel.html#c16v43"
+      "verse_href": "../MAM-with-doc/C3-Ezekiel.html#c16v43",
+      "crop_labels": {
+        "img/koren-ezekiel-16-43-C3-Ee-473-body.png": "Body, preceding atom and maqaf",
+        "img/koren-ezekiel-16-43-C3-Ee-473-41717-1.png": "Margin, pointed qere"
+      }
     },
     {
       "book": "Ezekiel",
@@ -597,10 +622,20 @@
       ],
       "notes": [
         {
-          "text": "Koren puts the pashta helper on shin. MAM and the Simanim Tanakh put it on lamed."
+          "text": "Koren has the pashta helper on shin. MAM and the Simanim Tanakh have it on the second lamed. Both printed editions have a meteg on resh."
         }
       ],
-      "verse_href": "../MAM-with-doc/CK-Zechariah.html#c1v16"
+      "verse_href": "../MAM-with-doc/CK-Zechariah.html#c1v16",
+      "counterparts": {
+        "simanim-tanakh": {
+          "mark": "Same helper as MAM",
+          "page": 975,
+          "scan": "CK-Zc-0975.jpg",
+          "crops": [
+            "img/simanim-tanakh-zechariah-1-16-CK-Zc-0975-counterpart.png"
+          ]
+        }
+      }
     },
     {
       "book": "Ruth",
@@ -620,7 +655,8 @@
           "text": "Kor and Sim have a pashta helper on yod within the final syllable. MAM indicates final stress with a single pashta."
         }
       ],
-      "verse_href": "../MAM-with-doc/E2-Ruth.html#c3v7"
+      "verse_href": "../MAM-with-doc/E2-Ruth.html#c3v7",
+      "case": "ruth-3-7"
     },
     {
       "book": "Esther",
@@ -637,11 +673,23 @@
       ],
       "notes": [
         {
-          "text": "MAM’s note reports the doubled telisha gedolah for Koren and the Simanim Tanakh. The scanned Koren copy has the doubled form. The scanned Simanim Tanakh has revia, in agreement with MAM.",
-          "href": "../MAM-with-doc/E5-Esther.html#c6v1"
+          "text": "MAM’s note gives a single telisha gedolah for the printed tradition and attributes the doubled telisha gedolah to Koren and “Simanim”. The Koren copy shown here has the doubled telisha gedolah. The Elḥanan Yosef Simanim Tanakh shown here has revia.",
+          "href": "../MAM-with-doc/E5-Esther.html#c6v1",
+          "label": "Esther 6:1 in MAM-with-doc",
+          "disclosure": "MAM documentation note"
         }
       ],
-      "verse_href": "../MAM-with-doc/E5-Esther.html#c6v1"
+      "verse_href": "../MAM-with-doc/E5-Esther.html#c6v1",
+      "counterparts": {
+        "simanim-tanakh": {
+          "mark": "Revia, as in MAM",
+          "page": 1268,
+          "scan": "E5-Es-1268.jpg",
+          "crops": [
+            "img/simanim-tanakh-esther-6-1-E5-Es-1268-counterpart.png"
+          ]
+        }
+      }
     },
     {
       "book": "Nehemiah",
@@ -1297,21 +1345,26 @@
       "chapter": 31,
       "verse": 12,
       "atom": 14,
-      "mam": "בְּכֹל֙",
-      "printed": "בְּכׇל־",
+      "mam": "בְּכֹל֙ אֲפִיקֵ֣י",
+      "printed": "בְּכׇל־אֲפִיקֵ֣י",
       "category": "different-accent",
       "batch": 2,
       "page": 498,
       "scan": "C3-Ee-498.jpg",
       "crops": [
-        "img/koren-ezekiel-31-12-C3-Ee-498-a14-1.png"
+        "img/koren-ezekiel-31-12-C3-Ee-498-a14-1.png",
+        "img/koren-ezekiel-31-12-C3-Ee-498-next-line.png"
       ],
       "notes": [
         {
-          "text": "Koren has a maqaf to אפיקי where MAM has pashta."
+          "text": "Koren has a maqaf at the end of the line, and the joined atom begins the next line. MAM has pashta at the same boundary."
         }
       ],
-      "verse_href": "../MAM-with-doc/C3-Ezekiel.html#c31v12"
+      "verse_href": "../MAM-with-doc/C3-Ezekiel.html#c31v12",
+      "crop_labels": {
+        "img/koren-ezekiel-31-12-C3-Ee-498-a14-1.png": "End of line",
+        "img/koren-ezekiel-31-12-C3-Ee-498-next-line.png": "Start of next line"
+      }
     },
     {
       "book": "Hosea",

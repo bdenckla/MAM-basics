@@ -254,7 +254,7 @@ _ROMANIZATIONS_K = [
     "ben_yomo",
     "galgal",
     "ole_veyored",
-    "iluy",
+    "illuy",
     "zaqef_qatan",
     "mahapa9",
     "maqaf",
