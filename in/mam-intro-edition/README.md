@@ -11,7 +11,7 @@ English abstracts side by side, from the two mirrors, as `py/mam_intro/abstract.
 [`doc/PLAN-english-intro.md`](../../doc/PLAN-english-intro.md)
 records Ben's decisions on the edition, of 2026-12-22, and
 [`doc/english-translation-decisions.md`](../../doc/english-translation-decisions.md) his policies for
-its terms, sigla, abbreviations and references to verses. The edition has Chapters 3, 4 and 5 so far. Its text is in three places:
+its terms, sigla, abbreviations and references to verses. The edition has Chapters 1, 3, 4 and 5 so far. Its text is in three places:
 
 | Files | What they hold | Who changes them |
 |---|---|---|
@@ -20,8 +20,7 @@ its terms, sigla, abbreviations and references to verses. The edition has Chapte
 | [`in/mam-ws-intro/`](../mam-ws-intro/README.md) | the mirror, which has the current Hebrew | the refresh from Hebrew Wikisource |
 
 In both folders here, a file is a whole chapter, or holds only the passages of a chapter that
-others show. `ch3.mediawiki`, `ch4.mediawiki` and `ch5.mediawiki` are whole. The two folders must
-have the same files.
+others show. All that are here now are whole chapters. The two folders must have the same files.
 
 `hebrew-followed/` copies the mirror's bytes, so, like the mirror, it is exempt from the rule of MAM's
 mark order, and its line-final blanks stay. Never repair or normalize it.

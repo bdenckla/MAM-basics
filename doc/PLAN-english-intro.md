@@ -94,6 +94,8 @@ time the same day. His whole message:
 
    > all the translation sessions should feel free to create github issues ultimately intended for avi but not yet assigned to avi. I.e. no draft or approval process needed. Or rather, my final assigning of avi will constitute approval, i.e. i'll do any desired editing before assigning.
 
+   Chapter 1's issue is [MAM-basics#408](https://github.com/bdenckla/MAM-basics/issues/408).
+
 Later on 2026-12-22 Ben gave his first input on Chapter 4. Two of its four points are policies for the
 translations, on gershayim and on abbreviated references, and
 [english-translation-decisions.md](english-translation-decisions.md) records them. The other two are
@@ -213,7 +215,9 @@ The sizes come from a count of unpointed Hebrew words by pattern, and are rough.
    change the parser at once. The page's list of signs, which describes Chapter 4's notation, is part of
    that work. Drafting can begin before it is done, but a page cannot be generated.
 2. **Then the chapters, at the same time.** Each belongs to one session at a time, except that Chapter 2
-   is long enough for two, each with its own run of sections. Chapter 1 starts with the others, though Avi
+   is long enough for two, each with its own run of sections. The mistakes, questions and slips that the
+   second half's session found in its Hebrew are in
+   [MAM-basics#411](https://github.com/bdenckla/MAM-basics/issues/411). Chapter 1 starts with the others, though Avi
    is still revising it. Ben, 2026-12-22:
 
    > Don't delay work on chapter 1; we have to just go with what we have and incur the cost of updates as they come in (or batched up)
