@@ -33,7 +33,7 @@
 #     something to check.  The parser drops bracketed asides.
 #
 # Shorthand: etn etnaxta / zaq zaqef qatan / tip tipexa / rev revia / pash pashta / yet yetiv /
-# tev tevir / ger geresh / ger2 gershayim / tg telisha gedola / tq telisha qetana / mun munax /
+# tev tevir / ger geresh / ger2 gershayim / tg telisha gedolah / tq telisha qetannah / mun munax /
 # mun_leg munax legarmeh / mah mahapakh / mer merkha / dar darga / qad qadma /
 # silsof silluq + sof pasuq.
 

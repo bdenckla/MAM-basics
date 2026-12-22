@@ -140,7 +140,7 @@ _ACCENT_NAMES = {
     ha.QOM: "qadma",
     ha.DAR: "darga",
     ha.TIP: "tipeḥa",
-    ha.TEL_Q: "telisha qetanah",
+    ha.TEL_Q: "telisha qetannah",
     ha.TEL_G: "telisha gedolah",
     ha.ATN: "etnaḥta",
     ha.ATN_H: "atnaḥ hafukh",

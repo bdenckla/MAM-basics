@@ -36,7 +36,7 @@ _SHORT_NAMES = {
     ha.GER_M: "geresh-muqdam",  # 059d
     ha.GER_2: "gershayim",  # 059e
     "\N{HEBREW ACCENT QARNEY PARA}": "qarney-para",  # 059f
-    ha.TEL_G: "telisha-gedola",  # 05a0
+    ha.TEL_G: "telisha-gedolah",  # 05a0
     "\N{HEBREW ACCENT PAZER}": "pazer",  # 05a1
     ha.ATN_H: "atnaḥ-hafukh",  # 05a2
     ha.MUN: "munaḥ",  # 05a3
@@ -45,7 +45,7 @@ _SHORT_NAMES = {
     "\N{HEBREW ACCENT MERKHA KEFULA}": "merkha-kefula",  # 05a6
     "\N{HEBREW ACCENT DARGA}": "darga",  # 05a7
     "\N{HEBREW ACCENT QADMA}": "qadma",  # 05a8
-    "\N{HEBREW ACCENT TELISHA QETANA}": "telisha-qetana",  # 05a9
+    "\N{HEBREW ACCENT TELISHA QETANA}": "telisha-qetannah",  # 05a9
     ha.YBY: "yeraḥ-ben-yomo",  # 05aa
     ha.OLE: "oleh",  # 05ab
     "\N{HEBREW ACCENT ILUY}": "illuy",  # 05ac

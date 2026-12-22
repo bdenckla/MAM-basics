@@ -2,7 +2,7 @@ pashta atoms with a stress helper: extant 2488, lost 1336, total 3824
   of those, with the stress helper on the second-to-last letter: extant 135, lost 62, total 197
 segolta atoms with a stress helper: extant 81, lost 89, total 170
 telisha gedolah atoms with a stress helper: extant 627, lost 376, total 1003
-telisha qetanah atoms with a stress helper: extant 230, lost 106, total 336
+telisha qetannah atoms with a stress helper: extant 230, lost 106, total 336
 zarqa atoms with a stress helper, Unicode ZARQA with Unicode ZINOR: extant 119, lost 64, total 183
 notes whose agreeing clause speaks of a doubled accent: 18
   Genesis 48:7, lost: =ל,ש1 (טעם כפול בכתב־היד)

@@ -181,7 +181,7 @@ def _verse_record(
 
     # Prose lexical layer (divergence from the goerwitz C oracle): an alphabet /
     # word-placement error -- an unpaired stress-helper, a same-letter accent pair, a
-    # misplaced telisha qetanna, or a chanted word with no accent (full enumeration in
+    # misplaced telisha qetannah, or a chanted word with no accent (full enumeration in
     # lexical_validation.lexical_ungrammatical).  Flag it uniformly with a fixed ERROR tree
     # and skip the grammar entirely -- the context need not be parsed, and all such verses
     # read identically.

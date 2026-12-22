@@ -1,6 +1,6 @@
 """The "Masoretically-blessed oddities" section of the "almost errors" page.
 
-One ``*_section`` function per exhibit, in document order.  The telisha gedola and
+One ``*_section`` function per exhibit, in document order.  The telisha gedolah and
 Ezekiel 20:31 exhibits are backed by live trees and verdicts from
 ``almost_errors_trees``; the Psalms 17:14 double tsinnor is not (see
 ``double_tsinnor_section``) and links out to its standalone deep-dive page.
@@ -47,12 +47,12 @@ _TELG_MODES = (
 # qadma-then-mahapakh sequence.
 #
 # The reason is the *three*-servus context, which is easy to miss.  This pashta (on the
-# following word גִּלּוּלֵיכֶם) is served by three conjunctives: a telisha qetanna on the
+# following word גִּלּוּלֵיכֶם) is served by three conjunctives: a telisha qetannah on the
 # preceding word אַתֶּם, then the qadma and mahapakh that share ek20:31's alef.  Every
-# pashta_phrase rule for a telisha-qetanna-headed chain puts QADMA directly after the
+# pashta_phrase rule for a telisha-qetannah-headed chain puts QADMA directly after the
 # TELISHAQETANNA -- TELISHAQETANNA QADMA MAHAPAKH PASHTA, or its one-token analogue
 # TELISHAQETANNA MAHAPAKHQADMA PASHTA -- because the masoretic rule is that a telisha
-# qetanna is *always* followed by qadma (Yeivin #246).  So here qadma is an obligatory
+# qetannah is *always* followed by qadma (Yeivin #246).  So here qadma is an obligatory
 # bridge, not an optional accent:
 #   fused          TELISHAQETANNA MAHAPAKHQADMA PASHTA  -> clean
 #   seq_qadma_mah  TELISHAQETANNA QADMA MAHAPAKH PASHTA -> clean (same reading, two letters)
@@ -61,7 +61,7 @@ _TELG_MODES = (
 #   seq_mah_qadma  TELISHAQETANNA MAHAPAKH QADMA PASHTA -> wrong order
 # A *bare* MAHAPAKH PASHTA rule does exist (a one-servus pashta), so dropping the qadma
 # would parse if this pashta stood alone -- but it never does here, because the telisha
-# qetanna makes the chain three deep.  The verdict table makes the clean/ERROR split
+# qetannah makes the chain three deep.  The verdict table makes the clean/ERROR split
 # visible.
 _EK_MODES = (
     ("fused", "fuse into one mahapakh!qadma token (what the checker does)"),
@@ -127,7 +127,7 @@ def oddities_intro() -> tuple[object, ...]:
             " checker accepts them; its only real decision is one of representation —"
             " whether to keep both accents as a sequence, fuse a pair into one token,"
             " carry a single accent, or collapse a repeated divider to one — and, as the"
-            " telisha gedola exhibit shows, that decision is (for the multi-accent cases)"
+            " telisha gedolah exhibit shows, that decision is (for the multi-accent cases)"
             " a choice among readings that all parse cleanly."
         ),
     )
@@ -149,7 +149,7 @@ _SEE = (
     ".)",
 )
 _TELG_PARA_1_CONTENTS = (
-    "Five WLC chanted words carry both a “telg” (telisha gedola) and a “gerstar” (a geresh or gershayim)."
+    "Five WLC chanted words carry both a “telg” (telisha gedolah) and a “gerstar” (a geresh or gershayim)."
     #
     " (In 2K17:13, the geresh results from our charitable interpretation of a geresh muqdam.)"
     #
@@ -195,7 +195,7 @@ _TELG_PARA_3_CONTENTS = (
 )
 _TELG_PARA_3B_CONTENTS = (
     "In the two cross-letter words the telg leads instead — but there, too, that is simply the manuscript order."
-    " The telisha gedola is prepositive and is written at the front of its chanted word wherever it is chanted, ahead of"
+    " The telisha gedolah is prepositive and is written at the front of its chanted word wherever it is chanted, ahead of"
     " the later letter that carries the gerstar, so the telg-first order is forced by prepositivity rather than"
     " chosen by the checker. Either way, same-letter or cross, the checker preserves the order it finds."
 )
@@ -226,7 +226,7 @@ _TELG_PARA_5_CONTENTS = (
 
 def telg_section(index, parser, has_legarmeh: HasLegarmeh) -> tuple[object, ...]:
     items: list[object] = [
-        H.heading_level_3("telisha gedola + geresh/gershayim (five chanted words)"),
+        H.heading_level_3("telisha gedolah + geresh/gershayim (five chanted words)"),
         H.para(_TELG_PARA_1_CONTENTS),
         H.para(_TELG_PARA_2_CONTENTS),
         H.para(_TELG_PARA_3_CONTENTS),
@@ -426,7 +426,7 @@ def ek2031_section(index, parser, has_legarmeh: HasLegarmeh) -> tuple[object, ..
             (
                 "Why the other three readings fail is worth spelling out, because it is"
                 " not merely that “a chanted word needs an accent.” The pashta here is served by"
-                " three conjunctives: a “telq” (telisha qetanna) on the preceding chanted word ",
+                " three conjunctives: a “telq” (telisha qetannah) on the preceding chanted word ",
                 hbo("אַתֶּם"),
                 ", then the qadma and mahapakh sharing this chanted word’s alef. Once a"
                 " telq heads the chain, the grammar admits only ",

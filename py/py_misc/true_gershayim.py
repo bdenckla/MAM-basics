@@ -33,7 +33,7 @@ _Q2_STRS = (
     'קמ"ץ',  # qamats?
     'מ"מ',  # Mechon Mamre
     'אמ"ת',  # Emet (EMT)
-    'מ"ק',  # Masorah qetanah
+    'מ"ק',  # Masorah qetannah
     'כתי"ל',  # MSL (Manuscript L)
     'כתי"א',  # MSA (Manuscript A)
     'כתי"ת',  # MST (Manuscript T[av])

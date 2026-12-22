@@ -37,8 +37,8 @@ narrow-sense paseq **hollow** and leaves the **solid** bar to legarmeh, througho
 `pasoleg_kinds: distinguished` is documentary for this edition rather than inferred, and a stroke
 must be looked at, not merely noticed.
 
-**A doubled accent is one accent (ma'ala 11).** Zarqa, segolta, telisha gedola and telisha
-qetana sit at a fixed edge of the word rather than on its stressed syllable; this edition prints
+**A doubled accent is one accent (ma'ala 11).** Zarqa, segolta, telisha gedolah and telisha
+qetannah sit at a fixed edge of the word rather than on its stressed syllable; this edition prints
 a second copy of the glyph on the stress. Two glyphs, one accent, one token. Counting the copy
 would inflate a transcription's token count against the reference stream.
 
@@ -125,7 +125,7 @@ letter's height. This is why accents on the page are legible enough to transcrib
 why a crop that clips a millimetre of the line above or below loses real information.
 
 **11. הטעמה כפולה** (pp. כג-כד). The four accents that sit at a fixed edge of the word rather
-than on its stressed syllable — zarqa, segolta, telisha gedola, telisha qetana — are printed
+than on its stressed syllable — zarqa, segolta, telisha gedolah, telisha qetannah — are printed
 twice, the extra copy marking the stress. Illustrated with Judges 18:19 ויאמרו לו החרש. The
 following case, נסוג אחור, is handled the same way. **Both glyphs together are one accent.**
 

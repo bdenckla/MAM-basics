@@ -248,7 +248,7 @@ _ROMANIZATIONS_K = [
     "revia_mugrash",
     "segolta",
     "telisha_gedolah",
-    "telisha_qetana",
+    "telisha_qetannah",
     "yerax_ben_yomo",
     "yerax",
     "ben_yomo",

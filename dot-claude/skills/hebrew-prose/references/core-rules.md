@@ -50,7 +50,7 @@ loose. The systems themselves are "the prose system" / "the poetic system." Quot
 
 **An accent and its stress helper are not two accents — least of all the zarqa's.** Six accents
 can need a **stress helper**, a second copy that marks the stress the accent itself does not:
-segol, pashta, zarqa/tsinnor, telisha qetanah, telisha gedolah, deḥi. For five of the six the
+segol, pashta, zarqa/tsinnor, telisha qetannah, telisha gedolah, deḥi. For five of the six the
 helper shares its accent's codepoint, so it never looks like a pair. **The zarqa is the sole
 exception**, and only because Unicode's two names are misleading: U+0598 "HEBREW ACCENT ZARQA" is
 the helper, and U+05AE "HEBREW ACCENT ZINOR" is the zarqa. So a **prose** chanted word with U+0598

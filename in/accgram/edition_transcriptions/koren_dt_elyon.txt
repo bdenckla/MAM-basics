@@ -24,13 +24,13 @@
 # matching the reference -- so the ובנך split is a fact about Koren's Exodus page, not a house
 # habit:
 #   * לא יהיה לך (5:7): Koren has לֹ֣א־יִֽהְיֶ֣ה לְךָ֩ -- a maqaf joining לא to יהיה, a munax on each of
-#     those two atoms, then a space and לך with telisha qetana.  ws/dt/elyon/printed has לא
-#     (munax) and the compound יהיה־לך (telisha qetana), with no accent on יהיה.  So Koren
+#     those two atoms, then a space and לך with telisha qetannah.  ws/dt/elyon/printed has לא
+#     (munax) and the compound יהיה־לך (telisha qetannah), with no accent on יהיה.  So Koren
 #     separates יהיה from לך here as on its Exodus page, though into two chanted words rather
 #     than three.  No strand has what this page has.  Only the four elyon strands have the
 #     compound יהיה־לך, and none of them splits it.  The four taxton strands have this page's
 #     grouping -- לא־יהיה, then לך alone -- but with a merkha on יהיה and a tevir on לך,
-#     where this page has the elyon's munax on לא and telisha qetana on לך, and a munax on יהיה
+#     where this page has the elyon's munax on לא and telisha qetannah on לך, and a munax on יהיה
 #     that no strand has.
 #   * אַתָּה וּבִנְךָ־וּבִתֶּךָ (Shabbat): Koren joins ובנך־ובתך (munax), as ws/dt/elyon/printed has it.
 #     Note the corroboration is REVERSED from Exodus: there the two ex/taxton strands split ובנך,
@@ -114,7 +114,7 @@
 #     after the token it follows.  The parser drops bracketed asides.
 #
 # Shorthand: etn etnaxta / zaq zaqef qatan / tip tipexa / rev revia / zar zarqa / pash pashta /
-# yet yetiv / tev tevir / ger geresh / ger2 gershayim / tg telisha gedola / tq telisha qetana /
+# yet yetiv / tev tevir / ger geresh / ger2 gershayim / tg telisha gedolah / tq telisha qetannah /
 # paz pazer / seg segolta / mun munax / mah mahapakh / mer merkha / dar darga / qad qadma /
 # silsof silluq + sof pasuq.
 

@@ -59,8 +59,8 @@ def geresh_muqdam_section() -> tuple[object, ...]:
                 "The two verses differ in what happens next. In Lev. 1:3 the"
                 " geresh muqdam stands alone, so the charity is the whole story. In 2"
                 " Kings 17:13 the converted geresh then sits on a chanted word that also carries"
-                " a telisha gedola — so once the charity has run, what remains is one of"
-                " the telisha gedola + geresh oddities below (the only one of those five"
+                " a telisha gedolah — so once the charity has run, what remains is one of"
+                " the telisha gedolah + geresh oddities below (the only one of those five"
                 " whose geresh reaches the checker by way of a charity).",
             )
         ),

@@ -110,7 +110,7 @@ _PAGE_SECTIONS = {
 # tradition" gets the hover of mb_misc/printed_tradition.py.
 _ABBREVIATION_RE = re.compile(r"(?<!\w)(KorSim|Kor|Sim)(?!\w)")
 DEFAULT_SIZE = 30
-_TELISHA_QETANNA = "telisha qetanna"
+_TELISHA_QETANNA = "telisha qetannah"
 _ZARQA = "zarqa"
 _ACCENT_NAME_RE = re.compile(
     r"(?<!\w)("

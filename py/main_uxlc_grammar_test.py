@@ -38,7 +38,7 @@ can evaluate, we:
      written twice in the manuscript (graphical edge mark + inner stress-helper/yated) is
      fused/de-duped by the real `uni_to_marks` pipeline but not by our name->mark
      synthesis, so such a case is marked unreliable and excluded (e.g. Josh 2:3.7's
-     doubled telisha gedola).
+     doubled telisha gedolah).
   4. If validated, synthesize the UXLC reading from `changeuni`, splice it into the
      verse body, and re-run the existing checker on both the original (WLC) and edited
      (UXLC) verse.  The UXLC word's own maqaf decides what follows it (`splice_atoms`),
@@ -104,8 +104,8 @@ NAME2MARK = {
     "geresh-muqdam": am.GERESH_MUQDAM,
     "gereshayim": am.GERSHAYIM,
     "gershayim": am.GERSHAYIM,
-    "telisha-gedola": am.TELISHA_GEDOLA,
-    "telisha-qetana": am.TELISHA_QETANA,
+    "telisha-gedola": am.TELISHA_GEDOLA,  # translit-ok: UXLC name
+    "telisha-qetana": am.TELISHA_QETANA,  # translit-ok: UXLC name
     "pazer": am.PAZER,
     "munah": am.MUNAX,  # translit-ok: UXLC name
     "mahapakh": am.MAHAPAKH,

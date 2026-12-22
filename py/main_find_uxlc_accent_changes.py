@@ -59,8 +59,8 @@ ACC = {
     "geresh-muqdam",
     "gereshayim",
     "gershayim",
-    "telisha-gedola",
-    "telisha-qetana",
+    "telisha-gedola",  # translit-ok: UXLC name
+    "telisha-qetana",  # translit-ok: UXLC name
     "pazer",
     "munah",  # translit-ok: UXLC accent names
     "mahapakh",  # translit-ok: UXLC accent names

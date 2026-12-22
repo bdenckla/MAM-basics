@@ -166,7 +166,7 @@ grammatical category.
 *"they are absolutely not two separate accents; this is just a result of unicode naming and
 annotation confusion … they are an accent and its stress helper, just like the telishas."*
 
-Six accents can need a **stress helper**: *segol*, *pashta*, *zarqa*/*tsinnor*, *telisha qetanna*,
+Six accents can need a **stress helper**: *segol*, *pashta*, *zarqa*/*tsinnor*, *telisha qetannah*,
 *telisha gedolah*, *deḥi*. Each is prepositive or postpositive — it docks at an edge of its chanted
 word, so it does not itself say where the stress falls. The helper is a second copy of the same
 accent placed on the first letter of the stressed syllable. About 7,800 words in the Hebrew Bible
@@ -176,7 +176,7 @@ helpers infrequently or not at all outside *pashta*; reader-friendly editions of
 centuries (Heidenheim 1818, Baer 1869) use them consistently.
 
 **An accent and its helper share a codepoint — except for the zarqa.** A helped *pashta*, *telisha
-gedolah* or *telisha qetanna* is one codepoint written twice, so nothing about it looks like a
+gedolah* or *telisha qetannah* is one codepoint written twice, so nothing about it looks like a
 pair. Ben's term for that is **self-help**. The zarqa is the sole exception, and only for an
 encoding reason:
 
@@ -470,7 +470,7 @@ the publisher's title the same day, without the quotation marks around Haketer, 
 own headings drop: *"I concur with all 3 of your recommendations."* A title keeps its own
 spelling, so its k stands beside his preference for q under “Transliteration (accgram)” below.
 Changed on adoption, 2026-11-18: the live text of the pages the printed-tradition sweep had
-touched, which are MAM-with-doc's FOI page for deḥi with a stress meteg, accgram's telisha gedola
+touched, which are MAM-with-doc's FOI page for deḥi with a stress meteg, accgram's telisha gedolah
 and Psalms 17:14 notes, `doc/sigil-decoding.md`, `doc/near-aleppo-avi-ketiv-investigation.html`
 and the intro-doc audit's translations. Other live spellings change when their text is next
 touched; dated records, receipts and executed plans keep their words.
@@ -562,8 +562,8 @@ Rabbinic Bible", the "Received Edition"; neither source has a phrase like "the p
   with all 3 of your recommendations."*). MAM-basics' `py/mb_misc/printed_tradition.py` defines it,
   as `HOVER`, `CLASS` and `STYLE`, and wraps each occurrence with `explain()` for an element tree
   or `explain_html()` for HTML built as a string. A page's own definition of the term, such as the
-  key of sigils on the telisha gedola notes, takes none. Eight pages gained it that day:
-  MAM-with-doc's FOI page for deḥi with a stress meteg, accgram's telisha gedola and Psalms 17:14
+  key of sigils on the telisha gedolah notes, takes none. Eight pages gained it that day:
+  MAM-with-doc's FOI page for deḥi with a stress meteg, accgram's telisha gedolah and Psalms 17:14
   notes, near-Aleppo's choices, Daniel, Genesis 43:28 and Avi-ketiv investigation pages, and the
   intro-doc audit's review. Near-Aleppo's FOI page of qere without ketiv, whose translation of
   MAM's note at Jeremiah 31:37 already said "the printed tradition", gained it on 2026-11-19,
@@ -989,7 +989,7 @@ Ben's choice, 2026-11-14: romanize MAM's פשוטה, the name of Genesis 35:22's
 strand, as `peshutah`, rather than `pashut` or `pashutah`. MAM's column heading הטעמה "פשוטה"
 makes the name a feminine adjective, so it keeps the final `-ah`, as `midrashit` keeps the
 ending of הטעמה "מדרשית"; and its first syllable has the feminine's shewa, as in `setumah`,
-`qetanah` and `gedolah`. CLC's and accgram's visible labels keep the romanization rather than
+`qetannah` and `gedolah`. CLC's and accgram's visible labels keep the romanization rather than
 Hebrew letters (Ben, the same day).
 
 Ben's choice, 2026-11-18: transliterate qof as `q`, as in "Miqraot Gedolot", rather than "Mikraot

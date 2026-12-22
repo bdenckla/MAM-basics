@@ -53,7 +53,7 @@ _JE_1003_03 = "Finally, it should be noted that the mark preceding this chanted 
 
 
 _JE_4417_01 = (
-    "A telisha qetanna is a postpositive accent: it belongs on the final letter of its"
+    "A telisha qetannah is a postpositive accent: it belongs on the final letter of its"
     " chanted word. Here, though, it sits on the first letter, the kaf of כִּי, with nothing on the"
     " final yod. Because the grammar checker reads the Unicode-converted source, this"
     " misplacement of the mark is the only defect it can see."
@@ -72,10 +72,10 @@ _JE_4417_02 = (
 
 _JE_4417_03 = (
     "In the Michigan-Claremont source the defect is actually compound. The mark is coded"
-    " 24 — the medial telisha qetanna, properly a stress helper to a following 04 — rather"
-    " than 04, the real, postpositive telisha qetanna; and it is written one letter too"
+    " 24 — the medial telisha qetannah, properly a stress helper to a following 04 — rather"
+    " than 04, the real, postpositive telisha qetannah; and it is written one letter too"
     " early, on the kaf rather than the yod. The Unicode conversion erases the 24-versus-04"
-    " distinction (both become the single telisha-qetanna codepoint), so only the"
+    " distinction (both become the single telisha-qetannah codepoint), so only the"
     " misplacement survives for the checker; but the M-C also carries the additional coding"
     " error of a 24 stress helper with no 04 for it to help. An argument runs the other way,"
     " though: given that the mark is misplaced onto a nonfinal letter, coding it 04 there"
@@ -86,9 +86,9 @@ _JE_4417_03 = (
 
 
 _JE_4417_04 = (
-    "The UXLC change linked above moves the telisha qetanna forward one letter, from the kaf"
-    " to the yod, leaving a normal postpositive telisha qetanna on כִּי’s final letter. Being"
-    " Unicode rather than M-C, UXLC has only the one telisha-qetanna codepoint to begin with,"
+    "The UXLC change linked above moves the telisha qetannah forward one letter, from the kaf"
+    " to the yod, leaving a normal postpositive telisha qetannah on כִּי’s final letter. Being"
+    " Unicode rather than M-C, UXLC has only the one telisha-qetannah codepoint to begin with,"
     " so there is no 24-versus-04 distinction for it to recode; relocating the mark is the"
     " whole of the fix."
 )
@@ -236,8 +236,8 @@ BY_REF: dict[str, dict[str, object]] = {
             [
                 "Compare ",
                 wlc_utils_html.anchor("je 44:17", {"href": "#obje44v17"}),
-                ", another unpaired stress helper — there a telisha qetanna helper (M-C 24)"
-                " sitting on the syllable where the real (postpositive) telisha qetanna belongs. There too the"
+                ", another unpaired stress helper — there a telisha qetannah helper (M-C 24)"
+                " sitting on the syllable where the real (postpositive) telisha qetannah belongs. There too the"
                 " chanted word is finally stressed (a single-syllable one like כי counts as finally"
                 " stressed) and so needs no stress helper at all: the cure is to move the mark"
                 " onto that chanted word’s final letter, where it becomes the real postpositive accent,"
@@ -248,7 +248,7 @@ BY_REF: dict[str, dict[str, object]] = {
     "je 44:17": {
         "st-source": "tbd",
         "st-summary": (
-            "A telisha qetanna is placed on a non-final letter rather than on its chanted word’s"
+            "A telisha qetannah is placed on a non-final letter rather than on its chanted word’s"
             " final letter."
         ),
         "wlc_focus": "כ֩י",

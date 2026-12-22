@@ -17,7 +17,7 @@
 # THE TWO DIVERGENCES, each adjudicated by re-reading the page:
 #   * אַתָּה וּבִנְךָ וּבִתֶּךָ (Shabbat, p. 84 line 6): SimTiq prints NO maqaf after ובנך and accents
 #     it munax, so it sets as two chanted words what ws/ex/elyon/printed joins under the single
-#     telisha gedola of ובנך־ובתך (where ובנך takes a meteg and no accent).  Corroborated twice
+#     telisha gedolah of ובנך־ובתך (where ובנך takes a meteg and no accent).  Corroborated twice
 #     over: the two ex/taxton strands separate ובנך with a munax too, and koren_ex_elyon -- an
 #     independently transcribed elyon edition -- splits the identical compound.
 #   * לֹא־תַחְמֹד (tenth commandment; the word ends p. 84 line 15, though transcription_check
@@ -80,7 +80,7 @@
 #     accent, written "mun_leg" -- one token, not an aside.
 #
 # Shorthand: etn etnaxta / zaq zaqef qatan / tip tipexa / rev revia / zar zarqa / pash pashta /
-# yet yetiv / tev tevir / ger geresh / ger2 gershayim / tg telisha gedola / tq telisha qetana /
+# yet yetiv / tev tevir / ger geresh / ger2 gershayim / tg telisha gedolah / tq telisha qetannah /
 # paz pazer / seg segolta / mun munax / mun_leg munax legarmeh / mah mahapakh / mer merkha /
 # dar darga / qad qadma / silsof silluq + sof pasuq.
 

@@ -655,7 +655,7 @@ def _stress(numbers):
         for accent in (
             "pashta",
             "segolta",
-            "telisha qetanah",
+            "telisha qetannah",
             "telisha gedolah",
             "zarqa",
         )
@@ -681,7 +681,7 @@ def _stress(numbers):
             ),
         ],
     ]
-    for accent in ("segolta", "telisha qetanah", "telisha gedolah", "zarqa"):
+    for accent in ("segolta", "telisha qetannah", "telisha gedolah", "zarqa"):
         rows.append(
             [
                 accent,

@@ -593,7 +593,7 @@ BREUER_NAMED_SEQUENCES: frozenset[str] = frozenset(
 # THE FIVE TELISHA-GEDOLA WORDS ARE DELIBERATELY NOT NAMED HERE.  Phase 4 of the plan asked
 # whether they should be, "so that the whole whitelist reads out of one place", and settled it no
 # on 2026-08-17.  They are the words ``lexical_validation``'s ``_WHITELISTED_SAME_LETTER`` spares
-# -- a telisha gedola and a geresh-family mark on ONE letter -- and an entry here would put one
+# -- a telisha gedolah and a geresh-family mark on ONE letter -- and an entry here would put one
 # rule in two places rather than the whole whitelist in one.  Four measurements say so, each
 # taken 2026-08-17 and each re-derivable by running ``survey-chanted-word-accents`` and reading
 # the three corpora's occurrences:

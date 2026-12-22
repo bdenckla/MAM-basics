@@ -320,7 +320,7 @@ $dis_stress_helper_dexi
     the other prepositive accent with a stress helper:
     it draws every $telisha_gedolah that is not on the first letter of an atom
     as a stress helper centered over the letter.
-    Though $pashta, $segolta, $telisha_qetana &amp; $tsinnor are postpositive,
+    Though $pashta, $segolta, $telisha_qetannah &amp; $tsinnor are postpositive,
     so the logic for them is not exactly the same,
     $Taamey_D uses analogous logic for them:
     it draws every one of them that is not on the last letter of an atom

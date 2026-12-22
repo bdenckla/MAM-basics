@@ -125,7 +125,7 @@
 #     "mun_leg" -- one token, not an aside.
 #
 # Shorthand: etn etnaxta / zaq zaqef qatan / tip tipexa / rev revia / zar zarqa / pash pashta /
-# yet yetiv / tev tevir / ger geresh / ger2 gershayim / tg telisha gedola / tq telisha qetana /
+# yet yetiv / tev tevir / ger geresh / ger2 gershayim / tg telisha gedolah / tq telisha qetannah /
 # paz pazer / seg segolta / mun munax / mun_leg munax legarmeh / mah mahapakh / mer merkha /
 # dar darga / qad qadma / silsof silluq + sof pasuq.
 

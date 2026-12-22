@@ -89,7 +89,7 @@ Genesis 1:28 example. Each ZWNJ form above holds an invisible ZWNJ before the ci
 The manual's recommended order enters a letter's above marks, the circle among them, as they
 stand from right to left, except the postpositive marks, which come last (p. 11). Its Table 1
 lists the circle last among the other above marks, and puts the postpositive segolta, pashta,
-telisha qetana and zinor in a last group of their own. Note 4 to the table says that although
+telisha qetannah and zinor in a last group of their own. Note 4 to the table says that although
 the circle may be drawn slightly right of the other above marks, it is usually entered after
 them (p. 12). Appendix B, which suggests combining classes for a custom normalization, gives
 the circle class 230, its class in Unicode (p. 22).

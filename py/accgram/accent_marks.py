@@ -19,11 +19,11 @@ A "mark body" is a string of single-character marks, one per structural element:
   accent marks.  This module's alphabet sees only atoms -- issue wlc-utils#81.)
 * ketiv ``*``/``**`` markers and ``]N`` note markers are kept verbatim.
 
-The five M-C codepoint conflations (pashta ``33``/``03``, telisha qetana ``24``/
-``04``, telisha gedola ``14``/``44``, gershayim ``12``/``62``, meteg ``35``/``75``/
+The five M-C codepoint conflations (pashta ``33``/``03``, telisha qetannah ``24``/
+``04``, telisha gedolah ``14``/``44``, gershayim ``12``/``62``, meteg ``35``/``75``/
 ``95``) no longer need distinct codes: the helper/main *merge* is expressed natively
 in the scanner (adjacent same-accent within an atom -> one token), and the swallowed
-secondaries (telisha gedola ``44``, gershayim ``12``) are dropped by ``uni_to_marks``'
+secondaries (telisha gedolah ``44``, gershayim ``12``) are dropped by ``uni_to_marks``'
 positional/cluster resolution.
 
 ``negated_class`` rebuilds the four trailing-context lookaheads (silluq, mayela,
@@ -64,7 +64,7 @@ GERESH = ha.GER  # geresh              (61)
 GERESH_MUQDAM = ha.GER_M  # geresh muqdam       (11)
 GERSHAYIM = ha.GER_2  # gershayim           (62 main / 12 secondary)
 QARNEY_PARA = ha.QAR  # qarney para (pazer gadol) (84)
-TELISHA_GEDOLA = ha.TEL_G  # telisha gedola      (14 main / 44 secondary)
+TELISHA_GEDOLA = ha.TEL_G  # telisha gedolah      (14 main / 44 secondary)
 PAZER = ha.PAZ  # pazer               (83)
 MUNAX = ha.MUN  # munax               (74)
 MAHAPAKH = ha.MAH  # mahapakh            (70)
@@ -74,7 +74,7 @@ DARGA = ha.DAR  # darga               (94)
 QADMA = (
     ha.QOM
 )  # qadma / azla        (63)  prose=qadma, poetic=azla (prose azla only before geresh)
-TELISHA_QETANA = ha.TEL_Q  # telisha qetana      (04 main / 24 helper)
+TELISHA_QETANA = ha.TEL_Q  # telisha qetannah      (04 main / 24 helper)
 YERAX = ha.YBY  # yerax ben yomo / galgal (93)
 OLE = ha.OLE  # oleh                 (60)
 ILUY = ha.ILU  # illuy               (64)
@@ -103,8 +103,8 @@ TEXT = r"[^ \r\n\-]*"
 # Each mark -> the digit set of the M-C code it stands for, for `negated_class`.
 # Conflated marks list every code that maps to them, except where `uni_to_marks`
 # only ever emits one variant: meteg is always emitted as ``75`` (never ``35``/
-# ``95``), and the swallowed secondaries (telisha gedola ``44``, gershayim ``12``)
-# are dropped, so telisha gedola is always ``14`` and gershayim always ``62``.
+# ``95``), and the swallowed secondaries (telisha gedolah ``44``, gershayim ``12``)
+# are dropped, so telisha gedolah is always ``14`` and gershayim always ``62``.
 _MARK_DIGITS: dict[str, str] = {
     ATNAX: "92",
     SEGOLTA: "01",

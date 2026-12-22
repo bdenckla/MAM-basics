@@ -11,7 +11,7 @@ hiding half the hits, so it is gone.  The two checks:
    that the wlc-utils#13 standardization retired: ``zinor``->``tsinnor`` (wlc-utils#30),
    ``merka``->``merkha``, ``atnach``->``atnax``, ``sinnor``->``tsinnor``, the
    selected het-as-plain-``h`` accent forms, a few Goerwitz/legacy capitalizations, and the
-   spellings that Ben's decision 331-1 of 2026-12-22 retired, such as ``ole``.  No
+   spellings that Ben's decisions 331-1 to 331-3 of 2026-12-22 retired, such as ``ole``.  No
    lookahead is needed to shield the good form: the preferred spellings are
    precomposed ``ḥ`` (U+1E25), which shares no ASCII substring with a pattern
    like ``munah``, so the good spelling can never trip it.
@@ -102,6 +102,9 @@ _DENYLIST: list[tuple[re.Pattern[str], str, str]] = [
     # Decision 331-2, the same day: "oleh veyored", two words.  The code names
     # OLEH_WEYORED and oleh_weyored_* do not match.
     (re.compile(r"(?<!\w)(?:[Ww]e-?yored|ve-yored)\b"), "oleh veyored", "weyored"),
+    # Decision 331-3, the same day: the Hebrew doubles the nun of qetannah only.
+    (re.compile(r"\b[Gg]edola\b"), "gedolah", "gedola"),
+    (re.compile(r"\b[Qq]e[tṭ](?:ana|anah|anna)\b"), "qetannah", "qetana(h)"),
 ]
 
 

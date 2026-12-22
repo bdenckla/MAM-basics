@@ -1,7 +1,7 @@
 """Independently count MAM stress helpers and the notes describing them.
 
 The census projects one Scripture stream from MAM-parsed-plus. It counts the
-pashta, segolta, telisha qetanah, telisha gedolah and zarqa configurations, with
+pashta, segolta, telisha qetannah, telisha gedolah and zarqa configurations, with
 inclusive Aleppo coverage from the public index. The pashta positional test is
 implemented here independently of the build. Source clauses describing doubled
 marks retain their sigla and qualifications.
@@ -40,7 +40,7 @@ REPEATED = (
     (PASHTA, "pashta"),
     (SEGOLTA, "segolta"),
     (TELISHA_GEDOLA, "telisha gedolah"),
-    (TELISHA_QETANA, "telisha qetanah"),
+    (TELISHA_QETANA, "telisha qetannah"),
 )
 PHRASES = ("טעם כפול", "הטעמה כפולה")
 
@@ -122,7 +122,7 @@ def main():
     )
     line("segolta atoms with a stress helper", "segolta")
     line("telisha gedolah atoms with a stress helper", "telisha gedolah")
-    line("telisha qetanah atoms with a stress helper", "telisha qetanah")
+    line("telisha qetannah atoms with a stress helper", "telisha qetannah")
     line(
         "zarqa atoms with a stress helper, Unicode ZARQA with Unicode ZINOR",
         "zarqa",

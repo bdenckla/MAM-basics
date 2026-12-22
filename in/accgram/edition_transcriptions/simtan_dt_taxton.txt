@@ -56,7 +56,7 @@
 #   * לא תעשה        -- two separately accented words here (munax + munax), one maqaf compound
 #                       with a single qadma in the p-trad
 #   * כל־מלאכה       -- pazer here, geresh in the p-trad
-#   * ועבדך־ואמתך    -- telisha gedola here, revia in the p-trad
+#   * ועבדך־ואמתך    -- telisha gedolah here, revia in the p-trad
 #   * ושורך/וחמרך/וכל־בהמתך -- qadma/geresh/revia here, mahapakh/pashta/zaqef qatan in the p-trad
 #   * the STROKE COUNT -- one here (למען), two in the p-trad, which adds one on אתה
 # The edition's OWN printed verse numbers corroborate it mark-free: the Decalogue is numbered
@@ -130,7 +130,7 @@
 #     "mun_leg" -- one token, not an aside.
 #
 # Shorthand: etn etnaxta / zaq zaqef qatan / tip tipexa / rev revia / zar zarqa / pash pashta /
-# yet yetiv / tev tevir / ger geresh / ger2 gershayim / tg telisha gedola / tq telisha qetana /
+# yet yetiv / tev tevir / ger geresh / ger2 gershayim / tg telisha gedolah / tq telisha qetannah /
 # paz pazer / seg segolta / mun munax / mun_leg munax legarmeh / mah mahapakh / mer merkha /
 # dar darga / qad qadma / silsof silluq + sof pasuq.
 

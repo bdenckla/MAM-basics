@@ -59,7 +59,7 @@ from py_html import wlc_utils_html as H
 # since a non-final atom of a compound normally has no accent while a free-standing word
 # must have one:
 #
-#   * ובנך ובתך (Shabbat commandment): reference joins them under one telisha gedola, so ובנך
+#   * ובנך ובתך (Shabbat commandment): reference joins them under one telisha gedolah, so ובנך
 #     takes a meteg and no accent; SimTiq sets them as two words, so ובנך takes a munax.
 #     SimTiq's reading here is attested by none of the eight Wikisource strands.
 #   * לא תחמד בית (tenth commandment): reference sets לא free with its own merkha; SimTiq
@@ -127,7 +127,7 @@ _EXPECTED_DIVERGENCES = {
     # departure, and the first transcription whose divergences are neither maqaf marks nor confined
     # to conjunctives.  All three regions fall inside the Shabbat
     # commandment, and there the page reads m-trad throughout -- the three signal words
-    # (כל־מלאכה pazer not geresh, ועבדך־ואמתך telisha gedola not revia, וכל־בהמתך revia not
+    # (כל־מלאכה pazer not geresh, ועבדך־ואמתך telisha gedolah not revia, וכל־בהמתך revia not
     # zaqef qatan), the surrounding stretch token for token, and the maqaf too -- or rather its
     # absence, לא and תעשה standing separately accented where the p-trad binds them.
     #
@@ -160,7 +160,7 @@ _EXPECTED_DIVERGENCES = {
     # taxton strands part at TWELVE chanted words, and Koren takes the p-trad side of all eleven
     # that a transcription of accents can see -- the twelfth is the qamats/patax of לא תרצח, which
     # no accent transcription reaches.  Five of the twelve are the ones this comment used to list
-    # on their own: כל־מלאכה (geresh / pazer), ועבדך־ואמתך (revia / telisha gedola), וכל־בהמתך
+    # on their own: כל־מלאכה (geresh / pazer), ועבדך־ואמתך (revia / telisha gedolah), וכל־בהמתך
     # (zaqef / revia -- ws/dt/taxton/printed is the ONLY one of the eight strands to depart there),
     # the pasoleg on אתה (present / absent, so the pasoleg COUNT discriminates), and the chanted
     # verse boundary at עבדים pinned below.
@@ -200,7 +200,7 @@ _EXPECTED_DIVERGENCES = {
     ],
     # Koren's Deuteronomy APPENDIX Decalogue (elyon, p. 39) diverges at ONE point: 164 reference
     # tokens vs 165.  At לא יהיה לך (5:7) the page has לא־יהיה, a munax on each atom, then a space
-    # and לך with telisha qetana, where ws/dt/elyon/printed has לא (munax) and the compound
+    # and לך with telisha qetannah, where ws/dt/elyon/printed has לא (munax) and the compound
     # יהיה־לך, whose יהיה carries only a meteg.  The divergence is the munax on יהיה, and it pins
     # exactly as koren_ex_elyon's first region does, anchored at the reference word לא.  The two
     # pages part over the rest: the Exodus page has three chanted words there, this one two, with
@@ -383,7 +383,7 @@ _CHANTED_VERSES = {
 # Stems whose every divergence differs in a CONJUNCTIVE only, leaving the disjunctive skeleton
 # intact.  This was once true of every transcription and the test below said so unconditionally
 # -- until simtiq_dt_taxton, whose Shabbat commandment swaps disjunctive for disjunctive
-# (geresh -> pazer, revia -> telisha gedola, zaqef qatan -> revia).  That is what makes it a
+# (geresh -> pazer, revia -> telisha gedolah, zaqef qatan -> revia).  That is what makes it a
 # TRADITION difference rather than the maqaf and conjunctive quirks the other three amount to,
 # so it is pinned as its own claim below rather than excused as an exception.
 _SKELETON_UNTOUCHED = {

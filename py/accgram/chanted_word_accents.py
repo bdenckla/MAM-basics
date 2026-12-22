@@ -34,7 +34,7 @@ divergence stays in it, and the ruling covers MAM alone, so ``wlc_chanted_word_r
 closed the same way.
 
 TOKENS, NOT MARKS, and that choice is the design.  The prose scanner already fuses several
-written pairs into one token: a doubled stress helper (pashta, telisha qetana), the zarqa's own
+written pairs into one token: a doubled stress helper (pashta, telisha qetannah), the zarqa's own
 helper with its zarqa, the same-letter ``mahapakh!qadma`` cluster, munax + U+05C0 as legarmeh, and
 qadma...zaqef as ``METHIGAZAQEF``.  It also swallows meteg, emitting ``SILLUQ`` only for a
 verse-final U+05BD before sof pasuq.  Counting tokens therefore disposes of every confound that
@@ -466,9 +466,9 @@ def mam_residue(mam: dict) -> dict:
         "total": len(left),
         "by_sequence": dict(Counter(h["sequence"] for h in left).most_common()),
         "already_documented_elsewhere": (
-            "The geresh-family-with-telisha-gedola words are not unaccounted for: they are"
+            "The geresh-family-with-telisha-gedolah words are not unaccounted for: they are"
             " the five words ``uni_to_marks.word_to_marks`` keeps both marks on, whitelisted"
-            " by ``lexical_validation`` and set out in the telisha gedola exhibit of"
+            " by ``lexical_validation`` and set out in the telisha gedolah exhibit of"
             " gh-pages/wlc/accgram/almost-errors.html. A geresh or gershayim written twice on"
             " one of them is folded above, so each counts as two accents, not three. They are"
             " deliberately not named in mam_allowances, and the comment above MAM_ALLOWANCES"
@@ -515,7 +515,7 @@ def mam_residue(mam: dict) -> dict:
         },
         "left_over_after_all_three": {
             "what": (
-                "What is left when the telisha gedola words, the maqaf-after-gaʿya"
+                "What is left when the telisha gedolah words, the maqaf-after-gaʿya"
                 " compounds and Breuer's Ch. 3 §2 chanted word are set aside: the atomic"
                 " chanted words of MAM's prose verses that have two accents no section of"
                 " either book names."

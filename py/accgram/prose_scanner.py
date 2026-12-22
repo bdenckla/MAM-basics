@@ -195,7 +195,7 @@ _GG_RULES: list[tuple[re.Pattern[str], str | None]] = [
     # (arguably a bug) of WLC, not a statement about the wider Masoretic tradition --
     # both a typographic device for what is abstractly a plain geresh, normalized to one
     # here: Lev 1:3 (alone); and 2 Kings 17:13 (sharing a word, and a base letter, with a
-    # telisha gedola), where the resulting telg + geresh same-letter pair is whitelisted by
+    # telisha gedolah), where the resulting telg + geresh same-letter pair is whitelisted by
     # lexical_validation and parses as a two-token geresh-then-telg sequence (the manuscript
     # order the scanner now preserves).  (The poetic scanner keeps its own revia mugrash
     # handling.)
@@ -232,7 +232,7 @@ _GG_RULES: list[tuple[re.Pattern[str], str | None]] = [
     # the geresh-context AZLA rule is listed first.
     (re.compile(am.QADMA + _GERESH_LA), "AZLA"),
     (re.compile(am.QADMA), "QADMA"),
-    # telisha qetanna: a stress-helper telisha fused onto the main (one token).
+    # telisha qetannah: a stress-helper telisha fused onto the main (one token).
     (re.compile(am.TELISHA_QETANA + _TEXT + am.TELISHA_QETANA), "TELISHAQETANNA"),
     (re.compile(am.TELISHA_QETANA), "TELISHAQETANNA"),
     (re.compile(am.YERAX), "GALGAL"),

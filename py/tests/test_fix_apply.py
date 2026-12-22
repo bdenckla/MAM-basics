@@ -187,12 +187,12 @@ def test_meteg_only_is_untestable():
 
 
 def test_accent_move_applies_and_clears_misplaced_telisha():
-    # je 44:17: a telisha qetanna (U+05A9) shifts from the kaf to the yod.  The accent
-    # multiset is unchanged (one telisha qetanna either way), but the move IS
-    # grammar-visible -- lexical_validation flags a non-final telisha qetanna on the WLC
+    # je 44:17: a telisha qetannah (U+05A9) shifts from the kaf to the yod.  The accent
+    # multiset is unchanged (one telisha qetannah either way), but the move IS
+    # grammar-visible -- lexical_validation flags a non-final telisha qetannah on the WLC
     # value and clears it on the MAM value.  fix_apply now treats the move as a real
     # change: the substitution carries the mark to the yod, and the re-scanned body has
-    # no misplaced telisha qetanna.
+    # no misplaced telisha qetannah.
     wlc_body = fix_apply.uni_to_marks.verse_to_marks({"vels": ["כ֩י"]})
     assert lexical_validation.nonfinal_telisha_qetannas(wlc_body)  # the WLC defect
     result = apply_mam_fix(
@@ -203,7 +203,9 @@ def test_accent_move_applies_and_clears_misplaced_telisha():
     assert isinstance(result, AppliedFix)
     assert not lexical_validation.nonfinal_telisha_qetannas(result.new_body)
     # The move is recorded for the report (kaf -> yod), not framed as a name diff.
-    assert result.moved_accents == ("telisha qetana: kaf -> yod",)
+    assert result.moved_accents == (
+        "telisha qetana: kaf -> yod",  # translit-ok: Unicode's name
+    )
     assert result.removed_accents == ()
     assert result.added_accents == ()
     assert "kaf -> yod" in result.transformation()

@@ -133119,13 +133119,13 @@
 "status": "illegal_mark",
 "errors": [
 {
-"code": "medial telisha qetanna",
+"code": "medial telisha qetannah",
 "word": "כִּ֩י",
 "atom": "א֩א"
 }
 ],
 "tree": {
-"label": "illegal_mark medial telisha qetanna in כִּ֩י",
+"label": "illegal_mark medial telisha qetannah in כִּ֩י",
 "leaves": [
 "ERROR"
 ]

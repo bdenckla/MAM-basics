@@ -27,7 +27,7 @@ UNI_MAQAF = "\N{HEBREW PUNCTUATION MAQAF}"
 _NOT_AN_ACCENT_TOKEN = frozenset(("TILDE", "SOFPASUQ", "MISSING_SOFPASUQ"))
 
 # A geresh or gershayim written twice on one chanted word is one accent written twice, and the
-# scanner does not fuse the repeat as it fuses a doubled pashta or telisha qetana.  Folded here,
+# scanner does not fuse the repeat as it fuses a doubled pashta or telisha qetannah.  Folded here,
 # and every fold recorded, so the fold can be audited rather than taken on trust.
 _FOLDED_WHEN_REPEATED = frozenset(("GERESH", "GERSHAYIM"))
 

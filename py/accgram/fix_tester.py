@@ -104,7 +104,7 @@ def _evaluate(body: str, bb: str, chnu: int, vrnu: int, parser) -> _Eval:
 
     # Prose lexical layer fires first and skips the grammar (the same single entry point
     # prose_run uses, so an annotated lexical ungrammatical -- e.g. je 44:17's misplaced telisha
-    # qetanna or lv25:20's same-letter pair -- is classified here, not via the grammar).
+    # qetannah or lv25:20's same-letter pair -- is classified here, not via the grammar).
     ungrammatical = lexical_validation.lexical_ungrammatical(body)
     if ungrammatical:
         labels = frozenset(f"illegal_mark:{mark.code}" for mark in ungrammatical)

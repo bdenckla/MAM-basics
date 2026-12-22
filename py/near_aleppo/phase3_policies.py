@@ -434,7 +434,7 @@ _HATAF_FROM_AGREEING_VERSES = (("D1-Psalms", "17", "14"),)
 _ANGLE_RUN = re.compile("<([^>]*)>")
 
 # The stress-helper policy applies where the codex survives and where it is lost.
-# MAM has pashta, segolta, telisha qetanah and zarqa on an atom's last letter,
+# MAM has pashta, segolta, telisha qetannah and zarqa on an atom's last letter,
 # and telisha gedolah on its first. A stress helper is a second copy on the first
 # letter of the stressed syllable; the zarqa's helper is Unicode ZARQA beside the
 # zarqa's Unicode ZINOR.
@@ -452,7 +452,7 @@ _ANGLE_RUN = re.compile("<([^>]*)>")
 _STRESS_HELPER_ACCENTS = {
     PASHTA: ("pashta", -1),
     SEGOLTA: ("segolta", -1),
-    TELISHA_QETANA: ("telisha qetanah", -1),
+    TELISHA_QETANA: ("telisha qetannah", -1),
     TELISHA_GEDOLA: ("telisha gedolah", 0),
     UNICODE_ZINOR: ("zarqa", -1),
 }
@@ -1616,7 +1616,7 @@ class Policies:
         Sub-rule 1 strips the pashta's stress helper where it is on the atom's
         second-to-last letter and keeps it where a letter, a mater included,
         stands between it and the last letter. Sub-rule 2 strips the stress
-        helpers of the segolta, the telisha qetanah, the telisha gedolah and the
+        helpers of the segolta, the telisha qetannah, the telisha gedolah and the
         zarqa, wherever they stand. The qualification overrides both: where the
         innermost note whose target holds the atom keeps its stress helpers
         (_stress_helper_note), the stress helper stays. Where a telisha gedolah's

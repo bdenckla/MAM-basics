@@ -219,7 +219,7 @@ _DD75_PATT = r"(\d\d)75"
 _OACCENTS_PATT = _paren("|".join(_OVER_ACCENTS))
 # BIL ("before-its-letter") accent relocation. A BIL code (10-14) floats
 # rightward past its letter and the letter's points, meteg, and below-accents,
-# but STOPS before a co-located over-accent (e.g. telisha gedola 44). Stopping
+# but STOPS before a co-located over-accent (e.g. telisha gedolah 44). Stopping
 # there preserves the source order of two over-accents sharing one letter, so the
 # three same-letter telg!gerstar words (gn5:29, zp2:15, 2k17:13) stay
 # gerstar-then-telg (manuscript order) instead of being permuted to telg-first.

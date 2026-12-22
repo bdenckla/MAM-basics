@@ -13,7 +13,7 @@ _HEBREW_LETTER_END = ord("\u05ea")
 # extra copy (the "stress helper") sits on the stressed syllable; WLC has
 # only the canonical copy.  To suppress this spurious MAM-vs-WLC difference we
 # keep the canonical-edge copy and drop the helper(s):
-#   - telisha gedola is prepositive (canonical copy at the word start) -> keep first
+#   - telisha gedolah is prepositive (canonical copy at the word start) -> keep first
 #   - segol/segolta  is postpositive (canonical copy at the word end)  -> keep last
 _KEEP_FIRST_STRESS_HELPER_ACCENTS = (ha.TEL_G,)
 _KEEP_LAST_STRESS_HELPER_ACCENTS = (ha.SEG_A,)

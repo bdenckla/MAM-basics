@@ -1066,7 +1066,7 @@ def _koren_lo_yihye_case() -> dict:
 
     Koren's cell is CONSTRUCTED from the עליון, as ``_koren_case``'s is, but it differs in two
     marks rather than one.  The עליון has לא by itself with a munaḥ, and the compound יהיה־לך,
-    whose יהיה has a meteg and no accent and whose לך has a telisha qetanna.  Koren's maqaf joins
+    whose יהיה has a meteg and no accent and whose לך has a telisha qetannah.  Koren's maqaf joins
     לא to יהיה instead, a space stands before לך, and a munaḥ stands on יהיה where the עליון's
     meteg does: the meteg is replaced by the munaḥ, the maqaf is moved, and nothing else is
     touched.  (Koren has a meteg of its own on the first yod of יהיה, which no cell shows, the

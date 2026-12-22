@@ -284,7 +284,7 @@ assert (
 #   ``_ZARQA_HELPER`` below for why ``accent_marks`` still spells them after the poetic sense.
 # * Two marks on ONE LETTER.  Whatever such a pair is, it is not two accents on two syllables,
 #   and the six in MAM's prose verses are of two kinds that a reader would want kept apart from
-#   the rest either way -- five a geresh or gershayim with a telisha gedola, one (Ezekiel 20:31)
+#   the rest either way -- five a geresh or gershayim with a telisha gedolah, one (Ezekiel 20:31)
 #   a mahapakh with a qadma.  MAM-basics' own sec-merk FOI profiles mark the same configuration,
 #   with a ``+`` for two accents sharing a letter.
 #
@@ -1157,7 +1157,7 @@ def _final_stress_counts(records: list[dict]) -> dict[str, int]:
     ``simple_by_pair`` or ``concentrator_by_pair``: equal counts mean every one of them is
     stressed on its last syllable.
 
-    A pashta's or a telisha qetana's position is a fact about the chanted word's edge rather than
+    A pashta's or a telisha qetannah's position is a fact about the chanted word's edge rather than
     about its stress, which is why those pairs are left out instead of counted at zero; see
     ``final_stress.NOT_IMPOSITIVE``.
     """

@@ -32,7 +32,7 @@ _SHORT_NAMES = {
     ha.GER_M: "geresh-muqdam",  # 059d
     ha.GER_2: "gershayim",  # 059e
     ha.QAR: "qarney-para",  # 059f
-    ha.TEL_G: "telisha-gedola",  # 05a0
+    ha.TEL_G: "telisha-gedolah",  # 05a0
     ha.PAZ: "pazer",  # 05a1
     ha.ATN_H: "atnax-hafukh",  # 05a2
     ha.MUN: "munax",  # 05a3
@@ -41,7 +41,7 @@ _SHORT_NAMES = {
     ha.MER_2: "merkha-kefula",  # 05a6
     ha.DAR: "darga",  # 05a7
     ha.QOM: "qadma/metigah/azla",  # 05a8
-    ha.TEL_Q: "telisha-qetana",  # 05a9
+    ha.TEL_Q: "telisha-qetannah",  # 05a9
     ha.YBY: "yerax-ben-yomo/galgal",  # 05aa
     ha.OLE: "oleh",  # 05ab
     ha.ILU: "illuy",  # 05ac

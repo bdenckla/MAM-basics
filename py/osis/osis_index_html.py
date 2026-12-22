@@ -421,7 +421,7 @@ def _sik_slh_word_note_list():
         "as follows:",
         unordered_list(
             (
-                "qof for qetanah (small)",
+                "qof for qetannah (small)",
                 "gimel for gedolah (large)",
                 "tav for תלויה (hung)",
             )

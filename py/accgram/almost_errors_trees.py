@@ -33,7 +33,7 @@ from accgram.uni_to_marks import (
 )
 
 # The geresh family (plain geresh U+059C, gershayim U+059D's plain sibling, and the
-# geresh muqdam U+059D promoted/demoted form) the telisha gedola companion-drop concerns.
+# geresh muqdam U+059D promoted/demoted form) the telisha gedolah companion-drop concerns.
 _GG = frozenset((am.GERESH, am.GERSHAYIM))
 
 
@@ -41,7 +41,7 @@ _GG = frozenset((am.GERESH, am.GERSHAYIM))
 # Tree generation
 # --------------------------------------------------------------------------- #
 def _build_word_variant(word: str, mode: str) -> str:
-    """``uni_to_marks.word_to_marks``, but for a word carrying BOTH a telisha gedola
+    """``uni_to_marks.word_to_marks``, but for a word carrying BOTH a telisha gedolah
     and a geresh-family mark, apply ``mode`` (keep_both / keep_telg / keep_gerstar).
 
     ``keep_both`` reproduces the checker's real reading (both marks kept, in their Unicode
@@ -265,15 +265,15 @@ class TelgForms(NamedTuple):
     """The Hebrew word forms the telg exhibit table displays for one word."""
 
     word: str  # the real WLC word, both marks, shown post-charity (geresh muqdam -> geresh)
-    keep_telg: str  # the telisha gedola alone (geresh-family companion dropped)
+    keep_telg: str  # the telisha gedolah alone (geresh-family companion dropped)
     keep_gerstar: (
-        str  # the geresh-family mark alone (telisha gedola dropped), post-charity
+        str  # the geresh-family mark alone (telisha gedolah dropped), post-charity
     )
     same_letter: bool  # both marks sit on one base letter, so the repeated-word seq is non-trivial
 
 
 def _telg_marks_share_letter(word: str) -> bool:
-    """True if ``word``'s telisha gedola and geresh-family mark hang on the *same* base
+    """True if ``word``'s telisha gedolah and geresh-family mark hang on the *same* base
     letter (gn5:29 / zp2:15 / 2k17:13) rather than on two letters of one word (lv10:4 /
     ek48:10).  Only same-letter words get a synthesized repeated-word sequence in the
     table; a cross-letter word already carries its two marks in sequence."""
@@ -292,11 +292,11 @@ def _telg_marks_share_letter(word: str) -> bool:
 
 def _telg_word_forms(word: str) -> TelgForms:
     """Derive the exhibit table's Hebrew word forms from a real WLC word carrying both a
-    telisha gedola and a geresh-family companion.
+    telisha gedolah and a geresh-family companion.
 
     Every form is shown post-charity: a geresh muqdam (2k17:13) is rendered as a plain
     geresh, matching the geresh muqdam charity above.  ``keep_telg`` drops the geresh-family
-    mark; ``keep_gerstar`` drops the telisha gedola."""
+    mark; ``keep_gerstar`` drops the telisha gedolah."""
     post_charity = word.replace(am.GERESH_MUQDAM, am.GERESH)
     keep_telg = "".join(c for c in post_charity if c not in (am.GERESH, am.GERSHAYIM))
     keep_gerstar = post_charity.replace(am.TELISHA_GEDOLA, "")

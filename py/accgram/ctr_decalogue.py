@@ -52,7 +52,7 @@ actually supports -- the visible mark -- by folding each lookalike pair onto one
     qadma == pashta,  yetiv == mahapakh,  geresh muqdam == geresh   (tipexa/dexi is poetic-only)
 
 This is not a workaround that hides differences: the accents that DISCRIMINATE elyon from taxton
-and p-trad from m-trad (geresh vs pazer, revia vs telisha gedola, zaqef vs revia, and the
+and p-trad from m-trad (geresh vs pazer, revia vs telisha gedolah, zaqef vs revia, and the
 chanted-verse boundaries) are not lookalike pairs, so folding the pairs leaves every
 discriminator intact.  What the fold gives up is exactly the azla-vs-pashta and
 mahapakh-vs-yetiv distinction CTR could not have expressed anyway.
@@ -117,8 +117,8 @@ CROSS = {"ex": "taxton", "dt": "elyon"}
 _GLYPH = {"qad": "pash", "pash": "pash", "yet": "mah", "mah": "mah", "germ": "ger"}
 
 # Unambiguously conjunctive accents.  ``qad`` is not here -- it folds onto ``pash``, whose
-# member pashta is disjunctive -- and ``tq`` (telisha qetana) is, distinct from ``tg`` (telisha
-# gedola, disjunctive).  Removing these from a word's glyphs leaves its disjunctive skeleton,
+# member pashta is disjunctive -- and ``tq`` (telisha qetannah) is, distinct from ``tg`` (telisha
+# gedolah, disjunctive).  Removing these from a word's glyphs leaves its disjunctive skeleton,
 # which is what a difference has to leave intact to count as conjunctive-only.
 _CONJUNCTIVE_GLYPHS = {"mun", "mer", "mer2", "dar", "tq"}
 

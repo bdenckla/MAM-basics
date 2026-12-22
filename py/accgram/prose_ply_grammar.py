@@ -689,7 +689,7 @@ def p_pashta_phrase_m3_telq_qadma_merkha(p):
 
 
 # Yeivin's scheme is, by and large, good, but it misses a number of cases where
-# telisha qetanna precedes pashta with no intervening accents.
+# telisha qetannah precedes pashta with no intervening accents.
 def p_pashta_phrase_telq(p):
     "pashta_phrase : TELISHAQETANNA PASHTA"
     p[0] = add_leaves("pashta_phrase", p[1], p[2])

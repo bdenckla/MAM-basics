@@ -4868,7 +4868,7 @@
       "transformation": "word \"כ֩י\" -> \"כי֩\" (telisha qetana: kaf -> yod)",
       "before_status": "ERROR",
       "before_labels": [
-        "illegal_mark:medial telisha qetanna"
+        "illegal_mark:medial telisha qetannah"
       ],
       "after_status": "CLEAN",
       "after_labels": [],
@@ -4936,7 +4936,7 @@
       "synthesized": false,
       "claimed_outcome": "expects_fix",
       "agreement": "agree",
-      "st_summary": "A telisha qetanna is placed on a non-final letter rather than on its chanted word’s final letter."
+      "st_summary": "A telisha qetannah is placed on a non-final letter rather than on its chanted word’s final letter."
     },
     {
       "ref": "je 46:4",

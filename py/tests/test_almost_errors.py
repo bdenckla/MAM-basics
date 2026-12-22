@@ -28,7 +28,7 @@ from tests.ob_tree_leaves import iter_leaf_texts
 
 from mb_cmn import paths
 
-# A synthetic same-letter word: one base letter carrying BOTH a telisha gedola and a
+# A synthetic same-letter word: one base letter carrying BOTH a telisha gedolah and a
 # plain geresh -- the shape the companion-drop charity concerns.
 _SAME_LETTER_BOTH = "א" + am.TELISHA_GEDOLA + am.GERESH
 

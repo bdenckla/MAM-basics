@@ -28,7 +28,7 @@
 #   * אנכי                 -- tipexa here, pashta in the p-trad
 #   * אלהיך ... מבית עבדים  -- etnaxta/darga/tevir/merkha/tipexa/merkha/silluq here, closing the
 #                             chanted verse at עבדים, against the p-trad's zaqef qatan/munax/
-#                             telisha qetana/qadma/geresh/munax/revia, which runs straight on into
+#                             telisha qetannah/qadma/geresh/munax/revia, which runs straight on into
 #                             לא־יהיה.  This region IS the whole 10-vs-9 verse-count difference.
 # The transcription takes the m-trad side of both, over a contiguous run nothing had flagged.
 # It is the taxton pages' own signature mirrored: there the m-trad ran ON at עבדים (etnaxta,
@@ -114,7 +114,7 @@
 #     written "mun_leg" -- one token, not an aside; two occur here (במים, שבת).
 #
 # Shorthand: etn etnaxta / zaq zaqef qatan / tip tipexa / rev revia / zar zarqa / pash pashta /
-# yet yetiv / tev tevir / ger geresh / ger2 gershayim / tg telisha gedola / tq telisha qetana /
+# yet yetiv / tev tevir / ger geresh / ger2 gershayim / tg telisha gedolah / tq telisha qetannah /
 # paz pazer / seg segolta / mun munax / mun_leg munax legarmeh / mah mahapakh / mer merkha /
 # dar darga / qad qadma / silsof silluq + sof pasuq.
 

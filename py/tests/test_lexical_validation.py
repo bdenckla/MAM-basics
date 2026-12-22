@@ -117,7 +117,7 @@ def test_whitelisted_mahapakh_qadma_is_not_flagged():
 
 
 def test_whitelisted_telg_geresh_family_is_not_flagged():
-    # The telisha gedola + geresh-family same-letter pairs (gn5:29 / zp2:15 gershayim,
+    # The telisha gedolah + geresh-family same-letter pairs (gn5:29 / zp2:15 gershayim,
     # 2k17:13 geresh muqdam, and plain geresh) are masoretically-blessed and kept as a
     # telg-then-geresh sequence -- not an alphabet error.  Order-less, like every entry.
     for companion in (_G2, _GE, _GM):
@@ -132,7 +132,7 @@ def test_geresh_muqdam_whitelisted_separately_from_plain_geresh():
 
 
 def test_telg_with_non_geresh_neighbor_still_flagged():
-    # The whitelist is specific to the geresh family: a telisha gedola stacked on some other
+    # The whitelist is specific to the geresh family: a telisha gedolah stacked on some other
     # accent (e.g. tipexa) is still an alphabet error.
     assert _pairs("X" + _TG + _TI + "X") == ["telishagedola!tipexa"]
 
@@ -165,13 +165,13 @@ def test_no_pair_is_clean():
     )  # an unpaired 82 is not a same-letter pair
 
 
-# --- misplaced (non-final) telisha qetanna, M-C lone 24 (je 44:17) -------------
+# --- misplaced (non-final) telisha qetannah, M-C lone 24 (je 44:17) -------------
 
 
 def test_nonfinal_telisha_qetanna_is_flagged():
-    # je 44:17 (כִּי): a telisha qetanna on the kaf (a base letter still follows) with no
-    # second telisha qetanna to absorb it as a stress-helper -> misplaced postpositive.
-    assert _telq(_LT + _TQ + _LT) == ["medial telisha qetanna"]
+    # je 44:17 (כִּי): a telisha qetannah on the kaf (a base letter still follows) with no
+    # second telisha qetannah to absorb it as a stress-helper -> misplaced postpositive.
+    assert _telq(_LT + _TQ + _LT) == ["medial telisha qetannah"]
 
 
 def test_word_final_telisha_qetanna_is_clean():
@@ -186,9 +186,9 @@ def test_fused_24_04_pair_is_clean():
 
 
 def test_nonfinal_telq_rescued_only_within_its_atom():
-    # A second telisha qetanna across a maqaf/space boundary cannot rescue the medial one.
-    assert _telq(_LT + _TQ + _LT + "-" + _LT + _TQ) == ["medial telisha qetanna"]
-    assert _telq(_LT + _TQ + _LT + " " + _LT + _TQ) == ["medial telisha qetanna"]
+    # A second telisha qetannah across a maqaf/space boundary cannot rescue the medial one.
+    assert _telq(_LT + _TQ + _LT + "-" + _LT + _TQ) == ["medial telisha qetannah"]
+    assert _telq(_LT + _TQ + _LT + " " + _LT + _TQ) == ["medial telisha qetannah"]
 
 
 def test_nonfinal_telq_followed_only_by_non_letters_is_clean():

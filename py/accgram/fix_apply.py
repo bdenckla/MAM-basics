@@ -15,7 +15,7 @@ A change the grammar cannot see -- a vowel- or medial-meteg-only edit -- is retu
 as an ``UntestableFix`` (it would re-transcode to the same body), as is a non-adjacent /
 mismatched-count multi-word diff or a word/atom misalignment.  Nothing is guessed.
 
-An accent that *moves* to a different letter (je 44:17: a telisha qetanna shifting from
+An accent that *moves* to a different letter (je 44:17: a telisha qetannah shifting from
 the kaf to the yod) keeps the per-word accent multiset but is grammar-visible -- it is
 exactly what ``lexical_validation`` keys on -- so it is treated as a real, testable
 change: the whole-word substitution carries the mark to its new letter and the
@@ -62,7 +62,7 @@ class AppliedFix:
     removed_accents: tuple[str, ...]  # accent abbreviations, WLC side
     added_accents: tuple[str, ...]  # accent abbreviations, MAM side
     # Pre-formatted descriptions of any accent that *moved* to a different letter
-    # (same accent multiset, different skeleton -- je 44:17's telisha qetanna shifting
+    # (same accent multiset, different skeleton -- je 44:17's telisha qetannah shifting
     # from the kaf to the yod).  Empty unless this fix is a pure/partial move.
     moved_accents: tuple[str, ...] = ()
     # Pre-formatted transform descriptions for any *additional* changed words in a
@@ -146,7 +146,7 @@ def apply_mam_fix(
             added = [*added, "(sof pasuq)"]
         # An accent that moves to a different letter keeps the name multiset (so the
         # name diff is empty) yet IS grammar-visible (je 44:17: lexical_validation keys
-        # on which letter the telisha qetanna sits on).  Treat such a move as visible.
+        # on which letter the telisha qetannah sits on).  Treat such a move as visible.
         moved = _accent_moves(wlc_tok, mam_tok)
         if removed or added or moved:
             any_visible = True
@@ -300,9 +300,9 @@ def _accent_moves(wlc_word: str, mam_word: str) -> list[str]:
     """Descriptions of every accent that *moved* to a different letter.
 
     The two words share an accent multiset (the name diff is empty) but an accent's
-    letter changed -- je 44:17's telisha qetanna shifting from the kaf to the yod.
+    letter changed -- je 44:17's telisha qetannah shifting from the kaf to the yod.
     Pairs each removed ``(accent, letter)`` with an added one of the same accent and
-    formats it ``"telisha qetana: kaf -> yod"``; only genuine moves (the accent stays,
+    formats it ``accent: from-letter -> to-letter``; only genuine moves (the accent stays,
     only its letter changes) are reported, so a vowel/meteg-only edit yields none.
     """
     wlc_assoc = Counter(_accent_associations(wlc_word))
@@ -325,7 +325,7 @@ def _accent_moves(wlc_word: str, mam_word: str) -> list[str]:
 
 
 def _accent_label(char: str) -> str:
-    """A readable accent name, e.g. ``"telisha qetana"`` (the unicode name minus its
+    """A readable accent name, e.g. ``"segolta"`` (the unicode name minus its
     ``HEBREW ACCENT`` prefix), falling back to the codepoint if unnamed."""
     name = unicodedata.name(char, "")
     return name.removeprefix("HEBREW ACCENT ").lower() if name else f"U+{ord(char):04X}"

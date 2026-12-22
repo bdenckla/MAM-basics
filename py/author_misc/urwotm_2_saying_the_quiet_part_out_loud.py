@@ -44,7 +44,8 @@ def gen_html_file(tdm_ch):
         author.para(_PARA_023),
         author.para(_PARA_024),
         author.para_for_img(
-            "urwotm/2Sam 15v21 A6 -- BHS masorah qetanah.png", width_em=31.5
+            "urwotm/2Sam 15v21 A6 -- BHS masorah qetanah.png",  # translit-ok: file name
+            width_em=31.5,
         ),
         author.para(_PARA_026),
         author.para(_PARA_027, {"class": "center"}),
@@ -57,7 +58,10 @@ def gen_html_file(tdm_ch):
         author.para(_PARA_034),
         author.para(_PARA_035, {"class": "center"}),
         author.para(_PARA_036),
-        author.para_for_img("urwotm/2Sam A6 -- L masorah qetanah.png", width_em=7.0),
+        author.para_for_img(
+            "urwotm/2Sam A6 -- L masorah qetanah.png",  # translit-ok: file name
+            width_em=7.0,
+        ),
         author.para(_PARA_038),
         author.para_for_img(
             "urwotm/Jer 51v3 YDR5 -- L masorah gedolah page 274B.png", width_em=131.3
@@ -96,7 +100,8 @@ def gen_html_file(tdm_ch):
         ),
         author.para(_PARA_064),
         author.para_for_img(
-            "urwotm/2Sam 15v21 -- BHS masorah qetanah notes.png", width_em=32.2
+            "urwotm/2Sam 15v21 -- BHS masorah qetanah notes.png",  # translit-ok: file name
+            width_em=32.2,
         ),
         author.para(_PARA_066),
         author.para_for_img(
@@ -104,12 +109,14 @@ def gen_html_file(tdm_ch):
         ),
         author.para(_PARA_068),
         author.para_for_img(
-            "urwotm/2Sam 3v33 VYAMR -- BHS masorah qetanah.png", width_em=41.0
+            "urwotm/2Sam 3v33 VYAMR -- BHS masorah qetanah.png",  # translit-ok: file name
+            width_em=41.0,
         ),
         author.para(_PARA_070),
         author.para(_PARA_071),
         author.para_for_img(
-            "urwotm/Jer 22v12 -- BHS masorah qetanah.png", width_em=25.1
+            "urwotm/Jer 22v12 -- BHS masorah qetanah.png",  # translit-ok: file name
+            width_em=25.1,
         ),
         author.para(_PARA_073),
         author.para(_PARA_074),

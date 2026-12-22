@@ -21,7 +21,7 @@ A second, sibling check (``illegal_same_letter_pairs``) flags an impossible
 base letter.  This is a WHITELIST guard, the prose analogue of the poetic
 ``poetic_scanner`` bang guard (Plan D / Plan E): two masoretically-blessed clusters
 may legitimately share a letter -- the MAM-confirmed ek20:31 ``mahapakh!qadma`` (fused to
-one token, grammar-accepted) and the telisha gedola + geresh-family pair (gn5:29, zp2:15,
+one token, grammar-accepted) and the telisha gedolah + geresh-family pair (gn5:29, zp2:15,
 2k17:13), spared as a two-token *sequence* (the telg and the geresh, in manuscript order --
 gerstar-then-telg for these same-letter words) -- so ANY other two adjacent
 accents (no base-letter ``LETTER`` between -> same letter) is an alphabet error.  The sole
@@ -40,17 +40,17 @@ so within this prose pipeline a bare ``82`` is unconditionally illegal.  A futur
 poetic checker is expected to have its own lexer where ``82`` is a first-class
 token; this module therefore hard-codes prose semantics with no genre parameter.
 
-A third check (``nonfinal_telisha_qetannas``) flags the lone medial telisha qetanna
+A third check (``nonfinal_telisha_qetannas``) flags the lone medial telisha qetannah
 (M-C ``24``) of je 44:17.  In M-C this is an unpaired stress-helper exactly like ``82``:
-a ``24`` (medial telisha qetanna, written on a non-final letter) is well-formed only
-as the helper of a following ``04`` (the real, postpositive telisha qetanna), the pair
+a ``24`` (medial telisha qetannah, written on a non-final letter) is well-formed only
+as the helper of a following ``04`` (the real, postpositive telisha qetannah), the pair
 ``24{TEXT}04`` -- which the scanner fuses into one TELISHAQETANNA token.  But the
 grammar checker reads the *Unicode-converted* source, where M-C ``24`` and ``04`` are
-the **same** codepoint (telisha qetanna, U+05A9): the helper/main code distinction has
-been erased, so the only checker-visible defect is *placement* -- a telisha qetanna
+the **same** codepoint (telisha qetannah, U+05A9): the helper/main code distinction has
+been erased, so the only checker-visible defect is *placement* -- a telisha qetannah
 sitting on a non-final letter (here the kaf of כִּי) rather than on the word-final
 letter (the yod).  This is therefore phrased as a word-internal placement rule: a
-telisha qetanna on a non-final letter, with no following telisha qetanna to absorb it
+telisha qetannah on a non-final letter, with no following telisha qetannah to absorb it
 as a stress-helper, is illegal.  (It is one instance of a broader, not-yet-implemented
 family of word-level rules -- every postpositive accent must fall on the final letter,
 every prepositive on the first.)
@@ -117,7 +117,7 @@ def _is_accent(ch: str) -> bool:
 #   * mahapakh (U+05A4) + qadma (U+05A8) -- the MAM-confirmed ek20:31 ``נִטְמְאִ֤֨ים`` (both
 #     witnesses keep both marks), which the scanner fuses into one ``mahapakh!qadma`` token
 #     and the grammar accepts (a fused-legal-token entry); and
-#   * telisha gedola (U+05A0) + a geresh-family mark -- gershayim (U+059E; gn5:29, zp2:15)
+#   * telisha gedolah (U+05A0) + a geresh-family mark -- gershayim (U+059E; gn5:29, zp2:15)
 #     or a prose geresh muqdam (U+059D; 2k17:13, which the scanner normalizes to a plain
 #     geresh).  This is the prose analogue of poetic's dexi + munax whitelist entry: a
 #     legitimate same-letter pair spared as a two-token *sequence* (telg then geresh), not
@@ -191,7 +191,7 @@ class LexicalUngrammaticalMark:
 
     Covers a stress-helper left without its fusion partner (unpaired 82), a
     non-whitelisted same-letter accent pair (e.g. mahapakh!tipexa), a misplaced telisha
-    qetanna, a chanted word with no accent and an accent the prose scanner has no token for;
+    qetannah, a chanted word with no accent and an accent the prose scanner has no token for;
     ``code`` distinguishes them.  ``rep_char``
     is a representative codepoint of the offending word, used by prose_run to locate the
     pointed-Hebrew word for the report.  A chanted word with no accent has no mark to find it
@@ -199,7 +199,7 @@ class LexicalUngrammaticalMark:
     """
 
     code: str  # M-C code label ("82"), bang pair label ("mahapakh!tipexa"), a placement
-    # descriptor ("medial telisha qetanna", "no accent"), or a stray accent ("stray dexi")
+    # descriptor ("medial telisha qetannah", "no accent"), or a stray accent ("stray dexi")
     atom: str  # the maqaf/space-delimited atom that contains it; for "no accent", the
     # chanted word's atoms joined by maqaf marks
     rep_char: str  # a mark of the offending word, for locating its Unicode word
@@ -240,7 +240,7 @@ def illegal_same_letter_pairs(body: str) -> list[LexicalUngrammaticalMark]:
     base-letter ``LETTER`` -- nor any other non-accent -- between them).  Such a stacking is
     an alphabet error unless it is a whitelisted cluster: mahapakh + qadma (ek20:31,
     MAM-confirmed; the scanner fuses it to one ``mahapakh!qadma`` token before the grammar
-    and it never reaches here) or telisha gedola + a geresh-family mark (gn5:29, zp2:15,
+    and it never reaches here) or telisha gedolah + a geresh-family mark (gn5:29, zp2:15,
     2k17:13; kept as a two-token gerstar-then-telg sequence, the manuscript order).  Everything else two-on-a-letter is
     illicit -- today only mahapakh + tipexa (lv25:20), formerly handled by a pair-specific
     check, now flagged by this general guard (the prose analogue of the poetic Plan D bang
@@ -266,13 +266,13 @@ def illegal_same_letter_pairs(body: str) -> list[LexicalUngrammaticalMark]:
 
 
 def nonfinal_telisha_qetannas(body: str) -> list[LexicalUngrammaticalMark]:
-    """Return every misplaced telisha qetanna in a prose verse body (today: je 44:17).
+    """Return every misplaced telisha qetannah in a prose verse body (today: je 44:17).
 
-    A telisha qetanna (U+05A9) is *postpositive*: it belongs on the word-final letter.
+    A telisha qetannah (U+05A9) is *postpositive*: it belongs on the word-final letter.
     A copy on a non-final letter is the medial stress-helper variant (M-C ``24``), which
-    is well-formed *only* when a second telisha qetanna (the real, postpositive ``04``)
+    is well-formed *only* when a second telisha qetannah (the real, postpositive ``04``)
     follows it in the same atom -- the ``24{TEXT}04`` pair the scanner fuses into one
-    token.  A non-final telisha qetanna with **no** following telisha qetanna is the
+    token.  A non-final telisha qetannah with **no** following telisha qetannah is the
     unpaired helper of je 44:17 (כִּי, the mark on the kaf with nothing on the yod) -- an
     intrinsic word-internal error independent of surrounding context.
 
@@ -290,13 +290,13 @@ def nonfinal_telisha_qetannas(body: str) -> list[LexicalUngrammaticalMark]:
                 continue
             rest = atom[i + 1 :]
             if am.LETTER not in rest:
-                continue  # word-final -> a legitimate (postpositive) telisha qetanna
+                continue  # word-final -> a legitimate (postpositive) telisha qetannah
             if am.TELISHA_QETANA in rest:
                 continue  # the medial helper of a well-formed 24...04 pair (fused)
-            # The telisha qetanna itself (U+05A9) locates the offending word.
+            # The telisha qetannah itself (U+05A9) locates the offending word.
             unpaired.append(
                 LexicalUngrammaticalMark(
-                    code="medial telisha qetanna", atom=atom, rep_char=ch
+                    code="medial telisha qetannah", atom=atom, rep_char=ch
                 )
             )
     return unpaired
@@ -351,7 +351,7 @@ def lexical_ungrammatical(body: str) -> list[LexicalUngrammaticalMark]:
       * an unpaired stress-helper (`unpaired_stress_helpers`, M-C ``82``);
       * a non-whitelisted same-letter accent pair (`illegal_same_letter_pairs`,
         mahapakh!tipexa, lv25:20);
-      * a telisha qetanna misplaced on a non-final letter (`nonfinal_telisha_qetannas`,
+      * a telisha qetannah misplaced on a non-final letter (`nonfinal_telisha_qetannas`,
         the lone M-C ``24`` of je 44:17);
       * a chanted word with no accent (`unaccented_chanted_words`); and
       * an accent the prose scanner has no token for (`stray_accents`).

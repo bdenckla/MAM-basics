@@ -13,14 +13,14 @@ and `lexical_validation` actually read:
   so each base letter becomes a single ``LETTER`` placeholder and vowels/points are
   dropped -- real reverse-transliteration is unnecessary.
 * **Accents** pass through as their own codepoint.  The five M-C codepoint conflations
-  no longer need distinct codes: pashta and telisha qetana keep both their stress-helper
+  no longer need distinct codes: pashta and telisha qetannah keep both their stress-helper
   and their main occurrence (the scanner merges an adjacent same-accent run into one
-  token), and the one swallowed secondary -- the non-first of a repeated telisha gedola
-  (M-C 44) -- is dropped here.  A telisha gedola that shares a word with a geresh or
+  token), and the one swallowed secondary -- the non-first of a repeated telisha gedolah
+  (M-C 44) -- is dropped here.  A telisha gedolah that shares a word with a geresh or
   gershayim keeps *both* marks, sequenced in their Unicode (manuscript) order --
   gerstar-then-telg where the pair shares a base letter -- and, where they share a base
   letter, `lexical_validation` whitelists the same-letter pair (`word_to_marks`).
-* **Prepositive accents** (yetiv, geresh muqdam, dexi, telisha gedola) are relocated to
+* **Prepositive accents** (yetiv, geresh muqdam, dexi, telisha gedolah) are relocated to
   the front of the word's mark sequence, undoing `wlc_uword._PREPOS_PATT`'s move past an
   accent on the first letter, so the scanner reads the accents in M-C order.  The one
   exception is a telg + gerstar word, where the telg stays in document order so the pair
@@ -80,9 +80,9 @@ _SAM_PE_INUN = frozenset({"P", "S", "N"})
 # them past an accent on that first letter, inverting the accent order the scanner
 # reads.  We restore M-C order by emitting them at the front of the word's marks.
 # Gershayim (M-C 12) is *also* prepositive in M-C, but is deliberately left out: it never
-# needs front-loading here (in the telg + gershayim words it partners the telisha gedola,
+# needs front-loading here (in the telg + gershayim words it partners the telisha gedolah,
 # and the same-letter pair is handled by the telg!gerstar exception below).  (The secondary
-# telisha gedola 44 is prepositive too but is the dropped non-first of a repeat below.)
+# telisha gedolah 44 is prepositive too but is the dropped non-first of a repeat below.)
 PREPOSITIVE_MARKS = frozenset((am.YETIV, am.GERESH_MUQDAM, am.DEXI, am.TELISHA_GEDOLA))
 
 # The geresh family (plain geresh, gershayim, and the prose geresh muqdam, which the
@@ -112,12 +112,12 @@ def word_to_marks(word: str) -> str:
     Prepositive accents are restored to the front of the mark sequence (see
     `PREPOSITIVE_MARKS`).
 
-    One secondary is dropped here: the non-first of a *repeated* telisha gedola (M-C 44).
+    One secondary is dropped here: the non-first of a *repeated* telisha gedolah (M-C 44).
 
-    A telisha gedola that shares a word with a geresh or gershayim keeps BOTH marks; this
+    A telisha gedolah that shares a word with a geresh or gershayim keeps BOTH marks; this
     is the prose analogue of the poetic dexi + munax whitelist entry -- a legitimate
     same-letter pair spared as a two-token *sequence*, not fused.  For such a telg + gerstar
-    word the telisha gedola's prepositive front-loading is **suppressed**, so the scanner
+    word the telisha gedolah's prepositive front-loading is **suppressed**, so the scanner
     reads the two marks in their Unicode (manuscript) order: gerstar-then-telg in the three
     same-letter words (Gen 5:29, Zeph 2:15, and -- as a geresh muqdam -- 2 Kings 17:13),
     telg-then-gerstar in the two cross-letter words (Lev 10:4, Ezek 48:10, where the telg
@@ -135,7 +135,7 @@ def word_to_marks(word: str) -> str:
     manuscript has, where dropping either would discard one.  Preserving the Unicode order
     (rather than floating the prepositive telg to the front) keeps the checker's reading
     faithful to the manuscript, which has the same-letter pairs gerstar-first.  See the
-    telisha gedola section of gh-pages/wlc/accgram/almost-errors.html (generator:
+    telisha gedolah section of gh-pages/wlc/accgram/almost-errors.html (generator:
     accgram/almost_errors.py).
     """
     # Build the ordered mark sequence and the skeleton of letters/maqaf, marking where
@@ -162,7 +162,7 @@ def word_to_marks(word: str) -> str:
             if ch == am.TELISHA_GEDOLA:
                 telg_seen += 1
                 if telg_seen > 1:
-                    continue  # non-first of a repeated telisha gedola (M-C 44)
+                    continue  # non-first of a repeated telisha gedolah (M-C 44)
                 mark = am.TELISHA_GEDOLA
             else:
                 mark = ch  # the accent codepoint is its own mark

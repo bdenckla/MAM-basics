@@ -35,7 +35,7 @@
 # This is the edition's known m-trad departure (printed_decalogue_simanim_page's Shabbat scope
 # note), and the transcription both confirms it and narrows it:
 #   * The three Shabbat SIGNAL WORDS read m-trad -- כל־מלאכה pazer (not the p-trad geresh),
-#     ועבדך־ואמתך telisha gedola (not revia), וכל־בהמתך revia (not zaqef qatan).
+#     ועבדך־ואמתך telisha gedolah (not revia), וכל־בהמתך revia (not zaqef qatan).
 #   * So does the surrounding stretch, token for token, and so does the WORD DIVISION: לא and
 #     תעשה are separately accented here, where the p-trad joins them by maqaf.
 #   * But the CHANTED VERSE DIVISION stays p-trad -- 13 verses, matching the p-trad's 13 and
@@ -69,7 +69,7 @@
 #     something to check.  The parser drops bracketed asides.
 #
 # Shorthand: etn etnaxta / zaq zaqef qatan / tip tipexa / rev revia / zar zarqa / pash pashta /
-# yet yetiv / tev tevir / ger geresh / ger2 gershayim / tg telisha gedola / tq telisha qetana /
+# yet yetiv / tev tevir / ger geresh / ger2 gershayim / tg telisha gedolah / tq telisha qetannah /
 # paz pazer / seg segolta / mun munax / mun_leg munax legarmeh / mah mahapakh / mer merkha /
 # dar darga / qad qadma / silsof silluq + sof pasuq.
 

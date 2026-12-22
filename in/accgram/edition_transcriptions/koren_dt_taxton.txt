@@ -29,7 +29,7 @@
 # criterion, and unreconcilable with the hub's "three" and test_edition_transcriptions.py's own
 # "eight" for the same set.  Five of the twelve are the ones this page reads most directly:
 #   * כל־מלאכה           geresh p-trad / pazer m-trad
-#   * ועבדך־ואמתך        revia p-trad / telisha gedola m-trad
+#   * ועבדך־ואמתך        revia p-trad / telisha gedolah m-trad
 #   * וכל־בהמתך          zaqef p-trad / revia m-trad -- ws/dt/taxton/printed is the ONLY one of
 #                        the eight strands to depart here, which makes it the sharpest of the
 #                        four listed here that fall in the Shabbat commandment
@@ -117,7 +117,7 @@
 #     after the token it follows.  The parser drops bracketed asides.
 #
 # Shorthand: etn etnaxta / zaq zaqef qatan / tip tipexa / rev revia / zar zarqa / pash pashta /
-# yet yetiv / tev tevir / ger geresh / ger2 gershayim / tg telisha gedola / tq telisha qetana /
+# yet yetiv / tev tevir / ger geresh / ger2 gershayim / tg telisha gedolah / tq telisha qetannah /
 # paz pazer / seg segolta / mun munax / mah mahapakh / mer merkha / dar darga / qad qadma /
 # silsof silluq + sof pasuq.
 

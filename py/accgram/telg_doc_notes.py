@@ -1,5 +1,5 @@
 """Generate gh-pages/wlc/accgram/telg-doc-notes.html -- a deep-dive translation of
-MAM's documentation (נוסח) notes on the five telisha-gedola + geresh/gershayim
+MAM's documentation (נוסח) notes on the five telisha-gedolah + geresh/gershayim
 words: Genesis 5:29, Zephaniah 2:15, 2 Kings 17:13, Leviticus 10:4, and
 Ezekiel 48:10.
 
@@ -64,7 +64,7 @@ _EN: dict[str, dict[str, object]] = {
             unpointed("ק3"),
             ", and the practice of Aleppo (",
             unpointed("שיטת-א"),
-            "): gershayim and telisha gedola together on the first letter,"
+            "): gershayim and telisha gedolah together on the first letter,"
             " because the gershayim's accent is the one read first. So too in"
             " Dotan (",
             unpointed("דותן"),
@@ -93,9 +93,9 @@ _EN: dict[str, dict[str, object]] = {
                 unpointed("דפוסים"),
                 "), and Koren (",
                 unpointed("קורן"),
-                ") instead write the telisha gedola first and the gershayim"
+                ") instead write the telisha gedolah first and the gershayim"
                 " second, because the proper place for the prepositive telisha"
-                " gedola is at the very start of the first letter; so too the"
+                " gedolah is at the very start of the first letter; so too the"
                 " Breuer edition.",
             ),
             (
@@ -113,7 +113,7 @@ _EN: dict[str, dict[str, object]] = {
             unpointed("א"),
             " (Aleppo) and ",
             unpointed("ל"),
-            " (Leningrad): gershayim and telisha gedola on the first letter, as"
+            " (Leningrad): gershayim and telisha gedolah on the first letter, as"
             " is MAM's custom (",
             unpointed("כדרכו"),
             ").",
@@ -136,7 +136,7 @@ _EN: dict[str, dict[str, object]] = {
             unpointed("ל"),
             " and the practice of Aleppo (",
             unpointed("שיטת-א"),
-            "): a geresh and a telisha gedola at the head of the word in the"
+            "): a geresh and a telisha gedolah at the head of the word in the"
             " Keter, per the Keter's practice — and compare Ezekiel 48:10 and"
             " Zephaniah 2:15 — and ",
             unpointed("מג״ה"),
@@ -170,7 +170,7 @@ _EN: dict[str, dict[str, object]] = {
             ") and the practice of Aleppo (",
             unpointed("שיטת-א"),
             ") put both accents on the first letter — gershayim before telisha"
-            " gedola; compare Ezekiel 48:10. Jacob Sapir's note on the Aleppo"
+            " gedolah; compare Ezekiel 48:10. Jacob Sapir's note on the Aleppo"
             " Codex (",
             unpointed("א(ס)"),
             ") again records only “two accents” (",
@@ -189,7 +189,7 @@ _EN: dict[str, dict[str, object]] = {
                 " (Sassoon 507), and manuscript ",
                 unpointed("ו"),
                 "(?) put each accent on the letter proper to it — the telisha"
-                " gedola at the head of the word and the gershayim on the"
+                " gedolah at the head of the word and the gershayim on the"
                 " stressed letter — and so do the printed tradition, Koren, and"
                 " the Breuer editions; even ",
                 unpointed("מג״ה"),
@@ -199,7 +199,7 @@ _EN: dict[str, dict[str, object]] = {
                 "The Cairo 18 manuscript (",
                 unpointed("ק3"),
                 ") anomalously swaps them, with the gershayim at the head and"
-                " the telisha gedola on the stressed letter.",
+                " the telisha gedolah on the stressed letter.",
             ),
         ],
     },
@@ -215,7 +215,7 @@ _EN: dict[str, dict[str, object]] = {
             (
                 "The Cairo Codex of the Prophets (",
                 unpointed("ק"),
-                ") puts the telisha gedola at the head and the geresh on a later"
+                ") puts the telisha gedolah at the head and the geresh on a later"
                 " letter; so too the printed tradition, Koren, and the Breuer"
                 " edition — and even ",
                 unpointed("מג״ה"),
@@ -274,7 +274,7 @@ _SOURCE_KEY = (
 _TERM_KEY = (
     (
         "תלישא גדולה",
-        "telisha gedola — a prepositive disjunctive, written at the head of its chanted word wherever it is chanted",
+        "telisha gedolah — a prepositive disjunctive, written at the head of its chanted word wherever it is chanted",
     ),
     (
         "גרש / גרשיים",
@@ -300,7 +300,7 @@ def _intro_section() -> tuple[object, ...]:
                 "An English rendering of MAM's documentation (",
                 unpointed("נוסח"),
                 ", text-variant) notes on the five chanted words that carry both a"
-                " telisha gedola (“telg”) and a geresh or gershayim (a"
+                " telisha gedolah (“telg”) and a geresh or gershayim (a"
                 " “gerstar”). It is the deep-dive companion to the ",
                 link("telg + gerstar exhibit", "almost-errors.html"),
                 " on the “almost errors” page, which argues why the checker keeps"
@@ -314,7 +314,7 @@ def _intro_section() -> tuple[object, ...]:
             )
         ),
         H.para(
-            "The telisha gedola is prepositive — written at the very head of its"
+            "The telisha gedolah is prepositive — written at the very head of its"
             " chanted word no matter where that word is stressed — while the geresh or"
             " gershayim is impositive, written on the stressed letter. So when"
             " the stress is initial the two marks crowd onto the first letter"

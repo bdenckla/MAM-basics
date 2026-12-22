@@ -71,7 +71,7 @@ def _intro() -> tuple[object, ...]:
                 " parsing — keep both marks as a sequence, fuse a pair into one token,"
                 " carry a single mark, or collapse a repeated divider to one — that choice"
                 " is, for the multi-accent cases, among readings that all parse cleanly (the"
-                " telisha gedola exhibit below shows the alternatives). The headline case"
+                " telisha gedolah exhibit below shows the alternatives). The headline case"
                 " is Ezekiel 20:31’s mahapakh + qadma (",
                 H.code("mahapakh!qadma"),
                 "), the only chanted word in Tanakh with two conjunctive accents on"

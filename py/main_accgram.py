@@ -93,7 +93,7 @@ Subcommands:
                     from almost-errors.html.
                   * gh-pages/wlc/accgram/telg-doc-notes.html -- a deep-dive
                     translation of MAM's documentation notes on the five
-                    telisha-gedola + geresh/gershayim words (companion to the
+                    telisha-gedolah + geresh/gershayim words (companion to the
                     telg exhibit on the almost-errors page).
                   * gh-pages/wlc/accgram/ps17v14-mam-doc-notes.html and
                     ps17v14-double-tsinnor.html -- the Psalms 17:14 deep dives,

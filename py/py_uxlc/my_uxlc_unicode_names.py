@@ -41,5 +41,7 @@ _UXLC_UNS = {
     "oleh": "ole",  # translit-ok: UXLC name
     "illuy": "iluy",  # translit-ok: UXLC name
     "tsinnor": "zinor",  # translit-ok: UXLC name
+    "telisha-gedolah": "telisha-gedola",  # translit-ok: UXLC name
+    "telisha-qetannah": "telisha-qetana",  # translit-ok: UXLC name
     "rafeh": "rafe",
 }
