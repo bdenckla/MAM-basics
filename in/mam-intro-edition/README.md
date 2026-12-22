@@ -5,7 +5,10 @@ Read this before writing or updating the English in this directory.
 ## What this directory holds
 
 `gh-pages/mam-intro/` publishes Hebrew Wikisource's introduction to MAM with an English
-translation beside it, one page a chapter. [`doc/PLAN-english-intro.md`](../../doc/PLAN-english-intro.md)
+translation beside it, one page a chapter, and an `index.html` that opens the edition and lists
+every chapter. Its `abstract.html` is not from this directory: it sets Avi Kadish's own Hebrew and
+English abstracts side by side, from the two mirrors, as `py/mam_intro/abstract.py` says.
+[`doc/PLAN-english-intro.md`](../../doc/PLAN-english-intro.md)
 records Ben's decisions on the edition, of 2026-12-22, and
 [`doc/english-translation-decisions.md`](../../doc/english-translation-decisions.md) his policies for
 its terms, sigla, abbreviations and references to verses. The edition has Chapters 3 and 4 so far. Its text is in three places:
@@ -246,20 +249,16 @@ already there. Copy the Hebrew from the mirror unchanged:
 
 1. Put its files in both folders, and add a module for it like `py/mam_intro/ch4.py`, named for its
    slug. An English file that opens with a chapter line makes a chapter: `gen-mam-intro` then writes its
-   page, and `gen-site` links the page from the site's index by its English title.
+   page, and links it from the page that opens the edition, `index.html`, by its English title. That page
+   says how many of the chapter's sections have English, until all of them do.
 2. Add its new terms and sigla to `terms.py` and `sigla.py`, each in its alphabetical or logical place.
    `verse_refs.py` has every book. `_SIGNS` in `chapter_page.py` has the signs, such as the asterisk, that
    the list at the end of the chapter's page explains, and `_SIGN_TEXTS` there explains each one. Correct
    the chapter's own if its text uses them otherwise.
-3. Run both commands:
-
-   ```powershell
-   ./.venv/Scripts/python.exe py/main_authored.py gen-mam-intro
-   ```
-
-   ```powershell
-   ./.venv/Scripts/python.exe py/main_authored.py gen-site
-   ```
+3. If the chapter's English takes in an excerpt that this site translated earlier, make the excerpt's old
+   address lead to the section, in `py/mam_intro/old_addresses.py`, and take the excerpt off `EXCERPTS`
+   in `py/mam_intro/contents_page.py`. `py/tests/test_site_index_links.py` fails if the excerpt is left there.
+4. Generate the pages, as above. The site's index does not change.
 
 A chapter may join a few sections at a time. Put only the sections that have English into the two
 folders, in the Hebrew's order. The page shows the rest of the Hebrew too, with a note on each section

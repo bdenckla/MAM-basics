@@ -7,12 +7,14 @@ listed explicitly as an intentional indirect destination.
 
 External destinations are not fetched: doing so would turn a deterministic repository
 lint into a network and sibling-repository check.  The title-copy lint separately compares
-the three translated Introduction-to-MAM entries with the source modules that render them.
+the titles of the Introduction-to-MAM excerpts, which the introduction's opening page links,
+with the titles of the excerpts' own pages.
 Each check asserts a minimum input size so a broken walk cannot report green.
 """
 
 from __future__ import annotations
 
+import html
 from pathlib import Path
 import re
 import subprocess
@@ -20,11 +22,11 @@ import subprocess
 from mb_cmn import paths
 from author_site import site_data
 from author_site.entries import Anchor, anchors_in
+from mam_intro import contents_page
 
 _SITE_URL = "https://bdenckla.github.io/MAM-basics/"
 _PAGES_PREFIX = "gh-pages/"
-_MISC_MODULE_DIR = "py/author_misc"
-_TITLE_RE = re.compile(r'^_TITLE = "(.*)"$', re.M)
+_TITLE_RE = re.compile("<title>(.*?)</title>", re.DOTALL)
 
 # The landing page carries well over 25 links; if the walk ever returns a handful, it is
 # walking the wrong thing.  Do not raise this to
@@ -143,33 +145,22 @@ def test_every_deploy_root_page_is_named_by_an_entry_or_excluded_by_name():
     )
 
 
-def test_the_translated_introduction_titles_match_the_source_pages():
-    """Each translated excerpt still copies the title of the module that renders it."""
-    modules = site_data.INTRO_MAM_SOURCE_MODULES
-    assert len(modules) == 3, modules
-    entries = site_data.INTRO_MAM_MWD_ENTRIES
-    assert len(entries) == len(modules)
-    excerpts = next(
-        one
-        for one in site_data.SECTIONS
-        if one.heading == "Excerpts from the Introduction to MAM"
-    )
-    assert set(entries) <= set(
-        excerpts.entries
-    ), "INTRO_MAM_MWD_ENTRIES left the Introduction-to-MAM excerpts section"
+def test_each_introduction_excerpt_has_the_title_of_its_page():
+    """The introduction's opening page names each excerpt by the title that its page has.
+
+    An excerpt that its chapter's English has taken in fails here once its old address leads
+    to the chapter, if it is still listed.  When the list is empty, this test goes with it.
+    """
+    excerpts = anchors_in(tuple(contents_page.EXCERPTS.values()))
+    assert excerpts, "no excerpt is listed: drop EXCERPTS and this test"
     drifted = []
-    for entry, module in zip(entries, modules):
-        source = (paths.repo_root() / _MISC_MODULE_DIR / f"{module}.py").read_text(
-            encoding="utf-8"
-        )
-        match = _TITLE_RE.search(source)
-        assert match, f"{module}.py has no _TITLE line for this lint to compare against"
-        if match.group(1) != entry.anchor.text:
-            drifted.append((module, match.group(1), entry.anchor.text))
+    for excerpt in excerpts:
+        page = (paths.gh_pages_dir() / excerpt.href).read_text(encoding="utf-8")
+        titles = [html.unescape(title) for title in _TITLE_RE.findall(page)]
+        if titles != [excerpt.text]:
+            drifted.append((excerpt.href, excerpt.text, titles))
     assert not drifted, (
-        "Introduction-to-MAM entries whose link text no longer matches the title of the"
-        " page they name:"
-        f" {drifted}. Copy the module's _TITLE rather than editing it here, and copy it"
-        " rather than retyping it: a py/author_misc/ title can carry Hebrew, a precomposed"
-        " U+1E24 or a curly apostrophe."
+        "EXCERPTS in py/mam_intro/contents_page.py lists page(s) by another title than"
+        f" their own: {drifted}. Copy the page's title, or, if the page now leads to its"
+        " chapter in the English edition, take it off the list."
     )

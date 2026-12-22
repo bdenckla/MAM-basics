@@ -118,6 +118,47 @@ Ben then answered the last two decisions, still on 2026-12-22:
 
    > I'm not sure enough about the new procedure (how often I'll want to file myself) to change this yet.
 
+### One page opens the edition
+
+Ben, 2026-12-22, at 11:37 New York time, of the site's index:
+
+> If it is not already the plan, I advise that, on the main "Miqra according to Denckla" page, i.e. MAM-basics/gh-pages/index.html, the links to the few individual passages translated before today go away, replaced by a single link to an overall page offering navigation of the Introduction. Or maybe even the Abstract or whatever the "landing page" is (if there is one) on wikisource (or is chapter 1 (with navigation links) just the "landing page" on wikisource?) BTW the Abstract should not be translated afresh, as it already has an official (where by "official" I mean Avi-authored) translation on (English? Hebrew?) wikisource. this is distinct from the initial stab at a translation of chapter 1 (or was it another chapter) done by someone else, which is not at all official and we will certainly make our own
+
+1. **One page opens the edition and navigates it,** `gh-pages/mam-intro/index.html`, whose source is
+   `py/mam_intro/contents_page.py`. The site's index links it, and no longer links any chapter or
+   excerpt. Hebrew Wikisource does have a landing page. It is the contents page, and neither the abstract
+   nor Chapter 1: it lists the abstract, the five chapters and the appendices. This page has the same list. A
+   chapter's page is linked when the chapter joins the edition, and until then the list says that it is not
+   yet translated.
+2. **The excerpts are listed under their chapters** until each chapter's English takes them in and their old
+   addresses lead there, as decision 328-4 says.
+3. **The abstract is not translated afresh.** Avi Kadish has written it in Hebrew, on Hebrew Wikisource, and in
+   English, on English Wikisource. “The abstract is a page of the edition” below says how the edition has it.
+4. **The other English is not official, and the edition makes its own.** On English Wikisource that is the
+   partial translation that this plan calls the draft. Its Chapter 1 is only a title. What it has is parts of
+   Chapters 2 and 3 and of the appendices, and the guide to the data sheet.
+
+### The abstract is a page of the edition
+
+Later on 2026-12-22 Ben answered Claude's line “We'll link to both and translate neither.”:
+
+> > We'll link to both and translate neither.
+>
+> We could consider *mirroring* both of them, for completeness, i.e. of course not adding our english translation but at least *having* both the hebrew and the original.
+
+1. **The page is `gh-pages/mam-intro/abstract.html`,** whose source is `py/mam_intro/abstract.py`. It has Avi
+   Kadish's Hebrew and English side by side, each as its mirror has it, with a link to each one's page and
+   revision. It translates nothing and corrects nothing. The page that opens the edition lists it first.
+2. **Ben wrote “could consider”,** so he may still drop the page once he has seen it.
+3. **The two abstracts are parallel versions of one text,** not a text and its translation, as the
+   [evaluation](intro-en-evaluation-2026-11-22.md) says. The section map of Phase 6 says which sections go
+   together. The check that holds each chapter's English to its Hebrew does not apply to them.
+4. **The page shows the mirrors as they are now,** so a refresh of either mirror can change it. When a refresh
+   changes a heading, the section map is brought up to date first. The generator raises until it is.
+5. **What the comparison of the two turned up for Avi** is in
+   [MAM-basics#409](https://github.com/bdenckla/MAM-basics/issues/409): seven mistakes, some questions
+   and some small slips, in the two abstracts, the two contents lists and the appendices.
+
 ## Offsite edition and upkeep
 
 1. The Chapter 4 pilot settles the source format, the edition's path on the site and the record of
@@ -176,9 +217,9 @@ The sizes come from a count of unpointed Hebrew words by pattern, and are rough.
    “Existing translations are kept up to date with the policy”, lists.
 4. **English Wikisource's partial translation** is a source to consult and credit, not a text to copy
    unread: the evaluation of 2026-11-22 found mistakes of substance in it.
-5. **Not in the edition so far:** the abstract, which Wikisource keeps in both languages, and the
-   contents page, the technical guides and the manuscript indexes. Nobody has asked Ben whether they
-   should join.
+5. **Not in the edition so far:** the technical guides and the manuscript indexes. Nobody has asked Ben
+   whether they should join. The abstract and a contents page of its own joined on 2026-12-22, as “One page
+   opens the edition” above and the section after it say.
 
 **The translation keeps its clones.** Ben, 2026-12-22, of a session that gave its clone up and then asked
 for it back:
@@ -190,8 +231,9 @@ for it back:
 So each chapter has a clone or worktree of its own, which passes from one of its sessions to the next.
 
 **What the sessions share.** Each chapter has its own text files and its own small module, and the pages
-and the index's links follow from those files. Sessions still meet in `py/mam_intro/terms.py` and
-`sigla.py`, which hold one table each, so that a term has one spelling in every chapter. On
+and the links on the edition's opening page follow from those files. Sessions still meet in
+`py/mam_intro/terms.py` and `sigla.py`, which hold one table each, so that a term has one spelling in
+every chapter. On
 2026-12-22 the terms that the other chapters are likely to need were put in, with every book of the
 Bible in `verse_refs.py`. A session that needs another entry adds it in its alphabetical place, and
 pushes it soon. When two sessions' additions conflict in a merge, keep both, unless they are the same

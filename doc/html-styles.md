@@ -164,6 +164,10 @@ builder, tables and view control. Each loads `document.css`, then the
 `py/main_authored.py gen-mam-intro` writes that sheet and a copy of the script beside
 the pages. A row there is one unit of the text, such as a paragraph or a list's item, so
 that the two sides stay level. Headings and the text's own tables stand across the page.
+The abstract's page, whose source is `py/mam_intro/abstract.py`, is the same, except that a
+section is one row where its two sides have different paragraphs or items.
+The edition's opening page, `index.html`, whose source is `py/mam_intro/contents_page.py`, has no view
+control: it loads only `document.css`, the edition's `style.css` and the arrow links' stylesheet.
 
 ## Regeneration and verification
 
