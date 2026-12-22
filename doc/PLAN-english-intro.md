@@ -36,13 +36,40 @@ Ben answered three questions on a decision page on 2026-12-22, and added a polic
    precedent and how to apply the policy.
 3. **This plan was brought up to date**, in the passages below that name 2026-12-22.
 
+Later that day Ben answered decisions 328-4 to 328-7 of the same page. His whole message, at 08:40
+New York time:
+
+> 4A 5A 6A 7A
+
+Three of the four govern the edition:
+
+1. **328-4, where the edition lives. Answered 4A:** a folder of its own, `mam-intro`, so that Chapter
+   4 is at `https://bdenckla.github.io/MAM-basics/mam-intro/ch4.html`. It is short, and it does not
+   tie an introduction to all of MAM to one of MAM's editions. The excerpts' present addresses keep
+   working, and each will lead to its section once its chapter joins the edition. The choice not taken
+   was a folder inside MAM-with-doc.
+2. **328-5, the form in which the English is kept. Answered 5A:** text files in the same wiki markup
+   as the Hebrew, one for each chapter, following the Hebrew chapter paragraph by paragraph. Ben can
+   read and correct them as plain text. The web, paper and Kindle editions are all made from them. The
+   choice not taken was Python modules, as the BHQ Job review and the excerpts are.
+3. **328-6, what a page shows when the Hebrew has changed. Answered 6A:** the current Hebrew, with a
+   short note on any section whose English is behind. The note goes away when the English is brought up
+   to date. Each section's English records the Hebrew revision that it follows, and each refresh from
+   Wikisource lists the sections whose Hebrew has changed. The choices not taken were the Hebrew that
+   the English was made from, and the current Hebrew with no note.
+
+The fourth, 328-7, is about sigla, and
+[english-translation-decisions.md](english-translation-decisions.md) records it.
+
 ## Offsite edition and upkeep
 
-1. In the Chapter 4 pilot, choose the source format, the edition's path on the site
-   and a way to record the Hebrew revision behind each translated section. Use the Hebrew
-   Wikisource mirror and its revision manifest as the source. The existing GitHub Pages excerpts,
-   English Wikisource mirror and [evaluation](intro-en-evaluation-2026-11-22.md) are possible
-   references. Credit the sources of any text reused.
+1. The Chapter 4 pilot settles the source format, the edition's path on the site and the record of
+   the Hebrew revision behind each translated section, as 328-4 to 328-6 above decide.
+   [in/mam-intro-edition/README.md](../in/mam-intro-edition/README.md) describes the files and how
+   they are kept. Use the Hebrew Wikisource mirror and its revision manifest as the source. The
+   existing GitHub Pages excerpts, English Wikisource mirror and
+   [evaluation](intro-en-evaluation-2026-11-22.md) are possible references. Credit the sources of any
+   text reused.
 2. Draft English against the Hebrew source. Review the translation for meaning, terminology,
    references and links before publication, and revise it as needed. Use the completed Phase 3
    work as a starting point for the choice of views. Check that both views work, including reader

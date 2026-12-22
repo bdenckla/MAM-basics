@@ -50,6 +50,20 @@ otherwise. A siglum keeps its Hebrew spelling in the English, unchanged. Its hov
 an English explanation, and its hover in the Hebrew is a Hebrew expansion. For א, the hovers are
 "Aleppo Codex" and כתר ארם צובה, which is how the introduction's appendices spell it.
 
+**Whole-word sigla are translated.** Ben's November instruction, that a doc-note's דפוסים be
+translated as "the printed tradition", met this direction, so decision 328-7 asked whether a siglum
+that is a whole word also stays in Hebrew. He answered 7A at 08:40 New York time on 2026-12-22, in a
+message that was, whole, "4A 5A 6A 7A". Whole words are translated, and letters and abbreviations stay
+in Hebrew:
+
+- The letters and abbreviations, such as א, ל and מג״ה, stay in Hebrew with their hovers.
+- The whole words, such as דפוסים, קורן and ברויאר, become "the printed tradition", Koren and Breuer.
+  They are part of the note's sentence and take prefixes such as ב and ו.
+- For example, a note that says `=ל ובדפוסים` becomes "MAM = ל and the printed tradition".
+
+So the instruction of 2026-11-18 stands, in the `hebrew-prose` skill's `references/terminology.md`,
+"MAM's דפוסים is "the printed tradition"". The choice not taken, 7B, kept every siglum in Hebrew.
+
 - [sigil-decoding.md](sigil-decoding.md) is the authority for what each siglum means, and the
   introduction's appendices are the first source for its Hebrew expansion. Keep one table with both
   hovers for each siglum.
