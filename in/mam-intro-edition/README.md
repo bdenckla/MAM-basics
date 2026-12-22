@@ -100,6 +100,8 @@ something else.
   alone. A link on either side to `#name` leads to the row that has it. In the English it raises.
 - An item, a quotation and a table's cell are each one line, footnotes included.
 - Outside a table, a line that opens with `;`, `|` or `!` raises.
+- Markup that would reach the page as plain text raises: two apostrophes together, a template's double
+  braces, or a web address after an opening bracket. Most often bold, a template or a link is not closed.
 
 ### Tables
 
