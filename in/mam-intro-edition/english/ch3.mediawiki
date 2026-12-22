@@ -577,7 +577,7 @@ There are 27 differences of all these kinds in the Torah (the text of the letter
 |{{v|Numbers 22:5}}
 |[[פרשת בלק/טעמים#כב ה|Balaq]]
 |בְּע֗(וֹ)ר
-|בְּעֹ֗ר?<ref>There are conflicting testimonies here. It seems, though, that the explicit testimony, which is backed by the perfect testimony (everywhere else) of the Yemenite scrolls=בְּעֹ֗ר, is to be preferred to the testimony from silence of {{corrected|א(ר)|א(ס)|The Hebrew has א(ס), Jacob Saphir’s notes. MAM’s note on Numbers 22:5 names א(ר), Cassuto’s lists.}}=בְּע֗וֹר. For full information and references, see the note on the text at [[במדבר כב/הערות נוסח#כב ה|Numbers 22:5]].</ref>
+|בְּעֹ֗ר?<ref>There are conflicting testimonies here. It seems, though, that the explicit testimony, which is backed by the perfect testimony (everywhere else) of the Yemenite scrolls=בְּעֹ֗ר, is to be preferred to the testimony from silence of {{corrected|א(ר)|א(ס)|The Hebrew has א(ס), Jacob Saphir’s notes. MAM’s note on Numbers 22:5 names א(ר), Cassuto’s notes.}}=בְּע֗וֹר. For full information and references, see the note on the text at [[במדבר כב/הערות נוסח#כב ה|Numbers 22:5]].</ref>
 |בְּעֹ֗ר
 |בְּע֗וֹר
 |בְּעֹ֗ר

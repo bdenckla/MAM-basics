@@ -87,6 +87,8 @@ time the same day. His whole message:
 
    > I file it myself; lately I'm liking the workflow where I do whatever editing is needed in the process of creating the issue myself; still sometimes when i'm in a rush I may ask you to "one-shot" file it for me though, I imagine.
 
+   Chapter 1's issue is [MAM-basics#408](https://github.com/bdenckla/MAM-basics/issues/408).
+
 Later on 2026-12-22 Ben gave his first input on Chapter 4. Two of its four points are policies for the
 translations, on gershayim and on abbreviated references, and
 [english-translation-decisions.md](english-translation-decisions.md) records them. The other two are
