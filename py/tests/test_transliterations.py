@@ -99,6 +99,9 @@ _DENYLIST: list[tuple[re.Pattern[str], str, str]] = [
     (re.compile(r"\b[Ss]iluq"), "silluq", "siluq"),
     (re.compile(r"\b[Tt]sinor"), "tsinnor(it)", "tsinor"),
     (re.compile(r"\b[Mm]apiq\b"), "mappiq", "mapiq"),
+    # Decision 331-2, the same day: "oleh veyored", two words.  The code names
+    # OLEH_WEYORED and oleh_weyored_* do not match.
+    (re.compile(r"(?<!\w)(?:[Ww]e-?yored|ve-yored)\b"), "oleh veyored", "weyored"),
 ]
 
 

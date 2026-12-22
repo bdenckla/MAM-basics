@@ -343,7 +343,7 @@ _ACCENT_SHORTHAND = {
     am.PAZER: "paz",
     # U+05A2 (mb_cmn's ``ATN_H``) has no ``accent_marks`` alias: the mark is poetic-only, and
     # the WLC scanners never meet it -- the LC has galgal (U+05AA) where MAM and UXLC have
-    # atnax-hafukh as the oleh-weyored servus (see ``mam_poetic_accents``).  Poetic keys in
+    # atnax-hafukh as the oleh veyored servus (see ``mam_poetic_accents``).  Poetic keys in
     # ``simple_by_pair`` reach it all the same; without this entry, ``shape_of``'s fallback
     # leaked the bare combining mark itself into the tracked JSON keys, against the repo's
     # no-orphan-combining-marks rule (item 11 of ``doc/review-findings-2026-07-29.md``).
@@ -988,7 +988,7 @@ _GRAY_MAQAF_BOOKS = (
 # the prose quotes the kind that answers it.
 _ONE_ACCENT_ACROSS_TWO_ATOMS = frozenset((am.OLE, am.TSINNORIT))
 
-GRAY_KIND_SPREAD = "one accent written across the two atoms (an oleh-we-yored, or a tsinnorit and its partner)"
+GRAY_KIND_SPREAD = "one accent written across the two atoms (an oleh veyored, or a tsinnorit and its partner)"
 GRAY_KIND_SECOND = "a second accent on the joined atom"
 
 # Where a chanted word ends in the flattened MAM-parsed-plus text.  A space is the ordinary

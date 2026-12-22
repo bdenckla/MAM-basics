@@ -125,7 +125,7 @@ _DUAL_ACCENT_HANDLERS = {
     #
     ha.MER + ha.OLE: _dah_split_and_reverse,
     # MER-then-OLE order is "wrong" in some sense
-    # (should be oleh-ve-yored in that order)
+    # (should be oleh veyored in that order)
     # but it is "right" in that it respects below-mark-then-above-mark order.
     # (Below-then-above is suggested by John Hudson in the SBL Hebrew manual.)
     #

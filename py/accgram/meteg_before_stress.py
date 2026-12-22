@@ -9,7 +9,7 @@ class against accgram's prose and poetic scanners and the target meteg against a
 independent nucleus locator.
 
 In a poetic verse, U+05A5 on the stressed syllable is the conjunctive merkha unless
-it is the yored of oleh-weyored, which is disjunctive. The yored is identified when
+it is the yored of oleh veyored, which is disjunctive. The yored is identified when
 the chanted word's accent vector has U+05AB, the oleh, before its final U+05A5. A
 candidate whose U+05A5 follows an unpaired oleh on the previous chanted word, one
 with no U+05A5 after it there, is refused rather than classified.
@@ -122,10 +122,10 @@ _POETIC = cantsys.get_cantsys_from_is_poetcant(True)
 
 
 def _accent_class(facts: ChantedWordFacts) -> str:
-    """Conjunctive or disjunctive, with the yored of oleh-weyored named explicitly.
+    """Conjunctive or disjunctive, with the yored of oleh veyored named explicitly.
 
     In a poetic verse U+05A5 is merkha, a conjunctive, unless it is the yored of
-    oleh-weyored, which is disjunctive. The yored is identified when U+05A5 is the
+    oleh veyored, which is disjunctive. The yored is identified when U+05A5 is the
     last and primary accent of the chanted word's accent vector and U+05AB, the oleh,
     comes before it there: the stress table's (oleh, yored), (atnax hafukh, oleh,
     yored) and (merkha, oleh, yored). A primary U+05A5 after an unpaired oleh on the
@@ -139,7 +139,7 @@ def _accent_class(facts: ChantedWordFacts) -> str:
         if ha.OLE in previous and ha.MER not in previous[previous.index(ha.OLE) :]:
             raise ValueError(
                 "A poetic U+05A5 after an oleh on the previous chanted word needs an"
-                " oleh-weyored analysis"
+                " oleh veyored analysis"
             )
     if facts.primary_accent in ha.CONJUNCTIVES_BCC[facts.cantillation_system]:
         return "conj"

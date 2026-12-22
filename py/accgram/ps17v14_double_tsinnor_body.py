@@ -138,7 +138,7 @@ BODY = [
         "_htel_tag": "p",
         "contents": [
             "The checker's underlying grammar still cannot parse this sequence directly, and\n"
-            "never could: a repeated tsinnor standing before an oleh-weyored that itself "
+            "never could: a repeated tsinnor standing before an oleh veyored that itself "
             "carries\n"
             "a servus is beyond its LALR(1) power (the servus is ambiguous between the second\n"
             "tsinnor and the oleh). That limitation has not changed. What changed is that the\n"
@@ -238,13 +238,13 @@ BODY = [
     {
         "_htel_tag": "p",
         "contents": [
-            "His structural account is in Ch. 10 §9, on the subdividers of the oleh-weyored\n"
+            "His structural account is in Ch. 10 §9, on the subdividers of the oleh veyored\n"
             "domain. (Breuer's English translation calls such a subdivider a\n"
             "“viceroy”; its default form is the big revia’ / revia gadol.)\n"
             "Psalms 17:14 is one of very few verses with ",
             {"_htel_tag": "em", "lb1": "", "lb2": "", "contents": ["three"]},
             " such subdividers in the\n"
-            "oleh-weyored realm, and its cantillation, he says, is exceptional:",
+            "oleh veyored realm, and its cantillation, he says, is exceptional:",
         ],
     },
     "\n\n",
@@ -252,7 +252,7 @@ BODY = [
         "_htel_tag": "blockquote",
         "contents": [
             "“In example II [Psalms 17:14], the final viceroy is [tsinnor],\n"
-            "because it is not next to the oleh [weyored]. The penultimate viceroy is "
+            "because it is not next to the oleh [veyored]. The penultimate viceroy is "
             "[tsinnor]\n"
             "preceded by a big revia’; but we would expect both these viceroys to be big\n"
             "revia’ marks.”"
@@ -263,7 +263,7 @@ BODY = [
         "_htel_tag": "p",
         "contents": [
             "That is: where the rule would place a pair of big revia’ subdividers before\n"
-            "the oleh-weyored, Psalms 17:14 substitutes a ",
+            "the oleh veyored, Psalms 17:14 substitutes a ",
             {"_htel_tag": "em", "lb1": "", "lb2": "", "contents": ["tsinnor"]},
             " for each — and that\n"
             "substitution, applied to two adjacent subdividers at once, is precisely what "

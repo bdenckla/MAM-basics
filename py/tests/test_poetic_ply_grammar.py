@@ -5,7 +5,7 @@ The poetic grammar (accgram.poetic_ply_grammar) is derived from Yeivin ITM
 
   1. the LALR table builds with no shift/reduce or reduce/reduce conflicts;
   2. hand-built poetic verse token streams parse into trees whose nesting matches
-     Yeivin's disjunctive hierarchy (oleh-we-yored > atnax > revia mugrash >
+     Yeivin's disjunctive hierarchy (oleh veyored > atnax > revia mugrash >
      silluq; revia gadol / dexi / tsinnor / revia qatan under them; pazer and
      legarmeh as the lesser dividers).
 
@@ -89,7 +89,7 @@ def test_revia_mugrash_before_silluq():
 
 
 def test_oleh_weyored_is_topmost_divider():
-    """oleh-we-yored divides the whole verse; atnax divides its second half (#361)."""
+    """oleh veyored divides the whole verse; atnax divides its second half (#361)."""
     parser = build_parser()
     tree = parse_tokens(
         parser,
@@ -111,7 +111,7 @@ def test_oleh_weyored_is_topmost_divider():
     assert tree.label == "silluq_clause"
     assert tree.left.label == "oleh_weyored_clause"
     out = print_tree(tree, 0)
-    # revia qatan stands immediately before oleh-we-yored
+    # revia qatan stands immediately before oleh veyored
     assert "revia_qatan_phrase" in out
     assert "oleh_weyored_phrase" in out
 
@@ -289,7 +289,7 @@ def test_pazer_directly_before_silluq():
 
 
 def test_tsinnor_subdivides_revia_qatan_before_oleh():
-    """When tsinnor and revia qatan both precede oleh-we-yored, revia qatan is the
+    """When tsinnor and revia qatan both precede oleh veyored, revia qatan is the
     near divider and tsinnor subdivides its domain (Ps 13:6,
     LEGARMEH TSINNOR REVIA_QATAN OLEH_WEYORED ...)."""
     parser = build_parser()
@@ -352,7 +352,7 @@ def test_misplaced_disjunctive_stays_no_parse():
 
     In the live pipeline this verse no longer surfaces as NO_PARSE: poetic_reconcile
     corrects the scanner's blanket legarmeh to MAM's paseq and recovers the unmarked
-    oleh-we-yored, and the reconciled tokens parse (see test_poetic_reconcile).  This
+    oleh veyored, and the reconciled tokens parse (see test_poetic_reconcile).  This
     test pins the grammar property on the *unreconciled* sequence."""
     parser = build_parser()
     tree = parse_tokens(
@@ -393,7 +393,7 @@ _PS_17_14_ACCENTS = [
 
 def test_diagnostic_pinpoints_the_stall_token():
     """parse_tokens_diagnostic reports WHERE a NO_PARSE verse dead-ends, not just
-    that it failed.  Ps 17:14's shape (double tsinnor + galgal then oleh-we-yored)
+    that it failed.  Ps 17:14's shape (double tsinnor + galgal then oleh veyored)
     parses through the GALGAL and stalls at the OLEH_WEYORED that follows it -- the
     1-based ordinal among the verse's accents (TILDE excluded).
 
@@ -414,7 +414,7 @@ def test_repeated_tsinnor_accepted_as_single_divider():
     """Ps 17:14's double tsinnor is accepted by parse_tokens_accepting_repeats: a
     repeated divider counts once, so collapsing the run to a single TSINNOR lets the
     existing tsinnor productions parse it cleanly -- even though the raw grammar (the
-    test above) stalls at the following oleh-we-yored.  The canonical token list is
+    test above) stalls at the following oleh veyored.  The canonical token list is
     left untouched (both tsinnor marks remain), so the disjunctive cross-check is
     unaffected."""
     parser = build_parser()

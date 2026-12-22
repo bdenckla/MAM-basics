@@ -897,9 +897,9 @@ being drafted; the other rows were proposed for his approval.
 | Thing | Default noun | Also fine | Source |
 | --- | --- | --- | --- |
 | Letters, final forms included | letters | | |
-| Accents: deḥi, tsinnor, revia, zaqef, pashta, qadma, tevir, geresh, telisha, pazer, munaḥ, merkha, mahapakh, darga, azla, yetiv, atnaḥ, segolta, shalshelet, tipeḥa, oleh-weyored, tsinnorit, silluq and the rest | accents | | Ben: "dexi accents" |
+| Accents: deḥi, tsinnor, revia, zaqef, pashta, qadma, tevir, geresh, telisha, pazer, munaḥ, merkha, mahapakh, darga, azla, yetiv, atnaḥ, segolta, shalshelet, tipeḥa, oleh veyored, tsinnorit, silluq and the rest | accents | | Ben: "dexi accents" |
 | Legarmeh | marks | | Ben |
-| Oleh or yored alone, the parts of oleh-weyored | marks | accents | Ben |
+| Oleh or yored alone, the parts of oleh veyored | marks | accents | Ben |
 | Segol | segol accents or segol vowels | | Ben |
 | Pataḥ, qamats, tsere, qubuts, shuruq, ḥataf vowels | vowels | | |
 | Ḥiriq | vowels or dots, equally | | Ben |
@@ -1024,7 +1024,8 @@ Tet and tav both use plain `t`/`T` in Ben's transliteration; do not introduce �
 - **Keep the kaf**: `merkha` (not `merka`), `mahapakh` (not `mahpak`).
 - **`tsinnor`** — never `sinnor` (the grammar's internal nonterminal spelling, which leaks) and
   never `tzinnor` (Breuer's English-translation spelling). `tsinnorit` stays distinct.
-- **`oleh-weyored`**, run together. The ~57 `oleh-we-yored` in the tree are legacy, not the rule.
+- **`oleh veyored`**, two words, with v for vav, never `weyored`: our names reflect modern
+  pronunciation (Ben, 2026-12-22).
 - **Breuer quotes**: render the accent name in the repo-standard spelling wrapped in **square
   brackets** to flag the divergence — `"[deḥi]"` for his "dekhi"; inside a `#`/docstring context
   use the ASCII form in brackets, `"[dexi]"`.

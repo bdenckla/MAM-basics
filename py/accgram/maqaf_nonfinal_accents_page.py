@@ -1343,8 +1343,8 @@ def pin_claims(survey: dict) -> None:
     # placing any case in a category.  The survey still computes the ANFA-reasons; nothing on the page
     # depends on them, so nothing here defends them.
 
-    # The oleh-we-yored assertions that stood here went with the poetic section's detail (wlc-utils#83).
-    # They defended a sentence counting how many poetic hits were one oleh-we-yored spread across
+    # The oleh veyored assertions that stood here went with the poetic section's detail (wlc-utils#83).
+    # They defended a sentence counting how many poetic hits were one oleh veyored spread across
     # a compound rather than two accents; the section now says only that the poetic system is a
     # different matter, and pins nothing beyond the spliced hit count.
 
@@ -2460,7 +2460,7 @@ def _poetic_section(survey: dict) -> tuple[object, ...]:
     # the poetic system, without getting into details").  The page is about the prose system,
     # and this section is here only so a reader is not left wondering what happens in the other
     # one.  Gone with the details: the table, Breuer's short list of poetic verses where the
-    # maqaf IS written (Job 6:10, Proverbs 25:20), the oleh-we-yored overshoot with Psalms 70:6,
+    # maqaf IS written (Job 6:10, Proverbs 25:20), the oleh veyored overshoot with Psalms 70:6,
     # and the note that the ANFA-reason split was never run over poetic verses -- the last of which
     # went with the ANFA-reasons themselves.  All of it is issue wlc-utils#83.
     #
@@ -2473,7 +2473,7 @@ def _poetic_section(survey: dict) -> tuple[object, ...]:
     # the sentence used to call the poetic count "a floor" and stop, which told a reader the
     # number was wrong without telling them by how much.  It stays inside the one paragraph wlc-utils#83
     # cut this section down to, and it names no accent -- spelling out what the spread ones are
-    # would want oleh-we-yored and tsinnorit in prose, which is the detail that was cut.
+    # would want oleh veyored and tsinnorit in prose, which is the detail that was cut.
     #
     # The two figures are no longer two disjoint parts, and the sentence that made them so had
     # to go (issue wlc-utils#91): MAM-simple has every gray maqaf as an ``implicit-maqaf`` node, the

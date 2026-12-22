@@ -514,7 +514,7 @@ def double_tsinnor_section() -> tuple[object, ...]:
             (
                 "The full account — the Leningrad and Sassoon 1053 images, MAM's"
                 " documentation notes, and Breuer's structural analysis (the doubled tsinnor"
-                " as a substitution for the pair of big-revia subdividers the oleh-weyored"
+                " as a substitution for the pair of big-revia subdividers the oleh veyored"
                 " rule would otherwise place) — is on the ",
                 link("Psalms 17:14 double-tsinnor deep dive", _PS17V14_DEEP_DIVE),
                 ".",

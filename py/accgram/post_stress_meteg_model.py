@@ -211,7 +211,7 @@ SYSTEM_POETIC = "poetic verses"
 # The regular conjunctives in the two cantillation systems.  The exceptions that concern the
 # stress-letter check are handled in ``stress_accent_classification``: narrow-sense paseq does
 # not change the accent that precedes it, and poetic U+05A5 with oleh requires an explicit
-# oleh-we-yored analysis.
+# oleh veyored analysis.
 _STRESS_ACCENT_CONJUNCTIVES = {
     SYSTEM_PROSE: frozenset(
         (

@@ -1,7 +1,7 @@
 """Tests for the MAM-simple poetic disjunctive extractor (Phase 2 cross-check).
 
 These pin the disjunctive sequence ``mam_poetic_accents`` extracts from a few
-hand-built MAM-simple verse nodes, exercising the tricky encodings: oleh-we-yored
+hand-built MAM-simple verse nodes, exercising the tricky encodings: oleh veyored
 (oleh + yored merkha), revia mugrash (geresh muqdam + revia), legarmeh vs shalshelet
 gedolah (both ``lp-legarmeih`` paseq nodes, told apart by the preceding sign), the
 generic-revia reclassification, and bare shalshelet (qetannah, swallowed).
@@ -41,7 +41,7 @@ def _verse(*nodes: dict) -> dict:
 
 
 def test_oleh_weyored_and_atnax_and_silluq():
-    # oleh(+yored merkha) -> oleh-we-yored; etnaxta -> atnax; final word -> silluq.
+    # oleh(+yored merkha) -> oleh veyored; etnaxta -> atnax; final word -> silluq.
     node = _verse(
         {"type": "text", "text": B + ha.OLE + B + ha.MER},  # one word: oleh + yored
         {"type": "text", "text": B + ha.ATN},
@@ -244,11 +244,11 @@ def test_servi_before_in_words_prefers_same_word_self_servus():
 
 
 def test_servi_before_normalizes_atnax_hafukh_to_galgal():
-    # MAM has the oleh-we-yored servus as atnax-hafukh (U+05A2); L has it as galgal.
+    # MAM has the oleh veyored servus as atnax-hafukh (U+05A2); L has it as galgal.
     # The extractor normalizes it so the same slot matches across witnesses.
     node = _verse(
         _text(ha.ATN_H),
-        {"type": "text", "text": B + ha.OLE + B + ha.MER},  # oleh-we-yored word
+        {"type": "text", "text": B + ha.OLE + B + ha.MER},  # oleh veyored word
         _text(ha.ATN),
         _silluq_word(),
     )

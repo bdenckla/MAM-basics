@@ -27,7 +27,8 @@ Spellings follow the canonical display names in ``py/mb_diff_mpu/describe_diff.p
 Maintainer overrides of describe_diff:
   - ATNAX, not ETNAXTA (describe_diff calls the accent "etnaxta").
   - TARXA, not TARHA: describe_diff's plain "tarha" is a bug; the het takes X.  # translit-ok: cites describe_diff bug
-  - OLEH_WEYORED keeps "we-" (no "veyored" precedent in the tree).
+  - OLEH_WEYORED keeps its "W": it is a code name.  Prose and labels say
+    "oleh veyored" (Ben, 2026-12-22).
 
 NOTE: the prose grammar (a port of the Goerwitz C oracle acc2tre.y) now adopts the
 shared spellings ATNAX / MUNAX / MERKHA / MAHAPAKH, so there is one transliteration

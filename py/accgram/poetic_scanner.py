@@ -13,7 +13,7 @@ accent -> poetic reading (the accents that matter in the Three Books):
     sof pasuq
     silluq        a meteg/silluq immediately before sof pasuq              II.1
     atnax                                                                  II.3
-    oleh-we-yored oleh sign (above, pre-stress) plus the yored = merkha     II.2
+    oleh veyored oleh sign (above, pre-stress) plus the yored = merkha     II.2
                   below the stress; the merkha is consumed into the one
                   OLEH_WEYORED token, not emitted as a servus. Within one atom,
                   WLC 4.22 writes the pair across letters (oleh then, later, the
@@ -26,7 +26,7 @@ accent -> poetic reading (the accents that matter in the Three Books):
                   is omitted because it would fall on the same letter as
                   the geresh muqdam, it is implied
     revia         gadol or qatan -- same sign; disambiguated in a second   II.4=8
-                  pass: a revia whose next disjunctive is oleh-we-yored
+                  pass: a revia whose next disjunctive is oleh veyored
                   is qatan, otherwise gadol
     dexi                                                                   II.9
     tsinnor       (no zarqa exists in the poetic system)                   II.7
@@ -37,7 +37,7 @@ accent -> poetic reading (the accents that matter in the Three Books):
 
   conjunctive servi
     munax   merkha   mahapakh   azla   illuy   tarxa
-    galgal (yerax; also the servus of oleh-we-yored and of pazer)
+    galgal (yerax; also the servus of oleh veyored and of pazer)
 
   fused / emitted (Plan C -- stop swallowing real accents)
     tsinnorit     fused onto its mahapakh / merkha partner in the same
@@ -67,7 +67,7 @@ viceroys (dexi etc.), parsing Breuer's revia-substitute-for-atnax verses (Ps
 105:45, 119:4, Job 14:4) without verse-level context.
 
 Known gaps (deferred to the validation pass, see the module's tests / notes):
-  - oleh-we-yored whose oleh is unmarked (only the yored merkha is written -- #363):
+  - oleh veyored whose oleh is unmarked (only the yored merkha is written -- #363):
     recovered when the galgal servus immediately precedes it (see
     _recover_unmarked_oleh, MAM-cross-checked); the rarer "when a revia precedes"
     variant is still read as a servus (its signal is ambiguous -- see that helper).
@@ -132,7 +132,7 @@ _POETIC_DISJUNCTIVES = pan.POETIC_DISJUNCTIVES
 # ``LETTER`` between -> same letter) is a lexical anomaly emitted as a bang.  The whitelist:
 #   - revia + geresh muqdam   -> revia mugrash      (fused by the rule above)
 #   - revia + (plain) geresh  -> revia mugrash      (the ps124:4 charity, fused above)
-#   - oleh   + yored (merkha) -> oleh-we-yored      (fused above; cross-letter in WLC
+#   - oleh   + yored (merkha) -> oleh veyored      (fused above; cross-letter in WLC
 #                                                    as oleh...merkha, same-letter in MAM
 #                                                    as merkha+oleh -- each consumed by its
 #                                                    own fusion rule, neither reaches here)
@@ -203,7 +203,7 @@ _POETIC_GG_RULES: list[tuple[re.Pattern[str], str | None]] = [
     # silluq: meteg/silluq sign immediately before sof pasuq.
     (re.compile(am.METEG + _SILLUQ_LA), pan.SILLUQ),
     (re.compile(am.ATNAX), pan.ATNAX),
-    # oleh-we-yored: oleh plus its yored merkha in the same atom; the merkha is
+    # oleh veyored: oleh plus its yored merkha in the same atom; the merkha is
     # consumed here so it is not also emitted as a servus. A bare oleh still yields
     # the accent; _fuse_cross_chanted_word_yored moves it when its yored is on the
     # next chanted word. Two graphical shapes:
@@ -299,7 +299,7 @@ _POETIC_GG_RULES: list[tuple[re.Pattern[str], str | None]] = [
     # sibling of prose ek20:31's mahapakh!azla).  The 2-mark match beats the bare
     # single-mark rules by longest-match.  The legit same-letter pairs are either FUSED by
     # a rule above (revia+geresh muqdam / revia+geresh -> revia mugrash; oleh+merkha and
-    # the MAM same-letter merkha+oleh -> oleh-we-yored) and so never reach here, or are the dexi+munax sequence, which
+    # the MAM same-letter merkha+oleh -> oleh veyored) and so never reach here, or are the dexi+munax sequence, which
     # _BANG_GUARD's lookahead spares.  The bang has no grammar terminal -> NO_PARSE ungrammatical verse.
     # Corpus-wide this fires only at Ps 56:10 (merkha+azla); the generality guards any
     # other / future same-letter stack.
@@ -309,7 +309,7 @@ _POETIC_GG_RULES: list[tuple[re.Pattern[str], str | None]] = [
     (re.compile(am.MERKHA), pan.MERKHA),
     (re.compile(am.MAHAPAKH), pan.MAHAPAKH),
     (re.compile(am.QADMA), pan.AZLA),
-    # MAM has the oleh-we-yored servus with atnax hafux. The Leningrad
+    # MAM has the oleh veyored servus with atnax hafux. The Leningrad
     # transcription writes galgal in the same structural slot, so both emit GALGAL.
     (re.compile(ha.ATN_H), pan.GALGAL),
     (re.compile(am.ILUY), pan.ILLUY),
@@ -338,7 +338,7 @@ _LEAF: dict[str, str] = {
     pan.SOFPASUQ: "sof pasuq",
     pan.SILLUQ: "silluq",
     pan.ATNAX: "atnax",
-    pan.OLEH_WEYORED: "oleh we-yored",
+    pan.OLEH_WEYORED: "oleh veyored",
     pan.REVIA_MUGRASH: "revia mugrash",
     pan.REVIA_GADOL: "revia gadol",
     pan.REVIA_QATAN: "revia qatan",
@@ -370,7 +370,7 @@ _LEAF: dict[str, str] = {
 class Token:
     """One poetic grammar token and its starting offset in the scanned mark body.
 
-    A cross-chanted-word oleh-we-yored starts at its yored, not at its oleh, so the
+    A cross-chanted-word oleh veyored starts at its yored, not at its oleh, so the
     offset assigns the token to the yored's chanted word.
     """
 
@@ -380,15 +380,15 @@ class Token:
 
 
 def _recover_unmarked_oleh(types: list[str]) -> list[str]:
-    """Recover an oleh-we-yored whose oleh sign L leaves unmarked (ITM #363).
+    """Recover an oleh veyored whose oleh sign L leaves unmarked (ITM #363).
 
-    In the Leningrad codex the oleh (the upper sign of oleh-we-yored) is sometimes
+    In the Leningrad codex the oleh (the upper sign of oleh veyored) is sometimes
     omitted, leaving only the yored -- a merkha -- written below the stress;
     MAM-simple always supplies the oleh, and the user confirms L/LC drops it.  Read
     literally the lone merkha looks like a conjunctive servus, so the scanner misses
     the divider (the verse then fails to parse).
 
-    The reliable, MAM-cross-checked signal is the oleh-we-yored's own servus: the
+    The reliable, MAM-cross-checked signal is the oleh veyored's own servus: the
     galgal (yerax-ben-yomo, the "v"-shaped sign) standing immediately before
     it.  A GALGAL directly followed by a bare MERKHA is that servus + an unmarked
     yored, so the MERKHA is reclassified to OLEH_WEYORED.  Validated against the MAM
@@ -409,9 +409,9 @@ def _recover_unmarked_oleh(types: list[str]) -> list[str]:
 
 
 def _fuse_cross_chanted_word_yored(body: str, raw_tokens: list[Token]) -> list[Token]:
-    """Move a cross-chanted-word oleh-we-yored token from its oleh to its yored.
+    """Move a cross-chanted-word oleh veyored token from its oleh to its yored.
 
-    The table emits a bare oleh-we-yored token at an oleh that has no yored in the
+    The table emits a bare oleh veyored token at an oleh that has no yored in the
     same atom. When the next chanted word has the yored merkha and no intervening
     accent, the two marks are one disjunctive. The yored's chanted word receives
     the token because its stress is marked by the yored; the oleh is written on the
@@ -435,7 +435,7 @@ def _fuse_cross_chanted_word_yored(body: str, raw_tokens: list[Token]) -> list[T
         fused.append(token)
         index += 1
     # A successful fusion moves its token to the yored and drops only the paired
-    # merkha servus. The pass must never create or remove an oleh-we-yored reading.
+    # merkha servus. The pass must never create or remove an oleh veyored reading.
     assert sum(token.type == pan.OLEH_WEYORED for token in fused) == sum(
         token.type == pan.OLEH_WEYORED for token in raw_tokens
     ), body

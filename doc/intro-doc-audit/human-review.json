@@ -6864,7 +6864,7 @@
       "POETIC-CENSUS-SCOPE"
     ],
     "section": "questions",
-    "title": "Which text do the Introduction's deḥi and oleh-weyored totals describe?",
+    "title": "Which text do the Introduction's deḥi and oleh veyored totals describe?",
     "issue": "The Introduction's totals differ from the corresponding counts in current MAM, and it does not identify a different text or counting rule for them.",
     "context": "The Introduction's 421 refers specifically to principal division; the current count of 423 counts verses containing oleh.",
     "panels": [
@@ -6875,16 +6875,16 @@
         "translation": "Out of 2,685 poetic verses in Psalms, Proverbs, and Job accented with deḥi."
       },
       {
-        "label": "Introduction, chapter 2: oleh-weyored",
+        "label": "Introduction, chapter 2: oleh veyored",
         "claim": "ch2:L426",
         "quote": "מתוך 4465 פסוקי אמ\"ת, רק 421 מתחלקים בחלוקה ראשית ע\"י עולה ויורד (כ-9.4%).",
-        "translation": "Of 4,465 poetic verses in Psalms, Proverbs, and Job, only 421 have their principal division made by oleh-weyored, about 9.4 percent."
+        "translation": "Of 4,465 poetic verses in Psalms, Proverbs, and Job, only 421 have their principal division made by oleh veyored, about 9.4 percent."
       },
       {
         "label": "Introduction, chapter 2: oleh and yored in two words",
         "claim": "ch2:L436",
         "quote": "עולה ויורד מוטעם בשתי תיבות ב-55 פסוקים, שהם כ-13% מתוך 421 פסוקים המוטעמים ע\"י עולה ויורד.",
-        "translation": "Oleh-weyored is accented in two words in 55 verses, about 13 percent of the 421 verses accented with oleh-weyored."
+        "translation": "Oleh veyored is accented in two words in 55 verses, about 13 percent of the 421 verses accented with oleh veyored."
       }
     ],
     "explanation": "The existing current-MAM results give 2,679 verses containing deḥi and 423 containing oleh. The 55 verses with oleh and yored in different words agree with the Introduction's list. The older totals could reflect another text, an earlier version, or a distinction in what counts as a principal division; the quoted passages do not say which.",

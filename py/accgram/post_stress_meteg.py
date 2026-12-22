@@ -75,7 +75,7 @@ table read the accents on the initial Hebrew letter of the one ``jta`` syllable 
 conjunctive accent there, while verse-final MAS follows silluq. The four ``misc-vayomer``
 records have a narrow-sense
 paseq after the chanted word, so that stroke leaves the underlying accent conjunctive.  In a
-poetic verse, U+05A5 can be yored in an oleh-we-yored whose oleh is in the same chanted word or
+poetic verse, U+05A5 can be yored in an oleh veyored whose oleh is in the same chanted word or
 the preceding chanted word.  The check refuses either future shape rather than silently calling
 U+05A5 either merkha or yored.
 """

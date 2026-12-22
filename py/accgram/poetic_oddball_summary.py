@@ -9,7 +9,7 @@ wraps for the prose page -- and reporting each chanted word whose divider differ
 replaced an earlier diff of the conjunctive-stripped *disjunctive skeletons*, which
 dropped every conjunctive and so conflated a divider that merely shifted to the
 neighbouring chanted word into a phantom like-for-like substitution (Ps 68:20 / Pr 30:15:
-WLC's legarmeh and MAM's oleh-we-yored sit on different chanted words).  The disjunctive
+WLC's legarmeh and MAM's oleh veyored sit on different chanted words).  The disjunctive
 skeleton remains the persisted datum and the table on the page; only the human-
 readable summary uses the chanted-word alignment.
 
@@ -88,7 +88,7 @@ def _word_aligned_clauses(row: dict[str, object]) -> list[str] | None:
     chanted word whose divider differs.  This replaces the old disjunctive-skeleton diff, which
     dropped every conjunctive and so conflated a divider that merely *shifted to the
     neighbouring chanted word* into a phantom like-for-like substitution (see Ps 68:20 / Pr
-    30:15: WLC's legarmeh and MAM's oleh-we-yored sit on different chanted words)."""
+    30:15: WLC's legarmeh and MAM's oleh veyored sit on different chanted words)."""
     if row["mam_words"] is None:
         return None
     wlc_words = _wlc_chanted_words(row)

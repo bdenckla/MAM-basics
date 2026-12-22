@@ -10,12 +10,12 @@ inline.  See also mb_cmn.hebrew_accents, whose poetic conjunctive list cites ITM
 
 Breuer, *Ta'amei ha-Miqra*, Ch 10 (English trans. "Cantillation of Scripture,
 Ch 10", the systematic theory of the Eme"t hierarchy: Emperor siluk -> Kings
-[oleh-we-yored, atnax, revia'] -> additional mafsiqim [revia mugrash, big
+[oleh veyored, atnax, revia'] -> additional mafsiqim [revia mugrash, big
 shalshelet, mahapakh legarmeh] -> Viceroys [big revia, tsinnor, small revia, dexi]
 -> military secretaries [pazer, legarmeh]) is the parallel systematic source, and
 confirms this same skeleton term-for-term: dexi as the final viceroy of
-atnax/revia only (never under oleh-we-yored); tsinnor and small revia only
-under oleh-we-yored; and revia mugrash / big shalshelet as additional mafsiqim that
+atnax/revia only (never under oleh veyored); tsinnor and small revia only
+under oleh veyored; and revia mugrash / big shalshelet as additional mafsiqim that
 "can only divide the left side of [atnax]" (the silluq-near second part) -- which
 is exactly why a revia mugrash in atnax's own realm (Job 31:15, L-only) is rejected.
 Ch 10 §9 on the doubled tsinnor is cited at collapse_repeated_tsinnor below.
@@ -34,7 +34,7 @@ Design: rank-ordered clause hierarchy, permissive servus chains.
   oracle to pin exact patterns against.  So every ``D_phrase`` is just ``D``
   optionally preceded by a ``servi`` chain; the particular servus counts/orders
   Yeivin documents (munax/merkha before silluq, galgal+mahapakh/azla before pazer, the
-  galgal "v"-servus of oleh-we-yored, etc.) are admitted but not required.
+  galgal "v"-servus of oleh veyored, etc.) are admitted but not required.
 
   Error recovery is limited to one rule (p_silluq_phrase_error): a verse missing
   its silluq entirely (category A) recovers into an ERROR-leaf silluq_phrase,
@@ -46,10 +46,10 @@ rank-ordered design above, a domain also admits any lower-ranked divider directl
 when a unit is too short for the intermediate one):
 
   silluq (verse end, #359)
-    great division: oleh-we-yored (distant) OR atnax (close)             (#361)
+    great division: oleh veyored (distant) OR atnax (close)             (#361)
     near division before silluq: revia mugrash / shalshelet gedolah  (#366, #371);
       also dexi / pazer / legarmeh directly when the final unit is short
-  oleh-we-yored (the main verse divider, #363)
+  oleh veyored (the main verse divider, #363)
     main subdivider: revia gadol; immediately preceded by revia qatan
     (no servus) or tsinnor (with servus)                          (#363, #365, #368)
   atnax (#362)               -> dexi (near) / revia gadol (distant)  (#362, #364);
@@ -67,7 +67,7 @@ when a unit is too short for the intermediate one):
 Token disambiguation that the scanner (accgram.poetic_scanner) performs and
 this grammar relies on: the three revia accents share signs but are distinct tokens here
 (REVIA_GADOL / REVIA_QATAN / REVIA_MUGRASH); the scanner separates them by the
-geresh muqdam (mugrash) and by position (qatan only before oleh-we-yored, a bare
+geresh muqdam (mugrash) and by position (qatan only before oleh veyored, a bare
 revia before silluq = mugrash without geresh, #391).
 
 Grammar actions build trees with tree.make_node / add_leaves, as the prose
@@ -105,7 +105,7 @@ tokens = (
     pan.PAZER,
     pan.LEGARMEH,
     pan.SHALSHELET_GEDOLAH,
-    # conjunctive servi (ITM #358; GALGAL also serves oleh-we-yored, #363)
+    # conjunctive servi (ITM #358; GALGAL also serves oleh veyored, #363)
     pan.MUNAX,
     pan.MERKHA,
     pan.MAHAPAKH,
@@ -235,7 +235,7 @@ def p_oleh_weyored_phrase(p):
     | servi OLEH_WEYORED"""
     # The characteristic servus is the "v"-shaped sign, coded as galgal in L (the
     # same sign as pazer's servus; #363); mahapakh/merkha also occur.  The yored
-    # (merkha below the stress) is part of the oleh-we-yored sign and is folded into
+    # (merkha below the stress) is part of the oleh veyored sign and is folded into
     # the OLEH_WEYORED token by the scanner, not a servus.
     _phrase(p, "oleh_weyored_phrase")
 
@@ -384,7 +384,7 @@ def _phrase(p, label):
 
 # --- silluq clause (#359, #361, #366, #371) ------------------------------------
 # The silluq domain is the whole verse.  Its great divider is atnax or
-# oleh-we-yored; oleh-we-yored, when present, is the topmost divider and may
+# oleh veyored; oleh veyored, when present, is the topmost divider and may
 # contain an atnax-divided remainder before silluq.
 #
 # Below the great dividers, the near divider before silluq is most often revia
@@ -467,7 +467,7 @@ def p_oleh_silluq_clause(p):
     p[0] = make_node("silluq_clause", p[1], p[2])
 
 
-# --- oleh-we-yored clause (#363, #365, #368) -----------------------------------
+# --- oleh veyored clause (#363, #365, #368) -----------------------------------
 # Immediately preceded by revia qatan (no servus) or tsinnor (with servus); the
 # main subdivider of its domain is revia gadol, standing before that.
 def p_oleh_clause(p):
@@ -555,7 +555,7 @@ def p_revia_gadol_clause(p):
 
 
 # Tsinnor (a second-degree divider, rank with dexi) also subdivides revia gadol
-# directly where L has no oleh-we-yored (e.g. Ps 55:20, TSINNOR REVIA_GADOL ATNAX;
+# directly where L has no oleh veyored (e.g. Ps 55:20, TSINNOR REVIA_GADOL ATNAX;
 # MAM has REVIA_QATAN OLEH_WEYORED there -- an L/MAM divergence the xcheck flags,
 # parsed faithfully to L here).
 def p_tsinnor_revia_gadol_clause(p):
@@ -588,7 +588,7 @@ def p_dexi_revia_gadol_clause(p):
 
 # --- revia qatan clause (#368) -------------------------------------------------
 # Its subdividers are tsinnor (higher) and legarmeh.  Yeivin treats revia qatan and
-# tsinnor as alternatives immediately before oleh-we-yored, but when both occur
+# tsinnor as alternatives immediately before oleh veyored, but when both occur
 # (TSINNOR REVIA_QATAN OLEH_WEYORED, ~12 verses) revia qatan is the one adjacent to
 # oleh and tsinnor subdivides its remaining span -- so tsinnor heads a clause within
 # the revia qatan domain, with legarmeh below it.
@@ -684,7 +684,7 @@ def p_tsinnor_clause(p):
     p[0] = p[1]
 
 
-# NOTE: tsinnor may repeat before oleh-we-yored (Ps 17:14, ...TSINNOR TSINNOR GALGAL
+# NOTE: tsinnor may repeat before oleh veyored (Ps 17:14, ...TSINNOR TSINNOR GALGAL
 # OLEH_WEYORED; MAM-confirmed).  It is intentionally NOT modeled as a grammar
 # production: the repeated tsinnor before an oleh that itself carries a servus is
 # beyond LALR(1) -- the servus is ambiguous between the next repeated tsinnor's

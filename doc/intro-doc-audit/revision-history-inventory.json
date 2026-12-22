@@ -3211,7 +3211,7 @@
     },
     {
       "case": "POETIC-COUNTS-TEXT",
-      "title": "Which text do the Introduction's deḥi and oleh-weyored totals describe?",
+      "title": "Which text do the Introduction's deḥi and oleh veyored totals describe?",
       "scope": "applicable",
       "scope_reason": "The Introduction's claim, example, attribution, list membership or coverage can be compared with dated MAM body/doc-note evidence.",
       "comparison_kind": "Introduction-MAM",

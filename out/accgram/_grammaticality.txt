@@ -515,10 +515,10 @@ oleh_weyored_clause  (total 458, 6 rule(s))
          20  p=0.0444  -> revia_gadol_clause oleh_weyored_clause
 
 oleh_weyored_phrase  (total 416, 4 rule(s))
-        198  p=0.4743  -> (oleh we-yored)
-        196  p=0.4695  -> (galgal oleh we-yored)
-         17  p=0.0418  -> (mahapakh oleh we-yored)
-          5  p=0.0131  -> (merkha oleh we-yored)
+        198  p=0.4743  -> (oleh veyored)
+        196  p=0.4695  -> (galgal oleh veyored)
+         17  p=0.0418  -> (mahapakh oleh veyored)
+          5  p=0.0131  -> (merkha oleh veyored)
 
 revia_gadol_clause  (total 332, 8 rule(s))
         268  p=0.7979  -> legarmeh_phrase revia_gadol_phrase

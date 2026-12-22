@@ -3,8 +3,8 @@
 Pins the decoded token stream of a few real Psalms verses whose Michigan-Claremont
 encoding was checked by hand against the M-C accent table (wlc420/supplmt.wts,
 column II) and Yeivin ITM #358-374.  These exercise the tricky cases: the
-revia mugrash geresh muqdam (11+81), oleh-we-yored (60 oleh + 71 yored merkha),
-azla/mahapakh legarmeh (63/70 + 05 paseq), the galgal servus of oleh-we-yored
+revia mugrash geresh muqdam (11+81), oleh veyored (60 oleh + 71 yored merkha),
+azla/mahapakh legarmeh (63/70 + 05 paseq), the galgal servus of oleh veyored
 (93), and the revia gadol/qatan/mugrash disambiguation.
 
 Token-type names come from accgram.poetic_accent_names (no re-typed literals).
@@ -71,7 +71,7 @@ def test_ps_3_3_oleh_weyored_with_galgal_servus():
     types = _types(body)
     assert pan.OLEH_WEYORED in types
     assert pan.TSINNOR in types  # 02 on RAB.IYM
-    # the galgal (93) precedes oleh-we-yored as its servus
+    # the galgal (93) precedes oleh veyored as its servus
     assert types.index(pan.GALGAL) < types.index(pan.OLEH_WEYORED)
     # the yored merkha (71) is folded into OLEH_WEYORED, not emitted separately just
     # before it: no MERKHA sits between GALGAL and OLEH_WEYORED
@@ -96,14 +96,14 @@ def test_ps_37_28_revia_gadol_then_dexi_then_atnax():
 def test_unmarked_oleh_recovered_after_galgal():
     # Ps 30:12: L omits the oleh (#363), writing only the yored merkha (L/I71Y);
     # the galgal servus (93) immediately precedes it, so the bare merkha is
-    # recovered as oleh-we-yored rather than read as a servus.  MAM-cross-checked.
+    # recovered as oleh veyored rather than read as a servus.  MAM-cross-checked.
     body = (
         r"HFPA74K:T.F MIS:P.:D/IY02 L:/MFXO93WL L/I71Y P.IT.A71X:T.F "
         r'&AQ./I92Y WA75/T.:)AZ.:R/"71NIY &IM:XF75H00'
     )
     types = _types(body)
     assert pan.OLEH_WEYORED in types
-    # the galgal stays as the oleh-we-yored's servus, directly before it
+    # the galgal stays as the oleh veyored's servus, directly before it
     g, o = types.index(pan.GALGAL), types.index(pan.OLEH_WEYORED)
     assert o == g + 1
     # the verse now parses (it was a NO_PARSE before the recovery)
@@ -125,7 +125,7 @@ def test_galgal_then_marked_oleh_not_doubly_recovered():
 
 
 def test_revia_qatan_before_oleh():
-    # A bare revia (81) whose next disjunctive is oleh-we-yored is revia qatan.
+    # A bare revia (81) whose next disjunctive is oleh veyored is revia qatan.
     body = r"FOO81 BAR60BAZ71 QUX75X00"
     assert pan.REVIA_QATAN in _types(body)
 
@@ -272,7 +272,7 @@ def test_whitelisted_pairs_not_flagged():
 
 
 def test_same_letter_oleh_weyored_fuses_not_banged():
-    # Issue wlc-utils#42: MAM stacks oleh-we-yored on ONE base letter (stress word-initial), stored
+    # Issue wlc-utils#42: MAM stacks oleh veyored on ONE base letter (stress word-initial), stored
     # merkha-THEN-oleh (e.g. Ps 30:12 לִ֥֫י), where WLC 4.22 writes it cross-letter (oleh on
     # the pre-stress letter, yored merkha on the stress letter -- 0 same-letter in WLC).
     # The same-letter merkha+oleh must fuse to the one OLEH_WEYORED disjunctive, not fall
@@ -299,7 +299,7 @@ def test_same_letter_oleh_weyored_fuses_not_banged():
 
 def test_cross_letter_merkha_then_oleh_not_fused():
     # The same-letter merkha+oleh fusion is adjacency-only: a merkha servus on one letter
-    # followed by an oleh (a separate oleh-we-yored) on the NEXT letter (an X between them)
+    # followed by an oleh (a separate oleh veyored) on the NEXT letter (an X between them)
     # must stay a MERKHA servus + OLEH_WEYORED, never collapse into one token.
     tail = "X XX" + am.ATNAX + "X XX" + am.METEG + am.SOF_PASUQ
     cross = _types_marks("X" + am.MERKHA + "X" + am.OLE + "X " + tail)

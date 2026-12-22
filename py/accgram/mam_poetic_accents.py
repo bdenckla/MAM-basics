@@ -7,7 +7,7 @@ stores fully-pointed Unicode Hebrew with combining accent marks.  To confirm the
 trees' segmentation is correct -- not merely parseable -- we reduce each side to its
 ordered list of disjunctive accents (the division points) and diff those.  Servus
 (conjunctive) signs are deliberately dropped: MAM and the LC often choose different
-conjunctive *signs* for the same slot (e.g. the LC has the oleh-weyored servus as
+conjunctive *signs* for the same slot (e.g. the LC has the oleh veyored servus as
 galgal/yerax-ben-yomo while MAM has atnax-hafukh), and Yeivin pins no exact
 servus chains, so only the disjunctive skeleton is a meaningful equality check.
 
@@ -116,7 +116,7 @@ _Event = tuple[str, str | None, str | None, str | None, str | None, str | None]
 # MAM Unicode accent -> intermediate disjunctive marker (REVIA / SHALSHELET stay
 # provisional; resolved in the second pass).  Checked in this priority order so
 # composite words resolve correctly (geresh muqdam + revia -> mugrash; oleh +
-# merkha -> oleh-weyored).
+# merkha -> oleh veyored).
 _DISJ_PRIORITY: list[tuple[str, str]] = [
     (ha.OLE, pan.OLEH_WEYORED),
     (ha.GER_M, pan.REVIA_MUGRASH),
@@ -130,7 +130,7 @@ _DISJ_PRIORITY: list[tuple[str, str]] = [
 
 # MAM Unicode conjunctive sign -> poetic servus token (poetic_accent_names, the same
 # vocabulary the scanner emits), so servant choices compare apples-to-apples across
-# the two witnesses.  The oleh-weyored servus is written atnax-hafukh (U+05A2) in MAM
+# the two witnesses.  The oleh veyored servus is written atnax-hafukh (U+05A2) in MAM
 # but coded galgal in the LC (see the disjunctive note above); it is normalized to GALGAL
 # so the same structural slot matches.  The order is not a priority: of a chanted word's
 # conjunctive marks, ``_word_servus`` and ``_word_self_servus`` take the one by position.
@@ -143,7 +143,7 @@ _SERVUS_SIGNS: list[tuple[str, str]] = [
     (
         ha.ATN_H,
         pan.GALGAL,
-    ),  # atnax-hafukh: MAM's oleh-weyored servus (the LC has galgal)
+    ),  # atnax-hafukh: MAM's oleh veyored servus (the LC has galgal)
     (ha.ILU, pan.ILLUY),
     (ha.TIP, pan.TARXA),  # U+0596 (tipexa in prose) is the poetic tarxa servant
 ]
@@ -213,7 +213,7 @@ def _word_self_servus(accents: str, marker_char: str) -> str | None:
     one word -- the galgal is pazer's adjacent servant, exactly as the scanner emits it
     as a token right before the pazer.  Returns the servus sign closest before the
     disjunctive mark, or None.  Order matters here (not mere membership): a conjunctive
-    AFTER the disjunctive mark -- e.g. the yored merkha of an oleh-weyored -- is part of
+    AFTER the disjunctive mark -- e.g. the yored merkha of an oleh veyored -- is part of
     the divider, not a preceding servant, so it must not be picked up.
     """
     disj_idx = accents.find(marker_char)
@@ -268,9 +268,9 @@ def _emit_word_event(word: str, events: list[_Event]) -> None:
     if marker is None:
         events.append(("WORD", None, _word_servus(word), None, letters, word))
         return
-    # Oleh-weyored is a two-mark sign (oleh + a yored merkha); MAM sometimes
+    # Oleh veyored is a two-mark sign (oleh + a yored merkha); MAM sometimes
     # encodes the yored merkha BEFORE the oleh, so it would masquerade as a
-    # same-word servant.  It is part of the divider, and oleh-weyored's true
+    # same-word servant.  It is part of the divider, and oleh veyored's true
     # servant always sits on the preceding word, so it has no self_servus.
     self_servus = (
         None if marker == pan.OLEH_WEYORED else _word_self_servus(word, marker_char)

@@ -137,7 +137,7 @@ _CONJUNCTIVES_BCC_PROSE = [  # See Yeivin ITM #194 (page 167)
 ]
 _CONJUNCTIVES_BCC_POETIC = [  # See Yeivin ITM #358 (page 264) and, for ATN_H only, #361 (page 266)
     MUN,
-    MER,  # but as yored (always in oleh-we-yored) is disjunctive
+    MER,  # but as yored (always in oleh veyored) is disjunctive
     ILU,
     TIP,  # tarxa
     YBY,

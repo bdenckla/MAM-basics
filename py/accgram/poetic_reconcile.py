@@ -17,8 +17,8 @@ makes a blanket guess that this module corrects before the grammar sees the toke
    (A future project, gh issue, may replace the MAM oracle with a poetic rule that
    needs only a small hardcoded exception list -- see doc / the issue.)
 
-2. **the unmarked oleh-we-yored** (Yeivin ITM #363).  L sometimes writes the yored of
-   an oleh-we-yored as a bare merkha (71) with the upper oleh sign dropped, so the
+2. **the unmarked oleh veyored** (Yeivin ITM #363).  L sometimes writes the yored of
+   an oleh veyored as a bare merkha (71) with the upper oleh sign dropped, so the
    scanner reads a conjunctive merkha and misses the divider.  ``poetic_scanner``
    already recovers the cases its galgal-servus heuristic can see; the rest are
    recovered here by *charitable parsing*: if a verse does not parse, but reinterpreting
@@ -156,4 +156,4 @@ def _charitable_oleh(
 # Display leaf names for the tokens this module introduces, matching
 # poetic_scanner._LEAF (kept local to avoid importing the scanner's private map).
 _SERVUS_LEAF = {pan.AZLA: "azla", pan.MAHAPAKH: "mahapakh"}
-_OLEH_LEAF = "oleh we-yored"
+_OLEH_LEAF = "oleh veyored"

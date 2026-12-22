@@ -4,7 +4,7 @@ Two corrections the M-C source cannot express, applied before the grammar parses
 
   1. legarmeh-vs-paseq: a scanner LEGARMEH that MAM has as a narrow-sense paseq is demoted to
      its underlying conjunctive servus (azla 63 / mahapakh 70), the paseq swallowed.
-  2. the unmarked oleh-we-yored (Yeivin #363): a charitable, parse-driven pass reads
+  2. the unmarked oleh veyored (Yeivin #363): a charitable, parse-driven pass reads
      one ambiguous merkha as a yored iff that uniquely makes the verse parse.
 
 The two named ungrammatical (Ps 68:20, Pr 30:15) need *both* corrections; the two unrelated
@@ -59,7 +59,7 @@ def test_no_demotion_when_mam_also_reads_legarmeh():
 
 def test_demotion_keeps_the_legarmeh_mam_confirms_and_drops_the_one_it_does_not():
     # Pr 30:15 shape: first legarmeh (azla) is a real legarmeh in MAM; the second
-    # (mahapakh) is a paseq + an oleh-we-yored MAM puts on the next word.
+    # (mahapakh) is a paseq + an oleh veyored MAM puts on the next word.
     tokens = [
         (pan.TILDE, ""),
         (pan.LEGARMEH, "legarmeh"),
@@ -92,7 +92,7 @@ def test_demote_is_a_noop_when_verse_is_absent_from_mam():
 
 def test_charitable_oleh_uniquely_recovers_an_unmarked_yored():
     # Ps 68:20 after legarmeh->mahapakh demotion: NO_PARSE until the bare merkha of the
-    # unmarked oleh-we-yored is read as a yored.  Exactly one promotion parses.
+    # unmarked oleh veyored is read as a yored.  Exactly one promotion parses.
     parser = build_parser()
     tokens = [
         (pan.TILDE, ""),
