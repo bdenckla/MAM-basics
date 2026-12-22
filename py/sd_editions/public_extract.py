@@ -3226,8 +3226,8 @@ VOCABULARY = {
         " qamats, MAM's data's against the edition's (decision 320-3 A)"
     ),
     "varika": (
-        "whether the site's letter has a varika; there the sidecar's side is a vocal"
-        " shewa, by the rule that a shewa with a varika is vocal (decision 263-1 B)"
+        "whether MAM's data has a varika on the compared letter. There the sidecar's"
+        " side is a vocal shewa (decision 263-1 B)"
     ),
     "scan": "the scan's file name in the edition's folder of scans",
     "printed_page": "the edition's own page number; the Simanim Tiqqun's scans have none",

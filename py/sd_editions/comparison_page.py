@@ -641,8 +641,11 @@ _PLACEMENTS = {*_CROP_NOTES, *_NO_CROP_NOTES, _BY_REVIEW}
 # The outcomes whose sites have no crop: agreement in the same notation.
 _NO_CROP = ("agrees, same notation", "agrees")
 _CANNOT_FIND = "Codex cannot find the letter"
-_VARIKA_ALL = "wos varika"
-_VARIKA = {True: ("with", "With varika"), False: ("without", "Sans varika")}
+_VARIKA_ALL = "Any MAM varika status"
+_VARIKA = {
+    True: ("with", "MAM has a varika"),
+    False: ("without", "MAM has no varika"),
+}
 # The Weinberg menu filters by whether the site has an annotation of Weinberg's article.
 _WEINBERG = {
     True: ("with", "With annotation"),
@@ -957,8 +960,6 @@ def _edition_site(site, index):
         f'<span title="MAM and sidecar: {sidecar_has}">Letter {site["letter_number"]}, '
         f'<bdi>{escape(site["letter"])}</bdi></span>'
     )
-    if site["varika"]:
-        label += "<br>With a varika"
     if site["edition_has"] is not None:
         label += f'<br>{escape(_MARK_NAMES[site["edition_has"]])}'
     if site["placement"] == "marginal qere":
@@ -1196,7 +1197,7 @@ def _variant_details(site):
     _, edition, _ = _EDITIONS[site["edition"]]
     letter = f"{site['letter_number']}, {escape(site['letter'])}"
     if site["varika"]:
-        letter += "<br><small>with a varika</small>"
+        letter += "<br><small>MAM has a varika</small>"
     sidecar_has = escape(_MARK_NAMES[site["sidecar_has"]])
     has = site["edition_has"]
     edition_has = escape(_MARK_NAMES[has]) if has else "—"
@@ -1412,7 +1413,7 @@ def _menu_specs(show_unchecked=False):
         ),
         (
             "varika",
-            "Varika",
+            "MAM varika",
             _VARIKA_ALL,
             list(_VARIKA.values()),
             lambda s: _VARIKA[s["varika"]][0],
@@ -1491,14 +1492,14 @@ _SUMMARY = (
         lambda s: s["outcome"] == "agrees, different notation",
     ),
     (
-        "Shewa: differs, sans varika",
+        "Shewa: differs, MAM has no varika on the letter",
         lambda s: s["mark"] == "shewa"
         and s["outcome"] == "differs"
         and s["differs_because"] is None
         and not s["varika"],
     ),
     (
-        "Shewa: differs, on a letter with a varika",
+        "Shewa: differs, MAM has a varika on the letter",
         lambda s: s["mark"] == "shewa"
         and s["outcome"] == "differs"
         and s["differs_because"] is None
@@ -1659,21 +1660,22 @@ letter carries the observed mark. A vocal shewa, a dagesh ḥazaq or a ḥataf a
 as its point. A resting shewa, a dagesh qal or an absent mark leaves the letter bare, with
 the category beside the source name. At a qamats site, the highlighted letter carries
 the observed qamats.</p>
+<p>The MAM varika menu filters by whether MAM’s data has a varika on the compared letter.
+The varika is the small mark above that letter in the MAM line. It marks the shewa as vocal.</p>
 <p>The word locator found the atoms on the editions’ scans. The AMR measured their marks at
-every letter that the sidecar records and at every letter with a varika. The check selected
-every site where the AMR differed from the sidecar, where the AMR found another mark or had
+every letter that the sidecar records and at every letter with a varika in MAM’s data. The
+check selected every site where the AMR differed from the sidecar, found another mark or had
 no definite reading, or where the word locator did not place the atom. The check also selected
 every site where the AMR agreed with the sidecar on a dagesh qal in the Simanim Tiqqun+because a small dagesh ḥazaq there can measure as a qal. The check chose another 600 sites
 at random. Ben added {added} sites by hand, as the next paragraph says. Codex, an AI
 agent, then found each mark on the corresponding scan, blind to the
 sidecar’s mark. The outcome compares the two marks. A printed ḥataf and a vocal shewa
-in the sidecar agree in a different notation. At a letter
-with a varika, the sidecar’s side is a vocal shewa, by the rule that a shewa with a varika is
-vocal. The AMR read only shewa in Koren. A dagesh was compared only in bet, gimel,
-dalet, kaf, pe and tav, the letters where a dagesh qal stands: a dot in a vav is a shuruq
-dot or a dagesh ḥazaq, never a dagesh qal, so the table leaves out the sites that the check
-chose at a dot in a vav. The table gives the outcome “Incomparable” and leaves the mark
-blank at the shewa site where Koren divides MAM’s atom into two atoms and at the dagesh
+in the sidecar agree in a different notation. Where MAM’s data has a varika on the
+compared letter, the sidecar’s side is a vocal shewa. The AMR read only shewa in Koren.
+A dagesh was compared only in bet, gimel, dalet, kaf, pe and tav, the letters where a dagesh
+qal stands. A dot in a vav is a shuruq dot or a dagesh ḥazaq, so the table leaves out the
+sites that the check chose at a dot in a vav. The table gives the outcome “Incomparable”
+and leaves the mark blank at the shewa site where Koren divides MAM’s atom into two atoms and at the dagesh
 sites where the Simanim Tiqqun has the atom in its qere font, which has only one size of
 dagesh.</p>
 <p>In the Outcome menu, “{escape(_OUTCOME_MENU_LABELS["differs-qamats"])}” picks sites where
