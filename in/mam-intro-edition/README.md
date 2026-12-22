@@ -6,7 +6,8 @@ Read this before writing or updating the English in this directory.
 
 `gh-pages/mam-intro/` publishes Hebrew Wikisource's introduction to MAM with an English
 translation beside it, one page a chapter, and an `index.html` that opens the edition and lists
-every chapter.
+every chapter. Its `abstract.html` is not from this directory: it sets Avi Kadish's own Hebrew and
+English abstracts side by side, from the two mirrors, as `py/mam_intro/abstract.py` says.
 [`doc/PLAN-english-intro.md`](../../doc/PLAN-english-intro.md)
 records Ben's decisions on the edition, of 2026-12-22, and
 [`doc/english-translation-decisions.md`](../../doc/english-translation-decisions.md) his policies for

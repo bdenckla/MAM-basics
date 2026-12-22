@@ -5,10 +5,9 @@ chapters and excerpts that it linked until 2026-12-22, by Ben's word of that day
 doc/PLAN-english-intro.md, "One page opens the edition".
 
 It has what Hebrew Wikisource's own opening page has, in/mam-ws-intro/root.mediawiki: the
-abstract, the chapters and the appendices, in that order.  The abstract is neither translated
-nor copied, since Avi Kadish has written it in both languages: its two titles lead to the two
-Wikisources.  A chapter's English title leads to its page of the edition, once it has one, and
-its Hebrew title to Hebrew Wikisource.
+abstract, the chapters and the appendices, in that order.  An English title leads to the page of
+the edition, once a chapter has one, and a Hebrew title to Hebrew Wikisource.  The abstract has
+its page from the start, since Avi Kadish has written it in both languages (abstract.py).
 
 THE CHAPTERS FOLLOW THE EDITION.  Nothing here changes when a chapter joins: its title is then
 its own, its page is linked, and until every section has English a line says how many have.
@@ -23,7 +22,6 @@ from mam_intro import edition as edition_files
 from mam_intro import markup
 from mb_author import author
 from mb_cmn import file_io, he_wikisource_url, paths, provenance, site_links
-from mb_cmn.url_percent import pct_path_component
 from mb_misc import mam_attribution, mb_html
 from near_aleppo import link_presentation
 
@@ -33,8 +31,6 @@ _HE_TITLE = "מבוא למקרא על פי המסורה"
 HREF = "mam-intro/index.html"
 _FOLDER, _FNAME = HREF.split("/")
 _HE_MIRROR = "in/mam-ws-intro"
-_EN_MIRROR = "in/mam-ws-intro-en"
-_EN_WIKISOURCE = "https://en.wikisource.org/wiki"
 
 # The passages of the introduction that this site translated before the edition, by the chapter
 # that each is from: its title, copied from its page, and its path below the deploy root.
@@ -100,6 +96,21 @@ def link_back():
     return mb_html.div(_both_sides(*links), _LINE_ATTR)
 
 
+def with_arrow_links(page, fname):
+    """page, which is this folder's fname, with the site's arrow links (doc/html-styles.md,
+    "Arrow links"), except that a footnote's callout, and the mark that leads back to it, keep
+    an underline."""
+    return link_presentation.apply(
+        page,
+        fname,
+        css_href=site_links.site_href_from_folder(
+            _FOLDER, f"near-aleppo/{link_presentation.STYLESHEET}"
+        ),
+        site_directory=_FOLDER,
+        is_unmarked=lambda href: re.match("#(fn|fnref)-", href) is not None,
+    )
+
+
 def gen_html_file():
     """Write the page and return its path."""
     out_path = paths.gh_pages_dir() / HREF
@@ -115,13 +126,8 @@ def gen_html_file():
         html_comment=provenance.generated_html_comment(__file__),
         viewport=True,
     )
-    page = link_presentation.apply(
-        mb_html.html_text(_body(edition_files.Edition()), write_ctx),
-        _FNAME,
-        css_href=site_links.site_href_from_folder(
-            _FOLDER, f"near-aleppo/{link_presentation.STYLESHEET}"
-        ),
-        site_directory=_FOLDER,
+    page = with_arrow_links(
+        mb_html.html_text(_body(edition_files.Edition()), write_ctx), _FNAME
     )
     file_io.with_tmp_openw(out_path, {}, lambda out_fp: out_fp.write(page))
     return out_path
@@ -161,11 +167,10 @@ def _body(edition):
 
 
 def _abstract():
-    title = _manifest(_EN_MIRROR)["summary"]["title"].replace(" ", "_")
-    url = f"{_EN_WIKISOURCE}/{pct_path_component(title, safe='/:')}"
+    english = mb_html.anchor_h("Abstract", "abstract.html")
     return [
-        _line(mb_html.anchor_h("Abstract", url), "תקציר", "summary"),
-        _note("In Avi Kadish’s own English, on English Wikisource"),
+        _line(english, "תקציר", "summary"),
+        _note("Avi Kadish wrote both the Hebrew and the English"),
     ]
 
 
@@ -247,7 +252,7 @@ def _hebrew_titles():
     )
     links = _CONTENTS_LINK_RE.findall(_CONTENTS_RE.search(root)[1])
     expected = [
-        _manifest(_HE_MIRROR)["summary"]["title"],
+        _manifest()["summary"]["title"],
         *markup.CHAPTER_TITLES.values(),
     ]
     if [target for target, _label in links] != expected:
@@ -256,10 +261,10 @@ def _hebrew_titles():
 
 
 def _he_url(slug):
-    title = _manifest(_HE_MIRROR)[slug]["title"]
+    title = _manifest()[slug]["title"]
     return he_wikisource_url.he_page_url(title.replace(" ", "_"))
 
 
-def _manifest(mirror):
-    path = paths.repo_root() / mirror / "manifest.json"
+def _manifest():
+    path = paths.repo_root() / _HE_MIRROR / "manifest.json"
     return json.loads(path.read_text(encoding="utf-8"))["pages"]
