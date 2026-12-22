@@ -74,6 +74,7 @@ _MANUSCRIPTS = {
         "St. Petersburg EVR II B 59 (Torah)",
     ),
     "ט3": ("כתב־יד טביליסי 3 (תורה)", "Tbilisi 3 (Torah)"),
+    "ק25": ("כתב־יד קהיר 25 (נביאים אחרונים)", "Cairo 25 (Latter Prophets)"),
     "ל13": (
         "כתב־יד סנקט פטרבורג, פירקוביץ' II 34",
         "St. Petersburg, Firkovich II 34",
