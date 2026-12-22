@@ -145,8 +145,9 @@ A table runs from a `{|` line to a `|}` line.
 | `{{smaller\|…}}` | smaller text: `{{קק\|…}}`. Around a footnote alone it does nothing |
 | `{{glossed\|text\|note}}` | text with a note on hover: `{{ב\|…\|…}}` |
 | `<sup>…</sup>` | superscript: `{{כתב עילי\|…}}` |
-| `{{ר0}}` to `{{ר4}}` | a new line of a poetic verse, with the Hebrew's indent |
-| `<nowiki>…</nowiki>` | wikitext shown as it is typed, right to left |
+| `{{ר1}}` to `{{ר4}}` | a new line of a poetic verse, with the Hebrew's indent |
+| `{{ר0}}` | a space, where a line of a poetic verse might have been divided once more |
+| `<nowiki>…</nowiki>` | wikitext shown as it is typed, right to left if it has Hebrew in it |
 | `<code>&amp;thinsp;</code>` | code. `&amp;`, `&thinsp;` and `&nbsp;` are the only entities allowed |
 | `{{=}}` | an equals sign within a template, where a plain one would name a parameter |
 | `{{u\|…}}` | underlining: `{{קו תחתי\|…}}`. Pointed Hebrew in it raises |
@@ -157,7 +158,7 @@ A table runs from a `{|` line to a `|}` line.
 | `<ref>…</ref>` | a footnote: `{{הערה\|…}}` |
 | `<ref name="x">…</ref>`, `<ref name="x"/>` | a footnote referred to more than once: its text once, and its name alone elsewhere |
 | `'''bold'''`, `''italic''`, `<br>` | as in any wikitext. Bold left open closes at the line's end |
-| `[[target\|label]]` | a link to Hebrew Wikisource, or to a section of the page |
+| `[[target\|label]]` | a link to a section of the page, to a chapter of the edition or a section of one, or else to Hebrew Wikisource |
 | `[https://… label]` | a link elsewhere |
 
 - **Corrections.** By Ben's decision 328-9 of 2026-12-22, the English corrects a mistake of substance
@@ -200,7 +201,9 @@ A table runs from a `{|` line to a `|}` line.
   `{{v|Genesis 22:20}}` in the English. `_MEANT_HEADINGS` in `inline.py` lists the Hebrew's links that
   lead nowhere on the wiki, and the headings that they mean. A target
   in the same chapter, such as `[[#heading|label]]`, names a Hebrew heading, as `hebrew-followed/` has
-  it, and leads to that section of the page. Other targets are pages of Hebrew Wikisource in a namespace
+  it, and leads to that section of the page. A target in another chapter leads to that chapter's page here
+  once the edition has it, and until then to Hebrew Wikisource. A heading that the chapter does not have
+  raises. Other targets are pages of Hebrew Wikisource in a namespace
   that `_WIKI_NAMESPACES` in `inline.py` lists or in none, or pages of the other wikis in `_OTHER_WIKIS`
   there, such as `:W:` for Hebrew Wikipedia and `:w:en:` for English. The Hebrew's links to verses become
   `{{v|…}}`, if their labels are references. Its `{{NNL|…}}` links to the National Library keep only their labels.
