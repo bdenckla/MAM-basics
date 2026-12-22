@@ -206,7 +206,9 @@ The sizes come from a count of unpointed Hebrew words by pattern, and are rough.
    change the parser at once. The page's list of signs, which describes Chapter 4's notation, is part of
    that work. Drafting can begin before it is done, but a page cannot be generated.
 2. **Then the chapters, at the same time.** Each belongs to one session at a time, except that Chapter 2
-   is long enough for two, each with its own run of sections. Chapter 1 starts with the others, though Avi
+   is long enough for two, each with its own run of sections. The mistakes, questions and slips that the
+   second half's session found in its Hebrew are in
+   [MAM-basics#411](https://github.com/bdenckla/MAM-basics/issues/411). Chapter 1 starts with the others, though Avi
    is still revising it. Ben, 2026-12-22:
 
    > Don't delay work on chapter 1; we have to just go with what we have and incur the cost of updates as they come in (or batched up)
@@ -327,6 +329,14 @@ English Wikisource pages holds them, as far as their section headings show:
 Added 2026-12-22: a sixth page, `gh-pages/MAM-with-doc/misc/he_ws_intro_to_mam_qamats_qatan.html`,
 joined them on 2026-12-04. `py/author_misc/he_ws_intro_to_mam_qamats_qatan.py` writes it from `ch2`'s
 section on qamats qatan, and the page says that its English is AI-generated and awaits human review.
+
+Added 2026-12-22: Chapter 3 joined the edition, with a new translation of the two passages of `ch3`. The addresses
+of their two pages, `he_ws_intro_to_mam_gaya_text.html` and `missing_sections_torah.html`, now lead to the
+chapter's sections, and `py/author_misc/he_ws_intro_to_mam_gaya_text.py` is gone.
+The mistakes found in the chapter's Hebrew are [MAM-basics#410](https://github.com/bdenckla/MAM-basics/issues/410),
+which a session filed, unassigned, on Ben's word of that day: “Yes, file it, but leave it unassigned.” One section of
+the chapter, רשימת הדפים לעשרת הדברות, is not yet in English: it shows a table of Chapter 2's, and waits for that
+table's English.
 
 On 2026-11-22 the site index listed all five under "Excerpts from the Introduction to MAM". The
 gray-maqaf English was already in this repository's first commit, `d86e5779`, a history-free snapshot of

@@ -20,7 +20,6 @@ import re
 from author_site.entries import Anchor
 from mam_intro import edition as edition_files
 from mam_intro import markup
-from mb_author import author
 from mb_cmn import file_io, he_wikisource_url, paths, provenance, site_links
 from mb_misc import mam_attribution, mb_html
 from near_aleppo import link_presentation
@@ -38,6 +37,11 @@ _HE_MIRROR = "in/mam-ws-intro"
 # there, by decision 328-4 of doc/PLAN-english-intro.md, and takes the passage off this list.
 # py/tests/test_site_index_links.py compares each title with its page's.
 EXCERPTS = {
+    # No caveat beside the last of these: its page opens with its own, saying that its
+    # translation is AI-generated and not yet reviewed by a human.  Ben, 2026-11-11, of the
+    # site's index: "There is no need for this qualification at the index.html level; the
+    # existing qualification if and when the reader gets to the document is fine".  This page
+    # gives the edition's chapters no caveat for the same reason.
     "ch2": (
         Anchor("Gray maqaf", "MAM-with-doc/misc/he_ws_intro_to_mam_gray_maqaf_1.html"),
         Anchor(
@@ -45,21 +49,6 @@ EXCERPTS = {
         ),
         Anchor(
             "Qamats qatan", "MAM-with-doc/misc/he_ws_intro_to_mam_qamats_qatan.html"
-        ),
-    ),
-    # No caveat beside the first of these: its page opens with its own, saying that its
-    # translation is AI-generated and not yet reviewed by a human.  Ben, 2026-11-11, of the
-    # site's index: "There is no need for this qualification at the index.html level; the
-    # existing qualification if and when the reader gets to the document is fine".  This page
-    # gives the edition's chapters no caveat for the same reason.
-    "ch3": (
-        Anchor(
-            "The געיה marks in MAM",
-            "MAM-with-doc/misc/he_ws_intro_to_mam_gaya_text.html",
-        ),
-        Anchor(
-            "Missing Sections in the Aleppo Codex \N{EM DASH} Torah",
-            "aleppo/missing_sections_torah.html",
         ),
     ),
     "ch4": (
@@ -74,7 +63,6 @@ EXCERPTS = {
 _TITLES_BEFORE_JOINING = {
     "ch1": "Chapter 1. General introduction",
     "ch2": "Chapter 2. Designing the Bible for the reader",
-    "ch3": "Chapter 3. Establishing the text of the Torah",
     "ch5": "Chapter 5. Establishing the text of the Prophets and Writings: the places"
     " extant in the Aleppo Codex",
     "appendices": "Appendices",
@@ -84,7 +72,6 @@ _CONTENTS_RE = re.compile("<קטע התחלה=פרקי המבוא/>(.*)<קטע �
 _CONTENTS_LINK_RE = re.compile(
     r"\[\[(ויקיטקסט:מבוא למקרא על פי המסורה/[^\[\]|]+)\|([^\[\]|]+)\]\]"
 )
-_HEBREW_WORD_RE = re.compile("([א-ת]+)")
 # The rule for such a line is in chapter_page.css, for the chapters' own contents lists.
 _LINE_ATTR = {"class": "contents-line"}
 
@@ -222,7 +209,7 @@ def _note(text):
 def _excerpts(anchors):
     links = [
         mb_html.anchor_h(
-            _isolated(anchor.text),
+            anchor.text,
             site_links.site_href_from_folder(_FOLDER, anchor.href),
         )
         for anchor in anchors
@@ -230,15 +217,6 @@ def _excerpts(anchors):
     separated = [part for link in links for part in ("; ", link)][1:]
     label = "Excerpts" if len(links) > 1 else "Excerpt"
     return mb_html.div([f"{label} translated earlier: ", *separated])
-
-
-def _isolated(text):
-    """text with each unpointed Hebrew word in it isolated for its direction."""
-    return [
-        author.unpointed(part) if _HEBREW_WORD_RE.fullmatch(part) else part
-        for part in _HEBREW_WORD_RE.split(text)
-        if part
-    ]
 
 
 def _hebrew_titles():
