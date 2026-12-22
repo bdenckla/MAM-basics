@@ -6,12 +6,12 @@ doc/PLAN-english-intro.md, "One page opens the edition".
 
 It has what Hebrew Wikisource's own opening page has, in/mam-ws-intro/root.mediawiki: the
 abstract, the chapters and the appendices, in that order.  An English title leads to the page of
-the edition, once a chapter has one, and a Hebrew title to Hebrew Wikisource.  The abstract has
-its page from the start, since Avi Kadish has written it in both languages (abstract.py).
+the edition, and a Hebrew title to Hebrew Wikisource.  Avi Kadish has written the abstract in both
+languages (abstract.py).
 
-THE CHAPTERS FOLLOW THE EDITION.  Nothing here changes when a chapter joins: its title is then
-its own, its page is linked, and until every section has English a line says how many have.
-What changes by hand is EXCERPTS, which its comment describes.
+THE CHAPTERS FOLLOW THE EDITION, which has had all of them since 2026-12-22.  A chapter's title is
+its own, and if Hebrew Wikisource adds a section to it, a line says how many of its sections have
+English until that one has.  What changes by hand is EXCERPTS, which its comment describes.
 
 NO CAVEAT stands beside a chapter's link, although its page opens with one, saying that its
 translation is AI-generated and not yet reviewed by a human.  Ben, 2026-11-11, of the site's
@@ -48,15 +48,6 @@ EXCERPTS = {
             "aleppo/missing_sections_nakh.html",
         ),
     ),
-}
-
-# The English title of each chapter until the chapter joins the edition with its own.
-_TITLES_BEFORE_JOINING = {
-    "ch1": "Chapter 1. General introduction",
-    "ch2": "Chapter 2. Designing the Bible for the reader",
-    "ch5": "Chapter 5. Establishing the text of the Prophets and Writings: the places"
-    " extant in the Aleppo Codex",
-    "appendices": "Appendices",
 }
 
 _CONTENTS_RE = re.compile("<קטע התחלה=פרקי המבוא/>(.*)<קטע סוף=פרקי המבוא/>", re.DOTALL)
@@ -124,9 +115,9 @@ def _body(edition):
                 "This is Avi Kadish’s Introduction to MAM (Miqra according to the"
                 " Masorah), written in Hebrew for ",
                 mb_html.anchor_h("Hebrew Wikisource", _he_url("root")),
-                ". This site is adding an English translation, chapter by chapter. An"
-                " English title below leads to a chapter’s English, with the Hebrew beside"
-                " it. A Hebrew title leads to Hebrew Wikisource.",
+                ". This site adds an English translation. An English title below leads to"
+                " a chapter’s English, with the Hebrew beside it. A Hebrew title leads to"
+                " Hebrew Wikisource.",
             ]
         ),
         mb_html.unordered_list(entries, {"class": "contents"}),
@@ -153,13 +144,8 @@ def _abstract():
 
 
 def _chapter(edition, slug, hebrew_title):
-    joined = slug in edition_files.CHAPTERS
-    english = (
-        mb_html.anchor_h(edition_files.english_title(slug), f"{slug}.html")
-        if joined
-        else _TITLES_BEFORE_JOINING[slug]
-    )
-    state = _state(edition, slug) if joined else "Not yet translated"
+    english = mb_html.anchor_h(edition_files.english_title(slug), f"{slug}.html")
+    state = _state(edition, slug)
     return [
         _line(english, hebrew_title, slug),
         *([_note(state)] if state else []),

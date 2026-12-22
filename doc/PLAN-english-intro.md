@@ -138,7 +138,8 @@ Ben, 2026-12-22, at 11:37 New York time, of the site's index:
    excerpt. Hebrew Wikisource does have a landing page. It is the contents page, and neither the abstract
    nor Chapter 1: it lists the abstract, the five chapters and the appendices. This page has the same list. A
    chapter's page is linked when the chapter joins the edition, and until then the list says that it is not
-   yet translated.
+   yet translated. On 2026-12-22 the last of them joined, so the page now says that this site adds an English
+   translation, no longer that it is adding one chapter by chapter.
 2. **The excerpts are listed under their chapters** until each chapter's English takes them in and their old
    addresses lead there, as decision 328-4 says.
 3. **The abstract is not translated afresh.** Avi Kadish has written it in Hebrew, on Hebrew Wikisource, and in
