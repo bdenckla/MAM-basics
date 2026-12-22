@@ -59,6 +59,17 @@ Say **"a non-final atom of a compound."**
 The rendered title that came out of this is "Accents on a Non-Final Atom of a Compound" —
 "maqaf" dropped there only for space, since there is no other kind of compound.
 
+## Naming a letter in an atom or chanted word
+
+Name a letter by itself when it occurs once in the atom or chanted word under discussion, as in
+“the tsadi”. When a letter recurs, count occurrences of that letter, as in “the second kaf”.
+When a repeated letter ends the atom or chanted word, name it by its final position, as in
+“the final mem” or “the final tav”. This applies to letters with and without a distinct final
+shape (Ben's decision, 2026-12-22).
+
+Name the source and give any letter position or boundary detail needed to follow a difference
+in spelling or division.
+
 ## Maqaf is the last rung of one scale
 
 Every chanted atom's marking sits on ONE scale of separating force: disjunctives → conjunctives

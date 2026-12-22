@@ -399,6 +399,10 @@ answer with the work it governs, such as its commit message or plan.
 
 ## Prose names its subject
 
+- Before drafting or substantially revising a comparison or list, read the closest existing
+  documents in the owning repository and relevant companion repositories, including MAM-basics
+  and MAM-private for MAM work. Follow their conventions for identifiers, wording, evidence,
+  and navigation where those conventions serve the new document.
 - Name both sides instead of writing “one … the other,” “former,” “latter,” or an unclear
   pronoun. Repetition is cheaper than making the reader reconstruct the referent.
 - Give one thing one name. Do not rotate synonyms or coin a coy label. If a short name is useful,
