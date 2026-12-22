@@ -160,7 +160,7 @@ OVERALL_EXPLANATION = (
             "silluq, mun = munaḥ, ole = oleh, qom = qadma or metigah, and tel_g =",  # translit-ok: short code
             "telisha gedolah. The xatef-on-non-gutt labels mean that a ḥataf vowel",
             "appears on a non-guttural consonant; patax×2 means the same word has",
-            "two such ḥataf patah cases. The rafeh sublabels separate cases on",
+            "two such ḥataf pataḥ cases. The rafeh sublabels separate cases on",
             "alef, on he, and on other letters.",
         )
     ),

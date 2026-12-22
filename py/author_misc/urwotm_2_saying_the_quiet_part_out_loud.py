@@ -624,7 +624,7 @@ which is the circle just after אם (or if you like, above the $maqaf).""".repla
 )
 _PARA_076 = [
     "In the Aleppo Codex, our two cases appear unpointed, as one would expect: no ",
-    urwotm_common.romanized("hiriq"),
+    urwotm_common.romanized("ḥiriq"),
     " under the $alef of אם and no $maqaf after the final $mem of אם. The only",
     " “decoration” on אם is the $masorah circle.",
 ]
