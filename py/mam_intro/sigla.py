@@ -24,7 +24,8 @@ module finds them by their spelling, on both sides alike:
 * one alone in parentheses after a space, as in “the manuscript (ל)”, but not א, ב or ד,
   which number the items of an enumeration, and not one that opens its element, as the
   bold (ק) of a small letter does;
-* one with a letter in brackets, as א(ס) and א[ס] are, wherever it stands;
+* one after the words “Ms.” or כת״י, as in “Ms. ל3”;
+* one with a letter in brackets, as א(ס) and א[ס] are, and א-צילום, wherever they stand;
 * one alone in its element, except ו and ת, which are more often the letters.
 
 A letter anywhere else is a letter.
@@ -51,6 +52,7 @@ _MANUSCRIPTS = {
         "כתב־יד פטרבורג EVR II B 55 (נביאים וכתובים)",
         "St. Petersburg EVR II B 55 (Prophets and Writings)",
     ),
+    "ל-מ": ("כתב־יד ליהמן (תורה)", "Lehmann manuscript (Torah)"),
     "ל1": (
         "כתב־יד סנקט פטרבורג, פירקוביץ' B 17 (תורה)",
         "St. Petersburg, Firkovich B 17 (Torah)",
@@ -78,17 +80,48 @@ _MANUSCRIPTS = {
         "כתב־יד קיימברידג' Add. 1753 (כתובים)",
         "Cambridge Add. 1753 (Writings)",
     ),
+    "ב1": (
+        "כתב־יד לונדון, הספרייה הבריטית Or. 2210, Or. 2211 ו־Or. 2375 (נביאים וכתובים)",
+        "British Library Or. 2210, Or. 2211 and Or. 2375 (Prophets and Writings)",
+    ),
+    "ש2": ("„כתר שם טוב”, כתב־יד ששון 82", "Keter Shem Tov, Sassoon 82"),
+    "ת451": (
+        "כתב־יד תימני, לשעבר מאיר בניהו ת 451 (כתובים)",
+        "a Yemenite manuscript, formerly Meir Benayahu T 451 (Writings)",
+    ),
 }
+_GASTER = (
+    "כתב־יד גסטר הראשונה, הספרייה הבריטית Or. 9879 (קטעים מהכתובים)",
+    "the first Gaster manuscript, British Library Or. 9879 (parts of the Writings)",
+)
 # The testimonies to the Aleppo Codex's lost parts, each named by a letter in brackets.  The
 # brackets are Avi's own: round in the appendices' list of sources, and square in Chapter 3's
 # lists of vowels.
-_TESTIMONIES = dict.fromkeys(
-    ("א(ס)", "א[ס]"),
-    (
-        "נוסח הכתר לפי הערותיו של יעקב ספיר ב„מאורות נתן”",
-        "the Aleppo Codex according to Jacob Saphir’s notes in Meʾorot Natan",
+_TESTIMONIES = {
+    **dict.fromkeys(
+        ("א(ס)", "א[ס]"),
+        (
+            "נוסח הכתר לפי הערותיו של יעקב ספיר ב„מאורות נתן”",
+            "the Aleppo Codex according to Jacob Saphir’s notes in Meʾorot Natan",
+        ),
     ),
-)
+    "א(ו)": (
+        "נוסח הכתר לפי הערותיו של הרב שמואל ויטל בשו״ת „באר מים חיים”",
+        "the Aleppo Codex according to Rabbi Shemuel Vital’s notes in Beʾer Mayim Ḥayyim",
+    ),
+    "א(ע)": (
+        "נוסח הכתר לפי הערותיו של ישי עמאדי",
+        "the Aleppo Codex according to Yishai Amadi’s notes",
+    ),
+    "א(ק)": (
+        "נוסח הכתר לפי הערותיו של יהושע קמחי",
+        "the Aleppo Codex according to Yehoshua Kimchi’s notes",
+    ),
+    "א(ר)": (
+        "נוסח הכתר לפי רשימותיו של משה דוד קאסוטו",
+        "the Aleppo Codex according to M. D. Cassuto’s lists",
+    ),
+}
 _LETTER_SIGLA = {
     **_MANUSCRIPTS,
     "ד": (
@@ -96,17 +129,33 @@ _LETTER_SIGLA = {
         "Breuer’s siglum for Miqraot Gedolot, Venice, second edition",
     ),
     **_TESTIMONIES,
+    "א-צילום": (
+        "הצילומים של כמה עמודים מהתורה בכתר ארם צובה",
+        "the photographs of a few pages of the Torah in the Aleppo Codex",
+    ),
+    "גסטר1": _GASTER,
     "א-כתיב": ("הכתיב בכתר ארם צובה", "the ketiv of the Aleppo Codex"),
+    "א-קרי": ("הקרי בכתר ארם צובה", "the qere of the Aleppo Codex"),
     "ל-כתיב": ("הכתיב בכתב־יד לנינגרד", "the ketiv of the Leningrad Codex"),
     "ל-קרי": ("הקרי בכתב־יד לנינגרד", "the qere of the Leningrad Codex"),
 }
 _ABBREVIATIONS = {
     **{f"כתי״{letter}": expansion for letter, expansion in _MANUSCRIPTS.items()},
+    "כתי״ג": _GASTER,
+    "כתי״ה": ("קודקס היללי", "Codex Hilleli"),
     "מ״ג": (
         "מקראות גדולות דפוס ונציה, מהדורה שנייה (רפ״ד–רפ״ו)",
         "Miqraot Gedolot, Venice, second edition (1524–1526)",
     ),
     "מ״ש": ("ספר מנחת שי", "Minḥat Shai"),
+    "רמ״ה": (
+        "ר' מאיר הלוי אבולעפיה, בעל „מסורת סייג לתורה”",
+        "Rabbi Meir ha-Levi Abulafia, author of Masoret Seyag la-Torah",
+    ),
+    "בה״ל": (
+        "מהדורת במברגר, הילדסהיימר ולהמן",
+        "the edition of Bamberger, Hildesheimer and Lehmann",
+    ),
     "מ״ק-א": (
         "המסורה הקטנה בכתר ארם צובה",
         "the masorah qetannah of the Aleppo Codex",
@@ -124,10 +173,6 @@ _ABBREVIATIONS = {
         "the masorah sofit of the Leningrad Codex",
     ),
     "מג״ה": ("מקראות גדולות הכתר", "Mikra’ot Gedolot Haketer"),
-    "בה״ל": (
-        "תנ״ך במברגר-הילדסהיימר-להמן",
-        "Bamberger–Hildesheimer–Lehmann Bible (Leipzig, 1870)",
-    ),
     "מ״ג-ל": (
         "המסורה הגדולה בכתב־יד לנינגרד",
         "the masorah gedolah of the Leningrad Codex",
@@ -135,6 +180,12 @@ _ABBREVIATIONS = {
 }
 # Each siglum: its Hebrew expansion and its English explanation.
 EXPANSIONS = {**_LETTER_SIGLA, **_ABBREVIATIONS}
+
+
+def with_superscript(base, superscript):
+    """The siglum of this table that another writer's siglum with a superscript means."""
+    joiner = "" if superscript.isdigit() else "-"
+    return f"{base}{joiner}{superscript}"
 
 
 def _alternation(sigla):
@@ -161,7 +212,10 @@ _PARENTHESIZED_RE = re.compile(f"(?<= \\()(?![אבד]\\)){_LETTER}(?=\\)(?![א-�
 _LONG_LIST_RE = re.compile(
     f'(?<![א-ת0-9"״-]){_LETTER}(?:, ?{_LETTER}){{2,}}(?![א-ת0-9"״=-])'
 )
-_TESTIMONY_RE = re.compile(f'(?<![א-ת0-9"״-])(?:{_alternation(_TESTIMONIES)})')
+_TESTIMONY_RE = re.compile(
+    f'(?<![א-ת0-9"״-])(?:{_alternation([*_TESTIMONIES, "א-צילום"])})'
+)
+_AFTER_MS_RE = re.compile(f'(?:(?<=כת״י )|(?<=Ms\\. )){_LETTER}(?![א-ת0-9"״-])')
 _LETTER_RE = re.compile(_LETTER)
 
 
@@ -177,7 +231,7 @@ def split(text):
             for letter in _LETTER_RE.finditer(match.group()):
                 start = match.start()
                 spans.append((start + letter.start(), start + letter.end()))
-    for pattern in (_AFTER_RE, _PARENTHESIZED_RE, _TESTIMONY_RE):
+    for pattern in (_AFTER_RE, _PARENTHESIZED_RE, _TESTIMONY_RE, _AFTER_MS_RE):
         spans.extend(m.span() for m in pattern.finditer(text))
     if text in _LETTER_SIGLA and "-" not in text and text not in "ות" and not spans:
         # A letter alone in its element, as the bold ד of a quotation from Breuer is.

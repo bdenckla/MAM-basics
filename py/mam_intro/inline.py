@@ -55,7 +55,10 @@ _MEANT_HEADINGS = {
         "מסורת הסופרים בנביאים וכתובים: נוסח האותיות והתיבות בכתר ארם צובה"
     ),
     "איוב": "ספר איוב",
-    "ניווט וסימני ניווט": "תבניות ניווט",
+    "ניווט וסימני ניווט": (
+        "ויקיטקסט:מבוא למקרא על פי המסורה/פרק ב"
+        "#ניווט בתוך ספרי המקרא לפי פרקים ופסוקים ונושאים"
+    ),
 }
 _SPAN_CLASSES = {x: f"color-{x}" for x in ("gray", "red", "orange", "yellow", "green")}
 _SPAN_CLASSES["smaller"] = "smaller"
@@ -149,24 +152,28 @@ class Renderer:
         """A prepared text as a list of strings and elements."""
         return self._code(mwparserfromhell.parse(prepared), in_note=False)
 
-    def _code(self, code, in_note):
+    def _code(self, code, in_note, is_rtl=False):
         parts = []
         for node in code.nodes:
             rendered = self._node(node, in_note)
             if _is_note(node):
                 _set_off_callout(parts)
             parts.extend(rendered)
-        return shrink.shrink(parts)
+        parts = shrink.shrink(parts)
+        if self._side == "he" or is_rtl:
+            return parts
+        return _with_whole_quotations(parts)
 
     def _node(self, node, in_note):
         if isinstance(node, nodes.Text):
             return self._plain(node.value)
         if isinstance(node, nodes.Wikilink):
             title = str(node.title)
-            if node.text is None:
-                return [_link(self._href(title))(self._target_as_label(title))]
-            is_reference = _is_verse(title) and verse_refs.he_form(str(node.text))
+            label = title if node.text is None else str(node.text)
+            is_reference = _is_verse(title) and verse_refs.he_form(label)
             wrap = (_verse_link if is_reference else _link)(self._href(title))
+            if node.text is None:
+                return [wrap(self._target_as_label(title))]
             return _around(wrap, self._code(node.text, in_note))
         if isinstance(node, nodes.ExternalLink):
             if not node.brackets:
@@ -215,6 +222,11 @@ class Renderer:
         if name == "hw":
             pieces = [str(x).partition(":")[::2] for x in given.values()]
             return [_word_with_letters_apart(pieces)]
+        if name == "siglum" and set(given) == {"1", "2"}:
+            base, raised = gershayim.true_in(str(given["1"])), str(given["2"])
+            siglum = sigla.with_superscript(base, raised)
+            self.sigla.add(siglum)
+            return [explained_siglum(siglum, self._side, [base, mb_html.sup(raised)])]
         if name == "literal" and set(given) == {"1"}:
             attr = {"class": "literal", "dir": "rtl"}
             return [mb_html.bdi(_literal(str(given["1"])), attr)]
@@ -267,15 +279,20 @@ class Renderer:
     def _english_template(self, node, name, given, in_note):
         if name == "v" and set(given) in ({"1"}, {"1", "2"}):
             reference = str(given["1"])
-            label = verse_refs.label(reference, str(given.get("2", reference)))
-            return [_verse_link(verse_refs.href(reference))(label)]
+            label = given.get("2", mwparserfromhell.parse(reference))
+            verse_refs.label(reference, str(label))
+            wrap = _verse_link(verse_refs.href(reference))
+            return _around(wrap, self._code(label, in_note))
         if set(given) == {"1"}:
             if name == "u":
                 return self._underlined(given["1"], in_note)
             if name == "large":
                 return _around(_span("large"), self._code(given["1"], in_note))
             if name == "h":
-                return [author.unpointed(gershayim.true_in(str(given["1"])))]
+                return [_whole_hebrew(given["1"])]
+            if name == "rtl":
+                contents = self._code(given["1"], in_note, is_rtl=True)
+                return _around(lambda x: mb_html.bdi(x, {"dir": "rtl"}), contents)
         if name == "emended" and set(given) == {"1", "2"}:
             return [_emended(given)]
         if name == "corrected" and set(given) == {"1", "2", "3"}:
@@ -316,6 +333,8 @@ class Renderer:
         fragment = fragment.replace("_", " ")
         if page in ("", self._chapter_title) and hash_mark:
             fragment = _MEANT_HEADINGS.get(fragment, fragment)
+            if "#" in fragment:
+                return self._href(fragment)
             if fragment not in self._section_hrefs:
                 raise InlineError(f"a link to no section of the page: {target!r}")
             return self._section_hrefs[fragment]
@@ -466,12 +485,110 @@ def _emended(given):
     return _explained(contents, explanation.replace("<br>", "; "))
 
 
-def explained_siglum(siglum, side):
-    """A siglum with its explanation in one side's language."""
+def _whole_hebrew(code):
+    """A Hebrew phrase in one element, which may have bold in it.  A phrase with both pointed
+    and unpointed words is in the font of the pointed ones."""
+    parts = []
+    for node in code.nodes:
+        is_bold = isinstance(node, nodes.Tag) and str(node.tag) == "b"
+        if not is_bold and not isinstance(node, nodes.Text):
+            raise InlineError(f"markup in a Hebrew phrase: {node}")
+        text = str(node.contents if is_bold else node).replace(markup.EQUALS, "=")
+        text = gershayim.true_in(text)
+        parts.append(mb_html.bold(text) if is_bold else text)
+    contents = _one_or_list(parts)
+    words = markup.WORD_RE.findall(str(code))
+    if not any(map(markup.is_pointed, words)):
+        return author.unpointed(contents)
+    if all(map(markup.is_pointed_quotation, words)):
+        raise InlineError(f"pointed Hebrew, which needs no {{{{h|...}}}}: {code}")
+    return author.hbo(contents)
+
+
+def explained_siglum(siglum, side, shown=None):
+    """A siglum with its explanation in one side's language.  shown is how it stands in the
+    text, where that is not as the table has it."""
+    shown = shown or siglum
     hebrew, english = sigla.EXPANSIONS[siglum]
     if side == "he":
-        return _explained(siglum, hebrew)
-    return _explained(author.unpointed(siglum), english)
+        return _explained(shown, hebrew)
+    return _explained(author.unpointed(shown), english)
+
+
+# What may stand between two pieces of one quotation: spaces, maqaf, paseq, an ellipsis, and
+# the brackets that mark a doubtful space.
+_WITHIN_QUOTATION_RE = re.compile(
+    rf"(?:\s|{markup.MAQAF}|{markup.PASEQ}|\.\.\.|…|\[ \])*"
+)
+
+
+def _with_whole_quotations(parts):
+    """parts, with the pieces of each pointed quotation in one right-to-left element.
+
+    A quotation has more than one piece where the source sets a word or a letter in it apart,
+    as in bold.  Each piece is isolated for its direction, so an English sentence would show
+    the pieces from left to right.
+    """
+    out = []
+    run = []  # The pieces of a quotation so far, with what stands between them.
+    after = []  # What stands after the last piece, which may be within the quotation.
+
+    def end_run():
+        is_one = len(run) == 1
+        out.extend(run if is_one or not run else [mb_html.bdi([*run], {"dir": "rtl"})])
+        out.extend(after)
+        run.clear()
+        after.clear()
+
+    for before, part, following in zip(["", *parts], parts, [*parts[1:], ""]):
+        if part in tuple("[]«»") and _is_split_word(before, following):
+            raise InlineError(
+                "a word with a bracket in it, which needs {{rtl|...}} round it whole:"
+                f" {_all_text(before)}{part}{_all_text(following)}"
+            )
+        if _is_quotation(part):
+            run.extend([*after, part])
+            after.clear()
+        elif run and _WITHIN_QUOTATION_RE.fullmatch(_all_text(part)):
+            after.append(part)
+        else:
+            end_run()
+            out.append(part)
+    end_run()
+    return out
+
+
+def _is_split_word(before, following):
+    """Whether two pieces with a bracket between them are one word, pointed at least in part."""
+    pointed = [_is_quotation(x) for x in (before, following)]
+    is_hebrew = [x and x["_htel_tag"] == "bdi" for x in (before, following)]
+    return any(pointed) and all(map(any, zip(pointed, is_hebrew)))
+
+
+def _is_quotation(part, in_gray=False):
+    """Whether part is a piece of a quotation: pointed Hebrew, or the gray letters beside it."""
+    if isinstance(part, str):
+        return False
+    tag, attr = part["_htel_tag"], part.get("attr") or {}
+    if tag == "bdi":
+        return attr.get("lang") == "hbo" or attr == {"dir": "rtl"} or in_gray
+    if tag not in ("b", "i", "span", "abbr"):
+        return False
+    in_gray = in_gray or attr.get("class") == "color-gray"
+    inner = [x for x in part.get("contents") or () if not _is_between(x)]
+    return bool(inner) and all(_is_quotation(x, in_gray) for x in inner)
+
+
+def _is_between(part):
+    return bool(_WITHIN_QUOTATION_RE.fullmatch(_all_text(part)))
+
+
+def _all_text(part):
+    if isinstance(part, str):
+        return part
+    if part.get("_htel_tag") in ("br", "sup", None):
+        return "\N{OBJECT REPLACEMENT CHARACTER}"
+    return "".join(map(_all_text, part.get("contents") or ()))
 
 
 def _word_with_letters_apart(pieces):

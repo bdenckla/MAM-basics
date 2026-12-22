@@ -159,6 +159,7 @@ class _Page:
             for pair in self._pairs
         ]
         contents = self._contents(headings)
+        signs = self._sign_list()
         sections = []
         for pair, section_id, (hebrew, english) in zip(
             self._pairs, self._ids, headings
@@ -172,17 +173,21 @@ class _Page:
                 )
             )
             sections.extend(self._section(pair, section_id))
+        footnotes = self._footnotes()
+        lists = {
+            "terms": self._term_list(),
+            "sigla": self._siglum_list(),
+            "signs": signs,
+        }
         return [
             title,
             *([_behind_note(None)] if title_followed != title_he else []),
             _caveat(),
-            _details("About this page", self._about()),
+            _details("About this page", self._about([x for x in lists if lists[x]])),
             _details("Contents", [contents]),
             *sections,
-            *self._footnotes(),
-            *self._term_list(),
-            *self._siglum_list(),
-            *_sign_list(),
+            *footnotes,
+            *(block for blocks in lists.values() for block in blocks),
         ]
 
     def _text(self, side, text):
@@ -229,6 +234,8 @@ class _Page:
     def _block(self, side, unit):
         render = self._render[side]
         lang = {"lang": "he"} if side == "he" else None
+        if side == "en" and _is_all_hebrew(unit.text):
+            lang = {"dir": "rtl"}
         if unit.kind == "under construction":
             attr = {**(lang or {}), "class": "under-construction"}
             return mb_html.para(_UNDER_CONSTRUCTION[side], attr)
@@ -292,7 +299,8 @@ class _Page:
             entries.append((pair.hebrew.level, line))
         return mb_html.unordered_list(_nested(entries), {"class": "contents"})
 
-    def _about(self):
+    def _about(self, lists):
+        """The paragraphs about the page.  lists has the ids of the lists at its end."""
         manifest = self._edition.manifest
         chapters = [self._slug]
         for pair in self._pairs:
@@ -360,14 +368,8 @@ class _Page:
                     " transliteration. A siglum, such as ",
                     inline.explained_siglum("ל", "en"),
                     ", is the same on both sides. Point at one to see what it stands for,"
-                    " in Hebrew on the Hebrew side and in English on the English side."
-                    " The lists of ",
-                    mb_html.anchor_h("terms", "#terms"),
-                    ", ",
-                    mb_html.anchor_h("sigla", "#sigla"),
-                    " and ",
-                    mb_html.anchor_h("signs", "#signs"),
-                    " at the end of the page give the same explanations.",
+                    " in Hebrew on the Hebrew side and in English on the English side.",
+                    *_about_lists(lists),
                 ]
             ),
             *([_CORRECTIONS_NOTE] if self._render["en"].has_corrections else []),
@@ -388,8 +390,19 @@ class _Page:
         )
         return [heading, author.he_en_table_wct(rows)] if hebrew or english else []
 
+    def _sign_list(self):
+        """The signs of the chapter's lists, for the reader of the English, if it has any."""
+        items = [self._text("en", _SIGN_TEXTS[name]) for name in _SIGNS[self._slug]]
+        contents = [
+            mb_html.heading_level_2("Signs", {"id": "signs"}),
+            mb_html.unordered_list(items),
+        ]
+        return [mb_html.div(contents, {"class": "en-side"})] if items else []
+
     def _term_list(self):
         keys = sorted(self._render["en"].terms, key=terms.romanized)
+        if not keys:
+            return []
         rows = [
             mb_html.table_row_of_headers(["Term", "Transliteration"]),
             *(
@@ -415,6 +428,8 @@ class _Page:
 
     def _siglum_list(self):
         used = self._render["he"].sigla | self._render["en"].sigla
+        if not used:
+            return []
         he_attr = {"class": "he-side", "dir": "rtl", "lang": "he"}
         en_attr = {"class": "en-side"}
         rows = [
@@ -469,6 +484,36 @@ _HEADING_MAKERS = {
     3: mb_html.heading_level_3,
     4: mb_html.heading_level_4,
 }
+
+
+def _about_lists(ids):
+    """A sentence on the lists at the end of the page, with a link to each."""
+    links = [mb_html.anchor_h(x, f"#{x}") for x in ids]
+    if len(links) < 2:
+        return (
+            [
+                " The list of ",
+                *links,
+                " at the end of the page gives the same explanations.",
+            ]
+            if links
+            else []
+        )
+    joined = [y for x in links[:-2] for y in (x, ", ")]
+    return [
+        " The lists of ",
+        *joined,
+        links[-2],
+        " and ",
+        links[-1],
+        " at the end of the page give the same explanations.",
+    ]
+
+
+def _is_all_hebrew(text):
+    """Whether a unit of the English has only Hebrew to show, such as a verse in lines."""
+    shown = re.sub(r"\{\{[a-z ]+(?=[|}])|<[^<>]*>", "", text)
+    return bool(re.search("[א-ת]", shown)) and not re.search("[A-Za-z]", shown)
 
 
 def _row_id(pair, section_id, unit):
@@ -560,37 +605,91 @@ def _behind_note(english):
     return mb_html.para(text, {"class": "behind-note en-side"})
 
 
-def _sign_list():
-    """The signs of the chapter's lists, for the reader of the English."""
-    items = [
-        [
-            "An asterisk (*) marks the form that our edition has. In a list of points and"
-            " accents, where an item gives only the manuscript’s form, it means that our"
-            " edition has that form too."
-        ],
-        [
-            "An exclamation mark (!) marks a form of the manuscript that is an error or"
-            " unusual. In the list of letters, it marks a spelling that goes against the"
-            " manuscript’s own Masoretic notes. Next to an equals sign, as in !=, it still"
-            " means that the manuscript has the form. It does not mean “is not equal to”."
-        ],
-        ["A question mark (?) marks a form that is in doubt."],
-        [
-            "A number in square brackets, such as [2], says which of the verse’s"
-            " occurrences of the word is meant. An underlined one leads to a footnote."
-        ],
-        [
-            mb_html.span_c("This background", "doubt"),
-            " marks a spelling that the chapter also lists among the doubts and hard"
-            " decisions.",
-        ],
-    ]
-    return [
-        mb_html.div(
-            [
-                mb_html.heading_level_2("Signs", {"id": "signs"}),
-                mb_html.unordered_list(items),
-            ],
-            {"class": "en-side"},
-        )
-    ]
+# The signs of a chapter's lists, for the reader of the English: each sign's explanation, in the
+# wikitext of the edition's English files, by the name that _SIGNS has for it.
+_SIGN_TEXTS = {
+    "asterisk": (
+        "An asterisk (*) marks the form that our edition has. In a list of points and"
+        " accents, where an item gives only the manuscript’s form, it means that our"
+        " edition has that form too."
+    ),
+    "asterisk on a form": "An asterisk (*) marks the form that our edition has.",
+    "asterisk on a seder": (
+        "In the list of the numbers of the sedarim, an asterisk marks an additional"
+        " seder, according to the ancient sources."
+    ),
+    "exclamation mark": (
+        "An exclamation mark (!) marks a form of the manuscript that is an error or"
+        " unusual. Next to an equals sign, as in !=, it still means that the manuscript"
+        " has the form. It does not mean “is not equal to”."
+    ),
+    "exclamation mark on letters too": (
+        "An exclamation mark (!) marks a form of the manuscript that is an error or"
+        " unusual. In the list of letters, it marks a spelling that goes against the"
+        " manuscript’s own Masoretic notes. Next to an equals sign, as in !=, it still"
+        " means that the manuscript has the form. It does not mean “is not equal to”."
+    ),
+    "question mark": "A question mark (?) marks a form that is in doubt.",
+    "number": (
+        "A number in square brackets, such as [2], says which of the verse’s"
+        " occurrences of the word is meant. An underlined one leads to a footnote."
+    ),
+    "doubtful background": (
+        '<span style="background-color: orange">This background</span> marks a spelling'
+        " that the chapter also lists among the doubts and hard decisions."
+    ),
+    "letter in brackets": (
+        "A letter in square brackets directly after א, as in א[ס], is part of the siglum."
+    ),
+    "colors of the special notes": (
+        "In the table of special notes, a red row marks a clear difference in the text of"
+        " the letters, an orange one joined words, a yellow one a difference in the"
+        " division into parashot, and a green one a special letter."
+    ),
+    "gray $ketiv": "A word in gray next to a pointed one is the $ketiv, and the other the $qere.",
+    "gray $maqaf": (
+        "A gray $maqaf is one that our edition adds and the manuscript does not have."
+    ),
+    "gray for ל": (
+        "In a list of the forms of the Aleppo Codex, gray text is that of the Leningrad"
+        " Codex, given where the Aleppo Codex is not extant."
+    ),
+}
+# Which signs each chapter has, in the order of its list.
+_SIGNS = {
+    "ch1": (),
+    "ch2": (
+        "asterisk on a form",
+        "exclamation mark",
+        "question mark",
+        "gray $ketiv",
+        "gray $maqaf",
+    ),
+    "ch3": (
+        "asterisk",
+        "asterisk on a seder",
+        "exclamation mark on letters too",
+        "question mark",
+        "number",
+        "letter in brackets",
+        "colors of the special notes",
+    ),
+    "ch4": (
+        "asterisk",
+        "exclamation mark on letters too",
+        "question mark",
+        "number",
+        "doubtful background",
+    ),
+    "ch5": (
+        "asterisk",
+        "asterisk on a seder",
+        "exclamation mark",
+        "question mark",
+        "number",
+        "gray $ketiv",
+        "gray $maqaf",
+        "gray for ל",
+    ),
+    "appendices": (),
+}
