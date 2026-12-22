@@ -185,5 +185,5 @@ own decision, recorded with it.
 ## Related documents
 
 - [MAM-normal order for Hebrew marks](mam-normal-mark-order.md) also cites the manual's
-  Appendix B, for the order of shin dot, sin dot, dagesh and rafe.
+  Appendix B, for the order of shin dot, sin dot, dagesh and rafeh.
 - [Taamey D](../Taamey-D/README.md) describes the font's sources, build and shaping checks.

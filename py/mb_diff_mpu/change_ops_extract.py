@@ -418,7 +418,7 @@ def extract_change_ops(
         intermediate = apply_text_ops(old_text, ops)
         if intermediate == new_text:
             return ops
-        # Try mark extraction for secondary changes (meteg, rafe, etc.)
+        # Try mark extraction for secondary changes (meteg, rafeh, etc.)
         mark_ops = _extract_mark_ops(intermediate, new_text, is_mark)
         if mark_ops:
             combined = ops + mark_ops

@@ -241,7 +241,7 @@ def _pointed(text):
 
     Guarded against a normalizing round trip. MAM-normal mark order gives
     priority to shin dot, sin dot, dagesh/mappiq/shuruq dot, dagesh ḥazaq
-    (U+05C9), and rafe. The two dagesh code points share a priority; every other
+    (U+05C9), and rafeh. The two dagesh code points share a priority; every other
     mark keeps its relative order. Unicode-normal order sorts by canonical
     combining class instead, which puts a sin dot after the vowel of its letter.
     The two orders render identically, so a paste through anything that

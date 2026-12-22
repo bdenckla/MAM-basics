@@ -16,7 +16,7 @@ section now points; do not mechanically rewrite historical citations.
 ## Hebrew marks go in MAM-normal order, not Unicode-normal order
 
 MAM-normal order gives priority to shin dot, sin dot, dagesh/mappiq/shuruq dot,
-dagesh ḥazaq (U+05C9), and rafe. The two dagesh code points share a priority while
+dagesh ḥazaq (U+05C9), and rafeh. The two dagesh code points share a priority while
 preserving the other marks' relative order. `py/mb_cmn/uni_denorm.py` is the authority:
 `give_std_mark_order` applies the order and `has_std_mark_order` checks it.
 

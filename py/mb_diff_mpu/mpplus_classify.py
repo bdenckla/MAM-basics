@@ -35,7 +35,7 @@ def _char_type(c):
         return "dagesh"
     if cp in (ord(hpo.SHIND), ord(hpo.SIND)):  # shin/sin dot
         return "shin-sin-dot"
-    if cp == ord(hpo.RAFE):  # U+05BF rafe
+    if cp == ord(hpo.RAFE):  # U+05BF rafeh
         return "rafeh"
     vowel_cps = {
         ord(hpo.SHEVA),
@@ -130,7 +130,7 @@ def _classify_text_change(diff):
         return "varika"
     if "varika" in non_space_added and non_space_removed <= {"meteg"}:
         return "varika"
-    # Rafe (U+05BF) addition — quiescent consonants
+    # Rafeh (U+05BF) addition — quiescent consonants
     if (
         "rafeh" in non_space_added
         and non_space_added <= {"rafeh"}

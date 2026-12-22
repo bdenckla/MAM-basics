@@ -12,12 +12,12 @@ the only record on this machine that the gist exists: a gist is invisible to
 ``gh repo list`` and its clone URL cannot be guessed from its name.
 
 THREE HEBREW WORDS ARE REORDERED, NOT REWRITTEN. The gist has its three
-rafe-bearing words -- the ones under the fourth, eleventh and twelfth
-headings -- with the rafe after the sheva. (Until 2026-09-01 this paragraph
+rafeh-bearing words -- the ones under the fourth, eleventh and twelfth
+headings -- with the rafeh after the sheva. (Until 2026-09-01 this paragraph
 called that "Unicode-normal mark order", which fits only the dagesh-less
 cluster of u-vin'cho: in the clusters of had'vorim and t'muna the gist puts
 the dagesh first, an order that is neither Unicode-normal nor MAM-normal.)
-MAM-basics puts the rafe among the five code points with a declared priority,
+MAM-basics puts the rafeh among the five code points with a declared priority,
 before every other mark of the cluster (``mb_cmn/uni_denorm.py``, and the
 first section of this repo's ``CLAUDE.md``). The two orders hold the same
 characters and render identically; only the order differs. This page has all
@@ -54,13 +54,13 @@ def _hbo_checked(word):
     """Hebrew lifted from the gist, guarded against a normalizing round trip.
 
     MAM-normal mark order gives priority to shin dot, sin dot,
-    dagesh/mappiq/shuruq dot, dagesh ḥazaq (U+05C9), and rafe. The two dagesh
+    dagesh/mappiq/shuruq dot, dagesh ḥazaq (U+05C9), and rafeh. The two dagesh
     code points share a priority; every other mark keeps its relative order.
     Unicode-normal order sorts by canonical combining class instead, which puts
-    the dagesh after the vowel and the rafe after the sheva. The two orders
+    the dagesh after the vowel and the rafeh after the sheva. The two orders
     render identically, so a paste through anything that normalizes is invisible
     on the page and shows up only where something compares bytes. This page's
-    three rafe-bearing words are the ones at risk, and the module docstring says
+    three rafeh-bearing words are the ones at risk, and the module docstring says
     what was done with them.
     """
     assert uni_denorm.has_std_mark_order(word), word

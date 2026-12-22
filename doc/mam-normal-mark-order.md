@@ -8,7 +8,7 @@ Two orders exist for the combining marks of one base-letter cluster, and they di
 dagesh sits:
 
 - **MAM-normal order**, the one this repo uses. Shin dot, sin dot, dagesh/mappiq/shuruq dot
-  (U+05BC) and dagesh ḥazaq (U+05C9) at the same priority, rafe, then every
+  (U+05BC) and dagesh ḥazaq (U+05C9) at the same priority, rafeh, then every
   other mark in the relative order it already had. Spelled out and implemented in
   `py/mb_cmn/uni_denorm.py` — `give_std_mark_order` is the authority, `has_std_mark_order` the
   predicate. The code calls it "(our) standard mark order", and `py/check_mark_order.py` calls it

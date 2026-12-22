@@ -18,7 +18,7 @@ there, not only the marks of the class being compared.  The English
 rendering never reads a position; change_ops_apply needs one, because
 MAM-normal order (mb_cmn.uni_denorm.give_std_mark_order) fixes the place
 of five code points: shin dot, sin dot, dagesh/mappiq/shuruq dot,
-dagesh ḥazaq (U+05C9), and rafe. The two dagesh code points share a priority.
+dagesh ḥazaq (U+05C9), and rafeh. The two dagesh code points share a priority.
 Where any other placed mark goes is data that nothing else
 can recover.  Until 2026-09-11 no op recorded it, and every placement
 appended the mark to the end of its cluster.  Isaiah 24:18 is the case

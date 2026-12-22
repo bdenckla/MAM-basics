@@ -162,7 +162,7 @@ def _first_word(text):
 # The table is about *where each cantillation ends its verse*, so it keeps only the
 # marks that carry that signal — the accents (te'amim) and the
 # accent-coupled punctuation (maqaf, sof pasuq, legarmeh) — and drops the rest (vowel
-# points, dagesh, shin/sin dots, rafe, and ordinary meteg). The keep-sets and the
+# points, dagesh, shin/sin dots, rafeh, and ordinary meteg). The keep-sets and the
 # silluq-vs-meteg rule live in the vendorable mb_cmn.hebrew_accent_strip kernel.
 def _strip_pointing(word):
     """Reduce a byte-faithful Hebrew word to letters + accents + accent-coupled

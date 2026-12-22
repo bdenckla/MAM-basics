@@ -230,7 +230,7 @@ An entry's form, and the atom it is compared with, keep Hebrew letters; shin
 and sin dots; vowels from ḥataf segol through qubuts (U+05B1 to U+05BB);
 qamats qatan; shewa; the ordinary dot; HEBREW POINT METEG (U+05BD), whether
 meteg or silluq; varika; and the two distinguished points. The reduction drops
-accents (U+0591 to U+05AF), rafe, maqaf, paseq, sof pasuq, inverted nun marks,
+accents (U+0591 to U+05AF), rafeh, maqaf, paseq, sof pasuq, inverted nun marks,
 gray maqaf, spaces, the extraordinary upper and lower dots and the combining
 grapheme joiner. Any code point outside these declared sets stops the
 reduction and is named in the error.
