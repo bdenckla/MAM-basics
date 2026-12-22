@@ -14,6 +14,10 @@ and the title of its Hebrew counterpart.
 The mirror is a reference for the partial Wikisource translation and includes the English
 abstract. The [English introduction plan](../../doc/PLAN-english-intro.md#hosting-decision-2026-12-10)
 describes maintenance of the abstracts and the separate full translation planned for GitHub Pages.
+`gh-pages/mam-intro/abstract.html` shows the abstract beside the Hebrew one, as
+`py/mam_intro/abstract.py` says. After a refresh that changes `summary.mediawiki` or
+`root.mediawiki`, bring the section map below up to date and regenerate that page with
+`py/main_authored.py gen-mam-intro`.
 
 The mirror is parallel to the Hebrew one in one exact sense: **each English page is written
 under the slug of the Hebrew page it translates**, so `ch3.mediawiki` here translates part of

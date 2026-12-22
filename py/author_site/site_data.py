@@ -3,18 +3,18 @@
 ``SECTIONS`` is the sole source for ``build_body`` in ``author_site.site_index``.  The
 index distinguishes published MAM editions from repository datasets, then groups related
 studies, excerpts, technical resources, and reviews by subject.  The structure stays flat
-except for the named four-part Masoretes series.  Unicode and Taamey D are linked headings
-because each heading is itself the sole destination for that topic.
+except for the named four-part Masoretes series.  The Introduction to MAM, Unicode and
+Taamey D are linked headings because each heading is itself the sole destination for that
+topic.
 
 An href to a page of this site is relative, so that it works in a local checkout and in a
 preview as well as on the published site; only a page elsewhere has an absolute URL.
 ``py/tests/test_site_index_links.py`` walks all typed anchors, including
 heading links and grouped entries, to verify tracked targets and deploy-root reachability.
 
-The three translated excerpts from the Introduction to MAM copy the ``_TITLE`` constants
-of their ``py/author_misc/`` renderers.  The same lint compares those copies
-mechanically, so edit the source page title and this index entry together rather than
-retyping one side.
+The Introduction to MAM has one link, to the page that opens its English edition and
+navigates it, by Ben's word of 2026-12-22 (doc/PLAN-english-intro.md, "One page opens the
+edition").  That page, py/mam_intro/contents_page.py, links the chapters and the excerpts.
 
 ``gh-pages/wlc/index.html`` remains deliberately absent.  The index names the useful WLC
 destinations directly, while the frozen redirect manifest preserves the old wlc-utils
@@ -28,7 +28,7 @@ from mb_cmn import str_defs as sd
 
 from author_site import stress_helper_comparison
 from author_site.entries import Anchor, Entry, EntryGroup, Italic, Section
-from mam_intro import edition as mam_intro_edition
+from mam_intro import contents_page as mam_intro_contents_page
 from sd_editions import comparison_page
 
 _RSQM = "\N{RIGHT SINGLE QUOTATION MARK}"
@@ -130,11 +130,6 @@ def _entry(text, href, **kwargs) -> Entry:
     return Entry(Anchor(text, href), **kwargs)
 
 
-def _mwd_misc(title: str, fname: str, **kwargs) -> Entry:
-    """A page under MAM-with-doc/misc/, named by the title that page carries."""
-    return _entry(title, _MWD_MISC + fname, **kwargs)
-
-
 INTRO = (
     "This page contains links to editions and datasets of MAM, together with related "
     "studies, excerpts, reviews, and technical resources."
@@ -198,32 +193,11 @@ _ABOUT_MAM = Section(
     ),
 )
 
-# The chapters that the English edition of the introduction has, by their own titles, so a
-# chapter that joins the edition joins the index.  Ben approved the edition's first chapter,
-# and so this link, on 2026-12-22 (decision 328-8 in doc/PLAN-english-intro.md).
 _INTRODUCTION = Section(
-    heading="The Introduction to MAM, in English and Hebrew",
-    entries=tuple(
-        _entry(mam_intro_edition.english_title(slug), f"mam-intro/{slug}.html")
-        for slug in mam_intro_edition.CHAPTERS
+    heading=Anchor(
+        "The Introduction to MAM, in English and Hebrew", mam_intro_contents_page.HREF
     ),
-)
-
-_INTRODUCTION_EXCERPTS = Section(
-    heading="Excerpts from the Introduction to MAM",
-    entries=(
-        _mwd_misc("Gray maqaf", "he_ws_intro_to_mam_gray_maqaf_1.html"),
-        _mwd_misc("Paseq and legarmeh", "he_ws_intro_to_mam_pasleg.html"),
-        # No caveat beside this link: the page opens with its own, saying that its
-        # translation is AI-generated and not yet reviewed by a human.  Ben, 2026-11-11:
-        # "There is no need for this qualification at the index.html level; the
-        # existing qualification if and when the reader gets to the document is fine".
-        # Remove this comment together with the page's caveat, once a human has
-        # reviewed the translation.
-        _mwd_misc("The געיה marks in MAM", "he_ws_intro_to_mam_gaya_text.html"),
-        _mwd_misc("Qamats qatan", "he_ws_intro_to_mam_qamats_qatan.html"),
-        _entry(f"Aleppo Codex {_EM_DASH} Missing Sections", "aleppo/index.html"),
-    ),
+    entries=(),
 )
 
 _URWOTM = EntryGroup(
@@ -347,23 +321,9 @@ SECTIONS = (
     _DATASETS,
     _ABOUT_MAM,
     _INTRODUCTION,
-    _INTRODUCTION_EXCERPTS,
     _POINTING_AND_CANTILLATION,
     _WLC_AND_UXLC,
     _REVIEWS,
     _UNICODE,
     _TAAMEY,
-)
-
-# The translated Introduction-to-MAM entries and the source modules whose titles
-# they copy.  Keeping both ordered tuples lets the lint compare each entry with its own
-# source.
-INTRO_MAM_MWD_ENTRIES = tuple(
-    entry
-    for entry in _INTRODUCTION_EXCERPTS.entries
-    if entry.anchor.href.startswith(_MWD_MISC)
-)
-INTRO_MAM_SOURCE_MODULES = tuple(
-    entry.anchor.href[len(_MWD_MISC) :].removesuffix(".html")
-    for entry in INTRO_MAM_MWD_ENTRIES
 )
