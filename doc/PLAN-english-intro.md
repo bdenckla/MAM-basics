@@ -1,7 +1,7 @@
 # Plan: publish the English Introduction to MAM on GitHub Pages
 
 State: live. Hosting direction revised 2026-12-10. Ben authorized the offsite edition on
-2026-12-22, beginning with a Chapter 4 pilot.
+2026-12-22, beginning with a Chapter 4 pilot, and the other chapters later that day.
 Phases 1, 2 and 3 and the first two steps of Phase 6 were executed 2026-11-22.
 
 ## Hosting decision, 2026-12-10
@@ -87,9 +87,6 @@ time the same day. His whole message:
 
    > I file it myself; lately I'm liking the workflow where I do whatever editing is needed in the process of creating the issue myself; still sometimes when i'm in a rush I may ask you to "one-shot" file it for me though, I imagine.
 
-Decision 328-8, whether the other chapters may be drafted in the way of Chapter 4, is open. Nobody
-drafts another chapter before Ben answers it.
-
 Later on 2026-12-22 Ben gave his first input on Chapter 4. Two of its four points are policies for the
 translations, on gershayim and on abbreviated references, and
 [english-translation-decisions.md](english-translation-decisions.md) records them. The other two are
@@ -105,6 +102,21 @@ about the edition's pages:
    links, each with its arrow.
 2. **Footnote callouts** stand on the baseline at the text's size, after a no-break space, and are
    underlined. So does the number that opens each footnote and leads back to its callout.
+
+Ben then answered the last two decisions, still on 2026-12-22:
+
+1. **328-8, whether the other chapters may be drafted in the way of Chapter 4. Answered yes, with the
+   changes above.** His words:
+
+   > Yes, with the small feedback I've given (gershayim, link formatting, etc.) we can proceed, presumably in parallel, with translating other chapters (and updating existing translations)
+
+   “Drafting the other chapters” below divides the work. The site's index now links the edition. The
+   choices not taken were a yes to Chapter 4 as it stood before his input, and another look at a
+   corrected Chapter 4 first.
+2. **328-12, whether the `github-issues` skill should say that Ben usually files issues himself.
+   Answered: not yet.** The skill stays as it is. His words:
+
+   > I'm not sure enough about the new procedure (how often I'll want to file myself) to change this yet.
 
 ## Offsite edition and upkeep
 
@@ -129,6 +141,50 @@ about the edition's pages:
    section follows, and each refresh prints the sections whose Hebrew has changed since.
 4. Automated alignment and suggestions for English revisions are possible future work. The
    periodic review process can begin manually, and a schedule and automation design are open.
+
+## Drafting the other chapters
+
+Ben's yes to 328-8 lets the other chapters be drafted at the same time. The division below is Claude's,
+of 2026-12-22, and so are its judgments of what to do first.
+
+| Piece | Hebrew, Chapter 4 being 1 | English that exists already |
+|:--:|:--:|:--:|
+| Chapter 5 | 2.1 | the three passages that Chapter 4 shows |
+| Chapter 2 | 4.3 | on this site, the excerpts on gray maqaf, on paseq and legarmeh, and on qamats qatan; on English Wikisource, two sections |
+| Chapter 3 | 3.2 | on this site, the excerpts on געיה and on the Torah's missing sections; on English Wikisource, a partial translation |
+| Appendices | 1.8 | on English Wikisource, a partial translation |
+| Chapter 1 | 1.2 | on English Wikisource, a title only |
+
+The sizes come from a count of unpointed Hebrew words by pattern, and are rough.
+
+1. **The parser comes first.** The other chapters have wiki constructs that Chapter 4 lacks, such as
+   headings of a fourth level, images, `{{מקור}}` quotations, gray maqaf, colored text, verse, links to
+   verses whose label is in parentheses, and links to a weekly portion. `py/mam_intro/markup.py` and
+   `inline.py` raise on each. One session teaches them all of these, and lists the English form of each
+   in [in/mam-intro-edition/README.md](../in/mam-intro-edition/README.md), so that no two sessions
+   change the parser at once. The page's list of signs, which describes Chapter 4's notation, is part of
+   that work. Drafting can begin before it is done, but a page cannot be generated.
+2. **Then the chapters, at the same time.** Each belongs to one session, except that Chapter 2 is long
+   enough for two, each with its own run of sections. Chapter 1 comes last, since Avi is still revising it.
+3. **An excerpt is brought to today's policies when its chapter takes it in,** by whoever drafts that
+   chapter. Its old address then leads to the section, as decision 328-4 says. Chapter 4 is in the
+   edition, so `gh-pages/aleppo/missing_sections_nakh.html` is due for this now. So are the renderings of
+   single doc-notes that [english-translation-decisions.md](english-translation-decisions.md),
+   “Existing translations are kept up to date with the policy”, lists.
+4. **English Wikisource's partial translation** is a source to consult and credit, not a text to copy
+   unread: the evaluation of 2026-11-22 found mistakes of substance in it.
+5. **Not in the edition so far:** the abstract, which Wikisource keeps in both languages, and the
+   contents page, the technical guides and the manuscript indexes. Nobody has asked Ben whether they
+   should join.
+
+**What the sessions share.** Each chapter has its own text files and its own small module, and the pages
+and the index's links follow from those files. Sessions still meet in `py/mam_intro/terms.py` and
+`sigla.py`, which hold one table each, so that a term has one spelling in every chapter. On
+2026-12-22 the terms that the other chapters are likely to need were put in, with every book of the
+Bible in `verse_refs.py`. A session that needs another entry adds it in its alphabetical place, and
+pushes it soon. When two sessions' additions conflict in a merge, keep both, unless they are the same
+term under two keys: then keep the key that is on origin. Chapter 5 is shared too, because Chapter 4 shows
+three passages of it: whoever drafts Chapter 5 keeps those passages' markers, and regenerates both pages.
 
 ## Origin, and whose words are whose
 

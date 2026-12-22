@@ -116,6 +116,11 @@ class Cell:
     text: str
 
 
+def is_chapter(english):
+    """Whether an English file is a chapter, and not only passages that a chapter shows."""
+    return english.lstrip("\n").startswith("{{chapter|")
+
+
 def title_and_sections(text, side):
     """A chapter's title and its sections, without the closing section of its footnotes,
     whose only text is the tag that lists them."""

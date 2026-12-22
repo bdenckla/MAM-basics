@@ -17,28 +17,89 @@ from mb_cmn import bib_locales as tbn
 from mb_cmn import he_wikisource_url, hebrew_verse_numerals, mam_bknas_and_std_bknas
 
 _BOOKS = {
+    "Genesis": tbn.BK_GENESIS,
+    "Exodus": tbn.BK_EXODUS,
+    "Leviticus": tbn.BK_LEVIT,
+    "Numbers": tbn.BK_NUMBERS,
+    "Deuteronomy": tbn.BK_DEUTER,
+    "Joshua": tbn.BK_JOSHUA,
+    "Judges": tbn.BK_JUDGES,
+    "1 Samuel": tbn.BK_FST_SAM,
+    "2 Samuel": tbn.BK_SND_SAM,
+    "1 Kings": tbn.BK_FST_KGS,
     "2 Kings": tbn.BK_SND_KGS,
+    "Isaiah": tbn.BK_ISAIAH,
     "Jeremiah": tbn.BK_JEREM,
+    "Ezekiel": tbn.BK_EZEKIEL,
+    "Hosea": tbn.BK_HOSHEA,
+    "Joel": tbn.BK_JOEL,
     "Amos": tbn.BK_AMOS,
     "Obadiah": tbn.BK_OVADIAH,
     "Jonah": tbn.BK_JONAH,
     "Micah": tbn.BK_MIKHAH,
+    "Nahum": tbn.BK_NAXUM,
+    "Habakkuk": tbn.BK_XABA,
     "Zephaniah": tbn.BK_TSEF,
+    "Haggai": tbn.BK_XAGGAI,
     "Zechariah": tbn.BK_ZEKHAR,
+    "Malachi": tbn.BK_MALAKHI,
     "Psalms": tbn.BK_PSALMS,
+    "Proverbs": tbn.BK_PROV,
+    "Job": tbn.BK_JOB,
     "Song of Songs": tbn.BK_SONG,
-    "Ecclesiastes": tbn.BK_QOHELET,
+    "Ruth": tbn.BK_RUTH,
     "Lamentations": tbn.BK_LAMENT,
+    "Ecclesiastes": tbn.BK_QOHELET,
     "Esther": tbn.BK_ESTHER,
     "Daniel": tbn.BK_DANIEL,
     "Ezra": tbn.BK_EZRA,
     "Nehemiah": tbn.BK_NEXEM,
+    "1 Chronicles": tbn.BK_FST_CHR,
+    "2 Chronicles": tbn.BK_SND_CHR,
 }
-# The books that the Hebrew abbreviates, each as the site's prose abbreviates it: the OSIS
-# abbreviation, with a space after a numeral and a period (accgram's ref_abbrev).
+# Each book as the site's prose abbreviates it: the OSIS abbreviation, with a space after a
+# numeral, and with a period where it cuts the name short (accgram's ref_abbrev), except that
+# the Song of Songs has none.
 _ABBREVIATIONS = {
-    "2 Kings": "2 Kgs.",  # מל"ב
-    "Song of Songs": "Song",  # שה"ש
+    "Genesis": "Gen.",
+    "Exodus": "Exod.",
+    "Leviticus": "Lev.",
+    "Numbers": "Num.",
+    "Deuteronomy": "Deut.",
+    "Joshua": "Josh.",
+    "Judges": "Judg.",
+    "1 Samuel": "1 Sam.",
+    "2 Samuel": "2 Sam.",
+    "1 Kings": "1 Kgs.",
+    "2 Kings": "2 Kgs.",
+    "Isaiah": "Isa.",
+    "Jeremiah": "Jer.",
+    "Ezekiel": "Ezek.",
+    "Hosea": "Hos.",
+    "Joel": "Joel",
+    "Amos": "Amos",
+    "Obadiah": "Obad.",
+    "Jonah": "Jonah",
+    "Micah": "Mic.",
+    "Nahum": "Nah.",
+    "Habakkuk": "Hab.",
+    "Zephaniah": "Zeph.",
+    "Haggai": "Hag.",
+    "Zechariah": "Zech.",
+    "Malachi": "Mal.",
+    "Psalms": "Ps.",
+    "Proverbs": "Prov.",
+    "Job": "Job",
+    "Song of Songs": "Song",
+    "Ruth": "Ruth",
+    "Lamentations": "Lam.",
+    "Ecclesiastes": "Eccl.",
+    "Esther": "Esth.",
+    "Daniel": "Dan.",
+    "Ezra": "Ezra",
+    "Nehemiah": "Neh.",
+    "1 Chronicles": "1 Chr.",
+    "2 Chronicles": "2 Chr.",
 }
 _REFERENCE_RE = re.compile(r"(?P<book>.+) (?P<chapter>[0-9]+):(?P<verse>[0-9]+)")
 _HE_LABEL_RE = re.compile(
@@ -72,7 +133,7 @@ def en_form(reference, shown=""):
         return "whole"
     if shown == verse:
         return "no book"
-    if book in _ABBREVIATIONS and shown == f"{_ABBREVIATIONS[book]} {verse}":
+    if shown == f"{_ABBREVIATIONS[book]} {verse}":
         return "abbreviated"
     raise ValueError(f"not a way to show {reference!r}: {shown!r}")
 
@@ -84,7 +145,7 @@ def he_form(label_text):
         raise ValueError(f"not a label of a verse: {label_text!r}")
     if match["book"] is None:
         return "no book"
-    return "abbreviated" if re.search('["״]', match["book"]) else "whole"
+    return "abbreviated" if re.search("[\"״'׳]", match["book"]) else "whole"
 
 
 def _match(reference):

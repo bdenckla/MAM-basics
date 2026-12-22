@@ -36,9 +36,9 @@ Subcommands:
                 the Israel Bible, and its style.css, from in/israel-bible-review/
                 (py/author_misc/israel_bible_review_index.py).
     gen-mam-intro
-                Write gh-pages/mam-intro/ch4.html, Chapter 4 of the English
-                edition of MAM's introduction facing its Hebrew, and the
-                style.css and view-control script beside it, from
+                Write gh-pages/mam-intro/, a page for each chapter that the
+                English edition of MAM's introduction has, facing its Hebrew,
+                and the style.css and view-control script beside them, from
                 in/mam-ws-intro/ and in/mam-intro-edition/
                 (py/mam_intro/chapter_page.py).
     mam-intro-mark-current
@@ -107,6 +107,7 @@ and this note was written without reading them.
 """
 
 import argparse
+import importlib
 import sys
 
 from mb_misc import styles_authored
@@ -143,7 +144,6 @@ from author_site import site_data
 from author_site import site_index
 from author_site import stress_helper_comparison
 from author_site import unicode_proposals
-from mam_intro import ch4 as mam_intro_ch4
 from mam_intro import chapter_page as mam_intro_chapter_page
 from mam_intro import edition as mam_intro_edition
 from verify_mp import claims_doc
@@ -285,9 +285,13 @@ def cmd_gen_israel_bible_review(_args):
 def gen_mam_intro():
     """Write the English edition of MAM's introduction, facing its Hebrew, into its own
     folder, gh-pages/mam-intro/, with the stylesheet and the script that its pages load.
+
+    Each chapter has a module of its own, py/mam_intro/<its slug>.py.
     """
     mam_intro_chapter_page.write_shared_files()
-    print(f"Generated {mam_intro_ch4.gen_html_file()}")
+    for slug in mam_intro_edition.CHAPTERS:
+        chapter = importlib.import_module(f"mam_intro.{slug}")
+        print(f"Generated {chapter.gen_html_file()}")
 
 
 def cmd_gen_mam_intro(_args):

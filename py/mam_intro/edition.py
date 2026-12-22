@@ -24,9 +24,6 @@ import re
 from mam_intro import markup, verse_refs
 from mb_cmn import paths, uni_denorm
 
-# The chapters that the edition has whole.  Another chapter may have an English file that
-# holds only the passages that these show from it.
-CHAPTERS = ("ch4",)
 _MIRROR = "in/mam-ws-intro"
 _ENGLISH = "in/mam-intro-edition/english"
 _FOLLOWED = "in/mam-intro-edition/hebrew-followed"
@@ -182,6 +179,11 @@ def _read(folder, slug):
     return path.read_text(encoding="utf-8")
 
 
+def english_title(slug):
+    """A chapter's title in the English, for a page that links to the chapter's."""
+    return markup.title_and_sections(_read(_ENGLISH, slug), "en")[0]
+
+
 def _slugs_in(folder):
     slugs = sorted(p.stem for p in (paths.repo_root() / folder).glob("*.mediawiki"))
     if unknown := set(slugs) - set(markup.CHAPTER_TITLES):
@@ -309,3 +311,17 @@ def _write(folder, slug, text):
     path = paths.repo_root() / folder / f"{slug}.mediawiki"
     with open(path, "w", encoding="utf-8", newline="\n") as out_fp:
         out_fp.write(text)
+
+
+def _chapters():
+    slugs = _slugs_in(_ENGLISH)
+    return tuple(
+        slug
+        for slug in markup.CHAPTER_TITLES
+        if slug in slugs and markup.is_chapter(_read(_ENGLISH, slug))
+    )
+
+
+# The chapters that have a page, in the introduction's order: those whose English file opens
+# with a chapter line.  Any other English file holds only the passages that these show from it.
+CHAPTERS = _chapters()

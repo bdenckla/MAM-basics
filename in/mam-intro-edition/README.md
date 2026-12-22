@@ -200,6 +200,24 @@ already there. Copy the Hebrew from the mirror unchanged:
 
 ## Adding a chapter
 
-Put its files in both folders, list its slug in `CHAPTERS` of `py/mam_intro/edition.py`, add a module
-for it like `py/mam_intro/ch4.py`, and call that module in `gen_mam_intro` of `py/main_authored.py`.
-Add its new terms, sigla and books to `terms.py`, `sigla.py` and `verse_refs.py`.
+1. Put its files in both folders, and add a module for it like `py/mam_intro/ch4.py`, named for its
+   slug. An English file that opens with a chapter line makes a chapter: `gen-mam-intro` then writes its
+   page, and `gen-site` links the page from the site's index by its English title.
+2. Add its new terms and sigla to `terms.py` and `sigla.py`, each in its alphabetical or logical place.
+   `verse_refs.py` has every book.
+3. Run both commands:
+
+   ```powershell
+   ./.venv/Scripts/python.exe py/main_authored.py gen-mam-intro
+   ```
+
+   ```powershell
+   ./.venv/Scripts/python.exe py/main_authored.py gen-site
+   ```
+
+A chapter may join a few sections at a time. Put only the sections that have English into the two
+folders, in the Hebrew's order. The page shows the rest of the Hebrew too, with a note on each section
+that it is not yet translated. A link in the English to such a section raises until the section is there.
+
+[`doc/PLAN-english-intro.md`](../../doc/PLAN-english-intro.md), “Drafting the other chapters”, says how
+several sessions can work at once.

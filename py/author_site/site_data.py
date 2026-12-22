@@ -28,6 +28,7 @@ from mb_cmn import str_defs as sd
 
 from author_site import stress_helper_comparison
 from author_site.entries import Anchor, Entry, EntryGroup, Italic, Section
+from mam_intro import edition as mam_intro_edition
 from sd_editions import comparison_page
 
 _RSQM = "\N{RIGHT SINGLE QUOTATION MARK}"
@@ -197,6 +198,17 @@ _ABOUT_MAM = Section(
     ),
 )
 
+# The chapters that the English edition of the introduction has, by their own titles, so a
+# chapter that joins the edition joins the index.  Ben approved the edition's first chapter,
+# and so this link, on 2026-12-22 (decision 328-8 in doc/PLAN-english-intro.md).
+_INTRODUCTION = Section(
+    heading="The Introduction to MAM, in English and Hebrew",
+    entries=tuple(
+        _entry(mam_intro_edition.english_title(slug), f"mam-intro/{slug}.html")
+        for slug in mam_intro_edition.CHAPTERS
+    ),
+)
+
 _INTRODUCTION_EXCERPTS = Section(
     heading="Excerpts from the Introduction to MAM",
     entries=(
@@ -329,11 +341,12 @@ _TAAMEY = Section(
     entries=(),
 )
 
-# Ben's 2026-09-18 topical order.
+# Ben's 2026-09-18 topical order, to which the introduction's edition was added on 2026-12-22.
 SECTIONS = (
     _EDITIONS,
     _DATASETS,
     _ABOUT_MAM,
+    _INTRODUCTION,
     _INTRODUCTION_EXCERPTS,
     _POINTING_AND_CANTILLATION,
     _WLC_AND_UXLC,
