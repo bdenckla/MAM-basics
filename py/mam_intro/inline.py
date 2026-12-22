@@ -22,6 +22,8 @@ from mb_cmn import he_wikisource_url, shrink, url_percent
 from mb_misc import mb_html
 
 _HEBREW_LETTER_RE = re.compile("[א-ת]")
+# Not "[[", which a form in brackets within brackets begins with.
+_LEFTOVER_RE = re.compile(r"''|\{\{|\}\}|\[https?://")
 _TERM_RE = re.compile(r"(\$[a-z]\w*)")
 # Other wikis, by the start of a link's target, in small letters and longest first.
 _OTHER_WIKIS = {
@@ -355,6 +357,8 @@ class Renderer:
         return he_wikisource_url.he_page_url(page, fragment or None)
 
     def _plain(self, text):
+        if leftover := _LEFTOVER_RE.search(text):
+            raise InlineError(f"wiki markup left as text, {leftover[0]!r}: {text!r}")
         text = gershayim.true_in(text.replace(markup.EQUALS, "="))
         if self._side == "he":
             return [x for p in self._hebrew_plain(text) for x in _unhidden(p)]
@@ -699,8 +703,12 @@ def _isolated(phrase):
     )
 
 
+# Titles of books that have a term's word in them, as Maimonides' code has "mishneh".
+_TITLES_WITH_TERMS_RE = re.compile("Mishneh Torah")
+
+
 def _check_no_bare_term(text):
-    match = _bare_term_re().search(text)
+    match = _bare_term_re().search(_TITLES_WITH_TERMS_RE.sub("", text))
     if match is not None:
         raise InlineError(f"{match[0]!r} stands bare; write it with a $: {text!r}")
 

@@ -592,8 +592,8 @@ def prepared(text, side):
     characters.  The templates that stand for an accent or a paseq become that mark.  A form
     with one letter set apart, in bold, in parentheses or as a large or small letter, becomes one
     {{hw|...}} template, so that its letters stay in one element.  A line break inside a
-    footnote becomes a space, and bold that a line leaves open is closed at the line's end,
-    as the wiki closes it.  What <nowiki> shows as text becomes one {{literal|...}}.  Most of
+    footnote becomes a space, and bold that a line or a footnote leaves open is closed at its
+    end, as the wiki closes it.  What <nowiki> shows as text becomes one {{literal|...}}.  Most of
     the Hebrew's own templates become the English's, so that one reader serves both.
     """
     text = re.sub(
@@ -603,9 +603,8 @@ def prepared(text, side):
     if side == "he":
         text = _with_english_names(text)
     text = text.replace("{{gray maqaf}}", GRAY_MAQAF)
-    text = _SUPERSCRIPT_SIGLUM_RE.sub(
-        lambda m: "{{siglum|%s|%s}}" % (m[1] or m[3], m[2] or m[4]), text
-    )
+    text = _BOLD_ENDS_WITHIN_RE.sub(r"\1\2'''", text)
+    text = _SUPERSCRIPT_SIGLUM_RE.sub(r"{{siglum|\1|\2}}", text)
     text = uni_denorm.give_std_mark_order(text)
     text = re.sub(
         "<([^<>/A-Za-z=]*[א-ת][^<>/A-Za-z=]*)>", rf"{OPEN_ANGLE}\1{CLOSE_ANGLE}", text
@@ -627,9 +626,14 @@ def prepared(text, side):
 _NOWIKI_RE = re.compile(r"<nowiki>(.*?)</nowiki>")
 # A siglum whose superscript makes it another manuscript's, such as the Lehmann manuscript's.
 _SUPERSCRIPT_SIGLUM_RE = re.compile(
-    r"((?:כתי[\"״]|(?<![א-ת\"״]))ל)<sup>([אמ1])</sup>"
-    r"|((?:כתי[\"״]|(?<![א-ת\"״]))ק)<sup>(מ)</sup>"
+    '((?:כתי["״]|(?<![א-ת"״]))(?:ל(?=<sup>[אמ1]<)|ק(?=<sup>מ<)|ש(?=<sup>2<)))'
+    "<sup>(.)</sup>"
 )
+# Bold that begins before a link or a superscript and ends at the end of what is in it.
+_BOLD_ENDS_WITHIN_RE = re.compile(
+    r"((?<=''')\[https?://(?:(?!''')[^\[\]\n])*|<sup>(?:(?!''')[^<>\n])*)'''(\]|</sup>)"
+)
+_NOTE_START_RE = re.compile(r"\{\{הערה\||<ref\b[^<>/]*>")
 
 
 def _literal(match):
@@ -804,7 +808,37 @@ def _without_breaks_in_templates(text):
 
 
 def _with_closed_bold(line):
-    return line + "'''" if line.count("'''") % 2 else line
+    """line, with the bold that it leaves open closed at its end, and the bold that a footnote
+    leaves open closed at the footnote's end."""
+    parts = []
+    outside = ""
+    end = 0
+    for match in _NOTE_START_RE.finditer(line):
+        if match.start() >= end:
+            stop = _end_of_note(line, match)
+            outside += line[end : match.start()]
+            parts.extend([line[end : match.start()], match[0]])
+            parts.append(_with_even_bold(line[match.end() : stop]))
+            end = stop
+    outside += line[end:]
+    parts.append(line[end:])
+    return "".join(parts) + ("'''" if outside.count("'''") % 2 else "")
+
+
+def _with_even_bold(text):
+    return text + "'''" if text.count("'''") % 2 else text
+
+
+def _end_of_note(line, start):
+    """Where the text of the note that the match start begins ends in line."""
+    if start[0].startswith("<"):
+        return line.index("</ref>", start.end())
+    depth = 1
+    for brace in re.finditer(r"\{\{|\}\}", line[start.end() :]):
+        depth += 1 if brace[0] == "{{" else -1
+        if not depth:
+            return start.end() + brace.start()
+    raise MarkupError(f"a footnote with no end: {line[start.start():][:80]}")
 
 
 def is_pointed(text):
