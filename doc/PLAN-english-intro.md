@@ -87,6 +87,13 @@ time the same day. His whole message:
 
    > I file it myself; lately I'm liking the workflow where I do whatever editing is needed in the process of creating the issue myself; still sometimes when i'm in a rush I may ask you to "one-shot" file it for me though, I imagine.
 
+   **For the later chapters Ben decided otherwise,** on 2026-12-22 at 11:49, New York time, in the session
+   that coordinates the translation. This replaces 328-10's wait for his word and 328-11 for every issue
+   after #407: the session that translates a chapter files the issue on it, unassigned, and Ben edits it
+   and then assigns Avi. His whole message:
+
+   > all the translation sessions should feel free to create github issues ultimately intended for avi but not yet assigned to avi. I.e. no draft or approval process needed. Or rather, my final assigning of avi will constitute approval, i.e. i'll do any desired editing before assigning.
+
 Later on 2026-12-22 Ben gave his first input on Chapter 4. Two of its four points are policies for the
 translations, on gershayim and on abbreviated references, and
 [english-translation-decisions.md](english-translation-decisions.md) records them. The other two are

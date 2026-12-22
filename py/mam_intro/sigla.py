@@ -68,6 +68,16 @@ _MANUSCRIPTS = {
         "St. Petersburg EVR II B 59 (Torah)",
     ),
     "ט3": ("כתב־יד טביליסי 3 (תורה)", "Tbilisi 3 (Torah)"),
+    "ק25": ("כתב־יד קהיר 25 (נביאים אחרונים)", "Cairo 25 (Latter Prophets)"),
+    "ב1": (
+        "כתב־יד הספרייה הבריטית Or. 2210, Or. 2211 (נביאים), Or. 2375 (כתובים)",
+        "British Library Or. 2210 and 2211 (Prophets) and Or. 2375 (Writings)",
+    ),
+    "ש2": ("כתב־יד ששון 82, „כתר שם טוב”", "Sassoon 82, Keter Shem Tov"),
+    "גסטר1": (
+        "כתב־יד גסטר הראשונה, הספרייה הבריטית Or. 9879 (כתובים)",
+        "Gaster 1, British Library Or. 9879 (Writings)",
+    ),
 }
 _LETTER_SIGLA = {
     **_MANUSCRIPTS,
@@ -76,6 +86,7 @@ _LETTER_SIGLA = {
         "Breuer’s siglum for Miqraot Gedolot, Venice, second edition",
     ),
     "א-כתיב": ("הכתיב בכתר ארם צובה", "the ketiv of the Aleppo Codex"),
+    "א-קרי": ("הקרי בכתר ארם צובה", "the qere of the Aleppo Codex"),
     "ל-כתיב": ("הכתיב בכתב־יד לנינגרד", "the ketiv of the Leningrad Codex"),
     "ל-קרי": ("הקרי בכתב־יד לנינגרד", "the qere of the Leningrad Codex"),
 }
