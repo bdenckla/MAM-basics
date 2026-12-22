@@ -32,15 +32,17 @@ th, td {
 }
 thead th { background: var(--header); }
 #observations tbody td { background-color: transparent; }
+#observations tr:target { outline: 2px solid currentColor; outline-offset: -2px; }
 tbody th { white-space: nowrap; font-weight: 600; }
 tbody th small, tbody th bdi, tbody th .source { font-weight: normal; }
 .reading {
     display: grid;
-    grid-template-columns: max-content minmax(max-content, 1fr);
-    align-items: baseline;
-    gap: .8rem;
-    direction: ltr;
+    grid-template-columns: 3.5rem 1fr;
+    align-items: center;
+    gap: .6rem;
 }
+.reading + .reading { margin-top: .25rem; }
+.reading-detail { text-align: center; }
 .edition { font-size: .85rem; }
 .reading .hebrew {
     font-size: var(--hebrew-size);
@@ -48,14 +50,18 @@ tbody th small, tbody th bdi, tbody th .source { font-weight: normal; }
     letter-spacing: normal;
     line-height: 1.55;
     white-space: nowrap;
-    text-align: right;
 }
+.compared-mark { font-size: .9rem; white-space: nowrap; }
 .difference { min-width: 10rem; }
 .difference p { margin: .2rem 0 0; font-size: .9rem; }
+.source-note { margin-top: .2rem; font-size: .9rem; }
 .source { white-space: nowrap; font-size: .9rem; }
-.scan { width: 33%; min-width: 12rem; }
-.scan a { display: block; text-align: right; }
-.scan img { max-height: 8rem; vertical-align: middle; }
-.scan a + a { margin-top: .2rem; }
+.scan:not([hidden]) { display: block; margin-block: .3rem; }
+.scan .source { display: block; }
+.scan img {
+    max-width: min(26rem, 65vw);
+    max-height: 6rem;
+    vertical-align: middle;
+}
 .credit { font-size: .85rem; }
 @media print { .controls { display: none; } }
