@@ -999,6 +999,10 @@ above, it applies to new and touched text and starts no sweep. A work's title ke
 spelling: the English title of מקראות גדולות הכתר is "Mikra'ot Gedolot Haketer", with k, as
 “Never a bare "the Keter edition"” says.
 
+Ben's decision, 2026-12-22: a romanized term doubles a letter that has dagesh ḥazaq in the Hebrew
+term, as in `mappiq`, `silluq`, `illuy`, `tsinnor` and `qetannah`. Two settled spellings are
+exceptions: `maqaf` and `qubuts`.
+
 Tet and tav both use plain `t`/`T` in Ben's transliteration; do not introduce ṭ/Ṭ.
 
 - **ḥet (ח) is never `h`.** ASCII **`x`/`X`** almost everywhere hand-written — identifiers
