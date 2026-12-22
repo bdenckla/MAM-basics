@@ -25,7 +25,7 @@ module finds them by their spelling, on both sides alike:
   which number the items of an enumeration, and not one that opens its element, as the
   bold (ק) of a small letter does;
 * one with a letter in brackets, as א(ס) and א[ס] are, wherever it stands;
-* one alone in its element, except ו, which is more often the letter.
+* one alone in its element, except ו and ת, which are more often the letters.
 
 A letter anywhere else is a letter.
 """
@@ -69,6 +69,15 @@ _MANUSCRIPTS = {
         "St. Petersburg EVR II B 59 (Torah)",
     ),
     "ט3": ("כתב־יד טביליסי 3 (תורה)", "Tbilisi 3 (Torah)"),
+    "ל13": (
+        "כתב־יד סנקט פטרבורג, פירקוביץ' II 34",
+        "St. Petersburg, Firkovich II 34",
+    ),
+    # Yeivin's siglum for the manuscript that MAM calls ק-מ.
+    "ת": (
+        "כתב־יד קיימברידג' Add. 1753 (כתובים)",
+        "Cambridge Add. 1753 (Writings)",
+    ),
 }
 # The testimonies to the Aleppo Codex's lost parts, each named by a letter in brackets.  The
 # brackets are Avi's own: round in the appendices' list of sources, and square in Chapter 3's
@@ -115,6 +124,10 @@ _ABBREVIATIONS = {
         "the masorah sofit of the Leningrad Codex",
     ),
     "מג״ה": ("מקראות גדולות הכתר", "Mikra’ot Gedolot Haketer"),
+    "בה״ל": (
+        "תנ״ך במברגר-הילדסהיימר-להמן",
+        "Bamberger–Hildesheimer–Lehmann Bible (Leipzig, 1870)",
+    ),
     "מ״ג-ל": (
         "המסורה הגדולה בכתב־יד לנינגרד",
         "the masorah gedolah of the Leningrad Codex",
@@ -166,7 +179,7 @@ def split(text):
                 spans.append((start + letter.start(), start + letter.end()))
     for pattern in (_AFTER_RE, _PARENTHESIZED_RE, _TESTIMONY_RE):
         spans.extend(m.span() for m in pattern.finditer(text))
-    if text in _LETTER_SIGLA and "-" not in text and text != "ו" and not spans:
+    if text in _LETTER_SIGLA and "-" not in text and text not in "ות" and not spans:
         # A letter alone in its element, as the bold ד of a quotation from Breuer is.
         spans.append((0, len(text)))
     parts = []
