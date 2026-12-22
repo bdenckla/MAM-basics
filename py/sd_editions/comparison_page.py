@@ -585,8 +585,8 @@ _ADJUSTMENTS = {
     "decision-282-2": ("The sidecar’s rules give a resting shewa here."),
     "decision-304-5": ("The sidecar’s rules give a resting shewa here."),
     ISSUE_400: (
-        "For MAM-basics #400, the sidecar gives the shewa before the dagesh qal in this"
-        " atom as resting, following Koren and the Simanim Tanakh."
+        "The sidecar has a resting shewa here before a dagesh qal. Koren and the"
+        " Simanim Tanakh also have a resting shewa at this letter."
     ),
     "decision-319-2": (
         "The check chose no site here. Codex found {edition}’s marks on a tile of the"
@@ -1159,6 +1159,12 @@ def _site_outcome(site, *, variant_page=False):
         placement = _NO_CROP_NOTES[site["placement"]]
     differs = _DIFFERS_BECAUSE.get(site["differs_because"])
     adjustment = _ADJUSTMENTS.get(site["adjustment"])
+    # An updated atom can also have a site at a different shewa.
+    if site["adjustment"] == ISSUE_400 and not (
+        site["sidecar_has"] == site["edition_has"] == "resting"
+        and _next_has_dagesh_qal(site)
+    ):
+        adjustment = None
     notes = [
         _UNDETERMINED_BECAUSE.get(site["undetermined_because"]),
         _INCOMPARABLE_BECAUSE.get(site["incomparable_because"]),
@@ -2164,13 +2170,6 @@ def _subset_document(subset, sites, folder, generated_comment):
     bar = "A red bar above a crop marks the site’s letter"
     if any(_CROP_NOTES[s["placement"]] is not None for s in sites):
         bar += ", except where a note under the verse says otherwise"
-    adjustment_note = ""
-    if any(site["adjustment"] == ISSUE_400 for site in sites):
-        adjustment_note = (
-            " The sidecar follows Avi Kadish’s recommendation in"
-            ' <a href="https://github.com/bdenckla/MAM-basics/issues/400">MAM-basics #400</a>'
-            " at the letters whose shewa marks changed to resting."
-        )
     comparison = f"{_SITE}/{DIRECTORY}/{_FNAME}"
     return f"""<!doctype html>
 <!-- {escape(generated_comment)} -->
@@ -2200,7 +2199,7 @@ since a site is one letter of one of MAM’s atoms, in one edition. Each row sho
 edition’s crop of its scan, labelled with the edition and the scan’s page and line, above
 MAM’s atom, scaled so that their letters stand as high as each other’s, and under the atom
 its letters alone, with a shewa only where the sidecar has a vocal shewa and a dagesh only
-where it has a dagesh ḥazaq. {escape(bar)}.{_subset_qamats(sites)} {_subset_marks(sites)}{adjustment_note}
+where it has a dagesh ḥazaq. {escape(bar)}.{_subset_qamats(sites)} {_subset_marks(sites)}
 See the <a href="{comparison}">full printed-edition comparison</a>.</p>
 </details>
 <div class="comparison-table">
