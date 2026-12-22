@@ -18,6 +18,7 @@ Spellings follow the canonical display names in ``py/mb_diff_mpu/describe_diff.p
 (ACCENT_NAMES / POETIC_ACCENTS), uppercased with het written **X** for ASCII:
   - dexi -> DEXI, munax -> MUNAX (cf. mb_cmn ``DEX``).
   - tsinnor -> TSINNOR (describe_diff "tsinnor", doubled n).
+  - illuy -> ILLUY (describe_diff "illuy", doubled l).
   - merkha -> MERKHA, mahapakh -> MAHAPAKH (cf. Unicode names; the kaf-dropping
     Goerwitz "MEREKA"/"MAHPAK" lose to the full forms).  # translit-ok: cites Goerwitz forms
   - names describe_diff spells plainly keep the plain Goerwitz form (prose_ply_grammar.py):
@@ -26,7 +27,6 @@ Spellings follow the canonical display names in ``py/mb_diff_mpu/describe_diff.p
 Maintainer overrides of describe_diff:
   - ATNAX, not ETNAXTA (describe_diff calls the accent "etnaxta").
   - TARXA, not TARHA: describe_diff's plain "tarha" is a bug; the het takes X.  # translit-ok: cites describe_diff bug
-  - ILLUY, not ILUY: doubled L preferred.
   - OLEH_WEYORED keeps "we-" (no "veyored" precedent in the tree).
 
 NOTE: the prose grammar (a port of the Goerwitz C oracle acc2tre.y) now adopts the
@@ -84,7 +84,7 @@ MERKHA = "MERKHA"
 MAHAPAKH = "MAHAPAKH"
 AZLA = "AZLA"
 GALGAL = "GALGAL"
-ILLUY = "ILLUY"  # doubled L preferred over describe_diff's "iluy"
+ILLUY = "ILLUY"
 TARXA = "TARXA"  # tarxa (poetic name for the tipexa-shaped sign; describe_diff's
 # plain "tarha" is a bug per the maintainer -- the het takes X like MUNAX/DEXI)  # translit-ok: cites describe_diff bug
 
