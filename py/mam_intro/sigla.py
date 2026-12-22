@@ -27,7 +27,7 @@ module finds them by their spelling, on both sides alike:
   bold (ק) of a small letter does;
 * one after the words “Ms.” or כת״י, as in “Ms. ל3”;
 * one with a letter in brackets, as א(ס) and א[ס] are, and א-צילום, wherever they stand;
-* one alone in its element, except ו, which is more often the letter.
+* one alone in its element, except ו and ת, which are more often the letters.
 
 A letter anywhere else is a letter.
 """
@@ -72,6 +72,15 @@ _MANUSCRIPTS = {
         "St. Petersburg EVR II B 59 (Torah)",
     ),
     "ט3": ("כתב־יד טביליסי 3 (תורה)", "Tbilisi 3 (Torah)"),
+    "ל13": (
+        "כתב־יד סנקט פטרבורג, פירקוביץ' II 34",
+        "St. Petersburg, Firkovich II 34",
+    ),
+    # Yeivin's siglum for the manuscript that MAM calls ק-מ.
+    "ת": (
+        "כתב־יד קיימברידג' Add. 1753 (כתובים)",
+        "Cambridge Add. 1753 (Writings)",
+    ),
     "ב1": (
         "כתב־יד לונדון, הספרייה הבריטית Or. 2210, Or. 2211 ו־Or. 2375 (נביאים וכתובים)",
         "British Library Or. 2210, Or. 2211 and Or. 2375 (Prophets and Writings)",
@@ -225,7 +234,7 @@ def split(text):
                 spans.append((start + letter.start(), start + letter.end()))
     for pattern in (_AFTER_RE, _PARENTHESIZED_RE, _TESTIMONY_RE, _AFTER_MS_RE):
         spans.extend(m.span() for m in pattern.finditer(text))
-    if text in _LETTER_SIGLA and "-" not in text and text != "ו" and not spans:
+    if text in _LETTER_SIGLA and "-" not in text and text not in "ות" and not spans:
         # A letter alone in its element, as the bold ד of a quotation from Breuer is.
         spans.append((0, len(text)))
     parts = []
