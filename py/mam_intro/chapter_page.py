@@ -17,7 +17,7 @@ import re
 from pathlib import Path
 
 from mam_intro import edition as edition_files
-from mam_intro import inline, markup, sigla, terms
+from mam_intro import contents_page, inline, markup, sigla, terms
 from mb_author import author
 from mb_cmn import he_wikisource_url, paths, provenance, site_links
 from mb_misc import mam_attribution, mb_html, styles_authored
@@ -180,6 +180,7 @@ class _Page:
             "signs": signs,
         }
         return [
+            contents_page.link_back(),
             title,
             *([_behind_note(None)] if title_followed != title_he else []),
             _caveat(),

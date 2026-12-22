@@ -40,7 +40,9 @@ Subcommands:
                 English edition of MAM's introduction has, facing its Hebrew,
                 and the style.css and view-control script beside them, from
                 in/mam-ws-intro/ and in/mam-intro-edition/
-                (py/mam_intro/chapter_page.py).
+                (py/mam_intro/chapter_page.py), and the index.html that opens
+                the edition and lists every chapter
+                (py/mam_intro/contents_page.py).
     mam-intro-mark-current
                 Record that one section of that edition, named by its chapter's
                 slug and its id, has been brought up to date with the Hebrew
@@ -145,6 +147,7 @@ from author_site import site_index
 from author_site import stress_helper_comparison
 from author_site import unicode_proposals
 from mam_intro import chapter_page as mam_intro_chapter_page
+from mam_intro import contents_page as mam_intro_contents_page
 from mam_intro import edition as mam_intro_edition
 from verify_mp import claims_doc
 from verify_mp import driver as verify_driver
@@ -286,12 +289,14 @@ def gen_mam_intro():
     """Write the English edition of MAM's introduction, facing its Hebrew, into its own
     folder, gh-pages/mam-intro/, with the stylesheet and the script that its pages load.
 
-    Each chapter has a module of its own, py/mam_intro/<its slug>.py.
+    Each chapter has a module of its own, py/mam_intro/<its slug>.py, and the page that
+    opens the edition has py/mam_intro/contents_page.py.
     """
     mam_intro_chapter_page.write_shared_files()
     for slug in mam_intro_edition.CHAPTERS:
         chapter = importlib.import_module(f"mam_intro.{slug}")
         print(f"Generated {chapter.gen_html_file()}")
+    print(f"Generated {mam_intro_contents_page.gen_html_file()}")
 
 
 def cmd_gen_mam_intro(_args):
