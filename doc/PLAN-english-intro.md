@@ -220,6 +220,9 @@ The sizes come from a count of unpointed Hebrew words by pattern, and are rough.
 5. **Not in the edition so far:** the technical guides and the manuscript indexes. Nobody has asked Ben
    whether they should join. The abstract and a contents page of its own joined on 2026-12-22, as “One page
    opens the edition” above and the section after it say.
+6. **The appendices joined the edition on 2026-12-22,** all 45 sections of them. They were translated afresh from
+   the Hebrew, and nothing of English Wikisource's partial translation was carried over. What the work turned up
+   in the Hebrew for Avi is in [MAM-basics#412](https://github.com/bdenckla/MAM-basics/issues/412).
 
 **The translation keeps its clones.** Ben, 2026-12-22, of a session that gave its clone up and then asked
 for it back:
