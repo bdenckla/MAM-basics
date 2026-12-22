@@ -475,6 +475,18 @@ def is_unpointed_hebrew(contents):
     return bool(_HEBREW_LETTER_RE.search(text)) and not _HEBREW_MARK_RE.search(text)
 
 
+def romanized_text(key: str):
+    """The transliteration that a placeholder such as "$dagesh" stands for, or None where
+    this module has no placeholder of that name or the placeholder is not a transliteration.
+
+    Public for mam_intro/terms.py, whose hovers have the spelling that the authored pages
+    have in their text."""
+    value = _DOLLAR_SUB_DISPATCH.get(key)
+    if mb_html.is_htel(value) and value.get("attr") == {"class": "romanized"}:
+        return _text_of(value)
+    return None
+
+
 def _romanized(string: str):
     assert isinstance(string, str)
     return mb_html.span_c(string, "romanized")

@@ -1,0 +1,85 @@
+"""The technical terms of the English edition of MAM's introduction.
+
+Ben's policy of 2026-12-22, in doc/english-translation-decisions.md: a technical term, the
+name of an accent, a point or a mark, or another term of the Masorah's, appears in the
+English as unpointed Hebrew, with its transliteration on hover.  An English text file writes
+each term as a placeholder, such as ``$dagesh``, and HEBREW gives the placeholder's Hebrew.
+
+THE TRANSLITERATION IS THE HOUSE'S, NOT THIS MODULE'S.  Where mb_author/author.py has the
+placeholder, its spelling is read from there, so that the edition cannot disagree with the
+site's other authored pages.  _ROMANIZED_HERE holds only the placeholders that author.py
+lacks, and a placeholder in both places raises.  They are not added to author.py because its
+own check would then refuse the bare word in every authored page that has it.
+
+A new chapter's new terms are added to HEBREW.
+"""
+
+from mb_author import author
+
+HEBREW = {
+    "$azla": "אזלא",
+    "$dagesh": "דגש",
+    "$furtive_patax": "פתח גנוב",
+    "$gaya": "געיה",
+    "$geresh": "גרש",
+    "$ketiv": "כתיב",
+    "$legarmeh": "לגרמיה",
+    "$mapiq": "מפיק",
+    "$maqaf": "מקף",
+    "$merkha": "מרכא",
+    "$metigah": "מתיגה",
+    "$munax": "מונח",
+    "$parashah": "פרשה",
+    "$paseq": "פסק",
+    "$pashta": "פשטא",
+    "$patax": "פתח",
+    "$petuxah": "פתוחה",
+    "$qamats": "קמץ",
+    "$qere": "קרי",
+    "$qubuts": "קובוץ",
+    "$rafeh": "רפה",
+    "$revia": "רביע",
+    "$segol": "סגול",
+    "$setumah": "סתומה",
+    "$shewa": "שווא",
+    "$shuruq": "שורוק",
+    "$silluq": "סילוק",
+    "$telisha_gedolah": "תלישא גדולה",
+    "$tevir": "תביר",
+    "$tipexa": "טפחא",
+    "$tsere": "צירה",
+    "$xataf": "חטף",
+    "$xataf_patax": "חטף פתח",
+    "$xataf_qamats": "חטף קמץ",
+    "$xataf_segol": "חטף סגול",
+    "$xiriq": "חיריק",
+    "$xolam": "חולם",
+    "$zaqef": "זקף",
+    "$zaqef_qatan": "זקף קטן",
+}
+
+_ROMANIZED_HERE = {
+    # author.py's $gaya is the Hebrew word itself, and its $gaya_with_half_ring_for_ayin the
+    # transliteration.
+    "$gaya": "gaʿya",
+    "$furtive_patax": "pataḥ ganuv",
+    "$mapiq": "mapiq",
+    "$metigah": "metigah",
+    "$qubuts": "qubuts",
+    "$silluq": "silluq",
+    "$xataf_qamats": "ḥataf qamats",
+    "$zaqef": "zaqef",
+    "$zaqef_qatan": "zaqef qatan",
+}
+
+
+def romanized(key):
+    """A term's transliteration, the text of its hover."""
+    house = author.romanized_text(key)
+    if key in _ROMANIZED_HERE:
+        if house is not None:
+            raise ValueError(f"{key} is in author.py too: {house!r}")
+        return _ROMANIZED_HERE[key]
+    if house is None:
+        raise ValueError(f"no transliteration for {key}")
+    return house
