@@ -6,27 +6,21 @@ the reverse direction, each HTML page at the deployment root must be named by th
 listed explicitly as an intentional indirect destination.
 
 External destinations are not fetched: doing so would turn a deterministic repository
-lint into a network and sibling-repository check.  The title-copy lint separately compares
-the titles of the Introduction-to-MAM excerpts, which the introduction's opening page links,
-with the titles of the excerpts' own pages.
+lint into a network and sibling-repository check.
 Each check asserts a minimum input size so a broken walk cannot report green.
 """
 
 from __future__ import annotations
 
-import html
 from pathlib import Path
-import re
 import subprocess
 
 from mb_cmn import paths
 from author_site import site_data
 from author_site.entries import Anchor, anchors_in
-from mam_intro import contents_page
 
 _SITE_URL = "https://bdenckla.github.io/MAM-basics/"
 _PAGES_PREFIX = "gh-pages/"
-_TITLE_RE = re.compile("<title>(.*?)</title>", re.DOTALL)
 
 # The landing page carries well over 25 links; if the walk ever returns a handful, it is
 # walking the wrong thing.  Do not raise this to
@@ -142,25 +136,4 @@ def test_every_deploy_root_page_is_named_by_an_entry_or_excluded_by_name():
         f" of the index cannot reach them: {unreachable}. Either add an entry in"
         " py/author_site/site_data.py, or, if the page is deliberately unlisted, add it"
         " to _UNLISTED_DEPLOY_ROOT_PAGES above with the reason beside it."
-    )
-
-
-def test_each_introduction_excerpt_has_the_title_of_its_page():
-    """The introduction's opening page names each excerpt by the title that its page has.
-
-    An excerpt that its chapter's English has taken in fails here once its old address leads
-    to the chapter, if it is still listed.  When the list is empty, this test goes with it.
-    """
-    excerpts = anchors_in(tuple(contents_page.EXCERPTS.values()))
-    assert excerpts, "no excerpt is listed: drop EXCERPTS and this test"
-    drifted = []
-    for excerpt in excerpts:
-        page = (paths.gh_pages_dir() / excerpt.href).read_text(encoding="utf-8")
-        titles = [html.unescape(title) for title in _TITLE_RE.findall(page)]
-        if titles != [excerpt.text]:
-            drifted.append((excerpt.href, excerpt.text, titles))
-    assert not drifted, (
-        "EXCERPTS in py/mam_intro/contents_page.py lists page(s) by another title than"
-        f" their own: {drifted}. Copy the page's title, or, if the page now leads to its"
-        " chapter in the English edition, take it off the list."
     )

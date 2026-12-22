@@ -150,8 +150,8 @@ both said MAM-simple DROPS the mark, which is what sent the survey to a second c
 the replacement wlc-utils#91 itself proposed -- that what MAM-simple drops is a seven-way kind distinction
 MAM-parsed-plus keeps -- is wrong the same way: the ``מ:מקף אפור`` template carries no parameters
 at all, so the doctrine's seven types (Breuer, Chapter 9 §§18-36, set out in MAM's Wikisource
-introduction, authored at ``../MAM-basics/py/author_misc/
-he_ws_intro_to_mam_gray_maqaf_*.mediawiki``) are in the prose and in neither data file.  What the
+introduction, mirrored in ``in/mam-ws-intro/ch2.mediawiki``) are in the prose and in neither data
+file.  What the
 separate count is FOR is the TWO-kind split this module derives itself, only one kind of which
 answers this page's question: an oleh with its yored, and a tsinnorit with its partner, are ONE
 accent written across two atoms.

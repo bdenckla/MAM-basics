@@ -135,7 +135,6 @@ from author_misc import review_of_artscroll_transliterated_linear_siddur as as_r
 from author_misc import review_of_hebrew_reader_for_the_pentateuch as hr_review
 from author_misc import israel_bible_review_index as ib_review
 from author_misc import morphhb_corrections_index as mc_page
-from author_misc import he_ws_intro_to_mam_gray_maqaf_1 as gray_maqaf
 from author_misc import mam_parsed_docs_build
 from author_misc import mam4sef_ajf_index
 from author_misc import mam4sef_index
@@ -191,7 +190,6 @@ def almost_main():
     hw_review.gen_html_file(tdm_ch)
     as_review.gen_html_file(tdm_ch)
     hr_review.gen_html_file(tdm_ch)
-    gray_maqaf.gen_html_file(tdm_ch, body_class="wide")
 
 
 def cmd_gen_misc(_args):

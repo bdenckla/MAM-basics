@@ -71,7 +71,7 @@ clusters in the other order, all in `ch3.mediawiki`.
 follows, which `py/main_authored.py mam-intro-mark-current` copies byte for byte from
 `in/mam-ws-intro/`, was added 2026-12-22 with 531 clusters in the other order: 517 in
 `ch4.mediawiki` and 14 in `ch5.mediawiki`. Chapter 3 joined them the same day with 1,037 more, in
-`ch3.mediawiki`, and the first half of Chapter 2 with 310 more, in `ch2.mediawiki`. The English beside it, `in/mam-intro-edition/english/`,
+`ch3.mediawiki`, and Chapter 2 with 620 more, in `ch2.mediawiki`. The English beside it, `in/mam-intro-edition/english/`,
 is authored and in MAM-normal order, which `py/tests/test_mam_intro_edition.py` checks.
 
 `Taamey-D/qa-in/`, the corpus of Taamey D's shaping checks, moved here from hbofonts on
@@ -97,7 +97,8 @@ covered. Source outside its scope is still yours to check: `py/check_mark_order.
 `.py` and the Ben-authored `.json` of the three repos `py/repo_scopes.py` names, and
 `py/tests/test_mam_simple_mark_order.py` covers MAM-simple's non-corpus tree, but any other
 `.txt` is covered by nothing, and
-`py/tests/test_aleppo_page_mark_order.py` covers generated pages rather than source. Separately
+`py/tests/test_mam_intro_page_mark_order.py` covers pages rather than source: those of the MAM
+introduction's edition and of `gh-pages/aleppo/`. Separately
 `py/py_misc/uni_check.py` and `py/py_misc/check_mpplus.py` check data, and
 `py/foi/foiz_wt_unicode.py` reports `NON_STANDARD_MARK_ORDER` as a feature of interest.
 

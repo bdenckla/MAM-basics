@@ -152,8 +152,8 @@ On 2026-12-22 these did not:
 3. The same excerpts, of which the four that faced their Hebrew had ASCII double quotes in
    abbreviations: 31 in `he_ws_intro_to_mam_gaya_text.html`, 26 in `…_pasleg.html`, 25 in
    `…_qamats_qatan.html` and 3 in `…_gray_maqaf_1.html`. They too are to be converted as they join the
-   introduction's edition, as the first of them did on 2026-12-22 with Chapter 3, and the second and
-   third the same day with Chapter 2.
+   introduction's edition, as the first of them did on 2026-12-22 with Chapter 3, and the other
+   three the same day with Chapter 2.
 
 The other pages that render single doc-notes in English have not been checked against the policy.
 

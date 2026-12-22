@@ -138,9 +138,11 @@ Ben, 2026-12-22, at 11:37 New York time, of the site's index:
    excerpt. Hebrew Wikisource does have a landing page. It is the contents page, and neither the abstract
    nor Chapter 1: it lists the abstract, the five chapters and the appendices. This page has the same list. A
    chapter's page is linked when the chapter joins the edition, and until then the list says that it is not
-   yet translated.
+   yet translated. On 2026-12-22 the last of them joined, so the page now says that this site adds an English
+   translation, no longer that it is adding one chapter by chapter.
 2. **The excerpts are listed under their chapters** until each chapter's English takes them in and their old
-   addresses lead there, as decision 328-4 says.
+   addresses lead there, as decision 328-4 says. The last of them came off the list on 2026-12-22, so the
+   page lists none now.
 3. **The abstract is not translated afresh.** Avi Kadish has written it in Hebrew, on Hebrew Wikisource, and in
    English, on English Wikisource. “The abstract is a page of the edition” below says how the edition has it.
 4. **The other English is not official, and the edition makes its own.** On English Wikisource that is the
@@ -222,10 +224,10 @@ The sizes come from a count of unpointed Hebrew words by pattern, and are rough.
 
    > Don't delay work on chapter 1; we have to just go with what we have and incur the cost of updates as they come in (or batched up)
 3. **An excerpt is brought to today's policies when its chapter takes it in,** by whoever drafts that
-   chapter. Its old address then leads to the section, as decision 328-4 says. Chapter 4 is in the
-   edition, so `gh-pages/aleppo/missing_sections_nakh.html` is due for this now. So are the renderings of
-   single doc-notes that [english-translation-decisions.md](english-translation-decisions.md),
-   “Existing translations are kept up to date with the policy”, lists.
+   chapter. Its old address then leads to the section, as decision 328-4 says. Every excerpt has had this
+   since 2026-12-22. The renderings of single doc-notes that
+   [english-translation-decisions.md](english-translation-decisions.md), “Existing translations are kept
+   up to date with the policy”, lists are still due for it.
 4. **English Wikisource's partial translation** is a source to consult and credit, not a text to copy
    unread: the evaluation of 2026-11-22 found mistakes of substance in it.
 5. **Not in the edition so far:** the technical guides and the manuscript indexes. Nobody has asked Ben
@@ -358,6 +360,21 @@ question put to Ben that day. The images are still in `gh-pages/MAM-with-doc/mis
 The mistakes found in the Hebrew of that half are
 [MAM-basics#413](https://github.com/bdenckla/MAM-basics/issues/413), which a session filed, unassigned, on
 Ben's word of that day to all the translation sessions.
+
+Added 2026-12-22: the second half of Chapter 2 joined the edition: its 35 sections from the one on the design of the
+poetic accents to the end, so the whole chapter has its English. The introduction and the first subsection of its
+section on a secondary accent in a word that should have a maqaf, which the site had as an excerpt, keep some of
+the excerpt's wording. The address of the excerpt's page, `he_ws_intro_to_mam_gray_maqaf_1.html`, now leads to
+the section. `py/author_misc/he_ws_intro_to_mam_gray_maqaf_1.py` and its companion with the footnotes are gone, and
+so are the five hand-saved copies of the Hebrew beside them, which the mirror has. The translator's own remarks in
+that page's English, in gray brackets, are not in the edition. The mistakes, questions and slips found in the
+Hebrew of this half are MAM-basics#411, which “Drafting the other chapters” above cites.
+
+Added 2026-12-22: the address of `missing_sections_nakh.html` now leads to Chapter 4's section on the missing
+places, which has its own translation of the same list. The page's English had additions of this site's, in
+red: that the Twelve are the Minor Prophets, that Ezra includes Neḥemiah, and a note on the slightly different
+ranges that the mgketer site gives for the torn leaf of Jeremiah 32. They are now in
+`gh-pages/aleppo/index.html`. That place was the choice of Ben's commander session, so Ben may choose another.
 
 On 2026-11-22 the site index listed all five under "Excerpts from the Introduction to MAM". The
 gray-maqaf English was already in this repository's first commit, `d86e5779`, a history-free snapshot of

@@ -28,9 +28,10 @@ For **non-gap boundaries** the wholeness is inferred from adjacent records:
     the same triple and no gap intervenes.  Otherwise it is whole.
 
 For **gap-boundary verses** (start verse after a "Before" gap, end verse
-before an "After" gap) the wholeness is resolved from the missing-sections pages
-under gh-pages/aleppo/, which record the exact Hebrew words at which each missing
-section begins and ends.  The resolved values are encoded in _GAP_WHOLENESS below.
+before an "After" gap) the wholeness is resolved from the two sections of the MAM
+introduction, in gh-pages/mam-intro/, that _GAP_WHOLENESS below names.  They record the
+exact Hebrew words at which each missing section begins and ends.  The resolved values are
+encoded in _GAP_WHOLENESS.
 
 Verses in several versification traditions
 ------------------------------------------
@@ -152,7 +153,8 @@ _BK39_OF_INDEX_BOOK = {
 #
 # Sources:
 #   * gh-pages/mam-intro/ch3.html#foundations      — Torah gaps
-#   * gh-pages/aleppo/missing_sections_nakh.html   — Nakh gaps (incl. mgketer footnote)
+#   * gh-pages/mam-intro/ch4.html#missing-places   — Nakh gaps
+#   * gh-pages/aleppo/index.html                   — mgketer's ranges in Jeremiah 32
 # ---------------------------------------------------------------------------
 _GAP_WHOLENESS = {
     # Torah — the codex begins mid-Deut 28:17 ("וּמִשְׁאַרְתֶּֽךָ")
