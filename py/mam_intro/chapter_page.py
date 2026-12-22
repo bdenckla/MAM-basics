@@ -1,0 +1,493 @@
+"""Write a chapter of the English edition of MAM's introduction as a page facing its Hebrew.
+
+The page is gh-pages/mam-intro/<chapter>.html, by Ben's decision 328-4 of 2026-12-22.  Its
+Hebrew is the current mirror's and its English the edition's, and edition.py says which goes
+with which.  A row of the page's tables is a unit of the text (markup.py): a paragraph, a
+quotation or a top-level item of a list, so that the two sides stay level.  A table of the
+text's own is too wide for a column, so each side's stands across the page.
+
+Two sections of a page are not the introduction's: the caveat and "About this page" at its
+head, and the lists of terms, sigla and signs at its foot, which a reader on paper needs
+because the hovers are not there.
+"""
+
+import functools
+import re
+from pathlib import Path
+
+from mam_intro import edition as edition_files
+from mam_intro import inline, markup, sigla, terms
+from mb_author import author
+from mb_cmn import he_wikisource_url, paths, provenance, site_links
+from mb_misc import mam_attribution, mb_html, styles_authored
+
+_OUT_DIR = paths.gh_pages_dir() / "mam-intro"
+_CSS_FNAME = "style.css"
+_CSS_SOURCE = Path(__file__).with_suffix(".css")
+_SITE_FOLDER = "mam-intro"
+_UNDER_CONSTRUCTION = {"he": "בעבודה", "en": "Under construction"}
+_MONTHS = (
+    "January February March April May June July August September October November December"
+).split()
+
+
+def write_shared_files():
+    """Write what every chapter's page loads from beside it."""
+    banner = f"/* {provenance.generated_html_comment(__file__)} */\n"
+    with open(_OUT_DIR / _CSS_FNAME, "w", encoding="utf-8", newline="\n") as out_fp:
+        out_fp.write(banner + _CSS_SOURCE.read_text(encoding="utf-8"))
+    styles_authored.make_js_file_for_he_en_view(
+        _OUT_DIR / styles_authored.HE_EN_VIEW_JS
+    )
+
+
+def write(py_file, slug):
+    """Write a chapter's page for the module that is named for it, and return its path."""
+    edition = _edition()
+    if found := edition.disagreements():
+        raise ValueError(
+            "the English edition does not go with the Hebrew that it follows:\n"
+            + "\n".join(found)
+        )
+    page = _Page(edition, slug)
+    css_hrefs = tuple(
+        site_links.site_href_from_folder(_SITE_FOLDER, target)
+        for target in (
+            "document.css",
+            "MAM-with-doc/misc/style.css",
+            f"{_SITE_FOLDER}/{_CSS_FNAME}",
+        )
+    )
+    fname, _title = author.he_en_gen_html_file(
+        py_file,
+        (_OUT_DIR, css_hrefs),
+        f"{slug}.html",
+        page.plain_title(),
+        page.body(),
+        "wide",
+    )
+    return _OUT_DIR / fname
+
+
+@functools.lru_cache(maxsize=1)
+def _edition():
+    return edition_files.Edition()
+
+
+class _Page:
+    """A chapter's page."""
+
+    def __init__(self, edition, slug):
+        self._edition = edition
+        self._slug = slug
+        self._pairs = [p for p in edition.pairs(slug) if p.status != "removed"]
+        self._ids = [
+            p.english.id if p.english else f"new-{number}"
+            for number, p in enumerate(self._pairs, 1)
+        ]
+        self._titles = edition.titles(slug)
+        chapter_title = markup.CHAPTER_TITLES[slug]
+        by_side = {
+            "he": [p.hebrew.heading for p in self._pairs],
+            "en": [p.followed and p.followed.heading for p in self._pairs],
+        }
+        self._render = {
+            side: inline.Renderer(
+                side,
+                chapter_title,
+                {h: f"#{i}" for h, i in zip(headings, self._ids) if h},
+            )
+            for side, headings in by_side.items()
+        }
+
+    def plain_title(self):
+        """The page's title, for the browser's tab."""
+        title = self._titles[0]
+        if not re.fullmatch(r"[A-Za-z0-9 .,:;’“”—-]+", title):
+            raise ValueError(f"a title with markup in it: {title!r}")
+        return title
+
+    def body(self):
+        """The contents of the page's <body>, after the view control."""
+        title_en, title_followed, title_he = self._titles
+        title = _heading(
+            mb_html.heading_level_1,
+            self._text("he", title_he),
+            self._text("en", title_en),
+        )
+        headings = [
+            (
+                self._text("he", pair.hebrew.heading),
+                self._text("en", pair.english.heading if pair.english else _NEW),
+            )
+            for pair in self._pairs
+        ]
+        sections = []
+        for pair, section_id, (hebrew, english) in zip(
+            self._pairs, self._ids, headings
+        ):
+            make = {2: mb_html.heading_level_2, 3: mb_html.heading_level_3}
+            sections.append(
+                _heading(make[pair.hebrew.level], hebrew, english, section_id)
+            )
+            sections.extend(self._section(pair))
+        return [
+            title,
+            *([_behind_note(None)] if title_followed != title_he else []),
+            _caveat(),
+            _details("About this page", self._about()),
+            _details("Contents", [self._contents(headings)]),
+            *sections,
+            *self._footnotes(),
+            *self._term_list(),
+            *self._siglum_list(),
+            *_sign_list(),
+        ]
+
+    def _text(self, side, text):
+        return self._render[side].text(markup.prepared(text, side))
+
+    def _section(self, pair):
+        """A section's rows and tables."""
+        hebrew = self._edition.units(pair.hebrew, "he")
+        if pair.status == "untranslated":
+            note = mb_html.para(_NEW, {"class": "behind-note"})
+            blocks = [self._block("he", unit) for unit in hebrew]
+            return [author.he_en_table_wct([(None, blocks, note)])]
+        english = self._edition.units(pair.english, "en")
+        if pair.status == "behind":
+            row = (
+                None,
+                [self._block("he", unit) for unit in hebrew],
+                [
+                    _behind_note(pair.english),
+                    *(self._block("en", unit) for unit in english),
+                ],
+            )
+            return [author.he_en_table_wct([row])]
+        blocks = []
+        rows = []
+        for he_unit, en_unit in zip(hebrew, english, strict=True):
+            he_block = self._block("he", he_unit)
+            en_block = self._block("en", en_unit)
+            if he_unit.kind != "table":
+                rows.append((None, he_block, en_block))
+                continue
+            if rows:
+                blocks.append(author.he_en_table_wct(rows))
+                rows = []
+            blocks.append(mb_html.div(he_block, {"class": "he-side"}))
+            blocks.append(mb_html.div(en_block, {"class": "en-side"}))
+        if rows:
+            blocks.append(author.he_en_table_wct(rows))
+        return blocks
+
+    def _block(self, side, unit):
+        render = self._render[side]
+        lang = {"lang": "he"} if side == "he" else None
+        if unit.kind == "under construction":
+            attr = {**(lang or {}), "class": "under-construction"}
+            return mb_html.para(_UNDER_CONSTRUCTION[side], attr)
+        if unit.kind == "paragraph":
+            return inline.paragraph(render.text(unit.text), lang)
+        if unit.kind == "quotation":
+            return mb_html.blockquote(inline.paragraph(render.text(unit.text), lang))
+        if unit.kind == "table":
+            return self._table(side, unit)
+        make = {"item": mb_html.ordered_list, "bullet": mb_html.unordered_list}
+        text = render.text(unit.text)
+        children = [inline.item(render.text(child)) for child in unit.children]
+        nested = [make[unit.kind](children)] if children else []
+        attr = {**(lang or {})}
+        if unit.number not in (None, 1):
+            attr["start"] = str(unit.number)
+        return make[unit.kind]([inline.item(text, *nested)], attr or None)
+
+    def _table(self, side, unit):
+        rows = []
+        for color, cells in unit.rows:
+            attr = {"class": f"tint-{color}"} if color else None
+            rows.append(mb_html.table_row([self._cell(side, x) for x in cells], attr))
+        attr = {"class": "wiki-table", "dir": "rtl" if side == "he" else "ltr"}
+        if side == "he":
+            attr["lang"] = "he"
+        return mb_html.table(rows, attr)
+
+    def _cell(self, side, cell):
+        attr = {"colspan": str(cell.colspan)} if cell.colspan > 1 else {}
+        if side == "en" and re.search("[א-ת]", cell.text):
+            if not re.search("[A-Za-z]", cell.text):
+                attr["dir"] = "rtl"
+        make = mb_html.table_header if cell.is_header else mb_html.table_datum
+        contents = inline.item(self._render[side].text(cell.text))
+        return make(contents or None, attr or None)
+
+    def _contents(self, headings):
+        """The contents list, with the h3 sections of an h2 section under it."""
+        entries = []
+        for pair, section_id, (hebrew, english) in zip(
+            self._pairs, self._ids, headings
+        ):
+            label = [_side_span("he", hebrew), " ", _side_span("en", english)]
+            entry = [mb_html.anchor_h(label, f"#{section_id}")]
+            if pair.hebrew.level == 2:
+                entries.append((entry, []))
+            else:
+                entries[-1][1].append(entry)
+        return mb_html.unordered_list(
+            [
+                [*entry, mb_html.unordered_list(subentries)] if subentries else entry
+                for entry, subentries in entries
+            ],
+            {"class": "contents"},
+        )
+
+    def _about(self):
+        manifest = self._edition.manifest
+        chapters = [self._slug]
+        for pair in self._pairs:
+            for slug, _label in markup.transclusions(pair.hebrew.body, "he"):
+                if slug not in chapters:
+                    chapters.append(slug)
+        sources = []
+        for slug in chapters:
+            page = manifest[slug]
+            number = _CHAPTER_NAMES[slug]
+            url = he_wikisource_url.he_page_url(page["title"].replace(" ", "_"))
+            revision_url = he_wikisource_url.he_diff_url(
+                page["title"], "prev", page["revid"]
+            )
+            sources.append(
+                [
+                    mb_html.anchor_h(number, url),
+                    " (",
+                    mb_html.anchor_h(f"revision {page['revid']}", revision_url),
+                    f", {_date(page['timestamp'])})",
+                ]
+            )
+        shown_from_elsewhere = [x for source in sources[1:] for x in ("; ", source)]
+        followed = sorted({p.english.date for p in self._pairs if p.english})
+        behind = [p for p in self._pairs if p.status != "current"]
+        translation = (
+            f"The English follows the Hebrew of {' and '.join(map(_date, followed))}."
+        )
+        if behind:
+            translation += (
+                " Where a section’s Hebrew has changed since its English was made, or"
+                " has no English yet, a note says so."
+            )
+        return [
+            mb_html.para(
+                [
+                    "This is a chapter of Avi Kadish’s Introduction to MAM (Miqra"
+                    " according to the Masorah), in Hebrew and in English. The Hebrew is"
+                    " from Hebrew Wikisource: ",
+                    *sources[0],
+                    *(
+                        ["; and, for passages that this chapter shows from it"]
+                        if shown_from_elsewhere
+                        else []
+                    ),
+                    *(", " if x == "; " else x for x in shown_from_elsewhere),
+                    ". ",
+                    translation,
+                ]
+            ),
+            mb_html.para(
+                [
+                    "The Hebrew text and the English translation are under ",
+                    mb_html.anchor_h("CC BY-SA 4.0", mam_attribution.LICENSE_URL),
+                    ". Source credit goes to ",
+                    mb_html.anchor_h(
+                        "Hebrew Wikisource", mam_attribution.ENGLISH_ATTRIBUTION_URL
+                    ),
+                    ".",
+                ]
+            ),
+            mb_html.para(
+                [
+                    "In the English, the names of accents, points and other marks, and"
+                    " other terms of the Masorah, stay in Hebrew. Point at one to see its"
+                    " transliteration. A siglum, such as ",
+                    inline.explained_siglum("ל", "en"),
+                    ", is the same on both sides. Point at one to see what it stands for,"
+                    " in Hebrew on the Hebrew side and in English on the English side."
+                    " The lists of ",
+                    mb_html.anchor_h("terms", "#terms"),
+                    ", ",
+                    mb_html.anchor_h("sigla", "#sigla"),
+                    " and ",
+                    mb_html.anchor_h("signs", "#signs"),
+                    " at the end of the page give the same explanations.",
+                ]
+            ),
+            mb_html.para(
+                "Links to verses and to other chapters lead to Hebrew Wikisource."
+            ),
+        ]
+
+    def _footnotes(self):
+        hebrew, english = (self._render[s].notes.blocks() for s in ("he", "en"))
+        if all(pair.status == "current" for pair in self._pairs):
+            rows = [(None, h, e) for h, e in zip(hebrew, english, strict=True)]
+        else:
+            # The numbers of the two sides' notes need not agree.
+            rows = [(None, hebrew, english)]
+        heading = _heading(
+            mb_html.heading_level_2, ["הערות"], ["Footnotes"], "footnotes"
+        )
+        return [heading, author.he_en_table_wct(rows)] if hebrew or english else []
+
+    def _term_list(self):
+        keys = sorted(self._render["en"].terms, key=terms.romanized)
+        rows = [
+            mb_html.table_row_of_headers(["Term", "Transliteration"]),
+            *(
+                mb_html.table_row_of_data(
+                    [author.unpointed(terms.HEBREW[key]), terms.romanized(key)],
+                    [{"dir": "rtl"}, None],
+                )
+                for key in keys
+            ),
+        ]
+        return [
+            mb_html.div(
+                [
+                    mb_html.heading_level_2("Terms", {"id": "terms"}),
+                    mb_html.para(
+                        "The English of this chapter leaves these terms in Hebrew."
+                    ),
+                    mb_html.table(rows, {"class": "wiki-table back-matter"}),
+                ],
+                {"class": "en-side"},
+            )
+        ]
+
+    def _siglum_list(self):
+        used = self._render["he"].sigla | self._render["en"].sigla
+        he_attr = {"class": "he-side", "dir": "rtl", "lang": "he"}
+        en_attr = {"class": "en-side"}
+        rows = [
+            mb_html.table_row(
+                [
+                    mb_html.table_header(
+                        [
+                            _side_span("he", ["סימן"]),
+                            " ",
+                            _side_span("en", ["Siglum"]),
+                        ]
+                    ),
+                    mb_html.table_header("פירוש", he_attr),
+                    mb_html.table_header("Meaning", en_attr),
+                ]
+            ),
+            *(
+                mb_html.table_row(
+                    [
+                        mb_html.table_datum(author.unpointed(siglum), {"dir": "rtl"}),
+                        mb_html.table_datum(hebrew, he_attr),
+                        mb_html.table_datum(english, en_attr),
+                    ]
+                )
+                for siglum, (hebrew, english) in sigla.EXPANSIONS.items()
+                if siglum in used
+            ),
+        ]
+        return [
+            _heading(mb_html.heading_level_2, ["סימנים וקיצורים"], ["Sigla"], "sigla"),
+            mb_html.table(rows, {"class": "wiki-table back-matter"}),
+        ]
+
+
+_NEW = "Not yet translated"
+_CHAPTER_NAMES = {
+    "ch1": "Chapter 1",
+    "ch2": "Chapter 2",
+    "ch3": "Chapter 3",
+    "ch4": "Chapter 4",
+    "ch5": "Chapter 5",
+    "appendices": "the appendices",
+}
+
+
+def _date(iso):
+    year, month, day = iso[:10].split("-")
+    return f"{int(day)} {_MONTHS[int(month) - 1]} {year}"
+
+
+def _side_span(side, parts):
+    attr = {"class": f"{side}-side"}
+    if side == "he":
+        attr.update({"lang": "he", "dir": "rtl"})
+    return mb_html.span(parts, attr)
+
+
+def _heading(make, hebrew, english, section_id=None):
+    """One heading in both languages, over the two columns."""
+    attr = {"class": "he-en-heading"}
+    if section_id is not None:
+        attr["id"] = section_id
+    return make([_side_span("he", hebrew), _side_span("en", english)], attr)
+
+
+def _details(summary, contents):
+    return mb_html.htel_mk(
+        "details", flex_contents=[mb_html.htel_mk("summary", None, summary), *contents]
+    )
+
+
+def _caveat():
+    return mb_html.para(
+        [
+            mb_html.emphasis("AI-generated English translation."),
+            " The translation awaits human review.",
+        ],
+        {"class": "ai-caveat en-side"},
+    )
+
+
+def _behind_note(english):
+    """The note on a section, or, where english is None, on the title."""
+    text = (
+        "The Hebrew has changed since this title was translated."
+        if english is None
+        else "The Hebrew of this section has changed since it was translated. The English"
+        f" follows the Hebrew of {_date(english.date)}."
+    )
+    return mb_html.para(text, {"class": "behind-note en-side"})
+
+
+def _sign_list():
+    """The signs of the chapter's lists, for the reader of the English."""
+    items = [
+        [
+            "An asterisk (*) marks the form that our edition has. In a list of points and"
+            " accents, where an item gives only the manuscript’s form, it means that our"
+            " edition has that form too."
+        ],
+        [
+            "An exclamation mark (!) marks a form of the manuscript that is an error or"
+            " unusual. In the list of letters, it marks a spelling that goes against the"
+            " manuscript’s own Masoretic notes. Next to an equals sign, as in !=, it still"
+            " means that the manuscript has the form. It does not mean “is not equal to”."
+        ],
+        ["A question mark (?) marks a form that is in doubt."],
+        [
+            "A number in square brackets, such as [2], says which of the verse’s"
+            " occurrences of the word is meant."
+        ],
+        [
+            mb_html.span_c("This background", "doubt"),
+            " marks a spelling that the chapter also lists among the doubts and hard"
+            " decisions.",
+        ],
+    ]
+    return [
+        mb_html.div(
+            [
+                mb_html.heading_level_2("Signs", {"id": "signs"}),
+                mb_html.unordered_list(items),
+            ],
+            {"class": "en-side"},
+        )
+    ]

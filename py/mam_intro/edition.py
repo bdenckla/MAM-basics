@@ -1,0 +1,289 @@
+"""The files of the English edition of MAM's introduction, and which sections are behind.
+
+Three texts of a chapter meet here:
+
+* the CURRENT Hebrew, in/mam-ws-intro/, the mirror that a refresh from Hebrew Wikisource
+  replaces;
+* the English, in/mam-intro-edition/english/;
+* the FOLLOWED Hebrew, in/mam-intro-edition/hebrew-followed/, a copy of the Hebrew that the
+  English follows, which changes only with the English.
+
+The English goes with the followed Hebrew section by section and unit by unit, and
+disagreements() lists where it does not.  A section is BEHIND when its current Hebrew differs
+from its followed Hebrew, with the passages that each shows from elsewhere put in their
+places.  Ben's decision 328-6 of 2026-12-22, in doc/PLAN-english-intro.md, is that a page shows
+the current Hebrew and marks such a section.
+"""
+
+import collections
+import dataclasses
+import difflib
+import json
+import re
+
+from mam_intro import markup
+from mb_cmn import paths, uni_denorm
+
+# The chapters that the edition has whole.  Another chapter may have an English file that
+# holds only the passages that these show from it.
+CHAPTERS = ("ch4",)
+_MIRROR = "in/mam-ws-intro"
+_ENGLISH = "in/mam-intro-edition/english"
+_FOLLOWED = "in/mam-intro-edition/hebrew-followed"
+
+
+@dataclasses.dataclass(frozen=True)
+class Pair:
+    """A section in each of the three texts, or None in a text that lacks it."""
+
+    english: markup.Section | None
+    followed: markup.Section | None
+    hebrew: markup.Section | None
+    status: str  # "current", "behind", "untranslated" or "removed"
+
+
+class Edition:
+    """The three texts of every chapter, read once."""
+
+    def __init__(self):
+        slugs = tuple(markup.CHAPTER_TITLES)
+        self.hebrew = {slug: _read(_MIRROR, slug) for slug in slugs}
+        self.followed = {slug: _read(_FOLLOWED, slug) for slug in _slugs_in(_FOLLOWED)}
+        self.english = {slug: _read(_ENGLISH, slug) for slug in _slugs_in(_ENGLISH)}
+        if set(self.english) != set(self.followed):
+            raise ValueError(f"{_ENGLISH} and {_FOLLOWED} have different chapters")
+        self.manifest = json.loads(
+            (paths.repo_root() / _MIRROR / "manifest.json").read_text(encoding="utf-8")
+        )["pages"]
+
+    def titles(self, slug):
+        """A chapter's title in the English, the followed Hebrew and the current Hebrew."""
+        return (
+            markup.title_and_sections(self.english[slug], "en")[0],
+            markup.title_and_sections(self.followed[slug], "he")[0],
+            markup.title_and_sections(self.hebrew[slug], "he")[0],
+        )
+
+    def pairs(self, slug):
+        """A chapter's sections, in the current Hebrew's order, and those that it no longer
+        has where they stood."""
+        english = markup.title_and_sections(self.english[slug], "en")[1]
+        followed = markup.title_and_sections(self.followed[slug], "he")[1]
+        hebrew = markup.title_and_sections(self.hebrew[slug], "he")[1]
+        if [s.level for s in english] != [s.level for s in followed]:
+            raise ValueError(
+                f"{slug}: the English has {len(english)} sections and the Hebrew that it"
+                f" follows {len(followed)}, or their levels differ"
+            )
+        ids = collections.Counter(section.id for section in english)
+        if repeated := [x for x, times in ids.items() if times > 1]:
+            raise ValueError(f"{slug}: repeated section ids: {repeated}")
+        return [
+            self._pair(*sections) for sections in _aligned(english, followed, hebrew)
+        ]
+
+    def _pair(self, english, followed, hebrew):
+        if followed is None:
+            return Pair(None, None, hebrew, "untranslated")
+        if hebrew is None:
+            return Pair(english, followed, None, "removed")
+        same = followed.heading == hebrew.heading and self.expanded(
+            followed, "followed"
+        ) == self.expanded(hebrew, "he")
+        return Pair(english, followed, hebrew, "current" if same else "behind")
+
+    def expanded(self, section, text):
+        """A section's body, with the passages that it shows from elsewhere, in one of the
+        three texts: "en", "followed" or "he"."""
+        chapters = {
+            "en": self.english,
+            "followed": self.followed,
+            "he": self.hebrew,
+        }[text]
+        return markup.expand(section.body, chapters, "en" if text == "en" else "he")
+
+    def units(self, section, text):
+        """A section's units in one of the three texts."""
+        side = "en" if text == "en" else "he"
+        return markup.units(self.expanded(section, text), side)
+
+    def disagreements(self):
+        """Where the English and the Hebrew that it follows do not go together."""
+        found = []
+        for slug in CHAPTERS:
+            for pair in self.pairs(slug):
+                if pair.english is not None:
+                    where = f"{slug}, {pair.english.id}"
+                    found.extend(f"{where}: {x}" for x in self._disagreements(pair))
+        for slug, text in self.english.items():
+            for number, line in enumerate(text.split("\n"), 1):
+                if not uni_denorm.has_std_mark_order(line):
+                    found.append(
+                        f"{_ENGLISH}/{slug}.mediawiki, line {number}: not in MAM's mark order"
+                    )
+        return found
+
+    def _disagreements(self, pair):
+        english = self.units(pair.english, "en")
+        hebrew = self.units(pair.followed, "followed")
+        shapes = [[_shape(unit) for unit in units] for units in (english, hebrew)]
+        if len(english) != len(hebrew):
+            yield f"{len(english)} units for the Hebrew's {len(hebrew)}"
+            return
+        for number, (en_unit, he_unit) in enumerate(zip(english, hebrew), 1):
+            if shapes[0][number - 1] != shapes[1][number - 1]:
+                yield f"unit {number}: {shapes[0][number - 1]} for {shapes[1][number - 1]}"
+                continue
+            en_facts, he_facts = _facts(en_unit, "en"), _facts(he_unit, "he")
+            for what, en_fact in en_facts.items():
+                if en_fact != he_facts[what]:
+                    only_en, only_he = (
+                        en_fact - he_facts[what],
+                        he_facts[what] - en_fact,
+                    )
+                    yield (
+                        f"unit {number}: {what}: only the English has"
+                        f" {sorted(only_en.elements())}, only the Hebrew"
+                        f" {sorted(only_he.elements())}"
+                    )
+
+    def drift_report(self):
+        """A line for each section of the edition whose Hebrew has changed since its English
+        was made, for the refresh of the mirror to print."""
+        lines = []
+        for slug in CHAPTERS:
+            title, followed_title, hebrew_title = self.titles(slug)
+            if followed_title != hebrew_title:
+                lines.append(f"  {slug}: the title, {title}")
+            for pair in self.pairs(slug):
+                if pair.status == "untranslated":
+                    lines.append(f"  {slug}: new Hebrew section, {pair.hebrew.heading}")
+                elif pair.status != "current":
+                    english = pair.english
+                    lines.append(
+                        f"  {slug}: {pair.status}: #{english.id}, {english.heading},"
+                        f" which follows revision {english.revision} of {english.date}"
+                    )
+        if not lines:
+            return [
+                "The English edition of the introduction follows the current Hebrew."
+            ]
+        return ["Sections of the English edition whose Hebrew has changed:", *lines]
+
+
+def _read(folder, slug):
+    path = paths.repo_root() / folder / f"{slug}.mediawiki"
+    return path.read_text(encoding="utf-8")
+
+
+def _slugs_in(folder):
+    slugs = sorted(p.stem for p in (paths.repo_root() / folder).glob("*.mediawiki"))
+    if unknown := set(slugs) - set(markup.CHAPTER_TITLES):
+        raise ValueError(f"{folder}: no such chapters: {sorted(unknown)}")
+    return slugs
+
+
+def _aligned(english, followed, hebrew):
+    """(English, followed, current) sections, by the headings of the two Hebrew texts.
+
+    A run of sections whose headings have changed goes with a run of the same length.
+    """
+    matcher = difflib.SequenceMatcher(
+        None,
+        [(s.level, s.heading) for s in followed],
+        [(s.level, s.heading) for s in hebrew],
+        autojunk=False,
+    )
+    result = []
+    for _tag, f_start, f_end, h_start, h_end in matcher.get_opcodes():
+        old = list(zip(english[f_start:f_end], followed[f_start:f_end]))
+        new = hebrew[h_start:h_end]
+        if len(old) == len(new):
+            result.extend((e, f, h) for (e, f), h in zip(old, new))
+        else:
+            result.extend((e, f, None) for e, f in old)
+            result.extend((None, None, h) for h in new)
+    return result
+
+
+def _shape(unit):
+    """What a unit and its translation must have alike."""
+    rows = [(c, [(x.is_header, x.colspan) for x in cells]) for c, cells in unit.rows]
+    return unit.kind, unit.number, len(unit.children), rows
+
+
+_LINK_RE = re.compile(r"\[\[([^\[\]|]+)\|")
+_ADDRESS_RE = re.compile(r"\[(https?://[^ \[\]]+) ")
+_NOTE_RE = {"he": re.compile(r"\{\{הערה\|"), "en": re.compile(r"<ref\b")}
+_VERSE_RE = {"he": re.compile(r"/טעמים(?:#|$)"), "en": re.compile(r"\{\{v\|")}
+
+
+def _facts(unit, side):
+    """What a unit and its translation must have the same of, as counters.
+
+    A link to a verse is only counted, since the two sides write it differently.
+    """
+    text = markup.all_text(unit)
+    links = _LINK_RE.findall(text)
+    if side == "he":
+        verses = sum(1 for link in links if _VERSE_RE["he"].search(link))
+        links = [link for link in links if not _VERSE_RE["he"].search(link)]
+    else:
+        verses = len(_VERSE_RE["en"].findall(text))
+    return {
+        "pointed forms": collections.Counter(markup.pointed_forms(unit)),
+        "links": collections.Counter([*links, *_ADDRESS_RE.findall(text)]),
+        "links to verses": collections.Counter({"verses": verses}),
+        "footnotes": collections.Counter(
+            {"footnotes": len(_NOTE_RE[side].findall(text))}
+        ),
+    }
+
+
+def mark_current(slug, section_id):
+    """Record that a section's English has been brought up to date with the current Hebrew.
+
+    The section, and the passages that it shows from elsewhere, are copied from the mirror
+    into the followed Hebrew, and the line under the English heading takes the mirror's
+    revision and date.  A section added to the Hebrew, or dropped from it, is first added to
+    the English and to the followed Hebrew, or dropped from them, by hand.
+    """
+    edition = Edition()
+    (pair,) = [
+        p for p in edition.pairs(slug) if p.english and p.english.id == section_id
+    ]
+    if pair.hebrew is None:
+        raise ValueError(f"{slug}: the Hebrew no longer has the section {section_id}")
+    followed = dict(edition.followed)
+    followed[slug] = _with_section(followed[slug], pair.followed, pair.hebrew)
+    for source, label in markup.transclusions(pair.hebrew.body, "he"):
+        start, end = markup.passage_span(edition.hebrew[source], label, "he")
+        passage = edition.hebrew[source][start:end]
+        start, end = markup.passage_span(followed[source], label, "he")
+        followed[source] = followed[source][:start] + passage + followed[source][end:]
+    old, page = pair.english, edition.manifest[slug]
+    new_line = markup.follows_line(old.id, page["revid"], page["timestamp"][:10])
+    old_line = markup.follows_line(old.id, old.revision, old.date)
+    english = edition.english[slug]
+    assert english.count(old_line) == 1, old_line
+    _write(_ENGLISH, slug, english.replace(old_line, new_line))
+    for source, text in followed.items():
+        if text != edition.followed[source]:
+            _write(_FOLLOWED, source, text)
+
+
+def _with_section(text, old, new):
+    """text with one section's heading and body replaced by another's."""
+    marks = "=" * old.level
+    old_whole, new_whole = (
+        f"{marks}{section.heading}{marks}\n{section.body}" for section in (old, new)
+    )
+    if text.count(old_whole) != 1:
+        raise ValueError(f"the section {old.heading!r} is not found exactly once")
+    return text.replace(old_whole, new_whole)
+
+
+def _write(folder, slug, text):
+    path = paths.repo_root() / folder / f"{slug}.mediawiki"
+    with open(path, "w", encoding="utf-8", newline="\n") as out_fp:
+        out_fp.write(text)

@@ -1,0 +1,75 @@
+/* The stylesheet of the English edition of MAM's introduction, gh-pages/mam-intro/. Source of
+   truth: py/mam_intro/chapter_page.css in MAM-basics, which chapter_page.py publishes beside
+   the pages as style.css, under a banner naming that generator. Edit this source and
+   regenerate; do not edit the published copy.
+   Before this sheet a page loads the shared document.css, for its prose and its width, and
+   MAM-with-doc/misc/style.css, for its pointed Hebrew in Taamey D, its two columns and the
+   control that shows Hebrew, English or both. So this sheet holds only what these pages alone
+   have. Colours that differ in a dark scheme are given by light-dark(), as document.css gives
+   its own. */
+
+/* A heading in both languages stands over the two columns, 40% and 60% as the tables' are. */
+.he-en-heading { display: flex; align-items: baseline; }
+.he-en-heading > .he-side { flex: 40 1 0; padding: 0 0.4em; }
+.he-en-heading > .en-side { flex: 60 1 0; padding: 0 0.4em; }
+body[data-view] :is(h2, h3)[id] { scroll-margin-top: 2.8em; }
+
+/* Each run of rows is a table of its own, so a fixed layout keeps the columns of all of them
+   in line. An item of a list is a row, so the lists' own margins would push the items apart. */
+table.he-en { width: 100%; table-layout: fixed; }
+table.he-en p { margin: 0.4em 0; }
+table.he-en :is(ol, ul) { margin: 0; }
+table.he-en li { text-align: start; margin: 0.15em 0; }
+table.he-en td { overflow-wrap: break-word; }
+/* A note's mark does not push the lines of its paragraph apart. */
+sup { line-height: 0; }
+
+@media (max-width: 40em) {
+    .he-en-heading { flex-direction: column; }
+    .he-en-heading > :is(.he-side, .en-side) { flex: none; align-self: stretch; }
+}
+
+/* The lists have a siglum or a term with a hover in nearly every item, so the underline that
+   shows the hover is fainter than document.css's. */
+.explained {
+    text-decoration: underline dotted light-dark(#999, #777) 1px;
+    text-underline-offset: 0.2em;
+}
+/* Unpointed Hebrew only: py/mam_intro/inline.py raises on pointed Hebrew here. */
+.underlined { text-decoration: underline; }
+.large { font-size: 120%; }
+
+/* A letter that the source sets apart within a pointed word, in bold or as a large letter.
+   Taamey D has no bold. */
+.marked-letter { color: light-dark(#8f2015, #ffb4a8); }
+.large-letter { font-size: 135%; }
+/* Pointed Hebrew in the source's bold prose keeps its own weight, for the same reason. */
+b *[lang="hbo"], th *[lang="hbo"] { font-weight: normal; }
+
+/* The source's orange, lime, yellow and red, in tints that leave the points legible. */
+.doubt { background-color: light-dark(#ffe2b8, #553800); }
+.tint-lime { background-color: light-dark(#dcf5cf, #1d3d12); }
+.tint-yellow { background-color: light-dark(#fbf5bd, #433d08); }
+.tint-red { background-color: light-dark(#fbdad5, #4c1c17); }
+
+.wiki-table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 1em 0;
+}
+.wiki-table :is(td, th) {
+    border: 1px solid light-dark(#aaa, #555);
+    padding: 0.3em 0.5em;
+    text-align: center;
+}
+.wiki-table.back-matter { width: auto; margin: 1em auto; }
+.wiki-table.back-matter :is(td, th) { text-align: start; }
+
+.under-construction { font-style: italic; color: light-dark(#666, #aaa); }
+.behind-note {
+    border: 1px solid light-dark(#b06a00, #e0a040);
+    padding: 0.4em 0.8em;
+}
+details { margin: 0.8em 0; }
+summary { cursor: pointer; font-weight: bold; }
+ul.contents li { text-align: start; }

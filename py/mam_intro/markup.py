@@ -31,15 +31,19 @@ _MARK_RE = re.compile(f"[{_MARKS}]")
 _CLUSTERS = f"[א-ת{_MARKS}]"
 # A chanted word: atoms joined by maqaf.  Where a form opens with a point that belongs before
 # its first letter, as a qere's does in a ketiv, the point is part of it.
-_MAQAF = "\N{HEBREW PUNCTUATION MAQAF}"
+MAQAF = "\N{HEBREW PUNCTUATION MAQAF}"
 _SOF_PASUQ = "\N{HEBREW PUNCTUATION SOF PASUQ}"
-_WORD = f"(?:{_MAQAF}?{_CLUSTERS}+(?:{_MAQAF}{_CLUSTERS}+)*{_MAQAF}?{_SOF_PASUQ}?)"
+_WORD = f"(?:{MAQAF}?{_CLUSTERS}+(?:{MAQAF}{_CLUSTERS}+)*{MAQAF}?{_SOF_PASUQ}?)"
 WORD_RE = re.compile(_WORD)
 # Words with nothing between them but spaces, paseq and an ellipsis: one Hebrew phrase, which
 # an English sentence must isolate whole for its words to run right to left.
 PHRASE_RE = re.compile(
     rf"(?:\.\.\.)?{_WORD}(?:[ {_NBSP}{PASEQ}]+{_WORD})*(?:[ {_NBSP}]*{PASEQ})?(?:\.\.\.)?"
 )
+
+# Words of the introduction's own Hebrew prose that have a point to tell them from another
+# word, or a vav that is a shuruq.  They are prose, not quotations of the Bible's text.
+_POINTED_PROSE = frozenset(["קֹהלת", "עֹבדיה", "בֵּר", "שווּאה"])
 
 _TITLE_PREFIX = "ויקיטקסט:מבוא למקרא על פי המסורה/"
 CHAPTER_TITLES = {
@@ -210,7 +214,7 @@ def expand(text, chapters, side):
 def units(expanded, side):
     """A section's units, from its expanded text."""
     reader = _UnitReader(side)
-    for line in _prepared(expanded, side).split("\n"):
+    for line in prepared(expanded, side).split("\n"):
         reader.read(line.strip(" "))
     return reader.finished()
 
@@ -324,14 +328,15 @@ def _attributes(text):
     }
 
 
-def _prepared(text, side):
+def prepared(text, side):
     """text with the constructs that a parser of wikitext cannot see made visible to it.
 
     The angle brackets that stand around some of the forms as text become private
     characters.  The templates that stand for an accent or a paseq become that mark.  A form
-    with one letter set apart, in bold or as a large letter, becomes one {{hw|...}} template,
-    so that its letters stay in one element.  A line break inside a footnote becomes a space,
-    and bold that a line leaves open is closed at the line's end, as the wiki closes it.
+    with one letter set apart, in bold, in parentheses or as a large letter, becomes one
+    {{hw|...}} template, so that its letters stay in one element.  A line break inside a
+    footnote becomes a space, and bold that a line leaves open is closed at the line's end,
+    as the wiki closes it.
     """
     text = uni_denorm.give_std_mark_order(text)
     text = re.sub("[\N{LEFT-TO-RIGHT MARK}\N{RIGHT-TO-LEFT MARK}]", "", text)
@@ -343,6 +348,7 @@ def _prepared(text, side):
             text = text.replace(template, mark)
         text = _NLI_LINK_RE.sub(r"\1", text)
     text = _BOLD_IN_WORD_RE.sub(_bold_in_word, text)
+    text = _PARENTHESIZED_IN_WORD_RE.sub(r"{{hw|parenthesized|\1|\2|\3}}", text)
     text = _BIG_IN_WORD_RE[side].sub(r"{{hw|big|\1|\2|\3}}", text)
     text = _without_breaks_in_templates(text)
     lines = [_with_closed_bold(re.sub(" {2,}", " ", x)) for x in text.split("\n")]
@@ -359,6 +365,9 @@ _HE_MARK_TEMPLATES = {
 # address the template gives is not in the mirror, so the link keeps its label alone.
 _NLI_LINK_RE = re.compile(r"\[\{\{NNL\|[0-9]+\}\} ([^\[\]]+)\]")
 _BOLD_IN_WORD_RE = re.compile(f"({_CLUSTERS}*)'''({_CLUSTERS}+)'''({_CLUSTERS}*)")
+_PARENTHESIZED_IN_WORD_RE = re.compile(
+    rf"({_CLUSTERS}+)\(({_CLUSTERS}+)\)({_CLUSTERS}+)"
+)
 _BIG_IN_WORD_RE = {
     "he": re.compile(
         rf"({_CLUSTERS}*)\{{\{{מ:אות-ג\|({_CLUSTERS}+)\}}\}}({_CLUSTERS}*)"
@@ -394,12 +403,22 @@ def is_pointed(text):
     return bool(_MARK_RE.search(text))
 
 
+def is_pointed_quotation(word):
+    """Whether a word is pointed and is not one of the introduction's own prose."""
+    return is_pointed(word) and word not in _POINTED_PROSE
+
+
+def all_text(unit):
+    """A unit's text with that of its subitems or its cells, each on a line of its own."""
+    cells = (cell.text for _color, cells in unit.rows for cell in cells)
+    return "\n".join([unit.text, *unit.children, *cells])
+
+
 def pointed_forms(unit):
-    """Every pointed word of a unit, in order, whichever side the unit is of."""
-    texts = [unit.text, *unit.children]
-    texts.extend(cell.text for _color, cells in unit.rows for cell in cells)
-    joined = "\n".join(texts)
+    """Every pointed word that a unit quotes, in order, whichever side the unit is of."""
     joined = re.sub(
-        r"\{\{hw\|\w+\|([^{}|]*)\|([^{}|]*)\|([^{}|]*)\}\}", r"\1\2\3", joined
+        r"\{\{hw\|\w+\|([^{}|]*)\|([^{}|]*)\|([^{}|]*)\}\}",
+        r"\1\2\3",
+        all_text(unit),
     )
-    return [word for word in WORD_RE.findall(joined) if is_pointed(word)]
+    return [word for word in WORD_RE.findall(joined) if is_pointed_quotation(word)]
