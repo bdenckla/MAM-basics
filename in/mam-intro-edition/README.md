@@ -20,9 +20,9 @@ Its text is in three places:
 | `hebrew-followed/*.mediawiki` | the Hebrew that the English follows, copied from the mirror | `mam-intro-mark-current`, apart from the hand changes listed under “Bringing a section up to date” |
 | [`in/mam-ws-intro/`](../mam-ws-intro/README.md) | the mirror, which has the current Hebrew | the refresh from Hebrew Wikisource |
 
-In both folders here, a chapter's file has each section that has an English translation. The chapter's
-page shows any other section in Hebrew only. `ch5.mediawiki` holds only the passages of Chapter 5
-that Chapters 3 and 4 show. The two folders must have the same files.
+In both folders here, a file has the sections of a chapter that have an English translation, or only
+the passages of a chapter that others show. A chapter's page shows any other section in Hebrew only.
+The two folders must have the same files.
 
 `hebrew-followed/` copies the mirror's bytes, so, like the mirror, it is exempt from the rule of MAM's
 mark order, and its line-final blanks stay. Never repair or normalize it.
@@ -71,7 +71,7 @@ something else.
 
 - **The chapter line**, `{{chapter|Title}}`, comes before the first heading, with nothing else but blank
   lines. The title may have letters, digits, spaces and the punctuation `. , : ; ’ “ ” - —`. A file
-  that holds only passages, such as `ch5.mediawiki`, has neither this line nor headings.
+  that holds only the passages that another chapter shows has neither this line nor headings.
 - **A heading** is `==Heading==`, `===Heading===` or `====Heading====`. There is no other level. A
   heading may have links in it, and the contents list shows them without their links.
 - **The follows line** is the very next line:
