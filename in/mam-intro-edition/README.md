@@ -11,7 +11,7 @@ English abstracts side by side, from the two mirrors, as `py/mam_intro/abstract.
 [`doc/PLAN-english-intro.md`](../../doc/PLAN-english-intro.md)
 records Ben's decisions on the edition, of 2026-12-22, and
 [`doc/english-translation-decisions.md`](../../doc/english-translation-decisions.md) his policies for
-its terms, sigla, abbreviations and references to verses. The edition has Chapters 3 and 4 so far. Its text is in three places:
+its terms, sigla, abbreviations and references to verses. The edition has the first half of Chapter 2, and Chapters 3 and 4, so far. Its text is in three places:
 
 | Files | What they hold | Who changes them |
 |---|---|---|
@@ -19,7 +19,8 @@ its terms, sigla, abbreviations and references to verses. The edition has Chapte
 | `hebrew-followed/*.mediawiki` | the Hebrew that the English follows, copied from the mirror | `mam-intro-mark-current`, apart from the hand changes listed under “Bringing a section up to date” |
 | [`in/mam-ws-intro/`](../mam-ws-intro/README.md) | the mirror, which has the current Hebrew | the refresh from Hebrew Wikisource |
 
-In both folders here, `ch3.mediawiki` and `ch4.mediawiki` are whole chapters. `ch5.mediawiki` holds only
+In both folders here, `ch3.mediawiki` and `ch4.mediawiki` are whole chapters, and `ch2.mediawiki` has
+the sections of Chapter 2 that are translated so far. `ch5.mediawiki` holds only
 the passages of Chapter 5 that Chapters 3 and 4 show. The two folders must have the same files.
 
 `hebrew-followed/` copies the mirror's bytes, so, like the mirror, it is exempt from the rule of MAM's
@@ -27,7 +28,9 @@ mark order, and its line-final blanks stay. Never repair or normalize it.
 
 Avi Kadish is the author of the Hebrew, whose source is Hebrew Wikisource. The Hebrew and the English
 are both under CC BY-SA 4.0, as [`DATA-LICENSES.md`](../../DATA-LICENSES.md) says. Claude (Opus 5.6)
-drafted the English on 2026-12-22, and it awaits Ben's review.
+drafted the English on 2026-12-22, and it awaits Ben's review. In Chapter 2, the English of the section on
+paseq and legarmeh keeps some wording of the excerpt that this site had before the edition, which
+[`doc/PLAN-english-intro.md`](../../doc/PLAN-english-intro.md) describes.
 
 ## Generating the page
 

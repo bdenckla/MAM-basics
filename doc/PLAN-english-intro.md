@@ -333,6 +333,18 @@ which a session filed, unassigned, on Ben's word of that day: “Yes, file it, b
 the chapter, רשימת הדפים לעשרת הדברות, is not yet in English: it shows a table of Chapter 2's, and waits for that
 table's English.
 
+Added 2026-12-22: the first half of Chapter 2 joined the edition: all of its sections before the one on the
+design of the poetic accents. Its sections on qamats qatan and on paseq and legarmeh are new translations, of which
+the second keeps some of the wording of the excerpt that the site had. The addresses of the excerpts'
+two pages, `he_ws_intro_to_mam_pasleg.html` and `he_ws_intro_to_mam_qamats_qatan.html`, now lead to
+the chapter's sections, and `py/author_misc/he_ws_intro_to_mam_pasleg.py`, its two companions and its copy of the
+Hebrew, and `py/author_misc/he_ws_intro_to_mam_qamats_qatan.py` are gone. The excerpt on paseq and legarmeh had three
+images of the Leningrad Codex and three links to lists that the Hebrew does not have. Where they are to stand is a
+question put to Ben that day. The images are still in `gh-pages/MAM-with-doc/misc/img/he_ws_intro_to_mam/`.
+The mistakes found in the Hebrew of that half are
+[MAM-basics#413](https://github.com/bdenckla/MAM-basics/issues/413), which a session filed, unassigned, on
+Ben's word of that day to all the translation sessions.
+
 On 2026-11-22 the site index listed all five under "Excerpts from the Introduction to MAM". The
 gray-maqaf English was already in this repository's first commit, `d86e5779`, a history-free snapshot of
 an earlier repository, so its first author cannot be read here. Both of the first two pages'

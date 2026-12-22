@@ -12,6 +12,11 @@ its page from the start, since Avi Kadish has written it in both languages (abst
 THE CHAPTERS FOLLOW THE EDITION.  Nothing here changes when a chapter joins: its title is then
 its own, its page is linked, and until every section has English a line says how many have.
 What changes by hand is EXCERPTS, which its comment describes.
+
+NO CAVEAT stands beside a chapter's link, although its page opens with one, saying that its
+translation is AI-generated and not yet reviewed by a human.  Ben, 2026-11-11, of the site's
+index: "There is no need for this qualification at the index.html level; the existing
+qualification if and when the reader gets to the document is fine".
 """
 
 import json
@@ -37,19 +42,8 @@ _HE_MIRROR = "in/mam-ws-intro"
 # there, by decision 328-4 of doc/PLAN-english-intro.md, and takes the passage off this list.
 # py/tests/test_site_index_links.py compares each title with its page's.
 EXCERPTS = {
-    # No caveat beside the last of these: its page opens with its own, saying that its
-    # translation is AI-generated and not yet reviewed by a human.  Ben, 2026-11-11, of the
-    # site's index: "There is no need for this qualification at the index.html level; the
-    # existing qualification if and when the reader gets to the document is fine".  This page
-    # gives the edition's chapters no caveat for the same reason.
     "ch2": (
         Anchor("Gray maqaf", "MAM-with-doc/misc/he_ws_intro_to_mam_gray_maqaf_1.html"),
-        Anchor(
-            "Paseq and legarmeh", "MAM-with-doc/misc/he_ws_intro_to_mam_pasleg.html"
-        ),
-        Anchor(
-            "Qamats qatan", "MAM-with-doc/misc/he_ws_intro_to_mam_qamats_qatan.html"
-        ),
     ),
     "ch4": (
         Anchor(
