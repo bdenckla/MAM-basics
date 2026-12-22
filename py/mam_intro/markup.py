@@ -425,11 +425,20 @@ _CORRECTED_RE = re.compile(
 
 def corrected_hebrew(unit):
     """The words of the Hebrew that each correction in a unit of the English replaces."""
-    text = all_text(unit)
-    found = [match[2] for match in _CORRECTED_RE.finditer(text)]
+    return [hebrew for _english, hebrew in corrections(all_text(unit))]
+
+
+def corrections(text):
+    """Each correction in the English, as its text and the Hebrew words that it replaces."""
+    found = [(match[1], match[2]) for match in _CORRECTED_RE.finditer(text)]
     if len(found) != text.count(_CORRECTED):
         raise MarkupError(f"a correction: {text!r}")
     return found
+
+
+def without_corrections(text):
+    """The English with each correction left out."""
+    return _CORRECTED_RE.sub("", text)
 
 
 def pointed_forms(unit):

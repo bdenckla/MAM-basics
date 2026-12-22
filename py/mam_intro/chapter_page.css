@@ -4,9 +4,9 @@
    regenerate; do not edit the published copy.
    Before this sheet a page loads the shared document.css, for its prose and its width, and
    MAM-with-doc/misc/style.css, for its pointed Hebrew in Taamey D, its two columns and the
-   control that shows Hebrew, English or both. So this sheet holds only what these pages alone
-   have. Colours that differ in a dark scheme are given by light-dark(), as document.css gives
-   its own. */
+   control that shows Hebrew, English or both; and after it near-aleppo/link-presentation.css,
+   for its arrow links. So this sheet holds only what these pages alone have. Colours that
+   differ in a dark scheme are given by light-dark(), as document.css gives its own. */
 
 /* A heading in both languages stands over the two columns, 40% and 60% as the tables' are. */
 .he-en-heading { display: flex; align-items: baseline; }
@@ -21,8 +21,6 @@ table.he-en p { margin: 0.4em 0; }
 table.he-en :is(ol, ul) { margin: 0; }
 table.he-en li { text-align: start; margin: 0.15em 0; }
 table.he-en td { overflow-wrap: break-word; }
-/* A note's mark does not push the lines of its paragraph apart. */
-sup { line-height: 0; }
 
 @media (max-width: 40em) {
     .he-en-heading { flex-direction: column; }
@@ -74,13 +72,15 @@ b *[lang="hbo"], th *[lang="hbo"] { font-weight: normal; }
 }
 details { margin: 0.8em 0; }
 summary { cursor: pointer; font-weight: bold; }
+/* A reference to a verse stays on one line with its arrow. */
+.verse { white-space: nowrap; }
 /* A line of the contents has the English at its left and the Hebrew at its right. */
 ul.contents li { text-align: start; margin: 0.25em 0; }
-ul.contents a {
+.contents-line {
     display: flex;
     flex-wrap: wrap;
     column-gap: 1.5em;
     justify-content: space-between;
 }
-ul.contents a > .he-side { margin-inline-end: auto; }
+.contents-line > .he-side { margin-inline-end: auto; }
 body[data-view="he"] ul.contents { direction: rtl; }

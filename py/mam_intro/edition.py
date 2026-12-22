@@ -21,7 +21,7 @@ import difflib
 import json
 import re
 
-from mam_intro import markup
+from mam_intro import markup, verse_refs
 from mb_cmn import paths, uni_denorm
 
 # The chapters that the edition has whole.  Another chapter may have an English file that
@@ -221,29 +221,44 @@ def _shape(unit):
 _LINK_RE = re.compile(r"\[\[([^\[\]|]+)\|")
 _ADDRESS_RE = re.compile(r"\[(https?://[^ \[\]]+) ")
 _NOTE_RE = {"he": re.compile(r"\{\{הערה\|"), "en": re.compile(r"<ref\b")}
-_VERSE_RE = {"he": re.compile(r"/טעמים(?:#|$)"), "en": re.compile(r"\{\{v\|")}
+_HE_VERSE_RE = re.compile(r"\[\[[^\[\]|]+/טעמים(?:#[^\[\]|]*)?\|([^\[\]]+)\]\]")
+_EN_VERSE_RE = re.compile(r"\{\{v\|([^{}|]+)(?:\|([^{}|]+))?\}\}")
 
 
 def _facts(unit, side):
     """What a unit and its translation must have the same of, as counters.
 
-    A link to a verse is only counted, since the two sides write it differently.
+    The two sides write a link to a verse differently, so what is compared is whether it
+    gives the book whole, abbreviated or not at all.
     """
     text = markup.all_text(unit)
-    links = _LINK_RE.findall(text)
     if side == "he":
-        verses = sum(1 for link in links if _VERSE_RE["he"].search(link))
-        links = [link for link in links if not _VERSE_RE["he"].search(link)]
+        verses = [verse_refs.he_form(label) for label in _HE_VERSE_RE.findall(text)]
+        links = _LINK_RE.findall(_HE_VERSE_RE.sub("", text))
     else:
-        verses = len(_VERSE_RE["en"].findall(text))
+        verses = _en_verse_forms(text)
+        links = _LINK_RE.findall(text)
     return {
         "pointed forms": collections.Counter(markup.pointed_forms(unit)),
         "links": collections.Counter([*links, *_ADDRESS_RE.findall(text)]),
-        "links to verses": collections.Counter({"verses": verses}),
+        "links to verses, by the form of the book": collections.Counter(verses),
         "footnotes": collections.Counter(
             {"footnotes": len(_NOTE_RE[side].findall(text))}
         ),
     }
+
+
+def _en_verse_forms(text):
+    """The form of each link to a verse in the English.  A corrected one may need the book's
+    name where the Hebrew does without it, so it counts as the Hebrew that it corrects.
+    """
+    corrected = [
+        verse_refs.he_form(hebrew)
+        for english, hebrew in markup.corrections(text)
+        if _EN_VERSE_RE.search(english)
+    ]
+    others = _EN_VERSE_RE.findall(markup.without_corrections(text))
+    return corrected + [verse_refs.en_form(*link) for link in others]
 
 
 def mark_current(slug, section_id):

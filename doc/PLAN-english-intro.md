@@ -84,6 +84,22 @@ time the same day. His whole message:
 Decision 328-8, whether the other chapters may be drafted in the way of Chapter 4, is open. Nobody
 drafts another chapter before Ben answers it.
 
+Later on 2026-12-22 Ben gave his first input on Chapter 4. Two of its four points are policies for the
+translations, on gershayim and on abbreviated references, and
+[english-translation-decisions.md](english-translation-decisions.md) records them. The other two are
+about the edition's pages:
+
+> Please use "links via arrow symbol" (perhaps distinguishing internal links (links within the same document) from external ones) instead of "links via underline" styling (but the "referent" of the link, i.e. the contents of the `<a>` element, should be distinctly styled. See precedents in other HTML. (The concept is that underlining often interferes with legibility.)
+>
+> Please make footnote callouts normal-sized and normally-vertically aligned, i.e. baseline-aligned, not superscript-aligned. That also means adding a space before them, i.e. "X[3]" becomes "X [3]". They should remain underline-styled, i.e. it doesn't make sense (to me at least) to give them "links via arrow symbol" treatment.
+
+1. **Links have the site's arrow style,** which [html-styles.md](html-styles.md), “Arrow links”,
+   describes: colored text with no underline, then an arrow that points down or up within the page and
+   out of a box for another site. In the contents, the English and the Hebrew of an entry are now two
+   links, each with its arrow.
+2. **Footnote callouts** stand on the baseline at the text's size, after a no-break space, and are
+   underlined. So does the number that opens each footnote and leads back to its callout.
+
 ## Offsite edition and upkeep
 
 1. The Chapter 4 pilot settles the source format, the edition's path on the site and the record of

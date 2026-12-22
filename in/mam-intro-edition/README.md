@@ -6,9 +6,9 @@ Read this before writing or updating the English in this directory.
 
 `gh-pages/mam-intro/` publishes Hebrew Wikisource's introduction to MAM with an English
 translation beside it, one page a chapter. [`doc/PLAN-english-intro.md`](../../doc/PLAN-english-intro.md)
-records Ben's decisions on the edition, 328-4 to 328-10 of 2026-12-22, and
+records Ben's decisions on the edition, of 2026-12-22, and
 [`doc/english-translation-decisions.md`](../../doc/english-translation-decisions.md) his policies for
-its terms and sigla. The edition has Chapter 4 so far. Its text is in three places:
+its terms, sigla, abbreviations and references to verses. The edition has Chapter 4 so far. Its text is in three places:
 
 | Files | What they hold | Who changes them |
 |---|---|---|
@@ -41,8 +41,9 @@ item with its subitems, a table, or an under-construction mark. The two sides mu
 - the same sections, at the same levels;
 - the same units in each section, in the same order, with the same item numbers and numbers of
   subitems, and tables with the same row colours, header cells and column spans;
-- in each unit, the same pointed Hebrew, the same link targets and external addresses, and as many verse
-  links and footnotes.
+- in each unit, the same pointed Hebrew, the same link targets and external addresses, as many
+  footnotes, and as many links to verses, with as many of them giving the book whole, abbreviated or
+  not at all.
 
 Every line of the English must also have its Hebrew in MAM's mark order.
 `py/tests/test_mam_intro_edition.py` checks all of this in the suite. Lift pointed Hebrew from the
@@ -100,11 +101,12 @@ A table runs from a `{|` line to a `|}` line.
 | Write | For |
 |---|---|
 | `$dagesh` | a technical term: unpointed Hebrew, with its transliteration on hover |
-| no markup, as in `כתי"ל` and `ל=[…]` | a siglum that is a letter or an abbreviation, spelled as in the Hebrew |
+| no markup, as in `כתי"ל` and `ל=[…]` | a siglum that is a letter or an abbreviation, typed as in the Hebrew. The page shows gershayim, כתי״ל |
 | no markup, as in `[כְּתוּבִ֗ים]` and `“בְּנוֹת צִיּוֹן”` | pointed Hebrew |
 | `{{h\|שהתקיף}}` | other unpointed Hebrew; pointed Hebrew in it raises |
 | `{{big\|ז}}` | a large letter within a pointed word: the Hebrew's `{{מ:אות-ג\|…}}` |
-| `{{v\|2 Kings 15:15}}` | a verse, linked to MAM on Hebrew Wikisource |
+| `{{v\|Daniel 8:2}}` | a verse, linked to MAM on Hebrew Wikisource |
+| `{{v\|2 Kings 15:15\|2 Kgs. 15:15}}`, `{{v\|Psalms 17:12\|17:12}}` | the same, shown in a short form, where the Hebrew shortens it |
 | `{{u\|…}}` | underlining: `{{קו תחתי\|…}}`. Pointed Hebrew in it raises |
 | `{{large\|…}}` | large text: `{{ג\|…}}` |
 | `{{emended\|text\|explanation}}` | text with an explanation on hover, both plain: `{{נוסח\|…\|…}}` |
@@ -118,7 +120,7 @@ A table runs from a `{|` line to a `|}` line.
 
 - **Corrections.** By Ben's decision 328-9 of 2026-12-22, the English corrects a mistake of substance
   in the Hebrew, such as a wrong verse, and a note on hover says what the Hebrew has. In
-  `{{corrected|{{v|Daniel 12:2}}|יב,יב|The Hebrew has Daniel 12:12.}}`, the first part is the English,
+  `{{corrected|{{v|Daniel 12:2|12:2}}|יב,יב|The Hebrew has Daniel 12:12.}}`, the first part is the English,
   the second the words of the followed Hebrew that it corrects, copied from it, and the third the
   note, which is plain text. The check raises when the Hebrew no longer has those words, and it
   compares their pointed Hebrew, not the correction's, with the Hebrew side.
@@ -127,14 +129,23 @@ A table runs from a `{|` line to a `|}` line.
   or without a plural *s*. For a plural, pluralize an English noun: `$gaya marks`.
 - **Sigla.** `py/mam_intro/sigla.py` has the table of them, and its docstring says how the text's sigla
   are found. A siglum that is a whole word, such as דפוסים, is translated instead (decision 328-7).
+- **Gershayim.** The Hebrew types an abbreviation's gershayim as an ASCII double quote, as in `כתי"ל`,
+  and so may the English. The page shows HEBREW PUNCTUATION GERSHAYIM on both sides, by a policy of
+  Ben's. `py/mam_intro/gershayim.py` tells an abbreviation from a quotation. Do not change the quote
+  in a link's target, which is an address.
 - **Hebrew.** A single letter may stand bare, as in “a doubtful ו”. Any longer unpointed Hebrew that is
   neither a siglum nor in `{{h|…}}` raises. Bold, parentheses or `{{big|…}}` may set off some of a
   pointed word's letters. Angle brackets may stand around Hebrew as text. The Hebrew's templates for a
   mark, such as `{{מ:פסק}}` and `{{מ:לגרמיה}}`, have no English form: write the mark itself. For a paseq or
   a legarmeh, that is a space, the paseq code point (U+05C0) and, before another atom, a space.
-- **Verses.** `_BOOKS` in `py/mam_intro/verse_refs.py` lists the books' names. Another book or another
-  form of reference raises.
+- **Verses.** `_BOOKS` in `py/mam_intro/verse_refs.py` lists the books' names, and `_ABBREVIATIONS`
+  the short names of those that the Hebrew abbreviates. Another book or another form of reference
+  raises. By a policy of Ben's, the English shortens a reference where the Hebrew does, and only
+  there: “2 Kgs. 15:15” for `מל"ב טו,טו`, and “17:12” for `יז,יב` in the list of Psalms. The check
+  compares the links, but not a reference that is no link, such as “2 Kgs. 14–18”. A corrected
+  reference counts as the Hebrew that it corrects, so it may name a book that the Hebrew does not.
 - **Footnotes.** A footnote inside a footnote raises, and so does one whose text is given twice or never.
+  The page puts one no-break space before each callout, whether or not the text has a space there.
 - **Links.** The target is the Hebrew's own, character for character, and the label is required. A target
   in the same chapter, such as `[[#heading|label]]`, names a Hebrew heading, as `hebrew-followed/` has
   it, and leads to that section of the page. Other targets are pages of Hebrew Wikisource in its ויקיטקסט

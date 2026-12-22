@@ -115,17 +115,27 @@ def stylesheet():
     return comment + "\n" + source
 
 
-def apply(document, page, *, css_href=None, site_directory="near-aleppo"):
+def apply(
+    document,
+    page,
+    *,
+    css_href=None,
+    site_directory="near-aleppo",
+    is_unmarked=lambda href: False,
+):
     """Decorate a freshly rendered page; omit css_href for an offline export.
 
     page is relative to site_directory within the MAM-basics website. The landing
     page passes an empty directory; existing near-Aleppo callers use the default.
+    is_unmarked says of a link's href whether the link keeps the page's own style, with
+    no arrow, as the footnote callouts of the introduction's English edition do.
     """
     scan = _Scan(document)
     current = posixpath.normpath(posixpath.join(_SITE_ROOT, site_directory, page))
     edits = [
         (link.insertion, f' data-na-link="{_kind(current, link, scan.targets)}"')
         for link in scan.links
+        if not is_unmarked(link.href)
     ]
     if document.count("</head>") != 1:
         raise ValueError(f"Arrow link HTML requires one head element: {page}")

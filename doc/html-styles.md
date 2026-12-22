@@ -73,11 +73,18 @@ The review of the Israel Bible, `gh-pages/israel-bible-review/index.html`, loads
 the stylesheet too; `py/author_misc/israel_bible_review_index.py` marks its
 links itself, as the helper would.
 
+The pages of the introduction's English edition, `gh-pages/mam-intro/`, load the
+stylesheet and use the helper, through `py/mam_intro/chapter_page.py`. Their footnote
+callouts, and the numbers that lead back to them, are the exception that the helper's
+`is_unmarked` names: they keep an underline and get no arrow, by Ben's word of
+2026-12-22 in `doc/PLAN-english-intro.md`.
+
 When changing these rules, regenerate the near-Aleppo pages with
 `py/main_near_aleppo.py --html`, the top-level index with
 `py/main_authored.py gen-site`, MAM-with-doc's features of interest with
-`py/main_foi_features_of_interest.py`, and the review of the Israel Bible with
-`py/main_authored.py gen-israel-bible-review`. The completed offline
+`py/main_foi_features_of_interest.py`, the review of the Israel Bible with
+`py/main_authored.py gen-israel-bible-review`, and the introduction's English edition
+with `py/main_authored.py gen-mam-intro`. The completed offline
 final-punctuation review extract was retired on 2026-10-11.
 
 ## Reports and standalone bundles
@@ -152,7 +159,8 @@ script does not run, or whose address asks for `?view=both`, shows both sides;
 The pages of the introduction's English edition, `gh-pages/mam-intro/`, have the same
 builder, tables and view control. Each loads `document.css`, then the
 `MAM-with-doc/misc/style.css` just described, for the views, then the edition's own
-`style.css`, whose source is `py/mam_intro/chapter_page.css`.
+`style.css`, whose source is `py/mam_intro/chapter_page.css`, then the stylesheet of
+“Arrow links” above.
 `py/main_authored.py gen-mam-intro` writes that sheet and a copy of the script beside
 the pages. A row there is one unit of the text, such as a paragraph or a list's item, so
 that the two sides stay level. Headings and the text's own tables stand across the page.

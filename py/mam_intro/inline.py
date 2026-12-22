@@ -16,7 +16,7 @@ import unicodedata
 import mwparserfromhell
 from mwparserfromhell import nodes
 
-from mam_intro import markup, sigla, terms, verse_refs
+from mam_intro import gershayim, markup, sigla, terms, verse_refs
 from mb_author import author
 from mb_cmn import he_wikisource_url, shrink
 from mb_misc import mb_html
@@ -46,7 +46,8 @@ class Notes:
         self._named = {}
 
     def refer(self, name, contents):
-        """The mark of a reference to a note.
+        """The callout of a note.  It stands on the text's own baseline and at its size, by
+        Ben's decision of 2026-12-22 (doc/PLAN-english-intro.md).
 
         name is the note's, or None.  contents is None where the text only names a note that
         it gives elsewhere.
@@ -63,7 +64,7 @@ class Notes:
                 raise InlineError(f"the note {name!r} is given twice")
             self._contents[number - 1] = contents
         self._times[number - 1] += 1
-        return mb_html.sup(self._mark(number, self._times[number - 1]))
+        return self._mark(number, self._times[number - 1])
 
     def _mark(self, number, time):
         if time == 1:
@@ -114,7 +115,10 @@ class Renderer:
     def _code(self, code, in_note):
         parts = []
         for node in code.nodes:
-            parts.extend(self._node(node, in_note))
+            rendered = self._node(node, in_note)
+            if _is_note(node):
+                _set_off_callout(parts)
+            parts.extend(rendered)
         return shrink.shrink(parts)
 
     def _node(self, node, in_note):
@@ -123,8 +127,9 @@ class Renderer:
         if isinstance(node, nodes.Wikilink):
             if node.text is None:
                 raise InlineError(f"a link with no label: {node}")
-            href = self._href(str(node.title))
-            return _around(_link(href), self._code(node.text, in_note))
+            title = str(node.title)
+            wrap = (_verse_link if _is_verse(title) else _link)(self._href(title))
+            return _around(wrap, self._code(node.text, in_note))
         if isinstance(node, nodes.ExternalLink):
             if not node.brackets or node.title is None:
                 raise InlineError(f"an address with no label: {node}")
@@ -174,22 +179,23 @@ class Renderer:
             # to this.
             return []
         if name == "נוסח" and set(given) == {"1", "2"}:
-            return [_explained(str(given["1"]), str(given["2"]))]
+            return [_emended(given)]
         raise InlineError(f"unexpected template: {node}")
 
     def _english_template(self, node, name, given, in_note):
+        if name == "v" and set(given) in ({"1"}, {"1", "2"}):
+            reference = str(given["1"])
+            label = verse_refs.label(reference, str(given.get("2", reference)))
+            return [_verse_link(verse_refs.href(reference))(label)]
         if set(given) == {"1"}:
             if name == "u":
                 return self._underlined(given["1"], in_note)
             if name == "large":
                 return _around(_span("large"), self._code(given["1"], in_note))
             if name == "h":
-                return [author.unpointed(str(given["1"]))]
-            if name == "v":
-                reference = str(given["1"])
-                return [mb_html.anchor_h(reference, verse_refs.href(reference))]
+                return [author.unpointed(gershayim.true_in(str(given["1"])))]
         if name == "emended" and set(given) == {"1", "2"}:
-            return [_explained(str(given["1"]), str(given["2"]))]
+            return [_emended(given)]
         if name == "corrected" and set(given) == {"1", "2", "3"}:
             self.has_corrections = True
             explanation = str(given["3"])
@@ -237,6 +243,7 @@ class Renderer:
         return he_wikisource_url.he_page_url(page, fragment or None)
 
     def _plain(self, text):
+        text = gershayim.true_in(text)
         if self._side == "he":
             return [_angled(p) for p in self._hebrew_plain(text)]
         parts = []
@@ -318,9 +325,39 @@ def _link(href):
     return lambda contents: mb_html.anchor_h(contents, href)
 
 
+def _verse_link(href):
+    attr = {"class": "verse", "href": href}
+    return lambda contents: mb_html.anchor(contents, attr)
+
+
+def _is_verse(title):
+    """Whether a link of the Hebrew leads to a verse, on its chapter's page of MAM."""
+    return title.partition("#")[0].endswith("/טעמים")
+
+
+def _is_note(node):
+    """Whether a node is a footnote or a reference to one, on either side."""
+    if isinstance(node, nodes.Tag):
+        return str(node.tag) == "ref"
+    return isinstance(node, nodes.Template) and str(node.name) == "הערה"
+
+
+def _set_off_callout(parts):
+    """Put before a note's callout the one space that parts it from its text, and that keeps
+    the two on one line."""
+    if parts and isinstance(parts[-1], str):
+        parts[-1] = parts[-1].rstrip(" ")
+    parts.append("\N{NO-BREAK SPACE}")
+
+
 def _explained(contents, explanation):
     """contents with an explanation that a pointer over them shows."""
     return mb_html.abbr(contents, {"class": "explained", "title": explanation})
+
+
+def _emended(given):
+    text, explanation = (gershayim.true_in(str(given[k])) for k in "12")
+    return _explained(text, explanation)
 
 
 def explained_siglum(siglum, side):

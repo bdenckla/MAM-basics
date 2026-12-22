@@ -4,6 +4,7 @@ import re
 from urllib.parse import quote
 from mb_misc import mb_html
 from mb_misc import styles_authored
+from mb_cmn import file_io
 from mb_cmn import provenance
 from mb_cmn import str_defs as sd
 from mb_cmn.my_utils import sl_map
@@ -13,8 +14,9 @@ from mb_author import dollar_sub_g
 
 
 def help_gen_html_file(
-    py_file, tdm_ch, fname, title, cbody, body_class=None, viewport=False
+    py_file, tdm_ch, fname, title, cbody, body_class=None, viewport=False, finish=None
 ):
+    """Write a page. finish, if given, takes the page's text and returns the text to write."""
     assert_stem_eq(py_file, fname)
     top_dir, css_hrefs = tdm_ch
     if isinstance(css_hrefs, str):
@@ -29,7 +31,11 @@ def help_gen_html_file(
         html_comment=comment,
         viewport=viewport,
     )
-    mb_html.write_html_to_file(cbody, write_ctx)
+    if finish is None:
+        mb_html.write_html_to_file(cbody, write_ctx)
+    else:
+        page = finish(mb_html.html_text(cbody, write_ctx))
+        file_io.with_tmp_openw(out_path, {}, lambda out_fp: out_fp.write(page))
     return fname, title
 
 
@@ -252,7 +258,9 @@ def para_table(cpara_before, table_data, cparas_after=None):
     ]
 
 
-def he_en_gen_html_file(py_file, tdm_ch, fname, title, cbody, body_class=None):
+def he_en_gen_html_file(
+    py_file, tdm_ch, fname, title, cbody, body_class=None, finish=None
+):
     """Write a page of he_en_table_wct tables, a section of the Introduction to MAM in
     Hebrew and English side by side, with a control that shows Hebrew, English or both,
     by Ben's Decision 2A of doc/PLAN-english-intro.md.
@@ -261,7 +269,7 @@ def he_en_gen_html_file(py_file, tdm_ch, fname, title, cbody, body_class=None):
     script chooses the view before the tables are parsed. py/main_authored.py copies the
     script beside the page, as it does the page's style.css, whose rules the views are.
     The page asks for the viewport tag, so that a phone stacks the two sides rather than
-    shrinking the desktop layout.
+    shrinking the desktop layout. finish is help_gen_html_file's.
     """
     return help_gen_html_file(
         py_file,
@@ -271,6 +279,7 @@ def he_en_gen_html_file(py_file, tdm_ch, fname, title, cbody, body_class=None):
         [*_he_en_view_control(), *cbody],
         body_class,
         viewport=True,
+        finish=finish,
     )
 
 

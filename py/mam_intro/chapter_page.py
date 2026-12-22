@@ -20,6 +20,7 @@ from mam_intro import inline, markup, sigla, terms
 from mb_author import author
 from mb_cmn import he_wikisource_url, paths, provenance, site_links
 from mb_misc import mam_attribution, mb_html, styles_authored
+from near_aleppo import link_presentation
 
 _OUT_DIR = paths.gh_pages_dir() / "mam-intro"
 _CSS_FNAME = "style.css"
@@ -66,8 +67,23 @@ def write(py_file, slug):
         page.plain_title(),
         page.body(),
         "wide",
+        finish=lambda text: _with_arrow_links(text, f"{slug}.html"),
     )
     return _OUT_DIR / fname
+
+
+def _with_arrow_links(page, fname):
+    """page with the site's arrow links (doc/html-styles.md, "Arrow links"), except that a
+    footnote's callout, and the mark that leads back to it, keep an underline."""
+    return link_presentation.apply(
+        page,
+        fname,
+        css_href=site_links.site_href_from_folder(
+            _SITE_FOLDER, f"near-aleppo/{link_presentation.STYLESHEET}"
+        ),
+        site_directory=_SITE_FOLDER,
+        is_unmarked=lambda href: re.match("#(fn|fnref)-", href) is not None,
+    )
 
 
 @functools.lru_cache(maxsize=1)
@@ -231,8 +247,11 @@ class _Page:
         for pair, section_id, (hebrew, english) in zip(
             self._pairs, self._ids, headings
         ):
-            label = [_side_span("en", english), " ", _side_span("he", hebrew)]
-            entry = [mb_html.anchor_h(label, f"#{section_id}")]
+            to_en, to_he = (
+                mb_html.anchor(label, {**_side_attr(side), "href": f"#{section_id}"})
+                for side, label in (("en", english), ("he", hebrew))
+            )
+            entry = [mb_html.div([to_en, " ", to_he], {"class": "contents-line"})]
             if pair.hebrew.level == 2:
                 entries.append((entry, []))
             else:
@@ -423,10 +442,14 @@ def _date(iso):
 
 
 def _side_span(side, parts):
+    return mb_html.span(parts, _side_attr(side))
+
+
+def _side_attr(side):
     attr = {"class": f"{side}-side"}
     if side == "he":
         attr.update({"lang": "he", "dir": "rtl"})
-    return mb_html.span(parts, attr)
+    return attr
 
 
 def _heading(make, hebrew, english, section_id=None):
@@ -481,7 +504,7 @@ def _sign_list():
         ["A question mark (?) marks a form that is in doubt."],
         [
             "A number in square brackets, such as [2], says which of the verse’s"
-            " occurrences of the word is meant."
+            " occurrences of the word is meant. An underlined one leads to a footnote."
         ],
         [
             mb_html.span_c("This background", "doubt"),

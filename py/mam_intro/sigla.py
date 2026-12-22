@@ -14,8 +14,8 @@ which is the authority for what each siglum means.
 HOW A SIGLUM IS FOUND.  The Hebrew text is Avi Kadish's and marks none of its sigla, so this
 module finds them by their spelling, on both sides alike:
 
-* an abbreviation with a double quote in it, such as כתי"ל or מ"ק-ל, wherever it stands, after
-  a Hebrew prefix or not;
+* an abbreviation with gershayim in it, such as כתי״ל or מ״ק-ל, wherever it stands, after a
+  Hebrew prefix or not (gershayim.py has already put the gershayim in);
 * a letter, such as ל, or a letter with a number or a suffix, such as ש1 or ל-קרי, only in the
   notation of the variants: before an equals sign, with or without the signs ?, ! and *; in a
   list of sigla before one; or after one.  A letter anywhere else is a letter.
@@ -53,21 +53,21 @@ _LETTER_SIGLA = {
     "ל-קרי": ("הקרי בכתב־יד לנינגרד", "the qere of the Leningrad Codex"),
 }
 _ABBREVIATIONS = {
-    **{f'כתי"{letter}': expansion for letter, expansion in _MANUSCRIPTS.items()},
-    'מ"ג': (
+    **{f"כתי״{letter}": expansion for letter, expansion in _MANUSCRIPTS.items()},
+    "מ״ג": (
         "מקראות גדולות דפוס ונציה, מהדורה שנייה (רפ״ד–רפ״ו)",
         "Miqraot Gedolot, Venice, second edition (1524–1526)",
     ),
-    'מ"ש': ("ספר מנחת שי", "Minḥat Shai"),
-    'מ"ק-א': (
+    "מ״ש": ("ספר מנחת שי", "Minḥat Shai"),
+    "מ״ק-א": (
         "המסורה הקטנה בכתר ארם צובה",
         "the masorah qetanah of the Aleppo Codex",
     ),
-    'מ"ק-ל': (
+    "מ״ק-ל": (
         "המסורה הקטנה בכתב־יד לנינגרד",
         "the masorah qetanah of the Leningrad Codex",
     ),
-    'מ"ג-ל': (
+    "מ״ג-ל": (
         "המסורה הגדולה בכתב־יד לנינגרד",
         "the masorah gedolah of the Leningrad Codex",
     ),
@@ -84,15 +84,15 @@ def _alternation(sigla):
 _LETTER = f"(?:{_alternation(_LETTER_SIGLA)})"
 _SIGNS = "[?!*]*"
 _ABBREVIATION_RE = re.compile(
-    f'(?<![א-ת"-])[ובהכלמש]{{0,3}}(?P<siglum>{_alternation(_ABBREVIATIONS)})'
-    '(?![א-ת0-9"-])'
+    f'(?<![א-ת"״-])[ובהכלמש]{{0,3}}(?P<siglum>{_alternation(_ABBREVIATIONS)})'
+    '(?![א-ת0-9"״-])'
 )
 # A letter, or a list of them, before an equals sign.  One item of the Hebrew has its opening
 # bracket before the equals sign, not after it.
 _LIST_RE = re.compile(
-    f'(?<![א-ת0-9"-]){_LETTER}{_SIGNS}(?:,{_LETTER}{_SIGNS})*(?=\\[?=)'
+    f'(?<![א-ת0-9"״-]){_LETTER}{_SIGNS}(?:,{_LETTER}{_SIGNS})*(?=\\[?=)'
 )
-_AFTER_RE = re.compile(f'(?<=\\]=){_LETTER}(?![א-ת0-9"\\[=-])')
+_AFTER_RE = re.compile(f'(?<=\\]=){_LETTER}(?![א-ת0-9"״\\[=-])')
 _PARENTHESIZED_RE = re.compile(f"(?<=\\(){_LETTER}(?=\\))")
 _LETTER_RE = re.compile(_LETTER)
 

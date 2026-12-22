@@ -2,8 +2,8 @@
 
 State: live. Written by Claude (Opus 5.6) on 2026-12-22, from Ben's answers that day.
 
-This file holds the decisions that both translations share, and the ones about the doc-notes, which
-have no plan yet. The introduction's plan is [PLAN-english-intro.md](PLAN-english-intro.md).
+This file holds the decisions that both translations share or are likely to, and the ones about the
+doc-notes, which have no plan yet. The introduction's plan is [PLAN-english-intro.md](PLAN-english-intro.md).
 
 ## Technical terms stay in unpointed Hebrew, with a transliteration on hover
 
@@ -71,6 +71,35 @@ So the instruction of 2026-11-18 stands, in the `hebrew-prose` skill's `referenc
   hover.
 - On paper and Kindle, the printed list covers the sigla too.
 
+## Abbreviations have true gershayim
+
+Ben, 2026-12-22, in his first input on Chapter 4 of the introduction:
+
+> Please use true gershayim not ASCII double quote in abbreviations such as כתי"ל. This holds for the Hebrew side as well as the English. MAM doc-notes in MAM-with-doc are a precedent. I.e. we treat ASCII double quote as a convenient encoding (convenient for the person inputting/typing), not a literal request for an ASCII double quote. In fact, we treat it as a "shorthand" for Unicode HEBREW PUNCTUATION GERSHAYIM.
+
+So a page shows כתי״ל on both sides, while its source may keep the ASCII double quote. In the
+introduction's edition, `py/mam_intro/gershayim.py` makes the change as the page is written. A double
+quote that marks a quotation is no abbreviation's, and stays as it is. So does an ASCII apostrophe
+that abbreviates, as in עמ', which Ben did not mention and which MAM-with-doc's notes keep.
+
+## References to verses are abbreviated where the Hebrew abbreviates them
+
+Ben, 2026-12-22, in the same message:
+
+> BCV (book-chapter-verse) references that are abbreviated on the Hebrew side appear in full (unabbreviated) form on the English side. Please use analogous abbreviations on the English side.
+
+So the English shortens a reference where the Hebrew does, and as much:
+
+- Where the Hebrew abbreviates the book, so does the English: "2 Kgs. 15:15" for `מל"ב טו,טו`. The
+  short names are the ones that the site's prose already uses, the OSIS abbreviations with a period
+  where they cut the name short and a space after a numeral. So the Song of Songs, שה"ש, is "Song".
+- Where the Hebrew leaves the book out, as in a list under the book's own heading, so does the English:
+  "17:12".
+- Where the Hebrew writes the book's name whole, so does the English: "Jeremiah 31:17".
+
+Leaving the book out, and not only abbreviating it, is Claude's understanding of "analogous". Ben has
+yet to see it on the page.
+
 ## Existing translations are kept up to date with the policy
 
 Ben, 2026-12-22, of converting the excerpts already on the site:
@@ -86,6 +115,10 @@ On 2026-12-22 these did not:
 1. The introduction's excerpts on the site, as “Not yet converted” above says.
 2. The renderings of single doc-notes in `py/foi/dexi_stress_meteg_translations.py` and
    `in/near-aleppo/qere-without-ketiv-mam-notes-en.json`, which name their sources in English.
+3. The same excerpts, of which the four that face their Hebrew have ASCII double quotes in
+   abbreviations: 31 in `he_ws_intro_to_mam_gaya_text.html`, 26 in `…_pasleg.html`, 25 in
+   `…_qamats_qatan.html` and 3 in `…_gray_maqaf_1.html`. They too are to be converted as they join the
+   introduction's edition.
 
 The other pages that render single doc-notes in English have not been checked against the policy.
 
