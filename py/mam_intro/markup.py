@@ -51,10 +51,10 @@ _SOF_PASUQ = "\N{HEBREW PUNCTUATION SOF PASUQ}"
 _ANY_MAQAF = f"[{MAQAF}{GRAY_MAQAF}]"
 _WORD = f"(?:{_ANY_MAQAF}?{_CLUSTERS}+(?:{_ANY_MAQAF}{_CLUSTERS}+)*{_ANY_MAQAF}?{_SOF_PASUQ}?)"
 WORD_RE = re.compile(_WORD)
-# Words with nothing between them but spaces, paseq and an ellipsis: one Hebrew phrase, which
-# an English sentence must isolate whole for its words to run right to left.
 # The spaces that may stand by a paseq.
 PASEQ_SPACES = f" {_NBSP}{_THIN_SPACE}"
+# Words with nothing between them but spaces, paseq and an ellipsis: one Hebrew phrase, which
+# an English sentence must isolate whole for its words to run right to left.
 PHRASE_RE = re.compile(
     rf"(?:\.\.\.)?{_WORD}(?:[{PASEQ_SPACES}{PASEQ}]+{_WORD})*(?:[{PASEQ_SPACES}]*{PASEQ})?(?:\.\.\.)?"
 )
@@ -345,6 +345,11 @@ def section_name(heading):
     """The name by which a link leads to a Hebrew heading's section, in MAM's order of
     marks, which is that of the links' targets once prepared() has read them."""
     return uni_denorm.give_std_mark_order(without_links(heading).replace("'''", ""))
+
+
+def chapter_slug(page):
+    """The slug of the chapter that a page of the Hebrew wiki is, or None."""
+    return _SLUGS.get(page)
 
 
 def follows_line(section_id, revision, date):

@@ -38,7 +38,7 @@ _WIKI_NAMESPACES = frozenset(
     "ויקיטקסט משתמש תבנית עמוד מפתח קובץ קטגוריה ביאור File".split() + ["שיחת משתמש"]
 )
 # Links of the Hebrew that lead nowhere on the wiki, since the heading has changed or never
-# had that name, and the headings that they mean.
+# had that name, and the headings that they mean, or "" for the top of the chapter.
 _MEANT_HEADINGS = {
     'פרטים בטעמי אמ"ת': 'עיצוב טעמי אמ"ת במהדורתנו',
     "ב. טעם כפול בהברה המוטעמת": "טעם כפול בהברה המוטעמת",
@@ -57,6 +57,26 @@ _MEANT_HEADINGS = {
         "מסורת הסופרים בנביאים וכתובים: נוסח האותיות והתיבות בכתר ארם צובה"
     ),
     "איוב": "ספר איוב",
+    "חלוקת הפרשות בתורה": "מסורת הסופרים בתורה: חלוקת הפרשות",
+    "שחזור חלוקת הפרשות בנביאים וכתובים": (
+        "מסורת הסופרים בנביאים וכתובים: חלוקת הפרשות"
+    ),
+    "נוסח האותיות והתיבות בכתר ארם צובה": (
+        "מסורת הסופרים בנביאים וכתובים: נוסח האותיות והתיבות בכתר ארם צובה"
+    ),
+    'מסורת הקוראים בנ"ך: נוסח הניקוד והטעמים בכתי"ל': (
+        'מסורת הקוראים בנביאים וכתובים: מקומות חריגים בנוסח הניקוד והטעמים בכתי"ל'
+    ),
+    'מסורת הקוראים בנ"ך: נוסח הניקוד והטעמים בכתר ארם צובה': (
+        "מסורת הקוראים בנביאים וכתובים: מקומות חריגים בנוסח הניקוד והטעמים בכתר ארם צובה"
+    ),
+    "ספרות המסורה וחומר נוסף": "ספרות המסורה וכלי עזר",
+    'מהו "מִקְרָא"?': 'תורה שבכתב או שבעל־פה: מהו "מִקְרָא"?',
+    "מגבלה טכנית": "יישור משני הצדדים",
+    # The list for Kohelet, of which Chapter 5's note speaks.
+    "תביר ומרכא": "מגילת קֹהלת",
+    # The appendices have no section on the metegs of the Torah.
+    "געיות (מתגים) בתורה": "",
     "ניווט וסימני ניווט": (
         "ויקיטקסט:מבוא למקרא על פי המסורה/פרק ב"
         "#ניווט בתוך ספרי המקרא לפי פרקים ופסוקים ונושאים"
@@ -141,10 +161,14 @@ class Renderer:
     the page, and chapter_title is that chapter's title on Hebrew Wikisource.
     """
 
-    def __init__(self, side, chapter_title, section_hrefs):
+    def __init__(self, side, chapter_title, section_hrefs, chapter_href=None):
+        """chapter_href(slug, name) is the address of a named place in another chapter, or None
+        where the edition does not have the chapter, which leaves the link to the wiki.
+        """
         self._side = side
         self._chapter_title = chapter_title
         self._section_hrefs = section_hrefs
+        self._chapter_href = chapter_href or (lambda _slug, _name: None)
         self.notes = Notes(side)
         self.terms = set()
         self.sigla = set()
@@ -352,6 +376,12 @@ class Renderer:
         if page.startswith("../"):
             page = self._chapter_title.rpartition("/")[0] + page.removeprefix("..")
         page = page.removeprefix(":")
+        if slug := markup.chapter_slug(page):
+            fragment = _MEANT_HEADINGS.get(fragment, fragment)
+            if "#" in fragment:
+                return self._href(fragment)
+            if href := self._chapter_href(slug, fragment):
+                return href
         namespace, colon, _rest = page.partition(":")
         if not page or (colon and namespace not in _WIKI_NAMESPACES):
             raise InlineError(f"a link to {target!r}")
