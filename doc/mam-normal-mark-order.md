@@ -97,7 +97,8 @@ covered. Source outside its scope is still yours to check: `py/check_mark_order.
 `.py` and the Ben-authored `.json` of the three repos `py/repo_scopes.py` names, and
 `py/tests/test_mam_simple_mark_order.py` covers MAM-simple's non-corpus tree, but any other
 `.txt` is covered by nothing, and
-`py/tests/test_aleppo_page_mark_order.py` covers generated pages rather than source. Separately
+`py/tests/test_mam_intro_page_mark_order.py` covers pages rather than source: those of the MAM
+introduction's edition and of `gh-pages/aleppo/`. Separately
 `py/py_misc/uni_check.py` and `py/py_misc/check_mpplus.py` check data, and
 `py/foi/foiz_wt_unicode.py` reports `NON_STANDARD_MARK_ORDER` as a feature of interest.
 

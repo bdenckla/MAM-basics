@@ -26,8 +26,9 @@ missed every one of those 16 files:
     scope". Since 2026-09-10, when the Leningrad code was deleted, both lists named
     the same three repos, until the Cambridge 1753 code went on 2026-09-26; the
     Cambridge JSON stays in ``corpus_roots()``.
-  * ``test_aleppo_page_mark_order.py`` -- ``gh-pages/aleppo/*.html``, which
-    ``main_ac_gen_index_flat_annotated.py`` generates, so output rather than source.
+  * ``test_mam_intro_page_mark_order.py``, which was ``test_aleppo_page_mark_order.py``
+    until 2026-12-22 -- ``gh-pages/mam-intro/*.html`` and ``gh-pages/aleppo/*.html``,
+    pages rather than source.
 
 WHAT IT COVERS, AND WHY NOT MORE
 

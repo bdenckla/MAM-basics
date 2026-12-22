@@ -357,12 +357,6 @@ _QUOTATIONS = {
     ),
 }
 
-_SOURCE_TITLES = {
-    "gh-pages/aleppo/missing_sections_nakh.html": (
-        "Mavo le-Miqra ʿal pi ha-Masora, Pereq Dalet",
-    ),
-}
-
 # Source vocabulary that one published page keeps in its source's spelling.  The Cairo trial's
 # reader expands the edition's abbreviations MP and MM as "Masora Parva" and "Masora
 # Magna", CSIC's own terms in the Prefacio's glossary, which the trial copies.  Ben kept them
@@ -397,7 +391,6 @@ def authored_html_text(html: str, relative_path: str) -> tuple[str, list[int]]:
     # Narrow exceptions retain line positions instead of suppressing a whole page.
     for quotation in (
         *_QUOTATIONS.get(relative_path, ()),
-        *_SOURCE_TITLES.get(relative_path, ()),
         *_SOURCE_TERMS.get(relative_path, ()),
     ):
         text = text.replace(quotation, " " * len(quotation))

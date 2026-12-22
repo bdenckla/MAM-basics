@@ -16,7 +16,7 @@ One program maintains this directory: [`../py/main_ac_gen_index_flat_annotated.p
 - `aleppo-wiki/` holds J. David Stark's index material and two snapshots of the Wikisource page built by hand from it.
 - `doc/` holds notes on the retained line-break data, on reading MAM-simple, on MAM-with-doc URLs, and on OCR of Aleppo Codex images with Kraken.
 
-The published scholarly pages are under [`../gh-pages/aleppo/`](../gh-pages/aleppo/) and are served at [bdenckla.github.io/MAM-basics/aleppo/](https://bdenckla.github.io/MAM-basics/aleppo/).
+The published page on the codex's missing sections is under [`../gh-pages/aleppo/`](../gh-pages/aleppo/) and is served at [bdenckla.github.io/MAM-basics/aleppo/](https://bdenckla.github.io/MAM-basics/aleppo/). It links the two sections of the MAM introduction that list the missing sections, in `../gh-pages/mam-intro/`, and has this site's own notes on them.
 
 ## Consumer guide
 

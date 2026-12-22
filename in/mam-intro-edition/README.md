@@ -266,10 +266,7 @@ already there. Copy the Hebrew from the mirror unchanged:
    `verse_refs.py` has every book. `_SIGNS` in `chapter_page.py` has the signs, such as the asterisk, that
    the list at the end of the chapter's page explains, and `_SIGN_TEXTS` there explains each one. Correct
    the chapter's own if its text uses them otherwise.
-3. If the chapter's English takes in an excerpt that this site translated earlier, make the excerpt's old
-   address lead to the section, in `py/mam_intro/old_addresses.py`, and take the excerpt off `EXCERPTS`
-   in `py/mam_intro/contents_page.py`. `py/tests/test_site_index_links.py` fails if the excerpt is left there.
-4. Generate the pages, as above. The site's index does not change.
+3. Generate the pages, as above. The site's index does not change.
 
 A chapter may join a few sections at a time. Put only the sections that have English into the two
 folders, in the Hebrew's order. The page shows the rest of the Hebrew too, with a note on each section

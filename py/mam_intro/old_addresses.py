@@ -2,8 +2,8 @@
 
 Before the edition, the site had excerpts of the introduction in English, each on a page of its
 own.  By Ben's decision 328-4 of 2026-12-22 (doc/PLAN-english-intro.md), an excerpt joins the
-edition with its chapter, and its old address then leads to the section.  MOVED is the list of
-those that have joined.  Facts about the past, the addresses are spelled out here.
+edition with its chapter, and its old address then leads to the section.  All of them have
+joined, and MOVED lists them.  Facts about the past, the addresses are spelled out here.
 """
 
 from pathlib import Path
@@ -30,6 +30,7 @@ MOVED = {
         "gaya-in-our-edition",
     ),
     "aleppo/missing_sections_torah.html": ("ch3", "foundations"),
+    "aleppo/missing_sections_nakh.html": ("ch4", "missing-places"),
 }
 
 

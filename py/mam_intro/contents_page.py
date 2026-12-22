@@ -11,7 +11,7 @@ languages (abstract.py).
 
 THE CHAPTERS FOLLOW THE EDITION, which has had all of them since 2026-12-22.  A chapter's title is
 its own, and if Hebrew Wikisource adds a section to it, a line says how many of its sections have
-English until that one has.  What changes by hand is EXCERPTS, which its comment describes.
+English until that one has.
 
 NO CAVEAT stands beside a chapter's link, although its page opens with one, saying that its
 translation is AI-generated and not yet reviewed by a human.  Ben, 2026-11-11, of the site's
@@ -22,7 +22,6 @@ qualification if and when the reader gets to the document is fine".
 import json
 import re
 
-from author_site.entries import Anchor
 from mam_intro import edition as edition_files
 from mam_intro import markup
 from mb_cmn import file_io, he_wikisource_url, paths, provenance, site_links
@@ -35,20 +34,6 @@ _HE_TITLE = "מבוא למקרא על פי המסורה"
 HREF = "mam-intro/index.html"
 _FOLDER, _FNAME = HREF.split("/")
 _HE_MIRROR = "in/mam-ws-intro"
-
-# The passages of the introduction that this site translated before the edition, by the chapter
-# that each is from: its title, copied from its page, and its path below the deploy root.
-# Whoever brings a passage into its chapter's English makes the old address lead to the section
-# there, by decision 328-4 of doc/PLAN-english-intro.md, and takes the passage off this list.
-# py/tests/test_site_index_links.py compares each title with its page's.
-EXCERPTS = {
-    "ch4": (
-        Anchor(
-            "Missing Sections in the Aleppo Codex \N{EM DASH} Prophets and Writings",
-            "aleppo/missing_sections_nakh.html",
-        ),
-    ),
-}
 
 _CONTENTS_RE = re.compile("<קטע התחלה=פרקי המבוא/>(.*)<קטע סוף=פרקי המבוא/>", re.DOTALL)
 _CONTENTS_LINK_RE = re.compile(
@@ -149,7 +134,6 @@ def _chapter(edition, slug, hebrew_title):
     return [
         _line(english, hebrew_title, slug),
         *([_note(state)] if state else []),
-        *([_excerpts(EXCERPTS[slug])] if slug in EXCERPTS else []),
     ]
 
 
@@ -181,19 +165,6 @@ def _both_sides(english, hebrew):
 
 def _note(text):
     return mb_html.div(text, {"class": "under-construction"})
-
-
-def _excerpts(anchors):
-    links = [
-        mb_html.anchor_h(
-            anchor.text,
-            site_links.site_href_from_folder(_FOLDER, anchor.href),
-        )
-        for anchor in anchors
-    ]
-    separated = [part for link in links for part in ("; ", link)][1:]
-    label = "Excerpts" if len(links) > 1 else "Excerpt"
-    return mb_html.div([f"{label} translated earlier: ", *separated])
 
 
 def _hebrew_titles():
