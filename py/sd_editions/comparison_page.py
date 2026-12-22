@@ -1192,7 +1192,13 @@ def _verse_link(site):
 
 def _verse_cell(group):
     site = group[0]
-    return f'<th scope="row"><div class="reference">{_verse_link(site)}</div></th>'
+    reference = _verse_link(site)
+    if any(member.get("id") == "E06676" for member in group):
+        reference += (
+            '<br><a id="psalm-49-15-shewa" href="psalm-49-15-shewa.html">'
+            "Research on the shewa</a>"
+        )
+    return f'<th scope="row"><div class="reference">{reference}</div></th>'
 
 
 def _variant_details(site):
