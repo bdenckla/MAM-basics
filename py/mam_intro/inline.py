@@ -38,7 +38,7 @@ _WIKI_NAMESPACES = frozenset(
     "ויקיטקסט משתמש תבנית עמוד מפתח קובץ קטגוריה ביאור File".split() + ["שיחת משתמש"]
 )
 # Links of the Hebrew that lead nowhere on the wiki, since the heading has changed or never
-# had that name, and the headings that they mean.
+# had that name, and the headings that they mean, or "" for the top of the chapter.
 _MEANT_HEADINGS = {
     'פרטים בטעמי אמ"ת': 'עיצוב טעמי אמ"ת במהדורתנו',
     "ב. טעם כפול בהברה המוטעמת": "טעם כפול בהברה המוטעמת",
@@ -57,6 +57,26 @@ _MEANT_HEADINGS = {
         "מסורת הסופרים בנביאים וכתובים: נוסח האותיות והתיבות בכתר ארם צובה"
     ),
     "איוב": "ספר איוב",
+    "חלוקת הפרשות בתורה": "מסורת הסופרים בתורה: חלוקת הפרשות",
+    "שחזור חלוקת הפרשות בנביאים וכתובים": (
+        "מסורת הסופרים בנביאים וכתובים: חלוקת הפרשות"
+    ),
+    "נוסח האותיות והתיבות בכתר ארם צובה": (
+        "מסורת הסופרים בנביאים וכתובים: נוסח האותיות והתיבות בכתר ארם צובה"
+    ),
+    'מסורת הקוראים בנ"ך: נוסח הניקוד והטעמים בכתי"ל': (
+        'מסורת הקוראים בנביאים וכתובים: מקומות חריגים בנוסח הניקוד והטעמים בכתי"ל'
+    ),
+    'מסורת הקוראים בנ"ך: נוסח הניקוד והטעמים בכתר ארם צובה': (
+        "מסורת הקוראים בנביאים וכתובים: מקומות חריגים בנוסח הניקוד והטעמים בכתר ארם צובה"
+    ),
+    "ספרות המסורה וחומר נוסף": "ספרות המסורה וכלי עזר",
+    'מהו "מִקְרָא"?': 'תורה שבכתב או שבעל־פה: מהו "מִקְרָא"?',
+    "מגבלה טכנית": "יישור משני הצדדים",
+    # The list for Kohelet, of which Chapter 5's note speaks.
+    "תביר ומרכא": "מגילת קֹהלת",
+    # The appendices have no section on the metegs of the Torah.
+    "געיות (מתגים) בתורה": "",
     "ניווט וסימני ניווט": (
         "ויקיטקסט:מבוא למקרא על פי המסורה/פרק ב"
         "#ניווט בתוך ספרי המקרא לפי פרקים ופסוקים ונושאים"
@@ -141,10 +161,14 @@ class Renderer:
     the page, and chapter_title is that chapter's title on Hebrew Wikisource.
     """
 
-    def __init__(self, side, chapter_title, section_hrefs):
+    def __init__(self, side, chapter_title, section_hrefs, chapter_href=None):
+        """chapter_href(slug, name) is the address of a named place in another chapter, or None
+        where the edition does not have the chapter, which leaves the link to the wiki.
+        """
         self._side = side
         self._chapter_title = chapter_title
         self._section_hrefs = section_hrefs
+        self._chapter_href = chapter_href or (lambda _slug, _name: None)
         self.notes = Notes(side)
         self.terms = set()
         self.sigla = set()
@@ -154,10 +178,16 @@ class Renderer:
         """A prepared text as a list of strings and elements."""
         return self._code(mwparserfromhell.parse(prepared), in_note=False)
 
-    def _code(self, code, in_note, is_rtl=False):
+    def _code(self, code, in_note, is_rtl=False, beside=("", "")):
+        """code's strings and elements.  beside is what stands before and after its element."""
         parts = []
-        for node in code.nodes:
-            rendered = self._node(node, in_note)
+        nodes_beside = zip(["", *code.nodes], [*code.nodes[1:], ""])
+        for node, (before, after) in zip(code.nodes, nodes_beside):
+            if isinstance(node, nodes.Text):
+                is_whole = len(code.nodes) == 1 and not _is_part_of_word(*beside)
+                rendered = self._plain(node.value, is_whole)
+            else:
+                rendered = self._node(node, in_note, (str(before), str(after)))
             if _is_note(node):
                 _set_off_callout(parts)
             parts.extend(rendered)
@@ -166,9 +196,7 @@ class Renderer:
             return parts
         return _with_whole_quotations(parts)
 
-    def _node(self, node, in_note):
-        if isinstance(node, nodes.Text):
-            return self._plain(node.value)
+    def _node(self, node, in_note, beside):
         if isinstance(node, nodes.Wikilink):
             title = str(node.title)
             label = title if node.text is None else str(node.text)
@@ -184,14 +212,14 @@ class Renderer:
                 raise InlineError(f"an address with no label: {node}")
             return _around(_link(str(node.url)), self._code(node.title, in_note))
         if isinstance(node, nodes.Tag):
-            return self._tag(node, in_note)
+            return self._tag(node, in_note, beside)
         if isinstance(node, nodes.Template):
             return self._template(node, in_note)
         if isinstance(node, nodes.HTMLEntity) and str(node.value) in _ENTITIES:
             return [node.normalize()]
         raise InlineError(f"unexpected markup: {node}")
 
-    def _tag(self, node, in_note):
+    def _tag(self, node, in_note, beside):
         tag = str(node.tag)
         attributes = {str(a.name): str(a.value) for a in node.attributes}
         if tag == "ref" and set(attributes) <= {"name"}:
@@ -216,7 +244,7 @@ class Renderer:
             "sup": mb_html.sup,
             "code": mb_html.code,
         }[tag]
-        return _around(wrap, self._code(node.contents, in_note))
+        return _around(wrap, self._code(node.contents, in_note, beside=beside))
 
     def _template(self, node, in_note):
         name = str(node.name)
@@ -230,8 +258,10 @@ class Renderer:
             self.sigla.add(siglum)
             return [explained_siglum(siglum, self._side, [base, mb_html.sup(raised)])]
         if name == "literal" and set(given) == {"1"}:
-            attr = {"class": "literal", "dir": "rtl"}
-            return [mb_html.bdi(_literal(str(given["1"])), attr)]
+            hidden = str(given["1"])
+            has_hebrew = _HEBREW_LETTER_RE.search(markup.literal_text(hidden))
+            attr = {"class": "literal", "dir": "rtl" if has_hebrew else "ltr"}
+            return [mb_html.bdi(_literal(hidden), attr)]
         if name in _SPAN_CLASSES and set(given) == {"1"}:
             contents = self._code(given["1"], in_note)
             if name == "smaller" and all(map(_is_note, given["1"].nodes)):
@@ -252,7 +282,7 @@ class Renderer:
             return [mb_html.bdi(pair, {"dir": "rtl"})]
         if name == "glossed" and set(given) == {"1", "2"}:
             return [_emended(given)]
-        if re.fullmatch("ר[0-4]", name) and not given:
+        if re.fullmatch("ר[1-4]", name) and not given:
             indent = mb_html.span("", {"class": f"indent-{name[1]}"})
             return [mb_html.line_break(), indent]
         if self._side == "he":
@@ -346,6 +376,12 @@ class Renderer:
         if page.startswith("../"):
             page = self._chapter_title.rpartition("/")[0] + page.removeprefix("..")
         page = page.removeprefix(":")
+        if slug := markup.chapter_slug(page):
+            fragment = _MEANT_HEADINGS.get(fragment, fragment)
+            if "#" in fragment:
+                return self._href(fragment)
+            if href := self._chapter_href(slug, fragment):
+                return href
         namespace, colon, _rest = page.partition(":")
         if not page or (colon and namespace not in _WIKI_NAMESPACES):
             raise InlineError(f"a link to {target!r}")
@@ -356,23 +392,24 @@ class Renderer:
         )
         return he_wikisource_url.he_page_url(page, fragment or None)
 
-    def _plain(self, text):
+    def _plain(self, text, is_whole_element):
         if leftover := _LEFTOVER_RE.search(text):
             raise InlineError(f"wiki markup left as text, {leftover[0]!r}: {text!r}")
         text = gershayim.true_in(text.replace(markup.EQUALS, "="))
         if self._side == "he":
-            return [x for p in self._hebrew_plain(text) for x in _unhidden(p)]
+            parts = self._hebrew_plain(text, is_whole_element)
+            return [x for part in parts for x in _unhidden(part)]
         parts = []
         for part in _TERM_RE.split(text):
             if part.startswith("$"):
                 parts.append(self._term(part))
             else:
-                parts.extend(self._english_plain(part))
+                parts.extend(self._english_plain(part, is_whole_element))
         return [x for part in parts for x in _unhidden(part)]
 
-    def _hebrew_plain(self, text):
+    def _hebrew_plain(self, text, is_whole_element):
         parts = []
-        for is_siglum, part in sigla.split(text):
+        for is_siglum, part in sigla.split(text, is_whole_element):
             if is_siglum:
                 self.sigla.add(part)
                 parts.append(explained_siglum(part, "he"))
@@ -380,9 +417,9 @@ class Renderer:
                 parts.extend(_with_pointed_phrases(part))
         return parts
 
-    def _english_plain(self, text):
+    def _english_plain(self, text, is_whole_element):
         parts = []
-        for is_siglum, part in sigla.split(text):
+        for is_siglum, part in sigla.split(text, is_whole_element):
             if is_siglum:
                 self.sigla.add(part)
                 parts.append(explained_siglum(part, "en"))
@@ -463,6 +500,14 @@ def _other_wiki_url(host, title, fragment):
     return f"{url}#{url_percent.pct_fragment(fragment)}" if fragment else url
 
 
+def _is_part_of_word(before, after):
+    """Whether an element that holds one letter has a part of a word in it, or of a verse's
+    number, such as the bold א of Numbers 26:1 in the Hebrew, by what stands before and after
+    it.  A prefix before it, as in “by ל”, does not make it one."""
+    is_verse_number = re.search("(?<![א-ת])[א-ת]{1,2},$", before)
+    return bool(re.match("[א-ת]", after) or is_verse_number)
+
+
 def _is_note(node):
     """Whether a node is a footnote or a reference to one, on either side."""
     if isinstance(node, nodes.Tag):
@@ -484,7 +529,9 @@ def _explained(contents, explanation):
 
 
 def _emended(given):
-    text, explanation = (gershayim.true_in(str(given[k])) for k in "12")
+    text, explanation = (
+        gershayim.true_in(str(given[k]).replace(markup.EQUALS, "=")) for k in "12"
+    )
     contents = author.hbo(text) if markup.is_pointed(text) else text
     return _explained(contents, explanation.replace("<br>", "; "))
 
@@ -661,11 +708,11 @@ def _with_pointed_phrases(text):
 
 
 def _joins_words(between):
-    return re.fullmatch(f"[ \N{NO-BREAK SPACE}{markup.PASEQ}]+", between) is not None
+    return re.fullmatch(f"[{markup.PASEQ_SPACES}{markup.PASEQ}]+", between) is not None
 
 
 def _split_off_paseq(between):
-    match = re.match(f"[ \N{NO-BREAK SPACE}]*{markup.PASEQ}", between)
+    match = re.match(f"[{markup.PASEQ_SPACES}]*{markup.PASEQ}", between)
     return (match[0], between[match.end() :]) if match else ("", between)
 
 

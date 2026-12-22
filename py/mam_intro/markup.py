@@ -34,6 +34,7 @@ _LITERAL_FIRST = 0xE020
 _PIECE, _LETTERS, _PIECE_END = "\U0000e010", "\U0000e011", "\U0000e012"
 PASEQ = "\N{HEBREW PUNCTUATION PASEQ}"
 _NBSP = "\N{NO-BREAK SPACE}"
+_THIN_SPACE = "\N{THIN SPACE}"
 _MARKS = (
     "\N{HEBREW ACCENT ETNAHTA}-\N{HEBREW POINT METEG}\N{HEBREW POINT RAFE}"
     "\N{HEBREW POINT SHIN DOT}\N{HEBREW POINT SIN DOT}"
@@ -50,10 +51,12 @@ _SOF_PASUQ = "\N{HEBREW PUNCTUATION SOF PASUQ}"
 _ANY_MAQAF = f"[{MAQAF}{GRAY_MAQAF}]"
 _WORD = f"(?:{_ANY_MAQAF}?{_CLUSTERS}+(?:{_ANY_MAQAF}{_CLUSTERS}+)*{_ANY_MAQAF}?{_SOF_PASUQ}?)"
 WORD_RE = re.compile(_WORD)
+# The spaces that may stand by a paseq.
+PASEQ_SPACES = f" {_NBSP}{_THIN_SPACE}"
 # Words with nothing between them but spaces, paseq and an ellipsis: one Hebrew phrase, which
 # an English sentence must isolate whole for its words to run right to left.
 PHRASE_RE = re.compile(
-    rf"(?:\.\.\.)?{_WORD}(?:[ {_NBSP}{PASEQ}]+{_WORD})*(?:[ {_NBSP}]*{PASEQ})?(?:\.\.\.)?"
+    rf"(?:\.\.\.)?{_WORD}(?:[{PASEQ_SPACES}{PASEQ}]+{_WORD})*(?:[{PASEQ_SPACES}]*{PASEQ})?(?:\.\.\.)?"
 )
 
 # Words of the introduction's own Hebrew prose that have a point to tell them from another
@@ -344,6 +347,11 @@ def section_name(heading):
     return uni_denorm.give_std_mark_order(without_links(heading).replace("'''", ""))
 
 
+def chapter_slug(page):
+    """The slug of the chapter that a page of the Hebrew wiki is, or None."""
+    return _SLUGS.get(page)
+
+
 def follows_line(section_id, revision, date):
     """The line under an English heading that names the section and the Hebrew it follows."""
     line = "{{follows|id=%s|revision=%d|date=%s}}" % (section_id, revision, date)
@@ -553,7 +561,7 @@ class _UnitReader:
                 raise MarkupError(f"a table row: {line!r}")
             self._table.append((color, []))
         elif line[:1] in ("|", "!") and not _TWO_CELLS_RE.search(
-            _INNER_TEMPLATE_RE.sub("", line)
+            _INNER_TEMPLATE_RE.sub("x", line)
         ):
             self._table[-1][1].append(_cell(line))
         else:
@@ -610,6 +618,9 @@ def prepared(text, side):
         "<([^<>/A-Za-z=]*[א-ת][^<>/A-Za-z=]*)>", rf"{OPEN_ANGLE}\1{CLOSE_ANGLE}", text
     )
     text = text.replace("{{=}}", EQUALS)
+    # The wiki's ר0 marks where a line of a poetic verse might have been divided once more, and
+    # shows only a space.
+    text = text.replace("{{ר0}}", " ")
     if side == "en":
         text = text.replace(f" {PASEQ}", f"{_NBSP}{PASEQ}")
     text = _BOLD_IN_WORD_RE.sub(_bold_in_word, text)

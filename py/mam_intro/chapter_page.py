@@ -46,13 +46,12 @@ def write_shared_files():
 
 def write(py_file, slug):
     """Write a chapter's page for the module that is named for it, and return its path."""
-    edition = _edition()
-    if found := edition.disagreements():
+    if found := _edition().disagreements():
         raise ValueError(
             "the English edition does not go with the Hebrew that it follows:\n"
             + "\n".join(found)
         )
-    page = _Page(edition, slug)
+    page = _Page(_edition(), slug)
     css_hrefs = tuple(
         site_links.site_href_from_folder(_SITE_FOLDER, target)
         for target in (
@@ -92,6 +91,20 @@ def _edition():
     return edition_files.Edition()
 
 
+@functools.lru_cache(maxsize=None)
+def _linked_page(slug):
+    """A chapter's page for its addresses alone, since rendering a page numbers its notes."""
+    return _Page(_edition(), slug)
+
+
+def _chapter_href(side, slug, name):
+    """The address, on one side, of a named place in another chapter of the edition, or of the
+    chapter itself with no name, or None where the edition does not have the chapter."""
+    return (
+        _linked_page(slug).href(side, name) if slug in edition_files.CHAPTERS else None
+    )
+
+
 class _Page:
     """A chapter's page."""
 
@@ -110,20 +123,27 @@ class _Page:
             "en": [(p.followed or p.hebrew).heading for p in self._pairs],
         }
         anchors = self._anchors()
-        self._render = {
-            side: inline.Renderer(
-                side,
-                chapter_title,
-                {
-                    **anchors,
-                    **{
-                        markup.section_name(h): f"#{i}"
-                        for h, i in zip(headings, self._ids)
-                    },
+        self._hrefs = {
+            side: {
+                **anchors,
+                **{
+                    markup.section_name(h): f"#{i}" for h, i in zip(headings, self._ids)
                 },
-            )
+            }
             for side, headings in by_side.items()
         }
+        self._render = {
+            side: inline.Renderer(
+                side, chapter_title, hrefs, functools.partial(_chapter_href, side)
+            )
+            for side, hrefs in self._hrefs.items()
+        }
+
+    def href(self, side, name):
+        """The address of this page, or of a named place on it, from the edition's folder."""
+        if name and name not in self._hrefs[side]:
+            raise inline.InlineError(f"{self._slug} has no place named {name!r}")
+        return f"{self._slug}.html{self._hrefs[side][name] if name else ''}"
 
     def _anchors(self):
         """Where each named place within a section stands.  That is its row, or, where the
