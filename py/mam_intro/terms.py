@@ -24,7 +24,7 @@ HEBREW = {
     "$geresh": "גרש",
     "$ketiv": "כתיב",
     "$legarmeh": "לגרמיה",
-    "$mapiq": "מפיק",
+    "$mappiq": "מפיק",
     "$maqaf": "מקף",
     "$merkha": "מרכא",
     "$metigah": "מתיגה",
@@ -63,7 +63,8 @@ _ROMANIZED_HERE = {
     # transliteration.
     "$gaya": "gaʿya",
     "$furtive_patax": "pataḥ ganuv",
-    "$mapiq": "mapiq",
+    # Ben's spelling, 2026-12-22 (decision 331-1), which shows the doubled pe.
+    "$mappiq": "mappiq",
     "$metigah": "metigah",
     "$qubuts": "qubuts",
     "$silluq": "silluq",

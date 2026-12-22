@@ -573,7 +573,7 @@ A. {{#lst:ch5|כותרת לרשימה עיקרית לניקוד וטעמים}}
 #{{v|Ecclesiastes 4:10|4:10}} (ל!=שֶׁיִפּ֔וֹל): lacks $dagesh in the י
 #{{v|Ecclesiastes 5:1|5:1}} (ל?=עַֽל־כֵּ֛ן or עַ֥ל־כֵּ֛ן or עַל־כֵּ֛ן*): $gaya and $tevir, $merkha in the word with $tevir, or $tevir alone?
 #{{v|Ecclesiastes 5:4|5:4}} (ל!=מִשֶׁתִּדּ֖וֹר): lacks $dagesh in the ש
-#{{v|Ecclesiastes 5:7|5:7}} (ל!=גָּבֹ֙הַ֙): lacks $mapiq in the ה
+#{{v|Ecclesiastes 5:7|5:7}} (ל!=גָּבֹ֙הַ֙): lacks $mappiq in the ה
 #{{v|Ecclesiastes 5:17|5:17}} (ל!=לֶֽאֶכוֹל־וְ֠לִשְׁתּ֠וֹת): lacks the dots of the $xataf in the א
 #{{v|Ecclesiastes 6:2|6:2}} (ל*=זֶ֥ה הֶ֛בֶל): $merkha and $tevir (instead of $tevir and $tevir)
 #{{v|Ecclesiastes 6:8|6:8}} (ל=מַה־יוֹתֵ֥ר): no $dagesh in the י
@@ -664,7 +664,7 @@ A. {{#lst:ch5|כותרת לרשימה עיקרית לניקוד וטעמים}}
 #{{v|Daniel 3:7|3:7}} (ל!=אֻמַיָּ֣א): lacks $dagesh in the מ
 #{{v|Daniel 3:15|3:15}} (ל!=דֵּ֥י): the ד has $tsere (instead of $xiriq)
 #{{v|Daniel 3:27|3:27}} (ל!=וְסָרְבָּלֵיה֖וֹן): $qamats in the ס
-#{{v|Daniel 3:29|3:29}} (ל?!=אֱלָ֣ה): (lacks $mapiq in the ה?)
+#{{v|Daniel 3:29|3:29}} (ל?!=אֱלָ֣ה): (lacks $mappiq in the ה?)
 #{{v|Daniel 3:31|3:31}} (ל!=אֻמַיָּ֧א): lacks $dagesh in the מ
 #{{v|Daniel 4:4|4:4}} (ל!=חַרְטֻמַיָּא֙): lacks $dagesh in the מ
 #{{v|Daniel 4:5|4:5}} (ל!=בֵּלְטְּשַׁאצַּר֙): $dagesh in the ט
@@ -679,12 +679,12 @@ A. {{#lst:ch5|כותרת לרשימה עיקרית לניקוד וטעמים}}
 #{{v|Daniel 5:19|5:19}} (ל!=אֻמַיָּא֙): lacks $dagesh in the מ
 #{{v|Daniel 5:20|5:20}} (ל?!=הֶעְדִּ֥יוּ): with a $shuruq dot in the ו?
 #{{v|Daniel 5:24|5:24}} (ל!=שְׁלִ֖יַחַ): $patax in the י
-#{{v|Daniel 6:11|6:11}} (ל!=דְּנָֽהּ): a dot ($mapiq?) in the ה
+#{{v|Daniel 6:11|6:11}} (ל!=דְּנָֽהּ): a dot ($mappiq?) in the ה
 #{{v|Daniel 6:13|6:13}} (ל!=אַרְיָותָ֑א): lacks $qamats in the ו
 #{{v|Daniel 6:22|6:22}} (ל?!=דָּנִיֶּ֔אל): the י has $segol?
 #{{v|Daniel 6:26|6:26}} (ל!=אֻמַיָּ֧א): lacks $dagesh in the מ
 #{{v|Daniel 6:27|6:27}} (ל?!=תִתְחַבֵּ֔ל): the ב has $tsere?
-#{{v|Daniel 7:14|7:14}} (ל!=וְלֵ֨ה): lacks the $mapiq dot in the ה
+#{{v|Daniel 7:14|7:14}} (ל!=וְלֵ֨ה): lacks the $mappiq dot in the ה
 #{{v|Daniel 7:14|7:14}} (ל!=אֻמַיָּ֛א): lacks $dagesh in the מ
 #{{v|Daniel 7:18|7:18}} (ל!=עַֽד־עָ֣לְמָ֔א): an unusual $gaya in “עַֽד־”
 #{{v|Daniel 7:19|7:19}} (ל=לְיַצָּבָ֔א): the two dots of the accent $zaqef_qatan (instead of $revia)

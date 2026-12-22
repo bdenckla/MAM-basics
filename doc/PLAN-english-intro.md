@@ -81,6 +81,12 @@ time the same day. His whole message:
    until Ben has read the draft and said to file it. The choices not taken were that Ben tell Avi
    himself, and that the list wait until more chapters are translated.
 
+   **328-11, whether the issue may be filed. Answered later that day: Ben files it himself,** and he
+   has filed it, as [MAM-basics#407](https://github.com/bdenckla/MAM-basics/issues/407). The choice not
+   taken was that a session file it. His whole message:
+
+   > I file it myself; lately I'm liking the workflow where I do whatever editing is needed in the process of creating the issue myself; still sometimes when i'm in a rush I may ask you to "one-shot" file it for me though, I imagine.
+
 Decision 328-8, whether the other chapters may be drafted in the way of Chapter 4, is open. Nobody
 drafts another chapter before Ben answers it.
 
