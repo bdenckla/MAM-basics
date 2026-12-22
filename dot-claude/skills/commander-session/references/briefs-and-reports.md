@@ -49,22 +49,23 @@ section "Task prompts and handoffs" and carries, in this order:
      Ben to pass anything on to a Claude session.
    - **An open decision** is put to Ben once, not carried from report to report.
    - **Release while waiting,** allocation rule 7 in `claude-desktop.md`, in full.
-   - **Context:** past the context threshold (`claude-desktop.md`, "Context") with substantial work
-     left, the child writes its successor's brief as a standalone file in the shared notes folder
-     the app names in each child's prompt and asks Ben in its own session for a fresh session, as
-     the user-wide section "Delegate bounded work when it helps" says, keeping its clones for the
-     successor meanwhile instead of releasing them under rule 7. The successor's brief names the
+   - **Context:** the child does not hand off in the middle of a task to avoid auto-compaction.
+     Past the context threshold (`claude-desktop.md`, "Context"), at a break in its work with a
+     separate piece of work left, it writes its successor's brief as a standalone file in the
+     shared notes folder the app names in each child's prompt, as the user-wide section "Delegate
+     bounded work when it helps" says, keeping its clones for the successor meanwhile instead of
+     releasing them under rule 7. The successor's brief names the
      child, by title and id, as its author; states the task as it now stands; quotes Ben's words to
      the child, copied by script; hands over the child's clones, each with its state when the child
      last checked it and the time of that check; points to a frozen copy, made by script, of any
      report or plan the successor carries on; and copies by script the guard, integration, checks,
      rules and report of the child's own brief, changed only where its work changed them. Its guard
-     expects the child as the only other session in the clone. When Ben says so, the child starts
-     the successor itself as a top-level session with the `top-level-sessions` skill, titled without
-     a number and with a prompt that names the brief's path and quotes none of Ben's words, and
-     stops writing. The child sends the commander nothing: the successor inherits the child's clones
-     and, once its guard passes, tells the commander in one SendMessage that it continues the
-     child's work, naming its brief's path.
+     expects the child as the only other session in the clone. The child then starts the successor
+     itself, without asking Ben, as a top-level session with the `top-level-sessions` skill, titled
+     without a number and with a prompt that names the brief's path and quotes none of Ben's words,
+     and stops writing. The child sends the commander nothing: the successor inherits the child's
+     clones and, once its guard passes, tells the commander in one SendMessage that it continues
+     the child's work, naming its brief's path.
    - **Credentials:** Git and `gh` get no chance to ask for them: `GIT_TERMINAL_PROMPT=0`,
      `GCM_INTERACTIVE=never`, `GIT_SSH_COMMAND=ssh -o BatchMode=yes` and `GH_PROMPT_DISABLED=1`.
    - **Standing rules:** no history rewrite, no force-push, no amend; PowerShell 7, with no `sed`
@@ -182,6 +183,10 @@ section "Task prompts and handoffs" and carries, in this order:
 - **The 50% handoff in every brief.** Ben, 2026-11-22, when the commander asked whether this file's
   brief template should say 50%, as the user-wide instructions do, instead of 70%: "Please
   standardize on 50%".
+- **No hand-off in the middle of a task.** Ben, 2026-12-22, answering whether sessions should go on
+  trying to avoid auto-compaction: "335-1: A stop avoiding it in the middle of a task, and hand off
+  only at a break in the work." The evidence is in MAM-basics'
+  `dot-Codex/user-wide-AGENTS-evidence.md`, "Delegate bounded work when it helps".
 - **A successor's brief is written by the child it continues.** Ben, 2026-12-11, approving the
   recommendations of a session that had found that 31 of the commander's 37 starts in one day
   continued a child's work: "I concur with your recommendations for D1 to D4".
@@ -193,6 +198,9 @@ section "Task prompts and handoffs" and carries, in this order:
   assume that the allocation automatically passes to it, as long as the commander is informed)?" He
   answered T2 on the commander's decision page the same day: "T2A: "Shall a continuation session
   inherit its predecessor's clones and start without the commander's card?" yes"
+- **A child does not ask Ben before it starts its successor.** Ben, 2026-12-22, of the rule that it
+  ask: "Please remove that restriction. With that restriction, it seems to me that sessions are
+  only left with the sub-agent mechanism to manage work autonomously."
 - **One owner for each outward act.** Ben, 2026-10-31, after one child offered to file an issue
   that another child had already drafted: "I'm concerned that we have some cross-session
   responsibility, which could result in double-issue filing or zero-issue filing"

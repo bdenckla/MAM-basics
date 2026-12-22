@@ -350,10 +350,14 @@ the agents separate verified checkouts. A sub-agent never stages or commits anot
 unfinished files.
 
 Sessions have one context threshold, about 80% of the context window (Ben, 2026-12-07). Before
-giving more work to a session that already exists, read how full its context window is: past the
-threshold, the work goes to a fresh session instead. A session that finds itself past the threshold
-with substantial work left does not wait to be told: it writes a standalone handoff and asks for a
-fresh session to continue. A Codex session asks through its commander when it has one.
+giving a new task to a session that already exists, read how full its context window is: past the
+threshold, the task goes to a fresh session instead. A session does not hand off to avoid
+auto-compaction (Ben, 2026-12-22): in the middle of a task it carries on and lets the compaction
+come. Past the threshold, it hands off only at a break in its work, when a separate piece of work
+is left: it writes a standalone handoff for a fresh session to continue from. A Claude session
+starts that fresh session itself, without asking Ben (Ben, 2026-12-22); a Codex session asks for
+it, through its commander when it has one. After a compaction, a session checks Git's status
+before it relies on the summary, and rereads any skill reference it still works from.
 
 ## Final messages begin with one H1 report heading
 
