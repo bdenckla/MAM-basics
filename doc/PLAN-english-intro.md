@@ -164,8 +164,11 @@ The sizes come from a count of unpointed Hebrew words by pattern, and are rough.
    in [in/mam-intro-edition/README.md](../in/mam-intro-edition/README.md), so that no two sessions
    change the parser at once. The page's list of signs, which describes Chapter 4's notation, is part of
    that work. Drafting can begin before it is done, but a page cannot be generated.
-2. **Then the chapters, at the same time.** Each belongs to one session, except that Chapter 2 is long
-   enough for two, each with its own run of sections. Chapter 1 comes last, since Avi is still revising it.
+2. **Then the chapters, at the same time.** Each belongs to one session at a time, except that Chapter 2
+   is long enough for two, each with its own run of sections. Chapter 1 starts with the others, though Avi
+   is still revising it. Ben, 2026-12-22:
+
+   > Don't delay work on chapter 1; we have to just go with what we have and incur the cost of updates as they come in (or batched up)
 3. **An excerpt is brought to today's policies when its chapter takes it in,** by whoever drafts that
    chapter. Its old address then leads to the section, as decision 328-4 says. Chapter 4 is in the
    edition, so `gh-pages/aleppo/missing_sections_nakh.html` is due for this now. So are the renderings of
@@ -176,6 +179,15 @@ The sizes come from a count of unpointed Hebrew words by pattern, and are rough.
 5. **Not in the edition so far:** the abstract, which Wikisource keeps in both languages, and the
    contents page, the technical guides and the manuscript indexes. Nobody has asked Ben whether they
    should join.
+
+**The translation keeps its clones.** Ben, 2026-12-22, of a session that gave its clone up and then asked
+for it back:
+
+> I feel like this translation work should just monopolize one or more clones, if constantly giving up clones and asking for them back is likely to consume a lot of resources such as time and/or tokens.
+>
+> also, if it helps work to proceed in parallel, feel free to create additional clones and/or worktress on the d-drive, which has copious space
+
+So each chapter has a clone or worktree of its own, which passes from one of its sessions to the next.
 
 **What the sessions share.** Each chapter has its own text files and its own small module, and the pages
 and the index's links follow from those files. Sessions still meet in `py/mam_intro/terms.py` and

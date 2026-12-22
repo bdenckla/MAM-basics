@@ -61,11 +61,11 @@ _ABBREVIATIONS = {
     "מ״ש": ("ספר מנחת שי", "Minḥat Shai"),
     "מ״ק-א": (
         "המסורה הקטנה בכתר ארם צובה",
-        "the masorah qetanah of the Aleppo Codex",
+        "the masorah qetannah of the Aleppo Codex",
     ),
     "מ״ק-ל": (
         "המסורה הקטנה בכתב־יד לנינגרד",
-        "the masorah qetanah of the Leningrad Codex",
+        "the masorah qetannah of the Leningrad Codex",
     ),
     "מ״ג-ל": (
         "המסורה הגדולה בכתב־יד לנינגרד",
