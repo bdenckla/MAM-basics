@@ -100,6 +100,40 @@ So the English shortens a reference where the Hebrew does, and as much:
 Leaving the book out, and not only abbreviating it, is Claude's understanding of "analogous". Ben has
 yet to see it on the page.
 
+## Wording that recurs in the introduction
+
+Ben gave three corrections on 2026-12-22, in a session that was no longer working on the chapter and
+relayed them. Each holds for every chapter of the introduction.
+
+**הכתר is "the Aleppo Codex".** Ben:
+
+> הכתר should not be translated as (lowercase) "the codex"; IMO it should be The Crown or The Aleppo Codex
+
+He left the choice between the two names open. The English has "the Aleppo Codex", which already stood
+for כתר ארם צובה throughout Chapter 4. "The Crown" would be a second name for the same manuscript, and
+close to the Jerusalem Crown, an edition that the chapter also names. Where a sentence would repeat the
+name too often, "it" or "its" may serve, but not "the codex".
+
+**תיבה is usually "word".** Ben:
+
+> תיבה: often "word" is fine, without worrying about whether an atom or a chanted word is meant
+
+So "word" is the usual English, even where an atom of a maqaf compound is meant, as in "$maqaf after a
+word with a conjunctive". This is an exception, for this translation only, to the `hebrew-prose` skill's
+rule to name the unit. Write "chanted word" only where "word" would point the reader at the wrong one.
+Chapter 4 has two such places, both in its list of Ecclesiastes: 2:1, where the second chanted word of
+לכה־נא אנסכה is the third atom, and 4:8, where the first chanted word is the whole of גם־זה.
+
+**תיבה מורכבת is "a compound word".** Ben:
+
+> תיבה מורכבת: I think "compound" is better (or at least is our standard) rather than "composite" (we're talking about a maqaf compound, right?
+
+Not quite a maqaf compound. Chapter 4 says תיבה מורכבת of the name at Zechariah 7:2, which MAM has as one
+atom, שראצר, and ל as two joined by maqaf. The word has two parts, whichever way it is written. So write
+"a compound word", and not "a maqaf compound", which would describe the spelling that MAM does not
+adopt. Likewise, שמות מורכבים are "compound names". The title of Yosef Ofer's article in *Textus* 21
+keeps his own "Composite Words".
+
 ## Existing translations are kept up to date with the policy
 
 Ben, 2026-12-22, of converting the excerpts already on the site:

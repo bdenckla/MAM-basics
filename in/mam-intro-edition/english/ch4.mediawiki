@@ -43,14 +43,14 @@ Note: in the places in the Prophets and Writings missing from the Aleppo Codex, 
 
 10. Ezra (all of it): <section begin="הכל חסר בעזרא"/>'''The [[מקרא על פי המסורה/כתובים#ספר עזרא|book of Ezra]] is missing entirely from the Aleppo Codex (it is among the lost books at the end of the Writings).'''<section end="הכל חסר בעזרא"/>
 
-==The scribal tradition in the Prophets and Writings: the text of the letters and atoms==
-{{follows|id=letters-and-atoms|revision=3108506|date=2026-12-15}}
+==The scribal tradition in the Prophets and Writings: the text of the letters and words==
+{{follows|id=letters-and-words|revision=3108506|date=2026-12-15}}
 
 ===The relative accuracy of the manuscripts in spelling===
 {{follows|id=accuracy-of-spelling|revision=3108506|date=2026-12-15}}
 {{under construction}}
 
-The method of establishing the spelling in the books of the Prophets and Writings, in the places missing from the Aleppo Codex, is a direct continuation of [[ויקיטקסט:מבוא למקרא על פי המסורה/פרק ג#מסורת הסופרים בתורה: נוסח האותיות והתיבות|the method that we used in the Torah]]: the spelling is decided according to the Masorah and the majority of the Tiberian manuscripts.<ref>The proofreading of the books of the Prophets and Writings in our edition, in the places missing from the Aleppo Codex, began as a direct continuation of the preparation of the text of the Torah. The first step came from the wish to offer an accurate and freely available text of the '''Five Scrolls''' in addition to the five books of the Torah. (Most of the text of the scrolls, like that of the Torah itself, is missing from the Aleppo Codex.) Later the aim grew, and we wished to offer '''all the rest of the text missing from the Aleppo Codex''' as well: the few leaves missing from the books of Kings, Jeremiah, the Twelve and Psalms, and the two books missing entirely at the end of the Writings (in addition to the scrolls), namely Daniel and Ezra. In the original version, now out of date, all the text of '''one book''' was shown on '''one page''', whether only a few leaves, holding several chapters, are missing from the Aleppo Codex (Kings, Jeremiah, the Twelve, Psalms) or the whole book is (Ecclesiastes, Lamentations, Esther, Daniel, Ezra). The title of the original version was '''[[משתמש:Dovi/תורה על פי המסורה|Torah according to the Masorah]]'''. Later, all the material was divided into '''separate chapters''' and copied into the second version, under the title '''[[משתמש:Dovi/נביאים וכתובים על פי המסורה|Prophets and Writings according to the Masorah]]'''. The copying of the chapters into the second version was finished on 2 Ḥeshvan 5773 (18 October 2012). The original, out-of-date pages in '''[[משתמש:Dovi/תורה על פי המסורה|Torah according to the Masorah]]''' and in '''[[משתמש:Dovi/נביאים וכתובים על פי המסורה|Prophets and Writings according to the Masorah]]''' still exist but are not updated. We kept them so that there will be a full record of the project’s development. Any further development will be found '''only''' in the up-to-date pages, which are now in '''[[מקרא על פי המסורה#ראש|Miqra according to the Masorah]]'''.</ref> The method of local documentation (on the editing pages of the chapters) is also the same as in the Torah.<ref>One technical detail about the documentation of the books of the Prophets and Writings should be noted, though: in the books that are missing only '''in part''', '''whole chapters''' were always proofread. For example, three leaves of the book of Kings are missing. They held about 5 chapters, in part or entirely, namely 2 Kgs. 14–18. The missing part begins in the middle of chapter 14 and ends in the middle of chapter 18, so that the beginning of chapter 14 and the end of chapter 18 are still extant in the Aleppo Codex. In this case and in others like it, our edition has '''full double documentation''', of כתי"א and כתי"ל together, before the missing part and after it. The double documentation gives all the differences between the two manuscripts (including $gaya marks). The documentation of the text also marks exactly the places where the Aleppo Codex is missing and the places where it is extant (by tagging the first atom that is missing, and the first atom that is extant after the missing part). There is also double documentation at the beginning of the Five Scrolls, up to the place from which the Aleppo Codex is missing (that is, in the whole scroll of Ruth and at the beginning of the Song of Songs). The same is true of the end of the Torah, where the Aleppo Codex is extant from the middle of the weekly portion “Ki Tavo” onward.</ref>
+The method of establishing the spelling in the books of the Prophets and Writings, in the places missing from the Aleppo Codex, is a direct continuation of [[ויקיטקסט:מבוא למקרא על פי המסורה/פרק ג#מסורת הסופרים בתורה: נוסח האותיות והתיבות|the method that we used in the Torah]]: the spelling is decided according to the Masorah and the majority of the Tiberian manuscripts.<ref>The proofreading of the books of the Prophets and Writings in our edition, in the places missing from the Aleppo Codex, began as a direct continuation of the preparation of the text of the Torah. The first step came from the wish to offer an accurate and freely available text of the '''Five Scrolls''' in addition to the five books of the Torah. (Most of the text of the scrolls, like that of the Torah itself, is missing from the Aleppo Codex.) Later the aim grew, and we wished to offer '''all the rest of the text missing from the Aleppo Codex''' as well: the few leaves missing from the books of Kings, Jeremiah, the Twelve and Psalms, and the two books missing entirely at the end of the Writings (in addition to the scrolls), namely Daniel and Ezra. In the original version, now out of date, all the text of '''one book''' was shown on '''one page''', whether only a few leaves, holding several chapters, are missing from the Aleppo Codex (Kings, Jeremiah, the Twelve, Psalms) or the whole book is (Ecclesiastes, Lamentations, Esther, Daniel, Ezra). The title of the original version was '''[[משתמש:Dovi/תורה על פי המסורה|Torah according to the Masorah]]'''. Later, all the material was divided into '''separate chapters''' and copied into the second version, under the title '''[[משתמש:Dovi/נביאים וכתובים על פי המסורה|Prophets and Writings according to the Masorah]]'''. The copying of the chapters into the second version was finished on 2 Ḥeshvan 5773 (18 October 2012). The original, out-of-date pages in '''[[משתמש:Dovi/תורה על פי המסורה|Torah according to the Masorah]]''' and in '''[[משתמש:Dovi/נביאים וכתובים על פי המסורה|Prophets and Writings according to the Masorah]]''' still exist but are not updated. We kept them so that there will be a full record of the project’s development. Any further development will be found '''only''' in the up-to-date pages, which are now in '''[[מקרא על פי המסורה#ראש|Miqra according to the Masorah]]'''.</ref> The method of local documentation (on the editing pages of the chapters) is also the same as in the Torah.<ref>One technical detail about the documentation of the books of the Prophets and Writings should be noted, though: in the books that are missing only '''in part''', '''whole chapters''' were always proofread. For example, three leaves of the book of Kings are missing. They held about 5 chapters, in part or entirely, namely 2 Kgs. 14–18. The missing part begins in the middle of chapter 14 and ends in the middle of chapter 18, so that the beginning of chapter 14 and the end of chapter 18 are still extant in the Aleppo Codex. In this case and in others like it, our edition has '''full double documentation''', of כתי"א and כתי"ל together, before the missing part and after it. The double documentation gives all the differences between the two manuscripts (including $gaya marks). The documentation of the text also marks exactly the places where the Aleppo Codex is missing and the places where it is extant (by tagging the first word that is missing, and the first word that is extant after the missing part). There is also double documentation at the beginning of the Five Scrolls, up to the place from which the Aleppo Codex is missing (that is, in the whole scroll of Ruth and at the beginning of the Song of Songs). The same is true of the end of the Torah, where the Aleppo Codex is extant from the middle of the weekly portion “Ki Tavo” onward.</ref>
 
 There is, however, one important difference between the method here and the method in the Torah. In the Torah, Rabbi Breuer proved that the Yemenite text is absolutely identical to the text of the Masorah. That is, the Yemenite text made it possible to reach a final decision on every letter in the Torah, including the letters on which there is conflicting evidence or on which the Masorah is divided. This possibility does not exist in the books of the Prophets and Writings, and so there remain a few letters for which it was necessary to use judgment, without absolute proof.
 
@@ -98,9 +98,9 @@ For this reason our edition has many notes on the text, wherever there is any do
 {{follows|id=unusual-letters|revision=3108506|date=2026-12-15}}
 {{under construction}}
 
-'''The spelling in כתי"ל:''' this section gives the atoms in כתי"ל whose spelling is worth noting. The first item in each line of the list is the spelling that agrees with the Masorah and appears in our edition, and it is followed by an asterisk (*). The second item is another spelling, which was rejected in our edition—usually the spelling of כתי"ל—and it is followed by an exclamation mark (!) where the spelling in כתי"ל contradicts the Masoretic notes in כתי"ל itself.
+'''The spelling in כתי"ל:''' this section gives the words in כתי"ל whose spelling is worth noting. The first item in each line of the list is the spelling that agrees with the Masorah and appears in our edition, and it is followed by an asterisk (*). The second item is another spelling, which was rejected in our edition—usually the spelling of כתי"ל—and it is followed by an exclamation mark (!) where the spelling in כתי"ל contradicts the Masoretic notes in כתי"ל itself.
 
-This list includes all the places where the spelling in כתי"ל differs from our edition, and also all the atoms for which the decision on the spelling that agrees with the Masorah is not unambiguous (even if in the end we accepted the text of כתי"ל). The items of this second kind <span style="background-color: orange">are marked with an orange background</span>, and after them there is a reference to the '''[[#ספקות והכרעות קשות בקביעת נוסח האותיות והתיבות|list of doubts in the text of the letters and atoms]]'''.
+This list includes all the places where the spelling in כתי"ל differs from our edition, and also all the words for which the decision on the spelling that agrees with the Masorah is not unambiguous (even if in the end we accepted the text of כתי"ל). The items of this second kind <span style="background-color: orange">are marked with an orange background</span>, and after them there is a reference to the '''[[#ספקות והכרעות קשות בקביעת נוסח האותיות והתיבות|list of doubts in the text of the letters and words]]'''.
 
 '''Kings (one missing section):'''
 #{{v|2 Kings 15:15|2 Kgs. 15:15}}: [כְּתוּבִ֗ים]* / ל=[כְּתֻבִ֗ים]!
@@ -119,7 +119,7 @@ This list includes all the places where the spelling in כתי"ל differs from o
 #{{v|Zechariah 1:17}}: [תְּפוּצֶ֥נָה]* / ל=[תְּפוּצֶ֥ינָה]!
 #{{v|Zechariah 5:8}}: [הָעוֹפֶ֖רֶת]* / ל=[הָעֹפֶ֖רֶת]!
 #{{v|Zechariah 6:5}}: [רוּח֣וֹת]* / ל=[רֻח֣וֹת]!
-#<span style="background-color: orange">{{v|Zechariah 7:2}} (a composite word): [שַׂרְאֶ֕צֶר]* / ל=[שַׂר־אֶ֕צֶר]</span> ([[#ספקות והכרעות קשות בקביעת נוסח האותיות והתיבות|see the list of doubts]])
+#<span style="background-color: orange">{{v|Zechariah 7:2}} (a compound word): [שַׂרְאֶ֕צֶר]* / ל=[שַׂר־אֶ֕צֶר]</span> ([[#ספקות והכרעות קשות בקביעת נוסח האותיות והתיבות|see the list of doubts]])
 #{{v|Zechariah 8:21}}: [יוֹשְׁבֵי֩]* / ל=[יֹשְׁבֵי֩]!
 #<span style="background-color: orange">{{v|Zechariah 9:15}}: ל=[כְּזָוִיּ֖וֹת]* / [כְּזָוִיֹּ֖ת]</span> ([[#ספקות והכרעות קשות בקביעת נוסח האותיות והתיבות|see the list of doubts]])
 
@@ -137,7 +137,7 @@ This list includes all the places where the spelling in כתי"ל differs from o
 #<span style="background-color: orange">{{v|Song of Songs 8:13|8:13}}: [הַשְׁמִיעִֽנִי]* / ל=[הַשְׁמִיעִֽינִי]</span> ([[#ספקות והכרעות קשות בקביעת נוסח האותיות והתיבות|see the list of doubts]])
 
 '''Ecclesiastes (missing entirely):'''
-#{{v|Ecclesiastes 1:17|1:17}}: [הוֹלֵלֹ֖ת]* / ל=[הוֹלֵל֖וֹת]!<ref>The spelling of כתי"ל for this atom is given in Breuer’s lists as the same as that of most of the manuscripts, apparently by mistake. See the documentation of the text on this atom.</ref> / the printed tradition=[הֹֽלֵל֖וֹת]
+#{{v|Ecclesiastes 1:17|1:17}}: [הוֹלֵלֹ֖ת]* / ל=[הוֹלֵל֖וֹת]!<ref>The spelling of כתי"ל for this word is given in Breuer’s lists as the same as that of most of the manuscripts, apparently by mistake. See the documentation of the text on this word.</ref> / the printed tradition=[הֹֽלֵל֖וֹת]
 #{{v|Ecclesiastes 2:8|2:8}}: [וְתַעֲנֻג֛וֹת]* / ל=[וְתַעֲנוּגֹ֛ת]!
 #{{v|Ecclesiastes 2:15|2:15}}: [יֹתֵ֑ר]* / ל=[יוֹתֵ֑ר]!
 #{{v|Ecclesiastes 2:26|2:26}}: [לֶאֱסֹ֣ף] / ל=[לֶאֱס֣וֹף]
@@ -302,7 +302,7 @@ This list includes all the places where the spelling in כתי"ל differs from o
 #{{v|Nehemiah 13:5}}: [וְהַשּׁוֹעֲרִ֑ים]* / ל=[וְהַשֹּׁעֲרִ֑ים]!
 #{{v|Nehemiah 13:16}}: [וּמוֹכְרִ֧ים]* / ל=[וּמֹכְרִ֧ים]
 
-===Doubts and hard decisions in establishing the text of the letters and atoms===
+===Doubts and hard decisions in establishing the text of the letters and words===
 {{follows|id=doubts|revision=3108506|date=2026-12-15}}
 
 {{under construction}}
@@ -313,9 +313,9 @@ This list includes all the places where the spelling in כתי"ל differs from o
 *If two manuscripts have an unusual spelling,<ref name="different unusual spellings">Even if the manuscripts’ unusual spellings differ from each other.</ref> but the Masoretic notes give '''no''' clear and unambiguous decision, we included it in the list.
 *If three or more manuscripts have an unusual spelling,<ref name="different unusual spellings"/> we included it in the list even if the Masoretic notes give an unambiguous decision.
 
-'''Doubts and hard decisions in establishing the text of the letters and atoms:'''
+'''Doubts and hard decisions in establishing the text of the letters and words:'''
 #'''{{v|Jeremiah 31:27}}:''' ל=[וְלִנְט֖וֹעַ] / [וְלִנְטֹ֖עַ]*
-#'''{{v|Zechariah 7:2}}:''' ל=[שַׂר־אֶ֕צֶר] / [שַׂרְאֶ֕צֶר]* (a composite word)
+#'''{{v|Zechariah 7:2}}:''' ל=[שַׂר־אֶ֕צֶר] / [שַׂרְאֶ֕צֶר]* (a compound word)
 #'''{{v|Zechariah 9:15}}:''' ל=[כְּזָוִיּ֖וֹת]* / [כְּזָוִיֹּ֖ת]
 #'''{{v|Song of Songs 4:3}}:''' ל=[שִׂפְתֹתַ֔יִךְ] / [שִׂפְתוֹתַ֔יִךְ]*
 #'''{{v|Song of Songs 4:3}}:''' ל=[וּמִדְבָּרֵ֖יךְ] / [וּמִדְבָּרֵ֖ךְ]*
@@ -336,20 +336,20 @@ This list includes all the places where the spelling in כתי"ל differs from o
 ===The Masorah quires of the Aleppo Codex===
 {{follows|id=masorah-quires|revision=3108506|date=2026-12-15}}
 
-Besides the text of the Bible and the Masoretic notes on it, the Aleppo Codex also had quires of Masorah, which were bound with it at its beginning and at its end. Seven leaves of Masorah came before the Torah, and twenty leaves at the end of the books of the Writings (after Daniel and Ezra). Important dedications were also added on the leaves of Masorah. The last leaves had illustrations in colors and in gold. There is evidence that the quires were part of the codex from the 11th century at the latest. But, most unfortunately, all the Masorah leaves of the codex were lost, together with most of the Torah at the beginning of the codex and with the books at the end of the Writings, which were in its last part.
+Besides the text of the Bible and the Masoretic notes on it, the Aleppo Codex also had quires of Masorah, which were bound with it at its beginning and at its end. Seven leaves of Masorah came before the Torah, and twenty leaves at the end of the books of the Writings (after Daniel and Ezra). Important dedications were also added on the leaves of Masorah. The last leaves had illustrations in colors and in gold. There is evidence that the quires were part of the Aleppo Codex from the 11th century at the latest. But, most unfortunately, all the Masorah leaves of the Aleppo Codex were lost, together with most of the Torah, at its beginning, and with the books at the end of the Writings, which were in its last part.
 
-Most of the information that we have about the Masorah quires that were bound with the Aleppo Codex was published in various articles by Yosef Ofer.<ref>There is a detailed description of the Masorah quires in [http://www.daat.ac.il/daat/vl/tohen.asp?id=277 “The Aleppo Codex in the Light of M. D. Cassuto’s Notes”], ''Sefunot'', new series, volume 4 (19), 1989, pp. 277–344. There is a copy and a full analysis of two sections from the Masorah quires, along with much information on the extant copies of them, in two articles: “A Masoretic Note in the Aleppo Codex Concerning the Composite Words”, ''Textus'' 21, pp. 209–233 (on whether the composite names in the Bible are spelled as one atom or as two); and “The Masorah Quires of the Aleppo Codex, from a Copy in the Archive of Isaac Seligman Baer”, ''Studies in Bible and Exegesis'' 7 (Bar-Ilan, 2005), pp. 137–162 (on the spelling of words in Biblical Aramaic with a final א or a final ה).</ref> Over the generations, copies and detailed descriptions of them were written, and Ofer had the good fortune to discover the complete copy made by Seligman Baer (Isaac Baer).<ref>Baer’s archive is in the Günzburg collection in Moscow (MS Moscow 1550). It is on film number F 48538 at the Institute of Microfilmed Hebrew Manuscripts, in the National Library in Jerusalem.</ref> From this copy and from the rest of the evidence, the contents of the Masorah leaves can be reconstructed almost in full. According to Ofer’s research, though, there is room to doubt that the Masoretic material in the quires was really written by Aaron ben Asher, both because of certain details in its contents that do not reflect the text of the Aleppo Codex and because of external signs (such as evidence of how the quires were bound). Even so, it is clear that the quires are a work of the Tiberian Masoretes. They are very close in place and time to the codex itself, and they were even an essential part of it for about a thousand years.
+Most of the information that we have about the Masorah quires that were bound with the Aleppo Codex was published in various articles by Yosef Ofer.<ref>There is a detailed description of the Masorah quires in [http://www.daat.ac.il/daat/vl/tohen.asp?id=277 “The Aleppo Codex in the Light of M. D. Cassuto’s Notes”], ''Sefunot'', new series, volume 4 (19), 1989, pp. 277–344. There is a copy and a full analysis of two sections from the Masorah quires, along with much information on the extant copies of them, in two articles: “A Masoretic Note in the Aleppo Codex Concerning the Composite Words”, ''Textus'' 21, pp. 209–233 (on whether the compound names in the Bible are spelled as one word or as two); and “The Masorah Quires of the Aleppo Codex, from a Copy in the Archive of Isaac Seligman Baer”, ''Studies in Bible and Exegesis'' 7 (Bar-Ilan, 2005), pp. 137–162 (on the spelling of words in Biblical Aramaic with a final א or a final ה).</ref> Over the generations, copies and detailed descriptions of them were written, and Ofer had the good fortune to discover the complete copy made by Seligman Baer (Isaac Baer).<ref>Baer’s archive is in the Günzburg collection in Moscow (MS Moscow 1550). It is on film number F 48538 at the Institute of Microfilmed Hebrew Manuscripts, in the National Library in Jerusalem.</ref> From this copy and from the rest of the evidence, the contents of the Masorah leaves can be reconstructed almost in full. According to Ofer’s research, though, there is room to doubt that the Masoretic material in the quires was really written by Aaron ben Asher, both because of certain details in its contents that do not reflect the text of the Aleppo Codex and because of external signs (such as evidence of how the quires were bound). Even so, it is clear that the quires are a work of the Tiberian Masoretes. They are very close in place and time to the Aleppo Codex itself, and they were even an essential part of it for about a thousand years.
 
-The Masorah lists in the quires also have information that can shed light on certain doubts about the text of the Aleppo Codex in its missing parts. Ofer analyzed information of this kind in the section on the spelling of words in Biblical Aramaic, and it is relevant to establishing the text of the books of Daniel and Ezra (which were at the end of the codex, and are missing today). Here are the three places where Masoretic evidence in the quires that were in the codex helps to establish the text (for complete information on all the data for each place, see the documentation of the text on the editing pages):<ref>According to Ofer’s conclusions, “The Masorah Quires”, p. 160.</ref>
+The Masorah lists in the quires also have information that can shed light on certain doubts about the text of the Aleppo Codex in its missing parts. Ofer analyzed information of this kind in the section on the spelling of words in Biblical Aramaic, and it is relevant to establishing the text of the books of Daniel and Ezra (which were at the end of the Aleppo Codex, and are missing today). Here are the three places where Masoretic evidence in the quires that were in the Aleppo Codex helps to establish the text (for complete information on all the data for each place, see the documentation of the text on the editing pages):<ref>According to Ofer’s conclusions, “The Masorah Quires”, p. 160.</ref>
 *{{v|Daniel 6:6}}: ל=[עִלָּ֑א] / [עִלָּ֑ה]*
 *{{v|Daniel 6:8}}: ל=[יִבְעֵ֣ה] / [יִבְעֵ֣א]*
 *{{v|Daniel 7:21}}: ל=[עָבְדָ֥ה]* / [עָבְדָ֥א]
 
-Besides their use in establishing the text in certain places, the Masorah quires, which were an inseparable part of the codex for almost the whole of its existence, also have great historical and cultural value. The Masoretic enterprise of the sages of Tiberias is one of the spiritual treasures of the people of Israel, and all the more so are thousand-year-old Masorah quires that were part of the Aleppo Codex and in time were even attributed to Aaron ben Asher himself. Ofer shows in his articles that now, on the basis of the extant evidence and despite certain defects, “the text of the Masorah quires that were joined to the most important manuscript of the Bible from the school of the Masoretes” has already been “revealed ... in full”.<ref>Ofer, “The Masorah Quires”, p. 161.</ref> He also mentions a complete first-hand copy, written for Abraham Firkovich (Baer’s copy is only a copy of it), which may still exist in the Firkovich collection.<ref>The Firkovich collection is now in the National Library of Russia, in the city of Saint Petersburg. Ofer commented: “The original copy (the Aleppo copy) may yet be found in the Firkovich collection, and may resolve some of the doubts that are presented here. But locating the manuscript in the Firkovich collections, and all the more so establishing for certain that it is not there, are not easy tasks” (Ofer, ibid., p. 141, note 13).</ref> It is important to make the effort to locate it, if it exists at all, and then to publish an annotated edition of the quires in full, on the basis of all the extant evidence, exactly as Firkovich himself wished:
+Besides their use in establishing the text in certain places, the Masorah quires, which were an inseparable part of the Aleppo Codex for almost the whole of its existence, also have great historical and cultural value. The Masoretic enterprise of the sages of Tiberias is one of the spiritual treasures of the people of Israel, and all the more so are thousand-year-old Masorah quires that were part of the Aleppo Codex and in time were even attributed to Aaron ben Asher himself. Ofer shows in his articles that now, on the basis of the extant evidence and despite certain defects, “the text of the Masorah quires that were joined to the most important manuscript of the Bible from the school of the Masoretes” has already been “revealed ... in full”.<ref>Ofer, “The Masorah Quires”, p. 161.</ref> He also mentions a complete first-hand copy, written for Abraham Firkovich (Baer’s copy is only a copy of it), which may still exist in the Firkovich collection.<ref>The Firkovich collection is now in the National Library of Russia, in the city of Saint Petersburg. Ofer commented: “The original copy (the Aleppo copy) may yet be found in the Firkovich collection, and may resolve some of the doubts that are presented here. But locating the manuscript in the Firkovich collections, and all the more so establishing for certain that it is not there, are not easy tasks” (Ofer, ibid., p. 141, note 13).</ref> It is important to make the effort to locate it, if it exists at all, and then to publish an annotated edition of the quires in full, on the basis of all the extant evidence, exactly as Firkovich himself wished:
 
 :And although for all his efforts he did not succeed in seeing this Bible with his own eyes, yet by spending money freely and by great exertion he had all that is written before it and after it copied for him. And I saw it all in the house of my friend, this scholar, and it is by R. Aaron ben Asher. And he [Firkovich], in his great goodness to the public, will strive to print it and to spread it in Israel with a sufficient commentary, as the good hand of God is upon him. For these things are hard to understand, in the way of the early ones, {{emended|who|The source has אתר, and it should be אשר.}} hid them in riddles and concealed them in hints.<ref>From the words of Jacob Saphir, ''Even Sapir'', volume 1 (Lyck, 1866), page 12b, note 1; quoted in Ofer, “The Masorah Quires”, p. 140.</ref>
 
-Such an effort should be seen as a finer fulfillment of a commandment, as part of supplying what is missing from the codex, and also as a way to open the treasures of the Masorah to the public.
+Such an effort should be seen as a finer fulfillment of a commandment, as part of supplying what is missing from the Aleppo Codex, and also as a way to open the treasures of the Masorah to the public.
 
 ==The scribal tradition in the Prophets and Writings: the division into parashot==
 {{follows|id=parashot|revision=3108506|date=2026-12-15}}
@@ -357,9 +357,9 @@ Such an effort should be seen as a finer fulfillment of a commandment, as part o
 
 In the Tiberian Masorah, the spaces of the $petuxah and $setumah parashot were not fixed exactly and authoritatively, as we saw '''[[ויקיטקסט:מבוא למקרא על פי המסורה/פרק ג#מסורת הסופרים בתורה: חלוקת הפרשות|in the previous chapter]]'''. In the end, Maimonides fixed the parashot in the Torah according to the Aleppo Codex, and since then his ruling has led to an almost perfect uniformity in the division into parashot in Torah scrolls. But over the generations there was no such ruling on the division into parashot in the books of the Prophets and Writings (apart from attempts at a ruling on the scroll of Esther, which were not accepted by all the communities of Israel). Only in the 19th century was there an attempt to fix all the $parashah spaces in the Prophets and Writings according to the Aleppo Codex, and this attempt influenced the writing of the books of the Prophets and Writings on parchment scrolls in some synagogues (for the public reading of the haftarah and the Five Scrolls). In our own day, several editions of the Bible have appeared that are based on this division into parashot, among them Breuer’s editions (beginning with the Ḥorev edition), Mikra’ot Gedolot Haketer (in print and in the [https://www.mgketer.org/ online edition]), the Simanim edition (from Feldheim), and the digital edition of [https://mechon-mamre.org/c/ct/c0.htm Mechon Mamre].
 
-The $petuxah and $setumah parashot in the Prophets and Writings in our edition, even in the places missing from the Aleppo Codex, follow the text of the Aleppo Codex according to the testimony of Yehoshua Kimchi. Kimchi traveled to Aleppo in the 19th century, on a mission from the rabbis of Jerusalem, to check many details in the codex, and especially all its $parashah spaces. He documented the $petuxah and $setumah parashot in the codex in notes that he wrote in [https://archive.org/details/YellinTanakh/mode/1up the Tanakh of Rabbi Shalom Shachna Yellin]. For the full data and a detailed analysis of this testimony, see Yosef Ofer, [http://www.daat.ac.il/daat/vl/tohen.asp?id=277 “The Aleppo Codex and the Tanakh of Rabbi Shalom Shachna Yellin”].<ref>See also the summary of the information on the division into $petuxah and $setumah parashot in the Aleppo Codex, which is [[:w:en:Parashah|here]] (in English).</ref>
+The $petuxah and $setumah parashot in the Prophets and Writings in our edition, even in the places missing from the Aleppo Codex, follow the text of the Aleppo Codex according to the testimony of Yehoshua Kimchi. Kimchi traveled to Aleppo in the 19th century, on a mission from the rabbis of Jerusalem, to check many details in the Aleppo Codex, and especially all its $parashah spaces. He documented its $petuxah and $setumah parashot in notes that he wrote in [https://archive.org/details/YellinTanakh/mode/1up the Tanakh of Rabbi Shalom Shachna Yellin]. For the full data and a detailed analysis of this testimony, see Yosef Ofer, [http://www.daat.ac.il/daat/vl/tohen.asp?id=277 “The Aleppo Codex and the Tanakh of Rabbi Shalom Shachna Yellin”].<ref>See also the summary of the information on the division into $petuxah and $setumah parashot in the Aleppo Codex, which is [[:w:en:Parashah|here]] (in English).</ref>
 
-Kimchi’s list is not entirely free of errors, as can be seen by comparing it to the codex in the places where the codex is extant,<ref>For details, see Ofer’s article, pp. 311–312 and 329–331.</ref> and so there are a few places where the editor must use judgment. The following list gives all the places where there is any doubt about the division into parashot that the Aleppo Codex had. In rare cases we also noted significant features of the division into parashot in כתי"ל.
+Kimchi’s list is not entirely free of errors, as can be seen by a comparison with the Aleppo Codex in the places where it is extant,<ref>For details, see Ofer’s article, pp. 311–312 and 329–331.</ref> and so there are a few places where the editor must use judgment. The following list gives all the places where there is any doubt about the division into parashot that the Aleppo Codex had. In rare cases we also noted significant features of the division into parashot in כתי"ל.
 
 '''Kings:'''
 #At the verse “אָ֣ז יַכֶּֽה־מְ֠נַחֵ֠ם...” ({{v|2 Kings 15:16|2 Kgs. 15:16}}) there is no $parashah in our edition.
@@ -383,7 +383,7 @@ See the '''[[ויקיטקסט:מבוא למקרא על פי המסורה/פרק 
 |colspan=8|{{large|{{u|'''Special notes on the scroll of Esther'''}}}}<br>The differences among the scrolls in the traditions of Yemen, Sepharad and Ashkenaz, and between the scrolls and the Aleppo Codex
 |-
 !Verse
-!Atom or context
+!Word or context
 !Aleppo Codex<ref>According to testimony or parallels.</ref>
 !Yemenite scrolls
 !Sephardic scrolls
@@ -438,14 +438,14 @@ F. For similar lists for the books and parts of books that are '''extant in the 
 
 {{#lst:ch4|חלק חסר במלכים}} For information on most of the book, which is extant in the Aleppo Codex, see '''[[ויקיטקסט:מבוא למקרא על פי המסורה/פרק ה#ספר מלכים (חוץ מהקטע החסר בכתר)|here]].'''
 
-A. {{#lst:ch5|כותרת לרשימה עיקרית לניקוד וטעמים}}<ref>At {{v|2 Kings 17:31|2 Kgs. 17:31}} Breuer noted “וְהַסְפַרְוִ֗ים (ל)”, but it is not clear why he noted this atom.</ref>
+A. {{#lst:ch5|כותרת לרשימה עיקרית לניקוד וטעמים}}<ref>At {{v|2 Kings 17:31|2 Kgs. 17:31}} Breuer noted “וְהַסְפַרְוִ֗ים (ל)”, but it is not clear why he noted this word.</ref>
 #{{v|2 Kings 15:10|2 Kgs. 15:10}} (ל!=קָֽבָלְ־עָ֖ם): the ל has $shewa and is followed by $maqaf
 #{{v|2 Kings 15:13|2 Kgs. 15:13}} (ל=לְעֻזִיָּ֖ה): lacks $dagesh in the ז
 #{{v|2 Kings 15:30|2 Kgs. 15:30}} (ל=בֶּן־עֻזִיָּֽה): lacks $dagesh in the ז
 #{{v|2 Kings 15:32|2 Kgs. 15:32}} (ל=בֶּן־עֻזִיָּ֖הוּ): lacks $dagesh in the ז
 #{{v|2 Kings 15:34|2 Kgs. 15:34}} (ל=עֻזִיָּ֥הוּ): lacks $dagesh in the ז
 #{{v|2 Kings 16:6|2 Kgs. 16:6}} (ל=אֶת־הַיְהוּדִ֖ים): lacks $dagesh in the first י<ref>In Breuer’s list in the Jerusalem Crown, the verse is given by mistake as “15:6”.</ref>
-#{{v|2 Kings 17:13|2 Kgs. 17:13}} (ל*=שֻׁ֜֠בוּ): $geresh and $telisha_gedolah at the start of the atom, as is the practice of the Aleppo Codex
+#{{v|2 Kings 17:13|2 Kgs. 17:13}} (ל*=שֻׁ֜֠בוּ): $geresh and $telisha_gedolah at the start of the word, as is the practice of the Aleppo Codex
 #{{v|2 Kings 17:15|2 Kgs. 17:15}} (ל?!=וַיֵּ֨לְכוּ): (lacks the accent $azla [$geresh] on the כ?)<ref name="not in Breuer"/>
 #{{v|2 Kings 17:21|2 Kgs. 17:21}} (ל!=וְהֶחֱטֵיאָ֖ם): the ט has $tsere
 #{{v|2 Kings 17:24|2 Kgs. 17:24}} (ל*=וּ֠מִכּ֠וּתָה): the accent is doubled in the manuscript
@@ -492,8 +492,8 @@ A. {{#lst:ch5|כותרת לרשימה עיקרית לניקוד וטעמים}}
 #{{v|Jonah 3:10}} (ל?!=אֶֽת־מַ֣עֲשֵׂיהֶ֔ם): $gaya on the א?<ref name="not in Breuer"/>
 #{{v|Micah 1:14}} (ל=לְמַלְכֵ֥י): with the accent $merkha instead of $tipexa
 #{{v|Micah 1:15}} (ל!=עַד־עֲדֻּֿלָּ֥ם): $dagesh in the second ד, despite the $rafeh sign<ref name="not in Breuer"/>
-#{{v|Micah 3:3}} (ל=וּפָרְשׂוּ֙): no light $gaya in the chanted word with $pashta
-#{{v|Micah 3:5}} (ל=וַאֲשֶׁר֙): no light $gaya in the chanted word with $pashta
+#{{v|Micah 3:3}} (ל=וּפָרְשׂוּ֙): no light $gaya in the word with $pashta
+#{{v|Micah 3:5}} (ל=וַאֲשֶׁר֙): no light $gaya in the word with $pashta
 #{{v|Zechariah 1:4}} (ל-כתיב!=וּמַֽעֲלְילֵיכֶ֖ם): the dots of a $xataf_patax in the ע
 #{{v|Zechariah 1:10}} (ל!=בֵּין־הַהַדַסִּ֖ים): lacks the dots of the $xataf_patax in the second ה
 #{{v|Zechariah 2:2}} (ל!=וִירוּשָׁלָֽם): lacks the $xiriq dot in the ל
@@ -501,7 +501,7 @@ A. {{#lst:ch5|כותרת לרשימה עיקרית לניקוד וטעמים}}
 #{{v|Zechariah 5:11}} (ל*=לִבְנֽוֹת־לָ֥הֿ): in our edition we kept the $rafeh sign here
 #{{v|Zechariah 6:7}} (ל!=לְהִתְהַלֵּ֣ך): lacks $shewa in the ך
 #{{v|Zechariah 6:12}} (ל!=יְהֹוָֽהּ): a dot in the final ה of the Tetragrammaton
-#{{v|Zechariah 8:3}} (ל=עִ֣יר־הָֽאֱמֶ֔ת): $maqaf after an atom with a conjunctive
+#{{v|Zechariah 8:3}} (ל=עִ֣יר־הָֽאֱמֶ֔ת): $maqaf after a word with a conjunctive
 #{{v|Zechariah 8:14}} (ל!=זָמַמְ֜תִּי): the place of the accent
 #{{v|Zechariah 9:17}} (ל=וּמַה־יָפְי֑וֹ): no $dagesh in the first י
 
@@ -522,7 +522,7 @@ C. $qere and $ketiv of a mater lectionis:
 #{{v|Psalms 15:1|15:1}} (ל!=י֭הֹוָה): lacks $shewa in the י, and a $xolam dot was written in the Tetragrammaton.
 #{{v|Psalms 15:2|15:2}} (ל!=בִּלְבָֽבוֹ): the place of the $silluq
 #{{v|Psalms 15:3|15:3}} (ל!=עַל־קְרֹֽבוֹ): the place of the $silluq
-#{{v|Psalms 17:14|17:14}} (ל?=<מִ֥מְתִֽים־יָדְךָ֨ ׀>* or <מִֽמְתִ֥ים־יָדְךָ֨ ׀> or <מִֽמְתִֽים־יָדְךָ֨ ׀>): $merkha, $gaya and $maqaf in an atom with a conjunctive*, or $gaya, $merkha and $maqaf in an atom with a conjunctive, or two $gaya marks in the atom before the $maqaf?
+#{{v|Psalms 17:14|17:14}} (ל?=<מִ֥מְתִֽים־יָדְךָ֨ ׀>* or <מִֽמְתִ֥ים־יָדְךָ֨ ׀> or <מִֽמְתִֽים־יָדְךָ֨ ׀>): $merkha, $gaya and $maqaf in a word with a conjunctive*, or $gaya, $merkha and $maqaf in a word with a conjunctive, or two $gaya marks in the word before the $maqaf?
 #{{v|Psalms 17:14|17:14}} (ל!=יִשְׂבּ֥עוּ): lacks $shewa in the ב
 #{{v|Psalms 17:14|17:14}} (ל!=לְעוֹלְלֵֽיהֶם): the place of the $silluq
 #{{v|Psalms 18:3|18:3}} (ל?=סַ֥לְעִ֥י* or סַֽלְעִ֥י): $merkha and $merkha*, or $gaya and $merkha?
@@ -530,7 +530,7 @@ C. $qere and $ketiv of a mater lectionis:
 #{{v|Psalms 18:20|18:20}} (ל?=כִ֘י): lacks $dagesh in the כ?
 #{{v|Psalms 18:38|18:38}} (ל!=וְלֹֽא־אָ֝שׁוּב): lacks the $revia dot on the ש
 #{{v|Psalms 19:7|19:7}} (ל!=מֵֽחַמָּתוֹ): the place of the $silluq, or a $gaya with the $silluq missing after it
-#{{v|Psalms 19:15|19:15}} (ל?=<יִ֥הְיֽוּ־לְרָצ֨וֹן ׀>* or <יִֽהְי֥וּ־לְרָצ֨וֹן ׀> or <יִֽהְיֽוּ־לְרָצ֨וֹן ׀>): $merkha, $gaya and $maqaf in an atom with a conjunctive*, or $gaya, $merkha and $maqaf in an atom with a conjunctive, or two $gaya marks in the atom before the $maqaf?
+#{{v|Psalms 19:15|19:15}} (ל?=<יִ֥הְיֽוּ־לְרָצ֨וֹן ׀>* or <יִֽהְי֥וּ־לְרָצ֨וֹן ׀> or <יִֽהְיֽוּ־לְרָצ֨וֹן ׀>): $merkha, $gaya and $maqaf in a word with a conjunctive*, or $gaya, $merkha and $maqaf in a word with a conjunctive, or two $gaya marks in the word before the $maqaf?
 #{{v|Psalms 21:6|21:6}} (ל!=וְ֝הָדָר): lacks the $revia dot on the ד
 #{{v|Psalms 21:9|21:9}} (ל!=יְ֝מִֽינְךָ): lacks the $revia dot on the ך
 #{{v|Psalms 21:14|21:14}} (ל!=וּֽ֝נְזַמְּרָה): lacks the $revia dot on the ר
@@ -566,12 +566,12 @@ C. $qere and $ketiv of a mater lectionis:
 A. {{#lst:ch5|כותרת לרשימה עיקרית לניקוד וטעמים}}
 #{{v|Ecclesiastes 1:9|1:9}} (ל=וּמַה־שֶׁנַּֽעֲשָׂ֔ה): no $dagesh in the first ש
 #{{v|Ecclesiastes 2:1|2:1}} (ל?=<לְכָה־נָּ֛א אֲנַסְּכָ֛ה>): a $tevir dot in the second chanted word too ($tevir and $tevir)?
-#{{v|Ecclesiastes 2:20|2:20}} (ל?=וְסַבּ֥וֹתִֽי־אֲנִ֖י): $maqaf after an atom with a conjunctive?
+#{{v|Ecclesiastes 2:20|2:20}} (ל?=וְסַבּ֥וֹתִֽי־אֲנִ֖י): $maqaf after a word with a conjunctive?
 #{{v|Ecclesiastes 2:22|2:22}} (ל?!=לִבּ֑ו): lacks the $xolam dot?
 #{{v|Ecclesiastes 3:10|3:10}} (ל?!=אֶת־הָֽעִנְיַ֗ן): the line of a $patax, and lacks the dot of the $qamats?
 #{{v|Ecclesiastes 4:8|4:8}} (ל?=<גַּם־זֶ֛ה הֶ֛בֶל>): a $tevir dot in the first chanted word ($tevir and $tevir)?
 #{{v|Ecclesiastes 4:10|4:10}} (ל!=שֶׁיִפּ֔וֹל): lacks $dagesh in the י
-#{{v|Ecclesiastes 5:1|5:1}} (ל?=עַֽל־כֵּ֛ן or עַ֥ל־כֵּ֛ן or עַל־כֵּ֛ן*): $gaya and $tevir, $merkha in the chanted word with $tevir, or $tevir alone?
+#{{v|Ecclesiastes 5:1|5:1}} (ל?=עַֽל־כֵּ֛ן or עַ֥ל־כֵּ֛ן or עַל־כֵּ֛ן*): $gaya and $tevir, $merkha in the word with $tevir, or $tevir alone?
 #{{v|Ecclesiastes 5:4|5:4}} (ל!=מִשֶׁתִּדּ֖וֹר): lacks $dagesh in the ש
 #{{v|Ecclesiastes 5:7|5:7}} (ל!=גָּבֹ֙הַ֙): lacks $mapiq in the ה
 #{{v|Ecclesiastes 5:17|5:17}} (ל!=לֶֽאֶכוֹל־וְ֠לִשְׁתּ֠וֹת): lacks the dots of the $xataf in the א
@@ -608,7 +608,7 @@ A. {{#lst:ch5|כותרת לרשימה עיקרית לניקוד וטעמים}}
 #{{v|Lamentations 1:4|1:4}} (ל?=נּוּג֖וֹת): $dagesh in the נ?
 #{{v|Lamentations 1:11|1:11}} (ל?=מְבַקְּשִׁ֣ים): $dagesh in the ק?
 #{{v|Lamentations 1:12|1:12}} (ל?=וּרְא֔וּ* or וּרְא֗וּ): with the two dots of $zaqef_qatan or the one dot of $revia?
-#{{v|Lamentations 1:14|1:14}} (ל=יִשְׂתָּֽרְג֛וּ): $gaya and $tevir (instead of $merkha in the chanted word with $tevir)
+#{{v|Lamentations 1:14|1:14}} (ל=יִשְׂתָּֽרְג֛וּ): $gaya and $tevir (instead of $merkha in the word with $tevir)
 #{{v|Lamentations 2:3|2:3}} (ל!=בָּֽחֳרִי אַ֗ף): lacks $maqaf
 #{{v|Lamentations 2:21|2:21}} (ל!=הָרַגְ֙תָּ֙): the $pashta that marks the penultimate stress is on the ג instead of the ר
 #{{v|Lamentations 3:6|3:6}} (ל?!=בְּמַחְשַׁכִּ֥ים): the ח has $shewa instead of $xataf_patax?
@@ -635,10 +635,10 @@ B. The points in the $ketiv:
 #{{v|Esther 6:6|6:6}} (ל=מַה־לַעֲשׂ֕וֹת): no $dagesh in the ל
 #{{v|Esther 6:11|6:11}} (ל!=וַיִקַּ֤ח): lacks $dagesh in the י
 #{{v|Esther 6:13|6:13}} (ל=וַיֹּ֩אמְרוּ֩): the accent is doubled in the manuscript
-#{{v|Esther 7:6|7:6}} (ל=וַתֹּ֣אמֶר־אֶסְתֵּ֔ר): $maqaf after an atom with a conjunctive
+#{{v|Esther 7:6|7:6}} (ל=וַתֹּ֣אמֶר־אֶסְתֵּ֔ר): $maqaf after a word with a conjunctive
 #{{v|Esther 7:8|7:8}} (ל?=נֹפֵ֗ל* or נֹפֵ֔ל): with the dot of $revia or the two dots of $zaqef_qatan?
 #{{v|Esther 8:9|8:9}} (ל!=וַיִקָּרְא֣וּ): lacks $dagesh in the י
-#{{v|Esther 8:14|8:14}} (ל=יָֽצְא֛וּ): $gaya and $tevir (instead of $merkha in the chanted word with $tevir)
+#{{v|Esther 8:14|8:14}} (ל=יָֽצְא֛וּ): $gaya and $tevir (instead of $merkha in the word with $tevir)
 #{{v|Esther 9:2|9:2}} (ל?!=אֳחַשְׁוֵר֔וֹשׁ): $xataf_qamats in the א?
 
 ===The book of Daniel===
@@ -647,7 +647,7 @@ B. The points in the $ketiv:
 '''The [[מקרא על פי המסורה/כתובים#ספר דניאל|book of Daniel]]''' is missing entirely from the Aleppo Codex (it is among the lost books at the end of the Writings).
 
 A. {{#lst:ch5|כותרת לרשימה עיקרית לניקוד וטעמים}}
-#{{v|Daniel 1:8|1:8}} (ל=בְּפַתְבַּ֥ג): one atom
+#{{v|Daniel 1:8|1:8}} (ל=בְּפַתְבַּ֥ג): one word
 #{{v|Daniel 1:13|1:13}} (ל=פַּתְבַּ֣ג)
 #{{v|Daniel 1:15|1:15}} (ל=פַּתְבַּ֥ג)
 #{{v|Daniel 1:16|1:16}} (ל=פַּתְבָּגָ֔ם)
@@ -672,7 +672,7 @@ A. {{#lst:ch5|כותרת לרשימה עיקרית לניקוד וטעמים}}
 #{{v|Daniel 4:15|4:15}} (ל!=בֵּלְטְּשַׁאצַּ֜ר): $dagesh in the ט
 #{{v|Daniel 4:16|4:16}} (ל!=בֵּלְטְּשַׁאצַּר֙ [2]): $dagesh in the ט
 #{{v|Daniel 4:16|4:16}} (ל!=וּפְשְׁרֵא֙): $shewa in the פ
-#{{v|Daniel 5:3|5:3}} (ל?=מִן־הֵֽיכְלָ֛א): $gaya and $tevir (instead of $merkha in the chanted word with $tevir)?
+#{{v|Daniel 5:3|5:3}} (ל?=מִן־הֵֽיכְלָ֛א): $gaya and $tevir (instead of $merkha in the word with $tevir)?
 #{{v|Daniel 5:6|5:6}} (ל!=וְרַעיֹנֹ֖הִי): lacks $shewa in the ע
 #{{v|Daniel 5:7|5:7}} (ל!=יְחַוִנַּ֔נִי): lacks $dagesh in the ו
 #{{v|Daniel 5:12|5:12}} (ל!=וַֽאַֽחֲוָיַ֨ת): the first ו has $patax instead of $shewa
@@ -717,22 +717,22 @@ C. The points in the $ketiv:
 '''The [[מקרא על פי המסורה/כתובים#ספר עזרא|book of Ezra]]''' is missing entirely from the Aleppo Codex (it is among the lost books at the end of the Writings).
 
 A. {{#lst:ch5|כותרת לרשימה עיקרית לניקוד וטעמים}}
-#{{v|Ezra 3:5}} (ל!=וְאַחֲרֵיכֵ֞ן): no space between the atoms, and no $maqaf
+#{{v|Ezra 3:5}} (ל!=וְאַחֲרֵיכֵ֞ן): no space between the words, and no $maqaf
 #{{v|Ezra 3:11}} (ל=תְרוּעָ֨ה): the accent looks like $pashta
 #{{v|Ezra 4:2}} (ל?=לָהֵם֙): lacks the third dot of the $segol in the ה?
 #{{v|Ezra 4:4}} (ל*=וַיְהִי֙): no $gaya
 #{{v|Ezra 4:14}} (ל=<אֲֽרִֽיךְ לַ֖נָא>): lacks $maqaf
 #{{v|Ezra 5:12}} (ל=אֲבָהֳתַ֙נָא֙): the dots of a $xataf_qamats in the ה
-#{{v|Ezra 6:2}} (ל=בְּבִֽירְתָ֛א): $gaya and $tevir (instead of $merkha in the chanted word with $tevir)
+#{{v|Ezra 6:2}} (ל=בְּבִֽירְתָ֛א): $gaya and $tevir (instead of $merkha in the word with $tevir)
 #{{v|Ezra 6:2}} (ל!=וְּכֵן־כְּתִ֥יב): the ו has a dot in addition to $shewa
 #{{v|Ezra 6:9}} (ל?=<י֥וֹם בְּי֖וֹם>): lacks the line of a $paseq?
 #{{v|Ezra 7:18}} (ל?=יִיטַ֗ב): with $xiriq (instead of $tsere)?
 #{{v|Ezra 7:20}} (ל?=יִפָּל־לָ֖ךְ or יִפֵּל־לָ֖ךְ or יִפֶּל־לָ֖ךְ*): the פ has $qamats or $tsere or $segol*?
-#{{v|Ezra 8:18}} (ל?=וְשֵׁרֵֽבְיָ֛ה): $gaya and $tevir (instead of $merkha in the chanted word with $tevir)?
+#{{v|Ezra 8:18}} (ל?=וְשֵׁרֵֽבְיָ֛ה): $gaya and $tevir (instead of $merkha in the word with $tevir)?
 #{{v|Ezra 8:26}} (ל!=וַחֲמִשִׁ֔ים): lacks $dagesh in the ש
 #{{v|Ezra 8:31}} (ל?!=וַֽנִּסְעָ֞ה): lacks $dagesh in the ס?
-#{{v|Ezra 8:36}} (ל?=וְאֶת־בֵּֽית־הָאֱלֹהִֽים): $gaya in the atom {{h|בית}}, which is followed by $maqaf (instead of $merkha in an atom not followed by $maqaf)
-#{{v|Ezra 9:2}} (ל?=הָֽיְתָ֛ה): $gaya and $tevir (instead of $merkha in the chanted word with $tevir)?
+#{{v|Ezra 8:36}} (ל?=וְאֶת־בֵּֽית־הָאֱלֹהִֽים): $gaya in the word {{h|בית}}, which is followed by $maqaf (instead of $merkha in a word not followed by $maqaf)
+#{{v|Ezra 9:2}} (ל?=הָֽיְתָ֛ה): $gaya and $tevir (instead of $merkha in the word with $tevir)?
 #{{v|Ezra 9:9}} (ל!=וּבְעַבְדֻ֔תֵנוּ): the place of the accent, on the ד instead of the ת (and see below on the $metigah)
 #{{v|Ezra 10:12}} (ל!=וַיַּֽעְנ֧וּ): lacks the line of a $patax in the ע
 #{{v|Ezra 10:14}} (ל!=יַֽעֲמְדוּ־נָ֣א): the ע has the two dots of a $xataf
@@ -746,9 +746,9 @@ A. {{#lst:ch5|כותרת לרשימה עיקרית לניקוד וטעמים}}
 #{{v|Nehemiah 7:43}} (ל!=בְּנֵֽי־יֵשׁ֧וּע): lacks $furtive_patax in the ע
 #{{corrected|{{v|Nehemiah 9:14}}|נחמיה ט,ה|The Hebrew has Nehemiah 9:5.}} (ל!=הוֹדַ֣עַתָּ): the ע has $patax instead of $shewa
 #{{v|Nehemiah 11:24}} (ל!=וּפְתַֽחְיָ֨ה בֶּן־מְשֵֽׁיזַבְאֵ֜ל): $dagesh in the first ב
-#{{v|Nehemiah 11:30}} (ל=עַד־גֵּֽיא־הִנֹּֽם): the atom {{h|גיא}} has $gaya and is followed by $maqaf (instead of having $merkha and not being followed by $maqaf)
+#{{v|Nehemiah 11:30}} (ל=עַד־גֵּֽיא־הִנֹּֽם): the word {{h|גיא}} has $gaya and is followed by $maqaf (instead of having $merkha and not being followed by $maqaf)
 #{{v|Nehemiah 12:30}} (ל?=וְאֶֽת־הַחוֹמָֽה): $gaya on the א?
-#{{v|Nehemiah 12:47}} (ל?=נֹֽתְנִ֛ים): $gaya and $tevir (instead of $merkha in the chanted word with $tevir)?
+#{{v|Nehemiah 12:47}} (ל?=נֹֽתְנִ֛ים): $gaya and $tevir (instead of $merkha in the word with $tevir)?
 #{{v|Nehemiah 13:3}} (ל!=מִיּשְׂרָאֵֽל): lacks $xiriq in the י
 #{{v|Nehemiah 13:17}} (ל!=הַשַׁבָּֽת): lacks $dagesh in the ש
 #{{v|Nehemiah 13:19}} (ל!=הַשַׁבָּ֗ת [1]): lacks $dagesh in the ש
