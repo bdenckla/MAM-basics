@@ -28,6 +28,7 @@ _WIKI_NAMESPACES = "ויקיטקסט", "משתמש"
 _HW_CLASSES = {
     "bold": "marked-letter",
     "big": "large-letter",
+    "small": "small-letter",
     "parenthesized": "",
 }
 
@@ -128,7 +129,8 @@ class Renderer:
             if node.text is None:
                 raise InlineError(f"a link with no label: {node}")
             title = str(node.title)
-            wrap = (_verse_link if _is_verse(title) else _link)(self._href(title))
+            is_reference = _is_verse(title) and verse_refs.he_form(str(node.text))
+            wrap = (_verse_link if is_reference else _link)(self._href(title))
             return _around(wrap, self._code(node.text, in_note))
         if isinstance(node, nodes.ExternalLink):
             if not node.brackets or node.title is None:
@@ -243,7 +245,7 @@ class Renderer:
         return he_wikisource_url.he_page_url(page, fragment or None)
 
     def _plain(self, text):
-        text = gershayim.true_in(text)
+        text = gershayim.true_in(text.replace(markup.EQUALS, "="))
         if self._side == "he":
             return [_angled(p) for p in self._hebrew_plain(text)]
         parts = []

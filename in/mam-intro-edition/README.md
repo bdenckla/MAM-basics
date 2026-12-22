@@ -106,9 +106,13 @@ A table runs from a `{|` line to a `|}` line.
 | no markup, as in `כתי"ל` and `ל=[…]` | a siglum that is a letter or an abbreviation, typed as in the Hebrew. The page shows gershayim, כתי״ל |
 | no markup, as in `[כְּתוּבִ֗ים]` and `“בְּנוֹת צִיּוֹן”` | pointed Hebrew |
 | `{{h\|שהתקיף}}` | other unpointed Hebrew; pointed Hebrew in it raises |
-| `{{big\|ז}}` | a large letter within a pointed word: the Hebrew's `{{מ:אות-ג\|…}}` |
+| `{{big\|ז}}` | a large letter within a pointed word: the Hebrew's `{{מ:אות-ג\|…}}` or `{{אות-ג\|…}}` |
+| `{{small\|ן}}` | a small letter within a pointed word: the Hebrew's `{{מ:אות-ק\|…}}`, `{{אות-ק\|…}}` or `{{ק\|…}}` |
 | `{{v\|Daniel 8:2}}` | a verse, linked to MAM on Hebrew Wikisource |
 | `{{v\|2 Kings 15:15\|2 Kgs. 15:15}}`, `{{v\|Psalms 17:12\|17:12}}` | the same, shown in a short form, where the Hebrew shortens it |
+| `{{v\|Psalms 24:4\|Psalms (24:4)}}`, `{{v\|Genesis 1:1\|(1:1)}}` | the same, with the parentheses that the Hebrew's label has |
+| `[[שמות כא/טעמים#כא א\|the portion {{h\|משפטים}}]]` | a link to a verse, a chapter or a book of MAM whose label in the Hebrew is no reference: the Hebrew's own target |
+| `{{=}}` | an equals sign within a template, where a plain one would name a parameter |
 | `{{u\|…}}` | underlining: `{{קו תחתי\|…}}`. Pointed Hebrew in it raises |
 | `{{large\|…}}` | large text: `{{ג\|…}}` |
 | `{{emended\|text\|explanation}}` | text with an explanation on hover, both plain: `{{נוסח\|…\|…}}` |
@@ -153,7 +157,7 @@ A table runs from a `{|` line to a `|}` line.
   it, and leads to that section of the page. Other targets are pages of Hebrew Wikisource in its ויקיטקסט
   or משתמש namespace or in none, or an article of English Wikipedia, written `:w:en:Title`, whose title
   has only unaccented Latin letters, digits and underscores. The Hebrew's links to verses become
-  `{{v|…}}`. Its `{{NNL|…}}` links to the National Library keep only their labels, and its `{{עוגן|…}}`
+  `{{v|…}}`, if their labels are references. Its `{{NNL|…}}` links to the National Library keep only their labels, and its `{{עוגן|…}}`
   anchors have no counterpart.
 
 ## Bringing a section up to date

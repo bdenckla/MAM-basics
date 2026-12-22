@@ -19,6 +19,9 @@ from mb_cmn import hebrew_accents, uni_denorm
 
 SIDES = "he", "en"
 OPEN_ANGLE, CLOSE_ANGLE = "\U0000e000", "\U0000e001"
+# An equals sign written {{=}}, so that a template around it does not take what stands before
+# it for the name of a parameter.
+EQUALS = "\U0000e002"
 PASEQ = "\N{HEBREW PUNCTUATION PASEQ}"
 _NBSP = "\N{NO-BREAK SPACE}"
 _MARKS = (
@@ -356,7 +359,7 @@ def prepared(text, side):
 
     The angle brackets that stand around some of the forms as text become private
     characters.  The templates that stand for an accent or a paseq become that mark.  A form
-    with one letter set apart, in bold, in parentheses or as a large letter, becomes one
+    with one letter set apart, in bold, in parentheses or as a large or small letter, becomes one
     {{hw|...}} template, so that its letters stay in one element.  A line break inside a
     footnote becomes a space, and bold that a line leaves open is closed at the line's end,
     as the wiki closes it.
@@ -366,6 +369,7 @@ def prepared(text, side):
     text = re.sub(
         "<([^<>/A-Za-z=]*[א-ת][^<>/A-Za-z=]*)>", rf"{OPEN_ANGLE}\1{CLOSE_ANGLE}", text
     )
+    text = text.replace("{{=}}", EQUALS)
     if side == "he":
         for template, mark in _HE_MARK_TEMPLATES.items():
             text = text.replace(template, mark)
@@ -374,7 +378,8 @@ def prepared(text, side):
         text = text.replace(f" {PASEQ}", f"{_NBSP}{PASEQ}")
     text = _BOLD_IN_WORD_RE.sub(_bold_in_word, text)
     text = _PARENTHESIZED_IN_WORD_RE.sub(r"{{hw|parenthesized|\1|\2|\3}}", text)
-    text = _BIG_IN_WORD_RE[side].sub(r"{{hw|big|\1|\2|\3}}", text)
+    for size, pattern in _SIZED_IN_WORD_RES[side].items():
+        text = pattern.sub(rf"{{{{hw|{size}|\1|\2|\3}}}}", text)
     text = _without_breaks_in_templates(text)
     lines = [_with_closed_bold(re.sub(" {2,}", " ", x)) for x in text.split("\n")]
     return "\n".join(lines)
@@ -393,11 +398,20 @@ _BOLD_IN_WORD_RE = re.compile(f"({_CLUSTERS}*)'''({_CLUSTERS}+)'''({_CLUSTERS}*)
 _PARENTHESIZED_IN_WORD_RE = re.compile(
     rf"({_CLUSTERS}+)\(({_CLUSTERS}+)\)({_CLUSTERS}+)"
 )
-_BIG_IN_WORD_RE = {
-    "he": re.compile(
-        rf"({_CLUSTERS}*)\{{\{{מ:אות-ג\|({_CLUSTERS}+)\}}\}}({_CLUSTERS}*)"
-    ),
-    "en": re.compile(rf"({_CLUSTERS}*)\{{\{{big\|({_CLUSTERS}+)\}}\}}({_CLUSTERS}*)"),
+
+
+def _sized_in_word_re(names):
+    return re.compile(
+        rf"({_CLUSTERS}*)\{{\{{(?:{names})\|({_CLUSTERS}+)\|?\}}\}}({_CLUSTERS}*)"
+    )
+
+
+_SIZED_IN_WORD_RES = {
+    "he": {
+        "big": _sized_in_word_re("מ:אות-ג|אות-ג"),
+        "small": _sized_in_word_re("מ:אות-ק|אות-ק|ק"),
+    },
+    "en": {"big": _sized_in_word_re("big"), "small": _sized_in_word_re("small")},
 }
 
 

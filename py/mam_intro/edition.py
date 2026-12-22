@@ -231,12 +231,14 @@ def _facts(unit, side):
     """What a unit and its translation must have the same of, as counters.
 
     The two sides write a link to a verse differently, so what is compared is whether it
-    gives the book whole, abbreviated or not at all.
+    gives the book whole, abbreviated or not at all.  A link to a verse's page whose label is
+    no reference, such as a weekly portion's name, is the same link on both sides.
     """
     text = markup.all_text(unit)
     if side == "he":
-        verses = [verse_refs.he_form(label) for label in _HE_VERSE_RE.findall(text)]
-        links = _LINK_RE.findall(_HE_VERSE_RE.sub("", text))
+        labels = _HE_VERSE_RE.findall(text)
+        verses = [form for form in map(verse_refs.he_form, labels) if form]
+        links = _LINK_RE.findall(_HE_VERSE_RE.sub(_unless_a_reference, text))
     else:
         verses = _en_verse_forms(text)
         links = _LINK_RE.findall(text)
@@ -248,6 +250,10 @@ def _facts(unit, side):
             {"footnotes": len(_NOTE_RE[side].findall(text))}
         ),
     }
+
+
+def _unless_a_reference(match):
+    return "" if verse_refs.he_form(match[1]) else match[0]
 
 
 def _en_verse_forms(text):

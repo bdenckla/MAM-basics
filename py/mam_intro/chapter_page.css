@@ -37,10 +37,11 @@ table.he-en td { overflow-wrap: break-word; }
 .underlined { text-decoration: underline; }
 .large { font-size: 120%; }
 
-/* A letter that the source sets apart within a pointed word, in bold or as a large letter.
+/* A letter that the source sets apart within a pointed word, in bold or as a large or small one.
    Taamey D has no bold. */
 .marked-letter { color: light-dark(#8f2015, #ffb4a8); }
 .large-letter { font-size: 135%; }
+.small-letter { font-size: 70%; }
 /* Pointed Hebrew in the source's bold prose keeps its own weight, for the same reason. */
 :is(b, th, h4) *[lang="hbo"] { font-weight: normal; }
 

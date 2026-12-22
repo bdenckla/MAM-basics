@@ -8,7 +8,8 @@ By Ben's decision of 2026-12-22 (doc/english-translation-decisions.md), the Engl
 reference as the Hebrew does.  A second part says what the page shows: ``{{v|2 Kings
 15:15|2 Kgs. 15:15}}`` for the Hebrew's מל"ב טו,טו, and ``{{v|Psalms 17:12|17:12}}`` where the
 Hebrew, in the book's own list, gives only the chapter and the verse.  A reference's FORM is
-"whole", "abbreviated" or "no book", and edition.py compares the two sides'.
+"whole", "abbreviated" or "no book", and edition.py compares the two sides'.  Parentheses
+around the chapter and the verse, as in Psalms (24:4), do not change the form.
 """
 
 import re
@@ -103,8 +104,10 @@ _ABBREVIATIONS = {
 }
 _REFERENCE_RE = re.compile(r"(?P<book>.+) (?P<chapter>[0-9]+):(?P<verse>[0-9]+)")
 _HE_LABEL_RE = re.compile(
-    r"(?:(?P<book>.*[^ ]) )?[א-ת]{1,3}(?:, ?| )[א-ת]{1,3}(?![א-ת])"
+    r"(?:(?P<book>.*[^ ]) )?\(?[א-ת]{1,3}(?:, ?| )[א-ת]{1,3}(?![א-ת])"
 )
+# Names of weekly portions and of another passage that look like a chapter and a verse.
+_NAMES_OF_PASSAGES = frozenset(["לך לך", "כי תשא", "כי תצא", "עשרת בני המן"])
 
 
 def href(reference):
@@ -129,20 +132,22 @@ def en_form(reference, shown=""):
     """The form of an English link's label.  With no label, the link shows its reference."""
     match = _match(reference)
     book, verse = match["book"], f"{match['chapter']}:{match['verse']}"
-    if shown in ("", reference):
+    if shown in ("", reference, f"{book} ({verse})"):
         return "whole"
-    if shown == verse:
+    if shown in (verse, f"({verse})"):
         return "no book"
-    if shown == f"{_ABBREVIATIONS[book]} {verse}":
+    short = _ABBREVIATIONS[book]
+    if shown in (f"{short} {verse}", f"{short} ({verse})"):
         return "abbreviated"
     raise ValueError(f"not a way to show {reference!r}: {shown!r}")
 
 
 def he_form(label_text):
-    """The form of a Hebrew link's label, such as מל"ב טו,טו or יז,יב."""
+    """The form of a Hebrew link's label, such as מל"ב טו,טו or יז,יב, or None for a label that
+    is no reference to a verse, such as the name of a weekly portion."""
     match = _HE_LABEL_RE.match(label_text)
-    if match is None:
-        raise ValueError(f"not a label of a verse: {label_text!r}")
+    if match is None or label_text in _NAMES_OF_PASSAGES:
+        return None
     if match["book"] is None:
         return "no book"
     return "abbreviated" if re.search("[\"״'׳]", match["book"]) else "whole"
