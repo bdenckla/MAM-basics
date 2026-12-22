@@ -54,8 +54,7 @@ table.he-en td { overflow-wrap: break-word; }
 .indent-1, .indent-2, .indent-3, .indent-4 { display: inline-block; }
 .indent-1 { width: 2em; }
 .indent-2 { width: 4em; }
-.indent-4 { width: 6em; }
-.indent-3 { width: 0; }
+.indent-3, .indent-4 { width: 0; }
 .ltr-quotation { display: block; text-align: start; margin: 0.4em 1.5em; }
 .image-caption { border: 1px solid light-dark(#ccc, #555); padding: 0.4em 0.6em; }
 tr[id] { scroll-margin-top: 2.8em; }
