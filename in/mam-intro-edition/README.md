@@ -62,14 +62,16 @@ something else.
 - **The chapter line**, `{{chapter|Title}}`, comes before the first heading, with nothing else but blank
   lines. The title may have letters, digits, spaces and the punctuation `. , : ; ’ “ ” - —`. A file
   that holds only passages, such as `ch5.mediawiki`, has neither this line nor headings.
-- **A heading** is `==Heading==` or `===Heading===`. There is no other level.
+- **A heading** is `==Heading==`, `===Heading===` or `====Heading====`. There is no other level. A
+  heading may have links in it, and the contents list shows them without their links.
 - **The follows line** is the very next line:
   `{{follows|id=unusual-letters|revision=3108506|date=2026-12-15}}`. The id is the section's anchor on
   the page, so it does not change once published. It has lowercase letters, digits and hyphens, and is
   unique in its chapter. The revision and date are those of the mirrored Hebrew page that the section
   follows, and `mam-intro-mark-current` writes them.
 - **Footnotes' section:** a last section whose only text is `<references/>` stands for the footnotes. It
-  has no follows line, and the page makes its own heading.
+  has no follows line, and the page makes its own heading. In the Hebrew a link to English Wikisource,
+  `[[en:User:Dovi/…]]`, may follow the tag. It is no part of the text, and the English leaves it out.
 - **`{{under construction}}`**, alone on its line, is the Hebrew's `{{בעבודה}}`.
 - **A passage that another place shows** stands between `<section begin="label"/>` and
   `<section end="label"/>`, and `{{#lst:ch5|label}}` shows it. The label is the Hebrew's own, unchanged,

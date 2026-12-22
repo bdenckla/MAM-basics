@@ -76,7 +76,11 @@ _LEAD_RE = {
 }
 # The site-wide navigation bar that the wiki draws above each chapter.
 _HE_NAVIGATION = "{{תבנית:טעמי המקרא באינטרנט (עליון)}}"
-_HEADING_RE = re.compile(r"(={2,3})\s*([^=].*?)\s*\1\s*")
+_HEADING_RE = re.compile(r"(={2,4})\s*([^=].*?)\s*\1\s*")
+_FOOTNOTES = "<references/>"
+# The Hebrew's link to its counterpart on English Wikisource, which the wiki draws in the
+# margin and not in the text.
+_INTERLANGUAGE_RE = re.compile(r"\[\[en:User:Dovi/[^\[\]|]+\]\]")
 _ROW_COLORS = "lime", "yellow", "red"
 
 
@@ -123,7 +127,8 @@ def is_chapter(english):
 
 def title_and_sections(text, side):
     """A chapter's title and its sections, without the closing section of its footnotes,
-    whose only text is the tag that lists them."""
+    whose only text is the tag that lists them, and in the Hebrew the link to the page in
+    another language."""
     lines = text.split("\n")
     starts = [i for i, line in enumerate(lines) if line.startswith("=")]
     lead = [line for line in lines[: starts[0]] if line and line != _HE_NAVIGATION]
@@ -133,12 +138,18 @@ def title_and_sections(text, side):
     result = []
     for start, end in zip(starts, [*starts[1:], len(lines)]):
         section = _section(lines[start], lines[start + 1 : end], side)
-        if section.body.strip() == "<references/>":
+        if _is_footnotes(section.body, side):
             if end != len(lines):
                 raise MarkupError("the footnotes are not the last section")
             continue
         result.append(section)
     return match["title"], tuple(result)
+
+
+def _is_footnotes(body, side):
+    if side == "he":
+        body = _INTERLANGUAGE_RE.sub("", body)
+    return body.strip() == _FOOTNOTES
 
 
 def _section(heading_line, body_lines, side):
@@ -147,7 +158,7 @@ def _section(heading_line, body_lines, side):
         raise MarkupError(f"a heading: {heading_line!r}")
     level, text = len(heading[1]), heading[2]
     body = "\n".join(body_lines)
-    if side == "he" or body.strip() == "<references/>":
+    if side == "he" or _is_footnotes(body, side):
         return Section(text, level, body)
     follows = _FOLLOWS_RE.fullmatch(body_lines[0])
     if follows is None:
@@ -160,6 +171,13 @@ def _section(heading_line, body_lines, side):
         int(follows["revision"]),
         follows["date"],
     )
+
+
+def without_links(text):
+    """text with each link replaced by its label.  Of a Hebrew heading, this is the name by
+    which a link leads to it, and of any heading, what the contents list shows."""
+    text = re.sub(r"\[\[[^\[\]|]+\|([^\[\]]+)\]\]", r"\1", text)
+    return re.sub(r"\[https?://[^ \[\]]+ ([^\[\]]+)\]", r"\1", text)
 
 
 def follows_line(section_id, revision, date):

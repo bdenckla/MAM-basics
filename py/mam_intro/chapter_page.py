@@ -112,7 +112,11 @@ class _Page:
             side: inline.Renderer(
                 side,
                 chapter_title,
-                {h: f"#{i}" for h, i in zip(headings, self._ids) if h},
+                {
+                    markup.without_links(h): f"#{i}"
+                    for h, i in zip(headings, self._ids)
+                    if h
+                },
             )
             for side, headings in by_side.items()
         }
@@ -133,19 +137,21 @@ class _Page:
             self._text("en", title_en),
         )
         headings = [
-            (
-                self._text("he", pair.hebrew.heading),
-                self._text("en", pair.english.heading if pair.english else _NEW),
-            )
+            (pair.hebrew.heading, pair.english.heading if pair.english else _NEW)
             for pair in self._pairs
         ]
+        contents = self._contents(headings)
         sections = []
         for pair, section_id, (hebrew, english) in zip(
             self._pairs, self._ids, headings
         ):
-            make = {2: mb_html.heading_level_2, 3: mb_html.heading_level_3}
             sections.append(
-                _heading(make[pair.hebrew.level], hebrew, english, section_id)
+                _heading(
+                    _HEADING_MAKERS[pair.hebrew.level],
+                    self._text("he", hebrew),
+                    self._text("en", english),
+                    section_id,
+                )
             )
             sections.extend(self._section(pair))
         return [
@@ -153,7 +159,7 @@ class _Page:
             *([_behind_note(None)] if title_followed != title_he else []),
             _caveat(),
             _details("About this page", self._about()),
-            _details("Contents", [self._contents(headings)]),
+            _details("Contents", [contents]),
             *sections,
             *self._footnotes(),
             *self._term_list(),
@@ -242,27 +248,22 @@ class _Page:
         return make(contents or None, attr or None)
 
     def _contents(self, headings):
-        """The contents list, with the h3 sections of an h2 section under it."""
+        """The contents list, with the sections of each section under it.  A heading's own
+        links are left out, since each entry is a link."""
         entries = []
         for pair, section_id, (hebrew, english) in zip(
             self._pairs, self._ids, headings
         ):
             to_en, to_he = (
-                mb_html.anchor(label, {**_side_attr(side), "href": f"#{section_id}"})
-                for side, label in (("en", english), ("he", hebrew))
+                mb_html.anchor(
+                    self._text(side, markup.without_links(heading)),
+                    {**_side_attr(side), "href": f"#{section_id}"},
+                )
+                for side, heading in (("en", english), ("he", hebrew))
             )
-            entry = [mb_html.div([to_en, " ", to_he], {"class": "contents-line"})]
-            if pair.hebrew.level == 2:
-                entries.append((entry, []))
-            else:
-                entries[-1][1].append(entry)
-        return mb_html.unordered_list(
-            [
-                [*entry, mb_html.unordered_list(subentries)] if subentries else entry
-                for entry, subentries in entries
-            ],
-            {"class": "contents"},
-        )
+            line = mb_html.div([to_en, " ", to_he], {"class": "contents-line"})
+            entries.append((pair.hebrew.level, line))
+        return mb_html.unordered_list(_nested(entries), {"class": "contents"})
 
     def _about(self):
         manifest = self._edition.manifest
@@ -434,6 +435,28 @@ _CHAPTER_NAMES = {
     "ch5": "Chapter 5",
     "appendices": "the appendices",
 }
+
+
+_HEADING_MAKERS = {
+    2: mb_html.heading_level_2,
+    3: mb_html.heading_level_3,
+    4: mb_html.heading_level_4,
+}
+
+
+def _nested(entries):
+    """The items of a list, from (level, element) pairs: each element, and under it a list of
+    the deeper ones that follow it."""
+    items = []
+    while entries:
+        level, element = entries[0]
+        end = 1
+        while end < len(entries) and entries[end][0] > level:
+            end += 1
+        under = _nested(entries[1:end])
+        items.append([element, *([mb_html.unordered_list(under)] if under else [])])
+        entries = entries[end:]
+    return items
 
 
 def _date(iso):

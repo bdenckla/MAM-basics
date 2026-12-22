@@ -13,7 +13,7 @@
 .he-en-heading { display: flex; align-items: baseline; }
 .he-en-heading > .he-side { flex: 40 1 0; padding: 0 0.4em; }
 .he-en-heading > .en-side { flex: 60 1 0; padding: 0 0.4em; }
-body[data-view] :is(h2, h3)[id] { scroll-margin-top: 2.8em; }
+body[data-view] :is(h2, h3, h4)[id] { scroll-margin-top: 2.8em; }
 
 /* Each run of rows is a table of its own, so a fixed layout keeps the columns of all of them
    in line. An item of a list is a row, so the lists' own margins would push the items apart. */
@@ -43,7 +43,7 @@ table.he-en td { overflow-wrap: break-word; }
 .marked-letter { color: light-dark(#8f2015, #ffb4a8); }
 .large-letter { font-size: 135%; }
 /* Pointed Hebrew in the source's bold prose keeps its own weight, for the same reason. */
-b *[lang="hbo"], th *[lang="hbo"] { font-weight: normal; }
+:is(b, th, h4) *[lang="hbo"] { font-weight: normal; }
 
 /* The source's orange, lime, yellow and red, in tints that leave the points legible. */
 .doubt { background-color: light-dark(#ffe2b8, #553800); }
