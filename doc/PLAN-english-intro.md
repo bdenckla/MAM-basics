@@ -343,9 +343,9 @@ Added 2026-12-22: Chapter 3 joined the edition, with a new translation of the tw
 of their two pages, `he_ws_intro_to_mam_gaya_text.html` and `missing_sections_torah.html`, now lead to the
 chapter's sections, and `py/author_misc/he_ws_intro_to_mam_gaya_text.py` is gone.
 The mistakes found in the chapter's Hebrew are [MAM-basics#410](https://github.com/bdenckla/MAM-basics/issues/410),
-which a session filed, unassigned, on Ben's word of that day: “Yes, file it, but leave it unassigned.” One section of
-the chapter, רשימת הדפים לעשרת הדברות, is not yet in English: it shows a table of Chapter 2's, and waits for that
-table's English.
+which a session filed, unassigned, on Ben's word of that day: “Yes, file it, but leave it unassigned.” All 47 of the
+chapter's sections have English. One of them, רשימת הדפים לעשרת הדברות, shows a table of Chapter 2's, and takes
+its English from there.
 
 Added 2026-12-22: the first half of Chapter 2 joined the edition: all of its sections before the one on the
 design of the poetic accents. Its sections on qamats qatan and on paseq and legarmeh are new translations, of which

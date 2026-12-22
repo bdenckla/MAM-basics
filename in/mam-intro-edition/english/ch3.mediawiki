@@ -1376,6 +1376,11 @@ Rabbi Mordechai Breuer has already discussed, at length and convincingly, how th
 
 '''The version of the manuscripts as against the printed editions:''' As for [[#השיבוש שחל בדפוסים|the difference between the text of the manuscripts and the text of the printed editions]], the main version in our edition will of course be the text of the manuscripts. This text alone will appear in the running text of the verses (in the double accentuation). But in the appendices, after the comparison tables based on the text of the manuscripts, there will also appear, for the reader’s benefit, tables based on the text of the printed editions. There will even be a direct comparison there between the text of the manuscripts and the text of the printed editions, to make clear the important differences between them.
 
+===A list of the pages for the Decalogue===
+{{follows|id=decalogue-pages|revision=3108344|date=2026-12-14}}
+
+{{#lst:ch2|טבלה לדפים של עשרת הדברות}}
+
 ===The verse numbers in the Decalogue===
 {{follows|id=decalogue-verse-numbers|revision=3108344|date=2026-12-14}}
 
