@@ -1,12 +1,11 @@
 """Render the comparison with both printed editions from checked forms and crops.
 
 index.html is the comparison, from in/stress-helpers/common.json, koren.json and
-simanim-tanakh.json; each of its rows shows MAM's form above the printed edition's form,
-the printed page and a scan crop.  Each record names its batch: batch 1 is the original
-set of comparisons, and batch 2 has the differences that a census of five accents found
-beyond batch 1.  Rows of different batches never merge, and the page's Batch control
-shows either batch or both.  Every record must have the printed word, page, scan and
-crops.
+simanim-tanakh.json. Each row shows MAM's word above the printed observations at the
+same occurrence, with pages and scan crops. A counterpart records agreement on the
+compared mark. Batch 1 is the original set of comparisons. Batch 2 adds the differences
+that a census of five accents found. The page's Batch control shows either batch or
+both. Every difference has the printed text, page, scan and crops.
 
 in/stress-helpers/character-sets.json declares the printed forms' character set, as Ben's
 rule "A transcription declares its character set" asks of each transcription of page
@@ -32,7 +31,6 @@ from __future__ import annotations
 
 from collections import Counter
 from html import escape
-from itertools import chain
 import json
 from pathlib import Path
 import re
@@ -215,26 +213,45 @@ def _linked_note(note):
         href = escape(href, quote=True)
         source = escape(note.get("label", "MAM doc-note"))
         prose += f' <a href="{href}">{source}</a>'
-    return f"<p>{prose}</p>"
+    paragraph = f"<p>{prose}</p>"
+    if disclosure := note.get("disclosure"):
+        summary = escape(disclosure)
+        return f'<details class="source-note"><summary>{summary}</summary>{paragraph}</details>'
+    return paragraph
 
 
-def _reading(label, word):
-    """MAM's or the editions' word, after its label, which is ready markup."""
+def _reading(label, content, crops=""):
+    """One word or mark comparison, with its label and any evidence above it."""
     return (
-        f'<div class="reading"><span class="edition" dir="ltr">{label}</span>'
-        f'<span class="hebrew" dir="rtl" lang="hbo">{escape(word)}</span></div>'
+        f'<div class="reading" dir="ltr"><span class="edition">{label}</span>'
+        f'<div class="reading-detail">{crops}{content}</div></div>'
     )
 
 
-def _crop(item, edition_id, reference, labeled):
+def _word(word):
+    return f'<span class="hebrew" dir="rtl" lang="hbo">{escape(word)}</span>'
+
+
+def _crops(source, edition_id, reference, labeled):
     edition, short = _EDITIONS[edition_id]
-    src = escape(item, quote=True)
-    alt = escape(f"{edition} scan crop for {reference}", quote=True)
-    label = f'<span class="source">{_abbr(short)}</span><br>' if labeled else ""
-    return (
-        f'<a href="{src}">{label}<img src="{src}" alt="{alt}" '
-        'loading="lazy" decoding="async"></a>'
-    )
+    captions = source.get("crop_labels", {})
+    crops = []
+    for item in source["crops"]:
+        src = escape(item, quote=True)
+        caption = captions.get(item)
+        labels = [_abbr(short)] if labeled else []
+        if caption:
+            labels.append(escape(caption))
+        label = f'<span class="source">{", ".join(labels)}</span>' if labels else ""
+        description = f"{edition} scan crop for {reference}"
+        if caption:
+            description += f", {caption.lower()}"
+        alt = escape(description, quote=True)
+        crops.append(
+            f'<a class="scan" hidden href="{src}">{label}<img src="{src}" alt="{alt}" '
+            'loading="lazy" decoding="async"></a>'
+        )
+    return "".join(crops)
 
 
 def _notes(sources):
@@ -249,19 +266,57 @@ def _notes(sources):
     )
 
 
-def _row(sources, filter_value, *, with_scans):
+def _outcomes(sources):
+    """Each outcome's editions, with identical printed differences shown together."""
+    groups = {}
+    for edition, source in sources.items():
+        groups.setdefault((source["category"], source["printed"]), []).append(edition)
+    return [
+        (category, _FILTER_EDITIONS[tuple(editions)])
+        for (category, _), editions in groups.items()
+    ]
+
+
+def _readings(record, sources, counterparts, reference):
+    reading = _reading("MAM", _word(record["mam"]))
+    groups = {}
+    for edition, source in sources.items():
+        groups.setdefault(source["printed"], []).append(edition)
+    for printed, editions in groups.items():
+        abbreviation = _FILTER_EDITIONS[tuple(editions)]
+        crops = "".join(
+            _crops(sources[edition], edition, reference, len(editions) > 1)
+            for edition in editions
+        )
+        reading += _reading(_abbr(abbreviation), _word(printed), crops)
+    for edition, source in counterparts.items():
+        short = _EDITIONS[edition][1]
+        outcome = f'<span class="compared-mark">{_english(source["mark"])}</span>'
+        reading += _reading(
+            _abbr(short), outcome, _crops(source, edition, reference, False)
+        )
+    return reading
+
+
+def _row(sources, outcomes):
     record = next(iter(sources.values()))
-    shared = len(sources) > 1
-    editions = _FILTER_EDITIONS[tuple(sources)]
+    counterparts = {
+        edition: counterpart
+        for source in sources.values()
+        for edition, counterpart in source.get("counterparts", {}).items()
+    }
+    evidence = sources | counterparts
+    if len(evidence) != len(sources) + len(counterparts):
+        raise ValueError(f"Duplicate edition evidence: {_comparison_key(record)}")
     reference = f'{BOOK_ABBREVS[record["book"]]} {record["chapter"]}:{record["verse"]}'
     location = record.get("location")
     crop_reference = f"{reference}, {location.lower()}" if location else reference
     verse_href = escape(record["verse_href"], quote=True)
     label = f'<a href="{verse_href}">{escape(reference)}</a>'
-    for key, source in sources.items():
+    for key, source in evidence.items():
         edition, short = _EDITIONS[key]
         scan = escape(source["scan"], quote=True)
-        page_prefix = f"{_abbr(short)} " if shared else ""
+        page_prefix = f"{_abbr(short)} " if len(evidence) > 1 else ""
         page = str(source["page"])
         if section := source.get("page_section"):
             letter, hover = _PAGE_SECTIONS[section]
@@ -273,31 +328,27 @@ def _row(sources, filter_value, *, with_scans):
         label += f"<br><small>{escape(location)}</small>"
     if strand := record.get("strand"):
         label += f"<br><bdi>{_STRANDS[strand]}</bdi>"
-    row_label, _ = CATEGORIES[record["category"]]
-    name = _marked_label(row_label, editions)
-    reading = _reading("MAM", record["mam"])
-    reading += _reading(_abbr(editions), record["printed"])
-    cells = (
-        f'<tr data-filter="{filter_value}" data-batch="{record["batch"]}">'
+    names = []
+    for category, editions in outcomes:
+        row_label, _ = CATEGORIES[category]
+        if len(outcomes) > 1 and "{edition}" not in row_label:
+            row_label += " — {edition}"
+        names.append(f"<strong>{_marked_label(row_label, editions)}</strong>")
+    reading = _readings(record, sources, counterparts, crop_reference)
+    filter_values = " ".join(
+        f"{category}-{editions}" for category, editions in outcomes
+    )
+    row_id = f' id="{record["case"]}"' if "case" in record else ""
+    return (
+        f'<tr{row_id} data-filter="{filter_values}" data-batch="{record["batch"]}">'
         f'<td class="readings" dir="rtl">{reading}</td>'
         f'<th scope="row">{label}</th>'
-        f'<td class="difference"><strong>{name}</strong>{_notes(sources)}</td>'
+        f'<td class="difference">{"<br>".join(names)}{_notes(sources)}</td></tr>'
     )
-    if not with_scans:
-        return cells + "</tr>"
-    crops_by_edition = {key: list(source["crops"]) for key, source in sources.items()}
-    for source in sources.values():
-        for edition_id, items in source.get("comparison_crops", {}).items():
-            crops_by_edition.setdefault(edition_id, []).extend(items)
-    crops = "".join(
-        _crop(item, edition_id, crop_reference, len(crops_by_edition) > 1)
-        for edition_id in _EDITIONS
-        for item in crops_by_edition.get(edition_id, ())
-    )
-    return cells + f'<td class="scan" hidden>{crops}</td></tr>'
 
 
 def _comparison_key(record):
+    """The MAM occurrence and compared text, independent of the printed outcomes."""
     return (
         bib_locales.get_bknu(record["book"]),
         record["chapter"],
@@ -306,35 +357,43 @@ def _comparison_key(record):
         record.get("strand"),
         record.get("location"),
         record["mam"],
-        record.get("printed"),
     )
 
 
-def _rows(records_by_edition, *, with_scans):
-    """The table's rows, with an edition's record merged into another's row where the two
-    match in the same batch, and each row's filter value and batch counted."""
+def _rows(records_by_edition):
+    """Group the two editions by MAM occurrence within a batch and count their outcomes."""
     comparisons = {}
     for edition_id, records in records_by_edition.items():
         for record in records:
-            key = (
-                *_comparison_key(record),
-                record["verse_href"],
-                record["category"],
-                record["batch"],
-            )
+            key = (*_comparison_key(record), record["batch"])
             comparisons.setdefault(key, {})[edition_id] = record
+    case_ids = set()
+    linked_cases = set()
     counts = Counter()
     batch_counts = Counter()
     rows = []
     # By verse, then by atom where the records give one; otherwise in input order.
     for key in sorted(comparisons, key=lambda key: (*key[:3], key[3] or 0)):
         sources = comparisons[key]
-        *_, category, batch = key
-        edition = _FILTER_EDITIONS[tuple(sources)]
-        filter_value = f"{category}-{edition}"
-        counts[filter_value] += 1
-        batch_counts[batch] += 1
-        rows.append(_row(sources, filter_value, with_scans=with_scans))
+        records = tuple(sources.values())
+        record = records[0]
+        for field in ("verse_href", "case"):
+            if any(r.get(field) != record.get(field) for r in records):
+                raise ValueError(f"Inconsistent {field}: {key}")
+        if case := record.get("case"):
+            if not re.fullmatch(r"[a-z][a-z0-9-]*", case) or case in case_ids:
+                raise ValueError(f"Invalid or duplicate case ID: {case}")
+            case_ids.add(case)
+        for source in records:
+            for note in source.get("notes", ()):
+                if note.get("href", "").startswith("#"):
+                    linked_cases.add(note["href"][1:])
+        outcomes = _outcomes(sources)
+        counts.update(f"{category}-{editions}" for category, editions in outcomes)
+        batch_counts[record["batch"]] += 1
+        rows.append(_row(sources, outcomes))
+    if missing := linked_cases - case_ids:
+        raise ValueError(f"Unknown cases in related-case links: {sorted(missing)}")
     return rows, counts, batch_counts
 
 
@@ -365,13 +424,7 @@ def _batch_choices(rows, batch_counts):
     return "".join(choices)
 
 
-def _controls(choices, batch_choices, filter_title, *, with_images):
-    images = (
-        '<button id="toggle-images" type="button" aria-controls="observations"'
-        ' aria-expanded="false">Show images</button>\n'
-        if with_images
-        else ""
-    )
+def _controls(choices, batch_choices, filter_title):
     return f"""<div class="controls">
 <div class="size-control">
 <label for="hebrew-size">Hebrew size <output id="size-value" for="hebrew-size">{DEFAULT_SIZE} px</output></label>
@@ -381,16 +434,9 @@ def _controls(choices, batch_choices, filter_title, *, with_images):
 <label>Search <input id="find" type="search" placeholder="Verse or Hebrew"></label>
 <label>Filter <select id="filter" title="{filter_title}">{choices}</select></label>
 <label>Batch <select id="batch">{batch_choices}</select></label>
-{images}<output id="visible" aria-live="polite"></output>
+<button id="toggle-images" type="button" aria-controls="observations" aria-expanded="false">Show images</button>
+<output id="visible" aria-live="polite"></output>
 </div>"""
-
-
-def _table_head(*, with_scans):
-    scan = '<th scope="col" class="scan" hidden>Scan crop</th>' if with_scans else ""
-    return (
-        '<thead><tr><th></th><th scope="col">Verse</th>\n'
-        f'<th scope="col">Difference</th>{scan}</tr></thead>'
-    )
 
 
 def _mam_credit(page):
@@ -406,14 +452,13 @@ def _credits(inputs, page):
         for data in inputs.values()
     )
     return f"""{editions}
-<p class="credit">The crops show Koren and the Simanim Tanakh at the locations compared in the table.</p>
+<p class="credit">The crops document the marks at the compared locations. The rights in the crops belong to the respective rights holders.</p>
 {_mam_credit(page)}"""
 
 
 def _document(common, inputs, generated_comment):
     rows, counts, batch_counts = _rows(
-        {edition_id: data["differences"] for edition_id, data in inputs.items()},
-        with_scans=True,
+        {edition_id: data["differences"] for edition_id, data in inputs.items()}
     )
     choices = _filter_choices(rows, counts)
     batch_choices = _batch_choices(rows, batch_counts)
@@ -442,17 +487,24 @@ def _document(common, inputs, generated_comment):
 <body>
 <main>
 <h1>{TITLE}</h1>
+<details>
+<summary>Scope and editions</summary>
 {coverage}
-{_controls(choices, batch_choices, filter_title, with_images=True)}
+<p><a href="#credits">Edition and image credits</a></p>
+</details>
+{_controls(choices, batch_choices, filter_title)}
 <div class="comparison-table">
 <table id="observations">
-{_table_head(with_scans=True)}
+<thead><tr><th scope="col">Text and evidence</th><th scope="col">Verse</th>
+<th scope="col">Difference</th></tr></thead>
 <tbody>
 {body}
 </tbody>
 </table>
 </div>
+<footer id="credits">
 {_credits(inputs, HREF)}
+</footer>
 </main>
 </body>
 </html>
@@ -475,10 +527,7 @@ def _check_record(record, key):
 
 
 def _check_evidence(record, key, output_dir):
-    """Check the printed word, page, scan and crops that every row shows."""
-    printed = record["printed"]
-    if not printed or not uni_denorm.has_std_mark_order(printed):
-        raise ValueError(f"Missing or out-of-order printed: {key}")
+    """Check a printed edition's page, scan and crops."""
     if not (isinstance(record["page"], int) and record["page"] > 0):
         raise ValueError(f"Invalid page: {key}")
     if not (isinstance(record["scan"], str) and record["scan"]):
@@ -487,11 +536,9 @@ def _check_evidence(record, key, output_dir):
         raise ValueError(f"Unknown page section: {key}")
     if not record["crops"]:
         raise ValueError(f"Comparison lacks image evidence: {key}")
-    comparison_crops = record.get("comparison_crops", {})
-    for edition_id, items in comparison_crops.items():
-        if edition_id not in _EDITIONS or not items:
-            raise ValueError(f"Invalid comparison crops for {edition_id}: {key}")
-    for item in chain(record["crops"], *comparison_crops.values()):
+    if record.get("crop_labels", {}).keys() - set(record["crops"]):
+        raise ValueError(f"Label without a crop: {key}")
+    for item in record["crops"]:
         crop = Path(item)
         if len(crop.parts) != 2 or crop.parts[0] != "img":
             raise ValueError(f"Unexpected crop path: {item}")
@@ -500,8 +547,7 @@ def _check_evidence(record, key, output_dir):
 
 
 def _check(edition_id, data, output_dir):
-    """Check an edition's records: every batch-2 record has notes, and none repeats a
-    batch-1 record's verse and MAM form."""
+    """Check an edition's records for repeated occurrences and missing evidence."""
     refs = set()
     for record in data["differences"]:
         key = _comparison_key(record)
@@ -509,18 +555,20 @@ def _check(edition_id, data, output_dir):
             raise ValueError(f"Duplicate comparison: {key}")
         refs.add(key)
         _check_record(record, key)
+        printed = record["printed"]
+        if not printed or not uni_denorm.has_std_mark_order(printed):
+            raise ValueError(f"Missing or out-of-order printed: {key}")
         _check_evidence(record, key, output_dir)
+        for edition, counterpart in record.get("counterparts", {}).items():
+            if (
+                edition not in _EDITIONS
+                or edition == edition_id
+                or not counterpart["mark"]
+            ):
+                raise ValueError(f"Invalid counterpart for {edition}: {key}")
+            _check_evidence(counterpart, key, output_dir)
         if record["batch"] == 2 and not record.get("notes"):
             raise ValueError(f"Batch-2 record lacks notes: {edition_id} {key}")
-    batch_1 = {
-        (r["book"], r["chapter"], r["verse"], r["mam"])
-        for r in data["differences"]
-        if r["batch"] == 1
-    }
-    for record in data["differences"]:
-        identity = (record["book"], record["chapter"], record["verse"], record["mam"])
-        if record["batch"] == 2 and identity in batch_1:
-            raise ValueError(f"Batch 2 repeats batch 1: {edition_id} {identity}")
 
 
 def load_inputs(input_dir):

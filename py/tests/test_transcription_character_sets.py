@@ -121,11 +121,14 @@ _STRESS_HELPER_KEY_REGIONS = {
     "page_section": None,
     "scan": None,
     "crops": None,
-    "comparison_crops": None,
+    "crop_labels": None,
+    "counterparts": None,
+    "case": None,
     "notes": None,
     "verse_href": None,
 }
-_STRESS_HELPER_NOTE_KEYS = {"text", "href", "label"}
+_STRESS_HELPER_NOTE_KEYS = {"text", "href", "label", "disclosure"}
+_STRESS_HELPER_COUNTERPART_KEYS = {"mark", "page", "scan", "crops"}
 
 
 def _stress_helper_dir():
@@ -159,6 +162,10 @@ def stress_helper_texts():
             _expect_known(record, set(_STRESS_HELPER_KEY_REGIONS), where)
             for note in record.get("notes", ()):
                 _expect_known(note, _STRESS_HELPER_NOTE_KEYS, f"{where} note")
+            for counterpart in record.get("counterparts", {}).values():
+                _expect_known(
+                    counterpart, _STRESS_HELPER_COUNTERPART_KEYS, f"{where} counterpart"
+                )
             for key, value in record.items():
                 region = _STRESS_HELPER_KEY_REGIONS[key]
                 if region is None:
