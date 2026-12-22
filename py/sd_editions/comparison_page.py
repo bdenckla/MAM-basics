@@ -278,7 +278,7 @@ from urllib.parse import quote
 
 from PIL import Image
 
-from mb_cmn import bib_locales, uni_denorm
+from mb_cmn import bib_locales, hebrew_punctuation, uni_denorm
 from mb_misc.osis_book_abbrevs import BOOK_ABBREVS
 from phonetic_mam import sds
 from sd_editions import paired_observations
@@ -898,15 +898,20 @@ def _check_sidecar_word(site, key):
 
 
 def _distinctions(marked):
-    """What stands under MAM's atom: the atom's letters alone, with a dagesh where the
-    sidecar has a dagesh ḥazaq and a shewa where it has a vocal shewa, in MAM-normal order,
-    the dagesh before the shewa."""
-    return "".join(
-        cluster[0]
-        + (sds.DAGESH if sds.DAGESH_XAZAQ in cluster else "")
-        + (sds.SHEVA if sds.SHEVA_NA in cluster else "")
-        for cluster in _letter_clusters(marked)
-    )
+    """Display the sidecar's dagesh ḥazaq and vocal shewa in MAM-normal order.
+
+    A masorah circle makes each displayed dagesh easier to see.
+    """
+    letters = []
+    for cluster in _letter_clusters(marked):
+        has_dagesh = sds.DAGESH_XAZAQ in cluster
+        letters.append(
+            cluster[0]
+            + (sds.DAGESH if has_dagesh else "")
+            + (sds.SHEVA if sds.SHEVA_NA in cluster else "")
+            + (hebrew_punctuation.MCIRC if has_dagesh else "")
+        )
+    return "".join(letters)
 
 
 def _abbr(text, title):
@@ -1641,7 +1646,8 @@ The table shows each atom with its points and accents, and under it
 the atom’s letters alone,
 with a shewa only where the sidecar has a vocal shewa and a dagesh only where it has a
 dagesh ḥazaq. So in that lower line a letter with a resting shewa or a dagesh qal stands
-bare. Each observation identifies the printed source, the compared letter and its mark.</p>
+bare. A masorah circle above a letter makes its dagesh easier to see.
+Each observation identifies the printed source, the compared letter and its mark.</p>
 <p>The original comparison has {len(sites):,} sites. The paired comparison adds
 {status[paired_observations.SCAN]:,} observations checked on the scans and
 {status[paired_observations.SOFTWARE]:,} readings from the automatic mark reader (AMR).
