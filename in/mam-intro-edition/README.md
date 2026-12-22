@@ -143,8 +143,9 @@ A table runs from a `{|` line to a `|}` line.
 | `{{smaller\|…}}` | smaller text: `{{קק\|…}}`. Around a footnote alone it does nothing |
 | `{{glossed\|text\|note}}` | text with a note on hover: `{{ב\|…\|…}}` |
 | `<sup>…</sup>` | superscript: `{{כתב עילי\|…}}` |
-| `{{ר0}}` to `{{ר4}}` | a new line of a poetic verse, with the Hebrew's indent |
-| `<nowiki>…</nowiki>` | wikitext shown as it is typed, right to left |
+| `{{ר1}}` to `{{ר4}}` | a new line of a poetic verse, with the Hebrew's indent |
+| `{{ר0}}` | a space, where a line of a poetic verse might have been divided once more |
+| `<nowiki>…</nowiki>` | wikitext shown as it is typed, right to left if it has Hebrew in it |
 | `<code>&amp;thinsp;</code>` | code. `&amp;`, `&thinsp;` and `&nbsp;` are the only entities allowed |
 | `{{=}}` | an equals sign within a template, where a plain one would name a parameter |
 | `{{u\|…}}` | underlining: `{{קו תחתי\|…}}`. Pointed Hebrew in it raises |

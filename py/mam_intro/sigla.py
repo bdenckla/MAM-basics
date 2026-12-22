@@ -27,7 +27,9 @@ module finds them by their spelling, on both sides alike:
   bold (ק) of a small letter does;
 * one after the words “Ms.” or כת״י, as in “Ms. ל3”;
 * one with a letter in brackets, as א(ס) and א[ס] are, and א-צילום, wherever they stand;
-* one alone in its element, except ו, which is more often the letter.
+* one that is the whole text of its element, as the bold ל of “according to ל” is, except ו,
+  which is more often the letter.  The caller says whether it is (inline.py), since a
+  prefix before a link, and a bold letter of a word or of a verse's number, look the same.
 
 A letter anywhere else is a letter.
 """
@@ -118,7 +120,7 @@ _LETTER_SIGLA = {
     **_MANUSCRIPTS,
     "ד": (
         "מקראות גדולות דפוס ונציה, מהדורה שנייה, אצל ברויאר",
-        "Breuer’s siglum for Miqraot Gedolot, Venice, second edition",
+        "Breuer’s siglum for Mikra’ot Gedolot, Venice, second edition",
     ),
     **_TESTIMONIES,
     "א-צילום": (
@@ -137,7 +139,7 @@ _ABBREVIATIONS = {
     "כתי״ה": ("קודקס היללי", "Codex Hilleli"),
     "מ״ג": (
         "מקראות גדולות דפוס ונציה, מהדורה שנייה (רפ״ד–רפ״ו)",
-        "Miqraot Gedolot, Venice, second edition (1524–1526)",
+        "Mikra’ot Gedolot, Venice, second edition (1524–1526)",
     ),
     "מ״ש": ("ספר מנחת שי", "Minḥat Shai"),
     "רמ״ה": (
@@ -191,14 +193,15 @@ _ABBREVIATION_RE = re.compile(
     f'(?<![א-ת"״-])[ובהכלמש]{{0,3}}(?P<siglum>{_alternation(_ABBREVIATIONS)})'
     '(?![א-ת0-9"״-])(?!(?<=מ״ג) דפוס (?!ונציה))'
 )
-# A letter, or a list of them, before an equals sign.  One item of the Hebrew has its opening
-# bracket before the equals sign, not after it.
-_LIST_RE = re.compile(
-    f'(?<![א-ת0-9"״-]){_LETTER}{_SIGNS}(?:,{_LETTER}{_SIGNS})*(?=\\[?=)'
-)
-# Not the first letter of a pointed word, which has a mark after it.
+_MARKS = "\N{HEBREW ACCENT ETNAHTA}-\N{HEBREW POINT QAMATS QATAN}"
+_LETTERS_WITH_SIGNS = f"{_LETTER}{_SIGNS}(?:,{_LETTER}{_SIGNS})*"
+# A letter, or a list of them, before an equals sign, and not the end of a pointed word.  One
+# item of the Hebrew has its opening bracket before the equals sign, not after it.
+_LIST_RE = re.compile(f'(?<![א-ת0-9"״{_MARKS}-]){_LETTERS_WITH_SIGNS}(?=\\[?=)')
+# After one, which stands after a bracket.  Not the first letter of a pointed word, which has a
+# mark after it.
 _AFTER_RE = re.compile(
-    f'(?<=\\]=){_LETTER}(?![א-ת0-9"״\\[=-]|[\N{HEBREW ACCENT ETNAHTA}-\N{HEBREW POINT QAMATS QATAN}])'
+    f'(?:(?<=\\]=)|(?<=\\]\\*=)){_LETTERS_WITH_SIGNS}(?![א-ת0-9"״\\[={_MARKS}-])'
 )
 _PARENTHESIZED_RE = re.compile(f"(?<= \\()(?![אבד]\\)){_LETTER}(?=\\)(?![א-ת]))")
 _LONG_LIST_RE = re.compile(
@@ -211,22 +214,25 @@ _AFTER_MS_RE = re.compile(f'(?:(?<=כת״י )|(?<=Ms\\. )){_LETTER}(?![א-ת0-9"
 _LETTER_RE = re.compile(_LETTER)
 
 
-def split(text):
+def split(text, is_whole_element=False):
     """text as (is a siglum, substring) pairs, in order, with nothing dropped."""
     spans = [m.span("siglum") for m in _ABBREVIATION_RE.finditer(text)]
-    for match in _LIST_RE.finditer(text):
-        for letter in _LETTER_RE.finditer(match.group()):
-            spans.append((match.start() + letter.start(), match.start() + letter.end()))
+    for pattern in (_LIST_RE, _AFTER_RE):
+        for match in pattern.finditer(text):
+            start = match.start()
+            for letter in _LETTER_RE.finditer(match.group()):
+                spans.append((start + letter.start(), start + letter.end()))
     for match in _LONG_LIST_RE.finditer(text):
         around = text[match.start() - 1 : match.start()] + text[match.end() :][:1]
         if around == "()" or re.search("[0-9]", match.group()):
             for letter in _LETTER_RE.finditer(match.group()):
                 start = match.start()
                 spans.append((start + letter.start(), start + letter.end()))
-    for pattern in (_AFTER_RE, _PARENTHESIZED_RE, _TESTIMONY_RE, _AFTER_MS_RE):
+    for pattern in (_PARENTHESIZED_RE, _TESTIMONY_RE, _AFTER_MS_RE):
         spans.extend(m.span() for m in pattern.finditer(text))
-    if text in _LETTER_SIGLA and "-" not in text and text != "ו" and not spans:
-        # A letter alone in its element, as the bold ד of a quotation from Breuer is.
+    is_letter = text in _LETTER_SIGLA and "-" not in text and text != "ו"
+    if is_whole_element and is_letter and not spans:
+        # As the bold ד of a quotation from Breuer is.
         spans.append((0, len(text)))
     parts = []
     end = 0
