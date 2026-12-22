@@ -48,6 +48,13 @@ in the rendered pages. The source identifiers `census_chanted_word_summary`,
 `chanted_word_difference`, and `_case_chanted_word_cell` retain the survey's vocabulary; the
 exception governs reader-facing prose rather than identifiers and docstrings.
 
+## English translations of MAM's doc-notes and introduction keep technical terms in Hebrew
+
+Ben's decision, 2026-12-22: these translations write technical terms, such as the names of accents and
+marks, in unpointed Hebrew, with a transliteration on hover. The rule for romanized accent names on
+rendered pages does not apply to them. `doc/english-translation-decisions.md` gives his words and how
+to apply the decision.
+
 ## Accgram rendered prose
 
 Before writing or editing prose on an accgram page, read

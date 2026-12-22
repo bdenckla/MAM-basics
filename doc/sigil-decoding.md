@@ -44,7 +44,7 @@ This document covers:
 - uncertain, conflicting, or still-undecoded forms
 - translation-display strategy for sigils
 
-This document does not try to be a full glossary for all technical Hebrew terms in MAM notes. Accent names, mark names, and similar technical vocabulary should be handled in related translation-policy work.
+This document does not try to be a full glossary for all technical Hebrew terms in MAM notes. Accent names, mark names, and similar technical vocabulary follow [english-translation-decisions.md](english-translation-decisions.md).
 
 ## Working Principles
 
@@ -61,9 +61,9 @@ The translation is not only meant to substitute for the Hebrew notes. For some r
 
 That goal argues for a Hebrew-first presentation style in at least some contexts:
 
-- accent names such as דחי and טרחא may remain in Hebrew rather than being transliterated
-- mark names such as געיה and דגש may remain in Hebrew rather than being transliterated
-- sigils themselves may remain in Hebrew rather than being replaced by Latin-alphabet sigla
+- accent names such as דחי and טרחא stay in unpointed Hebrew, with a transliteration on hover (Ben, 2026-12-22)
+- mark names such as געיה and דגש do too
+- sigils themselves stay as they appear in the Hebrew, with an English hover in the English and a Hebrew expansion on hover in the Hebrew (Ben's direction, 2026-12-22, in [english-translation-decisions.md](english-translation-decisions.md))
 
 The English translation can still explain these items while leaving the Hebrew terms visible.
 

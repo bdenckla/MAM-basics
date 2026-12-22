@@ -1,0 +1,102 @@
+# Decisions governing the English translations of MAM's doc-notes and introduction
+
+State: live. Written by Claude (Opus 5.6) on 2026-12-22, from Ben's answers that day.
+
+This file holds the decisions that both translations share, and the ones about the doc-notes, which
+have no plan yet. The introduction's plan is [PLAN-english-intro.md](PLAN-english-intro.md).
+
+## Technical terms stay in unpointed Hebrew, with a transliteration on hover
+
+Ben, 2026-12-22:
+
+> Regarding the topic of technical terms transliterated vs kept in unpointed hebrew: I think it was mentioned above that I'm leaning towards unpointed hebrew for doc-note translations, and I'd like to (a) record that as the decision of record (although with hover-transliterations) (b) extend that policy to the introduction translation as well. I'd also like to mention that I think the BHQ Book of Job review is the best precedent here, unless I'm misremembering.
+
+So this is the decision of record for both translations. The Hebrew names of accents, points and
+other marks, and the Masorah's other technical terms, appear in the English as unpointed Hebrew, and
+hovering over a term shows its transliteration. MAM-basics#258 asked the question for the doc-notes.
+
+**The precedent** is the BHQ Job review, as Ben remembered. Its prose writes דחי, טרחא, געיה, מקף and
+the names of vowels in unpointed Hebrew, as in "ב lacks געיה in μL" on
+`gh-pages/book-of-job/jobn-details/0520.html`, and `doc/boj-quirkrec-comments.md` states its rule.
+None of its terms has a transliteration on hover, so that part is new.
+
+**Applying it:**
+
+1. Write each term as a `$` placeholder, as `py/mb_author/author.py` does, so that one table gives its
+   Hebrew and its hover. Ben suggested placeholders in MAM-basics#258 on 2026-04-07.
+2. The Hebrew keeps the font of the text around it, as `author.unpointed` renders it. The hover's
+   spelling is the house transliteration that the `hebrew-prose` skill gives.
+3. For a plural, pluralize an English noun, as in "געיה marks". Ben's comment of 2026-04-07 on
+   MAM-basics#258 gives this practice too.
+4. The Chapter 4 pilot's table of terms, which Ben reviews with the chapter, shows which words count
+   as technical terms.
+
+**On paper and Kindle**, where a reader may have no hover, the edition needs a printed list of the
+terms with their transliterations. Ben, 2026-12-22, of that list:
+
+> Good point. This can be handled in front matter or back matter.
+
+**Not yet converted:** the excerpts of the introduction already on the site, most of which
+transliterate their terms. They are to be converted as they join the introduction's edition.
+
+## Sigla appear as they do in the Hebrew, with a hover in the reader's language
+
+Ben, 2026-12-22, of how sigla appear in English, the presentation question of MAM-basics#257:
+
+> I would lean towards presenting them exactly as they appear in the Hebrew, but I would suggest that they have hover-translations appropriate for an English-speaking audience. I also suggest that in the Hebrew, they have hover-expansions added appropriate for Hebrew readers. E.g. Aleppo Codex is the hover for א in the English context but כתר ארם צובה (or however it is spelled) would be the hover for א in the Hebrew context.
+
+Ben calls this a leaning and suggestions, so it is the direction for new work until he says
+otherwise. A siglum keeps its Hebrew spelling in the English, unchanged. Its hover in the English is
+an English explanation, and its hover in the Hebrew is a Hebrew expansion. For א, the hovers are
+"Aleppo Codex" and כתר ארם צובה, which is how the introduction's appendices spell it.
+
+- [sigil-decoding.md](sigil-decoding.md) is the authority for what each siglum means, and the
+  introduction's appendices are the first source for its Hebrew expansion. Keep one table with both
+  hovers for each siglum.
+- The Hebrew hovers are new work. On 2026-12-22 the doc-notes on MAM-with-doc's pages give sigla no
+  hover.
+- On paper and Kindle, the printed list covers the sigla too.
+
+## Existing translations are kept up to date with the policy
+
+Ben, 2026-12-22, of converting the excerpts already on the site:
+
+> Yes, not only in this case but in general, as translation policy evolves, existing translations should be kept up to date.
+
+So a change of translation policy includes the work of bringing the existing translations to it: the
+introduction's excerpts and edition, the doc-notes' English, and the pages that translate single
+doc-notes. Whoever records a change here also records which translations do not follow it yet.
+
+On 2026-12-22 these did not:
+
+1. The introduction's excerpts on the site, as “Not yet converted” above says.
+2. The renderings of single doc-notes in `py/foi/dexi_stress_meteg_translations.py` and
+   `in/near-aleppo/qere-without-ketiv-mam-notes-en.json`, which name their sources in English.
+
+The other pages that render single doc-notes in English have not been checked against the policy.
+
+## The Accordance English of the doc-notes is a private check only
+
+Ben, 2026-12-22, chose option 2B of the decision page's question "How may the Accordance English of
+the notes be used?". The archived private repository MAM-for-Acc has an English translation of the
+notes as they stood in October 2023, with no record found of its translator or of terms for
+publishing it. Draft every doc-part afresh, then compare the draft with the older English where there
+is one. A disagreement shows where to look. Publish none of the older English.
+
+## The doc-notes' English is data first, and its first use is a MAM-with-engdoc edition
+
+Ben, 2026-12-22:
+
+> Also in case it is not mentioned somewhere, in addition to translating the doc-notes "abstractly", i.e. translations ending up in a JSON sidecar or similar, I would like a "MAM-with-engdoc" edition to be the first use of these translations. The idea is that it is just like MAM-with-doc but its doc-notes are in English.
+
+So the English of the doc-notes is kept as data of its own, apart from any edition, in a JSON sidecar
+or similar. MAM-with-engdoc is the first edition to use it: MAM-with-doc, with the doc-notes in
+English. Its name is Ben's working name, in quotation marks above. The sidecar's format, the edition's
+place in the repository and on the site, and what it shows for a doc-part with no English yet are for
+the doc-notes' plan to propose.
+
+## The introduction comes first
+
+Ben, 2026-12-22, chose option 1A of the question "Which translation work should start first?": the
+introduction, with Chapter 4 as a pilot. The doc-notes wait behind it, and need a plan before their
+translation starts. MAM-basics#256 is their umbrella issue.

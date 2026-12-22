@@ -1,6 +1,7 @@
 # Plan: publish the English Introduction to MAM on GitHub Pages
 
-State: live. Hosting direction revised 2026-12-10. The offsite edition awaits implementation.
+State: live. Hosting direction revised 2026-12-10. Ben authorized the offsite edition on
+2026-12-22, beginning with a Chapter 4 pilot.
 Phases 1, 2 and 3 and the first two steps of Phase 6 were executed 2026-11-22.
 
 ## Hosting decision, 2026-12-10
@@ -16,13 +17,28 @@ full English introduction on English Wikisource is deferred indefinitely. The pa
 Wikisource draft and its mirror remain available as references. An AI-assisted translation for
 the offsite edition can start independently and improve through successive reviews.
 
+Added 2026-12-22: in the mirrors, the Hebrew and English abstracts now link to each other. This
+plan does not record which link was missing, so nobody has marked that item done.
+
 Avi Kadish may link the Hebrew Wikisource chapters to the offsite edition when it is ready. He
 expects to handle any notices and links on the existing English Wikisource stubs himself.
 The plan is tracked in [MAM-basics#375](https://github.com/bdenckla/MAM-basics/issues/375).
 
+## Decisions of 2026-12-22
+
+Ben answered three questions on a decision page on 2026-12-22, and added a policy:
+
+1. **The introduction starts first, with Chapter 4 as a pilot.** The pilot settles the choices of
+   step 1 below and drafts Chapter 4 facing its Hebrew. Ben reviews that chapter before the rest is
+   drafted. Chapter 4 is the shortest chapter, about 6,700 Hebrew words, and has almost no English.
+2. **Technical terms stay in unpointed Hebrew, with a transliteration on hover.**
+   [english-translation-decisions.md](english-translation-decisions.md) gives Ben's words, the
+   precedent and how to apply the policy.
+3. **This plan was brought up to date**, in the passages below that name 2026-12-22.
+
 ## Offsite edition and upkeep
 
-1. When Ben authorizes implementation, choose the source format, the edition's path on the site
+1. In the Chapter 4 pilot, choose the source format, the edition's path on the site
    and a way to record the Hebrew revision behind each translated section. Use the Hebrew
    Wikisource mirror and its revision manifest as the source. The existing GitHub Pages excerpts,
    English Wikisource mirror and [evaluation](intro-en-evaluation-2026-11-22.md) are possible
@@ -122,8 +138,12 @@ English Wikisource pages holds them, as far as their section headings show:
 | `gh-pages/aleppo/missing_sections_torah.html` | hand-edited | `ch3`, one paragraph | about 60 words | prepared separately |
 | `gh-pages/aleppo/missing_sections_nakh.html` | hand-edited | `ch4`, one section | about 440 words | prepared separately |
 
-The site index lists all five under "Excerpts from the Introduction to MAM". The gray-maqaf
-English was already in this repository's first commit, `d86e5779`, a history-free snapshot of
+Added 2026-12-22: a sixth page, `gh-pages/MAM-with-doc/misc/he_ws_intro_to_mam_qamats_qatan.html`,
+joined them on 2026-12-04. `py/author_misc/he_ws_intro_to_mam_qamats_qatan.py` writes it from `ch2`'s
+section on qamats qatan, and the page says that its English is AI-generated and awaits human review.
+
+On 2026-11-22 the site index listed all five under "Excerpts from the Introduction to MAM". The
+gray-maqaf English was already in this repository's first commit, `d86e5779`, a history-free snapshot of
 an earlier repository, so its first author cannot be read here. Both of the first two pages'
 English was revised or written in later commits with a Claude co-author trailer, starting with
 `e53361e2` and `cad5700f`. No file here says who translated the two Aleppo pages. The unlinked
@@ -179,7 +199,8 @@ every client to honor every directive of `robots.txt`. It also has an Action API
 sets the limits for an unauthenticated client: one request at a time, and fewer than five a
 second. `fr-ws-intro`, `fr-wikisource` and the introduction bot already read Hebrew Wikisource
 through the Action API under the same `robots.txt`, the downloaders with
-`obey_robots_txt=False`. No recorded decision of Ben's covers that.
+`obey_robots_txt=False`. No recorded decision of Ben's covered that
+on 2026-11-22. Phase 7 records the answer.
 
 ## Decisions
 
@@ -220,8 +241,8 @@ with all three off your recommendations on the decision page."
 Decisions 4–6 concerned placing, editing and labeling a full English translation on English
 Wikisource. They are deferred with Phases 4 and 5. Decision 7's proposal to use English Wikisource
 as the source for the web edition is superseded by the offsite edition. Decision 8, about the
-Hebrew downloaders' practice under Wikimedia's `robots.txt`, remains separate and awaits Ben's
-decision (Phase 7).
+Hebrew downloaders' practice under Wikimedia's `robots.txt`, is separate, and is answered
+(Phase 7).
 
 ## Phases from the 2026-11-22 plan
 
@@ -312,6 +333,10 @@ above. With its update file,
 The evaluation records findings about the Wikisource draft. The offsite edition can draw on
 relevant findings while reviewing its own translation. Record any disposition of an evaluation
 finding in the evaluation's update file.
+
+Added 2026-12-22: 34 of the findings are about the draft's root page and Abstract, which both changed
+on English Wikisource on 2026-12-06, after the evaluation. Recheck those findings against the current
+mirror before acting on them.
 
 ### Phase 3: three modes for the side-by-side pages (executed 2026-11-22)
 
@@ -499,11 +524,14 @@ be recorded in Phase 3's item 6, which `9abf4daf` had already done.
    `test_main_download_fr_wikisource`. The new lint also passed with Python's UTF-8 mode off. The
    mega and the full suite are left to the nightly run, as `doc/review-trial.md` says.
 
-### Phase 7: the Hebrew downloaders under Wikimedia's robots.txt (on Ben's word)
+### Phase 7: the Hebrew downloaders under Wikimedia's robots.txt (answered 2026-11-23)
 
-Decision 1 decides only the English mirror. Whatever Ben decides there, `fr-ws-intro`,
-`fr-wikisource`, the special-page download and the bots raise the same question, and this phase
-records his answer for them.
+Decision 1 decided only the English mirror, and `fr-ws-intro`, `fr-wikisource`, the special-page
+download and the bots raised the same question. The rule that Ben approved on 2026-11-23 answers it:
+a tracked command keeps the robots.txt setting its own code gives it. "Web requests obey robots.txt"
+in `dot-Codex/user-wide-AGENTS.md` states the rule and names the Wikisource download's
+`obey_robots_txt=False`. On 2026-12-22 Ben confirmed that the rule is his answer here. No work remains
+in this phase.
 
 ## Checkouts, interpreters and skills
 

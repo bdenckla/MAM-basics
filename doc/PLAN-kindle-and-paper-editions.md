@@ -1286,6 +1286,10 @@ code it changes.
 
 ### Stage 4: the English introduction
 
+Added 2026-12-22: the English edition keeps technical terms and sigla in Hebrew and explains them on
+hover. A paper or Kindle reader may have no hover, so this volume prints a list of them in its front
+or back matter, as [english-translation-decisions.md](english-translation-decisions.md) records.
+
 Follow Stage 3's build and checks once the [offsite English translation](PLAN-english-intro.md)
 is complete and reviewed. Use a recorded revision of the English source prepared for the offsite
 edition. Carry the translation's source and contributor credits into the print PDF and EPUB.
