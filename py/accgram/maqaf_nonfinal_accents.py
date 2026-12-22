@@ -600,7 +600,7 @@ def atom_accents(word: str, verse_final: bool) -> list[list[str]]:
     """Accents per atom of one chanted word, silluq included when it is the verse's last.
 
     Elsewhere a U+05BD is an ordinary meteg and is dropped: it is not an accent, and counting
-    it would turn every non-final atom that has ITM §337's ga'ya into a false hit.
+    it would turn every non-final atom that has ITM §337's gaʿya into a false hit.
     """
     atoms = word.split(MAQAF)
     per_atom = [[c for c in atom if is_accent(c)] for atom in atoms]

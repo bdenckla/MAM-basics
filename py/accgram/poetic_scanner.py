@@ -89,7 +89,7 @@ from accgram import unaccented_chanted_words as ucw
 from mb_cmn import hebrew_accents as ha
 from wlc_cmn.wlc_book_codes import wlc_bb_to_bk39id
 
-_TEXT = am.TEXT  # within one maqqef/space-delimited atom (as in prose)
+_TEXT = am.TEXT  # within one maqaf/space-delimited atom (as in prose)
 
 # The run after a tsinnorit, up to its partner, in the metsunnar rules: every
 # character but a space, a line break or an accent (U+0591..U+05AE), so the partner

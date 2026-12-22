@@ -88,7 +88,7 @@ there, and they license different lists:
   accent."  §21 lists it among the features that TELL manuscripts apart, and L -- WLC's own base
   -- is named for doing it: L "marks maqqef after words with conjunctive accents, as ועזר־מצריו
   (Dt 33:7), showing, in this respect, a tradition somewhat different from the standard".  (§357
-  is the neighbouring case, a maqaf after a word bearing a ga'ya that follows the accent.)  So an
+  is the neighbouring case, a maqaf after a word bearing a gaʿya that follows the accent.)  So an
   accent on a non-final atom in prose is neither unheard-of nor evenly distributed, and WHOSE
   habit it is is part of any question about one.
 

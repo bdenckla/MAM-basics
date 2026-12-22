@@ -315,7 +315,7 @@ def _strip_pointing(word: str) -> str:
     """Reduce a pointed Hebrew word to letters + accents + accent-coupled
     punctuation (maqaf, sof pasuq, legarmeh), dropping vowels, dagesh, shin/sin dots, rafe,
     and ordinary meteg. A word's U+05BD is *silluq* (an accent, kept) exactly when the word is
-    verse-final, i.e. carries sof pasuq; otherwise every U+05BD is an ordinary meteg (a ga'ya)
+    verse-final, i.e. carries sof pasuq; otherwise every U+05BD is an ordinary meteg (a gaʿya)
     and is dropped. Done with the shared mb_cmn.hebrew_accent_strip kernel (cf. MAM-basics
     ``versification_and_cantillation/strands.py::_strip_pointing``)."""
     keep_meteg = has.METEG_SILLUQ if hpunc.SOPA in word else has.METEG_DROP

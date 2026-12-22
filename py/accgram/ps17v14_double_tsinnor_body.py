@@ -184,14 +184,14 @@ BODY = [
             "comments either do not concern cantillation, or concern cantillation only in ways\n"
             "that would not change the accent-grammar issue. The four notes turn on a "
             "secondary\n"
-            "merkha plus ga’ya, a ",
+            "merkha plus gaʿya, a ",
             {
                 "_htel_tag": "bdi",
                 "lb1": "",
                 "lb2": "",
                 "contents": ["חטף"],
             },
-            " [ḥataf], a missing shva, and\n"
+            " [ḥataf], a missing sheva, and\n"
             "the placement of the silluq — none of which alters the disjunctive skeleton, and\n"
             "the conjunctive servus chain the grammar parses is permissive enough that a\n"
             "secondary conjunctive is absorbed harmlessly.",

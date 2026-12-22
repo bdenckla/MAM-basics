@@ -39,5 +39,6 @@ _UXLC_UNS = {
     "telisha-qetannah": "telisha-qetana",  # translit-ok: UXLC's own accent names
     "atnah": "etnahta",  # translit-ok: UXLC's own accent names
     "masorah-circle": "masora-circle",
+    "qarney-parah": "qarney-para",
     "rafeh": "rafe",
 }

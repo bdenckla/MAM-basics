@@ -732,7 +732,7 @@ def _dt_5_7_elyon_meteg_extra(_spec, _book, _notes):
     # calls inconsistent across manuscripts and absent from the xillufim lists.
     #
     # The one caveat Yeivin adds — this gaʿya IS "as a rule" marked when the word is joined by
-    # maqqef to an *initially-stressed* following word — may or may not cover Deut 5:7 (יהיה־לך).
+    # maqaf to an *initially-stressed* following word — may or may not cover Deut 5:7 (יהיה־לך).
     # Do NOT adjudicate it: an earlier draft claimed לך is "final-stressed, not initial," so the
     # exception fails — but whether Yeivin counts לך as initially stressed is genuinely unclear
     # (it turns on whether he reckons syllable/stress in modern or Masoretic terms — e.g. a vocal

@@ -775,7 +775,7 @@ _ROMANIZED = {
     "$xet": "ḥet",
     "$xolam": "ḥolam",
     "$xolam_xaser_xx": "ḥ. ḥ.",  # a bit like germuq_gm
-    "$malei": "malei",
+    "$malei": "male",
     "$xiriq": "ḥiriq",
     "$xiriq_qatan": "ḥiriq qatan",
     "$kaf": "kaf",
@@ -798,7 +798,7 @@ _ROMANIZED = {
     "$xataf_segol": "ḥataf segol",
     "$nun": "nun",
     "$pashta": "pashta",
-    "$xolam_malei": "ḥolam malei",
+    "$xolam_malei": "ḥolam male",
     "$illuy": "illuy",
 }
 _UNICODE_NAME_SC = dv_map(_unicode_name_sc, _UNICODE_NAME_SC)

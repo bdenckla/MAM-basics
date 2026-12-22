@@ -44,8 +44,8 @@ _AT_ISSUE_MAP = {
     ("+shrq dt", "וּ"): " to the initial vav",
     #
     ("+ḥlm dt", "וֹ"): " to vav",
-    ("+shva", "ךְ"): " to kaf sofit",
-    ("+shva", "נְ"): " to nun",
+    ("+sheva", "ךְ"): " to kaf sofit",
+    ("+sheva", "נְ"): " to nun",
     #
     ("עֲ/עַ", "עַ"): " under ayin",
     #
@@ -60,8 +60,8 @@ _SUMMARY_MAP = {
     "-dg": "removed a dagesh",
     "הּ": "added a mappiq to he",
     "+shrq dt": "added a shuruq dot",
-    "+ḥlm dt": "added a ḥolam malei dot",
-    "+shva": "added a sheva",
+    "+ḥlm dt": "added a ḥolam male dot",
+    "+sheva": "added a sheva",
     "עֲ/עַ": "changed a ḥataf pataḥ to a pataḥ",
     "?": "",
 }

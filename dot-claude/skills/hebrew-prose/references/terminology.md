@@ -115,12 +115,12 @@ pasuq. A span that, in Ben's test, "doesn't even seem to be trying to obey the r
 cantillation" is a **sof pasuq span**. CTR's Exodus 20 = the elyon's nine chanted verses cut into
 sixteen sof pasuq spans. Same care in identifiers: `sof_pasuq_spans()`, not `chanted_verses()`.
 
-## Meteg vs silluq; meteg not ga'ya
+## Meteg vs silluq; meteg not gaʿya
 
 Both are Unicode `\N{HEBREW POINT METEG}` (U+05BD) — **no separate codepoint** for silluq, which
 is why code that names the constant broadly spells it `MTGOSLQ`.
 
-- **Meteg** (= ga'ya) is a purely metrical mark, not an accent, not part of the cantillation
+- **Meteg** (= gaʿya) is a purely metrical mark, not an accent, not part of the cantillation
   system; it can sit on any word anywhere in a verse.
 - **Silluq** is the same code point *only* on the stressed syllable of the verse's own **last
   word**, paired with sof pasuq. There is no silluq on a non-verse-final word, however accented.
@@ -128,9 +128,9 @@ is why code that names the constant broadly spells it `MTGOSLQ`.
   following word is by definition not verse-final, so a U+05BD there is always an ordinary meteg.
   This is the commonest way the mistake happens, and it has reached rendered output before (a
   2026-07-02 CLC note claimed Deut 5:7's mid-verse יִהְיֶה־ "calls for a silluq").
-- In **accgram** say **"meteg"**, never "ga'ya" and never "ga'ya meteg." (Other codebases do not
-  standardize this way.) Do not reword quotations that cite ga'ya, or established phenomenon
-  names like "qadma-as-ga'ya."
+- In **accgram** say **"meteg"**, never "gaʿya" and never "gaʿya meteg." (Other codebases do not
+  standardize this way.) Do not reword quotations that cite gaʿya, or established phenomenon
+  names like "qadma-as-gaʿya."
 
 Implementations that already do the disambiguation, both in MAM-basics:
 `py/accgram/meteg_silluq_context.py` (`u05bd_is_silluq()`), and `py/clc/clc_dual_cant.py`'s
@@ -1002,6 +1002,11 @@ spelling: the English title of מקראות גדולות הכתר is "Mikra'ot G
 Ben's decision, 2026-12-22: a romanized term doubles a letter that has dagesh ḥazaq in the Hebrew
 term, as in `mappiq`, `silluq`, `illuy`, `tsinnor` and `qetannah`. Two settled spellings are
 exceptions: `maqaf` and `qubuts`.
+
+Ben's decisions of the same day, for our own text: `telisha gedolah`, `telisha qetannah`, `shalshelet
+qetannah`, `qarney parah`, `ḥolam male`, `gaʿya`, and `maqaf`, never `maqqef`. The coded point is
+`sheva`, never `shva`. Quotations, and other sources' names that our code matches, keep their own
+spellings.
 
 Tet and tav both use plain `t`/`T` in Ben's transliteration; do not introduce ṭ/Ṭ.
 

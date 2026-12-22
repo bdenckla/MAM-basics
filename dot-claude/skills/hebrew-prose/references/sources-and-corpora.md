@@ -79,7 +79,7 @@ Two homes, and they are not the same:
 
 A 2026-07-26 session searched only the adaptation and wrongly reported that Yeivin says nothing
 about an accent on a maqaf-joined word. ITM romanizes several accent names differently from
-accgram, so **grep ITS spellings**. The ga'ya sections are the worked case, and they run the
+accgram, so **grep ITS spellings**. The gaʿya sections are the worked case, and they run the
 opposite way from CoS on every term: ITM writes **`gaʿya`** with U+02BF, throughout, while
 `ga'ya` with a plain apostrophe returns **ZERO**; its meteg is `metheg` and its siluk `silluq`,
 which are exactly the two spellings CoS never uses. Established 2026-09-09; the occurrence
@@ -264,7 +264,7 @@ and the Hebrew Ofer edition `Yeivin_המסורה למקרא_Ofer-edition_2003.pd
   a word joined by one. The Hebrew מקף occurs in the front matter's note to the English reader
   and nowhere else. This entry said "grep both spellings" until 2026-07-31 and there were three
   all along: grep `hyphen`, `makaf` AND `מקף`, or the topic looks absent when it is not. **The
-  occurrence counts came out of this entry and of both ga'ya-spelling entries — ITM's above and
+  occurrence counts came out of this entry and of both gaʿya-spelling entries — ITM's above and
   CoS's below — on 2026-09-09**, Ben's
   decision, with his reason: what these entries are for is knowing which spellings to grep, and
   even one reference using a spelling is worth searching for, so a figure sizing the problem
@@ -316,7 +316,7 @@ its own conjunctive. Yeivin §293 — occasional, "in a number of MSS," commones
 stress, "possibly intended to show that the last syllable of the word has no accent." §21 uses it
 to **tell manuscripts apart**, and **L is named for it** (ועזר־מצריו, Dt 33:7, "a tradition
 somewhat different from the standard"). §357 is the neighbouring case, a maqaf after a word
-bearing a ga'ya that follows the accent. So such an accent is neither unheard-of nor evenly
+bearing a gaʿya that follows the accent. So such an accent is neither unheard-of nor evenly
 distributed, and *whose habit it is* is part of any question about one. Caveat the survey already
 records: two of §293's three L-specific citations (Dt 33:7, Dt 33:3) come out the opposite way in
 WLC.

@@ -96,14 +96,14 @@ BODY = [
                 "lb2": "",
                 "contents": ["געיה"],
             },
-            " [ga’ya]\non the stressed syllable, and the ",
+            " [gaʿya]\non the stressed syllable, and the ",
             {
                 "_htel_tag": "bdi",
                 "lb1": "",
                 "lb2": "",
                 "contents": ["מקף"],
             },
-            " [maqqef]). In these\nmanuscripts (",
+            " [maqaf]). In these\nmanuscripts (",
             {
                 "_htel_tag": "bdi",
                 "lb1": "",
@@ -155,7 +155,7 @@ BODY = [
                 "lb2": "",
                 "contents": ["שווא"],
             },
-            "\n[shva] after a merkha functioning as a secondary accent:\n",
+            "\n[sheva] after a merkha functioning as a secondary accent:\n",
             {
                 "_htel_tag": "span",
                 "attr": {"lang": "hbo"},
@@ -174,7 +174,7 @@ BODY = [
             {
                 "_htel_tag": "li",
                 "contents": [
-                    "Regarding the merkha and the ga’ya, see ",
+                    "Regarding the merkha and the gaʿya, see ",
                     {
                         "_htel_tag": "strong",
                         "lb1": "",
@@ -209,7 +209,7 @@ BODY = [
                     "that there\n"
                     "is a separation between the merkha and the vowel that ought to be "
                     "stressed. The\n"
-                    "secondary merkha comes with no primary accent, and a ga’ya takes the "
+                    "secondary merkha comes with no primary accent, and a gaʿya takes the "
                     "place\n"
                     "of the [primary] accent” (compare the example below at 19:15). The "
                     "accents\n"
@@ -220,7 +220,7 @@ BODY = [
                         "lb2": "",
                         "contents": ["מג״ה"],
                     },
-                    " (Mikra’ot\nGedolot Haketer), but they omit the maqqef.",
+                    " (Mikra’ot\nGedolot Haketer), but they omit the maqaf.",
                 ],
             },
             "\n\n",
@@ -241,7 +241,7 @@ BODY = [
                         "lb2": "",
                         "contents": ["‹מִֽמְתִ֥ים־יָדְךָ֨\u202f׀›"],
                     },
-                    " (ga’ya, merkha, and\nmaqqef, with no ḥataf) according to ",
+                    " (gaʿya, merkha, and\nmaqaf, with no ḥataf) according to ",
                     {
                         "_htel_tag": "bdi",
                         "lb1": "",
@@ -255,7 +255,7 @@ BODY = [
                         "lb2": "",
                         "contents": ["קורן"],
                     },
-                    " (Koren), which\nomits the maqqef — or ",
+                    " (Koren), which\nomits the maqaf — or ",
                     {
                         "_htel_tag": "span",
                         "attr": {"lang": "hbo"},
@@ -263,7 +263,7 @@ BODY = [
                         "lb2": "",
                         "contents": ["‹מִֽמְתִֽים־יָדְךָ֨\u202f׀›"],
                     },
-                    "\n(both being ga’ya marks) according to ",
+                    "\n(both being gaʿya marks) according to ",
                     {
                         "_htel_tag": "bdi",
                         "lb1": "",
@@ -440,7 +440,7 @@ BODY = [
                         "lb2": "",
                         "contents": ["שווא"],
                     },
-                    "\n[shva] under the letter ",
+                    "\n[sheva] under the letter ",
                     {
                         "_htel_tag": "bdi",
                         "lb1": "",
@@ -526,7 +526,7 @@ BODY = [
                         "lb2": "",
                         "contents": ["לְעֽוֹלְלֵיהֶֽם"],
                     },
-                    "\n(with a ga’ya and a silluq).",
+                    "\n(with a gaʿya and a silluq).",
                 ],
             },
             "\n",

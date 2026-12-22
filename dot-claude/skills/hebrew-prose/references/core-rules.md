@@ -137,7 +137,7 @@ Ben's undated rule, already present when MAM-basics became the canonical configu
 | atom / chanted word | a loose "word" |
 | a non-final atom of a compound | "proclitic"; a lone atom "maqaf-joined" |
 | chanted verse (sof pasuq span when unchantable) | pasuq |
-| meteg (silluq only verse-finally) | ga'ya, "ga'ya meteg" |
+| meteg (silluq only verse-finally) | gaʿya, "gaʿya meteg" |
 | legarmeh; broad-sense paseq / Unicode PASEQ | an unqualified "paseq" for the code point |
 | punctuation / grouping | "word-division" |
 | accent | "cantillation accent" |

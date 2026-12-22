@@ -91,7 +91,7 @@ def overall_explanation(census):
                 "parameter 1 is above the chanted word as MAM-with-doc shows it, with",
                 "both the meteg and the helper, and to their left is MAM's",
                 "documentation note on the word, as MAM-with-doc shows it too. Each",
-                f"of those notes describes the meteg as “{dsm.NOTE_WORDS}”, a ga'ya",
+                f"of those notes describes the meteg as “{dsm.NOTE_WORDS}”, a gaʿya",
                 "stroke to show where the stress is.",
             )
         ),

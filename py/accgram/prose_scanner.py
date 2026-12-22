@@ -25,7 +25,7 @@ Faithfulness notes (flex semantics reproduced):
   - lex trailing context (`r/s`) is expressed as a regex lookahead `(?=s)`, so
     only `r` is consumed, exactly as flex consumes only the left part;
   - flex's `{TEXT}` (= `[^ \r\n\-]*`) is greedy and stays within one
-    maqqef/space-delimited atom; Python `re` greediness reproduces the longest
+    maqaf/space-delimited atom; Python `re` greediness reproduces the longest
     match (backtracking to the rightmost terminator);
   - the rule loop is skipped only at a position where no rule but the final
     catch-all can match, which changes how long a scan takes and never a token

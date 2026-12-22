@@ -234,7 +234,7 @@ _ROMANIZATIONS_K = [
     "silluq",
     "pazer",
     "pazer_gadol",
-    "qarney_para",
+    "qarney_parah",
     "atnax",
     "munax",
     "geresh",

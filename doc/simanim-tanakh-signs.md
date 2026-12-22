@@ -87,7 +87,7 @@ approximate date carries a geresh (`[3316']`) and a span is written as a range (
 medium-weight letter cut with room inside it for two distinct dagesh marks, from which several
 letter-level signs are derived. A letter whose pronunciation is at stake is drawn **stretched**
 (אות משוכה) — mappiq he, as in Genesis 2:15 לְעָבְדָהּ וּלְשָׁמְרָהּ, and alef/he/ayin bearing a
-shva inside a word, whose colour follows the preceding vowel. Three more follow: **פתח גנובה**,
+sheva inside a word, whose colour follows the preceding vowel. Three more follow: **פתח גנובה**,
 where a final ayin, xet or he pointed with patax has the patax shifted to the letter's right side
 as early scribes wrote it; a sin distinguished from a shin by the height of the shin's left leg,
 lest קמשונים and the like be misread; and the quiescent alef, written but unpronounced, drawn as a
@@ -99,21 +99,21 @@ letter itself keeps its ordinary weight. The edition's examples are Joshua 2:19,
 Psalms 1:1. This is the payoff of the ma'ala-5 font work, which reserved room inside the letter for
 exactly this contrast.
 
-**7. שוא נע** (pp. כ-כא). Shva na is printed **כשני ריבועים מוגדלים** — as two enlarged squares —
-against shva nax, which keeps its ordinary form of two small round dots. The contrast is plainly
-visible in the edition's own example, Joshua 1:3 כַּף־רַגְלְכֶם, where the shva under the gimel
+**7. שוא נע** (pp. כ-כא). Sheva na is printed **כשני ריבועים מוגדלים** — as two enlarged squares —
+against sheva nax, which keeps its ordinary form of two small round dots. The contrast is plainly
+visible in the edition's own example, Joshua 1:3 כַּף־רַגְלְכֶם, where the sheva under the gimel
 is round and small and the one under the lamed is square and large. The edition follows the
 common system, broadly that of *Minxat Shai*; the Aramaic chapters of Daniel and Ezra, where no
 consistent masorah was found, follow the Yemenite reading tradition instead.
 
 **8. קמץ קטן** (p. כא). Kamatz katan gets a new glyph — a kamatz whose downstroke is pulled
 downward — distinguishing it from ordinary broad kamatz, with xataf kamatz treated to match.
-This is one of the three emphases R. Ovadia Yosef's approbation singles out, alongside shva na
+This is one of the three emphases R. Ovadia Yosef's approbation singles out, alongside sheva na
 and dagesh xazak.
 
 **9. סימן הרפה** (pp. כא-כב). The rafeh, dropped from every existing printed Tanakh, is restored
 here **partially**, in four situations: on a word-initial bet/gimel/dalet/kaf/pe/tav after a word
-ending in alef, he, vav or yod; on the same letters after a shva na, the masorah's רפי; after the
+ending in alef, he, vav or yod; on the same letters after a sheva na, the masorah's רפי; after the
 he of a question, and there even on letters outside that set; and anywhere a misreading is
 likely. Its worked example is Joshua 1:2 וכל־העם. Note that the edition files the rafeh with the
 pointing, not with the accents — it is the last ma'ala under this section heading.
@@ -129,7 +129,7 @@ than on its stressed syllable — zarqa, segolta, telisha gedolah, telisha qetan
 twice, the extra copy marking the stress. Illustrated with Judges 18:19 ויאמרו לו החרש. The
 following case, נסוג אחור, is handled the same way. **Both glyphs together are one accent.**
 
-**12. מתגים** (p. כד). Meteg marks the manuscripts omit are supplied, particularly before a shva that
+**12. מתגים** (p. כד). Meteg marks the manuscripts omit are supplied, particularly before a sheva that
 is to be sounded and before xataf vowels. In the אמ"ת books a **מתג מושאל**, a borrowed meteg, marks
 the stress on words accented with *dexi*, whose own glyph stands before the word and so cannot show
 where the stress falls.

@@ -370,7 +370,7 @@ YEIVIN_ENTRIES: tuple[YeivinEntry, ...] = (
     ),
     YeivinEntry(
         section="§357",
-        names="maqqef after gaʿya",
+        names="maqaf after gaʿya",
         stated_count="(a rule, not a count)",
         quote=(
             "In some MSS maqqef is marked -- sometimes consistently, sometimes"

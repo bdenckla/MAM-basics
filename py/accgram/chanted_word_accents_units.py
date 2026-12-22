@@ -349,7 +349,7 @@ def _atom_index(unit: Unit, offset: int) -> int:
 def _gaya_after_accent(unit: Unit, tokens: list[Token]) -> bool:
     """Does a non-final atom of ``unit`` have a meteg after the accent it carries?
 
-    The signature of ITM §357's maqqef after gaʿya, and of the maqaf Breuer CoS Ch. 1 §43
+    The signature of ITM §357's maqaf after gaʿya, and of the maqaf Breuer CoS Ch. 1 §43
     describes: an atom that has its own accent, a gaʿya after that accent, and then a maqaf.
     Read off the mark body, since ``uni_to_marks`` keeps meteg there even though the scanner
     emits no token for it.

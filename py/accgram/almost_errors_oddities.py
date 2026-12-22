@@ -80,7 +80,7 @@ _EK2031_MAM_NOTE_HE = (
     " במקום הראוי לגעיה והמהפך בהברת הטעם), כגון: ויקרא כה,מו; במדבר [כ,א]."
 )
 
-# The six places (besides ek20:31) where a qadma sits in a syllable fit for a ga'ya and
+# The six places (besides ek20:31) where a qadma sits in a syllable fit for a gaʿya and
 # a mahapakh on the stressed syllable -- the pattern the MAM note above invokes.  The note
 # names only the first two as examples (and miscites Num 20:1 as "21:1"); the other four
 # are flagged ``supplied`` so the page can list them separately as our additions, not the
@@ -96,7 +96,7 @@ _QADMA_GAYA_REFS = (
 
 
 def _qadma_gaya_links(*, supplied: bool) -> tuple[object, ...]:
-    """The qadma-as-ga'ya + mahapakh places as a ``; ``-joined run of MAM-with-doc links,
+    """The qadma-as-gaʿya + mahapakh places as a ``; ``-joined run of MAM-with-doc links,
     filtered to either the two the MAM note names as examples (``supplied=False``) or the
     four supplied here (``supplied=True``)."""
     nodes: list[object] = []

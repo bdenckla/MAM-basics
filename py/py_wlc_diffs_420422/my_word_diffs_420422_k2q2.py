@@ -274,7 +274,7 @@ EZRA_4_12 = [
             "a configuration we sometimes abbreviate as k1q1×2."
             " "
             "(There is a ",
-            rmn("ḥaser/malei"),
+            rmn("ḥaser/male"),
             " issue later in the second word, "
             "but the primary issue is the word boundary issue.)"
             " "

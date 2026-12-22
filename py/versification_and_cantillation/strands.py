@@ -168,7 +168,7 @@ def _strip_pointing(word):
     """Reduce a byte-faithful Hebrew word to letters + accents + accent-coupled
     punctuation. A word's U+05BD is *silluq* (an accent, kept) only when the word is
     verse-final, i.e. carries sof pasuq; otherwise every U+05BD is an ordinary meteg
-    (a ga'ya, e.g. on אָנֹכִי here) and is dropped."""
+    (a gaʿya, e.g. on אָנֹכִי here) and is dropped."""
     keep_meteg = has.METEG_SILLUQ if hpunc.SOPA in word else has.METEG_DROP
     return has.strip_to_accents(word, keep_meteg=keep_meteg)
 

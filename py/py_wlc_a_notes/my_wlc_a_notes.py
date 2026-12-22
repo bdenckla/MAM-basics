@@ -285,7 +285,7 @@ RECORD_10 = {
     "qere": "מִבִּנְיָמִ֗ין",
     "MPK": "מִבִּן־יָמִ֗ין",
     "at issue": "נְ",
-    "summary": "+shva",
+    "summary": "+sheva",
     "remarks": [_does_not_carry_pi("ן in מבן", "נ", "sheva")],
     "side-notes": [
         "Also, understandably, the maqaf disappears from the MPK when forming the implied qere. "
@@ -540,7 +540,7 @@ RECORD_22 = {
     "qere": "שְׁכֵנָ֑יִךְ",
     "MPK": "שְׁכֵנָ֑כִי",
     "at issue": "ךְ",
-    "summary": "+shva",
+    "summary": "+sheva",
     "remarks": [_does_not_carry_pi("yod", "ך", "sheva")],
 }
 RECORD_23 = {
@@ -557,7 +557,7 @@ RECORD_23 = {
     "summary": "+dg",
     "remarks": [_does_not_carry_pi("ח", "ד")],
     "side-notes": [
-        "The ḥolam malei dot on the qere’s vav comes from the (illegal) ḥolam (ḥaser?) dot on the second yod of the MPK!",
+        "The ḥolam male dot on the qere’s vav comes from the (illegal) ḥolam (ḥaser?) dot on the second yod of the MPK!",
         #
         "Instead of being on the second yod of the MPK, why isn’t this dot on the vav of the MPK?",
         #

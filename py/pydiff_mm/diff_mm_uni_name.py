@@ -31,7 +31,7 @@ _SHORT_NAMES = {
     ha.GER: "geresh",  # 059c
     ha.GER_M: "geresh-muqdam",  # 059d
     ha.GER_2: "gershayim",  # 059e
-    ha.QAR: "qarney-para",  # 059f
+    ha.QAR: "qarney-parah",  # 059f
     ha.TEL_G: "telisha-gedolah",  # 05a0
     ha.PAZ: "pazer",  # 05a1
     ha.ATN_H: "atnax-hafukh",  # 05a2

@@ -159,7 +159,7 @@ _ACCENT_NAMES = {
     ha.GER: "geresh",
     ha.GER_2: "gershayim",
     ha.PAZ: "pazer",
-    ha.QAR: "qarney para",
+    ha.QAR: "qarney parah",
     ha.SHA: "shalshelet",
     ha.MER_2: "merkha kefula",
     ha.Z_OR_TSOR: "tsinnor",

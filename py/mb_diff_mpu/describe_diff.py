@@ -96,7 +96,7 @@ ACCENT_NAMES = {
     ha.GER: "geresh",
     ha.GER_M: "geresh-muqdam",
     ha.GER_2: "gershayim",
-    ha.QAR: "qarney-para",
+    ha.QAR: "qarney-parah",
     ha.TEL_G: "telisha-gedolah",
     ha.PAZ: "pazer",
     ha.ATN_H: "atnaḥ-hafukh",

@@ -56,7 +56,7 @@ def _section_scrdff(heading):
     the_para = para(
         (
             "Below is one of the 29 scroll difference notes. This one "
-            "is in Exodus 25:31. It is noting the presence of a malei "
+            "is in Exodus 25:31. It is noting the presence of a male "
             "(full) spelling (note the yod) in scrolls of the Ashkenazic "
             "and Sephardic traditions. (This is as opposed to the ḥaser "
             "(“deficient”) spelling in MapM’s body text.)",
