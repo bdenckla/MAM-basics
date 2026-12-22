@@ -1,10 +1,13 @@
 const toggle = document.querySelector("#toggle-images");
-const crops = document.querySelectorAll("#observations .item.scan");
-const observationsWithCrops = document.querySelectorAll(
-    "#observations .item.scan + .item.observation");
+const imageAlternatives = [];
 function showImages(show) {
-    for (const crop of crops) crop.hidden = !show;
-    for (const observation of observationsWithCrops) observation.hidden = show;
+    for (const {observation, pairs, allCropped} of imageAlternatives) {
+        for (const {crop, label} of pairs) {
+            crop.hidden = !show;
+            label.hidden = show;
+        }
+        observation.hidden = show && allCropped;
+    }
     toggle.textContent = show ? "Hide images" : "Show images";
     toggle.setAttribute("aria-expanded", show);
 }
@@ -32,7 +35,8 @@ function searchKey(text) {
 const rowSites = new Map();
 const searchable = new Map();
 for (const row of rows) {
-    const sites = Array.from(row.querySelectorAll(".site"));
+    const sites = [];
+    for (const site of row.querySelectorAll(".site")) sites[Number(site.dataset.site)] = site;
     const shared = Array.from(row.querySelectorAll(".mam, .reference"),
         element => searchKey(element.textContent));
     for (const site of sites) {
@@ -40,8 +44,31 @@ for (const row of rows) {
         searchable.set(site, [...shared, searchKey(site.dataset.editionName),
             searchKey(site.dataset.sidecarHas), searchKey(site.dataset.letterAddress)]);
     }
-    for (const element of row.querySelectorAll("[data-site]")) {
-        searchable.get(sites[Number(element.dataset.site)]).push(searchKey(element.textContent));
+    for (const observation of row.querySelectorAll(".observation")) {
+        const labels = observation.querySelectorAll("[data-observation-site]");
+        const detail = observation.querySelector(".observation-detail").textContent;
+        const content = observation.querySelector(".hebrew")?.textContent ?? "";
+        const pairs = [];
+        for (const label of labels) {
+            const site = sites[Number(label.dataset.observationSite)];
+            const crop = site.querySelector(".scan");
+            // Reconstruct each site's own search text, including its label when it shares
+            // the pointed line and whether or not the image is currently visible.
+            const text = site.textContent + label.textContent + detail + " " + content;
+            searchable.get(site).push(searchKey(text));
+            if (crop) pairs.push({crop, label});
+        }
+        if (pairs.length) {
+            imageAlternatives.push({observation, pairs, allCropped: labels.length === pairs.length});
+        }
+    }
+    for (const element of row.querySelectorAll(".outcome [data-site]")) {
+        let outcome = element;
+        if (element.querySelector(".doc-note-link")) {
+            outcome = element.cloneNode(true);
+            outcome.querySelector(".doc-note-link").remove();
+        }
+        searchable.get(sites[Number(element.dataset.site)]).push(searchKey(outcome.textContent));
     }
     rowSites.set(row, sites);
 }
@@ -70,18 +97,22 @@ function recount(menu) {
 }
 function filter() {
     const query = searchKey(input.value.trim());
+    const linkedRow = document.getElementById(location.hash.slice(1));
     let rowCount = 0;
     let siteCount = 0;
+    let linkedOutsideFilters = false;
     for (const row of rows) {
         const matches = rowSites.get(row).filter(site => passes(site, null)
             && searchable.get(site).some(text => text.includes(query)));
-        row.hidden = matches.length === 0;
-        if (!row.hidden) rowCount++;
+        row.hidden = matches.length === 0 && row !== linkedRow;
+        if (matches.length) rowCount++;
+        else if (row === linkedRow) linkedOutsideFilters = true;
         siteCount += matches.length;
     }
     visible.textContent = `${formatCount.format(rowCount)} ${rowCount === 1 ? "row" : "rows"}`
         + ` · ${formatCount.format(siteCount)} ${siteCount === 1 ? "site" : "sites"}`;
     if (retiredNext) visible.textContent += " · Next letter filter retired";
+    if (linkedOutsideFilters) visible.textContent += " · Linked row shown outside filters";
 }
 function choose() {
     for (const menu of menus) recount(menu);
@@ -157,3 +188,13 @@ if (legacyDagesh && !selects.get("mark").value) {
     legacyDagesh = false;
 }
 choose();
+
+function scrollToLinkedRow() {
+    const row = document.getElementById(location.hash.slice(1));
+    if (rowSites.has(row)) row.scrollIntoView();
+}
+window.addEventListener("hashchange", () => {
+    filter();
+    scrollToLinkedRow();
+});
+scrollToLinkedRow();

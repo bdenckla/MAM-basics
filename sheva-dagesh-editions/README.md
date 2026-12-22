@@ -43,10 +43,14 @@ a difference in one edition can be inspected alongside what the other prints. Th
 groups Koren's two printed atoms at 1 Chronicles 7:18 under MAM's single atom address.
 The Simanim Tiqqun appears at sites covered by its scans in the check.
 
-The full machine run took every sidecar entry and included every varika site. The
-selection for the original comparison operated by site in each edition. It took
-apparent differences, uncertain sites and specified special cases, plus 600 other sites
-at random. Most machine agreements stayed in the full-run records. All 25 Simanim Tanakh
+The word locator found the atoms on the scans. The automatic mark reader (AMR) measured
+the letters in the sidecar entries and at every varika site. The original comparison
+selected every apparent difference, every unfamiliar or uncertain mark and every
+site whose atom the locator did not place. It also selected every AMR agreement on a
+dagesh qal in the Simanim Tiqqun because a small dagesh ḥazaq there can measure like
+a dagesh qal. The check selected 600 other sites at random. Codex then checked the
+selected marks on the scans without seeing the sidecar’s marks. The AMR measured only
+shewa in Koren. Most AMR agreements stayed in the full-run records. All 25 Simanim Tanakh
 Darius shewas were selected as differences, and Koren's one selected agreement was the
 random sample's Ezra 5:6. The additional scan check found vocal shewa in Koren at the
 other 24.
@@ -87,8 +91,17 @@ With images hidden, the edition's observations stand above MAM's atom. The highl
 letter carries the observed point where the edition has a vocal shewa, a dagesh ḥazaq,
 a ḥataf or a qamats under comparison. The category beside the edition's name distinguishes a resting shewa, a dagesh
 qal and an absent mark, which all leave the highlighted letter bare. The muted letters
-come from MAM's atom for alignment. At 1 Chronicles 7:18, the letters retain the space
-observed in Koren. Show images replaces an edition observation wherever a crop is available.
+come from MAM's atom for alignment. Editions share a line when the highlighted text,
+compared mark and alignment coincide. The label names each edition
+that shares the line. The outcome and scan location still belong to each edition
+individually. At 1 Chronicles 7:18, the letters retain the space observed in Koren.
+Show images replaces an edition observation wherever a crop is available. Crop labels
+identify their editions, and editions without crops keep their observation text.
+
+The comparison links related cases to their verse and atom. Following a case link
+keeps the URL's controls and shows the destination row even if the filters exclude it.
+The count still reflects matching sites. When the MAM-with-doc edition gives a relevant
+note its own anchor, the outcome disclosure links directly to the note.
 
 The Overlap menu selects the sites where Koren and the Simanim Tanakh both have the
 outcome “Differs” at the same mark on the same letter of the same MAM atom and variant.
@@ -128,7 +141,8 @@ It reads MAM-private's record of the check, `shadow/Sheva-dagesh-sidecar/full-ch
 the [Sheva-dagesh sidecar](../Sheva-dagesh-sidecar/) as it is now, and the scans.
 `py/sd_editions/public_extract.py` writes the extract and the crops.
 `py/sd_editions/comparison_page.py` renders the page, the results page and the static
-pages from them and reads nothing else. The
+pages. To resolve exact documentation-note links, it also reads the relevant
+`gh-pages/MAM-with-doc/` big-doc pages. The
 mega does not run it, as `NOT_IN_MEGA` in `py/tests/test_mega_coverage.py` records. Rerun
 it after a change to the check's record, such as a decision about one of its sites, to the
 sidecar, or to either module, and read the diff. A change to the sidecar at an atom that the
