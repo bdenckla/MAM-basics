@@ -216,14 +216,21 @@ def _aligned(english, followed, hebrew):
 
 def _shape(unit):
     """What a unit and its translation must have alike."""
-    rows = [(c, [(x.is_header, x.colspan) for x in cells]) for c, cells in unit.rows]
-    return unit.kind, unit.number, len(unit.children), rows
+    rows = [
+        (c, [(x.is_header, x.colspan, x.rowspan) for x in cells])
+        for c, cells in unit.rows
+    ]
+    children = len(unit.children), unit.children_kind
+    return unit.kind, unit.number, children, rows, unit.image
 
 
-_LINK_RE = re.compile(r"\[\[([^\[\]|]+)\|")
-_ADDRESS_RE = re.compile(r"\[(https?://[^ \[\]]+) ")
-_NOTE_RE = {"he": re.compile(r"\{\{הערה\|"), "en": re.compile(r"<ref\b")}
-_HE_VERSE_RE = re.compile(r"\[\[[^\[\]|]+/טעמים(?:#[^\[\]|]*)?\|([^\[\]]+)\]\]")
+_LINK_RE = re.compile(r"\[\[([^\[\]|]+)(?:\||\]\])")
+_SOURCE_RE = re.compile(r"\{\{source\|([^{}|]+)(\|)?")
+_ADDRESS_RE = re.compile(r"(?<!:)(https?://[^ \[\]<>{}|]+)")
+_NOTE_RE = {"he": re.compile(r"\{\{הערה\||<ref\b"), "en": re.compile(r"<ref\b")}
+_HE_VERSE_RE = re.compile(
+    rf"\[\[(?:[^\[\]|]+/טעמים(?:#[^\[\]|]*)?|{verse_refs.HE_VERSE_PAGE})\|([^\[\]]+)\]\]"
+)
 _EN_VERSE_RE = re.compile(r"\{\{v\|([^{}|]+)(?:\|([^{}|]+))?\}\}")
 
 
@@ -242,7 +249,9 @@ def _facts(unit, side):
     else:
         verses = _en_verse_forms(text)
         links = _LINK_RE.findall(text)
+    sources = [target if bar else "" for target, bar in _SOURCE_RE.findall(text)]
     return {
+        "sources in parentheses": collections.Counter(sources),
         "pointed forms": collections.Counter(markup.pointed_forms(unit)),
         "links": collections.Counter([*links, *_ADDRESS_RE.findall(text)]),
         "links to verses, by the form of the book": collections.Counter(verses),

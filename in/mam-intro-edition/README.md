@@ -83,8 +83,13 @@ something else.
 - **A paragraph** is one line or several adjacent lines, and a blank line ends it.
 - **A quotation** is a line that opens with `:`.
 - **A numbered item** opens with `#`, and its subitem with `##`. **A bulleted item** opens with `*`, and
-  its subitem with `**`. A subitem follows an item or subitem of its own kind, and there is no third
+  its subitem with `**`, or with `*#` for numbered subitems. A subitem follows an item or subitem of its own kind, and there is no third
   level. Any line that is not a numbered item or its subitem, even a blank one, restarts the numbering.
+- **An image** is a line of its own, `{{image|file name|page|caption}}`, with the page left empty where
+  the Hebrew gives none. It is the Hebrew's `[[קובץ:…|thumb|…]]` and `{{תצוגת כתי"ל|…}}`. The page of
+  the edition shows the caption in a frame, with a link to the image.
+- **A link's target within a line,** `{{עוגן|name}}` or `{{עוגן בשורה|name}}`, stands in the Hebrew
+  alone. A link on either side to `#name` leads to the row that has it. In the English it raises.
 - An item, a quotation and a table's cell are each one line, footnotes included.
 - Outside a table, a line that opens with `;`, `|` or `!` raises.
 
@@ -92,11 +97,12 @@ something else.
 
 A table runs from a `{|` line to a `|}` line.
 
-- **A row** opens with `|-`, which may be followed by `bgcolor="lime"`, `"yellow"` or `"red"`, for a
+- **A row** opens with `|-`, which may be followed by `bgcolor="lime"`, `"yellow"`, `"red"` or `"orange"`, for a
   tint, and by `align`, which is ignored. Another colour or attribute raises.
 - **A cell** is a line of its own, opening with `|`, or with `!` for a header. Two cells on one line,
-  with `||` or `!!`, raise. A cell may begin with `colspan=2` or `align=center`, without quotation
-  marks, and then another `|`; `align` is ignored.
+  with `||` or `!!`, raise. A cell may begin with `colspan=2`, `rowspan=2`, `align=center` or
+  `width=20%`, without quotation marks, and then another `|`; `align` and `width` are ignored.
+- **A caption** is a line that opens with `|+`, before the first row.
 
 ### Text
 
@@ -112,6 +118,21 @@ A table runs from a `{|` line to a `|}` line.
 | `{{v\|2 Kings 15:15\|2 Kgs. 15:15}}`, `{{v\|Psalms 17:12\|17:12}}` | the same, shown in a short form, where the Hebrew shortens it |
 | `{{v\|Psalms 24:4\|Psalms (24:4)}}`, `{{v\|Genesis 1:1\|(1:1)}}` | the same, with the parentheses that the Hebrew's label has |
 | `[[שמות כא/טעמים#כא א\|the portion {{h\|משפטים}}]]` | a link to a verse, a chapter or a book of MAM whose label in the Hebrew is no reference: the Hebrew's own target |
+| `{{v\|2 Samuel 21:19\|Samuel (2 Sam. 21:19)}}` | the same, for `שמואל (שמ"ב כא,יט)` |
+| `{{MAM\|Ezra 2:66}}` | a whole verse of MAM: `{{#קטע:עזרא ב/טעמים\|סו}}`. Another book must first be added to `verse_refs.py` |
+| `{{source\|משנה אבות ה כא\|Mishnah Avot 5:21}}` | a source in parentheses: `{{מקור\|…\|…}}`, with the Hebrew's target. Type no parentheses |
+| `{{source\|Mishnah Sanhedrin 10:1}}` | the same where the Hebrew has one argument. It has no link |
+| `({{v\|Deuteronomy 17:19}})` | `{{מקור\|…}}` of a verse of the Bible, with typed parentheses |
+| `{{gray\|…}}`, `{{red\|…}}`, `{{orange\|…}}`, `{{yellow\|…}}`, `{{green\|…}}` | colored text: `{{צבע גופן\|אפור\|…}}` and so on |
+| `{{gray maqaf}}` | a maqaf in gray: `{{מ:מקף אפור}}` |
+| `{{suspended\|ע}}` | a suspended letter within a word: `{{מ:אות תלויה\|…}}` or `{{אות תלויה במקרא\|…}}` |
+| `{{kq\|ketiv\|qere}}`, `{{qk\|ketiv\|qere}}` | a ketiv in gray with its qere, in the order of the name: `{{כו"ק\|…}}`, `{{קו"כ\|…}}` |
+| `{{smaller\|…}}` | smaller text: `{{קק\|…}}`. Around a footnote alone it does nothing |
+| `{{glossed\|text\|note}}` | text with a note on hover: `{{ב\|…\|…}}` |
+| `<sup>…</sup>` | superscript: `{{כתב עילי\|…}}` |
+| `{{ר0}}` to `{{ר4}}` | a new line of a poetic verse, with the Hebrew's indent |
+| `<nowiki>…</nowiki>` | wikitext shown as it is typed, right to left |
+| `<code>&amp;thinsp;</code>` | code. `&amp;`, `&thinsp;` and `&nbsp;` are the only entities allowed |
 | `{{=}}` | an equals sign within a template, where a plain one would name a parameter |
 | `{{u\|…}}` | underlining: `{{קו תחתי\|…}}`. Pointed Hebrew in it raises |
 | `{{large\|…}}` | large text: `{{ג\|…}}` |
@@ -141,7 +162,8 @@ A table runs from a `{|` line to a `|}` line.
   in a link's target, which is an address.
 - **Hebrew.** A single letter may stand bare, as in “a doubtful ו”. Any longer unpointed Hebrew that is
   neither a siglum nor in `{{h|…}}` raises. Bold, parentheses or `{{big|…}}` may set off some of a
-  pointed word's letters. Angle brackets may stand around Hebrew as text. The Hebrew's templates for a
+  pointed word's letters. Angle brackets may stand around Hebrew as text. The Hebrew's `{{ש}}` is `<br>`, and its
+  `{{מ:טעמי המקרא}}` and `{{עם-ניקוד|…}}`, which set a font, have no English form. The Hebrew's templates for a
   mark, such as `{{מ:פסק}}` and `{{מ:לגרמיה}}`, have no English form: write the mark itself. For a paseq or
   a legarmeh, that is a space, the paseq code point (U+05C0) and, before another atom, a space.
 - **Verses.** `_BOOKS` in `py/mam_intro/verse_refs.py` lists the books' names, and `_ABBREVIATIONS`
@@ -152,13 +174,15 @@ A table runs from a `{|` line to a `|}` line.
   reference counts as the Hebrew that it corrects, so it may name a book that the Hebrew does not.
 - **Footnotes.** A footnote inside a footnote raises, and so does one whose text is given twice or never.
   The page puts one no-break space before each callout, whether or not the text has a space there.
-- **Links.** The target is the Hebrew's own, character for character, and the label is required. A target
+- **Links.** The target is the Hebrew's own, character for character. With no label, as in
+  `[[תבנית:נוסח]]`, a link shows its target. A link to a verse's own page, `[[בראשית כב כ]]`, is
+  `{{v|Genesis 22:20}}` in the English. `_MEANT_HEADINGS` in `inline.py` lists the Hebrew's links that
+  lead nowhere on the wiki, and the headings that they mean. A target
   in the same chapter, such as `[[#heading|label]]`, names a Hebrew heading, as `hebrew-followed/` has
-  it, and leads to that section of the page. Other targets are pages of Hebrew Wikisource in its ויקיטקסט
-  or משתמש namespace or in none, or an article of English Wikipedia, written `:w:en:Title`, whose title
-  has only unaccented Latin letters, digits and underscores. The Hebrew's links to verses become
-  `{{v|…}}`, if their labels are references. Its `{{NNL|…}}` links to the National Library keep only their labels, and its `{{עוגן|…}}`
-  anchors have no counterpart.
+  it, and leads to that section of the page. Other targets are pages of Hebrew Wikisource in a namespace
+  that `_WIKI_NAMESPACES` in `inline.py` lists or in none, or pages of the other wikis in `_OTHER_WIKIS`
+  there, such as `:W:` for Hebrew Wikipedia and `:w:en:` for English. The Hebrew's links to verses become
+  `{{v|…}}`, if their labels are references. Its `{{NNL|…}}` links to the National Library keep only their labels.
 
 ## Bringing a section up to date
 
@@ -223,7 +247,7 @@ already there. Copy the Hebrew from the mirror unchanged:
 
 A chapter may join a few sections at a time. Put only the sections that have English into the two
 folders, in the Hebrew's order. The page shows the rest of the Hebrew too, with a note on each section
-that it is not yet translated. A link in the English to such a section raises until the section is there.
+that it is not yet translated. A link in the English to such a section leads to its Hebrew.
 
 [`doc/PLAN-english-intro.md`](../../doc/PLAN-english-intro.md), “Drafting the other chapters”, says how
 several sessions can work at once.
