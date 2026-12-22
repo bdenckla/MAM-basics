@@ -18,9 +18,11 @@ from mwparserfromhell import nodes
 
 from mam_intro import gershayim, markup, sigla, terms, verse_refs
 from mb_author import author
-from mb_cmn import he_wikisource_url, shrink, url_percent
+from mb_cmn import he_wikisource_url, shrink, site_links, url_percent
 from mb_misc import mb_html
 
+# The folder of the edition's pages on the site.
+SITE_FOLDER = "mam-intro"
 _HEBREW_LETTER_RE = re.compile("[א-ת]")
 # Not "[[", which a form in brackets within brackets begins with.
 _LEFTOVER_RE = re.compile(r"''|\{\{|\}\}|\[https?://")
@@ -206,11 +208,13 @@ class Renderer:
                 return [wrap(self._target_as_label(title))]
             return _around(wrap, self._code(node.text, in_note))
         if isinstance(node, nodes.ExternalLink):
+            # An address of this site is relative, as on every page of it.
+            link = _link(site_links.href_in_folder(SITE_FOLDER, str(node.url)))
             if not node.brackets:
-                return [_link(str(node.url))(str(node.url))]
+                return [link(str(node.url))]
             if node.title is None:
                 raise InlineError(f"an address with no label: {node}")
-            return _around(_link(str(node.url)), self._code(node.title, in_note))
+            return _around(link, self._code(node.title, in_note))
         if isinstance(node, nodes.Tag):
             return self._tag(node, in_note, beside)
         if isinstance(node, nodes.Template):
@@ -560,6 +564,9 @@ def explained_siglum(siglum, side, shown=None):
     """A siglum with its explanation in one side's language.  shown is how it stands in the
     text, where that is not as the table has it."""
     shown = shown or siglum
+    if "-" in siglum:
+        # A line that began with the second part would seem to name another manuscript.
+        shown = mb_html.span_c(shown, "unbroken")
     hebrew, english = sigla.EXPANSIONS[siglum]
     if side == "he":
         return _explained(shown, hebrew)

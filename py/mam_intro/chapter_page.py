@@ -13,6 +13,7 @@ because the hovers are not there.
 
 import functools
 import hashlib
+import itertools
 import re
 from pathlib import Path
 
@@ -26,7 +27,7 @@ from near_aleppo import link_presentation
 _OUT_DIR = paths.gh_pages_dir() / "mam-intro"
 _CSS_FNAME = "style.css"
 _CSS_SOURCE = Path(__file__).with_suffix(".css")
-_SITE_FOLDER = "mam-intro"
+_SITE_FOLDER = inline.SITE_FOLDER
 _UNDER_CONSTRUCTION = {"he": "בעבודה", "en": "Under construction"}
 _MONTHS = (
     "January February March April May June July August September October November December"
@@ -219,24 +220,18 @@ class _Page:
         hebrew = self._edition.units(pair.hebrew, "he")
         if pair.status == "untranslated":
             note = mb_html.para(_NEW, {"class": "behind-note"})
-            blocks = [self._block("he", unit) for unit in hebrew]
-            return [author.he_en_table_wct([(None, blocks, note)])]
+            return [author.he_en_table_wct([(None, self._blocks("he", hebrew), note)])]
         english = self._edition.units(pair.english, "en")
         if pair.status == "behind":
-            row = (
-                None,
-                [self._block("he", unit) for unit in hebrew],
-                [
-                    _behind_note(pair.english),
-                    *(self._block("en", unit) for unit in english),
-                ],
-            )
+            en_blocks = [_behind_note(pair.english), *self._blocks("en", english)]
+            row = (None, self._blocks("he", hebrew), en_blocks)
             return [author.he_en_table_wct([row])]
         blocks = []
         rows, row_ids = [], []
-        for he_unit, en_unit in zip(hebrew, english, strict=True):
-            he_block = self._block("he", he_unit)
-            en_block = self._block("en", en_unit)
+        he_blocks, en_blocks = self._blocks("he", hebrew), self._blocks("en", english)
+        for he_unit, he_block, en_block in zip(
+            hebrew, he_blocks, en_blocks, strict=True
+        ):
             if he_unit.kind != "table":
                 rows.append((None, he_block, en_block))
                 row_ids.append(_row_id(pair, section_id, he_unit))
@@ -252,10 +247,21 @@ class _Page:
             blocks.append(author.he_en_table_wct(rows, row_ids))
         return blocks
 
-    def _block(self, side, unit):
+    def _blocks(self, side, units):
+        """The units of a section, each as an element.  The items of a list run one way."""
+        blocks = []
+        for kind, run in itertools.groupby(units, lambda unit: unit.kind):
+            run = list(run)
+            of_unit = [_is_all_hebrew(" ".join([x.text, *x.children])) for x in run]
+            if kind in ("item", "bullet"):
+                of_unit = [all(of_unit)] * len(run)
+            blocks.extend(map(functools.partial(self._block, side), run, of_unit))
+        return blocks
+
+    def _block(self, side, unit, is_all_hebrew):
         render = self._render[side]
         lang = {"lang": "he"} if side == "he" else None
-        if side == "en" and _is_all_hebrew(unit.text):
+        if side == "en" and is_all_hebrew:
             lang = {"dir": "rtl"}
         if unit.kind == "under construction":
             attr = {**(lang or {}), "class": "under-construction"}
@@ -295,9 +301,8 @@ class _Page:
         attr = {"colspan": str(cell.colspan)} if cell.colspan > 1 else {}
         if cell.rowspan > 1:
             attr["rowspan"] = str(cell.rowspan)
-        if side == "en" and re.search("[א-ת]", cell.text):
-            if not re.search("[A-Za-z]", cell.text):
-                attr["dir"] = "rtl"
+        if side == "en" and _is_all_hebrew(cell.text):
+            attr["dir"] = "rtl"
         make = mb_html.table_header if cell.is_header else mb_html.table_datum
         contents = inline.item(self._render[side].text(cell.text))
         return make(contents or None, attr or None)
@@ -532,9 +537,20 @@ def _about_lists(ids):
 
 
 def _is_all_hebrew(text):
-    """Whether a unit of the English has only Hebrew to show, such as a verse in lines."""
-    shown = re.sub(r"\{\{[a-z ]+(?=[|}])|<[^<>]*>", "", text)
+    """Whether a unit or a cell of the English has only Hebrew to show, such as a verse in
+    lines.  What only a hover or a footnote shows does not count, nor do the names in markup.
+    """
+    shown = _NOT_SHOWN_RE.sub("", _HOVER_RE.sub(r"\1", text))
     return bool(re.search("[א-ת]", shown)) and not re.search("[A-Za-z]", shown)
+
+
+# A text with a hover, whose explanation is its second part.
+_HOVER_RE = re.compile(r"\{\{(?:emended|glossed)\|([^{}|]*)\|[^{}]*\}\}")
+# A footnote, a tag, an entity, a construct's name, and how a letter is set apart in a word.
+_NOT_SHOWN_RE = re.compile(
+    r"<ref[^<>]*/>|<ref.*?</ref>|<[^<>]*>|&[a-z]+;|\{\{[a-z ]+(?=[|}])|(?<=\|)[a-z]+:",
+    re.DOTALL,
+)
 
 
 def _row_id(pair, section_id, unit):
