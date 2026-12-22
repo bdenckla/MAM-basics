@@ -63,9 +63,7 @@ function recount(menu) {
         const count = option.value
             ? pool.filter(site => menu.valueAt(site) === option.value).length
             : pool.length;
-        if (option.dataset.label !== undefined) {
-            option.textContent = `${option.dataset.label} (${count})`;
-        }
+        option.textContent = `${option.dataset.label} (${count})`;
         option.disabled = option.value !== "" && count === 0;
     }
 }

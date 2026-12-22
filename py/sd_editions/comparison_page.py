@@ -1338,23 +1338,18 @@ def _row(group, accented):
     )
 
 
-def _option(value, label, count=None):
-    """A menu choice, with data-label if controls.js should display a site count."""
+def _option(value, label, count):
+    """A menu choice with a site count that controls.js updates from data-label."""
     label = escape(label)
-    if count is None:
-        return f'<option value="{value}">{label}</option>'
     return f'<option value="{value}" data-label="{label}">{label} ({count})</option>'
 
 
 def _menu(name, label, all_label, choices, sites, field):
     options = [("", all_label), *choices]
-    if name in ("varika", "weinberg"):
-        content = "".join(_option(value, text) for value, text in options)
-        return f'<select id="{name}" aria-label="{label}">{content}</select>'
     counts = Counter(field(site) for site in sites)
     counts[""] = len(sites)
     content = "".join(_option(value, text, counts[value]) for value, text in options)
-    if name == "edition":
+    if name in ("edition", "varika", "weinberg"):
         return f'<select id="{name}" aria-label="{label}">{content}</select>'
     return f'<label>{label} <select id="{name}">{content}</select></label>'
 
