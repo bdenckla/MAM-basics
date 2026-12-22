@@ -283,19 +283,25 @@ def he_en_gen_html_file(
     )
 
 
-def he_en_table_wct(ti_he_en_triples):
+def he_en_table_wct(ti_he_en_triples, row_ids=None):
     """Hebrew-English table with centered titles, for a page that he_en_gen_html_file
     writes.
 
     Each triple is a section's English label, or None, its Hebrew cell and its English
     cell. The Hebrew is on the left. The classes are what the page's view control shows
     and hides: he-side for the Hebrew cells, en-side for the English cells and the label
-    rows, which only the English has.
+    rows, which only the English has. row_ids, if given, has each triple's id for links to
+    its row, or None: a link cannot lead to a cell that the view hides.
     """
+    ids = row_ids or [None] * len(ti_he_en_triples)
     cg = mb_html.colgroup(
         [mb_html.col({"width": "40%"}), mb_html.col({"width": "60%"})]
     )
-    args_to_table = [cg, *sum_of_map(_he_en_table_wci_row_pair, ti_he_en_triples)]
+    pairs = zip(ti_he_en_triples, ids, strict=True)
+    args_to_table = [
+        cg,
+        *(r for t, i in pairs for r in _he_en_table_wci_row_pair(t, i)),
+    ]
     return mb_html.table(args_to_table, {"class": "center he-en"})
 
 
@@ -388,15 +394,16 @@ def span_color(contents, color):
 #############################################################################
 
 
-def _he_en_table_wci_row_pair(ti_he_en_triple):
+def _he_en_table_wci_row_pair(ti_he_en_triple, row_id):
     """A section's label row, if it has a label, and its row of Hebrew and English. The
     cells' top alignment and the label's centering are style.css's (td.he-side,
     td.en-side and tr.he-en-label), so that the views can change them."""
     title, hebrew, english = ti_he_en_triple
-    content_row = _std_row_of_data(
-        [{"class": "he-side", "dir": "rtl"}, {"class": "en-side", "dir": "ltr"}],
-        [hebrew, english],
-    )
+    cells = [
+        mb_html.table_datum(_std_cell(hebrew), {"class": "he-side", "dir": "rtl"}),
+        mb_html.table_datum(_std_cell(english), {"class": "en-side", "dir": "ltr"}),
+    ]
+    content_row = mb_html.table_row(cells, {"id": row_id} if row_id else None)
     if title is None:
         return [content_row]
     title_cell = mb_html.table_datum(_std_cell(para_cc(title)), {"colspan": "2"})

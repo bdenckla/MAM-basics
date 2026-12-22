@@ -24,6 +24,7 @@ module finds them by their spelling, on both sides alike:
 * one alone in parentheses after a space, as in “the manuscript (ל)”, but not א, ב or ד,
   which number the items of an enumeration, and not one that opens its element, as the
   bold (ק) of a small letter does;
+* one with a letter in brackets, as א(ס) and א[ס] are, wherever it stands;
 * one alone in its element, except ו, which is more often the letter.
 
 A letter anywhere else is a letter.
@@ -79,12 +80,23 @@ _MANUSCRIPTS = {
         "Gaster 1, British Library Or. 9879 (Writings)",
     ),
 }
+# The testimonies to the Aleppo Codex's lost parts, each named by a letter in brackets.  The
+# brackets are Avi's own: round in the appendices' list of sources, and square in Chapter 3's
+# lists of vowels.
+_TESTIMONIES = dict.fromkeys(
+    ("א(ס)", "א[ס]"),
+    (
+        "נוסח הכתר לפי הערותיו של יעקב ספיר ב„מאורות נתן”",
+        "the Aleppo Codex according to Jacob Saphir’s notes in Meʾorot Natan",
+    ),
+)
 _LETTER_SIGLA = {
     **_MANUSCRIPTS,
     "ד": (
         "מקראות גדולות דפוס ונציה, מהדורה שנייה, אצל ברויאר",
         "Breuer’s siglum for Miqraot Gedolot, Venice, second edition",
     ),
+    **_TESTIMONIES,
     "א-כתיב": ("הכתיב בכתר ארם צובה", "the ketiv of the Aleppo Codex"),
     "א-קרי": ("הקרי בכתר ארם צובה", "the qere of the Aleppo Codex"),
     "ל-כתיב": ("הכתיב בכתב־יד לנינגרד", "the ketiv of the Leningrad Codex"),
@@ -107,11 +119,11 @@ _ABBREVIATIONS = {
     ),
     "מ״ק-ק3": (
         "המסורה הקטנה בכתב־יד קהיר 18",
-        "the masorah qetanah of Cairo 18",
+        "the masorah qetannah of Cairo 18",
     ),
     "מ״ס-ל": (
         "המסורה הסופית בכתב־יד לנינגרד",
-        "the masorah finalis of the Leningrad Codex",
+        "the masorah sofit of the Leningrad Codex",
     ),
     "מג״ה": ("מקראות גדולות הכתר", "Mikra’ot Gedolot Haketer"),
     "מ״ג-ל": (
@@ -139,11 +151,15 @@ _ABBREVIATION_RE = re.compile(
 _LIST_RE = re.compile(
     f'(?<![א-ת0-9"״-]){_LETTER}{_SIGNS}(?:,{_LETTER}{_SIGNS})*(?=\\[?=)'
 )
-_AFTER_RE = re.compile(f'(?<=\\]=){_LETTER}(?![א-ת0-9"״\\[=-])')
+# Not the first letter of a pointed word, which has a mark after it.
+_AFTER_RE = re.compile(
+    f'(?<=\\]=){_LETTER}(?![א-ת0-9"״\\[=-]|[\N{HEBREW ACCENT ETNAHTA}-\N{HEBREW POINT QAMATS QATAN}])'
+)
 _PARENTHESIZED_RE = re.compile(f"(?<= \\()(?![אבד]\\)){_LETTER}(?=\\)(?![א-ת]))")
 _LONG_LIST_RE = re.compile(
     f'(?<![א-ת0-9"״-]){_LETTER}(?:, ?{_LETTER}){{2,}}(?![א-ת0-9"״=-])'
 )
+_TESTIMONY_RE = re.compile(f'(?<![א-ת0-9"״-])(?:{_alternation(_TESTIMONIES)})')
 _LETTER_RE = re.compile(_LETTER)
 
 
@@ -159,11 +175,11 @@ def split(text):
             for letter in _LETTER_RE.finditer(match.group()):
                 start = match.start()
                 spans.append((start + letter.start(), start + letter.end()))
-    for pattern in (_AFTER_RE, _PARENTHESIZED_RE):
+    for pattern in (_AFTER_RE, _PARENTHESIZED_RE, _TESTIMONY_RE):
         spans.extend(m.span() for m in pattern.finditer(text))
-    if text in _LETTER_SIGLA and "-" not in text and text != "ו":
+    if text in _LETTER_SIGLA and "-" not in text and text != "ו" and not spans:
         # A letter alone in its element, as the bold ד of a quotation from Breuer is.
-        spans.append((0, 1))
+        spans.append((0, len(text)))
     parts = []
     end = 0
     for start, stop in sorted(set(spans)):

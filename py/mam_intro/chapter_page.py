@@ -12,6 +12,7 @@ because the hovers are not there.
 """
 
 import functools
+import hashlib
 import re
 from pathlib import Path
 
@@ -106,20 +107,37 @@ class _Page:
         chapter_title = markup.CHAPTER_TITLES[slug]
         by_side = {
             "he": [p.hebrew.heading for p in self._pairs],
-            "en": [p.followed and p.followed.heading for p in self._pairs],
+            "en": [(p.followed or p.hebrew).heading for p in self._pairs],
         }
+        anchors = self._anchors()
         self._render = {
             side: inline.Renderer(
                 side,
                 chapter_title,
                 {
-                    markup.without_links(h): f"#{i}"
-                    for h, i in zip(headings, self._ids)
-                    if h
+                    **anchors,
+                    **{
+                        markup.section_name(h): f"#{i}"
+                        for h, i in zip(headings, self._ids)
+                    },
                 },
             )
             for side, headings in by_side.items()
         }
+
+    def _anchors(self):
+        """Where each named place within a section stands.  That is its row, or, where the
+        English is behind the Hebrew or missing, its section.  The first place of a name
+        has it."""
+        hrefs = {}
+        for pair, section_id in zip(self._pairs, self._ids):
+            texts = {"he": pair.hebrew, "followed": pair.followed}
+            for text, section in texts.items():
+                for unit in self._edition.units(section, text) if section else ():
+                    row_id = _row_id(pair, section_id, unit) or section_id
+                    for name in unit.anchors:
+                        hrefs.setdefault(name, f"#{row_id}")
+        return hrefs
 
     def plain_title(self):
         """The page's title, for the browser's tab."""
@@ -153,7 +171,7 @@ class _Page:
                     section_id,
                 )
             )
-            sections.extend(self._section(pair))
+            sections.extend(self._section(pair, section_id))
         return [
             title,
             *([_behind_note(None)] if title_followed != title_he else []),
@@ -170,7 +188,7 @@ class _Page:
     def _text(self, side, text):
         return self._render[side].text(markup.prepared(text, side))
 
-    def _section(self, pair):
+    def _section(self, pair, section_id):
         """A section's rows and tables."""
         hebrew = self._edition.units(pair.hebrew, "he")
         if pair.status == "untranslated":
@@ -189,22 +207,23 @@ class _Page:
             )
             return [author.he_en_table_wct([row])]
         blocks = []
-        rows = []
+        rows, row_ids = [], []
         for he_unit, en_unit in zip(hebrew, english, strict=True):
             he_block = self._block("he", he_unit)
             en_block = self._block("en", en_unit)
             if he_unit.kind != "table":
                 rows.append((None, he_block, en_block))
+                row_ids.append(_row_id(pair, section_id, he_unit))
                 continue
             if rows:
-                blocks.append(author.he_en_table_wct(rows))
-                rows = []
+                blocks.append(author.he_en_table_wct(rows, row_ids))
+                rows, row_ids = [], []
             # Its direction makes a table that is too wide open at its first column.
             he_attr = {"class": "wide-table he-side", "dir": "rtl"}
             blocks.append(mb_html.div(he_block, he_attr))
             blocks.append(mb_html.div(en_block, {"class": "wide-table en-side"}))
         if rows:
-            blocks.append(author.he_en_table_wct(rows))
+            blocks.append(author.he_en_table_wct(rows, row_ids))
         return blocks
 
     def _block(self, side, unit):
@@ -219,10 +238,12 @@ class _Page:
             return mb_html.blockquote(inline.paragraph(render.text(unit.text), lang))
         if unit.kind == "table":
             return self._table(side, unit)
+        if unit.kind == "image":
+            return _image(side, unit, render.text(unit.text))
         make = {"item": mb_html.ordered_list, "bullet": mb_html.unordered_list}
         text = render.text(unit.text)
         children = [inline.item(render.text(child)) for child in unit.children]
-        nested = [make[unit.kind](children)] if children else []
+        nested = [make[unit.children_kind](children)] if children else []
         attr = {**(lang or {})}
         if unit.number not in (None, 1):
             attr["start"] = str(unit.number)
@@ -231,6 +252,10 @@ class _Page:
     def _table(self, side, unit):
         rows = []
         for color, cells in unit.rows:
+            if color == markup.CAPTION:
+                caption = self._render[side].text(cells[0].text)
+                rows.append(mb_html.htel_mk("caption", None, inline.item(caption)))
+                continue
             attr = {"class": f"tint-{color}"} if color else None
             rows.append(mb_html.table_row([self._cell(side, x) for x in cells], attr))
         attr = {"class": "wiki-table", "dir": "rtl" if side == "he" else "ltr"}
@@ -240,6 +265,8 @@ class _Page:
 
     def _cell(self, side, cell):
         attr = {"colspan": str(cell.colspan)} if cell.colspan > 1 else {}
+        if cell.rowspan > 1:
+            attr["rowspan"] = str(cell.rowspan)
         if side == "en" and re.search("[א-ת]", cell.text):
             if not re.search("[A-Za-z]", cell.text):
                 attr["dir"] = "rtl"
@@ -442,6 +469,29 @@ _HEADING_MAKERS = {
     3: mb_html.heading_level_3,
     4: mb_html.heading_level_4,
 }
+
+
+def _row_id(pair, section_id, unit):
+    """The id of the row of a unit that links lead to by a name in the Hebrew."""
+    if not unit.anchors or unit.kind == "table" or pair.status != "current":
+        return None
+    digest = hashlib.sha256(unit.anchors[0].encode()).hexdigest()[:6]
+    return f"{section_id}-{digest}"
+
+
+def _image(side, unit, caption):
+    """An image's caption in a frame, and a link to the image."""
+    fname, page = unit.image
+    url = he_wikisource_url.he_page_url(f"File:{fname}".replace(" ", "_"))
+    href = f"{url}?page={page}" if page else url
+    link = mb_html.anchor_h(_IMAGE_LINKS[side], href)
+    lang = {"lang": "he"} if side == "he" else {}
+    return inline.paragraph(
+        [*caption, " (", link, ")"], {**lang, "class": "image-caption"}
+    )
+
+
+_IMAGE_LINKS = {"he": "התמונה", "en": "the image"}
 
 
 def _nested(entries):

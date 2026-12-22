@@ -16,6 +16,7 @@ import re
 
 from mb_cmn import bib_locales as tbn
 from mb_cmn import he_wikisource_url, hebrew_verse_numerals, mam_bknas_and_std_bknas
+from mb_cmn import mam_json_verses, paths
 
 _BOOKS = {
     "Genesis": tbn.BK_GENESIS,
@@ -109,6 +110,31 @@ _HE_LABEL_RE = re.compile(
 # Names of weekly portions and of another passage that look like a chapter and a verse.
 _NAMES_OF_PASSAGES = frozenset(["לך לך", "כי תשא", "כי תצא", "עשרת בני המן"])
 
+_HE_BOOKS = {mam_bknas_and_std_bknas.he_bk39_name(v): k for k, v in _BOOKS.items()}
+# The name of a verse's own page on Hebrew Wikisource, such as בראשית כב כ.
+HE_VERSE_PAGE = f"(?:{'|'.join(_HE_BOOKS)}) [א-ת]{{1,3}} [א-ת]{{1,3}}"
+# The books of which the introduction shows a whole verse: each one's file and name there.
+_MAM_SIMPLE = {"Ezra": ("Ezra-Neh.json", "Ezra")}
+_SOF_PASUQ = "\N{HEBREW PUNCTUATION SOF PASUQ}"
+
+
+def en_reference(he_book, he_chapter, he_verse):
+    """The English reference to a verse, from the Hebrew names of its parts."""
+    numbers = (hebrew_verse_numerals.STR_TO_INT_DIC[x] for x in (he_chapter, he_verse))
+    return f"{_HE_BOOKS[he_book]} {':'.join(map(str, numbers))}"
+
+
+def text_in_mam(reference):
+    """A verse's text in MAM-simple, with its sof pasuq."""
+    match = _match(reference)
+    fname, name = _MAM_SIMPLE[match["book"]]
+    place = int(match["chapter"]), int(match["verse"])
+    path = paths.repo_root() / "MAM-simple/json-vtrad-mam" / fname
+    (verse,) = mam_json_verses.get_verses_in_range(path, name, place, place)
+    if verse["ketiv_indices"]:
+        raise ValueError(f"a verse with a ketiv: {reference!r}")
+    return " ".join(verse["words"]).removesuffix(_SOF_PASUQ) + _SOF_PASUQ
+
 
 def href(reference):
     """The address of a verse, from its English reference."""
@@ -137,7 +163,12 @@ def en_form(reference, shown=""):
     if shown in (verse, f"({verse})"):
         return "no book"
     short = _ABBREVIATIONS[book]
-    if shown in (f"{short} {verse}", f"{short} ({verse})"):
+    unnumbered = book.lstrip("12 ")
+    if shown in (
+        f"{short} {verse}",
+        f"{short} ({verse})",
+        f"{unnumbered} ({short} {verse})",
+    ):
         return "abbreviated"
     raise ValueError(f"not a way to show {reference!r}: {shown!r}")
 
