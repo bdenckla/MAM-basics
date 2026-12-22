@@ -18,7 +18,15 @@ module finds them by their spelling, on both sides alike:
   Hebrew prefix or not (gershayim.py has already put the gershayim in);
 * a letter, such as ל, or a letter with a number or a suffix, such as ש1 or ל-קרי, only in the
   notation of the variants: before an equals sign, with or without the signs ?, ! and *; in a
-  list of sigla before one; or after one.  A letter anywhere else is a letter.
+  list of sigla before one; or after one;
+* three or more of them in a list, such as ל, ל1, ב or (ל,ש,ו), if the list is in
+  parentheses or has a siglum with a number;
+* one alone in parentheses after a space, as in “the manuscript (ל)”, but not א, ב or ד,
+  which number the items of an enumeration, and not one that opens its element, as the
+  bold (ק) of a small letter does;
+* one alone in its element, except ו, which is more often the letter.
+
+A letter anywhere else is a letter.
 """
 
 import re
@@ -42,6 +50,24 @@ _MANUSCRIPTS = {
         "כתב־יד פטרבורג EVR II B 55 (נביאים וכתובים)",
         "St. Petersburg EVR II B 55 (Prophets and Writings)",
     ),
+    "ל1": (
+        "כתב־יד סנקט פטרבורג, פירקוביץ' B 17 (תורה)",
+        "St. Petersburg, Firkovich B 17 (Torah)",
+    ),
+    "ק3": ("כתב־יד קהיר 18 (תורה)", "Cairo 18 (Torah)"),
+    "ו": (
+        "כתב־יד וושינגטון, מוזיאון המקרא, Ms. 882 (תורה)",
+        "Washington, Museum of the Bible, Ms. 882 (Torah)",
+    ),
+    "ל3": (
+        "כתב־יד סנקט פטרבורג EVR II B 10 (תורה)",
+        "St. Petersburg EVR II B 10 (Torah)",
+    ),
+    "ל9": (
+        "כתב־יד סנקט פטרבורג EVR II B 59 (תורה)",
+        "St. Petersburg EVR II B 59 (Torah)",
+    ),
+    "ט3": ("כתב־יד טביליסי 3 (תורה)", "Tbilisi 3 (Torah)"),
 }
 _LETTER_SIGLA = {
     **_MANUSCRIPTS,
@@ -49,6 +75,7 @@ _LETTER_SIGLA = {
         "מקראות גדולות דפוס ונציה, מהדורה שנייה, אצל ברויאר",
         "Breuer’s siglum for Miqraot Gedolot, Venice, second edition",
     ),
+    "א-כתיב": ("הכתיב בכתר ארם צובה", "the ketiv of the Aleppo Codex"),
     "ל-כתיב": ("הכתיב בכתב־יד לנינגרד", "the ketiv of the Leningrad Codex"),
     "ל-קרי": ("הקרי בכתב־יד לנינגרד", "the qere of the Leningrad Codex"),
 }
@@ -67,6 +94,15 @@ _ABBREVIATIONS = {
         "המסורה הקטנה בכתב־יד לנינגרד",
         "the masorah qetannah of the Leningrad Codex",
     ),
+    "מ״ק-ק3": (
+        "המסורה הקטנה בכתב־יד קהיר 18",
+        "the masorah qetanah of Cairo 18",
+    ),
+    "מ״ס-ל": (
+        "המסורה הסופית בכתב־יד לנינגרד",
+        "the masorah finalis of the Leningrad Codex",
+    ),
+    "מג״ה": ("מקראות גדולות הכתר", "Mikra’ot Gedolot Haketer"),
     "מ״ג-ל": (
         "המסורה הגדולה בכתב־יד לנינגרד",
         "the masorah gedolah of the Leningrad Codex",
@@ -93,7 +129,10 @@ _LIST_RE = re.compile(
     f'(?<![א-ת0-9"״-]){_LETTER}{_SIGNS}(?:,{_LETTER}{_SIGNS})*(?=\\[?=)'
 )
 _AFTER_RE = re.compile(f'(?<=\\]=){_LETTER}(?![א-ת0-9"״\\[=-])')
-_PARENTHESIZED_RE = re.compile(f"(?<=\\(){_LETTER}(?=\\))")
+_PARENTHESIZED_RE = re.compile(f"(?<= \\()(?![אבד]\\)){_LETTER}(?=\\)(?![א-ת]))")
+_LONG_LIST_RE = re.compile(
+    f'(?<![א-ת0-9"״-]){_LETTER}(?:, ?{_LETTER}){{2,}}(?![א-ת0-9"״=-])'
+)
 _LETTER_RE = re.compile(_LETTER)
 
 
@@ -103,9 +142,15 @@ def split(text):
     for match in _LIST_RE.finditer(text):
         for letter in _LETTER_RE.finditer(match.group()):
             spans.append((match.start() + letter.start(), match.start() + letter.end()))
+    for match in _LONG_LIST_RE.finditer(text):
+        around = text[match.start() - 1 : match.start()] + text[match.end() :][:1]
+        if around == "()" or re.search("[0-9]", match.group()):
+            for letter in _LETTER_RE.finditer(match.group()):
+                start = match.start()
+                spans.append((start + letter.start(), start + letter.end()))
     for pattern in (_AFTER_RE, _PARENTHESIZED_RE):
         spans.extend(m.span() for m in pattern.finditer(text))
-    if text in _LETTER_SIGLA and len(text) == 1:
+    if text in _LETTER_SIGLA and "-" not in text and text != "ו":
         # A letter alone in its element, as the bold ד of a quotation from Breuer is.
         spans.append((0, 1))
     parts = []
