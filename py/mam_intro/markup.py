@@ -38,6 +38,7 @@ _MARKS = (
     "\N{HEBREW ACCENT ETNAHTA}-\N{HEBREW POINT METEG}\N{HEBREW POINT RAFE}"
     "\N{HEBREW POINT SHIN DOT}\N{HEBREW POINT SIN DOT}"
     "\N{HEBREW MARK UPPER DOT}\N{HEBREW MARK LOWER DOT}"
+    "\N{HEBREW POINT JUDEO-SPANISH VARIKA}"
     "\N{HEBREW POINT QAMATS QATAN}-\U000005c9\N{COMBINING GRAPHEME JOINER}"
 )
 _MARK_RE = re.compile(f"[{_MARKS}]")
@@ -57,7 +58,136 @@ PHRASE_RE = re.compile(
 
 # Words of the introduction's own Hebrew prose that have a point to tell them from another
 # word, or a vav that is a shuruq.  They are prose, not quotations of the Bible's text.
-_POINTED_PROSE = frozenset(["קֹהלת", "עֹבדיה", "בֵּר", "שווּאה", "אֵם"])
+_POINTED_PROSE = frozenset(
+    [
+        "אִזכור",
+        "אִמות",
+        "אִפשר",
+        "אִתן",
+        "אֵם",
+        "אָזְלָא",
+        "אׇכְלָה",
+        "אחֵר",
+        "אמֹר",
+        "בֶער",
+        "בֹא",
+        "בֵּר",
+        "בֶּר",
+        "בַּפָּסוּק",
+        "באֵם",
+        "בגְעִייה",
+        "בהּ",
+        "בהעלֹתך",
+        "בזיהויהּ",
+        "בחֻקֹתי",
+        "בחביבוּת",
+        "בטבעיוּת",
+        "בטעמהּ",
+        "ביסודיוּת",
+        "בנוסחהּ",
+        "בעקביוּת",
+        "בצדהּ",
+        "בקֹהלת",
+        "בשׂי",
+        "בתָו",
+        "דֶליטש",
+        "הִשווה",
+        "הַפָּסֵק",
+        "הַתֵּמַהּ",
+        "הׇפעל",
+        "הבנתהּ",
+        "הווֹקלית",
+        "העִתים",
+        "העדוּת",
+        "הפְנים",
+        "הפָסק",
+        "הפָּסֵק",
+        "הצֵרי",
+        "השווּאה",
+        "השלֵמה",
+        "התָו",
+        "התלוּת",
+        "התפתחותהּ",
+        "וְאׇכְלָה",
+        "ובהירוּת",
+        "ובקֹהלת",
+        "ובתיעודהּ",
+        "ובתלמודהּ",
+        "ודאוּת",
+        "והעדוּת",
+        "ווֹקָלִית",
+        "ומשמעותהּ",
+        "וקֹהלת",
+        "וקבעוֹ",
+        "ותָו",
+        "חֻקת",
+        "טיבהּ",
+        "יגיעוֹ",
+        "יסודהּ",
+        "כמשמעהּ",
+        "לְגַרְמֵיהּ",
+        "לְמה",
+        "לְשֵׁם",
+        "לֶטֶריס",
+        "לַפָּסֵק",
+        "להּ",
+        "להבינהּ",
+        "להשׂיג",
+        "לטעוֹת",
+        "ליסֶר",
+        "ללימודהּ",
+        "לנקדהּ",
+        "לציווּי",
+        "לקמֵיע",
+        "לתָו",
+        "לתארהּ",
+        "לתלוּת",
+        "מִלא",
+        "מִפָּסֵק",
+        "מֵעֵבֶר",
+        "מַהְפָּךְ",
+        "מֻנָּח",
+        "מבנֶה",
+        "מבנהּ",
+        "מהווֹת",
+        "מצֹרע",
+        "מצוָה",
+        "מקצועיוּת",
+        "נִצבים",
+        "נֶהגֶה",
+        "נֶהגה",
+        "נֹח",
+        "נשֹא",
+        "סדירוּת",
+        "סימנוֹ",
+        "עֹבדיה",
+        "פְּסִיק",
+        "פָּסֵק",
+        "פחוּת",
+        "פרעֹש",
+        "פשוטהּ",
+        "ציוּן",
+        "קְדֹשִׁים",
+        "קֹהלת",
+        "קֹרח",
+        "קאשׂטרו",
+        "קדֹשים",
+        "ראָם",
+        "רייכאַרט",
+        "שֹפטים",
+        "שֵׁם",
+        "שֶׁמֻּנָּח",
+        "שׁי",
+        "שאֵם",
+        "שווּאה",
+        "שמִלא",
+        "שמהּ",
+        "תִּעֲתוּק",
+        "תולדֹת",
+        "תועליוֹת",
+        "תקפידהּ",
+    ]
+)
 
 _TITLE_PREFIX = "ויקיטקסט:מבוא למקרא על פי המסורה/"
 CHAPTER_TITLES = {
@@ -473,6 +603,9 @@ def prepared(text, side):
     if side == "he":
         text = _with_english_names(text)
     text = text.replace("{{gray maqaf}}", GRAY_MAQAF)
+    text = _SUPERSCRIPT_SIGLUM_RE.sub(
+        lambda m: "{{siglum|%s|%s}}" % (m[1] or m[3], m[2] or m[4]), text
+    )
     text = uni_denorm.give_std_mark_order(text)
     text = re.sub(
         "<([^<>/A-Za-z=]*[א-ת][^<>/A-Za-z=]*)>", rf"{OPEN_ANGLE}\1{CLOSE_ANGLE}", text
@@ -492,6 +625,11 @@ def prepared(text, side):
 
 
 _NOWIKI_RE = re.compile(r"<nowiki>(.*?)</nowiki>")
+# A siglum whose superscript makes it another manuscript's, such as the Lehmann manuscript's.
+_SUPERSCRIPT_SIGLUM_RE = re.compile(
+    r"((?:כתי[\"״]|(?<![א-ת\"״]))ל)<sup>([אמ1])</sup>"
+    r"|((?:כתי[\"״]|(?<![א-ת\"״]))ק)<sup>(מ)</sup>"
+)
 
 
 def _literal(match):
