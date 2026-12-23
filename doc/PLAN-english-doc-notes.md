@@ -426,7 +426,10 @@ The English was also compared with the older English of doc-notes that MAM-basic
 `py/near_aleppo/doc_daniel_sheva.py`. The two agree in substance.
 
 The mistakes, questions and small slips that the translation turned up in these books' doc-notes are in
-MAM-basics#418. Ben has still to read it and assign it to Avi.
+MAM-basics#418. Ben has still to read it and assign it to Avi. Five of its links do not work: 1 Chronicles
+6:45, 8:6, 18:4 and 27:12, and 2 Chronicles 33:25. The cloud's GitHub proxy put backticks and spaces
+around their addresses when the issue was filed, and a cloud session may not edit an issue's body. A
+session on Ben's computer can delete them with `py/main_github_issue_edit.py`.
 
 ### Phase 4: the whole
 
