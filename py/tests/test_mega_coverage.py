@@ -652,6 +652,34 @@ NOT_IN_MEGA: dict[str, str] = {
         " the Hebrew, which no program can tell, and it rewrites two inputs of the mam-intro"
         " step.  Recorded in in/mam-intro-edition/README.md."
     ),
+    "py/main_doc_notes_en.py check": (
+        "Claude-written proposal, not yet reviewed by Ben: it makes the checks on the"
+        " English of MAM's doc-notes that py/tests/test_doc_notes_en.py makes in the"
+        " suite, prints the day's counts, and writes nothing.  Recorded in"
+        " in/doc-notes-en/README.md, “How a book is worked”."
+    ),
+    "py/main_doc_notes_en.py sheet": (
+        "Claude-written proposal, not yet reviewed by Ben: it writes a book's facing"
+        " sheet to .novc/ for whoever translates or proofreads the book, and nothing"
+        " tracked.  Recorded in in/doc-notes-en/README.md, “How a book is worked”."
+    ),
+    "py/main_doc_notes_en.py take": (
+        "Claude-written proposal, not yet reviewed by Ben: it puts a translator's draft"
+        " into in/doc-notes-en/, an input of the mam-with-engdoc step.  Recorded in"
+        " in/doc-notes-en/README.md, “How a book is worked”."
+    ),
+    "py/main_doc_notes_en.py fill": (
+        "Claude-written proposal, not yet reviewed by Ben: it writes new English into"
+        " in/doc-notes-en/, an input of the mam-with-engdoc step, from the English of"
+        " the same patterns, and whoever runs it reads what it wrote.  Recorded in"
+        " in/doc-notes-en/README.md, “How a book is worked”."
+    ),
+    "py/main_doc_notes_en.py finish": (
+        "Claude-written proposal, not yet reviewed by Ben: it records in"
+        " in/doc-notes-en/, an input of the mam-with-engdoc step, that a person has"
+        " finished a book, with the day's date.  Recorded in in/doc-notes-en/README.md,"
+        " “How a book is worked”."
+    ),
     "py/main_authored.py verify-mp": (
         "Claude-written, accepted by Ben on 2026-09-10: it runs the MAM-parsed claim"
         " verification alone, and the parse-ws step already runs it, since the step runs"

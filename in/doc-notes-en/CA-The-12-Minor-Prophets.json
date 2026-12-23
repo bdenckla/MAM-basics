@@ -1,0 +1,68 @@
+{
+  "schema": "mam-doc-notes-en-v1",
+  "book39s": [
+    {
+      "book": "Hosea",
+      "finished": null,
+      "entries": []
+    },
+    {
+      "book": "Joel",
+      "finished": null,
+      "entries": []
+    },
+    {
+      "book": "Amos",
+      "finished": null,
+      "entries": []
+    },
+    {
+      "book": "Obadiah",
+      "finished": null,
+      "entries": []
+    },
+    {
+      "book": "Jonah",
+      "finished": null,
+      "entries": []
+    },
+    {
+      "book": "Micah",
+      "finished": null,
+      "entries": []
+    },
+    {
+      "book": "Nahum",
+      "finished": null,
+      "entries": []
+    },
+    {
+      "book": "Habakkuk",
+      "finished": null,
+      "entries": []
+    },
+    {
+      "book": "Tsefaniah",
+      "finished": null,
+      "entries": [
+        {"cv": "2:15", "he": "=א,ל <זֹ֞֠את> (גרשיים ותלישא גדולה באות הראשונה כדרכו)", "en": "MAM = {א}, {ל}: <זֹ֞֠את> ($gershayim and $telisha_gedolah on the first letter, as is the practice [of {א}])", "why": "check 3: in brackets, the English says whose practice כדרכו means"},
+        {"cv": "2:15", "he": "דפוסים וקורן=‹זֹ֠+ז֞את›, ‹זֹ֠֞את› (תלישא וגרשיים באות הראשונה) וכן במהדורת ברויאר (ואף במג״ה בניגוד לכתר ובניגוד למג״ה עצמו בראשית ה,כט; מל\"ב יז,יג!).", "en": "The printed tradition and Koren = ‹{q:זֹ֠+ז֞את}›, ‹זֹ֠֞את› ($telisha and $gershayim on the first letter), and so in Breuer’s edition (and even in {מג״ה}, contrary to the Aleppo Codex, and contrary to {מג״ה} itself at Genesis 5:29; 2 Kgs. 17:13{!})."}
+      ]
+    },
+    {
+      "book": "Haggai",
+      "finished": null,
+      "entries": []
+    },
+    {
+      "book": "Zechariah",
+      "finished": null,
+      "entries": []
+    },
+    {
+      "book": "Malachi",
+      "finished": null,
+      "entries": []
+    }
+  ]
+}

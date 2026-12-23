@@ -1,0 +1,15 @@
+{
+  "schema": "mam-doc-notes-en-v1",
+  "book39s": [
+    {
+      "book": "Ezekiel",
+      "finished": null,
+      "entries": [
+        {"cv": "20:31", "he": "=א,ל,ק ומסורות-א,ל,ק; ראו ייבין כח.1 עמ' 232. זאת התיבה היחידה בכל המקרא שיש בה שני טעמים מחברים בהברה אחת. הקדמא קודמת למהפך בקריאה, כמו בעוד שש מקומות במקרא (שבהם הקדמא במקום הראוי לגעיה והמהפך בהברת הטעם), כגון: ויקרא כה,מו; במדבר כ,א.", "en": "MAM = {א}, {ל}, {ק} and the Masorah of {א}, of {ל} and of {ק}; see Yeivin, 28.1 (p. 232). This is the only word in the whole Bible that has two conjunctive accents in one syllable. The $qadma precedes the $mahapakh in chanting, as in six other places in the Bible (in which the $qadma is in the place fit for a $gaya and the $mahapakh is in the stressed syllable), such as: Leviticus 25:46; Numbers 20:1."},
+        {"cv": "48:10", "he": "א=<וּ֜֠לְאֵלֶּה>, <וּ֜+וּ֠לְאֵלֶּה> כדרכו", "en": "{א} = <וּ֜֠לְאֵלֶּה>, <{q:וּ֜+וּ֠לְאֵלֶּה}>, as is its practice"},
+        {"cv": "48:10", "he": "ק=וּ֠לְאֵ֜לֶּה ובדפוסים וקורן ומהדורת ברויאר (ואף במג״ה בניגוד לכתר!). וכן גם בהקלדה (כנראה בעקבות BHS) בניגוד לכתי״ל.", "en": "{ק} = וּ֠לְאֵ֜לֶּה, and so in the printed tradition, in Koren and in Breuer’s edition (and even in {מג״ה}, contrary to the Aleppo Codex{!}). And so too in the transcription (apparently following BHS), contrary to {כתי״ל}."},
+        {"cv": "48:10", "he": "ל=<וּ֜֠לְאֵ֜לֶּה>, <וּ֜+וּ֠לְאֵ֜לֶּה> (בטעם גרש כפול בוי״ו ובאל״ף, כאשר הראשון בא להורות על הקדמת קריאתו והשני על מקום קריאתו).", "en": "{ל} = <וּ֜֠לְאֵ֜לֶּה>, <{q:וּ֜+וּ֠לְאֵ֜לֶּה}> (with a doubled $geresh accent, on the {h:ו} and on the {h:א}, where the first shows that it is chanted first, and the second shows the place where it is chanted)."}
+      ]
+    }
+  ]
+}

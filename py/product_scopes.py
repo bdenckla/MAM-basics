@@ -124,6 +124,7 @@ _GENERATOR_ENTRY_POINTS = (
     # with that reason, which is where a hand-run generator belongs.
     "py/main_mam_simple.py",
     "py/main_mam_with_doc.py",
+    "py/main_mam_with_engdoc.py",
     "py/main_near_aleppo.py",
     "py/main_map_changes_to_book_of_job.py",
     "py/main_multimark.py",

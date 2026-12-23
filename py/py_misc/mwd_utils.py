@@ -1,6 +1,7 @@
 """Exports helpers for "MAM with doc" """
 
-from dataclasses import dataclass
+from collections.abc import Callable
+from dataclasses import dataclass, field
 import enum
 import re
 from urllib.parse import quote
@@ -91,11 +92,32 @@ class VersePresentation:
         return {"class": self.text_class} if self.text_class else None
 
 
+@dataclass(frozen=True)
+class DocPresentation:
+    """Optional contents, attributes and links of the doc-notes, supplied by an edition.
+
+    part_html takes a doc-part's bcvt, the doc-part as rendered, and its HTML as
+    MAM-with-doc has it, and returns the edition's HTML for it.  docs_attrs are the
+    attributes of each element that holds doc-notes.  lemma_attrs are those of a lemma,
+    which links to its doc-note in the edition at the relative address link_base, whose
+    pages have the same names and ids.
+    """
+
+    part_html: Callable
+    link_base: str
+    docs_attrs: dict = field(default_factory=dict)
+    lemma_attrs: dict = field(default_factory=dict)
+
+
 @dataclass
 class _DocCtx:
     bkid: str
     hfr_ctx: hfr.HfrCtx
     ver_ndd: VerseNdd
+    presentation: DocPresentation | None = None
+
+    def docs_attrs(self):
+        return self.presentation.docs_attrs if self.presentation else {}
 
 
 class _DocType(enum.Enum):
@@ -107,25 +129,34 @@ class _DocType(enum.Enum):
 
 
 def html_for_ver_ndd(
-    bkid, hfr_ctx: hfr.HfrCtx, ver_ndd: VerseNdd, presentation=None
+    bkid,
+    hfr_ctx: hfr.HfrCtx,
+    ver_ndd: VerseNdd,
+    presentation=None,
+    doc_presentation=None,
 ) -> HtmlForVerse:
     """Return an HtmlForVerse."""
-    doc_ctx = _DocCtx(bkid, hfr_ctx, ver_ndd)
+    doc_ctx = _DocCtx(bkid, hfr_ctx, ver_ndd, doc_presentation)
+    docs_attrs = doc_ctx.docs_attrs()
     bcvt = ver_ndd.bcvt
     html_for_nondoc = _html_for_nondoc(hfr_ctx, ver_ndd)
     length_of_docs = _length_of_docs_in_doc_veraf(ver_ndd.doc_veraf)
     if not length_of_docs > 400:
         html_for_docs = _html_for_docs(doc_ctx, _DocType.SELF_CONTAINED)
         rows_sc = _rows_for_main_page(
-            bcvt, html_for_nondoc, html_for_docs, presentation
+            bcvt, html_for_nondoc, html_for_docs, presentation, docs_attrs
         )
         return HtmlForVerse(rows_sc)  # sc: self-contained (no atb)
     # atb: anchor [with link] to bido
     htd_atb = _html_for_docs(doc_ctx, _DocType.A_T_BIDO)
     htd_bido = _html_for_docs(doc_ctx, _DocType.BIDO)
-    rows_atb = _rows_for_main_page(bcvt, html_for_nondoc, htd_atb, presentation)
+    rows_atb = _rows_for_main_page(
+        bcvt, html_for_nondoc, htd_atb, presentation, docs_attrs
+    )
     text_attrs = presentation.text_attrs() if presentation else None
-    div_for_bido = _div_for_bido_page(bcvt, html_for_nondoc, htd_bido, text_attrs)
+    div_for_bido = _div_for_bido_page(
+        bcvt, html_for_nondoc, htd_bido, text_attrs, docs_attrs
+    )
     return HtmlForVerse(rows_atb, div_for_bido)
 
 
@@ -134,17 +165,28 @@ def _rows_for_main_page(
     html_for_nondoc: vaf.VerseAndFriends,
     html_for_docs: vaf.VerseAndFriends,
     presentation,
+    docs_attrs,
 ):
     rows = [
-        _row_for_verse(bcvt, html_for_nondoc.verse, html_for_docs.verse, presentation)
+        _row_for_verse(
+            bcvt,
+            html_for_nondoc.verse,
+            html_for_docs.verse,
+            presentation,
+            docs_attrs,
+        )
     ]
     if html_for_nondoc.vaf_next_cp:
         rows.append(
-            _row_for_next_cp(html_for_nondoc.vaf_next_cp, html_for_docs.vaf_next_cp)
+            _row_for_next_cp(
+                html_for_nondoc.vaf_next_cp, html_for_docs.vaf_next_cp, docs_attrs
+            )
         )
     if html_for_nondoc.good_ending:
         rows.append(
-            _row_for_good_ending(html_for_nondoc.good_ending, html_for_docs.good_ending)
+            _row_for_good_ending(
+                html_for_nondoc.good_ending, html_for_docs.good_ending, docs_attrs
+            )
         )
     return rows
 
@@ -154,6 +196,7 @@ def _div_for_bido_page(
     html_for_nondoc: vaf.VerseAndFriends,
     html_for_docs: vaf.VerseAndFriends,
     text_attrs,
+    docs_attrs,
 ):
     """Make a div for cv & doc notes."""
     div_attr = {"style": "max-width: 40em", "lang": "hbo", "dir": "rtl"}
@@ -164,24 +207,32 @@ def _div_for_bido_page(
     ]
     div_contents_2 = []
     if html_for_docs.verse:
-        div_contents_2.append(_div_for_docs(html_for_docs.verse))
+        div_contents_2.append(_div_for_docs(html_for_docs.verse, docs_attrs))
     if html_for_docs.vaf_next_cp:
         div_contents_1.append(mb_html.para(html_for_nondoc.vaf_next_cp))
-        div_contents_2.append(_div_for_docs(html_for_docs.vaf_next_cp))
+        div_contents_2.append(_div_for_docs(html_for_docs.vaf_next_cp, docs_attrs))
     if html_for_docs.good_ending:
         div_contents_1.append(mb_html.para(html_for_nondoc.good_ending))
-        div_contents_2.append(_div_for_docs(html_for_docs.good_ending))
+        div_contents_2.append(_div_for_docs(html_for_docs.good_ending, docs_attrs))
     div_contents = div_contents_1 + div_contents_2
     return mb_html.div(div_contents, div_attr)
 
 
-def _div_for_docs(html_for_docs):
+def _div_for_docs(html_for_docs, docs_attrs):
     # A div, since a note with more than one part holds a list, which a p may not hold.
     # It has a p's margins, so that the page looks as it would with a p.
-    return mb_html.div(html_for_docs, {"style": "margin-block: 1em"})
+    return mb_html.div(html_for_docs, {"style": "margin-block: 1em", **docs_attrs})
 
 
-def _row_for_verse(bcvt, html_for_verse, html_for_docs, presentation=None):
+def _datum_for_docs(html_for_docs, docs_attrs):
+    if not html_for_docs:
+        return mb_html.table_datum(html_for_docs, {})
+    return mb_html.table_datum(
+        html_for_docs, {"class": "top-n-bot-bordered", **docs_attrs}
+    )
+
+
+def _row_for_verse(bcvt, html_for_verse, html_for_docs, presentation, docs_attrs):
     cv_attr = {
         "id": mk_chapnver_id_from_bcvt(bcvt),
         "title": _hebrew_cv_str_verbose_and_wa(bcvt),
@@ -192,36 +243,33 @@ def _row_for_verse(bcvt, html_for_verse, html_for_docs, presentation=None):
         cv_attr["title"] += " · " + presentation.tooltip
         cv_attr["class"] += " " + presentation.number_class
         text_attrs = presentation.text_attrs()
-    docs_attr = {"class": "top-n-bot-bordered"} if html_for_docs else {}
     return mb_html.table_row(
         (
             mb_html.table_datum(_hebrew_c_or_v_str(bcvt), cv_attr),
             mb_html.table_datum(html_for_verse, text_attrs),
-            mb_html.table_datum(html_for_docs, docs_attr),
+            _datum_for_docs(html_for_docs, docs_attrs),
         )
     )
 
 
-def _row_for_next_cp(html_for_next_cp, html_for_docs):
+def _row_for_next_cp(html_for_next_cp, html_for_docs, docs_attrs):
     attr_for_next_cp = {"class": "top-n-bot-bordered small"}
-    docs_attr = {"class": "top-n-bot-bordered"} if html_for_docs else {}
     return mb_html.table_row(
         (
             mb_html.table_datum(html_for_next_cp, attr_for_next_cp),
             mb_html.table_datum(tuple()),
-            mb_html.table_datum(html_for_docs, docs_attr),
+            _datum_for_docs(html_for_docs, docs_attrs),
         )
     )
 
 
-def _row_for_good_ending(html_for_good_ending, html_for_docs):
+def _row_for_good_ending(html_for_good_ending, html_for_docs, docs_attrs):
     attr_for_cell_1 = {"class": "top-n-bot-bordered small"}
-    docs_attr = {"class": "top-n-bot-bordered"} if html_for_docs else {}
     return mb_html.table_row(
         (
             mb_html.table_datum("סיום בטוב", attr_for_cell_1),
             mb_html.table_datum(html_for_good_ending),
-            mb_html.table_datum(html_for_docs, docs_attr),
+            _datum_for_docs(html_for_docs, docs_attrs),
         )
     )
 
@@ -339,7 +387,7 @@ def _hebrew_cv_str_verbose_and_wa(bcvt):  # wa: Western Arabic
 def _html_for_single_doc_ren_el(doc_ctx: _DocCtx, doc_type, enum_pair):
     doc_index, doc = enum_pair
     lemma_ht = hfr.html_for_ren_el(doc_ctx.hfr_ctx, doc["doc_lemma"])
-    lemma = mb_html.span_c(lemma_ht, "mam-doc-lemma")
+    lemma = _lemma(doc_ctx, doc_type, doc_index, lemma_ht)
     if doc_type == _DocType.A_T_BIDO:
         anchor_to_bido = _mk_anchor_with_link_to_bido(
             doc_ctx.bkid, doc_ctx.ver_ndd.bcvt, doc_index
@@ -348,9 +396,31 @@ def _html_for_single_doc_ren_el(doc_ctx: _DocCtx, doc_type, enum_pair):
     return _bido_or_self_contained(doc_ctx, doc_type, enum_pair, lemma)
 
 
+def _lemma(doc_ctx: _DocCtx, doc_type, doc_index, lemma_ht):
+    span = mb_html.span_c(lemma_ht, "mam-doc-lemma")
+    if not (presentation := doc_ctx.presentation):
+        return span
+    bcvt = doc_ctx.ver_ndd.bcvt
+    if doc_type == _DocType.BIDO:
+        filename = filename_for_bkid_for_bido(doc_ctx.bkid)
+        place = _mk_doc_id(bcvt, doc_index)
+    else:
+        filename = filename_for_bkid(doc_ctx.bkid)
+        place = mk_chapnver_id_from_bcvt(bcvt)
+    href = f"{presentation.link_base}{quote(filename)}#{place}"
+    return mb_html.anchor(span, {"href": href, **presentation.lemma_attrs})
+
+
+def _html_for_doc_part(doc_ctx: _DocCtx, doc_part):
+    html = hfr.html_for_ren_el(doc_ctx.hfr_ctx, doc_part)
+    if not (presentation := doc_ctx.presentation):
+        return html
+    return presentation.part_html(doc_ctx.ver_ndd.bcvt, doc_part, html)
+
+
 def _bido_or_self_contained(doc_ctx: _DocCtx, doc_type, enum_pair, lemma):
     doc_index, doc = enum_pair
-    part0_ht = hfr.html_for_ren_el(doc_ctx.hfr_ctx, doc["doc_parts"][0])
+    part0_ht = _html_for_doc_part(doc_ctx, doc["doc_parts"][0])
     part0_attr = {"class": "mam-doc-part-0"}
     if doc_type == _DocType.BIDO:
         part0_attr["id"] = _mk_doc_id(doc_ctx.ver_ndd.bcvt, doc_index)
@@ -358,9 +428,7 @@ def _bido_or_self_contained(doc_ctx: _DocCtx, doc_type, enum_pair, lemma):
         assert doc_type == _DocType.SELF_CONTAINED
     part0 = mb_html.span(part0_ht, part0_attr)
     lemma_sp_part0 = lemma, " ", part0
-    parts1c = my_utils.st_map(
-        (hfr.html_for_ren_el, doc_ctx.hfr_ctx), doc["doc_parts"][1:]
-    )
+    parts1c = my_utils.st_map((_html_for_doc_part, doc_ctx), doc["doc_parts"][1:])
     if parts1c:
         uo_list = mb_html.unordered_list(parts1c, {"class": "mam-doc-parts"})
         return *lemma_sp_part0, uo_list

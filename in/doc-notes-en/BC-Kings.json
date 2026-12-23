@@ -1,0 +1,19 @@
+{
+  "schema": "mam-doc-notes-en-v1",
+  "book39s": [
+    {
+      "book": "1Kings",
+      "finished": null,
+      "entries": []
+    },
+    {
+      "book": "2Kings",
+      "finished": null,
+      "entries": [
+        {"cv": "17:13", "he": "=ל ושיטת-א <שֻׁ֝֩בוּ> (גרש ותלישא גדולה בראש התיבה בכתר כשיטת הכתר; והשוו יחזקאל מח,י; צפניה ב,טו) ולפיהם במג״ה.", "en": "MAM = {ל} and the method of {א}: <שֻׁ֝֩בוּ> ($geresh and $telisha_gedolah at the head of the word in the Aleppo Codex, in keeping with the method of the Aleppo Codex; compare Ezekiel 48:10; Zephaniah 2:15), and following them in {מג״ה}."},
+        {"cv": "17:13", "he": "ק=‹שֻׁ֠+ש֜בוּ›, ‹שֻׁ֠֜בוּ› וכן הוא בקורן ובדפוסים ובמהדורת ברויאר.", "en": "{ק} = ‹{q:שֻׁ֠+ש֜בוּ}›, ‹שֻׁ֠֜בוּ›, and so it is in Koren, in the printed tradition and in Breuer’s edition."},
+        {"cv": "17:13", "he": "הקלדה=שֻׁ֠֜בוּ ע״פ המקליד עד גירסה 4.16; הקלדה=שֻׁ֝֠בוּ מגירסה 4.18 ולפי ברויאר ודותן ע״פ ההקשר. יש גם עיגול מסורה בתיבה זו, וכנראה שברויאר ודותן דווחו על העיגול השני והמקליד (בגרסאות הקודמות) על העיגול הראשון.", "en": "The transcription = שֻׁ֠֜בוּ according to the transcriber, up to version 4.16; the transcription = שֻׁ֝֠בוּ from version 4.18, and according to Breuer and Dotan, on the basis of the context. This word also has a Masorah circle, and it seems that Breuer and Dotan reported the second circle, and the transcriber (in the earlier versions) the first circle."}
+      ]
+    }
+  ]
+}

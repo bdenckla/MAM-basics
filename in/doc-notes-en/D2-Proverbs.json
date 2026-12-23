@@ -1,0 +1,14 @@
+{
+  "schema": "mam-doc-notes-en-v1",
+  "book39s": [
+    {
+      "book": "Proverbs",
+      "finished": null,
+      "entries": [
+        {"cv": "13:25", "he": "=א?,ש1 (דחי וקו של געיה להורות על מקום הטעם); למרות שקו הגעיה קצת נטוי, אין הכרח לראות בו מרכא (וכן הכריעו ברויאר במהדורתו הראשונה ומג״ה)", "en": "MAM = {א?}, {ש1} ($dexi, and a $gaya stroke to show where the stress is); although the $gaya stroke slants slightly, there is no need to see it as a $merkha (and so Breuer decided in his first edition, as did {מג״ה})"},
+        {"cv": "13:25", "he": "אמנם לפי ברויאר א=אֹ֭כֵ֥ל (דחי ומרכא) בשתי מהדורותיו האחרונות (וכן במכון ממרא)", "en": "However, according to Breuer, {א} = אֹ֭כֵ֥ל ($dexi and $merkha) in his last two editions (and so in Mechon Mamre)"},
+        {"cv": "13:25", "he": "ל=אֹ֭כֵל (דחי בלבד) וכמו כן בדפוסים ובקורן", "en": "{ל} = אֹ֭כֵל ($dexi only), and likewise in the printed tradition and in Koren"}
+      ]
+    }
+  ]
+}

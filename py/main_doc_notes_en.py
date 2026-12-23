@@ -1,0 +1,163 @@
+"""
+Work on the English of MAM's doc-notes, the data of in/doc-notes-en/.
+
+in/doc-notes-en/README.md describes the data and how a book is translated. The edition that shows
+the English is py/main_mam_with_engdoc.py's.
+
+Subcommands:
+    check
+        Make every check of py/doc_notes_en/checks.py, print the problems and the day's counts, and
+        fail if there is a problem.
+    sheet
+        Write a book's facing sheet to .novc/doc-notes-en/: each doc-note's verse and lemma, and
+        each doc-part's Hebrew and English.
+    take
+        Put a draft of a book's English into the data. The draft is a JSON file that gives the
+        English of doc-parts by their numbers in the sheet, with a slot such as @1 for each pointed
+        quotation.
+    fill
+        Give English to each doc-part, of every book, whose pattern already has English.
+    finish
+        Record that a book is finished, today, New York time. It refuses while a doc-part of the
+        book has no English.
+"""
+
+import argparse
+import datetime
+import sys
+from pathlib import Path
+
+from doc_notes_en import behind, checks, data, fill, parts, sheet
+from mb_cmn import bib_locales as tbn
+from mb_cmn import new_york_time
+
+
+def check():
+    """Print the problems and the counts, and return the exit status."""
+    problems = checks.problems()
+    for problem in problems:
+        print(problem)
+    books = parts.read_books(tbn.ALL_BK39_IDS)
+    total = with_english = finished = 0
+    for bk39id in tbn.ALL_BK39_IDS:
+        doc_parts = parts.doc_parts(bk39id, books)
+        book = data.read_book(bk39id)
+        lacking = {(x.cv, x.he) for x in behind.without_english(book, doc_parts)}
+        needed = [x for x in doc_parts if x.he is not None]
+        total += len(needed)
+        with_english += sum((x.cv, x.he) not in lacking for x in needed)
+        finished += book["finished"] is not None
+        if book["finished"] and lacking:
+            print(f"{bk39id}: {len(lacking)} behind; see {behind.PATH.name}")
+    print(
+        f"{len(problems)} problem(s); {with_english} of {total} doc-parts have English;"
+        f" {finished} of {len(tbn.ALL_BK39_IDS)} books are finished"
+    )
+    return 1 if problems else 0
+
+
+def write_sheet(bk39id):
+    """Write a book's sheet."""
+    print(sheet.write(bk39id, _doc_parts(bk39id)))
+
+
+def take(bk39id, draft):
+    """Put a draft's English into the data, unless one of its entries has a problem."""
+    doc_parts = _doc_parts(bk39id)
+    added = sheet.entries_from_draft(draft, doc_parts)
+    problems = [
+        f"{entry['cv']} {entry['he']!r} -> {entry['en']!r}: {problem}"
+        for entry in added.values()
+        for problem in checks.problems_of(entry)
+    ]
+    if problems:
+        print("\n".join(problems))
+        print(f"{len(problems)} problem(s): nothing taken")
+        return 1
+    data.write_book(data.with_entries(data.read_book(bk39id), doc_parts, added))
+    print(f"{len(added)} entries of {bk39id} taken")
+    return 0
+
+
+def fill_all():
+    """Give English to each doc-part whose pattern has it, in every book."""
+    items = {x: data.read_book(x) for x in tbn.ALL_BK39_IDS}
+    entries = [entry for book in items.values() for entry in book["entries"]]
+    patterns, ambiguous = fill.patterns(entries)
+    for hebrew, renderings in ambiguous.items():
+        print(f"not filled, with {len(renderings)} renderings: {hebrew!r}")
+    books = parts.read_books(tbn.ALL_BK39_IDS)
+    for bk39id, book in items.items():
+        doc_parts = parts.doc_parts(bk39id, books)
+        added = {}
+        for doc_part in behind.without_english(book, doc_parts):
+            english = fill.english_from(patterns, doc_part.he)
+            if english is None:
+                continue
+            entry = {"cv": doc_part.cv, "he": doc_part.he, "en": english}
+            if problems := checks.problems_of(entry):
+                print(f"not filled: {bk39id} {entry}: {problems}")
+                continue
+            added[doc_part.cv, doc_part.he] = entry
+        if added:
+            data.write_book(data.with_entries(book, doc_parts, added))
+            print(f"{bk39id}: {len(added)} entries filled")
+
+
+def finish(bk39id):
+    """Record today as the date on which a book was finished."""
+    book = data.read_book(bk39id)
+    if lacking := behind.without_english(book, _doc_parts(bk39id)):
+        for doc_part in lacking:
+            print(f"no English: {doc_part.cv} {doc_part.he!r}")
+        return 1
+    now = datetime.datetime.now(datetime.timezone.utc)
+    today = new_york_time.new_york_date(now).isoformat()
+    data.write_book({**book, "finished": today})
+    print(f"{bk39id} finished on {new_york_time.labelled(today)}")
+    return 0
+
+
+def _doc_parts(bk39id):
+    return parts.doc_parts(bk39id, parts.read_books((bk39id,)))
+
+
+def build_parser():
+    """The parser of the command line."""
+    parser = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
+    subparsers = parser.add_subparsers(dest="subcommand", required=True)
+    subparsers.add_parser("check", help="check the data and count what it has")
+    subparsers.add_parser("fill", help="fill in what a pattern gives")
+    of_a_book = [
+        subparsers.add_parser("sheet", help="write a book's facing sheet"),
+        take_parser := subparsers.add_parser("take", help="put a draft into the data"),
+        subparsers.add_parser("finish", help="record that a book is finished"),
+    ]
+    for subparser in of_a_book:
+        subparser.add_argument("book", choices=tbn.ALL_BK39_IDS, metavar="BOOK")
+    take_parser.add_argument("draft", type=Path, help="the draft's JSON file")
+    return parser
+
+
+def main():
+    sys.stdout.reconfigure(encoding="utf-8")
+    sys.stderr.reconfigure(encoding="utf-8", errors="backslashreplace")
+    args = build_parser().parse_args()
+    if args.subcommand == "check":
+        sys.exit(check())
+    elif args.subcommand == "sheet":
+        write_sheet(args.book)
+    elif args.subcommand == "take":
+        sys.exit(take(args.book, args.draft))
+    elif args.subcommand == "fill":
+        fill_all()
+    elif args.subcommand == "finish":
+        sys.exit(finish(args.book))
+    else:
+        raise ValueError(f"unknown subcommand {args.subcommand}")
+
+
+if __name__ == "__main__":
+    main()

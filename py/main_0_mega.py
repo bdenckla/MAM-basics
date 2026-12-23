@@ -65,6 +65,7 @@ import main_sigil_inventory
 import main_tmpl_survey
 import main_wordlist
 import main_mam_with_doc
+import main_mam_with_engdoc
 import main_near_aleppo
 import main_mam_simple
 import main_letter_small_job
@@ -372,6 +373,9 @@ _STEPS = [
         None,
     ),
     StepRecord("mam-with-doc", main_mam_with_doc.almost_main, None),
+    # The same edition with its doc-notes in English, from in/doc-notes-en/.  It also writes
+    # out/doc-notes-en-behind.json, the list of the English that the Hebrew has left behind.
+    StepRecord("mam-with-engdoc", main_mam_with_engdoc.almost_main, None),
     # run_all, not almost_main, since 2026-08-25.  almost_main is only
     # run_unpinned_latest, so for four months the mega refreshed unpinned-latest on
     # every run while the five NAMED release reports and index.html were rewritten by

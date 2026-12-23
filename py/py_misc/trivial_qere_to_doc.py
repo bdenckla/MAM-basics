@@ -1,4 +1,6 @@
-"""Exports convert"""
+"""Exports convert and english"""
+
+import re
 
 from mb_cmn import ws_tmpl2 as wtp
 from mb_cmn import template_names as tmpln  # near-aleppo
@@ -142,6 +144,26 @@ def _mqorot_paren(mqorot_raw):
     if len(sources) == 1:
         return f"(מקור={sources[0]})"
     return f"(מקורות={mqorot_raw})"
+
+
+# A whole doc-part as _add_provenance makes it.
+_PROVENANCE_RE = re.compile(
+    r"קרי=(?P<qere>.+) \((?P<label>מקור|מקורות)=(?P<sources>[^()]+)\)"
+)
+
+
+def english(text):
+    """The English of a doc-part that _add_provenance made, from its text, or None for any
+    other doc-part.  It is in the constructs of mb_misc/doc_note_english.py.
+    """
+    match = _PROVENANCE_RE.fullmatch(text)
+    if match is None:
+        return None
+    label = {"מקור": "source", "מקורות": "sources"}[match["label"]]
+    listed = match["sources"].split(",")
+    sources = ", ".join(f"{{{source}}}" for source in listed)
+    shown = "none" if listed == ["אין"] else sources
+    return f"$qere = {match['qere']} ({label}: {shown})"
 
 
 def _prep_log(io_renlog):

@@ -1,0 +1,14 @@
+{
+  "schema": "mam-doc-notes-en-v1",
+  "book39s": [
+    {
+      "book": "Levit",
+      "finished": null,
+      "entries": [
+        {"cv": "10:4", "he": "ש1 ושיטת-א=קִ֞֠רְבוּ (גרשיים לפני תלישא גדולה באות הראשונה); והשוו יחזקאל מח,י. אמנם א(ס)=<ק֠רב֞ו תרין טעמים? כן>", "en": "{ש1} and the method of {א} = קִ֞֠רְבוּ ($gershayim before $telisha_gedolah on the first letter); compare Ezekiel 48:10. However, {א(ס)} = <ק֠רב֞ו {h:תרין טעמים} [“two accents”]? Yes>"},
+        {"cv": "10:4", "he": "ל,ל1,ב,ש,ו?=קִ֠רְב֞וּ (כל טעם באות הראויה לו) וכך הוא בדפוסים וקורן ובמהדורות ברויאר (ואף במג״ה בניגוד לשיטת הכתר!).", "en": "{ל}, {ל1}, {ב}, {ש}, {ו?} = קִ֠רְב֞וּ (each accent on the letter proper to it), and so it is in the printed tradition, in Koren and in Breuer’s editions (and even in {מג״ה}, contrary to the method of the Aleppo Codex{!})."},
+        {"cv": "10:4", "he": "ק3!=קִ֞רְב֠וּ", "en": "{ק3!} = קִ֞רְב֠וּ"}
+      ]
+    }
+  ]
+}

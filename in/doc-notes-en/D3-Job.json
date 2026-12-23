@@ -1,0 +1,14 @@
+{
+  "schema": "mam-doc-notes-en-v1",
+  "book39s": [
+    {
+      "book": "Job",
+      "finished": null,
+      "entries": [
+        {"cv": "29:16", "he": "=א?,ל (דחי וקו של געיה להורות על מקום הטעם); למרות שקו הגעיה קצת נטוי, אין הכרח לראות בו מרכא (וכן הכריעו ברויאר במהדורתו הראשונה ומג״ה)", "en": "MAM = {א?}, {ל} ($dexi, and a $gaya stroke to show where the stress is); although the $gaya stroke slants slightly, there is no need to see it as a $merkha (and so Breuer decided in his first edition, as did {מג״ה})"},
+        {"cv": "29:16", "he": "אמנם לפי ברויאר א=אָ֭נֹכִ֥י (דחי ומרכא) בשתי מהדורותיו האחרונות (וכן במכון ממרא)", "en": "However, according to Breuer, {א} = אָ֭נֹכִ֥י ($dexi and $merkha) in his last two editions (and so in Mechon Mamre)"},
+        {"cv": "29:16", "he": "ש1=אָ֭נֹכִי (דחי בלבד) וכן בדפוסים (קורן=אָֽ֭נֹכִי דחי וגעיה באל״ף)", "en": "{ש1} = אָ֭נֹכִי ($dexi only), and so in the printed tradition (Koren = אָֽ֭נֹכִי, $dexi and $gaya on the {h:א})"}
+      ]
+    }
+  ]
+}
