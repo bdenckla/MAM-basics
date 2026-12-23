@@ -129,6 +129,29 @@ first place to look for a word that is not here.
 | `יש רווח ניכר ובו עיגול מסורה להערה` | there is a clear space, and in it a Masorah circle for the note |
 | `חסרים ניקוד וטעמים` | there are no points and accents |
 | `ויקרא י,ו (שמיני)` | Leviticus 10:6 (Shemini), the name of the weekly portion |
+| `=ל1,ב,ש`, `=א` | MAM = {ל1}, {ב}, {ש}; MAM = {א}. A bare list of sigla has no “and” |
+| `=ל1,ב ומסורת-ל וטברניות ורמ״ה` | MAM = {ל1}, {ב}, the Masorah of {ל}, Tiberian Masoretic notes and {רמ״ה} |
+| `וכמו כן בתיגאן ובדפוסים` | , and likewise in the ''tījān'' and in the printed tradition |
+| `קורן, ברויאר, סימנים, מכון ממרא` | Koren, Breuer, the Simanim Tanakh, Mechon Mamre |
+| `ל=פרשה סתומה`, `ל=אין פרשה` | {ל} = a $setumah $parashah, {ל} = no $parashah |
+| `(כתיב מלא יו״ד ומלא יו״ד)` | (full spelling, with a {h:י}, and full, with a {h:י}) |
+| `(כתיב אל״ף)` | (spelled with an {h:א}) |
+| `ל=יתיר ו'` | {ל} = $yatir {h:ו} |
+| `חסר דגש באות שי״ן`, `חסר מקף` | without a $dagesh in the letter {h:ש}, without a $maqaf |
+| `(השמטת נקודת הרביע)`, `(השמטת סימן העולה)` | (omission of the $revia dot), (omission of the $oleh mark) |
+| `(מקום המתיגה)`, `(אין מתיגה)` | (the place of the $metigah), (no $metigah) |
+| `(מקף בתיבת משרת הנחוץ לקריאה)` | ($maqaf after a word with a conjunctive, needed for reading aloud) |
+| `(תיבה מוקפת בגעיה)` | (a word joined by $maqaf, with a $gaya) |
+| `(נקודה בוי״ו עיצורית)` | (a dot in the consonantal {h:ו}) |
+| `(טעם כפול בכתב־היד)` | (a doubled accent in the manuscript) |
+| `(באות רגילה)` | (with an ordinary letter) |
+| `חסר פשטא מלעיל` | without a $pashta on the stressed penultimate syllable |
+| `כדרכו`, `בניגוד לדרכו` | as is its practice, contrary to its practice |
+| `שם הוי"ה` | the Tetragrammaton |
+| `המקליד תיקן בלי להעיר` | the transcriber corrected it without remarking on it |
+| `ואולי נפלה טעות` | and perhaps this is a mistake |
+| `(מ:הערה) בספרי ספרד ואשכנז` | (Note) In the Sephardic and Ashkenazic scrolls, … |
+| `ראו בהערה לעיל על פסוק א'` | See the note above on verse 1 |
 | `טעמי המקרא, יא.43 (עמ' 285)` | ''Taʿamei ha-Miqra'', 11.43 (p. 285) |
 | `מהדורתו הראשונה (מוסד הרב קוק)`, `חורב`, `כתר ירושלים` | his first edition (Mossad Harav Kook), Ḥorev, the Jerusalem Crown |
 

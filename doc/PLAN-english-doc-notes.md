@@ -1,8 +1,9 @@
 # Plan: translate MAM's doc-notes into English
 
 State: live. Written by Claude (Opus 5.6) and approved by Ben on 2026-12-22. Phase 1 was done on
-2026-12-23, and Ben approved Ruth that day with one change, which is made. Phase 2 is next. It has not
-begun: Ben paused the work on the other books, to continue it on his laptop.
+2026-12-23, and Ben approved Ruth that day with one change, which is made. Phase 2 was done the same
+day, in a cloud session that Ben started, which ended the pause that he had asked for. Phase 3 is under
+way in that same session.
 
 Ben asked for this plan on 2026-12-22:
 
@@ -363,7 +364,23 @@ One session, which may be on another machine than Phase 1's. Ben's change to Rut
 3. Give Codex the list of the patterns by themselves, before Phase 3 if it can be: a mistake in one
    of them would repeat in many places.
 
-### Phase 3: five batches at once
+#### What Phase 2 did, 2026-12-23
+
+The 180 patterns that had no English yet were drafted, a sub-agent proofread them, and the session then
+went over them once more. `fill` then gave English to the other doc-parts of each, so 3,560 of the 7,214
+doc-parts have English.
+“Settled English” in `in/doc-notes-en/README.md` has the wording that recurs. Avi had not yet answered
+MAM-basics#416, so the eleven sigla are still unexplained.
+
+### Phase 3: five batches, one after another
+
+**Changed on 2026-12-23.** Ben asked that day whether the translations can “proceed [...] in one or more
+cloud sessions, accessible from any machine with cloud on it”, and whether “perhaps sub-agent parallelism
+rather than session-level parallelism is best”. So one cloud session does the five batches, one after
+another. Its sub-agents draft, proofread and compare a batch's runs in parallel, and only the session
+itself changes tracked files. A book with a siglum that nobody has explained yet stays unfinished. The
+rest of this section is the plan as it was approved, with a session for each batch.
+
 
 Five sessions, each with a clone of its own, which it keeps until its batch is finished. One session
 writes a book's file. The words counted are those of the patterns that occur once or twice, sigla
