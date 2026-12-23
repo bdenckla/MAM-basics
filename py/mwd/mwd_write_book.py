@@ -101,7 +101,7 @@ def _html_for_chapter(
     ]
     row_lists_for_main = [hfv.rows_for_main_page for hfv in hfv_objs]
     rows_for_main = my_utils.sum_of_seqs(row_lists_for_main)
-    table_for_main = mwdu.mk_table(rows_for_main)
+    table_for_main = mwdu.mk_table(rows_for_main, doc_presentation)
     chnu = tbn.bcvt_get_chnu(ver_ndds[0].bcvt)
     heading_level_2 = mwdu.mk_chapter_heading_level_2(chnu)
     para_for_mgketer = mwdu.mgketer_dot_org(bkid, chnu)

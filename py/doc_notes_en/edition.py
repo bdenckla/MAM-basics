@@ -3,8 +3,9 @@
 By Ben's decisions 347-3 and 347-6 of 2026-12-22 (doc/PLAN-english-doc-notes.md), the edition is at
 gh-pages/MAM-with-engdoc/, and a book has its page there once every one of its doc-parts has
 English.  After that, a doc-part whose Hebrew changes shows its new Hebrew, marked, until its
-English is revised.  mwd/mwd_write_book.py renders both editions, so the pages of the two differ in
-the doc-notes alone, and have the same names and ids.
+English is revised.  mwd/mwd_write_book.py renders both editions, so the pages of the two have the
+same names and ids, and differ in the doc-notes and the order of the columns alone.  By Ben's decision
+348-1 of 2026-12-23, the English is the rightmost column and the verse numbers are in the middle.
 """
 
 from pathlib import Path
@@ -55,6 +56,7 @@ def book_pages(book, books):
         _MAM_WITH_DOC,
         {"lang": "en", "dir": "ltr"},
         {"class": "lemma", "lang": "hbo", "dir": "rtl"},
+        docs_on_right=True,
     )
     names = mwdu.filename_for_bkid(bk39id), mwdu.filename_for_bkid_for_bido(bk39id)
     _survey, pages = mwdwb.render_book(
