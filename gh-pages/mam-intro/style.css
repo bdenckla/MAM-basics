@@ -9,7 +9,8 @@
    for its arrow links. So this sheet holds only what these pages alone have. Colours that
    differ in a dark scheme are given by light-dark(), as document.css gives its own. */
 
-/* A heading in both languages stands over the two columns, 40% and 60% as the tables' are. */
+/* A heading in both languages stands over the two columns, 40% and 60% as the tables' are. So does
+   an entry of a contents list. */
 .he-en-heading { display: flex; align-items: baseline; }
 .he-en-heading > .he-side { flex: 40 1 0; padding: 0 0.4em; }
 .he-en-heading > .en-side { flex: 60 1 0; padding: 0 0.4em; }
@@ -113,30 +114,35 @@ summary { cursor: pointer; font-weight: bold; }
         mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 14V3M3 7l5-5 5 5' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
     }
 }
-/* A line of a chapter's contents has the English at its left and the Hebrew at its right. */
+/* A contents list has the Hebrew on the left and the English on the right, as the headings do, by
+   Avi Kadish's suggestion of 2026-12-23 and Ben's decision 350-3 of that day. A bullet would stand
+   far from the Hebrew, so there is none, and a section within a section is indented on both sides,
+   each from where its language begins. */
+ul.contents, ul.contents ul { --indent: 0em; list-style: none; margin: 0; padding: 0; }
+details > ul.contents { margin-top: 0.6em; }
+ul.contents ul { --indent: 1.6em; }
+ul.contents ul ul { --indent: 3.2em; }
+ul.contents ul ul ul { --indent: 4.8em; }
 ul.contents li { text-align: start; margin: 0.25em 0; }
-.contents-line {
-    display: flex;
-    flex-wrap: wrap;
-    column-gap: 1.5em;
-    justify-content: space-between;
+div.he-en-heading > :is(.he-side, .en-side) {
+    padding: 0 0.6em;
+    padding-inline-start: calc(0.6em + var(--indent, 0em));
 }
-.contents-line > .he-side { margin-inline-end: auto; }
-body[data-view="he"] ul.contents { direction: rtl; }
-/* The page that opens the edition, contents_page.py, by Avi Kadish's suggestions of 2026-12-23: its
-   text is larger than the other pages', and each row of its list has the Hebrew on the left and the
-   English on the right, as a chapter's headings do. Its columns are halves, so that a line in the
-   middle of the page is in the middle of a row too. */
+/* The page that opens the edition, contents_page.py, by Avi's suggestions too: its text is larger
+   than the other pages', and its columns are halves, so that a line in the middle of the page is in
+   the middle of a row too. */
 body.opening { font-size: 18pt; }
 .opening .he-en-heading > :is(.he-side, .en-side) { flex: 50 1 0; }
-.opening ul.contents { list-style: none; padding: 0; margin: 1.2em 0; }
+.opening ul.contents { margin: 1.2em 0; }
 .opening ul.contents li { margin: 0.6em 0; }
-.opening ul.contents .he-en-heading > :is(.he-side, .en-side) { padding: 0 0.6em; }
 .both-sides { text-align: center; margin-top: 0.2em; }
 @media (max-width: 40em) {
-    body.opening { font-size: 16pt; }
-    .opening :is(h1, ul.contents .he-en-heading) > :is(.he-side, .en-side) {
-        flex: none;
+    ul.contents li { margin: 0.5em 0; }
+    div.he-en-heading > :is(.he-side, .en-side) {
         padding: 0;
+        padding-inline-start: var(--indent, 0em);
     }
+    body.opening { font-size: 16pt; }
+    .opening .he-en-heading > :is(.he-side, .en-side) { flex: none; }
+    .opening h1 > :is(.he-side, .en-side) { padding: 0; }
 }
