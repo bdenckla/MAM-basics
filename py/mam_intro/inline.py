@@ -831,12 +831,13 @@ def _isolated(phrase):
     )
 
 
-# Titles of books that have a term's word in them, as Maimonides' code has "mishneh".
-_TITLES_WITH_TERMS_RE = re.compile("Mishneh Torah")
+# Names that have a term's word in them: the title of Maimonides' code has "mishneh", and
+# Unicode's name for the stress helper of a zarqa has "zarqa".
+_NAMES_WITH_TERMS_RE = re.compile("Mishneh Torah|Unicode ZARQA")
 
 
 def _check_no_bare_term(text):
-    match = _bare_term_re().search(_TITLES_WITH_TERMS_RE.sub("", text))
+    match = _bare_term_re().search(_NAMES_WITH_TERMS_RE.sub("", text))
     if match is not None:
         raise InlineError(f"{match[0]!r} stands bare; write it with a $: {text!r}")
 
