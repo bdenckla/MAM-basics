@@ -610,7 +610,7 @@ A. {{#lst:ch5|כותרת לרשימה עיקרית לניקוד וטעמים}}
 #{{v|Lamentations 1:12|1:12}} (ל?=וּרְא֔וּ* or וּרְא֗וּ): with the two dots of $zaqef_qatan or the one dot of $revia?
 #{{v|Lamentations 1:14|1:14}} (ל=יִשְׂתָּֽרְג֛וּ): $gaya and $tevir (instead of $merkha in the word with $tevir)
 #{{v|Lamentations 2:3|2:3}} (ל!=בָּֽחֳרִי אַ֗ף): lacks $maqaf
-#{{v|Lamentations 2:21|2:21}} (ל!=הָרַגְ֙תָּ֙): the $pashta that marks the penultimate stress is on the ג instead of the ר
+#{{v|Lamentations 2:21|2:21}} (ל!=הָרַגְ֙תָּ֙): the $pashta that marks the stress is on the ג instead of the ר
 #{{v|Lamentations 3:6|3:6}} (ל?!=בְּמַחְשַׁכִּ֥ים): the ח has $shewa instead of $xataf_patax?
 #{{v|Lamentations 3:12|3:12}} (ל!=קַשְׁתוֹ֙): lacks $dagesh in the ת
 #{{v|Lamentations 3:33|3:33}} (ל!=מִלִבּ֔וֹ): lacks $dagesh in the ל
