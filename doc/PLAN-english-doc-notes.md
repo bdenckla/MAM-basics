@@ -381,7 +381,6 @@ another. Its sub-agents draft, proofread and compare a batch's runs in parallel,
 itself changes tracked files. A book with a siglum that nobody has explained yet stays unfinished. The
 rest of this section is the plan as it was approved, with a session for each batch.
 
-
 Five sessions, each with a clone of its own, which it keeps until its batch is finished. One session
 writes a book's file. The words counted are those of the patterns that occur once or twice, sigla
 included.
@@ -400,6 +399,18 @@ finishes its short books first, so that Ben and Codex can look at finished pages
 The sessions share the tables of sigla, terms and names, and the README's settled wording. Each adds
 what its books need, commits the addition by itself and merges `origin/main` often. When two
 sessions word one thing differently, the wording on `origin/main` first stands until Phase 4.
+
+#### What Phase 3 has done so far
+
+The session cut each batch into runs of about 2,000 words. For each run one sub-agent drafted the English
+and another, which had not seen the first one's account, proofread it. The private repository MAM-for-Acc
+was not attached to the session, so no book but Ruth has had the comparison with the Accordance English.
+
+| Batch | Books | State |
+|---|---|---|
+| 1 | Genesis, Exodus | All but five doc-parts, on 2026-12-23. The five have sigla that nobody has explained: Genesis 17:20, 43:28 and 45:14, and Exodus 8:21 and 36:21 |
+
+Exodus 36:21 has a siglum that Phase 1's list did not have, ט.
 
 ### Phase 4: the whole
 

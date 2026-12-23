@@ -156,6 +156,98 @@ first place to look for a word that is not here.
 | `טעמי המקרא, יא.43 (עמ' 285)` | ''Taʿamei ha-Miqra'', 11.43 (p. 285) |
 | `מהדורתו הראשונה (מוסד הרב קוק)`, `חורב`, `כתר ירושלים` | his first edition (Mossad Harav Kook), Ḥorev, the Jerusalem Crown |
 
+### Settled in Phase 3
+
+The rows are from Phase 3's batches. Where a slash divides a row's Hebrew, it divides the English in the same
+order.
+
+| Hebrew | English |
+|---|---|
+| `ראו רשימת ברויאר ב"ספיקות שאין להם הכרע", הערה 8 ובספר טעמי המקרא פרק ח` | see Breuer’s list in “Doubts That Cannot Be Resolved”, note 8, and the book ''Taʿamei ha-Miqra'', chapter 8 |
+| `ברויאר, הערת שוליים` / `הערה 23` / `עמ' 184` / `שם` | footnote / note 23 / p. 184, pp. 81–87 / there |
+| `<א(ס)=מתג? כן>` | <{א(ס)} = $meteg? Yes>. These are the questions and answers of ''Meʾorot Natan'' |
+| `אינו כן אלא X` / `לא כן אלא X` | It is not so, but X / Not so, but X |
+| `כן אבל בלי מתג` | Yes, but without a $meteg |
+| `<א(ס)=מלעיל? כן>` / `מלרע` | stressed on the penultimate syllable? Yes / stressed on the last syllable |
+| `שוא לבד`, `בשוא לבד` | only a $shewa, with only a $shewa |
+| `א(צילום ויקס)` | a siglum with its parentheses, if sigla.py has it; otherwise {א} (Wickes’s photograph) |
+| `שש נקודות` / `חמש נקודות` | six dots / five dots (two $tsere; a $tsere and a $segol): translate the number only |
+| `פטרבורג-EVR-II-B-8(1ב)` | St. Petersburg EVR II B 8 (1b). `(8ב)` is (8b), `(12א)` is (12a) |
+| `ותיקן-448` / `פריז 25` / `תנ"ך ליסבון` | Vatican 448 / Paris 25 / the Lisbon Bible |
+| `היללי` / `ש2 (כתר שם טוב)` | Codex Hilleli / {ש2} (Keter Shem Tov) |
+| `בכתבי־יד ספרדים (נוספים) כגון` | in (other) Sephardic manuscripts such as |
+| `מ״ג דפוס ונציה` | the Venice printing of {מ״ג}. `מ״ג-ונציה` is the siglum |
+| `מ״ג ורשה`, `מ״ג נטר` | the Warsaw printing of {מ״ג}, the Netter printing of {מ״ג} |
+| `ליסר`, `בער`, `לטריס`, `היידנהיים`, `גינצבורג` | Leeser, Baer, Letteris, Heidenheim, Ginsburg |
+| `חלק מהדפוסים` / `רוב הדפוסים` / `דפוסים רבים` / `יש דפוסים=` | part of the printed tradition / most of the printed tradition / much of the printed tradition / some of the printed tradition = |
+| `תיגאן בכתב־יד` / `תאג' חבשוש` / `תאג' דפוס ראשון` | the manuscript ''tījān'' / the Ḥabshush ''tāj'' / the first printed ''tāj''  |
+| `חלק הדקדוק` | the grammatical part (of the first printed ''tāj'') |
+| `ספרי תימן`, `ספרי ספרד ואשכנז`, `ספרי התורה של כל העדות` | the Yemenite scrolls, the Sephardic and Ashkenazic scrolls, the Torah scrolls of all the communities |
+| `יש ספרים=` / `ס"א` | some books = / another version |
+| `ב"א`, `ב"נ`, `בן־אשר`, `בן־נפתלי` | Ben Asher, Ben Naphtali |
+| `ספר החילופים`, `בחילופים` | ''Sefer ha-Ḥillufim'', in the ''Ḥillufim'' |
+| `מאורות נתן`, `אור תורה`, `מנחת שי`, `דעת מקרא`, `דקדוקי הטעמים`, `אכלה ואכלה` | ''Meʾorot Natan'', ''Or Torah'', ''Minḥat Shai'', ''Daʿat Miqra'', ''Diqduqei ha-Teʿamim'', ''Okhlah we-Okhlah'' |
+| `ברויאר (נוסח המקרא ב"כתר ירושלים")` | Breuer (''The Biblical Text in the Jerusalem Crown'') |
+| `עופר, קאסוטו` / `פנקובר, הרמב"ם` / `פנקובר, עדות חדשה` | Ofer, “Cassuto” / Penkower, “Maimonides” / Penkower, ''New Evidence''. Full titles: “The Aleppo Codex in the Light of M. D. Cassuto’s Notes”, “Maimonides and the Aleppo Codex”, ''New Evidence for the Pentateuch Text in the Aleppo Codex'' |
+| `המקליד בגירסה 4.14` | the transcriber in version 4.14 |
+| `וכן דעתם של ברויאר ודותן` / `וכן דעתו של המקליד` | and so in the opinion of Breuer and Dotan / and so in the opinion of the transcriber |
+| `ברויאר ציין ספק` / `ברויאר בספק` | Breuer noted a doubt / Breuer, with a doubt |
+| `הכריע`, `העיר`, `השמיט`, `הוסיף`, `תיקן` | decided, remarked, omitted, added, corrected |
+| `בהגדלה` | under magnification |
+| `ניתן לראות` / `ניתן להבחין` / `קשה להבחין` | can be seen / can be made out / it is hard to make out |
+| `צילום בצבע`, `הצילום הצבעוני` / `צילום בשחור ולבן` | the color photograph / the black-and-white photograph |
+| `כתם (בקלף)` / `סדק` / `מטושטש` / `דהוי` / `נמחק` | a stain (on the parchment) / a crack / blurred / faded / was erased |
+| `נראה` / `כנראה` / `לכאורה` / `ייתכן` / `אולי` | it seems / apparently / on the face of it / it is possible / perhaps |
+| `כלומר`, `דהיינו` | that is |
+| `שלא כדין` | contrary to the rule |
+| `הברה הראויה לגעיה (קלה)` | a syllable fit for a (light) $gaya |
+| `געיה קלה`, `געיה כבדה`, `געיה כבדה סדירה`, `געיית־שווא` | a light $gaya, a heavy $gaya, a regular heavy $gaya, a $shewa $gaya |
+| `געיה ימנית`, `שמאלית`, `אמצעית/מרכזית` | a $gaya on the right, on the left, in the middle |
+| `מוקפת` / `מוקפת ל־X` / `בלתי־מוטעמת` | joined by $maqaf / joined to X by $maqaf / unaccented |
+| `("יהי" בטעם מונח)` | ({h:יהי} with the accent $munax) |
+| `("פן" מוקפת ובגעיה)` | ({h:פן} joined by $maqaf and with a $gaya) |
+| `(אין געיה ב"ויהי" ודומותיה המוטעמת במשרת)` | (no $gaya in {h:ויהי} and similar words when accented with a conjunctive) |
+| `טעם מפסיק` / `טעם מחבר, משרת` | a disjunctive / a conjunctive |
+| `חטף קמץ לסימון תנועת קמץ חטוף` | $xataf_qamats marking the vowel $qamats_xatuf |
+| `קמץ רחב`, `קמץ קטן`, `קמץ חטוף` | $qamats_raxav, $qq, $qamats_xatuf |
+| `קו״ף שווּאה`, `ה״א רפה`, `מ״ם דגושה` | with a $shewa under the {h:ק}; the {h:ה} $rafeh [soft]; with a $dagesh in the {h:מ} |
+| `סימן רפה` | a $rafeh sign |
+| `עשרת הדברות` / `הטעם העליון` / `הטעם התחתון` | the Decalogue / $taam_elyon / $taam_taxton |
+| `פסק`, `לגרמיה`, `קו של פסק`, `קו של לגרמיה` | $paseq, $legarmeh, a $paseq stroke, a $legarmeh stroke |
+| `רווח של שורה ריקה` / `רווח בסוף השורה` | the space of a blank line / a space at the end of the line |
+| `פרשה פתוחה/סתומה` / `אין פרשה` | a $petuxah/$setumah $parashah / no $parashah |
+| `מסורת קריאה` | a tradition of pronunciation |
+| `אות גדולה`, `אות זעירא/קטנה`, `רבתי`, `זעירא` | a large letter, a small letter; in a quoted Masoretic remark keep `{h:רבתי}` [large] |
+| `וי״ו קטיעא` | a truncated {h:ו} |
+| `ניקוד`, `לנקד`, `נקדן` | points or pointing, to point, $naqdan |
+| `הערת קרי` | a $qere note |
+| `המהדורה הדיגיטלית` | the digital edition |
+| `(מרכא בתיבת תביר)` / `(מרכא בטעם תביר)` | ($merkha in a word with $tevir) / ($merkha with the accent $tevir) |
+| `(בי״ת רפה)` / `סימן רפה` | (the {h:ב} $rafeh [soft]) / a $rafeh sign. Don't write “with $rafeh” for the first, since a note may go on to say who has the sign |
+| `המוטעמת בטעם טפחא` | when accented with $tipexa |
+| `כמעט ואין געיה` / `דגש מיותר` | almost no $gaya / a superfluous $dagesh |
+| `(בשתי נקודות לזקף קטן)` / `(בנקודה אחת לרביע)` | (with two dots, for $zaqef_qatan) / (with one dot, for $revia) |
+| `ונמסר עליו ג'`, `ומסר עליו` (also misspelled `ונמסר על`) | and the Masoretic note on it is {h:ג'} [“3”] |
+| `לית`, `ל'`, `חס'`, `מל'`, `דגש'` in a quoted Masoretic note | kept in `{h:…}`, glossed “there is no other”, “no other is defective”, “4 are full” |
+| `חדא מלה` / `תרתין מלין` | {h:חדא מלה} [“one word”] / {h:תרתין מלין} [“two words”] |
+| `כמ״ש` | as in {מ״ש} |
+| `אצל ברויאר ומג״ה` | in Breuer and {מג״ה} |
+| `הערת הנוסח על איוב לג,כא` | the note on the text at Job 33:21 |
+| `יש ספרים=X באות טי״ת גדולה` | Some books = X, with a large letter {h:ט} |
+| `כשיטת ב"א` / `כמנהג־ל` | in keeping with the method of Ben Asher / in keeping with the practice of {ל} |
+| `ספק פרשה פתוחה` | A doubtful $petuxah $parashah |
+| `רשימת הרמב"ם` / `סתהון`, `קמחי`, `עמאדי` | Maimonides’ list / Setihon, Kimchi, Amadi |
+| `הערת מ״ק`, `הערת מסורה קטנה` | a $masorah_qetanah note |
+| `המסרן` / `יד שנייה` | the Masorete / a second hand |
+| `התיבות צמודות` | the words are run together |
+| `אות דבוקה` | a joined letter |
+| `לחילוף זה` | of this difference [between Ben Asher and Ben Naphtali] |
+| `מונח רביעי`, `מרכא טפחא`, `דרגא תביר` | $munax and $revia, $merkha and $tipexa, $darga and $tevir |
+| `והמקליד לא העיר` | and the transcriber did not remark on it |
+| `רד״ק`, `בשרשים` | Radak, in the ''Shorashim'' |
+| `התבלט`, `יושם לב`, `יש לשים לב` | stood out, note that, it should be noted |
+| `X ‖ Y` | `{q:@1 ‖ @2}`, with a no-break space before ‖ as in the Hebrew |
+
 ## How a book is worked
 
 The plan's “How a batch is worked” has the steps and who takes each. These are the commands, from the

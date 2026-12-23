@@ -88,6 +88,7 @@
         {"cv": "8:8", "he": "קורן, ברויאר, סימנים, מכון ממרא", "en": "Koren, Breuer, the Simanim Tanakh, Mechon Mamre"},
         {"cv": "8:18", "he": "קורן, ברויאר, סימנים, מכון ממרא", "en": "Koren, Breuer, the Simanim Tanakh, Mechon Mamre"},
         {"cv": "9:3", "he": "=ל1,ב,ש,ש1,ק3,ו וכמו כן בדפוסים וקורן", "en": "MAM = {ל1}, {ב}, {ש}, {ש1}, {ק3}, {ו}, and likewise in the printed tradition and in Koren"},
+        {"cv": "9:3", "he": "ל!=הָֽעֲרְבַּ֛יִם (חטף פתח באות עי״ן)", "en": "{ל!} = הָֽעֲרְבַּ֛יִם ($xataf_patax under the letter {h:ע})"},
         {"cv": "9:3", "he": "הערות דותן והמקליד וברויאר", "en": "The notes of Dotan, the transcriber and Breuer"},
         {"cv": "9:3", "he": "ל!=בְּמוֹעֲד֑וֹ (כתיב מלא וי״ו)", "en": "{ל!} = בְּמוֹעֲד֑וֹ (full spelling, with a {h:ו})"},
         {"cv": "9:7", "he": "=ל1,ב,ש,ש1,ק3,ו ומסורת-ל וטברניות ורמ״ה (כתיב מלא יו״ד)", "en": "MAM = {ל1}, {ב}, {ש}, {ש1}, {ק3}, {ו}, the Masorah of {ל}, Tiberian Masoretic notes and {רמ״ה} (full spelling, with a {h:י})"},
