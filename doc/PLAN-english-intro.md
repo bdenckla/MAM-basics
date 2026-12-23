@@ -365,8 +365,10 @@ the second keeps some of the wording of the excerpt that the site had. The addre
 two pages, `he_ws_intro_to_mam_pasleg.html` and `he_ws_intro_to_mam_qamats_qatan.html`, now lead to
 the chapter's sections, and `py/author_misc/he_ws_intro_to_mam_pasleg.py`, its two companions and its copy of the
 Hebrew, and `py/author_misc/he_ws_intro_to_mam_qamats_qatan.py` are gone. The excerpt on paseq and legarmeh had three
-images of the Leningrad Codex and three links to lists that the Hebrew does not have. Where they are to stand is a
-question put to Ben that day. The images are still in `gh-pages/MAM-with-doc/misc/img/he_ws_intro_to_mam/`.
+images of the Leningrad Codex, three links to lists and two short explanations that the Hebrew does not have. By Ben's
+decision 337-1 of that day (“A: put them in the edition, as you recommend”), they are in the edition, each at the
+sentence that it illustrates, on the English side and marked as added in translation. The images are still in
+`gh-pages/MAM-with-doc/misc/img/he_ws_intro_to_mam/`.
 The mistakes found in the Hebrew of that half are
 [MAM-basics#413](https://github.com/bdenckla/MAM-basics/issues/413), which a session filed, unassigned, on
 Ben's word of that day to all the translation sessions.
