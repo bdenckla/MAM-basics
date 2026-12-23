@@ -2054,6 +2054,50 @@ infrastructure has changed enough to make them misleading examples:
 - **Verification:** The two dry runs found the intended template and the three intended chapters. The chapter run produced the same edited texts as its dry run. The automatic download confirmed the three new chapter revisions and regenerated their parser-stage and MAM-parsed plus files. All 36 special pages were fetched and their tracked mirror had no diff.
 - **JSON files:** [Template edit](../../in/mam-ws-bot-edits/issue-382-ketiv-first-template.json), [chapter edits](../../in/mam-ws-bot-edits/issue-382-ordinary-ketiv-qere.json) and [chapter selector](../../in/mam-ws-bot-edits/issue-382-chapter-selector.json).
 
+## 2026-12-23 — Chapter 4 of the introduction: issue 407's basic corrections
+
+- **Purpose:** Make the corrections of three sections of
+  [MAM-basics issue 407](https://github.com/bdenckla/MAM-basics/issues/407), which the English
+  translation of Chapter 4 turned up: "Six mistakes" (6), "Links that miss their verse" (14) and
+  "Typing slips" (13).
+- **Authorization:** Avi's comment on the issue, 2026-12-23: "All of the basic corrections look correct
+  to me, with the exception of "Signs and list items" which require decisions. Could the basic
+  corrections be implemented automatically?" Ben, the same day, asked for a session to "implement the
+  basic corrections but leave "Signs and list items" alone", and named the three sections as what he
+  took Avi to mean.
+- **Mapping:** 33 edits of revision 3109984, one for each correction, and each `comment` names its line.
+  1. **The mistakes.** Three verse numbers: Nehemiah 9:14 for 9:5 and Daniel 12:2 for 12:12, each in its
+     label and its link, and, in the footnote to Daniel 3:5, 3:7 for 3:6. One item removed from the list
+     of Ecclesiastes, since its word is in Lamentations 4:16, where the same item stands. In the list of
+     doubts, the asterisk of Daniel 7:9 moved to the second spelling, which MAM has, and the second form
+     at Daniel 7:15 given the munaḥ that the word has in its verse, instead of merkha.
+  2. **The links.** Fourteen addresses, each now naming its label's chapter and verse. No label changed.
+  3. **The slips.** Thirteen Hebrew words or phrases, in the issue's suggested wording.
+- **Checked first:** the issue's description had not changed since Ben wrote. In MAM's text, the verse
+  that each corrected number or address names has the word that its item quotes, and the verses that the
+  wrong numbers named do not have it.
+- **Safety rule:** a script cut each `old` from the refreshed mirror, and each occurs once. The `--no-save`
+  dry run, at 09:15 New York time, produced byte for byte the page that a separate script had computed,
+  and every changed line was read against the issue. No other `main_ws_bot.py` process was running on the
+  machine before either run.
+- **Saving run:** [3109984 → 3110034](https://he.wikisource.org/w/index.php?title=%D7%95%D7%99%D7%A7%D7%99%D7%98%D7%A7%D7%A1%D7%98%3A%D7%9E%D7%91%D7%95%D7%90%20%D7%9C%D7%9E%D7%A7%D7%A8%D7%90%20%D7%A2%D7%9C%20%D7%A4%D7%99%20%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94%2F%D7%A4%D7%A8%D7%A7%20%D7%93&diff=3110034&oldid=3109984),
+  at 09:20:24 New York time, 101,598 → 101,383 bytes, with the summary "Correct six mistakes, 14 link
+  addresses and 13 typing slips, listed in https://github.com/bdenckla/MAM-basics/issues/407, as Dovi
+  agreed".
+- **Post-run download:** all thirteen mirrored pages were rewritten, and only Chapter 4 changed. It equals
+  the dry run's page byte for byte. The run printed "Drift list: no mapped Hebrew section changed in this
+  refresh." A refresh at 09:11, before the edits were cut, had brought in Avi's own edits of the contents
+  page and of Chapters 1 to 4, which have a commit of their own.
+- **The English edition:** eleven sections of Chapter 4 were brought up to date with this run and with
+  Avi's edits, so the English no longer has a note on any of the six mistakes.
+- **Left as they are:** every item of the issue's "Signs and list items", which wait for Avi. In his edit
+  of 10:29 UTC that day he had himself given the items on Daniel 1:13, 1:15 and 1:16 their remark.
+- **One-shot:** yes. A `--no-save` re-run would raise at its first edit; none was run.
+- **Edit level:** Raw page text string replacement, page-targeted.
+- **JSON file:** `in/mam-ws-bot-edits/intro-ch4-basic-corrections.json`; run artifacts
+  `.novc/mam-ws-bot-intro-runs/20261223-092013-746104-0500/`, dry run
+  `.novc/mam-ws-bot-intro-runs/20261223-091514-525104-0500/`.
+
 ## How to look up the original code
 
 All old versions live in the predecessor repo, `bdenckla/trope`. No forest keeps a clone of it

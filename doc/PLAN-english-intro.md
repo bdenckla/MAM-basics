@@ -87,6 +87,12 @@ time the same day. His whole message:
 
    > I file it myself; lately I'm liking the workflow where I do whatever editing is needed in the process of creating the issue myself; still sometimes when i'm in a rush I may ask you to "one-shot" file it for me though, I imagine.
 
+   **On 2026-12-23 Avi approved #407's corrections, other than its “Signs and list items”,** and asked
+   whether they could be made automatically. At Ben's word the bot made them that day, as
+   [ws_bot_edit_history.md](../py/ws/ws_bot_edit_history.md) records under that date, and Chapter 4's
+   English no longer has a note on any of the six mistakes. “Signs and list items” waits for Avi's
+   decisions.
+
    **For the later chapters Ben decided otherwise,** on 2026-12-22 at 11:49, New York time, in the session
    that coordinates the translation. This replaces 328-10's wait for his word and 328-11 for every issue
    after #407: the session that translates a chapter files the issue on it, unassigned, and Ben edits it
