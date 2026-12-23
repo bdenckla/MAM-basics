@@ -410,8 +410,10 @@ was not attached to the session, so no book but Ruth has had the comparison with
 |---|---|---|
 | 1 | Genesis, Exodus | All but five doc-parts, on 2026-12-23. The five have sigla that nobody has explained: Genesis 17:20, 43:28 and 45:14, and Exodus 8:21 and 36:21 |
 | 4 | Isaiah, Jeremiah, Ezekiel, the Twelve, Psalms, Proverbs | All finished, on 2026-12-23 |
+| 5 | Job, Song of Songs, Lamentations, Ecclesiastes, Esther, Daniel, Ezra, Nehemiah, 1 and 2 Chronicles | All finished, on 2026-12-23, but Ecclesiastes, Daniel, Ezra and 2 Chronicles. Those four have five doc-parts whose sigla nobody has explained: two at Ecclesiastes 6:10, and one each at Daniel 6:20, Ezra 4:9 and 2 Chronicles 28:18 |
 
-Exodus 36:21 has a siglum that Phase 1's list did not have, ט.
+Exodus 36:21 has a siglum that Phase 1's list did not have, ט. Ezra 4:9 has ל-מקליד, as
+Genesis 17:20 does.
 
 ### Phase 4: the whole
 

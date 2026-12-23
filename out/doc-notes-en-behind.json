@@ -16,7 +16,7 @@
     {
       "book": "Levit",
       "finished": null,
-      "without_english": 134,
+      "without_english": 133,
       "unused_elsewhere": []
     },
     {
@@ -189,20 +189,20 @@
     },
     {
       "book": "Lamentations",
-      "finished": null,
-      "without_english": 35,
+      "finished": "2026-12-23",
+      "behind": [],
       "unused_elsewhere": []
     },
     {
       "book": "Ecclesiastes",
       "finished": null,
-      "without_english": 51,
+      "without_english": 2,
       "unused_elsewhere": []
     },
     {
       "book": "Esther",
-      "finished": null,
-      "without_english": 64,
+      "finished": "2026-12-23",
+      "behind": [],
       "unused_elsewhere": []
     },
     {
@@ -214,25 +214,25 @@
     {
       "book": "Ezra",
       "finished": null,
-      "without_english": 58,
+      "without_english": 1,
       "unused_elsewhere": []
     },
     {
       "book": "Nehemiah",
-      "finished": null,
-      "without_english": 59,
+      "finished": "2026-12-23",
+      "behind": [],
       "unused_elsewhere": []
     },
     {
       "book": "1Chronicles",
-      "finished": null,
-      "without_english": 36,
+      "finished": "2026-12-23",
+      "behind": [],
       "unused_elsewhere": []
     },
     {
       "book": "2Chronicles",
       "finished": null,
-      "without_english": 30,
+      "without_english": 1,
       "unused_elsewhere": []
     }
   ]

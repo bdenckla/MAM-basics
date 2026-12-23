@@ -23,7 +23,7 @@
         {"cv": "2:23", "he": "ל=מִכַּפְתּ֔וֹר (כתיב מלא וי״ו)", "en": "{ל} = מִכַּפְתּ֔וֹר (full spelling, with a {h:ו})"},
         {"cv": "3:5", "he": "=ל1,ש,ש1,ק3,ו,ל3 ומסורת-ל וטברניות ורמ״ה (כתיב חסר וי״ו וחסר וי״ו)", "en": "MAM = {ל1}, {ש}, {ש1}, {ק3}, {ו}, {ל3}, the Masorah of {ל}, Tiberian Masoretic notes and {רמ״ה} (defective spelling, without a {h:ו}, and defective, without a {h:ו})"},
         {"cv": "3:5", "he": "ל!=בְּצֻר֛וֹת (כתיב חסר וי״ו ומלא וי״ו)", "en": "{ל!} = בְּצֻר֛וֹת (defective spelling, without a {h:ו}, and full, with a {h:ו})"},
-        {"cv": "3:11", "he": "יש ספרים=עֶ֣רֶ{big:שׂ} באות שי״ן גדולה", "en": "Some books = עֶ֣רֶ{big:שׂ} with a large letter {h:ש}"},
+        {"cv": "3:11", "he": "יש ספרים=עֶ֣רֶ{big:שׂ} באות שי״ן גדולה", "en": "Some books = עֶ֣רֶ{big:שׂ}, with a large letter {h:ש}"},
         {"cv": "3:12", "he": "=ל1,ש,ש1,ק3,ו,ל3 וכמו כן בדפוסים וקורן", "en": "MAM = {ל1}, {ש}, {ש1}, {ק3}, {ו}, {ל3}, and likewise in the printed tradition and in Koren"},
         {"cv": "3:12", "he": "קורן, דותן, ברויאר, סימנים, מכון ממרא", "en": "Koren, Dotan, Breuer, the Simanim Tanakh, Mechon Mamre"},
         {"cv": "3:16", "he": "=ל1,ש,ש1,ק3,ו,ל3 וכמו כן בדפוסים וקורן", "en": "MAM = {ל1}, {ש}, {ש1}, {ק3}, {ו}, {ל3}, and likewise in the printed tradition and in Koren"},

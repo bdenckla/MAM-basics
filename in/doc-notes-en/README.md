@@ -272,6 +272,28 @@ order.
 | `כ״ף סופית`, where no quoted word has the letter ך | the final letter {h:כ} |
 | `לעיל פסוק י"א` / `להלן פסוק ח׳` | above, verse 11 / below, verse 8 |
 | `אינה מובנת כלל` | is not understood at all |
+| `כתבי־יד מזרחים` | Eastern manuscripts |
+| `ע״פ קריאתם של` | as read by |
+| `מובלע בתוך` / `לכל היותר` / `שמץ של נקודה` | merged into / at most / a hint of a dot |
+| `סימן קלוש` / `קמט בקלף` / `נטיית הקו` | a faint sign / a crease in the parchment / the slant of the stroke |
+| `ל' וחס'` | {h:ל' וחס'} [“there is no other, and it is defective”] |
+| `המקרה המקביל` / `אינו קיים` | the parallel case / is not extant |
+| `קונטרסי-א` | the Masorah quires of {א} |
+| `(כתיב וי״ו אחרי מ״ם)`, at a ketiv/qere | (the $ketiv has a {h:ו} after the {h:מ}) |
+| `אין סימון לקרי` / `אין ציון לקרי` | there is no marking of the $qere / no marking of a $qere |
+| `מחלוקת מסורה` / `גלגל המסורה` | a Masoretic disagreement / the Masorah circle |
+| `גורס` | has |
+| `כפל טעמים` / `כמקובל` / `לפי כללי המסורה` | doubled accents / as is usual / according to the rules of the Masorah |
+| `פרשות`, the plural | parashot, as in the introduction |
+| `מהדורת סימנים` | the Simanim Tanakh |
+| `יש ספרים=X באות חי״ת גדולה` | Some books = X, with a large letter {h:ח} |
+| `[תיקון]` / `[אחרי תיקון]` / `[מחיקה?]` | [correction] / [after correction] / [erasure?] |
+| `ב"כ` in Kimchi’s words | {h:ב״כ} [in the Aleppo Codex] |
+| `מובלעת בתוך ראש האות` | merged into the top of the letter |
+| `תקלדה` | a typing error |
+| `מג״ה המקוון` | the online {מג״ה} |
+| `סימן מחיקה` / `סריטה` | a sign of erasure / a scratch |
+| `כתבי־יד טברנים מובהקים` | clearly Tiberian manuscripts |
 
 ## How a book is worked
 
