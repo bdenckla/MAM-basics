@@ -6,8 +6,15 @@ doc/PLAN-english-intro.md, "One page opens the edition".
 
 It has what Hebrew Wikisource's own opening page has, in/mam-ws-intro/root.mediawiki: the
 abstract, the chapters and the appendices, in that order.  An English title leads to the page of
-the edition, and a Hebrew title to Hebrew Wikisource.  Avi Kadish has written the abstract in both
-languages (abstract.py).
+the edition, and a Hebrew title to Hebrew Wikisource.
+
+THE LAYOUT AND THE WORDING are Avi Kadish's suggestions, which Ben passed on, edited, on
+2026-12-23; doc/PLAN-english-intro.md, "One page opens the edition", has them in full.  The
+Hebrew is on the left and the English on the right, as on the edition's other pages, and the text
+is larger than theirs.  The opening sentence does not say whose the introduction is, since Avi is
+not the only one who wrote it.  The abstract's two titles lead to the two Wikisources, each to the
+abstract in its own language, and a line in the middle under them leads to the edition's page with
+both (abstract.py).
 
 THE CHAPTERS FOLLOW THE EDITION, which has had all of them since 2026-12-22.  A chapter's title is
 its own, and if Hebrew Wikisource adds a section to it, a line says how many of its sections have
@@ -25,6 +32,7 @@ import re
 from mam_intro import edition as edition_files
 from mam_intro import markup
 from mb_cmn import file_io, he_wikisource_url, paths, provenance, site_links
+from mb_cmn.url_percent import pct_path_component
 from mb_misc import mam_attribution, mb_html
 from near_aleppo import link_presentation
 
@@ -34,20 +42,26 @@ _HE_TITLE = "מבוא למקרא על פי המסורה"
 HREF = "mam-intro/index.html"
 _FOLDER, _FNAME = HREF.split("/")
 _HE_MIRROR = "in/mam-ws-intro"
+_EN_MIRROR = "in/mam-ws-intro-en"
 
 _CONTENTS_RE = re.compile("<קטע התחלה=פרקי המבוא/>(.*)<קטע סוף=פרקי המבוא/>", re.DOTALL)
 _CONTENTS_LINK_RE = re.compile(
     r"\[\[(ויקיטקסט:מבוא למקרא על פי המסורה/[^\[\]|]+)\|([^\[\]|]+)\]\]"
 )
-# The rule for such a line is in chapter_page.css, for the chapters' own contents lists.
-_LINE_ATTR = {"class": "contents-line"}
+# The rules for these are in chapter_page.css.  A row, which the page's heading is too, has the
+# two columns of a chapter's headings.
+_ROW_ATTR = {"class": "he-en-heading"}
+_HE_ATTR = {"class": "he-side", "lang": "he", "dir": "rtl"}
+_EN_ATTR = {"class": "en-side"}
 
 
 def link_back():
-    """The line, in both languages, by which a chapter's page leads to this one."""
-    sides = f"{TITLE}: contents", f"{_HE_TITLE}: תוכן העניינים"
-    links = (mb_html.anchor_h(text, _FNAME) for text in sides)
-    return mb_html.div(_both_sides(*links), _LINE_ATTR)
+    """The line, in both languages, by which a chapter's page leads to this one.  It is set as
+    a line of the chapters' own contents lists, with the English at its left."""
+    english = mb_html.anchor_h(f"{TITLE}: contents", _FNAME)
+    hebrew = mb_html.anchor_h(f"{_HE_TITLE}: תוכן העניינים", _FNAME)
+    sides = [mb_html.span([english], _EN_ATTR), " ", mb_html.span([hebrew], _HE_ATTR)]
+    return mb_html.div(sides, {"class": "contents-line"})
 
 
 def with_arrow_links(page, fname):
@@ -76,7 +90,7 @@ def gen_html_file():
         TITLE,
         str(out_path),
         css_hrefs=css_hrefs,
-        body_class="wide",
+        body_class="wide opening",
         html_comment=provenance.generated_html_comment(__file__),
         viewport=True,
     )
@@ -94,15 +108,18 @@ def _body(edition):
         *(_chapter(edition, slug, title) for slug, title in hebrew_titles.items()),
     ]
     return [
-        mb_html.heading_level_1(_both_sides(TITLE, _HE_TITLE), _LINE_ATTR),
+        mb_html.heading_level_1(_both_sides(_HE_TITLE, TITLE), _ROW_ATTR),
         mb_html.para(
             [
-                "This is Avi Kadish’s Introduction to MAM (Miqra according to the"
-                " Masorah), written in Hebrew for ",
+                "This is the Introduction to MAM (Miqra according to the Masorah), written"
+                " in Hebrew for ",
                 mb_html.anchor_h("Hebrew Wikisource", _he_url("root")),
-                ". This site adds an English translation. An English title below leads to"
-                " a chapter’s English, with the Hebrew beside it. A Hebrew title leads to"
-                " Hebrew Wikisource.",
+                ". This site adds an English translation of the chapters and the"
+                " appendices. A Hebrew title below leads to Hebrew Wikisource. An English"
+                " title leads to a page of this site, with the Hebrew and the English side"
+                " by side. The abstract is the exception: its English title leads to"
+                " English Wikisource, and the line under it leads to this site’s page with"
+                " both languages.",
             ]
         ),
         mb_html.unordered_list(entries, {"class": "contents"}),
@@ -121,19 +138,22 @@ def _body(edition):
 
 
 def _abstract():
-    english = mb_html.anchor_h("Abstract", "abstract.html")
+    hebrew = mb_html.anchor_h("תקציר בעברית", _he_url("summary"))
+    english = mb_html.anchor_h("English Abstract", _en_url("summary"))
+    both = mb_html.anchor_h("Bilingual Hebrew-English Abstract", "abstract.html")
     return [
-        _line(english, "תקציר", "summary"),
-        _note("Avi Kadish wrote both the Hebrew and the English"),
+        mb_html.div(_both_sides(hebrew, english), _ROW_ATTR),
+        mb_html.div([both], {"class": "both-sides"}),
     ]
 
 
 def _chapter(edition, slug, hebrew_title):
+    hebrew = mb_html.anchor_h(hebrew_title, _he_url(slug))
     english = mb_html.anchor_h(edition_files.english_title(slug), f"{slug}.html")
     state = _state(edition, slug)
     return [
-        _line(english, hebrew_title, slug),
-        *([_note(state)] if state else []),
+        mb_html.div(_both_sides(hebrew, english), _ROW_ATTR),
+        *([mb_html.div(state, {"class": "under-construction"})] if state else []),
     ]
 
 
@@ -146,25 +166,10 @@ def _state(edition, slug):
     return f"Partly translated: {translated} of its {len(pairs)} sections"
 
 
-def _line(english, hebrew_title, slug):
-    """A title in both languages, the Hebrew leading to Hebrew Wikisource."""
-    hebrew = mb_html.anchor_h(hebrew_title, _he_url(slug))
-    return mb_html.div(_both_sides(english, hebrew), _LINE_ATTR)
-
-
-def _both_sides(english, hebrew):
-    """The contents of a line that _LINE_ATTR sets, the English at its left and the Hebrew
-    at its right."""
-    he_attr = {"class": "he-side", "lang": "he", "dir": "rtl"}
-    return [
-        mb_html.span([english], {"class": "en-side"}),
-        " ",
-        mb_html.span([hebrew], he_attr),
-    ]
-
-
-def _note(text):
-    return mb_html.div(text, {"class": "under-construction"})
+def _both_sides(hebrew, english):
+    """The contents of a row that _ROW_ATTR sets, the Hebrew on the left and the English on the
+    right."""
+    return [mb_html.span([hebrew], _HE_ATTR), mb_html.span([english], _EN_ATTR)]
 
 
 def _hebrew_titles():
@@ -178,7 +183,7 @@ def _hebrew_titles():
     )
     links = _CONTENTS_LINK_RE.findall(_CONTENTS_RE.search(root)[1])
     expected = [
-        _manifest()["summary"]["title"],
+        _manifest(_HE_MIRROR)["summary"]["title"],
         *markup.CHAPTER_TITLES.values(),
     ]
     if [target for target, _label in links] != expected:
@@ -187,10 +192,17 @@ def _hebrew_titles():
 
 
 def _he_url(slug):
-    title = _manifest()[slug]["title"]
+    """The address of a page of the introduction on Hebrew Wikisource."""
+    title = _manifest(_HE_MIRROR)[slug]["title"]
     return he_wikisource_url.he_page_url(title.replace(" ", "_"))
 
 
-def _manifest():
-    path = paths.repo_root() / _HE_MIRROR / "manifest.json"
+def _en_url(slug):
+    """The address of a page of the introduction on English Wikisource."""
+    title = _manifest(_EN_MIRROR)[slug]["title"].replace(" ", "_")
+    return f"https://en.wikisource.org/wiki/{pct_path_component(title, safe='/:')}"
+
+
+def _manifest(mirror):
+    path = paths.repo_root() / mirror / "manifest.json"
     return json.loads(path.read_text(encoding="utf-8"))["pages"]

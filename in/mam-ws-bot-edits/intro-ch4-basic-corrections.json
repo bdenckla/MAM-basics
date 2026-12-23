@@ -1,0 +1,173 @@
+{
+  "summary": "Correct six mistakes, 14 link addresses and 13 typing slips, listed in https://github.com/bdenckla/MAM-basics/issues/407, as Dovi agreed",
+  "edit-kind": "explicit-replacement",
+  "pages": {
+    "ch4": [
+      {
+        "old": "[[נחמיה ט/טעמים#ט ה|נחמיה ט,ה]] (ל!=",
+        "new": "[[נחמיה ט/טעמים#ט יד|נחמיה ט,יד]] (ל!=",
+        "comment": "line 728 of revision 3109984: mistake 1: the word is in Nehemiah 9:14, not 9:5; the label and the link"
+      },
+      {
+        "old": "[[דניאל יב/טעמים#יב יב|יב,יב]]",
+        "new": "[[דניאל יב/טעמים#יב ב|יב,ב]]",
+        "comment": "line 684 of revision 3109984: mistake 2: the word is in Daniel 12:2, not 12:12; the label and the link"
+      },
+      {
+        "old": "#[[קהלת ד/טעמים#ד טז|ד,טז]] (ל-כתיב!=זְקֵנִ֖ים): חסרות שלושת הנקודות של שורוק לפני האות זי\"ן (< ֻזְקֵנִ֖ים> בשביל הקרי '''וּ'''זְקֵנִ֖ים)\n",
+        "new": "",
+        "comment": "line 583 of revision 3109984: mistake 3: the item is removed from Ecclesiastes, since its word is in Lamentations 4:16, where the same item already stands"
+      },
+      {
+        "old": "בשלושת הפסוקים המקבילים הבאים: ג,ו ל=[",
+        "new": "בשלושת הפסוקים המקבילים הבאים: ג,ז ל=[",
+        "comment": "line 196 of revision 3109984: mistake 4: the footnote to Daniel 3:5: the first parallel verse is 3:7, not 3:6"
+      },
+      {
+        "old": "|דניאל ז,ט:]]''' ל=[שְׁבִיבִ֣ין]* / [שְׁבִבִ֣ין]",
+        "new": "|דניאל ז,ט:]]''' ל=[שְׁבִיבִ֣ין] / [שְׁבִבִ֣ין]*",
+        "comment": "line 326 of revision 3109984: mistake 5: Daniel 7:9: the asterisk goes to the second spelling, which MAM's text has"
+      },
+      {
+        "old": "|דניאל ז,טו:]]''' ל=[בְּג֣וֹא]* / [בְּג֥וֹ]",
+        "new": "|דניאל ז,טו:]]''' ל=[בְּג֣וֹא]* / [בְּג֣וֹ]",
+        "comment": "line 325 of revision 3109984: mistake 6: Daniel 7:15: the second form has munax, the word's accent in the verse, not merkha"
+      },
+      {
+        "old": "[[מלכים ב טו/טעמים#|מל\"ב טו,טו:]]",
+        "new": "[[מלכים ב טו/טעמים#טו טו|מל\"ב טו,טו:]]",
+        "comment": "line 102 of revision 3109984: link of the item labelled מלכים ב טו,טו: its address"
+      },
+      {
+        "old": "[[זכריה ח/טעמים#ו כא|זכריה ח,כא:]]",
+        "new": "[[זכריה ח/טעמים#ח כא|זכריה ח,כא:]]",
+        "comment": "line 119 of revision 3109984: link of the item labelled זכריה ח,כא: its address"
+      },
+      {
+        "old": "[[אסתר ט/טעמים#ט יח|ט,יט]]",
+        "new": "[[אסתר ט/טעמים#ט יט|ט,יט]]",
+        "comment": "line 176 of revision 3109984: link of the item labelled אסתר ט,יט: its address"
+      },
+      {
+        "old": "[[נחמיה א/טעמים#א ו|נחמיה יג,ה]]",
+        "new": "[[נחמיה יג/טעמים#יג ה|נחמיה יג,ה]]",
+        "comment": "line 298 of revision 3109984: link of the item labelled נחמיה יג,ה: its address"
+      },
+      {
+        "old": "[[נחמיה א/טעמים#א ו|נחמיה יג,טז]]",
+        "new": "[[נחמיה יג/טעמים#יג טז|נחמיה יג,טז]]",
+        "comment": "line 299 of revision 3109984: link of the item labelled נחמיה יג,טז: its address"
+      },
+      {
+        "old": "[[דניאל ג/טעמים#כ כה|דניאל ג,כה:]]",
+        "new": "[[דניאל ג/טעמים#ג כה|דניאל ג,כה:]]",
+        "comment": "line 323 of revision 3109984: link of the item labelled דניאל ג,כה: its address"
+      },
+      {
+        "old": "[[קהלת ד/טעמים#ד ז|ה,יז]]",
+        "new": "[[קהלת ה/טעמים#ה יז|ה,יז]]",
+        "comment": "line 562 of revision 3109984: link of the item labelled קהלת ה,יז: its address"
+      },
+      {
+        "old": "[[נחמיה א/טעמים#ז ס|נחמיה ז,ס]]",
+        "new": "[[נחמיה ז/טעמים#ז ס|נחמיה ז,ס]]",
+        "comment": "line 749 of revision 3109984: link of the item labelled נחמיה ז,ס: its address"
+      },
+      {
+        "old": "[[נחמיה א/טעמים#יא לו|נחמיה יא,לו]]",
+        "new": "[[נחמיה יא/טעמים#יא לו|נחמיה יא,לו]]",
+        "comment": "line 750 of revision 3109984: link of the item labelled נחמיה יא,לו: its address"
+      },
+      {
+        "old": "[[נחמיה א/טעמים#א ו|נחמיה יג,יא]]",
+        "new": "[[נחמיה יג/טעמים#יג יא|נחמיה יג,יא]]",
+        "comment": "line 752 of revision 3109984: link of the item labelled נחמיה יג,יא: its address"
+      },
+      {
+        "old": "[[שיר השירים ו/טעמים#ו,ד|ו,ד]]",
+        "new": "[[שיר השירים ו/טעמים#ו ד|ו,ד]]",
+        "comment": "line 365 of revision 3109984: link of the item labelled שיר השירים ו,ד: its address"
+      },
+      {
+        "old": "[[תהלים יח/טעמים#יח,כ|יח,כ]]",
+        "new": "[[תהלים יח/טעמים#יח כ|יח,כ]]",
+        "comment": "line 517 of revision 3109984: link of the item labelled תהלים יח,כ: its address"
+      },
+      {
+        "old": "[[תהלים יח/טעמים#יח,לח|יח,לח]]",
+        "new": "[[תהלים יח/טעמים#יח לח|יח,לח]]",
+        "comment": "line 518 of revision 3109984: link of the item labelled תהלים יח,לח: its address"
+      },
+      {
+        "old": "[[דניאל ב/טעמים#ב,ט|ב,ט]]",
+        "new": "[[דניאל ב/טעמים#ב ט|ב,ט]]",
+        "comment": "line 636 of revision 3109984: link of the item labelled דניאל ב,ט: its address"
+      },
+      {
+        "old": "הכותרת של לגרסה",
+        "new": "הכותרת של הגרסה",
+        "comment": "line 50 of revision 3109984: typing slip"
+      },
+      {
+        "old": "זהותו המוחלט",
+        "new": "זהותו המוחלטת",
+        "comment": "line 52 of revision 3109984: typing slip"
+      },
+      {
+        "old": "בצענו בו",
+        "new": "בצענו בה",
+        "comment": "line 57 of revision 3109984: typing slip"
+      },
+      {
+        "old": "בהתאים",
+        "new": "בהתאם",
+        "comment": "line 99 of revision 3109984: typing slip"
+      },
+      {
+        "old": "ולאחריהן",
+        "new": "ולאחריהם",
+        "comment": "line 99 of revision 3109984: typing slip"
+      },
+      {
+        "old": "לא הייתה הייתה",
+        "new": "לא הייתה",
+        "comment": "line 107 of revision 3109984: typing slip"
+      },
+      {
+        "old": "סיעיפים מבוך",
+        "new": "סעיפים מתוך",
+        "comment": "line 335 of revision 3109984: typing slip"
+      },
+      {
+        "old": "עיוני מקרא ופרשות",
+        "new": "עיוני מקרא ופרשנות",
+        "comment": "line 336 of revision 3109984: typing slip"
+      },
+      {
+        "old": "בסופם",
+        "new": "בסופן",
+        "comment": "line 336 of revision 3109984: typing slip"
+      },
+      {
+        "old": "נכתבו ממנו",
+        "new": "נכתבו מהם",
+        "comment": "line 336 of revision 3109984: typing slip"
+      },
+      {
+        "old": "העקתה",
+        "new": "העתקה",
+        "comment": "line 344 of revision 3109984: typing slip"
+      },
+      {
+        "old": "כתיבתן של ספרי",
+        "new": "כתיבתם של ספרי",
+        "comment": "line 353 of revision 3109984: typing slip"
+      },
+      {
+        "old": "שלא סומן כלל פרשה",
+        "new": "שלא סומנה כלל פרשה",
+        "comment": "line 364 of revision 3109984: typing slip"
+      }
+    ]
+  }
+}

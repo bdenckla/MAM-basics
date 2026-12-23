@@ -75,6 +75,7 @@ _MEANT_HEADINGS = {
     "ספרות המסורה וחומר נוסף": "ספרות המסורה וכלי עזר",
     'מהו "מִקְרָא"?': 'תורה שבכתב או שבעל־פה: מהו "מִקְרָא"?',
     "מגבלה טכנית": "יישור משני הצדדים",
+    "שני ערכים מנוגדים בתוך מהדורת ברויאר": "שני ערכים מנוגדים בתוך מהדורות ברויאר",
     # The list for Kohelet, of which Chapter 5's note speaks.
     "תביר ומרכא": "מגילת קֹהלת",
     # The appendices have no section on the metegs of the Torah.
@@ -387,7 +388,10 @@ class Renderer:
         page, hash_mark, fragment = target.partition("#")
         fragment = fragment.replace("_", " ")
         if page in ("", self._chapter_title) and hash_mark:
-            fragment = _MEANT_HEADINGS.get(fragment, fragment)
+            # A heading that the wiki has renamed is still a heading of the followed Hebrew, and
+            # so of the English side, until the English is brought up to date.
+            if fragment not in self._section_hrefs:
+                fragment = _MEANT_HEADINGS.get(fragment, fragment)
             if "#" in fragment:
                 return self._href(fragment)
             if fragment not in self._section_hrefs:

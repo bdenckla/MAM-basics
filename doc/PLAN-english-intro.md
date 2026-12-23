@@ -87,6 +87,12 @@ time the same day. His whole message:
 
    > I file it myself; lately I'm liking the workflow where I do whatever editing is needed in the process of creating the issue myself; still sometimes when i'm in a rush I may ask you to "one-shot" file it for me though, I imagine.
 
+   **On 2026-12-23 Avi approved #407's corrections, other than its “Signs and list items”,** and asked
+   whether they could be made automatically. At Ben's word the bot made them that day, as
+   [ws_bot_edit_history.md](../py/ws/ws_bot_edit_history.md) records under that date, and Chapter 4's
+   English no longer has a note on any of the six mistakes. “Signs and list items” waits for Avi's
+   decisions.
+
    **For the later chapters Ben decided otherwise,** on 2026-12-22 at 11:49, New York time, in the session
    that coordinates the translation. This replaces 328-10's wait for his word and 328-11 for every issue
    after #407: the session that translates a chapter files the issue on it, unassigned, and Ben edits it
@@ -148,6 +154,22 @@ Ben, 2026-12-22, at 11:37 New York time, of the site's index:
 4. **The other English is not official, and the edition makes its own.** On English Wikisource that is the
    partial translation that this plan calls the draft. Its Chapter 1 is only a title. What it has is parts of
    Chapters 2 and 3 and of the appendices, and the guide to the data sheet.
+5. **Avi Kadish's suggestions changed the page's layout and wording on 2026-12-23.** Ben, at 09:12 New York
+   time that day, in the session that coordinates the work, with Avi's list as Ben edited it:
+
+   > Please start a session to implement Avi's suggestions (from an email) (edited by me):
+   >
+   > 1. The pages with Hebrew on the left and the English on the right look good please do the same thing [here](https://bdenckla.github.io/MAM-basics/mam-intro/) (and enlarge the text).
+   > 2. Rephrase: "This is the Introduction to MAM" (I'm not the only one who wrote it).
+   > 3. Rephrase: "English Abstract" and "תקציר בעברית" with direct links to the two Wikisources.
+   > 4. Delete "Avi Kadish wrote...". And then on the next line, in the middle, "Bilingual Hebrew-English Abstract" (or something like that).
+
+   So the heading and each row of the list have the Hebrew on the left and the English on the right, and the
+   page's text is larger than the other pages'. The opening sentence no longer says that the introduction is
+   Avi's alone. The abstract's two titles lead to the two Wikisources, and the line in the middle under them,
+   “Bilingual Hebrew-English Abstract”, leads to the edition's own page with both. The edition's other pages
+   are as they were: a chapter's contents list, and the line at its top that leads back to this page, have the
+   English on the left.
 
 ### The abstract is a page of the edition
 
@@ -159,7 +181,8 @@ Later on 2026-12-22 Ben answered Claude's line “We'll link to both and transla
 
 1. **The page is `gh-pages/mam-intro/abstract.html`,** whose source is `py/mam_intro/abstract.py`. It has Avi
    Kadish's Hebrew and English side by side, each as its mirror has it, with a link to each one's page and
-   revision. It translates nothing and corrects nothing. The page that opens the edition lists it first.
+   revision. It translates nothing and corrects nothing. The page that opens the edition lists the abstract
+   first, and since 2026-12-23 links this page in a line of its own, under the links to the two Wikisources.
 2. **Ben wrote “could consider”,** so he may still drop the page once he has seen it.
 3. **The two abstracts are parallel versions of one text,** not a text and its translation, as the
    [evaluation](intro-en-evaluation-2026-11-22.md) says. The section map of Phase 6 says which sections go
