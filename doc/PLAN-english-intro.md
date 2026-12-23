@@ -174,9 +174,11 @@ Ben, 2026-12-22, at 11:37 New York time, of the site's index:
    > follow all your recommendations in the decision document
 
    - **350-1, whether to publish the site then. Answered yes.** By the time of his answer, `main` also had the
-     English of Ruth's doc-notes, which the question had not named and which waits for his decision 348-1, so
-     the publishing was put to him once more, as 350-4. He answered “yes, publish now, Ruth's pages included”,
-     and the site was published at 10:55 New York time.
+     English of Ruth's doc-notes, which the question had not named and which then waited for his decision 348-1,
+     so the publishing was put to him once more, as 350-4. He answered “yes, publish now, Ruth's pages included”,
+     and the site was published at 10:55 New York time. Chapters 1 to 3's update to Avi's Hebrew of 2026-12-20 and
+     the new order of the columns on Ruth's page were pushed after that. Ben answered 350-5, whether to publish
+     again for them, “yes, publish the site again now”, and the site was published at 11:11 New York time.
    - **350-2, whether the other pages should stop calling the introduction Avi's. Answered yes for the chapters
      and the appendices,** which now say “This is a chapter of the Introduction to MAM”. The abstract's page still
      says that Avi wrote the abstract in both languages, since that tells the reader that its English is not this
