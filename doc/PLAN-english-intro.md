@@ -167,9 +167,24 @@ Ben, 2026-12-22, at 11:37 New York time, of the site's index:
    So the heading and each row of the list have the Hebrew on the left and the English on the right, and the
    page's text is larger than the other pages'. The opening sentence no longer says that the introduction is
    Avi's alone. The abstract's two titles lead to the two Wikisources, and the line in the middle under them,
-   “Bilingual Hebrew-English Abstract”, leads to the edition's own page with both. The edition's other pages
-   are as they were: a chapter's contents list, and the line at its top that leads back to this page, have the
-   English on the left.
+   “Bilingual Hebrew-English Abstract”, leads to the edition's own page with both.
+6. **Two of Avi's points reach the edition's other pages too.** Claude asked three questions on a decision page
+   the same day, each with a recommendation. Ben's whole answer, at 10:47 New York time:
+
+   > follow all your recommendations in the decision document
+
+   - **350-1, whether to publish the site then. Answered yes.** By the time of his answer, `main` also had the
+     English of Ruth's doc-notes, which the question had not named and which waits for his decision 348-1, so
+     the publishing was put to him once more, as 350-4. He answered “yes, publish now, Ruth's pages included”,
+     and the site was published at 10:55 New York time.
+   - **350-2, whether the other pages should stop calling the introduction Avi's. Answered yes for the chapters
+     and the appendices,** which now say “This is a chapter of the Introduction to MAM”. The abstract's page still
+     says that Avi wrote the abstract in both languages, since that tells the reader that its English is not this
+     site's AI translation. The choices not taken were to change both, and to change neither.
+   - **350-3, whether the chapters' contents lists should have the Hebrew on the left. Answered yes.** So does the
+     line at the top of each page that leads back to this one. A contents list has the headings' two columns, no
+     bullets, and an indent for a section within a section. The choice not taken was to leave the English on
+     the left.
 
 ### The abstract is a page of the edition
 

@@ -56,12 +56,10 @@ _EN_ATTR = {"class": "en-side"}
 
 
 def link_back():
-    """The line, in both languages, by which a chapter's page leads to this one.  It is set as
-    a line of the chapters' own contents lists, with the English at its left."""
-    english = mb_html.anchor_h(f"{TITLE}: contents", _FNAME)
-    hebrew = mb_html.anchor_h(f"{_HE_TITLE}: תוכן העניינים", _FNAME)
-    sides = [mb_html.span([english], _EN_ATTR), " ", mb_html.span([hebrew], _HE_ATTR)]
-    return mb_html.div(sides, {"class": "contents-line"})
+    """The row, in both languages, by which a chapter's page leads to this one."""
+    sides = f"{_HE_TITLE}: תוכן העניינים", f"{TITLE}: contents"
+    links = (mb_html.anchor_h(text, _FNAME) for text in sides)
+    return mb_html.div(_both_sides(*links), _ROW_ATTR)
 
 
 def with_arrow_links(page, fname):

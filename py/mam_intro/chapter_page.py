@@ -317,21 +317,23 @@ class _Page:
         return make(contents or None, attr or None)
 
     def _contents(self, headings):
-        """The contents list, with the sections of each section under it.  A heading's own
-        links are left out, since each entry is a link."""
+        """The contents list, with the sections of each section under it, each a row with the
+        headings' two columns.  A heading's own links are left out, since each entry is a link.
+        """
         entries = []
         for pair, section_id, (hebrew, english) in zip(
             self._pairs, self._ids, headings
         ):
-            to_en, to_he = (
-                mb_html.anchor(
-                    self._text(side, markup.without_links(heading)),
-                    {**_side_attr(side), "href": f"#{section_id}"},
-                )
-                for side, heading in (("en", english), ("he", hebrew))
+            to_he, to_en = (
+                [
+                    mb_html.anchor_h(
+                        self._text(side, markup.without_links(heading)),
+                        f"#{section_id}",
+                    )
+                ]
+                for side, heading in (("he", hebrew), ("en", english))
             )
-            line = mb_html.div([to_en, " ", to_he], {"class": "contents-line"})
-            entries.append((pair.hebrew.level, line))
+            entries.append((pair.hebrew.level, _heading(mb_html.div, to_he, to_en)))
         return mb_html.unordered_list(_nested(entries), {"class": "contents"})
 
     def _about(self, lists):
@@ -376,9 +378,9 @@ class _Page:
         return [
             mb_html.para(
                 [
-                    "This is a chapter of Avi Kadish’s Introduction to MAM (Miqra"
-                    " according to the Masorah), in Hebrew and in English. The Hebrew is"
-                    " Hebrew Wikisource’s ",
+                    "This is a chapter of the Introduction to MAM (Miqra according to the"
+                    " Masorah), in Hebrew and in English. The Hebrew is Hebrew"
+                    " Wikisource’s ",
                     *sources[0],
                     ".",
                     *shown_from_elsewhere,
