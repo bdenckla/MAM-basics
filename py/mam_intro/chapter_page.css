@@ -112,7 +112,7 @@ summary { cursor: pointer; font-weight: bold; }
         mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 14V3M3 7l5-5 5 5' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
     }
 }
-/* A line of the contents has the English at its left and the Hebrew at its right. */
+/* A line of a chapter's contents has the English at its left and the Hebrew at its right. */
 ul.contents li { text-align: start; margin: 0.25em 0; }
 .contents-line {
     display: flex;
@@ -122,3 +122,20 @@ ul.contents li { text-align: start; margin: 0.25em 0; }
 }
 .contents-line > .he-side { margin-inline-end: auto; }
 body[data-view="he"] ul.contents { direction: rtl; }
+/* The page that opens the edition, contents_page.py, by Avi Kadish's suggestions of 2026-12-23: its
+   text is larger than the other pages', and each row of its list has the Hebrew on the left and the
+   English on the right, as a chapter's headings do. Its columns are halves, so that a line in the
+   middle of the page is in the middle of a row too. */
+body.opening { font-size: 18pt; }
+.opening .he-en-heading > :is(.he-side, .en-side) { flex: 50 1 0; }
+.opening ul.contents { list-style: none; padding: 0; margin: 1.2em 0; }
+.opening ul.contents li { margin: 0.6em 0; }
+.opening ul.contents .he-en-heading > :is(.he-side, .en-side) { padding: 0 0.6em; }
+.both-sides { text-align: center; margin-top: 0.2em; }
+@media (max-width: 40em) {
+    body.opening { font-size: 16pt; }
+    .opening :is(h1, ul.contents .he-en-heading) > :is(.he-side, .en-side) {
+        flex: none;
+        padding: 0;
+    }
+}
