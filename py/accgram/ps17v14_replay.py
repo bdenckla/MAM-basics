@@ -1,8 +1,8 @@
 """Shared helper for the two generated Psalms 17:14 deep-dive pages.
 
 Both pages were formerly hand-authored HTML.  Their bodies are now committed as
-Python data modules (``TITLE`` + ``BODY``, migrated byte-exactly from the original
-JSON sidecars), and these generators replay that body through the shared
+Python modules (``TITLE`` + ``BODY``), the double-tsinnor page's migrated byte-exactly
+from its original JSON sidecar, and these generators replay that body through the shared
 (style.css + provenance) shell so the pages match the look and feel of the other
 accgram reports.  The per-page modules (``ps17v14_doc_notes``,
 ``ps17v14_double_tsinnor``) are thin shells over ``write_replayed`` here, each

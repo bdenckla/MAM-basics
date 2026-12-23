@@ -78,7 +78,16 @@ are automatically authoritative. Bare "in the manuscript" does not name Aleppo.
    Scripture. New evidence gets a separate source/version record; do not overwrite
    the original snapshots merely to make the old discrepancy disappear. Render a
    doc-note's דפוסים as "the printed tradition", as the hebrew-prose skill's
-   `references/terminology.md` says.
+   `references/terminology.md` says. A doc-note's translation follows
+   [the translation decisions](../english-translation-decisions.md), with its sigla
+   and terms in Hebrew. Write it with the constructs that the docstring of
+   `py/mb_misc/doc_note_english.py` gives, such as `$merkha`, `{ל!}` and `{h:ו}`; the
+   review build renders them and checks each siglum and quoted word against the
+   panel's Hebrew. An Introduction passage's translation is still plain English, with
+   its Hebrew quotations listed in `translation_quotes`. In `adjudications.json`,
+   `current_translation` and `proposed_translation` translate a doc-note's quotation
+   in the same way, and `current_explanation` and `proposed_explanation` are the
+   page's own prose about a quotation.
 4. A Ben decision is recorded with its date, authority and exact scope in
    `adjudications.json`, linked by the case's `adjudication` ID. Its `current`,
    `changes` and `proposed_quotation` must agree exactly. Keep the proposal

@@ -147,15 +147,44 @@ doc-notes. Whoever records a change here also records which translations do not 
 On 2026-12-22 these did not:
 
 1. The introduction's excerpts on the site, as “Not yet converted” above says.
-2. The renderings of single doc-notes in `py/foi/dexi_stress_meteg_translations.py` and
-   `in/near-aleppo/qere-without-ketiv-mam-notes-en.json`, which name their sources in English.
-3. The same excerpts, of which the four that faced their Hebrew had ASCII double quotes in
+2. The same excerpts, of which the four that faced their Hebrew had ASCII double quotes in
    abbreviations: 31 in `he_ws_intro_to_mam_gaya_text.html`, 26 in `…_pasleg.html`, 25 in
    `…_qamats_qatan.html` and 3 in `…_gray_maqaf_1.html`. They too are to be converted as they join the
    introduction's edition, as the first of them did on 2026-12-22 with Chapter 3, and the other
    three the same day with Chapter 2.
 
-The other pages that render single doc-notes in English have not been checked against the policy.
+### The English of single doc-notes
+
+The pages that show a single doc-note in English were all brought to the policy on 2026-12-22, each
+translation checked against its Hebrew. `py/mb_misc/doc_note_english.py` renders that English. It
+takes the terms and the sigla from `py/mam_intro/terms.py` and `py/mam_intro/sigla.py`, and raises
+where the English has a siglum or a quoted Hebrew word that the note's Hebrew lacks. A new rendering
+of a doc-note goes through it. The renderings are in:
+
+1. `py/foi/dexi_stress_meteg_translations.py`;
+2. `in/near-aleppo/qere-without-ketiv-mam-notes-en.json`;
+3. `py/near_aleppo/doc_daniel_sheva.py` and `py/near_aleppo/doc_genesis_ketiv.py`;
+4. `doc/near-aleppo-avi-ketiv-investigation.html`, the note at Ecclesiastes 9:4. The page is written
+   by hand, so its English was made once with the module's `html` and pasted in;
+5. `py/accgram/telg_doc_notes.py`, `py/accgram/ps17v14_mam_doc_notes_body.py`, and, for the note at
+   Ezekiel 20:31, `py/accgram/almost_errors_oddities.py`;
+6. the doc-notes' panels of `doc/intro-doc-audit/human-review.json`, and the translated quotations
+   of four records of `doc/intro-doc-audit/adjudications.json`.
+
+Two choices in them are session 341's, and Ben has not ruled on either:
+
+1. The English keeps the notes' notation. “X = Y” says that source X has Y, the signs ? and ! stay
+   beside their siglum, each with a hover, and a note that opens with “=” opens with “MAM =”.
+2. The policy covers a translation of a note, and a summary that its page calls one. A page's own
+   prose that reports what a note says is not a translation, and keeps its terms in transliteration
+   and its sources' names in English, as `in/stress-helpers/koren.json` does.
+
+These do not follow the policy yet:
+
+1. The introduction's passages on the same audit page, in the same `human-review.json`. They are the
+   introduction's English, not a doc-note's.
+2. The `translation` fields of `in/explicit-xataf-extras-annotations.json`, brief summaries of notes
+   in a data file, which no page shows.
 
 ## The Accordance English of the doc-notes is a private check only
 

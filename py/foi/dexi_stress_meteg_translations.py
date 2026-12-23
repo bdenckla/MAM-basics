@@ -5,35 +5,26 @@ MAM-with-doc shows them, with one English part for each part. A row whose note i
 stored here raises, so that a changed note or a new row gets a revised translation
 rather than a stale one or none. Nothing checks for a translation that no row uses:
 such a check would pin the population of notes, and a vanished row already shows in
-the page's own diff. Each Hebrew word in an English part is quoted from the part it
-translates. The English omits the lemma, which the row shows beside the note.
+the page's own diff. The English omits the lemma, which the row shows beside the note.
 
-The English names each source rather than giving its siglum, as
-in/near-aleppo/qere-without-ketiv-mam-notes-en.json does; ק-מ is Cambridge Add. 1753,
-as doc/sigil-decoding.md says. A question mark after a siglum, which MAM's
-introduction (in/mam-ws-intro/ch5.mediawiki) uses where what that source has is only
-in doubt, becomes "doubtfully"; a question mark after a pair of accents stays. A part that opens
-with "=" says that MAM agrees with the sources it names.
-
-MAM's sigil דפוסים, in any of its forms, is "the printed tradition", as the
-hebrew-prose skill's references/terminology.md says in its section on that sigil. Each
-"the printed tradition" has the hover of mb_misc/printed_tradition.py, which explains it.
+The English follows the policy of doc/english-translation-decisions.md, and
+mb_misc/doc_note_english.py, whose docstring lists the constructs of its text, renders
+it: terms and sigla are in unpointed Hebrew, each with a hover. That module also checks
+that each siglum and each Hebrew word in an English part is quoted from the part it
+translates. A question mark after a siglum, which MAM's introduction
+(in/mam-ws-intro/ch5.mediawiki) uses where what that source has is only in doubt, stays
+beside the siglum. The Psalms 139:7 note's כי"ל, a rarer way to write כתי"ל, is ל here.
 
 The translations are AI-generated. Claude, an AI model, wrote them on 2026-10-27, at
-Ben Denckla's request, and no human has reviewed them yet. The page says so in its
+Ben Denckla's request, and revised them on 2026-12-22 to follow that policy. No human
+has reviewed them yet. The page says so in its
 introduction and under each translation. Remove those caveats and this paragraph only
 once a human has reviewed the translations.
 """
 
-import re
-
+from mb_misc import doc_note_english
 from mb_misc import mb_html
-from mb_misc import printed_tradition
 
-# A run of Hebrew, with the spaces between its words, as near_aleppo's
-# foi_qere_without_ketiv defines one.
-_HEBREW_RUN = re.compile(r"([\u0590-\u05ff]+(?: +[\u0590-\u05ff]+)*)")
-_HEBREW = {"lang": "hbo", "dir": "rtl"}
 _CAVEAT = mb_html.para(
     mb_html.emphasis("AI-generated translation, not yet reviewed by a human.")
 )
@@ -50,7 +41,7 @@ def english_note(note):
             f" with the parts {hebrew_parts}"
         )
     part_0, *others = (
-        _with_hebrew_spans(english, hebrew)
+        doc_note_english.translation(english, hebrew)
         for hebrew, english in zip(hebrew_parts, english_parts, strict=True)
     )
     if others:
@@ -101,21 +92,6 @@ def _is_element(obj, tag, attr):
     )
 
 
-def _with_hebrew_spans(english, hebrew):
-    """The English part, with each run of Hebrew in it in a span of its own, and each
-    "the printed tradition" in a span with its hover; each run of Hebrew must be quoted
-    from the Hebrew part."""
-    contents = []
-    for run in filter(None, _HEBREW_RUN.split(english)):
-        if not _HEBREW_RUN.fullmatch(run):
-            contents.extend(printed_tradition.explain(run))
-        elif run in hebrew:
-            contents.append(mb_html.span(run, _HEBREW))
-        else:
-            raise ValueError(f"{run} is not quoted from the note's part {hebrew}")
-    return contents
-
-
 def _by_note(translations):
     """The English parts of each note, by the note's lemma and Hebrew parts."""
     by_note = {}
@@ -136,11 +112,11 @@ _TRANSLATIONS = (
         (
             (
                 "=א?,ל ובדפוסים (דחי וקו של געיה להורות על מקום הטעם, וכך הכריעו במג״ה)",
-                "MAM agrees with the Aleppo Codex (doubtfully), the Leningrad Codex and the printed tradition (deḥi, and a gaʿya stroke to show where the stress is; and so Mikra'ot Gedolot Haketer decided).",
+                "MAM = {א?}, {ל} and the printed tradition ($dexi, and a $gaya stroke to show where the stress is; and so {מג״ה} decided).",
             ),
             (
                 "א?=ק֭וּמָ֥ה (הקו קצת נטוי כמרכא, וכן הכריע ברויאר בשתי מהדורותיו האחרונות ועל פיו במכון ממרא)",
-                "The Aleppo Codex (doubtfully) has ק֭וּמָ֥ה (the stroke slants slightly, like a merkha; and so Breuer decided in his last two editions, and Mechon Mamre follows him).",
+                "{א?} = ק֭וּמָ֥ה (the stroke slants slightly, like a $merkha; and so Breuer decided in his last two editions, and Mechon Mamre follows him).",
             ),
         ),
     ),
@@ -150,11 +126,11 @@ _TRANSLATIONS = (
         (
             (
                 "=א?,ל? (קו של דחי וקו של געיה להורות על מקום הטעם) וכך במהדורותיו הראשונות של ברויאר (מוסד הרב קוק וחורב) ובמג״ה ובדפוסים וקורן וסימנים. והשוו לפסוק המקביל בתהלים קח,ג (שם הקווים לדחי ולגעיה ברורים).",
-                "MAM agrees with the Aleppo Codex and the Leningrad Codex, both doubtfully (a deḥi stroke, and a gaʿya stroke to show where the stress is), as do Breuer's first editions (Mossad HaRav Kook and Horev), Mikra'ot Gedolot Haketer, the printed tradition, Koren and the Simanim Tanakh. Compare the parallel verse, Psalms 108:3 (there the strokes for the deḥi and the gaʿya are clear).",
+                "MAM = {א?}, {ל?} (a $dexi stroke, and a $gaya stroke to show where the stress is), and so in Breuer's first editions (Mossad Harav Kook and Ḥorev), in {מג״ה}, in the printed tradition, in Koren and in the Simanim Tanakh. Compare the parallel verse, Psalms 108:3 (there the strokes for the $dexi and the $gaya are clear).",
             ),
             (
                 "א?,ל?=ע֖וּרָ֥ה (טרחא ומרכא?); וראו ברויאר, טעמי המקרא, יא.43 עמ' 285 על טרחא ומרכא כשני המשרתים הסמוכים לרביע. וכך נדפס אצל ברויאר בכתר ירושלים וכמו כן במכון ממרא.",
-                "The Aleppo Codex and the Leningrad Codex, both doubtfully, have ע֖וּרָ֥ה (tarḥa and merkha?); see Breuer, Ta'amei HaMiqra, 11.43, p. 285, on tarḥa and merkha as the two conjunctives nearest revia. Breuer's Jerusalem Crown has it so, as does Mechon Mamre.",
+                "{א?}, {ל?} = ע֖וּרָ֥ה ($tarxa and $merkha?); see Breuer, ''Taʿamei ha-Miqra'', 11.43 (p. 285), on $tarxa and $merkha as the two conjunctives nearest $revia. And so it is printed in Breuer's Jerusalem Crown, and likewise in Mechon Mamre.",
             ),
         ),
     ),
@@ -164,11 +140,11 @@ _TRANSLATIONS = (
         (
             (
                 "=א?,ל (דחי וקו של געיה להורות על מקום הטעם); הקו קצת נטוי כמרכא אך גם יכול להיות געיה (וכך במג״ה).",
-                "MAM agrees with the Aleppo Codex (doubtfully) and the Leningrad Codex (deḥi, and a gaʿya stroke to show where the stress is); the stroke slants slightly, like a merkha, but it could also be a gaʿya (and so Mikra'ot Gedolot Haketer has it).",
+                "MAM = {א?}, {ל} ($dexi, and a $gaya stroke to show where the stress is); the stroke slants slightly, like a $merkha, but it could also be a $gaya (and so in {מג״ה}).",
             ),
             (
                 "א?=יִ֭מָּח֥וּ (דחי ומרכא?); וכך הכריע ברויאר ובעקבותיו במכון ממרא",
-                "The Aleppo Codex (doubtfully) has יִ֭מָּח֥וּ (deḥi and merkha?); and so Breuer decided, and Mechon Mamre follows him.",
+                "{א?} = יִ֭מָּח֥וּ ($dexi and $merkha?); and so Breuer decided, and Mechon Mamre follows him.",
             ),
         ),
     ),
@@ -178,11 +154,11 @@ _TRANSLATIONS = (
         (
             (
                 "=א?,ל?,ש1? (דחי וקו של געיה להורות על מקום הטעם), וכך במהדורתו הראשונה של ברויאר (מוסד הרב קוק) ובמג״ה, וכמו כן בדפוסים וקורן וסימנים",
-                "MAM agrees with the Aleppo Codex, the Leningrad Codex and Sassoon 1053, all doubtfully (deḥi, and a gaʿya stroke to show where the stress is), as do Breuer's first edition (Mossad HaRav Kook) and Mikra'ot Gedolot Haketer, and likewise the printed tradition, Koren and the Simanim Tanakh.",
+                "MAM = {א?}, {ל?}, {ש1?} ($dexi, and a $gaya stroke to show where the stress is), and so in Breuer's first edition (Mossad Harav Kook) and in {מג״ה}, and likewise in the printed tradition, in Koren and in the Simanim Tanakh.",
             ),
             (
                 'א?,ל?,ש1?=צָ֭רָתִ֥י (דחי ומרכא?); הקו די נוטה לשמאל בכתבי־היד הקרובים, חוץ מכתי"ק-מ שאין בו קו בכלל באות תי״ו (צָ֭רָתִי), עובדה שמצביעה על געיה ולא מרכא. במהדורותיו האחרונות של ברויאר (חורב וכתר ירושלים) נדפסה התיבה במרכא, וכן במכון ממרא.',
-                "The Aleppo Codex, the Leningrad Codex and Sassoon 1053, all doubtfully, have צָ֭רָתִ֥י (deḥi and merkha?); the stroke leans rather to the left in the closely related manuscripts, except Cambridge Add. 1753, which has no stroke at all on the letter tav (צָ֭רָתִי), a fact that points to gaʿya and not merkha. Breuer's last editions (Horev and the Jerusalem Crown) have the word with merkha, and so does Mechon Mamre.",
+                "{א?}, {ל?}, {ש1?} = צָ֭רָתִ֥י ($dexi and $merkha?); the stroke leans rather to the left in the manuscripts close to the Aleppo Codex, except {כתי״ק-מ}, which has no stroke at all on the letter {h:ת} (צָ֭רָתִי), a fact that points to a $gaya and not a $merkha. In Breuer's last editions (Ḥorev and the Jerusalem Crown) the word is printed with a $merkha, and so in Mechon Mamre.",
             ),
         ),
     ),
@@ -192,11 +168,11 @@ _TRANSLATIONS = (
         (
             (
                 "=א?,ל (קו של דחי וקו של געיה להורות על מקום הטעם), וכך במהדורותיו הראשונות של ברויאר (מוסד הרב קוק וחורב) ובמג״ה, וכמו כן בדפוסים וקורן וסימנים. והשוו לפסוק המקביל בתהלים נז,ט (שם הקווים לדחי ולגעיה פחות ברורים).",
-                "MAM agrees with the Aleppo Codex (doubtfully) and the Leningrad Codex (a deḥi stroke, and a gaʿya stroke to show where the stress is), as do Breuer's first editions (Mossad HaRav Kook and Horev) and Mikra'ot Gedolot Haketer, and likewise the printed tradition, Koren and the Simanim Tanakh. Compare the parallel verse, Psalms 57:9 (there the strokes for the deḥi and the gaʿya are less clear).",
+                "MAM = {א?}, {ל} (a $dexi stroke, and a $gaya stroke to show where the stress is), and so in Breuer's first editions (Mossad Harav Kook and Ḥorev) and in {מג״ה}, and likewise in the printed tradition, in Koren and in the Simanim Tanakh. Compare the parallel verse, Psalms 57:9 (there the strokes for the $dexi and the $gaya are less clear).",
             ),
             (
                 "א?=ע֖וּרָ֥ה (טרחא ומרכא?); וראו ברויאר, טעמי המקרא, יא.43 עמ' 285 על טרחא ומרכא כשני המשרתים הסמוכים לרביע. וכך נדפס אצל ברויאר בכתר ירושלים וכמו כן במכון ממרא.",
-                "The Aleppo Codex (doubtfully) has ע֖וּרָ֥ה (tarḥa and merkha?); see Breuer, Ta'amei HaMiqra, 11.43, p. 285, on tarḥa and merkha as the two conjunctives nearest revia. Breuer's Jerusalem Crown has it so, as does Mechon Mamre.",
+                "{א?} = ע֖וּרָ֥ה ($tarxa and $merkha?); see Breuer, ''Taʿamei ha-Miqra'', 11.43 (p. 285), on $tarxa and $merkha as the two conjunctives nearest $revia. And so it is printed in Breuer's Jerusalem Crown, and likewise in Mechon Mamre.",
             ),
         ),
     ),
@@ -206,11 +182,11 @@ _TRANSLATIONS = (
         (
             (
                 "=א?,ל (דחי וקו של געיה להורות על מקום הטעם) וכך במג״ה",
-                "MAM agrees with the Aleppo Codex (doubtfully) and the Leningrad Codex (deḥi, and a gaʿya stroke to show where the stress is), as does Mikra'ot Gedolot Haketer.",
+                "MAM = {א?}, {ל} ($dexi, and a $gaya stroke to show where the stress is), and so in {מג״ה}.",
             ),
             (
                 "א?=קָ֭רָ֥אתִי (דחי ומרכא?) וכך אצל ברויאר",
-                "The Aleppo Codex (doubtfully) has קָ֭רָ֥אתִי (deḥi and merkha?), and Breuer has the same.",
+                "{א?} = קָ֭רָ֥אתִי ($dexi and $merkha?), and so in Breuer.",
             ),
         ),
     ),
@@ -220,11 +196,11 @@ _TRANSLATIONS = (
         (
             (
                 '=א?,ל?,ק-מ? (דחי וקו של געיה להורות על מקום הטעם), וכך במהדורתו הראשונה של ברויאר (מוסד הרב קוק) ובמג״ה, וכמו כן בדפוסים וקורן וסימנים. הקו די ישר בכתר ובכי"ל, אך נטוי באופן ניכר בכתי"ק-מ. בכתי״ש1 אין קו בכלל באות נו״ן (אָ֭נָה), עובדה שמצביעה על געיה ולא מרכא.',
-                "MAM agrees with the Aleppo Codex, the Leningrad Codex and Cambridge Add. 1753, all doubtfully (deḥi, and a gaʿya stroke to show where the stress is), as do Breuer's first edition (Mossad HaRav Kook) and Mikra'ot Gedolot Haketer, and likewise the printed tradition, Koren and the Simanim Tanakh. The stroke is fairly straight in the Aleppo Codex and the Leningrad Codex, but noticeably slanted in Cambridge Add. 1753. Sassoon 1053 has no stroke at all on the letter nun (אָ֭נָה), a fact that points to gaʿya and not merkha.",
+                "MAM = {א?}, {ל?}, {ק-מ?} ($dexi, and a $gaya stroke to show where the stress is), and so in Breuer's first edition (Mossad Harav Kook) and in {מג״ה}, and likewise in the printed tradition, in Koren and in the Simanim Tanakh. The stroke is fairly straight in the Aleppo Codex and in {ל}, but noticeably slanted in {כתי״ק-מ}. {כתי״ש1} has no stroke at all on the letter {h:נ} (אָ֭נָה), a fact that points to a $gaya and not a $merkha.",
             ),
             (
                 "א?,ל?,ק-מ?=אָ֭נָ֥ה (דחי ומרכא?); במהדורותיו האחרונות של ברויאר (חורב וכתר ירושלים) נדפסה התיבה במרכא וכן במכון ממרא.",
-                "The Aleppo Codex, the Leningrad Codex and Cambridge Add. 1753, all doubtfully, have אָ֭נָ֥ה (deḥi and merkha?); Breuer's last editions (Horev and the Jerusalem Crown) have the word with merkha, and so does Mechon Mamre.",
+                "{א?}, {ל?}, {ק-מ?} = אָ֭נָ֥ה ($dexi and $merkha?); in Breuer's last editions (Ḥorev and the Jerusalem Crown) the word is printed with a $merkha, and so in Mechon Mamre.",
             ),
         ),
     ),
@@ -234,15 +210,15 @@ _TRANSLATIONS = (
         (
             (
                 "=א?,ש1 (דחי וקו של געיה להורות על מקום הטעם); למרות שקו הגעיה קצת נטוי, אין הכרח לראות בו מרכא (וכן הכריעו ברויאר במהדורתו הראשונה ומג״ה)",
-                "MAM agrees with the Aleppo Codex (doubtfully) and Sassoon 1053 (deḥi, and a gaʿya stroke to show where the stress is); although the gaʿya stroke slants slightly, there is no need to read it as a merkha (and so Breuer decided in his first edition, as did Mikra'ot Gedolot Haketer).",
+                "MAM = {א?}, {ש1} ($dexi, and a $gaya stroke to show where the stress is); although the $gaya stroke slants slightly, there is no need to see it as a $merkha (and so Breuer decided in his first edition, as did {מג״ה}).",
             ),
             (
                 "אמנם לפי ברויאר א=אֹ֭כֵ֥ל (דחי ומרכא) בשתי מהדורותיו האחרונות (וכן במכון ממרא)",
-                "However, according to Breuer in his last two editions, the Aleppo Codex has אֹ֭כֵ֥ל (deḥi and merkha), and Mechon Mamre has the same.",
+                "However, according to Breuer, {א} = אֹ֭כֵ֥ל ($dexi and $merkha) in his last two editions (and so in Mechon Mamre).",
             ),
             (
                 "ל=אֹ֭כֵל (דחי בלבד) וכמו כן בדפוסים ובקורן",
-                "The Leningrad Codex has אֹ֭כֵל (deḥi alone), and so do the printed tradition and Koren.",
+                "{ל} = אֹ֭כֵל ($dexi only), and likewise in the printed tradition and in Koren.",
             ),
         ),
     ),
@@ -252,15 +228,15 @@ _TRANSLATIONS = (
         (
             (
                 "=א?,ל (דחי וקו של געיה להורות על מקום הטעם); למרות שקו הגעיה קצת נטוי, אין הכרח לראות בו מרכא (וכן הכריעו ברויאר במהדורתו הראשונה ומג״ה)",
-                "MAM agrees with the Aleppo Codex (doubtfully) and the Leningrad Codex (deḥi, and a gaʿya stroke to show where the stress is); although the gaʿya stroke slants slightly, there is no need to read it as a merkha (and so Breuer decided in his first edition, as did Mikra'ot Gedolot Haketer).",
+                "MAM = {א?}, {ל} ($dexi, and a $gaya stroke to show where the stress is); although the $gaya stroke slants slightly, there is no need to see it as a $merkha (and so Breuer decided in his first edition, as did {מג״ה}).",
             ),
             (
                 "אמנם לפי ברויאר א=אָ֭נֹכִ֥י (דחי ומרכא) בשתי מהדורותיו האחרונות (וכן במכון ממרא)",
-                "However, according to Breuer in his last two editions, the Aleppo Codex has אָ֭נֹכִ֥י (deḥi and merkha), and Mechon Mamre has the same.",
+                "However, according to Breuer, {א} = אָ֭נֹכִ֥י ($dexi and $merkha) in his last two editions (and so in Mechon Mamre).",
             ),
             (
                 "ש1=אָ֭נֹכִי (דחי בלבד) וכן בדפוסים (קורן=אָֽ֭נֹכִי דחי וגעיה באל״ף)",
-                "Sassoon 1053 has אָ֭נֹכִי (deḥi alone), and so does the printed tradition (Koren has אָֽ֭נֹכִי, deḥi and gaʿya on the alef).",
+                "{ש1} = אָ֭נֹכִי ($dexi only), and so in the printed tradition (Koren = אָֽ֭נֹכִי, $dexi and $gaya on the {h:א}).",
             ),
         ),
     ),

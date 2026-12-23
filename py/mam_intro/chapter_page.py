@@ -123,7 +123,7 @@ class _Page:
             "he": [p.hebrew.heading for p in self._pairs],
             "en": [(p.followed or p.hebrew).heading for p in self._pairs],
         }
-        anchors = self._anchors()
+        anchors, self._row_ids = self._anchors()
         self._hrefs = {
             side: {
                 **anchors,
@@ -147,18 +147,27 @@ class _Page:
         return f"{self._slug}.html{self._hrefs[side][name] if name else ''}"
 
     def _anchors(self):
-        """Where each named place within a section stands.  That is its row, or, where the
-        English is behind the Hebrew or missing, its section.  The first place of a name
-        has it."""
-        hrefs = {}
+        """Where each named place within a section stands, and the ids of the rows that have
+        one, by section id and the unit's number in the section.  A named place is its row, or,
+        where the English is behind the Hebrew or missing, its section.  The first place of a
+        name has it, as on the wiki, so a unit whose names all stand earlier has no id: Chapter
+        5's Hebrew gives its lists of Psalms and of Proverbs one name (MAM-basics#414).
+        """
+        hrefs, row_ids = {}, {}
         for pair, section_id in zip(self._pairs, self._ids):
             texts = {"he": pair.hebrew, "followed": pair.followed}
             for text, section in texts.items():
-                for unit in self._edition.units(section, text) if section else ():
-                    row_id = _row_id(pair, section_id, unit) or section_id
-                    for name in unit.anchors:
-                        hrefs.setdefault(name, f"#{row_id}")
-        return hrefs
+                units = self._edition.units(section, text) if section else ()
+                for number, unit in enumerate(units):
+                    names = [name for name in unit.anchors if name not in hrefs]
+                    if not names:
+                        continue
+                    row_id = _row_id(pair, section_id, unit, names[0])
+                    if row_id:
+                        row_ids[section_id, number] = row_id
+                    for name in names:
+                        hrefs[name] = f"#{row_id or section_id}"
+        return hrefs, row_ids
 
     def plain_title(self):
         """The page's title, for the browser's tab."""
@@ -229,12 +238,12 @@ class _Page:
         blocks = []
         rows, row_ids = [], []
         he_blocks, en_blocks = self._blocks("he", hebrew), self._blocks("en", english)
-        for he_unit, he_block, en_block in zip(
-            hebrew, he_blocks, en_blocks, strict=True
+        for number, (he_unit, he_block, en_block) in enumerate(
+            zip(hebrew, he_blocks, en_blocks, strict=True)
         ):
             if he_unit.kind != "table":
                 rows.append((None, he_block, en_block))
-                row_ids.append(_row_id(pair, section_id, he_unit))
+                row_ids.append(self._row_ids.get((section_id, number)))
                 continue
             if rows:
                 blocks.append(author.he_en_table_wct(rows, row_ids))
@@ -561,11 +570,12 @@ _NOT_SHOWN_RE = re.compile(
 )
 
 
-def _row_id(pair, section_id, unit):
-    """The id of the row of a unit that links lead to by a name in the Hebrew."""
-    if not unit.anchors or unit.kind == "table" or pair.status != "current":
+def _row_id(pair, section_id, unit, name):
+    """The id of the row of a unit that links lead to by a name in the Hebrew, or None where
+    the unit has no row of its own."""
+    if unit.kind == "table" or pair.status != "current":
         return None
-    digest = hashlib.sha256(unit.anchors[0].encode()).hexdigest()[:6]
+    digest = hashlib.sha256(name.encode()).hexdigest()[:6]
     return f"{section_id}-{digest}"
 
 

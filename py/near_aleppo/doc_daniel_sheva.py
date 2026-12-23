@@ -13,8 +13,18 @@ from near_aleppo.doc_html import (
     link,
     table,
 )
+from mb_misc import doc_note_english
 from mb_misc import mb_html
-from mb_misc import printed_tradition
+
+# The body of MAM's note at Daniel 5:7 on the ketiv/qere, which the page translates,
+# copied from MAM-parsed plus by script.
+_NOTE_5_7 = [
+    '=ב1,ק-מ,ת451 ומסורת-ל (וְהַֽמְנִוכָ֤א כתיב, וי"ו אחרי נו"ן במקום היו"ד של הקרי); וכמו כן בתנ"ך ליסבון.',
+    {"tmpl_name": "ש"},
+    'ל-כתיב=וְהַֽמְונִכָ֤א (כתיב וי"ו אחרי מ"ם לפני נו"ן) וכן בקורן; וראו להלן בפסוק כ"ט.',
+    {"tmpl_name": "ש"},
+    "הערות ברויאר והמקליד",
+]
 
 
 def assets():
@@ -46,6 +56,7 @@ def section():
         or doc_figures._CodexIndex().extant(("F1-Daniel", "5", "21"))
     ):
         raise ValueError("Recheck the Daniel 5:21 documentation against its sources")
+    hebrew = params["1"] + "".join(part for part in body if isinstance(part, str))
     chosen = next(
         r["value"]
         for r in editorial_ketiv.load()["records"]
@@ -104,18 +115,24 @@ def section():
         ),
         mb_html.para(
             [
-                "English translation of Avi's MAM note: The ketiv of ",
-                he_name(params["1"]),
-                *printed_tradition.explain(
-                    " with the following pointed qere is consistent with Sassoon 1053, "
-                    "the Cambridge manuscript, British Library Or. 2375, the printed tradition, and Koren:"
+                "English translation of Avi's MAM note: ",
+                *doc_note_english.translation(
+                    f"The $ketiv of {{h:{params['1']}}} with the following pointed $qere is"
+                    " consistent with {ש1}, {ק-מ}, {ב1}, the printed tradition, and Koren:",
+                    hebrew,
                 ),
             ]
         ),
         he_display(params["2"]),
-        mb_html.para("The Leningrad ketiv surprisingly reads:"),
+        mb_html.para(
+            doc_note_english.translation("The $ketiv of {ל} is, surprisingly:", hebrew)
+        ),
         he_display("שַׁוִּ֗יְ"),
-        mb_html.para("The yod bears sheva; see Dotan's note."),
+        mb_html.para(
+            doc_note_english.translation(
+                "The letter {h:י} has a $shewa. Dotan's note.", hebrew
+            )
+        ),
         mb_html.para(
             [
                 link(
@@ -156,10 +173,22 @@ def section():
                 ". The editorial decision adds no general algorithmic rule.",
             ]
         ),
-    ] + _yod_vav()
+    ] + _yod_vav(source["book39s"][0]["chapters"]["5"])
 
 
-def _yod_vav():
+def _notes_on_ketiv_qere(verse):
+    """The parameters of each note, at the verse's top level, whose lemma is a ketiv/qere."""
+    return [
+        node["tmpl_params"]
+        for node in verse[2]
+        if isinstance(node, dict)
+        and node["tmpl_name"] == "נוסח"
+        and isinstance(node["tmpl_params"]["1"], dict)
+        and node["tmpl_params"]["1"]["tmpl_name"] == "כו״ק"
+    ]
+
+
+def _yod_vav(chapter):
     records = {r["id"]: r for r in editorial_ketiv.load()["records"]}
     rows = []
     for verse, index, accent in (
@@ -220,29 +249,43 @@ def _yod_vav():
                 ".",
             ]
         ),
-        *_note_translations(),
+        *_note_translations(chapter),
     ]
 
 
-def _note_translations():
+def _note_translations(chapter):
+    if [note["2"] for note in _notes_on_ketiv_qere(chapter["7"])] != [_NOTE_5_7]:
+        raise ValueError("Recheck the Daniel 5:7 translation against its source")
+    hebrew = "".join(part for part in _NOTE_5_7 if isinstance(part, str))
     return [
         mb_html.para(
             [
-                "English translation of the MAM note at Daniel 5:7: This reading is "
-                "consistent with British Library Or. 2375, the Cambridge manuscript, "
-                "the Yemenite manuscript T451, and Leningrad's masorah. The ketiv is:",
+                "English translation of the MAM note at Daniel 5:7: ",
+                *doc_note_english.translation(
+                    "MAM is consistent with {ב1}, {ק-מ}, {ת451} and the masorah of {ל}."
+                    " The $ketiv is:",
+                    hebrew,
+                ),
             ]
         ),
         he_display("וְהַֽמְנִוכָ֤א"),
         mb_html.para(
-            "It has vav after nun in place of the qere's yod; likewise in the Lisbon Bible. Leningrad's ketiv is:"
+            doc_note_english.translation(
+                "It has a {h:ו} after the {h:נ}, in place of the {h:י} of the $qere; and"
+                " likewise in the Lisbon Bible. The $ketiv of {ל} is:",
+                hebrew,
+            )
         ),
         he_display("וְהַֽמְונִכָ֤א"),
         mb_html.para(
             [
-                "It has vav after mem, before nun, as also in Koren. "
-                "Notes by Breuer and the tanach.us transcription "
-                "(version unspecified in the MAM note). ",
+                *doc_note_english.translation(
+                    "It has a {h:ו} after the {h:מ}, before the {h:נ}, and so in Koren;"
+                    " and see below, at verse 29. The notes of Breuer and the"
+                    " transcriber.",
+                    hebrew,
+                ),
+                " ",
                 link(
                     "MAM with doc — Daniel 5:7",
                     build_paths.site_href("MAM-with-doc/F1-Daniel.html#c5v7"),

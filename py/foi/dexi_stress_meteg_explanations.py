@@ -38,8 +38,8 @@ for (const button of document.querySelectorAll({json.dumps(f"button.{_TOGGLE_CLA
   }});
 }}
 """
-# The page's style: the dotted underline that shows each "the printed tradition" in a
-# translation to have a hover.
+# The page's style: the dotted underline that shows what has a hover in a translation,
+# the terms, the sigla and each "the printed tradition".
 STYLE = printed_tradition.STYLE
 
 
@@ -100,7 +100,8 @@ def overall_explanation(census):
                 "A button above each note shows an English translation of the note",
                 "in its place. These are AI-generated translations, not yet reviewed",
                 "by a human: Claude, an AI model, translated the notes into English",
-                "on 2026-10-27.",
+                "on 2026-10-27 and revised its English on 2026-12-22. Hovering over a",
+                "term or a siglum in Hebrew shows its transliteration or its meaning.",
             )
         ),
     )

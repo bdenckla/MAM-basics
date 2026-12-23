@@ -1,5 +1,5 @@
 {
-  "format": "near-aleppo-qere-without-ketiv-mam-notes-en-v2",
+  "format": "near-aleppo-qere-without-ketiv-mam-notes-en-v3",
   "cases": [
     {
       "id": "Ju20-13",
@@ -25,7 +25,7 @@
             [
               {
                 "kind": "prose",
-                "text": "There is only a narrow space, and no pointing for אִ֖ישׁ, which is read but not written."
+                "text": "There is only a narrow space, and no pointing, for the word אִ֖ישׁ, which is read but not written."
               }
             ]
           ]
@@ -51,7 +51,7 @@
             [
               {
                 "kind": "prose",
-                "text": "In the Aleppo Codex, there is no space for כֵּ֥ן, which is read but not written, but the tsere and merkha are written below, between the surrounding written atoms (not the dagesh, as expected)."
+                "text": "In {א}, there is no space for the word כֵּ֥ן, which is read but not written, but the $tsere and the $merkha (and not the $dagesh, as expected) are written between the words, below."
               }
             ]
           ]
@@ -94,13 +94,13 @@
             [
               {
                 "kind": "prose",
-                "text": "MAM agrees with the qere implied by all of the following: the Leningrad Codex, the Cairo Codex of the Prophets, and the printed tradition."
+                "text": "MAM agrees with the $qere implied by all of the following: {ל}, {ק}, and the printed tradition."
               }
             ],
             [
               {
                 "kind": "prose",
-                "text": "The Aleppo Codex has the following body text:"
+                "text": "{א} has the following body text:"
               },
               {
                 "kind": "hebrew",
@@ -108,7 +108,7 @@
               },
               {
                 "kind": "prose",
-                "text": "Pointing is not present in the space intended for “qere without ketiv”."
+                "text": "Pointing is not present in the space intended for “$qere without $ketiv”."
               }
             ],
             [
@@ -146,7 +146,7 @@
             [
               {
                 "kind": "prose",
-                "text": "The Aleppo Codex has the following pointed ketiv, i.e. the following body text:"
+                "text": "{א} has the following pointed $ketiv, i.e. the following body text:"
               },
               {
                 "kind": "hebrew",
@@ -181,13 +181,13 @@
             [
               {
                 "kind": "prose",
-                "text": "MAM’s qere agrees with the qere implied by the Leningrad Codex."
+                "text": "MAM’s $qere agrees with the $qere implied by {ל}."
               }
             ],
             [
               {
                 "kind": "prose",
-                "text": "In the Aleppo Codex there is a noticeable space containing a masorah circle referring to the marginal note “אלי קרי”, but the vowel points and cantillation marks for the qere, which is read but not written, are not present."
+                "text": "In the Aleppo Codex there is a noticeable space containing a masorah circle referring to the marginal note “{h:אלי קרי}”, but the vowel points and cantillation marks for the word that is read but not written are not present."
               }
             ]
           ]
@@ -214,13 +214,13 @@
             [
               {
                 "kind": "prose",
-                "text": "MAM’s qere agrees with the qere implied by the Leningrad Codex."
+                "text": "MAM’s $qere agrees with the $qere implied by {ל}."
               }
             ],
             [
               {
                 "kind": "prose",
-                "text": "In the Aleppo Codex there is a noticeable space containing a masorah circle referring to the marginal note “אלי קרי ולא כתב”, but the vowel points and cantillation marks for the qere, which is read but not written, are not present."
+                "text": "In the Aleppo Codex there is a noticeable space containing a masorah circle referring to the marginal note “{h:אלי קרי ולא כתב}”, but the vowel points and cantillation marks for the word that is read but not written are not present."
               }
             ]
           ]

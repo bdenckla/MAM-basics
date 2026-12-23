@@ -114,8 +114,12 @@ inside maqaf compounds: 2 Samuel 16:23, 2 Samuel 18:20 and Jeremiah 50:29.
 
 [`in/near-aleppo/qere-without-ketiv-mam-notes-en.json`](../../in/near-aleppo/qere-without-ketiv-mam-notes-en.json)
 owns the English translations and explanations of attached MAM notes and the
-comparisons with Ben's descriptions. The English versions expand abbreviated
-wording and use the note's voice. Bibliographic fragments remain fragments, and
+comparisons with Ben's descriptions. The English follows
+[the translation decisions of 2026-12-22](../english-translation-decisions.md): sigla
+stand as in the Hebrew and technical terms are in unpointed Hebrew, each with a hover.
+`py/mb_misc/doc_note_english.py`, whose docstring gives the constructs of the text,
+renders it and checks its Hebrew against the note's. The English uses the note's
+voice. Bibliographic fragments remain fragments, and
 lists of editions remain lists. A qere's agreement with a manuscript is expressed
 as agreement with the qere implied by that manuscript. Here, "agrees" means
 "is consistent with" rather than "equals". The brief agreement
@@ -138,8 +142,9 @@ of the sentence.
 The page places the English translation and explanation below each attached
 Hebrew note. Comparisons record only discrepancies between MAM's note and the
 manuscript remarks; agreements and summaries of facts present in only one
-description are omitted. The v2 note-review format uses a `null` comparison
-when no discrepancy requires a separate entry. Discrepancy blocks and their
+description are omitted. The note-review format, now v3, uses a `null` comparison
+when no discrepancy requires a separate entry; v3 is the version whose English has
+the constructs of `py/mb_misc/doc_note_english.py`. Discrepancy blocks and their
 summary appear only when entries exist. The three cases without an attached MAM
 note are labelled accordingly. Hebrew body-text examples remain in RTL blocks.
 The Ruth marginal-note quotations stay inline at their source position, in

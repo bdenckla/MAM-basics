@@ -3,9 +3,8 @@ MAM's four documentation notes on Psalms 17:14 (one per chanted word -- one of t
 lemmas, מִ֥מְתִֽים־יָדְךָ֨, is a maqaf compound).
 
 Formerly hand-authored; now generated so it shares the look and feel of the other
-accgram pages.  The page body is replayed byte-exactly from the committed
-``ps17v14_mam_doc_notes_body`` module (migrated from the original JSON) through the
-shared shell in ``ps17v14_replay``.  It is the Psalms 17:14 sibling of
+accgram pages.  The page body, of the committed ``ps17v14_mam_doc_notes_body`` module,
+goes through the shared shell in ``ps17v14_replay``.  It is the Psalms 17:14 sibling of
 telg-doc-notes.html, and is linked from ps17v14-double-tsinnor.html.
 """
 

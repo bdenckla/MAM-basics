@@ -24,6 +24,7 @@ from accgram.almost_errors_html_shared import (
     verse_links,
 )
 from accgram.prose_scanner import HasLegarmeh
+from mb_misc import doc_note_english
 from py_html import wlc_utils_html as H
 from py_wlc import my_wlc_bcv_str
 
@@ -73,21 +74,21 @@ _EK_MODES = (
 
 # MAM's documentation note on ek20:31 (from MAM-parsed-plus / MAM-with-doc), the
 # evidence that ek20:31's double accent is standard masoretic tradition, not an L
-# anomaly.  Quoted (Hebrew) and paraphrased (English) on the page.
+# anomaly.  Quoted (Hebrew) and translated (English) on the page.
 _EK2031_MAM_NOTE_HE = (
     "זאת התיבה היחידה בכל המקרא שיש בה שני טעמים מחברים בהברה אחת."
     " הקדמא קודמת למהפך בקריאה, כמו בעוד שש מקומות במקרא (שבהם הקדמא"
-    " במקום הראוי לגעיה והמהפך בהברת הטעם), כגון: ויקרא כה,מו; במדבר [כ,א]."
+    " במקום הראוי לגעיה והמהפך בהברת הטעם), כגון: ויקרא כה,מו; במדבר כ,א."
 )
 
 # The six places (besides ek20:31) where a qadma sits in a syllable fit for a gaʿya and
 # a mahapakh on the stressed syllable -- the pattern the MAM note above invokes.  The note
-# names only the first two as examples (and miscites Num 20:1 as "21:1"); the other four
+# names only the first two as examples, their books' names whole; the other four
 # are flagged ``supplied`` so the page can list them separately as our additions, not the
 # note's.  (bb, chnu, vrnu, display, supplied)
 _QADMA_GAYA_REFS = (
-    ("lv", 25, 46, "Lev. 25:46", False),
-    ("nu", 20, 1, "Num. 20:1", False),
+    ("lv", 25, 46, "Leviticus 25:46", False),
+    ("nu", 20, 1, "Numbers 20:1", False),
     ("ek", 43, 11, "Ezek. 43:11", True),
     ("2c", 35, 25, "2 Chron. 35:25", True),
     ("da", 3, 2, "Dan. 3:2", True),
@@ -363,20 +364,22 @@ def ek2031_section(index, parser, has_legarmeh: HasLegarmeh) -> tuple[object, ..
         H.blockquote(_EK2031_MAM_NOTE_HE, {"dir": "rtl"}),
         H.blockquote(
             (
-                "This is the only word in all of Tanakh with two conjunctive accents on one letter;"
-                " the qadma precedes the mahapakh in chanting,"
-                " as in six other places where [(on a single word)]"
-                " a qadma occupies a syllable fit for a ga‘ya"
-                " and a mahapakh occupies the stressed syllable, for example: ",
+                *doc_note_english.translation(
+                    "This is the only word in the whole Bible that has two conjunctive"
+                    " accents in one syllable. The $qadma precedes the $mahapakh in"
+                    " chanting, as in six other places in the Bible (in which the $qadma"
+                    " is in the place fit for a $gaya and the $mahapakh is in the"
+                    " stressed syllable), such as: ",
+                    _EK2031_MAM_NOTE_HE,
+                ),
                 *_qadma_gaya_links(supplied=False),
                 ".",
             )
         ),
         H.para(
             (
-                "The note names only those two as examples — and writes"
-                " “Num. 21:1” where it means Num. 20:1. The other four verses alluded to"
-                " above are as follows, making six total: ",
+                "The note names only those two as examples. The other four verses alluded"
+                " to above are as follows, making six total: ",
                 *_qadma_gaya_links(supplied=True),
                 ". See the full note on the ",
                 link(

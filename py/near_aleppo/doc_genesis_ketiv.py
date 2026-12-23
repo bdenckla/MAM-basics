@@ -5,9 +5,9 @@ import json
 from near_aleppo import build_paths
 from near_aleppo import doc_figures
 from near_aleppo import editorial_ketiv
-from near_aleppo.doc_html import he_display, he_name, link, verse_refs
+from near_aleppo.doc_html import he_display, link, verse_refs
+from mb_misc import doc_note_english
 from mb_misc import mb_html
-from mb_misc import printed_tradition
 
 VERSE = ("A1-Genesis", "43", "28")
 IDENTIFIER = "A1-Genesis:43:28:0"
@@ -58,6 +58,7 @@ def section():
         or doc_figures._CodexIndex().extant(VERSE)
     ):
         raise ValueError("Recheck the Genesis 43:28 decision against its exact sources")
+    hebrew = "".join(part for part in NOTE_BODY if isinstance(part, str))
     return [
         mb_html.heading_level_3("Genesis 43:28", {"id": "genesis-pointed-ketiv"}),
         mb_html.para(
@@ -78,24 +79,33 @@ def section():
         mb_html.heading_level_3("The source note"),
         mb_html.para(
             [
-                "English summary of MAM's note: The group ",
-                he_name("ב,ש,ש1,ו"),
-                *printed_tradition.explain(
-                    " and the printed tradition have the deficient ketiv spelling with a "
-                    "shuruq dot alone on the final vav. MAM consequently gives this "
-                    "qere, with no dot on its consonantal vav:"
+                "English summary of MAM's note: ",
+                *doc_note_english.translation(
+                    "{ב}, {ש}, {ש1}, {ו} and the printed tradition have the $ketiv in"
+                    " defective spelling, lacking a {h:ו}, with only a $shuruq dot in the"
+                    " final {h:ו}. MAM consequently gives this $qere, with no dot in its"
+                    " consonantal {h:ו}:",
+                    hebrew,
                 ),
             ]
         ),
         he_display(MAM_QERE),
         mb_html.para(
-            "MAM reports a different pointed ketiv for Leningrad: the same final "
-            "written vav bears both qubuts and a shuruq dot. Its quoted form is:"
+            doc_note_english.translation(
+                "MAM reports a different pointed $ketiv for {ל}, for {h:לו} [a siglum not yet"
+                " decoded] and for {ק3}:"
+                " the same final {h:ו} has both a $qubuts and a $shuruq dot. Its quoted"
+                " form is:",
+                hebrew,
+            )
         ),
         he_display(LENINGRAD_KETIV),
         mb_html.para(
-            "MAM interprets that pointing as a qere with a dot on the consonantal "
-            "vav as well as shuruq on the final vav:"
+            doc_note_english.translation(
+                "MAM interprets that pointing as a $qere with a dot in the consonantal"
+                " {h:ו} as well as a $shuruq at the end:",
+                hebrew,
+            )
         ),
         he_display(ALTERNATIVE_QERE),
         mb_html.para(

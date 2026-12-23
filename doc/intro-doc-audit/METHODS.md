@@ -36,6 +36,9 @@ MAM qere labels identify the actual selected source rather than treating “read
 as qere. Each comparison and remaining question precedes its source quotations in
 one block. Raw-file and JSON “Source passage” links are omitted from the reader page;
 the technical source pointers remain in the research data and this appendix.
+Since 2026-12-22 a doc-note's translation follows
+[the translation decisions](../english-translation-decisions.md): its sigla and terms
+are in Hebrew, each with a hover, and `py/mb_misc/doc_note_english.py` renders it.
 Bracketed Hebrew quotations in English translations use one explicit RTL-isolated
 node, including their gaps and orphan marks; English labels and sentence punctuation
 remain outside it. The quotation strings and source captures retain their codepoints.
