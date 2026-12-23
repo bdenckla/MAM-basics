@@ -176,6 +176,8 @@ A table runs from a `{|` line to a `|}` line.
   compares their pointed Hebrew, not the correction's, with the Hebrew side. The first part may be a
   source, whose target is then the right one: `{{corrected|{{source|ברכות ח א|Berakhot 8a}}|ברכות ח' ע"ב|The
   Hebrew has Berakhot 8b.}}`. Its second part is the label of the Hebrew's `{{מקור|…|…}}`, whole.
+  A term or a siglum in the first part has no hover of its own: its explanation opens the note's, as in
+  “gershayim. The Hebrew has geresh.”
 - **Additions.** By Ben's decision 337-1 of 2026-12-22, the English of Chapter 2 keeps some images,
   links and explanations of this site's earlier excerpt that the Hebrew does not have, each marked as
   added in translation. `{{added|…}}` and `{{added image|…|…|…}}` stand within a line, such as at the

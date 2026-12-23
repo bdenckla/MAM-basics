@@ -27,9 +27,10 @@ module finds them by their spelling, on both sides alike:
   bold (ק) of a small letter does;
 * one after the words “Ms.” or כת״י, as in “Ms. ל3”;
 * one with a letter in brackets, as א(ס) and א[ס] are, and א-צילום, wherever they stand;
-* one that is the whole text of its element, as the bold ל of “according to ל” is, except ו
-  and ת, which are more often the letters.  The caller says whether it is (inline.py), since a
-  prefix before a link, and a bold letter of a word or of a verse's number, look the same.
+* one that is the whole text of its element, as the bold ל of “according to ל” is, with or
+  without quotation marks round it in the element, except ו and ת, which are more often the
+  letters.  The caller says whether it is (inline.py), since a prefix before a link, and a
+  bold letter of a word or of a verse's number, look the same.
 
 A letter anywhere else is a letter.
 """
@@ -223,6 +224,7 @@ _TESTIMONY_RE = re.compile(
 )
 _AFTER_MS_RE = re.compile(f'(?:(?<=כת״י )|(?<=Ms\\. )){_LETTER}(?![א-ת0-9"״-])')
 _LETTER_RE = re.compile(_LETTER)
+_QUOTED_RE = re.compile(f'["“](?P<siglum>{_LETTER})["”]')
 
 
 def split(text, is_whole_element=False):
@@ -241,10 +243,12 @@ def split(text, is_whole_element=False):
                 spans.append((start + letter.start(), start + letter.end()))
     for pattern in (_PARENTHESIZED_RE, _TESTIMONY_RE, _AFTER_MS_RE):
         spans.extend(m.span() for m in pattern.finditer(text))
-    is_letter = text in _LETTER_SIGLA and "-" not in text and text not in "ות"
+    quoted = _QUOTED_RE.fullmatch(text)
+    letter = quoted["siglum"] if quoted else text
+    is_letter = letter in _LETTER_SIGLA and "-" not in letter and letter not in "ות"
     if is_whole_element and is_letter and not spans:
-        # As the bold ד of a quotation from Breuer is.
-        spans.append((0, len(text)))
+        # As the bold ד of a quotation from Breuer is, or the bold “א” of a list of names.
+        spans.append(quoted.span("siglum") if quoted else (0, len(text)))
     parts = []
     end = 0
     for start, stop in sorted(set(spans)):
