@@ -16,19 +16,19 @@
     {
       "book": "Levit",
       "finished": null,
-      "without_english": 133,
+      "without_english": 131,
       "unused_elsewhere": []
     },
     {
       "book": "Numbers",
       "finished": null,
-      "without_english": 223,
+      "without_english": 221,
       "unused_elsewhere": []
     },
     {
       "book": "Deuter",
-      "finished": null,
-      "without_english": 345,
+      "finished": "2026-12-23",
+      "behind": [],
       "unused_elsewhere": []
     },
     {
@@ -52,19 +52,19 @@
     {
       "book": "2Samuel",
       "finished": null,
-      "without_english": 49,
+      "without_english": 1,
       "unused_elsewhere": []
     },
     {
       "book": "1Kings",
-      "finished": null,
-      "without_english": 32,
+      "finished": "2026-12-23",
+      "behind": [],
       "unused_elsewhere": []
     },
     {
       "book": "2Kings",
       "finished": null,
-      "without_english": 57,
+      "without_english": 1,
       "unused_elsewhere": []
     },
     {
