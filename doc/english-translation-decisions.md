@@ -3,7 +3,9 @@
 State: live. Written by Claude (Opus 5.6) on 2026-12-22, from Ben's answers that day.
 
 This file holds the decisions that both translations share or are likely to, and the ones about the
-doc-notes, which have no plan yet. The introduction's plan is [PLAN-english-intro.md](PLAN-english-intro.md).
+doc-notes. The introduction's plan is [PLAN-english-intro.md](PLAN-english-intro.md), and the
+doc-notes' is [PLAN-english-doc-notes.md](PLAN-english-doc-notes.md), whose execution awaits Ben's
+approval.
 
 ## Technical terms stay in unpointed Hebrew, with a transliteration on hover
 
@@ -171,7 +173,8 @@ of a doc-note goes through it. The renderings are in:
 6. the doc-notes' panels of `doc/intro-doc-audit/human-review.json`, and the translated quotations
    of four records of `doc/intro-doc-audit/adjudications.json`.
 
-Two choices in them are session 341's, and Ben has not ruled on either:
+Two choices in them are session 341's, and Ben has not ruled on either. The doc-notes' plan asks him
+about the first, as decision 347-2:
 
 1. The English keeps the notes' notation. “X = Y” says that source X has Y, the signs ? and ! stay
    beside their siglum, each with a hover, and a note that opens with “=” opens with “MAM =”.
@@ -202,12 +205,14 @@ Ben, 2026-12-22:
 
 So the English of the doc-notes is kept as data of its own, apart from any edition, in a JSON sidecar
 or similar. MAM-with-engdoc is the first edition to use it: MAM-with-doc, with the doc-notes in
-English. Its name is Ben's working name, in quotation marks above. The sidecar's format, the edition's
-place in the repository and on the site, and what it shows for a doc-part with no English yet are for
-the doc-notes' plan to propose.
+English. Its name is Ben's working name, in quotation marks above.
+[PLAN-english-doc-notes.md](PLAN-english-doc-notes.md) proposes the sidecar's format, the edition's
+place in the repository and on the site, and what it shows for a doc-part with no English yet.
 
 ## The introduction comes first
 
 Ben, 2026-12-22, chose option 1A of the question "Which translation work should start first?": the
-introduction, with Chapter 4 as a pilot. The doc-notes wait behind it, and need a plan before their
-translation starts. MAM-basics#256 is their umbrella issue.
+introduction, with Chapter 4 as a pilot. The doc-notes waited behind it. Their plan,
+[PLAN-english-doc-notes.md](PLAN-english-doc-notes.md), was written on 2026-12-22, once the
+introduction was finished, and their translation starts when Ben approves it. MAM-basics#256 is
+their umbrella issue.

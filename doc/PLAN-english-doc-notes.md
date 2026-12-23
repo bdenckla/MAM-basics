@@ -1,0 +1,445 @@
+# Plan: translate MAM's doc-notes into English
+
+State: live. Written by Claude (Opus 5.6) on 2026-12-22. Its execution awaits Ben's approval.
+
+Ben asked for this plan on 2026-12-22:
+
+> Please start a session to write the doc-notes translation plan.
+
+Nothing in it is to be carried out until he says so, which is decision 347-7 below. Its umbrella
+issue is MAM-basics#256.
+
+## What the plan proposes
+
+1. **The English is data,** one JSON file for each file of MAM-parsed plus. Each entry has a verse,
+   a doc-part's Hebrew and its English. The Hebrew itself ties the English to its doc-part. So when
+   a refresh from Wikisource changes a doc-part, its old English no longer applies, and the doc-part
+   is listed as behind.
+2. **MAM-with-engdoc is the first use of that data:** MAM-with-doc's pages, with the same file names
+   and anchors, with the doc-notes in English.
+3. **Ruth is the pilot.** Then the phrases that recur throughout MAM are translated once for all the
+   books. Then five sessions work at once, each with its own books.
+4. **The size is about half of the introduction's,** and the use of Ben's weekly allowance about
+   10%.
+
+A **doc-note** is one note of MAM's, on one target in one verse. A **doc-part** is one of the parts
+that the `ש` template separates in it. The plan translates doc-parts.
+
+## What is decided already
+
+[english-translation-decisions.md](english-translation-decisions.md) has Ben's words and the
+details. This plan reopens none of it:
+
+- **Terms:** technical terms stay in unpointed Hebrew, with a transliteration on hover.
+- **Sigla:** letters and abbreviations stay in Hebrew, with an English explanation on hover. Whole
+  words are translated: דפוסים is "the printed tradition".
+- **Abbreviations and references:** gershayim are true gershayim. A reference to a verse is
+  abbreviated where the Hebrew abbreviates it, and as much.
+- **The Accordance English** of October 2023 is a private check only. Every doc-part is drafted
+  afresh, and none of the older English is published.
+- **The English is data first,** and MAM-with-engdoc is its first use. Ben, 2026-12-22:
+
+  > Also in case it is not mentioned somewhere, in addition to translating the doc-notes "abstractly", i.e. translations ending up in a JSON sidecar or similar, I would like a "MAM-with-engdoc" edition to be the first use of these translations. The idea is that it is just like MAM-with-doc but its doc-notes are in English.
+
+- **The introduction came first.** It has been finished since 2026-12-22, so its tables of terms and
+  sigla and its wording are there to use.
+
+## Open decisions
+
+Ben has not answered these. The plan is written for the recommended answer to each, and the last
+column says what another answer would change.
+
+| Number | Question | Recommendation | What another answer changes |
+|---|---|---|---|
+| 347-1 | Does Ben look at Ruth before the other books are drafted? | Yes | Phases 2 and 3 start without waiting |
+| 347-2 | Does the English keep the notes' notation, as in “{ל} = Y” and the signs ? and !? | Keep it | “The English of an entry”, and Phase 1's constructs |
+| 347-3 | What does the edition show where there is no English? | A book's page appears when the book is finished. After that, a doc-part that has changed shows its new Hebrew, marked | “The edition” |
+| 347-4 | What does the English have where a note's Hebrew has a mistake? | The correction, with a note on hover, as 328-9 B has it for the introduction | “Mistakes in the Hebrew” |
+| 347-5 | When is the English offered to others as a data product? | When every book is finished | Phase 4's step 4 moves to Phase 1 |
+| 347-6 | What are the edition's address and name? | `MAM-with-engdoc`, titled "MAM with English doc-notes" | The names in “The edition” |
+| 347-7 | May the work start? | Yes, with Phase 1 | Nothing starts |
+
+347-2 is the first of the two choices of session 341's that
+[english-translation-decisions.md](english-translation-decisions.md) lists as not ruled on. The
+second one, on a page's own prose that reports what a note says, does not affect this plan.
+
+## The work, measured
+
+These are dated figures, measured on 2026-12-22 at commit `b87b303b`, by rendering every book as
+MAM-with-doc does. The `check` command of Phase 1 will print the counts of the day.
+
+**Totals.** MAM-with-doc shows 4,011 doc-notes with 7,361 doc-parts, one of them empty. Of the
+doc-parts, 146 are not in MAM's data: the edition makes them itself from trivial ketiv/qere
+templates, as in `קרי=אׇֽהֳלוֹ֙ (מקור=ל-קרי)`. That leaves 7,214 doc-parts to translate. A doc-part
+has a median of 4 words; one in ten has 15 or more, and the longest has 187.
+
+| Books | Doc-parts |
+|---|---|
+| Genesis 886, Exodus 578, Leviticus 338, Numbers 513, Deuteronomy 805 | 3,120 |
+| Joshua 76, Judges 59, Samuel 203, Kings 252 | 590 |
+| Isaiah 133, Jeremiah 208, Ezekiel 175, the Twelve 281 | 797 |
+| Psalms 795, Proverbs 124, Job 165 | 1,084 |
+| Song of Songs 130, Ruth 113, Lamentations 85, Ecclesiastes 159, Esther 137 | 624 |
+| Daniel 543, Ezra 192, Nehemiah 232, Chronicles 179 | 1,146 |
+
+**Repetition.** The doc-parts have 5,395 distinct texts. Once each pointed quotation counts as one
+slot, they have 3,745 distinct patterns, such as `=א (אין געיה)` and `ל=… (געיה)`:
+
+- 195 patterns occur three times or more. They cover 3,612 doc-parts, about half, with only 906
+  words to translate.
+- The other 3,549 patterns have about 43,000 words, sigla included. They are the real work.
+
+**Kinds of doc-part.** About 6,000 of the 7,360 say what one or more sources have, with an equals
+sign. The other 1,360 or so are prose: remarks of Breuer's or the transcriber's, references, and
+discussions of a rule or of a doubtful mark.
+
+**Markup** is rare: 37 links, 34 large letters, 6 small letters, 19 passages in bold and one in
+gray.
+
+**Sigla and terms.** `py/mam_intro/sigla.py` has 42 of the sigla in use, with some 11,900 uses. It
+lacks about 40 forms with some 600 uses:
+
+- St. Petersburg and Vatican manuscripts given by shelf mark, such as `פטרבורג-EVR-II-B-8` and
+  `ותיקן-448`;
+- `ה`, `ל-גדולות`, `ל-קטנות`, and `כתיב` or `קרי` joined to a siglum that has no such entry yet;
+- words joined to a siglum, such as `שיטת-א` and `מסורות-א`.
+
+[sigil-decoding.md](sigil-decoding.md) explains most of them. Of the 104 terms of
+`py/mam_intro/terms.py`, 82 occur in the doc-notes. The drafting will show which terms it lacks.
+
+**English that exists.** The repository has English of 45 distinct doc-parts, which between them
+occur 393 times. Four of Ruth's 80 distinct doc-parts are among them.
+
+**The Accordance Hebrew** of October 2023 compares with today's as follows: 38% of today's doc-parts
+have the same Hebrew at the same verse, 18% nearly the same, 22% something like it, and 22% nothing.
+So the check has something to say about some three quarters of the doc-parts.
+
+**Change.** Between 2026-09-10 and 2026-12-21 about 130 doc-parts on MAM-with-doc's book pages
+changed, some 2% of them. Upkeep will be about ten doc-parts a week.
+
+## The data
+
+### Files and entries
+
+`in/doc-notes-en/` has one JSON file for each file of `MAM-parsed/plus/`, under the same name, as
+`Sheva-dagesh-sidecar/` does. A file has `schema` and `book39s`, one item for each of that file's
+books in its order. Each item has:
+
+- `book`, the MAM 39-book identifier, such as `Ruth`;
+- `finished`, the date on which every doc-part of the book had English, or null;
+- `entries`, one on each line, in the order of MAM's verses.
+
+An entry of the first verse of Ruth that has a doc-note looks like this:
+
+```json
+{"cv": "1:2", "he": "א=געיה ימנית (!) אבל במג״ה בשמאל", "en": "{א} = a $gaya on the right ({!}), but in {מג״ה} on the left"}
+```
+
+- `cv` is the chapter and verse as MAM numbers them.
+- `he` is the doc-part's Hebrew as MAM-with-doc shows it, as plain text in MAM's order of marks. Its
+  rare markup is written in the same constructs as in the English, so that a changed link or a
+  letter that is no longer large counts as a change too.
+- `en` is the English, in the constructs of `py/mb_misc/doc_note_english.py`.
+- `why`, which few entries have, gives the reason for an exception to one of the checks below.
+
+The files hold the doc-parts of MAM's `נוסח` templates and the 32 notes on scroll differences that
+MAM-with-doc shows as doc-notes. The 146 that the edition makes itself get their English from code,
+beside the code that makes their Hebrew.
+
+### How the English is tied to its doc-part
+
+A doc-part finds its English by its verse and its exact Hebrew. If two doc-parts of one verse have
+the same Hebrew, one entry serves both.
+
+When a refresh changes a doc-part's Hebrew, no entry matches it any more. The generator then lists
+it as **behind**: the verse, the Hebrew now, and beside it the entry of that verse that no doc-part
+uses any more, which is as a rule the old Hebrew and its English. The list is a tracked file,
+`out/doc-notes-en-behind.json`, so each refresh's diff shows exactly which English to revise. For a
+book that is not finished, the list has only a count.
+
+This needs no hash, fingerprint or stored position, which `AGENTS.md` rules out for a product
+derived from MAM's text. Two other ways were considered:
+
+- **Verse and position in the verse as the key.** A doc-part added before another would shift every
+  later one, and English could stand beside the wrong Hebrew without a sign of it.
+- **One entry for each distinct text or pattern, for all of MAM.** That has fewer entries, but
+  nobody could read a book's English in order, and a changed doc-part would not show which old
+  English it replaces. Patterns are used for drafting instead: see `fill` below.
+
+### The English of an entry
+
+`doc_note_english.py` has the constructs now in use: `$gaya` for a term, `{ל}`, `{ש1?}` and `{!}`
+for sigla and signs, `{h:…}` for other unpointed Hebrew, `{q:…}` for a quotation with something else
+in it, a bare pointed word, and `''…''` for italics. Phase 1 adds links, bold, and large and small
+letters.
+
+The English keeps the notes' notation (347-2): `X = Y` says that source X has Y, the signs ? and !
+stay beside their siglum with a hover each, and a doc-part that opens with an equals sign opens with
+"MAM = ".
+
+`in/doc-notes-en/README.md` documents the format, the constructs, and the settled English of
+whatever recurs. It starts from what the introduction and the existing English of single doc-notes
+settled.
+
+### Mistakes in the Hebrew
+
+Where a doc-part has a mistake of substance, such as a wrong verse, the English has the correction,
+with a note on hover that says what the Hebrew has (347-4). `in/mam-intro-edition/README.md`,
+“Corrections”, has the construct. When Avi corrects the Hebrew, the entry falls behind, so the note
+comes out when that doc-part is next brought up to date.
+
+Each session files one issue in MAM-basics for its books, as the introduction's sessions did. The
+issue is unassigned, opens "Drafted by a Claude session on <date>.", and mentions Avi with no at
+sign. Ben edits it and assigns Avi, which is his approval. Load the `github-issues` skill first.
+What a session knows only from memory goes in as a question.
+
+### Checks on the data
+
+`check` makes these, and `py/tests/test_doc_notes_en.py` runs it:
+
+1. Each English text parses, each of its terms and sigla is in the shared tables, and no term stands
+   in transliteration.
+2. Each siglum with its signs, and each quoted Hebrew word, is in the Hebrew. `doc_note_english.py`
+   checks this now.
+3. New: each siglum with its signs, and each pointed word of the Hebrew, is in the English, as many
+   times. This finds what a draft left out.
+4. New: each source that the Hebrew names in a whole word, such as דפוסים, קורן or ברויאר, has its
+   English name in the English, from one table of those names.
+5. New: the references to verses agree, compared through `py/mam_intro/verse_refs.py`.
+6. The same Hebrew has the same English everywhere.
+7. The file is in its canonical form: the order of verses, one entry on a line, the Hebrew in MAM's
+   order of marks, and the Latin letters precomposed.
+
+An entry with a `why` is exempt from check 3, 4, 5 or 6, whichever its reason names. A doc-part that
+is behind is not a failure: the list shows it.
+
+## The edition
+
+**The generator** is `py/main_mam_with_engdoc.py`. It calls `render_book` in
+`py/mwd/mwd_write_book.py`, which already serves the near-Aleppo edition as well as MAM-with-doc,
+with a new argument that gives a doc-part's English. Any other argument stays as MAM-with-doc has
+it. So the two editions cannot drift apart in anything but the doc-notes. MAM-with-doc's own pages
+do not change, and a diff in them is a finding.
+
+**The pages** go in `gh-pages/MAM-with-engdoc/` (347-6):
+
+- They have MAM-with-doc's file names and anchors, so that an address in either edition gives the
+  address in the other. The limit that sends long doc-notes to a book's page of big docs is still
+  measured on the Hebrew, for the same reason.
+- The verse column stays as it is. The column of doc-notes runs from left to right, in English. Each
+  doc-note opens with its lemma, in Taamey D, and links to the same place in MAM-with-doc, for its
+  Hebrew.
+- Each page opens with the introduction's caveat: "AI-generated English translation. The translation
+  awaits human review." The index has a short key to the notation, and a link to
+  `sigil-decoding.html`.
+
+**Where there is no English** (347-3): a book's page appears when the book is finished. Until then,
+the index sends the reader to MAM-with-doc for that book. On a finished book's page, a doc-part that
+is behind shows its new Hebrew, with a mark that says its English is not up to date.
+
+**In the repository:**
+
+- `py/main_0_mega.py` gets a step right after `mam-with-doc`, and `py/product_scopes.py` gets the
+  entry point in `_GENERATOR_ENTRY_POINTS`. The pages need no entry of their own there, since all of
+  `gh-pages/` is in the published tier.
+- The site's index links to the edition beside MAM-with-doc, through `py/author_site/site_data.py`.
+- `DATA-LICENSES.md` gets a row for the data and a row for the pages. Both derive from MAM and take
+  its CC-BY-SA 4.0 terms.
+- The pages will add about as much to the repository as MAM-with-doc's own, 11 MB.
+
+## Phases
+
+Each phase ends pushed, with its checks passed and its results recorded here in this plan's State
+line and below the phase's heading.
+
+### Phase 1: the tools and Ruth
+
+One session.
+
+1. Add the missing sigla to `py/mam_intro/sigla.py`, each with both hovers, from `sigil-decoding.md`
+   and the introduction's appendices. Add the table of whole-word sources, and one for the words
+   that join a siglum. Leave a siglum that `sigil-decoding.md` does not explain out of the table,
+   and list it for Ben.
+2. Extend `doc_note_english.py` with links, bold, and large and small letters.
+3. Write the package `py/doc_notes_en/` and its entry point `py/main_doc_notes_en.py`, with four
+   subcommands:
+   - `check`, described above;
+   - `sheet <book>`, which writes a facing sheet to `.novc/`, with each doc-note's verse, lemma,
+     Hebrew and English;
+   - `fill`, which gives English to each doc-part whose pattern already has English, with that
+     doc-part's own quotations in its slots. A filled entry is an ordinary entry and passes the same
+     checks;
+   - `finish <book>`, which records the date, and refuses while a doc-part has no English.
+4. Move the existing English of single doc-notes into the data, checked again against its Hebrew.
+   Then have the pages that show it take it from there: `py/foi/dexi_stress_meteg_translations.py`,
+   `in/near-aleppo/qere-without-ketiv-mam-notes-en.json`, the `py/near_aleppo/` and `py/accgram/`
+   modules that [english-translation-decisions.md](english-translation-decisions.md) lists. So each
+   doc-part is translated once. The pages' English should not change; explain any that does. The
+   hand-written page and the audit's two JSON files on that list keep their own copies, compared
+   with the data once.
+5. Translate Ruth, 113 doc-parts, as “How a batch is worked” says.
+6. Write the generator, and publish Ruth's page and the index to `gh-pages/`.
+7. Push. Give Codex its line, as “Codex's review” says, and give Ben Ruth's page for 347-1: a
+   `file:///` link, or the site's address if he has asked for a Pages dispatch.
+
+### Phase 2: the phrases that recur
+
+The same session, once Ben has looked at Ruth and his changes are applied to it.
+
+1. Translate the 195 patterns that occur three times or more.
+2. Run `fill`. About half of all the doc-parts then have English.
+3. Give Codex the list of the patterns by themselves, before Phase 3 if it can be: a mistake in one
+   of them would repeat in many places.
+
+### Phase 3: five batches at once
+
+Five sessions, each with a clone of its own, which it keeps until its batch is finished. One session
+writes a book's file. The words counted are those of the patterns that occur once or twice, sigla
+included.
+
+| Batch | Books | Doc-parts | Words left |
+|---|---|---|---|
+| 1 | Genesis, Exodus | 1,464 | 9,000 |
+| 2 | Leviticus, Numbers | 851 | 6,400 |
+| 3 | Deuteronomy, Joshua, Judges, Samuel, Kings | 1,395 | 9,200 |
+| 4 | Isaiah, Jeremiah, Ezekiel, the Twelve, Psalms, Proverbs | 1,716 | 8,400 |
+| 5 | Job, the Megillot except Ruth, Daniel, Ezra, Nehemiah, Chronicles | 1,822 | 9,800 |
+
+If fewer clones are free, take the batches in the order 1, 4, 5, 3, 2. Within a batch a session
+finishes its short books first, so that Ben and Codex can look at finished pages early.
+
+The sessions share the tables of sigla, terms and names, and the README's settled wording. Each adds
+what its books need, commits the addition by itself and merges `origin/main` often. When two
+sessions word one thing differently, the wording on `origin/main` first stands until Phase 4.
+
+### Phase 4: the whole
+
+One session.
+
+1. Run `check` on all of MAM. Make the wording agree where the five batches differ, and list for Ben
+   what was changed.
+2. Add the edition to the index of the site, and remove the text about unfinished books from the
+   edition's own index.
+3. Add the upkeep step to the `mam-wikisource-refresh` skill, under “Complete the dependent
+   refresh”, with Ben's approval of its text: after each refresh, revise the English of what the
+   list shows as behind, about ten doc-parts a week.
+4. If 347-5 is answered as recommended, move the data to a product folder at the top level, with its
+   README and license, a row in `DATA-LICENSES.md` and an entry in `_PRODUCT_DIR_NAMES`. Ship the
+   tables of terms and sigla with it as JSON, so that another program can make the hovers.
+5. Bring [english-translation-decisions.md](english-translation-decisions.md) up to date, and record
+   the end of the plan in its State line.
+
+## How a batch is worked
+
+This is how the introduction's chapters were worked, with the check against the Accordance English
+added.
+
+1. **Runs.** A session divides its books into runs of about 2,500 words.
+2. **Draft.** One sub-agent drafts a run from its sheet, the decisions file, the README and the
+   shared tables. It keeps the session's model, since this is judgment. It writes a pointed
+   quotation as a slot, which a script fills from the Hebrew. A model that types a pointed word
+   itself puts the marks in another order, and check 2 then fails, as it did in this plan's trial.
+3. **Proofread.** A second sub-agent, which has not seen the first one's account, compares the
+   English with the Hebrew, doc-part by doc-part, and lists what is missing, added or wrong.
+4. **Compare with the Accordance English.** A script pairs each new draft with the older English at
+   its verse, by the likeness of their Hebrew. A third sub-agent lists where the two disagree in
+   substance, and the Hebrew decides. The script, the pairs and the list stay in `.novc/`. Nothing
+   of the older English goes into a tracked file, a commit message, an issue or a page. The source
+   is the archived private repository `bdenckla/MAM-for-Acc`, read with `gh`.
+5. **Integrate.** Only the session itself changes tracked files. It settles the wording that recurs,
+   runs `check` and regenerates the edition.
+6. **Finish.** When a book has all its English, run `finish`, regenerate, read the page's diff, and
+   push.
+
+The Aleppo Codex and the other manuscripts are not consulted. The English says what a doc-note says,
+and claims nothing of its own about a manuscript.
+
+## Codex's review
+
+Ben passes finished batches to Codex himself, as he did for the introduction. After a push that
+finishes a book or a group of books, the session puts this line in its final message and sends it to
+the commander:
+
+`Ready for Codex review: <books>. English and Hebrew: <link to the file at the pushed commit>.`
+
+Each entry has its Hebrew beside its English, so the file itself is what Codex reviews. No session
+waits for the review. If a later push changes a batch in substance, the next handoff says so in a
+line that begins `Changed since it was handed to Codex:`. Findings go to the session that has the
+batch, or to a fresh one, and a finding about a recurring pattern is applied everywhere with `fill`.
+
+## Size and cost
+
+| Phase | Sessions | Share of one week's allowance |
+|---|---|---|
+| 1. Tools and Ruth | 1 | 2% to 3% |
+| 2. Recurring phrases | the same one | under 1% |
+| 3. Five batches | 5 at once | 5% to 9% |
+| 4. The whole | 1 | 1% |
+| All | | about 10%, and between 8% and 14% |
+
+**What this rests on.** On 2026-12-22 Claude translated MAM's introduction, about 91,000 Hebrew
+words, with its generator, its pages and its proofreading. The use recorded in those sessions'
+transcripts, set against the weekly gauge of the same day, comes to about 12% of a week's allowance.
+The doc-notes have about 44,000 words to translate once each pattern is counted once, so 6% at the
+introduction's rate. The estimate is higher because the doc-notes also need the comparison with the
+Accordance English, tools of their own, and more care for each word: a doc-part is short and dense
+with sigla. Codex's review draws on Codex's own allowance and is not counted.
+
+**Time.** The introduction's chapters were worked at once and took an afternoon and part of an
+evening. The five batches should take about as long.
+
+## For the executor
+
+**Repositories.** The work is in MAM-basics alone. It reads the private MAM-for-Acc with `gh`. The
+commander, the session that coordinates Claude's clones, places each session and names its clone.
+Each session has a full clone, commits on `main` and pushes it normally. It integrates its own work.
+
+**Before the first edit:**
+
+1. Ben has approved the execution, and this plan records his words and his answers to 347-1 to
+   347-7.
+2. `b87b303b` is an ancestor of `HEAD`, the clone is clean and level with `origin/main`, and its
+   `.venv` exists.
+3. Read `AGENTS.md`, all of `english-translation-decisions.md`, `in/mam-intro-edition/README.md`,
+   the docstrings of `py/mb_misc/doc_note_english.py`, `py/mam_intro/terms.py` and
+   `py/mam_intro/sigla.py`, and `sigil-decoding.md`.
+4. Load the `hebrew-prose` skill with its `references/mam-basics.md`. For this translation, Ben's
+   "word" for תיבה stands in place of the skill's rule to name the unit.
+
+**Checks.** Under [review-trial.md](review-trial.md), focused checks by day and the broad ones at
+night. From the clone's root:
+
+```powershell
+./.venv/Scripts/python.exe py/main_doc_notes_en.py check
+```
+
+```powershell
+./.venv/Scripts/python.exe py/main_mam_with_engdoc.py
+```
+
+```powershell
+./.venv/Scripts/python.exe py/main_test.py -q -k "doc_notes_en or transliterations or prose or mark_order or h_dot_below or tracked_filenames or product_scopes or mega_coverage or entry_point or site_links or site_index or mam_intro_edition"
+```
+
+A change to `render_book` or to the shared tables also needs `py/main_mam_with_doc.py`, the
+introduction's `py/main_authored.py gen-mam-intro` and the near-Aleppo edition run, with no change
+in their output that is not explained. Then Black on changed Python and `git diff --check`. The last
+commit of a push says what was skipped and why.
+
+**Expected to stay unchanged:** `gh-pages/MAM-with-doc/`, `MAM-parsed/`, every other product, and
+the introduction's pages, except where a new siglum gets its hover there.
+
+**Commits** are small: tables, tools, each book's data with its page, and this plan's record. A
+message quotes Ben's words where they govern the change.
+
+**Outward acts:** pushes to MAM-basics' `main`, and the issues for Avi described above. The site
+shows a push only after a Pages dispatch, which waits for Ben's word. The plan needs no request to
+Wikisource and no change to MAM-basics#256.
+
+## Not in this plan
+
+- The doc-notes in the Kindle and paper editions, which
+  [PLAN-kindle-and-paper-editions.md](PLAN-kindle-and-paper-editions.md) covers.
+- Hebrew hovers for the sigla in MAM-with-doc itself. The shared table will have their text, so
+  adding them later is a small step.
+- The pages that report what a doc-note says in their own prose.
