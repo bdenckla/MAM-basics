@@ -64,7 +64,7 @@ _ENGLISH_BOOKS = {
 }
 # Words of the notes' own prose that have a point, to tell them from another word.
 _POINTED_PROSE = frozenset(
-    "אמֹר נִצבים נשֹא קֹהלת עֹבדיה הוסיפהּ והשמיטהּ צֵרי הצֵרי בצֵרי שווּאה".split()
+    "אמֹר נִצבים נשֹא קֹהלת עֹבדיה הוסיפהּ והשמיטהּ צֵרי הצֵרי בצֵרי שווּאה שֵם".split()
 )
 
 
