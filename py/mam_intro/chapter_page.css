@@ -57,6 +57,10 @@ table.he-en td { overflow-wrap: break-word; }
 .indent-3, .indent-4 { width: 0; }
 .ltr-quotation { display: block; text-align: start; margin: 0.4em 1.5em; }
 .image-caption { border: 1px solid light-dark(#ccc, #555); padding: 0.4em 0.6em; }
+/* What only the English has: words in brackets, or an image over its caption. */
+.added { color: light-dark(#666, #aaa); }
+.added-image { display: block; margin: 0.6em 0; }
+.added-image > * { display: block; }
 tr[id] { scroll-margin-top: 2.8em; }
 /* Pointed Hebrew in the source's bold prose keeps its own weight, for the same reason. */
 :is(b, th, h4) *[lang="hbo"] { font-weight: normal; }

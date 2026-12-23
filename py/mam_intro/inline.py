@@ -18,7 +18,7 @@ from mwparserfromhell import nodes
 
 from mam_intro import gershayim, markup, sigla, terms, verse_refs
 from mb_author import author
-from mb_cmn import he_wikisource_url, shrink, site_links, url_percent
+from mb_cmn import he_wikisource_url, paths, shrink, site_links, url_percent
 from mb_misc import mb_html
 
 # The folder of the edition's pages on the site.
@@ -175,6 +175,7 @@ class Renderer:
         self.terms = set()
         self.sigla = set()
         self.has_corrections = False
+        self.has_additions = False
 
     def text(self, prepared):
         """A prepared text as a list of strings and elements."""
@@ -338,11 +339,29 @@ class Renderer:
                 lambda contents: _explained(contents, explanation),
                 self._code(given["1"], in_note),
             )
+        if name == "added" and len(node.params) == 1:
+            # The whole parameter, since an address in it may have an equals sign.
+            contents = self._addition(str(node.params[0]))
+            return [_added([f"[{_ADDED}: ", *contents, "]"])]
+        if name == "added image" and set(given) == {"1", "2", "3"}:
+            src = _image_on_site(_only_text(given["1"]))
+            image = mb_html.img({"src": src, "alt": _only_text(given["2"])})
+            caption = _added([f"{_ADDED}: ", *self._addition(str(given["3"]))])
+            return [mb_html.span([image, caption], {"class": "added-image"})]
         raise InlineError(f"unexpected template: {node}")
+
+    def _addition(self, wikitext):
+        """The text of something that only the English has."""
+        self.has_additions = True
+        # A footnote in it would have none beside it in the Hebrew, so it raises.
+        contents = _stripped(self._code(mwparserfromhell.parse(wikitext), in_note=True))
+        if not contents:
+            raise InlineError("an addition with nothing in it")
+        return contents
 
     def _note(self, name, contents, in_note):
         if in_note:
-            raise InlineError(f"a note within a note: {contents}")
+            raise InlineError(f"a note within a note or an addition: {contents}")
         if contents is None:
             if name is None:
                 raise InlineError("a reference to a note with neither name nor text")
@@ -530,6 +549,34 @@ def _set_off_callout(parts):
 def _explained(contents, explanation):
     """contents with an explanation that a pointer over them shows."""
     return mb_html.abbr(contents, {"class": "explained", "title": explanation})
+
+
+_ADDED = "Added in translation"
+
+
+def _added(contents):
+    """Words that only the English has, which run left to right even within Hebrew."""
+    return mb_html.span(contents, {"class": "added", "dir": "ltr"})
+
+
+def _only_text(code):
+    """The text of a part that can have no markup, such as an image's alt text."""
+    text = gershayim.true_in(str(code).replace(markup.EQUALS, "=")).strip()
+    has_markup = not all(isinstance(x, nodes.Text) for x in code.nodes)
+    if not text or has_markup or _LEFTOVER_RE.search(text) or _TERM_RE.search(text):
+        raise InlineError(f"nothing, or markup, where plain text must stand: {text!r}")
+    return text
+
+
+def _image_on_site(target):
+    """The address, from the edition's folder, of an image by its path below gh-pages/."""
+    root = paths.gh_pages_dir().resolve()
+    href = site_links.site_href_from_folder(SITE_FOLDER, target)
+    # A path resolves to the letters' true case, which the published site needs.
+    path = (root / target).resolve()
+    if not path.is_file() or path.relative_to(root).as_posix() != target:
+        raise InlineError(f"no such image below gh-pages/: {target!r}")
+    return url_percent.pct_path_component(href, safe="/")
 
 
 def _emended(given):
