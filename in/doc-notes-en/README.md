@@ -223,7 +223,7 @@ order.
 | `הערת קרי` | a $qere note |
 | `המהדורה הדיגיטלית` | the digital edition |
 | `(מרכא בתיבת תביר)` / `(מרכא בטעם תביר)` | ($merkha in a word with $tevir) / ($merkha with the accent $tevir) |
-| `(בי״ת רפה)` / `סימן רפה` | (the {h:ב} $rafeh [soft]) / a $rafeh sign. Don't write “with $rafeh” for the first, since a note may go on to say who has the sign |
+| `(בי״ת רפה)` / `סימן רפה` | (the {h:ב} $rafeh [soft]) / a $rafeh sign. For a letter that takes no $dagesh, such as {h:א}, the gloss is [silent]. Don’t write “with $rafeh” for the first, since a note may go on to say who has the sign |
 | `המוטעמת בטעם טפחא` | when accented with $tipexa |
 | `כמעט ואין געיה` / `דגש מיותר` | almost no $gaya / a superfluous $dagesh |
 | `(בשתי נקודות לזקף קטן)` / `(בנקודה אחת לרביע)` | (with two dots, for $zaqef_qatan) / (with one dot, for $revia) |
@@ -247,6 +247,31 @@ order.
 | `רד״ק`, `בשרשים` | Radak, in the ''Shorashim'' |
 | `התבלט`, `יושם לב`, `יש לשים לב` | stood out, note that, it should be noted |
 | `X ‖ Y` | `{q:@1 ‖ @2}`, with a no-break space before ‖ as in the Hebrew |
+| `=ראו ברויאר, …`, `=לגבי ההקפה ראו…` (an opening equals sign before a sentence, which equates nothing) | See Breuer, …: leave the sign out, with the why `check 3: the opening equals sign stands before a sentence and equates nothing` |
+| `כשיטתו` / `כמנהגו`, `כדרכו` / `בניגוד לשיטתו` | in keeping with its (Breuer’s: his) method / as is its practice / contrary to its method |
+| `מקום ה"עולה"` / `סימן העולה` / `קו מיותר של דחי` | the place of the $oleh / the $oleh mark / a superfluous $dexi stroke. No quotation marks around an accent’s name |
+| `תחום שלטונו של` / `לחלק` / `הצלע השנייה` | the domain of / to divide / the second part [of the verse] |
+| `ע' הפועל` / `בניין פועל` | the second root letter / the {h:פועל} stem |
+| `בכמה דפוסים כגון` | in several editions of the printed tradition, such as |
+| `לפסק`, `פיסוק` | to make a break, the break |
+| `הערת קרי מפורשת` / `אין הערת קרי` | an explicit $qere note / no $qere note |
+| `במג״ה בדפוס` | the printed {מג״ה} |
+| `ואולי נפלה טעות` | and perhaps this is a mistake |
+| `וברויאר תיקן בלי להעיר` | and Breuer corrected it without remarking on it |
+| `(מקום הטעם)` / `(מקום העולה)` | (the place of the accent) / (the place of the $oleh) |
+| `מכאן ואילך חסר בכתר` / `קיים מכאן ואילך` | From here on [the text] is missing from the Aleppo Codex / is extant from here on |
+| `יסוד הנוסח` | the basis of the text |
+| `אינו מובהק`, `לא באופן מובהק` | is not distinct, not distinctly |
+| `לפי צבעה` / `הצילום באיכות גבוהה` | judging by its color / the high-quality photograph |
+| `המסרן התחרט` / `ניסיון מחיקה` / `רושם קלוש` | the Masorete had second thoughts / an attempt at erasure / a faint trace |
+| `שם פועל` / `שם על משקל` | an infinitive / a noun on the pattern of |
+| `במילון של דוידזון` | in Davidson’s lexicon |
+| `במידע על מהדורה זו, פרק שני` | in the information on this edition [MAM], chapter 2 |
+| `ייבין, כתר` / `ייבין, מסורה` | Yeivin, ''The Aleppo Codex'' / Yeivin, ''The Biblical Masorah'' |
+| `משפטי הטעמים` / `מכלול` | ''Mishpetei ha-Teʿamim'' / ''Mikhlol'' |
+| `כ״ף סופית`, where no quoted word has the letter ך | the final letter {h:כ} |
+| `לעיל פסוק י"א` / `להלן פסוק ח׳` | above, verse 11 / below, verse 8 |
+| `אינה מובנת כלל` | is not understood at all |
 
 ## How a book is worked
 

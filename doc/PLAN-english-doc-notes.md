@@ -409,6 +409,7 @@ was not attached to the session, so no book but Ruth has had the comparison with
 | Batch | Books | State |
 |---|---|---|
 | 1 | Genesis, Exodus | All but five doc-parts, on 2026-12-23. The five have sigla that nobody has explained: Genesis 17:20, 43:28 and 45:14, and Exodus 8:21 and 36:21 |
+| 4 | Isaiah, Jeremiah, Ezekiel, the Twelve, Psalms, Proverbs | All finished, on 2026-12-23 |
 
 Exodus 36:21 has a siglum that Phase 1's list did not have, ט.
 

@@ -69,20 +69,20 @@
     },
     {
       "book": "Isaiah",
-      "finished": null,
-      "without_english": 51,
+      "finished": "2026-12-23",
+      "behind": [],
       "unused_elsewhere": []
     },
     {
       "book": "Jeremiah",
-      "finished": null,
-      "without_english": 67,
+      "finished": "2026-12-23",
+      "behind": [],
       "unused_elsewhere": []
     },
     {
       "book": "Ezekiel",
-      "finished": null,
-      "without_english": 66,
+      "finished": "2026-12-23",
+      "behind": [],
       "unused_elsewhere": []
     },
     {
@@ -232,7 +232,7 @@
     {
       "book": "2Chronicles",
       "finished": null,
-      "without_english": 32,
+      "without_english": 31,
       "unused_elsewhere": []
     }
   ]
