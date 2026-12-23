@@ -33,20 +33,20 @@
     },
     {
       "book": "Joshua",
-      "finished": null,
-      "without_english": 38,
+      "finished": "2026-12-23",
+      "behind": [],
       "unused_elsewhere": []
     },
     {
       "book": "Judges",
-      "finished": null,
-      "without_english": 26,
+      "finished": "2026-12-23",
+      "behind": [],
       "unused_elsewhere": []
     },
     {
       "book": "1Samuel",
-      "finished": null,
-      "without_english": 47,
+      "finished": "2026-12-23",
+      "behind": [],
       "unused_elsewhere": []
     },
     {
