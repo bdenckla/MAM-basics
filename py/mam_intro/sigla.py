@@ -192,6 +192,8 @@ EXPANSIONS = {**_LETTER_SIGLA, **_ABBREVIATIONS}
 # since each of its letters is looked for in the introduction's text, where a ה is only a letter.
 _DOC_NOTE_SIGLA = {
     "ה": _ABBREVIATIONS["כתי״ה"],
+    # Only at Psalms 18:46.  Elsewhere a ג by itself is a number.
+    "ג": _GASTER,
     "ל34": (
         "כתב־יד סנקט פטרבורג EVR II B 34 (כתובים)",
         "St. Petersburg EVR II B 34 (Writings)",

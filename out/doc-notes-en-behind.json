@@ -28,7 +28,7 @@
     {
       "book": "Deuter",
       "finished": null,
-      "without_english": 346,
+      "without_english": 345,
       "unused_elsewhere": []
     },
     {
@@ -58,7 +58,7 @@
     {
       "book": "1Kings",
       "finished": null,
-      "without_english": 33,
+      "without_english": 32,
       "unused_elsewhere": []
     },
     {
@@ -87,86 +87,86 @@
     },
     {
       "book": "Hosea",
-      "finished": null,
-      "without_english": 4,
+      "finished": "2026-12-23",
+      "behind": [],
       "unused_elsewhere": []
     },
     {
       "book": "Joel",
-      "finished": null,
-      "without_english": 1,
+      "finished": "2026-12-23",
+      "behind": [],
       "unused_elsewhere": []
     },
     {
       "book": "Amos",
-      "finished": null,
-      "without_english": 6,
+      "finished": "2026-12-23",
+      "behind": [],
       "unused_elsewhere": []
     },
     {
       "book": "Obadiah",
-      "finished": null,
-      "without_english": 10,
+      "finished": "2026-12-23",
+      "behind": [],
       "unused_elsewhere": []
     },
     {
       "book": "Jonah",
-      "finished": null,
-      "without_english": 7,
+      "finished": "2026-12-23",
+      "behind": [],
       "unused_elsewhere": []
     },
     {
       "book": "Micah",
-      "finished": null,
-      "without_english": 17,
+      "finished": "2026-12-23",
+      "behind": [],
       "unused_elsewhere": []
     },
     {
       "book": "Nahum",
-      "finished": null,
-      "without_english": 4,
+      "finished": "2026-12-23",
+      "behind": [],
       "unused_elsewhere": []
     },
     {
       "book": "Habakkuk",
-      "finished": null,
-      "without_english": 1,
+      "finished": "2026-12-23",
+      "behind": [],
       "unused_elsewhere": []
     },
     {
       "book": "Tsefaniah",
-      "finished": null,
-      "without_english": 6,
+      "finished": "2026-12-23",
+      "behind": [],
       "unused_elsewhere": []
     },
     {
       "book": "Haggai",
-      "finished": null,
-      "without_english": 3,
+      "finished": "2026-12-23",
+      "behind": [],
       "unused_elsewhere": []
     },
     {
       "book": "Zechariah",
-      "finished": null,
-      "without_english": 27,
+      "finished": "2026-12-23",
+      "behind": [],
       "unused_elsewhere": []
     },
     {
       "book": "Malachi",
-      "finished": null,
-      "without_english": 7,
+      "finished": "2026-12-23",
+      "behind": [],
       "unused_elsewhere": []
     },
     {
       "book": "Psalms",
-      "finished": null,
-      "without_english": 225,
+      "finished": "2026-12-23",
+      "behind": [],
       "unused_elsewhere": []
     },
     {
       "book": "Proverbs",
-      "finished": null,
-      "without_english": 50,
+      "finished": "2026-12-23",
+      "behind": [],
       "unused_elsewhere": []
     },
     {
@@ -196,7 +196,7 @@
     {
       "book": "Ecclesiastes",
       "finished": null,
-      "without_english": 53,
+      "without_english": 52,
       "unused_elsewhere": []
     },
     {

@@ -73,6 +73,7 @@
         {"cv": "9:2", "he": "הערת ברויאר", "en": "Breuer’s note"},
         {"cv": "9:2", "he": "קורן, ברויאר, סימנים, מכון ממרא", "en": "Koren, Breuer, the Simanim Tanakh, Mechon Mamre"},
         {"cv": "9:4", "he": "=ש1,ק-מ ובדפוסים וכן בקורן וברויאר ומג״ה", "en": "MAM = {ש1}, {ק-מ} and the printed tradition, and so in Koren, in Breuer and in {מג״ה}"},
+        {"cv": "9:7", "he": "=דפוסים וקורן", "en": "MAM = the printed tradition and Koren"},
         {"cv": "9:7", "he": "ל=וּֽשֲׁתֵ֥ה (חטף)", "en": "{ל} = וּֽשֲׁתֵ֥ה ($xataf)"},
         {"cv": "9:7", "he": "הערת ברויאר", "en": "Breuer’s note"},
         {"cv": "9:7", "he": "קורן, ברויאר, סימנים, מכון ממרא", "en": "Koren, Breuer, the Simanim Tanakh, Mechon Mamre"},
@@ -107,7 +108,7 @@
         {"cv": "12:13", "he": "הערת ברויאר", "en": "Breuer’s note"},
         {"cv": "12:13", "he": "קורן, ברויאר, סימנים, מכון ממרא", "en": "Koren, Breuer, the Simanim Tanakh, Mechon Mamre"},
         {"cv": "12:14", "he": "=ל,ש1,ק-מ,ב1 ובדפוסים (בטעם יתיב)", "en": "MAM = {ל}, {ש1}, {ק-מ}, {ב1} and the printed tradition (with the accent $yetiv)"},
-        {"cv": "12:14", "he": "=ראו בהערת הנוסח בסוף ישעיהו ס\"ו.", "en": "MAM = see the note on the text at the end of Isaiah 66."}
+        {"cv": "12:14", "he": "=ראו בהערת הנוסח בסוף ישעיהו ס\"ו.", "en": "See the note on the text at the end of Isaiah 66.", "why": "check 3: the opening equals sign stands before a sentence and equates nothing"}
       ]
     }
   ]

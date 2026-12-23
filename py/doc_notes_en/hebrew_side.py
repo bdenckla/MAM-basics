@@ -187,6 +187,9 @@ def _is_a_siglum(siglum, match, text):
         return True
     if _NOT_BEFORE_A_SIGLUM_RE.search(text[: match.start("letter")]):
         return False
+    if bare == "ג":
+        # It is a number, but at Psalms 18:46, which says what it has: ג(לאחר תיקון)=.
+        return text[match.end("letter") :][:1] in ("=", "(")
     # A quoted letter, or one in parentheses, is a letter or a number, unless signs follow it.
     around = text[: match.start("letter")][-1:] + text[match.end("letter") :][:1]
     return around not in ('""', "“”", "()")

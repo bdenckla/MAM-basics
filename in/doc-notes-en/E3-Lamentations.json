@@ -51,7 +51,7 @@
         {"cv": "4:15", "he": "ל,ש1=יוֹסִ֖יפוּ (כתיב מלא יו״ד)", "en": "{ל}, {ש1} = יוֹסִ֖יפוּ (full spelling, with a {h:י})"},
         {"cv": "5:19", "he": "ל=<לְדֹ֥ר וָדֽוֹר> (כתיב חסר וי״ו ומלא וי״ו)", "en": "{ל} = <לְדֹ֥ר וָדֽוֹר> (defective spelling, without a {h:ו}, and full, with a {h:ו})"},
         {"cv": "5:19", "he": "ק-מ!=<לְדֹ֥ר וָדֹֽר> (כתיב חסר וי״ו וחסר וי״ו)", "en": "{ק-מ!} = <לְדֹ֥ר וָדֹֽר> (defective spelling, without a {h:ו}, and defective, without a {h:ו})"},
-        {"cv": "5:22", "he": "=ראו בהערת הנוסח בסוף ישעיהו ס\"ו.", "en": "MAM = see the note on the text at the end of Isaiah 66."}
+        {"cv": "5:22", "he": "=ראו בהערת הנוסח בסוף ישעיהו ס\"ו.", "en": "See the note on the text at the end of Isaiah 66.", "why": "check 3: the opening equals sign stands before a sentence and equates nothing"}
       ]
     }
   ]
