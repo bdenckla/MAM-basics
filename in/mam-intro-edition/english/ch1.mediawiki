@@ -1,7 +1,7 @@
 {{chapter|Chapter 1. General introduction}}
 
 ==A short explanation of the edition==
-{{follows|id=short-explanation|revision=3106553|date=2026-12-13}}
+{{follows|id=short-explanation|revision=3108872|date=2026-12-17}}
 
 '''This edition of [[#תורה שבכתב או שבעל־פה: מהו "מִקְרָא"?|Miqra]] according to [[#בין סופרים לקוראים: מהי "מָסוֹרָה"?|the Masorah]] is meant to be:'''
 #'''an accurate digital edition, based on [[#כתר ארם צובה כבסיס לנוסח המסורה במהדורתנו|the Aleppo Codex]] and the manuscripts close to it''';

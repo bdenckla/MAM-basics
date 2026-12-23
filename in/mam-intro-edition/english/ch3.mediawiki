@@ -1,9 +1,9 @@
 {{chapter|Chapter 3. Establishing the text of the Torah}}
 
 ==A short explanation of how the text is established in the Torah==
-{{follows|id=short-explanation|revision=3108344|date=2026-12-14}}
+{{follows|id=short-explanation|revision=3108875|date=2026-12-17}}
 
-'''The text of the letters and the division into parashot in this edition were established according to the Torah scrolls. The spelling follows the Yemenite scrolls. Differences between the Torah scrolls of the various communities, and between the Torah scrolls and what we know (from testimonies) of the Aleppo Codex, are given in the [[#מסורת הסופרים בתורה: הערות מיוחדות|special notes]].'''
+'''The text of the letters and the division into parashot in this edition were established according to the Torah scrolls. The spelling follows the Yemenite scrolls. Differences between the Torah scrolls of the various communities, and between the Torah scrolls and what we know of the Aleppo Codex, are given in the [[#מסורת הסופרים בתורה: הערות מיוחדות|special notes]].'''
 
 '''The basis for the points, the accents and the $gaya marks is כתי"ל. On this basis, corrections and changes were made to bring its unusual places into agreement with the text of the Masorah according to the method of the Aleppo Codex. Where the Aleppo Codex is extant, or there are testimonies about it, the text is founded on it. After the text was established, some further light adjustments were made in keeping with [[ויקיטקסט:מבוא למקרא על פי המסורה/פרק ב|our edition’s design policy]].'''
 

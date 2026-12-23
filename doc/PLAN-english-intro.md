@@ -426,6 +426,12 @@ red: that the Twelve are the Minor Prophets, that Ezra includes Neḥemiah, and 
 ranges that the mgketer site gives for the torn leaf of Jeremiah 32. They are now in
 `gh-pages/aleppo/index.html`. That place was the choice of Ben's commander session, so Ben may choose another.
 
+Added 2026-12-23: Chapters 1 to 3 follow the Hebrew that Avi Kadish revised between 2026-12-17 and 2026-12-20. His
+revisions changed 18 of their sections: one in Chapter 1, 16 in the first half of Chapter 2 and one in Chapter 3. The
+English changed in 15 of the 18, and in each only where it no longer said what the Hebrew says. The slips that the
+work turned up in the new Hebrew, all of them in Chapter 2, are
+[MAM-basics#417](https://github.com/bdenckla/MAM-basics/issues/417), which a session filed, unassigned.
+
 On 2026-11-22 the site index listed all five under "Excerpts from the Introduction to MAM". The
 gray-maqaf English was already in this repository's first commit, `d86e5779`, a history-free snapshot of
 an earlier repository, so its first author cannot be read here. Both of the first two pages'
