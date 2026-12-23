@@ -161,16 +161,20 @@ The pages that show a single doc-note in English were all brought to the policy 
 translation checked against its Hebrew. `py/mb_misc/doc_note_english.py` renders that English. It
 takes the terms and the sigla from `py/mam_intro/terms.py` and `py/mam_intro/sigla.py`, and raises
 where the English has a siglum or a quoted Hebrew word that the note's Hebrew lacks. A new rendering
-of a doc-note goes through it. The renderings are in:
+of a doc-note goes through it.
 
-1. `py/foi/dexi_stress_meteg_translations.py`;
-2. `in/near-aleppo/qere-without-ketiv-mam-notes-en.json`;
-3. `py/near_aleppo/doc_daniel_sheva.py` and `py/near_aleppo/doc_genesis_ketiv.py`;
-4. `doc/near-aleppo-avi-ketiv-investigation.html`, the note at Ecclesiastes 9:4. The page is written
+Since 2026-12-23 the English of doc-notes is data, in `in/doc-notes-en/`, whose README has the settled
+wording of what recurs. The page on `דחי` with a stress helper, the pages on MAM's notes on five words
+with `תלישא גדולה` and on Psalms 17:14, and the note at Ezekiel 20:31 on the page of almost-errors take
+their English from there. These renderings are outside the data, and each is to be compared with it once,
+when its book is translated:
+
+1. `in/near-aleppo/qere-without-ketiv-mam-notes-en.json`, which words the notes as sentences for its
+   page. Its notes on Ruth were compared on 2026-12-23;
+2. `py/near_aleppo/doc_daniel_sheva.py` and `py/near_aleppo/doc_genesis_ketiv.py`;
+3. `doc/near-aleppo-avi-ketiv-investigation.html`, the note at Ecclesiastes 9:4. The page is written
    by hand, so its English was made once with the module's `html` and pasted in;
-5. `py/accgram/telg_doc_notes.py`, `py/accgram/ps17v14_mam_doc_notes_body.py`, and, for the note at
-   Ezekiel 20:31, `py/accgram/almost_errors_oddities.py`;
-6. the doc-notes' panels of `doc/intro-doc-audit/human-review.json`, and the translated quotations
+4. the doc-notes' panels of `doc/intro-doc-audit/human-review.json`, and the translated quotations
    of four records of `doc/intro-doc-audit/adjudications.json`.
 
 Two choices in them were session 341's. Ben approved the first on 2026-12-22, as decision 347-2 of the

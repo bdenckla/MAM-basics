@@ -1,6 +1,7 @@
 # Plan: translate MAM's doc-notes into English
 
-State: live. Written by Claude (Opus 5.6) and approved by Ben on 2026-12-22. Phase 1 has not started.
+State: live. Written by Claude (Opus 5.6) and approved by Ben on 2026-12-22. Phase 1 was done on
+2026-12-23, and Ruth waits for Ben's word.
 
 Ben asked for this plan on 2026-12-22:
 
@@ -144,6 +145,8 @@ An entry of the first verse of Ruth that has a doc-note looks like this:
 - `en` is the English, in the constructs of `py/mb_misc/doc_note_english.py`.
 - `why`, which few entries have, gives the reason for an exception to one of the checks below.
 
+`in/doc-notes-en/README.md` describes the data as it is, and stands where this plan differs from it.
+
 The files hold the doc-parts of MAM's `נוסח` templates and the 32 notes on scroll differences that
 MAM-with-doc shows as doc-notes. The 146 that the edition makes itself get their English from code,
 beside the code that makes their Hebrew.
@@ -233,7 +236,7 @@ do not change, and a diff in them is a finding.
   Hebrew.
 - Each page opens with the introduction's caveat: "AI-generated English translation. The translation
   awaits human review." The index has a short key to the notation, and a link to
-  `sigil-decoding.html`.
+  `sigil-decoding.html`. A book's page links to the key beside the caveat.
 
 **Where there is no English** (347-3): a book's page appears when the book is finished. Until then,
 the index sends the reader to MAM-with-doc for that book. On a finished book's page, a doc-part that
@@ -262,28 +265,69 @@ on Ruth.
 1. Add the missing sigla to `py/mam_intro/sigla.py`, each with both hovers, from `sigil-decoding.md`
    and the introduction's appendices. Add the table of whole-word sources, and one for the words
    that join a siglum. Leave a siglum that `sigil-decoding.md` does not explain out of the table,
-   and list it for Ben.
+   and list it for Ben. A manuscript that the notes name by its city, such as `ותיקן-448`, is a whole
+   word, so it is translated, "Vatican 448", and belongs in the table of whole-word sources.
 2. Extend `doc_note_english.py` with links, bold, and large and small letters.
-3. Write the package `py/doc_notes_en/` and its entry point `py/main_doc_notes_en.py`, with four
+3. Write the package `py/doc_notes_en/` and its entry point `py/main_doc_notes_en.py`, with five
    subcommands:
    - `check`, described above;
    - `sheet <book>`, which writes a facing sheet to `.novc/`, with each doc-note's verse, lemma,
      Hebrew and English;
+   - `take <book> <draft>`, which puts a draft into the data, with the pointed quotations in their
+     slots, and takes nothing if an entry fails a check;
    - `fill`, which gives English to each doc-part whose pattern already has English, with that
      doc-part's own quotations in its slots. A filled entry is an ordinary entry and passes the same
      checks;
    - `finish <book>`, which records the date, and refuses while a doc-part has no English.
 4. Move the existing English of single doc-notes into the data, checked again against its Hebrew.
-   Then have the pages that show it take it from there: `py/foi/dexi_stress_meteg_translations.py`,
-   `in/near-aleppo/qere-without-ketiv-mam-notes-en.json`, the `py/near_aleppo/` and `py/accgram/`
-   modules that [english-translation-decisions.md](english-translation-decisions.md) lists. So each
+   Then have the pages that show it take it from there: `py/foi/dexi_stress_meteg_translations.py`
+   and the `py/accgram/` modules that
+   [english-translation-decisions.md](english-translation-decisions.md) lists. So each
    doc-part is translated once. The pages' English should not change; explain any that does. The
-   hand-written page and the audit's two JSON files on that list keep their own copies, compared
-   with the data once.
+   other renderings on that list keep their own copies, and the session that translates a book
+   compares them with the data once. Those of the near-Aleppo pages word the notes as sentences, for a
+   layout of their own.
 5. Translate Ruth, 113 doc-parts, as “How a batch is worked” says.
 6. Write the generator, and publish Ruth's page and the index to `gh-pages/`.
 7. Push. Give Codex its line, as “Codex's review” says, and give Ben Ruth's page for 347-1: a
    `file:///` link, or the site's address if he has asked for a Pages dispatch.
+
+#### What Phase 1 did, 2026-12-23
+
+Ruth has its page in MAM-with-engdoc: 113 doc-parts, of which the edition makes one itself. One
+sub-agent drafted the English, a second proofread it against the Hebrew, and a third compared it with
+the Accordance English. The second and the third found no error of meaning. Their other findings are
+settled: the doc-notes' English takes the introduction's words where the introduction has them, such as
+"Masorah", "Masoretic note" and "read and not written". The edition's index sends the reader to
+MAM-with-doc for the other 38 books.
+
+The 48 doc-parts of other books that had English already are in the data too, and four of the site's
+pages take it from there. On those pages the apostrophes are now curly, a final period stands only where the
+Hebrew has one, and MAM's own `<…>` replaces the ‹…› that two of the pages had typed for it. Two
+questions on Ruth's Hebrew and one slip in it are MAM-basics#415.
+
+**Sigla that nothing explains.** `sigil-decoding.md` and the introduction explain every siglum of Ruth.
+These are in other books, so the table leaves them out, and check 1 will stop at each until Ben or Avi
+explains it:
+
+| Siglum | Where |
+|---|---|
+| `לו` | Genesis 43:28; perhaps ל1 is meant |
+| `ל2` | Leviticus 27:28 |
+| `ק27?` | 2 Kings 8:6; Cairo 27 is ק2 elsewhere |
+| `או"א(97)` | 2 Samuel 8:3; perhaps list 97 of *Okhlah we-Okhlah* |
+| `ל-מערבאי`, `ל-מדנחאי` | Ecclesiastes 6:10 |
+| `ל-מקליד` | Genesis 17:20 |
+| `קורן-ניקוד` | Daniel 6:20 |
+| `א-תיקון` | 2 Chronicles 28:18 |
+| `ל-ה` | Exodus 8:21 |
+| `ב"א-ב"נ` | Genesis 45:14; perhaps Ben Asher and Ben Naphtali |
+
+At Exodus 34:7 and Deuteronomy 4:42, `לשש1` and `ש1ק3` lack the commas between their sigla.
+
+**For the next sessions.** The script that pairs a book's English with the Accordance English is not in
+the repository, by the rule of “How a batch is worked”. It is in the commander's folder of notes, under
+`doc-notes-348/`.
 
 ### Phase 2: the phrases that recur
 
