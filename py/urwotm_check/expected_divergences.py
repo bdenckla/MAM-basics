@@ -11,7 +11,7 @@ would quietly turn the check off.
 
 def for_part(part: int):
     """The allowed (reason, source words, generated words) for one part."""
-    return _heading_split(part)
+    return _heading_split(part) + _part_two_spellings(part)
 
 
 def match(allowed, tag, got, want):
@@ -23,6 +23,24 @@ def match(allowed, tag, got, want):
 
 
 ###########################################################
+
+
+def _part_two_spellings(part: int):
+    """Ben's approved page spellings; the part-2 source stays verbatim."""
+    if part != 2:
+        return ()
+    return (
+        (
+            "Decision 331-3: the three mentions of masorah qetannah in part 2.",
+            "qetanah",  # translit-ok: verbatim source spelling
+            "qetannah",
+        ),
+        (
+            "Decision 331-5: the Aleppo paragraph about unpointed cases in part 2.",
+            "hiriq",
+            "ḥiriq",
+        ),
+    )
 
 
 def _heading_split(part: int):
