@@ -1,13 +1,13 @@
 # Plan: translate MAM's doc-notes into English
 
-State: live. Written by Claude (Opus 5.6) on 2026-12-22. Its execution awaits Ben's approval.
+State: live. Written by Claude (Opus 5.6) and approved by Ben on 2026-12-22. Phase 1 has not started.
 
 Ben asked for this plan on 2026-12-22:
 
 > Please start a session to write the doc-notes translation plan.
 
-Nothing in it is to be carried out until he says so, which is decision 347-7 below. Its umbrella
-issue is MAM-basics#256.
+He approved its execution the same day, as decision 347-7 below. Phases 2 to 4 wait for his word on
+Ruth. The umbrella issue is MAM-basics#256.
 
 ## What the plan proposes
 
@@ -44,24 +44,26 @@ details. This plan reopens none of it:
 - **The introduction came first.** It has been finished since 2026-12-22, so its tables of terms and
   sigla and its wording are there to use.
 
-## Open decisions
+## Decisions of 2026-12-22
 
-Ben has not answered these. The plan is written for the recommended answer to each, and the last
-column says what another answer would change.
+Claude asked seven questions on a decision page, each with a recommendation. Ben answered all of
+them at 22:23 New York time. His whole message:
 
-| Number | Question | Recommendation | What another answer changes |
+> go with all your recommendations
+
+| Number | Question | Answer | Choices not taken |
 |---|---|---|---|
-| 347-1 | Does Ben look at Ruth before the other books are drafted? | Yes | Phases 2 and 3 start without waiting |
-| 347-2 | Does the English keep the notes' notation, as in “{ל} = Y” and the signs ? and !? | Keep it | “The English of an entry”, and Phase 1's constructs |
-| 347-3 | What does the edition show where there is no English? | A book's page appears when the book is finished. After that, a doc-part that has changed shows its new Hebrew, marked | “The edition” |
-| 347-4 | What does the English have where a note's Hebrew has a mistake? | The correction, with a note on hover, as 328-9 B has it for the introduction | “Mistakes in the Hebrew” |
-| 347-5 | When is the English offered to others as a data product? | When every book is finished | Phase 4's step 4 moves to Phase 1 |
-| 347-6 | What are the edition's address and name? | `MAM-with-engdoc`, titled "MAM with English doc-notes" | The names in “The edition” |
-| 347-7 | May the work start? | Yes, with Phase 1 | Nothing starts |
+| 347-1 | Will Ben look at Ruth before the other books are translated? | **1A.** Yes: the rest waits for his word on Ruth | 1B, go straight on |
+| 347-2 | Does the English keep the doc-notes' notation? | **2A.** Keep it, as in “ל = Y”, with the signs ? and ! | 2B, write it out as sentences |
+| 347-3 | What does MAM-with-engdoc show where there is no English? | **3A.** A book's page appears when all its doc-notes have English. After that, a changed doc-part shows its new Hebrew, marked, until its English is revised | 3B, all 39 books from the start, with marked Hebrew where there is no English; 3C, as 3A, but a changed doc-part keeps its old English, marked |
+| 347-4 | What does the English have where a doc-note has a mistake, such as a wrong verse? | **4A.** The correction, with a hover that says what the Hebrew has, as 328-9 B has it for the introduction | 4B, the mistake, translated as it stands |
+| 347-5 | When is the English offered to others as a data product? | **5A.** When every book is finished | 5B, from the pilot on; 5C, not at all |
+| 347-6 | What are the edition's address and name? | **6A.** `MAM-with-engdoc`, titled "MAM with English doc-notes" | 6B, another address or title, such as `MAM-with-doc-en` |
+| 347-7 | May the work start? | **7A.** Yes, with the tools and Ruth | 7B, not yet |
 
-347-2 is the first of the two choices of session 341's that
-[english-translation-decisions.md](english-translation-decisions.md) lists as not ruled on. The
-second one, on a page's own prose that reports what a note says, does not affect this plan.
+347-2 settles the first of the two choices of session 341's that
+[english-translation-decisions.md](english-translation-decisions.md) lists. The second one, on a page's
+own prose that reports what a note says, does not affect this plan.
 
 ## The work, measured
 
@@ -254,7 +256,8 @@ line and below the phase's heading.
 
 ### Phase 1: the tools and Ruth
 
-One session.
+One fresh session, not the one that wrote this plan. It also takes Ben's later input on the plan and
+on Ruth.
 
 1. Add the missing sigla to `py/mam_intro/sigla.py`, each with both hovers, from `sigil-decoding.md`
    and the introduction's appendices. Add the table of whole-word sources, and one for the words
@@ -323,9 +326,9 @@ One session.
 3. Add the upkeep step to the `mam-wikisource-refresh` skill, under “Complete the dependent
    refresh”, with Ben's approval of its text: after each refresh, revise the English of what the
    list shows as behind, about ten doc-parts a week.
-4. If 347-5 is answered as recommended, move the data to a product folder at the top level, with its
-   README and license, a row in `DATA-LICENSES.md` and an entry in `_PRODUCT_DIR_NAMES`. Ship the
-   tables of terms and sigla with it as JSON, so that another program can make the hovers.
+4. Move the data to a product folder at the top level (347-5), with its README and license, a row in
+   `DATA-LICENSES.md` and an entry in `_PRODUCT_DIR_NAMES`. Ship the tables of terms and sigla with
+   it as JSON, so that another program can make the hovers.
 5. Bring [english-translation-decisions.md](english-translation-decisions.md) up to date, and record
    the end of the plan in its State line.
 
@@ -396,8 +399,8 @@ Each session has a full clone, commits on `main` and pushes it normally. It inte
 
 **Before the first edit:**
 
-1. Ben has approved the execution, and this plan records his words and his answers to 347-1 to
-   347-7.
+1. For Phase 1, Ben's approval is recorded above. For a later phase, this plan records his word on
+   Ruth.
 2. `b87b303b` is an ancestor of `HEAD`, the clone is clean and level with `origin/main`, and its
    `.venv` exists.
 3. Read `AGENTS.md`, all of `english-translation-decisions.md`, `in/mam-intro-edition/README.md`,

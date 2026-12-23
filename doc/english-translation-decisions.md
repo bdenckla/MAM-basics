@@ -4,8 +4,8 @@ State: live. Written by Claude (Opus 5.6) on 2026-12-22, from Ben's answers that
 
 This file holds the decisions that both translations share or are likely to, and the ones about the
 doc-notes. The introduction's plan is [PLAN-english-intro.md](PLAN-english-intro.md), and the
-doc-notes' is [PLAN-english-doc-notes.md](PLAN-english-doc-notes.md), whose execution awaits Ben's
-approval.
+doc-notes' is [PLAN-english-doc-notes.md](PLAN-english-doc-notes.md), which Ben approved on
+2026-12-22.
 
 ## Technical terms stay in unpointed Hebrew, with a transliteration on hover
 
@@ -173,8 +173,8 @@ of a doc-note goes through it. The renderings are in:
 6. the doc-notes' panels of `doc/intro-doc-audit/human-review.json`, and the translated quotations
    of four records of `doc/intro-doc-audit/adjudications.json`.
 
-Two choices in them are session 341's, and Ben has not ruled on either. The doc-notes' plan asks him
-about the first, as decision 347-2:
+Two choices in them were session 341's. Ben approved the first on 2026-12-22, as decision 347-2 of the
+doc-notes' plan. He has not ruled on the second:
 
 1. The English keeps the notes' notation. “X = Y” says that source X has Y, the signs ? and ! stay
    beside their siglum, each with a hover, and a note that opens with “=” opens with “MAM =”.
@@ -213,6 +213,6 @@ place in the repository and on the site, and what it shows for a doc-part with n
 
 Ben, 2026-12-22, chose option 1A of the question "Which translation work should start first?": the
 introduction, with Chapter 4 as a pilot. The doc-notes waited behind it. Their plan,
-[PLAN-english-doc-notes.md](PLAN-english-doc-notes.md), was written on 2026-12-22, once the
-introduction was finished, and their translation starts when Ben approves it. MAM-basics#256 is
-their umbrella issue.
+[PLAN-english-doc-notes.md](PLAN-english-doc-notes.md), was written and approved on
+2026-12-22, once the introduction was finished. Ruth comes first, and the other books wait for Ben's
+word on Ruth. MAM-basics#256 is their umbrella issue.
