@@ -25,9 +25,9 @@ sessions, with exact `HEAD`, task-owned status, and a normal fast-forward push.
 
 ## When Claude's clone forests are in use
 
-If a session needs to write while all of Claude's forests are in use, run the session in the
-cloud if the task can run there. Otherwise the session may use a linked worktree. See “Clone
-forests and portable work” in the common instructions.
+If a session needs to write while all of Claude's forests and single clones are in use, run the
+session in the cloud if the task can run there. Otherwise the session may use a linked worktree. See
+“Clone forests and portable work” in the common instructions.
 
 ## Subagent model selection and fresh sessions
 

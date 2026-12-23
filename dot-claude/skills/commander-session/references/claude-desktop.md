@@ -60,13 +60,15 @@ select:mcp__ccd_session__start_session,mcp__ccd_session__list_start_targets,mcp_
 
 ## The ledger: who may write where
 
-The unit is a clone, a (forest, repository) pair: MAM-basics or MAM-private in one of Claude's
-four forests, `$HOME/GitRepos`, `$HOME/GitRepos2`, `D:/GitRepos5` and `D:/GitRepos6`, the last two
-on an external drive (Ben, 2026-11-20). That drive is not expected to be mounted on Ben's laptop,
-so there the ledger has no GitRepos5 or GitRepos6, and no brief or report raises the drive's
-absence. Ben, 2026-12-15: “D: (the d-drive) is not expected to be mounted on this machine” and “I
-don't want to see messages about the d-drive not being mounted, because it isn't supposed to be
-mounted!” The commander derives the ledger whenever it decides something, never from memory:
+The unit is a clone, a (forest, repository) pair: MAM-basics or MAM-private in one of Claude's four
+forests, `$HOME/GitRepos`, `$HOME/GitRepos2`, `D:/GitRepos5` and `D:/GitRepos6`, the last two on an
+external drive (Ben, 2026-11-20); or a single clone that MAM-basics'
+`in/repo_maintenance_policy.json`, `single_clones`, gives to Claude, on the same drive. That drive
+is not expected to be mounted on Ben's laptop, so there the ledger has no GitRepos5, GitRepos6 or
+single clone, and no brief or report raises the drive's absence. Ben, 2026-12-15: “D: (the d-drive)
+is not expected to be mounted on this machine” and “I don't want to see messages about the d-drive
+not being mounted, because it isn't supposed to be mounted!” The commander derives the ledger
+whenever it decides something, never from memory:
 
 - **`list_sessions`** gives each session's folder, whether it runs, and which sessions the
   commander started. A session in plan mode is a reader; any other session in a clone is its
@@ -85,12 +87,13 @@ Allocation rules:
    inside the commander: in plan mode or under a two-phase brief, which has the child assess
    holding no clone and ask the commander for one before its first Git-impacting change. A plan is
    given a clone when it executes, not when it plans.
-2. A writing task on one repository goes to the first free clone of it in the order GitRepos2,
-   GitRepos5, GitRepos6, GitRepos. GitRepos still comes first when the task needs inputs that
-   exist only there, such as untracked generators under `$HOME/GitRepos/MAM-basics/.novc/`. This
-   order was Claude's recommendation and D2 on a decision page outside this repository; Ben
-   approved it on 2026-11-20: "I concur with your recommendations for D1 and D2". D1 there was
-   where a numbered forest may live, which `doc/clone-forests.md` records.
+2. A writing task on one repository goes to the first free clone of it in the order GitRepos2, the
+   single clones S1 to S5, GitRepos5, GitRepos6, GitRepos. GitRepos still comes first when the task
+   needs inputs that exist only there, such as untracked generators under
+   `$HOME/GitRepos/MAM-basics/.novc/`. This order was Claude's recommendation and D2 on a decision
+   page outside this repository; Ben approved it on 2026-11-20: "I concur with your recommendations
+   for D1 and D2". D1 there was where a numbered forest may live, which `doc/clone-forests.md`
+   records. Ben put the single clones into the order on 2026-12-22 (decision 345-4).
 3. A task spanning MAM-basics and MAM-private holds both clones of one forest.
 4. When no clone is free, a MAM-basics-only task that needs nothing private or untracked may be
    offered to Ben as a cloud session; everything else waits in the queue and starts when a child
@@ -119,6 +122,10 @@ Allocation rules:
    wait for a clone to be free or attempt to revoke a clone lease, etc. what ever gave it the idea
    to farm out little random tasks to a session that has a clone?"
 
+The external drive is a hard disk, slow at many small files, so set up clones and Python
+environments there one at a time. On 2026-12-22 several setups at once left about 30 disk requests
+waiting.
+
 **One owner for each outward act.** When two children could take the same outward act, such as
 filing an issue, the commander names one of them as its owner and tells the other, in so many
 words, to leave it alone, so that the act happens once, not twice and not never.
@@ -137,10 +144,10 @@ words, to leave it alone, so that the act happens once, not twice and not never.
   with `get_session` and mentioned to Ben only when it is not xhigh; no `model`, though a subagent
   takes its model from the user-wide section "Delegate bounded work when it helps"; `use_worktree`
   false; the commander's permission mode, or "plan". The clone's folder is the `cwd`. A child bound
-  for GitRepos2, GitRepos5 or GitRepos6 starts in the commander's folder and moves there with
-  `change_directory` after the guard checks its brief spells out. A child never moves into a
-  MAM-private clone: it works there by absolute paths from the MAM-basics clone it holds or, holding
-  none, from the commander's folder, where it writes nothing (`app-limits.md`).
+  for GitRepos2, GitRepos5, GitRepos6 or a single clone starts in the commander's folder and moves
+  there with `change_directory` after the guard checks its brief spells out. A child never moves
+  into a MAM-private clone: it works there by absolute paths from the MAM-basics clone it holds or,
+  holding none, from the commander's folder, where it writes nothing (`app-limits.md`).
 - **Number:** every child's title begins with its number and a colon, the next in the commander's
   sequence, which the current-state note records. A successor takes a number of its own when the
   commander records it, and a session that Ben starts himself when the commander adopts it, each

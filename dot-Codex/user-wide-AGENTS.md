@@ -117,15 +117,21 @@ place, `$HOME/GitRepos4`, which Codex may create. Only a forest's owner edits, c
 generators or synchronizes clones there, including through a linked worktree whose home clone is
 there; either agent may read any forest.
 
-**GitRepos5 and GitRepos6 are absent on Ben's laptop.** The external drive that holds them is not
-expected to be mounted there, so a session on the laptop treats both forests as absent, as
-`--forest-status` already does, and says nothing about the drive. Ben, 2026-12-15: “D: (the d-drive)
-is not expected to be mounted on this machine” and “I don't want to see messages about the d-drive
-not being mounted, because it isn't supposed to be mounted!”
+**A single clone is a full clone outside every forest** (Ben, 2026-12-22):
+`D:/single-clones/S<N>/<repository>`, with its own environments and no other repository beside it.
+MAM-basics' `in/repo_maintenance_policy.json`, `single_clones`, lists each one and names the agent
+that owns it. Only that agent works there, as in a forest. A task that also writes in another
+repository runs in a forest.
+
+**GitRepos5, GitRepos6 and the single clones are absent on Ben's laptop.** The external drive that
+holds them is not expected to be mounted there, so a session on the laptop treats them all as
+absent, as `--forest-status` already does, and says nothing about the drive. Ben, 2026-12-15: “D:
+(the d-drive) is not expected to be mounted on this machine” and “I don't want to see messages about
+the d-drive not being mounted, because it isn't supposed to be mounted!”
 
 **A full clone is the default checkout** (Ben, 2026-10-20): work, including a session started
-for separate or parallel work, runs in a full clone in a forest its agent owns rather than in a
-new linked worktree. Worktrees remain permitted.
+for separate or parallel work, runs in a full clone that its agent owns, in a forest or single,
+rather than in a new linked worktree. Worktrees remain permitted.
 
 ## Linked worktrees
 
