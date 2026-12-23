@@ -31,4 +31,4 @@ def add_args(parser: argparse.ArgumentParser, repo_root: Path) -> None:
 
 
 def run(args: argparse.Namespace) -> None:
-    ps17v14_replay.write_replayed(args.html_out, _body, __file__)
+    ps17v14_replay.write_replayed(args.html_out, _body.TITLE, _body.BODY, __file__)

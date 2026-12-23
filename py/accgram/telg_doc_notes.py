@@ -8,12 +8,10 @@ almost-errors.html: that page argues the checker's representation choice; this
 page renders, into English, what MAM's own variant-notes say about each word.
 It is the telg analogue of ps17v14-mam-doc-notes.html (the Psalms 17:14 notes).
 
-The English follows the policy of doc/english-translation-decisions.md, through
-mb_misc/doc_note_english.py: terms and sigils are in unpointed Hebrew with a hover each,
-the names that are whole words, such as Koren, are translated, and a note that opens with
-"=" opens with "MAM =" here.  The verbatim Hebrew of each note is shown too, drawn
-byte-exactly from MAM-with-doc via the ``telg_mam_doc_notes`` data module, and the
-renderer raises on a quotation that is not in it.
+The English is that of in/doc-notes-en/, whose README gives its policy: terms and sigils
+are in unpointed Hebrew with a hover each, the names that are whole words, such as Koren,
+are translated, and a note that opens with "=" opens with "MAM =" here.  The Hebrew of each
+note is shown too, as MAM-with-doc has it.
 
 MAM's sigil דפוסים, in the key and in every rendering, is "the printed tradition", as
 the hebrew-prose skill's references/terminology.md says in its section on that sigil.
@@ -28,7 +26,6 @@ from pathlib import Path
 
 from accgram import accgram_site
 from accgram import rtms_report
-from accgram import telg_mam_doc_notes
 from accgram.almost_errors_html_shared import (
     hbo,
     link,
@@ -36,6 +33,7 @@ from accgram.almost_errors_html_shared import (
     unpointed,
     verse_links,
 )
+from doc_notes_en import notes
 from mam_intro import sigla
 from mb_cmn import paths
 from mb_cmn import provenance
@@ -45,94 +43,16 @@ from py_html import wlc_utils_html as H
 REPORT_TITLE = "MAM documentation notes on the telg + geresh/gershayim words"
 
 # The five words, in the order almost-errors.html presents them: three
-# same-letter (gn, zp, 2k), then two cross-letter (lv, ek).
-_REFS = ("gn5:29", "zp2:15", "2k17:13", "lv10:4", "ek48:10")
-
-
-# --------------------------------------------------------------------------- #
-# English renderings, one text for each doc-part, in the constructs that
-# mb_misc/doc_note_english.py lists.  It checks that each quotation is in the Hebrew.
-# --------------------------------------------------------------------------- #
-_EN: dict[str, tuple[str, ...]] = {
-    "gn5:29": (
-        (
-            "MAM = {ל}, {ל1}, {ק3} and the method of {א} ($gershayim and $telisha_gedolah "
-            "on the first letter, ‹זֶ֞֠ה›), because the $gershayim accent comes first in "
-            "the chanting. And so in Dotan and in BHS, and with the transcriber since "
-            "version 4.20, all of them following {כתי״ל} (and what Breuer’s list says of "
-            "{כתי״ל}), and so in {מג״ה}, following the method of the Aleppo Codex. "
-            "However, ‹{א(ס)} = ז֠ה֞ $trei_taamei [“two accents”]? Yes›, but the comment "
-            "may only mean that there are two accents."
-        ),
-        (
-            "{כתי״ו}, the ''tījān'', Sephardic manuscripts, the printed tradition and "
-            "Koren have ‹{q:זֶ֠+ז֞ה}›, ‹זֶ֠֞ה› (that is, $telisha_gedolah and after it "
-            "$gershayim), because the proper place of $telisha_gedolah is at the start of "
-            "the first letter; and so in Breuer’s edition."
-        ),
-        (
-            "The transcription{!} = זֶ֠ה ($telisha only), and this was even remarked on in "
-            "earlier versions, although the $gershayim is visible too in {כתי״ל}."
-        ),
-    ),
-    "zp2:15": (
-        (
-            "MAM = {א}, {ל}: ‹זֹ֞֠את› ($gershayim and $telisha_gedolah on the first "
-            "letter, as is the practice [of {א}])"
-        ),
-        (
-            "The printed tradition and Koren = ‹{q:זֹ֠+ז֞את}›, ‹זֹ֠֞את› ($telisha and "
-            "$gershayim on the first letter), and so in Breuer’s edition (and even in "
-            "{מג״ה}, contrary to the Aleppo Codex, and contrary to {מג״ה} itself at "
-            "Genesis 5:29; 2 Kgs. 17:13{!})."
-        ),
-    ),
-    "2k17:13": (
-        (
-            "MAM = {ל} and the method of {א}: ‹שֻׁ֝֩בוּ› ($geresh and $telisha_gedolah at "
-            "the head of the word in the Aleppo Codex, in keeping with the method of the "
-            "Aleppo Codex; compare Ezekiel 48:10; Zephaniah 2:15), and following them in "
-            "{מג״ה}."
-        ),
-        (
-            "{ק} = ‹{q:שֻׁ֠+ש֜בוּ}›, ‹שֻׁ֠֜בוּ›, and so it is in Koren, in the printed "
-            "tradition and in Breuer’s edition."
-        ),
-        (
-            "The transcription = שֻׁ֠֜בוּ according to the transcriber, up to version "
-            "4.16; the transcription = שֻׁ֝֠בוּ from version 4.18, and according to Breuer "
-            "and Dotan, on the basis of the context. This word also has a masorah circle, "
-            "and it seems that Breuer and Dotan reported the second circle, and the "
-            "transcriber (in the earlier versions) the first circle."
-        ),
-    ),
-    "lv10:4": (
-        (
-            "{ש1} and the method of {א} = קִ֞֠רְבוּ ($gershayim before $telisha_gedolah on "
-            "the first letter); compare Ezekiel 48:10. However, {א(ס)} = ‹ק֠רב֞ו "
-            "{h:תרין טעמים} [“two accents”]? Yes›"
-        ),
-        (
-            "{ל}, {ל1}, {ב}, {ש}, {ו?} = קִ֠רְב֞וּ (each accent on the letter proper to "
-            "it), and so it is in the printed tradition, in Koren and in Breuer’s editions "
-            "(and even in {מג״ה}, contrary to the method of the Aleppo Codex{!})."
-        ),
-        "{ק3!} = קִ֞רְב֠וּ",
-    ),
-    "ek48:10": (
-        "{א} = ‹וּ֜֠לְאֵלֶּה›, ‹{q:וּ֜+וּ֠לְאֵלֶּה}›, as is its practice",
-        (
-            "{ק} = וּ֠לְאֵ֜לֶּה, and so in the printed tradition, in Koren and in Breuer’s "
-            "edition (and even in {מג״ה}, contrary to the Aleppo Codex{!}). And so too in "
-            "the transcription (apparently following BHS), contrary to {כתי״ל}."
-        ),
-        (
-            "{ל} = ‹וּ֜֠לְאֵ֜לֶּה›, ‹{q:וּ֜+וּ֠לְאֵ֜לֶּה}› (with a doubled $geresh accent, "
-            "on the {h:ו} and on the {h:א}, where the first shows that it is chanted "
-            "first, and the second shows the place where it is chanted)."
-        ),
-    ),
+# same-letter (gn, zp, 2k), then two cross-letter (lv, ek).  Each has its book in
+# in/doc-notes-en/, its verse, and the lemma of its doc-note.
+_NOTES = {
+    "gn5:29": ("Genesis", "5:29", "זֶ֞֠ה"),
+    "zp2:15": ("Tsefaniah", "2:15", "זֹ֞֠את"),
+    "2k17:13": ("2Kings", "17:13", "שֻׁ֜֠בוּ"),
+    "lv10:4": ("Levit", "10:4", "קִ֞֠רְב֞֠וּ"),
+    "ek48:10": ("Ezekiel", "48:10", "וּ֜֠לְאֵ֜֠לֶּה"),
 }
+
 
 # What the page itself says after a note's English.
 _REMARKS = {
@@ -294,22 +214,19 @@ def _english_name(text: str) -> object:
     return tuple(doc_note_english.elements(text))
 
 
-def _hebrew_blockquote(note: dict) -> object:
+def _hebrew_blockquote(note: notes.DocNote) -> object:
     """The verbatim Hebrew note, RTL, for checking the English against."""
-    contents: list[object] = [H.para(note["intro"])]
-    if note["parts"]:
-        contents.append(H.unordered_list(tuple(note["parts"])))
+    contents: list[object] = [H.para(note.hebrew[0])]
+    if note.hebrew[1:]:
+        contents.append(H.unordered_list(note.hebrew[1:]))
     return H.blockquote(tuple(contents), {"dir": "rtl", "lang": "hbo"})
 
 
-def _note_section(bcv: str, note_he: dict) -> tuple[object, ...]:
-    hebrew = (note_he["intro"], *note_he["parts"])
-    intro, *parts = (
-        tuple(doc_note_english.translation(english, hebrew_part))
-        for english, hebrew_part in zip(_EN[bcv], hebrew, strict=True)
-    )
+def _note_section(bcv: str) -> tuple[object, ...]:
+    (note,) = notes.on(*_NOTES[bcv])
+    intro, *parts = map(tuple, note.translations())
     items: list[object] = [
-        H.heading_level_2((ref_display(bcv), " — ", hbo(note_he["lemma"]))),
+        H.heading_level_2((ref_display(bcv), " — ", hbo(note.lemma))),
         verse_links(bcv),
         H.para(intro),
     ]
@@ -318,19 +235,14 @@ def _note_section(bcv: str, note_he: dict) -> tuple[object, ...]:
     if bcv in _REMARKS:
         items.append(H.para(_REMARKS[bcv]))
     items.append(H.para(H.small("MAM’s note, verbatim:")))
-    items.append(_hebrew_blockquote(note_he))
+    items.append(_hebrew_blockquote(note))
     return tuple(items)
 
 
-def _load_notes() -> dict:
-    return telg_mam_doc_notes.NOTES
-
-
 def render_body_contents() -> tuple[object, ...]:
-    notes = _load_notes()
     sections: list[object] = [*_intro_section(), *_key_section()]
-    for bcv in _REFS:
-        sections.extend(_note_section(bcv, notes[bcv]))
+    for bcv in _NOTES:
+        sections.extend(_note_section(bcv))
     wrapper = H.div(tuple(sections), {"class": "goerwitz-tms-width-limited"})
     return (wrapper,)
 

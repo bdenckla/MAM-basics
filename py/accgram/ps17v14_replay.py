@@ -1,12 +1,11 @@
 """Shared helper for the two generated Psalms 17:14 deep-dive pages.
 
-Both pages were formerly hand-authored HTML.  Their bodies are now committed as
-Python modules (``TITLE`` + ``BODY``), the double-tsinnor page's migrated byte-exactly
-from its original JSON sidecar, and these generators replay that body through the shared
-(style.css + provenance) shell so the pages match the look and feel of the other
-accgram reports.  The per-page modules (``ps17v14_doc_notes``,
-``ps17v14_double_tsinnor``) are thin shells over ``write_replayed`` here, each
-passing its own body module, and ``py/main_accgram.py`` is their command line.
+Both pages were formerly hand-authored HTML.  Their titles and bodies are now in Python
+modules, the double-tsinnor page's migrated byte-exactly from its original JSON sidecar,
+and these generators replay a body through the shared (style.css + provenance) shell so
+the pages match the look and feel of the other accgram reports.  The per-page modules
+(``ps17v14_doc_notes``, ``ps17v14_double_tsinnor``) are thin shells over
+``write_replayed`` here, and ``py/main_accgram.py`` is their command line.
 """
 
 from __future__ import annotations
@@ -30,9 +29,8 @@ def add_html_out_arg(parser: argparse.ArgumentParser, default_out: Path) -> None
     )
 
 
-def write_replayed(html_out: Path, body_module, generator_file: str) -> None:
-    """Render the committed htel body module (``TITLE``/``BODY``) into ``html_out``."""
-    title, body = body_module.TITLE, body_module.BODY
+def write_replayed(html_out: Path, title: str, body, generator_file: str) -> None:
+    """Render a page's body, htels, into ``html_out``."""
     wrapper = H.div(tuple(body), {"class": _WIDTH_CLASS})
     html_out.parent.mkdir(parents=True, exist_ok=True)
     H.write_html_to_file(

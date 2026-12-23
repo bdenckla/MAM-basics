@@ -24,6 +24,7 @@ from accgram.almost_errors_html_shared import (
     verse_links,
 )
 from accgram.prose_scanner import HasLegarmeh
+from doc_notes_en import notes
 from mb_misc import doc_note_english
 from py_html import wlc_utils_html as H
 from py_wlc import my_wlc_bcv_str
@@ -75,11 +76,8 @@ _EK_MODES = (
 # MAM's documentation note on ek20:31 (from MAM-parsed-plus / MAM-with-doc), the
 # evidence that ek20:31's double accent is standard masoretic tradition, not an L
 # anomaly.  Quoted (Hebrew) and translated (English) on the page.
-_EK2031_MAM_NOTE_HE = (
-    "זאת התיבה היחידה בכל המקרא שיש בה שני טעמים מחברים בהברה אחת."
-    " הקדמא קודמת למהפך בקריאה, כמו בעוד שש מקומות במקרא (שבהם הקדמא"
-    " במקום הראוי לגעיה והמהפך בהברת הטעם), כגון: ויקרא כה,מו; במדבר כ,א."
-)
+# The page quotes the note from these words on, after its sources.
+_EK2031_QUOTED_FROM = ("זאת התיבה", "This is the only word")
 
 # The six places (besides ek20:31) where a qadma sits in a syllable fit for a gaʿya and
 # a mahapakh on the stressed syllable -- the pattern the MAM note above invokes.  The note
@@ -314,8 +312,26 @@ def _ek_verdict_table(index, parser, has_legarmeh: HasLegarmeh) -> object:
     return H.table(tuple(rows), {"class": "limited-width"})
 
 
+def _ek2031_mam_note() -> tuple[str, str, str]:
+    """The Hebrew of MAM's note that the page quotes, and its English, from
+    in/doc-notes-en/, before and after the two references that the page links."""
+    (note,) = notes.on("Ezekiel", "20:31", "אַתֶּם֩ נִטְמְאִ֤֨ים")
+    hebrew, english = (
+        whole[whole.index(first_words) :]
+        for whole, first_words in zip(
+            (note.hebrew[0], note.english(0)), _EK2031_QUOTED_FROM, strict=True
+        )
+    )
+    linked = "; ".join(ref[3] for ref in _QADMA_GAYA_REFS if not ref[4])
+    before, _linked, after = english.partition(linked)
+    if not _linked:
+        raise ValueError(f"the English of the note at Ezekiel 20:31 lacks {linked!r}")
+    return hebrew, before, after
+
+
 def ek2031_section(index, parser, has_legarmeh: HasLegarmeh) -> tuple[object, ...]:
     tree_text = aet._prose_verse_tree_text("ek20:31", index, parser, has_legarmeh)
+    note_he, before_links, after_links = _ek2031_mam_note()
     return (
         H.heading_level_3("Mahapakh + qadma (Ezekiel 20:31)"),
         verse_links("ek20:31"),
@@ -361,19 +377,12 @@ def ek2031_section(index, parser, has_legarmeh: HasLegarmeh) -> tuple[object, ..
                 " MAM spells out why this double accent is puzzling yet standard:",
             )
         ),
-        H.blockquote(_EK2031_MAM_NOTE_HE, {"dir": "rtl"}),
+        H.blockquote(note_he, {"dir": "rtl"}),
         H.blockquote(
             (
-                *doc_note_english.translation(
-                    "This is the only word in the whole Bible that has two conjunctive"
-                    " accents in one syllable. The $qadma precedes the $mahapakh in"
-                    " chanting, as in six other places in the Bible (in which the $qadma"
-                    " is in the place fit for a $gaya and the $mahapakh is in the"
-                    " stressed syllable), such as: ",
-                    _EK2031_MAM_NOTE_HE,
-                ),
+                *doc_note_english.elements(before_links),
                 *_qadma_gaya_links(supplied=False),
-                ".",
+                *doc_note_english.elements(after_links),
             )
         ),
         H.para(
