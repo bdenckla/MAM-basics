@@ -187,6 +187,70 @@ _ABBREVIATIONS = {
 # Each siglum: its Hebrew expansion and its English explanation.
 EXPANSIONS = {**_LETTER_SIGLA, **_ABBREVIATIONS}
 
+# THE SIGLA OF MAM'S DOC-NOTES.  The doc-notes have a few sigla that the introduction's text does
+# not, and join a qualifier to many: ש1-כתיב is the ketiv of ש1.  These stay out of EXPANSIONS,
+# since each of its letters is looked for in the introduction's text, where a ה is only a letter.
+_DOC_NOTE_SIGLA = {
+    "ה": _ABBREVIATIONS["כתי״ה"],
+    "ל34": (
+        "כתב־יד סנקט פטרבורג EVR II B 34 (כתובים)",
+        "St. Petersburg EVR II B 34 (Writings)",
+    ),
+    "א(צילום)": _LETTER_SIGLA["א-צילום"],
+    "מ״ג-ונציה": _ABBREVIATIONS["מ״ג"],
+}
+# Every siglum that needs no qualifier.
+ALL = frozenset([*EXPANSIONS, *_DOC_NOTE_SIGLA])
+# What a qualifier names of its source, as doc/sigil-decoding.md's table of qualifiers has it.
+_QUALIFIERS_AFTER = {
+    "כתיב": ("הכתיב", "the ketiv"),
+    "קרי": ("הקרי", "the qere"),
+    "גדולות": ("רשימת האותיות הגדולות", "the list of large letters"),
+    "קטנות": ("רשימת האותיות הקטנות", "the list of small letters"),
+    "מ״ק": ("המסורה הקטנה", "the masorah qetannah"),
+}
+_QUALIFIERS_BEFORE = {
+    "מ״ק": ("המסורה הקטנה", "the masorah qetannah"),
+    "מ״ג": ("המסורה הגדולה", "the masorah gedolah"),
+    "מ״ס": ("המסורה הסופית", "the masorah sofit"),
+}
+_NAMES_WITH_AN_ARTICLE = frozenset(
+    [
+        "Aleppo Codex",
+        "Leningrad Codex",
+        "Cairo Codex of the Prophets",
+        "Lehmann manuscript",
+    ]
+)
+_TESTIMONIES_TOGETHER_RE = re.compile(r"א\((?P<letters>[^(),]+(?:,[^(),]+)+)\)")
+
+
+def hovers(siglum):
+    """A doc-note's siglum's Hebrew expansion and English explanation.  A siglum with a
+    qualifier has them made from its parts, since the qualifiers are not sigla of their own
+    (doc/sigil-decoding.md, “Qualifiers Attached To Sigla”)."""
+    if found := EXPANSIONS.get(siglum) or _DOC_NOTE_SIGLA.get(siglum):
+        return found
+    if match := _TESTIMONIES_TOGETHER_RE.fullmatch(siglum):
+        each = [hovers(f"א({letter})") for letter in match["letters"].split(",")]
+        return tuple("; ".join(side) for side in zip(*each))
+    before, _hyphen, after = siglum.rpartition("-")
+    if before and after in _QUALIFIERS_AFTER:
+        return _qualified(_QUALIFIERS_AFTER[after], before)
+    before, _hyphen, after = siglum.partition("-")
+    if after and before in _QUALIFIERS_BEFORE:
+        return _qualified(_QUALIFIERS_BEFORE[before], after)
+    raise ValueError(f"no siglum {siglum!r} in mam_intro/sigla.py")
+
+
+def _qualified(qualifier, siglum):
+    # Breuer's ד is explained as a siglum of his, so what it stands for is taken from מ״ג.
+    hebrew, english = hovers("מ״ג" if siglum == "ד" else siglum)
+    # The books that a manuscript has say nothing about its ketiv or its masorah.
+    hebrew, english = (re.sub(r" \([^()]*\)$", "", x) for x in (hebrew, english))
+    article = "the " if english in _NAMES_WITH_AN_ARTICLE else ""
+    return f"{qualifier[0]} ב{hebrew}", f"{qualifier[1]} of {article}{english}"
+
 
 def with_superscript(base, superscript):
     """The siglum of this table that another writer's siglum with a superscript means."""

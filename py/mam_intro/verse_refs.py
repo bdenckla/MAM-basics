@@ -104,7 +104,13 @@ _ABBREVIATIONS = {
     "1 Chronicles": "1 Chr.",
     "2 Chronicles": "2 Chr.",
 }
+_BOOKS_BY_ABBREVIATION = {short: book for book, short in _ABBREVIATIONS.items()}
 _REFERENCE_RE = re.compile(r"(?P<book>.+) (?P<chapter>[0-9]+):(?P<verse>[0-9]+)")
+_NAMES = sorted([*_BOOKS, *_BOOKS_BY_ABBREVIATION], key=len, reverse=True)
+_IN_ENGLISH_RE = re.compile(
+    rf"(?<![\w.:])(?:(?P<book>{'|'.join(map(re.escape, _NAMES))}) )?"
+    r"(?P<chapter>[0-9]+):(?P<verse>[0-9]+)(?![0-9])"
+)
 _HE_LABEL_RE = re.compile(
     r"(?:(?P<book>.*[^ ]) )?\(?(?!פרק )[א-ת]{1,3}(?:, ?| )"
     "(?:[א-ת]{1,3}(?![א-ת])|[0-9]+)"
@@ -112,15 +118,28 @@ _HE_LABEL_RE = re.compile(
 # Names of weekly portions that look like a chapter and a verse.
 _NAMES_OF_PASSAGES = frozenset(["לך לך", "כי תשא", "כי תצא"])
 
-_HE_BOOKS = {mam_bknas_and_std_bknas.he_bk39_name(v): k for k, v in _BOOKS.items()}
+HE_BOOKS = {mam_bknas_and_std_bknas.he_bk39_name(v): k for k, v in _BOOKS.items()}
+# The short names that MAM's doc-notes give the books that they do not name whole.
+HE_SHORT_BOOKS = {
+    'שמ"א': "1 Samuel",
+    'שמ"ב': "2 Samuel",
+    'מל"א': "1 Kings",
+    'מל"ב': "2 Kings",
+    'דה"א': "1 Chronicles",
+    'דה"ב': "2 Chronicles",
+    'שה"ש': "Song of Songs",
+    "בר'": "Genesis",
+    "יש'": "Isaiah",
+    "תה'": "Psalms",
+}
 # What a label gives for a book whole: its name, another spelling of it, or "the same".
-_HE_WHOLE_BOOKS = frozenset([*_HE_BOOKS, "ספר עזרא", "עבדיה", "ישיעהו", "שם"])
+_HE_WHOLE_BOOKS = frozenset([*HE_BOOKS, "ספר עזרא", "עבדיה", "ישיעהו", "שם"])
 # A short name, which may stand in parentheses after a whole one.
 _HE_SHORT_BOOK_RE = re.compile("(?:[א-ת ]+ \\()?[א-ת]{1,3}[\"״'׳][א-ת]?")
 _HE_POINT_RE = re.compile("[\N{HEBREW POINT SHEVA}-\N{HEBREW POINT METEG}]")
 # The name of a verse's own page on Hebrew Wikisource, such as בראשית כב כ, but not a chapter
 # of a Midrash, such as קהלת רבה ז.
-HE_VERSE_PAGE = f"(?:{'|'.join(_HE_BOOKS)}) (?!רבה )[א-ת]{{1,3}} [א-ת]{{1,3}}"
+HE_VERSE_PAGE = f"(?:{'|'.join(HE_BOOKS)}) (?!רבה )[א-ת]{{1,3}} [א-ת]{{1,3}}"
 # The books of which the introduction shows a whole verse: each one's file and name there.
 _MAM_SIMPLE = {"Ezra": ("Ezra-Neh.json", "Ezra")}
 _SOF_PASUQ = "\N{HEBREW PUNCTUATION SOF PASUQ}"
@@ -129,7 +148,7 @@ _SOF_PASUQ = "\N{HEBREW PUNCTUATION SOF PASUQ}"
 def en_reference(he_book, he_chapter, he_verse):
     """The English reference to a verse, from the Hebrew names of its parts."""
     numbers = (hebrew_verse_numerals.STR_TO_INT_DIC[x] for x in (he_chapter, he_verse))
-    return f"{_HE_BOOKS[he_book]} {':'.join(map(str, numbers))}"
+    return f"{HE_BOOKS[he_book]} {':'.join(map(str, numbers))}"
 
 
 def text_in_mam(reference):
@@ -181,6 +200,21 @@ def en_form(reference, shown=""):
     ):
         return "abbreviated"
     raise ValueError(f"not a way to show {reference!r}: {shown!r}")
+
+
+def in_english(text):
+    """The references to verses in some English that marks none of them, as a doc-note's
+    English does not, in order: (book or None, form, chapter, verse).  A name that is no
+    shorter for being abbreviated, such as Ruth, counts as whole."""
+    found = []
+    for match in _IN_ENGLISH_RE.finditer(text):
+        name = match["book"]
+        form = (
+            "no book" if name is None else "whole" if name in _BOOKS else "abbreviated"
+        )
+        book = name if name in _BOOKS else _BOOKS_BY_ABBREVIATION.get(name)
+        found.append((book, form, int(match["chapter"]), int(match["verse"])))
+    return found
 
 
 def _without_range_end(shown, match):

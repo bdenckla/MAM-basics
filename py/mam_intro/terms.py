@@ -119,6 +119,7 @@ HEBREW = {
     "$yetiv": "יתיב",
     "$yored": "יורד",
     "$zaqef": "זקף",
+    "$zaqef_gadol": "זקף גדול",
     "$zaqef_qatan": "זקף קטן",
     "$zarqa": "זרקא",
 }
@@ -164,6 +165,7 @@ _ROMANIZED_HERE = {
     "$xataf_xiriq": "ḥataf ḥiriq",
     "$yatir": "yatir",
     "$zaqef": "zaqef",
+    "$zaqef_gadol": "zaqef gadol",
     "$zaqef_qatan": "zaqef qatan",
 }
 

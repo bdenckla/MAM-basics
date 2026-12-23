@@ -16,7 +16,7 @@ import unicodedata
 import mwparserfromhell
 from mwparserfromhell import nodes
 
-from mam_intro import gershayim, markup, sigla, terms, verse_refs
+from mam_intro import explanations, gershayim, markup, sigla, terms, verse_refs
 from mb_author import author
 from mb_cmn import he_wikisource_url, paths, shrink, site_links, url_percent
 from mb_misc import mb_html
@@ -336,7 +336,7 @@ class Renderer:
             self.has_corrections = True
             note = str(given["3"])
             return _around(
-                lambda contents: _corrected(contents, note),
+                lambda contents: explanations.corrected(contents, note),
                 self._code(given["1"], in_note),
             )
         if name == "added" and len(node.params) == 1:
@@ -460,7 +460,9 @@ class Renderer:
         if key not in terms.HEBREW:
             raise InlineError(f"no term {key!r}")
         self.terms.add(key)
-        return _explained(author.unpointed(terms.HEBREW[key]), terms.romanized(key))
+        return explanations.explained(
+            author.unpointed(terms.HEBREW[key]), terms.romanized(key)
+        )
 
 
 def paragraph(parts, attr=None):
@@ -546,38 +548,6 @@ def _set_off_callout(parts):
     parts.append("\N{NO-BREAK SPACE}")
 
 
-def _explained(contents, explanation):
-    """contents with an explanation that a pointer over them shows."""
-    return mb_html.abbr(contents, {"class": "explained", "title": explanation})
-
-
-def _corrected(contents, note):
-    """contents with a correction's note.  A term or a siglum in them has an explanation of its
-    own, which a pointer over it would show in place of the note, so the note takes it in.
-    """
-    contents, inner = _without_explanations(contents)
-    shown = "; ".join(dict.fromkeys(inner))
-    return _explained(contents, f"{shown}. {note}" if shown else note)
-
-
-def _without_explanations(parts):
-    """parts with no explained element round any of them, and the explanations taken off."""
-    out, explanations = [], []
-    for part in parts:
-        if isinstance(part, str):
-            out.append(part)
-            continue
-        attr = part.get("attr") or {}
-        contents, inner = _without_explanations(part.get("contents") or ())
-        if part["_htel_tag"] == "abbr" and attr.get("class") == "explained":
-            out.extend(contents)
-            explanations.append(attr["title"])
-        else:
-            out.append({**part, "contents": contents} if contents else part)
-        explanations.extend(inner)
-    return out, explanations
-
-
 _ADDED = "Added in translation"
 
 
@@ -611,7 +581,7 @@ def _emended(given):
         gershayim.true_in(str(given[k]).replace(markup.EQUALS, "=")) for k in "12"
     )
     contents = author.hbo(text) if markup.is_pointed(text) else text
-    return _explained(contents, explanation.replace("<br>", "; "))
+    return explanations.explained(contents, explanation.replace("<br>", "; "))
 
 
 def _whole_hebrew(code):
@@ -643,8 +613,8 @@ def explained_siglum(siglum, side, shown=None):
         shown = mb_html.span_c(shown, "unbroken")
     hebrew, english = sigla.EXPANSIONS[siglum]
     if side == "he":
-        return _explained(shown, hebrew)
-    return _explained(author.unpointed(shown), english)
+        return explanations.explained(shown, hebrew)
+    return explanations.explained(author.unpointed(shown), english)
 
 
 # What may stand between two pieces of one quotation: spaces, maqaf, paseq, an ellipsis, and
