@@ -27,8 +27,7 @@ of clones."
 On 2026-11-20 Ben gave Claude two more forests: “create a GitRepos5 and a GitRepos6 on the 'D'
 (D:) drive, and assign/allocate them to Claude. So Claude will now have 4 "clone forests"
 (GitRepos instances) to choose from”. Claude therefore owns `$HOME/GitRepos`, `$HOME/GitRepos2`,
-`D:/GitRepos5` and `D:/GitRepos6`. The D: drive is a 1 TB SSD attached by USB, which Windows
-reports as a fixed drive. Claude created the two forests that day from
+`D:/GitRepos5` and `D:/GitRepos6`. Claude created the two forests that day from
 `$HOME/GitRepos2/MAM-basics`: it cloned each roster repository with the synchronizer's own clone
 command, then ran the write form of `--sync-forest` on each root, which verified the clones and
 created their environments. The same day Ben approved Claude's recommended rule for where a
@@ -36,6 +35,10 @@ numbered forest may live, the rule stated above, which was D1 on a decision page
 repository: "I concur with your recommendations for D1 and D2". D2 was the order in which the
 Claude commander gives out Claude's forests, which the `commander-session` skill's
 `references/claude-desktop.md` records.
+
+Since 2026-12-09 the D: drive has been a WD Elements external hard disk of 5 TB, attached by USB,
+which Windows reports as a fixed drive; the two forests were set up anew on it that day. It
+replaced the 1 TB SSD on which they were first created.
 
 The D: drive is not expected to be mounted on Ben's laptop, so a session there treats GitRepos5 and
 GitRepos6 as absent, as `--forest-status` already does for a drive that is not attached, and says
