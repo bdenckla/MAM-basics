@@ -171,14 +171,14 @@
     },
     {
       "book": "Job",
-      "finished": null,
-      "without_english": 57,
+      "finished": "2026-12-23",
+      "behind": [],
       "unused_elsewhere": []
     },
     {
       "book": "Song of Songs",
-      "finished": null,
-      "without_english": 55,
+      "finished": "2026-12-23",
+      "behind": [],
       "unused_elsewhere": []
     },
     {
@@ -196,7 +196,7 @@
     {
       "book": "Ecclesiastes",
       "finished": null,
-      "without_english": 52,
+      "without_english": 51,
       "unused_elsewhere": []
     },
     {
@@ -208,13 +208,13 @@
     {
       "book": "Daniel",
       "finished": null,
-      "without_english": 152,
+      "without_english": 1,
       "unused_elsewhere": []
     },
     {
       "book": "Ezra",
       "finished": null,
-      "without_english": 59,
+      "without_english": 58,
       "unused_elsewhere": []
     },
     {
@@ -232,7 +232,7 @@
     {
       "book": "2Chronicles",
       "finished": null,
-      "without_english": 31,
+      "without_english": 30,
       "unused_elsewhere": []
     }
   ]

@@ -86,6 +86,7 @@
         {"cv": "9:24", "he": "=ל,ש1,ק13 וכך הכריעו ברויאר ומג״ה, וכמו כן בדפוסים וקורן.", "en": "MAM = {ל}, {ש1}, {ק13}, and so Breuer and {מג״ה} decided, and likewise in the printed tradition and in Koren."},
         {"cv": "10:10", "he": "הערת ייבין", "en": "Yeivin’s note"},
         {"cv": "11:23", "he": "=א?,ל,ש1 ובדפוסים", "en": "MAM = {א?}, {ל}, {ש1} and the printed tradition"},
+        {"cv": "11:23", "he": "א?=הֲמ֥וֹן־נָשִֽׁים (מקף בתיבת משרת?)", "en": "{א?} = הֲמ֥וֹן־נָשִֽׁים ($maqaf after a word with a conjunctive?)"},
         {"cv": "12:13", "he": "א=וּֽשֲׁבַ֨ע (חטף)", "en": "{א} = וּֽשֲׁבַ֨ע ($xataf)"},
         {"cv": "14:6", "he": "=א (מקף בתיבת משרת הנחוץ לקריאה)", "en": "MAM = {א} ($maqaf after a word with a conjunctive, needed for reading aloud)"},
         {"cv": "16:9", "he": "א=מְשֹׁטֲט֤וֹת (חטף)", "en": "{א} = מְשֹׁטֲט֤וֹת ($xataf)"},

@@ -90,6 +90,7 @@
         {"cv": "11:3", "he": "ל!,ש1=שֶׁיִפּ֥וֹל (חסר דגש באות יו״ד)", "en": "{ל!}, {ש1} = שֶׁיִפּ֥וֹל (without a $dagesh in the letter {h:י})"},
         {"cv": "11:3", "he": "הערת ברויאר", "en": "Breuer’s note"},
         {"cv": "11:3", "he": "קורן, ברויאר, סימנים, מכון ממרא", "en": "Koren, Breuer, the Simanim Tanakh, Mechon Mamre"},
+        {"cv": "11:6", "he": "ל!=יוֹדֵ֜ע (חסר פתח גנוב)", "en": "{ל!} = יוֹדֵ֜ע (without a $furtive_patax)"},
         {"cv": "11:6", "he": "הערת דותן", "en": "Dotan’s note"},
         {"cv": "11:9", "he": "=ל?,ש1,ב1 ובדפוסים (וכן הכריעו ברויאר ומג״ה)", "en": "MAM = {ל?}, {ש1}, {ב1} and the printed tradition (and so Breuer and {מג״ה} decided)"},
         {"cv": "11:9", "he": "קורן, ברויאר, סימנים, מכון ממרא", "en": "Koren, Breuer, the Simanim Tanakh, Mechon Mamre"},

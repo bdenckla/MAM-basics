@@ -21,6 +21,8 @@ def _alternation(names):
     return "|".join(re.escape(x) for x in sorted(names, key=len, reverse=True))
 
 
+# It is a siglum only at Psalms 18:46, which says what it has: ג(לאחר תיקון)=.
+_NUMBER_NOT_SIGLUM = "ג"
 _LETTERS = [x for x in sigla.ALL if "״" not in x and "(" not in x]
 _ABBREVIATIONS = [x for x in sigla.ALL if "״" in x]
 _TESTIMONY = r"א(?:\([ועסקר](?:,(?:[ועסקר]|צילום))*\)|\(צילום\)|\[ס\])"
@@ -157,7 +159,9 @@ def _may_have_no_book(match, text, last_end):
         return False
     if _IN_A_LIST_RE.search(before):
         return False
-    return not {match["chapter"], match["verse"]} <= set(_LETTERS)
+    return not {match["chapter"], match["verse"]} <= set(_LETTERS) - {
+        _NUMBER_NOT_SIGLUM
+    }
 
 
 def sigla_with_signs(text):
@@ -187,8 +191,7 @@ def _is_a_siglum(siglum, match, text):
         return True
     if _NOT_BEFORE_A_SIGLUM_RE.search(text[: match.start("letter")]):
         return False
-    if bare == "ג":
-        # It is a number, but at Psalms 18:46, which says what it has: ג(לאחר תיקון)=.
+    if bare == _NUMBER_NOT_SIGLUM:
         return text[match.end("letter") :][:1] in ("=", "(")
     # A quoted letter, or one in parentheses, is a letter or a number, unless signs follow it.
     around = text[: match.start("letter")][-1:] + text[match.end("letter") :][:1]

@@ -128,7 +128,7 @@
         {"cv": "42:16", "he": "א-כתיב=חֲמֵשׁ־אֹ֥מֵות", "en": "{א-כתיב} = חֲמֵשׁ־אֹ֥מֵות"},
         {"cv": "43:10", "he": "א=וּמָדֲד֖וּ (חטף)", "en": "{א} = וּמָדֲד֖וּ ($xataf)"},
         {"cv": "43:15", "he": "=ל ובדפוסים", "en": "MAM = {ל} and the printed tradition"},
-        {"cv": "43:15", "he": "בקורן וברויאר אין ציון של \"קרי\" על פי שיטתם, אמנם ציינו אותו במהדורתנו כדי להבליט את החלפת מקום היו״ד (וכן בפסוק הבא).", "en": "In Koren and Breuer there is no notation of “$qere”, according to their method; however, we noted it in our edition, in order to bring out the change of place of the {h:י} (and so in the next verse)."},
+        {"cv": "43:15", "he": "בקורן וברויאר אין ציון של \"קרי\" על פי שיטתם, אמנם ציינו אותו במהדורתנו כדי להבליט את החלפת מקום היו״ד (וכן בפסוק הבא).", "en": "In Koren and Breuer there is no marking of “$qere”, according to their method; however, we marked it in our edition, in order to bring out the change of place of the {h:י} (and so in the next verse)."},
         {"cv": "44:3", "he": "=ל ובדפוסים (וכן בברויאר)", "en": "MAM = {ל} and the printed tradition (and so in Breuer)"},
         {"cv": "44:3", "he": "א=לֶאֱכׇול־לֶ֖חֶם (אין הערת קרי) וכן במג״ה", "en": "{א} = לֶאֱכׇול־לֶ֖חֶם (no $qere note), and so in {מג״ה}"},
         {"cv": "44:3", "he": "מ״ק-א=<י\"ג מל'>", "en": "{מ״ק-א} = <{h:י\"ג מל'}> [“13 are full”]"},
