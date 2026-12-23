@@ -35,7 +35,7 @@
         {"cv": "5:14", "he": "ל!=<אֶל הַמִּשְׁתֶּ֖ה> (חסר מקף)", "en": "{ל!} = <אֶל הַמִּשְׁתֶּ֖ה> (without a $maqaf)"},
         {"cv": "5:14", "he": "הערת המקליד", "en": "The transcriber’s note"},
         {"cv": "6:1", "he": "ברויאר, דותן, מכון ממרא", "en": "Breuer, Dotan, Mechon Mamre"},
-        {"cv": "6:6", "he": "=ק-מ ושיטת-א ובדפוסים (למ״ד דגושה)", "en": "MAM = {ק-מ}, the method of {א} and the printed tradition (with a $dagesh in the {h:ל})"},
+        {"cv": "6:6", "he": "=ק-מ ושיטת-א ובדפוסים (למ״ד דגושה)", "en": "MAM = {ק-מ}, the method of {א}, and the printed tradition (with a $dagesh in the {h:ל})"},
         {"cv": "6:6", "he": "ל=מַה־לַעֲשׂ֕וֹת (אין דגש בלמ״ד)", "en": "{ל} = מַה־לַעֲשׂ֕וֹת (no $dagesh in the {h:ל})"},
         {"cv": "6:6", "he": "קורן, ברויאר, סימנים, מכון ממרא", "en": "Koren, Breuer, the Simanim Tanakh, Mechon Mamre"},
         {"cv": "6:9", "he": "=א(ס),ל,ק-מ,ב1 ומסורת-ל וטברניות (כתיב מלא יו״ד)", "en": "MAM = {א(ס)}, {ל}, {ק-מ}, {ב1}, the Masorah of {ל}, and Tiberian Masoretic notes (full spelling, with a {h:י})"},

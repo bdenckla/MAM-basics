@@ -241,7 +241,7 @@
         {"cv": "8:21", "he": "הערת ברויאר", "en": "Breuer’s note"},
         {"cv": "8:23", "he": "ל=פרשה סתומה", "en": "{ל} = a $setumah $parashah"},
         {"cv": "9:15", "he": "=ל (כתיב מלא וי״ו)", "en": "MAM = {ל} (full spelling, with a {h:ו})"},
-        {"cv": "9:17", "he": "=שיטת-א ובדפוסים (יו״ד דגושה)", "en": "MAM = the method of {א} and the printed tradition (with a $dagesh in the {h:י})"},
+        {"cv": "9:17", "he": "=שיטת-א ובדפוסים (יו״ד דגושה)", "en": "MAM = the method of {א}, and the printed tradition (with a $dagesh in the {h:י})"},
         {"cv": "9:17", "he": "ל=וּמַה־יָפְי֑וֹ (אין דגש ביו״ד)", "en": "{ל} = וּמַה־יָפְי֑וֹ (no $dagesh in the {h:י})"},
         {"cv": "9:17", "he": "=א (אין געיה)", "en": "MAM = {א} (no $gaya)"},
         {"cv": "9:17", "he": "ל=בַּֽחוּרִ֔ים (געיה)", "en": "{ל} = בַּֽחוּרִ֔ים ($gaya)"},

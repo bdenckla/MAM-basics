@@ -115,6 +115,7 @@ first place to look for a word that is not here.
 | `המקליד`, `הקלדה` | the transcriber, the transcription. These are the transcriber and the transcription of {ל} from which MAM began |
 | `הכתר`, `כתי״ל` | the Aleppo Codex, {כתי״ל} |
 | `שיטת-א`, `שיטת הכתר`, `דרכו של הכתר` | the method of {א}, the method of the Aleppo Codex, the practice of the Aleppo Codex |
+| `=ק ושיטת-א ובדפוסים`, `=ל ומסורת-ל ורמ״ה` | MAM = {ק}, the method of {א}, and the printed tradition; MAM = {ל}, the Masorah of {ל}, and {רמ״ה}. The comma after “of {א}” keeps the next source apart from it |
 | `וכך`, `וכן`, `וכמו כן` | and so in, and so in, and likewise in |
 | `וכך הכריעו ברויאר ומג״ה` | and so Breuer and {מג״ה} decided |
 | `בניגוד ל`, `ע״פ`, `לגבי` | contrary to, according to, with regard to |

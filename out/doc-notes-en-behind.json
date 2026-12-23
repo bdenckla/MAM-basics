@@ -4,7 +4,7 @@
     {
       "book": "Genesis",
       "finished": null,
-      "without_english": 347,
+      "without_english": 3,
       "unused_elsewhere": []
     },
     {
@@ -16,7 +16,7 @@
     {
       "book": "Levit",
       "finished": null,
-      "without_english": 137,
+      "without_english": 136,
       "unused_elsewhere": []
     },
     {
@@ -28,7 +28,7 @@
     {
       "book": "Deuter",
       "finished": null,
-      "without_english": 351,
+      "without_english": 350,
       "unused_elsewhere": []
     },
     {
@@ -208,7 +208,7 @@
     {
       "book": "Daniel",
       "finished": null,
-      "without_english": 153,
+      "without_english": 152,
       "unused_elsewhere": []
     },
     {

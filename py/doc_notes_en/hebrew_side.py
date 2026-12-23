@@ -34,8 +34,9 @@ _SIGLUM_RE = re.compile(
     f"(?<!{_IN_A_WORD})(?:"
     f"[ובהכלמש]{{0,3}}(?P<abbreviation>{_ABBREVIATION}{_SIGNS})"
     rf"|[ובלמכש]{{1,2}}(?P<numbered>(?:{_alternation(x for x in _LETTERS if x[-1].isdigit())}){_SIGNS})"
-    # What joins a siglum is a word of its own, which named_sources.py has.
-    f"|(?:[ובלמכש]{{0,2}}(?:מסורת|מסורות|שיטת|קונטרסי)-)?(?P<letter>{_LETTER}{_SIGNS})"
+    # What joins a siglum is a word of its own, which named_sources.py has, or a prefix, as in
+    # וב-ש2.
+    f"|(?:[ובלמכש]{{0,2}}(?:מסורת|מסורות|שיטת|קונטרסי)-|(?:ו?ב|מ)-)?(?P<letter>{_LETTER}{_SIGNS})"
     rf")(?!{_IN_A_WORD}|(?<=[א-ת])[.:]\d)"
 )
 _BOOKS = _alternation(
