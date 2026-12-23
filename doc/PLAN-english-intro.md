@@ -175,7 +175,8 @@ Ben, 2026-12-22, at 11:37 New York time, of the site's index:
 
    - **350-1, whether to publish the site then. Answered yes.** By the time of his answer, `main` also had the
      English of Ruth's doc-notes, which the question had not named and which waits for his decision 348-1, so
-     the publishing was put to him once more.
+     the publishing was put to him once more, as 350-4. He answered “yes, publish now, Ruth's pages included”,
+     and the site was published at 10:55 New York time.
    - **350-2, whether the other pages should stop calling the introduction Avi's. Answered yes for the chapters
      and the appendices,** which now say “This is a chapter of the Introduction to MAM”. The abstract's page still
      says that Avi wrote the abstract in both languages, since that tells the reader that its English is not this
