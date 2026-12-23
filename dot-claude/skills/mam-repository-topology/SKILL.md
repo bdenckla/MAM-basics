@@ -37,7 +37,8 @@ uses a recency criterion, apply that criterion rather than widening it to every 
   Repository sweeps cover the invoking clone's forest, never a different forest by default.
   Each forest has one owning agent, as `clone_forests`' `ownership` entry declares: set up,
   synchronize or sweep only a forest your agent owns. Either agent may run the fetch-only
-  checks over any forest.
+  checks over any forest. The policy's `single_clones` lists the full clones outside every
+  forest, with the owner of each; they are expected too.
 
 - An evacuated repository, public or, like hbofonts, private, can remain live as a Pages
   redirect or download host or issue tracker while its clone belongs on no machine. Do not restore such a clone for ordinary development,

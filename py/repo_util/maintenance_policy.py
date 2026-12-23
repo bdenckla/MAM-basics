@@ -71,6 +71,24 @@ def public_repos(policy_path: Path | None = None) -> list[str]:
     return sorted(name for name, kind in visibility.items() if kind == "public")
 
 
+def single_clones(policy_path: Path | None = None) -> dict[str, dict[str, str]]:
+    """Map of single clone name, such as "S1", to its repository and owner.
+
+    Raises ValueError on a name that is not S and a number, and on an entry that is
+    not exactly a repository and an owner, Claude or Codex.
+    """
+    payload = read_json(policy_path or DEFAULT_MAINTENANCE_POLICY)
+    clones = payload["single_clones"]["clones"]
+    for name, entry in clones.items():
+        if not re.fullmatch(r"S[1-9][0-9]*", name):
+            raise ValueError(f"not a single clone's name: {name!r}")
+        if set(entry) != {"repository", "owner"}:
+            raise ValueError(f"{name} needs exactly repository and owner: {entry!r}")
+        if entry["owner"] not in ("Claude", "Codex"):
+            raise ValueError(f"{name} has an unknown owner: {entry!r}")
+    return clones
+
+
 def vendored_package_names(policy_path: Path | None = None) -> list[str]:
     """Names of the packages MAM-basics vendors out to sibling repos."""
     payload = read_json(policy_path or DEFAULT_VENDORING_POLICY)

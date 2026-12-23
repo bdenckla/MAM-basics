@@ -13,7 +13,9 @@ checkout. Every repository failure is reported while the remaining roster runs.
 
 ``forest_roots`` finds a machine's forests for ``--forest-status``: the primary forest,
 ``GitRepos`` in the account home, and each numbered ``GitRepos<N>`` directly in the home
-or directly at the root of a local fixed drive.
+or directly at the root of a local fixed drive.  ``run_single_clone_status`` adds the
+full clones outside every forest, which the maintenance policy's ``single_clones``
+lists.
 """
 
 from __future__ import annotations
@@ -34,6 +36,7 @@ from repo_util.forest_environments import (
     require_unlinked,
     synchronize_environments,
 )
+from repo_util.maintenance_policy import single_clones
 from repo_util.user_config_sync import _run_git, _command_error
 from repo_util.worktree_owners import inside, runtime_facts
 from repo_util.worktree_retirement_git import RetirementError, _list_worktrees
@@ -41,6 +44,8 @@ from repo_util.worktree_retirement_inspection import _operation_markers, _status
 
 # A numbered forest's name, GitRepos<N> for an integer N at least 2, capturing N.
 _NUMBERED_FOREST = re.compile(r"GitRepos([2-9]|[1-9][0-9]+)")
+# The folder at a fixed drive's root that holds the single clones.
+_SINGLE_CLONES = "single-clones"
 # What GetDriveTypeW returns for a local fixed drive: DRIVE_FIXED.
 _DRIVE_FIXED = 3
 
@@ -343,6 +348,29 @@ def _sync_repo(repo: Path, origin: str, *, check: bool) -> bool:
     return synchronize_environments(repo, check=False)
 
 
+def _run_repo(repo: Path, source_repo: Path, *, check: bool) -> bool:
+    """Check or synchronize one clone against its source sibling, reporting a failure."""
+    try:
+        _full_clone(source_repo)
+        origin = _git(source_repo, "remote", "get-url", "origin")
+        if _sync_repo(repo, origin, check=check):
+            return True
+        # A write that returns False has failed only on an environment.
+        causes = (
+            "behind origin/main or environment drift" if check else "environment drift"
+        )
+        print(f"FOREST_REPO_FAILED: {repo}: {causes}")
+    except (
+        OSError,
+        ValueError,
+        subprocess.SubprocessError,
+        ForestError,
+        RetirementError,
+    ) as exc:
+        print(f"FOREST_REPO_FAILED: {repo}: {exc}")
+    return False
+
+
 def run_forest_sync(root: Path, *, check: bool, source: Path | None = None) -> bool:
     """Use the complete roster; never enumerate repositories or delete loose paths."""
     current = (source or paths.repo_root()).resolve()
@@ -360,27 +388,7 @@ def run_forest_sync(root: Path, *, check: bool, source: Path | None = None) -> b
     print(f"FOREST_ROOT: {root}; mode={'fetch and check' if check else 'synchronize'}")
     problems = 0
     for name in names:
-        try:
-            source_repo = source_forest / name
-            _full_clone(source_repo)
-            origin = _git(source_repo, "remote", "get-url", "origin")
-            if not _sync_repo(root / name, origin, check=check):
-                problems += 1
-                # A write that returns False has failed only on an environment.
-                causes = (
-                    "behind origin/main or environment drift"
-                    if check
-                    else "environment drift"
-                )
-                print(f"FOREST_REPO_FAILED: {root / name}: {causes}")
-        except (
-            OSError,
-            ValueError,
-            subprocess.SubprocessError,
-            ForestError,
-            RetirementError,
-        ) as exc:
-            print(f"FOREST_REPO_FAILED: {root / name}: {exc}")
+        if not _run_repo(root / name, source_forest / name, check=check):
             problems += 1
     print(f"FOREST_PROBLEM_COUNT: {problems}")
     return problems == 0
@@ -447,8 +455,61 @@ def forest_roots(
     return [account / "GitRepos", *(places[number][0] for number in sorted(places))]
 
 
+def run_single_clone_status(
+    *, source: Path | None = None, drive_roots: Sequence[Path] | None = None
+) -> bool:
+    """Fetch and check every single clone, and compare the policy's list with the disk.
+
+    A machine with no ``single-clones`` folder at the root of an attached fixed drive
+    has none, and nothing is reported.  Otherwise the folder must hold exactly the
+    clones that the policy lists.  Each clone's origin must be that of the invoking
+    clone's sibling of the same repository, as for a forest.
+    """
+    try:
+        places = [
+            drive / _SINGLE_CLONES
+            for drive in (_fixed_drive_roots() if drive_roots is None else drive_roots)
+            if (drive / _SINGLE_CLONES).is_dir()
+        ]
+        if not places:
+            return True
+        if len(places) > 1:
+            raise ForestError(
+                "single clones in more than one place: "
+                + " and ".join(map(str, places))
+            )
+        source_forest, names = _roster((source or paths.repo_root()).resolve())
+        declared = {
+            f"{name}/{entry['repository']}": entry
+            for name, entry in single_clones().items()
+        }
+        found = {
+            f"{folder.name}/{child.name}"
+            for folder in places[0].iterdir()
+            for child in folder.iterdir()
+        }
+    except (OSError, ValueError, KeyError, ForestError) as exc:
+        print(f"SINGLE_CLONE_DISCOVERY_FAILED: {exc}")
+        return False
+    print(f"SINGLE_CLONES: {places[0]}; mode=fetch and check")
+    problems = 0
+    for undeclared in sorted(found - set(declared)):
+        print(f"SINGLE_CLONE_UNDECLARED: {places[0] / undeclared}")
+        problems += 1
+    for relative, entry in declared.items():
+        repo = places[0] / relative
+        print(f"SINGLE_CLONE: {repo}: owner={entry['owner']}")
+        if entry["repository"] not in names:
+            print(f"FOREST_REPO_FAILED: {repo}: not a repository of the roster")
+            problems += 1
+        elif not _run_repo(repo, source_forest / entry["repository"], check=True):
+            problems += 1
+    print(f"SINGLE_CLONE_PROBLEM_COUNT: {problems}")
+    return problems == 0
+
+
 def run_forest_status(*, home: Path | None = None) -> bool:
-    """Fetch and check every forest that ``forest_roots`` finds for the account home.
+    """Fetch and check every forest that ``forest_roots`` finds, then the single clones.
 
     A discovery failure fails the run before any forest is checked.
     """
@@ -460,4 +521,4 @@ def run_forest_status(*, home: Path | None = None) -> bool:
     success = True
     for root in roots:
         success = run_forest_sync(root, check=True) and success
-    return success
+    return run_single_clone_status() and success

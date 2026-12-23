@@ -2,7 +2,7 @@
 
 State: runbook. Ben approved the forest and pinning policy on 2026-09-29 and forest ownership on
 2026-10-20; on 2026-11-20 he gave Claude two more forests and approved where a numbered forest
-may live.
+may live; on 2026-12-22 he approved the single clones.
 
 `in/repo_maintenance_policy.json`, `clone_forests`, declares the layout. Each machine's
 `$HOME/GitRepos` is its primary forest; optional `GitRepos<N>` forests have integer N at least 2
@@ -51,6 +51,30 @@ Only a forest's owner runs the write form of `--sync-forest` on it. The check fo
 or environment, so either agent may run them over any forest. Codex creates `$HOME/GitRepos4` by
 running the write form from its `$HOME/GitRepos3/MAM-basics` clone, then verifies the new forest
 as “Work and verification” describes.
+
+## Single clones
+
+A single clone is a full clone outside every forest: `single-clones/S<N>/<repository>` at the root
+of a local fixed drive, with its own environments and no other repository beside it. Five clones of
+MAM-basics, `D:/single-clones/S1/MAM-basics` to `D:/single-clones/S5/MAM-basics`, are the only ones.
+`in/repo_maintenance_policy.json`, `single_clones`, lists each with its owner, quotes Ben's decision
+of 2026-12-22 to keep them, and is the one place to change when he reassigns one. Like GitRepos5 and
+GitRepos6, they are absent on Ben's laptop.
+
+A single clone serves a task that writes only in its own repository. The mega and the test suite
+need no MAM-private, as `SIBLINGS_REACHED` in `py/tests/test_sibling_reach.py` declares; the few
+commands that do need it fail there with the message of `mb_cmn.paths.require_sibling`. The owner
+keeps a single clone up to date with ordinary Git, since `--sync-forest` takes only a forest.
+
+### Renaming a clone
+
+Rename the folder that holds the clone, never the clone itself: the tools recognize a home clone by
+its repository's name. A renamed `.venv` keeps a working `python.exe`, `python -m pip` included, but
+`pyvenv.cfg`, the `activate` scripts and every launcher in `Scripts/`, such as `pip.exe` and
+`black.exe`, still hold the old path, and the launchers fail. Replacing the old path with the new
+one in those files, byte for byte, mends them, and nothing is installed again: a launcher's `#!`
+line may change length. Session 345 did this for the five on 2026-12-22, 27 files in each `.venv`.
+Git stores no path of its own clone, unless the clone has linked worktrees.
 
 ## Synchronization
 
@@ -106,11 +130,14 @@ the clone. Any other session, lease or worktree occupancy in the same clone keep
 ```
 
 This discovers the primary forest, `$HOME/GitRepos`, and every numbered forest directly in the
-account home or directly at the root of a local fixed drive, checks each, and attributes
-registered external worktree sessions to their home forest. It fails before checking any forest
-when one number names forests in two places or the root of a fixed drive cannot be listed. A
-forest on a drive that is not attached is not reported, like any absent numbered forest. Runtime
-formats can change; unreadable installed records block writes rather than proving inactivity.
+account home or directly at the root of a local fixed drive, checks each, and attributes registered
+external worktree sessions to their home forest. It fails before checking any forest when one number
+names forests in two places or the root of a fixed drive cannot be listed. A forest on a drive that
+is not attached is not reported, like any absent numbered forest. It then checks each single clone
+the same way, and also fails if `single-clones/` holds a clone that the policy does not list, or
+lacks one that it does. Run it from a forest's clone: a single clone has no MAM-private beside it to
+compare the forests' with. Runtime formats can change; unreadable installed records block writes
+rather than proving inactivity.
 
 ## Environments
 

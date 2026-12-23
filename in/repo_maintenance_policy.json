@@ -88,5 +88,32 @@
     "environments": "Each full clone owns its environments. Corresponding environments use tracked requirements.txt and constraints.txt at the same commit. Linked worktrees use their home clone's environments.",
     "integration": "Ordinary full-clone work commits on main; fetch and merge moved origin/main, repeat required checks, and push normally. Retry that loop after a rejected push.",
     "portability": "Only pushed tracked state moves through origin. A task with unpushed commits or checkout-local untracked inputs stays in its checkout. External inputs are user level: the scan archive at its default location, which BOOK_SCANS_ROOT overrides, and explicit account configuration."
+  },
+  "single_clones": {
+    "decision": "Ben, 2026-12-22, of five clones of MAM-basics made that day on the external drive for one task: \"since setup of clones is so expensive, even though these clones are named specific to this task, let's retain them as generically-usable-by-Claude (or reassignalbe to Codex!) clones, please.\" The same day he chose Claude's recommendations on a decision page outside this repository: they stay single clones rather than becoming forests (345-1), under these names (345-2), and Claude owns all five until he reassigns one (345-3).",
+    "layout": "A single clone is a full clone outside every forest: single-clones/S<N>/<repository> at the root of a local fixed drive, with its own environments and no other repository beside it. On Ben's Windows machine that is D:/single-clones, on the external drive that is absent from his laptop. --forest-status checks each clone listed here and fails if the list and the folder differ; it reports nothing where no attached drive has the folder.",
+    "ownership": "Only a single clone's owner works in it, as in a forest. On Ben's word, change its owner here.",
+    "clones": {
+      "S1": {
+        "repository": "MAM-basics",
+        "owner": "Claude"
+      },
+      "S2": {
+        "repository": "MAM-basics",
+        "owner": "Claude"
+      },
+      "S3": {
+        "repository": "MAM-basics",
+        "owner": "Claude"
+      },
+      "S4": {
+        "repository": "MAM-basics",
+        "owner": "Claude"
+      },
+      "S5": {
+        "repository": "MAM-basics",
+        "owner": "Claude"
+      }
+    }
   }
 }
