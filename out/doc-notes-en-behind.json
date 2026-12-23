@@ -4,91 +4,91 @@
     {
       "book": "Genesis",
       "finished": null,
-      "without_english": 462,
+      "without_english": 347,
       "unused_elsewhere": []
     },
     {
       "book": "Exodus",
       "finished": null,
-      "without_english": 324,
+      "without_english": 216,
       "unused_elsewhere": []
     },
     {
       "book": "Levit",
       "finished": null,
-      "without_english": 201,
+      "without_english": 137,
       "unused_elsewhere": []
     },
     {
       "book": "Numbers",
       "finished": null,
-      "without_english": 343,
+      "without_english": 224,
       "unused_elsewhere": []
     },
     {
       "book": "Deuter",
       "finished": null,
-      "without_english": 491,
+      "without_english": 351,
       "unused_elsewhere": []
     },
     {
       "book": "Joshua",
       "finished": null,
-      "without_english": 41,
+      "without_english": 38,
       "unused_elsewhere": []
     },
     {
       "book": "Judges",
       "finished": null,
-      "without_english": 29,
+      "without_english": 26,
       "unused_elsewhere": []
     },
     {
       "book": "1Samuel",
       "finished": null,
-      "without_english": 51,
+      "without_english": 47,
       "unused_elsewhere": []
     },
     {
       "book": "2Samuel",
       "finished": null,
-      "without_english": 58,
+      "without_english": 49,
       "unused_elsewhere": []
     },
     {
       "book": "1Kings",
       "finished": null,
-      "without_english": 45,
+      "without_english": 33,
       "unused_elsewhere": []
     },
     {
       "book": "2Kings",
       "finished": null,
-      "without_english": 74,
+      "without_english": 57,
       "unused_elsewhere": []
     },
     {
       "book": "Isaiah",
       "finished": null,
-      "without_english": 64,
+      "without_english": 51,
       "unused_elsewhere": []
     },
     {
       "book": "Jeremiah",
       "finished": null,
-      "without_english": 78,
+      "without_english": 67,
       "unused_elsewhere": []
     },
     {
       "book": "Ezekiel",
       "finished": null,
-      "without_english": 72,
+      "without_english": 66,
       "unused_elsewhere": []
     },
     {
       "book": "Hosea",
       "finished": null,
-      "without_english": 5,
+      "without_english": 4,
       "unused_elsewhere": []
     },
     {
@@ -100,13 +100,13 @@
     {
       "book": "Amos",
       "finished": null,
-      "without_english": 7,
+      "without_english": 6,
       "unused_elsewhere": []
     },
     {
       "book": "Obadiah",
       "finished": null,
-      "without_english": 13,
+      "without_english": 10,
       "unused_elsewhere": []
     },
     {
@@ -118,25 +118,25 @@
     {
       "book": "Micah",
       "finished": null,
-      "without_english": 24,
+      "without_english": 17,
       "unused_elsewhere": []
     },
     {
       "book": "Nahum",
       "finished": null,
-      "without_english": 7,
+      "without_english": 4,
       "unused_elsewhere": []
     },
     {
       "book": "Habakkuk",
       "finished": null,
-      "without_english": 2,
+      "without_english": 1,
       "unused_elsewhere": []
     },
     {
       "book": "Tsefaniah",
       "finished": null,
-      "without_english": 9,
+      "without_english": 6,
       "unused_elsewhere": []
     },
     {
@@ -148,7 +148,7 @@
     {
       "book": "Zechariah",
       "finished": null,
-      "without_english": 44,
+      "without_english": 27,
       "unused_elsewhere": []
     },
     {
@@ -160,25 +160,25 @@
     {
       "book": "Psalms",
       "finished": null,
-      "without_english": 266,
+      "without_english": 225,
       "unused_elsewhere": []
     },
     {
       "book": "Proverbs",
       "finished": null,
-      "without_english": 55,
+      "without_english": 50,
       "unused_elsewhere": []
     },
     {
       "book": "Job",
       "finished": null,
-      "without_english": 63,
+      "without_english": 57,
       "unused_elsewhere": []
     },
     {
       "book": "Song of Songs",
       "finished": null,
-      "without_english": 74,
+      "without_english": 55,
       "unused_elsewhere": []
     },
     {
@@ -190,49 +190,49 @@
     {
       "book": "Lamentations",
       "finished": null,
-      "without_english": 56,
+      "without_english": 35,
       "unused_elsewhere": []
     },
     {
       "book": "Ecclesiastes",
       "finished": null,
-      "without_english": 86,
+      "without_english": 53,
       "unused_elsewhere": []
     },
     {
       "book": "Esther",
       "finished": null,
-      "without_english": 86,
+      "without_english": 64,
       "unused_elsewhere": []
     },
     {
       "book": "Daniel",
       "finished": null,
-      "without_english": 233,
+      "without_english": 153,
       "unused_elsewhere": []
     },
     {
       "book": "Ezra",
       "finished": null,
-      "without_english": 87,
+      "without_english": 59,
       "unused_elsewhere": []
     },
     {
       "book": "Nehemiah",
       "finished": null,
-      "without_english": 97,
+      "without_english": 59,
       "unused_elsewhere": []
     },
     {
       "book": "1Chronicles",
       "finished": null,
-      "without_english": 48,
+      "without_english": 36,
       "unused_elsewhere": []
     },
     {
       "book": "2Chronicles",
       "finished": null,
-      "without_english": 37,
+      "without_english": 32,
       "unused_elsewhere": []
     }
   ]
