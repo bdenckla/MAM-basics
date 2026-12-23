@@ -3,7 +3,7 @@
 ==A short explanation of how the text is established in the places in the Prophets and Writings missing from the Aleppo Codex==
 {{follows|id=short-explanation|revision=3108506|date=2026-12-15}}
 
-'''The text of the Prophets and Writings in our edition, in the places missing from the Aleppo Codex, is based on כתי"ל. On this basis, corrections and changes were made to bring its unusual places (in the division into parashot, in the spelling, in the points and in the accents) into agreement with the text of the Masorah according to the method of the Aleppo Codex, much as was done [[ויקיטקסט:מבוא למקרא על פי המסורה/פרק ג|in the Torah]]. After the text was established, some further light adjustments were made to the text of the points and accents, in keeping with [[ויקיטקסט:מבוא למקרא על פי המסורה/פרק ב|our edition’s design policy]].'''
+'''The text of the Prophets and Writings in our edition, in the places missing from the Aleppo Codex, is based on כתי"ל. Corrections and changes to its paragraph divisions (parashot), spelling, points and accents brought unusual features of כתי"ל into agreement with the text of the Masorah according to the method of the Aleppo Codex, much as was done [[ויקיטקסט:מבוא למקרא על פי המסורה/פרק ג|in the Torah]]. After the text was established, some further light adjustments were made to the text of the points and accents, in keeping with [[ויקיטקסט:מבוא למקרא על פי המסורה/פרק ב|our edition’s design policy]].'''
 
 For further details on the method of establishing the text of the Prophets and Writings (in the places missing from the Aleppo Codex), see the following sections. For information on the text of the Prophets and Writings in the places where the Aleppo Codex is extant, see '''[[ויקיטקסט:מבוא למקרא על פי המסורה/פרק ה|the next chapter]]'''.
 
@@ -29,7 +29,7 @@ Note: in the places in the Prophets and Writings missing from the Aleppo Codex, 
 *{{u|In the first place}}, three leaves are missing. The missing part begins with the words “בַּיּ֨וֹם הַה֜וּא תִּ֠תְעַלַּ֠פְנָה...” ({{v|Amos 8:13}}), takes in the whole of [[מקרא על פי המסורה/נביאים#עֹבדיה|Obadiah]] and [[מקרא על פי המסורה/נביאים#יונה|Jonah]], and ends with the words “...וּמוֹצָאֹתָ֥יו מִקֶּ֖דֶם” ({{v|Micah 5:1}}).
 *{{u|In the second place}}, four leaves are missing. The missing part begins with the words “הָאָ֔רֶץ בְּשׁוּבִ֧י אֶת־שְׁבוּתֵיכֶ֛ם...” ({{v|Zephaniah 3:20}}), takes in the whole of [[מקרא על פי המסורה/נביאים#חגי|Haggai]], and ends with the words “...וּמַה־יׇּפְי֑וֹ דָּגָן֙” ({{v|Zechariah 9:17}}).<section end="חלק חסר בתרי עשר"/>
 
-4. Psalms (one missing section): <section begin="חלק חסר בתהלים"/>'''Two leaves of the [[מקרא על פי המסורה/כתובים#ספר תהלים|book of Psalms]], which held about 10 psalms, are missing from the Aleppo Codex.''' The missing part begins with the words “מִזְמ֗וֹר לְדָ֫וִ֥ד מִי־יָג֣וּר בְּאָהֳלֶ֑ךָ...” ({{v|Psalms 15:1|15:1}}) and ends with the words “...לְדָוִ֡ד אֵלֶ֥יךָ יְ֝הֹוָ֗ה נַפְשִׁ֥י אֶשָּֽׂא׃” ({{v|Psalms 25:1|25:1}}).<section end="חלק חסר בתהלים"/>
+4. Psalms (one missing section): <section begin="חלק חסר בתהלים"/>'''Two leaves of the [[מקרא על פי המסורה/כתובים#ספר תהלים|book of Psalms]] are missing from the Aleppo Codex. They contained about ten psalms.''' The missing part begins with the words “מִזְמ֗וֹר לְדָ֫וִ֥ד מִי־יָג֣וּר בְּאָהֳלֶ֑ךָ...” ({{v|Psalms 15:1|15:1}}) and ends with the words “...לְדָוִ֡ד אֵלֶ֥יךָ יְ֝הֹוָ֗ה נַפְשִׁ֥י אֶשָּֽׂא׃” ({{v|Psalms 25:1|25:1}}).<section end="חלק חסר בתהלים"/>
 
 5. The Song of Songs after “בְּנוֹת צִיּוֹן”: <section begin="חלק חסר בשיר השירים"/>'''The [[מקרא על פי המסורה/כתובים#מגילת שיר השירים|scroll of the Song of Songs]] is extant in the Aleppo Codex up to the words “בְּנ֥וֹת צִיּ֖וֹן” ({{v|Song of Songs 3:11|3:11}}), and is missing from the words “בַּמֶּ֣לֶךְ שְׁלֹמֹ֑ה” onward. This is where the books at the end of the Writings that are lost entirely from the Aleppo Codex begin.'''<section end="חלק חסר בשיר השירים"/>
 
@@ -41,7 +41,7 @@ Note: in the places in the Prophets and Writings missing from the Aleppo Codex, 
 
 9. Daniel (all of it): <section begin="הכל חסר בדניאל"/>'''The [[מקרא על פי המסורה/כתובים#ספר דניאל|book of Daniel]] is missing entirely from the Aleppo Codex (it is among the lost books at the end of the Writings).'''<section end="הכל חסר בדניאל"/>
 
-10. Ezra (all of it): <section begin="הכל חסר בעזרא"/>'''The [[מקרא על פי המסורה/כתובים#ספר עזרא|book of Ezra]] is missing entirely from the Aleppo Codex (it is among the lost books at the end of the Writings).'''<section end="הכל חסר בעזרא"/>
+10. Ezra (including Nehemiah): <section begin="הכל חסר בעזרא"/>'''The [[מקרא על פי המסורה/כתובים#ספר עזרא|book of Ezra]] is missing entirely from the Aleppo Codex (it is among the lost books at the end of the Writings).'''<section end="הכל חסר בעזרא"/>
 
 ==The scribal tradition in the Prophets and Writings: the text of the letters and words==
 {{follows|id=letters-and-words|revision=3108506|date=2026-12-15}}
@@ -355,7 +355,7 @@ Such an effort should be seen as a finer fulfillment of a commandment, as part o
 {{follows|id=parashot|revision=3108506|date=2026-12-15}}
 {{under construction}}
 
-In the Tiberian Masorah, the spaces of the $petuxah and $setumah parashot were not fixed exactly and authoritatively, as we saw '''[[ויקיטקסט:מבוא למקרא על פי המסורה/פרק ג#מסורת הסופרים בתורה: חלוקת הפרשות|in the previous chapter]]'''. In the end, Maimonides fixed the parashot in the Torah according to the Aleppo Codex, and since then his ruling has led to an almost perfect uniformity in the division into parashot in Torah scrolls. But over the generations there was no such ruling on the division into parashot in the books of the Prophets and Writings (apart from attempts at a ruling on the scroll of Esther, which were not accepted by all the communities of Israel). Only in the 19th century was there an attempt to fix all the $parashah spaces in the Prophets and Writings according to the Aleppo Codex, and this attempt influenced the writing of the books of the Prophets and Writings on parchment scrolls in some synagogues (for the public reading of the haftarah and the Five Scrolls). In our own day, several editions of the Bible have appeared that are based on this division into parashot, among them Breuer’s editions (beginning with the Ḥorev edition), Mikra’ot Gedolot Haketer (in print and in the [https://www.mgketer.org/ online edition]), the Simanim edition (from Feldheim), and the digital edition of [https://mechon-mamre.org/c/ct/c0.htm Mechon Mamre].
+In the Tiberian Masorah, the spacing of open ($petuxah) and closed ($setumah) parashot had no precise, authoritative standard, as we saw '''[[ויקיטקסט:מבוא למקרא על פי המסורה/פרק ג#מסורת הסופרים בתורה: חלוקת הפרשות|in the previous chapter]]'''. In the end, Maimonides fixed the parashot in the Torah according to the Aleppo Codex, and since then his ruling has led to an almost perfect uniformity in the division into parashot in Torah scrolls. But over the generations there was no such ruling on the division into parashot in the books of the Prophets and Writings (apart from attempts at a ruling on the scroll of Esther, which were not accepted by all the communities of Israel). Only in the 19th century was there an attempt to fix all the $parashah spaces in the Prophets and Writings according to the Aleppo Codex, and this attempt influenced the writing of the books of the Prophets and Writings on parchment scrolls in some synagogues (for the public reading of the haftarah and the Five Scrolls). In our own day, several editions of the Bible have appeared that are based on this division into parashot, among them Breuer’s editions (beginning with the Ḥorev edition), Mikra’ot Gedolot Haketer (in print and in the [https://www.mgketer.org/ online edition]), the Simanim edition (from Feldheim), and the digital edition of [https://mechon-mamre.org/c/ct/c0.htm Mechon Mamre].
 
 The $petuxah and $setumah parashot in the Prophets and Writings in our edition, even in the places missing from the Aleppo Codex, follow the text of the Aleppo Codex according to the testimony of Yehoshua Kimchi. Kimchi traveled to Aleppo in the 19th century, on a mission from the rabbis of Jerusalem, to check many details in the Aleppo Codex, and especially all its $parashah spaces. He documented its $petuxah and $setumah parashot in notes that he wrote in [https://archive.org/details/YellinTanakh/mode/1up the Tanakh of Rabbi Shalom Shachna Yellin]. For the full data and a detailed analysis of this testimony, see Yosef Ofer, [http://www.daat.ac.il/daat/vl/tohen.asp?id=277 “The Aleppo Codex and the Tanakh of Rabbi Shalom Shachna Yellin”].<ref>See also the summary of the information on the division into $petuxah and $setumah parashot in the Aleppo Codex, which is [[:w:en:Parashah|here]] (in English).</ref>
 
@@ -366,7 +366,7 @@ Kimchi’s list is not entirely free of errors, as can be seen by a comparison w
 #At the verse “וַיִּשְׁלַ֨ח אָחָ֜ז מַלְאָכִ֗ים...” ({{v|2 Kings 16:7|2 Kgs. 16:7}}) there is no $parashah in our edition.
 
 '''The Song of Songs:'''
-'''The division into parashot:''' In three places in the Song of Songs, our edition has a $parashah space in accordance with כתי"ל, although Kimchi’s list marks no $parashah at all in the Aleppo Codex. See the notes on the text for full information on each of the places.
+'''The division into parashot:''' At three places in the Song of Songs, our edition follows כתי"ל in marking a $parashah break, although Kimchi records no break in the Aleppo Codex at any of the three. See the notes on the text for full information on each of the places.
 #At the verse “יָפָ֨ה אַ֤תְּ רַעְיָתִי֙ כְּתִרְצָ֔ה” ({{v|Song of Songs 6:4|6:4}}) there is a $setumah $parashah in our edition.
 #At the verse “מִ֣י זֹ֗את עֹלָה֙ מִן־הַמִּדְבָּ֔ר” ({{v|Song of Songs 8:5|8:5}}) there is a $setumah $parashah in our edition.
 #At the verse “כֶּ֣רֶם הָיָ֤ה לִשְׁלֹמֹה֙ בְּבַ֣עַל הָמ֔וֹן” ({{v|Song of Songs 8:11|8:11}}) there is a $petuxah $parashah in our edition.
@@ -422,7 +422,7 @@ See the '''[[ויקיטקסט:מבוא למקרא על פי המסורה/פרק 
 ==The readers’ tradition in the Prophets and Writings: the use of כתי"ל as the basis for the points and accents==
 {{follows|id=basis-for-points-and-accents|revision=3108506|date=2026-12-15}}
 
-As '''[[ויקיטקסט:מבוא למקרא על פי המסורה/פרק ג#מסורת הקוראים בתורה: השימוש בכתי"ל כבסיס לניקוד ולטעמים|in the Torah]]''', the points and accents of the books of the Prophets and Writings, in the places missing from the Aleppo Codex, are established by reconstruction, and by the same principles. The basis of the reconstruction is כתי"ל, which in most places amounts to an accurate copy of the Aleppo Codex. But for the places in כתי"ל with unusual points or accents, for the doubts that sometimes arise from comparison to other sources, and for the local considerations by which we decided in each such place, consult the documentation of the text on the editing page of each chapter.
+As '''[[ויקיטקסט:מבוא למקרא על פי המסורה/פרק ג#מסורת הקוראים בתורה: השימוש בכתי"ל כבסיס לניקוד ולטעמים|in the Torah]]''', the points and accents of the books of the Prophets and Writings, in the places missing from the Aleppo Codex, are established by reconstruction, and by the same principles. The reconstruction starts from כתי"ל, whose pointing and accents agree with those of the Aleppo Codex in most places. But for the places in כתי"ל with unusual points or accents, for the doubts that sometimes arise from comparison to other sources, and for the local considerations by which we decided in each such place, consult the documentation of the text on the editing page of each chapter.
 
 As for the $gaya marks in the Prophets and Writings (in the places missing from the Aleppo Codex), they almost always appear as in כתי"ל, and corrections to them are rare.<ref>The exceptions are {{v|2 Kings 18:9|2 Kgs. 18:9}} (ל=וַֽיְהִ֞י) and {{v|Daniel 8:2}} (ל=וַיְהִי֙).</ref> For a full explanation and further information about the $gaya marks in our edition, see '''[[ויקיטקסט:מבוא למקרא על פי המסורה/פרק ג#מסורת הקוראים בתורה: סימון הגעיה (המתג)|here]]'''.
 
@@ -595,7 +595,7 @@ B. $metigah with $zaqef:
 #{{v|Ecclesiastes 9:2|9:2}} (ל=וְלַזֹּבֵ֔חַ): no $metigah
 
 C. The points in the $ketiv:
-#{{corrected|{{v|Lamentations 4:16}}|ד,טז|The Hebrew has Ecclesiastes 4:16. This item belongs to Lamentations, where it also stands.}} (ל-כתיב!=זְקֵנִ֖ים): lacks the three dots of a $shuruq before the ז (< ֻזְקֵנִ֖ים> for the $qere '''וּ'''זְקֵנִ֖ים)
+#See {{corrected|{{v|Lamentations 4:16}}|ד,טז|The Hebrew gives this verse number under Ecclesiastes.}} {{corrected|below|זְקֵנִ֖ים): חסרות שלושת הנקודות של שורוק לפני האות זי"ן (< ֻזְקֵנִ֖ים>|The Hebrew repeats the full entry here.}} for the note on the $qere '''וּ'''זְקֵנִ֖ים.
 #{{v|Ecclesiastes 9:4|9:4}} (ל-כתיב?!=יְבֻּחָ֔ר): $qamats in the ח?
 
 ===The scroll of Lamentations===
@@ -620,7 +620,7 @@ A. {{#lst:ch5|כותרת לרשימה עיקרית לניקוד וטעמים}}
 #{{v|Lamentations 5:5|5:5}} (ל=<הֽוּנַֽח לָֽנוּ>): lacks $maqaf
 
 B. The points in the $ketiv:
-#{{v|Lamentations 4:16|4:16}} (ל-כתיב!=זְקֵנִ֖ים): lacks the three dots of a $shuruq before the ז (< ֻזְקֵנִ֖ים> for the $qere '''וּ'''זְקֵנִ֖ים)
+#{{v|Lamentations 4:16|4:16}} (ל-כתיב!=זְקֵנִ֖ים): lacks the three $qubuts dots before the ז (< ֻזְקֵנִ֖ים>), which would indicate the $shuruq in the $qere '''וּ'''זְקֵנִ֖ים
 
 ===The scroll of Esther===
 {{follows|id=esther|revision=3108506|date=2026-12-15}}
@@ -742,7 +742,7 @@ A. {{#lst:ch5|כותרת לרשימה עיקרית לניקוד וטעמים}}
 #{{v|Nehemiah 1:6}} (ל!=פְתֻוּח֟וֹת): $qubuts and $shuruq
 #{{v|Nehemiah 2:5}} (ל!=<וְאִם יִיטַ֥ב>): lacks $maqaf
 #{{v|Nehemiah 2:13}} (ל!=בְשַֽׁעַר־הַגַּ֜יא): lacks $shewa in the י
-#{{v|Nehemiah 6:19}} (ל?=לְיָֽרֲאֵֽנִי): $patax in the ר?
+#{{v|Nehemiah 6:19}} (ל?=לְיָֽרֲאֵֽנִי): $xataf_patax {{corrected|on the ר?|פתח באות רי"ש?|The Hebrew asks about pataḥ. The quoted point is ḥataf pataḥ.}}
 #{{v|Nehemiah 7:43}} (ל!=בְּנֵֽי־יֵשׁ֧וּע): lacks $furtive_patax in the ע
 #{{corrected|{{v|Nehemiah 9:14}}|נחמיה ט,ה|The Hebrew has Nehemiah 9:5.}} (ל!=הוֹדַ֣עַתָּ): the ע has $patax instead of $shewa
 #{{v|Nehemiah 11:24}} (ל!=וּפְתַֽחְיָ֨ה בֶּן־מְשֵֽׁיזַבְאֵ֜ל): $dagesh in the first ב
