@@ -425,6 +425,9 @@ The English was also compared with the older English of doc-notes that MAM-basic
 `doc/intro-doc-audit/human-review.json`, `in/near-aleppo/qere-without-ketiv-mam-notes-en.json` and
 `py/near_aleppo/doc_daniel_sheva.py`. The two agree in substance.
 
+The mistakes, questions and small slips that the translation turned up in these books' doc-notes are in
+MAM-basics#418. Ben has still to read it and assign it to Avi.
+
 ### Phase 4: the whole
 
 One session.
