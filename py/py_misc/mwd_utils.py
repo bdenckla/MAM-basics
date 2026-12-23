@@ -25,8 +25,10 @@ class VerseNdd:
     doc_veraf: vaf.VerseAndFriends
 
 
-def mk_table(rows):
-    """Make a 3-column table for cv, verse, & doc."""
+def mk_table(rows, doc_presentation=None):
+    """Make a 3-column table for cv, verse, & doc, or for verse, cv, & doc if the
+    presentation has the docs on the right."""
+    docs_on_right = doc_presentation is not None and doc_presentation.docs_on_right
     style_statements = (
         # 'max-width: 40em',
         "table-layout: fixed",
@@ -36,12 +38,11 @@ def mk_table(rows):
         "class": "border-collapse",
         "style": "; ".join(style_statements),
         "lang": "hbo",
-        "dir": "rtl",
+        "dir": "ltr" if docs_on_right else "rtl",
     }
-    cols = (
-        mb_html.col({"span": "1", "style": "width: 8%;"}),
-        mb_html.col({"span": "1", "style": "width: 46%;"}),
-        mb_html.col({"span": "1", "style": "width: 46%;"}),
+    widths = (46, 8, 46) if docs_on_right else (8, 46, 46)
+    cols = tuple(
+        mb_html.col({"span": "1", "style": f"width: {width}%;"}) for width in widths
     )
     colgroup = mb_html.colgroup(cols)
     return mb_html.table((colgroup, *rows), attr)
@@ -100,13 +101,16 @@ class DocPresentation:
     MAM-with-doc has it, and returns the edition's HTML for it.  docs_attrs are the
     attributes of each element that holds doc-notes.  lemma_attrs are those of a lemma,
     which links to its doc-note in the edition at the relative address link_base, whose
-    pages have the same names and ids.
+    pages have the same names and ids.  With docs_on_right, the column of doc-notes is the
+    rightmost, that of verse numbers is in the middle, and that of the text is on the left.
+    MAM-with-doc has them the other way round: verse numbers rightmost, doc-notes leftmost.
     """
 
     part_html: Callable
     link_base: str
     docs_attrs: dict = field(default_factory=dict)
     lemma_attrs: dict = field(default_factory=dict)
+    docs_on_right: bool = False
 
 
 @dataclass
@@ -144,14 +148,14 @@ def html_for_ver_ndd(
     if not length_of_docs > 400:
         html_for_docs = _html_for_docs(doc_ctx, _DocType.SELF_CONTAINED)
         rows_sc = _rows_for_main_page(
-            bcvt, html_for_nondoc, html_for_docs, presentation, docs_attrs
+            bcvt, html_for_nondoc, html_for_docs, presentation, doc_presentation
         )
         return HtmlForVerse(rows_sc)  # sc: self-contained (no atb)
     # atb: anchor [with link] to bido
     htd_atb = _html_for_docs(doc_ctx, _DocType.A_T_BIDO)
     htd_bido = _html_for_docs(doc_ctx, _DocType.BIDO)
     rows_atb = _rows_for_main_page(
-        bcvt, html_for_nondoc, htd_atb, presentation, docs_attrs
+        bcvt, html_for_nondoc, htd_atb, presentation, doc_presentation
     )
     text_attrs = presentation.text_attrs() if presentation else None
     div_for_bido = _div_for_bido_page(
@@ -165,7 +169,7 @@ def _rows_for_main_page(
     html_for_nondoc: vaf.VerseAndFriends,
     html_for_docs: vaf.VerseAndFriends,
     presentation,
-    docs_attrs,
+    doc_presentation,
 ):
     rows = [
         _row_for_verse(
@@ -173,19 +177,19 @@ def _rows_for_main_page(
             html_for_nondoc.verse,
             html_for_docs.verse,
             presentation,
-            docs_attrs,
+            doc_presentation,
         )
     ]
     if html_for_nondoc.vaf_next_cp:
         rows.append(
             _row_for_next_cp(
-                html_for_nondoc.vaf_next_cp, html_for_docs.vaf_next_cp, docs_attrs
+                html_for_nondoc.vaf_next_cp, html_for_docs.vaf_next_cp, doc_presentation
             )
         )
     if html_for_nondoc.good_ending:
         rows.append(
             _row_for_good_ending(
-                html_for_nondoc.good_ending, html_for_docs.good_ending, docs_attrs
+                html_for_nondoc.good_ending, html_for_docs.good_ending, doc_presentation
             )
         )
     return rows
@@ -232,7 +236,23 @@ def _datum_for_docs(html_for_docs, docs_attrs):
     )
 
 
-def _row_for_verse(bcvt, html_for_verse, html_for_docs, presentation, docs_attrs):
+def _row(utility, text, html_for_docs, doc_presentation):
+    """A row of the table.  utility, the cell with a verse's number or the like, and text are
+    pairs of contents and attributes."""
+    docs_attrs = doc_presentation.docs_attrs if doc_presentation else {}
+    docs_datum = _datum_for_docs(html_for_docs, docs_attrs)
+    if doc_presentation and doc_presentation.docs_on_right:
+        # The table runs from left to right, but its Hebrew does not.
+        cells = [
+            mb_html.table_datum(contents, {"dir": "rtl", **(attrs or {})})
+            for contents, attrs in (text, utility)
+        ]
+    else:
+        cells = [mb_html.table_datum(*utility), mb_html.table_datum(*text)]
+    return mb_html.table_row((*cells, docs_datum))
+
+
+def _row_for_verse(bcvt, html_for_verse, html_for_docs, presentation, doc_presentation):
     cv_attr = {
         "id": mk_chapnver_id_from_bcvt(bcvt),
         "title": _hebrew_cv_str_verbose_and_wa(bcvt),
@@ -243,35 +263,19 @@ def _row_for_verse(bcvt, html_for_verse, html_for_docs, presentation, docs_attrs
         cv_attr["title"] += " · " + presentation.tooltip
         cv_attr["class"] += " " + presentation.number_class
         text_attrs = presentation.text_attrs()
-    return mb_html.table_row(
-        (
-            mb_html.table_datum(_hebrew_c_or_v_str(bcvt), cv_attr),
-            mb_html.table_datum(html_for_verse, text_attrs),
-            _datum_for_docs(html_for_docs, docs_attrs),
-        )
-    )
+    utility = _hebrew_c_or_v_str(bcvt), cv_attr
+    text = html_for_verse, text_attrs
+    return _row(utility, text, html_for_docs, doc_presentation)
 
 
-def _row_for_next_cp(html_for_next_cp, html_for_docs, docs_attrs):
-    attr_for_next_cp = {"class": "top-n-bot-bordered small"}
-    return mb_html.table_row(
-        (
-            mb_html.table_datum(html_for_next_cp, attr_for_next_cp),
-            mb_html.table_datum(tuple()),
-            _datum_for_docs(html_for_docs, docs_attrs),
-        )
-    )
+def _row_for_next_cp(html_for_next_cp, html_for_docs, doc_presentation):
+    utility = html_for_next_cp, {"class": "top-n-bot-bordered small"}
+    return _row(utility, (tuple(), None), html_for_docs, doc_presentation)
 
 
-def _row_for_good_ending(html_for_good_ending, html_for_docs, docs_attrs):
-    attr_for_cell_1 = {"class": "top-n-bot-bordered small"}
-    return mb_html.table_row(
-        (
-            mb_html.table_datum("סיום בטוב", attr_for_cell_1),
-            mb_html.table_datum(html_for_good_ending),
-            _datum_for_docs(html_for_docs, docs_attrs),
-        )
-    )
+def _row_for_good_ending(html_for_good_ending, html_for_docs, doc_presentation):
+    utility = "סיום בטוב", {"class": "top-n-bot-bordered small"}
+    return _row(utility, (html_for_good_ending, None), html_for_docs, doc_presentation)
 
 
 def mk_anchor_with_link_to_book(bkid):

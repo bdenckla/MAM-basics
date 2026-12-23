@@ -1,15 +1,15 @@
 # Plan: translate MAM's doc-notes into English
 
 State: live. Written by Claude (Opus 5.6) and approved by Ben on 2026-12-22. Phase 1 was done on
-2026-12-23. Ruth waits for Ben's word, as decision 348-1, and the sigla that nothing explains are
-his decision 348-2.
+2026-12-23, and Ben approved Ruth that day with one change, which is made. Phase 2 is next. It has not
+begun: Ben paused the work on the other books, to continue it on his laptop.
 
 Ben asked for this plan on 2026-12-22:
 
 > Please start a session to write the doc-notes translation plan.
 
-He approved its execution the same day, as decision 347-7 below. Phases 2 to 4 wait for his word on
-Ruth. The umbrella issue is MAM-basics#256.
+He approved its execution the same day, as decision 347-7 below. He gave his word on Ruth, which
+Phases 2 to 4 waited for, on 2026-12-23, as decision 348-1. The umbrella issue is MAM-basics#256.
 
 ## What the plan proposes
 
@@ -66,6 +66,23 @@ them at 22:23 New York time. His whole message:
 347-2 settles the first of the two choices of session 341's that
 [english-translation-decisions.md](english-translation-decisions.md) lists. The second one, on a page's
 own prose that reports what a note says, does not affect this plan.
+
+## Decisions of 2026-12-23
+
+Ben looked at Ruth's page and answered two questions:
+
+> 1B my only change I want is that the English doc-note column in MAM-with-engdoc should, unlike the Hebrew doc-note column in MAM-with-doc, be the rightmost column. I.e. the "utility" column (mainly verse numbers) should be in the middle.
+>
+> 2A yes, please file an issue that is assigned to Avi
+
+| Number | Question | Answer | Choices not taken |
+|---|---|---|---|
+| 348-1 | Is Ruth's English right, so that the work can go on? | **1B.** Yes, with the changes that Ben names: the order of the columns, and nothing in the English | 1A, yes as it is; 1C, not before Codex has reviewed Ruth |
+| 348-2 | Who should say what the eleven sigla mean that nothing explains? | **2A.** Avi, in one issue, which is MAM-basics#416 | 2B, Ben; 2C, nobody yet, so that each book's session asks when it reaches one |
+
+Later the same day, while the columns were being changed:
+
+> Just complete the column re-word of Ruth. Pause the larger proceeding on to all books phase... I'll continue that on a different machine (my laptop).
 
 ## The work, measured
 
@@ -232,7 +249,8 @@ do not change, and a diff in them is a finding.
 - They have MAM-with-doc's file names and anchors, so that an address in either edition gives the
   address in the other. The limit that sends long doc-notes to a book's page of big docs is still
   measured on the Hebrew, for the same reason.
-- The verse column stays as it is. The column of doc-notes runs from left to right, in English. Each
+- The English doc-notes are the rightmost column, the verse numbers are in the middle, and MAM's
+  text is on the left (Ben, 2026-12-23, 348-1). The column of doc-notes runs from left to right. Each
   doc-note opens with its lemma, in Taamey D, and links to the same place in MAM-with-doc, for its
   Hebrew.
 - Each page opens with the introduction's caveat: "AI-generated English translation. The translation
@@ -308,8 +326,9 @@ Hebrew has one, and MAM's own `<…>` replaces the ‹…› that two of the pag
 questions on Ruth's Hebrew and one slip in it are MAM-basics#415.
 
 **Sigla that nothing explains.** `sigil-decoding.md` and the introduction explain every siglum of Ruth.
-These are in other books, so the table leaves them out, and check 1 will stop at each until Ben or Avi
-explains it:
+These are in other books, so the table leaves them out, and check 1 will stop at each until it is
+explained. MAM-basics#416 asks Avi what the eleven mean (348-2). Read his answers there before Phase 2,
+and add each siglum that he explains to `py/mam_intro/sigla.py` and `sigil-decoding.md`:
 
 | Siglum | Where |
 |---|---|
@@ -328,14 +347,18 @@ At Exodus 34:7 and Deuteronomy 4:42, `לשש1` and `ש1ק3` lack the commas betw
 
 **For the next sessions.** The script that pairs a book's English with the Accordance English is not in
 the repository, by the rule of “How a batch is worked”. It is in the commander's folder of notes, under
-`doc-notes-348/`.
+`doc-notes-348/`, on the machine where Phase 1 was done. It has 56 lines, so a session on another machine
+writes its own from step 4 there. Nothing else that the later phases need is on that machine alone.
 
 ### Phase 2: the phrases that recur
 
-The same session, once Ben has looked at Ruth and his changes are applied to it.
+One session, which may be on another machine than Phase 1's. Ben's change to Ruth is made.
 
 1. Translate the patterns that occur three times or more: 191 by the count of `fill`'s own rule on
-   2026-12-23, in 3,463 doc-parts.
+   2026-12-23, in 3,463 doc-parts. No command lists them. A doc-part's pattern is
+   `fill.with_slots(he, fill.quotations(he))`, of `py/doc_notes_en/fill.py`, and the list is a count of
+   that over `parts.doc_parts` of every book. Ruth's 55 patterns have English already, in 499 of all the
+   doc-parts, and `fill` gives it to those of the other books.
 2. Run `fill`. About half of all the doc-parts then have English.
 3. Give Codex the list of the patterns by themselves, before Phase 3 if it can be: a mistake in one
    of them would repeat in many places.
