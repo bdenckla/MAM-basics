@@ -100,7 +100,8 @@ something else.
   level. Any line that is not a numbered item or its subitem, even a blank one, restarts the numbering.
 - **An image** is a line of its own, `{{image|file name|page|caption}}`, with the page left empty where
   the Hebrew gives none. It is the Hebrew's `[[קובץ:…|thumb|…]]` and `{{תצוגת כתי"ל|…}}`. The page of
-  the edition shows the caption in a frame, with a link to the image.
+  the edition shows the caption in a frame, with a link to the image, and not the image itself, by
+  Ben's decision 332-1 of 2026-12-22.
 - **A link's target within a line,** `{{עוגן|name}}` or `{{עוגן בשורה|name}}`, stands in the Hebrew
   alone. A link on either side to `#name` leads to the row that has it. In the English it raises.
 - An item, a quotation and a table's cell are each one line, footnotes included.
@@ -158,6 +159,8 @@ A table runs from a `{|` line to a `|}` line.
 | `{{large\|…}}` | large text: `{{ג\|…}}` |
 | `{{emended\|text\|explanation}}` | text with an explanation on hover, both plain: `{{נוסח\|…\|…}}` |
 | `{{corrected\|text\|Hebrew\|note}}` | the correction of a mistake in the Hebrew, with a note on hover. The Hebrew has no counterpart |
+| `{{added\|text}}` | something that only the English has. The page shows “[Added in translation: text]” in gray. The text may have links, verses, terms and pointed Hebrew in it |
+| `{{added image\|file\|alt text\|caption}}` | an image that only the English has, on a line of its own, over “Added in translation: caption”. The file is a path below `gh-pages/`, with plain spaces |
 | `<span style="background-color: orange">…</span>` | the background of a doubtful spelling, and the only span allowed |
 | `<ref>…</ref>` | a footnote: `{{הערה\|…}}` |
 | `<ref name="x">…</ref>`, `<ref name="x"/>` | a footnote referred to more than once: its text once, and its name alone elsewhere |
@@ -173,6 +176,12 @@ A table runs from a `{|` line to a `|}` line.
   compares their pointed Hebrew, not the correction's, with the Hebrew side. The first part may be a
   source, whose target is then the right one: `{{corrected|{{source|ברכות ח א|Berakhot 8a}}|ברכות ח' ע"ב|The
   Hebrew has Berakhot 8b.}}`. Its second part is the label of the Hebrew's `{{מקור|…|…}}`, whole.
+- **Additions.** By Ben's decision 337-1 of 2026-12-22, the English of Chapter 2 keeps some images,
+  links and explanations of this site's earlier excerpt that the Hebrew does not have, each marked as
+  added in translation. `{{added|…}}` and `{{added image|…|…|…}}` stand within a line, such as at the
+  end of a paragraph, a subitem or a footnote. The check of the English against the Hebrew leaves them
+  out. An addition within another raises, and so does a footnote in one, an image that is not there,
+  and an alt text that is empty or has markup.
 - **Terms.** `HEBREW` in `py/mam_intro/terms.py` lists the placeholders. An unknown one raises, and so
   does any listed term's transliteration or placeholder name without its `$`, capitalized or not and with
   or without a plural *s*. For a plural, pluralize an English noun: `$gaya marks`.

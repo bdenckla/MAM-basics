@@ -125,7 +125,9 @@ class Edition:
         return found
 
     def _disagreements(self, pair, may_translate=False):
-        english = self.units(pair.english, "en")
+        english = [
+            markup.unit_without_additions(x) for x in self.units(pair.english, "en")
+        ]
         hebrew = self.units(pair.followed, "followed")
         shapes = [[_shape(unit) for unit in units] for units in (english, hebrew)]
         if len(english) != len(hebrew):
