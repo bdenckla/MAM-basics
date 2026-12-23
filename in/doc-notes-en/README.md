@@ -295,7 +295,7 @@ order.
 | `סימן מחיקה` / `סריטה` | a sign of erasure / a scratch |
 | `כתבי־יד טברנים מובהקים` | clearly Tiberian manuscripts |
 | `קמץ חטוף` where the quoted word has a ḥataf qamats | $qamats_xatuf [$xataf_qamats] |
-| `נקודות שורוק` for the three dots | $shuruq [$qubuts] |
+| `שורוק` for the three dots, as in `נקודות שורוק` | $shuruq [$qubuts] |
 | `נו״ן הפוכה` | an inverted {h:נ} |
 | `געיה במקום מתיגה` | $gaya instead of $metigah |
 | `ראויה לגעיה` | fit for a $gaya |
