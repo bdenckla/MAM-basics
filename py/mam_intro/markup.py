@@ -844,12 +844,17 @@ def _end_of_note(line, start):
     """Where the text of the note that the match start begins ends in line."""
     if start[0].startswith("<"):
         return line.index("</ref>", start.end())
+    return _end_of_template(line, start)
+
+
+def _end_of_template(text, start):
+    """Where the closing braces stand of the template that the match start opens."""
     depth = 1
-    for brace in re.finditer(r"\{\{|\}\}", line[start.end() :]):
+    for brace in re.finditer(r"\{\{|\}\}", text[start.end() :]):
         depth += 1 if brace[0] == "{{" else -1
         if not depth:
             return start.end() + brace.start()
-    raise MarkupError(f"a footnote with no end: {line[start.start():][:80]}")
+    raise MarkupError(f"a template with no end: {text[start.start():][:80]}")
 
 
 def is_pointed(text):
@@ -891,6 +896,38 @@ def corrections(text):
 def without_corrections(text):
     """The English with each correction left out."""
     return _CORRECTED_RE.sub("", text)
+
+
+# What only the English has: {{added|text}} or {{added image|the file|alt text|the caption}}
+_ADDITION_RE = re.compile(r"\{\{added(?: image)?\|")
+
+
+def without_additions(text):
+    """The English with each thing that only the translation has left out."""
+    parts = []
+    end = 0
+    for match in _ADDITION_RE.finditer(text):
+        if match.start() < end:
+            raise MarkupError(f"an addition within another: {text!r}")
+        parts.append(text[end : match.start()])
+        end = _end_of_template(text, match) + len("}}")
+    return "".join([*parts, text[end:]])
+
+
+def unit_without_additions(unit):
+    """A unit of the English without what only the translation has."""
+    rows = tuple(
+        (
+            color,
+            tuple(
+                dataclasses.replace(x, text=without_additions(x.text)) for x in cells
+            ),
+        )
+        for color, cells in unit.rows
+    )
+    children = tuple(map(without_additions, unit.children))
+    text = without_additions(unit.text)
+    return dataclasses.replace(unit, text=text, children=children, rows=rows)
 
 
 def pointed_forms(unit):

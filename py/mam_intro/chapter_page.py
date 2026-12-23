@@ -399,8 +399,10 @@ class _Page:
                 ]
             ),
             *([_CORRECTIONS_NOTE] if self._render["en"].has_corrections else []),
+            *([_ADDITIONS_NOTE] if self._render["en"].has_additions else []),
             mb_html.para(
-                "Links to verses and to other chapters lead to Hebrew Wikisource."
+                "Links to verses lead to Hebrew Wikisource, and links to other chapters"
+                " to their pages in this edition."
             ),
         ]
 
@@ -495,6 +497,10 @@ _CORRECTIONS_NOTE = mb_html.para(
     "In a few places the English corrects a mistake in the Hebrew. Point at the correction"
     " to see what the Hebrew has."
 )
+_ADDITIONS_NOTE = mb_html.para(
+    "In a few places the English adds an explanation, a link or an image that the Hebrew"
+    " does not have. Each is marked “Added in translation”."
+)
 _CHAPTER_NAMES = {
     "ch1": "Chapter 1",
     "ch2": "Chapter 2",
@@ -538,8 +544,10 @@ def _about_lists(ids):
 
 def _is_all_hebrew(text):
     """Whether a unit or a cell of the English has only Hebrew to show, such as a verse in
-    lines.  What only a hover or a footnote shows does not count, nor do the names in markup.
+    lines.  What only a hover or a footnote shows does not count, nor do the names in markup
+    or what the translation adds.
     """
+    text = markup.without_additions(text)
     shown = _NOT_SHOWN_RE.sub("", _HOVER_RE.sub(r"\1", text))
     return bool(re.search("[א-ת]", shown)) and not re.search("[A-Za-z]", shown)
 
