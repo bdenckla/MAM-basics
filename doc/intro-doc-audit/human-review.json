@@ -38,13 +38,13 @@
         "label": "Doc-note, 2 Samuel 8:3 — Aleppo qere",
         "note": "2Samuel 8:3/2/0",
         "quote": "א-קרי=\"בנהר פרת\" (שתי התיבות), אמנם חסרים המקף לתיבה \"בנהר\", והרווח והניקוד לתיבה \"פְּרָֽת\" שאינה נכתבת.",
-        "translation": "Aleppo qere: בנהר פרת, both words; however, the maqaf for בנהר is missing, as are the space and pointing for פְּרָֽת, which has no ketiv."
+        "translation": "{א-קרי} = “{h:בנהר פרת}” (both words); however, the $maqaf for the word “{h:בנהר}” is missing, as are the space and the pointing for the word “פְּרָֽת”, which is not written."
       },
       {
         "label": "Doc-note, 2 Samuel 8:3 — other sources",
         "note": "2Samuel 8:3/2/0",
         "quote": "ל-קרי,ק-קרי,ש1-קרי,או\"א(97)=\"פְּרָֽת קרי ולא כתב\", וכך גם בתיגאן ובכתבי־יד ספרדים ובדפוסים;",
-        "translation": "Leningrad, the Cairo Codex of the Prophets, Sassoon 1053, and Okhlah we-Okhlah (97): פְּרָֽת is qere without ketiv; likewise in the tigan, Sephardic manuscripts, and the printed tradition."
+        "translation": "{ל-קרי}, the $qere of {ק}, the $qere of {ש1} and ''Okhlah we-Okhlah'' (97) = “פְּרָֽת is $qere and not written”, and so too in the ''tījān'', in Sephardic manuscripts and in the printed tradition."
       },
       {
         "label": "MAM qere, 2 Samuel 8:3",
@@ -159,10 +159,7 @@
         "label": "Doc-note, Jeremiah 31:37 — Aleppo quotation",
         "note": "Jeremiah 31:37/2/0",
         "quote": "א=הִנֵּ֛ה יָמִ֥ים [] נְאֻם־יְהֹוָֽה (חסר ניקוד ברווח המיועד ל\"קרי ולא כתיב\")",
-        "translation": "Aleppo: הִנֵּ֛ה יָמִ֥ים [] נְאֻם־יְהֹוָֽה (pointing is missing in the space intended for קרי ולא כתיב).",
-        "translation_quotes": [
-          "הִנֵּ֛ה יָמִ֥ים [] נְאֻם־יְהֹוָֽה"
-        ]
+        "translation": "{א} = {q:הִנֵּ֛ה יָמִ֥ים [] נְאֻם־יְהֹוָֽה} (without pointing in the space meant for the “$qere without $ketiv”)."
       }
     ],
     "explanation": "",
@@ -216,13 +213,13 @@
         "label": "Doc-note — description of the selected spelling",
         "note": "Numbers 9:7/2/0",
         "quote": "(כתיב מלא וי\"ו)",
-        "translation": "(Spelling with vav included.)"
+        "translation": "(Full spelling, with a {h:ו}.)"
       },
       {
         "label": "Doc-note — Leningrad alternative",
         "note": "Numbers 9:7/2/0",
         "quote": "ל=הַקְרִ֜ב (כתיב חסר יו\"ד)",
-        "translation": "Leningrad: הַקְרִ֜ב (defective yod)."
+        "translation": "{ל} = הַקְרִ֜ב (defective spelling, without a {h:י})."
       }
     ],
     "explanation": "The Introduction and the note’s Leningrad clause both describe the yod difference.",
@@ -285,13 +282,13 @@
         "label": "Doc-note — selected-spelling description",
         "note": "Deuter 32:34/2/0",
         "quote": "(כתיב מלא יו\"ד)",
-        "translation": "(Spelling with yod included.)"
+        "translation": "(Full spelling, with a {h:י}.)"
       },
       {
         "label": "Doc-note — Leningrad alternative",
         "note": "Deuter 32:34/2/0",
         "quote": "ל!=חָתֻ֖ם (כתיב חסר וי\"ו)",
-        "translation": "Leningrad surprisingly has חָתֻ֖ם (defective vav)."
+        "translation": "{ל!} = חָתֻ֖ם (defective spelling, without a {h:ו})."
       }
     ],
     "explanation": "The Introduction and both quoted spellings agree on this vav difference.",
@@ -333,38 +330,25 @@
         "label": "Original complete MAM doc-note, Deuteronomy 6:21 — Hebrew and full English translation",
         "note": "Deuter 6:21/2/0",
         "quote": "=ל,ל1,ש,ש1,ק3[אחרי תיקון],ו,ל3,ל9,פטרבורג-EVR-II-B-8[טקסט בין השורות] ומסורת-ל וטברניות ורמ\"ה (כתיב חסר וי\"ו)\nל!=וַיּוֹצִיאֵ֧נוּ (כתיב מלא וי\"ו)\nברויאר ציין ספק לגבי הכתיב בכתי\"ש ובכתי\"ל. אבל מעיון בכתבי־היד בהגדלה רואים באופן ברור: כתי\"ש=חסר וי\"ו, כתי\"ל=מלא וי\"ו.\nקורן, ברויאר, סימנים, מכון ממרא",
-        "translation": "Initial =: MAM agrees with ל (Leningrad), ל1 (Firkovich B17), ש (Sassoon 507), ש1 (Sassoon 1053), ק3 (Cairo 18, after correction), ו (the Washington Pentateuch), ל3 (St Petersburg EVR-II-B-10), ל9 (St Petersburg EVR-II-B-59), פטרבורג-EVR-II-B-8 (St Petersburg EVR-II-B-8, interlinear text), and מסורת-ל (a note in Leningrad’s Masorah), טברניות (Tiberian material), and רמ\"ה (Meir Halevi Abulafia / Masoret Seyag la-Torah): spelling with vav omitted.\n\nל!=וַיּוֹצִיאֵ֧נוּ: Leningrad surprisingly has this spelling (vav included).\n\nBreuer noted uncertainty about the spelling in כתי\"ש (Sassoon 507) and כתי\"ל (Leningrad). But examining the manuscripts at increased magnification shows clearly: Sassoon 507 omits vav; Leningrad includes vav.\n\nקורן (Koren), ברויאר (Breuer), סימנים (the Simanim Tiqqun), מכון ממרא (Mechon Mamre).",
-        "translation_quotes": [
-          "ל1",
-          "ש1",
-          "ק3",
-          "ל3",
-          "ל9",
-          "פטרבורג-EVR-II-B-8",
-          "מסורת-ל",
-          "רמ\"ה",
-          "ל!=וַיּוֹצִיאֵ֧נוּ",
-          "כתי\"ש",
-          "כתי\"ל"
-        ],
+        "translation": "MAM = {ל}, {ל1}, {ש}, {ש1}, {ק3} [after correction], {ו}, {ל3}, {ל9}, St. Petersburg EVR II B 8 [the text between the lines], the masorah of {ל}, Tiberian masorah notes and {רמ״ה} (defective spelling, without a {h:ו}).\n\n{ל!} = וַיּוֹצִיאֵ֧נוּ (full spelling, with a {h:ו}).\n\nBreuer noted a doubt about the spelling in {כתי״ש} and in {כתי״ל}. But an examination of the manuscripts, enlarged, shows clearly: {כתי״ש} = defective, without a {h:ו}; {כתי״ל} = full, with a {h:ו}.\n\nKoren, Breuer, the Simanim Tanakh, Mechon Mamre.",
         "entire_note": true,
         "full_width": true,
         "translation_clauses": [
           {
             "source": "=ל,ל1,ש,ש1,ק3[אחרי תיקון],ו,ל3,ל9,פטרבורג-EVR-II-B-8[טקסט בין השורות] ומסורת-ל וטברניות ורמ\"ה (כתיב חסר וי\"ו)",
-            "translation": "Initial =: MAM agrees with ל (Leningrad), ל1 (Firkovich B17), ש (Sassoon 507), ש1 (Sassoon 1053), ק3 (Cairo 18, after correction), ו (the Washington Pentateuch), ל3 (St Petersburg EVR-II-B-10), ל9 (St Petersburg EVR-II-B-59), פטרבורג-EVR-II-B-8 (St Petersburg EVR-II-B-8, interlinear text), and מסורת-ל (a note in Leningrad’s Masorah), טברניות (Tiberian material), and רמ\"ה (Meir Halevi Abulafia / Masoret Seyag la-Torah): spelling with vav omitted."
+            "translation": "MAM = {ל}, {ל1}, {ש}, {ש1}, {ק3} [after correction], {ו}, {ל3}, {ל9}, St. Petersburg EVR II B 8 [the text between the lines], the masorah of {ל}, Tiberian masorah notes and {רמ״ה} (defective spelling, without a {h:ו})."
           },
           {
             "source": "ל!=וַיּוֹצִיאֵ֧נוּ (כתיב מלא וי\"ו)",
-            "translation": "ל!=וַיּוֹצִיאֵ֧נוּ: Leningrad surprisingly has this spelling (vav included)."
+            "translation": "{ל!} = וַיּוֹצִיאֵ֧נוּ (full spelling, with a {h:ו})."
           },
           {
             "source": "ברויאר ציין ספק לגבי הכתיב בכתי\"ש ובכתי\"ל. אבל מעיון בכתבי־היד בהגדלה רואים באופן ברור: כתי\"ש=חסר וי\"ו, כתי\"ל=מלא וי\"ו.",
-            "translation": "Breuer noted uncertainty about the spelling in כתי\"ש (Sassoon 507) and כתי\"ל (Leningrad). But examining the manuscripts at increased magnification shows clearly: Sassoon 507 omits vav; Leningrad includes vav."
+            "translation": "Breuer noted a doubt about the spelling in {כתי״ש} and in {כתי״ל}. But an examination of the manuscripts, enlarged, shows clearly: {כתי״ש} = defective, without a {h:ו}; {כתי״ל} = full, with a {h:ו}."
           },
           {
             "source": "קורן, ברויאר, סימנים, מכון ממרא",
-            "translation": "קורן (Koren), ברויאר (Breuer), סימנים (the Simanim Tiqqun), מכון ממרא (Mechon Mamre)."
+            "translation": "Koren, Breuer, the Simanim Tanakh, Mechon Mamre."
           }
         ]
       }
@@ -430,10 +414,7 @@
         "label": "Doc-note — the omitted Leningrad word",
         "note": "Song of Songs 1:6/2/0",
         "quote": "ל!=שֶׁשֱּׁזָפַ֖תְנִי (חטף סגול בשי\"ן)",
-        "translation": "Leningrad surprisingly equals שֶׁשֱּׁזָפַ֖תְנִי (ḥataf segol on shin).",
-        "translation_quotes": [
-          "שֶׁשֱּׁזָפַ֖תְנִי"
-        ]
+        "translation": "{ל!} = שֶׁשֱּׁזָפַ֖תְנִי ($xataf_segol on the {h:ש})."
       }
     ],
     "reading_forms": [
@@ -494,10 +475,7 @@
         "label": "Doc-note — the omitted Aleppo word",
         "note": "2Samuel 8:10/2/0",
         "quote": "א=וּֽלְבָרֲכ֗וֹ (חטף)",
-        "translation": "Aleppo: וּֽלְבָרֲכ֗וֹ (ḥataf pataḥ on resh).",
-        "translation_quotes": [
-          "וּֽלְבָרֲכ֗וֹ"
-        ]
+        "translation": "{א} = וּֽלְבָרֲכ֗וֹ ($xataf)."
       }
     ],
     "reading_forms": [
@@ -554,10 +532,7 @@
         "label": "Doc-note — the omitted Leningrad word",
         "note": "Numbers 10:9/2/1",
         "quote": "ל!=וֲנִזְכַּרְתֶּ֗ם (חטף פתח באות וי\"ו)",
-        "translation": "Leningrad surprisingly equals וֲנִזְכַּרְתֶּ֗ם (ḥataf pataḥ on vav).",
-        "translation_quotes": [
-          "וֲנִזְכַּרְתֶּ֗ם"
-        ]
+        "translation": "{ל!} = וֲנִזְכַּרְתֶּ֗ם ($xataf_patax on the letter {h:ו})."
       }
     ],
     "reading_forms": [
@@ -614,10 +589,7 @@
         "label": "Doc-note — the omitted Leningrad word",
         "note": "Genesis 30:27/2/0",
         "quote": "ל=וַיְבָרֲכֵ֥נִי (חטף)",
-        "translation": "Leningrad: וַיְבָרֲכֵ֥נִי (ḥataf pataḥ on resh).",
-        "translation_quotes": [
-          "וַיְבָרֲכֵ֥נִי"
-        ]
+        "translation": "{ל} = וַיְבָרֲכֵ֥נִי ($xataf)."
       }
     ],
     "reading_forms": [
@@ -671,16 +643,13 @@
         "label": "Doc-note, Deuteronomy 32:10",
         "note": "Deuter 32:10/2/0",
         "quote": "א=יְסֹבֲבֶ֙נְהוּ֙ יְב֣וֹנֲנֵ֔הוּ (חטף וחטף)",
-        "translation": "Aleppo: יְסֹבֲבֶ֙נְהוּ֙ יְב֣וֹנֲנֵ֔הוּ (ḥataf in each word)."
+        "translation": "{א} = יְסֹבֲבֶ֙נְהוּ֙ יְב֣וֹנֲנֵ֔הוּ ($xataf and $xataf)."
       },
       {
         "label": "Doc-note, Deuteronomy 3:22 — uncertain unlisted candidate",
         "note": "Deuter 3:22/2/0",
         "quote": "ל?!=תְִּירָא֑וּם בחטף-חיריק (!) ע\"פ המקליד ומעיון בצילום כתי\"ל. אבל דותן וברויאר הדפיסו בחיריק וגעיה בלי להעיר, וייתכן שהסימן המטושטש באמת געיה.",
-        "translation": "Leningrad? surprisingly equals תְִּירָא֑וּם with ḥataf ḥiriq (!), according to the transcriber and examination of a photograph of the Leningrad Codex. But Dotan and Breuer printed ḥiriq and gaʿya without comment, and the blurred sign may actually be gaʿya.",
-        "translation_quotes": [
-          "תְִּירָא֑וּם"
-        ]
+        "translation": "{ל?!} = תְִּירָא֑וּם with a $xataf_xiriq ({!}), according to the transcriber and from an examination of a photograph of {כתי״ל}. But Dotan and Breuer printed a $xiriq and a $gaya without remarking on it, and the blurred mark may really be a $gaya."
       }
     ],
     "explanation": "The 12 list words match all 12 definite Aleppo/Leningrad vocal-sheva words in those notes. One possible omission remains: 3:22 has an uncertain Leningrad ḥataf ḥiriq, תְִּירָא֑וּם, whose blurred sign the note says may instead be a meteg. The additional 32:6 vowel is on yod in Firkovich B17, לְיֲהוָה֙, outside the named-manuscript scope. The 32:13 qere בָּ֣מֳתֵי retains morphological ḥataf qamats, outside the vocal-sheva policy. The edition also retains יֱהֹוִ֗ה at 3:24 and 9:26 and קׇדְקֳדֶֽךָ at 28:35; these are divine-name qere pointing and morphological ḥataf qamats, respectively. These four edition occurrences therefore do not add list items. Of the 12 list words, nine have the edition’s varika marker; 15:22 and both 32:10 words have plain sheva.",
@@ -943,7 +912,7 @@
         "label": "Doc-note, Proverbs 30:19",
         "note": "Proverbs 30:19/2/0",
         "quote": "=א (במקף)\nדפוסים=עֲלֵ֫י צ֥וּר",
-        "translation": "MAM agrees with Aleppo (with maqaf). The printed tradition:עֲלֵ֫י צ֥וּר."
+        "translation": "MAM = {א} (with a $maqaf).\nThe printed tradition = עֲלֵ֫י צ֥וּר."
       },
       {
         "label": "Introduction — what the example illustrates",
@@ -1001,7 +970,7 @@
         "label": "One listed example: doc-note, Psalm 68:20",
         "note": "Psalms 68:20/2/1",
         "quote": "א=י֥וֹם (השמטת סימן העולה)",
-        "translation": "Aleppo: י֥וֹם (oleh mark omitted)."
+        "translation": "{א} = י֥וֹם (the sign of the $oleh is omitted)."
       }
     ],
     "explanation": "The list has thirteen distinct verses: seven Psalms, two Proverbs and four Job verses. All thirteen MAM body forms have oleh and yored on the same letter. Of eighteen notes at these verses, twelve concern this pointing pair: eleven name omitted oleh; Psalm 30:12 instead calls the omitted sign revia. Psalm 42:3 has no doc-note, so its Aleppo attribution comes from the Introduction alone. The other six notes concern paseq, qamats alternatives, a small bet or a ḥataf vowel. The table shows all thirteen cases; these source quotations do not independently establish manuscript readings or list completeness.",
@@ -1044,7 +1013,7 @@
             "note": "Psalms 30:12/2/0",
             "quote": "א=לִ֥י (השמטת נקודת הרביע)",
             "label": "Complete doc-note",
-            "translation": "Aleppo has the quoted form (omission of the revia dot)."
+            "translation": "{א} = לִ֥י (the dot of the $revia is omitted)."
           }
         },
         {
@@ -1108,7 +1077,7 @@
             "note": "Psalms 55:20/2/1",
             "quote": "א=סֶ֥לָה (המשטת סימן העולה)",
             "label": "Complete doc-note",
-            "translation": "Aleppo has the quoted form (omission of the oleh mark)."
+            "translation": "{א} = סֶ֥לָה (the sign of the $oleh is omitted)."
           }
         },
         {
@@ -1143,7 +1112,7 @@
             "note": "Psalms 68:20/2/1",
             "quote": "א=י֥וֹם (השמטת סימן העולה)",
             "label": "Complete doc-note",
-            "translation": "Aleppo has the quoted form (omission of the oleh mark)."
+            "translation": "{א} = י֥וֹם (the sign of the $oleh is omitted)."
           }
         },
         {
@@ -1178,7 +1147,7 @@
             "note": "Psalms 86:2/2/1",
             "quote": "א=אָ֥נִי (השמטת סימן העולה)",
             "label": "Complete doc-note",
-            "translation": "Aleppo has the quoted form (omission of the oleh mark)."
+            "translation": "{א} = אָ֥נִי (the sign of the $oleh is omitted)."
           }
         },
         {
@@ -1213,7 +1182,7 @@
             "note": "Psalms 109:16/2/0",
             "quote": "=דפוסים\nא=חָ֥סֶד (השמטת סימן העולה)",
             "label": "Complete doc-note",
-            "translation": "The printed tradition agrees with MAM. Aleppo has the quoted form (omission of the oleh mark)."
+            "translation": "MAM = the printed tradition.\n{א} = חָ֥סֶד (the sign of the $oleh is omitted)."
           }
         },
         {
@@ -1248,7 +1217,7 @@
             "note": "Psalms 125:2/2/0",
             "quote": "א=לָ֥הּ (השמטת סימן העולה)",
             "label": "Complete doc-note",
-            "translation": "Aleppo has the quoted form (omission of the oleh mark)."
+            "translation": "{א} = לָ֥הּ (the sign of the $oleh is omitted)."
           }
         },
         {
@@ -1283,7 +1252,7 @@
             "note": "Proverbs 24:24/2/0",
             "quote": "=דפוסים וקורן\nא=אָ֥תָּה (השמטת סימן העולה)",
             "label": "Complete doc-note",
-            "translation": "The printed tradition and Koren agree with MAM. Aleppo has the quoted form (omission of the oleh mark)."
+            "translation": "MAM = the printed tradition and Koren.\n{א} = אָ֥תָּה (the sign of the $oleh is omitted)."
           }
         },
         {
@@ -1318,7 +1287,7 @@
             "note": "Proverbs 30:15/2/2",
             "quote": "א=הַ֥ב (השמטת סימן העולה)",
             "label": "Complete doc-note",
-            "translation": "Aleppo has the quoted form (omission of the oleh mark)."
+            "translation": "{א} = הַ֥ב (the sign of the $oleh is omitted)."
           }
         },
         {
@@ -1353,7 +1322,7 @@
             "note": "Job 8:6/2/0",
             "quote": "א=אָ֥תָּה (השמטת סימן העולה)",
             "label": "Complete doc-note",
-            "translation": "Aleppo has the quoted form (omission of the oleh mark)."
+            "translation": "{א} = אָ֥תָּה (the sign of the $oleh is omitted)."
           }
         },
         {
@@ -1388,7 +1357,7 @@
             "note": "Job 9:22/2/0",
             "quote": "א,ל=אַחַ֗ת הִ֥יא (השמטת סימן העולה כמקובל); אך יודגש שחסרון ה\"עולה\" במקרה הזה גרם לשיבושים מגוונים בדפוסים: <אַֽחַת־הִ֭יא!> או <אַחַת־הִ֭יא!> או <אַחַ֗ת הִ֭יא!> (קורן כאחרון)",
             "label": "Complete doc-note",
-            "translation": "Aleppo and the Leningrad Codex have the quoted form (omission of the oleh mark, as usual). The lack of oleh here caused various corruptions in the printed tradition: the three forms quoted in the note; Koren has the last."
+            "translation": "{א}, {ל} = אַחַ֗ת הִ֥יא (the sign of the $oleh is omitted, as is customary); but it should be stressed that the lack of the “$oleh” in this case caused various corruptions in the printed tradition: ‹אַֽחַת־הִ֭יא{!}› or ‹אַחַת־הִ֭יא{!}› or ‹אַחַ֗ת הִ֭יא{!}› (Koren has the last of these)."
           }
         },
         {
@@ -1424,7 +1393,7 @@
             "note": "Job 29:25/2/1",
             "quote": "א=רֹ֥אשׁ (השמטת סימן העולה)",
             "label": "Complete doc-note",
-            "translation": "Aleppo has the quoted form (omission of the oleh mark)."
+            "translation": "{א} = רֹ֥אשׁ (the sign of the $oleh is omitted)."
           }
         },
         {
@@ -1459,7 +1428,7 @@
             "note": "Job 34:20/2/0",
             "quote": "א=לָ֥יְלָה (השמטת סימן העולה)",
             "label": "Complete doc-note",
-            "translation": "Aleppo has the quoted form (omission of the oleh mark)."
+            "translation": "{א} = לָ֥יְלָה (the sign of the $oleh is omitted)."
           }
         }
       ]
@@ -1690,11 +1659,7 @@
         "label": "Doc-note, 2 Kings 18:27 — Aleppo ketiv",
         "note": "2Kings 18:27/2/1",
         "quote": "א-כתיב=‹[אֵ]שֵ֥נַיְ+יֵהֶ֖ם›, ‹ֵשֵ֥נַיְֵהֶ֖ם›",
-        "translation": "Aleppo ketiv: ‹[אֵ]שֵ֥נַיְ+יֵהֶ֖ם›, ‹ֵשֵ֥נַיְֵהֶ֖ם›. The plus sign separates superimposed pointing for font display.",
-        "translation_quotes": [
-          "‹[אֵ]שֵ֥נַיְ+יֵהֶ֖ם›",
-          "‹ֵשֵ֥נַיְֵהֶ֖ם›"
-        ]
+        "translation": "{א-כתיב} = ‹{q:[אֵ]שֵ֥נַיְ+יֵהֶ֖ם}›, ‹{q:ֵשֵ֥נַיְֵהֶ֖ם}›. [The plus sign separates superimposed pointing for font display.]"
       }
     ],
     "explanation": "The current text of issue #305 records Ben’s conclusion that the doc-note was correct. This audit preserves that tracked result separately from its new comparisons and has not inspected a manuscript scan.",
@@ -1747,7 +1712,7 @@
         "label": "Doc-note, Ezekiel 28:3 — Aleppo ketiv",
         "note": "Ezekiel 28:3/2/0",
         "quote": "א-כתיב=מִדָּנִֵּ֑אל (חיריק, צירה, ואתנחתא מתחת לנו\"ן, בסדר הזה)",
-        "translation": "Aleppo ketiv: מִדָּנִֵּ֑אל (ḥiriq, tsere and atnaḥ below nun, in that order)."
+        "translation": "{א-כתיב} = מִדָּנִֵּ֑אל ($xiriq, $tsere and $atnax under the {h:נ}, in that order)."
       }
     ],
     "explanation": "Issue #306 records Ben’s conclusion that the doc-note was correct.",
@@ -1796,7 +1761,7 @@
         "label": "Doc-note, Ezekiel 14:14 — Aleppo ketiv",
         "note": "Ezekiel 14:14/2/0",
         "quote": "א-כתיב=דָּנִֵּ֣אל (חיריק, צירה, ומונח מתחת לאות נו\"ן הדגושה, בסדר הזה)",
-        "translation": "Aleppo ketiv: דָּנִֵּ֣אל (ḥiriq, tsere and munaḥ below the dageshed nun, in that order)."
+        "translation": "{א-כתיב} = דָּנִֵּ֣אל ($xiriq, $tsere and $munax under the letter {h:נ}, which has a $dagesh, in that order)."
       }
     ],
     "explanation": "Issue #307 records Ben’s conclusion that the doc-note was correct at both Ezekiel 14:14 and 14:20. The quoted prose makes the dot’s intended letter explicit.",
@@ -1849,7 +1814,7 @@
         "label": "Doc-note, Ezekiel 14:20 — Aleppo ketiv",
         "note": "Ezekiel 14:20/2/0",
         "quote": "א-כתיב=דָּנִֵּ֣אל (חיריק, צירה, ומונח מתחת לאות נו\"ן הדגושה, בסדר הזה; אך המונח נדחף לגמרי מתחת לאות אל\"ף כזה: דָּנִֵּא֣ל)",
-        "translation": "Aleppo ketiv: דָּנִֵּ֣אל (ḥiriq, tsere and munaḥ below the dageshed nun, in that order; but the munaḥ is pushed entirely below alef, like this: דָּנִֵּא֣ל)."
+        "translation": "{א-כתיב} = דָּנִֵּ֣אל ($xiriq, $tsere and $munax under the letter {h:נ}, which has a $dagesh, in that order; but the $munax is pushed entirely under the letter {h:א}, like this: דָּנִֵּא֣ל)."
       }
     ],
     "explanation": "Issue #307 records Ben’s conclusion that the doc-note was correct at both Ezekiel 14:14 and 14:20. The quoted prose makes the dot’s intended letter explicit.",
@@ -1901,7 +1866,7 @@
       {
         "label": "Psalm 108:11 note: Breuer’s Aleppo quotation",
         "quote": "לפי ברויאר א=יֹ֭בִלֵנִּי (נו\"ן דגושה) אבל לא כך נראה בכתב־היד בהגדלה (אמנם המקום קצת מטושטש).",
-        "translation": "According to Breuer, Aleppo has יֹ֭בִלֵנִּי (nun with dagesh), but this does not appear to be the case in the enlarged manuscript, although the area is somewhat blurred.",
+        "translation": "According to Breuer, {א} = יֹ֭בִלֵנִּי (the {h:נ} has a $dagesh), but it does not look so in the manuscript, enlarged (though the place is somewhat blurred).",
         "note": "Psalms 108:11/2/0"
       }
     ],
@@ -1954,7 +1919,7 @@
       {
         "label": "Psalm 57:9 note: uncertain Aleppo and Leningrad pointing",
         "quote": "א?,ל?=ע֖וּרָ֥ה (טרחא ומרכא?)",
-        "translation": "Aleppo and Leningrad may have ע֖וּרָ֥ה (tarxa and merkha?).",
+        "translation": "{א?}, {ל?} = ע֖וּרָ֥ה ($tarxa and $merkha?).",
         "note": "Psalms 57:9/2/0"
       }
     ],
@@ -2031,7 +1996,7 @@
       {
         "label": "Psalm 108:3 note: uncertain Aleppo pointing",
         "quote": "א?=ע֖וּרָ֥ה (טרחא ומרכא?)",
-        "translation": "Aleppo may have ע֖וּרָ֥ה (tarxa and merkha?).",
+        "translation": "{א?} = ע֖וּרָ֥ה ($tarxa and $merkha?).",
         "note": "Psalms 108:3/2/0"
       }
     ],
@@ -2090,7 +2055,7 @@
       {
         "label": "Daniel 2:17 note: Leningrad quotation",
         "quote": "ל!=דָּנִיֵ֖אל (חסר דגש באות יו\"ד)",
-        "translation": "Leningrad surprisingly has דָּנִיֵ֖אל (dagesh missing from yod).",
+        "translation": "{ל!} = דָּנִיֵ֖אל (without a $dagesh in the letter {h:י}).",
         "note": "Daniel 2:17/2/0"
       }
     ],
@@ -2155,11 +2120,8 @@
       {
         "label": "Psalm 39:13 note: Leningrad quotation",
         "quote": "ל=<שִֽׁמְעָ֥ה־תְפִלָּתִ֨י׀> (מ\"ם שוואה ומקף)",
-        "translation": "Leningrad has <שִֽׁמְעָ֥ה־תְפִלָּתִ֨י׀> (mem with sheva and maqaf).",
-        "note": "Psalms 39:13/2/0",
-        "translation_quotes": [
-          "<שִֽׁמְעָ֥ה־תְפִלָּתִ֨י׀>"
-        ]
+        "translation": "{ל} = ‹{q:שִֽׁמְעָ֥ה־תְפִלָּתִ֨י׀}› (the {h:מ} has a $shewa, and there is a $maqaf).",
+        "note": "Psalms 39:13/2/0"
       }
     ],
     "explanation": "The same Leningrad quotation occurs in two Introduction subsections. Both agree with the note on sheva under mem and on maqaf, but differ in the positions of merkha and meteg.",
@@ -2211,12 +2173,8 @@
       {
         "label": "Psalm 17:14 note: Leningrad alternatives and their sources",
         "quote": "ל=<מִֽמְתִ֥ים־יָדְךָ֨׀> (געיה ומרכא ומקף, ואין חטף) לפי המקליד (וכן הוא בקורן בהשמטת המקף), או <מִֽמְתִֽים־יָדְךָ֨׀> (שתיהן געיות) לפי דותן (וכך נראה יותר בכתי\"ל).",
-        "translation": "Leningrad has <מִֽמְתִ֥ים־יָדְךָ֨׀> (meteg, merkha, and maqaf, with no ḥataf), according to the transcriber; Koren has this with the maqaf omitted. Alternatively, <מִֽמְתִֽים־יָדְךָ֨׀> has both marks as meteg according to Dotan, which appears more likely in Leningrad.",
-        "note": "Psalms 17:14/2/0",
-        "translation_quotes": [
-          "<מִֽמְתִ֥ים־יָדְךָ֨׀>",
-          "<מִֽמְתִֽים־יָדְךָ֨׀>"
-        ]
+        "translation": "{ל} = ‹{q:מִֽמְתִ֥ים־יָדְךָ֨׀}› ($gaya, $merkha and $maqaf, with no $xataf) according to the transcriber (and so it is in Koren, which omits the $maqaf), or ‹{q:מִֽמְתִֽים־יָדְךָ֨׀}› (both of them $gaya marks) according to Dotan (and that seems the likelier in {כתי״ל}).",
+        "note": "Psalms 17:14/2/0"
       }
     ],
     "explanation": "The note attributes one alternative to the transcriber and the other to Dotan, preferring Dotan’s interpretation of Leningrad. Both quotations have maqaf at the boundary where both Introduction quotations have a space.",
@@ -2276,13 +2234,13 @@
       {
         "label": "Joshua 14:7 note: agreement with MAM body text",
         "quote": "=א?,ל (אין געיה)",
-        "translation": "MAM body text has no meteg; this agrees with Leningrad and may agree with Aleppo.",
+        "translation": "MAM = {א?}, {ל} (there is no $gaya).",
         "note": "Joshua 14:7/2/0"
       },
       {
         "label": "Joshua 14:7 note: uncertain meteg alternative",
         "quote": "א?=עִם־לְֽבָבִֽי (געיה באות ל?); בכתר יש דיו מתחת לאות למ\"ד משמאל לנקודות השווא, ואולי הייתה כוונה לכתוב כאן געיה.",
-        "translation": "Aleppo may have עִם־לְֽבָבִֽי (meteg on lamed?). In Aleppo there is ink below lamed, to the left of the sheva dots; meteg may have been intended.",
+        "translation": "{א?} = עִם־לְֽבָבִֽי (a $gaya on the letter {h:ל}?); in the Aleppo Codex there is ink under the letter {h:ל}, to the left of the dots of the $shewa, and perhaps the intention was to write a $gaya here.",
         "note": "Joshua 14:7/2/0"
       }
     ],
@@ -2346,7 +2304,7 @@
       {
         "label": "Psalm 150:3 note: Aleppo quotation",
         "quote": "א=הַ֭לֲלוּהוּ (חטף)",
-        "translation": "Aleppo has הַ֭לֲלוּהוּ (ḥataf).",
+        "translation": "{א} = הַ֭לֲלוּהוּ ($xataf).",
         "note": "Psalms 150:3/2/0"
       }
     ],
@@ -2407,11 +2365,8 @@
       {
         "label": "Psalm 39:13 note: second alternative and its name",
         "quote": "או <שִׁ֥מֲעָֽה תְפִלָּתִ֨י׀> (חטף פתח)",
-        "translation": "Or <שִׁ֥מֲעָֽה תְפִלָּתִ֨י׀> (ḥataf pataḥ).",
-        "note": "Psalms 39:13/2/0",
-        "translation_quotes": [
-          "<שִׁ֥מֲעָֽה תְפִלָּתִ֨י׀>"
-        ]
+        "translation": "Or ‹{q:שִׁ֥מֲעָֽה תְפִלָּתִ֨י׀}› ($xataf_patax).",
+        "note": "Psalms 39:13/2/0"
       }
     ],
     "explanation": "The first alternative has ḥataf qamats and is correctly labelled. The second quotation agrees with the note’s ḥataf-pataḥ alternative; only the Introduction’s vowel name differs.",
@@ -2450,7 +2405,7 @@
       {
         "label": "Exodus 7:13 note: explanation and manuscript quotation",
         "quote": "בכתבי־היד ב,ש,ק3,ו יש געיה קלה באות יו\"ד (וַיֶַּחֱזַק֙)",
-        "translation": "British Library Or. 4445, Sassoon 507, Cairo 18, and the Washington Pentateuch have a light meteg on yod (וַיֶַּחֱזַק֙).",
+        "translation": "In the manuscripts {ב}, {ש}, {ק3}, {ו} there is a light $gaya on the letter {h:י} (וַיֶַּחֱזַק֙).",
         "note": "Exodus 7:13/2/0"
       },
       {
@@ -2515,13 +2470,13 @@
       {
         "label": "Leviticus 3:17 note: Leningrad quotation",
         "quote": "ל=מֽוֹשְׁבֹתֵיכֶ֑ם (!)",
-        "translation": "Leningrad surprisingly has מֽוֹשְׁבֹתֵיכֶ֑ם.",
+        "translation": "{ל} = מֽוֹשְׁבֹתֵיכֶ֑ם ({!}).",
         "note": "Levit 3:17/2/0"
       },
       {
         "label": "Leviticus 3:17 note: alternative and its label",
         "quote": "ל1?,ב,ש1[ביד שניה]=מוֹשְׁבֹֽתֵיכֶ֑ם (אין געיה)",
-        "translation": "British Library Or. 4445 and Sassoon 1053 (by a second hand) have מוֹשְׁבֹֽתֵיכֶ֑ם; Firkovich B17 may have this pointing too. The label says “no meteg.”",
+        "translation": "{ל1?}, {ב}, {ש1} [by a second hand] = מוֹשְׁבֹֽתֵיכֶ֑ם (there is no $gaya).",
         "note": "Levit 3:17/2/0"
       }
     ],
@@ -2568,13 +2523,13 @@
       {
         "label": "Numbers 10:8 note: manuscripts agreeing with MAM body text",
         "quote": "=ל1,ש,ו (געיה בצד\"י)",
-        "translation": "MAM agrees with Firkovich B17, Sassoon 507, and the Washington Pentateuch: meteg on tsadi.",
+        "translation": "MAM = {ל1}, {ש}, {ו} (a $gaya on the {h:צ}).",
         "note": "Numbers 10:8/2/0"
       },
       {
         "label": "Numbers 10:8 note: no-meteg quotation",
         "quote": "ל1,ש1,ק3=בַּחֲצֹצְר֑וֹת (אין געיה) וכך במג\"ה.",
-        "translation": "Firkovich B17, Sassoon 1053, and Cairo 18 have בַּחֲצֹצְר֑וֹת (no meteg), as does Mikra’ot Gedolot Haketer.",
+        "translation": "{ל1}, {ש1}, {ק3} = בַּחֲצֹצְר֑וֹת (there is no $gaya), and so in {מג״ה}.",
         "note": "Numbers 10:8/2/0"
       }
     ],
@@ -2626,13 +2581,13 @@
       {
         "label": "Deuteronomy 1:33 note: manuscripts agreeing with MAM body text",
         "quote": "=ל-מ,ש,ש1,ק3,ו,ל3",
-        "translation": "MAM agrees with the Lehmann manuscript, Sassoon 507, Sassoon 1053, Cairo 18, the Washington Pentateuch, and St. Petersburg EVR-II-B-10.",
+        "translation": "MAM = {ל-מ}, {ש}, {ש1}, {ק3}, {ו}, {ל3}.",
         "note": "Deuter 1:33/2/0"
       },
       {
         "label": "Deuteronomy 1:33 note: no-meteg quotation",
         "quote": "ל1,ב,ש1=לַחֲנֹתְכֶ֑ם (אין געיה)",
-        "translation": "Firkovich B17, British Library Or. 4445, and Sassoon 1053 have לַחֲנֹתְכֶ֑ם (no meteg).",
+        "translation": "{ל1}, {ב}, {ש1} = לַחֲנֹתְכֶ֑ם (there is no $gaya).",
         "note": "Deuter 1:33/2/0"
       }
     ],
@@ -2690,7 +2645,7 @@
       {
         "label": "Psalm 30:12 note: Aleppo quotation and explanation",
         "quote": "א=לִ֥י (השמטת נקודת הרביע)",
-        "translation": "Aleppo has לִ֥י (omission of the revia mark).",
+        "translation": "{א} = לִ֥י (the dot of the $revia is omitted).",
         "note": "Psalms 30:12/2/0"
       }
     ],
@@ -2755,11 +2710,8 @@
       {
         "label": "Psalm 31:12 note: Aleppo quotation",
         "quote": "א=<וְלִ֥שֲׁכֵנַ֨י׀> (חטף)",
-        "translation": "Aleppo has <וְלִ֥שֲׁכֵנַ֨י׀> (ḥataf).",
-        "note": "Psalms 31:12/2/1",
-        "translation_quotes": [
-          "<וְלִ֥שֲׁכֵנַ֨י׀>"
-        ]
+        "translation": "{א} = ‹{q:וְלִ֥שֲׁכֵנַ֨י׀}› ($xataf).",
+        "note": "Psalms 31:12/2/1"
       }
     ],
     "explanation": "The Introduction’s specimen has plain sheva under shin, consistent with its list heading. The note explicitly attributes ḥataf pataḥ to Aleppo at that shin.",
@@ -2805,13 +2757,13 @@
       {
         "label": "Psalm 53:6 note: attribution of MAM body text",
         "quote": "=א?,ל?,ש1,ב1 ובדפוסים",
-        "translation": "MAM agrees with Sassoon 1053, British Library Or. 2375, and the printed tradition; agreement with Aleppo and Leningrad is uncertain.",
+        "translation": "MAM = {א?}, {ל?}, {ש1}, {ב1} and the printed tradition.",
         "note": "Psalms 53:6/2/0"
       },
       {
         "label": "Psalm 53:6 note: description of the accent position",
         "quote": "בכתר ובכתי\"ל סימן העולה תלוי בין האותיות יו\"ד ורי\"ש",
-        "translation": "In Aleppo and Leningrad, the oleh mark hangs between yod and resh.",
+        "translation": "In the Aleppo Codex and in {כתי״ל}, the sign of the $oleh hangs between the letters {h:י} and {h:ר}.",
         "note": "Psalms 53:6/2/0"
       },
       {
@@ -2876,7 +2828,7 @@
       {
         "label": "Daniel 5:7 verse note",
         "quote": "ל-כתיב=וְהַֽמְונִכָ֤א (כתיב וי\"ו אחרי מ\"ם לפני נו\"ן)",
-        "translation": "Leningrad Codex ketiv: וְהַֽמְונִכָ֤א (vav after mem, before nun).",
+        "translation": "{ל-כתיב} = וְהַֽמְונִכָ֤א (the spelling has a {h:ו} after the {h:מ}, before the {h:נ}).",
         "note": "Daniel 5:7/2/1"
       }
     ],
@@ -2943,7 +2895,7 @@
       {
         "label": "Daniel 7:9 verse note",
         "quote": "ל,ש1,ש2=שְׁבִיבִ֣ין (כתיב מלא יו\"ד ומלא יו\"ד)",
-        "translation": "Leningrad Codex, Sassoon 1053 and Sassoon 82: שְׁבִיבִ֣ין (both yod letters present).",
+        "translation": "{ל}, {ש1}, {ש2} = שְׁבִיבִ֣ין (full spelling, with a {h:י} in both places).",
         "note": "Daniel 7:9/2/0"
       }
     ],
@@ -3013,7 +2965,7 @@
       {
         "label": "Daniel 3:5 verse note",
         "quote": "ל,ב1,ש2=קַיתְר֨וֹס (כתיב מלא יו\"ד ומלא וי\"ו)",
-        "translation": "Leningrad Codex, British Library Or. 2375 and Sassoon 82: קַיתְר֨וֹס (ketiv includes yod and vav).",
+        "translation": "{ל}, {ב1}, {ש2} = קַיתְר֨וֹס (full spelling, with a {h:י} and with a {h:ו}).",
         "note": "Daniel 3:5/2/0"
       },
       {
@@ -3065,7 +3017,7 @@
       {
         "label": "Daniel 4:33 verse note",
         "quote": "ל,ב1=וְזִוִי֙ (כתיב חסר יו\"ד) וכך בעוד תאג' כתובים (הספריה הבריטית Or 2212).",
-        "translation": "Leningrad Codex and British Library Or. 2375: וְזִוִי֙ (yod omitted), as also in the Yemenite Writings manuscript British Library Or. 2212.",
+        "translation": "{ל}, {ב1} = וְזִוִי֙ (defective spelling, without a {h:י}), and so in another ''tāj'' of the Writings (the British Library, Or. 2212).",
         "note": "Daniel 4:33/2/0"
       },
       {
@@ -3117,7 +3069,7 @@
       {
         "label": "Daniel 5:7 verse note",
         "quote": "ל-כתיב=וְהַֽמְונִכָ֤א (כתיב וי\"ו אחרי מ\"ם לפני נו\"ן)",
-        "translation": "Leningrad Codex ketiv: וְהַֽמְונִכָ֤א (vav after mem, before nun).",
+        "translation": "{ל-כתיב} = וְהַֽמְונִכָ֤א (the spelling has a {h:ו} after the {h:מ}, before the {h:נ}).",
         "note": "Daniel 5:7/2/1"
       },
       {
@@ -3215,7 +3167,7 @@
       {
         "label": "Daniel 5:29 verse note",
         "quote": "ל-כתיב!,ש1,ב1=וְהַֽמְונִכָ֥א (כתיב וי\"ו אחרי מ\"ם לפני נו\"ן)",
-        "translation": "Leningrad Codex ketiv, unexpectedly, and Sassoon 1053 and British Library Or. 2375: וְהַֽמְונִכָ֥א (vav after mem, before nun).",
+        "translation": "{ל-כתיב!}, {ש1}, {ב1} = וְהַֽמְונִכָ֥א (the spelling has a {h:ו} after the {h:מ}, before the {h:נ}).",
         "note": "Daniel 5:29/2/1"
       },
       {
@@ -3267,7 +3219,7 @@
       {
         "label": "Daniel 6:25 verse note",
         "quote": "ל!,ב1=וּלְגֹ֤ב (כתיב חסר וי\"ו) וכן בקורן",
-        "translation": "Leningrad Codex, unexpectedly, and British Library Or. 2375: וּלְגֹ֤ב (vav omitted), as also in Koren.",
+        "translation": "{ל!}, {ב1} = וּלְגֹ֤ב (defective spelling, without a {h:ו}), and so in Koren.",
         "note": "Daniel 6:25/2/0"
       },
       {
@@ -3319,7 +3271,7 @@
       {
         "label": "Daniel 6:28 verse note",
         "quote": "ל=שֵׁיזִ֣יב (כתיב מלא יו\"ד ומלא יו\"ד)",
-        "translation": "Leningrad Codex: שֵׁיזִ֣יב (both yod letters present).",
+        "translation": "{ל} = שֵׁיזִ֣יב (full spelling, with a {h:י} in both places).",
         "note": "Daniel 6:28/2/0"
       },
       {
@@ -3371,7 +3323,7 @@
       {
         "label": "Daniel 7:21 verse note",
         "quote": "ש1!,ק-מ=עָבְדָ֥א (כתיב אל\"ף)",
-        "translation": "Sassoon 1053, unexpectedly, and Cambridge Add. 1753: עָבְדָ֥א (final alef).",
+        "translation": "{ש1!}, {ק-מ} = עָבְדָ֥א (spelled with an {h:א}).",
         "note": "Daniel 7:21/2/0"
       },
       {
@@ -3423,7 +3375,7 @@
       {
         "label": "Daniel 8:8 verse note",
         "quote": "ל!,ק-מ,ת451=הַגְּדוֹלָ֔ה (כתיב מלא וי\"ו)",
-        "translation": "Leningrad Codex, unexpectedly, Cambridge Add. 1753 and Joseph ben Benaya's Yemenite Writings manuscript formerly numbered T 451: הַגְּדוֹלָ֔ה (vav present).",
+        "translation": "{ל!}, {ק-מ}, {ת451} = הַגְּדוֹלָ֔ה (full spelling, with a {h:ו}).",
         "note": "Daniel 8:8/2/0"
       },
       {
@@ -3469,7 +3421,7 @@
       {
         "label": "Exodus 7:20 verse note",
         "quote": "ל?=וַיֵּהָֽפְכ֛וּ (געיה ותביר?) וכך בהקלדה",
-        "translation": "The Leningrad Codex may have וַיֵּהָֽפְכ֛וּ (gaʿya and tevir?); the transcription has this too.",
+        "translation": "{ל?} = וַיֵּהָֽפְכ֛וּ ($gaya and $tevir?), and so in the transcription.",
         "note": "Exodus 7:20/2/0"
       }
     ],
@@ -3517,7 +3469,7 @@
       {
         "label": "Numbers 16:27 verse note",
         "quote": "ל!=מִשְׁכַּן־קֹ֛רֶח (סגול באות רי\"ש)",
-        "translation": "The Leningrad Codex unexpectedly has מִשְׁכַּן־קֹ֛רֶח (segol vowel under resh).",
+        "translation": "{ל!} = מִשְׁכַּן־קֹ֛רֶח (a $segol on the letter {h:ר}).",
         "note": "Numbers 16:27/2/0"
       }
     ],
@@ -3565,7 +3517,7 @@
       {
         "label": "Numbers 22:23 verse note",
         "quote": "ל?!=מִן־הַדֶ֔רֶךְ (חסר דגש באות דל\"ת?); ניתן להבחין בנקודת דגש מטושטשת בצילום.",
-        "translation": "The Leningrad Codex may unexpectedly have מִן־הַדֶ֔רֶךְ (dagesh missing in dalet?); a blurred dagesh dot can be discerned in the photograph.",
+        "translation": "{ל?!} = מִן־הַדֶ֔רֶךְ (without a $dagesh in the letter {h:ד}?); a blurred $dagesh dot can be made out in the photograph.",
         "note": "Numbers 22:23/2/0"
       }
     ],
@@ -3628,7 +3580,7 @@
       {
         "label": "Deuteronomy 28:27 verse note",
         "quote": "משמע קרי=וּבַטְחֹרִ֔ים (חסר דגש באות תי\"ו) וכך במג\"ה",
-        "translation": "This implies qere וּבַטְחֹרִ֔ים (dagesh missing in tav), as also in Mikra'ot Gedolot Haketer.",
+        "translation": "The implied $qere = וּבַטְחֹרִ֔ים (without a $dagesh in the letter {h:ת}), and so in {מג״ה}.",
         "note": "Deuter 28:27/2/0"
       }
     ],
@@ -3705,7 +3657,7 @@
       {
         "label": "Isaiah 10:15 verse note",
         "quote": "א=מְרִמָ֔יו? החלק התחתון נמחק ביו\"ד הראשונה בכתי\"א",
-        "translation": "Aleppo Codex: מְרִמָ֔יו? The lower part of the first yod was erased in the Aleppo Codex.",
+        "translation": "{א} = מְרִמָ֔יו{?} The lower part of the first {h:י} is erased in {כתי״א}.",
         "note": "Isaiah 10:15/2/0"
       }
     ],
@@ -3768,13 +3720,13 @@
       {
         "label": "2 Samuel 21:19 verse note",
         "quote": "=דפוסים וקורן (אות רי\"ש גדולה)",
-        "translation": "MAM follows the printed tradition and Koren: a large resh.",
+        "translation": "MAM = the printed tradition and Koren (a large letter {h:ר}).",
         "note": "2Samuel 21:19/2/0"
       },
       {
         "label": "2 Samuel 21:19 verse note: Aleppo comparison",
         "quote": "א=בֶּן־יַעְרֵ֨י (אין אות גדולה)",
-        "translation": "Aleppo Codex: בֶּן־יַעְרֵ֨י (no large letter).",
+        "translation": "{א} = בֶּן־יַעְרֵ֨י (there is no large letter).",
         "note": "2Samuel 21:19/2/0"
       }
     ],
@@ -3832,13 +3784,13 @@
       {
         "label": "Jeremiah 39:13 verse note",
         "quote": "=דפוסים וקורן (אות נו\"ן סופית גדולה)",
-        "translation": "MAM follows the printed tradition and Koren: a large final nun.",
+        "translation": "MAM = the printed tradition and Koren (a large final {h:ן}).",
         "note": "Jeremiah 39:13/2/0"
       },
       {
         "label": "Jeremiah 39:13 verse note: Aleppo comparison",
         "quote": "א=וּנְבֽוּשַׁזְבָּן֙ (אות רגילה)",
-        "translation": "Aleppo Codex: וּנְבֽוּשַׁזְבָּן֙ (ordinary letter).",
+        "translation": "{א} = וּנְבֽוּשַׁזְבָּן֙ (an ordinary letter).",
         "note": "Jeremiah 39:13/2/0"
       }
     ],
@@ -3937,7 +3889,7 @@
       {
         "label": "Leviticus 7:22 note on the open section",
         "quote": "גם כאן וגם להלן בפסוק כ\"ז (\"וַיְדַבֵּ֥ר... דַּבֵּ֛ר אֶל־בְּנֵ֥י יִשְׂרָאֵ֖ל לֵאמֹ֑ר הַמַּקְרִ֞יב אֶת־זֶ֤בַח שְׁלָמָיו֙...\")",
-        "translation": "Both here and below at verse 27 (\"וַיְדַבֵּ֥ר... דַּבֵּ֛ר אֶל־בְּנֵ֥י יִשְׂרָאֵ֖ל לֵאמֹ֑ר הַמַּקְרִ֞יב אֶת־זֶ֤בַח שְׁלָמָיו֙...\").",
+        "translation": "Both here and below, in verse 27 (“{q:וַיְדַבֵּ֥ר... דַּבֵּ֛ר אֶל־בְּנֵ֥י יִשְׂרָאֵ֖ל לֵאמֹ֑ר הַמַּקְרִ֞יב אֶת־זֶ֤בַח שְׁלָמָיו֙...}”).",
         "note": "Levit 7:22/0/0"
       }
     ],
@@ -4036,13 +3988,13 @@
       {
         "label": "Isaiah 59:19 verse note: nearby manuscripts",
         "quote": "=ל,ש1,ק,ל-א,ק25,ב1,ש2 (מרכא וטפחא)",
-        "translation": "MAM agrees with the Leningrad Codex, Sassoon 1053, the Cairo Codex of the Prophets, St. Petersburg Evr. II B 55, Cairo 25, British Library Or. 2375, and Sassoon 82: merkha and tipḥa.",
+        "translation": "MAM = {ל}, {ש1}, {ק}, {ל-א}, {ק25}, {ב1}, {ש2} ($merkha and $tipexa).",
         "note": "Isaiah 59:19/2/0"
       },
       {
         "label": "Isaiah 59:19 verse note: possible Aleppo reading",
         "quote": "א?=ר֥וּחַ־יְהֹוָ֖ה (מרכא וטפחא, ומקף בתיבת המשרת)",
-        "translation": "The Aleppo Codex may have ר֥וּחַ־יְהֹוָ֖ה (merkha and tipḥa, with maqaf on the word bearing the conjunctive accent).",
+        "translation": "{א?} = ר֥וּחַ־יְהֹוָ֖ה ($merkha and $tipexa, and a $maqaf on the word that has the conjunctive).",
         "note": "Isaiah 59:19/2/0"
       }
     ],
@@ -4118,7 +4070,7 @@
       {
         "label": "Isaiah 55:5 verse note",
         "quote": "ברויאר תיקן \"וְלִקְד֥וֹשׁ\" על פי כתבי־היד הקרובים, ואילו במקראות הכתר הביאו \"וְלִקְד֛וֹשׁ\"",
-        "translation": "Breuer corrected to \"וְלִקְד֥וֹשׁ\" following the nearby manuscripts, whereas Mikra'ot Gedolot Haketer printed \"וְלִקְד֛וֹשׁ\".",
+        "translation": "Breuer corrected to “וְלִקְד֥וֹשׁ” on the basis of the manuscripts close to the Aleppo Codex, whereas Mikra’ot Gedolot Haketer has “וְלִקְד֛וֹשׁ”.",
         "note": "Isaiah 55:5/2/0"
       }
     ],
@@ -4174,13 +4126,13 @@
       {
         "label": "Song of Songs 2:17 verse note",
         "quote": "א!=דְּמֵה־לְךָ (חסר טעם הפשטא)",
-        "translation": "The Aleppo Codex unexpectedly has דְּמֵה־לְךָ (pashta is missing).",
+        "translation": "{א!} = דְּמֵה־לְךָ (without the $pashta accent).",
         "note": "Song of Songs 2:17/2/0"
       },
       {
         "label": "Song of Songs 2:17 verse note",
         "quote": "במהדורתו הראשונה הוסיף ברויאר את הקדמא בלי להעיר",
-        "translation": "In his first edition Breuer added qadma without commenting.",
+        "translation": "In his first edition Breuer added the $qadma without remarking on it.",
         "note": "Song of Songs 2:17/2/0"
       }
     ],
@@ -4249,7 +4201,7 @@
       {
         "label": "Amos 8:13 verse note",
         "quote": "מכאן ואילך חסרים ארבעה דפים בכתר ארם צובה.",
-        "translation": "From here onward, four pages are missing from the Aleppo Codex.",
+        "translation": "From here on, four pages are missing in the Aleppo Codex.",
         "note": "Amos 8:13/2/0"
       }
     ],
@@ -4362,13 +4314,13 @@
       {
         "label": "Numbers 22:5 verse note",
         "quote": "לפי העדות שבשתיקה של א(ר), א=בְּע֗וֹר",
-        "translation": "According to the testimony inferred from silence in Cassuto's lists, the Aleppo Codex has בְּע֗וֹר.",
+        "translation": "According to the evidence from the silence of {א(ר)}, {א} = בְּע֗וֹר.",
         "note": "Numbers 22:5/2/0"
       },
       {
         "label": "Numbers 22:5 verse note: explicit testimony",
         "quote": "לפי עדות מובהקת של הרב שמואל ויטל בשו\"ת באר מים חיים סימן כ\"ז, א(ו), א=בְּעֹ֗ר",
-        "translation": "According to explicit testimony by Rabbi Shmuel Vital in Be'er Mayim Ḥayyim, section 27, the Aleppo Codex has בְּעֹ֗ר.",
+        "translation": "According to the explicit testimony of Rabbi Shemuel Vital in the responsa ''Beʾer Mayim Ḥayyim'', section 27, {א(ו)}, {א} = בְּעֹ֗ר.",
         "note": "Numbers 22:5/2/0"
       }
     ],
@@ -4426,7 +4378,7 @@
       {
         "label": "Genesis 2:10 verse note",
         "quote": "בהקלדה ניקד \"וְנָהָרּ֙\" ברי\"ש מנקודת (!) בגרסאות קודמות ע\"פ הצילום של כתי\"ל בשחור ולבן, אבל עיון בצילום הצבעוני מראה שמדובר בכתם בקלף.",
-        "translation": "In earlier versions, the transcription pointed \"וְנָהָרּ֙\" with a dotted resh (!), based on the black-and-white photograph of the Leningrad Codex; inspection of the color photograph shows that it is a blemish in the parchment.",
+        "translation": "The transcription, in earlier versions, pointed “וְנָהָרּ֙” with a dotted {h:ר} ({!}), on the basis of the black-and-white photograph of {כתי״ל}, but an examination of the color photograph shows that it is a stain on the parchment.",
         "note": "Genesis 2:10/2/0"
       }
     ],
@@ -4500,10 +4452,7 @@
         "label": "Local note — Aleppo’s three-word qere note",
         "note": "2Samuel 21:12/2/0",
         "quote": "א-קרי=<תלאום שמה פלשתים> (הערת קרי אחת לשלוש תיבות ביחד), וכך גם בכתי\"ש1.",
-        "translation": "Aleppo Codex qere: <תלאום שמה פלשתים>; one qere note for all three words together. Sassoon 1053 has the same arrangement.",
-        "translation_quotes": [
-          "<תלאום שמה פלשתים>"
-        ]
+        "translation": "{א-קרי} = ‹{h:תלאום שמה פלשתים}› (one $qere note for three words together), and so too in {כתי״ש1}."
       },
       {
         "label": "Introduction, appendices — catalogue of two words under one qere note",
@@ -4696,7 +4645,7 @@
         "label": "Local note — the gap for the qere velo ketiv",
         "note": "2Samuel 16:23/2/0",
         "quote": "יש רווח צר בלבד ואין ניקוד לתיבה \"אִ֖ישׁ\" הנקראת ולא נכתבת.",
-        "translation": "There is only a narrow gap, with no pointing for the qere velo ketiv אִ֖ישׁ."
+        "translation": "There is only a narrow space, and no pointing, for the word “אִ֖ישׁ”, which is read and not written."
       }
     ],
     "explanation": "The descriptions agree word for word, but only the Introduction names the Aleppo Codex. The local note does not name a manuscript. Its agreement confirms the description, without identifying the source.",
@@ -4755,7 +4704,7 @@
         "label": "Local note — Aleppo qere quotation",
         "note": "2Kings 14:7/2/0",
         "quote": "א!=מֶלַח֙ (חסר פשטא מלעיל בניגוד לדרכו)",
-        "translation": "The Aleppo Codex unexpectedly has מֶלַח֙, lacking the pashta on the non-final stressed syllable, contrary to its usual practice."
+        "translation": "{א!} = מֶלַח֙ (without a $pashta on the stressed syllable, which is not the last, contrary to its practice)."
       }
     ],
     "explanation": "The local note explicitly confirms Aleppo’s missing pashta helper. It does not supply the complete pointed Aleppo ketiv with the prefixed he.",
@@ -4855,7 +4804,7 @@
         "label": "Local note’s Leningrad quotation and description",
         "note": "Genesis 36:13/2/0",
         "quote": "ל!=אֵ֣לֶּ֣ה (טעם מרכא פעמיים באותיות אל\"ף ולמ\"ד)",
-        "translation": "The Leningrad Codex unexpectedly has אֵ֣לֶּ֣ה: merkha twice, on alef and lamed."
+        "translation": "{ל!} = אֵ֣לֶּ֣ה (the $merkha accent twice, on the letters {h:א} and {h:ל})."
       }
     ],
     "explanation": "WLC 4.22 also transcribes two munaḥ marks on the atom after the atnaḥ. The Leningrad Codex image remains unverified here.",
@@ -4979,13 +4928,13 @@
         "label": "Local note’s Aleppo quotation",
         "note": "Malachi 2:7/2/0",
         "quote": "א!=יְהֽוָה־צְבָא֖וֹת (געיה באות ה\"א הראשונה של שם הוי\"ה)",
-        "translation": "The Aleppo Codex unexpectedly has יְהֽוָה־צְבָא֖וֹת: meteg on the first he of the divine name."
+        "translation": "{א!} = יְהֽוָה־צְבָא֖וֹת (a $gaya on the first {h:ה} of the Tetragrammaton)."
       },
       {
         "label": "Local note quoting Yeivin about the absent ḥolam",
         "note": "Malachi 2:7/2/0",
         "quote": "געיה בה' החלומה אף על פי שהחולם אינו מסומן, מוכיחה שיש כאן הברה",
-        "translation": "A meteg on the he with the ḥolam vowel, even though the ḥolam is not marked, proves that there is a syllable here."
+        "translation": "A $gaya on the {h:ה} that has a $xolam, even though the $xolam is not marked, proves that there is a syllable here."
       }
     ],
     "explanation": "The meteg descriptions agree. The Introduction’s example includes a ḥolam dot; the note’s Aleppo quotation lacks it and explicitly explains its absence. The Introduction may use conventional full pointing while illustrating the meteg, rather than claim that Aleppo has that extra dot.",
@@ -5042,7 +4991,7 @@
         "label": "Local note’s explicit Aleppo quotation",
         "note": "Psalms 119:138/2/0",
         "quote": "א!=וֶאֱמוּנָ֥֗ה (נקודת רביע מיותרת באות נו\"ן בנוסף למרכא)",
-        "translation": "The Aleppo Codex unexpectedly has וֶאֱמוּנָ֥֗ה: an extra revia dot on nun, in addition to merkha."
+        "translation": "{א!} = וֶאֱמוּנָ֥֗ה (a superfluous $revia dot on the letter {h:נ}, in addition to the $merkha)."
       }
     ],
     "explanation": "The Introduction also has a meteg on the initial vav; the Aleppo quotation in the note does not. The Introduction’s entry does not explicitly name a manuscript beside its form, so the extra meteg should not automatically be attributed to Aleppo.",
@@ -5101,7 +5050,7 @@
         "label": "Local note naming the manuscripts consulted for this word",
         "note": "Psalms 18:2/2/0",
         "quote": "בכתבי־היד (ל,ש1,ק13,גסטר1) אין געיה בתיבה זו והספק נשאר.",
-        "translation": "In the Leningrad Codex, Sassoon 1053, Cairo 13, and Gaster 1 there is no meteg in this word, and the uncertainty remains."
+        "translation": "In the manuscripts ({ל}, {ש1}, {ק13}, {גסטר1}) there is no $gaya in this word, and the doubt remains."
       }
     ],
     "explanation": "Chapter 4 places the loss between Psalm 15:1 and Psalm 25:1, which includes this verse. The local note discusses reading tradition and other named manuscripts, without supplying an Aleppo report. A prior report or shorthand may explain the chapter 5 attribution; its grammatical discussion alone does not establish that attribution.",
@@ -5159,7 +5108,7 @@
         "label": "Local note distinguishing the transcription from the manuscript",
         "note": "Deuter 12:30/2/1",
         "quote": "הקלדה!=לֵאמֹ֨ר (טעם קדמא) בעקבות BHS, אמנם בכתי\"ל נראה שנקודת החולם התחברה לאות מ\"ם ולכן נראית כמו קדמא.",
-        "translation": "The digital transcription unexpectedly has לֵאמֹ֨ר (qadma), following Biblia Hebraica Stuttgartensia. In the Leningrad Codex, however, the ḥolam dot appears to have joined the mem, making it look like qadma."
+        "translation": "The transcription{!} = לֵאמֹ֨ר (the $qadma accent), following BHS; however, in {כתי״ל} it seems that the dot of the $xolam has joined the letter {h:מ}, and so it looks like a $qadma."
       }
     ],
     "explanation": "The Introduction leaves two manuscript readings open. The local note explicitly assigns revia to Leningrad and qadma to the transcription, and explains why the manuscript could look like qadma. These are different descriptions of the remaining uncertainty.",
@@ -5221,17 +5170,13 @@
         "label": "Local note naming the sources of the first pattern",
         "note": "Psalms 17:14/2/0",
         "quote": "=ש1,ק13,ל-א,גסטר1 (לגבי מרכא כטעם משני וגעיה בהברה המוטעמת ומקף)",
-        "translation": "MAM agrees with Sassoon 1053, Cairo 13, St. Petersburg EVR-II-B-55, and Gaster 1 concerning secondary merkha, meteg on the stressed syllable, and maqaf."
+        "translation": "MAM = {ש1}, {ק13}, {ל-א}, {גסטר1} (with regard to $merkha as a secondary accent, $gaya on the stressed syllable, and $maqaf)."
       },
       {
         "label": "Local note’s two Leningrad alternatives",
         "note": "Psalms 17:14/2/0",
         "quote": "ל=<מִֽמְתִ֥ים־יָדְךָ֨׀> (געיה ומרכא ומקף, ואין חטף) לפי המקליד (וכן הוא בקורן בהשמטת המקף), או <מִֽמְתִֽים־יָדְךָ֨׀> (שתיהן געיות) לפי דותן (וכך נראה יותר בכתי\"ל).",
-        "translation": "Leningrad: <מִֽמְתִ֥ים־יָדְךָ֨׀> (meteg, merkha, and maqaf, without a ḥataf vowel), according to the transcriber; Koren has the same accents without maqaf. Or <מִֽמְתִֽים־יָדְךָ֨׀> (both are meteg marks), according to Dotan; this seems more likely in the Leningrad Codex.",
-        "translation_quotes": [
-          "<מִֽמְתִ֥ים־יָדְךָ֨׀>",
-          "<מִֽמְתִֽים־יָדְךָ֨׀>"
-        ]
+        "translation": "{ל} = ‹{q:מִֽמְתִ֥ים־יָדְךָ֨׀}› ($gaya, $merkha and $maqaf, with no $xataf) according to the transcriber (and so it is in Koren, which omits the $maqaf), or ‹{q:מִֽמְתִֽים־יָדְךָ֨׀}› (both of them $gaya marks) according to Dotan (and that seems the likelier in {כתי״ל})."
       }
     ],
     "explanation": "The note supports the first accent pattern in other named manuscripts. For Leningrad it records the second pattern from the transcriber and the third from Dotan, favouring the third. The Introduction also offers the first pattern as a Leningrad possibility, without identifying that additional basis.",
@@ -5290,13 +5235,13 @@
         "label": "Local note assigning merkha to Leningrad and related sources",
         "note": "Psalms 18:7/2/0",
         "quote": "ל,ל-א,גסטר1,שיטת-א=אֶ֥קֲרָ֣א (מרכא כטעם משני ואחריה חטף)",
-        "translation": "Leningrad, St. Petersburg EVR-II-B-55, Gaster 1, and Aleppo’s general practice: אֶ֥קֲרָ֣א (secondary merkha followed by a ḥataf vowel)."
+        "translation": "{ל}, {ל-א}, {גסטר1} and the method of {א} = אֶ֥קֲרָ֣א (a $merkha as a secondary accent, and after it a $xataf)."
       },
       {
         "label": "Local note — digital transcription quotation",
         "note": "Psalms 18:7/2/0",
         "quote": "הקלדה=אֶֽקֲרָ֣א (געיה וחטף)",
-        "translation": "Digital transcription: אֶֽקֲרָ֣א (meteg and ḥataf vowel)."
+        "translation": "The transcription = אֶֽקֲרָ֣א ($gaya and $xataf)."
       }
     ],
     "explanation": "The local note attributes merkha to Leningrad and meteg to the transcription. Its appeal to Aleppo’s general practice is not a quotation from a surviving Aleppo page.",
@@ -5353,19 +5298,13 @@
         "label": "Local note’s manuscript interpretation",
         "note": "Daniel 2:41/2/1",
         "quote": "ל?=<דִֽי פַרְזְלָ֖א> (געיה וחסר מקף?) לפי הערת ברויאר במהדורת חורב, וכך נראה מעיון בכתב־היד בהגדלה.",
-        "translation": "Leningrad? <דִֽי פַרְזְלָ֖א> (meteg and missing maqaf?), according to Breuer’s note in the Ḥorev edition; this is also how it appears on magnified inspection of the manuscript.",
-        "translation_quotes": [
-          "<דִֽי פַרְזְלָ֖א>"
-        ]
+        "translation": "{ל?} = ‹דִֽי פַרְזְלָ֖א› ($gaya, and without a $maqaf?) according to Breuer’s note in the Ḥorev edition, and so it looks from an examination of the manuscript, enlarged."
       },
       {
         "label": "Local note expressly retaining the transcription alternative",
         "note": "Daniel 2:41/2/1",
         "quote": "הקלדה=<דִ֥י פַרְזְלָ֖א> (במרכא) בעקבות BHS וגם זה אפשרי.",
-        "translation": "Digital transcription: <דִ֥י פַרְזְלָ֖א> (merkha), following Biblia Hebraica Stuttgartensia; this too is possible.",
-        "translation_quotes": [
-          "<דִ֥י פַרְזְלָ֖א>"
-        ]
+        "translation": "The transcription = ‹דִ֥י פַרְזְלָ֖א› (with a $merkha), following BHS, and this too is possible."
       }
     ],
     "explanation": "The note distinguishes the sources but does not reject the transcription’s merkha interpretation.",
@@ -5429,7 +5368,7 @@
         "label": "Local note’s qualified alternatives",
         "note": "Daniel 5:3/2/0",
         "quote": "=ל?,ש1,ק-מ? ושיטת-א (מרכא בתיבת תביר), וכך אצל ברויאר ומג\"ה.\nל(הקלדה)?=מִן־הֵֽיכְלָ֛א (געיה ותביר)",
-        "translation": "MAM agrees with possibly Leningrad, Sassoon 1053, possibly Cambridge Add. 1753, and Aleppo’s general practice (merkha in the word accented by tevir); Breuer and Mikra’ot Gedolot Haketer have the same.\nPossible Leningrad transcription: מִן־הֵֽיכְלָ֛א (meteg and tevir)."
+        "translation": "MAM = {ל?}, {ש1}, {ק-מ?} and the method of {א} (a $merkha in the word of the $tevir), and so in Breuer and in {מג״ה}.\n{ל} (the transcription){?} = מִן־הֵֽיכְלָ֛א ($gaya and $tevir)."
       }
     ],
     "explanation": "The note leaves Leningrad uncertain in both assignments and attaches ‘transcription’ to the meteg candidate. The Introduction preserves the uncertainty but omits that source qualification.",
@@ -5488,7 +5427,7 @@
         "label": "Local note — MAM agreement and qualified transcription alternative",
         "note": "Nehemiah 12:47/2/0",
         "quote": "=ש1,ק-מ?,ב1 ושיטת-א (מרכא בתיבת תביר)\nל?(הקלדה),ק-מ?=נֹֽתְנִ֛ים (געיה ותביר)",
-        "translation": "MAM agrees with Sassoon 1053, possibly Cambridge Add. 1753, British Library Or. 2375, and Aleppo’s general practice (merkha in the word accented by tevir).\nPossible Leningrad transcription, and possibly Cambridge Add. 1753: נֹֽתְנִ֛ים (meteg and tevir)."
+        "translation": "MAM = {ש1}, {ק-מ?}, {ב1} and the method of {א} (a $merkha in the word of the $tevir).\n{ל?} (the transcription), {ק-מ?} = נֹֽתְנִ֛ים ($gaya and $tevir)."
       }
     ],
     "explanation": "The local note identifies the possible Leningrad alternative through the transcription and also leaves Cambridge uncertain. The Introduction has the same meteg candidate but drops the transcription qualification. Neither passage settles the manuscript’s short line.",
@@ -5547,7 +5486,7 @@
         "label": "Local note naming the two signs without allocating them",
         "note": "Deuter 5:13/2/0",
         "quote": "ל!=לַיהֹוָ֣֥ה (מונח ומרכא)",
-        "translation": "The Leningrad Codex unexpectedly has לַיהֹוָ֣֥ה (munaḥ and merkha)."
+        "translation": "{ל!} = לַיהֹוָ֣֥ה ($munax and $merkha)."
       }
     ],
     "explanation": "The Introduction additionally assigns each accent to a particular Decalogue accentuation. The note does not supply that assignment.",
@@ -5594,7 +5533,7 @@
         "label": "Local note’s Leningrad quotation",
         "note": "Song of Songs 4:16/2/0",
         "quote": "ל=יִזְל֣וּ (חסר דגש)",
-        "translation": "Leningrad: יִזְל֣וּ (missing dagesh)."
+        "translation": "{ל} = יִזְל֣וּ (without a $dagesh)."
       }
     ],
     "explanation": "The Leningrad quotation lacks dagesh on zayin. MAM body text has that dagesh on zayin. The note says only ‘missing dagesh,’ while the Introduction names lamed.",
@@ -5651,7 +5590,7 @@
         "label": "Local note retaining uncertainty about the dots",
         "note": "Lamentations 4:7/2/0",
         "quote": "ל?!=מִשֶּׁ֔לֶג (קמץ באות שי\"ן?); כך לפי ברויאר, אבל בכתב־היד נראה יותר כמו שתי נקודות צמודות מאשר קו של קמץ; וכן דעתו של המקליד.",
-        "translation": "Leningrad, possibly and unexpectedly: מִשֶּׁ֔לֶג (qamats on shin?), according to Breuer. In the manuscript, however, it looks more like two adjacent dots than a qamats stroke; the transcriber agrees."
+        "translation": "{ל?!} = מִשֶּׁ֔לֶג (a $qamats on the letter {h:ש}?); so according to Breuer, but in the manuscript it looks more like two dots close together than like the stroke of a $qamats; and that is the transcriber’s opinion too."
       }
     ],
     "explanation": "The local note preserves doubt about interpreting the manuscript’s dots; the Introduction’s caption does not retain that question mark. The printed vowel and the proposed manuscript interpretation need separate descriptions.",
@@ -5782,7 +5721,7 @@
         "label": "MAM note on Daniel 7:15: Breuer's spelling",
         "note": "Daniel 7:15/2/0",
         "quote": "ברויאר=בְּג֣וֹ",
-        "translation": "Breuer: בְּג֣וֹ."
+        "translation": "Breuer = בְּג֣וֹ."
       }
     ],
     "explanation": "The selected spelling agrees. The Introduction does not name Breuer as the source of its rejected example, so the differing accent cannot simply be called an incorrect quotation of Breuer.",
@@ -5841,13 +5780,13 @@
         "label": "MAM note on 2 Kings 15:25: Leningrad spelling",
         "note": "2Kings 15:25/2/0",
         "quote": "ל!=וַיְמִיתֵ֖הוּ (כתיב מלא יו\"ד)",
-        "translation": "The Leningrad Codex surprisingly has וַיְמִיתֵ֖הוּ (spelling with an additional yod)."
+        "translation": "{ל!} = וַיְמִיתֵ֖הוּ (full spelling, with a {h:י})."
       },
       {
         "label": "MAM note on 2 Kings 15:25: Masorah support",
         "note": "2Kings 15:25/2/0",
         "quote": "ומסורות-א,ל וטברניות",
-        "translation": "And the Aleppo, Leningrad, and Tiberian Masorah traditions."
+        "translation": "And the masorah notes of {א} and {ל}, and Tiberian ones."
       }
     ],
     "explanation": "The note supports the selected spelling and the different Leningrad spelling. It does not identify which marginal note is the Masorah Parva or which Masorah Gedolah note is corrupt. Those more specific assertions could be true, but this note does not establish them.",
@@ -5901,7 +5840,7 @@
         "label": "MAM note on Jeremiah 31:27: selected spelling",
         "note": "Jeremiah 31:27/2/0",
         "quote": "=מסורת-א (וכן אצל ברויאר ומג\"ה)",
-        "translation": "MAM agrees with the Aleppo Masorah, and likewise with Breuer and Mikra'ot Gedolot Haketer."
+        "translation": "MAM = the masorah of {א} (and so in Breuer and in {מג״ה})."
       }
     ],
     "explanation": "The spelling choice agrees. “Aleppo Masorah” does not specify whether the evidence is in the short marginal notes, the longer notes, or another Masoretic list.",
@@ -5968,7 +5907,7 @@
         "label": "MAM note on Ecclesiastes 1:17: Leningrad spelling",
         "note": "Ecclesiastes 1:17/2/0",
         "quote": "ל=הוֹלֵל֖וֹת (כתיב מלא וי\"ו וחסר וי\"ו), וכן בדותן ובהקלדה.",
-        "translation": "The Leningrad Codex has הוֹלֵל֖וֹת (spelling with one vav present and the other absent), and likewise in Dotan and the transcription."
+        "translation": "{ל} = הוֹלֵל֖וֹת (full spelling, with a {h:ו}, and defective spelling, without a {h:ו}), and so in Dotan and in the transcription."
       }
     ],
     "explanation": "The note explains why the Leningrad spelling differs from Breuer's report. It does not identify a Leningrad Masorah note contradicting that spelling. The exclamation mark therefore adds a separate claim beyond the spelling comparison.",
@@ -6017,7 +5956,7 @@
         "label": "MAM note on Ecclesiastes 1:17: Leningrad spelling",
         "note": "Ecclesiastes 1:17/2/0",
         "quote": "ל=הוֹלֵל֖וֹת (כתיב מלא וי\"ו וחסר וי\"ו), וכן בדותן ובהקלדה.",
-        "translation": "The doc-note quotes Leningrad as הוֹלֵל֖וֹת, describes the first vav as present and the second as absent, and says likewise for Dotan and the transcription."
+        "translation": "{ל} = הוֹלֵל֖וֹת (full spelling, with a {h:ו}, and defective spelling, without a {h:ו}), and so in Dotan and in the transcription."
       }
     ],
     "explanation": "Revision 2714101 added the same spelling description used for the word in MAM. The repeated wording may have been copied into the Leningrad clause without the intended edit.",
@@ -6208,7 +6147,7 @@
         "label": "MAM note on Numbers 1:10",
         "note": "Numbers 1:10/2/0",
         "quote": "(\"פדהצור\" תיבה אחת); בכל כתבי־היד האלה אין מקף ואין שווא מתחת לאות ה\"א",
-        "translation": "\"פדהצור\" is one word; in all these manuscripts there is no maqaf and no sheva beneath he."
+        "translation": "(“{h:פדהצור}” is one word); in all these manuscripts there is no $maqaf, and there is no $shewa under the letter {h:ה}."
       },
       {
         "label": "Introduction, chapter 3: compound names, Numbers 10:19",
@@ -6224,7 +6163,7 @@
         "label": "MAM note on Numbers 10:19: Leningrad",
         "note": "Numbers 10:19/2/0",
         "quote": "ל=צוּרִֽי שַׁדָּֽי (שתי תיבות)",
-        "translation": "The Leningrad Codex has צוּרִֽי שַׁדָּֽי (two words)."
+        "translation": "{ל} = צוּרִֽי שַׁדָּֽי (two words)."
       }
     ],
     "explanation": "The Numbers 1:10 note includes Leningrad among the manuscripts with one word; the Numbers 10:19 note explicitly gives two words for Leningrad. The current notes therefore offer definite descriptions where the Introduction retains question marks. This does not establish when the descriptions became definite.",
@@ -6293,7 +6232,7 @@
         "label": "MAM note on Deuteronomy 32:6: Leningrad",
         "note": "Deuter 32:6/2/0",
         "quote": "ל=הֲ־לַיְהוָה֙ (חטף פתח באות ה\"א, תיבות מוקפות, פתח באות למ\"ד ושווא באות יו\"ד)",
-        "translation": "The Leningrad Codex has הֲ־לַיְהוָה֙ (ḥataf pataḥ beneath he, maqaf-joined words, pataḥ beneath lamed, and sheva beneath yod)."
+        "translation": "{ל} = הֲ־לַיְהוָה֙ (a $xataf_patax on the letter {h:ה}, words joined by a $maqaf, a $patax on the letter {h:ל} and a $shewa on the letter {h:י})."
       }
     ],
     "explanation": "The joining agrees. The Introduction has no sheva beneath yod; the note expressly says there is one. Omitting a ḥolam dot from a manuscript quotation does not explain omission of this different vowel sign.",
@@ -6342,13 +6281,13 @@
         "label": "MAM note on Isaiah 44:14: Masorah",
         "note": "Isaiah 44:14/2/0",
         "quote": "=מסורת-א באות נו\"ן סופית קטנה <ג' נונין זעיר>",
-        "translation": "MAM agrees with the Aleppo Masorah in having a small final nun: “three small nun letters.”"
+        "translation": "MAM = the masorah of {א}, with a small final letter {h:ן}: ‹{h:ג' נונין זעיר}› [“three small {h:נ} letters”]."
       },
       {
         "label": "MAM note on Isaiah 44:14: manuscript text",
         "note": "Isaiah 44:14/2/0",
         "quote": "א=אֹ֖רֶן (אות רגילה)",
-        "translation": "The Aleppo Codex has אֹ֖רֶן (ordinary-sized letter)."
+        "translation": "{א} = אֹ֖רֶן (an ordinary letter)."
       }
     ],
     "explanation": "The note distinguishes the Masorah's instruction from the ordinary-sized nun in the codex's text. It does not identify the instruction specifically as a Masorah Parva note.",
@@ -6402,7 +6341,7 @@
         "label": "MAM note on Psalm 27:13: six-dot pattern",
         "note": "Psalms 27:13/2/0",
         "quote": "לש1=לׅׄוּלֵׅ֗ׄאׅׄ (שתי נקודות למעלה ולמטה בשלוש אותיות לל\"א) בהתאם למ\"ק-א",
-        "translation": "The Leningrad Codex and Sassoon 1053 have לׅׄוּלֵׅ֗ׄאׅׄ (a dot above and below each of the two lamed letters and the alef), in accordance with the Aleppo Codex's Masorah Parva."
+        "translation": "{ל}, {ש1} = לׅׄוּלֵׅ֗ׄאׅׄ (two dots, above and below, on three letters, {h:ל}, {h:ל} and {h:א}), in keeping with {מ״ק-א}."
       }
     ],
     "explanation": "The quoted Leningrad dot pattern agrees. The specific Masorah attribution differs: Leningrad in the Introduction, Aleppo in the note. Both manuscripts could have supporting notes, so this is not evidence that one attribution is false.",
@@ -6579,13 +6518,13 @@
         "label": "MAM note on Exodus 7:13: opening agreement",
         "note": "Exodus 7:13/2/0",
         "quote": "=ל,ל1,ב,ק3,ש,ו",
-        "translation": "MAM agrees with the Leningrad Codex, Leningrad Firkovich B17, British Library Or. 4445, Cairo 18, Sassoon 507, and the Washington Pentateuch."
+        "translation": "MAM = {ל}, {ל1}, {ב}, {ק3}, {ש}, {ו}."
       },
       {
         "label": "MAM note on Exodus 7:13: sources specifically named for the yod meteg",
         "note": "Exodus 7:13/2/0",
         "quote": "בכתבי־היד ב,ש,ק3,ו יש געיה קלה באות יו\"ד",
-        "translation": "British Library Or. 4445, Sassoon 507, Cairo 18, and the Washington Pentateuch have light meteg beneath the yod."
+        "translation": "In the manuscripts {ב}, {ש}, {ק3}, {ו} there is a light $gaya on the letter {h:י}."
       }
     ],
     "explanation": "The opening agreement appears to include Leningrad in the pointed MAM word. The explanation names other manuscripts for the yod meteg but does not name Leningrad there. It is unclear whether the opening agreement is limited to the absence of heavy meteg beneath the initial vav, rather than agreement in every mark.",
@@ -6639,7 +6578,7 @@
         "label": "MAM note on Jeremiah 48:20",
         "note": "Jeremiah 48:20/2/0",
         "quote": "א-כתיב=וּֽזֳעָ֑קיּ (בחטף קמץ)",
-        "translation": "Aleppo Codex ketiv: וּֽזֳעָ֑קיּ (ḥataf qamats)."
+        "translation": "{א-כתיב} = וּֽזֳעָ֑קיּ (with a $xataf_qamats)."
       },
       {
         "label": "Introduction, chapter 5: Jeremiah ḥataf list, 50:6",
@@ -6651,7 +6590,7 @@
         "label": "MAM note on Jeremiah 50:6",
         "note": "Jeremiah 50:6/2/0",
         "quote": "א-כתיב=שׁוֹבֲב֑יּם (חטף)",
-        "translation": "Aleppo Codex ketiv: שׁוֹבֲב֑יּם (ḥataf)."
+        "translation": "{א-כתיב} = שׁוֹבֲב֑יּם ($xataf)."
       }
     ],
     "explanation": "The final consonants differ, as do the ketiv/qere labels. The notes document the ḥataf on the pointed ketiv. MAM's qere does not establish that Aleppo supplied the same pointed qere.",
@@ -6720,7 +6659,7 @@
         "label": "MAM note on Ezekiel 17:17",
         "note": "Ezekiel 17:17/2/0",
         "quote": "א=סֹלֲלָ֖ה (חטף)",
-        "translation": "The Aleppo Codex has סֹלֲלָ֖ה (ḥataf)."
+        "translation": "{א} = סֹלֲלָ֖ה ($xataf)."
       }
     ],
     "explanation": "The word and vowel sign agree, but the named manuscript differs. The note's Aleppo attribution does not rule out the same sign in Leningrad; it simply does not establish the Introduction's Leningrad attribution.",
@@ -6782,10 +6721,7 @@
         "label": "Doc-note — the omitted Leningrad word",
         "note": "Proverbs 30:17/2/1",
         "quote": "ל=לִֽיקֲּהַ֫ת־אֵ֥ם (חטף)",
-        "translation": "Leningrad: לִֽיקֲּהַ֫ת־אֵ֥ם (ḥataf pataḥ on qoph).",
-        "translation_quotes": [
-          "לִֽיקֲּהַ֫ת־אֵ֥ם"
-        ]
+        "translation": "{ל} = לִֽיקֲּהַ֫ת־אֵ֥ם ($xataf)."
       }
     ],
     "reading_forms": [
@@ -6832,13 +6768,13 @@
         "label": "MAM note on Deuteronomy 20:1",
         "note": "Deuter 20:1/1/0",
         "quote": "דותן הביא אותו בסוגריים כסדר מסופק: {ס}.",
-        "translation": "Dotan included it in brackets as an uncertain seder: {ס}."
+        "translation": "Dotan gave it in brackets, as a doubtful seder: a {h:ס} in braces."
       },
       {
         "label": "MAM note on Deuteronomy 20:1: proposed explanation",
         "note": "Deuter 20:1/1/0",
         "quote": "וייתכן שהסדר צויין כאן בטעות בגלל הפסוק הדומה בסדר שמתחיל בראש פרשת \"כי תצא\".",
-        "translation": "The seder may have been marked here by mistake because of the similar verse in the seder beginning at the start of the Torah portion \"כי תצא\"."
+        "translation": "And it may be that the seder was marked here by mistake, because of the similar verse in the seder that starts at the beginning of the weekly portion “Ki Tetse”."
       }
     ],
     "explanation": "The note distinguishes Dotan's uncertainty from its suggested explanation for a possible error. The Introduction makes the description attributed to Dotan stronger. Dotan's publication has not been checked for this rewrite.",
@@ -7037,13 +6973,13 @@
         "label": "MAM note on Isaiah 44:24: Aleppo ketiv",
         "note": "Isaiah 44:24/2/0",
         "quote": "א-כתיב=מֵי־אִתִּֽי (מקף כדי להורות על קריאה של שתי התיבות הכתובות ביחד)",
-        "translation": "Aleppo Codex ketiv: מֵי־אִתִּֽי (maqaf to indicate that the two ketiv words are read together)."
+        "translation": "{א-כתיב} = מֵי־אִתִּֽי (a $maqaf, to show that the two written words are read together)."
       },
       {
         "label": "MAM note on Isaiah 44:24: Leningrad ketiv",
         "note": "Isaiah 44:24/2/0",
         "quote": "ל-כתיב=מֵי־אִתִּֽי (אין מקף כי יש בקרי רק תיבה אחת)",
-        "translation": "Leningrad Codex ketiv: מֵי־אִתִּֽי (no maqaf, because the qere has only one word)."
+        "translation": "{ל-כתיב} = מֵי־אִתִּֽי (there is no $maqaf, because the $qere has only one word)."
       }
     ],
     "explanation": "The Aleppo description agrees with the Introduction. The Leningrad line has a literal maqaf in its quotation and denies it in the parenthesis. This could reflect a supplied display separator rather than a claim about punctuation in the manuscript, but the note does not make that distinction.",
@@ -7109,7 +7045,7 @@
         "label": "MAM note on Psalm 6:3: Aleppo vowel",
         "note": "Psalms 6:3/2/0",
         "quote": "א=אֻמְלָ֫ל (נקודת קמץ באות למ\"ד)",
-        "translation": "The Aleppo Codex has אֻמְלָ֫ל (qamats dot beneath lamed)."
+        "translation": "{א} = אֻמְלָ֫ל (a $qamats dot on the letter {h:ל})."
       },
       {
         "label": "Introduction, chapter 5: ḥataf vowels on non-guttural letters",
@@ -7127,7 +7063,7 @@
         "label": "MAM note on Psalm 74:5: Aleppo ḥataf",
         "note": "Psalms 74:5/2/0",
         "quote": "א=בִּסֲבָךְ־עֵ֝ץ (חטף; השמטת נקודת הרביע)",
-        "translation": "The Aleppo Codex has בִּסֲבָךְ־עֵ֝ץ (ḥataf; omission of the revia dot)."
+        "translation": "{א} = בִּסֲבָךְ־עֵ֝ץ ($xataf; the dot of the $revia is omitted)."
       }
     ],
     "explanation": "The unusual-vowel and ḥataf sections agree with the notes. The design lists instead have pataḥ at Psalm 6:3 and ordinary sheva at Psalm 74:5. Their central accent examples still work, but naming Aleppo can make a reader expect the other vowel signs to reproduce its quoted text too.",
@@ -7199,7 +7135,7 @@
         "label": "MAM note on Proverbs 8:34",
         "note": "Proverbs 8:34/2/0",
         "quote": "א?=שֹׁמֵ֢֫עַֽ לִ֥י (סימן ה\"עולה\" תלוי בין האותיות מ\"ם ועי\"ן)",
-        "translation": "Aleppo Codex?: שֹׁמֵ֢֫עַֽ לִ֥י (the oleh mark is suspended between mem and ayin)."
+        "translation": "{א?} = שֹׁמֵ֢֫עַֽ לִ֥י (the sign of the “$oleh” hangs between the letters {h:מ} and {h:ע})."
       }
     ],
     "explanation": "The two marks below mem are different accents, not merely different ordering of the same signs. The Introduction's separate explanation distinguishes galgal from atnaḥ hafukh. The design list also lacks the question mark retained in the other entry. Its example of two accented words remains understandable, but the quotation and certainty do not match the other passage.",
@@ -7281,7 +7217,7 @@
         "label": "MAM note on Psalm 68:18",
         "note": "Psalms 68:18/2/0",
         "quote": "א=בָֿ֝ם (השמטת נקודת הרביע); השארנו כאן את סימן הרפה באות בי\"ת בעקבות דברי מנחת־שי על ישעיהו לד,יא.",
-        "translation": "The Aleppo Codex has בָֿ֝ם (omission of the revia dot); we retained the rafeh sign over bet here following Minḥat Shay's discussion of Isaiah 34:11."
+        "translation": "{א} = בָֿ֝ם (the dot of the $revia is omitted); we have left the sign of the $rafeh here on the letter {h:ב}, following what Minḥat Shai says on Isaiah 34:11."
       }
     ],
     "explanation": "The chapter 2 example and the note agree about rafeh. The chapter 5 example still illustrates the omitted revia dot correctly, but its Aleppo quotation lacks that separately emphasized rafeh.",
@@ -7336,7 +7272,7 @@
         "label": "Doc-note at Psalm 27:14",
         "note": "Psalms 27:14/2/0",
         "quote": "=א (מקום ה\"עולה\" באות יו\"ד כשיטתו)",
-        "translation": "The Aleppo Codex agrees with MAM body text: the oleh mark is on the yod, in accordance with its practice."
+        "translation": "MAM = {א} (the place of the “$oleh” is on the letter {h:י}, in keeping with its method)."
       }
     ],
     "explanation": "The printed reference and the note identify verse 14. The discrepancy is in the encoded destination, rather than in the claim about the oleh mark.",
@@ -7363,7 +7299,7 @@
         "label": "Doc-note at Numbers 14:17",
         "note": "Numbers 14:17/2/0",
         "quote": "ל=יִגְדַּל (אות פשוטה)",
-        "translation": "The Leningrad Codex has יִגְדַּל with an ordinary letter."
+        "translation": "{ל} = יִגְדַּל (an ordinary letter)."
       }
     ],
     "explanation": "Verse 17 contains the word discussed in the large-letter entry. Chapter 14 has no verse 77.",
@@ -7390,7 +7326,7 @@
         "label": "Doc-note at Deuteronomy 31:21",
         "note": "Deuter 31:21/2/1",
         "quote": "ל,ל1[וצוין חילוף],ש1,ל3=נִשְׁבָּֽעְתִּי (בקמץ) ובן־נפתלי בחילופים",
-        "translation": "The Leningrad Codex, Leningrad Firkovich B17 [with the variant noted], Sassoon 1053, and St Petersburg EVR-II-B-10 have נִשְׁבָּֽעְתִּי with qamats, as does the Ben-Naphtali reading in the Book of Differences."
+        "translation": "{ל}, {ל1} [and a variant is noted], {ש1}, {ל3} = נִשְׁבָּֽעְתִּי (with a $qamats), and so Ben Naphtali in ''Sefer ha-Ḥillufim''."
       }
     ],
     "explanation": "The paragraph's first reference already points to 31:21. The note about this vowel dispute is also at 31:21; the repeated destination is the inconsistent part.",
@@ -7417,7 +7353,7 @@
         "label": "Doc-note at Daniel 12:2",
         "note": "Daniel 12:2/2/0",
         "quote": "ל?=מִיֲּשֵׁנֵ֥י (בחטף פתח?); יש קו מטושטש ומוזר מתחת ליו\"ד בצד שמאל, ולכן סימן ברויאר את החטף בספק.",
-        "translation": "The Leningrad Codex may have מִיֲּשֵׁנֵ֥י with ḥataf pataḥ. There is a blurred, unusual stroke below the yod on the left, so Breuer marked the ḥataf as uncertain."
+        "translation": "{ל?} = מִיֲּשֵׁנֵ֥י (with a $xataf_patax?); there is a blurred and strange stroke under the {h:י}, on the left side, and so Breuer marked the $xataf as doubtful."
       }
     ],
     "explanation": "The note preserves the same uncertainty as the Introduction. The mismatch is the location: the word belongs to 12:2.",
@@ -7444,7 +7380,7 @@
         "label": "Doc-note at Ecclesiastes 5:17",
         "note": "Ecclesiastes 5:17/2/0",
         "quote": "ל!=לֶֽאֶכוֹל־וְ֠לִשְׁתּ֠וֹת (חסרות נקודות החטף באות אל\"ף)",
-        "translation": "The Leningrad Codex unexpectedly has לֶֽאֶכוֹל־וְ֠לִשְׁתּ֠וֹת without the ḥataf dots under alef."
+        "translation": "{ל!} = לֶֽאֶכוֹל־וְ֠לִשְׁתּ֠וֹת (without the dots of the $xataf on the letter {h:א})."
       }
     ],
     "explanation": "The displayed verse number and the note agree on 5:17. The encoded chapter and verse point elsewhere.",
@@ -7471,7 +7407,7 @@
         "label": "Doc-note at 2 Kings 21:12",
         "note": "2Kings 21:12/2/0",
         "quote": "א-כתיב=שֹׁ֣מְעָ֔יו",
-        "translation": "The Aleppo Codex's pointed ketiv is שֹׁ֣מְעָ֔יו."
+        "translation": "{א-כתיב} = שֹׁ֣מְעָ֔יו."
       }
     ],
     "explanation": "The two ketiv quotations identify 21:12. Their different order of combining marks does not explain the wrong verse link.",
@@ -7498,7 +7434,7 @@
         "label": "Doc-note at 2 Chronicles 34:22",
         "note": "2Chronicles 34:22/2/0",
         "quote": "א-כתיב=בֶּן־תׇּוקְהַ֗ת (אין הערת קרי)",
-        "translation": "The Aleppo Codex's ketiv is בֶּן־תׇּוקְהַ֗ת; there is no qere note."
+        "translation": "{א-כתיב} = בֶּן־תׇּוקְהַ֗ת (there is no $qere note)."
       }
     ],
     "explanation": "The displayed reference, quoted name, and doc-note all identify 34:22. The linked chapter and verse are unrelated to that example.",
@@ -7525,7 +7461,7 @@
         "label": "Doc-note at Proverbs 25:20",
         "note": "Proverbs 25:20/2/0",
         "quote": "=א ומ\"ש (מקף בתיבת משרת)",
-        "translation": "The Aleppo Codex and Minḥat Shay agree with MAM body text: maqaf at a word bearing a conjunctive accent."
+        "translation": "MAM = {א} and {מ״ש} (a $maqaf on a word that has a conjunctive)."
       }
     ],
     "explanation": "The note belongs to 25:20 and discusses the same maqaf. The target reverses the displayed chapter and verse.",
@@ -7559,10 +7495,7 @@
         "label": "Doc-note at Jeremiah 31:37",
         "note": "Jeremiah 31:37/2/0",
         "quote": "א=הִנֵּ֛ה יָמִ֥ים [] נְאֻם־יְהֹוָֽה (חסר ניקוד ברווח המיועד ל\"קרי ולא כתיב\")",
-        "translation": "The Aleppo Codex has הִנֵּ֛ה יָמִ֥ים [] נְאֻם־יְהֹוָֽה; the gap intended for qere without ketiv has no pointing.",
-        "translation_quotes": [
-          "הִנֵּ֛ה יָמִ֥ים [] נְאֻם־יְהֹוָֽה"
-        ]
+        "translation": "{א} = {q:הִנֵּ֛ה יָמִ֥ים [] נְאֻם־יְהֹוָֽה} (without pointing in the space meant for the “$qere without $ketiv”)."
       }
     ],
     "explanation": "The qere without ketiv is at 31:37. Verse 31:38 instead has an ordinary ketiv/qere, so it does not identify this list entry.",
@@ -7589,7 +7522,7 @@
         "label": "Doc-note at Genesis 18:25",
         "note": "Genesis 18:25/2/0",
         "quote": "ל!=כַצַדִּ֖יק (חסר דגש באות צד\"י) והמקליד תיקן בלי להעיר",
-        "translation": "The Leningrad Codex unexpectedly has כַצַדִּ֖יק without dagesh in tsadi, and the transcriber corrected it without commenting."
+        "translation": "{ל!} = כַצַדִּ֖יק (without a $dagesh in the letter {h:צ}), and the transcriber corrected it without remarking on it."
       }
     ],
     "explanation": "The quoted word and its note identify 18:25, rather than 18:21.",
@@ -7622,7 +7555,7 @@
         "label": "Doc-note at Ezekiel 27:4",
         "note": "Ezekiel 27:4/2/0",
         "quote": "א=כָּלֲל֖וּ (חטף); במג\"ה בדפוס בשווא, ואולי נפלה טעות בעקבות הביטוי המקביל בפסוק י\"א.",
-        "translation": "The Aleppo Codex has כָּלֲל֖וּ with ḥataf. The printed Mikra'ot Gedolot Haketer has sheva; perhaps an error arose from the parallel phrase in verse 11."
+        "translation": "{א} = כָּלֲל֖וּ ($xataf); in {מג״ה}, in print, it has a $shewa, and perhaps a mistake was made because of the parallel expression in verse 11."
       }
     ],
     "explanation": "The doc-note and verse context identify the first phrase as 27:4. The proposed explanation involving 27:11 can remain, but verse 3 does not contain this quoted example.",
@@ -7655,7 +7588,7 @@
         "label": "Doc-note at Genesis 22:20",
         "note": "Genesis 22:20/1/0",
         "quote": "תחילת סדר מצויינת כאן בסדר החילופים, אמנם היא חסרה בכתי\"ל ובחלוקה המקובלת",
-        "translation": "The start of a seder is marked here in the Book of Differences, but it is absent from the Leningrad Codex and the customary division."
+        "translation": "The start of a seder is marked here in the sedarim of ''Sefer ha-Ḥillufim'', but it is absent in {כתי״ל} and in the customary division."
       }
     ],
     "explanation": "The comparison between reading divisions identifies 22:20 as the relevant opening. The later verse number 22:2 drops the final zero.",
@@ -7724,7 +7657,7 @@
         "label": "Doc-note at Job 40:10",
         "note": "Job 40:10/2/0",
         "quote": "=ראו ברויאר, טעמי המקרא, יא.56 (עמ' 293).",
-        "translation": "See Breuer, The Accents of the Bible, section 11.56, page 293."
+        "translation": "See Breuer, ''Taʿamei ha-Miqra'', 11.56 (p. 293)."
       }
     ],
     "explanation": "The quoted verse and target page are Job. Proverbs has no chapter 40.",
@@ -7772,7 +7705,7 @@
         "label": "Doc-note at Genesis 9:29",
         "note": "Genesis 9:29/2/0",
         "quote": "רמ\"ה=וַֽיְהִי֙ ובעקבותיו בספרי ספרד ואשכנז",
-        "translation": "Rabbi Meir Halevi Abulafia has וַֽיְהִי֙, followed by the Sephardic and Ashkenazic Torah scrolls."
+        "translation": "{רמ״ה} = וַֽיְהִי֙, and following him in the Sephardic and Ashkenazic scrolls."
       }
     ],
     "explanation": "The spelling comparison belongs to 9:29. The chapter portion of the target agrees with that location, but the verse fragment does not.",
@@ -7799,7 +7732,7 @@
         "label": "Doc-note at Deuteronomy 32:18",
         "note": "Deuter 32:18/2/0",
         "quote": "=ק3,ל-קטנות ומ\"ש (אות יו\"ד קטנה)",
-        "translation": "Cairo 18, the Leningrad Codex's list of small letters, and Minḥat Shay support the small yod in MAM body text."
+        "translation": "MAM = {ק3}, the small letters of {ל}, and {מ״ש} (a small letter {h:י})."
       }
     ],
     "explanation": "The label and the small-letter example identify 32:18. The encoded chapter is 33.",
@@ -7832,7 +7765,7 @@
         "label": "Doc-note at Numbers 25:11",
         "note": "Numbers 25:11/2/0",
         "quote": "בספרי ספרד ואשכנז נהוג לכתוב פִּֽינְחָ֨ס באות יו\"ד זעירא (קטנה).",
-        "translation": "Sephardic and Ashkenazic Torah scrolls customarily write פִּֽינְחָ֨ס with a small yod."
+        "translation": "In the Sephardic and Ashkenazic scrolls it is customary to write פִּֽינְחָ֨ס with a ''zeʿira'' (small) letter {h:י}."
       }
     ],
     "explanation": "The name in the row and the verse-level note both locate the comparison at 25:11. The table's verse number is one too early.",
@@ -7930,7 +7863,7 @@
         "label": "Doc-note at Ruth 3:13",
         "note": "Ruth 3:13/2/0",
         "quote": "א,ל=לִ֣ינִי (אין אות גדולה)",
-        "translation": "The Aleppo and Leningrad codices have לִ֣ינִי without a large letter."
+        "translation": "{א}, {ל} = לִ֣ינִי (there is no large letter)."
       }
     ],
     "explanation": "The book heading and legarmeh examples identify Ruth. Song of Songs 3 has no verse 13. The note on letter size locates the cited word at Ruth 3:13; its letter-size comment is separate from the legarmeh classification.",
@@ -7984,7 +7917,7 @@
         "label": "Doc-note at Esther 9:2",
         "note": "Esther 9:2/2/1",
         "quote": "מ\"ג דפוס ונציה=בִּפְנֵיהֶ֔ם (אות בי\"ת במקום למ\"ד בהתחלה)",
-        "translation": "The Venice Miqra'ot Gedolot has בִּפְנֵיהֶ֔ם with bet instead of lamed at the beginning."
+        "translation": "{מ״ג}, the Venice printing, = בִּפְנֵיהֶ֔ם (the letter {h:ב} in place of the {h:ל} at the start)."
       }
     ],
     "explanation": "The compared word belongs to 9:2. The note does not by itself establish the full community comparison, but it confirms which word and verse the row concerns.",
@@ -8180,7 +8113,7 @@
         "label": "Doc-note, 2Samuel 24:16",
         "note": "2Samuel 24:16/2/0",
         "quote": "א-כתיב=הָאֲוְרֲ֥נָה",
-        "translation": "Aleppo ketiv: הָאֲוְרֲ֥נָה."
+        "translation": "{א-כתיב} = הָאֲוְרֲ֥נָה."
       }
     ],
     "reading_forms": [
@@ -8232,7 +8165,7 @@
         "label": "Doc-note, 2Samuel 24:18",
         "note": "2Samuel 24:18/2/0",
         "quote": "א-כתיב=אֲרַ֥נֳיה",
-        "translation": "Aleppo ketiv: אֲרַ֥נֳיה."
+        "translation": "{א-כתיב} = אֲרַ֥נֳיה."
       }
     ],
     "reading_forms": [
@@ -8284,7 +8217,7 @@
         "label": "Doc-note, Jeremiah 48:32",
         "note": "Jeremiah 48:32/2/0",
         "quote": "לפי ברויאר א=מִבֲּכִ֨י (חטף באות לא גרונית); אמנם מעיון בכתר נראה יותר שמדובר על כתם, או שהיה חטף פתח והקו של הפתח נמחק כדי להשאיר שווא בלבד.",
-        "translation": "According to Breuer, Aleppo has מִבֲּכִ֨י (ḥataf on a non-guttural letter). But examination of the Codex suggests a stain, or that there was ḥataf pataḥ and its pataḥ stroke was erased to leave sheva alone."
+        "translation": "According to Breuer, {א} = מִבֲּכִ֨י (a $xataf on a letter that is not guttural); however, from an examination of the Aleppo Codex it seems more likely that it is a stain, or that there was a $xataf_patax and the stroke of the $patax was erased so as to leave only a $shewa."
       }
     ],
     "reading_forms": [],
@@ -8318,7 +8251,7 @@
         "label": "Doc-note, Daniel 12:2",
         "note": "Daniel 12:2/2/0",
         "quote": "=ל?,ק-מ,ב1,ת451,ש2 ובדפוסים, וכן דעתם של דותן והמקליד לגבי כתי\"ל.\nל?=מִיֲּשֵׁנֵ֥י (בחטף פתח?); יש קו מטושטש ומוזר מתחת ליו\"ד בצד שמאל, ולכן סימן ברויאר את החטף בספק.",
-        "translation": "MAM agrees with Leningrad?, Cambridge Add. 1753, British Library Or. 2375, the Joseph ben Benaya manuscript formerly T451, Sassoon 82 and the printed tradition; this is also Dotan’s and the transcriber’s opinion concerning Leningrad. Leningrad? has מִיֲּשֵׁנֵ֥י (ḥataf pataḥ?). There is an indistinct unusual stroke below yod on the left, so Breuer marked the ḥataf as uncertain."
+        "translation": "MAM = {ל?}, {ק-מ}, {ב1}, {ת451}, {ש2} and the printed tradition, and that is the opinion of Dotan and of the transcriber about {כתי״ל}.\n{ל?} = מִיֲּשֵׁנֵ֥י (with a $xataf_patax?); there is a blurred and strange stroke under the {h:י}, on the left side, and so Breuer marked the $xataf as doubtful."
       }
     ],
     "reading_forms": [],
@@ -8356,7 +8289,7 @@
         "label": "Doc-note, Nehemiah 6:19",
         "note": "Nehemiah 6:19/2/0",
         "quote": "=ל?,ש1,ק-מ,ב1 ובדפסוים (רי\"ש שווּאה)\nל?=לְיָֽרֲאֵֽנִי (חטף פתח באות רי\"ש?) לפי ברויאר (בוודאי) ולפי דותן (בספק). ונראה שהצדק עם דותן, כי מעיון בכתי\"ל בהגדלה לא נראה שיש קו מובהק לחטף-פתח.\nהערות ברויאר ודותן",
-        "translation": "MAM agrees with Leningrad?, Sassoon 1053, Cambridge Add. 1753, British Library Or. 2375 and the printed tradition (resh with sheva). Leningrad? has לְיָֽרֲאֵֽנִי (ḥataf pataḥ on resh?), according to Breuer with certainty and Dotan with doubt. Dotan appears correct: enlarged examination of Leningrad does not show a clear pataḥ stroke. Breuer’s and Dotan’s notes."
+        "translation": "MAM = {ל?}, {ש1}, {ק-מ}, {ב1} and the printed tradition (the {h:ר} has a $shewa).\n{ל?} = לְיָֽרֲאֵֽנִי (a $xataf_patax on the letter {h:ר}?) according to Breuer (with certainty) and according to Dotan (with a doubt). And it seems that Dotan is right, because from an examination of {כתי״ל}, enlarged, there does not seem to be a clear stroke of a $xataf_patax.\nThe notes of Breuer and Dotan."
       }
     ],
     "reading_forms": [],
@@ -8440,7 +8373,7 @@
         "label": "Doc-note, Psalms 17:14",
         "note": "Psalms 17:14/2/0",
         "quote": "=ש1,ק13,ל-א,גסטר1 (לגבי מרכא כטעם משני וגעיה בהברה המוטעמת ומקף); בכתבי־היד האלה (ש1,ק13,ל-א,גסטר1) ולפי דרכו של הכתר יש גם חטף להורות על התנעת השווא לאחר מרכא כטעם משני: <מִ֥מֲתִֽים־יָדְךָ֨׀>.",
-        "translation": "MAM agrees with Sassoon 1053, Cairo 13, St. Petersburg EVR-II-B-55 and Gaster1 concerning secondary merkha, meteg on the stressed syllable and maqaf. These manuscripts, and Aleppo practice, also have ḥataf to indicate vocal sheva after secondary merkha: מִ֥מֲתִֽים־יָדְךָ֨׀."
+        "translation": "MAM = {ש1}, {ק13}, {ל-א}, {גסטר1} (with regard to $merkha as a secondary accent, $gaya on the stressed syllable, and $maqaf). In these manuscripts ({ש1}, {ק13}, {ל-א}, {גסטר1}), and in keeping with the practice of the Aleppo Codex, there is also a $xataf, to show that the $shewa is mobile after a $merkha that is a secondary accent: ‹{q:מִ֥מֲתִֽים־יָדְךָ֨׀}›."
       }
     ],
     "reading_forms": [],
@@ -8543,7 +8476,7 @@
         "label": "Doc-note, Psalms 144:15",
         "note": "Psalms 144:15/2/0",
         "quote": "=א,ש1 (חטף סגול באות שי\"ן ושווא באות יו\"ד) וכן אצל ברויאר ומג\"ה ומכון ממרא\nל!=שֶׁיֲהֹוָ֥ה (סגול באות שי\"ן וחטף פתח באות יו\"ד)",
-        "translation": "MAM agrees with Aleppo and Sassoon 1053 (ḥataf segol on shin and sheva on yod), as do Breuer, Mikra'ot Gedolot Haketer and Mechon Mamre. Leningrad surprisingly equals שֶׁיֲהֹוָ֥ה (segol on shin and ḥataf pataḥ on yod)."
+        "translation": "MAM = {א}, {ש1} (a $xataf_segol on the letter {h:ש} and a $shewa on the letter {h:י}), and so in Breuer, in {מג״ה} and in Mechon Mamre.\n{ל!} = שֶׁיֲהֹוָ֥ה (a $segol on the letter {h:ש} and a $xataf_patax on the letter {h:י})."
       }
     ],
     "reading_forms": [
@@ -8582,7 +8515,7 @@
         "label": "Doc-note, Ezra 8:25",
         "note": "Ezra 8:25/2/0",
         "quote": "ל=יתיר ו'\nחטף קמץ באות קו\"ף כדי להורות על תנועת החולם המורפולוגית הנשמרת בכתיב. והשוו בפסוק הבא.",
-        "translation": "Leningrad: vav is added. The ḥataf qamats on qoph indicates the morphological ḥolam vowel preserved in the ketiv; compare the following verse."
+        "translation": "{ל} = “$yatir {h:ו'}” [“a superfluous {h:ו}”].\nA $xataf_qamats on the letter {h:ק}, to show the morphological $xolam vowel that is kept in the $ketiv. And compare the next verse."
       }
     ],
     "reading_forms": [
@@ -8652,7 +8585,7 @@
         "label": "Doc-note, Daniel 2:30",
         "note": "Daniel 2:30/2/0",
         "quote": "=ל,ב1,ש2; חטף סגול באות גימ\"ל כדי להורות על תנועת סגול מורפולוגית. והשוו בלעיל בפסוק י\"ט.",
-        "translation": "MAM agrees with Leningrad, British Library Or. 2375 and Sassoon 82. The ḥataf segol on gimel indicates a morphological segol vowel; compare verse19 above."
+        "translation": "MAM = {ל}, {ב1}, {ש2}; a $xataf_segol on the letter {h:ג}, to show a morphological $segol vowel. And compare above, in verse 19."
       }
     ],
     "reading_forms": [
