@@ -2,8 +2,10 @@
 
 State: live. Written by Claude (Opus 5.6) and approved by Ben on 2026-12-22. Phase 1 was done on
 2026-12-23, and Ben approved Ruth that day with one change, which is made. Phase 2 was done the same
-day, in a cloud session that Ben started, which ended the pause that he had asked for. Phase 3 is under
-way in that same session.
+day, in a cloud session that Ben started, which ended the pause that he had asked for. Phase 3 was done
+in that same session, except for thirteen doc-parts whose sigla nobody has explained and for the
+comparison with the older English. “What Phase 3 has done so far”, below, lists both. Phase 4 has not
+begun.
 
 Ben asked for this plan on 2026-12-22:
 
@@ -412,9 +414,16 @@ was not attached to the session, so no book but Ruth has had the comparison with
 | 4 | Isaiah, Jeremiah, Ezekiel, the Twelve, Psalms, Proverbs | All finished, on 2026-12-23 |
 | 5 | Job, Song of Songs, Lamentations, Ecclesiastes, Esther, Daniel, Ezra, Nehemiah, 1 and 2 Chronicles | All finished, on 2026-12-23, but Ecclesiastes, Daniel, Ezra and 2 Chronicles. Those four have five doc-parts whose sigla nobody has explained: two at Ecclesiastes 6:10, and one each at Daniel 6:20, Ezra 4:9 and 2 Chronicles 28:18 |
 | 3 | Deuteronomy, Joshua, Judges, 1 and 2 Samuel, 1 and 2 Kings | All finished, on 2026-12-23, but 2 Samuel and 2 Kings, each with one doc-part whose siglum nobody has explained: 2 Samuel 8:3 and 2 Kings 8:6 |
+| 2 | Leviticus, Numbers | Numbers is finished, on 2026-12-23. Leviticus has one doc-part whose siglum nobody has explained, at 27:28 |
 
-Exodus 36:21 has a siglum that Phase 1's list did not have, ט. Ezra 4:9 has ל-מקליד, as
-Genesis 17:20 does.
+So 7,201 of the 7,214 doc-parts have English, and 30 of the 39 books are finished. The thirteen
+doc-parts that are left are the eleven of MAM-basics#416 and two more. Exodus 36:21 has a siglum that
+Phase 1's list did not have, ט. Ezra 4:9 has ל-מקליד, as Genesis 17:20 does. When Avi has explained a
+siglum, put it in the shared table, translate its doc-part, and run `finish` for its book.
+
+The English was also compared with the older English of doc-notes that MAM-basics already had, in
+`doc/intro-doc-audit/human-review.json`, `in/near-aleppo/qere-without-ketiv-mam-notes-en.json` and
+`py/near_aleppo/doc_daniel_sheva.py`. The two agree in substance.
 
 ### Phase 4: the whole
 

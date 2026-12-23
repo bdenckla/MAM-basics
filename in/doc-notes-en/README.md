@@ -294,6 +294,11 @@ order.
 | `מג״ה המקוון` | the online {מג״ה} |
 | `סימן מחיקה` / `סריטה` | a sign of erasure / a scratch |
 | `כתבי־יד טברנים מובהקים` | clearly Tiberian manuscripts |
+| `קמץ חטוף` where the quoted word has a ḥataf qamats | $qamats_xatuf [$xataf_qamats] |
+| `נקודות שורוק` for the three dots | $shuruq [$qubuts] |
+| `נו״ן הפוכה` | an inverted {h:נ} |
+| `געיה במקום מתיגה` | $gaya instead of $metigah |
+| `ראויה לגעיה` | fit for a $gaya |
 
 ## How a book is worked
 
