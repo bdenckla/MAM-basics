@@ -236,6 +236,16 @@ The sizes come from a count of unpointed Hebrew words by pattern, and are rough.
 6. **The appendices joined the edition on 2026-12-22,** all 45 sections of them. They were translated afresh from
    the Hebrew, and nothing of English Wikisource's partial translation was carried over. What the work turned up
    in the Hebrew for Avi is in [MAM-basics#412](https://github.com/bdenckla/MAM-basics/issues/412).
+7. **Chapter 5 joined the edition on 2026-12-22,** all 32 sections of it. The mistakes, questions and slips that
+   the work turned up in its Hebrew, and the links that miss their target, are in
+   [MAM-basics#414](https://github.com/bdenckla/MAM-basics/issues/414), unassigned.
+8. **The pages go to the site without waiting for Ben's review.** Ben, 2026-12-22, in the session that translated
+   Chapter 5:
+
+   > I have no plans to review these translations immediately. This session, and the overall project, is to get AI translations up served on GitHub pages ASAP.
+
+   So the reviews that step 2 of “Offsite edition and upkeep” asks for before publication are the sessions' own
+   proofreading and checks. That evening's dispatch of the Pages workflow put every chapter on the site.
 
 **The translation keeps its clones.** Ben, 2026-12-22, of a session that gave its clone up and then asked
 for it back:
