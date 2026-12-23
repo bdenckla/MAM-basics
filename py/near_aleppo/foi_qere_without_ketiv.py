@@ -18,6 +18,7 @@ from mb_cmn import read_books_from_mam_parsed_plus as plus
 from mb_cmn import site_links
 from mb_cmn import verse_external_links as vel
 from mb_author import author
+from mb_misc import doc_note_english
 from mb_misc import mb_html
 from mb_misc import printed_tradition
 from mwd import mwd_write_book
@@ -38,8 +39,9 @@ TITLE = "Qere without ketiv in near-Aleppo"
 _FORMAT = "near-aleppo-qere-without-ketiv-readings-v4"
 _QERE_TAG = "mam-kq-q-velo-k"
 _QERE_TEMPLATE = "קרי ולא כתיב"
-_NOTE_REVIEW_FORMAT = "near-aleppo-qere-without-ketiv-mam-notes-en-v2"
-_AGREEMENT_SENTENCE = "MAM’s qere agrees with the qere implied by the Leningrad Codex."
+_NOTE_REVIEW_FORMAT = "near-aleppo-qere-without-ketiv-mam-notes-en-v3"
+# In the constructs of mb_misc/doc_note_english.py, as every translation's prose is.
+_AGREEMENT_SENTENCE = "MAM’s $qere agrees with the $qere implied by {ל}."
 _AGREEMENT_FOOTNOTE_ID = "qere-agreement-footnote"
 _COMPARISON_LABELS = {
     "discrepancy": "Discrepancy",
@@ -400,17 +402,21 @@ def _mam_note_reviews(rows, examples):
     return result
 
 
-def _translation_blocks(blocks, names):
+def _translation_blocks(blocks, hebrew):
+    """The blocks as paragraphs; they translate hebrew, one part of a note, and every
+    siglum and every other piece of Hebrew in them must be in it."""
     result = []
     for block in blocks:
         if block["kind"] == "prose":
-            contents = _prose(block["text"], names)
+            contents = doc_note_english.translation(block["text"], hebrew)
             if block["text"] == _AGREEMENT_SENTENCE:
                 contents.extend(
                     [" (", mb_html.anchor_h("φ1", "#" + _AGREEMENT_FOOTNOTE_ID), ")"]
                 )
             result.append(mb_html.para(contents))
         elif block["kind"] == "hebrew":
+            if block["text"] not in hebrew:
+                raise ValueError(f"{block['text']!r} is not in the Hebrew {hebrew!r}")
             result.append(
                 mb_html.para(
                     block["text"],
@@ -426,21 +432,22 @@ def _translation_blocks(blocks, names):
     return result
 
 
-def _english_note(review, names):
+def _english_note(review):
     contents = [
         mb_html.heading_level_3(
             "English translation and explanation of the MAM doc-note"
         )
     ]
     for note in review["notes"]:
-        parts = note["translation"]
-        contents.extend(_translation_blocks(parts[0], names))
-        if len(parts) > 1:
-            contents.append(
-                mb_html.unordered_list(
-                    [_translation_blocks(part, names) for part in parts[1:]]
-                )
+        part_0, *others = (
+            _translation_blocks(blocks, hebrew)
+            for blocks, hebrew in zip(
+                note["translation"], note["source"]["parts"], strict=True
             )
+        )
+        contents.extend(part_0)
+        if others:
+            contents.append(mb_html.unordered_list(others))
     return mb_html.div(contents, {"class": "qvlk-mam-english"})
 
 
@@ -471,7 +478,7 @@ def _agreement_footnote():
                 "Sometimes it is not clear what a note means when it says, for example ",
                 author.dquote(mb_html.bdi("=ל-קרי", {"dir": "rtl", "lang": "hbo"})),
                 ". We translate that as ",
-                author.dquote(_AGREEMENT_SENTENCE),
+                author.dquote(doc_note_english.elements(_AGREEMENT_SENTENCE)),
                 " But it is important to note that by ",
                 author.dquote("agrees"),
                 " here we don’t mean ",
@@ -998,7 +1005,7 @@ def render(verses, rows):
                 )
             )
         if review["notes"]:
-            contents.append(_english_note(review, row["romanized"]))
+            contents.append(_english_note(review))
         marginal_lines = _inferred_marginal_lines(row)
         if (
             row["reading"] is None

@@ -1,574 +1,182 @@
-"""htel element body migrated byte-exactly from the former hand-authored gh-
-pages/accgram/ps17v14-mam-doc-notes.html. Consumed by accgram/ps17v14_doc_notes.py; edit
-the generator/this data, not the generated HTML.
+"""The body of gh-pages/wlc/accgram/ps17v14-mam-doc-notes.html, an English rendering of MAM's
+four documentation notes on Psalms 17:14.  accgram/ps17v14_doc_notes.py writes the page.
 
-Migrated from the former hand-authored JSON sidecar ps17v14_mam_doc_notes_body.json (issue wlc-utils#33):
-read via import, not a file open.  Edit this module / the generator, not the
-generated HTML.
+Each note is stored as its lemma and its doc-parts, each doc-part's Hebrew, as
+MAM-with-doc shows it, beside its English.  The page shows the English alone; the Hebrew
+is what the English is checked against.  The English follows the policy of
+doc/english-translation-decisions.md, through mb_misc/doc_note_english.py, whose docstring
+lists the constructs of its text.
 
-The BYTE-EXACTNESS above is a claim about THIS DATA, not about the page any more.  The
-htels here are literal dicts that pin lb1/lb2 on inline tags only, so h1/p and friends
-used to take the serializer's old lb1="\\n" default; since the move to tag-keyed break
-tables in ``py_html/wlc_utils_html.py`` they take lb1="", and the page no longer carries
-a newline straight after those block-level open tags.  No browser renders the difference,
-and it is what makes this page break like the other 151.  See that module's table comment.
-
-Its one "the printed tradition", MAM's sigil דפוסים in English, has the hover of
-mb_misc/printed_tradition.py, which explains it.
+The page was hand-authored HTML once, and then a JSON sidecar (issue wlc-utils#33) and
+literal htels in this module.  The policy of 2026-12-22 replaced those.
 """
 
 from accgram import accgram_site
-from mb_misc import printed_tradition
+from accgram.almost_errors_html_shared import link, unpointed
+from mb_misc import doc_note_english
+from py_html import wlc_utils_html as H
 
 TITLE = "MAM documentation notes on Psalms 17:14 — translation"
 
-BODY = [
-    "\n\n",
-    {
-        "_htel_tag": "h1",
-        "contents": ["MAM documentation notes on Psalms 17:14 (translated)"],
-    },
-    "\n\n",
-    {
-        "_htel_tag": "p",
-        "attr": {"class": "note-lead"},
-        "contents": [
-            "An English rendering of the four MAM נוסח (text-variant) documentation\n"
-            "notes on this verse, one per chanted word. Manuscript sigils and the technical\n"
-            "accent/mark names are left in Hebrew and explained rather than replaced, and the\n"
-            "implicit subject “MAM” is supplied wherever a note begins with\n"
-            "“=”. Source:\n",
-            {
-                "_htel_tag": "a",
-                "attr": {
-                    "href": accgram_site.href("MAM-with-doc/D1-Psalms.html#c17v14")
-                },
-                "lb1": "",
-                "lb2": "",
-                "contents": ["MAM-with-doc, Psalms 17:14"],
-            },
+# One (lemma, ((hebrew_part, english_part), ...)) for each note.
+_NOTES = (
+    (
+        "מִ֥מְﬞתִֽים־יָדְךָ֨\u202f׀",
+        (
+            (
+                (
+                    "=ש1,ק13,ל-א,גסטר1 (לגבי מרכא כטעם משני וגעיה בהברה המוטעמת ומקף); בכתבי־היד "
+                    "האלה (ש1,ק13,ל-א,גסטר1) ולפי דרכו של הכתר יש גם חטף להורות על התנעת השווא "
+                    "לאחר מרכא כטעם משני: ‹מִ֥מֲתִֽים־יָדְךָ֨\u202f׀›."
+                ),
+                (
+                    "MAM = {ש1}, {ק13}, {ל-א}, {גסטר1} (with regard to $merkha as a secondary "
+                    "accent, $gaya on the stressed syllable, and $maqaf). In these manuscripts "
+                    "({ש1}, {ק13}, {ל-א}, {גסטר1}), and in keeping with the practice of the "
+                    "Aleppo Codex, there is also a $xataf, to show that the $shewa is mobile "
+                    "after a $merkha that is a secondary accent: ‹{q:מִ֥מֲתִֽים־יָדְךָ֨\u202f׀}›."
+                ),
+            ),
+            (
+                (
+                    "לגבי המרכא והגעיה ראו ברויאר, טעמי המקרא, יא.3 (עמ' 264-265): \"הטעמה "
+                    "מיוחדת נוהגת לפני לגרמיה המשמש בתחום שלטון פזר: מרכא משני יבוא בראש התיבה "
+                    "שלפני הלגרמיה – בתנאי שיש חציצה בין המרכא לבין התנועה הראויה להיות מוטעמת. "
+                    'המרכא המשני בא בלא טעם עיקרי, וגעיה באה במקום הטעם" (והשוו לדוגמה להלן יט, '
+                    "טו). וכך הטעמים אצל ברויאר ומג״ה, אך הם משמיטים את המקף."
+                ),
+                (
+                    "On the $merkha and the $gaya, see Breuer, ''Taʿamei ha-Miqra'', 11.3 (pp. "
+                    "264–265): “A special accentuation applies before a $legarmeh that serves "
+                    "within the domain of a $pazer: a secondary $merkha comes at the head of the "
+                    "word before the $legarmeh, on condition that there is a separation between "
+                    "the $merkha and the vowel that ought to be stressed. The secondary $merkha "
+                    "comes without a primary accent, and a $gaya comes in place of the accent” "
+                    "(and compare the example below, 19:15). And so the accents are in Breuer "
+                    "and in {מג״ה}, but they omit the $maqaf."
+                ),
+            ),
+            (
+                (
+                    "ל=‹מִֽמְתִ֥ים־יָדְךָ֨\u202f׀› (געיה ומרכא ומקף, ואין חטף) לפי המקליד (וכן הוא "
+                    "בקורן בהשמטת המקף), או ‹מִֽמְתִֽים־יָדְךָ֨\u202f׀› (שתיהן געיות) לפי דותן (וכך "
+                    "נראה יותר בכתי״ל)."
+                ),
+                (
+                    "{ל} = ‹{q:מִֽמְתִ֥ים־יָדְךָ֨\u202f׀}› ($gaya, $merkha and $maqaf, with no "
+                    "$xataf) according to the transcriber (and so it is in Koren, which omits "
+                    "the $maqaf), or ‹{q:מִֽמְתִֽים־יָדְךָ֨\u202f׀}› (both of them $gaya marks) "
+                    "according to Dotan (and that seems the likelier in {כתי״ל})."
+                ),
+            ),
+            (
+                "ברויאר, מקראות גדולות הכתר, סימנים, מכון ממרא",
+                "Breuer, Mikra’ot Gedolot Haketer, the Simanim Tanakh, Mechon Mamre",
+            ),
+        ),
+    ),
+    (
+        "מִֽמְﬞתִ֬ים",
+        (
+            (
+                "=ל,ש1,גסטר1",
+                "MAM = {ל}, {ש1}, {גסטר1}",
+            ),
+            (
+                "ק13,ל-א ושיטת-א=מִֽמֲתִ֬ים (חטף) וכך במג״ה.",
+                (
+                    "{ק13}, {ל-א} and the method of {א} = מִֽמֲתִ֬ים (with a $xataf), and so in "
+                    "{מג״ה}."
+                ),
+            ),
+        ),
+    ),
+    (
+        "יִשְׂבְּע֥וּ",
+        (
+            (
+                "=ש1,ק13,גסטר1 ובדפוסים",
+                "MAM = {ש1}, {ק13}, {גסטר1} and the printed tradition",
+            ),
+            (
+                "ל!=יִשְׂבּ֥עוּ (חסר שווא באות בי״ת) אבל המקליד תיקן בלי להעיר",
+                (
+                    "{ל!} = יִשְׂבּ֥עוּ (without a $shewa under the letter {h:ב}), but the "
+                    "transcriber corrected it without remarking on it"
+                ),
+            ),
+            (
+                "הערות דותן וברויאר",
+                "The notes of Dotan and Breuer",
+            ),
+        ),
+    ),
+    (
+        "לְעוֹלְלֵיהֶֽם",
+        (
+            (
+                "=ש1?,ק-מ (מקום הסילוק)",
+                "MAM = {ש1?}, {ק-מ} (the place of the $silluq)",
+            ),
+            (
+                "גסטר1=לְעֽוֹלְלֵיהֶֽם (געיה וסילוק)",
+                "{גסטר1} = לְעֽוֹלְלֵיהֶֽם ($gaya and $silluq)",
+            ),
+            (
+                (
+                    "ל!=לְעוֹלְלֵֽיהֶם (מקום הסילוק) אבל המקליד ציין סילוק ימני באות ה״א דווקא "
+                    "(!)"
+                ),
+                (
+                    "{ל!} = לְעוֹלְלֵֽיהֶם (the place of the $silluq), but the transcriber "
+                    "marked a right-hand $silluq on the letter {h:ה} specifically ({!})"
+                ),
+            ),
+            (
+                "הערות ברויאר ודותן",
+                "The notes of Breuer and Dotan",
+            ),
+        ),
+    ),
+)
+
+
+def _note(number, lemma, parts):
+    part_0, *others = (
+        tuple(doc_note_english.translation(english, hebrew))
+        for hebrew, english in parts
+    )
+    lemma_span = H.span(lemma, {"class": "lemma", "lang": "hbo"})
+    return (
+        H.heading_level_2((f"Note {number} — on ", lemma_span)),
+        H.para(part_0),
+        H.unordered_list(tuple(others)),
+    )
+
+
+BODY = (
+    H.heading_level_1("MAM documentation notes on Psalms 17:14 (translated)"),
+    H.para(
+        (
+            "An English rendering of the four MAM ",
+            unpointed("נוסח"),
+            " (text-variant) documentation notes on this verse, one per chanted word."
+            " Manuscript sigils and the technical names of accents and marks are in"
+            " Hebrew, as in the notes, and hovering over one shows its meaning or its"
+            " transliteration. The implicit subject “MAM” is supplied wherever a note"
+            " begins with “=”. Elsewhere “X = Y” means that source X has Y, where “!”"
+            " beside a source marks surprise and “?” marks doubt. Source: ",
+            link(
+                "MAM-with-doc, Psalms 17:14",
+                accgram_site.href("MAM-with-doc/D1-Psalms.html#c17v14"),
+            ),
             ".",
-        ],
-    },
-    "\n\n",
-    {
-        "_htel_tag": "h2",
-        "contents": [
-            "Note 1 — on ",
-            {
-                "_htel_tag": "span",
-                "attr": {"class": "lemma", "lang": "hbo"},
-                "lb1": "",
-                "lb2": "",
-                "contents": ["מִ֥מְתִֽים־יָדְךָ֨\u202f׀"],
-            },
-        ],
-    },
-    "\n\n",
-    {
-        "_htel_tag": "p",
-        "contents": [
-            {"_htel_tag": "strong", "lb1": "", "lb2": "", "contents": ["MAM = "]},
-            {
-                "_htel_tag": "bdi",
-                "lb1": "",
-                "lb2": "",
-                "contents": ["ש1, ק13, ל-א, גסטר1"],
-            },
-            "\n(with respect to the ",
-            {
-                "_htel_tag": "bdi",
-                "lb1": "",
-                "lb2": "",
-                "contents": ["מרכא"],
-            },
-            " [merkha] as a secondary accent\n[",
-            {
-                "_htel_tag": "bdi",
-                "lb1": "",
-                "lb2": "",
-                "contents": ["טעם משני"],
-            },
-            "], the ",
-            {
-                "_htel_tag": "bdi",
-                "lb1": "",
-                "lb2": "",
-                "contents": ["געיה"],
-            },
-            " [gaʿya]\non the stressed syllable, and the ",
-            {
-                "_htel_tag": "bdi",
-                "lb1": "",
-                "lb2": "",
-                "contents": ["מקף"],
-            },
-            " [maqaf]). In these\nmanuscripts (",
-            {
-                "_htel_tag": "bdi",
-                "lb1": "",
-                "lb2": "",
-                "contents": ["ש1"],
-            },
-            " = Sassoon 1053,\n",
-            {
-                "_htel_tag": "bdi",
-                "lb1": "",
-                "lb2": "",
-                "contents": ["ק13"],
-            },
-            " = Cairo 13,\n",
-            {
-                "_htel_tag": "bdi",
-                "lb1": "",
-                "lb2": "",
-                "contents": ["ל-א"],
-            },
-            " = St. Petersburg EVR-II-B-55,\n",
-            {
-                "_htel_tag": "bdi",
-                "lb1": "",
-                "lb2": "",
-                "contents": ["גסטר1"],
-            },
-            " = Gaster 1), and in keeping with the practice of\n"
-            "the Keter (Aleppo Codex), there is ",
-            {
-                "_htel_tag": "em",
-                "lb1": "",
-                "lb2": "",
-                "contents": [
-                    "also a ",
-                    {
-                        "_htel_tag": "bdi",
-                        "lb1": "",
-                        "lb2": "",
-                        "contents": ["חטף"],
-                    },
-                    "\n[ḥataf]",
-                ],
-            },
-            ", to indicate the mobilization of the ",
-            {
-                "_htel_tag": "bdi",
-                "lb1": "",
-                "lb2": "",
-                "contents": ["שווא"],
-            },
-            "\n[sheva] after a merkha functioning as a secondary accent:\n",
-            {
-                "_htel_tag": "span",
-                "attr": {"lang": "hbo"},
-                "lb1": "",
-                "lb2": "",
-                "contents": ["‹מִ֥מֲתִֽים־יָדְךָ֨\u202f׀›"],
-            },
-            ".",
-        ],
-    },
-    "\n\n",
-    {
-        "_htel_tag": "ul",
-        "contents": [
-            "\n",
-            {
-                "_htel_tag": "li",
-                "contents": [
-                    "Regarding the merkha and the gaʿya, see ",
-                    {
-                        "_htel_tag": "strong",
-                        "lb1": "",
-                        "lb2": "",
-                        "contents": [
-                            "Breuer,\n",
-                            {
-                                "_htel_tag": "em",
-                                "lb1": "",
-                                "lb2": "",
-                                "contents": ["Ṭaʿamei ha-Miqra"],
-                            },
-                            ", §11.3 (pp. 264–265):",
-                        ],
-                    },
-                    " “A special\naccentuation applies before a ",
-                    {
-                        "_htel_tag": "bdi",
-                        "lb1": "",
-                        "lb2": "",
-                        "contents": ["לגרמיה"],
-                    },
-                    " [legarmeh] operating\nwithin the domain of a ",
-                    {
-                        "_htel_tag": "bdi",
-                        "lb1": "",
-                        "lb2": "",
-                        "contents": ["פזר"],
-                    },
-                    " [pazer]: a secondary merkha is\n"
-                    "placed at the head of the word before the legarmeh — on condition "
-                    "that there\n"
-                    "is a separation between the merkha and the vowel that ought to be "
-                    "stressed. The\n"
-                    "secondary merkha comes with no primary accent, and a gaʿya takes the "
-                    "place\n"
-                    "of the [primary] accent” (compare the example below at 19:15). The "
-                    "accents\n"
-                    "appear this way in Breuer and in ",
-                    {
-                        "_htel_tag": "bdi",
-                        "lb1": "",
-                        "lb2": "",
-                        "contents": ["מג״ה"],
-                    },
-                    " (Mikra’ot\nGedolot Haketer), but they omit the maqaf.",
-                ],
-            },
-            "\n\n",
-            {
-                "_htel_tag": "li",
-                "contents": [
-                    {
-                        "_htel_tag": "bdi",
-                        "lb1": "",
-                        "lb2": "",
-                        "contents": ["ל"],
-                    },
-                    " (Leningrad) =\n",
-                    {
-                        "_htel_tag": "span",
-                        "attr": {"lang": "hbo"},
-                        "lb1": "",
-                        "lb2": "",
-                        "contents": ["‹מִֽמְתִ֥ים־יָדְךָ֨\u202f׀›"],
-                    },
-                    " (gaʿya, merkha, and\nmaqaf, with no ḥataf) according to ",
-                    {
-                        "_htel_tag": "bdi",
-                        "lb1": "",
-                        "lb2": "",
-                        "contents": ["המקליד"],
-                    },
-                    " (the\ntranscriber) — and likewise in ",
-                    {
-                        "_htel_tag": "bdi",
-                        "lb1": "",
-                        "lb2": "",
-                        "contents": ["קורן"],
-                    },
-                    " (Koren), which\nomits the maqaf — or ",
-                    {
-                        "_htel_tag": "span",
-                        "attr": {"lang": "hbo"},
-                        "lb1": "",
-                        "lb2": "",
-                        "contents": ["‹מִֽמְתִֽים־יָדְךָ֨\u202f׀›"],
-                    },
-                    "\n(both being gaʿya marks) according to ",
-                    {
-                        "_htel_tag": "bdi",
-                        "lb1": "",
-                        "lb2": "",
-                        "contents": ["דותן"],
-                    },
-                    " (Dotan) (and\n"
-                    "this seems the more likely reading in the Leningrad manuscript "
-                    "itself,\n",
-                    {
-                        "_htel_tag": "bdi",
-                        "lb1": "",
-                        "lb2": "",
-                        "contents": ["כתי״ל"],
-                    },
-                    ").",
-                ],
-            },
-            "\n\n",
-            {
-                "_htel_tag": "li",
-                "contents": [
-                    "Breuer; Mikra’ot Gedolot Haketer; Simanim; Mechon Mamre."
-                ],
-            },
-            "\n",
-        ],
-    },
-    "\n\n",
-    {
-        "_htel_tag": "h2",
-        "contents": [
-            "Note 2 — on ",
-            {
-                "_htel_tag": "span",
-                "attr": {"class": "lemma", "lang": "hbo"},
-                "lb1": "",
-                "lb2": "",
-                "contents": ["מִֽמְתִ֬ים"],
-            },
-        ],
-    },
-    "\n\n",
-    {
-        "_htel_tag": "p",
-        "contents": [
-            {"_htel_tag": "strong", "lb1": "", "lb2": "", "contents": ["MAM = "]},
-            {
-                "_htel_tag": "bdi",
-                "lb1": "",
-                "lb2": "",
-                "contents": ["ל, ש1, גסטר1"],
-            },
-            ".",
-        ],
-    },
-    "\n\n",
-    {
-        "_htel_tag": "ul",
-        "contents": [
-            "\n",
-            {
-                "_htel_tag": "li",
-                "contents": [
-                    {
-                        "_htel_tag": "bdi",
-                        "lb1": "",
-                        "lb2": "",
-                        "contents": ["ק13"],
-                    },
-                    ", ",
-                    {
-                        "_htel_tag": "bdi",
-                        "lb1": "",
-                        "lb2": "",
-                        "contents": ["פטרבורג-EVR-II-B-55"],
-                    },
-                    "\n(St. Petersburg EVR-II-B-55), and the practice of Aleppo\n(",
-                    {
-                        "_htel_tag": "bdi",
-                        "lb1": "",
-                        "lb2": "",
-                        "contents": ["שיטת-א"],
-                    },
-                    ") = ",
-                    {
-                        "_htel_tag": "span",
-                        "attr": {"lang": "hbo"},
-                        "lb1": "",
-                        "lb2": "",
-                        "contents": ["מִֽמֲתִ֬ים"],
-                    },
-                    " (with a\n",
-                    {
-                        "_htel_tag": "bdi",
-                        "lb1": "",
-                        "lb2": "",
-                        "contents": ["חטף"],
-                    },
-                    " [ḥataf]), and so too in ",
-                    {
-                        "_htel_tag": "bdi",
-                        "lb1": "",
-                        "lb2": "",
-                        "contents": ["מג״ה"],
-                    },
-                    ".",
-                ],
-            },
-            "\n",
-        ],
-    },
-    "\n\n",
-    {
-        "_htel_tag": "h2",
-        "contents": [
-            "Note 3 — on ",
-            {
-                "_htel_tag": "span",
-                "attr": {"class": "lemma", "lang": "hbo"},
-                "lb1": "",
-                "lb2": "",
-                "contents": ["יִשְׂבְּע֥וּ"],
-            },
-        ],
-    },
-    "\n\n",
-    {
-        "_htel_tag": "p",
-        "contents": [
-            {"_htel_tag": "strong", "lb1": "", "lb2": "", "contents": ["MAM = "]},
-            {
-                "_htel_tag": "bdi",
-                "lb1": "",
-                "lb2": "",
-                "contents": ["ש1, ק13, גסטר1"],
-            },
-            *printed_tradition.explain(" and the printed\ntradition ("),
-            {
-                "_htel_tag": "bdi",
-                "lb1": "",
-                "lb2": "",
-                "contents": ["דפוסים"],
-            },
-            ").",
-        ],
-    },
-    "\n\n",
-    {
-        "_htel_tag": "ul",
-        "contents": [
-            "\n",
-            {
-                "_htel_tag": "li",
-                "contents": [
-                    {
-                        "_htel_tag": "bdi",
-                        "lb1": "",
-                        "lb2": "",
-                        "contents": ["ל"],
-                    },
-                    " (Leningrad) reads\n",
-                    {
-                        "_htel_tag": "span",
-                        "attr": {"lang": "hbo"},
-                        "lb1": "",
-                        "lb2": "",
-                        "contents": ["יִשְׂבּ֥עוּ"],
-                    },
-                    " (missing the ",
-                    {
-                        "_htel_tag": "bdi",
-                        "lb1": "",
-                        "lb2": "",
-                        "contents": ["שווא"],
-                    },
-                    "\n[sheva] under the letter ",
-                    {
-                        "_htel_tag": "bdi",
-                        "lb1": "",
-                        "lb2": "",
-                        "contents": ["בי״ת"],
-                    },
-                    " [bet]), but\n",
-                    {
-                        "_htel_tag": "bdi",
-                        "lb1": "",
-                        "lb2": "",
-                        "contents": ["המקליד"],
-                    },
-                    " (the transcriber) corrected it without noting the\ncorrection.",
-                ],
-            },
-            "\n",
-            {"_htel_tag": "li", "contents": ["The notes of Dotan and Breuer."]},
-            "\n",
-        ],
-    },
-    "\n\n",
-    {
-        "_htel_tag": "h2",
-        "contents": [
-            "Note 4 — on ",
-            {
-                "_htel_tag": "span",
-                "attr": {"class": "lemma", "lang": "hbo"},
-                "lb1": "",
-                "lb2": "",
-                "contents": ["לְעוֹלְלֵיהֶֽם"],
-            },
-        ],
-    },
-    "\n\n",
-    {
-        "_htel_tag": "p",
-        "contents": [
-            {"_htel_tag": "strong", "lb1": "", "lb2": "", "contents": ["MAM = "]},
-            {
-                "_htel_tag": "bdi",
-                "lb1": "",
-                "lb2": "",
-                "contents": ["ש1"],
-            },
-            "(?),\n",
-            {
-                "_htel_tag": "bdi",
-                "lb1": "",
-                "lb2": "",
-                "contents": ["ק-מ"],
-            },
-            " (Cambridge Add. 1753) — the placement of the\n",
-            {
-                "_htel_tag": "bdi",
-                "lb1": "",
-                "lb2": "",
-                "contents": ["סילוק"],
-            },
-            " [silluq].",
-        ],
-    },
-    "\n\n",
-    {
-        "_htel_tag": "ul",
-        "contents": [
-            "\n",
-            {
-                "_htel_tag": "li",
-                "contents": [
-                    {
-                        "_htel_tag": "bdi",
-                        "lb1": "",
-                        "lb2": "",
-                        "contents": ["גסטר1"],
-                    },
-                    " reads ",
-                    {
-                        "_htel_tag": "span",
-                        "attr": {"lang": "hbo"},
-                        "lb1": "",
-                        "lb2": "",
-                        "contents": ["לְעֽוֹלְלֵיהֶֽם"],
-                    },
-                    "\n(with a gaʿya and a silluq).",
-                ],
-            },
-            "\n",
-            {
-                "_htel_tag": "li",
-                "contents": [
-                    {
-                        "_htel_tag": "bdi",
-                        "lb1": "",
-                        "lb2": "",
-                        "contents": ["ל"],
-                    },
-                    " (Leningrad) reads\n",
-                    {
-                        "_htel_tag": "span",
-                        "attr": {"lang": "hbo"},
-                        "lb1": "",
-                        "lb2": "",
-                        "contents": ["לְעוֹלְלֵֽיהֶם"],
-                    },
-                    " (the placement of the silluq), but\n",
-                    {
-                        "_htel_tag": "bdi",
-                        "lb1": "",
-                        "lb2": "",
-                        "contents": ["המקליד"],
-                    },
-                    " (the transcriber) marked the right-side silluq\n"
-                    "specifically on the letter ",
-                    {
-                        "_htel_tag": "bdi",
-                        "lb1": "",
-                        "lb2": "",
-                        "contents": ["ה״א"],
-                    },
-                    " [he] (!).",
-                ],
-            },
-            "\n",
-            {"_htel_tag": "li", "contents": ["The notes of Breuer and Dotan."]},
-            "\n",
-        ],
-    },
-    "\n\n",
-]
+        ),
+        {"class": "note-lead"},
+    ),
+    *(
+        element
+        for number, (lemma, parts) in enumerate(_NOTES, 1)
+        for element in _note(number, lemma, parts)
+    ),
+)
