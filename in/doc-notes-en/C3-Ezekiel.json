@@ -61,7 +61,7 @@
         {"cv": "24:24", "he": "ל=בְּבֹאָ֕הּ (כתיב חסר וי״ו); וראו ברויאר, נוסח המקרא בכתר ירושלים, עמ' 211 הערה 71, לגבי הערת המסורה על תיבה זו.", "en": "{ל} = בְּבֹאָ֕הּ (defective spelling, without a {h:ו}); see Breuer, ''The Biblical Text in the Jerusalem Crown'', p. 211, note 71, on the Masoretic note on this word."},
         {"cv": "26:8", "he": "א=סֹֽלֲלָ֔ה (חטף)", "en": "{א} = סֹֽלֲלָ֔ה ($xataf)"},
         {"cv": "26:9", "he": "=א,ל,ק ומ״ש", "en": "MAM = {א}, {ל}, {ק} and {מ״ש}"},
-        {"cv": "26:9", "he": "דפוסים=קָבֳלּ֔וֹ (קמץ חטוף בבי״ת)", "en": "The printed tradition = קָבֳלּ֔וֹ ($qamats_xatuf under the {h:ב})"},
+        {"cv": "26:9", "he": "דפוסים=קָבֳלּ֔וֹ (קמץ חטוף בבי״ת)", "en": "The printed tradition = קָבֳלּ֔וֹ ($qamats_xatuf [$xataf_qamats] under the {h:ב})"},
         {"cv": "26:9", "he": "לגבי הקמצים הקטנים ראו ויינברג, 3.1.1, והשוו מל\"ב טו,י (=ויינברג 3.6.8.4 ושם נשאר בספק); במסורת הקריאה הספרדית הבי״ת בקמץ קטן (וכך בסימנים).", "en": "On the $qq marks, see Weinberg, 3.1.1, and compare 2 Kgs. 15:10 (= Weinberg, 3.6.8.4, and there it is left in doubt); in the Sephardic tradition of pronunciation the {h:ב} has a $qq (and so in the Simanim Tanakh)."},
         {"cv": "26:12", "he": "א=וְשָׁלֲל֣וּ (חטף)", "en": "{א} = וְשָׁלֲל֣וּ ($xataf)"},
         {"cv": "26:12", "he": "א=וּבָֽזֲזוּ֙ (חטף)", "en": "{א} = וּבָֽזֲזוּ֙ ($xataf)"},
