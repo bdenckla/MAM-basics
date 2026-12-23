@@ -1,7 +1,8 @@
 # Plan: translate MAM's doc-notes into English
 
 State: live. Written by Claude (Opus 5.6) and approved by Ben on 2026-12-22. Phase 1 was done on
-2026-12-23, and Ruth waits for Ben's word.
+2026-12-23. Ruth waits for Ben's word, as decision 348-1, and the sigla that nothing explains are
+his decision 348-2.
 
 Ben asked for this plan on 2026-12-22:
 
@@ -333,7 +334,8 @@ the repository, by the rule of “How a batch is worked”. It is in the command
 
 The same session, once Ben has looked at Ruth and his changes are applied to it.
 
-1. Translate the 195 patterns that occur three times or more.
+1. Translate the patterns that occur three times or more: 191 by the count of `fill`'s own rule on
+   2026-12-23, in 3,463 doc-parts.
 2. Run `fill`. About half of all the doc-parts then have English.
 3. Give Codex the list of the patterns by themselves, before Phase 3 if it can be: a mistake in one
    of them would repeat in many places.
