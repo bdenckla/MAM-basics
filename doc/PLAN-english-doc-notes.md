@@ -460,6 +460,7 @@ changed are the data's whose English was corrected.
 | Song of Songs | 118 | 3 |
 | Lamentations | 63 | none |
 | Ecclesiastes | 134 | none |
+| Esther | 109 | none |
 
 Those are the books in the order of MAM's files.
 
