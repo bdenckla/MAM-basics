@@ -445,6 +445,7 @@ changed are the data's whose English was corrected.
 | Exodus | 428 | 3 |
 | Leviticus | 277 | 2 |
 | Numbers | 413 | 1 |
+| Deuteronomy | 571 | 6 |
 
 Those are the books in the order of MAM's files.
 
