@@ -4,9 +4,9 @@ State: live. Written by Claude (Opus 5.6) and approved by Ben on 2026-12-22. Pha
 2026-12-23, and Ben approved Ruth that day with one change, which is made. Phase 2 was done the same
 day, in a cloud session that Ben started, which ended the pause that he had asked for. Phase 3 was done
 in that same session, except for thirteen doc-parts whose sigla nobody had explained and for the
-comparison with the older English. Both were taken up on 2026-12-24: “What Phase 3 has done so far”,
-below, has a row for each book that has been compared, and names the one doc-part that is left, at
-Exodus 36:21. Phase 4 has not begun.
+comparison with the older English. On 2026-12-24 every book but Ruth was compared, and twelve of the
+thirteen doc-parts got their English. The one that is left, at Exodus 36:21, waits for Avi to explain its
+siglum ט. “What Phase 3 has done so far”, below, has the details. Phase 4 has not begun.
 
 Ben asked for this plan on 2026-12-22:
 
@@ -422,12 +422,12 @@ So 7,213 of the 7,214 doc-parts have English, and 38 of the 39 books are finishe
 is left is at Exodus 36:21. MAM-basics#418 asks what its siglum ט means. When Avi has explained it, put
 it in the shared table, translate the doc-part, and run `finish` for Exodus.
 
-**The sigla that Avi explained.** On 2026-12-24 he answered the eleven questions of MAM-basics#416, and
+**The sigla that Avi explained.** On 2026-12-24 Avi answered the eleven questions of MAM-basics#416, and
 the twelve other doc-parts whose sigla nobody had explained then got their English:
 
 - [sigil-decoding.md](sigil-decoding.md) has what each siglum means, and `py/mam_intro/sigla.py` its
   hover.
-- Three were slips: לו at Genesis 43:28, ל-ה at Exodus 8:21 and ל2 at Leviticus 27:28. He has corrected
+- Three were slips: לו at Genesis 43:28, ל-ה at Exodus 8:21 and ל2 at Leviticus 27:28. Avi has corrected
   the first and the third on Wikisource. The English has the right siglum, with a hover that says what
   the Hebrew has, until a refresh brings the correction in and the doc-part falls behind.
 - Hebrew Wikisource's page of the notes on Leviticus 27 shows that Avi changed the next doc-part of 27:28
@@ -465,7 +465,8 @@ changed are the data's whose English was corrected.
 | Ezra and Nehemiah | 373 | 1 |
 | 1 and 2 Chronicles | 142 | 2 |
 
-Those are the books in the order of MAM's files.
+Those are the books in the order of MAM's files, every book but Ruth. In all, 5,471 doc-parts were
+compared, and 28 entries changed.
 
 The English was also compared with the older English of doc-notes that MAM-basics already had, in
 `doc/intro-doc-audit/human-review.json`, `in/near-aleppo/qere-without-ketiv-mam-notes-en.json` and
@@ -474,8 +475,9 @@ The English was also compared with the older English of doc-notes that MAM-basic
 The mistakes, questions and small slips that the translation turned up in these books' doc-notes are in
 MAM-basics#418. Ben assigned it to Avi on 2026-12-24.
 
-The comparison turned up four slips that the issue does not have. Whether to add them is Ben's decision.
-The English has the first three right, with a hover that says what the Hebrew has:
+The comparison turned up four slips that the issue does not have. Whether to add them to the issue, or to
+correct them on Wikisource, is Ben's decision. The English has the first three right, with a hover that
+says what the Hebrew has:
 
 - Lamentations 4:16 has `ש1=כתיב`, where `ש1-כתיב` seems meant.
 - Daniel 3:24 has `(כתיב ה״א)`, on ל!, of a quoted word that ends in אל״ף.
