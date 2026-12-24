@@ -449,7 +449,18 @@ The English was also compared with the older English of doc-notes that MAM-basic
 `py/near_aleppo/doc_daniel_sheva.py`. The two agree in substance.
 
 The mistakes, questions and small slips that the translation turned up in these books' doc-notes are in
-MAM-basics#418. Ben has still to read it and assign it to Avi.
+MAM-basics#418. Ben assigned it to Avi on 2026-12-24.
+
+The comparison turned up four slips that the issue does not have. Whether to add them is Ben's decision.
+The English has the first three right, with a hover that says what the Hebrew has:
+
+- Lamentations 4:16 has `ש1=כתיב`, where `ש1-כתיב` seems meant.
+- Daniel 3:24 has `(כתיב ה״א)`, on ל!, of a quoted word that ends in אל״ף.
+- 2 Kings 20:11 has `(מרכא ותביר)`. MAM's words have a תביר and then a מרכא.
+- 2 Kings 17:24 says that the תלישא is on the כ״ף, and the word that it quotes there has it on the וי״ו.
+
+It also bore out one of the issue's guesses. The third name at Deuteronomy 9:3, where the Hebrew has דותן a
+second time, was המקליד in an older version of the doc-note. The English has it so, with a hover.
 
 Two more issues, which Ben asked for on the same day, ask Avi about a term:
 
@@ -474,7 +485,11 @@ not edit an issue's body, so a session on Ben's computer mended the six on 2026-
 One session.
 
 1. Run `check` on all of MAM. Make the wording agree where the five batches differ, and list for Ben
-   what was changed.
+   what was changed. The comparison of Phase 3 left two points for this step:
+   - The hover on מ״ג says that it is the second Venice edition. In 13 doc-parts the doc-note has the
+     siglum for another printing: Warsaw, Netter or the first Venice edition.
+   - Exodus 28:15 has “a Masoretic note on it has”, where 14 other doc-parts have “the Masoretic note on
+     it”.
 2. Add the edition to the index of the site, and remove the text about unfinished books from the
    edition's own index.
 3. Add the upkeep step to the `mam-wikisource-refresh` skill, under “Complete the dependent

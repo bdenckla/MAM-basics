@@ -183,7 +183,7 @@ order.
 | `תיגאן בכתב־יד` / `תאג' חבשוש` / `תאג' דפוס ראשון` | the manuscript ''tījān'' / the Ḥabshush ''tāj'' / the first printed ''tāj''  |
 | `חלק הדקדוק` | the grammatical part (of the first printed ''tāj'') |
 | `ספרי תימן`, `ספרי ספרד ואשכנז`, `ספרי התורה של כל העדות` | the Yemenite scrolls, the Sephardic and Ashkenazic scrolls, the Torah scrolls of all the communities |
-| `יש ספרים=` / `ס"א` | some books = / another version |
+| `יש ספרים=` / `ס"א` / `בס"א כ"י` in Minḥat Shai’s words | some books = / another version / in one book, a manuscript |
 | `ב"א`, `ב"נ`, `בן־אשר`, `בן־נפתלי` | Ben Asher, Ben Naphtali |
 | `ספר החילופים`, `בחילופים` | ''Sefer ha-Ḥillufim'', in the ''Ḥillufim'' |
 | `מאורות נתן`, `אור תורה`, `מנחת שי`, `דעת מקרא`, `דקדוקי הטעמים`, `אכלה ואכלה` | ''Meʾorot Natan'', ''Or Torah'', ''Minḥat Shai'', ''Daʿat Miqra'', ''Diqduqei ha-Teʿamim'', ''Okhlah we-Okhlah'' |
