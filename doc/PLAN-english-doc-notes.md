@@ -448,6 +448,7 @@ changed are the data's whose English was corrected.
 | Deuteronomy | 571 | 6 |
 | Joshua | 52 | none |
 | Judges | 45 | none |
+| 1 and 2 Samuel | 131 | 1 |
 
 Those are the books in the order of MAM's files.
 
