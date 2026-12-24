@@ -463,6 +463,7 @@ changed are the data's whose English was corrected.
 | Esther | 109 | none |
 | Daniel | 453 | 2 |
 | Ezra and Nehemiah | 373 | 1 |
+| 1 and 2 Chronicles | 142 | 2 |
 
 Those are the books in the order of MAM's files.
 
