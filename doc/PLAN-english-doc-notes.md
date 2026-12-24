@@ -438,11 +438,11 @@ Correction 12 of MAM-basics#418 is the first of these questions, less fully, so 
 English of these doc-notes keeps the note's term and has the sign's name after it in square brackets. If
 Avi changes a note, `check` lists it as behind, and its new English needs no brackets.
 
-Six links in these issues do not work: 1 Chronicles 6:45, 8:6, 18:4 and 27:12, and 2 Chronicles 33:25, in
-MAM-basics#418, and 2 Chronicles 6:42, in MAM-basics#419. When the issues were filed from the cloud,
-backticks and spaces came to stand around these addresses. They have 149 characters or more, and only one
-other address in the issues is that long, so length seems to be the cause. A cloud session may not edit
-an issue's body. A session on Ben's computer can delete the backticks and spaces with
+Six links in these issues did not work at first: 1 Chronicles 6:45, 8:6, 18:4 and 27:12, and 2 Chronicles
+33:25, in MAM-basics#418, and 2 Chronicles 6:42, in MAM-basics#419. When the issues were filed from the
+cloud, backticks and spaces came to stand around these addresses. They have 149 characters or more, and
+only one other address in the issues is that long, so length seems to be the cause. A cloud session may
+not edit an issue's body, so a session on Ben's computer mended the six on 2026-12-24, with
 `py/main_github_issue_edit.py`.
 
 ### Phase 4: the whole
