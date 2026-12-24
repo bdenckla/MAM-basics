@@ -462,6 +462,7 @@ changed are the data's whose English was corrected.
 | Ecclesiastes | 134 | none |
 | Esther | 109 | none |
 | Daniel | 453 | 2 |
+| Ezra and Nehemiah | 373 | 1 |
 
 Those are the books in the order of MAM's files.
 
