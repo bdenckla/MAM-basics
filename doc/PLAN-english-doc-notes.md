@@ -456,6 +456,7 @@ changed are the data's whose English was corrected.
 | The Twelve | 243 | 1 |
 | Psalms | 536 | none |
 | Proverbs | 54 | none |
+| Job | 68 | none |
 
 Those are the books in the order of MAM's files.
 
