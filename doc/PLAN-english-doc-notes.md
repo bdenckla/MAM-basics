@@ -444,6 +444,7 @@ changed are the data's whose English was corrected.
 | Genesis | 677 | 4 |
 | Exodus | 428 | 3 |
 | Leviticus | 277 | 2 |
+| Numbers | 413 | 1 |
 
 Those are the books in the order of MAM's files.
 
