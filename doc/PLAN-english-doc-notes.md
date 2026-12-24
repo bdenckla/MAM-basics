@@ -453,6 +453,7 @@ changed are the data's whose English was corrected.
 | Isaiah | 114 | none |
 | Jeremiah | 167 | none |
 | Ezekiel | 107 | 1 |
+| The Twelve | 243 | 1 |
 
 Those are the books in the order of MAM's files.
 
