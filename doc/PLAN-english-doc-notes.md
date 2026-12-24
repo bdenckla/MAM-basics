@@ -441,6 +441,7 @@ changed are the data's whose English was corrected.
 
 | Books | Doc-parts compared | Entries changed |
 |---|---|---|
+| Genesis | 677 | 4 |
 
 Those are the books in the order of MAM's files.
 
