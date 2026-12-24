@@ -455,6 +455,7 @@ changed are the data's whose English was corrected.
 | Ezekiel | 107 | 1 |
 | The Twelve | 243 | 1 |
 | Psalms | 536 | none |
+| Proverbs | 54 | none |
 
 Those are the books in the order of MAM's files.
 
