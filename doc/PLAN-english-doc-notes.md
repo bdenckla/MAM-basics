@@ -475,9 +475,10 @@ The English was also compared with the older English of doc-notes that MAM-basic
 The mistakes, questions and small slips that the translation turned up in these books' doc-notes are in
 MAM-basics#418. Ben assigned it to Avi on 2026-12-24.
 
-The comparison turned up four slips that the issue does not have. Whether to add them to the issue, or to
-correct them on Wikisource, is Ben's decision. The English has the first three right, with a hover that
-says what the Hebrew has:
+The comparison turned up four slips that the issue does not have. They wait on Ben, and Avi has not been
+told of them, since the issue is long already. Ben decides whether his bot corrects them on Wikisource, or
+whether they go into the issue once Avi has worked through it. Ben was asked about the first on 2026-12-24,
+as decision 53-1. The English has the first three right, with a hover that says what the Hebrew has:
 
 - Lamentations 4:16 has `ש1=כתיב`, where `ש1-כתיב` seems meant.
 - Daniel 3:24 has `(כתיב ה״א)`, on ל!, of a quoted word that ends in אל״ף.
@@ -487,16 +488,24 @@ says what the Hebrew has:
 It also bore out one of the issue's guesses. The third name at Deuteronomy 9:3, where the Hebrew has דותן a
 second time, was המקליד in an older version of the doc-note. The English has it so, with a hover.
 
-Two more issues, which Ben asked for on the same day, ask Avi about a term:
+Three more issues, which Ben asked for, ask Avi about the names of vowel signs:
 
 - MAM-basics#419: קמץ חטוף, in six doc-notes that seem to mean the sign חטף קמץ. Elsewhere MAM uses the
-  term as another name for קמץ קטן. Ben rephrased the issue's title and opening on 2026-12-24, so that it
-  asks whether the term is a synonym there, and if so, whether that is intentional.
+  term as another name for קמץ קטן. As reworded for Ben on 2026-12-24, the issue asks whether the term is
+  a synonym there and, if so, whether that is a good idea even if it was intended. Ben would rather have
+  חטף קמץ wherever the words are MAM's own.
 - MAM-basics#420: שורוק, in three doc-notes that seem to mean the sign קובוץ.
+- MAM-basics#421: the three dots before the first letter at 2 Kings 4:7 and Lamentations 4:16. It suggests
+  that the doc-notes, and the introduction's items on the same two words, say that the dots stand for the
+  שורוק of the קרי.
 
-Correction 12 of MAM-basics#418 is the first of these questions, less fully, so it can come out. The
-English of these doc-notes keeps the note's term and has the sign's name after it in square brackets. If
-Avi changes a note, `check` lists it as behind, and its new English needs no brackets.
+Correction 12 of MAM-basics#418 is the first of these questions, less fully. It stays, since it is the
+shorter way to the change that Ben prefers. If Avi makes the change there, the first question of
+MAM-basics#419 can come out.
+
+In the doc-notes of the first two issues, the English keeps the note's term and has the sign's name after
+it in square brackets. If Avi changes a note, `check` lists it as behind, and its new English needs no
+brackets.
 
 Six links in these issues did not work at first: 1 Chronicles 6:45, 8:6, 18:4 and 27:12, and 2 Chronicles
 33:25, in MAM-basics#418, and 2 Chronicles 6:42, in MAM-basics#419. When the issues were filed from the
