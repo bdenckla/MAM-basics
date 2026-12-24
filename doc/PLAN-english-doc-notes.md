@@ -457,6 +457,7 @@ changed are the data's whose English was corrected.
 | Psalms | 536 | none |
 | Proverbs | 54 | none |
 | Job | 68 | none |
+| Song of Songs | 118 | 3 |
 
 Those are the books in the order of MAM's files.
 
