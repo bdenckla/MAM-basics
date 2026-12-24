@@ -3,7 +3,7 @@
   "book39s": [
     {
       "book": "Daniel",
-      "finished": null,
+      "finished": "2026-12-24",
       "entries": [
         {"cv": "1:4", "he": "=פטרבורג-EVR-II-B-55,ש2 (סימן רפה באות אל״ף ונקודת שורוק באות וי״ו); אין בהם הערת קרי.", "en": "MAM = St. Petersburg EVR II B 55, {ש2} (a $rafeh sign on the letter {h:א}, and a $shuruq dot in the letter {h:ו}); they have no $qere note."},
         {"cv": "1:4", "he": "ל-כתיב=מֻאֿוּם֩ (נקודות של קובוץ באות מ״ם ושורוק באות וי״ו)", "en": "{ל-כתיב} = מֻאֿוּם֩ (the dots of a $qubuts under the letter {h:מ} and of a $shuruq in the letter {h:ו})"},
@@ -363,6 +363,7 @@
         {"cv": "6:15", "he": "ל=אין פרשה", "en": "{ל} = no $parashah"},
         {"cv": "6:20", "he": "=מ״ס-ל ומ״ג ומ״ש (ובדפוסים וקורן)", "en": "MAM = {מ״ס-ל}, {מ״ג} and {מ״ש} (and the printed tradition and Koren)"},
         {"cv": "6:20", "he": "ל=בִּשְׁפַּרְפָּרָ֖א (אין אות קטנה או גדולה)", "en": "{ל} = בִּשְׁפַּרְפָּרָ֖א (no small or large letter)"},
+        {"cv": "6:20", "he": "קורן-ניקוד=בִּשְׁפַרְפָּרָ֖א", "en": "Koren’s pointing = בִּשְׁפַרְפָּרָ֖א [without a $dagesh in the first {h:פ}]"},
         {"cv": "6:20", "he": "הערת ברויאר", "en": "Breuer’s note"},
         {"cv": "6:20", "he": "אותיות מיוחדות=קורן, סימנים, מכון ממרא", "en": "Special letters = Koren, the Simanim Tanakh, Mechon Mamre"},
         {"cv": "6:20", "he": "=ק-מ ושיטת-א", "en": "MAM = {ק-מ} and the method of {א}"},

@@ -3,7 +3,7 @@
   "book39s": [
     {
       "book": "Ecclesiastes",
-      "finished": null,
+      "finished": "2026-12-24",
       "entries": [
         {"cv": "1:3", "he": "=ק-מ ושיטת-א", "en": "MAM = {ק-מ} and the method of {א}"},
         {"cv": "1:3", "he": "ל=בְּכָל־עֲמָל֔וֹ (אין מתיגה)", "en": "{ל} = בְּכָל־עֲמָל֔וֹ (no $metigah)"},
@@ -72,6 +72,8 @@
         {"cv": "6:8", "he": "קורן, ברויאר, סימנים, מכון ממרא, מג״ה", "en": "Koren, Breuer, the Simanim Tanakh, Mechon Mamre, {מג״ה}"},
         {"cv": "6:8", "he": "=ק-מ ובדפוסים", "en": "MAM = {ק-מ} and the printed tradition"},
         {"cv": "6:8", "he": "ל?=הַחַיִֽים (חסר דגש באות יו״ד הראשונה) לפי ברויאר, אבל בהגדלה אפשר לראות את הדגש מובלע בתוך היו״ד השנייה; וכן דעתו של דותן.", "en": "{ל?} = הַחַיִֽים (without a $dagesh in the first letter {h:י}) according to Breuer, but under magnification the $dagesh can be seen, merged into the second {h:י}; and so in the opinion of Dotan."},
+        {"cv": "6:10", "he": "=ל,ל-מערבאי ומ״ג דפוס ונציה ובדפוסים (וכן הכריעו במג״ה)", "en": "MAM = {ל}, {ל-מערבאי}, the Venice printing of {מ״ג}, and the printed tradition (and so {מג״ה} decided)"},
+        {"cv": "6:10", "he": "ק-מ,ב1,ל-מדנחאי=שֶׁתַּקִּ֖יף ואין קרי (וכן בעוד כת\"י שהביא ברויאר [ש2] ועל פיהם דחה נוסח מערבאי לטובת מדנחאי, ולא גרס בשתי מהדורותיו האחרונות (חורב וכתר ירושלים, ובעקבותיו במכון ממרא) את הכתיב השונה מהקרי.", "en": "{ק-מ}, {ב1}, {ל-מדנחאי} = שֶׁתַּקִּ֖יף, and there is no $qere (and so in another manuscript that Breuer cited [{ש2}]; and according to them he rejected the text of the {h:מערבאי} [“Westerners”] in favor of the {h:מדנחאי} [“Easterners”], and in his last two editions (Ḥorev and the Jerusalem Crown, and, following him, in Mechon Mamre) he does not have the $ketiv that differs from the $qere."},
         {"cv": "6:10", "he": "קורן, דותן, סימנים, מג״ה", "en": "Koren, Dotan, the Simanim Tanakh, {מג״ה}"},
         {"cv": "7:1", "he": "=מסורה ומ״ש (ובדפוסים וקורן)", "en": "MAM = the Masorah and {מ״ש} (and the printed tradition and Koren)"},
         {"cv": "7:1", "he": "ל=ט֥וֹב (אין אות גדולה)", "en": "{ל} = ט֥וֹב (no large letter)"},

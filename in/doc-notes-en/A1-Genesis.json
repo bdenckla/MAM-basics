@@ -3,7 +3,7 @@
   "book39s": [
     {
       "book": "Genesis",
-      "finished": null,
+      "finished": "2026-12-24",
       "entries": [
         {"cv": "1:1", "he": "=מ״ס-ל ומ״ש (אות בי״ת גדולה)", "en": "MAM = {מ״ס-ל} and {מ״ש} (a large letter {h:ב})"},
         {"cv": "1:1", "he": "ל=בְּרֵאשִׁ֖ית (באות רגילה)", "en": "{ל} = בְּרֵאשִׁ֖ית (with an ordinary letter)"},
@@ -303,6 +303,7 @@
         {"cv": "17:13", "he": "ל=בֵּֽיתְךָ֖ בגעיה ימנית", "en": "{ל} = בֵּֽיתְךָ֖ with a $gaya on the right"},
         {"cv": "17:18", "he": "ל=אֶל־הָֽאֱלֹהִ֑ים בגעיה ימנית", "en": "{ל} = אֶל־הָֽאֱלֹהִ֑ים with a $gaya on the right"},
         {"cv": "17:20", "he": "=ל (למרות סימון הטעם כדי שיופיע אחרי האות למ״ד)", "en": "MAM = {ל} (despite the marking of the accent so that it appears after the letter {h:ל})"},
+        {"cv": "17:20", "he": "ל-מקליד=וּֽלְיִשְׁמָעֵאל֘ (ראו את הערת הנוסח בתחילת פרשת כי תשא [שמות ל,יב])", "en": "{ל-מקליד} = וּֽלְיִשְׁמָעֵאל֘ (see the note on the text at the beginning of the weekly portion Ki Tissa [Exodus 30:12])"},
         {"cv": "18:8", "he": "=א(ס),ל,ש,ש1,ק3 <א(ס)=בקדמא? אינו כן אלא במקף ומתג בה״א>", "en": "MAM = {א(ס)}, {ל}, {ש}, {ש1}, {ק3} <{א(ס)} = with a $qadma? It is not so, but with a $maqaf and a $meteg under the {h:ה}>"},
         {"cv": "18:8", "he": "דפוסים=<וְה֨וּא עֹמֵ֧ד> (קדמא ודרגא)", "en": "The printed tradition = <וְה֨וּא עֹמֵ֧ד> ($qadma and $darga)"},
         {"cv": "18:9", "he": "=ש,ש1,ה,ש2? ומ״ש, וכך בתיגאן ובספרי התורה של כל העדות (הנקודות באותיות אי\"ו); וראו ברויאר (נוסח המקרא ב\"כתר ירושלים\" עמ' 3 הערה 23) לגבי מחלוקת בין המסירות בדקדוקי הטעמים, במסורה הסופית בכתי״ל (מ״ס-ל=ל) ובמקראות הגדולות.", "en": "MAM = {ש}, {ש1}, {ה}, {ש2?} and {מ״ש}, and so in the ''tījān'' and in the Torah scrolls of all the communities (the dots are on the letters {h:אי״ו}); see Breuer (''The Biblical Text in the Jerusalem Crown'', p. 3, note 23) on a disagreement between the transmitted traditions in ''Diqduqei ha-Teʿamim'', in the $masorah_sofit of {כתי״ל} ({מ״ס-ל} = {ל}) and in the ''Mikra’ot Gedolot''."},
@@ -773,6 +774,7 @@
         {"cv": "43:23", "he": "ל=וֵֽאלֹהֵ֤י בגעיה ימנית", "en": "{ל} = וֵֽאלֹהֵ֤י with a $gaya on the right"},
         {"cv": "43:26", "he": "=א(ס),ל,ש1,ב,ק3 (אל״ף דגושה) <א(ס)=א דגושה ונמסר עליו ב' דגשין>, וכמו כן במ״ק-ב,ק13 <ב' דגש'>, כלומר התיבה \"וַיָּבִ֥יאּוּ\" פעמיים באל״ף דגושה (כאן ובעזרא ח,יח); וראו עוד בהערת הנוסח על איוב לג,כא.", "en": "MAM = {א(ס)}, {ל}, {ש1}, {ב}, {ק3} (with a $dagesh in the {h:א}) <{א(ס)} = the {h:א} with a $dagesh, and the Masoretic note on it is {h:ב' דגשין} [“2 with a $dagesh”]>, and likewise in {מ״ק-ב}, {ק13} <{h:ב' דגש'} [“2 with a $dagesh”]>, that is, the word וַיָּבִ֥יאּוּ twice with a $dagesh in the {h:א} (here and in Ezra 8:18); see also the note on the text at Job 33:21.", "why": "check 3: the א of א דגושה is the letter, not a siglum, and במ״ק-ב has the siglum מ״ק-ב after a prefix"},
         {"cv": "43:28", "he": "=ב,ש,ש1,ו ובדפוסים (כתיב חסר וי״ו, ונקודת שורוק בלבד באות וי״ו האחרונה); לכן ב,ש,ש1,ו=וַיִּֽשְׁתַּחֲוֽוּ קרי (אין נקודה בוי״ו עיצורית), וכמו כן בדפוסים.", "en": "MAM = {ב}, {ש}, {ש1}, {ו} and the printed tradition (defective spelling, without a {h:ו}, and only a $shuruq dot in the last letter {h:ו}); therefore {ב}, {ש}, {ש1}, {ו} = וַיִּֽשְׁתַּחֲוֽוּ as the $qere (no dot in the consonantal {h:ו}), and likewise in the printed tradition."},
+        {"cv": "43:28", "he": "ל,לו,ק3=וַיִּֽשְׁתַּחֲוֻּֽ (כתיב חסר וי״ו, וניקוד של קובוץ ונקודת שורוק ביח באות וי״ו האחרונה); ולכן ל,ל1,ק3=וַיִּֽשְׁתַּחֲוּֽוּ קרי (נקודה בוי״ו עיצורית).", "en": "{ל}, {{corrected|{ל1}|לו|The Hebrew has לו, a slip for ל1 that Hebrew Wikisource has since corrected.}}, {ק3} = וַיִּֽשְׁתַּחֲוֻּֽ (defective spelling, without a {h:ו}, and the points of a $qubuts and a $shuruq dot together in the last letter {h:ו}); therefore {ל}, {ל1}, {ק3} = וַיִּֽשְׁתַּחֲוּֽוּ as the $qere (a dot in the consonantal {h:ו})."},
         {"cv": "43:28", "he": "הערות ברויאר ודותן והמקליד", "en": "The notes of Breuer, Dotan and the transcriber"},
         {"cv": "44:11", "he": "ל=וַֽיְמַהֲר֗וּ בגעיה ימנית", "en": "{ל} = וַֽיְמַהֲר֗וּ with a $gaya on the right"},
         {"cv": "44:13", "he": "ל=וַֽיִּקְרְע֖וּ בגעיה ימנית", "en": "{ל} = וַֽיִּקְרְע֖וּ with a $gaya on the right"},
@@ -792,6 +794,7 @@
         {"cv": "45:6", "he": "=ל1,ב,ש,ש1,ק3,ו ובדפוסים", "en": "MAM = {ל1}, {ב}, {ש}, {ש1}, {ק3}, {ו} and the printed tradition"},
         {"cv": "45:6", "he": "ל!=וְקָצִּֽיר (אות צד״י דגושה)", "en": "{ל!} = וְקָצִּֽיר (with a $dagesh in the letter {h:צ})"},
         {"cv": "45:6", "he": "הערות דותן וברויאר והמקליד", "en": "The notes of Dotan, Breuer and the transcriber"},
+        {"cv": "45:14", "he": "=ב,ש,ש1?,ק3,ותיקן-448 והסכמת ב\"א-ב\"נ ומסקנת מ״ש (געיה באות יו״ד), וכך אצל ברויאר ומג״ה, וכמו כן בדפוסים וקורן וסימנים ומכון ממרא.", "en": "MAM = {ב}, {ש}, {ש1?}, {ק3}, Vatican 448, the agreement of Ben Asher and Ben Naphtali, and the conclusion of {מ״ש} (a $gaya under the letter {h:י}), and so in Breuer and in {מג״ה}, and likewise in the printed tradition, in Koren, in the Simanim Tanakh and in Mechon Mamre."},
         {"cv": "45:14", "he": "ל?,ל1,ט3=בִנְיָמִֽן־אָחִ֖יו (געיה באות מי\"ם?) וכך אצל דותן ו-BHS ובהקלדה.", "en": "{ל?}, {ל1}, {ט3} = בִנְיָמִֽן־אָחִ֖יו ($gaya under the letter {h:מ}?), and so in Dotan, in BHS and in the transcription."},
         {"cv": "45:14", "he": "ו=בִנְיָמִן־אָחִ֖יו (אין געיה)", "en": "{ו} = בִנְיָמִן־אָחִ֖יו (no $gaya)"},
         {"cv": "45:14", "he": "=ל1,ב,ש1,ק3,ו ושיטת-א ובדפוסים", "en": "MAM = {ל1}, {ב}, {ש1}, {ק3}, {ו}, the method of {א}, and the printed tradition"},

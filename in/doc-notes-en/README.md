@@ -299,6 +299,9 @@ order.
 | `נו״ן הפוכה` | an inverted {h:נ} |
 | `געיה במקום מתיגה` | $gaya instead of $metigah |
 | `ראויה לגעיה` | fit for a $gaya |
+| `והסכמת ב"א-ב"נ` | the agreement of Ben Asher and Ben Naphtali |
+| `קורן-קרי` / `קורן-ניקוד` | Koren’s $qere / Koren’s pointing |
+| `שיטת מדנחאי` / `נוסח מערבאי` | the method of the {h:מדנחאי} [“Easterners”] / the text of the {h:מערבאי} [“Westerners”] |
 
 ## How a book is worked
 

@@ -3,9 +3,10 @@
 State: live. Written by Claude (Opus 5.6) and approved by Ben on 2026-12-22. Phase 1 was done on
 2026-12-23, and Ben approved Ruth that day with one change, which is made. Phase 2 was done the same
 day, in a cloud session that Ben started, which ended the pause that he had asked for. Phase 3 was done
-in that same session, except for thirteen doc-parts whose sigla nobody has explained and for the
-comparison with the older English. “What Phase 3 has done so far”, below, lists both. Phase 4 has not
-begun.
+in that same session, except for thirteen doc-parts whose sigla nobody had explained and for the
+comparison with the older English. Both were taken up on 2026-12-24: “What Phase 3 has done so far”,
+below, has a row for each book that has been compared, and names the one doc-part that is left, at
+Exodus 36:21. Phase 4 has not begun.
 
 Ben asked for this plan on 2026-12-22:
 
@@ -406,20 +407,42 @@ sessions word one thing differently, the wording on `origin/main` first stands u
 
 The session cut each batch into runs of about 2,000 words. For each run one sub-agent drafted the English
 and another, which had not seen the first one's account, proofread it. The private repository MAM-for-Acc
-was not attached to the session, so no book but Ruth has had the comparison with the Accordance English.
+was not attached to the session, so the books other than Ruth had the comparison with the Accordance
+English later, from 2026-12-24 on. It is recorded below.
 
 | Batch | Books | State |
 |---|---|---|
-| 1 | Genesis, Exodus | All but five doc-parts, on 2026-12-23. The five have sigla that nobody has explained: Genesis 17:20, 43:28 and 45:14, and Exodus 8:21 and 36:21 |
+| 1 | Genesis, Exodus | All but five doc-parts, on 2026-12-23. Genesis was finished on 2026-12-24, and Exodus lacks one doc-part, at 36:21, whose siglum ט nobody has explained |
 | 4 | Isaiah, Jeremiah, Ezekiel, the Twelve, Psalms, Proverbs | All finished, on 2026-12-23 |
-| 5 | Job, Song of Songs, Lamentations, Ecclesiastes, Esther, Daniel, Ezra, Nehemiah, 1 and 2 Chronicles | All finished, on 2026-12-23, but Ecclesiastes, Daniel, Ezra and 2 Chronicles. Those four have five doc-parts whose sigla nobody has explained: two at Ecclesiastes 6:10, and one each at Daniel 6:20, Ezra 4:9 and 2 Chronicles 28:18 |
-| 3 | Deuteronomy, Joshua, Judges, 1 and 2 Samuel, 1 and 2 Kings | All finished, on 2026-12-23, but 2 Samuel and 2 Kings, each with one doc-part whose siglum nobody has explained: 2 Samuel 8:3 and 2 Kings 8:6 |
-| 2 | Leviticus, Numbers | Numbers is finished, on 2026-12-23. Leviticus has one doc-part whose siglum nobody has explained, at 27:28 |
+| 5 | Job, Song of Songs, Lamentations, Ecclesiastes, Esther, Daniel, Ezra, Nehemiah, 1 and 2 Chronicles | All finished, on 2026-12-23, but Ecclesiastes, Daniel, Ezra and 2 Chronicles, which were finished on 2026-12-24 |
+| 3 | Deuteronomy, Joshua, Judges, 1 and 2 Samuel, 1 and 2 Kings | All finished, on 2026-12-23, but 2 Samuel and 2 Kings, which were finished on 2026-12-24 |
+| 2 | Leviticus, Numbers | Numbers is finished, on 2026-12-23. Leviticus was finished on 2026-12-24 |
 
-So 7,201 of the 7,214 doc-parts have English, and 30 of the 39 books are finished. The thirteen
-doc-parts that are left are the eleven of MAM-basics#416 and two more. Exodus 36:21 has a siglum that
-Phase 1's list did not have, ט. Ezra 4:9 has ל-מקליד, as Genesis 17:20 does. When Avi has explained a
-siglum, put it in the shared table, translate its doc-part, and run `finish` for its book.
+So 7,213 of the 7,214 doc-parts have English, and 38 of the 39 books are finished. The doc-part that
+is left is at Exodus 36:21. MAM-basics#418 asks what its siglum ט means. When Avi has explained it, put
+it in the shared table, translate the doc-part, and run `finish` for Exodus.
+
+**The sigla that Avi explained.** On 2026-12-24 he answered the eleven questions of MAM-basics#416, and
+the twelve other doc-parts whose sigla nobody had explained then got their English:
+
+- [sigil-decoding.md](sigil-decoding.md) has what each siglum means, and `py/mam_intro/sigla.py` its
+  hover.
+- Three were slips: לו at Genesis 43:28, ל-ה at Exodus 8:21 and ל2 at Leviticus 27:28. He has corrected
+  the first and the third on Wikisource. The English has the right siglum, with a hover that says what
+  the Hebrew has, until a refresh brings the correction in and the doc-part falls behind.
+- Hebrew Wikisource's page of the notes on Leviticus 27 shows that Avi changed the next doc-part of 27:28
+  too, from ל1 to ל-מ in two places. Its English was corrected in the same way.
+- The ל-מקליד of Ezra 4:9 has the English that Avi confirmed for Genesis 17:20. MAM-basics#418 asks
+  whether it means the same there.
+
+**The comparison with the older English.** Where the two disagree in substance, the Hebrew decided. A
+doc-part is compared if the older English has a doc-part of like Hebrew at its verse. The entries that
+changed are the data's whose English was corrected.
+
+| Books | Doc-parts compared | Entries changed |
+|---|---|---|
+
+Those are the books in the order of MAM's files.
 
 The English was also compared with the older English of doc-notes that MAM-basics already had, in
 `doc/intro-doc-audit/human-review.json`, `in/near-aleppo/qere-without-ketiv-mam-notes-en.json` and
@@ -428,10 +451,11 @@ The English was also compared with the older English of doc-notes that MAM-basic
 The mistakes, questions and small slips that the translation turned up in these books' doc-notes are in
 MAM-basics#418. Ben has still to read it and assign it to Avi.
 
-Two more issues, which Ben asked for on the same day, ask Avi whether a term is intentional:
+Two more issues, which Ben asked for on the same day, ask Avi about a term:
 
 - MAM-basics#419: קמץ חטוף, in six doc-notes that seem to mean the sign חטף קמץ. Elsewhere MAM uses the
-  term as another name for קמץ קטן.
+  term as another name for קמץ קטן. Ben rephrased the issue's title and opening on 2026-12-24, so that it
+  asks whether the term is a synonym there, and if so, whether that is intentional.
 - MAM-basics#420: שורוק, in three doc-notes that seem to mean the sign קובוץ.
 
 Correction 12 of MAM-basics#418 is the first of these questions, less fully, so it can come out. The

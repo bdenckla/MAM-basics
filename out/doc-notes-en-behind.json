@@ -3,20 +3,20 @@
   "books": [
     {
       "book": "Genesis",
-      "finished": null,
-      "without_english": 3,
+      "finished": "2026-12-24",
+      "behind": [],
       "unused_elsewhere": []
     },
     {
       "book": "Exodus",
       "finished": null,
-      "without_english": 2,
+      "without_english": 1,
       "unused_elsewhere": []
     },
     {
       "book": "Levit",
-      "finished": null,
-      "without_english": 1,
+      "finished": "2026-12-24",
+      "behind": [],
       "unused_elsewhere": []
     },
     {
@@ -51,8 +51,8 @@
     },
     {
       "book": "2Samuel",
-      "finished": null,
-      "without_english": 1,
+      "finished": "2026-12-24",
+      "behind": [],
       "unused_elsewhere": []
     },
     {
@@ -63,8 +63,8 @@
     },
     {
       "book": "2Kings",
-      "finished": null,
-      "without_english": 1,
+      "finished": "2026-12-24",
+      "behind": [],
       "unused_elsewhere": []
     },
     {
@@ -195,8 +195,8 @@
     },
     {
       "book": "Ecclesiastes",
-      "finished": null,
-      "without_english": 2,
+      "finished": "2026-12-24",
+      "behind": [],
       "unused_elsewhere": []
     },
     {
@@ -207,14 +207,14 @@
     },
     {
       "book": "Daniel",
-      "finished": null,
-      "without_english": 1,
+      "finished": "2026-12-24",
+      "behind": [],
       "unused_elsewhere": []
     },
     {
       "book": "Ezra",
-      "finished": null,
-      "without_english": 1,
+      "finished": "2026-12-24",
+      "behind": [],
       "unused_elsewhere": []
     },
     {
@@ -231,8 +231,8 @@
     },
     {
       "book": "2Chronicles",
-      "finished": null,
-      "without_english": 1,
+      "finished": "2026-12-24",
+      "behind": [],
       "unused_elsewhere": []
     }
   ]

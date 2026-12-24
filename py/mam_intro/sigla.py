@@ -200,21 +200,37 @@ _DOC_NOTE_SIGLA = {
     ),
     "א(צילום)": _LETTER_SIGLA["א-צילום"],
     "מ״ג-ונציה": _ABBREVIATIONS["מ״ג"],
+    # Avi Kadish explained the next two in MAM-basics#416, on 2026-12-24.  The first is only at
+    # 2 Kings 8:6, and the second only at 2 Samuel 8:3.
+    "ק27": _MANUSCRIPTS["ק2"],
+    "או״א(97)": ("רשימה 97 ב„אכלה ואכלה”", "list 97 of Okhlah we-Okhlah"),
 }
 # Every siglum that needs no qualifier.
 ALL = frozenset([*EXPANSIONS, *_DOC_NOTE_SIGLA])
-# What a qualifier names of its source, as doc/sigil-decoding.md's table of qualifiers has it.
+# What a qualifier names of its source, as doc/sigil-decoding.md's table of qualifiers has it, each
+# phrase as far as the source's name, which follows it.
 _QUALIFIERS_AFTER = {
-    "כתיב": ("הכתיב", "the ketiv"),
-    "קרי": ("הקרי", "the qere"),
-    "גדולות": ("רשימת האותיות הגדולות", "the list of large letters"),
-    "קטנות": ("רשימת האותיות הקטנות", "the list of small letters"),
-    "מ״ק": ("המסורה הקטנה", "the masorah qetannah"),
+    "כתיב": ("הכתיב ב", "the ketiv of "),
+    "קרי": ("הקרי ב", "the qere of "),
+    "גדולות": ("רשימת האותיות הגדולות ב", "the list of large letters of "),
+    "קטנות": ("רשימת האותיות הקטנות ב", "the list of small letters of "),
+    "מ״ק": ("המסורה הקטנה ב", "the masorah qetannah of "),
+    # Avi Kadish explained the next four in MAM-basics#416, on 2026-12-24.
+    "מקליד": ("נוסח המקליד של ", "the transcriber’s text of "),
+    "תיקון": ("הנוסח אחרי תיקון ב", "the text after a correction in "),
+    "מערבאי": (
+        "נוסח מערבאי לפי המסורה ב",
+        "the text of the Westerners according to the Masorah of ",
+    ),
+    "מדנחאי": (
+        "נוסח מדנחאי לפי המסורה ב",
+        "the text of the Easterners according to the Masorah of ",
+    ),
 }
 _QUALIFIERS_BEFORE = {
-    "מ״ק": ("המסורה הקטנה", "the masorah qetannah"),
-    "מ״ג": ("המסורה הגדולה", "the masorah gedolah"),
-    "מ״ס": ("המסורה הסופית", "the masorah sofit"),
+    "מ״ק": ("המסורה הקטנה ב", "the masorah qetannah of "),
+    "מ״ג": ("המסורה הגדולה ב", "the masorah gedolah of "),
+    "מ״ס": ("המסורה הסופית ב", "the masorah sofit of "),
 }
 _NAMES_WITH_AN_ARTICLE = frozenset(
     [
@@ -251,7 +267,7 @@ def _qualified(qualifier, siglum):
     # The books that a manuscript has say nothing about its ketiv or its masorah.
     hebrew, english = (re.sub(r" \([^()]*\)$", "", x) for x in (hebrew, english))
     article = "the " if english in _NAMES_WITH_AN_ARTICLE else ""
-    return f"{qualifier[0]} ב{hebrew}", f"{qualifier[1]} of {article}{english}"
+    return f"{qualifier[0]}{hebrew}", f"{qualifier[1]}{article}{english}"
 
 
 def with_superscript(base, superscript):

@@ -3,7 +3,7 @@
   "book39s": [
     {
       "book": "Levit",
-      "finished": null,
+      "finished": "2026-12-24",
       "entries": [
         {"cv": "1:1", "he": "=מ״ס-ל וכן בשאר רשימות האותיות הקטנות ובמ״ש", "en": "MAM = {מ״ס-ל}, and so in the other lists of small letters and in {מ״ש}"},
         {"cv": "1:1", "he": "ל=וַיִּקְרָ֖א (וכן במג״ה כדרכו)", "en": "{ל} = וַיִּקְרָ֖א (and so in {מג״ה}, as is its practice)"},
@@ -336,7 +336,8 @@
         {"cv": "27:26", "he": "דפוסים וקורן=אֲשֶׁ֨ר יְבֻכַּ֤ר לַֽיהֹוָה֙ (\"אשר\" מוטעמת בקדמא)", "en": "The printed tradition and Koren = אֲשֶׁ֨ר יְבֻכַּ֤ר לַֽיהֹוָה֙ ({h:אשר} accented with $qadma)"},
         {"cv": "27:28", "he": "=ל,ל1,ב,ש,ש1,ק3,ו (\"אך\" מוקפת)", "en": "MAM = {ל}, {ל1}, {ב}, {ש}, {ש1}, {ק3}, {ו} ({h:אך} joined by $maqaf)"},
         {"cv": "27:28", "he": "דפוסים וקורן=אַ֣ךְ כׇּל־חֵ֡רֶם (\"אך\" מוטעמת במונח)", "en": "The printed tradition and Koren = אַ֣ךְ כׇּל־חֵ֡רֶם ({h:אך} accented with $munax)"},
-        {"cv": "27:28", "he": "ל,ל1=קֹֽדֶשׁ־קׇֽדָשִׁ֥ים (שתי געיות בתיבות המוקפות) וכך אצל ברויאר (בעקבות ל1) ובקורן.", "en": "{ל}, {ל1} = קֹֽדֶשׁ־קׇֽדָשִׁ֥ים (two $gaya marks in the words joined by $maqaf), and so in Breuer (following {ל1}) and in Koren."},
+        {"cv": "27:28", "he": "=ל2,ש; ראו רשימת ברויאר ב\"ספיקות שאין להם הכרע\", הערה 8 ובספר טעמי המקרא פרק ח (וכך במג״ה).", "en": "MAM = {{corrected|{ל1}|ל2|The Hebrew has ל2, a slip for ל1 that Hebrew Wikisource has since corrected.}}, {ש}; see Breuer’s list in “Doubts That Cannot Be Resolved”, note 8, and the book ''Taʿamei ha-Miqra'', chapter 8 (and so in {מג״ה})."},
+        {"cv": "27:28", "he": "ל,ל1=קֹֽדֶשׁ־קׇֽדָשִׁ֥ים (שתי געיות בתיבות המוקפות) וכך אצל ברויאר (בעקבות ל1) ובקורן.", "en": "{ל}, {{corrected|{ל-מ} =|ל1=|The Hebrew has ל1, a slip for ל-מ that Hebrew Wikisource has since corrected.}} קֹֽדֶשׁ־קׇֽדָשִׁ֥ים (two $gaya marks in the words joined by $maqaf), and so in Breuer (following {{corrected|{ל-מ}|ל1|The Hebrew has ל1, a slip for ל-מ that Hebrew Wikisource has since corrected.}}) and in Koren."},
         {"cv": "27:33", "he": "=ל1,ב,ש,ש1,ק3,ו ובדפוסים (קו״ף דגושה כמו בפסוק הקודם)", "en": "MAM = {ל1}, {ב}, {ש}, {ש1}, {ק3}, {ו} and the printed tradition (with a $dagesh in the {h:ק}, as in the previous verse)"},
         {"cv": "27:33", "he": "ל=יִֽהְיֶה־קֹ֖דֶשׁ (חסר דגש באות קו״ף לעומת הפסוק הקודם)", "en": "{ל} = יִֽהְיֶה־קֹ֖דֶשׁ (without a $dagesh in the letter {h:ק}, as against the previous verse)"},
         {"cv": "27:33", "he": "הערת ברויאר", "en": "Breuer’s note"}

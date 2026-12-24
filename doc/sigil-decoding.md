@@ -200,11 +200,11 @@ translation-policy glossary.)
 | ותיקן-448 | Vatican Ms 448 | Confirmed | MAM-with-doc corpus evidence | The shelfmark is already explicit in the corpus form; prose notes also cite the same manuscript as `vat448`. |
 | ט3 | Ms Tbilisi 3, the "Keter Lailashi" / "Ḥumash Lailashi" (Torah; Eastern script, 10th or 11th century) | Confirmed | Wikisource | The appendix says MAM did not use it in preparing the edition, and cites it to enrich the documentation of the text. Five authority-expression occurrences: Genesis 45:14, Leviticus 26:43, Numbers 11:24, Numbers 16:18 and Deuteronomy 16:2. This cell said "One authority-expression occurrence, at Genesis 45:14" until 2026-08-27, and named four sites until 2026-10-29. Numbers 11:24, Numbers 16:18 and Deuteronomy 16:2 are notes the inventory did not reach until `e37b8ad` rebuilt it. At Leviticus 26:43 the sigil begins a doc-part of its note, and the inventory ran that doc-part into the one before it until `5cb06e2` (2026-09-11). |
 | ק | Cairo Codex of the Prophets | Confirmed | Accordance header, Wikisource | Also appears as כתי״ק in prose contexts. |
-| ק2 | Cairo 27 (Former Prophets), written by Samuel ben Jacob in the 10th or 11th century, close to Aleppo | Confirmed | Wikisource | `כת"יק2` in the appendix, which says MAM used it rarely. Added 2026-08-23. |
+| ק2 | Cairo 27 (Former Prophets), written by Samuel ben Jacob in the 10th or 11th century, close to Aleppo | Confirmed | Wikisource | `כת"יק2` in the appendix, which says MAM used it rarely. Added 2026-08-23. The note at 2 Kings 8:6 calls it ק27, by its number in Cairo (Avi Kadish, #416, 2026-12-24). |
 | ק25 | Cairo 25 (Latter Prophets), c. 11th century; Isaiah 7:20 to Malachi 3:2 | Confirmed | Wikisource | `כת"יק25` in the appendix, which says MAM used it rarely and that its black-and-white photograph does not always capture the points and accents. Added 2026-08-23. |
 | ק3 | Cairo 18 manuscript (Torah) | Confirmed | Wikisource | Listed there explicitly as כתי״ק3. |
 | ל | Leningrad Codex | Confirmed | Accordance header, Wikisource | Also appears as כתי״ל in prose contexts. |
-| ל-מ | The Lehmann manuscript (Torah), formerly #14 of the Karaite synagogue in Cairo, written by Samuel ben Jacob, the scribe and masoretic annotator of the Leningrad Codex | Confirmed | Wikisource, JC3 sigil list | JC3 writes this as `ל` with superscript `מ` (Breuer's form) and defines it by the Masorah Gedolah Breuer published from it (New York 1992; facsimile Jerusalem 2002); the appendix's entry `כתי"ל-מ (תורה): כתב־יד ליהמן` makes clear the sigil names the manuscript itself, and adds that Breuer also collated its ga'ayot against Leningrad's. In the corpus it is often cited `ל-מ (ע"פ עדותו של ברויאר)`, i.e. from Breuer's report rather than a photograph. |
+| ל-מ | The Lehmann manuscript (Torah), formerly #14 of the Karaite synagogue in Cairo, written by Samuel ben Jacob, the scribe and masoretic annotator of the Leningrad Codex | Confirmed | Wikisource, JC3 sigil list | JC3 writes this as `ל` with superscript `מ` (Breuer's form) and defines it by the Masorah Gedolah Breuer published from it (New York 1992; facsimile Jerusalem 2002); the appendix's entry `כתי"ל-מ (תורה): כתב־יד ליהמן` makes clear the sigil names the manuscript itself, and adds that Breuer also collated its ga'ayot against Leningrad's. In the corpus it is often cited `ל-מ (ע"פ עדותו של ברויאר)`, i.e. from Breuer's report rather than a photograph. The `ל-ה` at Exodus 8:21 is a typing mistake for it: see “Sigla that are slips” below. |
 | ל1 | Ms Leningrad Firkovich B17 | Confirmed | Accordance header, Wikisource | |
 | ל3 | Ms St. Petersburg EVR-II-B-10 | Confirmed | Wikisource | In the Wikisource appendix, the paired eastern Torah manuscripts `[ל3 ו-ל9]` are then listed as `EVR-II-B-10` and `EVR-II-B-59`; under the stronger Wikisource weighting, that is sufficient here. |
 | ל9 | Ms St. Petersburg EVR-II-B-59 | Confirmed | Wikisource | Wikisource explicitly glosses this as כת״י ל9. |
@@ -258,7 +258,21 @@ the ב2 row is a decoder for older text only, as the rows for ממ and מ"מ are
 | תיגאן | Yemenite manuscripts / Taj tradition | Confirmed | Accordance header, Wikisource | Sometimes English explanation should say Yemenite manuscripts or Taj depending on context. |
 | תאג' חבשוש | The Ḥabshush Taj — National Library of Israel Ms Heb. 5840=34, Torah with Haftarot and Targum, written by David ben Benaya ben Saadia ben Zechariah the scribe, 1485 | Confirmed | Wikisource | A manuscript Taj, as against the printed one in the row below. |
 | תאג' דפוס ראשון | The first printed Taj — *Keter Torah*, Jerusalem 1894–1901, Torah with Targum and Tafsir in the Yemenite tradition, set from manuscripts | Confirmed | Wikisource | The appendix attaches a caveat that a translation should not drop: the Targum and Tafsir there are generally accurate, but in the Torah text itself the attempt to conform it to the Yemenite version left the standard printed text standing in many places, so where a manuscript Taj differs the manuscript is to be preferred and this printing is a first attempt only. Genesis 40:17 is a note where both Tajes are cited and they disagree. |
+| או"א(97) | List 97 of *Okhlah we-Okhlah* (אכלה ואכלה), the collection of masoretic lists | Confirmed | #416 (Avi Kadish, 2026-12-24) | Only at 2 Samuel 8:3. |
 | המקליד | Westminster / UXLC transcript of Leningrad | Confirmed | Accordance header | Often better translated as transcript or transcriber depending on sentence role. |
+
+### Sigla that are slips
+
+Three sigla in the doc-notes are slips, as Avi Kadish said on #416 on 2026-12-24. MAM's text in this
+repository keeps a slip until a refresh from Hebrew Wikisource brings in his correction.
+
+| Where | The note has | It means | On Hebrew Wikisource |
+|---|---|---|---|
+| Genesis 43:28 | `לו`, in `ל,לו,ק3` | ל1 | Corrected, as he says |
+| Exodus 8:21 | `ל-ה` | ל-מ, the Lehmann manuscript: he says that both are possible ways to refer to it | He does not say that he has corrected it |
+| Leviticus 27:28 | `ל2`, in `=ל2,ש` | ל1 | Corrected. The page of the chapter's notes, looked at that day, has `=ל1,ש` there, and `ל-מ` in the two places of the next doc-part that had `ל1` |
+
+One siglum is still unexplained: `ט`, twice at Exodus 36:21, which #418 asks about.
 
 ### Qualifiers Attached To Sigla
 
@@ -310,6 +324,13 @@ cite the Accordance header pattern and the translation code alongside the corpus
 | גדולות | the large letters — a text's list of אותיות גדולות | Confirmed | Accordance header, translation code | On: ל (7), and nothing else. |
 | קטנות | the small letters — a text's list of אותיות קטנות | Confirmed | Accordance header, translation code | On: ל (3), מ"ג (1), כתי"ל (1). Leviticus 6:2 has two of the three in one note: `=מ"ג-קטנות (אבל לא בכתי"ל-קטנות) ובדפוסים`. |
 | שיטת | the general practice of a text, as against a reading of it at the place in question | Confirmed | translation code, local legacy reference | On: א (179), ל (2). On א this is an inference from the codex's practice where the codex is lost, which is why "Which sigla count as a reading of the Aleppo Codex" below classes `שיטת-א` as not a reading of the codex; on ל it is a straight comparison of two practices, as at Psalms 7:1: `בניגוד לשיטת-א אבל בהתאם לשיטת-ל`. Might need context-sensitive English wording: practice, custom, or usage. |
+| מקליד | the text of the transcriber: the source as the one who transcribed it has it | Confirmed | #416 (Avi Kadish, 2026-12-24) | On: ל (2), at Genesis 17:20 and Ezra 4:9. Avi confirmed it for Genesis 17:20. That it means the same at Ezra 4:9 is an inference, which #418 asks about. |
+| תיקון | the text as it stands after a correction | Confirmed | #416 (Avi Kadish, 2026-12-24) | On: א (1), at 2 Chronicles 28:18, whose note describes the correction. |
+| מערבאי | what the source's masorah says of the Westerners | Confirmed | #416 (Avi Kadish, 2026-12-24) | On: ל (1), at Ecclesiastes 6:10. |
+| מדנחאי | what the source's masorah says of the Easterners | Confirmed | #416 (Avi Kadish, 2026-12-24) | On: ל (1), at Ecclesiastes 6:10. |
+
+The last four rows were added on 2026-12-24. What this section says of eleven qualifiers, and its
+counts, are of the rows before them.
 
 Counts were measured on 2026-08-26 against MAM-parsed `be359a0`; see "Re-deriving these counts"
 below for the method, and for the trap that otherwise returns zero for every one of them. The
@@ -351,7 +372,7 @@ Six things about the attachment, none of which the pair-per-row table could stat
 
 1. **The qualifier goes on either side, and which side is a property of the qualifier.**
    `מ"ק`, `מ"ג`, `מ"ס`, `מסורת`, `מסורות`, `קונטרסי` and `שיטת` lead; `כתיב`, `קרי`, `גדולות`
-   and `קטנות` follow. The only crossings measured are the two `א-מ"ק` sites, Jeremiah 14:14 and
+   and `קטנות` follow, and so do `מקליד`, `תיקון`, `מערבאי` and `מדנחאי`. The only crossings measured are the two `א-מ"ק` sites, Jeremiah 14:14 and
    Proverbs 21:29, against 22 of `מ"ק-א` (21 bare and one behind a ל prefix). Both of the two
    gloss a qere — `א-מ"ק=ואליל ותרמית קרי`
    — and nothing in the evidence distinguishes them in meaning from the majority order, so treat
@@ -425,13 +446,13 @@ Six things about the attachment, none of which the pair-per-row table could stat
    `א,ל,ש1,ק-מ` supporting its absence. The local counts above are therefore semantic
    attestations at the cited sites, not replacement totals for the dated syntactic census.
 
-   **Genesis 43:28's `לו` remains unresolved here.** Avi first
+   **Genesis 43:28's `לו` is a slip for ל1**, as Avi said on #416 on 2026-12-24: see “Sigla that are
+   slips” above. Before that this document left it unresolved. On #262, Avi first
    [reported a clarification](https://github.com/bdenckla/MAM-basics/issues/262#issuecomment-5443149866),
    then [a complete rewrite correcting it](https://github.com/bdenckla/MAM-basics/issues/262#issuecomment-5444189440),
    then a [final touch](https://github.com/bdenckla/MAM-basics/issues/262#issuecomment-5444223726).
-   The current local note no longer has the old `-כתיב` / `-קרי` clauses, but still has
-   `ל,לו,ק3=` in the ketiv explanation and `ל,ל1,ק3=` in the qere explanation. The comments
-   do not explicitly decode לו as ל1 or ל,ו. Neither alias nor a fourth manuscript is inferred.
+   The note in this repository no longer has the old `-כתיב` / `-קרי` clauses, but still has
+   `ל,לו,ק3=` in the ketiv explanation, beside `ל,ל1,ק3=` in the qere explanation.
    The [internal research note](sigil-decoding-issue262-research.md) records the source
    locations and the remaining count and scope questions.
 

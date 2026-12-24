@@ -42,7 +42,8 @@ _NAMED_SOURCES = (
     NamedSource("לטריס", r"\bLetteris\b"),
     NamedSource("עופר", r"\bOfer\b"),
     NamedSource("פינפר", r"\bFinfer\b"),
-    NamedSource("מקליד", r"\btranscriber\b"),
+    # Not the qualifier of ל-מקליד, which is a siglum.
+    NamedSource("מקליד", r"\btranscriber\b", not_after="ל-"),
     NamedSource("הקלדה", r"\btranscription\b"),
     # Not the Haketer of מקראות גדולות הכתר, nor another crown, such as כתר שם טוב.
     NamedSource(
