@@ -449,6 +449,7 @@ changed are the data's whose English was corrected.
 | Joshua | 52 | none |
 | Judges | 45 | none |
 | 1 and 2 Samuel | 131 | 1 |
+| 1 and 2 Kings | 196 | 1 |
 
 Those are the books in the order of MAM's files.
 

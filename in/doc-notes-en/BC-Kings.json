@@ -243,7 +243,7 @@
         {"cv": "19:25", "he": "אמנם בנספח ל-BHL, דותן ציין \"עַתָּ֣ה הֲבֵיאתִ֗יהָ\" בנקודה אחת לרביע כאפשרות בספק; וכך הכריעו בהקלדה (וכמו כן בגרסאות קודמות של מכון ממרא).", "en": "However, in the appendix to BHL, Dotan noted “עַתָּ֣ה הֲבֵיאתִ֗יהָ”, with one dot, for $revia, as a doubtful possibility; and so they decided in the transcription (and likewise in earlier versions of Mechon Mamre)."},
         {"cv": "19:25", "he": "קורן=עַתָּה֙ הֲבֵיאתִ֔יהָ (פשטה וזקף קטן)", "en": "Koren = עַתָּה֙ הֲבֵיאתִ֔יהָ ($pashta and $zaqef_qatan)"},
         {"cv": "20:9", "he": "=א (בכתב־היד נכתבה נקודת חולם בשם הוי\"ה)", "en": "MAM = {א} (in the manuscript, a $xolam dot is written in the Tetragrammaton)"},
-        {"cv": "20:11", "he": "=ל,ק,ש1 ובדפוסים (מרכא ותביר)", "en": "MAM = {ל}, {ק}, {ש1} and the printed tradition ($merkha and $tevir)"},
+        {"cv": "20:11", "he": "=ל,ק,ש1 ובדפוסים (מרכא ותביר)", "en": "MAM = {ל}, {ק}, {ש1} and the printed tradition ({{corrected|$tevir and $merkha|מרכא ותביר|The Hebrew has merkha and tevir. MAM’s words have a tevir and then a merkha.}})"},
         {"cv": "20:11", "he": "א!=וַיִּקְרָ֛א יְשַׁעְיָ֛הוּ (תביר ותביר) וכך הכריעו במג״ה; אמנם ראו ייבין (כא.2 עמ' 197) וברשימת ברויאר (שניהם הכריעו שמדובר על טעות נדירה ביותר בטעמים).", "en": "{א!} = וַיִּקְרָ֛א יְשַׁעְיָ֛הוּ ($tevir and $tevir), and so {מג״ה} decided; however, see Yeivin (21.2, p. 197) and Breuer’s list (both decided that this is an extremely rare mistake in the accents)."},
         {"cv": "21:12", "he": "א-כתיב=שֹׁ֣מְעָ֔יו", "en": "{א-כתיב} = שֹׁ֣מְעָ֔יו"},
         {"cv": "21:19", "he": "לגבי הקמץ ראו בהערה על במדבר לג,לג.", "en": "On the $qamats, see the note on Numbers 33:33."},
