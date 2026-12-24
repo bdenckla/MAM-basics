@@ -461,6 +461,7 @@ changed are the data's whose English was corrected.
 | Lamentations | 63 | none |
 | Ecclesiastes | 134 | none |
 | Esther | 109 | none |
+| Daniel | 453 | 2 |
 
 Those are the books in the order of MAM's files.
 
