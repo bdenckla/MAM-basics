@@ -17,7 +17,7 @@ As in the Torah, the text of the Prophets and Writings is founded on כתי"ל, 
 '''Note:''' in the places in the Prophets and Writings missing from the Aleppo Codex, the spelling is established from the group of manuscripts and from the Masoretic notes. This differs from the Torah, where the spelling was established directly from the Yemenite scrolls, and the group of manuscripts serves only to support that decision.
 
 ==The places missing from the Aleppo Codex in the Prophets and Writings==
-{{follows|id=missing-places|revision=3108506|date=2026-12-15}}
+{{follows|id=missing-places|revision=3110679|date=2026-12-25}}
 
 '''Five of the books of the Prophets and Writings were lost in part from the Aleppo Codex, and five more books (at the end of the Writings) were lost entirely:'''
 
@@ -95,7 +95,7 @@ In addition, the manuscripts are less accurate in the Prophets and Writings than
 For this reason our edition has many notes on the text, wherever there is any doubt about the spelling in כתי"ל. In the great majority of places, a clear and unambiguous decision can be made according to the majority of the Masoretic notes and the majority of the manuscripts, as in the Torah. But there are a few places where the decision is not entirely clear. On these, see [[#ספקות והכרעות קשות בקביעת נוסח האותיות והתיבות|below]].
 
 ===The unusual letters in the Prophets and Writings in כתי"ל===
-{{follows|id=unusual-letters|revision=3110034|date=2026-12-23}}
+{{follows|id=unusual-letters|revision=3110679|date=2026-12-25}}
 {{under construction}}
 
 '''The spelling in כתי"ל:''' this section gives the words in כתי"ל whose spelling is worth noting. The first item in each line of the list is the spelling that agrees with the Masorah and appears in our edition, and it is followed by an asterisk (*). The second item is another spelling, which was rejected in our edition—usually the spelling of כתי"ל—and it is followed by an exclamation mark (!) where the spelling in כתי"ל contradicts the Masoretic notes in כתי"ל itself.
@@ -140,12 +140,12 @@ This list includes all the places where the spelling in כתי"ל differs from o
 #{{v|Ecclesiastes 1:17|1:17}}: [הוֹלֵלֹ֖ת]* / ל=[הוֹלֵל֖וֹת]!<ref>The spelling of כתי"ל for this word is given in Breuer’s lists as the same as that of most of the manuscripts, apparently by mistake. See the documentation of the text on this word.</ref> / the printed tradition=[הֹֽלֵל֖וֹת]
 #{{v|Ecclesiastes 2:8|2:8}}: [וְתַעֲנֻג֛וֹת]* / ל=[וְתַעֲנוּגֹ֛ת]!
 #{{v|Ecclesiastes 2:15|2:15}}: [יֹתֵ֑ר]* / ל=[יוֹתֵ֑ר]!
-#{{v|Ecclesiastes 2:26|2:26}}: [לֶאֱסֹ֣ף] / ל=[לֶאֱס֣וֹף]
+#{{v|Ecclesiastes 2:26|2:26}}: [לֶאֱסֹ֣ף]* / ל=[לֶאֱס֣וֹף]
 #<span style="background-color: orange">{{v|Ecclesiastes 6:10|6:10}}: ל=[$ketiv={{h|שהתקיף}}, $qere=שֶׁתַּקִּ֖יף]* / [$ketiv=שֶׁתַּקִּ֖יף, no $qere]</span> ([[#ספקות והכרעות קשות בקביעת נוסח האותיות והתיבות|see the list of doubts]])
 #{{v|Ecclesiastes 7:3|7:3}}: [מִשְּׂח֑וֹק]* / ל=[מִשְּׂחֹ֑ק]!
 #{{v|Ecclesiastes 8:2|8:2}}: [שְׁמֹ֔ר]* / ל=[שְׁמ֔וֹר]
 #{{v|Ecclesiastes 8:15|8:15}}: [לֶאֱכֹ֥ל]* / ל=[לֶאֱכ֥וֹל]!
-#<span style="background-color: orange">{{v|Ecclesiastes 9:11|9:11}}: [לַגִּבּוֹרִ֣ים]* / [לַגִּבֹּרִ֣ים]</span> ([[#ספקות והכרעות קשות בקביעת נוסח האותיות והתיבות|see the list of doubts]])
+#<span style="background-color: orange">{{v|Ecclesiastes 9:11|9:11}}: {{corrected|ל{{=}}[לַגִּבּוֹרִ֣ים]* /|[לַגִּבּוֹרִ֣ים]* ל|The Hebrew gives the second spelling as the manuscript’s. Its list of doubts, and MAM’s note on the word, give the first.}} [לַגִּבֹּרִ֣ים]</span> ([[#ספקות והכרעות קשות בקביעת נוסח האותיות והתיבות|see the list of doubts]])
 #{{v|Ecclesiastes 11:9|11:9}}: [בְחוּרוֹתֶ֔יךָ]* / ל=[בְחוּרוֹתֶ֔ךָ]!
 #{{v|Ecclesiastes 12:5|12:5}}: [הַסּוֹפְדִֽים]* / ל=[הַסֹּפְדִֽים]
 #{{v|Ecclesiastes 12:6|12:6}}: [וְתָר֖וּץ]* / ל=[וְתָרֻ֖ץ]
@@ -158,7 +158,7 @@ This list includes all the places where the spelling in כתי"ל differs from o
 #{{v|Lamentations 3:32|3:32}}: [חֲסָדָֽיו׃]* / ל=[$ketiv חֲסָדָֽו׃, $qere חֲסָדָֽיו׃]!
 #{{v|Lamentations 3:43|3:43}}: [סַכּ֤וֹתָה]* / ל=[סַכֹּ֤תָה]!
 #{{v|Lamentations 4:9|4:9}}: [יָזֻ֙בוּ֙]* / ל=[יָז֙וּבוּ֙]!
-#{{v|Lamentations 4:11|4:11}}: [יְסֹדֹתֶֽיהָ] / ל=[יְסוֹדֹתֶֽיהָ]!
+#{{v|Lamentations 4:11|4:11}}: [יְסֹדֹתֶֽיהָ]* / ל=[יְסוֹדֹתֶֽיהָ]!
 #{{v|Lamentations 4:13|4:13}}: [מֵֽחַטֹּ֣אות]* / ל=[מֵֽחַטֹּ֣את]!
 #{{v|Lamentations 4:13|4:13}}: [עֲוֺנֹ֖ת]* / ל=[עֲוֺנ֖וֹת]!
 #{{v|Lamentations 4:15|4:15}}: [יוֹסִ֖פוּ]* / ל=[יוֹסִ֖יפוּ]!
@@ -175,12 +175,12 @@ This list includes all the places where the spelling in כתי"ל differs from o
 #{{v|Esther 4:11|4:11}}: [יֹֽדְעִ֗ים]* / ל=[יֽוֹדְעִ֗ים]!
 #<span style="background-color: orange">{{v|Esther 9:9|9:9}}: ל=[אֲרִדַ֖י]* / [אֲרִידַ֖י] ([[#ספקות והכרעות קשות בקביעת נוסח האותיות והתיבות|see the list of doubts]])</span>
 #<span style="background-color: orange">{{v|Esther 9:16|9:16}}: [וְהָרוֹג֙]* / ל=[וְהָרֹג֙] ([[#ספקות והכרעות קשות בקביעת נוסח האותיות והתיבות|see the list of doubts]])</span>
-#{{v|Esther 9:17|9:17}}: [שְׁלוֹשָׁ֥ה]* / [שְׁלֹשָׁ֥ה]!
+#{{v|Esther 9:17|9:17}}: [שְׁלוֹשָׁ֥ה]* / ל=[שְׁלֹשָׁ֥ה]!
 #{{v|Esther 9:18|9:18}}: [בִּשְׁלוֹשָׁ֤ה]* / ל=[בִּשְׁלֹשָׁ֤ה]!
 #{{v|Esther 9:19|9:19}}: [וּמִשְׁלֹ֥חַ]* / ל=[וּמִשְׁל֥וֹחַ]!
 #{{v|Esther 9:22|9:22}}: [מֵאֹ֣יְבֵיהֶ֔ם]* / ל=[מֵא֣וֹיְבֵיהֶ֔ם]!
 #{{v|Esther 9:22|9:22}}: [וּמִשְׁלֹ֤חַ]* / ל=[וּמִשְׁל֤וֹחַ]!
-#{{v|Esther 9:22|9:22}}: [לָֽאֶבְיֹנִֽים] / ל=[לָֽאֶבְיוֹנִֽים]!
+#{{v|Esther 9:22|9:22}}: [לָֽאֶבְיֹנִֽים]* / ל=[לָֽאֶבְיוֹנִֽים]!
 #{{v|Esther 9:24|9:24}}: [וְהִפִּ֥ל]* / ל=[וְהִפִּ֥יל]!
 #{{v|Esther 9:29|9:29}}: [הַפֻּרִ֛ים]* / ל=[הַפּוּרִ֛ים]!
 #{{v|Esther 9:31|9:31}}: [הַצּוֹמ֖וֹת]* / ל=[הַצֹּמ֖וֹת]
@@ -197,7 +197,7 @@ This list includes all the places where the spelling in כתי"ל differs from o
 #{{v|Daniel 2:42|2:42}} [2]: [תֶּהֱוֵ֥א]* / ל=[תֶּהֱוֵ֥ה]!
 #{{v|Daniel 2:47|2:47}}: [רָזָ֥א]* / ל=[רָזָ֥ה]
 #{{v|Daniel 3:3|3:3}} [2]: [נְבֻכַדְנֶצַּֽר]* / ל=[נְבוּכַדְנֶצַּֽר]
-#<span style="background-color: orange">{{v|Daniel 3:5|3:5}}: [$ketiv קַיתְרֹ֨ס, $qere קַתְר֨וֹס]* / ל=[$ketiv קַיתְר֨וֹס, $qere קַתְר֨וֹס]<ref>The $ketiv here has a ו in כתי"ל, whereas in the three parallel verses that follow it lacks the ו: 3:7 ל=[$ketiv קַיתְרֹ֤ס, $qere קַתְרֹ֤ס]*; 3:10 ל=[$ketiv קַיתְרֹ֨ס, $qere קַתְרֹ֨ס]*; 3:15 ל=[$ketiv קַיתְרֹ֣ס, $qere קַתְרֹ֣ס]*</ref> ([[#ספקות והכרעות קשות בקביעת נוסח האותיות והתיבות|see the list of doubts]])</span>
+#<span style="background-color: orange">{{v|Daniel 3:5|3:5}}: [$ketiv קַיתְרֹ֨ס, $qere קַתְר֨וֹס]* / ל=[$ketiv קַיתְר֨וֹס, $qere קַתְר֨וֹס]<ref name="Daniel 3:5">The $ketiv here has a ו in כתי"ל, whereas in the three parallel verses that follow it lacks the ו: 3:7 ל=[$ketiv קַיתְרֹ֤ס, $qere קַתְרֹ֤ס]*; 3:10 ל=[$ketiv קַיתְרֹ֨ס, $qere קַתְרֹ֨ס]*; 3:15 ל=[$ketiv קַיתְרֹ֣ס, $qere קַתְרֹ֣ס]*</ref> ([[#ספקות והכרעות קשות בקביעת נוסח האותיות והתיבות|see the list of doubts]])</span>
 #{{v|Daniel 3:5|3:5}}: [שַׂבְּכָ֤א]* / ל=[סַבְּכָ֤א]
 #{{v|Daniel 3:5|3:5}}: [סוּמְפֹּ֣נְיָ֔א]* / ל=[סוּמְפֹּ֣נְיָ֔ה]!
 #{{v|Daniel 3:13|3:13}}: [וַחֲמָ֔א]* / ל=[וַחֲמָ֔ה]
@@ -216,7 +216,7 @@ This list includes all the places where the spelling in כתי"ל differs from o
 #<span style="background-color: orange">{{v|Daniel 4:33|4:33}}: [וְזִיוִי֙]* / ל=[וְזִוִי֙] ([[#ספקות והכרעות קשות בקביעת נוסח האותיות והתיבות|see the list of doubts]])</span>
 #{{v|Daniel 4:34|4:34}}: [נְבֻכַדְנֶצַּ֗ר]* / ל=[נְבוּכַדְנֶצַּ֗ר]
 #{{v|Daniel 5:5|5:5}}: [יְדָ֖א]* / ל=[יְדָ֖ה]
-#<span style="background-color: orange">{{v|Daniel 5:7|5:7}}: [$ketiv וְהַֽמְנִוכָ֤א, $qere וְהַֽמְנִיכָ֤א]* / ל=[$ketiv וְהַֽמְונִיכָ֤א, $qere וְהַֽמְנִיכָ֤א]! ([[#ספקות והכרעות קשות בקביעת נוסח האותיות והתיבות|see the list of doubts]])</span>
+#<span style="background-color: orange">{{v|Daniel 5:7|5:7}}: [$ketiv וְהַֽמְנִוכָ֤א, $qere וְהַֽמְנִיכָ֤א]* / ל=[$ketiv {{corrected|וְהַֽמְונִכָ֤א|וְהַֽמְונִיכָ֤א|The Hebrew has a yod after the nun, which MAM’s note on the word does not have.}}, $qere וְהַֽמְנִיכָ֤א]! ([[#ספקות והכרעות קשות בקביעת נוסח האותיות והתיבות|see the list of doubts]])</span>
 #{{v|Daniel 5:16|5:16}}: [לְהוֹדָ֣עוּתַ֔נִי]* / ל=[לְהוֹדָ֣עֻתַ֔נִי]!
 #<span style="background-color: orange">{{v|Daniel 5:16|5:16}}: ל=[$ketiv וְהַֽמְונִכָ֤א, $qere וְהַֽמְנִיכָ֤א]* ([[#ספקות והכרעות קשות בקביעת נוסח האותיות והתיבות|see the list of doubts]])</span>
 #{{v|Daniel 5:18|5:18}}: [וְהַדְרָ֔א]* / ל=[וְהַדְרָ֔ה]
@@ -228,7 +228,6 @@ This list includes all the places where the spelling in כתי"ל differs from o
 #{{v|Daniel 5:21|5:21}}: [מְדֹרֵ֔הּ]* / ל=[מְדוֹרֵ֔הּ]
 #{{v|Daniel 5:21|5:21}}: [יִצְבֵּ֖א]* / ל=[יִצְבֵּ֖ה]
 #{{v|Daniel 5:27|5:27}}: [תְּקִ֥ילְתָּ]* / ל=[תְּקִ֥ילְתָּה]
-#{{v|Daniel 5:29|5:29}}: [וְהַלְבִּ֤שׁוּ]* / ל=[וְהַלְבִּ֤ישׁוּ]!
 #{{v|Daniel 5:29|5:29}}: [וְהַלְבִּ֤שׁוּ]* / ל=[וְהַלְבִּ֤ישׁוּ]!
 #<span style="background-color: orange">{{v|Daniel 5:29|5:29}}: [$ketiv וְהַֽמְנִוכָ֥א, $qere וְהַֽמְנִיכָ֥א]* / ל=[$ketiv וְהַֽמְונִכָ֥א, $qere וְהַֽמְנִיכָ֥א]! ([[#ספקות והכרעות קשות בקביעת נוסח האותיות והתיבות|see the list of doubts]])</span>
 #{{v|Daniel 6:3|6:3}}: [תְּלָתָ֔ה]* / ל=[תְּלָתָ֔א]
@@ -268,7 +267,7 @@ This list includes all the places where the spelling in כתי"ל differs from o
 #{{v|Ezra 7:10}}: [לִדְרֹ֛שׁ]* / ל=[לִדְר֛וֹשׁ]!
 #{{v|Ezra 7:13}}: [עַמָּ֨א]* / ל=[עַמָּ֨ה]!
 #{{v|Ezra 7:14}}: [לְבַקָּרָ֥ה]* / ל=[לְבַקָּרָ֥א]
-#{{v|Ezra 7:21}}: [כָהֲנָ֜א]* / [כָהֲנָ֜ה]
+#{{v|Ezra 7:21}}: [כָהֲנָ֜א]* / ל=[כָהֲנָ֜ה]
 #{{v|Ezra 7:22}}: [כּוֹרִ֣ין]* / ל=[כֹּרִ֣ין]
 #{{v|Ezra 7:25}}: [עַמָּא֙]* / ל=[עַמָּה֙]!
 #{{v|Ezra 7:27}}: [אֲבֹתֵ֑ינוּ]* / ל=[אֲבוֹתֵ֑ינוּ]!
@@ -303,7 +302,7 @@ This list includes all the places where the spelling in כתי"ל differs from o
 #{{v|Nehemiah 13:16}}: [וּמוֹכְרִ֧ים]* / ל=[וּמֹכְרִ֧ים]
 
 ===Doubts and hard decisions in establishing the text of the letters and words===
-{{follows|id=doubts|revision=3110034|date=2026-12-23}}
+{{follows|id=doubts|revision=3110679|date=2026-12-25}}
 
 {{under construction}}
 
@@ -324,17 +323,26 @@ This list includes all the places where the spelling in כתי"ל differs from o
 #'''{{v|Ecclesiastes 9:11}}:''' ל=[לַגִּבּוֹרִ֣ים]* / [לַגִּבֹּרִ֣ים]
 #'''{{v|Esther 9:9}}:''' ל=[אֲרִדַ֖י]* / [אֲרִידַ֖י]
 #'''{{v|Esther 9:16}}:''' ל=[וְהָרֹג֙] / [וְהָרוֹג֙]*
+#'''{{v|Daniel 3:5}}:''' ל=[$ketiv קַיתְר֨וֹס, $qere קַתְר֨וֹס] / [$ketiv קַיתְרֹ֨ס, $qere קַתְר֨וֹס]*<ref name="Daniel 3:5"/>
 #'''The Masorah is divided, in the book of Daniel:'''<ref>We decided long ago to establish the text according to the Masorah in כתי"ל (and against Rabbi Breuer’s opinion), and afterward we found that the digital edition of Mikra’ot Gedolot Haketer also decided the same way. For full details, see the note on the text at {{v|Daniel 3:25}}.</ref>
-##'''{{v|Daniel 3:25}}:''' ל=[בְּגֽוֹא]* / [בְּגֽוֹ]
-##'''{{v|Daniel 4:7}}:''' ל=[בְּג֥וֹא]* / [בְּג֥וֹ]
-##'''{{v|Daniel 7:15}}:''' ל=[בְּג֣וֹא]* / [בְּג֣וֹ]
+#*'''{{v|Daniel 3:25}}:''' ל=[בְּגֽוֹא]* / [בְּגֽוֹ]
+#*'''{{v|Daniel 4:7}}:''' ל=[בְּג֥וֹא]* / [בְּג֥וֹ]
+#*'''{{v|Daniel 7:15}}:''' ל=[בְּג֣וֹא]* / [בְּג֣וֹ]
+#'''{{v|Daniel 4:33}}:''' ל=[וְזִוִי֙] / [וְזִיוִי֙]*
+#'''{{v|Daniel 5:7}}:''' ל!=[$ketiv {{corrected|וְהַֽמְונִכָ֤א|וְהַֽמְונִיכָ֤א|The Hebrew has a yod after the nun, which MAM’s note on the word does not have.}}, $qere וְהַֽמְנִיכָ֤א] / [$ketiv וְהַֽמְנִוכָ֤א, $qere וְהַֽמְנִיכָ֤א]*
+#'''{{v|Daniel 5:16}}:''' ל=[$ketiv וְהַֽמְונִכָ֤א, $qere וְהַֽמְנִיכָ֤א]*
+#'''{{v|Daniel 5:29}}:''' ל!=[$ketiv וְהַֽמְונִכָ֥א, $qere וְהַֽמְנִיכָ֥א] / [$ketiv וְהַֽמְנִוכָ֥א, $qere וְהַֽמְנִיכָ֥א]*
+#'''{{v|Daniel 6:25}}:''' ל!=[וּלְגֹ֤ב] / [וּלְג֤וֹב]*
+#'''{{v|Daniel 6:28}}:''' ל=[שֵׁיזִ֣יב] / [שֵׁיזִ֣ב]*
 #'''{{v|Daniel 7:9}}:''' ל=[שְׁבִיבִ֣ין] / [שְׁבִבִ֣ין]*
+#'''{{v|Daniel 7:21}}:''' ל=[עָבְדָ֥ה]* / [עָבְדָ֥א]
+#'''{{v|Daniel 8:8}}:''' ל!=[הַגְּדוֹלָ֔ה] / [הַגְּדֹלָ֔ה]*
 #'''{{v|Nehemiah 7:57}}:''' ל=[סוֹפֶ֖רֶת] / [סֹפֶ֖רֶת]*
 #'''{{v|Nehemiah 9:32}}:''' ל=[וְלִנְבִיאֵ֥נוּ] / [וְלִנְבִיאֵ֥ינוּ]*
 #'''{{v|Nehemiah 9:37}}:''' ל=[גְּ֠וִיֹּתֵינוּ]* / [גְּ֠וִיָּתֵנוּ]<ref>Here the points differ, and the spelling differs to suit the points.</ref>
 
 ===The Masorah quires of the Aleppo Codex===
-{{follows|id=masorah-quires|revision=3110034|date=2026-12-23}}
+{{follows|id=masorah-quires|revision=3110679|date=2026-12-25}}
 
 Besides the text of the Bible and the Masoretic notes on it, the Aleppo Codex also had quires of Masorah, which were bound with it at its beginning and at its end. Seven leaves of Masorah came before the Torah, and twenty leaves at the end of the books of the Writings (after Daniel and Ezra). Important dedications were also added on the leaves of Masorah. The last leaves had illustrations in colors and in gold. There is evidence that the quires were part of the Aleppo Codex from the 11th century at the latest. But, most unfortunately, all the Masorah leaves of the Aleppo Codex were lost, together with most of the Torah, at its beginning, and with the books at the end of the Writings, which were in its last part.
 
@@ -472,7 +480,7 @@ B. $metigah with $zaqef:
 #{{v|Jeremiah 29:20|29:20}} (ל=כָּל־הַ֨גּוֹלָ֔ה): the place of the $metigah
 
 ===The book of the Twelve (the sections missing from the Aleppo Codex)===
-{{follows|id=twelve|revision=3108506|date=2026-12-15}}
+{{follows|id=twelve|revision=3110679|date=2026-12-25}}
 
 {{#lst:ch4|חלק חסר בתרי עשר}}
 For information on most of the book, which is extant in the Aleppo Codex, see '''[[ויקיטקסט:מבוא למקרא על פי המסורה/פרק ה#ספר תרי עשר (חוץ מהקטעים החסרים בכתר)|here]].'''
@@ -514,7 +522,7 @@ C. $qere and $ketiv of a mater lectionis:
 #{{v|Obadiah 1:11}} (ל-קרי=שְׁעָרָ֗יו): not noted in our edition
 
 ===The book of Psalms (the section missing from the Aleppo Codex)===
-{{follows|id=psalms|revision=3110034|date=2026-12-23}}
+{{follows|id=psalms|revision=3110679|date=2026-12-25}}
 
 {{#lst:ch4|חלק חסר בתהלים}} For information on most of the book, which is extant in the Aleppo Codex, see '''[[ויקיטקסט:מבוא למקרא על פי המסורה/פרק ה#ספר תהלים (חוץ מהקטע החסר בכתר)|here]].'''
 
@@ -535,7 +543,7 @@ C. $qere and $ketiv of a mater lectionis:
 #{{v|Psalms 21:9|21:9}} (ל!=יְ֝מִֽינְךָ): lacks the $revia dot on the ך
 #{{v|Psalms 21:14|21:14}} (ל!=וּֽ֝נְזַמְּרָה): lacks the $revia dot on the ר
 #{{v|Psalms 22:30|22:30}} (ל=<וַיִּֽשְׁתַּחֲוּ֨וּ ׀>): a dot in the second ו, which is consonantal
-#{{v|Psalms 23:5|23:5}} (ל=דִּשַּׁ֖נְתָּ): with the accent $tipexa, as against $merkha
+#{{v|Psalms 23:5|23:5}} (ל=דִּשַּׁ֖נְתָּ): with the accent $tarxa, as against $merkha
 #{{v|Psalms 24:3|24:3}} (ל!=וּמִי־יָ֝קוּם): lacks the $revia dot on the ק
 #{{v|Psalms 24:9|24:9}} (ל!=וְ֝יָבֹא): lacks the $revia dot on the ב
 
@@ -598,7 +606,7 @@ C. The points in the $ketiv:
 #{{v|Ecclesiastes 9:4|9:4}} (ל-כתיב?!=יְבֻּחָ֔ר): $qamats in the ח?
 
 ===The scroll of Lamentations===
-{{follows|id=lamentations|revision=3108506|date=2026-12-15}}
+{{follows|id=lamentations|revision=3110679|date=2026-12-25}}
 
 '''The [[מקרא על פי המסורה/כתובים#מגילת איכה|scroll of Lamentations]]''' is missing entirely from the Aleppo Codex (it is among the lost books at the end of the Writings).
 
@@ -641,7 +649,7 @@ B. The points in the $ketiv:
 #{{v|Esther 9:2|9:2}} (ל?!=אֳחַשְׁוֵר֔וֹשׁ): $xataf_qamats in the א?
 
 ===The book of Daniel===
-{{follows|id=daniel|revision=3110034|date=2026-12-23}}
+{{follows|id=daniel|revision=3110679|date=2026-12-25}}
 
 '''The [[מקרא על פי המסורה/כתובים#ספר דניאל|book of Daniel]]''' is missing entirely from the Aleppo Codex (it is among the lost books at the end of the Writings).
 
@@ -711,7 +719,7 @@ C. The points in the $ketiv:
 #{{v|Daniel 5:21|5:21}} (ל-כתיב!=שַׁוִּ֗יְ): the י has $shewa
 
 ===The book of Ezra===
-{{follows|id=ezra|revision=3110034|date=2026-12-23}}
+{{follows|id=ezra|revision=3110679|date=2026-12-25}}
 
 '''The [[מקרא על פי המסורה/כתובים#ספר עזרא|book of Ezra]]''' is missing entirely from the Aleppo Codex (it is among the lost books at the end of the Writings).
 
@@ -769,6 +777,11 @@ B. $metigah with $zaqef:
 #{{v|Nehemiah 12:47}} (ל=וְהַלְוִיִּ֔ם): no $metigah
 #{{v|Nehemiah 13:11}} (ל?!=וָֽאֶ֨קְבְּצֵ֔ם): $gaya and $metigah?<ref>There may be an attempt at a correction in כתי"ל. See further in the note on the text.</ref>
 #{{v|Nehemiah 13:13}} (ל=וְעַל־יָדָ֔ם): no $metigah
+
+==External links==
+{{follows|id=external-links|revision=3110679|date=2026-12-25}}
+
+*[https://bdenckla.github.io/MAM-basics/mam-intro/ch4.html '''Chapter 4. Establishing the text of the Prophets and Writings: the places missing from the Aleppo Codex''', from “Introduction to Miqra according to the Masorah”, in a bilingual edition (Hebrew and English)]
 
 ==Notes==
 <references/>

@@ -29,7 +29,11 @@ _BREAK_LABELS = {
 }
 _ASSET_PATH = "img/jeremiah-torn-leaf/"
 _WIDTH_SCRIPT = "jeremiah-leaf-width.js"
-_INTRO = "https://github.com/bdenckla/MAM-basics/blob/main/in/mam-ws-intro/ch4.mediawiki#L350-L355"
+# The link names a commit, since a refresh of the mirror can move the passage to other lines.
+_INTRO = (
+    "https://github.com/bdenckla/MAM-basics/blob/6d38f2ac87dd89e0eee1fdf54ebcd574fb113a80"
+    "/in/mam-ws-intro/ch4.mediawiki#L350-L355"
+)
 _STATUS_LABEL = {aa.EXTANT: "Extant", aa.BEAM: "Partly extant", aa.MISSING: "Missing"}
 _QERE_ONLY = (31, 37, 3)
 _MARK_ONLY = (32, 25, 4)

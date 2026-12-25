@@ -1477,5 +1477,10 @@ The division in our edition for three people called up during the week (Sabbath 
 
 We did not add marks for the reading of the Torah on festivals within the edition of the Bible on Wikisource. Such marks put a heavy load on the margins of the text, and it is not customary in editions of the Bible to put them “inside” the text, but only in appendices. Instead, we created a special section named '''[[מקראי מועד|“מִקְרָאֵי מוֹעֵד”]]''' (“Festival Readings”), where the reading of the Torah for all the festivals appears according to the division common in festival prayer books (and the haftarah readings too). The contents of the readings in the section “מִקְרָאֵי מוֹעֵד” are based on “Miqra according to the Masorah”.
 
+==External links==
+{{follows|id=external-links|revision=3110678|date=2026-12-25}}
+
+*[https://bdenckla.github.io/MAM-basics/mam-intro/ch3.html '''Chapter 3. Establishing the text of the Torah''', from “Introduction to Miqra according to the Masorah”, in a bilingual edition (Hebrew and English)]
+
 ==Notes==
 <references/>

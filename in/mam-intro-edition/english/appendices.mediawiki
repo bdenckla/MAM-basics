@@ -606,5 +606,10 @@ Anyone who wishes to make an edition of either of the two kinds (pointed and/or 
 
 '''The documentation of the text will always remain on the editing page of the full edition, the one with the accents of the Bible, and only there, because it has no significance in the derived editions, which do not contain all the components that are documented.'''
 
+==External links==
+{{follows|id=external-links|revision=3110681|date=2026-12-25}}
+
+*[https://bdenckla.github.io/MAM-basics/mam-intro/appendices.html '''Appendices''', from “Introduction to Miqra according to the Masorah”, in a bilingual edition (Hebrew and English)]
+
 ==Notes==
 <references/>

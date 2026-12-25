@@ -571,6 +571,7 @@ class _UnitReader:
 
 _SUBITEMS = {
     "##": ("item", "item"),
+    "#*": ("item", "bullet"),
     "**": ("bullet", "bullet"),
     "*#": ("bullet", "item"),
 }
@@ -834,11 +835,20 @@ def _with_closed_bold(line):
             end = stop
     outside += line[end:]
     parts.append(line[end:])
-    return "".join(parts) + ("'''" if outside.count("'''") % 2 else "")
+    whole = "".join(parts)
+    return _with_last_bold_ended(whole) if outside.count("'''") % 2 else whole
 
 
 def _with_even_bold(text):
-    return text + "'''" if text.count("'''") % 2 else text
+    return _with_last_bold_ended(text) if text.count("'''") % 2 else text
+
+
+def _with_last_bold_ended(text):
+    """text, which leaves its last bold open, with that bold closed at its end.  Bold that opens
+    at the end has nothing in it, and the wiki shows nothing for it, so it is left out.
+    """
+    bare = text.rstrip(" ")
+    return bare.removesuffix("'''") if bare.endswith("'''") else f"{text}'''"
 
 
 def _end_of_note(line, start):

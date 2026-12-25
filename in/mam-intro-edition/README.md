@@ -95,9 +95,10 @@ something else.
 
 - **A paragraph** is one line or several adjacent lines, and a blank line ends it.
 - **A quotation** is a line that opens with `:`.
-- **A numbered item** opens with `#`, and its subitem with `##`. **A bulleted item** opens with `*`, and
-  its subitem with `**`, or with `*#` for numbered subitems. A subitem follows an item or subitem of its own kind, and there is no third
-  level. Any line that is not a numbered item or its subitem, even a blank one, restarts the numbering.
+- **A numbered item** opens with `#`, and its subitem with `##`, or with `#*` for bulleted subitems.
+  **A bulleted item** opens with `*`, and its subitem with `**`, or with `*#` for numbered subitems. A
+  subitem follows an item or subitem of its own kind, and there is no third level. Any line that is not
+  a numbered item or its subitem, even a blank one, restarts the numbering.
 - **An image** is a line of its own, `{{image|file name|page|caption}}`, with the page left empty where
   the Hebrew gives none. It is the Hebrew's `[[קובץ:…|thumb|…]]` and `{{תצוגת כתי"ל|…}}`. The page of
   the edition shows the caption in a frame, with a link to the image, and not the image itself, by

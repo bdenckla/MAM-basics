@@ -511,7 +511,7 @@ C. The points in the $ketiv:
 #{{v|Ezekiel 42:16|42:16}} (א-כתיב=חֲמֵשׁ־אֹ֥מֵות)
 
 ===The book of the Twelve (except the sections missing from the Aleppo Codex)===
-{{follows|id=the-twelve|revision=3108576|date=2026-12-15}}
+{{follows|id=the-twelve|revision=3110680|date=2026-12-25}}
 
 {{#lst:ch4|חלק חסר בתרי עשר}}
 For information on the missing sections of the book of the Twelve, see '''[[ויקיטקסט:מבוא למקרא על פי המסורה/פרק ד#ספר תרי עשר (הקטעים החסרים בכתר ארם צובה)|here]]'''.
@@ -887,3 +887,8 @@ Some of the printed editions even note another version of the end of the verse, 
 :מָאתַ֖יִם (וְ)אַרְבָּעִ֥ים וַחֲמִשָּֽׁה׃
 
 The addition is also found in the Koren and Dotan editions (at the bottom of the page). In contrast to the addition in the book of Joshua, it is not found in the body of the text in BHS (only a note on the text refers to Ezra 2:66), nor on the sites [https://tanach.us/Tanach.xml?Neh7:1-7:72 UXLC], [https://www.sefaria.org.il/Nehemiah.7.67?lang=he Sefaria] and “[https://mg.alhatorah.org/Tanakh/Nechemyah/7.67#m7e0n6 AlHaTorah]”.
+
+==External links==
+{{follows|id=external-links|revision=3110680|date=2026-12-25}}
+
+*[https://bdenckla.github.io/MAM-basics/mam-intro/ch5.html '''Chapter 5. Establishing the text of the Prophets and Writings: the places extant in the Aleppo Codex''', from “Introduction to Miqra according to the Masorah”, in a bilingual edition (Hebrew and English)]

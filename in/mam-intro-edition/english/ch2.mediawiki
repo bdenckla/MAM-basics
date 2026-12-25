@@ -1236,5 +1236,10 @@ In addition to the basic system of navigation, which is built on technical divis
 
 '''A proposal for a division by subject of the books of the Prophets and Writings:''' One can use the project '''A Guide to Reading the Prophets and Writings'''. It has a kind of internal “map” of each of the books of the Bible, together with a proposal for a yearly cycle of daily reading. On [[מקרא על פי המסורה/נביאים|the “Prophets portal”]] and on [[מקרא על פי המסורה/כתובים|the “Writings portal”]], the relevant page appears beside each book, for example: [[מקרא על פי המסורה/נביאים#ספר שמואל|the book of Samuel]], [[מקרא על פי המסורה/נביאים#ספר ישעיהו|the book of Isaiah]], [[מקרא על פי המסורה/כתובים#ספר איוב|the book of Job]]. The whole project can be downloaded in its up-to-date version '''[https://www.dropbox.com/s/h780svz6j65nwrh/madrikh-nakh-he.pdf?dl=0 at this link]'''; it is found here on '''[[:COMMONS:File:Madrikh-Nakh-he.pdf|Wikimedia Commons]]'''.
 
+==External links==
+{{follows|id=external-links|revision=3110676|date=2026-12-25}}
+
+*[https://bdenckla.github.io/MAM-basics/mam-intro/ch2.html '''Chapter 2. Designing the Bible for the reader''', from “Introduction to Miqra according to the Masorah”, in a bilingual edition (Hebrew and English)]
+
 ==Notes==
 <references/>

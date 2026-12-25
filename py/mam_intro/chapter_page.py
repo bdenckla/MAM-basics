@@ -367,9 +367,9 @@ class _Page:
         ]
         followed = sorted({p.english.date for p in self._pairs if p.english})
         behind = [p for p in self._pairs if p.status != "current"]
-        translation = (
-            f"The English follows the Hebrew of {' and '.join(map(_date, followed))}."
-        )
+        *earlier, last = map(_date, followed)
+        dates = f"{', '.join(earlier)} and {last}" if earlier else last
+        translation = f"The English follows the Hebrew of {dates}."
         if behind:
             translation += (
                 " Where a section’s Hebrew has changed since its English was made, or"
