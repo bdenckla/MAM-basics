@@ -475,12 +475,14 @@ The English was also compared with the older English of doc-notes that MAM-basic
 The mistakes, questions and small slips that the translation turned up in these books' doc-notes are in
 MAM-basics#418. Ben assigned it to Avi on 2026-12-24.
 
-The comparison turned up four slips that the issue does not have. They wait on Ben, and Avi has not been
-told of them, since the issue is long already. Ben decides whether his bot corrects them on Wikisource, or
-whether they go into the issue once Avi has worked through it. Ben was asked about the first on 2026-12-24,
-as decision 53-1. The English has the first three right, with a hover that says what the Hebrew has:
+The comparison turned up four slips that the issue does not have. Ben's bot corrected the first on
+Wikisource on 2026-12-24, by decision 53-1: Lamentations 4:16 had `ש1=כתיב`, and now has `ש1-כתיב`. The
+English has it so already, with a hover that can go once the next refresh brings the correction in.
 
-- Lamentations 4:16 has `ש1=כתיב`, where `ש1-כתיב` seems meant.
+The other three wait on Ben, and Avi has not been told of them, since the issue is long already. Ben decides
+whether his bot corrects them on Wikisource, or whether they go into the issue once Avi has worked through
+it. The English has the first two of the three right, with a hover that says what the Hebrew has:
+
 - Daniel 3:24 has `(כתיב ה״א)`, on ל!, of a quoted word that ends in אל״ף.
 - 2 Kings 20:11 has `(מרכא ותביר)`. MAM's words have a תביר and then a מרכא.
 - 2 Kings 17:24 says that the תלישא is on the כ״ף, and the word that it quotes there has it on the וי״ו.
@@ -494,7 +496,9 @@ Three more issues, which Ben asked for, ask Avi about the names of vowel signs:
   term as another name for קמץ קטן. As reworded for Ben on 2026-12-24, the issue asks whether the term is
   a synonym there and, if so, whether that is a good idea even if it was intended. Ben would rather have
   חטף קמץ wherever the words are MAM's own.
-- MAM-basics#420: שורוק, in three doc-notes that seem to mean the sign קובוץ.
+- MAM-basics#420: שורוק, in three doc-notes that seem to mean the sign קובוץ. As reworded for Ben on
+  2026-12-24, the issue asks whether the term is a synonym there and, if so, whether that is a good idea
+  even if it was intended.
 - MAM-basics#421: the three dots before the first letter at 2 Kings 4:7 and Lamentations 4:16. It suggests
   that the doc-notes, and the introduction's items on the same two words, say that the dots stand for the
   שורוק of the קרי.
