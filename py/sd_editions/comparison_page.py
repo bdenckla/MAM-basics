@@ -1421,7 +1421,7 @@ def _letters(word):
     return "".join(_LETTERS_RE.findall(word))
 
 
-def _darius_shewa(site):
+def darius_shewa(site):
     """The shewa on the resh of Darius, including atoms with a prefix."""
     letters = _letters(site["word"])
     name = "דריוש"
@@ -1446,7 +1446,7 @@ def _barakh_shewa(site):
 
 
 def _atom_pattern(site):
-    if _darius_shewa(site):
+    if darius_shewa(site):
         return "darius"
     if _barakh_shewa(site):
         return "barakh"

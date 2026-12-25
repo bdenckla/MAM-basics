@@ -267,6 +267,26 @@ OUTCOMES = (
 KETIV = "no mark at the letter: the edition has the ketiv's letters there"
 # The outcomes whose sites get no crop: agreement in the same notation.
 NO_CROP = (AGREES_SAME, AGREES)
+# The groups of sites where the sidecar deliberately retains a vocal shewa against an
+# edition's resting one: the issue that settled the group, the edition, the page's predicate
+# for its Pattern menu's group, the compared letter, how many sites the issue asks about,
+# and the note that gives the reason at each.  The note of #406 quotes the whole of Avi
+# Kadish's comment there, since a paraphrase could say more than the comment does, above
+# all of the automation error, at which Avi only guesses.
+RETAINED = (
+    (
+        "MAM-basics #406",
+        "simanim-tanakh",
+        page.darius_shewa,
+        "resh",
+        25,
+        "The sidecar retains the vocal shewa on the resh. Avi Kadish wrote in MAM-basics"
+        " #406: “This should remain as it is (שווא נע), not only following Koren, but also"
+        " my edition of Simanim (which was printed in 2005). Maybe some kind of automation"
+        " error crept into Simanim for this word. According to their own rules, it should"
+        " be שווא נע.”",
+    ),
+)
 
 CANNOT_FIND = "Codex cannot find the letter"
 UPSIDE_DOWN = "the scan is upside down"
@@ -2088,6 +2108,37 @@ def _annotate_ezra_5_8(rows_by_key):
     ]
 
 
+def _annotate_retained(rows_by_key):
+    """Classify each group of differences in RETAINED as retained, with its note.
+
+    On 2026-12-25 Ben asked for the group of MAM-basics #406 to be marked so, after Avi
+    Kadish's comment there (sheva-dagesh-editions/README.md quotes both).  An issue asks
+    about a known number of differences, so another number of sites raises, and so does a
+    site that is no plain difference between a vocal shewa and a resting one.
+    """
+    for record, edition, picks, letter, count, note in RETAINED:
+        rows = [
+            row
+            for row in rows_by_key.values()
+            if row["edition"] == edition and picks(row)
+        ]
+        if len(rows) != count:
+            raise ValueError(f"{record}: {len(rows)} sites, not {count}")
+        expected = {
+            "letter": letter,
+            "qamats_atom": None,
+            "sidecar_has": "vocal",
+            "edition_has": "resting",
+            "outcome": DIFFERS,
+            "differs_because": None,
+        }
+        for row in rows:
+            for field, value in expected.items():
+                _expect(row, field, value, record)
+            row["outcome"] = AGREE_TO_DISAGREE
+            row["notes"] = [*(row["notes"] or ()), note]
+
+
 def _annotate_scan_findings(rows_by_key):
     """Explain what the checked scans and the MAM census support."""
     chronicles = rows_by_key["E08879", "koren", 3, "shewa"]
@@ -3162,7 +3213,7 @@ DESCRIPTION = (
     " edition and MAM's atom codetermines the edition's shewa, such as a qamats qatan where"
     " MAM's data has a qamats gadol, or the edition's shewa follows from one, such as a"
     " pataḥ where MAM's data has a qamats gadol, the outcome is still differs, and"
-    " differs_because gives the reason. A few rows have notes. Where MAM's documentation"
+    " differs_because gives the reason. Some rows have notes. Where MAM's documentation"
     " note at a row's atom bears on the row's letter, on the shewa or the dagesh there, on"
     " the vowel before it or, at a row that compares a qamats, on that qamats, as the"
     " thirteenth record judges, doc_note gives that note."
@@ -3279,7 +3330,8 @@ VOCABULARY = {
         ),
         AGREE_TO_DISAGREE: (
             "the sidecar deliberately retains a vocal shewa where the edition has a resting"
-            " shewa in the same variant of MAM's atom"
+            " shewa in the same atom, and in the same variant where MAM's data has two; the"
+            " row's notes say why"
         ),
         UNDETERMINED: "what the edition has is not known",
         INCOMPARABLE: (
@@ -3449,7 +3501,8 @@ VOCABULARY = {
     "notes": (
         "the site's notes, or null if it has none. The notes on related sites and MAM's"
         " documentation notes come from qamats-variants-319/outcomes.json. The note on"
-        " the retained difference at Ezra 5:8 comes from MAM-basics #400."
+        " the retained difference at Ezra 5:8 comes from MAM-basics #400. The note on the"
+        " retained differences on the resh of Darius comes from MAM-basics #406."
     ),
     "doc_note": (
         "MAM's documentation note at the row's atom, in Hebrew, as MAM's data has it now,"
@@ -3630,6 +3683,7 @@ def export():
     _apply_weinberg(rows_by_key, folder)
     rows.extend(_apply_ezra_analogues(rows_by_key, folder))
     _annotate_ezra_5_8(rows_by_key)
+    _annotate_retained(rows_by_key)
     _annotate_scan_findings(rows_by_key)
     for row in rows:
         if row["outcome"] not in OUTCOMES:

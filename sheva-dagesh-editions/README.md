@@ -11,8 +11,9 @@ by Ben's decision 306-1 A, below. Ben added 6 Koren sites by hand, by his decisi
 below, and by his decisions 320-3 A and 320-4 A, below, 1 row compares qamats size. Ben
 also added 21 shewa sites in the eight analogues of Ezra 4:15. These make up the 1,549
 sites in the original comparison. The sidecar's side is the
-sidecar as it is now, by his decision 311-1 A, below. At Ezra 5:8, the outcome
-“Agree to Disagree” records a retained difference with the Simanim Tanakh.
+sidecar as it is now, by his decision 311-1 A, below. At Ezra 5:8 and at the 25 sites on
+the resh of Darius, the outcome “Agree to Disagree” records a retained difference with the
+Simanim Tanakh.
 
 The eight analogues come from [MAM-basics #398](https://github.com/bdenckla/MAM-basics/issues/398).
 On 2026-12-21 Ben asked that the survey include them as follow-up research arising from
@@ -31,7 +32,7 @@ Ezra rows.
 |---|---|
 | [`index.html`](../gh-pages/sheva-dagesh-editions/index.html) | The comparison table puts all editions' observations at a MAM atom in one row and displays the rows in verse order. The URL records the active filters, search and image setting. The introduction lists the names and values, including the Pattern filters for the shewa on resh in Darius and the shewa on the first of two adjacent kaf letters in a verb of the root ברך. The introduction and site counts start closed. The Outcome column gives the Weinberg annotations and a disclosure for each relevant MAM documentation note. The page works on GitHub Pages or offline from a clone. |
 | [`qamats-variants.html`](../gh-pages/sheva-dagesh-editions/qamats-variants.html) | Results for the letters where the two variants of MAM's qamats template differ in the compared shewa, grouped by the edition's pattern, and for the rows that compare both variants. Each row puts the edition's crop or observed points above the variants. |
-| [`sites.json`](../gh-pages/sheva-dagesh-editions/sites.json) | The extract: one row for each site, with the sixteen later records that change the check applied. Its `description` and `vocabulary` say what each field holds. Its `sidecar_word` is the atom with the sidecar's distinctions, in the sidecar's own notation, for the letters that the page shows under each atom. Where MAM's data holds the atom in its qamats template, `qamats_variants` gives both variants, `qamats_atom` the variant or variants that the row compares, and `qamats_pattern` whether that is the edition's pattern. A few rows have `notes`, which say how the row is like others or what MAM's documentation note at its atom says. `doc_note` gives MAM's documentation note at the row's atom where the thirteenth later record judges that it bears on the row's letter, on the shewa or the dagesh there, on the vowel before it or, at a row that compares a qamats, on that qamats. A row whose `mark` is `qamats` compares the size of a qamats, MAM's data's, in `sidecar_has`, against the edition's. `weinberg_1968` says what Werner Weinberg's article “The Qamāṣ Qāṭān Structures” (1968) says of the row's letter, with the article's section or note and printed page, where the fourteenth later record finds that the article bears on the letter and the row gives no documentation note that cites it. |
+| [`sites.json`](../gh-pages/sheva-dagesh-editions/sites.json) | The extract: one row for each site, with the sixteen later records that change the check applied. Its `description` and `vocabulary` say what each field holds. Its `sidecar_word` is the atom with the sidecar's distinctions, in the sidecar's own notation, for the letters that the page shows under each atom. Where MAM's data holds the atom in its qamats template, `qamats_variants` gives both variants, `qamats_atom` the variant or variants that the row compares, and `qamats_pattern` whether that is the edition's pattern. Some rows have `notes`, which say how the row is like others, what MAM's documentation note at its atom says, or why the sidecar retains a difference. `doc_note` gives MAM's documentation note at the row's atom where the thirteenth later record judges that it bears on the row's letter, on the shewa or the dagesh there, on the vowel before it or, at a row that compares a qamats, on that qamats. A row whose `mark` is `qamats` compares the size of a qamats, MAM's data's, in `sidecar_has`, against the edition's. `weinberg_1968` says what Werner Weinberg's article “The Qamāṣ Qāṭān Structures” (1968) says of the row's letter, with the article's section or note and printed page, where the fourteenth later record finds that the article bears on the letter and the row gives no documentation note that cites it. |
 | [`img/`](../gh-pages/sheva-dagesh-editions/img/) | 469 crops of the scans, JPEG at quality 90. There is one at each site whose outcome is not agreement in the same notation, and at each site at the 12 letters where the qamats template's variants differ, where the atom and letter have been located. The export also keeps crops where the sidecar's shewa changed to resting before a dagesh qal for MAM-basics #400. A red bar marks the site's letter in checked crops. Koren's marginal qere crops are trimmed so they display at approximately the body type's size. |
 | [`controls.js`](../gh-pages/sheva-dagesh-editions/controls.js), [`style.css`](../gh-pages/sheva-dagesh-editions/style.css) | The page's controls and stylesheet, authored by hand after `gh-pages/stress-helpers/`'s. |
 | [`paired-scan-checks.json`](paired-scan-checks.json) | Counterpart marks inspected on the scans on 2026-12-21, including the 24 Koren Darius shewas outside the original selection. Each record identifies the full-check site and scan location. |
@@ -515,3 +516,16 @@ atom-final guttural before maqaf as closing the syllable.
     there, which says that a Simanim edition has a qamats qatan on the ḥet, is the check's
     fifteenth later record, in MAM-private beside the others; the thirteenth gained a line
     for its letter.
+- 2026-12-25, of [MAM-basics #406](https://github.com/bdenckla/MAM-basics/issues/406), which
+  asked Avi Kadish whether to mark the Simanim Tanakh's 25 differences on the resh of Darius
+  “Agree to Disagree”, Ben asked Claude's commander: "Please start a session that will
+  implement Avi's suggestion in
+  https://github.com/bdenckla/MAM-basics/issues/406#issuecomment-8039499215, namely, mark as
+  "agree to disgree" these MAM vs Simanim differences regarding the shewa vocality in Darius."
+  The whole of
+  [Avi's comment](https://github.com/bdenckla/MAM-basics/issues/406#issuecomment-8039499215)
+  is: "This should remain as it is (שווא נע), not only following Koren, but also my edition
+  of Simanim (which was printed in 2005). Maybe some kind of automation error crept into
+  Simanim for this word. According to their own rules, it should be שווא נע." So those 25
+  rows have the outcome “Agree to Disagree” and a note that quotes the comment. The sidecar
+  keeps its vocal shewa there, and the rows still record the Simanim Tanakh's resting shewa.
