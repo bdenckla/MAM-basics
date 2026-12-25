@@ -13,7 +13,8 @@ also added 21 shewa sites in the eight analogues of Ezra 4:15. These make up the
 sites in the original comparison. The sidecar's side is the
 sidecar as it is now, by his decision 311-1 A, below. At Ezra 5:8 and at the 25 sites on
 the resh of Darius, the outcome “Agree to Disagree” records a retained difference with the
-Simanim Tanakh.
+Simanim Tanakh. At the 30 sites on the first of two adjacent kaf letters in a verb of the
+root ברך, it records one with Koren.
 
 The eight analogues come from [MAM-basics #398](https://github.com/bdenckla/MAM-basics/issues/398).
 On 2026-12-21 Ben asked that the survey include them as follow-up research arising from
@@ -529,3 +530,14 @@ atom-final guttural before maqaf as closing the syllable.
   Simanim for this word. According to their own rules, it should be שווא נע." So those 25
   rows have the outcome “Agree to Disagree” and a note that quotes the comment. The sidecar
   keeps its vocal shewa there, and the rows still record the Simanim Tanakh's resting shewa.
+- The same day, of [MAM-basics #405](https://github.com/bdenckla/MAM-basics/issues/405), which
+  asked Avi whether to mark Koren's 30 differences on the first of two adjacent kaf letters in
+  verbs of the root ברך “Agree to Disagree”, Ben asked Claude's commander: "Please start a
+  session, analogous to the Darius session, acting upon
+  https://github.com/bdenckla/MAM-basics/issues/405#issuecomment-8039198548, i.e. marking
+  these differences (in these case they are Koren-MAM differences, not Simanim-MAM
+  differences) as "agree to disagree"". The whole of
+  [Avi's comment](https://github.com/bdenckla/MAM-basics/issues/405#issuecomment-8039198548)
+  is: "I think we should leave them as they are." So those 30 rows have the outcome “Agree to
+  Disagree” and a note that quotes the comment. The sidecar keeps its vocal shewa there, and
+  the rows still record Koren's resting shewa.

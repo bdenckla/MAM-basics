@@ -1433,7 +1433,7 @@ def darius_shewa(site):
     )
 
 
-def _barakh_shewa(site):
+def barakh_shewa(site):
     """The root kaf before the kaf of the masculine singular object suffix."""
     letters = _letters(site["word"])
     if site["mark"] != "shewa" or not re.fullmatch(r"ו?[איתנ]?ברכ(?:ך|כה)", letters):
@@ -1448,7 +1448,7 @@ def _barakh_shewa(site):
 def _atom_pattern(site):
     if darius_shewa(site):
         return "darius"
-    if _barakh_shewa(site):
+    if barakh_shewa(site):
         return "barakh"
     return ""
 

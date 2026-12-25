@@ -87,7 +87,7 @@
    "decision-320-4": "decisions 320-4 A and 320-3 A of 2026-12-20: a row that compares a qamats, at the letter before a site where the shewa is on the first of two identical letters; Codex found the edition's qamats, blind, on a tile of the atom in its check of qamats size, and the row's atom, scan and place are the site's row's, with its letter where the tile placed it (qamats-size-320-4/outcomes.json)",
    "ezra-4-15-analogue": "a shewa in one of the eight analogues of Ezra 4:15 (MAM-basics #398), checked on the scan outside the original population. Both qamats variants have resting shewa under the sidecar rules. The row shows the dalet variant (ezra-4-15-analogues/outcomes.json)"
   },
-  "notes": "the site's notes, or null if it has none. The notes on related sites and MAM's documentation notes come from qamats-variants-319/outcomes.json. The note on the retained difference at Ezra 5:8 comes from MAM-basics #400. The note on the retained differences on the resh of Darius comes from MAM-basics #406.",
+  "notes": "the site's notes, or null if it has none. The notes on related sites and MAM's documentation notes come from qamats-variants-319/outcomes.json. The note on the retained difference at Ezra 5:8 comes from MAM-basics #400. The note on the retained differences on the resh of Darius comes from MAM-basics #406, and the note on those on the first kaf in ברך from MAM-basics #405.",
   "doc_note": "MAM's documentation note at the row's atom, in Hebrew, as MAM's data has it now, where the thirteenth record (doc-notes-320-5/judgments.json) judges that it bears on the row's letter, on the shewa or the dagesh there, on the vowel before it or, at a row that compares a qamats, on that qamats; null at every other row, whether or not its atom has one. It is the note's visible text, one doc-part a line, separated by a newline, with each template in the note given as the text it shows",
   "weinberg_1968": "an annotation, in English, where Weinberg 1968 bears on the row's letter: Werner Weinberg, “The Qamāṣ Qāṭān Structures”, Journal of Biblical Literature 87 (1968), pp. 151–165, transcribed in MAM-private, masorah-books/books/weinberg1968/weinberg1968.md. It gives the article's places, each a section, an item of one or a note, on its printed page, and says in a few words what the article says there, by the fourteenth record (weinberg-1968-326/annotations.json); null at every other row, and at a row whose doc_note cites the article",
   "crop": "the crop of the scan beside the page, or null; at a site in Koren's marginal qere, a crop of the pointed qere; at a row whose qamats_pattern is follows or against, a crop whatever the outcome"
@@ -576,14 +576,16 @@
    "placement": "right",
    "sidecar_has": "vocal",
    "edition_has": "resting",
-   "outcome": "differs",
+   "outcome": "agree to disagree",
    "qamats_pattern": null,
    "undetermined_because": null,
    "incomparable_because": null,
    "differs_because": null,
    "flagged_by": null,
    "adjustment": null,
-   "notes": null,
+   "notes": [
+    "The sidecar retains the vocal shewa on the first kaf. Of Koren's 30 such differences in verbs of the root ברך, Avi Kadish wrote in MAM-basics #405: “I think we should leave them as they are.”"
+   ],
    "doc_note": null,
    "weinberg_1968": null,
    "crop": "img/kor-E00084-5.jpg"
@@ -1335,14 +1337,16 @@
    "placement": "right",
    "sidecar_has": "vocal",
    "edition_has": "resting",
-   "outcome": "differs",
+   "outcome": "agree to disagree",
    "qamats_pattern": null,
    "undetermined_because": null,
    "incomparable_because": null,
    "differs_because": null,
    "flagged_by": null,
    "adjustment": null,
-   "notes": null,
+   "notes": [
+    "The sidecar retains the vocal shewa on the first kaf. Of Koren's 30 such differences in verbs of the root ברך, Avi Kadish wrote in MAM-basics #405: “I think we should leave them as they are.”"
+   ],
    "doc_note": null,
    "weinberg_1968": null,
    "crop": "img/kor-E00165-4.jpg"
@@ -1764,14 +1768,16 @@
    "placement": "right",
    "sidecar_has": "vocal",
    "edition_has": "resting",
-   "outcome": "differs",
+   "outcome": "agree to disagree",
    "qamats_pattern": null,
    "undetermined_because": null,
    "incomparable_because": null,
    "differs_because": null,
    "flagged_by": null,
    "adjustment": null,
-   "notes": null,
+   "notes": [
+    "The sidecar retains the vocal shewa on the first kaf. Of Koren's 30 such differences in verbs of the root ברך, Avi Kadish wrote in MAM-basics #405: “I think we should leave them as they are.”"
+   ],
    "doc_note": null,
    "weinberg_1968": null,
    "crop": "img/kor-E00214-4.jpg"
@@ -1830,14 +1836,16 @@
    "placement": "right",
    "sidecar_has": "vocal",
    "edition_has": "resting",
-   "outcome": "differs",
+   "outcome": "agree to disagree",
    "qamats_pattern": null,
    "undetermined_because": null,
    "incomparable_because": null,
    "differs_because": null,
    "flagged_by": null,
    "adjustment": null,
-   "notes": null,
+   "notes": [
+    "The sidecar retains the vocal shewa on the first kaf. Of Koren's 30 such differences in verbs of the root ברך, Avi Kadish wrote in MAM-basics #405: “I think we should leave them as they are.”"
+   ],
    "doc_note": null,
    "weinberg_1968": null,
    "crop": "img/kor-E00216-5.jpg"
@@ -1863,14 +1871,16 @@
    "placement": "right",
    "sidecar_has": "vocal",
    "edition_has": "resting",
-   "outcome": "differs",
+   "outcome": "agree to disagree",
    "qamats_pattern": null,
    "undetermined_because": null,
    "incomparable_because": null,
    "differs_because": null,
    "flagged_by": null,
    "adjustment": null,
-   "notes": null,
+   "notes": [
+    "The sidecar retains the vocal shewa on the first kaf. Of Koren's 30 such differences in verbs of the root ברך, Avi Kadish wrote in MAM-basics #405: “I think we should leave them as they are.”"
+   ],
    "doc_note": null,
    "weinberg_1968": null,
    "crop": "img/kor-E00218-4.jpg"
@@ -2028,14 +2038,16 @@
    "placement": "right",
    "sidecar_has": "vocal",
    "edition_has": "resting",
-   "outcome": "differs",
+   "outcome": "agree to disagree",
    "qamats_pattern": null,
    "undetermined_because": null,
    "incomparable_because": null,
    "differs_because": null,
    "flagged_by": null,
    "adjustment": null,
-   "notes": null,
+   "notes": [
+    "The sidecar retains the vocal shewa on the first kaf. Of Koren's 30 such differences in verbs of the root ברך, Avi Kadish wrote in MAM-basics #405: “I think we should leave them as they are.”"
+   ],
    "doc_note": null,
    "weinberg_1968": null,
    "crop": "img/kor-E00224-4.jpg"
@@ -10155,14 +10167,16 @@
    "placement": "right",
    "sidecar_has": "vocal",
    "edition_has": "resting",
-   "outcome": "differs",
+   "outcome": "agree to disagree",
    "qamats_pattern": null,
    "undetermined_because": null,
    "incomparable_because": null,
    "differs_because": null,
    "flagged_by": null,
    "adjustment": null,
-   "notes": null,
+   "notes": [
+    "The sidecar retains the vocal shewa on the first kaf. Of Koren's 30 such differences in verbs of the root ברך, Avi Kadish wrote in MAM-basics #405: “I think we should leave them as they are.”"
+   ],
    "doc_note": null,
    "weinberg_1968": null,
    "crop": "img/kor-E01163-4.jpg"
@@ -12069,14 +12083,16 @@
    "placement": "right",
    "sidecar_has": "vocal",
    "edition_has": "resting",
-   "outcome": "differs",
+   "outcome": "agree to disagree",
    "qamats_pattern": null,
    "undetermined_because": null,
    "incomparable_because": null,
    "differs_because": null,
    "flagged_by": null,
    "adjustment": null,
-   "notes": null,
+   "notes": [
+    "The sidecar retains the vocal shewa on the first kaf. Of Koren's 30 such differences in verbs of the root ברך, Avi Kadish wrote in MAM-basics #405: “I think we should leave them as they are.”"
+   ],
    "doc_note": null,
    "weinberg_1968": null,
    "crop": "img/kor-E01476-3.jpg"
@@ -12663,14 +12679,16 @@
    "placement": "right",
    "sidecar_has": "vocal",
    "edition_has": "resting",
-   "outcome": "differs",
+   "outcome": "agree to disagree",
    "qamats_pattern": null,
    "undetermined_because": null,
    "incomparable_because": null,
    "differs_because": null,
    "flagged_by": null,
    "adjustment": null,
-   "notes": null,
+   "notes": [
+    "The sidecar retains the vocal shewa on the first kaf. Of Koren's 30 such differences in verbs of the root ברך, Avi Kadish wrote in MAM-basics #405: “I think we should leave them as they are.”"
+   ],
    "doc_note": null,
    "weinberg_1968": null,
    "crop": "img/kor-E01571-4.jpg"
@@ -13026,14 +13044,16 @@
    "placement": "right",
    "sidecar_has": "vocal",
    "edition_has": "resting",
-   "outcome": "differs",
+   "outcome": "agree to disagree",
    "qamats_pattern": null,
    "undetermined_because": null,
    "incomparable_because": null,
    "differs_because": null,
    "flagged_by": null,
    "adjustment": null,
-   "notes": null,
+   "notes": [
+    "The sidecar retains the vocal shewa on the first kaf. Of Koren's 30 such differences in verbs of the root ברך, Avi Kadish wrote in MAM-basics #405: “I think we should leave them as they are.”"
+   ],
    "doc_note": null,
    "weinberg_1968": null,
    "crop": "img/kor-E01637-3.jpg"
@@ -13620,14 +13640,16 @@
    "placement": "right",
    "sidecar_has": "vocal",
    "edition_has": "resting",
-   "outcome": "differs",
+   "outcome": "agree to disagree",
    "qamats_pattern": null,
    "undetermined_because": null,
    "incomparable_because": null,
    "differs_because": null,
    "flagged_by": null,
    "adjustment": null,
-   "notes": null,
+   "notes": [
+    "The sidecar retains the vocal shewa on the first kaf. Of Koren's 30 such differences in verbs of the root ברך, Avi Kadish wrote in MAM-basics #405: “I think we should leave them as they are.”"
+   ],
    "doc_note": null,
    "weinberg_1968": null,
    "crop": "img/kor-E01687-4.jpg"
@@ -13653,14 +13675,16 @@
    "placement": "right",
    "sidecar_has": "vocal",
    "edition_has": "resting",
-   "outcome": "differs",
+   "outcome": "agree to disagree",
    "qamats_pattern": null,
    "undetermined_because": null,
    "incomparable_because": null,
    "differs_because": null,
    "flagged_by": null,
    "adjustment": null,
-   "notes": null,
+   "notes": [
+    "The sidecar retains the vocal shewa on the first kaf. Of Koren's 30 such differences in verbs of the root ברך, Avi Kadish wrote in MAM-basics #405: “I think we should leave them as they are.”"
+   ],
    "doc_note": null,
    "weinberg_1968": null,
    "crop": "img/kor-E01693-4.jpg"
@@ -13686,14 +13710,16 @@
    "placement": "right",
    "sidecar_has": "vocal",
    "edition_has": "resting",
-   "outcome": "differs",
+   "outcome": "agree to disagree",
    "qamats_pattern": null,
    "undetermined_because": null,
    "incomparable_because": null,
    "differs_because": null,
    "flagged_by": null,
    "adjustment": null,
-   "notes": null,
+   "notes": [
+    "The sidecar retains the vocal shewa on the first kaf. Of Koren's 30 such differences in verbs of the root ברך, Avi Kadish wrote in MAM-basics #405: “I think we should leave them as they are.”"
+   ],
    "doc_note": null,
    "weinberg_1968": null,
    "crop": "img/kor-E01696-4.jpg"
@@ -13719,14 +13745,16 @@
    "placement": "right",
    "sidecar_has": "vocal",
    "edition_has": "resting",
-   "outcome": "differs",
+   "outcome": "agree to disagree",
    "qamats_pattern": null,
    "undetermined_because": null,
    "incomparable_because": null,
    "differs_because": null,
    "flagged_by": null,
    "adjustment": null,
-   "notes": null,
+   "notes": [
+    "The sidecar retains the vocal shewa on the first kaf. Of Koren's 30 such differences in verbs of the root ברך, Avi Kadish wrote in MAM-basics #405: “I think we should leave them as they are.”"
+   ],
    "doc_note": null,
    "weinberg_1968": null,
    "crop": "img/kor-E01698-3.jpg"
@@ -13752,14 +13780,16 @@
    "placement": "right",
    "sidecar_has": "vocal",
    "edition_has": "resting",
-   "outcome": "differs",
+   "outcome": "agree to disagree",
    "qamats_pattern": null,
    "undetermined_because": null,
    "incomparable_because": null,
    "differs_because": null,
    "flagged_by": null,
    "adjustment": null,
-   "notes": null,
+   "notes": [
+    "The sidecar retains the vocal shewa on the first kaf. Of Koren's 30 such differences in verbs of the root ברך, Avi Kadish wrote in MAM-basics #405: “I think we should leave them as they are.”"
+   ],
    "doc_note": null,
    "weinberg_1968": null,
    "crop": "img/kor-E01706-4.jpg"
@@ -13785,14 +13815,16 @@
    "placement": "right",
    "sidecar_has": "vocal",
    "edition_has": "resting",
-   "outcome": "differs",
+   "outcome": "agree to disagree",
    "qamats_pattern": null,
    "undetermined_because": null,
    "incomparable_because": null,
    "differs_because": null,
    "flagged_by": null,
    "adjustment": null,
-   "notes": null,
+   "notes": [
+    "The sidecar retains the vocal shewa on the first kaf. Of Koren's 30 such differences in verbs of the root ברך, Avi Kadish wrote in MAM-basics #405: “I think we should leave them as they are.”"
+   ],
    "doc_note": null,
    "weinberg_1968": null,
    "crop": "img/kor-E01712-3.jpg"
@@ -13818,14 +13850,16 @@
    "placement": "right",
    "sidecar_has": "vocal",
    "edition_has": "resting",
-   "outcome": "differs",
+   "outcome": "agree to disagree",
    "qamats_pattern": null,
    "undetermined_because": null,
    "incomparable_because": null,
    "differs_because": null,
    "flagged_by": null,
    "adjustment": null,
-   "notes": null,
+   "notes": [
+    "The sidecar retains the vocal shewa on the first kaf. Of Koren's 30 such differences in verbs of the root ברך, Avi Kadish wrote in MAM-basics #405: “I think we should leave them as they are.”"
+   ],
    "doc_note": null,
    "weinberg_1968": null,
    "crop": "img/kor-E01718-4.jpg"
@@ -13983,14 +14017,16 @@
    "placement": "right",
    "sidecar_has": "vocal",
    "edition_has": "resting",
-   "outcome": "differs",
+   "outcome": "agree to disagree",
    "qamats_pattern": null,
    "undetermined_because": null,
    "incomparable_because": null,
    "differs_because": null,
    "flagged_by": null,
    "adjustment": null,
-   "notes": null,
+   "notes": [
+    "The sidecar retains the vocal shewa on the first kaf. Of Koren's 30 such differences in verbs of the root ברך, Avi Kadish wrote in MAM-basics #405: “I think we should leave them as they are.”"
+   ],
    "doc_note": null,
    "weinberg_1968": null,
    "crop": "img/kor-E01729-4.jpg"
@@ -14016,14 +14052,16 @@
    "placement": "right",
    "sidecar_has": "vocal",
    "edition_has": "resting",
-   "outcome": "differs",
+   "outcome": "agree to disagree",
    "qamats_pattern": null,
    "undetermined_because": null,
    "incomparable_because": null,
    "differs_because": null,
    "flagged_by": null,
    "adjustment": null,
-   "notes": null,
+   "notes": [
+    "The sidecar retains the vocal shewa on the first kaf. Of Koren's 30 such differences in verbs of the root ברך, Avi Kadish wrote in MAM-basics #405: “I think we should leave them as they are.”"
+   ],
    "doc_note": null,
    "weinberg_1968": null,
    "crop": "img/kor-E01730-4.jpg"
@@ -14412,14 +14450,16 @@
    "placement": "right",
    "sidecar_has": "vocal",
    "edition_has": "resting",
-   "outcome": "differs",
+   "outcome": "agree to disagree",
    "qamats_pattern": null,
    "undetermined_because": null,
    "incomparable_because": null,
    "differs_because": null,
    "flagged_by": null,
    "adjustment": null,
-   "notes": null,
+   "notes": [
+    "The sidecar retains the vocal shewa on the first kaf. Of Koren's 30 such differences in verbs of the root ברך, Avi Kadish wrote in MAM-basics #405: “I think we should leave them as they are.”"
+   ],
    "doc_note": null,
    "weinberg_1968": null,
    "crop": "img/kor-E01816-4.jpg"
@@ -14544,14 +14584,16 @@
    "placement": "right",
    "sidecar_has": "vocal",
    "edition_has": "resting",
-   "outcome": "differs",
+   "outcome": "agree to disagree",
    "qamats_pattern": null,
    "undetermined_because": null,
    "incomparable_because": null,
    "differs_because": null,
    "flagged_by": null,
    "adjustment": null,
-   "notes": null,
+   "notes": [
+    "The sidecar retains the vocal shewa on the first kaf. Of Koren's 30 such differences in verbs of the root ברך, Avi Kadish wrote in MAM-basics #405: “I think we should leave them as they are.”"
+   ],
    "doc_note": null,
    "weinberg_1968": null,
    "crop": "img/kor-E01828-4.jpg"
@@ -14643,14 +14685,16 @@
    "placement": "right",
    "sidecar_has": "vocal",
    "edition_has": "resting",
-   "outcome": "differs",
+   "outcome": "agree to disagree",
    "qamats_pattern": null,
    "undetermined_because": null,
    "incomparable_because": null,
    "differs_because": null,
    "flagged_by": null,
    "adjustment": null,
-   "notes": null,
+   "notes": [
+    "The sidecar retains the vocal shewa on the first kaf. Of Koren's 30 such differences in verbs of the root ברך, Avi Kadish wrote in MAM-basics #405: “I think we should leave them as they are.”"
+   ],
    "doc_note": null,
    "weinberg_1968": null,
    "crop": "img/kor-E01867-4.jpg"
@@ -15006,14 +15050,16 @@
    "placement": "right",
    "sidecar_has": "vocal",
    "edition_has": "resting",
-   "outcome": "differs",
+   "outcome": "agree to disagree",
    "qamats_pattern": null,
    "undetermined_because": null,
    "incomparable_because": null,
    "differs_because": null,
    "flagged_by": null,
    "adjustment": null,
-   "notes": null,
+   "notes": [
+    "The sidecar retains the vocal shewa on the first kaf. Of Koren's 30 such differences in verbs of the root ברך, Avi Kadish wrote in MAM-basics #405: “I think we should leave them as they are.”"
+   ],
    "doc_note": null,
    "weinberg_1968": null,
    "crop": "img/kor-E01940-4.jpg"
@@ -21597,14 +21643,16 @@
    "placement": "right",
    "sidecar_has": "vocal",
    "edition_has": "resting",
-   "outcome": "differs",
+   "outcome": "agree to disagree",
    "qamats_pattern": null,
    "undetermined_because": null,
    "incomparable_because": null,
    "differs_because": null,
    "flagged_by": null,
    "adjustment": null,
-   "notes": null,
+   "notes": [
+    "The sidecar retains the vocal shewa on the first kaf. Of Koren's 30 such differences in verbs of the root ברך, Avi Kadish wrote in MAM-basics #405: “I think we should leave them as they are.”"
+   ],
    "doc_note": null,
    "weinberg_1968": null,
    "crop": "img/kor-E03516-4.jpg"
@@ -27416,14 +27464,16 @@
    "placement": "right",
    "sidecar_has": "vocal",
    "edition_has": "resting",
-   "outcome": "differs",
+   "outcome": "agree to disagree",
    "qamats_pattern": null,
    "undetermined_because": null,
    "incomparable_because": null,
    "differs_because": null,
    "flagged_by": null,
    "adjustment": null,
-   "notes": null,
+   "notes": [
+    "The sidecar retains the vocal shewa on the first kaf. Of Koren's 30 such differences in verbs of the root ברך, Avi Kadish wrote in MAM-basics #405: “I think we should leave them as they are.”"
+   ],
    "doc_note": null,
    "weinberg_1968": null,
    "crop": "img/kor-E04851-4.jpg"
@@ -34548,14 +34598,16 @@
    "placement": "right",
    "sidecar_has": "vocal",
    "edition_has": "resting",
-   "outcome": "differs",
+   "outcome": "agree to disagree",
    "qamats_pattern": null,
    "undetermined_because": null,
    "incomparable_because": null,
    "differs_because": null,
    "flagged_by": null,
    "adjustment": null,
-   "notes": null,
+   "notes": [
+    "The sidecar retains the vocal shewa on the first kaf. Of Koren's 30 such differences in verbs of the root ברך, Avi Kadish wrote in MAM-basics #405: “I think we should leave them as they are.”"
+   ],
    "doc_note": null,
    "weinberg_1968": null,
    "crop": "img/kor-E06660-3.jpg"
@@ -35208,14 +35260,16 @@
    "placement": "right",
    "sidecar_has": "vocal",
    "edition_has": "resting",
-   "outcome": "differs",
+   "outcome": "agree to disagree",
    "qamats_pattern": null,
    "undetermined_because": null,
    "incomparable_because": null,
    "differs_because": null,
    "flagged_by": null,
    "adjustment": null,
-   "notes": null,
+   "notes": [
+    "The sidecar retains the vocal shewa on the first kaf. Of Koren's 30 such differences in verbs of the root ברך, Avi Kadish wrote in MAM-basics #405: “I think we should leave them as they are.”"
+   ],
    "doc_note": null,
    "weinberg_1968": null,
    "crop": "img/kor-E06742-4.jpg"
@@ -39540,14 +39594,16 @@
    "placement": "right",
    "sidecar_has": "vocal",
    "edition_has": "resting",
-   "outcome": "differs",
+   "outcome": "agree to disagree",
    "qamats_pattern": null,
    "undetermined_because": null,
    "incomparable_because": null,
    "differs_because": null,
    "flagged_by": null,
    "adjustment": null,
-   "notes": null,
+   "notes": [
+    "The sidecar retains the vocal shewa on the first kaf. Of Koren's 30 such differences in verbs of the root ברך, Avi Kadish wrote in MAM-basics #405: “I think we should leave them as they are.”"
+   ],
    "doc_note": null,
    "weinberg_1968": null,
    "crop": "img/kor-E07249-4.jpg"
@@ -39606,14 +39662,16 @@
    "placement": "right",
    "sidecar_has": "vocal",
    "edition_has": "resting",
-   "outcome": "differs",
+   "outcome": "agree to disagree",
    "qamats_pattern": null,
    "undetermined_because": null,
    "incomparable_because": null,
    "differs_because": null,
    "flagged_by": null,
    "adjustment": null,
-   "notes": null,
+   "notes": [
+    "The sidecar retains the vocal shewa on the first kaf. Of Koren's 30 such differences in verbs of the root ברך, Avi Kadish wrote in MAM-basics #405: “I think we should leave them as they are.”"
+   ],
    "doc_note": null,
    "weinberg_1968": null,
    "crop": "img/kor-E07272-4.jpg"
@@ -42411,14 +42469,16 @@
    "placement": "right",
    "sidecar_has": "vocal",
    "edition_has": "resting",
-   "outcome": "differs",
+   "outcome": "agree to disagree",
    "qamats_pattern": null,
    "undetermined_because": null,
    "incomparable_because": null,
    "differs_because": null,
    "flagged_by": null,
    "adjustment": null,
-   "notes": null,
+   "notes": [
+    "The sidecar retains the vocal shewa on the first kaf. Of Koren's 30 such differences in verbs of the root ברך, Avi Kadish wrote in MAM-basics #405: “I think we should leave them as they are.”"
+   ],
    "doc_note": null,
    "weinberg_1968": null,
    "crop": "img/kor-E07927-4.jpg"

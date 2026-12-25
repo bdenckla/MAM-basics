@@ -270,9 +270,9 @@ NO_CROP = (AGREES_SAME, AGREES)
 # The groups of sites where the sidecar deliberately retains a vocal shewa against an
 # edition's resting one: the issue that settled the group, the edition, the page's predicate
 # for its Pattern menu's group, the compared letter, how many sites the issue asks about,
-# and the note that gives the reason at each.  The note of #406 quotes the whole of Avi
-# Kadish's comment there, since a paraphrase could say more than the comment does, above
-# all of the automation error, at which Avi only guesses.
+# and the note that gives the reason at each.  Each note quotes the whole of Avi Kadish's
+# comment on the issue, since a paraphrase could say more than the comment does, above all,
+# in #406, of the automation error, at which Avi only guesses.
 RETAINED = (
     (
         "MAM-basics #406",
@@ -285,6 +285,16 @@ RETAINED = (
         " my edition of Simanim (which was printed in 2005). Maybe some kind of automation"
         " error crept into Simanim for this word. According to their own rules, it should"
         " be שווא נע.”",
+    ),
+    (
+        "MAM-basics #405",
+        "koren",
+        page.barakh_shewa,
+        "kaf",
+        30,
+        "The sidecar retains the vocal shewa on the first kaf. Of Koren's 30 such"
+        " differences in verbs of the root ברך, Avi Kadish wrote in MAM-basics #405: “I"
+        " think we should leave them as they are.”",
     ),
 )
 
@@ -2111,10 +2121,11 @@ def _annotate_ezra_5_8(rows_by_key):
 def _annotate_retained(rows_by_key):
     """Classify each group of differences in RETAINED as retained, with its note.
 
-    On 2026-12-25 Ben asked for the group of MAM-basics #406 to be marked so, after Avi
-    Kadish's comment there (sheva-dagesh-editions/README.md quotes both).  An issue asks
-    about a known number of differences, so another number of sites raises, and so does a
-    site that is no plain difference between a vocal shewa and a resting one.
+    On 2026-12-25 Ben asked for the groups of MAM-basics #406 and #405 to be marked so,
+    after Avi Kadish's comment on each issue (sheva-dagesh-editions/README.md quotes Ben's
+    words and the comments).  An issue asks about a known number of differences, so another
+    number of sites raises, and so does a site that is no plain difference between a vocal
+    shewa and a resting one.
     """
     for record, edition, picks, letter, count, note in RETAINED:
         rows = [
@@ -3502,7 +3513,8 @@ VOCABULARY = {
         "the site's notes, or null if it has none. The notes on related sites and MAM's"
         " documentation notes come from qamats-variants-319/outcomes.json. The note on"
         " the retained difference at Ezra 5:8 comes from MAM-basics #400. The note on the"
-        " retained differences on the resh of Darius comes from MAM-basics #406."
+        " retained differences on the resh of Darius comes from MAM-basics #406, and the"
+        " note on those on the first kaf in ברך from MAM-basics #405."
     ),
     "doc_note": (
         "MAM's documentation note at the row's atom, in Hebrew, as MAM's data has it now,"
