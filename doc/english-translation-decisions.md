@@ -124,7 +124,8 @@ So "word" is the usual English, even where an atom of a maqaf compound is meant,
 word with a conjunctive". This is an exception, for this translation only, to the `hebrew-prose` skill's
 rule to name the unit. Write "chanted word" only where "word" would point the reader at the wrong one.
 Chapter 4 has two such places, both in its list of Ecclesiastes: 2:1, where the second chanted word of
-לכה־נא אנסכה is the third atom, and 4:8, where the first chanted word is the whole of גם־זה.
+לכה־נא אנסכה is the third atom, and 4:8, where the first chanted word is the whole of גם־זה. The doc-notes
+at the same two verses speak of the same words, so their English has "chanted word" too.
 
 **תיבה מורכבת is "a compound word".** Ben:
 
