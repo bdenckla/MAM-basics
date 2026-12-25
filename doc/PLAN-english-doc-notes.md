@@ -427,9 +427,9 @@ the twelve other doc-parts whose sigla nobody had explained then got their Engli
 
 - [sigil-decoding.md](sigil-decoding.md) has what each siglum means, and `py/mam_intro/sigla.py` its
   hover.
-- Three were slips: לו at Genesis 43:28, ל-ה at Exodus 8:21 and ל2 at Leviticus 27:28. Avi has corrected
-  the first and the third on Wikisource. The English has the right siglum, with a hover that says what
-  the Hebrew has, until a refresh brings the correction in and the doc-part falls behind.
+- Three were slips: לו at Genesis 43:28, ל-ה at Exodus 8:21 and ל2 at Leviticus 27:28. All three are
+  corrected on Wikisource, as the live pages showed on 2026-12-25. The English has the right siglum, with a
+  hover that says what the Hebrew has, until a refresh brings the correction in and the doc-part falls behind.
 - Hebrew Wikisource's page of the notes on Leviticus 27 shows that Avi changed the next doc-part of 27:28
   too, from ל1 to ל-מ in two places. Its English was corrected in the same way.
 - The ל-מקליד of Ezra 4:9 has the English that Avi confirmed for Genesis 17:20. MAM-basics#418 asks

@@ -130,7 +130,7 @@
         {"cv": "8:15", "he": "הערת ברויאר", "en": "Breuer’s note"},
         {"cv": "8:21", "he": "=ק3,ו,ל-מ?; וראו רשימת ברויאר ב\"ספיקות שאין להם הכרע\", הערה 8 ובספר טעמי המקרא פרק ח (וכן בקורן ומג״ה).", "en": "MAM = {ק3}, {ו}, {ל-מ?}; see Breuer’s list in “Doubts That Cannot Be Resolved”, note 8, and the book ''Taʿamei ha-Miqra'', chapter 8 (and so in Koren and in {מג״ה})."},
         {"cv": "8:21", "he": "ל=לֵֽאלֹהֵיכֶ֖ם (!) בגעיה ימנית באות הראשונה (וכן אצל ברויאר).", "en": "{ל} = לֵֽאלֹהֵיכֶ֖ם ({!}) with a $gaya on the right under the first letter (and so in Breuer)."},
-        {"cv": "8:21", "he": "ל1,ב,ש,ש1,ל-ה?=לֵאלֹהֵיכֶ֖ם (אין געיה).", "en": "{ל1}, {ב}, {ש}, {ש1}, {{corrected|{ל-מ?}|ל-ה?|The Hebrew has ל-ה, a typing mistake for ל-מ.}} = לֵאלֹהֵיכֶ֖ם (no $gaya)."},
+        {"cv": "8:21", "he": "ל1,ב,ש,ש1,ל-ה?=לֵאלֹהֵיכֶ֖ם (אין געיה).", "en": "{ל1}, {ב}, {ש}, {ש1}, {{corrected|{ל-מ?}|ל-ה?|The Hebrew has ל-ה, a typing mistake for ל-מ that Hebrew Wikisource has since corrected.}} = לֵאלֹהֵיכֶ֖ם (no $gaya)."},
         {"cv": "9:11", "he": "=ל1,ב,ש,ש1,ק3,ו ובדפוסים", "en": "MAM = {ל1}, {ב}, {ש}, {ש1}, {ק3}, {ו} and the printed tradition"},
         {"cv": "9:11", "he": "ל!=בַּֽחֲרְטֻמִּ֖ם (בגעיה ימנית ובנקודות של חטף באות חי״ת)", "en": "{ל!} = בַּֽחֲרְטֻמִּ֖ם (with a $gaya on the right, and with the dots of a $xataf under the letter {h:ח})"},
         {"cv": "9:11", "he": "הערות ברויאר ודותן", "en": "The notes of Breuer and Dotan"},

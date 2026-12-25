@@ -259,18 +259,20 @@ the ב2 row is a decoder for older text only, as the rows for ממ and מ"מ are
 | תאג' חבשוש | The Ḥabshush Taj — National Library of Israel Ms Heb. 5840=34, Torah with Haftarot and Targum, written by David ben Benaya ben Saadia ben Zechariah the scribe, 1485 | Confirmed | Wikisource | A manuscript Taj, as against the printed one in the row below. |
 | תאג' דפוס ראשון | The first printed Taj — *Keter Torah*, Jerusalem 1894–1901, Torah with Targum and Tafsir in the Yemenite tradition, set from manuscripts | Confirmed | Wikisource | The appendix attaches a caveat that a translation should not drop: the Targum and Tafsir there are generally accurate, but in the Torah text itself the attempt to conform it to the Yemenite version left the standard printed text standing in many places, so where a manuscript Taj differs the manuscript is to be preferred and this printing is a first attempt only. Genesis 40:17 is a note where both Tajes are cited and they disagree. |
 | או"א(97) | List 97 of *Okhlah we-Okhlah* (אכלה ואכלה), the collection of masoretic lists | Confirmed | #416 (Avi Kadish, 2026-12-24) | Only at 2 Samuel 8:3. |
+| ב"א-ב"נ | Ben Asher and Ben Naphtali, who agree there: it follows הסכמת, "the agreement of" | Confirmed | #416 (Avi Kadish, 2026-12-24) | Avi confirmed it for Genesis 45:14. Ezekiel 19:9 has it too, in the same phrase. `ב"נ` alone is Ben Naphtali, as the note at Exodus 7:13 shows: it writes בן נפתלי in full and refers to 9:35, whose note has `ב"נ`. |
 | המקליד | Westminster / UXLC transcript of Leningrad | Confirmed | Accordance header | Often better translated as transcript or transcriber depending on sentence role. |
 
 ### Sigla that are slips
 
-Three sigla in the doc-notes are slips, as Avi Kadish said on #416 on 2026-12-24. MAM's text in this
-repository keeps a slip until a refresh from Hebrew Wikisource brings in his correction.
+Three sigla in the doc-notes are slips, as Avi Kadish said on #416 on 2026-12-24. All three are corrected
+on Hebrew Wikisource, as the live pages showed on 2026-12-25. MAM's text in this repository keeps a slip
+until a refresh from Hebrew Wikisource brings in the correction.
 
 | Where | The note has | It means | On Hebrew Wikisource |
 |---|---|---|---|
-| Genesis 43:28 | `לו`, in `ל,לו,ק3` | ל1 | Corrected, as he says |
-| Exodus 8:21 | `ל-ה` | ל-מ, the Lehmann manuscript: he says that both are possible ways to refer to it | He does not say that he has corrected it |
-| Leviticus 27:28 | `ל2`, in `=ל2,ש` | ל1 | Corrected. The page of the chapter's notes, looked at that day, has `=ל1,ש` there, and `ל-מ` in the two places of the next doc-part that had `ל1` |
+| Genesis 43:28 | `לו`, in `ל,לו,ק3` | ל1 | Corrected: revision 3110544 has `ל,ל1,ק3` |
+| Exodus 8:21 | `ל-ה`, in `ל1,ב,ש,ש1,ל-ה?` | ל-מ, the Lehmann manuscript. Avi says that both are possible ways to refer to it | Corrected: revision 3110546 has `ל-מ?` |
+| Leviticus 27:28 | `ל2`, in `=ל2,ש` | ל1 | Corrected: revision 3110570 has `=ל1,ב,ש,ש1,ק3,ו` there, and `ל-מ` in the two places of the next doc-part that had `ל1` |
 
 One siglum is still unexplained: `ט`, twice at Exodus 36:21, which #418 asks about.
 
@@ -328,9 +330,10 @@ cite the Accordance header pattern and the translation code alongside the corpus
 | תיקון | the text as it stands after a correction | Confirmed | #416 (Avi Kadish, 2026-12-24) | On: א (1), at 2 Chronicles 28:18, whose note describes the correction. |
 | מערבאי | what the source's masorah says of the Westerners | Confirmed | #416 (Avi Kadish, 2026-12-24) | On: ל (1), at Ecclesiastes 6:10. |
 | מדנחאי | what the source's masorah says of the Easterners | Confirmed | #416 (Avi Kadish, 2026-12-24) | On: ל (1), at Ecclesiastes 6:10. |
+| ניקוד | the source's points, as against its letters | Confirmed | #416 (Avi Kadish, 2026-12-24) | On: קורן (1), at Daniel 6:20. Avi says that the note is mainly about a small letter and a large one, and that this doc-part is about a dagesh that Koren lacks. |
 
-The last four rows were added on 2026-12-24. What this section says of eleven qualifiers, and its
-counts, are of the rows before them.
+The last five rows were added after Avi's answers on #416. What this section says of eleven
+qualifiers, and its counts, are of the rows before them.
 
 Counts were measured on 2026-08-26 against MAM-parsed `be359a0`; see "Re-deriving these counts"
 below for the method, and for the trap that otherwise returns zero for every one of them. The
@@ -372,7 +375,7 @@ Six things about the attachment, none of which the pair-per-row table could stat
 
 1. **The qualifier goes on either side, and which side is a property of the qualifier.**
    `מ"ק`, `מ"ג`, `מ"ס`, `מסורת`, `מסורות`, `קונטרסי` and `שיטת` lead; `כתיב`, `קרי`, `גדולות`
-   and `קטנות` follow, and so do `מקליד`, `תיקון`, `מערבאי` and `מדנחאי`. The only crossings measured are the two `א-מ"ק` sites, Jeremiah 14:14 and
+   and `קטנות` follow, and so do `מקליד`, `תיקון`, `מערבאי`, `מדנחאי` and `ניקוד`. The only crossings measured are the two `א-מ"ק` sites, Jeremiah 14:14 and
    Proverbs 21:29, against 22 of `מ"ק-א` (21 bare and one behind a ל prefix). Both of the two
    gloss a qere — `א-מ"ק=ואליל ותרמית קרי`
    — and nothing in the evidence distinguishes them in meaning from the majority order, so treat
