@@ -2098,6 +2098,51 @@ infrastructure has changed enough to make them misleading examples:
   `.novc/mam-ws-bot-intro-runs/20261223-092013-746104-0500/`, dry run
   `.novc/mam-ws-bot-intro-runs/20261223-091514-525104-0500/`.
 
+## 2026-12-24 — Two typing slips in doc-notes: Deuteronomy 14:21 and Lamentations 4:16
+
+- **Purpose:** Correct one character in the second clause of each of two notes.
+  1. **Deuteronomy 14:21.** The clause quotes the printed tradition and Koren, which have a maqaf after
+     לא. In that quotation the lamed of לא had two ḥolam points in a row, and the edit deletes the second.
+     [MAM-basics issue 217](https://github.com/bdenckla/MAM-basics/issues/217) traces the slip to revision
+     655688, of 2015-10-19. MAM's text of the verse does not have it.
+  2. **Lamentations 4:16.** The clause begins with the sigla of two ketivs, Sassoon 1053's and Cambridge
+     Add. 1753's. The first was ש1=כתיב, and the edit gives it a hyphen for the equals sign, as the
+     second, ק-מ-כתיב, has.
+- **Checked first:** issue 217 wanted a look at Koren before the first edit. A scan of Koren's printed page
+  295 has one ḥolam point on the lamed of לא, a maqaf after לא, and the meteg under the tav of the next
+  atom, as the corrected clause has.
+- **Authorization:** issue 217 had advised against using the bot, since the pages are Avi's edition. On
+  2026-12-24 Ben had that advice before him on a decision page, with the Koren crop, both edits, both
+  summaries, and the options of asking Avi first and of leaving both slips. He chose both edits now, and a
+  comment on issue 217 after them: "1A 2A". A Claude Code session wrote the files and ran them that evening.
+- **Saving runs:** Deuteronomy 14, revision [2987753 → 3110650](https://he.wikisource.org/w/index.php?title=%D7%93%D7%91%D7%A8%D7%99%D7%9D%20%D7%99%D7%93%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3110650&oldid=2987753), and Lamentations 4,
+  revision [3101000 → 3110651](https://he.wikisource.org/w/index.php?title=%D7%90%D7%99%D7%9B%D7%94%20%D7%93%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3110651&oldid=3101000), at 22:29 New York time.
+- **Safety rule:** a script cut each `old` from the mirror, and each occurs exactly once in its chapter. Each
+  `--no-save` dry run listed exactly its own chapter, and its page equalled the mirror with the replacement
+  applied, code point for code point, differing from it on the verse's line by the one character. Each saving
+  run's page equals its dry run's. The two live pages, downloaded into a scratch copy of the repository
+  after the saves, equal the saving runs' pages.
+- **No post-run download:** both runs had `--no-post-download`, since a refresh was not part of the task. So
+  `in/mam-ws/` and what is made from it keep both slips until the next refresh. Both entries
+  of `in/doc-notes-en/` fall behind then: the English of Deuteronomy 14:21 copies the doubled point, and
+  the English of Lamentations 4:16 already has the hyphen, as a marked correction that can then go.
+- **Near-Aleppo:** the record of Deuteronomy 14:21 in `in/near-aleppo/doc-note-review.json` quotes the
+  clause in three places, for that refresh to carry along.
+- **Left as they are:** `doc/intro-doc-audit/notes.json`, a record pinned to its source commit, which quotes
+  the clause of Deuteronomy 14:21 with both points; and issue 217's other question, the note on Proverbs
+  2:11, which is Avi's to decide.
+- **One-shot:** confirmed 2026-12-24, immediately after the saves: a `--no-save` re-run of each raised
+  "Expected 1 occurrence".
+- **Edit level:** Raw page text string replacement, chapter-targeted.
+- **JSON files:** `in/mam-ws-bot-edits/note-deuteronomy-14-21-doubled-xolam.json` and
+  `in/mam-ws-bot-edits/note-lamentations-4-16-siglum-hyphen.json`, each with its `.chapters.json` selector;
+  run artifacts `.novc/mam-ws-bot-real-runs/20261224-222929-666074-0500/` and
+  `.novc/mam-ws-bot-real-runs/20261224-222942-849272-0500/`, dry runs
+  `.novc/mam-ws-bot-real-runs/20261224-222859-711961-0500/` and
+  `.novc/mam-ws-bot-real-runs/20261224-222903-727830-0500/`, and the one-shot re-runs
+  `.novc/mam-ws-bot-real-runs/20261224-223028-527518-0500/` and
+  `.novc/mam-ws-bot-real-runs/20261224-223031-880642-0500/`.
+
 ## How to look up the original code
 
 All old versions live in the predecessor repo, `bdenckla/trope`. No forest keeps a clone of it

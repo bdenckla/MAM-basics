@@ -1,0 +1,14 @@
+{
+  "summary": "Deut 14:21 doc-note: delete the second of two ḥolam points typed on one lamed, in the words quoted from the printed tradition and Koren",
+  "edit-kind": "explicit-replacement",
+  "edits": {
+    "Deuter": [
+      {
+        "ch": "יד",
+        "old": "דפוסים וקורן=<לֹֹא־",
+        "new": "דפוסים וקורן=<לֹא־",
+        "comment": "Deuteronomy 14:21: the doc-note's second clause quotes the printed tradition and Koren, which have a maqaf after לא; delete the second of the two ḥolam points on its lamed, a typing slip: Koren, printed page 295, has one"
+      }
+    ]
+  }
+}

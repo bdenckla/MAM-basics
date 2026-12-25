@@ -1,0 +1,14 @@
+{
+  "summary": "Lam 4:16 doc-note: a hyphen for an equals sign, in the siglum of the ketiv of Sassoon 1053",
+  "edit-kind": "explicit-replacement",
+  "edits": {
+    "Lamentations": [
+      {
+        "ch": "ד",
+        "old": "ש1=כתיב,ק-מ-כתיב=",
+        "new": "ש1-כתיב,ק-מ-כתיב=",
+        "comment": "Lamentations 4:16: the doc-note's second clause; a hyphen for the equals sign in ש1=כתיב, the siglum of the ketiv of Sassoon 1053, as the clause's next siglum, ק-מ-כתיב, has it"
+      }
+    ]
+  }
+}
