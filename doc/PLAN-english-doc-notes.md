@@ -488,7 +488,24 @@ it. The English has the first two of the three right, with a hover that says wha
 - 2 Kings 17:24 says that the תלישא is on the כ״ף, and the word that it quotes there has it on the וי״ו.
 
 It also bore out one of the issue's guesses. The third name at Deuteronomy 9:3, where the Hebrew has דותן a
-second time, was המקליד in an older version of the doc-note. The English has it so, with a hover.
+second time, was המקליד in an older version of the doc-note: the Hebrew in MAM-for-Acc's files of June 2022
+and October 2023 is הערות ברויאר ודותן והמקליד. The English has it so, with a hover.
+
+**Codex's reviews of 2026-12-24.** Codex reviewed the eight books that were finished that day, and the
+thirteen verses of other books whose English had changed since its earlier review. One finding changed the
+English: the doc-notes at Ecclesiastes 2:1 and 4:8 now have “chanted word”, as
+[english-translation-decisions.md](english-translation-decisions.md) has it for the introduction.
+
+Judging the reviews also turned up three slips that MAM-basics#418 does not have. Avi has not been told of
+them. The English has all three right, with a hover that says what the Hebrew has. Ben decides, as 55-1 to
+55-3, whether his bot corrects them on Wikisource:
+
+- 55-1: 2 Kings 17:13 quotes its word with a גרש מוקדם and a תלישא קטנה, and then names a גרש and a
+  תלישא גדולה, which are the accents of MAM's word.
+- 55-2: the same doc-part says that the two accents are בראש התיבה בכתר, but the part of the Aleppo Codex
+  with that verse is lost.
+- 55-3: 2 Chronicles 35:9 cites note 6 on page [28] at the end of the Jerusalem Crown. The note is on
+  page [23].
 
 Three more issues, which Ben asked for, ask Avi about the names of vowel signs:
 

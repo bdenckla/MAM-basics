@@ -124,7 +124,7 @@ first place to look for a word that is not here.
 | `ציין ספק געיה` | noted a doubtful $gaya |
 | `אמנם`, `אבל`, `כנראה`, `ייתכן` | however, but, apparently, it is possible |
 | `ראו`, `השוו`, `לעיל`, `להלן` | see, compare, above, below |
-| `תיבה`, `אות` | word, letter |
+| `תיבה`, `אות` | word, letter. It is “chanted word” only where “word” would point at the wrong one, as at Ecclesiastes 2:1 and 4:8 |
 | `[אחרי תיקון]`, `[לפני תיקון]` | [after correction], [before correction] |
 | `נקרא ולא נכתב`, `נכתב ולא נקרא` | read and not written, written and not read |
 | `יש רווח ניכר ובו עיגול מסורה להערה` | there is a clear space, and in it a Masorah circle for the note |
