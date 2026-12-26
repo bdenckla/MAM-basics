@@ -95,7 +95,7 @@ In addition, the manuscripts are less accurate in the Prophets and Writings than
 For this reason our edition has many notes on the text, wherever there is any doubt about the spelling in כתי"ל. In the great majority of places, a clear and unambiguous decision can be made according to the majority of the Masoretic notes and the majority of the manuscripts, as in the Torah. But there are a few places where the decision is not entirely clear. On these, see [[#ספקות והכרעות קשות בקביעת נוסח האותיות והתיבות|below]].
 
 ===The unusual letters in the Prophets and Writings in כתי"ל===
-{{follows|id=unusual-letters|revision=3110679|date=2026-12-25}}
+{{follows|id=unusual-letters|revision=3110734|date=2026-12-26}}
 {{under construction}}
 
 '''The spelling in כתי"ל:''' this section gives the words in כתי"ל whose spelling is worth noting. The first item in each line of the list is the spelling that agrees with the Masorah and appears in our edition, and it is followed by an asterisk (*). The second item is another spelling, which was rejected in our edition—usually the spelling of כתי"ל—and it is followed by an exclamation mark (!) where the spelling in כתי"ל contradicts the Masoretic notes in כתי"ל itself.
@@ -145,7 +145,7 @@ This list includes all the places where the spelling in כתי"ל differs from o
 #{{v|Ecclesiastes 7:3|7:3}}: [מִשְּׂח֑וֹק]* / ל=[מִשְּׂחֹ֑ק]!
 #{{v|Ecclesiastes 8:2|8:2}}: [שְׁמֹ֔ר]* / ל=[שְׁמ֔וֹר]
 #{{v|Ecclesiastes 8:15|8:15}}: [לֶאֱכֹ֥ל]* / ל=[לֶאֱכ֥וֹל]!
-#<span style="background-color: orange">{{v|Ecclesiastes 9:11|9:11}}: {{corrected|ל{{=}}[לַגִּבּוֹרִ֣ים]* /|[לַגִּבּוֹרִ֣ים]* ל|The Hebrew gives the second spelling as the manuscript’s. Its list of doubts, and MAM’s note on the word, give the first.}} [לַגִּבֹּרִ֣ים]</span> ([[#ספקות והכרעות קשות בקביעת נוסח האותיות והתיבות|see the list of doubts]])
+#<span style="background-color: orange">{{v|Ecclesiastes 9:11|9:11}}: ל=[לַגִּבּוֹרִ֣ים]* / [לַגִּבֹּרִ֣ים]</span> ([[#ספקות והכרעות קשות בקביעת נוסח האותיות והתיבות|see the list of doubts]])
 #{{v|Ecclesiastes 11:9|11:9}}: [בְחוּרוֹתֶ֔יךָ]* / ל=[בְחוּרוֹתֶ֔ךָ]!
 #{{v|Ecclesiastes 12:5|12:5}}: [הַסּוֹפְדִֽים]* / ל=[הַסֹּפְדִֽים]
 #{{v|Ecclesiastes 12:6|12:6}}: [וְתָר֖וּץ]* / ל=[וְתָרֻ֖ץ]
@@ -216,7 +216,7 @@ This list includes all the places where the spelling in כתי"ל differs from o
 #<span style="background-color: orange">{{v|Daniel 4:33|4:33}}: [וְזִיוִי֙]* / ל=[וְזִוִי֙] ([[#ספקות והכרעות קשות בקביעת נוסח האותיות והתיבות|see the list of doubts]])</span>
 #{{v|Daniel 4:34|4:34}}: [נְבֻכַדְנֶצַּ֗ר]* / ל=[נְבוּכַדְנֶצַּ֗ר]
 #{{v|Daniel 5:5|5:5}}: [יְדָ֖א]* / ל=[יְדָ֖ה]
-#<span style="background-color: orange">{{v|Daniel 5:7|5:7}}: [$ketiv וְהַֽמְנִוכָ֤א, $qere וְהַֽמְנִיכָ֤א]* / ל=[$ketiv {{corrected|וְהַֽמְונִכָ֤א|וְהַֽמְונִיכָ֤א|The Hebrew has a yod after the nun, which MAM’s note on the word does not have.}}, $qere וְהַֽמְנִיכָ֤א]! ([[#ספקות והכרעות קשות בקביעת נוסח האותיות והתיבות|see the list of doubts]])</span>
+#<span style="background-color: orange">{{v|Daniel 5:7|5:7}}: [$ketiv וְהַֽמְנִוכָ֤א, $qere וְהַֽמְנִיכָ֤א]* / ל=[$ketiv וְהַֽמְונִכָ֤א, $qere וְהַֽמְנִיכָ֤א]! ([[#ספקות והכרעות קשות בקביעת נוסח האותיות והתיבות|see the list of doubts]])</span>
 #{{v|Daniel 5:16|5:16}}: [לְהוֹדָ֣עוּתַ֔נִי]* / ל=[לְהוֹדָ֣עֻתַ֔נִי]!
 #<span style="background-color: orange">{{v|Daniel 5:16|5:16}}: ל=[$ketiv וְהַֽמְונִכָ֤א, $qere וְהַֽמְנִיכָ֤א]* ([[#ספקות והכרעות קשות בקביעת נוסח האותיות והתיבות|see the list of doubts]])</span>
 #{{v|Daniel 5:18|5:18}}: [וְהַדְרָ֔א]* / ל=[וְהַדְרָ֔ה]
@@ -302,7 +302,7 @@ This list includes all the places where the spelling in כתי"ל differs from o
 #{{v|Nehemiah 13:16}}: [וּמוֹכְרִ֧ים]* / ל=[וּמֹכְרִ֧ים]
 
 ===Doubts and hard decisions in establishing the text of the letters and words===
-{{follows|id=doubts|revision=3110679|date=2026-12-25}}
+{{follows|id=doubts|revision=3110734|date=2026-12-26}}
 
 {{under construction}}
 
@@ -329,7 +329,7 @@ This list includes all the places where the spelling in כתי"ל differs from o
 #*'''{{v|Daniel 4:7}}:''' ל=[בְּג֥וֹא]* / [בְּג֥וֹ]
 #*'''{{v|Daniel 7:15}}:''' ל=[בְּג֣וֹא]* / [בְּג֣וֹ]
 #'''{{v|Daniel 4:33}}:''' ל=[וְזִוִי֙] / [וְזִיוִי֙]*
-#'''{{v|Daniel 5:7}}:''' ל!=[$ketiv {{corrected|וְהַֽמְונִכָ֤א|וְהַֽמְונִיכָ֤א|The Hebrew has a yod after the nun, which MAM’s note on the word does not have.}}, $qere וְהַֽמְנִיכָ֤א] / [$ketiv וְהַֽמְנִוכָ֤א, $qere וְהַֽמְנִיכָ֤א]*
+#'''{{v|Daniel 5:7}}:''' ל!=[$ketiv וְהַֽמְונִכָ֤א, $qere וְהַֽמְנִיכָ֤א] / [$ketiv וְהַֽמְנִוכָ֤א, $qere וְהַֽמְנִיכָ֤א]*
 #'''{{v|Daniel 5:16}}:''' ל=[$ketiv וְהַֽמְונִכָ֤א, $qere וְהַֽמְנִיכָ֤א]*
 #'''{{v|Daniel 5:29}}:''' ל!=[$ketiv וְהַֽמְונִכָ֥א, $qere וְהַֽמְנִיכָ֥א] / [$ketiv וְהַֽמְנִוכָ֥א, $qere וְהַֽמְנִיכָ֥א]*
 #'''{{v|Daniel 6:25}}:''' ל!=[וּלְגֹ֤ב] / [וּלְג֤וֹב]*
@@ -719,7 +719,7 @@ C. The points in the $ketiv:
 #{{v|Daniel 5:21|5:21}} (ל-כתיב!=שַׁוִּ֗יְ): the י has $shewa
 
 ===The book of Ezra===
-{{follows|id=ezra|revision=3110679|date=2026-12-25}}
+{{follows|id=ezra|revision=3110734|date=2026-12-26}}
 
 '''The [[מקרא על פי המסורה/כתובים#ספר עזרא|book of Ezra]]''' is missing entirely from the Aleppo Codex (it is among the lost books at the end of the Writings).
 
@@ -749,7 +749,7 @@ A. {{#lst:ch5|כותרת לרשימה עיקרית לניקוד וטעמים}}
 #{{v|Nehemiah 1:6}} (ל!=פְתֻוּח֟וֹת): $qubuts and $shuruq
 #{{v|Nehemiah 2:5}} (ל!=<וְאִם יִיטַ֥ב>): lacks $maqaf
 #{{v|Nehemiah 2:13}} (ל!=בְשַֽׁעַר־הַגַּ֜יא): lacks $shewa in the י
-#{{v|Nehemiah 6:19}} (ל?=לְיָֽרֲאֵֽנִי): $xataf_patax {{corrected|on the ר?|פתח באות רי"ש?|The Hebrew asks about pataḥ. The quoted point is ḥataf pataḥ.}}
+#{{v|Nehemiah 6:19}} (ל?=לְיָֽרֲאֵֽנִי): $xataf_patax on the ר?
 #{{v|Nehemiah 7:43}} (ל!=בְּנֵֽי־יֵשׁ֧וּע): lacks $furtive_patax in the ע
 #{{v|Nehemiah 9:14}} (ל!=הוֹדַ֣עַתָּ): the ע has $patax instead of $shewa
 #{{v|Nehemiah 11:24}} (ל!=וּפְתַֽחְיָ֨ה בֶּן־מְשֵֽׁיזַבְאֵ֜ל): $dagesh in the first ב

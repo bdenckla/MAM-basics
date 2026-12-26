@@ -1,0 +1,28 @@
+{
+  "summary": "Correct the spelling given for ל at Ecclesiastes 9:11, its ketiv at Daniel 5:7 in two lists, and the vowel named at Nehemiah 6:19, to agree with the documentation notes on the three words; see https://github.com/bdenckla/MAM-basics/issues/407",
+  "edit-kind": "explicit-replacement",
+  "pages": {
+    "ch4": [
+      {
+        "old": "]]: [לַגִּבּוֹרִ֣ים]* ל=[לַגִּבֹּרִ֣ים]</span>",
+        "new": "]]: ל=[לַגִּבּוֹרִ֣ים]* / [לַגִּבֹּרִ֣ים]</span>",
+        "comment": "line 144 of revision 3110679: Ecclesiastes 9:11 in the list of unusual letters: the siglum goes to the first spelling, as in the list of doubts and in MAM's note on the word, and the slash is added"
+      },
+      {
+        "old": "/ ל=[וְהַֽמְונִיכָ֤א כתיב",
+        "new": "/ ל=[וְהַֽמְונִכָ֤א כתיב",
+        "comment": "line 215 of revision 3110679: Daniel 5:7 in the list of unusual letters: the ketiv of the Leningrad Codex has no yod after the nun in MAM's note on the word"
+      },
+      {
+        "old": "ל!=[וְהַֽמְונִיכָ֤א כתיב",
+        "new": "ל!=[וְהַֽמְונִכָ֤א כתיב",
+        "comment": "line 327 of revision 3110679: Daniel 5:7 in the list of doubts: the same ketiv"
+      },
+      {
+        "old": "): פתח באות רי\"ש?",
+        "new": "): חטף פתח באות רי\"ש?",
+        "comment": "line 732 of revision 3110679: Nehemiah 6:19: the vowel of the quoted word is a hataf patah, as in MAM's note"
+      }
+    ]
+  }
+}
