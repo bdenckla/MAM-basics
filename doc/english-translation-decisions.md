@@ -167,11 +167,11 @@ of a doc-note goes through it.
 Since 2026-12-23 the English of doc-notes is data, in `MAM-doc-notes-en/`, whose README has the settled
 wording of what recurs. The page on `דחי` with a stress helper, the pages on MAM's notes on five words
 with `תלישא גדולה` and on Psalms 17:14, and the note at Ezekiel 20:31 on the page of almost-errors take
-their English from there. These renderings are outside the data, and each is to be compared with it once,
-when its book is translated:
+their English from there. These renderings are outside the data, so a change to the data does not reach
+them. Each was compared with it once, the last of them on 2026-12-25, and agrees with it in substance:
 
 1. `in/near-aleppo/qere-without-ketiv-mam-notes-en.json`, which words the notes as sentences for its
-   page. Its notes on Ruth were compared on 2026-12-23;
+   page;
 2. `py/near_aleppo/doc_daniel_sheva.py` and `py/near_aleppo/doc_genesis_ketiv.py`;
 3. `doc/near-aleppo-avi-ketiv-investigation.html`, the note at Ecclesiastes 9:4. The page is written
    by hand, so its English was made once with the module's `html` and pasted in;
@@ -208,16 +208,17 @@ Ben, 2026-12-22:
 
 > Also in case it is not mentioned somewhere, in addition to translating the doc-notes "abstractly", i.e. translations ending up in a JSON sidecar or similar, I would like a "MAM-with-engdoc" edition to be the first use of these translations. The idea is that it is just like MAM-with-doc but its doc-notes are in English.
 
-So the English of the doc-notes is kept as data of its own, apart from any edition, in a JSON sidecar
-or similar. MAM-with-engdoc is the first edition to use it: MAM-with-doc, with the doc-notes in
-English. Its name is Ben's working name, in quotation marks above.
-[PLAN-english-doc-notes.md](PLAN-english-doc-notes.md) proposes the sidecar's format, the edition's
-place in the repository and on the site, and what it shows for a doc-part with no English yet.
+So the English of the doc-notes is data of its own, apart from any edition: `MAM-doc-notes-en/`, which has
+been one of MAM-basics' data products since 2026-12-25, under MAM's license, CC BY-SA 4.0. The first edition
+to use it is `gh-pages/MAM-with-engdoc/`: MAM-with-doc, with the doc-notes in English. The edition's name is
+Ben's working name, in quotation marks above. [PLAN-english-doc-notes.md](PLAN-english-doc-notes.md) has his
+decisions on both, as 347-3 to 347-6 and 54-2 to 54-4.
 
 ## The introduction comes first
 
 Ben, 2026-12-22, chose option 1A of the question "Which translation work should start first?": the
 introduction, with Chapter 4 as a pilot. The doc-notes waited behind it. Their plan,
 [PLAN-english-doc-notes.md](PLAN-english-doc-notes.md), was written and approved on
-2026-12-22, once the introduction was finished. Ruth comes first, and the other books wait for Ben's
-word on Ruth. MAM-basics#256 is their umbrella issue.
+2026-12-22, once the introduction was finished. Ruth came first, and Ben approved it on 2026-12-23. Since
+2026-12-25 every book is in English, but for one doc-part, the first on Exodus 36:21. MAM-basics#256 is
+their umbrella issue.

@@ -153,7 +153,7 @@ In place of the English, the edition shows “[The English of this is not ready.
 Read this before writing or updating the English in this directory.
 
 - [`doc/PLAN-english-doc-notes.md`](../doc/PLAN-english-doc-notes.md) records Ben's decisions on this
-  work, of 2026-12-22, and its phases.
+  work, its phases, and what is left to do.
 - [`doc/english-translation-decisions.md`](../doc/english-translation-decisions.md) has his policies
   for terms, sigla, abbreviations and references to verses.
 

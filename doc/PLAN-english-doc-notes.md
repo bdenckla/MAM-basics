@@ -1,12 +1,10 @@
 # Plan: translate MAM's doc-notes into English
 
-State: live. Written by Claude (Opus 5.6) and approved by Ben on 2026-12-22. Phase 1 was done on
-2026-12-23, and Ben approved Ruth that day with one change, which is made. Phase 2 was done the same
-day, in a cloud session that Ben started, which ended the pause that he had asked for. Phase 3 was done
-in that same session, except for thirteen doc-parts whose sigla nobody had explained and for the
-comparison with the older English. On 2026-12-24 every book but Ruth was compared, and twelve of the
-thirteen doc-parts got their English. The one that is left, at Exodus 36:21, waits for Avi to explain its
-siglum ט. “What Phase 3 has done so far”, below, has the details. Phase 4 has not begun.
+State: live, with one doc-part left to translate, the first on Exodus 36:21. It waits for Avi to explain
+its siglum ט, which is question 1 of MAM-basics#418. “What is left”, below, says what to do with his answer,
+and the plan ends there. Written by Claude (Opus 5.6) and approved by Ben on 2026-12-22. Phases 1 and 2 were
+done on 2026-12-23, Phase 3 from that day to 2026-12-25, and Phase 4 on 2026-12-25. Every book has its page in
+MAM-with-engdoc, and the English is a data product, `MAM-doc-notes-en/`.
 
 Ben asked for this plan on 2026-12-22:
 
@@ -67,6 +65,8 @@ them at 22:23 New York time. His whole message:
 | 347-6 | What are the edition's address and name? | **6A.** `MAM-with-engdoc`, titled "MAM with English doc-notes" | 6B, another address or title, such as `MAM-with-doc-en` |
 | 347-7 | May the work start? | **7A.** Yes, with the tools and Ruth | 7B, not yet |
 
+Two of these changed on 2026-12-25: 54-4, below, departs from 347-3, and 54-2 replaces 347-5.
+
 347-2 settles the first of the two choices of session 341's that
 [english-translation-decisions.md](english-translation-decisions.md) lists. The second one, on a page's
 own prose that reports what a note says, does not affect this plan.
@@ -87,6 +87,21 @@ Ben looked at Ruth's page and answered two questions:
 Later the same day, while the columns were being changed:
 
 > Just complete the column re-word of Ruth. Pause the larger proceeding on to all books phase... I'll continue that on a different machine (my laptop).
+
+## Decisions of 2026-12-25
+
+The session that began Phase 4 asked five questions on a decision page, each with a recommendation. Ben
+answered all of them at 19:52 New York time. His whole message:
+
+> go with all your recommendations
+
+| Number | Question | Answer | Choices not taken |
+|---|---|---|---|
+| 54-1 | May the upkeep text go into the `mam-wikisource-refresh` skill, and may it then be deployed? | **1A.** Yes to both | 1B, the text, without deploying it yet; 1C, the text changed first, as Ben says |
+| 54-2 | Does the English become a data product now, or wait for Exodus 36:21? | **2A.** Now, with that one doc-part marked as untranslated. This replaces 347-5 | 2B, wait, so that the product is whole from its first day |
+| 54-3 | What is the product's folder called? | **3A.** `MAM-doc-notes-en`, at the top level, under MAM's license, CC BY-SA 4.0 | 3B, `MAM-engdoc`, after the edition's name; 3C, another name |
+| 54-4 | May Exodus have its page now, with that one doc-part in Hebrew and marked? | **4A.** Yes, and the edition's index loses its list of unfinished books. This departs from 347-3 | 4B, no: Exodus's page waits for Avi's answer |
+| 54-5 | May a fresh session finish Phase 4? | **5A.** Yes | 5B, no: the session that began the phase goes on |
 
 ## The work, measured
 
@@ -146,14 +161,12 @@ changed, some 2% of them. Upkeep will be about ten doc-parts a week.
 
 ### Files and entries
 
-The data moved to `MAM-doc-notes-en/` on 2026-12-25. This plan names its first folder, `in/doc-notes-en/`.
-
-`in/doc-notes-en/` has one JSON file for each file of `MAM-parsed/plus/`, under the same name, as
-`Sheva-dagesh-sidecar/` does. A file has `schema` and `book39s`, one item for each of that file's
-books in its order. Each item has:
+`MAM-doc-notes-en/`, which was `in/doc-notes-en/` until 2026-12-25, has one JSON file for each file of
+`MAM-parsed/plus/`, under the same name, as `Sheva-dagesh-sidecar/` does. A file has `schema` and `book39s`,
+one item for each of that file's books in its order. Each item has:
 
 - `book`, the MAM 39-book identifier, such as `Ruth`;
-- `finished`, the date on which every doc-part of the book had English, or null;
+- `finished`, the date on which every doc-part of the book had English or was marked as untranslated;
 - `entries`, one on each line, in the order of MAM's verses.
 
 An entry of the first verse of Ruth that has a doc-note looks like this:
@@ -166,10 +179,12 @@ An entry of the first verse of Ruth that has a doc-note looks like this:
 - `he` is the doc-part's Hebrew as MAM-with-doc shows it, as plain text in MAM's order of marks. Its
   rare markup is written in the same constructs as in the English, so that a changed link or a
   letter that is no longer large counts as a change too.
-- `en` is the English, in the constructs of `py/mb_misc/doc_note_english.py`.
-- `why`, which few entries have, gives the reason for an exception to one of the checks below.
+- `en` is the English, in the constructs of `py/mb_misc/doc_note_english.py`. A null marks the doc-part as
+  untranslated (54-2).
+- `why`, which few entries have, gives the reason for an exception to one of the checks below, or says what
+  an untranslated doc-part waits for.
 
-`in/doc-notes-en/README.md` describes the data as it is, and stands where this plan differs from it.
+`MAM-doc-notes-en/README.md` describes the data as it is, and stands where this plan differs from it.
 
 The files hold the doc-parts of MAM's `נוסח` templates and the 32 notes on scroll differences that
 MAM-with-doc shows as doc-notes. The 146 that the edition makes itself get their English from code,
@@ -183,8 +198,8 @@ the same Hebrew, one entry serves both.
 When a refresh changes a doc-part's Hebrew, no entry matches it any more. The generator then lists
 it as **behind**: the verse, the Hebrew now, and beside it the entry of that verse that no doc-part
 uses any more, which is as a rule the old Hebrew and its English. The list is a tracked file,
-`out/doc-notes-en-behind.json`, so each refresh's diff shows exactly which English to revise. For a
-book that is not finished, the list has only a count.
+`out/doc-notes-en-behind.json`, so each refresh's diff shows exactly which English to revise. A
+doc-part that is marked as untranslated is on the list too, with its `why`.
 
 This needs no hash, fingerprint or stored position, which `AGENTS.md` rules out for a product
 derived from MAM's text. Two other ways were considered:
@@ -206,7 +221,7 @@ The English keeps the notes' notation (347-2): `X = Y` says that source X has Y,
 stay beside their siglum with a hover each, and a doc-part that opens with an equals sign opens with
 "MAM = ".
 
-`in/doc-notes-en/README.md` documents the format, the constructs, and the settled English of
+`MAM-doc-notes-en/README.md` documents the format, the constructs, and the settled English of
 whatever recurs. It starts from what the introduction and the existing English of single doc-notes
 settled.
 
@@ -238,9 +253,11 @@ What a session knows only from memory goes in as a question.
 6. The same Hebrew has the same English everywhere.
 7. The file is in its canonical form: the order of verses, one entry on a line, the Hebrew in MAM's
    order of marks, and the Latin letters precomposed.
+8. Since Phase 4: the JSON tables of what the constructs stand for are up to date.
 
-An entry with a `why` is exempt from check 3, 4, 5 or 6, whichever its reason names. A doc-part that
-is behind is not a failure: the list shows it.
+An entry with a `why` is exempt from check 3, 4, 5 or 6, whichever its reason names. Checks 1 to 6 are not
+made on a doc-part that is marked as untranslated. A doc-part that is behind is not a failure: the list
+shows it.
 
 ## The edition
 
@@ -263,9 +280,9 @@ do not change, and a diff in them is a finding.
   awaits human review." The index has a short key to the notation, and a link to
   `sigil-decoding.html`. A book's page links to the key beside the caveat.
 
-**Where there is no English** (347-3): a book's page appears when the book is finished. Until then,
-the index sends the reader to MAM-with-doc for that book. On a finished book's page, a doc-part that
-is behind shows its new Hebrew, with a mark that says its English is not up to date.
+**Where there is no English** (347-3 and 54-4): every book has its page. A doc-part whose Hebrew has
+changed, or that is marked as untranslated, shows its Hebrew after the words “[The English of this is not
+ready.]”.
 
 **In the repository:**
 
@@ -374,7 +391,7 @@ One session, which may be on another machine than Phase 1's. Ben's change to Rut
 The 180 patterns that had no English yet were drafted, a sub-agent proofread them, and the session then
 went over them once more. `fill` then gave English to the other doc-parts of each, so 3,560 of the 7,214
 doc-parts have English.
-“Settled English” in `in/doc-notes-en/README.md` has the wording that recurs. Avi had not yet answered
+“Settled English” in `MAM-doc-notes-en/README.md` has the wording that recurs. Avi had not yet answered
 MAM-basics#416, so the eleven sigla are still unexplained.
 
 ### Phase 3: five batches, one after another
@@ -405,7 +422,7 @@ The sessions share the tables of sigla, terms and names, and the README's settle
 what its books need, commits the addition by itself and merges `origin/main` often. When two
 sessions word one thing differently, the wording on `origin/main` first stands until Phase 4.
 
-#### What Phase 3 has done so far
+#### What Phase 3 did, 2026-12-23 to 2026-12-25
 
 The session cut each batch into runs of about 2,000 words. For each run one sub-agent drafted the English
 and another, which had not seen the first one's account, proofread it. The private repository MAM-for-Acc
@@ -414,15 +431,14 @@ English later, from 2026-12-24 on. It is recorded below.
 
 | Batch | Books | State |
 |---|---|---|
-| 1 | Genesis, Exodus | All but five doc-parts, on 2026-12-23. Genesis was finished on 2026-12-24, and Exodus lacks one doc-part, at 36:21, whose siglum ט nobody has explained |
+| 1 | Genesis, Exodus | All but five doc-parts, on 2026-12-23. Genesis was finished on 2026-12-24, and Exodus on 2026-12-25, in Phase 4, with one doc-part marked as untranslated |
 | 4 | Isaiah, Jeremiah, Ezekiel, the Twelve, Psalms, Proverbs | All finished, on 2026-12-23 |
 | 5 | Job, Song of Songs, Lamentations, Ecclesiastes, Esther, Daniel, Ezra, Nehemiah, 1 and 2 Chronicles | All finished, on 2026-12-23, but Ecclesiastes, Daniel, Ezra and 2 Chronicles, which were finished on 2026-12-24 |
 | 3 | Deuteronomy, Joshua, Judges, 1 and 2 Samuel, 1 and 2 Kings | All finished, on 2026-12-23, but 2 Samuel and 2 Kings, which were finished on 2026-12-24 |
 | 2 | Leviticus, Numbers | Numbers is finished, on 2026-12-23. Leviticus was finished on 2026-12-24 |
 
-So 7,213 of the 7,214 doc-parts have English, and 38 of the 39 books are finished. The doc-part that
-is left is at Exodus 36:21. MAM-basics#418 asks what its siglum ט means. When Avi has explained it, put
-it in the shared table, translate the doc-part, and run `finish` for Exodus.
+So 7,213 of the 7,214 doc-parts have English. The one that is left is at Exodus 36:21, and “What is left”,
+below, is about it.
 
 **The sigla that Avi explained.** On 2026-12-24 Avi answered the eleven questions of MAM-basics#416, and
 the twelve other doc-parts whose sigla nobody had explained then got their English:
@@ -564,6 +580,65 @@ One session.
 5. Bring [english-translation-decisions.md](english-translation-decisions.md) up to date, and record
    the end of the plan in its State line.
 
+#### What Phase 4 did, 2026-12-25
+
+One session began the phase, and a second one finished it from the first one's notes (54-5).
+
+1. **The wording.** Four sub-agents compared the English of some 1,400 Hebrew phrases that recur. They found
+   phrases that had more than one English, and none whose English is wrong. The second session judged what
+   they found. 74 phrases now have one English each, and so 191 entries in 34 books changed. As a rule the
+   English is the one that the README's table had already, or else the introduction's or the commonest.
+   “Settled in Phase 4”, in the README, has the wording that recurs. Exodus 28:15 now has “the Masoretic note
+   on it is”. Ben has a private page that lists every change.
+2. **The hover on מ״ג.** Where a doc-note means another printing than the second Venice edition, the English
+   has the new construct `{any:מ״ג}`, whose hover is only “Mikra’ot Gedolot”. 13 doc-parts have it.
+3. **The edition.** Exodus has its page (54-4), and the edition's index has no list of unfinished books. The
+   site's index links to the edition, after MAM-with-doc.
+4. **The upkeep.** The `mam-wikisource-refresh` skill has the text that Ben approved (54-1), under “Revise the
+   doc-notes' English before the mega”, and it is deployed. `take` and `fill` now drop an entry that no
+   doc-part uses any more.
+5. **The data product.** `MAM-doc-notes-en/` (54-2 and 54-3) has a license file, a README that also serves
+   people who only use the data, and `tables/`, with the terms and the sigla as JSON.
+6. **The older renderings.** The last three renderings of doc-notes that stand outside the data were compared
+   with it. They agree in substance, but for one point: the page on Genesis 43:28, of
+   `py/near_aleppo/doc_genesis_ketiv.py`, still said that nobody had decoded לו. It now says that לו is a
+   slip for ל1.
+
+## What is left
+
+### The first doc-part on Exodus 36:21
+
+Nobody has explained its siglum ט, which it has twice. Question 1 of MAM-basics#418 asks Avi what it means.
+Until he answers, the data marks the doc-part as untranslated, and the edition shows its Hebrew. Whoever has
+his answer does this:
+
+1. Put the siglum into `py/mam_intro/sigla.py`, with both hovers, and into
+   [sigil-decoding.md](sigil-decoding.md), whose section “Sigla that are slips” ends by calling it
+   unexplained.
+2. Write the doc-part's English and put it into the data with `take`, as “How a book is worked” in
+   `MAM-doc-notes-en/README.md` says. The English takes the place of the mark. If the siglum is a slip, the
+   English has the right one in a `{{corrected|…}}`, as the slips of MAM-basics#416 did.
+3. Run the checks that “For the executor”, below, gives, and read the diff of Exodus's page. Exodus is then
+   off the list in `out/doc-notes-en-behind.json`.
+4. Push, and give Codex the line that “Codex's review”, below, describes.
+5. Record the end of the plan: `executed` and the date in its State line.
+
+### The next refresh from Hebrew Wikisource
+
+The plan does not wait for this refresh. These doc-parts are known to have changed on Hebrew Wikisource since
+the last refresh, so the next one will leave them behind. The upkeep step of the `mam-wikisource-refresh`
+skill then revises their English:
+
+| Verses | What changed |
+|---|---|
+| Deuteronomy 14:21, 2 Kings 17:13, Lamentations 4:16, 2 Chronicles 35:9 | Ben's bot corrected a slip in each. Where the English has a hover for that slip, the hover goes. The second hover at 2 Kings 17:13, on “at the beginning of the word”, is that of 55-2, which is open |
+| Genesis 43:28, Exodus 8:21, Leviticus 27:28 | Avi corrected the slips of MAM-basics#416, so their hovers go. At Leviticus 27:28 there are two such doc-parts, and both also name more manuscripts now |
+| Genesis 41:50, Exodus 20:3 and 21:35, Leviticus 16:21 | Avi edited them on 2026-12-25. The new Hebrew names the Heidenheim edition, the Letteris edition and `א-צילום`, which the shared tables have already |
+
+Genesis 43:28 will also stop the mega, at its step `near-aleppo-html`. `py/near_aleppo/doc_genesis_ketiv.py`
+has a copy of MAM's doc-note, `NOTE_BODY`, and raises when the doc-note is no longer the same. Bring the copy
+up to date, and take the words in square brackets on לו out of the summary that follows it.
+
 ## How a batch is worked
 
 This is how the introduction's chapters were worked, with the check against the Accordance English
@@ -601,6 +676,9 @@ Each entry has its Hebrew beside its English, so the file itself is what Codex r
 waits for the review. If a later push changes a batch in substance, the next handoff says so in a
 line that begins `Changed since it was handed to Codex:`. Findings go to the session that has the
 batch, or to a fresh one, and a finding about a recurring pattern is applied everywhere with `fill`.
+
+Exodus was finished on 2026-12-25, after Codex's reviews, so Codex has not reviewed it. Nor has Codex seen
+the new wording of the 191 entries that changed that day.
 
 ## Size and cost
 
