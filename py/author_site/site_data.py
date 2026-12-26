@@ -149,6 +149,7 @@ _EDITIONS = Section(
             "Miqra_according_to_the_Masorah",
         ),
         _entry("MAM with doc", f"{_MWD}index.html"),
+        _entry("MAM with English doc-notes", "MAM-with-engdoc/index.html"),
         _entry(
             "MAM for SWORD (CrossWire MapM)",
             "https://ftp.crosswire.org/sword/modules/ModInfo.jsp?modName=MapM",
