@@ -211,7 +211,7 @@
         {"cv": "3:10", "he": "לְנַֽהֲרֵי־כ֑וּשׁ (געיה)", "en": "לְנַֽהֲרֵי־כ֑וּשׁ ($gaya)"},
         {"cv": "3:10", "he": "=א (פ״א דגושה)", "en": "MAM = {א} (with a $dagesh in the {h:פ})"},
         {"cv": "3:10", "he": "ל=בַּת־פוּצַ֔י (חסר דגש בפ״א)", "en": "{ל} = בַּת־פוּצַ֔י (without a $dagesh in the {h:פ})"},
-        {"cv": "3:10", "he": "הערות דותן והמקליד בגירסה 4.14.", "en": "The notes of Dotan and of WLC 4.14."},
+        {"cv": "3:10", "he": "הערות דותן והמקליד בגירסה 4.14.", "en": "The notes of Dotan and of WLC {{corrected|4.16|4.14|The Hebrew has 4.14. WLC’s own list of its changes shows no note here in 4.14. The note came with 4.16.}}."},
         {"cv": "3:11", "he": "=א (אין געיה)", "en": "MAM = {א} (no $gaya)"},
         {"cv": "3:11", "he": "ל=וְלֹֽא־תוֹסִ֧פִי (געיה)", "en": "{ל} = וְלֹֽא־תוֹסִ֧פִי ($gaya)"},
         {"cv": "3:13", "he": "=א (געיה)", "en": "MAM = {א} ($gaya)"},

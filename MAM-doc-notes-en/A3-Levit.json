@@ -140,7 +140,7 @@
         {"cv": "11:33", "he": "קורן, ברויאר, סימנים, מכון ממרא", "en": "Koren, Breuer, the Simanim Tanakh, Mechon Mamre"},
         {"cv": "11:42", "he": "=ל ובדפוסים", "en": "MAM = {ל} and the printed tradition"},
         {"cv": "11:42", "he": "הוי״ו גדולה בכתי״ל ויש הערת מסורה \"חצי אותיות בתורה\"", "en": "The {h:ו} is large in {כתי״ל}, and there is a Masoretic note, “{h:חצי אותיות בתורה}” [“half of the letters in the Torah”]"},
-        {"cv": "11:42", "he": "המקליד לא ציין את האות הגדולה והקליד עַל־גָּח֜וֹן באות רגילה", "en": "WLC did not note the large letter, and transcribed עַל־גָּח֜וֹן with an ordinary letter"},
+        {"cv": "11:42", "he": "המקליד לא ציין את האות הגדולה והקליד עַל־גָּח֜וֹן באות רגילה", "en": "WLC {{corrected|noted|לא ציין|The Hebrew says that WLC did not note it. WLC 4.20 and 4.22 have a note here, “Large letter(s)”.}} the large letter, and transcribed עַל־גָּח֜וֹן with an ordinary letter"},
         {"cv": "13:3", "he": "=ל1,ב,ש,ש1,ק3,ו ובדפוסים", "en": "MAM = {ל1}, {ב}, {ש}, {ש1}, {ק3}, {ו} and the printed tradition"},
         {"cv": "13:3", "he": "ל!=הַנֶּ֙גֶע֙ (סגול באות גימ״ל) והמקליד תיקן בלי להעיר", "en": "{ל!} = הַנֶּ֙גֶע֙ ($segol under the letter {h:ג}), and WLC [up to version 4.20] corrected it without remarking on it"},
         {"cv": "13:3", "he": "קורן, דותן, ברויאר, סימנים, מכון ממרא", "en": "Koren, Dotan, Breuer, the Simanim Tanakh, Mechon Mamre"},

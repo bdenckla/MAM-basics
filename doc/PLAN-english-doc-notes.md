@@ -665,6 +665,39 @@ has the answer does this:
 4. Push, and give Ben the prompt for Codex that “Codex's review”, below, describes.
 5. Record the end of the plan: `executed` and the date in its State line.
 
+### What the doc-notes say about WLC
+
+The look at המקליד and הקלדה on 2026-12-26 turned up seven doc-parts that are wrong about WLC. The English has
+each of them right, with a hover that says what the Hebrew has (347-4):
+
+| Verses | The Hebrew says | WLC |
+|---|---|---|
+| Genesis 40:1 and 46:19, Numbers 15:38 and 32:20 | WLC has the word so from version 4.12 | From version 4.14. WLC's list of its changes from 4.12 to 4.14 has all four |
+| Zephaniah 3:10 | WLC 4.14 has a note on the word | The note came with version 4.16, by WLC's list of its changes from 4.14 to 4.16 |
+| Leviticus 11:42, Numbers 27:5 | WLC did not note the large letter | WLC 4.20 and 4.22 have note 5 at both, “Large letter(s)” |
+
+The lists are in `in/mam-ws-intro/westminster-typing.mediawiki`. Avi has not been told of these seven, or of
+the three slips that “What Phase 3 did”, above, leaves to Ben: 2 Kings 17:24 and 20:11, and Daniel 3:24. Ben
+was asked that day whether all ten go into MAM-basics#425, #426 and #427, which have the doc-notes' other
+mistakes.
+
+Fourteen more doc-parts can be checked only against an older WLC. MAM-basics has versions 4.20 and 4.22, and
+none of 4.12 to 4.18:
+
+| Verses | What is open |
+|---|---|
+| Genesis 31:52; Exodus 14:5 and 20:3; 2 Kings 17:30; Obadiah 1:18; Psalms 21:14 and 25:3; Daniel 11:12 | Which version has the note that the doc-part cites. Neither 4.20 nor 4.22 has it. Chapter 3 of MAM's introduction takes Exodus 14:5 as its example, and says that the note is in UXLC, which has none there now |
+| Genesis 48:19 | Whether 4.16 has a note on the pointing |
+| Psalms 18:7 | Whether 4.14 or 4.16 has the ḥataf. 4.20 and 4.22 do not, and UXLC 2.6 does |
+| Zephaniah 3:17 | Whether 4.14 lacks a note. 4.20 and 4.22 have one, and UXLC 2.6 has none |
+| Song of Songs 5:2 and 5:11 | Whether 4.14 or 4.16 has a note at the second verse alone. 4.18, 4.20 and 4.22 have one at both |
+| Ecclesiastes 2:1 | Whether the note that the doc-part cites is gone from 4.18 |
+
+What the doc-notes say of 4.18 at 2 Kings 17:13, Ecclesiastes 2:23, Ezra 3:11 and Ezra 4:12 is right. The study
+in `in/morphhb-corrections-2026-11-13/` compared the whole text of 4.18 with that of 4.20, and its
+`out/40-text-compare-summary.txt` lists the 16 places where the two differ. The note that Exodus 4:18 cites was
+in 4.18: by tanach.us's list of the changes from 4.18 to 4.20, 4.20 dropped it.
+
 ### The next refresh from Hebrew Wikisource
 
 The plan does not wait for this refresh. These doc-parts are known to have changed on Hebrew Wikisource since
