@@ -205,7 +205,7 @@
         {"cv": "8:20", "he": "הקלדה!=תֹאבֵד֑וּן (חסר דגש) בטעות בעקבות BHS.", "en": "The transcription{!} = תֹאבֵד֑וּן (without a $dagesh), by mistake, following BHS."},
         {"cv": "9:3", "he": "=ל1,ש,ש1,ק3,ו,ל3,ל9 (חטף פתח באות אל״ף) וכמו כן בדפוסים וקורן", "en": "MAM = {ל1}, {ש}, {ש1}, {ק3}, {ו}, {ל3}, {ל9} ($xataf_patax under the letter {h:א}), and likewise in the printed tradition and in Koren"},
         {"cv": "9:3", "he": "ל!=וְהַֽאַבַדְתָּם֙ (חסרות נקודות החטף באות אל״ף)", "en": "{ל!} = וְהַֽאַבַדְתָּם֙ (the dots of the $xataf under the letter {h:א} are missing)"},
-        {"cv": "9:3", "he": "הערות דותן וברויאר ודותן", "en": "The notes of Dotan, Breuer and {{corrected|the transcriber|ודותן|The Hebrew names Dotan twice. An older version of this doc-note has the transcriber here.}}"},
+        {"cv": "9:3", "he": "הערות דותן וברויאר ודותן", "en": "The notes of Dotan, Breuer and {{corrected|the transcriber|ודותן|The Hebrew names Dotan twice. Dotan, Breuer and the transcriber each have a note on this word.}}"},
         {"cv": "9:15", "he": "=ל1,ש,ש1,ק3,ו,ל3,ל9 ומסורות טברניות ורמ״ה (כתיב מלא וי״ו וחסר וי״ו)", "en": "MAM = {ל1}, {ש}, {ש1}, {ק3}, {ו}, {ל3}, {ל9}, Tiberian Masoretic notes and {רמ״ה} (full spelling, with a {h:ו}, and defective, without a {h:ו})"},
         {"cv": "9:15", "he": "ל=לֻחֹ֣ת (כתיב חסר וי״ו וחסר וי״ו)", "en": "{ל} = לֻחֹ֣ת (defective spelling, without a {h:ו}, and defective, without a {h:ו})"},
         {"cv": "9:24", "he": "=ל,ל1,ש,ש1,ק3,ו,ל3,ל9; אות מ״ם הראשונה רגילה.", "en": "MAM = {ל}, {ל1}, {ש}, {ש1}, {ק3}, {ו}, {ל3}, {ל9}; the first letter {h:מ} is ordinary."},

@@ -1,0 +1,14 @@
+{
+  "summary": "2 Kgs 17:13 doc-note: delete “in the Aleppo Codex”, since that codex has lost this verse",
+  "edit-kind": "explicit-replacement",
+  "edits": {
+    "2Kings": [
+      {
+        "ch": "יז",
+        "old": "בראש התיבה בכתר כשיטת הכתר",
+        "new": "בראש התיבה כשיטת הכתר",
+        "comment": "2 Kings 17:13: the doc-note's first doc-part puts the geresh and the telisha gedolah at the beginning of the word in the Aleppo Codex, in keeping with that codex's method; the codex has lost this verse, so the edit deletes 'in the Aleppo Codex' and keeps the method, as in the introduction's own line on this word"
+      }
+    ]
+  }
+}

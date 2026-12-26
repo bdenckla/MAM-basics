@@ -2177,12 +2177,50 @@ infrastructure has changed enough to make them misleading examples:
 - **Edit level:** Raw page text string replacement, chapter-targeted.
 - **JSON files:** `in/mam-ws-bot-edits/note-2-kings-17-13-quoted-accents.json` and
   `in/mam-ws-bot-edits/note-2-chronicles-35-9-breuer-page.json`, each with its `.chapters.json` selector;
-  run artifacts `.novc/mam-ws-bot-real-runs/20261225-201741-766070-0500/` and
-  `.novc/mam-ws-bot-real-runs/20261225-201755-318527-0500/`, dry runs
+  in the clone `GitRepos/MAM-basics`, run artifacts
+  `.novc/mam-ws-bot-real-runs/20261225-201741-766070-0500/` and
+  `.novc/mam-ws-bot-real-runs/20261225-201755-318527-0500/`, and dry runs
   `.novc/mam-ws-bot-real-runs/20261225-201721-814149-0500/` and
-  `.novc/mam-ws-bot-real-runs/20261225-201725-970760-0500/`, and the one-shot re-runs
-  `.novc/mam-ws-bot-real-runs/20261225-201827-837088-0500/` and
-  `.novc/mam-ws-bot-real-runs/20261225-201827-835290-0500/`.
+  `.novc/mam-ws-bot-real-runs/20261225-201725-970760-0500/`. The one-shot re-runs raised before they
+  wrote any.
+
+## 2026-12-26 — A word deleted from the doc-note on 2 Kings 17:13
+
+- **Purpose:** Delete בכתר, "in the Aleppo Codex", from the first doc-part. The doc-part had the geresh and
+  the telisha gedolah at the beginning of the word בכתר כשיטת הכתר, "in the Aleppo Codex, in keeping with
+  the method of the Aleppo Codex". That codex has lost this verse: it breaks off in 2 Kings 14:21 and
+  resumes in 18:13. The edit keeps the method, as the introduction's line on this word does, in Chapter 4.
+- **Checked first:** Chapter 2 of the introduction explains the method, from the two words with this pair of
+  accents that survive in the codex, at Ezekiel 48:10 and Zephaniah 2:15. The introduction describes five
+  such words, and has בכתר only at those two. The three words בכתר כשיטת הכתר stand together in no other
+  doc-note.
+- **Authorization:** on 2026-12-25 Ben had the edit and its summary before him on a decision page, and was
+  undecided, "partially because you provide no English translation of the doc-note for me". He suggested
+  that the three words together might mean what one would expect in the codex, by its method. The page then
+  gave him the whole doc-note in Hebrew and English and what the introduction says of the method, with the
+  options of asking Avi, of leaving the Hebrew as it is and of expanding it. On 2026-12-26 he answered
+  "55-2A". A Claude Code session wrote the files and ran them that day.
+- **Saving run:** 2 Kings 17, revision [3110717 → 3110726](https://he.wikisource.org/w/index.php?title=%D7%9E%D7%9C%D7%9B%D7%99%D7%9D%20%D7%91%20%D7%99%D7%96%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3110726&oldid=3110717), at 11:41 New York time.
+- **Safety rule:** the replaced phrase occurs exactly once in the chapter. The `--no-save` dry run listed
+  only this chapter, and its page equalled the mirror with the edit of 2026-12-25 and this one applied, code
+  point for code point. This edit changes one line, by the one word. The saving run's page equals the dry
+  run's. The live page, downloaded into a scratch copy of the repository after the save, equals the saving
+  run's.
+- **No post-run download:** the run had `--no-post-download`, since a refresh was not part of the task. So
+  `in/mam-ws/` and what is made from it keep the word until the next refresh. The English of the doc-note
+  already leaves it out, with a hover that says so. The entry falls behind at that refresh, and the hover
+  can then go.
+- **Near-Aleppo:** nothing in `in/near-aleppo/` quotes the phrase.
+- **Left as it is:** `doc/intro-doc-audit/notes.json`, a record pinned to its source commit, which quotes
+  the phrase.
+- **One-shot:** confirmed 2026-12-26, immediately after the save: a `--no-save` re-run raised "Expected 1
+  occurrence".
+- **Edit level:** Raw page text string replacement, chapter-targeted.
+- **JSON files:** `in/mam-ws-bot-edits/note-2-kings-17-13-lost-in-aleppo.json` and its selector,
+  `note-2-kings-17-13-lost-in-aleppo.chapters.json`; in the clone `GitRepos2/MAM-basics`, run artifacts
+  `.novc/mam-ws-bot-real-runs/20261226-114136-381601-0500/`, and dry run
+  `.novc/mam-ws-bot-real-runs/20261226-114123-494086-0500/`. The one-shot re-run raised before it wrote
+  any.
 
 ## How to look up the original code
 

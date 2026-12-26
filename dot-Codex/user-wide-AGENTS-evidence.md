@@ -151,6 +151,11 @@ coordinates others is archived in time, so its own archive status still tells Be
 > "the decisions page is disorganized (starts with 7, and answered decision) and has no top level
 > organization. And I'm not sure why it holds already-made decisions at all."
 
+Ben, 2026-12-25, of a page that asked about a Hebrew doc-note without translating all of it: "I am
+undecided, partially because you provide no English translation of the doc-note for me, and I
+would need that translation to help with my decision." On 2026-12-26 he approved the body's
+sentence on Hebrew prose, as decision 55-4.
+
 ## Taamey D is the default font for pointed Hebrew
 
 > Ben, 2026-11-08: "It is somewhere between insulting and amusing that you seem to frequently use
