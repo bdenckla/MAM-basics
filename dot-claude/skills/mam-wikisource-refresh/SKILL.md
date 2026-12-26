@@ -171,6 +171,38 @@ ambiguous ownership stops the workflow before pushing; a check that awaits Ben's
 only the push. The surrounding user and repository instructions govern integration and push
 authority; this skill does not grant them.
 
+### Revise the doc-notes' English before the mega
+
+`MAM-doc-notes-en/` has the English of MAM's doc-notes. A doc-part finds its English there by its
+verse and its exact Hebrew, so a doc-part whose Hebrew the refresh changed has none. That is about
+ten doc-parts a week, by a count of 2026-12-22. Give them their English once the source change is
+committed and before the mega runs, since a page that shows one of them by itself stops the mega.
+
+1. Write the list of them, `out/doc-notes-en-behind.json`. It has the new Hebrew of each beside
+   its old Hebrew and English. If the list is empty, go on to the mega.
+
+   ```powershell
+   ./.venv/Scripts/python.exe py/main_mam_with_engdoc.py
+   ```
+
+2. Fill in each doc-part whose wording has English elsewhere:
+
+   ```powershell
+   ./.venv/Scripts/python.exe py/main_doc_notes_en.py fill
+   ```
+
+3. Translate what is left, by `MAM-doc-notes-en/README.md`, with the `hebrew-prose` skill loaded.
+   Start from the old English and change what the Hebrew changed. Put it into the data with the
+   `take` command, as the README's "How a book is worked" says, and compare it with the Hebrew
+   once more.
+4. Run `py/main_doc_notes_en.py check`, and write the list again. It should be empty. A doc-part
+   that needs what nobody has explained, such as a new siglum, stays on it, and the edition shows
+   its Hebrew with a mark. Name it in the report to Ben, with any mistake that you found in the
+   Hebrew, and do not guess.
+5. Commit `MAM-doc-notes-en/` by itself, as `Revise the doc-notes' English after the Wikisource
+   refresh`. The edition's pages and the list are products of the mega: commit them with its
+   others.
+
 ## Work waiting on a refresh
 
 MAM-basics' `doc/waiting-on-wikisource-refresh.md` lists work that can be done only once the

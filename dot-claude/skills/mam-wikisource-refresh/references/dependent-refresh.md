@@ -26,8 +26,8 @@ checkout. Coordinate the existing entry points under the surrounding authorizati
 1. **Commit the source change, then run the public mega.** In the MAM-basics development
    checkout, commit the source change first: `Refresh MAM from Wikisource`, or the saving bot
    run's own record as `SKILL.md` specifies. It also takes every change the download made under
-   `in/mam-ws-special/`, as a bot run's record does. Write the prediction, reading the change
-   with:
+   `in/mam-ws-special/`, as a bot run's record does. Then revise the doc-notes' English, as
+   `SKILL.md` says. Write the prediction, reading the change with:
 
    ```powershell
    ./.venv/Scripts/python.exe py/main_diff.py mpplus --old <starting HEAD> --new HEAD --output <absolute .html path in a scratch directory>
