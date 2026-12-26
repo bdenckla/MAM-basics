@@ -281,8 +281,7 @@ def _note_translations(chapter):
             [
                 *doc_note_english.translation(
                     "It has a {h:ו} after the {h:מ}, before the {h:נ}, and so in Koren;"
-                    " and see below, at verse 29. The notes of Breuer and the"
-                    " transcriber.",
+                    " and see below, at verse 29. The notes of Breuer and WLC.",
                     hebrew,
                 ),
                 " ",
@@ -313,7 +312,7 @@ def _note_translations(chapter):
         mb_html.para(
             [
                 "The accent is mahapakh at 5:7 and merkha at 5:29. Both notes cite "
-                "Breuer; 5:7 also cites the tanach.us transcription "
+                "Breuer; 5:7 also cites WLC "
                 "(version unspecified in the MAM note), and 5:29 names Simanim "
                 "and Mechon Mamre. These citations do not assign those sources "
                 "a spelling in the notes, so they are not included in the spelling tables. ",

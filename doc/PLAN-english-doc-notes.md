@@ -103,6 +103,28 @@ answered all of them at 19:52 New York time. His whole message:
 | 54-4 | May Exodus have its page now, with that one doc-part in Hebrew and marked? | **4A.** Yes, and the edition's index loses its list of unfinished books. This departs from 347-3 | 4B, no: Exodus's page waits for Avi's answer |
 | 54-5 | May a fresh session finish Phase 4? | **5A.** Yes | 5B, no: the session that began the phase goes on |
 
+## Decisions of 2026-12-26
+
+Ben asked that morning for a new look at the English of המקליד, “the transcriber”, and הקלדה, “the
+transcription”. [english-translation-decisions.md](english-translation-decisions.md) has his words and the
+policy that came of it. The session that took the look asked four questions on a decision page, each with a
+recommendation. Ben answered all of them at 13:12 New York time. His whole message:
+
+> Follow all your recommendations in the decision document.
+
+| Number | Question | Answer | Choices not taken |
+|---|---|---|---|
+| 63-1 | What name should the English give? | **1A.** “WLC” for both words, and “UXLC” in the six doc-parts that can only mean UXLC and at Psalms 18:7 | 1B, the same, but “tanach.us” in the two that could mean either, Psalms 18:7 and Zephaniah 3:17 |
+| 63-2 | May WLC itself correct, remark and decide? | **2A.** Yes: “WLC corrected it without remarking on it” | 2B, no: “WLC’s editors corrected it without remarking on it” |
+| 63-3 | Should the English add a version that the Hebrew leaves out? | **3A.** Yes, in square brackets after the name: “[up to version 4.20]” in 13 doc-parts, and “[in a version before 4.20]” in nine | 3B, no: a version stands only where the Hebrew gives one |
+| 63-4 | How should the reader learn what the Hebrew says? | **4A.** From a hover on every “WLC” and “UXLC” in the doc-notes, and from the new names in the introduction's definition | 4B, the hover alone; 4C, neither |
+
+The two words are in 462 doc-parts. The session looked up what each doc-part says in WLC 4.20 and 4.22 and in
+UXLC 1.0 and 2.6. 454 mean WLC. The six that can only mean UXLC are Genesis 16:2 and 17:20, Exodus 30:36, 2
+Kings 17:15, Song of Songs 4:16 and Ecclesiastes 9:18. In 13 doc-parts, what the Hebrew says is true of WLC up to
+version 4.20 and not of 4.22. Nine more cite a note that neither has, so they can only mean an older version.
+459 entries changed.
+
 ## The work, measured
 
 These are dated figures, measured on 2026-12-22 at commit `b87b303b`, by rendering every book as
@@ -509,12 +531,12 @@ English has the first two of the three right, with a hover that says what the He
 - 2 Kings 17:24 says that the תלישא is on the כ״ף, and the word that it quotes there has it on the וי״ו.
 
 It also bore out a guess of MAM-basics#418. The third name at Deuteronomy 9:3, where the Hebrew has דותן a
-second time, should be המקליד. The English has it so, with a hover. Each of the three has a note on the
+second time, should be המקליד. The English has “WLC” there, with a hover. Each of the three has a note on the
 word, which ל! has with a plain פתח under its אל״ף:
 
 - Dotan: BHL, Appendix A, page 1231.
 - Breuer: Da'at Miqra on Deuteronomy, page 48, on verse 3.
-- The transcriber: note U in WLC 4.20 and 4.22.
+- WLC: note U, in versions 4.20 and 4.22.
 
 An older version of the doc-note, in MAM-for-Acc's files of June 2022 and October 2023, also has המקליד
 there. That alone proves nothing, as Ben said on 2026-12-25: “I don't see what just because an older version

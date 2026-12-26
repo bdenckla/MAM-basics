@@ -208,29 +208,30 @@ _DOC_NOTE_SIGLA = {
 # Every siglum that needs no qualifier.
 ALL = frozenset([*EXPANSIONS, *_DOC_NOTE_SIGLA])
 # What a qualifier names of its source, as doc/sigil-decoding.md's table of qualifiers has it, each
-# phrase as far as the source's name, which follows it.
+# phrase with {} where the source's name stands.
 _QUALIFIERS_AFTER = {
-    "כתיב": ("הכתיב ב", "the ketiv of "),
-    "קרי": ("הקרי ב", "the qere of "),
-    "גדולות": ("רשימת האותיות הגדולות ב", "the list of large letters of "),
-    "קטנות": ("רשימת האותיות הקטנות ב", "the list of small letters of "),
-    "מ״ק": ("המסורה הקטנה ב", "the masorah qetannah of "),
-    # Avi Kadish explained the next four in MAM-basics#416, on 2026-12-24.
-    "מקליד": ("נוסח המקליד של ", "the transcriber’s text of "),
-    "תיקון": ("הנוסח אחרי תיקון ב", "the text after a correction in "),
+    "כתיב": ("הכתיב ב{}", "the ketiv of {}"),
+    "קרי": ("הקרי ב{}", "the qere of {}"),
+    "גדולות": ("רשימת האותיות הגדולות ב{}", "the list of large letters of {}"),
+    "קטנות": ("רשימת האותיות הקטנות ב{}", "the list of small letters of {}"),
+    "מ״ק": ("המסורה הקטנה ב{}", "the masorah qetannah of {}"),
+    # Avi Kadish explained the next four in MAM-basics#416, on 2026-12-24.  The English of the
+    # first is by Ben's decision of 2026-12-26 in doc/english-translation-decisions.md.
+    "מקליד": ("נוסח המקליד של {}", "{} as WLC or UXLC has it"),
+    "תיקון": ("הנוסח אחרי תיקון ב{}", "the text after a correction in {}"),
     "מערבאי": (
-        "נוסח מערבאי לפי המסורה ב",
-        "the text of the Westerners according to the Masorah of ",
+        "נוסח מערבאי לפי המסורה ב{}",
+        "the text of the Westerners according to the Masorah of {}",
     ),
     "מדנחאי": (
-        "נוסח מדנחאי לפי המסורה ב",
-        "the text of the Easterners according to the Masorah of ",
+        "נוסח מדנחאי לפי המסורה ב{}",
+        "the text of the Easterners according to the Masorah of {}",
     ),
 }
 _QUALIFIERS_BEFORE = {
-    "מ״ק": ("המסורה הקטנה ב", "the masorah qetannah of "),
-    "מ״ג": ("המסורה הגדולה ב", "the masorah gedolah of "),
-    "מ״ס": ("המסורה הסופית ב", "the masorah sofit of "),
+    "מ״ק": ("המסורה הקטנה ב{}", "the masorah qetannah of {}"),
+    "מ״ג": ("המסורה הגדולה ב{}", "the masorah gedolah of {}"),
+    "מ״ס": ("המסורה הסופית ב{}", "the masorah sofit of {}"),
 }
 _NAMES_WITH_AN_ARTICLE = frozenset(
     [
@@ -267,7 +268,7 @@ def _qualified(qualifier, siglum):
     # The books that a manuscript has say nothing about its ketiv or its masorah.
     hebrew, english = (re.sub(r" \([^()]*\)$", "", x) for x in (hebrew, english))
     article = "the " if english in _NAMES_WITH_AN_ARTICLE else ""
-    return f"{qualifier[0]}{hebrew}", f"{qualifier[1]}{article}{english}"
+    return qualifier[0].format(hebrew), qualifier[1].format(f"{article}{english}")
 
 
 def with_superscript(base, superscript):

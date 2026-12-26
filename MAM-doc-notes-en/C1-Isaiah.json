@@ -55,7 +55,7 @@
         {"cv": "30:1", "he": "=א (בכתב־היד נכתבה נקודת חולם בשם הוי\"ה)", "en": "MAM = {א} (in the manuscript, a $xolam dot is written in the Tetragrammaton)"},
         {"cv": "30:5", "he": "=א", "en": "MAM = {א}"},
         {"cv": "30:5", "he": "מ״ק-א=<ל' כת' א'>", "en": "{מ״ק-א} = <{h:ל' כת' א'}> [“no other is written with an {h:א}”]"},
-        {"cv": "30:5", "he": "הקלדה-קרי=הֹבִ֔ישׁ ובחלק מהדפוסים העירו <יתיר א'> או <א' נחה>", "en": "The transcription’s $qere = הֹבִ֔ישׁ, and in part of the printed tradition they remarked <{h:יתיר א'}> [“a superfluous {h:א}”] or <{h:א' נחה}> [“the {h:א} is silent”]"},
+        {"cv": "30:5", "he": "הקלדה-קרי=הֹבִ֔ישׁ ובחלק מהדפוסים העירו <יתיר א'> או <א' נחה>", "en": "WLC’s $qere = הֹבִ֔ישׁ, and in part of the printed tradition they remarked <{h:יתיר א'}> [“a superfluous {h:א}”] or <{h:א' נחה}> [“the {h:א} is silent”]"},
         {"cv": "31:8", "he": "א=תֹּאכֲלֶ֑נּוּ (חטף)", "en": "{א} = תֹּאכֲלֶ֑נּוּ ($xataf)"},
         {"cv": "32:7", "he": "א-כתיב=עֲנִוִים֙ (בלי דגש)", "en": "{א-כתיב} = עֲנִוִים֙ (without a $dagesh)"},
         {"cv": "33:3", "he": "א=נָדֲד֖וּ (חטף)", "en": "{א} = נָדֲד֖וּ ($xataf)"},

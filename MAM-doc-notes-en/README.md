@@ -101,7 +101,7 @@ Some doc-parts are not here. The edition makes them itself, from trivial ketiv/q
 | `$gaya` | a technical term, to show in unpointed Hebrew. An English noun takes a plural, as in `$gaya marks`; the term does not | its transliteration. `terms.json` has the Hebrew and the transliteration |
 | `{ל}`, `{ש1?}`, `{כתי״ל}` | a siglum with its signs | its English explanation, in `sigla.json` under the siglum without its signs. Each sign has a hover of its own |
 | `{any:מ״ג}` | the siglum of a book of many printings, where the doc-note means another printing than the siglum does by itself: `the Warsaw printing of {any:מ״ג}`. It shows without `any:` | the title of the book alone, in `sigla.json` under `any:מ״ג` |
-| `{!}`, `{?}` | a sign that does not follow a siglum: `the transcription{!}` | what the sign says, in `signs.json` |
+| `{!}`, `{?}` | a sign that does not follow a siglum: `WLC{!}` | what the sign says, in `signs.json` |
 | `{h:ו}`, `{h:אלי קרי}` | other unpointed Hebrew, one letter or more | |
 | a bare pointed word, or several | a quotation from the Bible or a manuscript | |
 | `{q:…}` | a quotation that has something else in it, such as a plus sign or brackets | |
@@ -109,7 +109,8 @@ Some doc-parts are not here. The edition makes them itself, from trivial ketiv/q
 | `''…''`, `'''…'''` | italics, as for a book's title, and bold | |
 | `[label](https://…)` | a link | |
 | the printed tradition | the English of דפוסים, in plain words, with a small or a capital T | what it means, in `phrases.json` |
-| `{{corrected\|text\|Hebrew\|note}}` | the correction of a mistake in the Hebrew: the right English, the words of the Hebrew that it corrects, and what the Hebrew has | the note. If the text has hovers of its own, they go into this one, before the note: `zaqef qatan. The Hebrew has …` |
+| WLC, UXLC | the English of המקליד and הקלדה, in plain letters | what it means, in `phrases.json` |
+| `{{corrected\|text\|Hebrew\|note}}` | the correction of a mistake in the Hebrew: the right English, the words of the Hebrew that it corrects, and what the Hebrew has | the note. If the text has hovers of its own, they go into this one, before the note, and end in one period: `zaqef qatan. The Hebrew has …` |
 
 So the entry above shows as ל = שְׂדֵי־מוֹאָ֖ב (no געיה), with the hovers “Leningrad Codex” and “gaʿya”.
 
@@ -131,7 +132,7 @@ hovers:
 | [`terms.json`](tables/terms.json) | each term that the English uses, such as `$gaya`: `he`, its Hebrew, and `transliteration` |
 | [`sigla.json`](tables/sigla.json) | each siglum that the English uses, as it is written there but without its signs, such as `א(ס)` or `any:מ״ג`: its explanation in Hebrew, `he`, and in English, `en` |
 | [`signs.json`](tables/signs.json) | the signs `?` and `!`: `en`, what each says |
-| [`phrases.json`](tables/phrases.json) | “the printed tradition”, the one phrase that has a hover: `en`, what it means |
+| [`phrases.json`](tables/phrases.json) | the phrases that have a hover, “the printed tradition”, “WLC” and “UXLC”: `en`, what each means |
 
 A table has `provenance`, `schema`, and its items in an object under the name of the file. The tables have a
 folder of their own because each JSON file beside this README has the name of a file of `MAM-parsed/plus/`.
@@ -190,6 +191,20 @@ place.
 9. Use curly quotes and apostrophes, and precomposed letters such as ḥ. Never say "reading" for what a
    source has.
 
+### WLC and UXLC
+
+The Hebrew has two words for the digital transcription of {ל} from which MAM began: `המקליד`, “the
+transcriber”, and `הקלדה`, “the transcription”. The English names it instead (Ben's decisions 63-1 to 63-3):
+
+1. **Both words are “WLC”,** with a version where the Hebrew gives one: “WLC 4.14”.
+2. **Write “UXLC” where only UXLC can be meant.** UXLC, the edition at tanach.us, began from WLC 4.20. Since
+   then it has corrected words and added notes. `in/wlc420/` and `in/wlc422/` have WLC, and `in/UXLC-39/` has
+   UXLC as it is now.
+3. **WLC may itself correct, remark and decide:** “WLC corrected it without remarking on it”.
+4. **Add a version that the Hebrew leaves out,** in square brackets, if what the doc-part says is not true of
+   the newest WLC: “WLC [up to version 4.20]”. Where neither WLC 4.20 nor 4.22 has the note that a doc-part
+   cites, write “WLC’s note [in a version before 4.20]”.
+
 ## Settled English
 
 Use these, and add to them what recurs. The introduction's English, in `in/mam-intro-edition/english/`, is the
@@ -213,8 +228,8 @@ first place to look for a word that is not here.
 | `חסרות נקודות החטף בעי״ן` | the dots of the $xataf under the {h:ע} are missing |
 | `(אות נו״ן גדולה)`, `(אין אות גדולה)` | (a large letter {h:נ}), (no large letter) |
 | `באות בי״ת`, `בבי״ת` | on, in or under the letter {h:ב}; on, in or under the {h:ב}. The English has the letter and not its name |
-| `הערת המקליד`, `הערות דותן וברויאר` | The transcriber’s note, The notes of Dotan and Breuer |
-| `המקליד`, `הקלדה` | the transcriber, the transcription. These are the transcriber and the transcription of {ל} from which MAM began |
+| `הערת המקליד`, `הערות דותן וברויאר` | WLC’s note, The notes of Dotan and Breuer |
+| `המקליד`, `הקלדה` | WLC, or UXLC, as [above](#wlc-and-uxlc) |
 | `הכתר`, `כתי״ל` | the Aleppo Codex, {כתי״ל} |
 | `שיטת-א`, `שיטת הכתר`, `דרכו של הכתר` | the method of {א}, the method of the Aleppo Codex, the practice of the Aleppo Codex |
 | `=ק ושיטת-א ובדפוסים`, `=ל ומסורת-ל ורמ״ה` | MAM = {ק}, the method of {א}, and the printed tradition; MAM = {ל}, the Masorah of {ל}, and {רמ״ה}. The comma after “of {א}” keeps the next source apart from it |
@@ -251,7 +266,7 @@ first place to look for a word that is not here.
 | `חסר פשטא מלעיל` | without a $pashta on the stressed penultimate syllable |
 | `כדרכו`, `בניגוד לדרכו` | as is its practice, contrary to its practice |
 | `שם הוי"ה` | the Tetragrammaton |
-| `המקליד תיקן בלי להעיר` | the transcriber corrected it without remarking on it |
+| `המקליד תיקן בלי להעיר` | WLC corrected it without remarking on it |
 | `ואולי נפלה טעות` | and perhaps this is a mistake |
 | `(מ:הערה) בספרי ספרד ואשכנז` | (Note) In the Sephardic and Ashkenazic scrolls, … |
 | `ראו בהערה לעיל על פסוק א'` | See the note above on verse 1 |
@@ -291,8 +306,8 @@ order.
 | `מאורות נתן`, `אור תורה`, `מנחת שי`, `דעת מקרא`, `דקדוקי הטעמים`, `אכלה ואכלה` | ''Meʾorot Natan'', ''Or Torah'', ''Minḥat Shai'', ''Daʿat Miqra'', ''Diqduqei ha-Teʿamim'', ''Okhlah we-Okhlah'' |
 | `ברויאר (נוסח המקרא ב"כתר ירושלים")` | Breuer (''The Biblical Text in the Jerusalem Crown'') |
 | `עופר, קאסוטו` / `פנקובר, הרמב"ם` / `פנקובר, עדות חדשה` | Ofer, “Cassuto” / Penkower, “Maimonides” / Penkower, ''New Evidence''. Full titles: “The Aleppo Codex in the Light of M. D. Cassuto’s Notes”, “Maimonides and the Aleppo Codex”, ''New Evidence for the Pentateuch Text in the Aleppo Codex'' |
-| `המקליד בגירסה 4.14` | the transcriber in version 4.14 |
-| `וכן דעתם של ברויאר ודותן` / `וכן דעתו של המקליד` | and so in the opinion of Breuer and Dotan / and so in the opinion of the transcriber |
+| `המקליד בגירסה 4.14` | WLC 4.14 |
+| `וכן דעתם של ברויאר ודותן` / `וכן דעתו של המקליד` | and so in the opinion of Breuer and Dotan / and so in the opinion of WLC |
 | `ברויאר ציין ספק` / `ברויאר בספק` | Breuer noted a doubt / Breuer, with a doubt |
 | `הכריע`, `העיר`, `השמיט`, `הוסיף`, `תיקן` | decided, remarked, omitted, added, corrected |
 | `בהגדלה` | under magnification |
@@ -345,7 +360,7 @@ order.
 | `אות דבוקה` | a joined letter |
 | `לחילוף זה` | of this difference [between Ben Asher and Ben Naphtali] |
 | `מונח רביעי`, `מרכא טפחא`, `דרגא תביר` | $munax and $revia, $merkha and $tipexa, $darga and $tevir |
-| `והמקליד לא העיר` | and the transcriber did not remark on it |
+| `והמקליד לא העיר` | and WLC did not remark on it |
 | `רד״ק`, `בשרשים` | Radak, in the ''Shorashim'' |
 | `התבלט`, `יושם לב`, `יש לשים לב` | stood out, note that, it should be noted |
 | `X ‖ Y` | `{q:@1 ‖ @2}`, with a no-break space before ‖ as in the Hebrew |

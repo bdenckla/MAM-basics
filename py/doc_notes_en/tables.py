@@ -2,8 +2,8 @@
 
 With them and the README's account of the constructs, a program in any language can show the data's
 English with its hovers.  They have each term that the data uses, each siglum as the data writes it,
-the two signs, and the phrase that has a hover.  Each comes from the function or the table that the
-site's pages use, so the tables and the pages cannot disagree.
+the two signs, and the phrases that have a hover.  Each comes from the function or the table that
+the site's pages use, so the tables and the pages cannot disagree.
 
 They are in a folder of their own because each JSON file beside the README has the name of a file of
 MAM-parsed/plus/.
@@ -61,8 +61,11 @@ def _texts():
     items = {
         "terms": {x: _term(x) for x in used_terms},
         "sigla": {x: _siglum(x) for x in used_sigla},
-        "signs": {x: {"en": hover} for x, hover in doc_note_english.SIGNS.items()},
-        "phrases": {_PHRASE: _phrase(_PHRASE)},
+        "signs": _hovers(doc_note_english.SIGNS),
+        "phrases": {
+            _PHRASE: _phrase(_PHRASE),
+            **_hovers(doc_note_english.TRANSCRIPTIONS),
+        },
     }
     return {f"{name}.json": _text(name, items[name]) for name in items}
 
@@ -79,6 +82,10 @@ def _siglum(siglum):
 def _phrase(phrase):
     (explained,) = printed_tradition.explain(phrase)
     return {"en": explained["attr"]["title"]}
+
+
+def _hovers(table):
+    return {x: {"en": hover} for x, hover in table.items()}
 
 
 def _text(name, items):

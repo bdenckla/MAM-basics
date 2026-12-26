@@ -649,7 +649,7 @@
         "label": "Doc-note, Deuteronomy 3:22 — uncertain unlisted candidate",
         "note": "Deuter 3:22/2/0",
         "quote": "ל?!=תְִּירָא֑וּם בחטף-חיריק (!) ע\"פ המקליד ומעיון בצילום כתי\"ל. אבל דותן וברויאר הדפיסו בחיריק וגעיה בלי להעיר, וייתכן שהסימן המטושטש באמת געיה.",
-        "translation": "{ל?!} = תְִּירָא֑וּם with a $xataf_xiriq ({!}), according to the transcriber and from an examination of a photograph of {כתי״ל}. But Dotan and Breuer printed a $xiriq and a $gaya without remarking on it, and the blurred mark may really be a $gaya."
+        "translation": "{ל?!} = תְִּירָא֑וּם with a $xataf_xiriq ({!}), according to WLC and from an examination of a photograph of {כתי״ל}. But Dotan and Breuer printed a $xiriq and a $gaya without remarking on it, and the blurred mark may really be a $gaya."
       }
     ],
     "explanation": "The 12 list words match all 12 definite Aleppo/Leningrad vocal-sheva words in those notes. One possible omission remains: 3:22 has an uncertain Leningrad ḥataf ḥiriq, תְִּירָא֑וּם, whose blurred sign the note says may instead be a meteg. The additional 32:6 vowel is on yod in Firkovich B17, לְיֲהוָה֙, outside the named-manuscript scope. The 32:13 qere בָּ֣מֳתֵי retains morphological ḥataf qamats, outside the vocal-sheva policy. The edition also retains יֱהֹוִ֗ה at 3:24 and 9:26 and קׇדְקֳדֶֽךָ at 28:35; these are divine-name qere pointing and morphological ḥataf qamats, respectively. These four edition occurrences therefore do not add list items. Of the 12 list words, nine have the edition’s varika marker; 15:22 and both 32:10 words have plain sheva.",
@@ -2173,11 +2173,11 @@
       {
         "label": "Psalm 17:14 note: Leningrad alternatives and their sources",
         "quote": "ל=<מִֽמְתִ֥ים־יָדְךָ֨׀> (געיה ומרכא ומקף, ואין חטף) לפי המקליד (וכן הוא בקורן בהשמטת המקף), או <מִֽמְתִֽים־יָדְךָ֨׀> (שתיהן געיות) לפי דותן (וכך נראה יותר בכתי\"ל).",
-        "translation": "{ל} = ‹{q:מִֽמְתִ֥ים־יָדְךָ֨׀}› ($gaya, $merkha and $maqaf, with no $xataf) according to the transcriber (and so it is in Koren, which omits the $maqaf), or ‹{q:מִֽמְתִֽים־יָדְךָ֨׀}› (both of them $gaya marks) according to Dotan (and that seems the likelier in {כתי״ל}).",
+        "translation": "{ל} = ‹{q:מִֽמְתִ֥ים־יָדְךָ֨׀}› ($gaya, $merkha and $maqaf, with no $xataf) according to WLC (and so it is in Koren, which omits the $maqaf), or ‹{q:מִֽמְתִֽים־יָדְךָ֨׀}› (both of them $gaya marks) according to Dotan (and that seems the likelier in {כתי״ל}).",
         "note": "Psalms 17:14/2/0"
       }
     ],
-    "explanation": "The note attributes one alternative to the transcriber and the other to Dotan, preferring Dotan’s interpretation of Leningrad. Both quotations have maqaf at the boundary where both Introduction quotations have a space.",
+    "explanation": "The note attributes one alternative to WLC and the other to Dotan, preferring Dotan’s interpretation of Leningrad. Both quotations have maqaf at the boundary where both Introduction quotations have a space.",
     "decision": "Should both Introduction alternatives have maqaf and the “no maqaf” comment be revised, or does that comment describe a different Leningrad pointing?",
     "reading_forms": [
       {
@@ -2193,7 +2193,7 @@
         "text": "מִֽמְתִֽים יָדְךָ֨"
       },
       {
-        "label": "Note: transcriber’s alternative, with maqaf",
+        "label": "Note: WLC’s alternative, with maqaf",
         "source": "note",
         "id": "Psalms 17:14/2/0",
         "text": "מִֽמְתִ֥ים־יָדְךָ֨׀"
@@ -3675,7 +3675,7 @@
       {
         "label": "Exodus 7:20 verse note",
         "quote": "ל?=וַיֵּהָֽפְכ֛וּ (געיה ותביר?) וכך בהקלדה",
-        "translation": "{ל?} = וַיֵּהָֽפְכ֛וּ ($gaya and $tevir?), and so in the transcription.",
+        "translation": "{ל?} = וַיֵּהָֽפְכ֛וּ ($gaya and $tevir?), and so in WLC.",
         "note": "Exodus 7:20/2/0"
       }
     ],
@@ -4632,7 +4632,7 @@
       {
         "label": "Genesis 2:10 verse note",
         "quote": "בהקלדה ניקד \"וְנָהָרּ֙\" ברי\"ש מנקודת (!) בגרסאות קודמות ע\"פ הצילום של כתי\"ל בשחור ולבן, אבל עיון בצילום הצבעוני מראה שמדובר בכתם בקלף.",
-        "translation": "The transcription, in earlier versions, pointed “וְנָהָרּ֙” with a dotted {h:ר} ({!}), on the basis of the black-and-white photograph of {כתי״ל}, but an examination of the color photograph shows that it is a stain on the parchment.",
+        "translation": "WLC, in earlier versions, pointed “וְנָהָרּ֙” with a dotted {h:ר} ({!}), on the basis of the black-and-white photograph of {כתי״ל}, but an examination of the color photograph shows that it is a stain on the parchment.",
         "note": "Genesis 2:10/2/0"
       }
     ],
@@ -5362,7 +5362,7 @@
         "label": "Local note distinguishing the transcription from the manuscript",
         "note": "Deuter 12:30/2/1",
         "quote": "הקלדה!=לֵאמֹ֨ר (טעם קדמא) בעקבות BHS, אמנם בכתי\"ל נראה שנקודת החולם התחברה לאות מ\"ם ולכן נראית כמו קדמא.",
-        "translation": "The transcription{!} = לֵאמֹ֨ר (the $qadma accent), following BHS; however, in {כתי״ל} it seems that the dot of the $xolam has joined the letter {h:מ}, and so it looks like a $qadma."
+        "translation": "WLC{!} [up to version 4.20] = לֵאמֹ֨ר (the $qadma accent), following BHS; however, in {כתי״ל} it seems that the dot of the $xolam has joined the letter {h:מ}, and so it looks like a $qadma."
       }
     ],
     "explanation": "The Introduction leaves two manuscript readings open. The local note explicitly assigns revia to Leningrad and qadma to the transcription, and explains why the manuscript could look like qadma. These are different descriptions of the remaining uncertainty.",
@@ -5430,10 +5430,10 @@
         "label": "Local note’s two Leningrad alternatives",
         "note": "Psalms 17:14/2/0",
         "quote": "ל=<מִֽמְתִ֥ים־יָדְךָ֨׀> (געיה ומרכא ומקף, ואין חטף) לפי המקליד (וכן הוא בקורן בהשמטת המקף), או <מִֽמְתִֽים־יָדְךָ֨׀> (שתיהן געיות) לפי דותן (וכך נראה יותר בכתי\"ל).",
-        "translation": "{ל} = ‹{q:מִֽמְתִ֥ים־יָדְךָ֨׀}› ($gaya, $merkha and $maqaf, with no $xataf) according to the transcriber (and so it is in Koren, which omits the $maqaf), or ‹{q:מִֽמְתִֽים־יָדְךָ֨׀}› (both of them $gaya marks) according to Dotan (and that seems the likelier in {כתי״ל})."
+        "translation": "{ל} = ‹{q:מִֽמְתִ֥ים־יָדְךָ֨׀}› ($gaya, $merkha and $maqaf, with no $xataf) according to WLC (and so it is in Koren, which omits the $maqaf), or ‹{q:מִֽמְתִֽים־יָדְךָ֨׀}› (both of them $gaya marks) according to Dotan (and that seems the likelier in {כתי״ל})."
       }
     ],
-    "explanation": "The note supports the first accent pattern in other named manuscripts. For Leningrad it records the second pattern from the transcriber and the third from Dotan, favouring the third. The Introduction also offers the first pattern as a Leningrad possibility, without identifying that additional basis.",
+    "explanation": "The note supports the first accent pattern in other named manuscripts. For Leningrad it records the second pattern from WLC and the third from Dotan, favouring the third. The Introduction also offers the first pattern as a Leningrad possibility, without identifying that additional basis.",
     "decision": "Identify the report supporting the first Leningrad candidate, or keep it separate as the reading of the other named manuscripts.",
     "reading_forms": [
       {
@@ -5443,7 +5443,7 @@
         "text": "מִ֥מְתִֽים־יָדְךָ֨ ׀"
       },
       {
-        "label": "Transcriber’s Leningrad quotation — meteg then merkha",
+        "label": "WLC’s Leningrad quotation — meteg then merkha",
         "source": "note",
         "id": "Psalms 17:14/2/0",
         "text": "מִֽמְתִ֥ים־יָדְךָ֨׀"
@@ -5495,7 +5495,7 @@
         "label": "Local note — digital transcription quotation",
         "note": "Psalms 18:7/2/0",
         "quote": "הקלדה=אֶֽקֲרָ֣א (געיה וחטף)",
-        "translation": "The transcription = אֶֽקֲרָ֣א ($gaya and $xataf)."
+        "translation": "UXLC = אֶֽקֲרָ֣א ($gaya and $xataf)."
       }
     ],
     "explanation": "The local note attributes merkha to Leningrad and meteg to the transcription. Its appeal to Aleppo’s general practice is not a quotation from a surviving Aleppo page.",
@@ -5558,7 +5558,7 @@
         "label": "Local note expressly retaining the transcription alternative",
         "note": "Daniel 2:41/2/1",
         "quote": "הקלדה=<דִ֥י פַרְזְלָ֖א> (במרכא) בעקבות BHS וגם זה אפשרי.",
-        "translation": "The transcription = ‹דִ֥י פַרְזְלָ֖א› (with a $merkha), following BHS, and this too is possible."
+        "translation": "WLC = ‹דִ֥י פַרְזְלָ֖א› (with a $merkha), following BHS, and this too is possible."
       }
     ],
     "explanation": "The note distinguishes the sources but does not reject the transcription’s merkha interpretation.",
@@ -5622,10 +5622,10 @@
         "label": "Local note’s qualified alternatives",
         "note": "Daniel 5:3/2/0",
         "quote": "=ל?,ש1,ק-מ? ושיטת-א (מרכא בתיבת תביר), וכך אצל ברויאר ומג\"ה.\nל(הקלדה)?=מִן־הֵֽיכְלָ֛א (געיה ותביר)",
-        "translation": "MAM = {ל?}, {ש1}, {ק-מ?} and the method of {א} (a $merkha in the word of the $tevir), and so in Breuer and in {מג״ה}.\n{ל} (the transcription){?} = מִן־הֵֽיכְלָ֛א ($gaya and $tevir)."
+        "translation": "MAM = {ל?}, {ש1}, {ק-מ?} and the method of {א} (a $merkha in the word of the $tevir), and so in Breuer and in {מג״ה}.\n{ל} (WLC){?} = מִן־הֵֽיכְלָ֛א ($gaya and $tevir)."
       }
     ],
-    "explanation": "The note leaves Leningrad uncertain in both assignments and attaches ‘transcription’ to the meteg candidate. The Introduction preserves the uncertainty but omits that source qualification.",
+    "explanation": "The note leaves Leningrad uncertain in both assignments and attaches ‘WLC’ to the meteg candidate. The Introduction preserves the uncertainty but omits that source qualification.",
     "decision": "State whether the candidate concerns the manuscript, its transcription, or both. Retain the transcription qualification until a recorded manuscript reading supports removing it.",
     "reading_forms": [
       {
@@ -5681,7 +5681,7 @@
         "label": "Local note — MAM agreement and qualified transcription alternative",
         "note": "Nehemiah 12:47/2/0",
         "quote": "=ש1,ק-מ?,ב1 ושיטת-א (מרכא בתיבת תביר)\nל?(הקלדה),ק-מ?=נֹֽתְנִ֛ים (געיה ותביר)",
-        "translation": "MAM = {ש1}, {ק-מ?}, {ב1} and the method of {א} (a $merkha in the word of the $tevir).\n{ל?} (the transcription), {ק-מ?} = נֹֽתְנִ֛ים ($gaya and $tevir)."
+        "translation": "MAM = {ש1}, {ק-מ?}, {ב1} and the method of {א} (a $merkha in the word of the $tevir).\n{ל?} (WLC), {ק-מ?} = נֹֽתְנִ֛ים ($gaya and $tevir)."
       }
     ],
     "explanation": "The local note identifies the possible Leningrad alternative through the transcription and also leaves Cambridge uncertain. The Introduction has the same meteg candidate but drops the transcription qualification. Neither passage settles the manuscript’s short line.",
@@ -5844,7 +5844,7 @@
         "label": "Local note retaining uncertainty about the dots",
         "note": "Lamentations 4:7/2/0",
         "quote": "ל?!=מִשֶּׁ֔לֶג (קמץ באות שי\"ן?); כך לפי ברויאר, אבל בכתב־היד נראה יותר כמו שתי נקודות צמודות מאשר קו של קמץ; וכן דעתו של המקליד.",
-        "translation": "{ל?!} = מִשֶּׁ֔לֶג (a $qamats on the letter {h:ש}?); so according to Breuer, but in the manuscript it looks more like two dots close together than like the stroke of a $qamats; and that is the transcriber’s opinion too."
+        "translation": "{ל?!} = מִשֶּׁ֔לֶג (a $qamats on the letter {h:ש}?); so according to Breuer, but in the manuscript it looks more like two dots close together than like the stroke of a $qamats; and that is WLC’s opinion too."
       }
     ],
     "explanation": "The local note preserves doubt about interpreting the manuscript’s dots; the Introduction’s caption does not retain that question mark. The printed vowel and the proposed manuscript interpretation need separate descriptions.",
@@ -6174,7 +6174,7 @@
         "label": "MAM note on Ecclesiastes 1:17: Leningrad spelling",
         "note": "Ecclesiastes 1:17/2/0",
         "quote": "ל=הוֹלֵל֖וֹת (כתיב מלא וי\"ו וחסר וי\"ו), וכן בדותן ובהקלדה.",
-        "translation": "{ל} = הוֹלֵל֖וֹת (full spelling, with a {h:ו}, and defective spelling, without a {h:ו}), and so in Dotan and in the transcription."
+        "translation": "{ל} = הוֹלֵל֖וֹת (full spelling, with a {h:ו}, and defective spelling, without a {h:ו}), and so in Dotan and in WLC."
       }
     ],
     "explanation": "The note explains why the Leningrad spelling differs from Breuer's report. It does not identify a Leningrad Masorah note contradicting that spelling. The exclamation mark therefore adds a separate claim beyond the spelling comparison.",
@@ -6223,7 +6223,7 @@
         "label": "MAM note on Ecclesiastes 1:17: Leningrad spelling",
         "note": "Ecclesiastes 1:17/2/0",
         "quote": "ל=הוֹלֵל֖וֹת (כתיב מלא וי\"ו וחסר וי\"ו), וכן בדותן ובהקלדה.",
-        "translation": "{ל} = הוֹלֵל֖וֹת (full spelling, with a {h:ו}, and defective spelling, without a {h:ו}), and so in Dotan and in the transcription."
+        "translation": "{ל} = הוֹלֵל֖וֹת (full spelling, with a {h:ו}, and defective spelling, without a {h:ו}), and so in Dotan and in WLC."
       }
     ],
     "explanation": "Revision 2714101 added the same spelling description used for the word in MAM. The repeated wording may have been copied into the Leningrad clause without the intended edit.",
@@ -7825,7 +7825,7 @@
         "label": "Doc-note at Genesis 18:25",
         "note": "Genesis 18:25/2/0",
         "quote": "ל!=כַצַדִּ֖יק (חסר דגש באות צד\"י) והמקליד תיקן בלי להעיר",
-        "translation": "{ל!} = כַצַדִּ֖יק (without a $dagesh in the letter {h:צ}), and the transcriber corrected it without remarking on it."
+        "translation": "{ל!} = כַצַדִּ֖יק (without a $dagesh in the letter {h:צ}), and WLC [up to version 4.20] corrected it without remarking on it."
       }
     ],
     "explanation": "The quoted word and its note identify 18:25, rather than 18:21.",
@@ -8547,14 +8547,14 @@
     "title": "Daniel 12:2: uncertain Leningrad ḥataf pataḥ on yod",
     "issue": "The possible Leningrad form מִיֲּשֵׁנֵ֥י is absent from the Daniel list.",
     "context": "The note writes Leningrad with a question mark (ל?) and describes an indistinct unusual stroke below yod.",
-    "explanation": "Breuer marks the possible ḥataf as uncertain; Dotan and the transcriber support the form without it.",
+    "explanation": "Breuer marks the possible ḥataf as uncertain; Dotan and WLC support the form without it.",
     "decision": "Keep this as an uncertain possible omission; the note does not establish the yod ḥataf.",
     "panels": [
       {
         "label": "Doc-note, Daniel 12:2",
         "note": "Daniel 12:2/2/0",
         "quote": "=ל?,ק-מ,ב1,ת451,ש2 ובדפוסים, וכן דעתם של דותן והמקליד לגבי כתי\"ל.\nל?=מִיֲּשֵׁנֵ֥י (בחטף פתח?); יש קו מטושטש ומוזר מתחת ליו\"ד בצד שמאל, ולכן סימן ברויאר את החטף בספק.",
-        "translation": "MAM = {ל?}, {ק-מ}, {ב1}, {ת451}, {ש2} and the printed tradition, and that is the opinion of Dotan and of the transcriber about {כתי״ל}.\n{ל?} = מִיֲּשֵׁנֵ֥י (with a $xataf_patax?); there is a blurred and strange stroke under the {h:י}, on the left side, and so Breuer marked the $xataf as doubtful."
+        "translation": "MAM = {ל?}, {ק-מ}, {ב1}, {ת451}, {ש2} and the printed tradition, and that is the opinion of Dotan and of WLC about {כתי״ל}.\n{ל?} = מִיֲּשֵׁנֵ֥י (with a $xataf_patax?); there is a blurred and strange stroke under the {h:י}, on the left side, and so Breuer marked the $xataf as doubtful."
       }
     ],
     "reading_forms": [],

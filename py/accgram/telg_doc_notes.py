@@ -16,7 +16,8 @@ note is shown too, as MAM-with-doc has it.
 MAM's sigil דפוסים, in the key and in every rendering, is "the printed tradition", as
 the hebrew-prose skill's references/terminology.md says in its section on that sigil.
 Each "the printed tradition" in a rendering has the hover of mb_misc/printed_tradition.py,
-which explains it; the key's entry for it, which defines it, has none.
+which explains it; the key's entry for it, which defines it, has none.  So it is with "WLC",
+the English of המקליד and הקלדה, whose hover is that of mb_misc/doc_note_english.py.
 """
 
 from __future__ import annotations
@@ -96,11 +97,14 @@ _NAMES_KEY = (
     ),
     ("BHS", "BHS", "Biblia Hebraica Stuttgartensia"),
     (
-        "the transcriber",
-        "המקליד",
-        "the transcriber of the Westminster/UXLC text of the Leningrad Codex",
+        "WLC",
+        "המקליד / הקלדה",
+        (
+            "the Westminster Leningrad Codex, the digital transcription of the Leningrad"
+            " Codex from which MAM began; the Hebrew calls it “the transcriber” or “the"
+            " transcription”"
+        ),
     ),
-    ("the transcription", "הקלדה", "the typed WLC text itself"),
     (
         "masorah circle",
         "עיגול מסורה",
@@ -207,9 +211,9 @@ def _key_section() -> tuple[object, ...]:
 
 
 def _english_name(text: str) -> object:
-    """A translated name as the renderings have it, but for the printed tradition's hover:
-    the key itself defines that."""
-    if text == "the printed tradition":
+    """A translated name as the renderings have it, but for the hovers of the printed
+    tradition and of WLC: the key itself defines those."""
+    if text in ("the printed tradition", "WLC"):
         return text
     return tuple(doc_note_english.elements(text))
 

@@ -42,9 +42,9 @@ _NAMED_SOURCES = (
     NamedSource("לטריס", r"\bLetteris\b"),
     NamedSource("עופר", r"\bOfer\b"),
     NamedSource("פינפר", r"\bFinfer\b"),
-    # Not the qualifier of ל-מקליד, which is a siglum.
-    NamedSource("מקליד", r"\btranscriber\b", not_after="ל-"),
-    NamedSource("הקלדה", r"\btranscription\b"),
+    # Two words for one source, by Ben's decision of 2026-12-26.  Not the qualifier of ל-מקליד,
+    # which is a siglum.
+    NamedSource("מקליד|הקלדה", r"\b(?:WLC|UXLC)\b", not_after="ל-"),
     # Not the Haketer of מקראות גדולות הכתר, nor another crown, such as כתר שם טוב.
     NamedSource(
         "כתר(?! (?:שם טוב|ירושלים|דמשק|תורה|לישועה))",

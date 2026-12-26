@@ -73,6 +73,41 @@ So the instruction of 2026-11-18 stands, in the `hebrew-prose` skill's `referenc
   hover.
 - On paper and Kindle, the printed list covers the sigla too.
 
+## WLC and UXLC for המקליד and הקלדה
+
+MAM's notes have two common nouns for the digital transcription of the Leningrad Codex from which MAM
+began: המקליד, “the transcriber”, and הקלדה, “the transcription”. At first the doc-notes' English
+translated each as it stands. Ben, 2026-12-26:
+
+> […] I have always felt this terminology is unnecessarily confusing in the Hebrew, and though I don't think we should contemplate a change to the Hebrew (at least not at this time), perhaps we can improve the situation in the English.
+>
+> […] in the context of citing WLC version numbers, I find it hard to see why we don't just call this edition "WLC". Not only are "the transcriber" and "the transcription" weirdly generic, but also it is weird the way we alternate between them.
+
+He answered four questions about it the same day, and [PLAN-english-doc-notes.md](PLAN-english-doc-notes.md)
+has them, as 63-1 to 63-4. So the policy is:
+
+1. **Both words are “WLC”,** the Westminster Leningrad Codex, with a version where the Hebrew gives one:
+   “WLC 4.14”.
+2. **“UXLC” stands where only UXLC can be meant.** The Unicode/XML Leningrad Codex began from WLC 4.20,
+   and has corrected words and added notes since. Two doc-parts could mean either: Psalms 18:7 has “UXLC”,
+   and Zephaniah 3:17 “WLC”.
+3. **WLC may itself correct, remark and decide,** as other editions do in the English: “WLC corrected it
+   without remarking on it”.
+4. **A version that the Hebrew leaves out goes into square brackets,** if what the doc-part says is not
+   true of the newest WLC: “WLC [up to version 4.20]”, or “WLC’s note [in a version before 4.20]”.
+5. **Each “WLC” and “UXLC” of a doc-note has a hover,** which says what the Hebrew has. The introduction's
+   appendices define the two names beside the two Hebrew words.
+6. **The siglum ל-מקליד keeps its Hebrew letters,** as every siglum does. Its hover is “the Leningrad Codex
+   as WLC or UXLC has it”.
+
+The Hebrew stays as it is.
+
+The existing translations were brought to this policy the same day: the doc-notes' English, the renderings
+of single doc-notes that “The English of single doc-notes”, below, lists, and the introduction's
+definition. Elsewhere the introduction needs no change, since its Hebrew says הקלדת וסטמינסטר, “the
+Westminster transcription”, which names the edition. Its chapter 3 quotes a doc-note's הערת המקליד and
+translates the two words literally, to explain them.
+
 ## Abbreviations have true gershayim
 
 Ben, 2026-12-22, in his first input on Chapter 4 of the introduction:

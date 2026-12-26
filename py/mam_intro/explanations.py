@@ -19,7 +19,8 @@ def corrected(contents, note):
     own, which a pointer over it would show in place of the note, so the note takes it in.
     """
     contents, inner = _without_explanations(contents)
-    shown = "; ".join(dict.fromkeys(inner))
+    # An explanation that is a sentence, as WLC's is, has its period already.
+    shown = "; ".join(dict.fromkeys(inner)).removesuffix(".")
     return explained(contents, f"{shown}. {note}" if shown else note)
 
 

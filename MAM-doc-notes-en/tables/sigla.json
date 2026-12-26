@@ -60,7 +60,7 @@
     "ל-מ": {"he": "כתב־יד ליהמן (תורה)", "en": "Lehmann manuscript (Torah)"},
     "ל-מדנחאי": {"he": "נוסח מדנחאי לפי המסורה בכתב־יד לנינגרד", "en": "the text of the Easterners according to the Masorah of the Leningrad Codex"},
     "ל-מערבאי": {"he": "נוסח מערבאי לפי המסורה בכתב־יד לנינגרד", "en": "the text of the Westerners according to the Masorah of the Leningrad Codex"},
-    "ל-מקליד": {"he": "נוסח המקליד של כתב־יד לנינגרד", "en": "the transcriber’s text of the Leningrad Codex"},
+    "ל-מקליד": {"he": "נוסח המקליד של כתב־יד לנינגרד", "en": "the Leningrad Codex as WLC or UXLC has it"},
     "ל-קטנות": {"he": "רשימת האותיות הקטנות בכתב־יד לנינגרד", "en": "the list of small letters of the Leningrad Codex"},
     "ל-קרי": {"he": "הקרי בכתב־יד לנינגרד", "en": "the qere of the Leningrad Codex"},
     "ל1": {"he": "כתב־יד סנקט פטרבורג, פירקוביץ' B 17 (תורה)", "en": "St. Petersburg, Firkovich B 17 (Torah)"},

@@ -29,7 +29,8 @@ THE TEXT.  An English text has these constructs, and raises on Hebrew outside th
 * an abbreviation may have an ASCII double quote for its gershayim, as in the introduction's files.
 
 A term's transliteration in the text raises too, so that no term is left unconverted.
-"the printed tradition" gets the hover of printed_tradition.py.
+"the printed tradition" gets the hover of printed_tradition.py, and "WLC" and "UXLC", the English
+of המקליד and הקלדה, get those of TRANSCRIPTIONS.
 
 THE NOTATION OF THE NOTES.  An equals sign says what a source has.  A note that opens with one
 has MAM itself before it, so its English opens with "MAM = ".
@@ -71,6 +72,21 @@ SIGNS = {
     "?": "a sign of doubt: this is not certain",
     "!": "a sign of surprise: this is unexpected",
 }
+# The names of the digital transcription of the Leningrad Codex, each with its hover.  Ben's
+# decision of 2026-12-26 on them is in doc/english-translation-decisions.md.
+TRANSCRIPTIONS = {
+    "WLC": (
+        "In MAM’s notes, המקליד (“the transcriber”) and הקלדה (“the transcription”), which we"
+        " translate as “WLC”, mean the Westminster Leningrad Codex, the digital transcription of"
+        " the Leningrad Codex from which MAM began."
+    ),
+    "UXLC": (
+        "In MAM’s notes, המקליד (“the transcriber”) and הקלדה (“the transcription”), which we"
+        " translate here as “UXLC”, mean the Unicode/XML Leningrad Codex, the edition at tanach.us"
+        " that began from WLC 4.20 and has been corrected since."
+    ),
+}
+_TRANSCRIPTION_RE = re.compile(rf"\b({'|'.join(TRANSCRIPTIONS)})\b")
 # Each siglum that {any:...} may have, with the title of its book in Hebrew and in English.
 _ANY = "any:"
 _ANY_PRINTING = {"מ״ג": ("מקראות גדולות", "Mikra’ot Gedolot")}
@@ -295,17 +311,24 @@ def _plain(text):
             start -= 1
         while text[stop : stop + 1] == _CLOSER:
             stop += 1
-        out.extend(_explained_tradition(text[end:start]))
+        out.extend(_explained_names(text[end:start]))
         out.append(author.hbo(_letters(text[start:stop])))
         end = stop
-    out.extend(_explained_tradition(text[end:]))
+    out.extend(_explained_names(text[end:]))
     return out
 
 
-def _explained_tradition(text):
+def _explained_names(text):
+    """Text with no Hebrew in it, with the hovers of the printed tradition, WLC and UXLC."""
     if match := _HEBREW_RE.search(text):
         raise ValueError(f"Hebrew in no construct: {match[0]!r} in {text!r}")
-    return printed_tradition.explain(text)
+    out = []
+    for index, piece in enumerate(_TRANSCRIPTION_RE.split(text)):
+        if index % 2:
+            out.append(explained(piece, TRANSCRIPTIONS[piece]))
+        else:
+            out.extend(printed_tradition.explain(piece))
+    return out
 
 
 def _check_no_bare_term(text):

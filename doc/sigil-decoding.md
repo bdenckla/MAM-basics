@@ -260,7 +260,7 @@ the ב2 row is a decoder for older text only, as the rows for ממ and מ"מ are
 | תאג' דפוס ראשון | The first printed Taj — *Keter Torah*, Jerusalem 1894–1901, Torah with Targum and Tafsir in the Yemenite tradition, set from manuscripts | Confirmed | Wikisource | The appendix attaches a caveat that a translation should not drop: the Targum and Tafsir there are generally accurate, but in the Torah text itself the attempt to conform it to the Yemenite version left the standard printed text standing in many places, so where a manuscript Taj differs the manuscript is to be preferred and this printing is a first attempt only. Genesis 40:17 is a note where both Tajes are cited and they disagree. |
 | או"א(97) | List 97 of *Okhlah we-Okhlah* (אכלה ואכלה), the collection of masoretic lists | Confirmed | #416 (Avi Kadish, 2026-12-24) | Only at 2 Samuel 8:3. |
 | ב"א-ב"נ | Ben Asher and Ben Naphtali, who agree there: it follows הסכמת, "the agreement of" | Confirmed | #416 (Avi Kadish, 2026-12-24) | Avi confirmed it for Genesis 45:14. Ezekiel 19:9 has it too, in the same phrase. `ב"נ` alone is Ben Naphtali, as the note at Exodus 7:13 shows: it writes בן נפתלי in full and refers to 9:35, whose note has `ב"נ`. |
-| המקליד | Westminster / UXLC transcript of Leningrad | Confirmed | Accordance header | Often better translated as transcript or transcriber depending on sentence role. |
+| המקליד, הקלדה | WLC, the Westminster Leningrad Codex: the digital transcription of the Leningrad Codex from which MAM began. In a few notes only UXLC can be meant, the edition at tanach.us that began from WLC 4.20 | Confirmed | Accordance header, Wikisource | The introduction's appendices define the two words together, `in/mam-ws-intro/appendices.mediawiki` line 266. The English has "WLC" or "UXLC" for either word, by Ben's decision of 2026-12-26, which [english-translation-decisions.md](english-translation-decisions.md) records, “WLC and UXLC for המקליד and הקלדה”. |
 
 ### Sigla that are slips
 
@@ -326,7 +326,7 @@ cite the Accordance header pattern and the translation code alongside the corpus
 | גדולות | the large letters — a text's list of אותיות גדולות | Confirmed | Accordance header, translation code | On: ל (7), and nothing else. |
 | קטנות | the small letters — a text's list of אותיות קטנות | Confirmed | Accordance header, translation code | On: ל (3), מ"ג (1), כתי"ל (1). Leviticus 6:2 has two of the three in one note: `=מ"ג-קטנות (אבל לא בכתי"ל-קטנות) ובדפוסים`. |
 | שיטת | the general practice of a text, as against a reading of it at the place in question | Confirmed | translation code, local legacy reference | On: א (179), ל (2). On א this is an inference from the codex's practice where the codex is lost, which is why "Which sigla count as a reading of the Aleppo Codex" below classes `שיטת-א` as not a reading of the codex; on ל it is a straight comparison of two practices, as at Psalms 7:1: `בניגוד לשיטת-א אבל בהתאם לשיטת-ל`. Might need context-sensitive English wording: practice, custom, or usage. |
-| מקליד | the text of the transcriber: the source as the one who transcribed it has it | Confirmed | #416 (Avi Kadish, 2026-12-24) | On: ל (2), at Genesis 17:20 and Ezra 4:9. Avi confirmed it for Genesis 17:20. That it means the same at Ezra 4:9 is an inference, which #424 asks about. |
+| מקליד | the text of the transcriber: the source as WLC or UXLC has it | Confirmed | #416 (Avi Kadish, 2026-12-24) | On: ל (2), at Genesis 17:20 and Ezra 4:9. Avi confirmed it for Genesis 17:20. That it means the same at Ezra 4:9 is an inference, which #424 asks about. |
 | תיקון | the text as it stands after a correction | Confirmed | #416 (Avi Kadish, 2026-12-24) | On: א (1), at 2 Chronicles 28:18, whose note describes the correction. |
 | מערבאי | what the source's masorah says of the Westerners | Confirmed | #416 (Avi Kadish, 2026-12-24) | On: ל (1), at Ecclesiastes 6:10. |
 | מדנחאי | what the source's masorah says of the Easterners | Confirmed | #416 (Avi Kadish, 2026-12-24) | On: ל (1), at Ecclesiastes 6:10. |
@@ -394,9 +394,10 @@ Six things about the attachment, none of which the pair-per-row table could stat
    `מ"ג-קטנות` qualify Miqra'ot Gedolot, an edition with a row above. `ק-מ-כתיב`
    (Lamentations 4:16) qualifies a sigil that is itself hyphenated, so the compound nests.
    `בכתי"ל-קטנות` qualifies the prose alias `כתי"ל` rather than the bare sigil `ל`.
-5. **The element the qualifier attaches to is not always a text at all.** `הקלדה-קרי` (Isaiah
-   30:5) is the qere of the typing, and `מקליד-קרי` (Daniel 5:16) the qere of the typist. Do not
-   write a decoding rule that assumes a manuscript or an edition on the other side.
+5. **The element the qualifier attaches to is not always a siglum.** `הקלדה-קרי` (Isaiah 30:5) has
+   the word for the transcription there, and `מקליד-קרי` (Daniel 5:16) the word for the
+   transcriber. Both are the qere of WLC. Do not write a decoding rule that assumes a siglum on
+   the other side.
 6. **After `מסורת` or `מסורות`, a comma-joined sigil list distributes over the list, and the two
    spellings are one construct form rather than a singular beside a defective plural.** Avi
    Kadish, MAM's editor, in [his first reply on #262](https://github.com/bdenckla/MAM-basics/issues/262#issuecomment-5440221283),

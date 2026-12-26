@@ -142,7 +142,7 @@
         {"cv": "46:9", "he": "הערת ייבין", "en": "Yeivin’s note"},
         {"cv": "47:22", "he": "א=בְּתוֹכֲכֶ֔ם (חטף)", "en": "{א} = בְּתוֹכֲכֶ֔ם ($xataf)"},
         {"cv": "48:10", "he": "א=<וּ֜֠לְאֵלֶּה>, <וּ֜+וּ֠לְאֵלֶּה> כדרכו", "en": "{א} = <וּ֜֠לְאֵלֶּה>, <{q:וּ֜+וּ֠לְאֵלֶּה}>, as is its practice"},
-        {"cv": "48:10", "he": "ק=וּ֠לְאֵ֜לֶּה ובדפוסים וקורן ומהדורת ברויאר (ואף במג״ה בניגוד לכתר!). וכן גם בהקלדה (כנראה בעקבות BHS) בניגוד לכתי״ל.", "en": "{ק} = וּ֠לְאֵ֜לֶּה, and so in the printed tradition, in Koren and in Breuer’s edition (and even in {מג״ה}, contrary to the Aleppo Codex{!}). And so too in the transcription (apparently following BHS), contrary to {כתי״ל}."},
+        {"cv": "48:10", "he": "ק=וּ֠לְאֵ֜לֶּה ובדפוסים וקורן ומהדורת ברויאר (ואף במג״ה בניגוד לכתר!). וכן גם בהקלדה (כנראה בעקבות BHS) בניגוד לכתי״ל.", "en": "{ק} = וּ֠לְאֵ֜לֶּה, and so in the printed tradition, in Koren and in Breuer’s edition (and even in {מג״ה}, contrary to the Aleppo Codex{!}). And so too in WLC (apparently following BHS), contrary to {כתי״ל}."},
         {"cv": "48:10", "he": "ל=<וּ֜֠לְאֵ֜לֶּה>, <וּ֜+וּ֠לְאֵ֜לֶּה> (בטעם גרש כפול בוי״ו ובאל״ף, כאשר הראשון בא להורות על הקדמת קריאתו והשני על מקום קריאתו).", "en": "{ל} = <וּ֜֠לְאֵ֜לֶּה>, <{q:וּ֜+וּ֠לְאֵ֜לֶּה}> (with a doubled $geresh accent, on the {h:ו} and on the {h:א}, where the first shows that it is chanted first, and the second shows the place where it is chanted)."},
         {"cv": "48:11", "he": "א=הַֽמֲקֻדָּשׁ֙ (חטף)", "en": "{א} = הַֽמֲקֻדָּשׁ֙ ($xataf)"},
         {"cv": "48:18", "he": "השוו ירמיהו ב,ג", "en": "Compare Jeremiah 2:3"}
