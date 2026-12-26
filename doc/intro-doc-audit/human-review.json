@@ -2775,8 +2775,8 @@
         "kind": "scripture"
       }
     ],
-    "explanation": "The atom consists of he, yod, and he. The revision that added this clause changed the encoded position of the oleh mark from final he to yod. The Introduction’s Aleppo quotation encodes the mark on the final he. Both codices and the three cited editions still need confirmation for the proposed description.",
-    "decision": "Avi is asked to confirm that the described gap is between yod and the final he before applying the proposed wording.",
+    "explanation": "The atom consists of he, yod, and he. The revision that added this clause changed the encoded position of the oleh mark from final he to yod. The Introduction’s Aleppo quotation encodes the mark on the final he. Avi confirmed that the mark hangs between yod and the final he in both codices.",
+    "decision": "Ben approved asking Avi to confirm that the described gap is between yod and the final he, and Avi applied the wording on 2026-12-14.",
     "reading_forms": [
       {
         "label": "Word whose oleh placement is described",
@@ -2810,13 +2810,81 @@
     "adjudication": "PS-53-6-LETTER-NAME-BEN-20261213"
   },
   {
+    "id": "ECC-9-11",
+    "covers": [],
+    "section": "discrepancies",
+    "title": "Ecclesiastes 9:11 — which spelling is the Leningrad Codex’s",
+    "issue": "Fixed in Wikisource revision 3110734. The list of unusual spellings did not say which of its two spellings is the Leningrad Codex’s.",
+    "context": "The spellings differ in the vav after the bet.",
+    "explanation": "The list of doubts gives the codex the full spelling, and the doc-note says that MAM, which has that spelling, agrees with the codex. Issue #407 asked for the codex’s siglum at the defective spelling, by mistake, and Avi put it there. The photograph of the codex has the full spelling, and Breuer and Dotan give the codex that spelling too.",
+    "panels": [
+      {
+        "label": "Introduction, chapter 4: Unusual spellings in the Leningrad Codex",
+        "claim": "ch4:L146",
+        "quote": "[לַגִּבּוֹרִ֣ים]* [לַגִּבֹּרִ֣ים]",
+        "translation": "MAM selects לַגִּבּוֹרִ֣ים. The other spelling is לַגִּבֹּרִ֣ים. No siglum says whose either is."
+      },
+      {
+        "label": "Introduction, chapter 4: Doubts and difficult spelling decisions",
+        "claim": "ch4:L321",
+        "quote": "ל=[לַגִּבּוֹרִ֣ים]* / [לַגִּבֹּרִ֣ים]",
+        "translation": "MAM selects Leningrad Codex לַגִּבּוֹרִ֣ים over לַגִּבֹּרִ֣ים."
+      },
+      {
+        "label": "Ecclesiastes 9:11 verse note: attribution of MAM body text",
+        "note": "Ecclesiastes 9:11/2/0",
+        "quote": "=ל ובדפוסים, וכן הכריעו ברויאר ומג\"ה",
+        "translation": "MAM = {ל} and the printed tradition, and so Breuer and {מג״ה} decided."
+      },
+      {
+        "label": "Ecclesiastes 9:11 verse note: the defective spelling",
+        "note": "Ecclesiastes 9:11/2/0",
+        "quote": "ק-מ=לַגִּבֹּרִ֣ים (כתיב חסר וי\"ו)",
+        "translation": "{ק-מ} = לַגִּבֹּרִ֣ים (defective spelling, without a {h:ו})."
+      }
+    ],
+    "decision": "On 2026-12-26 Ben approved moving the siglum to the full spelling, and his bot moved it that day.",
+    "reading_forms": [
+      {
+        "label": "Full spelling, MAM’s and the Leningrad Codex’s",
+        "source": "claim",
+        "id": "ch4:L321",
+        "text": "לַגִּבּוֹרִ֣ים"
+      },
+      {
+        "label": "Defective spelling",
+        "source": "claim",
+        "id": "ch4:L321",
+        "text": "לַגִּבֹּרִ֣ים"
+      }
+    ],
+    "revision_history": {
+      "summary": "The row still has no siglum in revision 3110034, of 2026-12-23. In revision 3110679, of 2026-12-25, the siglum is at the defective spelling. The list of doubts has it at the full spelling in both.",
+      "links": [
+        {
+          "label": "Issue 407",
+          "url": "https://github.com/bdenckla/MAM-basics/issues/407"
+        },
+        {
+          "label": "Siglum added",
+          "url": "https://he.wikisource.org/w/index.php?diff=3110679&oldid=3110034"
+        },
+        {
+          "label": "Siglum moved",
+          "url": "https://he.wikisource.org/w/index.php?diff=3110734&oldid=3110679"
+        }
+      ]
+    },
+    "adjudication": "ECC-9-11-BEN-20261226"
+  },
+  {
     "id": "DAN-5-7",
     "covers": [
       "DAN-5-7"
     ],
     "section": "discrepancies",
     "title": "Daniel 5:7 — a yod discrepancy in Leningrad's ketiv",
-    "issue": "The Introduction and doc-note quote different Leningrad ketiv spellings.",
+    "issue": "Fixed in Wikisource revision 3110734. The Introduction and doc-note quoted different Leningrad ketiv spellings.",
     "context": "Both passages give the same qere; the discrepancy concerns the ketiv after nun.",
     "panels": [
       {
@@ -2832,8 +2900,8 @@
         "note": "Daniel 5:7/2/1"
       }
     ],
-    "explanation": "The Introduction's Leningrad ketiv quotation has yod after nun. The doc-note's quotation omits that yod.",
-    "decision": "Choose the intended Leningrad ketiv quotation; if the doc-note is correct, remove the extra yod from the Introduction.",
+    "explanation": "The Introduction's Leningrad ketiv quotation has yod after nun. The doc-note's quotation omits that yod. The photograph of the codex has no yod there, and Breuer and Dotan give the codex the same ketiv as the doc-note.",
+    "decision": "On 2026-12-26 Ben approved deleting the yod. His bot deleted it that day, here and in the entry that the list of doubts had just gained.",
     "reading_forms": [
       {
         "label": "Introduction: Leningrad ketiv quotation",
@@ -2866,18 +2934,65 @@
         {
           "label": "Introduction 2023-04-21",
           "url": "https://he.wikisource.org/w/index.php?oldid=2746282"
+        },
+        {
+          "label": "Yod deleted from both lists",
+          "url": "https://he.wikisource.org/w/index.php?diff=3110734&oldid=3110679"
         }
       ]
-    }
+    },
+    "adjudication": "DAN-5-7-BEN-20261226"
+  },
+  {
+    "id": "DESCRIPTION-NEH-6-19",
+    "covers": [],
+    "section": "discrepancies",
+    "title": "Nehemiah 6:19 — the remark names pataḥ, but the quoted word has ḥataf pataḥ",
+    "issue": "Fixed in Wikisource revision 3110734. The Introduction’s remark asked about a pataḥ on resh, but the word that it explains is quoted with a ḥataf pataḥ there.",
+    "context": "Both passages are unsure whether the Leningrad Codex has this vowel.",
+    "explanation": "The doc-note quotes the word with the same vowel and calls it a ḥataf pataḥ. Breuer gives the codex that vowel, and Dotan gives it one with a question mark. The photograph shows the two dots of a shewa and no clear stroke.",
+    "panels": [
+      {
+        "label": "Introduction, chapter 4: Ezra and Nehemiah",
+        "claim": "ch4:L728",
+        "quote": "(ל?=לְיָֽרֲאֵֽנִי);  פתח באות רי\"ש?",
+        "translation": "The Leningrad Codex may have לְיָֽרֲאֵֽנִי: pataḥ on the letter resh?"
+      },
+      {
+        "label": "Doc-note, Nehemiah 6:19",
+        "note": "Nehemiah 6:19/2/0",
+        "quote": "ל?=לְיָֽרֲאֵֽנִי (חטף פתח באות רי\"ש?) לפי ברויאר (בוודאי) ולפי דותן (בספק). ונראה שהצדק עם דותן, כי מעיון בכתי\"ל בהגדלה לא נראה שיש קו מובהק לחטף-פתח.",
+        "translation": "{ל?} = לְיָֽרֲאֵֽנִי ($xataf_patax under the letter {h:ר}?) according to Breuer (with certainty) and according to Dotan (with a doubt). And it seems that Dotan is right, because from an examination of {כתי״ל} under magnification it does not seem that there is a distinct stroke of a $xataf_patax."
+      }
+    ],
+    "decision": "On 2026-12-26 Ben approved naming the ḥataf pataḥ and keeping both question marks, and his bot made the change that day. Whether chapter 5’s list of ḥataf vowels should have this word is a separate question, in the case on Breuer’s report.",
+    "reading_forms": [
+      {
+        "label": "The word, as both passages quote it",
+        "source": "claim",
+        "id": "ch4:L728",
+        "text": "לְיָֽרֲאֵֽנִי"
+      }
+    ],
+    "revision_history": {
+      "summary": "The remark names a pataḥ in every inspected revision from the audit snapshot’s to 3110679, of 2026-12-25.",
+      "links": [
+        {
+          "label": "Vowel’s name corrected",
+          "url": "https://he.wikisource.org/w/index.php?diff=3110734&oldid=3110679"
+        }
+      ]
+    },
+    "adjudication": "NEH-6-19-BEN-20261226"
   },
   {
     "id": "DAN-7-9-SELECTION",
     "covers": [
       "DAN-7-9-SELECTION"
     ],
-    "section": "discrepancies",
+    "section": "tracked",
     "title": "Daniel 7:9 — opposite selection stars",
-    "issue": "The two Introduction lists put the selection star on opposite spellings.",
+    "issue": "Fixed in Wikisource revision 3110034. The two Introduction lists put the selection star on opposite spellings.",
     "context": "The compared spellings differ at the first yod.",
     "panels": [
       {
@@ -2899,8 +3014,8 @@
         "note": "Daniel 7:9/2/0"
       }
     ],
-    "explanation": "The unusual-spellings list and the current MAM body text select the spelling without the first yod. The difficult-decisions list instead stars the Leningrad spelling with both yod letters.",
-    "decision": "Choose whether to move the decision-list star to the one-yod spelling, or document a change in MAM's selected spelling.",
+    "explanation": "The unusual-spellings list and the current MAM body text select the spelling without the first yod. The difficult-decisions list starred the Leningrad spelling, with both yod letters. It now stars the spelling without the first yod too.",
+    "decision": "Avi agreed to the correction in issue #407, and Ben’s bot made it on 2026-12-23. The passages below are as they stood at the audit snapshot.",
     "reading_forms": [
       {
         "label": "Decision-list quotation: starred",
@@ -2936,18 +3051,31 @@
         {
           "label": "Introduction 2023-04-16",
           "url": "https://he.wikisource.org/w/index.php?oldid=2744730"
+        },
+        {
+          "label": "Correction in 3110034",
+          "url": "https://he.wikisource.org/w/index.php?diff=3110034&oldid=3109984"
+        },
+        {
+          "label": "Avi’s agreement",
+          "url": "https://github.com/bdenckla/MAM-basics/issues/407#issuecomment-7989191331"
+        },
+        {
+          "label": "Report of the correction",
+          "url": "https://github.com/bdenckla/MAM-basics/issues/407#issuecomment-7998936721"
         }
       ]
-    }
+    },
+    "issue_number": 407
   },
   {
     "id": "SPELLING-COVERAGE-DAN-3-5",
     "covers": [
       "SPELLING-DECISION-COVERAGE"
     ],
-    "section": "discrepancies",
+    "section": "tracked",
     "title": "Daniel 3:5 — missing decision-list entry for קַיתְרֹ֨ס",
-    "issue": "The spelling row refers the reader to a difficult-decisions entry that is absent.",
+    "issue": "Fixed on Wikisource, as revision 3110679 shows. The spelling row referred the reader to a difficult-decisions entry that was absent.",
     "context": "The comparison concerns vav in the ketiv.",
     "panels": [
       {
@@ -2976,7 +3104,7 @@
       }
     ],
     "explanation": "The note names three manuscripts with the rejected ketiv. That also matches the Introduction's rule for including a decision even when the masorah decides it.",
-    "decision": "Add a decision-list entry for this verse, or remove the referral if this spelling is meant to stay outside that list.",
+    "decision": "Issue #407 asked whether to add the entry or to remove the referral, and Avi added the entry on 2026-12-24. The passages below are as they stood at the audit snapshot.",
     "reading_forms": [
       {
         "label": "MAM ketiv (Introduction quotation)",
@@ -2990,16 +3118,30 @@
         "id": "ch4:L198",
         "text": "קַיתְר֨וֹס"
       }
-    ]
+    ],
+    "revision_history": {
+      "summary": "Revision 3110034, of 2026-12-23, lacks the entry. Revision 3110679, of 2026-12-25, has it, with the row's two spellings.",
+      "links": [
+        {
+          "label": "The two revisions compared",
+          "url": "https://he.wikisource.org/w/index.php?diff=3110679&oldid=3110034"
+        },
+        {
+          "label": "Avi’s report",
+          "url": "https://github.com/bdenckla/MAM-basics/issues/407#issuecomment-8041214279"
+        }
+      ]
+    },
+    "issue_number": 407
   },
   {
     "id": "SPELLING-COVERAGE-DAN-4-33",
     "covers": [
       "SPELLING-DECISION-COVERAGE"
     ],
-    "section": "discrepancies",
+    "section": "tracked",
     "title": "Daniel 4:33 — missing decision-list entry for וְזִיוִי֙",
-    "issue": "The spelling row refers the reader to a difficult-decisions entry that is absent.",
+    "issue": "Fixed on Wikisource, as revision 3110679 shows. The spelling row referred the reader to a difficult-decisions entry that was absent.",
     "context": "The comparison concerns the first yod.",
     "panels": [
       {
@@ -3028,7 +3170,7 @@
       }
     ],
     "explanation": "The note identifies three manuscripts with the rejected spelling, so the Introduction's inclusion rule also calls for this decision to appear.",
-    "decision": "Add a decision-list entry for this verse, or remove the referral if this spelling is meant to stay outside that list.",
+    "decision": "Issue #407 asked whether to add the entry or to remove the referral, and Avi added the entry on 2026-12-24. The passages below are as they stood at the audit snapshot.",
     "reading_forms": [
       {
         "label": "Introduction: selected MAM spelling",
@@ -3042,16 +3184,30 @@
         "id": "ch4:L214",
         "text": "וְזִוִי֙"
       }
-    ]
+    ],
+    "revision_history": {
+      "summary": "Revision 3110034, of 2026-12-23, lacks the entry. Revision 3110679, of 2026-12-25, has it, with the row's two spellings.",
+      "links": [
+        {
+          "label": "The two revisions compared",
+          "url": "https://he.wikisource.org/w/index.php?diff=3110679&oldid=3110034"
+        },
+        {
+          "label": "Avi’s report",
+          "url": "https://github.com/bdenckla/MAM-basics/issues/407#issuecomment-8041214279"
+        }
+      ]
+    },
+    "issue_number": 407
   },
   {
     "id": "SPELLING-COVERAGE-DAN-5-7",
     "covers": [
       "SPELLING-DECISION-COVERAGE"
     ],
-    "section": "discrepancies",
+    "section": "tracked",
     "title": "Daniel 5:7 — missing decision-list entry for וְהַֽמְנִוכָ֤א",
-    "issue": "The spelling row refers the reader to a difficult-decisions entry that is absent.",
+    "issue": "Fixed on Wikisource, as revision 3110679 shows. The spelling row referred the reader to a difficult-decisions entry that was absent.",
     "context": "The row compares ketiv spellings and gives their qere.",
     "panels": [
       {
@@ -3079,8 +3235,8 @@
         "translation": "Doubts and difficult decisions in establishing the text's letters and words."
       }
     ],
-    "explanation": "There is no decision-list entry for this verse. Its Leningrad quotation also has a separate yod discrepancy, shown in the Daniel 5:7 spelling case.",
-    "decision": "Add a decision-list entry for this verse, or remove the referral if this spelling is meant to stay outside that list.",
+    "explanation": "The entry first had the extra yod of the row's Leningrad ketiv. Revision 3110734 deleted that yod from both lists, as the Daniel 5:7 spelling case records.",
+    "decision": "Issue #407 asked whether to add the entry or to remove the referral, and Avi added the entry on 2026-12-24. The passages below are as they stood at the audit snapshot.",
     "reading_forms": [
       {
         "label": "MAM ketiv (Introduction quotation)",
@@ -3094,16 +3250,30 @@
         "id": "ch4:L217",
         "text": "וְהַֽמְונִיכָ֤א"
       }
-    ]
+    ],
+    "revision_history": {
+      "summary": "Revision 3110034, of 2026-12-23, lacks the entry. Revision 3110679, of 2026-12-25, has it, with the row's two spellings.",
+      "links": [
+        {
+          "label": "The two revisions compared",
+          "url": "https://he.wikisource.org/w/index.php?diff=3110679&oldid=3110034"
+        },
+        {
+          "label": "Avi’s report",
+          "url": "https://github.com/bdenckla/MAM-basics/issues/407#issuecomment-8041214279"
+        }
+      ]
+    },
+    "issue_number": 407
   },
   {
     "id": "SPELLING-COVERAGE-DAN-5-16",
     "covers": [
       "SPELLING-DECISION-COVERAGE"
     ],
-    "section": "discrepancies",
+    "section": "tracked",
     "title": "Daniel 5:16 — missing decision-list entry for וְהַֽמְונִכָ֤א",
-    "issue": "The spelling row refers the reader to a difficult-decisions entry that is absent.",
+    "issue": "Fixed on Wikisource, as revision 3110679 shows. The spelling row referred the reader to a difficult-decisions entry that was absent.",
     "context": "The row selects the Leningrad ketiv/qere pair.",
     "panels": [
       {
@@ -3126,7 +3296,7 @@
       }
     ],
     "explanation": "MAM retains the listed ketiv/qere pair, but no separate spelling note is attached to it. That absence does not establish which manuscripts supported the decision.",
-    "decision": "Add a decision-list entry for this verse, or remove the referral if this spelling is meant to stay outside that list.",
+    "decision": "Issue #407 asked whether to add the entry or to remove the referral, and Avi added the entry on 2026-12-24. The passages below are as they stood at the audit snapshot.",
     "reading_forms": [
       {
         "label": "MAM ketiv (Introduction quotation)",
@@ -3140,16 +3310,30 @@
         "id": "ch4:L219",
         "text": "וְהַֽמְנִיכָ֤א"
       }
-    ]
+    ],
+    "revision_history": {
+      "summary": "Revision 3110034, of 2026-12-23, lacks the entry. Revision 3110679, of 2026-12-25, has it, with the row's spelling.",
+      "links": [
+        {
+          "label": "The two revisions compared",
+          "url": "https://he.wikisource.org/w/index.php?diff=3110679&oldid=3110034"
+        },
+        {
+          "label": "Avi’s report",
+          "url": "https://github.com/bdenckla/MAM-basics/issues/407#issuecomment-8041214279"
+        }
+      ]
+    },
+    "issue_number": 407
   },
   {
     "id": "SPELLING-COVERAGE-DAN-5-29",
     "covers": [
       "SPELLING-DECISION-COVERAGE"
     ],
-    "section": "discrepancies",
+    "section": "tracked",
     "title": "Daniel 5:29 — missing decision-list entry for וְהַֽמְנִוכָ֥א",
-    "issue": "The spelling row refers the reader to a difficult-decisions entry that is absent.",
+    "issue": "Fixed on Wikisource, as revision 3110679 shows. The spelling row referred the reader to a difficult-decisions entry that was absent.",
     "context": "The row compares ketiv spellings and gives their qere.",
     "panels": [
       {
@@ -3178,7 +3362,7 @@
       }
     ],
     "explanation": "The note names three manuscripts with the rejected ketiv, satisfying the Introduction's stated inclusion rule.",
-    "decision": "Add a decision-list entry for this verse, or remove the referral if this spelling is meant to stay outside that list.",
+    "decision": "Issue #407 asked whether to add the entry or to remove the referral, and Avi added the entry on 2026-12-24. The passages below are as they stood at the audit snapshot.",
     "reading_forms": [
       {
         "label": "MAM ketiv (Introduction quotation)",
@@ -3192,16 +3376,30 @@
         "id": "ch4:L231",
         "text": "וְהַֽמְונִכָ֥א"
       }
-    ]
+    ],
+    "revision_history": {
+      "summary": "Revision 3110034, of 2026-12-23, lacks the entry. Revision 3110679, of 2026-12-25, has it, with the row's two spellings.",
+      "links": [
+        {
+          "label": "The two revisions compared",
+          "url": "https://he.wikisource.org/w/index.php?diff=3110679&oldid=3110034"
+        },
+        {
+          "label": "Avi’s report",
+          "url": "https://github.com/bdenckla/MAM-basics/issues/407#issuecomment-8041214279"
+        }
+      ]
+    },
+    "issue_number": 407
   },
   {
     "id": "SPELLING-COVERAGE-DAN-6-25",
     "covers": [
       "SPELLING-DECISION-COVERAGE"
     ],
-    "section": "discrepancies",
+    "section": "tracked",
     "title": "Daniel 6:25 — missing decision-list entry for וּלְג֤וֹב",
-    "issue": "The spelling row refers the reader to a difficult-decisions entry that is absent.",
+    "issue": "Fixed on Wikisource, as revision 3110679 shows. The spelling row referred the reader to a difficult-decisions entry that was absent.",
     "context": "The comparison concerns vav.",
     "panels": [
       {
@@ -3229,8 +3427,8 @@
         "translation": "Doubts and difficult decisions in establishing the text's letters and words."
       }
     ],
-    "explanation": "The verse note explains the competing spellings, but the Introduction's difficult-decisions list has no entry to which this row can refer.",
-    "decision": "Add a decision-list entry for this verse, or remove the referral if this spelling is meant to stay outside that list.",
+    "explanation": "The verse note explains the competing spellings.",
+    "decision": "Issue #407 asked whether to add the entry or to remove the referral, and Avi added the entry on 2026-12-24. The passages below are as they stood at the audit snapshot.",
     "reading_forms": [
       {
         "label": "Introduction: selected MAM spelling",
@@ -3244,16 +3442,30 @@
         "id": "ch4:L239",
         "text": "וּלְגֹ֤ב"
       }
-    ]
+    ],
+    "revision_history": {
+      "summary": "Revision 3110034, of 2026-12-23, lacks the entry. Revision 3110679, of 2026-12-25, has it, with the row's two spellings.",
+      "links": [
+        {
+          "label": "The two revisions compared",
+          "url": "https://he.wikisource.org/w/index.php?diff=3110679&oldid=3110034"
+        },
+        {
+          "label": "Avi’s report",
+          "url": "https://github.com/bdenckla/MAM-basics/issues/407#issuecomment-8041214279"
+        }
+      ]
+    },
+    "issue_number": 407
   },
   {
     "id": "SPELLING-COVERAGE-DAN-6-28",
     "covers": [
       "SPELLING-DECISION-COVERAGE"
     ],
-    "section": "discrepancies",
+    "section": "tracked",
     "title": "Daniel 6:28 — missing decision-list entry for שֵׁיזִ֣ב",
-    "issue": "The spelling row refers the reader to a difficult-decisions entry that is absent.",
+    "issue": "Fixed on Wikisource, as revision 3110679 shows. The spelling row referred the reader to a difficult-decisions entry that was absent.",
     "context": "The comparison concerns the second yod.",
     "panels": [
       {
@@ -3281,8 +3493,8 @@
         "translation": "Doubts and difficult decisions in establishing the text's letters and words."
       }
     ],
-    "explanation": "The note distinguishes the selected first-yod-only spelling from Leningrad's two-yod spelling and British Library Or. 2375's second-yod-only spelling. The Introduction's linked decision entry is absent.",
-    "decision": "Add a decision-list entry for this verse, or remove the referral if this spelling is meant to stay outside that list.",
+    "explanation": "The note distinguishes the selected first-yod-only spelling from Leningrad's two-yod spelling and British Library Or. 2375's second-yod-only spelling.",
+    "decision": "Issue #407 asked whether to add the entry or to remove the referral, and Avi added the entry on 2026-12-24. The passages below are as they stood at the audit snapshot.",
     "reading_forms": [
       {
         "label": "Introduction: selected MAM spelling",
@@ -3296,16 +3508,30 @@
         "id": "ch4:L240",
         "text": "שֵׁיזִ֣יב"
       }
-    ]
+    ],
+    "revision_history": {
+      "summary": "Revision 3110034, of 2026-12-23, lacks the entry. Revision 3110679, of 2026-12-25, has it, with the row's two spellings.",
+      "links": [
+        {
+          "label": "The two revisions compared",
+          "url": "https://he.wikisource.org/w/index.php?diff=3110679&oldid=3110034"
+        },
+        {
+          "label": "Avi’s report",
+          "url": "https://github.com/bdenckla/MAM-basics/issues/407#issuecomment-8041214279"
+        }
+      ]
+    },
+    "issue_number": 407
   },
   {
     "id": "SPELLING-COVERAGE-DAN-7-21",
     "covers": [
       "SPELLING-DECISION-COVERAGE"
     ],
-    "section": "discrepancies",
+    "section": "tracked",
     "title": "Daniel 7:21 — missing decision-list entry for עָבְדָ֥ה",
-    "issue": "The spelling row refers the reader to a difficult-decisions entry that is absent.",
+    "issue": "Fixed on Wikisource, as revision 3110679 shows. The spelling row referred the reader to a difficult-decisions entry that was absent.",
     "context": "The comparison concerns final he versus alef.",
     "panels": [
       {
@@ -3333,8 +3559,8 @@
         "translation": "Doubts and difficult decisions in establishing the text's letters and words."
       }
     ],
-    "explanation": "The selected spelling has final he, while the competing spelling has final alef. The verse note explains this decision, but the Introduction's difficult-decisions list has no entry for it.",
-    "decision": "Add a decision-list entry for this verse, or remove the referral if this spelling is meant to stay outside that list.",
+    "explanation": "The selected spelling has final he, while the competing spelling has final alef. The verse note explains this decision.",
+    "decision": "Issue #407 asked whether to add the entry or to remove the referral, and Avi added the entry on 2026-12-24. The passages below are as they stood at the audit snapshot.",
     "reading_forms": [
       {
         "label": "Introduction: selected MAM spelling",
@@ -3348,16 +3574,30 @@
         "id": "ch4:L246",
         "text": "עָבְדָ֥א"
       }
-    ]
+    ],
+    "revision_history": {
+      "summary": "Revision 3110034, of 2026-12-23, lacks the entry. Revision 3110679, of 2026-12-25, has it, with the row's two spellings.",
+      "links": [
+        {
+          "label": "The two revisions compared",
+          "url": "https://he.wikisource.org/w/index.php?diff=3110679&oldid=3110034"
+        },
+        {
+          "label": "Avi’s report",
+          "url": "https://github.com/bdenckla/MAM-basics/issues/407#issuecomment-8041214279"
+        }
+      ]
+    },
+    "issue_number": 407
   },
   {
     "id": "SPELLING-COVERAGE-DAN-8-8",
     "covers": [
       "SPELLING-DECISION-COVERAGE"
     ],
-    "section": "discrepancies",
+    "section": "tracked",
     "title": "Daniel 8:8 — missing decision-list entry for הַגְּדֹלָ֔ה",
-    "issue": "The spelling row refers the reader to a difficult-decisions entry that is absent.",
+    "issue": "Fixed on Wikisource, as revision 3110679 shows. The spelling row referred the reader to a difficult-decisions entry that was absent.",
     "context": "The comparison concerns vav.",
     "panels": [
       {
@@ -3386,7 +3626,7 @@
       }
     ],
     "explanation": "The note identifies three manuscripts with the rejected spelling. This meets the Introduction's inclusion rule even if the masorah settles the spelling.",
-    "decision": "Add a decision-list entry for this verse, or remove the referral if this spelling is meant to stay outside that list.",
+    "decision": "Issue #407 asked whether to add the entry or to remove the referral, and Avi added the entry on 2026-12-24. The passages below are as they stood at the audit snapshot.",
     "reading_forms": [
       {
         "label": "Introduction: selected MAM spelling",
@@ -3400,7 +3640,21 @@
         "id": "ch4:L252",
         "text": "הַגְּדוֹלָ֔ה"
       }
-    ]
+    ],
+    "revision_history": {
+      "summary": "Revision 3110034, of 2026-12-23, lacks the entry. Revision 3110679, of 2026-12-25, has it, with the row's two spellings.",
+      "links": [
+        {
+          "label": "The two revisions compared",
+          "url": "https://he.wikisource.org/w/index.php?diff=3110679&oldid=3110034"
+        },
+        {
+          "label": "Avi’s report",
+          "url": "https://github.com/bdenckla/MAM-basics/issues/407#issuecomment-8041214279"
+        }
+      ]
+    },
+    "issue_number": 407
   },
   {
     "id": "DESCRIPTION-EXOD-7-20",
@@ -4791,7 +5045,7 @@
     ],
     "section": "questions",
     "title": "Genesis 36:13 — the Introduction calls two munaḥ marks merkha",
-    "issue": "The doc-note now names munaḥ. The mirrored Introduction still calls the marks merkha.",
+    "issue": "Fixed on Wikisource. The doc-note and the Introduction now both name munaḥ.",
     "context": "Both snapshot passages name merkha on alef and lamed. Both quotations encode munaḥ on each letter.",
     "panels": [
       {
@@ -5702,9 +5956,9 @@
     "covers": [
       "SPELLING-SPECIMEN-SCOPE"
     ],
-    "section": "questions",
+    "section": "tracked",
     "title": "Daniel 7:15: which accent belongs on the rejected spelling?",
-    "issue": "The Introduction's alternative without final alef has merkha, while the Breuer alternative named in the note has munaḥ.",
+    "issue": "Fixed in Wikisource revision 3110034. The Introduction's alternative without final alef had merkha, while the Breuer alternative named in the note has munaḥ.",
     "context": "The entry occurs in the Introduction's difficult-spelling-decisions section.",
     "panels": [
       {
@@ -5724,8 +5978,8 @@
         "translation": "Breuer = בְּג֣וֹ."
       }
     ],
-    "explanation": "The selected spelling agrees. The Introduction does not name Breuer as the source of its rejected example, so the differing accent cannot simply be called an incorrect quotation of Breuer.",
-    "decision": "Should the rejected example be tied to a named source with its accentuation, or should the Introduction identify it as a spelling-only illustration?",
+    "explanation": "The selected spelling agrees. The alternative now has munaḥ, as in the Introduction's unusual-spellings list and in the note's quotation of Breuer. The Introduction still does not name a source for it.",
+    "decision": "Avi agreed to the correction in issue #407, and Ben’s bot made it on 2026-12-23. The passages below are as they stood at the audit snapshot.",
     "reading_forms": [
       {
         "label": "Introduction: selected Leningrad spelling",
@@ -5756,9 +6010,22 @@
         {
           "label": "Introduction 2023-04-16",
           "url": "https://he.wikisource.org/w/index.php?oldid=2744730"
+        },
+        {
+          "label": "Correction in 3110034",
+          "url": "https://he.wikisource.org/w/index.php?diff=3110034&oldid=3109984"
+        },
+        {
+          "label": "Avi’s agreement",
+          "url": "https://github.com/bdenckla/MAM-basics/issues/407#issuecomment-7989191331"
+        },
+        {
+          "label": "Report of the correction",
+          "url": "https://github.com/bdenckla/MAM-basics/issues/407#issuecomment-7998936721"
         }
       ]
-    }
+    },
+    "issue_number": 407
   },
   {
     "id": "SPELLING-SOURCE-2KINGS",
@@ -5962,7 +6229,7 @@
     "explanation": "Revision 2714101 added the same spelling description used for the word in MAM. The repeated wording may have been copied into the Leningrad clause without the intended edit.",
     "decision": "The Introduction’s separate question about Leningrad’s Masorah remains open.",
     "revision_history": {
-      "summary": "The saved Wikisource correction was verified in issue 394. The tracked chapter still holds revision 2988393.",
+      "summary": "The saved Wikisource correction was verified in issue 394, and MAM-basics now mirrors it.",
       "links": [
         {
           "label": "Description added in 2714101",
@@ -7338,9 +7605,9 @@
     "covers": [
       "navigation:ch4:L686:Daniel 12:2"
     ],
-    "section": "discrepancies",
+    "section": "tracked",
     "title": "Daniel 12:2: the uncertain ḥataf reading is listed at 12:12",
-    "issue": "Both the printed reference and the link say Daniel 12:12, but the quoted word and its note are at Daniel 12:2.",
+    "issue": "Fixed in Wikisource revision 3110034. Both the printed reference and the link said Daniel 12:12, but the quoted word and its note are at Daniel 12:2.",
     "context": "The underlying question is whether the Leningrad Codex has ḥataf pataḥ under the yod.",
     "panels": [
       {
@@ -7356,18 +7623,36 @@
         "translation": "{ל?} = מִיֲּשֵׁנֵ֥י (with a $xataf_patax?); there is a blurred and strange stroke under the {h:י}, on the left side, and so Breuer marked the $xataf as doubtful."
       }
     ],
-    "explanation": "The note preserves the same uncertainty as the Introduction. The mismatch is the location: the word belongs to 12:2.",
-    "decision": "If the location is corrected, change both the printed reference and its destination to Daniel 12:2; keep the question mark about the vowel.",
-    "reading_forms": []
+    "explanation": "The printed reference and the link now both say 12:2. The Introduction keeps its question mark about the vowel, and the note has the same uncertainty.",
+    "decision": "Avi agreed to the correction in issue #407, and Ben’s bot made it on 2026-12-23. The passages below are as they stood at the audit snapshot.",
+    "reading_forms": [],
+    "revision_history": {
+      "summary": "The bot changed the printed reference and the link's destination.",
+      "links": [
+        {
+          "label": "Correction in 3110034",
+          "url": "https://he.wikisource.org/w/index.php?diff=3110034&oldid=3109984"
+        },
+        {
+          "label": "Avi’s agreement",
+          "url": "https://github.com/bdenckla/MAM-basics/issues/407#issuecomment-7989191331"
+        },
+        {
+          "label": "Report of the correction",
+          "url": "https://github.com/bdenckla/MAM-basics/issues/407#issuecomment-7998936721"
+        }
+      ]
+    },
+    "issue_number": 407
   },
   {
     "id": "NAV-ECC-5-17",
     "covers": [
       "navigation:ch4:L564:Ecclesiastes 5:17"
     ],
-    "section": "discrepancies",
+    "section": "tracked",
     "title": "Ecclesiastes 5:17: the ḥataf example links to 4:7",
-    "issue": "The Introduction labels its ḥataf example 5:17 but sends the reader to Ecclesiastes 4:7.",
+    "issue": "Fixed in Wikisource revision 3110034. The Introduction labels its ḥataf example 5:17 but sent the reader to Ecclesiastes 4:7.",
     "context": "The comment concerns missing ḥataf dots under alef in the Leningrad Codex quotation.",
     "panels": [
       {
@@ -7383,9 +7668,27 @@
         "translation": "{ל!} = לֶֽאֶכוֹל־וְ֠לִשְׁתּ֠וֹת (without the dots of the $xataf on the letter {h:א})."
       }
     ],
-    "explanation": "The displayed verse number and the note agree on 5:17. The encoded chapter and verse point elsewhere.",
-    "decision": "Keep the displayed 5:17 and make its link target Ecclesiastes 5:17.",
-    "reading_forms": []
+    "explanation": "The displayed verse number and the note agree on 5:17, and the link now goes there.",
+    "decision": "Avi agreed to the correction in issue #407, and Ben’s bot made it on 2026-12-23. The passages below are as they stood at the audit snapshot.",
+    "reading_forms": [],
+    "revision_history": {
+      "summary": "The bot changed the link's destination only.",
+      "links": [
+        {
+          "label": "Correction in 3110034",
+          "url": "https://he.wikisource.org/w/index.php?diff=3110034&oldid=3109984"
+        },
+        {
+          "label": "Avi’s agreement",
+          "url": "https://github.com/bdenckla/MAM-basics/issues/407#issuecomment-7989191331"
+        },
+        {
+          "label": "Report of the correction",
+          "url": "https://github.com/bdenckla/MAM-basics/issues/407#issuecomment-7998936721"
+        }
+      ]
+    },
+    "issue_number": 407
   },
   {
     "id": "NAV-2KGS-21-12",
