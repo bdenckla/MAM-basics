@@ -1,0 +1,14 @@
+{
+  "summary": "2 Chr 35:9 doc-note: Breuer’s note 6 is on page [23] at the end of the Jerusalem Crown, not [28]",
+  "edit-kind": "explicit-replacement",
+  "edits": {
+    "2Chronicles": [
+      {
+        "ch": "לה",
+        "old": "עמ' [28] הערה 6",
+        "new": "עמ' [23] הערה 6",
+        "comment": "2 Chronicles 35:9: the doc-note cites Breuer's note 6 on page [28] at the end of the Jerusalem Crown; the note is on page [23], in the list whose line on 35:9 it belongs to"
+      }
+    ]
+  }
+}

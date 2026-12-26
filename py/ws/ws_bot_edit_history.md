@@ -2143,6 +2143,47 @@ infrastructure has changed enough to make them misleading examples:
   `.novc/mam-ws-bot-real-runs/20261224-223028-527518-0500/` and
   `.novc/mam-ws-bot-real-runs/20261224-223031-880642-0500/`.
 
+## 2026-12-25 — Two corrections in doc-notes: 2 Kings 17:13 and 2 Chronicles 35:9
+
+- **Purpose:** Correct one detail in each of two doc-notes.
+  1. **2 Kings 17:13.** The first doc-part quotes MAM's word, שֻׁ֜֠בוּ, and names its two accents, a geresh and
+     a telisha gedolah. The quotation had a geresh muqdam and a telisha qetannah, שֻׁ֝֩בוּ, and the edit gives it
+     the two accents that the doc-part names.
+  2. **2 Chronicles 35:9.** The doc-note quotes a note of Breuer's and cites it as note 6 on page [28] at the
+     end of the Jerusalem Crown. The note is on page [23], and the edit corrects the page number.
+- **Checked first:** in a scan of the Jerusalem Crown, page [23] has the list's line on 2 Chronicles 35:9 and
+  its note 6, the one quoted. Page [28] has a table of haftarot.
+- **Authorization:** on 2026-12-25 Ben had both edits and both summaries before him on a decision page, with
+  the scans and the options of leaving each edit to Avi and of leaving the Hebrew as it is. He answered
+  "55-1A, 55-3A". A Claude Code session wrote the files and ran them that evening. He had not yet decided
+  55-2, a third edit on that page: whether to delete בכתר, "in the Aleppo Codex", from the same doc-part of
+  2 Kings 17:13.
+- **Saving runs:** 2 Kings 17, revision [3079725 → 3110717](https://he.wikisource.org/w/index.php?title=%D7%9E%D7%9C%D7%9B%D7%99%D7%9D%20%D7%91%20%D7%99%D7%96%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3110717&oldid=3079725), and 2 Chronicles 35,
+  revision [3101784 → 3110718](https://he.wikisource.org/w/index.php?title=%D7%93%D7%91%D7%A8%D7%99%20%D7%94%D7%99%D7%9E%D7%99%D7%9D%20%D7%91%20%D7%9C%D7%94%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3110718&oldid=3101784), at 20:17 New York time.
+- **Safety rule:** a script cut each `old` from the mirror, and each occurs exactly once in its chapter. Each
+  `--no-save` dry run listed exactly its own chapter, and its page equalled the mirror with the replacement
+  applied, code point for code point. It differed from the mirror in one line, by the two accents in
+  2 Kings 17 and by one digit in 2 Chronicles 35. Each saving run's page equals its dry run's. The two live
+  pages, downloaded into a scratch copy of the repository after the saves, equal the saving runs' pages.
+- **No post-run download:** both runs had `--no-post-download`, since a refresh was not part of the task. So
+  `in/mam-ws/` and what is made from it keep both slips until the next refresh. The English of both doc-notes
+  already has the corrections, each with a hover that says what the Hebrew had. Both entries fall behind at
+  that refresh, and these two hovers can then go.
+- **Near-Aleppo:** nothing in `in/near-aleppo/` quotes either slip.
+- **Left as it is:** `doc/intro-doc-audit/notes.json`, a record pinned to its source commit, which quotes the
+  word of 2 Kings 17:13 with the old accents.
+- **One-shot:** confirmed 2026-12-25, immediately after the saves: a `--no-save` re-run of each raised
+  "Expected 1 occurrence".
+- **Edit level:** Raw page text string replacement, chapter-targeted.
+- **JSON files:** `in/mam-ws-bot-edits/note-2-kings-17-13-quoted-accents.json` and
+  `in/mam-ws-bot-edits/note-2-chronicles-35-9-breuer-page.json`, each with its `.chapters.json` selector;
+  run artifacts `.novc/mam-ws-bot-real-runs/20261225-201741-766070-0500/` and
+  `.novc/mam-ws-bot-real-runs/20261225-201755-318527-0500/`, dry runs
+  `.novc/mam-ws-bot-real-runs/20261225-201721-814149-0500/` and
+  `.novc/mam-ws-bot-real-runs/20261225-201725-970760-0500/`, and the one-shot re-runs
+  `.novc/mam-ws-bot-real-runs/20261225-201827-837088-0500/` and
+  `.novc/mam-ws-bot-real-runs/20261225-201827-835290-0500/`.
+
 ## How to look up the original code
 
 All old versions live in the predecessor repo, `bdenckla/trope`. No forest keeps a clone of it
