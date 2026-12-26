@@ -17,4 +17,24 @@ does not read this list.
 
 ## Items
 
-None.
+### The near-Aleppo page on Genesis 43:28: bring its copy of MAM's doc-note up to date
+
+- **Page:** בראשית מג/טעמים, the accents page of Genesis 43, page id 236109.
+  `in/mam-ws-revisions.json` records its revision under Genesis, chapter מג, and
+  `in/mam-ws/A1-Genesis.json` holds its text.
+- **Waits for:** revision 3110544, which was live on 2026-12-25. The mirror holds revision 3079388.
+- **What the revision does:** it corrects a siglum in the doc-note at Genesis 43:28, where `ל,לו,ק3`
+  becomes `ל,ל1,ק3`. `doc/sigil-decoding.md`, "Sigla that are slips", has Avi Kadish's word on it.
+- **Work:** do it before the mega, which stops at its step `near-aleppo-html` until this is done.
+  `py/near_aleppo/doc_genesis_ketiv.py` has a copy of the doc-note, `NOTE_BODY`, and raises "Recheck
+  the Genesis 43:28 decision against its exact sources" when MAM's doc-note is not the same.
+  1. Compare the refreshed doc-note with the copy. If that siglum is the only difference, make the
+     same change in `NOTE_BODY`. In the summary below it, write `for {ל}, {ל1} and {ק3}:`, without the
+     words in square brackets on the slip.
+  2. Run `./.venv/Scripts/python.exe py/main_near_aleppo.py --html`. Only that sentence of
+     `gh-pages/near-aleppo/ketiv-qere-genesis-43-28.html` should change, as a rehearsal on a scratch
+     copy of the data showed on 2026-12-25.
+- **Approval:** none is needed if that siglum is the only difference. The page's pointed ketiv is an
+  editorial decision inferred from this doc-note, so any other difference goes to Ben first.
+- **Added:** 2026-12-25, by Claude session 62, which found the check while it compared the page's
+  English with `MAM-doc-notes-en/`.

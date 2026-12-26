@@ -635,9 +635,9 @@ skill then revises their English:
 | Genesis 43:28, Exodus 8:21, Leviticus 27:28 | Avi corrected the slips of MAM-basics#416, so their hovers go. At Leviticus 27:28 there are two such doc-parts, and both also name more manuscripts now |
 | Genesis 41:50, Exodus 20:3 and 21:35, Leviticus 16:21 | Avi edited them on 2026-12-25. The new Hebrew names the Heidenheim edition, the Letteris edition and `א-צילום`, which the shared tables have already |
 
-Genesis 43:28 will also stop the mega, at its step `near-aleppo-html`. `py/near_aleppo/doc_genesis_ketiv.py`
-has a copy of MAM's doc-note, `NOTE_BODY`, and raises when the doc-note is no longer the same. Bring the copy
-up to date, and take the words in square brackets on לו out of the summary that follows it.
+The near-Aleppo page on Genesis 43:28 has its own copy of that doc-note, and the mega stops there until the
+copy is brought up to date. That work is an item of
+[waiting-on-wikisource-refresh.md](waiting-on-wikisource-refresh.md), the list that every refresh reads.
 
 ## How a batch is worked
 
