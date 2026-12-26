@@ -395,9 +395,10 @@ use a local page linked by its `file:///` URL.
 
 Keep the complete, current information Ben needs to decide on the page. For each decision, give
 the exact question, what raises it, each option and its consequences, and any recommendation with
-its reason. For a decision about how something looks, such as where a mark stands, put the source
-image beside the current rendering and crop both to the point in question. If an image cannot go
-on the page, link to both.
+its reason. For a decision about Hebrew prose, such as a MAM doc-note, give the whole passage with
+a full English translation (Ben, 2026-12-25). For a decision about how something looks, such as
+where a mark stands, put the source image beside the current rendering and crop both to the point
+in question. If an image cannot go on the page, link to both.
 
 Link the page at each mention of it in chat and at each request for a decision. Every message
 asking for a decision names each open decision by number and question and points Ben to the page
