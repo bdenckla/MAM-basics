@@ -1,7 +1,7 @@
 # Plan: translate MAM's doc-notes into English
 
 State: live, with one doc-part left to translate, the first on Exodus 36:21. It waits for Avi to explain
-its siglum ט, which is question 1 of MAM-basics#418. “What is left”, below, says what to do with his answer,
+its siglum ט, which is question 1 of MAM-basics#424. “What is left”, below, says what to do with the answer,
 and the plan ends there. Written by Claude (Opus 5.6) and approved by Ben on 2026-12-22. Phases 1 and 2 were
 done on 2026-12-23, Phase 3 from that day to 2026-12-25, and Phase 4 on 2026-12-25. Every book has its page in
 MAM-with-engdoc, and the English is a data product, `MAM-doc-notes-en/`.
@@ -450,7 +450,7 @@ the twelve other doc-parts whose sigla nobody had explained then got their Engli
   hover that says what the Hebrew has, until a refresh brings the correction in and the doc-part falls behind.
 - Hebrew Wikisource's page of the notes on Leviticus 27 shows that Avi changed the next doc-part of 27:28
   too, from ל1 to ל-מ in two places. Its English was corrected in the same way.
-- The ל-מקליד of Ezra 4:9 has the English that Avi confirmed for Genesis 17:20. MAM-basics#418 asks
+- The ל-מקליד of Ezra 4:9 has the English that Avi confirmed for Genesis 17:20. MAM-basics#424 asks
   whether it means the same there.
 
 **The comparison with the older English.** Where the two disagree in substance, the Hebrew decided. A
@@ -490,22 +490,25 @@ The English was also compared with the older English of doc-notes that MAM-basic
 `doc/intro-doc-audit/human-review.json`, `in/near-aleppo/qere-without-ketiv-mam-notes-en.json` and
 `py/near_aleppo/doc_daniel_sheva.py`. The two agree in substance.
 
-The mistakes, questions and small slips that the translation turned up in these books' doc-notes are in
-MAM-basics#418. Ben assigned it to Avi on 2026-12-24.
+The mistakes, questions and small slips that the translation turned up in these books' doc-notes went into
+MAM-basics#418, which Ben assigned to Avi on 2026-12-24. Avi settled five of them the next day. On
+2026-12-26, by Ben's decision 56-3, eight smaller issues took its place for the rest, MAM-basics#423 to #430.
+[waiting-on-wikisource-refresh.md](waiting-on-wikisource-refresh.md) says how each refresh marks what is
+done in them.
 
-The comparison turned up four slips that the issue does not have. Ben's bot corrected the first on
+The comparison turned up four slips that none of these issues has. Ben's bot corrected the first on
 Wikisource on 2026-12-24, by decision 53-1: Lamentations 4:16 had `ש1=כתיב`, and now has `ש1-כתיב`. The
 English has it so already, with a hover that can go once the next refresh brings the correction in.
 
-The other three wait on Ben, and Avi has not been told of them, since the issue is long already. Ben decides
-whether his bot corrects them on Wikisource, or whether they go into the issue once Avi has worked through
-it. The English has the first two of the three right, with a hover that says what the Hebrew has:
+The other three wait on Ben, and Avi has not been told of them, since MAM-basics#418 was long already. Ben
+decides whether his bot corrects them on Wikisource, or whether they go into one of the smaller issues. The
+English has the first two of the three right, with a hover that says what the Hebrew has:
 
 - Daniel 3:24 has `(כתיב ה״א)`, on ל!, of a quoted word that ends in אל״ף.
 - 2 Kings 20:11 has `(מרכא ותביר)`. MAM's words have a תביר and then a מרכא.
 - 2 Kings 17:24 says that the תלישא is on the כ״ף, and the word that it quotes there has it on the וי״ו.
 
-It also bore out one of the issue's guesses. The third name at Deuteronomy 9:3, where the Hebrew has דותן a
+It also bore out a guess of MAM-basics#418. The third name at Deuteronomy 9:3, where the Hebrew has דותן a
 second time, should be המקליד. The English has it so, with a hover. Each of the three has a note on the
 word, which ל! has with a plain פתח under its אל״ף:
 
@@ -552,7 +555,7 @@ Three more issues, which Ben asked for, ask Avi about the names of vowel signs:
   that the doc-notes, and the introduction's items on the same two words, say that the dots stand for the
   שורוק of the קרי.
 
-Correction 12 of MAM-basics#418 is the first of these questions, less fully. It stays, since it is the
+Item 12 of MAM-basics#425 is the first of these questions, less fully. It stays, since it is the
 shorter way to the change that Ben prefers. If Avi makes the change there, the first question of
 MAM-basics#419 can come out.
 
@@ -616,9 +619,9 @@ One session began the phase, and a second one finished it from the first one's n
 
 ### The first doc-part on Exodus 36:21
 
-Nobody has explained its siglum ט, which it has twice. Question 1 of MAM-basics#418 asks Avi what it means.
-Until he answers, the data marks the doc-part as untranslated, and the edition shows its Hebrew. Whoever has
-his answer does this:
+Nobody has explained its siglum ט, which it has twice. Question 1 of MAM-basics#424 asks Avi what it means.
+Until Avi answers, the data marks the doc-part as untranslated, and the edition shows its Hebrew. Whoever
+has the answer does this:
 
 1. Put the siglum into `py/mam_intro/sigla.py`, with both hovers, and into
    [sigil-decoding.md](sigil-decoding.md), whose section “Sigla that are slips” ends by calling it

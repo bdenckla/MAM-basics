@@ -274,7 +274,7 @@ until a refresh from Hebrew Wikisource brings in the correction.
 | Exodus 8:21 | `ל-ה`, in `ל1,ב,ש,ש1,ל-ה?` | ל-מ, the Lehmann manuscript. Avi says that both are possible ways to refer to it | Corrected: revision 3110546 has `ל-מ?` |
 | Leviticus 27:28 | `ל2`, in `=ל2,ש` | ל1 | Corrected: revision 3110570 has `=ל1,ב,ש,ש1,ק3,ו` there, and `ל-מ` in the two places of the next doc-part that had `ל1` |
 
-One siglum is still unexplained: `ט`, twice at Exodus 36:21, which #418 asks about.
+One siglum is still unexplained: `ט`, twice at Exodus 36:21, which #424 asks about.
 
 ### Qualifiers Attached To Sigla
 
@@ -326,7 +326,7 @@ cite the Accordance header pattern and the translation code alongside the corpus
 | גדולות | the large letters — a text's list of אותיות גדולות | Confirmed | Accordance header, translation code | On: ל (7), and nothing else. |
 | קטנות | the small letters — a text's list of אותיות קטנות | Confirmed | Accordance header, translation code | On: ל (3), מ"ג (1), כתי"ל (1). Leviticus 6:2 has two of the three in one note: `=מ"ג-קטנות (אבל לא בכתי"ל-קטנות) ובדפוסים`. |
 | שיטת | the general practice of a text, as against a reading of it at the place in question | Confirmed | translation code, local legacy reference | On: א (179), ל (2). On א this is an inference from the codex's practice where the codex is lost, which is why "Which sigla count as a reading of the Aleppo Codex" below classes `שיטת-א` as not a reading of the codex; on ל it is a straight comparison of two practices, as at Psalms 7:1: `בניגוד לשיטת-א אבל בהתאם לשיטת-ל`. Might need context-sensitive English wording: practice, custom, or usage. |
-| מקליד | the text of the transcriber: the source as the one who transcribed it has it | Confirmed | #416 (Avi Kadish, 2026-12-24) | On: ל (2), at Genesis 17:20 and Ezra 4:9. Avi confirmed it for Genesis 17:20. That it means the same at Ezra 4:9 is an inference, which #418 asks about. |
+| מקליד | the text of the transcriber: the source as the one who transcribed it has it | Confirmed | #416 (Avi Kadish, 2026-12-24) | On: ל (2), at Genesis 17:20 and Ezra 4:9. Avi confirmed it for Genesis 17:20. That it means the same at Ezra 4:9 is an inference, which #424 asks about. |
 | תיקון | the text as it stands after a correction | Confirmed | #416 (Avi Kadish, 2026-12-24) | On: א (1), at 2 Chronicles 28:18, whose note describes the correction. |
 | מערבאי | what the source's masorah says of the Westerners | Confirmed | #416 (Avi Kadish, 2026-12-24) | On: ל (1), at Ecclesiastes 6:10. |
 | מדנחאי | what the source's masorah says of the Easterners | Confirmed | #416 (Avi Kadish, 2026-12-24) | On: ל (1), at Ecclesiastes 6:10. |
