@@ -728,6 +728,9 @@ them are those that `6cce8204` changed. The other seven are at Exodus 6:6, 8:21,
 2:1 and 4:8, and 2 Chronicles 35:9. Whoever judges Codex's findings adds that review to the table. The
 hover at Deuteronomy 9:3 changed after that prompt.
 
+Decisions 63-1 to 63-3 then changed 459 entries, in all 24 files, at `43d9ccd6`. Ben was given a prompt for
+those the same day. Codex had read the English before that change, as of `8fa68533`.
+
 ## Size and cost
 
 | Phase | Sessions | Share of one week's allowance |
