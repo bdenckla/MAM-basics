@@ -620,7 +620,7 @@ his answer does this:
    English has the right one in a `{{corrected|…}}`, as the slips of MAM-basics#416 did.
 3. Run the checks that “For the executor”, below, gives, and read the diff of Exodus's page. Exodus is then
    off the list in `out/doc-notes-en-behind.json`.
-4. Push, and give Codex the line that “Codex's review”, below, describes.
+4. Push, and give Ben the prompt for Codex that “Codex's review”, below, describes.
 5. Record the end of the plan: `executed` and the date in its State line.
 
 ### The next refresh from Hebrew Wikisource
@@ -666,19 +666,33 @@ and claims nothing of its own about a manuscript.
 
 ## Codex's review
 
-Ben passes finished batches to Codex himself, as he did for the introduction. After a push that
-finishes a book or a group of books, the session puts this line in its final message and sends it to
-the commander:
+Ben passes the English to Codex himself, as he did for the introduction. After a push that changes the
+English in substance, the session's final message gives him a prompt that he can paste. No session waits for
+the review. The prompt says:
 
-`Ready for Codex review: <books>. English and Hebrew: <link to the file at the pushed commit>.`
+- what to do: compare each entry's English with the Hebrew beside it, and report findings without changing
+  anything;
+- the commit to review;
+- which entries are new to Codex, worked out against the commits that it has reviewed, and how many there
+  are, so that Codex can check its own list.
 
-Each entry has its Hebrew beside its English, so the file itself is what Codex reviews. No session
-waits for the review. If a later push changes a batch in substance, the next handoff says so in a
-line that begins `Changed since it was handed to Codex:`. Findings go to the session that has the
-batch, or to a fresh one, and a finding about a recurring pattern is applied everywhere with `fill`.
+Until 2026-12-25 a session gave Ben only a line that began `Ready for Codex review:`. The last such lines said
+what was new but not what to do, and they offered all of Exodus, most of which Codex had read already.
 
-Exodus was finished on 2026-12-25, after Codex's reviews, so Codex has not reviewed it. Nor has Codex seen
-the new wording of the 191 entries that changed that day.
+Findings go to the session that has the batch, or to a fresh one, and a finding about a recurring pattern is
+applied everywhere with `fill`.
+
+Codex has reviewed the English three times, each time on 2026-12-24:
+
+| What Codex reviewed | At commit |
+|---|---|
+| All 39 books, but for the 13 doc-parts that had no English then | `71edb5cb` |
+| Genesis, Leviticus, 2 Samuel, 2 Kings, Ecclesiastes, Daniel, Ezra and 2 Chronicles | `2af83608` |
+| Numbers 20:19; Deuteronomy 1:3, 6:3, 9:3, 12:31, 14:24 and 31:7; Ezekiel 10:11; Nahum 1:3; Song of Songs 2:7, 4:3 and 8:2; 1 Chronicles 17:20 | `2af83608` |
+
+On 2026-12-26 Ben was given a prompt for what is new since then at `05d9118e`: 198 entries in 35 books. 191 of
+them are those that `6cce8204` changed. The other seven are at Exodus 6:6, 8:21, 36:2 and 38:12, Ecclesiastes
+2:1 and 4:8, and 2 Chronicles 35:9. Whoever judges Codex's findings adds that review to the table.
 
 ## Size and cost
 
