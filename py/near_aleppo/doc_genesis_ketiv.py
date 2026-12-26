@@ -92,8 +92,8 @@ def section():
         he_display(MAM_QERE),
         mb_html.para(
             doc_note_english.translation(
-                "MAM reports a different pointed $ketiv for {ל}, for {h:לו} [a siglum not yet"
-                " decoded] and for {ק3}:"
+                "MAM reports a different pointed $ketiv for {ל}, for {ל1} [the note’s {h:לו} is"
+                " a slip for it] and for {ק3}:"
                 " the same final {h:ו} has both a $qubuts and a $shuruq dot. Its quoted"
                 " form is:",
                 hebrew,
