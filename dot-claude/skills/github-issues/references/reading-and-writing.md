@@ -23,6 +23,40 @@ is essential, identify it and explain why. When reviewing Avi's edit for closure
 it accomplishes the stated goal. Avi may express the result differently from the example or
 leave supporting details in the relevant doc-note.
 
+### An issue that asks for many changes
+
+MAM-basics #418, filed on 2026-12-23, asked Avi for 195 things in 49,000 characters. Ben,
+2026-12-26: “issue 418 just seems too huge”, and “please establish a style for future such
+issues that tends more towards smaller chunks of work than huge omnibus issues like this one.
+The division could be thematic or, where no themes seem to naturally present themselves, they
+could use sections of the Tanakh (for instance the 3-way division or 6-way division of the
+Tanakh) or any other reasonable way to slice things up.”
+
+1. **File several small issues, not one long one.** Each asks for what its reader can finish in
+   a sitting or two. As a session's rough measure, that is up to about 20 items that each need a
+   decision, or about 50 slips that need only a yes. Begin the titles of one set alike, such as
+   with “Doc-notes:”, so that they are easy to find together.
+2. **Divide by theme first**, and above all by what the items ask of the reader: put questions,
+   corrections that need judgment, and plain slips in separate issues. Avi approved all the plain
+   corrections of MAM-basics #407 in one comment, and Ben's bot made them.
+3. **Where a theme is still too long, or there is no theme, divide by the sections of the
+   Tanakh**: the Torah, the Prophets and the Writings, or the six sections that `get_secid`, in
+   MAM-basics' `py/mb_cmn/bib_locales.py`, gives. Any other reasonable division serves too.
+4. **Give every change its own checkbox and its own number**, in a list under its heading. Leave
+   none in a table or a paragraph, where nobody can tick it. Write the number as text after the
+   box, as in `- [ ] 12. [Numbers 21:1](…)`, since GitHub does not show a list's own number beside
+   a checkbox. Ben, 2026-12-25, of #418: “only some but not all of the many items of this issue
+   have checkboxes”. He approved this item in session 56's decision 56-2, on 2026-12-26.
+5. **A session marks what is done, so that Avi need not.** After each download of MAM from
+   Wikisource, or sooner when Avi reports a change, compare the live text with the items. Tick
+   each item that is done, add the date, and move it into a collapsed `<details>` block under its
+   heading. Edit the body as section 4 says, but let the “Edited on” line of each marking replace
+   the line of the marking before it. Ben approved such marks in advance, in session 56's decision
+   56-1, on 2026-12-26, so do not ask him about each one.
+6. **The older issues on the Introduction, MAM-basics #408 to #414 and #417, get their numbers
+   and checkboxes when Avi starts on one.** Ben approved that too, in decision 56-2, so do it
+   without asking him again.
+
 ### Qamats qatan
 
 Show every qamats qatan in an image of the source, or in styling that no reader can miss, or
