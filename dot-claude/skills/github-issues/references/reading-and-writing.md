@@ -30,7 +30,8 @@ MAM-basics #418, filed on 2026-12-23, asked Avi for 195 things in 49,000 charact
 issues that tends more towards smaller chunks of work than huge omnibus issues like this one.
 The division could be thematic or, where no themes seem to naturally present themselves, they
 could use sections of the Tanakh (for instance the 3-way division or 6-way division of the
-Tanakh) or any other reasonable way to slice things up.”
+Tanakh) or any other reasonable way to slice things up.” MAM-basics #423 to #430, which took its
+place that day, are examples of this style.
 
 1. **File several small issues, not one long one.** Each asks for what its reader can finish in
    a sitting or two. As a session's rough measure, that is up to about 20 items that each need a
@@ -53,9 +54,19 @@ Tanakh) or any other reasonable way to slice things up.”
    heading. Edit the body as section 4 says, but let the “Edited on” line of each marking replace
    the line of the marking before it. Ben approved such marks in advance, in session 56's decision
    56-1, on 2026-12-26, so do not ask him about each one.
-6. **The older issues on the Introduction, MAM-basics #408 to #414 and #417, get their numbers
-   and checkboxes when Avi starts on one.** Ben approved that too, in decision 56-2, so do it
-   without asking him again.
+6. **Give a set no container issue.** GitHub's list of sub-issues would add little but a count of
+   the closed ones, at the price of one more open issue. When a set replaces a long issue, close
+   the long issue as “not planned”, with a comment that names each new issue in words and links
+   to it. Ben chose this for #418 in session 56's decision 56-3, on 2026-12-26: “follow all of
+   your recommendations in the decision document”.
+7. **Assign Avi one issue of a set, and let Ben decide when Avi gets the next.** Avi goes by
+   GitHub's emails and seldom looks at the site, as Avi wrote on #418 on 2026-12-25, so an issue
+   that is not assigned to Avi waits unseen. This too is part of decision 56-3.
+8. **The older issues on the Introduction wait until Ben is about to give one to Avi.** Divide
+   each of the six long ones then, MAM-basics #408 and #410 to #414, as this section says, and
+   show Ben the smaller issues before you file them. He chose this in decision 56-4, with the
+   same words. The two short ones, #409 and #417, only get their numbers and checkboxes then. Ben
+   approved those in decision 56-2, so add them without asking him again.
 
 ### Qamats qatan
 
