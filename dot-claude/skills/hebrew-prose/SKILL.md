@@ -104,8 +104,9 @@ the repository-specific reference before writing. Load only the references neede
 - **The parts of a MAM documentation note that the `ש` template separates:** call them doc-parts
   or clauses, never lines, and paragraphs only where their `<p>` formatting is the subject; read
   `references/terminology.md`, “A doc-note's parts are doc-parts or clauses, never lines”.
-- **An English rendering of a MAM documentation note:** its דפוסים is "the printed tradition"; read
-  `references/terminology.md`, “MAM's דפוסים is "the printed tradition"”.
+- **An English rendering of a MAM documentation note:** its דפוסים is "the printed tradition", and
+  its המקליד and הקלדה are "WLC" or "UXLC"; read `references/terminology.md`, “MAM's דפוסים is "the
+  printed tradition"” and “MAM's המקליד and הקלדה are "WLC" or "UXLC"”.
 - **Rendered HTML, tables, captions, headings, tooltips, or alt text:** read
   `references/rendered-prose.md`. Every table cell holding Hebrew is `dir="rtl"` unless the
   whole table already is. Pointed forms that a page invites its reader to compare are stacked,

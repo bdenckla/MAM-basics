@@ -102,6 +102,10 @@ has them, as 63-1 to 63-4. So the policy is:
 
 The Hebrew stays as it is.
 
+The policy holds wherever a session translates a doc-note, in chat or in an issue too (63-5, the same
+day). So the `hebrew-prose` skill has it in brief, in its `references/terminology.md`, “MAM's המקליד
+and הקלדה are "WLC" or "UXLC"”.
+
 The existing translations were brought to this policy the same day: the doc-notes' English, the renderings
 of single doc-notes that “The English of single doc-notes”, below, lists, and the introduction's
 definition. Elsewhere the introduction needs no change, since its Hebrew says הקלדת וסטמינסטר, “the

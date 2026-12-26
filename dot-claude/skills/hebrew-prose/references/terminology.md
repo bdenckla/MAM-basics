@@ -585,6 +585,22 @@ him: *"I concur with all 3 of your recommendations."* The intro-doc audit's tran
 list changed the same day. The translation of the introduction in
 `py/author_misc/he_ws_intro_to_mam_*.py` renders only its prose, so it keeps "printed editions".
 
+## MAM's המקליד and הקלדה are "WLC" or "UXLC"
+
+Ben's decisions, 2026-12-26, for every English rendering of a MAM documentation note. MAM's notes
+call the digital transcription of the Leningrad Codex from which MAM began המקליד, "the
+transcriber", and הקלדה, "the transcription". The English names it instead:
+
+- **Both words are "WLC",** with a version where the Hebrew gives one: "WLC 4.14".
+- **"UXLC" stands where only UXLC can be meant,** as at 2 Kings 17:15, where UXLC has corrected the
+  word and WLC has not.
+- **WLC may itself correct, remark and decide,** as in "WLC corrected it without remarking on it".
+- **A version that the Hebrew leaves out goes into square brackets,** if what the note says is not
+  true of the newest WLC: "WLC [up to version 4.20]".
+
+MAM-basics' `doc/english-translation-decisions.md`, “WLC and UXLC for המקליד and הקלדה”, has the
+whole policy and Ben's words.
+
 ## Unpointed Hebrew
 
 Use **unpointed ketiv** or **letter-only ketiv** in every register. Use **unpointed** or

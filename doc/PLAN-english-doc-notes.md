@@ -125,6 +125,15 @@ Kings 17:15, Song of Songs 4:16 and Ecclesiastes 9:18. In 13 doc-parts, what the
 version 4.20 and not of 4.22. Nine more cite a note that neither has, so they can only mean an older version.
 459 entries changed.
 
+The session then asked a fifth question on the same page, also with a recommendation. Ben answered it at 15:00
+New York time. His whole message:
+
+> 5A
+
+| Number | Question | Answer | Choices not taken |
+|---|---|---|---|
+| 63-5 | Should every session that translates a doc-note write “WLC”? | **5A.** Yes: the `hebrew-prose` skill has the rule, in `references/terminology.md`, “MAM's המקליד and הקלדה are "WLC" or "UXLC"” | 5B, no: the rule stays with the doc-notes |
+
 ## The work, measured
 
 These are dated figures, measured on 2026-12-22 at commit `b87b303b`, by rendering every book as
