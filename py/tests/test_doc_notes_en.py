@@ -1,4 +1,4 @@
-"""The English of MAM's doc-notes, in/doc-notes-en/, against its Hebrew.
+"""The English of MAM's doc-notes, MAM-doc-notes-en/, against its Hebrew.
 
 The checks are those of py/doc_notes_en/checks.py, which its docstring lists.  A doc-part whose
 Hebrew has changed since it was translated is no failure: out/doc-notes-en-behind.json lists it.

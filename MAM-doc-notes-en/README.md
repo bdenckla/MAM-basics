@@ -9,16 +9,16 @@ is the edition `gh-pages/MAM-with-engdoc/`, "MAM with English doc-notes", which 
 doc-notes in English. A few of the site's other pages that show a single doc-note take its English from
 here too, through `py/doc_notes_en/notes.py`.
 
-- [`doc/PLAN-english-doc-notes.md`](../../doc/PLAN-english-doc-notes.md) records Ben's decisions on this
+- [`doc/PLAN-english-doc-notes.md`](../doc/PLAN-english-doc-notes.md) records Ben's decisions on this
   work, of 2026-12-22, and its phases.
-- [`doc/english-translation-decisions.md`](../../doc/english-translation-decisions.md) has his policies
+- [`doc/english-translation-decisions.md`](../doc/english-translation-decisions.md) has his policies
   for terms, sigla, abbreviations and references to verses.
 
 A **doc-note** is one note of MAM's, on one target in one verse, which is its **lemma**. A **doc-part**
 is one of the parts that the `ש` template separates in it. Each doc-part has its own English.
 
 Avi Kadish is the author of the Hebrew, whose source is Hebrew Wikisource. The Hebrew and the English
-are both under CC BY-SA 4.0, as [`DATA-LICENSES.md`](../../DATA-LICENSES.md) says. Claude drafts the
+are both under CC BY-SA 4.0, as [`DATA-LICENSES.md`](../DATA-LICENSES.md) says. Claude drafts the
 English, and it awaits human review.
 
 ## Files and entries

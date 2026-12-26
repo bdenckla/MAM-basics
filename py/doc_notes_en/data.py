@@ -1,6 +1,6 @@
-"""The English of MAM's doc-notes as data: the files of in/doc-notes-en/.
+"""The English of MAM's doc-notes as data: the files of MAM-doc-notes-en/.
 
-in/doc-notes-en/README.md describes the format.  There is one file for each file of
+MAM-doc-notes-en/README.md describes the format.  There is one file for each file of
 MAM-parsed/plus/, under the same name, and a missing one raises.
 """
 
@@ -16,7 +16,7 @@ _KEYS = ("cv", "he", "en", "why")
 def path_for(bk24id):
     """The path of the file that has a book, by its name among the 24."""
     name = f"{tbn.ordered_short_dash_full_24(bk24id)}.json"
-    return paths.repo_root() / "in" / "doc-notes-en" / name
+    return paths.repo_root() / "MAM-doc-notes-en" / name
 
 
 def read_file(bk24id):

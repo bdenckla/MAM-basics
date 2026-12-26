@@ -1,5 +1,5 @@
 """Single doc-notes, for a page that shows one in English: MAM's Hebrew now, and its English from
-in/doc-notes-en/.
+MAM-doc-notes-en/.
 
 A doc-part that has no English raises, so a page whose doc-note's Hebrew changes fails until the
 English is revised, rather than show English that is out of date.
@@ -25,7 +25,7 @@ class DocNote:
         """The text of the English of one of the doc-parts."""
         if self._english[index] is None:
             raise ValueError(
-                f"in/doc-notes-en/ has no English of {self.place} {self.hebrew[index]!r}"
+                f"MAM-doc-notes-en/ has no English of {self.place} {self.hebrew[index]!r}"
             )
         return self._english[index]
 

@@ -1,6 +1,6 @@
 """English translations of the documentation notes on the dexi-stress-meteg FOI page.
 
-The English is that of in/doc-notes-en/, found by the Hebrew of each doc-part. A row with a
+The English is that of MAM-doc-notes-en/, found by the Hebrew of each doc-part. A row with a
 doc-part that has no English there raises, so that a changed note or a new row gets a
 revised translation rather than a stale one or none. The English omits the lemma, which the
 row shows beside the note.
@@ -29,7 +29,7 @@ def english_note(note):
     lemma, hebrew_parts = _lemma_and_parts(note)
     lacking = [hebrew for hebrew in hebrew_parts if hebrew not in _english_by_hebrew()]
     if lacking:
-        raise ValueError(f"in/doc-notes-en/ has no English for {lacking}, on {lemma}")
+        raise ValueError(f"MAM-doc-notes-en/ has no English for {lacking}, on {lemma}")
     part_0, *others = (
         doc_note_english.translation(_english_by_hebrew()[hebrew], hebrew)
         for hebrew in hebrew_parts

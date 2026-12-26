@@ -3,7 +3,7 @@
 A DOC-NOTE is one note of MAM's, on one target in one verse, and a DOC-PART one of the parts that the
 ``ש`` template separates in it.  This module renders a book as MAM-with-doc does and gives each of
 its doc-parts, with its Hebrew as the plain text that the English data is keyed by
-(in/doc-notes-en/README.md).
+(MAM-doc-notes-en/README.md).
 """
 
 from dataclasses import dataclass

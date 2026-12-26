@@ -164,7 +164,7 @@ takes the terms and the sigla from `py/mam_intro/terms.py` and `py/mam_intro/sig
 where the English has a siglum or a quoted Hebrew word that the note's Hebrew lacks. A new rendering
 of a doc-note goes through it.
 
-Since 2026-12-23 the English of doc-notes is data, in `in/doc-notes-en/`, whose README has the settled
+Since 2026-12-23 the English of doc-notes is data, in `MAM-doc-notes-en/`, whose README has the settled
 wording of what recurs. The page on `דחי` with a stress helper, the pages on MAM's notes on five words
 with `תלישא גדולה` and on Psalms 17:14, and the note at Ezekiel 20:31 on the page of almost-errors take
 their English from there. These renderings are outside the data, and each is to be compared with it once,

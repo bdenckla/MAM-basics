@@ -1,7 +1,7 @@
 """The body of gh-pages/wlc/accgram/ps17v14-mam-doc-notes.html, an English rendering of MAM's
 four documentation notes on Psalms 17:14.  accgram/ps17v14_doc_notes.py writes the page.
 
-The English is that of in/doc-notes-en/, and the page shows the English alone.
+The English is that of MAM-doc-notes-en/, and the page shows the English alone.
 
 The page was hand-authored HTML once, and then a JSON sidecar (issue wlc-utils#33) and
 literal htels in this module.  The policy of 2026-12-22 for the notes' English,

@@ -146,6 +146,8 @@ changed, some 2% of them. Upkeep will be about ten doc-parts a week.
 
 ### Files and entries
 
+The data moved to `MAM-doc-notes-en/` on 2026-12-25. This plan names its first folder, `in/doc-notes-en/`.
+
 `in/doc-notes-en/` has one JSON file for each file of `MAM-parsed/plus/`, under the same name, as
 `Sheva-dagesh-sidecar/` does. A file has `schema` and `book39s`, one item for each of that file's
 books in its order. Each item has:

@@ -1,7 +1,7 @@
 """
-Work on the English of MAM's doc-notes, the data of in/doc-notes-en/.
+Work on the English of MAM's doc-notes, the data of MAM-doc-notes-en/.
 
-in/doc-notes-en/README.md describes the data and how a book is translated. The edition that shows
+MAM-doc-notes-en/README.md describes the data and how a book is translated. The edition that shows
 the English is py/main_mam_with_engdoc.py's.
 
 Subcommands:

@@ -314,7 +314,7 @@ def _ek_verdict_table(index, parser, has_legarmeh: HasLegarmeh) -> object:
 
 def _ek2031_mam_note() -> tuple[str, str, str]:
     """The Hebrew of MAM's note that the page quotes, and its English, from
-    in/doc-notes-en/, before and after the two references that the page links."""
+    MAM-doc-notes-en/, before and after the two references that the page links."""
     (note,) = notes.on("Ezekiel", "20:31", "אַתֶּם֩ נִטְמְאִ֤֨ים")
     hebrew, english = (
         whole[whole.index(first_words) :]

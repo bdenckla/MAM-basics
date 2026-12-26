@@ -8,7 +8,7 @@ almost-errors.html: that page argues the checker's representation choice; this
 page renders, into English, what MAM's own variant-notes say about each word.
 It is the telg analogue of ps17v14-mam-doc-notes.html (the Psalms 17:14 notes).
 
-The English is that of in/doc-notes-en/, whose README gives its policy: terms and sigils
+The English is that of MAM-doc-notes-en/, whose README gives its policy: terms and sigils
 are in unpointed Hebrew with a hover each, the names that are whole words, such as Koren,
 are translated, and a note that opens with "=" opens with "MAM =" here.  The Hebrew of each
 note is shown too, as MAM-with-doc has it.
@@ -44,7 +44,7 @@ REPORT_TITLE = "MAM documentation notes on the telg + geresh/gershayim words"
 
 # The five words, in the order almost-errors.html presents them: three
 # same-letter (gn, zp, 2k), then two cross-letter (lv, ek).  Each has its book in
-# in/doc-notes-en/, its verse, and the lemma of its doc-note.
+# MAM-doc-notes-en/, its verse, and the lemma of its doc-note.
 _NOTES = {
     "gn5:29": ("Genesis", "5:29", "זֶ֞֠ה"),
     "zp2:15": ("Tsefaniah", "2:15", "זֹ֞֠את"),
