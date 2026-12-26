@@ -378,3 +378,76 @@ parenthetical as Avi left them. The Introduction mirror holds revision 3108576.
 The refreshed mirror confirms that the revision removed the bare lamed siglum and comma
 from the beginning of the first clause as proposed in #316. Ben approved recording the
 application on 2026-12-21.
+
+## 2026-12-26 — Chapter 4 corrected at three verses, and settled cases recorded
+
+A check of Avi’s work on
+[issue 407](https://github.com/bdenckla/MAM-basics/issues/407) found three
+verses where chapter 4 of the Introduction disagreed with the doc-note. On
+2026-12-26 Ben approved correcting all three, and recording them here together
+with the work that was already on Wikisource. His bot made the corrections that
+day, in
+[revision 3110734](https://he.wikisource.org/w/index.php?diff=3110734&oldid=3110679).
+A Claude session read the photographs of the Leningrad Codex and the scans of
+the printed books. The pages that Ben decided from show crops of them.
+
+- [ECC-9-11](review.html#ECC-9-11) is a new case. At the audit snapshot this row
+  of the unusual-spellings list had no siglum. Issue 407 asked for the codex’s
+  siglum at the defective spelling, by mistake, and Avi put it there. The codex
+  has the full spelling, with a vav after the bet (page F428B, column 3, line
+  20). Breuer gives the codex that spelling in *The Biblical Text in the
+  Jerusalem Crown Edition*, page 319. Dotan prints it in BHL, page 1043, and
+  BHL’s Appendix A has no entry for the verse.
+- [DAN-5-7](review.html#DAN-5-7) was the one of the three that this audit
+  already had. The codex’s ketiv has no yod after the nun (page F442A, column
+  1, line 11). Breuer gives the codex that ketiv in the same book, page 333, and
+  in Da’at Miqra on Daniel, page 132, and Dotan prints it in BHL, page 1072. The
+  difficult-decisions list had gained an entry for the verse on 2026-12-24, with
+  the same extra yod, and the bot deleted the yod from both lists.
+- [DESCRIPTION-NEH-6-19](review.html#DESCRIPTION-NEH-6-19) is a new case. This
+  audit had counted the remark as agreeing with the doc-note. Breuer gives the
+  codex a ḥataf pataḥ in Da’at Miqra on Ezra and Nehemiah, page 40, and Dotan
+  gives it one with a question mark in BHL’s Appendix A, page 1237. The
+  photograph shows the two dots of a shewa and no clear stroke (page F457B,
+  column 1, line 14), so the remark stays a question.
+  [ALL-HATAF-NEH-6-19](review.html#ALL-HATAF-NEH-6-19), on chapter 5’s list,
+  stays open.
+
+Work on issue 407 had already settled thirteen open cases. They are now under
+“Already tracked” and not “Reviewed”, because they were settled on that issue
+and not by a decision recorded in this audit:
+
+- [Daniel 7:9](review.html#DAN-7-9-SELECTION),
+  [Daniel 7:15](review.html#SPELLING-SPECIMEN-DANIEL),
+  [Daniel 12:2](review.html#NAV-DAN-12-2) and
+  [Ecclesiastes 5:17](review.html#NAV-ECC-5-17). Avi agreed to these
+  corrections, and Ben’s bot made them on 2026-12-23, in
+  [revision 3110034](https://he.wikisource.org/w/index.php?diff=3110034&oldid=3109984).
+- The nine entries that the difficult-decisions list lacked, at Daniel
+  [3:5](review.html#SPELLING-COVERAGE-DAN-3-5),
+  [4:33](review.html#SPELLING-COVERAGE-DAN-4-33),
+  [5:7](review.html#SPELLING-COVERAGE-DAN-5-7),
+  [5:16](review.html#SPELLING-COVERAGE-DAN-5-16),
+  [5:29](review.html#SPELLING-COVERAGE-DAN-5-29),
+  [6:25](review.html#SPELLING-COVERAGE-DAN-6-25),
+  [6:28](review.html#SPELLING-COVERAGE-DAN-6-28),
+  [7:21](review.html#SPELLING-COVERAGE-DAN-7-21) and
+  [8:8](review.html#SPELLING-COVERAGE-DAN-8-8). Avi added them on 2026-12-24.
+  In the mirror of
+  [revision 3110679](https://he.wikisource.org/w/index.php?oldid=3110679) each
+  has the spellings of its row.
+
+The ten corrections that Ben approved from 2026-12-13 to 2026-12-15, and that
+were still recorded here as unapplied, are all on Wikisource. The build checks
+each against the mirror that holds it. Seven have the proposed wording: #383,
+#384, #385, #388, #394, #395 and #396. Avi worded three differently:
+
+- [Psalm 53:6](review.html#PS-53-6-LETTER-NAME), #386: Avi confirmed that the
+  mark hangs between yod and the final he in both codices. The note now says
+  separately that the three editions have the mark on yod.
+- [Numbers 22:23](review.html#DESCRIPTION-NUM-22-23), #387: the entry names
+  dalet and has the doubt, and leaves the report about the photograph to the
+  doc-note. Avi linked no revision, so the record cites the range from 3108083
+  to 3108344.
+- [Song of Songs 4:16](review.html#SHARED-EXPLANATIONS-SONG-4-16), #389: the
+  entry says “the letter zayin” where the proposal had “zayin”.

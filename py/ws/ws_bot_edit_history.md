@@ -2222,6 +2222,48 @@ infrastructure has changed enough to make them misleading examples:
   `.novc/mam-ws-bot-real-runs/20261226-114123-494086-0500/`. The one-shot re-run raised before it wrote
   any.
 
+## 2026-12-26 — Chapter 4 of the introduction: three words, as in their doc-notes
+
+- **Purpose:** Correct what the chapter says of the Leningrad Codex at three verses where MAM's doc-note on
+  the word says otherwise. The check of Avi's work on
+  [MAM-basics issue 407](https://github.com/bdenckla/MAM-basics/issues/407) turned them up.
+  1. **Ecclesiastes 9:11**, in the list of unusual letters. The full spelling is the codex's, so its siglum
+     moves to the first of the two spellings, and the slash that the other items have goes between them. The
+     chapter's list of doubts already had both. The siglum stood at the second spelling because issue 407
+     itself had asked for that, wrongly.
+  2. **Daniel 5:7**, in the list of unusual letters and in the list of doubts. The codex's ketiv has no yod
+     after the nun, and the edits delete it from both.
+  3. **Nehemiah 6:19**, in the section on the book of Ezra. The remark now asks about a ḥataf pataḥ, the
+     vowel of the word that it quotes, and not about a pataḥ.
+- **Mapping:** four edits of revision 3110679, and each `comment` names its line.
+- **Checked first:** in its photographs the codex has the full spelling at Ecclesiastes 9:11 (page F428B)
+  and no yod at Daniel 5:7 (page F442A), and Breuer's lists and Dotan's BHL agree. At Nehemiah 6:19 Breuer
+  gives the codex a ḥataf pataḥ, and Dotan's BHLA gives it one with a question mark. The photograph (page
+  F457B) shows the two dots of a shewa and no clear stroke, so the item keeps both of its question marks.
+- **Authorization:** on 2026-12-26 Ben had the four lines, the summary and this evidence before him on a
+  decision page, with the options of asking Avi for the corrections and of naming only some of the verses.
+  The page recommended all three verses, and he answered "follow all your recommendations in the decision
+  document". A Claude Code session wrote the file and ran it that day.
+- **Safety rule:** a script cut each `old` from the mirror, and each occurs once. The `--no-save` dry run, at
+  12:58 New York time, produced byte for byte the page that the same script had computed from the mirror,
+  with four changed lines, and each was read. No other `main_ws_bot.py` process was running on the machine.
+- **Saving run:** [3110679 → 3110734](https://he.wikisource.org/w/index.php?title=%D7%95%D7%99%D7%A7%D7%99%D7%98%D7%A7%D7%A1%D7%98%3A%D7%9E%D7%91%D7%95%D7%90%20%D7%9C%D7%9E%D7%A7%D7%A8%D7%90%20%D7%A2%D7%9C%20%D7%A4%D7%99%20%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94%2F%D7%A4%D7%A8%D7%A7%20%D7%93&diff=3110734&oldid=3110679),
+  at 12:59:00 New York time, 102,977 → 102,982 bytes, with the summary "Correct the spelling given for ל at
+  Ecclesiastes 9:11, its ketiv at Daniel 5:7 in two lists, and the vowel named at Nehemiah 6:19, to agree
+  with the documentation notes on the three words; see https://github.com/bdenckla/MAM-basics/issues/407".
+- **Post-run download:** all thirteen mirrored pages were rewritten, and only Chapter 4 changed. It equals
+  the dry run's page byte for byte. The run printed "Drift list: no mapped Hebrew section changed in this
+  refresh."
+- **The English edition:** it already had the four corrections, each with a hover that said what the Hebrew
+  had. The hovers are gone, and three sections of Chapter 4 now follow the new revision.
+- **The audit of the introduction against the doc-notes:** its ledger, `doc/intro-doc-audit/`, takes the
+  three verses in a commit of its own.
+- **One-shot:** yes. A `--no-save` re-run would raise at its first edit; none was run.
+- **Edit level:** Raw page text string replacement, page-targeted.
+- **JSON file:** `in/mam-ws-bot-edits/intro-ch4-agree-with-doc-notes.json`; in the clone
+  `GitRepos/MAM-basics`, run artifacts `.novc/mam-ws-bot-intro-runs/20261226-125850-287597-0500/`, and dry
+  run `.novc/mam-ws-bot-intro-runs/20261226-125825-443493-0500/`.
+
 ## How to look up the original code
 
 All old versions live in the predecessor repo, `bdenckla/trope`. No forest keeps a clone of it

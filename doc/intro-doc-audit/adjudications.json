@@ -1469,7 +1469,7 @@
       "source_thread_id": "01a27119-3487-7252-80bc-a0974dc5d695",
       "quotation": "Yes, I approve all three wording corrections as proposed."
     },
-    "status": "wording-correction-approved-by-Ben; submitted-in-issue-383; unapplied",
+    "status": "wording-correction-approved-by-Ben; submitted-in-issue-383; applied-in-revision-3108082",
     "source_base_commit": "89cb865729b0876f1fd32a8a3579eaec80b4fc0c",
     "introduction_revision": 3087744,
     "chapter_revision": {
@@ -1514,7 +1514,42 @@
         "quotation": "Yes, please"
       }
     },
-    "application_status": "unapplied"
+    "application_status": "applied",
+    "application": {
+      "revision_id": 3108082,
+      "parent_revision_id": 2990921,
+      "diff_url": "https://he.wikisource.org/w/index.php?diff=3108082&oldid=2990921",
+      "report": {
+        "by": "skadish1",
+        "url": "https://github.com/bdenckla/MAM-basics/issues/383#issuecomment-7691101683",
+        "created_at": "2026-12-14T07:32:46Z"
+      },
+      "applied_changes": [
+        0
+      ],
+      "quote": "גם כאן וגם להלן בפסוק כ\"ח (\"וַיְדַבֵּ֥ר... דַּבֵּ֛ר אֶל־בְּנֵ֥י יִשְׂרָאֵ֖ל לֵאמֹ֑ר הַמַּקְרִ֞יב אֶת־זֶ֤בַח שְׁלָמָיו֙...\")",
+      "mirror_commit": "d036f0e2294f8a8bf97c5d91fc9e56cd3499d45a",
+      "mirror_path": "MAM-parsed/plus/A3-Levit.json",
+      "mirror_revision_id": 3108082,
+      "label": "Applied doc-note wording, as MAM-basics mirrors it",
+      "explanation": "Avi applied the wording as proposed, and reported it in #383 on 2026-12-14.",
+      "issue_closed": {
+        "by": "a Codex session",
+        "at": "2026-12-14T13:35:18Z"
+      },
+      "recorded": {
+        "date": "2026-12-26",
+        "authority": {
+          "person": "Ben",
+          "date": "2026-12-26",
+          "source_agent": "Claude Code",
+          "source_thread_id": "21196cc1-ba3d-4001-8a2f-d1df5c95b412",
+          "question": "May I bring the ledger of the Introduction and doc-note audit up to date with this?",
+          "recommendation": "Yes, all of it: the three verses, the thirteen cases, and those of the ten corrections that I find on Wikisource.",
+          "quotation": "follow all your recommendations in the decision document"
+        }
+      }
+    }
   },
   {
     "id": "DEUT-28-27-TET-BEN-20261213",
@@ -1526,7 +1561,7 @@
       "source_thread_id": "01a27119-3487-7252-80bc-a0974dc5d695",
       "quotation": "Yes, I approve all three wording corrections as proposed."
     },
-    "status": "wording-correction-approved-by-Ben; submitted-in-issue-384; unapplied",
+    "status": "wording-correction-approved-by-Ben; submitted-in-issue-384; applied-in-revision-3108084",
     "source_base_commit": "89cb865729b0876f1fd32a8a3579eaec80b4fc0c",
     "introduction_revision": 3087744,
     "chapter_revision": {
@@ -1571,7 +1606,42 @@
         "quotation": "Yes, please"
       }
     },
-    "application_status": "unapplied"
+    "application_status": "applied",
+    "application": {
+      "revision_id": 3108084,
+      "parent_revision_id": 3079374,
+      "diff_url": "https://he.wikisource.org/w/index.php?diff=3108084&oldid=3079374",
+      "report": {
+        "by": "skadish1",
+        "url": "https://github.com/bdenckla/MAM-basics/issues/384#issuecomment-7691194996",
+        "created_at": "2026-12-14T07:37:11Z"
+      },
+      "applied_changes": [
+        0
+      ],
+      "quote": "משמע קרי=וּבַטְחֹרִ֔ים (חסר דגש באות טי\"ת) וכך במג\"ה",
+      "mirror_commit": "d036f0e2294f8a8bf97c5d91fc9e56cd3499d45a",
+      "mirror_path": "MAM-parsed/plus/A5-Deuter.json",
+      "mirror_revision_id": 3108084,
+      "label": "Applied doc-note wording, as MAM-basics mirrors it",
+      "explanation": "Avi applied the wording as proposed, and reported it in #384 on 2026-12-14.",
+      "issue_closed": {
+        "by": "a Codex session",
+        "at": "2026-12-14T13:35:17Z"
+      },
+      "recorded": {
+        "date": "2026-12-26",
+        "authority": {
+          "person": "Ben",
+          "date": "2026-12-26",
+          "source_agent": "Claude Code",
+          "source_thread_id": "21196cc1-ba3d-4001-8a2f-d1df5c95b412",
+          "question": "May I bring the ledger of the Introduction and doc-note audit up to date with this?",
+          "recommendation": "Yes, all of it: the three verses, the thirteen cases, and those of the ten corrections that I find on Wikisource.",
+          "quotation": "follow all your recommendations in the decision document"
+        }
+      }
+    }
   },
   {
     "id": "GEN-36-13-MUNAH-BEN-20261213",
@@ -1583,7 +1653,7 @@
       "source_thread_id": "01a27119-3487-7252-80bc-a0974dc5d695",
       "quotation": "Yes, I approve all three wording corrections as proposed."
     },
-    "status": "wording-correction-approved-by-Ben; submitted-in-issue-385; unapplied",
+    "status": "wording-correction-approved-by-Ben; submitted-in-issue-385; applied-in-revision-3108083",
     "source_base_commit": "89cb865729b0876f1fd32a8a3579eaec80b4fc0c",
     "introduction_revision": 3087744,
     "current": {
@@ -1621,7 +1691,42 @@
         "quotation": "Yes, please"
       }
     },
-    "application_status": "unapplied"
+    "application_status": "applied",
+    "application": {
+      "revision_id": 3108083,
+      "parent_revision_id": 3108078,
+      "diff_url": "https://he.wikisource.org/w/index.php?diff=3108083&oldid=3108078",
+      "report": {
+        "by": "skadish1",
+        "url": "https://github.com/bdenckla/MAM-basics/issues/385#issuecomment-7691138982",
+        "created_at": "2026-12-14T07:34:33Z"
+      },
+      "applied_changes": [
+        0
+      ],
+      "quote": "(ל!=אֵ֣לֶּ֣ה): טעם מונח פעמיים באותיות אל\"ף ולמ\"ד",
+      "mirror_commit": "d2e177afda8bc624c06a94d7ba0e119994a7ba4a",
+      "mirror_path": "in/mam-ws-intro/ch3.mediawiki",
+      "mirror_revision_id": 3108344,
+      "label": "Applied Introduction wording, as MAM-basics mirrors it",
+      "explanation": "Avi applied the wording as proposed, and reported it in #385 on 2026-12-14.",
+      "issue_closed": {
+        "by": "a Codex session",
+        "at": "2026-12-14T13:35:17Z"
+      },
+      "recorded": {
+        "date": "2026-12-26",
+        "authority": {
+          "person": "Ben",
+          "date": "2026-12-26",
+          "source_agent": "Claude Code",
+          "source_thread_id": "21196cc1-ba3d-4001-8a2f-d1df5c95b412",
+          "question": "May I bring the ledger of the Introduction and doc-note audit up to date with this?",
+          "recommendation": "Yes, all of it: the three verses, the thirteen cases, and those of the ten corrections that I find on Wikisource.",
+          "quotation": "follow all your recommendations in the decision document"
+        }
+      }
+    }
   },
   {
     "id": "PS-53-6-LETTER-NAME-BEN-20261213",
@@ -1633,7 +1738,7 @@
       "source_thread_id": "01a2714d-2eb4-7f82-903d-e98fcdb3b956",
       "quotation": "Yes, I approve of all of those actions"
     },
-    "status": "confirmation-request-approved-by-Ben; submitted-in-issue-386; unapplied",
+    "status": "confirmation-request-approved-by-Ben; submitted-in-issue-386; applied-in-revision-3108085",
     "source_base_commit": "89cb865729b0876f1fd32a8a3579eaec80b4fc0c",
     "chapter_revision": {
       "resolved_title": "תהלים נג/טעמים",
@@ -1656,7 +1761,7 @@
     "proposed_quotation": "בכתר ובכתי\"ל סימן העולה תלוי בין האותיות יו\"ד וה\"א האחרונה (וכן אצל דותן וברויאר ומג\"ה).",
     "current_label": "Doc-note wording at the audit snapshot",
     "current_explanation": "The doc-note places the oleh mark between yod and resh in the Aleppo and Leningrad Codices and reports the same placement in editions by Dotan and Breuer and in Mikra'ot Gedolot Haketer.",
-    "proposed_explanation": "The proposed clause names yod and the final he. Avi is asked to confirm that the description fits both codices and all three cited editions.",
+    "proposed_explanation": "The proposed clause names yod and the final he. Issue #386 asked Avi to confirm that the description fits both codices and all three cited editions.",
     "research_note": "NEXT-PASS-update.md",
     "research_label": "Ben’s decision and source evidence",
     "reasoning": "Revision 2715106 adds the clause while changing the encoded position from the final he to yod. The Introduction's Aleppo quotation encodes the mark on the final he. The placement in both codices and the three cited editions still needs confirmation.",
@@ -1676,8 +1781,49 @@
         "quotation": "Yes, I approve of all of those actions"
       }
     },
-    "application_status": "unapplied",
-    "proposed_label": "Proposed wording, pending confirmation from Avi"
+    "application_status": "applied",
+    "proposed_label": "Proposed wording, for Avi to confirm",
+    "application": {
+      "revision_id": 3108085,
+      "parent_revision_id": 3099295,
+      "diff_url": "https://he.wikisource.org/w/index.php?diff=3108085&oldid=3099295",
+      "report": {
+        "by": "skadish1",
+        "url": "https://github.com/bdenckla/MAM-basics/issues/386#issuecomment-7691488874",
+        "created_at": "2026-12-14T07:51:02Z"
+      },
+      "applied_changes": [
+        0
+      ],
+      "additional_quote_edits": [
+        {
+          "before": " (וכן אצל דותן וברויאר ומג\"ה).",
+          "after": "."
+        }
+      ],
+      "quote": "בכתר ובכתי\"ל סימן העולה תלוי בין האותיות יו\"ד וה\"א האחרונה.",
+      "mirror_commit": "d036f0e2294f8a8bf97c5d91fc9e56cd3499d45a",
+      "mirror_path": "MAM-parsed/plus/D1-Psalms.json",
+      "mirror_revision_id": 3108085,
+      "label": "Applied doc-note wording, as MAM-basics mirrors it",
+      "explanation": "Avi confirmed in #386 that the mark hangs between yod and the final he in the two codices, and applied that wording on 2026-12-14. The note now says separately that Dotan, Breuer and Mikra'ot Gedolot Haketer have the mark on yod.",
+      "issue_closed": {
+        "by": "a Codex session",
+        "at": "2026-12-14T13:35:17Z"
+      },
+      "recorded": {
+        "date": "2026-12-26",
+        "authority": {
+          "person": "Ben",
+          "date": "2026-12-26",
+          "source_agent": "Claude Code",
+          "source_thread_id": "21196cc1-ba3d-4001-8a2f-d1df5c95b412",
+          "question": "May I bring the ledger of the Introduction and doc-note audit up to date with this?",
+          "recommendation": "Yes, all of it: the three verses, the thirteen cases, and those of the ten corrections that I find on Wikisource.",
+          "quotation": "follow all your recommendations in the decision document"
+        }
+      }
+    }
   },
   {
     "id": "DESCRIPTION-NUM-22-23-BEN-20261213",
@@ -1689,7 +1835,7 @@
       "source_thread_id": "01a2714d-2eb4-7f82-903d-e98fcdb3b956",
       "quotation": "Yes, I approve of all of those actions"
     },
-    "status": "wording-correction-approved-by-Ben; submitted-in-issue-387; unapplied",
+    "status": "wording-correction-approved-by-Ben; submitted-in-issue-387; applied-by-revision-3108344",
     "source_base_commit": "89cb865729b0876f1fd32a8a3579eaec80b4fc0c",
     "introduction_revision": 3087744,
     "chapter_revision": {
@@ -1738,7 +1884,49 @@
         "quotation": "Yes, I approve of all of those actions"
       }
     },
-    "application_status": "unapplied"
+    "application_status": "applied",
+    "application": {
+      "revision_id": 3108344,
+      "parent_revision_id": 3108083,
+      "diff_url": "https://he.wikisource.org/w/index.php?diff=3108344&oldid=3108083",
+      "report": {
+        "by": "skadish1",
+        "url": "https://github.com/bdenckla/MAM-basics/issues/387#issuecomment-7691614406",
+        "created_at": "2026-12-14T07:56:53Z"
+      },
+      "applied_changes": [
+        0,
+        1
+      ],
+      "additional_quote_edits": [
+        {
+          "before": " לפי הערת הנוסח לפסוק, ניתן להבחין בנקודת דגש מטושטשת בצילום.",
+          "after": ""
+        }
+      ],
+      "quote": "(ל?!=מִן־הַדֶ֔רֶךְ): חסר דגש באות דל\"ת?",
+      "mirror_commit": "d2e177afda8bc624c06a94d7ba0e119994a7ba4a",
+      "mirror_path": "in/mam-ws-intro/ch3.mediawiki",
+      "mirror_revision_id": 3108344,
+      "label": "Applied Introduction wording, as MAM-basics mirrors it",
+      "explanation": "Avi reported the edit in #387 on 2026-12-14 without linking its revision. It is one of those from 3108083 to 3108344. The entry names dalet and has the doubt. It leaves the report about the photograph to the doc-note.",
+      "issue_closed": {
+        "by": "Ben",
+        "at": "2026-12-14T14:29:51Z"
+      },
+      "recorded": {
+        "date": "2026-12-26",
+        "authority": {
+          "person": "Ben",
+          "date": "2026-12-26",
+          "source_agent": "Claude Code",
+          "source_thread_id": "21196cc1-ba3d-4001-8a2f-d1df5c95b412",
+          "question": "May I bring the ledger of the Introduction and doc-note audit up to date with this?",
+          "recommendation": "Yes, all of it: the three verses, the thirteen cases, and those of the ten corrections that I find on Wikisource.",
+          "quotation": "follow all your recommendations in the decision document"
+        }
+      }
+    }
   },
   {
     "id": "SONG-2-17-ACCENT-NAME-BEN-20261213",
@@ -1750,7 +1938,7 @@
       "source_thread_id": "01a2714d-2eb4-7f82-903d-e98fcdb3b956",
       "quotation": "Yes, I approve of all of those actions"
     },
-    "status": "wording-correction-approved-by-Ben; submitted-in-issue-388; unapplied",
+    "status": "wording-correction-approved-by-Ben; submitted-in-issue-388; applied-in-revision-3108090",
     "source_base_commit": "89cb865729b0876f1fd32a8a3579eaec80b4fc0c",
     "introduction_revision": 3087740,
     "chapter_revision": {
@@ -1794,7 +1982,42 @@
         "quotation": "Yes, I approve of all of those actions"
       }
     },
-    "application_status": "unapplied"
+    "application_status": "applied",
+    "application": {
+      "revision_id": 3108090,
+      "parent_revision_id": 2988377,
+      "diff_url": "https://he.wikisource.org/w/index.php?diff=3108090&oldid=2988377",
+      "report": {
+        "by": "skadish1",
+        "url": "https://github.com/bdenckla/MAM-basics/issues/388#issuecomment-7691717743",
+        "created_at": "2026-12-14T08:01:35Z"
+      },
+      "applied_changes": [
+        0
+      ],
+      "quote": "א!=דְּמֵה־לְךָ (חסר טעם הקדמא)",
+      "mirror_commit": "d036f0e2294f8a8bf97c5d91fc9e56cd3499d45a",
+      "mirror_path": "MAM-parsed/plus/E1-Song of Songs.json",
+      "mirror_revision_id": 3108090,
+      "label": "Applied doc-note wording, as MAM-basics mirrors it",
+      "explanation": "Avi applied the wording as proposed, and reported it in #388 on 2026-12-14.",
+      "issue_closed": {
+        "by": "a Codex session",
+        "at": "2026-12-14T13:35:17Z"
+      },
+      "recorded": {
+        "date": "2026-12-26",
+        "authority": {
+          "person": "Ben",
+          "date": "2026-12-26",
+          "source_agent": "Claude Code",
+          "source_thread_id": "21196cc1-ba3d-4001-8a2f-d1df5c95b412",
+          "question": "May I bring the ledger of the Introduction and doc-note audit up to date with this?",
+          "recommendation": "Yes, all of it: the three verses, the thirteen cases, and those of the ten corrections that I find on Wikisource.",
+          "quotation": "follow all your recommendations in the decision document"
+        }
+      }
+    }
   },
   {
     "id": "SHARED-EXPLANATIONS-SONG-4-16-BEN-20261213",
@@ -1806,7 +2029,7 @@
       "source_thread_id": "01a2714d-2eb4-7f82-903d-e98fcdb3b956",
       "quotation": "Yes, I approve of all of those actions"
     },
-    "status": "wording-correction-approved-by-Ben; submitted-in-issue-389; unapplied",
+    "status": "wording-correction-approved-by-Ben; submitted-in-issue-389; applied-in-revision-3108096",
     "source_base_commit": "89cb865729b0876f1fd32a8a3579eaec80b4fc0c",
     "introduction_revision": 3087756,
     "chapter_revision": {
@@ -1850,7 +2073,48 @@
         "quotation": "Yes, I approve of all of those actions"
       }
     },
-    "application_status": "unapplied"
+    "application_status": "applied",
+    "application": {
+      "revision_id": 3108096,
+      "parent_revision_id": 3108091,
+      "diff_url": "https://he.wikisource.org/w/index.php?diff=3108096&oldid=3108091",
+      "report": {
+        "by": "skadish1",
+        "url": "https://github.com/bdenckla/MAM-basics/issues/389#issuecomment-7691934071",
+        "created_at": "2026-12-14T08:11:14Z"
+      },
+      "applied_changes": [
+        0
+      ],
+      "additional_quote_edits": [
+        {
+          "before": "בזי\"ן",
+          "after": "באות זי\"ן"
+        }
+      ],
+      "quote": "(ל=יִזְל֣וּ): אין דגש באות זי\"ן",
+      "mirror_commit": "d2e177afda8bc624c06a94d7ba0e119994a7ba4a",
+      "mirror_path": "in/mam-ws-intro/ch4.mediawiki",
+      "mirror_revision_id": 3108506,
+      "label": "Applied Introduction wording, as MAM-basics mirrors it",
+      "explanation": "Avi reported the edit in #389 on 2026-12-14. The entry names zayin, and says “the letter zayin” where the proposal had “zayin”.",
+      "issue_closed": {
+        "by": "a Codex session",
+        "at": "2026-12-14T13:35:18Z"
+      },
+      "recorded": {
+        "date": "2026-12-26",
+        "authority": {
+          "person": "Ben",
+          "date": "2026-12-26",
+          "source_agent": "Claude Code",
+          "source_thread_id": "21196cc1-ba3d-4001-8a2f-d1df5c95b412",
+          "question": "May I bring the ledger of the Introduction and doc-note audit up to date with this?",
+          "recommendation": "Yes, all of it: the three verses, the thirteen cases, and those of the ten corrections that I find on Wikisource.",
+          "quotation": "follow all your recommendations in the decision document"
+        }
+      }
+    }
   },
   {
     "id": "ECCLESIASTES-1-17-SPELLING-DESCRIPTION-BEN-20261214",
@@ -1862,7 +2126,7 @@
       "source_thread_id": "01a27203-cf80-7df3-83d6-5b9556ceff1e",
       "quotation": "I approve of the proposal related to  Ecclesiastes 1:17 (`SPELLING-SOURCE-ECCLESIASTES`). I suppose the next step is to create a github issue for it? if so, please create that issue"
     },
-    "status": "wording-correction-approved-by-Ben; issue-394-closed; live-edit-verified-awaiting-mirror",
+    "status": "wording-correction-approved-by-Ben; issue-394-closed; applied-in-revision-3108478",
     "source_base_commit": "89cb865729b0876f1fd32a8a3579eaec80b4fc0c",
     "chapter_revision": {
       "resolved_title": "קהלת א/טעמים",
@@ -1885,7 +2149,7 @@
     "proposed_quotation": "ל=הוֹלֵל֖וֹת (כתיב מלא וי\"ו ומלא וי\"ו), וכן בדותן ובהקלדה.",
     "current_label": "doc-note wording at the audit snapshot",
     "current_explanation": "The description says one vav is present and one is absent.",
-    "proposed_explanation": "The description says that both ḥolam sites have a vav. The verified Wikisource edit is awaiting the next chapter mirror refresh.",
+    "proposed_explanation": "The description says that both ḥolam sites have a vav.",
     "research_note": "NEXT-PASS-update.md",
     "research_label": "Ben’s decision and source evidence",
     "reasoning": "Both vav letters are present in the quotation. The doc-note reports possible signs of an attempted erasure of the second vav and says that any such attempt was unsuccessful.",
@@ -1914,8 +2178,43 @@
         "mirror_revision_at_verification": 2988393
       }
     },
-    "application_status": "unapplied",
-    "proposed_label": "Ben’s approved spelling description"
+    "application_status": "applied",
+    "proposed_label": "Ben’s approved spelling description",
+    "application": {
+      "revision_id": 3108478,
+      "parent_revision_id": 2988393,
+      "diff_url": "https://he.wikisource.org/w/index.php?diff=3108478&oldid=2988393",
+      "report": {
+        "by": "skadish1",
+        "url": "https://github.com/bdenckla/MAM-basics/issues/394#issuecomment-7733979245",
+        "created_at": "2026-12-15T11:54:52Z"
+      },
+      "applied_changes": [
+        0
+      ],
+      "quote": "ל=הוֹלֵל֖וֹת (כתיב מלא וי\"ו ומלא וי\"ו), וכן בדותן ובהקלדה.",
+      "mirror_commit": "d0fb90f82d018963782fa83f754ec92fbaae1ea9",
+      "mirror_path": "MAM-parsed/plus/E4-Ecclesiastes.json",
+      "mirror_revision_id": 3108478,
+      "label": "Applied doc-note wording, as MAM-basics mirrors it",
+      "explanation": "Avi applied the wording as proposed, and reported it in #394 on 2026-12-15.",
+      "issue_closed": {
+        "by": "a Codex session",
+        "at": "2026-12-15T13:41:31Z"
+      },
+      "recorded": {
+        "date": "2026-12-26",
+        "authority": {
+          "person": "Ben",
+          "date": "2026-12-26",
+          "source_agent": "Claude Code",
+          "source_thread_id": "21196cc1-ba3d-4001-8a2f-d1df5c95b412",
+          "question": "May I bring the ledger of the Introduction and doc-note audit up to date with this?",
+          "recommendation": "Yes, all of it: the three verses, the thirteen cases, and those of the ten corrections that I find on Wikisource.",
+          "quotation": "follow all your recommendations in the decision document"
+        }
+      }
+    }
   },
   {
     "id": "DAN-2-17-BEN-20261215",
@@ -1927,7 +2226,7 @@
       "source_thread_id": "01a27203-cf80-7df3-83d6-5b9556ceff1e",
       "quotation": "Also, I approve of DAN-2-17 and PS-150-3-HATAF becoming github issues and whatever else is associated with that decision."
     },
-    "status": "wording-correction-approved-by-Ben; submitted-in-issue-395; unapplied",
+    "status": "wording-correction-approved-by-Ben; submitted-in-issue-395; applied-in-revision-3108506",
     "source_base_commit": "89cb865729b0876f1fd32a8a3579eaec80b4fc0c",
     "introduction_revision": 3087756,
     "chapter_revision": {
@@ -1971,7 +2270,42 @@
         "quotation": "Also, I approve of DAN-2-17 and PS-150-3-HATAF becoming github issues and whatever else is associated with that decision."
       }
     },
-    "application_status": "unapplied"
+    "application_status": "applied",
+    "application": {
+      "revision_id": 3108506,
+      "parent_revision_id": 3108096,
+      "diff_url": "https://he.wikisource.org/w/index.php?diff=3108506&oldid=3108096",
+      "report": {
+        "by": "skadish1",
+        "url": "https://github.com/bdenckla/MAM-basics/issues/395#issuecomment-7740445042",
+        "created_at": "2026-12-15T15:38:10Z"
+      },
+      "applied_changes": [
+        0
+      ],
+      "quote": "(ל!=דָּנִיֵ֖אל): חסר דגש באות יו\"ד",
+      "mirror_commit": "d2e177afda8bc624c06a94d7ba0e119994a7ba4a",
+      "mirror_path": "in/mam-ws-intro/ch4.mediawiki",
+      "mirror_revision_id": 3108506,
+      "label": "Applied Introduction wording, as MAM-basics mirrors it",
+      "explanation": "Avi applied the wording as proposed, and reported it in #395 on 2026-12-15.",
+      "issue_closed": {
+        "by": "a Codex session",
+        "at": "2026-12-15T15:44:29Z"
+      },
+      "recorded": {
+        "date": "2026-12-26",
+        "authority": {
+          "person": "Ben",
+          "date": "2026-12-26",
+          "source_agent": "Claude Code",
+          "source_thread_id": "21196cc1-ba3d-4001-8a2f-d1df5c95b412",
+          "question": "May I bring the ledger of the Introduction and doc-note audit up to date with this?",
+          "recommendation": "Yes, all of it: the three verses, the thirteen cases, and those of the ten corrections that I find on Wikisource.",
+          "quotation": "follow all your recommendations in the decision document"
+        }
+      }
+    }
   },
   {
     "id": "PS-150-3-HATAF-BEN-20261215",
@@ -1983,7 +2317,7 @@
       "source_thread_id": "01a27203-cf80-7df3-83d6-5b9556ceff1e",
       "quotation": "Also, I approve of DAN-2-17 and PS-150-3-HATAF becoming github issues and whatever else is associated with that decision."
     },
-    "status": "wording-correction-approved-by-Ben; submitted-in-issue-396; unapplied",
+    "status": "wording-correction-approved-by-Ben; submitted-in-issue-396; applied-in-revision-3108507",
     "source_base_commit": "89cb865729b0876f1fd32a8a3579eaec80b4fc0c",
     "introduction_revision": 3087740,
     "chapter_revision": {
@@ -2027,7 +2361,42 @@
         "quotation": "Also, I approve of DAN-2-17 and PS-150-3-HATAF becoming github issues and whatever else is associated with that decision."
       }
     },
-    "application_status": "unapplied"
+    "application_status": "applied",
+    "application": {
+      "revision_id": 3108507,
+      "parent_revision_id": 3108345,
+      "diff_url": "https://he.wikisource.org/w/index.php?diff=3108507&oldid=3108345",
+      "report": {
+        "by": "skadish1",
+        "url": "https://github.com/bdenckla/MAM-basics/issues/396#issuecomment-7740529419",
+        "created_at": "2026-12-15T15:40:54Z"
+      },
+      "applied_changes": [
+        0
+      ],
+      "quote": "[[תהלים קנ/טעמים#קנ ג|קנ,ג]] (א=הַ֭לֲלוּהוּ [1])",
+      "mirror_commit": "d2e177afda8bc624c06a94d7ba0e119994a7ba4a",
+      "mirror_path": "in/mam-ws-intro/ch5.mediawiki",
+      "mirror_revision_id": 3108576,
+      "label": "Applied Introduction wording, as MAM-basics mirrors it",
+      "explanation": "Avi applied the wording as proposed, and reported it in #396 on 2026-12-15.",
+      "issue_closed": {
+        "by": "a Codex session",
+        "at": "2026-12-15T15:44:42Z"
+      },
+      "recorded": {
+        "date": "2026-12-26",
+        "authority": {
+          "person": "Ben",
+          "date": "2026-12-26",
+          "source_agent": "Claude Code",
+          "source_thread_id": "21196cc1-ba3d-4001-8a2f-d1df5c95b412",
+          "question": "May I bring the ledger of the Introduction and doc-note audit up to date with this?",
+          "recommendation": "Yes, all of it: the three verses, the thirteen cases, and those of the ten corrections that I find on Wikisource.",
+          "quotation": "follow all your recommendations in the decision document"
+        }
+      }
+    }
   },
   {
     "id": "PS-57-9-ALTERNATIVE-BEN-20261215",
@@ -2138,6 +2507,253 @@
           "source_thread_id": "01a27b25-3cdf-7f33-be65-f1e02106d1a9",
           "offer_url": "https://github.com/bdenckla/MAM-basics/issues/397#issuecomment-7746951233",
           "acceptance_url": "https://github.com/bdenckla/MAM-basics/issues/397#issuecomment-7747991083"
+        }
+      }
+    }
+  },
+  {
+    "id": "ECC-9-11-BEN-20261226",
+    "case": "ECC-9-11",
+    "authority": {
+      "person": "Ben",
+      "date": "2026-12-26",
+      "source_agent": "Claude Code",
+      "source_thread_id": "21196cc1-ba3d-4001-8a2f-d1df5c95b412",
+      "question": "May your bot make these corrections in chapter 4?",
+      "recommendation": "Yes, at all three verses.",
+      "quotation": "follow all your recommendations in the decision document"
+    },
+    "status": "introduction-correction-approved-by-Ben; applied-in-revision-3110734",
+    "source_base_commit": "89cb865729b0876f1fd32a8a3579eaec80b4fc0c",
+    "introduction_revision": 3087756,
+    "chapter_revision": {
+      "resolved_title": "קהלת ט/טעמים",
+      "page_id": 239227,
+      "requested_title": "קהלת_ט/טעמים",
+      "revision_id": 2988400,
+      "sha256": "12db2cefc9ed14f2a381df9f464e4ba90abea0ab78dafe44c7e70b8ae98f1c25"
+    },
+    "current": {
+      "claim": "ch4:L146",
+      "quote": "[לַגִּבּוֹרִ֣ים]* [לַגִּבֹּרִ֣ים]"
+    },
+    "changes": [
+      {
+        "before": "[לַגִּבּוֹרִ֣ים]*",
+        "after": "ל=[לַגִּבּוֹרִ֣ים]*",
+        "purpose": "Give the Leningrad Codex’s siglum to the full spelling, which the codex has."
+      },
+      {
+        "before": "* [",
+        "after": "* / [",
+        "purpose": "Separate the two spellings with a slash, as in the list’s other rows."
+      }
+    ],
+    "proposed_quotation": "ל=[לַגִּבּוֹרִ֣ים]* / [לַגִּבֹּרִ֣ים]",
+    "current_label": "Introduction wording at the audit snapshot",
+    "current_explanation": "The row stars the full spelling for MAM, and has no siglum at either spelling.",
+    "proposed_explanation": "The siglum gives the full spelling to the Leningrad Codex too, and a slash separates the two spellings.",
+    "research_note": "NEXT-PASS-update.md",
+    "research_label": "Ben’s decision and source evidence",
+    "reasoning": "The photograph of the Leningrad Codex has the full spelling. Breuer and Dotan give the codex that spelling, and so does the chapter’s own list of doubts. Issue #407 had asked for the siglum at the defective spelling, by mistake.",
+    "scope": "Approval covers this row of the list of unusual spellings. Ben’s bot made the correction, so no proposal was submitted to Avi.",
+    "submission_status": "not-submitted",
+    "application_status": "applied",
+    "proposed_label": "Ben’s approved wording",
+    "application": {
+      "revision_id": 3110734,
+      "parent_revision_id": 3110679,
+      "diff_url": "https://he.wikisource.org/w/index.php?diff=3110734&oldid=3110679",
+      "report": {
+        "by": "BDencklaBot",
+        "url": "https://he.wikisource.org/w/index.php?diff=3110734&oldid=3110679",
+        "created_at": "2026-12-26T17:59:00Z"
+      },
+      "applied_changes": [
+        0,
+        1
+      ],
+      "quote": "ל=[לַגִּבּוֹרִ֣ים]* / [לַגִּבֹּרִ֣ים]",
+      "context": "#<span style=\"background-color: orange\">[[קהלת ט/טעמים#ט יא|ט,יא]]: ל=[לַגִּבּוֹרִ֣ים]* / [לַגִּבֹּרִ֣ים]</span>",
+      "other_occurrences": [
+        {
+          "context": "#'''[[קהלת ט/טעמים#ט יא|קהלת ט,יא:]]''' ל=[לַגִּבּוֹרִ֣ים]* / [לַגִּבֹּרִ֣ים]",
+          "reason": "The list of doubts has the same two spellings, and already had the siglum at the full one."
+        }
+      ],
+      "mirror_commit": "51f23c358e0af6ea2c53c90d8a7ab9a388495849",
+      "mirror_path": "in/mam-ws-intro/ch4.mediawiki",
+      "mirror_revision_id": 3110734,
+      "label": "Applied Introduction wording, as MAM-basics mirrors it",
+      "explanation": "Ben’s bot moved the siglum, which had been at the defective spelling since Avi followed issue #407, and added the slash.",
+      "recorded": {
+        "date": "2026-12-26",
+        "authority": {
+          "person": "Ben",
+          "date": "2026-12-26",
+          "source_agent": "Claude Code",
+          "source_thread_id": "21196cc1-ba3d-4001-8a2f-d1df5c95b412",
+          "question": "May I bring the ledger of the Introduction and doc-note audit up to date with this?",
+          "recommendation": "Yes, all of it: the three verses, the thirteen cases, and those of the ten corrections that I find on Wikisource.",
+          "quotation": "follow all your recommendations in the decision document"
+        }
+      }
+    }
+  },
+  {
+    "id": "DAN-5-7-BEN-20261226",
+    "case": "DAN-5-7",
+    "authority": {
+      "person": "Ben",
+      "date": "2026-12-26",
+      "source_agent": "Claude Code",
+      "source_thread_id": "21196cc1-ba3d-4001-8a2f-d1df5c95b412",
+      "question": "May your bot make these corrections in chapter 4?",
+      "recommendation": "Yes, at all three verses.",
+      "quotation": "follow all your recommendations in the decision document"
+    },
+    "status": "introduction-correction-approved-by-Ben; applied-in-revision-3110734",
+    "source_base_commit": "89cb865729b0876f1fd32a8a3579eaec80b4fc0c",
+    "introduction_revision": 3087756,
+    "chapter_revision": {
+      "resolved_title": "דניאל ה/טעמים",
+      "page_id": 239301,
+      "requested_title": "דניאל_ה/טעמים",
+      "revision_id": 2988417,
+      "sha256": "0100f4d7cce00d676e16ea9d8db55179e15c60c6e305821f9501a1d4ff071c02"
+    },
+    "current": {
+      "claim": "ch4:L217",
+      "quote": "ל=[וְהַֽמְונִיכָ֤א כתיב, וְהַֽמְנִיכָ֤א קרי]!"
+    },
+    "changes": [
+      {
+        "before": "וְהַֽמְונִיכָ֤א",
+        "after": "וְהַֽמְונִכָ֤א",
+        "purpose": "Delete the yod after the nun from the Leningrad Codex’s ketiv."
+      }
+    ],
+    "proposed_quotation": "ל=[וְהַֽמְונִכָ֤א כתיב, וְהַֽמְנִיכָ֤א קרי]!",
+    "current_label": "Introduction wording at the audit snapshot",
+    "current_explanation": "The Leningrad ketiv has a yod after the nun.",
+    "proposed_explanation": "The Leningrad ketiv has no yod after the nun, as in the doc-note.",
+    "research_note": "NEXT-PASS-update.md",
+    "research_label": "Ben’s decision and source evidence",
+    "reasoning": "The photograph of the Leningrad Codex has no yod after the nun of its ketiv. Breuer and Dotan give the codex the same ketiv as the doc-note.",
+    "scope": "Approval covers the Leningrad ketiv in the list of unusual spellings and in the list of doubts. Ben’s bot made the correction, so no proposal was submitted to Avi.",
+    "submission_status": "not-submitted",
+    "application_status": "applied",
+    "proposed_label": "Ben’s approved wording",
+    "application": {
+      "revision_id": 3110734,
+      "parent_revision_id": 3110679,
+      "diff_url": "https://he.wikisource.org/w/index.php?diff=3110734&oldid=3110679",
+      "report": {
+        "by": "BDencklaBot",
+        "url": "https://he.wikisource.org/w/index.php?diff=3110734&oldid=3110679",
+        "created_at": "2026-12-26T17:59:00Z"
+      },
+      "applied_changes": [
+        0
+      ],
+      "quote": "ל=[וְהַֽמְונִכָ֤א כתיב, וְהַֽמְנִיכָ֤א קרי]!",
+      "mirror_commit": "51f23c358e0af6ea2c53c90d8a7ab9a388495849",
+      "mirror_path": "in/mam-ws-intro/ch4.mediawiki",
+      "mirror_revision_id": 3110734,
+      "label": "Applied Introduction wording, as MAM-basics mirrors it",
+      "explanation": "Ben’s bot deleted the yod here and in the list of doubts, whose entry for this verse was added on 2026-12-24 with the same yod.",
+      "recorded": {
+        "date": "2026-12-26",
+        "authority": {
+          "person": "Ben",
+          "date": "2026-12-26",
+          "source_agent": "Claude Code",
+          "source_thread_id": "21196cc1-ba3d-4001-8a2f-d1df5c95b412",
+          "question": "May I bring the ledger of the Introduction and doc-note audit up to date with this?",
+          "recommendation": "Yes, all of it: the three verses, the thirteen cases, and those of the ten corrections that I find on Wikisource.",
+          "quotation": "follow all your recommendations in the decision document"
+        }
+      }
+    }
+  },
+  {
+    "id": "NEH-6-19-BEN-20261226",
+    "case": "DESCRIPTION-NEH-6-19",
+    "authority": {
+      "person": "Ben",
+      "date": "2026-12-26",
+      "source_agent": "Claude Code",
+      "source_thread_id": "21196cc1-ba3d-4001-8a2f-d1df5c95b412",
+      "question": "May your bot make these corrections in chapter 4?",
+      "recommendation": "Yes, at all three verses.",
+      "quotation": "follow all your recommendations in the decision document"
+    },
+    "status": "introduction-correction-approved-by-Ben; applied-in-revision-3110734",
+    "source_base_commit": "89cb865729b0876f1fd32a8a3579eaec80b4fc0c",
+    "introduction_revision": 3087756,
+    "chapter_revision": {
+      "resolved_title": "נחמיה ו/טעמים",
+      "page_id": 239395,
+      "requested_title": "נחמיה_ו/טעמים",
+      "revision_id": 2988440,
+      "sha256": "bac568d81b88db8a01a8aae6143dde91062c84df94f893adb2a777f09b6c890f"
+    },
+    "current": {
+      "claim": "ch4:L728",
+      "quote": "(ל?=לְיָֽרֲאֵֽנִי);  פתח באות רי\"ש?"
+    },
+    "changes": [
+      {
+        "before": "פתח באות רי\"ש?",
+        "after": "חטף פתח באות רי\"ש?",
+        "purpose": "Name the vowel that the quoted word has, as the doc-note does."
+      }
+    ],
+    "proposed_quotation": "(ל?=לְיָֽרֲאֵֽנִי);  חטף פתח באות רי\"ש?",
+    "current_label": "Introduction wording at the audit snapshot",
+    "current_explanation": "The remark asks whether the Leningrad Codex has a pataḥ on resh.",
+    "proposed_explanation": "The remark asks whether the Leningrad Codex has a ḥataf pataḥ on resh.",
+    "research_note": "NEXT-PASS-update.md",
+    "research_label": "Ben’s decision and source evidence",
+    "reasoning": "The word that the remark explains is quoted with a ḥataf pataḥ. Breuer gives the codex that vowel, and Dotan gives it one with a question mark. The photograph shows the two dots of a shewa and no clear stroke, so the remark stays a question.",
+    "scope": "Approval covers the vowel’s name in this remark. Both question marks stay. Ben’s bot made the correction, so no proposal was submitted to Avi.",
+    "submission_status": "not-submitted",
+    "application_status": "applied",
+    "proposed_label": "Ben’s approved wording",
+    "application": {
+      "revision_id": 3110734,
+      "parent_revision_id": 3110679,
+      "diff_url": "https://he.wikisource.org/w/index.php?diff=3110734&oldid=3110679",
+      "report": {
+        "by": "BDencklaBot",
+        "url": "https://he.wikisource.org/w/index.php?diff=3110734&oldid=3110679",
+        "created_at": "2026-12-26T17:59:00Z"
+      },
+      "applied_changes": [
+        0
+      ],
+      "additional_quote_edits": [
+        {
+          "before": ");  ",
+          "after": "): "
+        }
+      ],
+      "quote": "(ל?=לְיָֽרֲאֵֽנִי): חטף פתח באות רי\"ש?",
+      "mirror_commit": "51f23c358e0af6ea2c53c90d8a7ab9a388495849",
+      "mirror_path": "in/mam-ws-intro/ch4.mediawiki",
+      "mirror_revision_id": 3110734,
+      "label": "Applied Introduction wording, as MAM-basics mirrors it",
+      "explanation": "Ben’s bot named the ḥataf pataḥ. Avi had already put a colon in place of the semicolon, as issue #407 suggested.",
+      "recorded": {
+        "date": "2026-12-26",
+        "authority": {
+          "person": "Ben",
+          "date": "2026-12-26",
+          "source_agent": "Claude Code",
+          "source_thread_id": "21196cc1-ba3d-4001-8a2f-d1df5c95b412",
+          "question": "May I bring the ledger of the Introduction and doc-note audit up to date with this?",
+          "recommendation": "Yes, all of it: the three verses, the thirteen cases, and those of the ten corrections that I find on Wikisource.",
+          "quotation": "follow all your recommendations in the decision document"
         }
       }
     }
