@@ -432,7 +432,7 @@ The rows are from Phase 4, which made the wording of the books agree. Slashes di
 | `אהרן בן־אשר` | Aaron ben Asher |
 | `פרשת כי תשא` | the weekly portion Ki Tissa |
 | `תופעה` | a feature |
-| `בהתאם ל` | in keeping with |
+| `בהתאם ל` | in keeping with. But Daniel 3:18 quotes WLC’s note q, whose English is “In doing this we agree with L against BHS”, so it has “in agreement with” |
 | `לפי שיטת` / `שלא כשיטתו` / `שלא כדרכו` | according to the method of / contrary to its method / contrary to its practice |
 | `מנהג` | a custom, of a community; a practice, of a manuscript or a scribe |
 | `נגד` before a source | against |

@@ -715,21 +715,23 @@ what was new but not what to do, and they offered all of Exodus, most of which C
 Findings go to the session that has the batch, or to a fresh one, and a finding about a recurring pattern is
 applied everywhere with `fill`.
 
-Codex has reviewed the English three times, each time on 2026-12-24:
+Codex has reviewed the English four times, three times on 2026-12-24 and once on 2026-12-26:
 
 | What Codex reviewed | At commit |
 |---|---|
 | All 39 books, but for the 13 doc-parts that had no English then | `71edb5cb` |
 | Genesis, Leviticus, 2 Samuel, 2 Kings, Ecclesiastes, Daniel, Ezra and 2 Chronicles | `2af83608` |
 | Numbers 20:19; Deuteronomy 1:3, 6:3, 9:3, 12:31, 14:24 and 31:7; Ezekiel 10:11; Nahum 1:3; Song of Songs 2:7, 4:3 and 8:2; 1 Chronicles 17:20 | `2af83608` |
+| All that was new on 2026-12-26: 199 entries in 35 books, and seven hovers. Also the 44 rows of the README's “Settled in Phase 4”, each in all of the English | `8fa68533` |
 
-On 2026-12-26 Ben was given a prompt for what is new since then at `05d9118e`: 198 entries in 35 books. 191 of
-them are those that `6cce8204` changed. The other seven are at Exodus 6:6, 8:21, 36:2 and 38:12, Ecclesiastes
-2:1 and 4:8, and 2 Chronicles 35:9. Whoever judges Codex's findings adds that review to the table. The
-hover at Deuteronomy 9:3 changed after that prompt.
+Of those 199 entries, 191 are the ones that `6cce8204` changed. The other eight are at Exodus 6:6, 8:21, 36:2
+and 38:12, Deuteronomy 9:3, Ecclesiastes 2:1 and 4:8, and 2 Chronicles 35:9. The one finding was at Daniel
+3:18, which has “in agreement with” for `בהתאם ל`, where the README has “in keeping with”. That English stays,
+because the doc-note quotes WLC's note q, whose English is “In doing this we agree with L against BHS”
+(`in/mam-ws-intro/westminster-typing.mediawiki`). The README's row now says so.
 
 Decisions 63-1 to 63-3 then changed 459 entries, in all 24 files, at `43d9ccd6`. Ben was given a prompt for
-those the same day. Codex had read the English before that change, as of `8fa68533`.
+those the same day. Whoever judges Codex's findings on them adds that review to the table.
 
 ## Size and cost
 
