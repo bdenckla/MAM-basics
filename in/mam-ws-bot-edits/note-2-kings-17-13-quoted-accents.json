@@ -1,0 +1,14 @@
+{
+  "summary": "2 Kgs 17:13 doc-note: in the quoted word, the geresh and telisha gedolah that the doc-note names, for a geresh muqdam and telisha qetannah",
+  "edit-kind": "explicit-replacement",
+  "edits": {
+    "2Kings": [
+      {
+        "ch": "יז",
+        "old": "<שֻׁ֝֩בוּ>",
+        "new": "<שֻׁ֜֠בוּ>",
+        "comment": "2 Kings 17:13: the doc-note's first doc-part names a geresh and a telisha gedolah, which MAM's own word has, but quotes the word with a geresh muqdam and a telisha qetannah; the quoted word gets the two accents that the doc-part names"
+      }
+    ]
+  }
+}

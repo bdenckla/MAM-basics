@@ -497,15 +497,21 @@ English: the doc-notes at Ecclesiastes 2:1 and 4:8 now have “chanted word”, 
 [english-translation-decisions.md](english-translation-decisions.md) has it for the introduction.
 
 Judging the reviews also turned up three slips that MAM-basics#418 does not have. Avi has not been told of
-them. The English has all three right, with a hover that says what the Hebrew has. Ben decides, as 55-1 to
-55-3, whether his bot corrects them on Wikisource:
+them. The English has all three right, each with a hover that gives the Hebrew as it was. On 2026-12-25
+Ben approved the first and the third (“55-1A, 55-3A”), and his bot corrected them on Wikisource that
+evening. [ws_bot_edit_history.md](../py/ws/ws_bot_edit_history.md) has the runs. At the next refresh
+`check` lists both entries as behind, and those two hovers can then go. The second is still open:
 
-- 55-1: 2 Kings 17:13 quotes its word with a גרש מוקדם and a תלישא קטנה, and then names a גרש and a
-  תלישא גדולה, which are the accents of MAM's word.
-- 55-2: the same doc-part says that the two accents are בראש התיבה בכתר, but the part of the Aleppo Codex
-  with that verse is lost.
-- 55-3: 2 Chronicles 35:9 cites note 6 on page [28] at the end of the Jerusalem Crown. The note is on
-  page [23].
+- 55-1, corrected: 2 Kings 17:13 quoted its word with a גרש מוקדם and a תלישא קטנה, and then named a גרש and
+  a תלישא גדולה, which are the accents of MAM's word.
+- 55-2, open: the same doc-part says that the two accents are בראש התיבה בכתר כשיטת הכתר, but the part of
+  the Aleppo Codex with that verse is lost. Ben asked whether the last three words together mean what we
+  would expect in the codex, by its method. The introduction explains כשיטת הכתר so, in Chapter 2's section
+  on this pair of accents. Its lists have בכתר for the pair only where the codex survives, at Ezekiel 48:10
+  and Zephaniah 2:15, and Chapter 4 describes 2 Kings 17:13 itself without בכתר. The three words stand
+  together in no other doc-note.
+- 55-3, corrected: 2 Chronicles 35:9 cited note 6 on page [28] at the end of the Jerusalem Crown. The note is
+  on page [23].
 
 Three more issues, which Ben asked for, ask Avi about the names of vowel signs:
 
