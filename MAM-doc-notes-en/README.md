@@ -100,6 +100,7 @@ Some doc-parts are not here. The edition makes them itself, from trivial ketiv/q
 |---|---|---|
 | `$gaya` | a technical term, to show in unpointed Hebrew. An English noun takes a plural, as in `$gaya marks`; the term does not | its transliteration. `terms.json` has the Hebrew and the transliteration |
 | `{ל}`, `{ש1?}`, `{כתי״ל}` | a siglum with its signs | its English explanation, in `sigla.json` under the siglum without its signs. Each sign has a hover of its own |
+| `{any:מ״ג}` | the siglum of a book of many printings, where the doc-note means another printing than the siglum does by itself: `the Warsaw printing of {any:מ״ג}`. It shows without `any:` | the title of the book alone, in `sigla.json` under `any:מ״ג` |
 | `{!}`, `{?}` | a sign that does not follow a siglum: `the transcription{!}` | what the sign says, in `signs.json` |
 | `{h:ו}`, `{h:אלי קרי}` | other unpointed Hebrew, one letter or more | |
 | a bare pointed word, or several | a quotation from the Bible or a manuscript | |
@@ -128,7 +129,7 @@ hovers:
 | File | Its items |
 |---|---|
 | [`terms.json`](tables/terms.json) | each term that the English uses, such as `$gaya`: `he`, its Hebrew, and `transliteration` |
-| [`sigla.json`](tables/sigla.json) | each siglum that the English uses, as it is written there but without its signs, such as `א(ס)`: its explanation in Hebrew, `he`, and in English, `en` |
+| [`sigla.json`](tables/sigla.json) | each siglum that the English uses, as it is written there but without its signs, such as `א(ס)` or `any:מ״ג`: its explanation in Hebrew, `he`, and in English, `en` |
 | [`signs.json`](tables/signs.json) | the signs `?` and `!`: `en`, what each says |
 | [`phrases.json`](tables/phrases.json) | “the printed tradition”, the one phrase that has a hover: `en`, what it means |
 
@@ -278,7 +279,7 @@ order.
 | `היללי` / `ש2 (כתר שם טוב)` | Codex Hilleli / {ש2} (Keter Shem Tov) |
 | `בכתבי־יד ספרדים (נוספים) כגון` | in (other) Sephardic manuscripts such as |
 | `מ״ג דפוס ונציה` | the Venice printing of {מ״ג}. `מ״ג-ונציה` is the siglum |
-| `מ״ג ורשה`, `מ״ג נטר` | the Warsaw printing of {מ״ג}, the Netter printing of {מ״ג} |
+| `מ״ג ורשה`, `מ״ג נטר` | the Warsaw printing of {any:מ״ג}, the Netter printing of {any:מ״ג} |
 | `ליסר`, `בער`, `לטריס`, `היידנהיים`, `גינצבורג` | Leeser, Baer, Letteris, Heidenheim, Ginsburg |
 | `חלק מהדפוסים` / `רוב הדפוסים` / `דפוסים רבים` / `יש דפוסים=` | part of the printed tradition / most of the printed tradition / much of the printed tradition / some of the printed tradition = |
 | `תיגאן בכתב־יד` / `תאג' חבשוש` / `תאג' דפוס ראשון` | the manuscript ''tījān'' / the Ḥabshush ''tāj'' / the first printed ''tāj''  |
@@ -317,7 +318,7 @@ order.
 | `פסק`, `לגרמיה`, `קו של פסק`, `קו של לגרמיה` | $paseq, $legarmeh, a $paseq stroke, a $legarmeh stroke |
 | `רווח של שורה ריקה` / `רווח בסוף השורה` | the space of a blank line / a space at the end of the line |
 | `פרשה פתוחה/סתומה` / `אין פרשה` | a $petuxah/$setumah $parashah / no $parashah |
-| `מסורת קריאה` | a tradition of pronunciation |
+| `מסורת קריאה` | a tradition of pronunciation; of an accent, a tradition of chanting |
 | `אות גדולה`, `אות זעירא/קטנה`, `רבתי`, `זעירא` | a large letter, a small letter; in a quoted Masoretic remark keep `{h:רבתי}` [large] |
 | `וי״ו קטיעא` | a truncated {h:ו} |
 | `ניקוד`, `לנקד`, `נקדן` | points or pointing, to point, $naqdan |
@@ -403,6 +404,57 @@ order.
 | `והסכמת ב"א-ב"נ` | the agreement of Ben Asher and Ben Naphtali |
 | `קורן-קרי` / `קורן-ניקוד` | Koren’s $qere / Koren’s pointing |
 | `שיטת מדנחאי` / `נוסח מערבאי` | the method of the {h:מדנחאי} [“Easterners”] / the text of the {h:מערבאי} [“Westerners”] |
+
+### Settled in Phase 4
+
+The rows are from Phase 4, which made the wording of the books agree. Slashes divide a row as above.
+
+| Hebrew | English |
+|---|---|
+| `תנ"ך קורן` / `תנ"ך קורן החדש` | the Koren Tanakh / the new Koren Tanakh |
+| `מקראות גדולות` | Mikra’ot Gedolot, not in italics |
+| `מ״ג דפוס ראשון` / `מ״ש דפוס ראשון` | the first edition of {any:מ״ג} / the first edition of {מ״ש}. But `תאג' דפוס ראשון` is the first printed ''tāj'' |
+| `אהרן בן־אשר` | Aaron ben Asher |
+| `פרשת כי תשא` | the weekly portion Ki Tissa |
+| `תופעה` | a feature |
+| `בהתאם ל` | in keeping with |
+| `לפי שיטת` / `שלא כשיטתו` / `שלא כדרכו` | according to the method of / contrary to its method / contrary to its practice |
+| `מנהג` | a custom, of a community; a practice, of a manuscript or a scribe |
+| `נגד` before a source | against |
+| `ולכן` | and therefore. “And so” is `וכך` |
+| `ועל פיהם בקורן` | and, following them, in Koren |
+| `לגבי X ראו` | On X, see. Any other `לגבי` is “with regard to” |
+| `למרות` before a noun | despite |
+| `אמנם X, אבל Y`, which grants X | it is true that X, but Y; although X, Y |
+| `להורות על` / `להבליט` | to show / to bring out |
+| `הביא` | cited, of a source or an opinion; gave, of a text; presented, of findings. Never “brought” |
+| `השארנו`, `השאירו`, of a mark | kept |
+| `קבע` / `רשם ספק` | determined / recorded a doubt |
+| `ציין ספק לגבי` / `כספק`, `בתור ספק` / `נשאר בספק` | noted a doubt with regard to / as a doubt / remained in doubt |
+| `לא ציין את הקרי` | did not note the $qere |
+| `מעיון ב` / `וכך נראה מעיון ב` | from an examination of / and so it seems from an examination of |
+| `וכך נראה בכתי״ל` / `לא נראה כך בצילום` | and so it looks in {כתי״ל} / it does not look so in the photograph |
+| `יותר נראה ש` | it seems more likely that |
+| `לפי צורתה` | judging by its shape |
+| `קצת מטושטש` / `טשטוש` | slightly blurred / blurring |
+| `סימן`, of a trace on the page | a sign. But the $oleh mark and the $qamats mark are marks |
+| `נבלע בתוך` | merged into |
+| `הוזז שמאלה`, `הזזה שמאלה` | shifted to the left |
+| `ה״א מנוקדת`, of a dot inside the letter | a dot in the {h:ה}. “Dotted” is for the extraordinary dots |
+| `חסרה נקודת שי״ן ימנית` / `בנקודת שי״ן שמאלית` | the right-hand dot of the {h:ש} is missing / with the dot of the {h:ש} on the left |
+| `באות מ״ם הראשונה` | in, on or under the first letter {h:מ} |
+| `תחת האות`, `מתחת לאות` / `מתחת לקו` | under the letter / below the stroke |
+| `בראש התיבה` | at the beginning of the word |
+| `ראש הלמ״ד` | the top of the {h:ל} |
+| `בשתי תיבות` / `בתיבה אחת` | as two words / as one word |
+| `(בשתי נקודות של זקף קטן)` / `(בנקודה אחת של רביע)` | (with two dots, of $zaqef_qatan) / (with one dot, of $revia) |
+| `חטפים` | $xataf vowels |
+| `התנעת השווא` / `השווא נע` | the $shewa is vocal / the $shewa is a $shewa_na |
+| `אלמלא ההקפה` | were it not for the joining by $maqaf |
+| `בתחום הטעמים`, `בתחום של הטעמים` | in the field of the accents |
+| `חסרים שני דפים בכתר (עד X אחרי התיבה Y)` | two leaves are missing from the Aleppo Codex (up to X, after the word Y) |
+| `ברשימותיו` / `בהערותיו` | in his lists / in his notes |
+| `אח"כ`, `אחר כך` / `בכל זאת` / `בטעות` | afterward / nevertheless / by mistake |
 
 ## How a book is worked
 

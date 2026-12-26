@@ -12,7 +12,7 @@ MAM-parsed/plus/.
 import json
 
 from doc_notes_en import data
-from mam_intro import gershayim, sigla, terms
+from mam_intro import terms
 from mb_cmn import bib_locales as tbn
 from mb_cmn import file_io, paths, provenance
 from mb_misc import doc_note_english, printed_tradition
@@ -72,7 +72,7 @@ def _term(key):
 
 
 def _siglum(siglum):
-    hebrew, english = sigla.hovers(gershayim.true_in(siglum))
+    hebrew, english = doc_note_english.hovers(siglum)
     return {"he": hebrew, "en": english}
 
 

@@ -13,6 +13,8 @@ THE TEXT.  An English text has these constructs, and raises on Hebrew outside th
 * ``{ל}``, ``{ש1?}`` and ``{כתי"ל}`` are sigla that sigla.hovers explains.  The signs ? and !, which
   may follow a siglum, have hovers of their own.  ``{!}`` is a sign that follows something else,
   such as a source whose name is translated;
+* ``{any:מ״ג}`` is a siglum of _ANY_PRINTING, which shows as מ״ג with the title of its book alone on
+  hover.  It is for a note that means another printing of the book than the siglum does by itself;
 * ``{h:ת}`` and ``{h:בנהר פרת}`` are other unpointed Hebrew, one letter or more;
 * a pointed word, or several with spaces or a paseq between them, stands bare.  ``{q:...}`` is
   for a quotation that has something else in it, such as brackets;
@@ -69,6 +71,9 @@ SIGNS = {
     "?": "a sign of doubt: this is not certain",
     "!": "a sign of surprise: this is unexpected",
 }
+# Each siglum that {any:...} may have, with the title of its book in Hebrew and in English.
+_ANY = "any:"
+_ANY_PRINTING = {"מ״ג": ("מקראות גדולות", "Mikra’ot Gedolot")}
 # A title that has a term's word in it.
 _TITLES_RE = re.compile("Mishneh Torah")
 # Letters that a word sets apart.  Inside this module a private-use character opens them, one for
@@ -136,7 +141,8 @@ def links(text):
 
 def quotations(text):
     """What the text has from the Hebrew, terms apart, in order: a list of pairs, whether it is a
-    siglum, and then the siglum with its signs or the quoted Hebrew, as plain text."""
+    siglum, and then the siglum with its signs or the quoted Hebrew, as plain text.  The siglum of
+    ``{any:מ״ג}`` is מ״ג."""
     pieces = _TOKEN_RE.split(_with_letters_marked(text))
     return [found for piece in pieces for found in _quoted(piece)]
 
@@ -153,15 +159,21 @@ def _quoted(piece):
     if not piece.startswith("{"):
         plain = _APART_RE.sub(r"\2", piece)
         return [(False, m[0]) for m in markup.PHRASE_RE.finditer(plain)]
-    kind, colon, quoted = piece[1:-1].partition(":")
-    if colon:
-        return [(False, gershayim.true_in(_APART_RE.sub(r"\2", quoted)))]
-    return [(True, gershayim.true_in(kind))]
+    inner = piece[1:-1]
+    if _is_siglum(inner):
+        return [(True, gershayim.true_in(inner.removeprefix(_ANY)))]
+    _kind, _colon, quoted = inner.partition(":")
+    return [(False, gershayim.true_in(_APART_RE.sub(r"\2", quoted)))]
+
+
+def _is_siglum(inner):
+    """Whether what stands between two braces is a siglum, with or without ``any:``."""
+    return ":" not in inner or inner.startswith(_ANY)
 
 
 def terms_and_sigla(text):
     """The terms and the sigla of the text, each as the text writes it, and a siglum without its
-    signs: two sets."""
+    signs, such as ``any:מ״ג``: two sets."""
     found_terms, found_sigla = set(), set()
     for piece in _TOKEN_RE.split(_with_letters_marked(text)):
         inner = _text_inside(piece)
@@ -171,10 +183,22 @@ def terms_and_sigla(text):
             found_sigla |= inner_sigla
         elif piece.startswith("$"):
             found_terms.add(piece)
-        elif piece.startswith("{") and ":" not in piece:
+        elif piece.startswith("{") and _is_siglum(piece[1:-1]):
             found_sigla.add(piece[1:-1].rstrip("".join(SIGNS)))
     # A sign that stands by itself leaves an empty siglum.
     return found_terms, found_sigla - {""}
+
+
+def hovers(siglum):
+    """What a siglum stands for, in Hebrew and in English.  The siglum is as terms_and_sigla gives
+    it, such as ``ל`` or ``any:מ״ג``."""
+    siglum = gershayim.true_in(siglum)
+    if not siglum.startswith(_ANY):
+        return sigla.hovers(siglum)
+    letters = siglum.removeprefix(_ANY)
+    if letters not in _ANY_PRINTING:
+        raise ValueError(f"{letters!r} is not in doc_note_english._ANY_PRINTING")
+    return _ANY_PRINTING[letters]
 
 
 def _text_inside(piece):
@@ -207,9 +231,10 @@ def _rendered(piece):
     if match := _ITALICS_RE.fullmatch(piece):
         return [mb_html.emphasis(elements(match["text"]))]
     if piece.startswith("{"):
-        kind, colon, quoted = piece[1:-1].partition(":")
-        if not colon:
-            return _siglum(kind)
+        inner = piece[1:-1]
+        if _is_siglum(inner):
+            return _siglum(inner)
+        kind, _colon, quoted = inner.partition(":")
         quoted = _letters(gershayim.true_in(quoted))
         if kind == "h":
             return [author.unpointed(quoted)]
@@ -233,7 +258,8 @@ def _siglum(text):
     siglum = match["siglum"]
     if not siglum:
         return signs
-    _hebrew, english = sigla.hovers(siglum)
+    _hebrew, english = hovers(siglum)
+    siglum = siglum.removeprefix(_ANY)
     # A line that began with what follows the hyphen would seem to name another source.
     attr = {"style": "white-space: nowrap"} if "-" in siglum else None
     return [explained(author.unpointed(siglum, attr), english), *signs]

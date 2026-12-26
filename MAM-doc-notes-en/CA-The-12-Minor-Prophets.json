@@ -47,13 +47,13 @@
         {"cv": "8:11", "he": "ל=לֹֽא־רָעָ֤ב (געיה)", "en": "{ל} = לֹֽא־רָעָ֤ב ($gaya)"},
         {"cv": "8:12", "he": "=א (מרכא בתיבת תביר)", "en": "MAM = {א} ($merkha in a word with $tevir)"},
         {"cv": "8:12", "he": "ל=יְשֽׁוֹטְט֛וּ (געיה)", "en": "{ל} = יְשֽׁוֹטְט֛וּ ($gaya)"},
-        {"cv": "8:13", "he": "מכאן ואילך חסרים ארבעה דפים בכתר ארם צובה. חסרים סוף נבואת עמוס (ח'-ט'), נבואת עֹבדיה כולה (א'), נבואת יונה כולה (א'-ד'), ותחילת נבואת מיכה (א'-ה'; עד מיכה ה,א אחרי התיבה \"מִקֶּ֖דֶם\"). יסוד הנוסח בחלק החסר הוא כתי״ל.", "en": "From here on, four leaves are missing in the Aleppo Codex. Missing are the end of the prophecy of Amos (8–9), the whole of the prophecy of Obadiah (1), the whole of the prophecy of Jonah (1–4), and the beginning of the prophecy of Micah (1–5; up to Micah 5:1, after the word מִקֶּ֖דֶם). The basis of the text in the missing part is {כתי״ל}."},
+        {"cv": "8:13", "he": "מכאן ואילך חסרים ארבעה דפים בכתר ארם צובה. חסרים סוף נבואת עמוס (ח'-ט'), נבואת עֹבדיה כולה (א'), נבואת יונה כולה (א'-ד'), ותחילת נבואת מיכה (א'-ה'; עד מיכה ה,א אחרי התיבה \"מִקֶּ֖דֶם\"). יסוד הנוסח בחלק החסר הוא כתי״ל.", "en": "From here on, four leaves are missing from the Aleppo Codex. Missing are the end of the prophecy of Amos (8–9), the whole of the prophecy of Obadiah (1), the whole of the prophecy of Jonah (1–4), and the beginning of the prophecy of Micah (1–5; up to Micah 5:1, after the word מִקֶּ֖דֶם). The basis of the text in the missing part is {כתי״ל}."},
         {"cv": "8:14", "he": "ל=פרשה סתומה", "en": "{ל} = a $setumah $parashah"},
         {"cv": "9:4", "he": "=ק ובדפוסים", "en": "MAM = {ק} and the printed tradition"},
         {"cv": "9:4", "he": "ל=אֹֽיבֵיהֶ֔ם (חסר שווא ביו״ד)", "en": "{ל} = אֹֽיבֵיהֶ֔ם (without a $shewa under the {h:י})"},
         {"cv": "9:4", "he": "הערות דותן והמקליד", "en": "The notes of Dotan and the transcriber"},
         {"cv": "9:6", "he": "ל=אין פרשה", "en": "{ל} = no $parashah"},
-        {"cv": "9:9", "he": "=ל (געיה בלמד) וכן דעתו של המקליד (למרות שהגעיה קצת מטושטשת אין ספק שהיא קיימת). ברויאר ודותן השמיטו את הגעיה.", "en": "MAM = {ל} ($gaya under the {h:ל}), and so in the opinion of the transcriber (although the $gaya is a little blurred, there is no doubt that it is there). Breuer and Dotan omitted the $gaya."}
+        {"cv": "9:9", "he": "=ל (געיה בלמד) וכן דעתו של המקליד (למרות שהגעיה קצת מטושטשת אין ספק שהיא קיימת). ברויאר ודותן השמיטו את הגעיה.", "en": "MAM = {ל} ($gaya under the {h:ל}), and so in the opinion of the transcriber (although the $gaya is slightly blurred, there is no doubt that it is there). Breuer and Dotan omitted the $gaya."}
       ]
     },
     {
@@ -68,7 +68,7 @@
         {"cv": "1:8", "he": "ל?=<נְאֻם יְהֹוָ֑ה> (חסר מקף?) לפי המקליד בגירסה 4.14, אבל בגירסה 4.16 הוסיף את המקף וכן בדותן. ניתן בקושי להבחין במקף בצילום כתי״ל בהגדלה.", "en": "{ל?} = <נְאֻם יְהֹוָ֑ה> (without a $maqaf?) according to the transcriber in version 4.14, but in version 4.16 the transcriber added the $maqaf, and so in Dotan. The $maqaf can barely be made out in the photograph of {כתי״ל} under magnification."},
         {"cv": "1:11", "he": "לגבי הקמץ הקטן ראו ויינברג 3.2.1.3.", "en": "On the $qq, see Weinberg, 3.2.1.3."},
         {"cv": "1:12", "he": "=ק ובדפוסים", "en": "MAM = {ק} and the printed tradition"},
-        {"cv": "1:12", "he": "ל!=<לִבְנֵֽי יְהוּדָ֖ה> (חסר מקף) לפי ברויאר (וכך נראה בצילום כתי״ל), אבל דותן והמקליד קראו במקף.", "en": "{ל!} = <לִבְנֵֽי יְהוּדָ֖ה> (without a $maqaf) according to Breuer (and so it seems in the photograph of {כתי״ל}), but Dotan and the transcriber read it with a $maqaf."},
+        {"cv": "1:12", "he": "ל!=<לִבְנֵֽי יְהוּדָ֖ה> (חסר מקף) לפי ברויאר (וכך נראה בצילום כתי״ל), אבל דותן והמקליד קראו במקף.", "en": "{ל!} = <לִבְנֵֽי יְהוּדָ֖ה> (without a $maqaf) according to Breuer (and so it looks in the photograph of {כתי״ל}), but Dotan and the transcriber read it with a $maqaf."},
         {"cv": "1:16", "he": "=ק ובדפוסים", "en": "MAM = {ק} and the printed tradition"},
         {"cv": "1:16", "he": "ל!=הָֽיוּ (מקום הסילוק) לפי ברויאר, ונראה שהצדק עמו.", "en": "{ל!} = הָֽיוּ (the place of the $silluq) according to Breuer, and it seems that he is right."},
         {"cv": "1:17", "he": "=ל,ק", "en": "MAM = {ל}, {ק}"},
@@ -76,7 +76,7 @@
         {"cv": "1:17", "he": "קורן, ברויאר, סימנים, מכון ממרא", "en": "Koren, Breuer, the Simanim Tanakh, Mechon Mamre"},
         {"cv": "1:17", "he": "ל!=מוֹרָֽשֵׁיהֶם (חסר סילוק)", "en": "{ל!} = מוֹרָֽשֵׁיהֶם (without a $silluq)"},
         {"cv": "1:17", "he": "הערת המקליד", "en": "The transcriber’s note"},
-        {"cv": "1:18", "he": "הערת המקליד בתיבה זו אינה מובנת.", "en": "The transcriber’s note on this word cannot be understood."},
+        {"cv": "1:18", "he": "הערת המקליד בתיבה זו אינה מובנת.", "en": "The transcriber’s note on this word is not understood."},
         {"cv": "1:18", "he": "=ל", "en": "MAM = {ל}"},
         {"cv": "1:18", "he": "ב-BHS ו-BHQ לא גרסו את הגעיה ביו״ד. אמנם שתי הגעיות קיימות בכתי״ל, וכן דעתם של דותן וברויאר.", "en": "BHS and BHQ do not have the $gaya under the {h:י}. However, both $gaya marks are there in {כתי״ל}, and so in the opinion of Dotan and Breuer."}
       ]
@@ -97,7 +97,7 @@
         {"cv": "3:3", "he": "ל!=אֶל־נִֽינְוֶ֖ה (סגול בוי״ו)", "en": "{ל!} = אֶל־נִֽינְוֶ֖ה ($segol under the {h:ו})"},
         {"cv": "3:3", "he": "הערות ברויאר והמקליד", "en": "The notes of Breuer and the transcriber"},
         {"cv": "3:6", "he": "=ק ובדפוסים", "en": "MAM = {ק} and the printed tradition"},
-        {"cv": "3:6", "he": "ל!=אֶל־מֶ֣לֶך (חסר שווא בכ״ף סופית)", "en": "{ל!} = אֶל־מֶ֣לֶך (without a $shewa in the final {h:ך})"},
+        {"cv": "3:6", "he": "ל!=אֶל־מֶ֣לֶך (חסר שווא בכ״ף סופית)", "en": "{ל!} = אֶל־מֶ֣לֶך (without a $shewa in the final letter {h:ך})"},
         {"cv": "3:6", "he": "הערות דותן והמקליד", "en": "The notes of Dotan and the transcriber"},
         {"cv": "3:10", "he": "=ק,ש1 (אין געיה) וכך אצל דותן, ברויאר ומג״ה, וכמו כן במכון ממרא ובדפוסים וקורן.", "en": "MAM = {ק}, {ש1} (no $gaya), and so in Dotan, Breuer and {מג״ה}, and likewise in Mechon Mamre, in the printed tradition and in Koren."},
         {"cv": "3:10", "he": "ל?!=אֶֽת־מַ֣עֲשֵׂיהֶ֔ם (געיה באות אל״ף?) וכך ב-BHS ובהקלדה; בצילום בצבע רואים שהקו אינו מובהק, ואולי מדובר על ניסיון מחיקה.", "en": "{ל?!} = אֶֽת־מַ֣עֲשֵׂיהֶ֔ם ($gaya under the letter {h:א}?), and so in BHS and in the transcription; in the color photograph one sees that the stroke is not distinct, and perhaps this is an attempt at erasure."},
@@ -113,7 +113,7 @@
         {"cv": "1:14", "he": "ל=לְמַלְכֵ֥י (בטעם מרכא במקום טפחא), אמנם בהקלדה יש טעם טפחא (טעות בעקבות BHS).", "en": "{ל} = לְמַלְכֵ֥י (with the accent $merkha instead of $tipexa); however, in the transcription there is the accent $tipexa (a mistake following BHS)."},
         {"cv": "1:14", "he": "הערות ברויאר ודותן", "en": "The notes of Breuer and Dotan"},
         {"cv": "1:15", "he": "=ק ובדפוסים", "en": "MAM = {ק} and the printed tradition"},
-        {"cv": "1:15", "he": "ל!=עַד־עֲדֻּֿלָּ֥ם (דל״ת דגושה למרות סימן הרפה)", "en": "{ל!} = עַד־עֲדֻּֿלָּ֥ם (with a $dagesh in the {h:ד} in spite of the $rafeh sign)"},
+        {"cv": "1:15", "he": "ל!=עַד־עֲדֻּֿלָּ֥ם (דל״ת דגושה למרות סימן הרפה)", "en": "{ל!} = עַד־עֲדֻּֿלָּ֥ם (with a $dagesh in the {h:ד} despite the $rafeh sign)"},
         {"cv": "1:15", "he": "הערת דותן והמקליד בגירסה 4.16", "en": "The note of Dotan and of the transcriber in version 4.16"},
         {"cv": "2:2", "he": "ל=פרשה פתוחה", "en": "{ל} = a $petuxah $parashah"},
         {"cv": "2:7", "he": "=ל ובדפוסים (טעם פשטא באות האחרונה)", "en": "MAM = {ל} and the printed tradition (the accent $pashta on the last letter)"},
@@ -184,7 +184,7 @@
       "finished": "2026-12-23",
       "entries": [
         {"cv": "2:7", "he": "=א?,ל ובדפוסים (וכן הכריעו ברויאר ומג״ה)", "en": "MAM = {א?}, {ל} and the printed tradition (and so Breuer and {מג״ה} decided)"},
-        {"cv": "2:7", "he": "א?=וְיִקְּצ֖וּ (קו״ף דגושה?), אמנם בהגדלה נראה יותר שמדובר על קצה ראש הקו״ף ולא על נקודת דגש.", "en": "{א?} = וְיִקְּצ֖וּ (with a $dagesh in the {h:ק}?); however, under magnification it seems more likely that this is the tip of the head of the {h:ק} and not a $dagesh dot."},
+        {"cv": "2:7", "he": "א?=וְיִקְּצ֖וּ (קו״ף דגושה?), אמנם בהגדלה נראה יותר שמדובר על קצה ראש הקו״ף ולא על נקודת דגש.", "en": "{א?} = וְיִקְּצ֖וּ (with a $dagesh in the {h:ק}?); however, under magnification it seems more likely that this is the end of the top of the {h:ק} and not a $dagesh dot."},
         {"cv": "3:6", "he": "א=וַיִּתְפֹּֽצֲצוּ֙ (חטף)", "en": "{א} = וַיִּתְפֹּֽצֲצוּ֙ ($xataf)"},
         {"cv": "3:16", "he": "א=צָלֲל֣וּ (חטף)", "en": "{א} = צָלֲל֣וּ ($xataf)"}
       ]
@@ -226,7 +226,7 @@
         {"cv": "3:20", "he": "=א", "en": "MAM = {א}"},
         {"cv": "3:20", "he": "ל=וּבָעֶ֖ת (בסגול!) וכך ציין דותן בספק, אבל המקליד רשם וּבָעֵ֖ת (בציר\"ה; כנראה בעקבות BHS).", "en": "{ל} = וּבָעֶ֖ת (with a $segol!), and so Dotan noted, with a doubt, but the transcriber wrote וּבָעֵ֖ת (with a $tsere; apparently following BHS)."},
         {"cv": "3:20", "he": "הערת דותן", "en": "Dotan’s note"},
-        {"cv": "3:20", "he": "מכאן ואילך חסרים ארבעה דפים בכתר ארם צובה. חסרים כאן סוף נבואת צפניה (ג'), נבואת חגי כולה (א'-ב'), ורוב נבואת זכריה מתחילתו (א'-ט'; עד זכריה ט,יז אחרי התיבה \"דָּגָן֙\"). יסוד הנוסח בחלק החסר הוא כתי״ל.", "en": "From here on, four leaves are missing in the Aleppo Codex. Missing here are the end of the prophecy of Zephaniah (3), the whole of the prophecy of Haggai (1–2), and most of the prophecy of Zechariah, from its beginning (1–9; up to Zechariah 9:17, after the word דָּגָן֙). The basis of the text in the missing part is {כתי״ל}."}
+        {"cv": "3:20", "he": "מכאן ואילך חסרים ארבעה דפים בכתר ארם צובה. חסרים כאן סוף נבואת צפניה (ג'), נבואת חגי כולה (א'-ב'), ורוב נבואת זכריה מתחילתו (א'-ט'; עד זכריה ט,יז אחרי התיבה \"דָּגָן֙\"). יסוד הנוסח בחלק החסר הוא כתי״ל.", "en": "From here on, four leaves are missing from the Aleppo Codex. Missing here are the end of the prophecy of Zephaniah (3), the whole of the prophecy of Haggai (1–2), and most of the prophecy of Zechariah, from its beginning (1–9; up to Zechariah 9:17, after the word דָּגָן֙). The basis of the text in the missing part is {כתי״ל}."}
       ]
     },
     {
@@ -283,14 +283,14 @@
         {"cv": "5:3", "he": "הערת ברויאר", "en": "Breuer’s note"},
         {"cv": "5:8", "he": "=ש1 ומסורות-א,ל וטברניות ובדפוסים", "en": "MAM = {ש1}, the Masorah of {א} and of {ל}, Tiberian Masoretic notes and the printed tradition"},
         {"cv": "5:8", "he": "ל,ק=הָעֹפֶ֖רֶת (כתיב חסר וי״ו)", "en": "{ל}, {ק} = הָעֹפֶ֖רֶת (defective spelling, without a {h:ו})"},
-        {"cv": "5:11", "he": "המקליד הביא את סימן הרפה כדי להדגיש שאין מפיק (בעקבות BHS), ומאותה סיבה השארנו אותו (ומפתיע שלא סימנו כאן רפה במהדורת סימנים). בשאר המהדורות (קורן, דותן, ברויאר, סימנים ומכון ממרא) החליטו להסיר את הסימן אף כאן.", "en": "The transcriber gave the $rafeh sign to stress that there is no $mappiq (following BHS), and for the same reason we have left it (and it is surprising that no $rafeh was marked here in the Simanim Tanakh). In the other editions (Koren, Dotan, Breuer, the Simanim Tanakh and Mechon Mamre) it was decided to remove the sign here too."},
+        {"cv": "5:11", "he": "המקליד הביא את סימן הרפה כדי להדגיש שאין מפיק (בעקבות BHS), ומאותה סיבה השארנו אותו (ומפתיע שלא סימנו כאן רפה במהדורת סימנים). בשאר המהדורות (קורן, דותן, ברויאר, סימנים ומכון ממרא) החליטו להסיר את הסימן אף כאן.", "en": "The transcriber gave the $rafeh sign to stress that there is no $mappiq (following BHS), and for the same reason we have kept it (and it is surprising that no $rafeh was marked here in the Simanim Tanakh). In the other editions (Koren, Dotan, Breuer, the Simanim Tanakh and Mechon Mamre) it was decided to remove the sign here too."},
         {"cv": "5:11", "he": "ל=פרשה סתומה", "en": "{ל} = a $setumah $parashah"},
         {"cv": "6:5", "he": "=ש1 ומסורות-א,ל וטברניות (כתיב מלא וי״ו ומלא וי״ו)", "en": "MAM = {ש1}, the Masorah of {א} and of {ל}, and Tiberian Masoretic notes (full spelling, with a {h:ו}, and full, with a {h:ו})"},
         {"cv": "6:5", "he": "ל,ק=רֻח֣וֹת (כתיב חסר וי״ו[!] ומלא וי״ו)", "en": "{ל}, {ק} = רֻח֣וֹת (defective spelling, without a {h:ו} [{!}], and full, with a {h:ו})"},
         {"cv": "6:6", "he": "=שיטת-א", "en": "MAM = the method of {א}"},
         {"cv": "6:6", "he": "ל=וְהַלְּבָנִ֔ים (אין מתיגה)", "en": "{ל} = וְהַלְּבָנִ֔ים (no $metigah)"},
         {"cv": "6:6", "he": "הערת ברויאר", "en": "Breuer’s note"},
-        {"cv": "6:7", "he": "ל!=לְהִתְהַלֵּ֣ך (חסר שווא בכ״ף סופית)", "en": "{ל!} = לְהִתְהַלֵּ֣ך (without a $shewa in the final {h:ך})"},
+        {"cv": "6:7", "he": "ל!=לְהִתְהַלֵּ֣ך (חסר שווא בכ״ף סופית)", "en": "{ל!} = לְהִתְהַלֵּ֣ך (without a $shewa in the final letter {h:ך})"},
         {"cv": "6:7", "he": "הערות ברויאר ודותן והמקליד", "en": "The notes of Breuer, Dotan and the transcriber"},
         {"cv": "6:8", "he": "ל=פרשה סתומה", "en": "{ל} = a $setumah $parashah"},
         {"cv": "6:12", "he": "=ק ובדפוסים", "en": "MAM = {ק} and the printed tradition"},
@@ -301,7 +301,7 @@
         {"cv": "7:1", "he": "=ל", "en": "MAM = {ל}"},
         {"cv": "7:1", "he": "ראו בתיעוד הנוסח בתחילת ספר חגי", "en": "See the documentation of the text at the beginning of the book of Haggai"},
         {"cv": "7:2", "he": "=ש1,קהיר-25,ב1,ש2 (תיבה אחת), וכך אצל ברויאר ומג״ה, וכמו כן בקורן, סימנים, מכון ממרא. כך מוכח מהגרסה המלאה של הערת מסורה גדולה בכתי״ש1 שהועתקה מדפי המסורה בכתר; ראו במאמרו של יוסף עופר, [\"A Masoretic Note in the Aleppo Codex Concerning the Composite Words\"](https://yosefofer.com/papers/A%20Masoretic%20Note%20in%20the%20Aleppo%20Codex%20Concerning%20the%20Composite%20Words.pdf), טקסטוס 21 (2002), עמ' 209-233.", "en": "MAM = {ש1}, Cairo 25, {ב1}, {ש2} (one word), and so in Breuer and {מג״ה}, and likewise in Koren, the Simanim Tanakh, Mechon Mamre. This is proved by the full version of a $masorah_gedolah note in {כתי״ש1} that was copied from the Masorah leaves in the Aleppo Codex; see Yosef Ofer’s article, [“A Masoretic Note in the Aleppo Codex Concerning the Composite Words”](https://yosefofer.com/papers/A%20Masoretic%20Note%20in%20the%20Aleppo%20Codex%20Concerning%20the%20Composite%20Words.pdf), ''Textus'' 21 (2002), pp. 209–233."},
-        {"cv": "7:2", "he": "ל,ק=שַׂר־אֶ֕צֶר (שֵׁם אחד בשתי תיבות מוקפות).", "en": "{ל}, {ק} = שַׂר־אֶ֕צֶר (one name in two words joined by $maqaf).", "why": "check 3: the note’s second pointed word, שם, is “name”, a word of its prose and not a quotation"},
+        {"cv": "7:2", "he": "ל,ק=שַׂר־אֶ֕צֶר (שֵׁם אחד בשתי תיבות מוקפות).", "en": "{ל}, {ק} = שַׂר־אֶ֕צֶר (one name, as two words joined by $maqaf).", "why": "check 3: the note’s second pointed word, שם, is “name”, a word of its prose and not a quotation"},
         {"cv": "7:3", "he": "ל=פרשה פתוחה", "en": "{ל} = a $petuxah $parashah"},
         {"cv": "8:3", "he": "=בדפוסים", "en": "MAM = the printed tradition"},
         {"cv": "8:3", "he": "ל=עִ֣יר־הָֽאֱמֶ֔ת (מקף בתיבת משרת)", "en": "{ל} = עִ֣יר־הָֽאֱמֶ֔ת ($maqaf after a word with a conjunctive)"},
@@ -344,7 +344,7 @@
         {"cv": "2:5", "he": "=א,ש1,ל-א (אין מתיגה), וכך אצל ברויאר ומג״ה, וכמו כן בדפוסים וקורן.", "en": "MAM = {א}, {ש1}, {ל-א} (no $metigah), and so in Breuer and {מג״ה}, and likewise in the printed tradition and in Koren."},
         {"cv": "2:5", "he": "ל,ק=וְהַ֨שָּׁל֔וֹם (מתיגה באות ה״א).", "en": "{ל}, {ק} = וְהַ֨שָּׁל֔וֹם ($metigah on the letter {h:ה})."},
         {"cv": "2:7", "he": "=ל,ק,ש1 (געיה באות וי״ו של שם הוי\"ה) וכמו כן ברוב הדפוסים וקורן", "en": "MAM = {ל}, {ק}, {ש1} ($gaya under the letter {h:ו} of the Tetragrammaton), and likewise in most of the printed tradition and in Koren"},
-        {"cv": "2:7", "he": "א!=יְהֽוָה־צְבָא֖וֹת (געיה באות ה״א הראשונה של שם הוי\"ה), וכך אצל ברויאר ומג״ה, וכמו כן במכון ממרא וסימנים. ראו ייבין ו.9 (עמ' 72): \"געיה בה' החלומה אף על פי שהחולם אינו מסומן, מוכיחה שיש כאן הברה\" (כלומר יש הברה למרות הנוהג שנקודת החולם אינה כתובה בכתר). אמנם השוו ייבין יז.16 (עמ' 174) לגבי מקום הגעיה.", "en": "{א!} = יְהֽוָה־צְבָא֖וֹת ($gaya under the first letter {h:ה} of the Tetragrammaton), and so in Breuer and {מג״ה}, and likewise in Mechon Mamre and in the Simanim Tanakh. See Yeivin, 6.9 (p. 72): “A $gaya under the {h:ה} that has a $xolam, even though the $xolam is not marked, proves that there is a syllable here” (that is, there is a syllable in spite of the practice that the $xolam dot is not written in the Aleppo Codex). However, compare Yeivin, 17.16 (p. 174), with regard to the place of the $gaya."},
+        {"cv": "2:7", "he": "א!=יְהֽוָה־צְבָא֖וֹת (געיה באות ה״א הראשונה של שם הוי\"ה), וכך אצל ברויאר ומג״ה, וכמו כן במכון ממרא וסימנים. ראו ייבין ו.9 (עמ' 72): \"געיה בה' החלומה אף על פי שהחולם אינו מסומן, מוכיחה שיש כאן הברה\" (כלומר יש הברה למרות הנוהג שנקודת החולם אינה כתובה בכתר). אמנם השוו ייבין יז.16 (עמ' 174) לגבי מקום הגעיה.", "en": "{א!} = יְהֽוָה־צְבָא֖וֹת ($gaya under the first letter {h:ה} of the Tetragrammaton), and so in Breuer and {מג״ה}, and likewise in Mechon Mamre and in the Simanim Tanakh. See Yeivin, 6.9 (p. 72): “A $gaya under the {h:ה} that has a $xolam, even though the $xolam is not marked, proves that there is a syllable here” (that is, there is a syllable despite the practice that the $xolam dot is not written in the Aleppo Codex). However, compare Yeivin, 17.16 (p. 174), with regard to the place of the $gaya."},
         {"cv": "2:7", "he": "פטרבורג-EVR-II-B-55=יְהֹוָה־צְבָא֖וֹת (אין געיה) וכמו כן בגינצבורג.", "en": "St. Petersburg EVR II B 55 = יְהֹוָה־צְבָא֖וֹת (no $gaya), and likewise in Ginsburg."},
         {"cv": "3:22", "he": "=מ״ס-ל ומ״ש ובדפוסים וקורן (וכן הכריע ברויאר)", "en": "MAM = {מ״ס-ל}, {מ״ש}, the printed tradition and Koren (and so Breuer decided)"},
         {"cv": "3:22", "he": "א,ל,ק,ש1=זִכְר֕וּ באות רגילה", "en": "{א}, {ל}, {ק}, {ש1} = זִכְר֕וּ, with an ordinary letter"},
