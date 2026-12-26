@@ -506,8 +506,16 @@ it. The English has the first two of the three right, with a hover that says wha
 - 2 Kings 17:24 says that the תלישא is on the כ״ף, and the word that it quotes there has it on the וי״ו.
 
 It also bore out one of the issue's guesses. The third name at Deuteronomy 9:3, where the Hebrew has דותן a
-second time, was המקליד in an older version of the doc-note: the Hebrew in MAM-for-Acc's files of June 2022
-and October 2023 is הערות ברויאר ודותן והמקליד. The English has it so, with a hover.
+second time, should be המקליד. The English has it so, with a hover. Each of the three has a note on the
+word, which ל! has with a plain פתח under its אל״ף:
+
+- Dotan: BHL, Appendix A, page 1231.
+- Breuer: Da'at Miqra on Deuteronomy, page 48, on verse 3.
+- The transcriber: note U in WLC 4.20 and 4.22.
+
+An older version of the doc-note, in MAM-for-Acc's files of June 2022 and October 2023, also has המקליד
+there. That alone proves nothing, as Ben said on 2026-12-25: “I don't see what just because an older version
+had X that means that a change to Y means that change was accidental.”
 
 **Codex's reviews of 2026-12-24.** Codex reviewed the eight books that were finished that day, and the
 thirteen verses of other books whose English had changed since its earlier review. One finding changed the
@@ -515,21 +523,21 @@ English: the doc-notes at Ecclesiastes 2:1 and 4:8 now have “chanted word”, 
 [english-translation-decisions.md](english-translation-decisions.md) has it for the introduction.
 
 Judging the reviews also turned up three slips that MAM-basics#418 does not have. Avi has not been told of
-them. The English has all three right, each with a hover that gives the Hebrew as it was. On 2026-12-25
-Ben approved the first and the third (“55-1A, 55-3A”), and his bot corrected them on Wikisource that
-evening. [ws_bot_edit_history.md](../py/ws/ws_bot_edit_history.md) has the runs. At the next refresh
-`check` lists both entries as behind, and those two hovers can then go. The second is still open:
+them. The English has all three right, each with a hover that gives the Hebrew as it was. Ben approved the
+first and the third on 2026-12-25 (“55-1A, 55-3A”) and the second on 2026-12-26 (“55-2A”), and his bot
+corrected each on Wikisource the same day. [ws_bot_edit_history.md](../py/ws/ws_bot_edit_history.md) has the
+runs. At the next refresh `check` lists both entries as behind, and the three hovers can then go.
 
-- 55-1, corrected: 2 Kings 17:13 quoted its word with a גרש מוקדם and a תלישא קטנה, and then named a גרש and
-  a תלישא גדולה, which are the accents of MAM's word.
-- 55-2, open: the same doc-part says that the two accents are בראש התיבה בכתר כשיטת הכתר, but the part of
-  the Aleppo Codex with that verse is lost. Ben asked whether the last three words together mean what we
-  would expect in the codex, by its method. The introduction explains כשיטת הכתר so, in Chapter 2's section
-  on this pair of accents. Its lists have בכתר for the pair only where the codex survives, at Ezekiel 48:10
-  and Zephaniah 2:15, and Chapter 4 describes 2 Kings 17:13 itself without בכתר. The three words stand
-  together in no other doc-note.
-- 55-3, corrected: 2 Chronicles 35:9 cited note 6 on page [28] at the end of the Jerusalem Crown. The note is
-  on page [23].
+- 55-1: 2 Kings 17:13 quoted its word with a גרש מוקדם and a תלישא קטנה, and then named a גרש and a תלישא
+  גדולה, which are the accents of MAM's word.
+- 55-2: the same doc-part said that the two accents are בראש התיבה בכתר כשיטת הכתר, but the part of the
+  Aleppo Codex with that verse is lost. The bot deleted בכתר. Ben had suggested first that the last three
+  words together might mean what we would expect in the codex, by its method. The introduction explains
+  כשיטת הכתר so, in Chapter 2's section on this pair of accents. Its lists have בכתר for the pair only where
+  the codex survives, at Ezekiel 48:10 and Zephaniah 2:15, and Chapter 4 describes 2 Kings 17:13 itself
+  without בכתר. The three words stood together in no other doc-note.
+- 55-3: 2 Chronicles 35:9 cited note 6 on page [28] at the end of the Jerusalem Crown. The note is on page
+  [23].
 
 Three more issues, which Ben asked for, ask Avi about the names of vowel signs:
 
@@ -631,7 +639,7 @@ skill then revises their English:
 
 | Verses | What changed |
 |---|---|
-| Deuteronomy 14:21, 2 Kings 17:13, Lamentations 4:16, 2 Chronicles 35:9 | Ben's bot corrected a slip in each. Where the English has a hover for that slip, the hover goes. The second hover at 2 Kings 17:13, on “at the beginning of the word”, is that of 55-2, which is open |
+| Deuteronomy 14:21, 2 Kings 17:13, Lamentations 4:16, 2 Chronicles 35:9 | Ben's bot corrected a slip in each, and two in the one doc-part of 2 Kings 17:13. Where the English has a hover for a slip, the hover goes |
 | Genesis 43:28, Exodus 8:21, Leviticus 27:28 | Avi corrected the slips of MAM-basics#416, so their hovers go. At Leviticus 27:28 there are two such doc-parts, and both also name more manuscripts now |
 | Genesis 41:50, Exodus 20:3 and 21:35, Leviticus 16:21 | Avi edited them on 2026-12-25. The new Hebrew names the Heidenheim edition, the Letteris edition and `א-צילום`, which the shared tables have already |
 
@@ -692,7 +700,8 @@ Codex has reviewed the English three times, each time on 2026-12-24:
 
 On 2026-12-26 Ben was given a prompt for what is new since then at `05d9118e`: 198 entries in 35 books. 191 of
 them are those that `6cce8204` changed. The other seven are at Exodus 6:6, 8:21, 36:2 and 38:12, Ecclesiastes
-2:1 and 4:8, and 2 Chronicles 35:9. Whoever judges Codex's findings adds that review to the table.
+2:1 and 4:8, and 2 Chronicles 35:9. Whoever judges Codex's findings adds that review to the table. The
+hover at Deuteronomy 9:3 changed after that prompt.
 
 ## Size and cost
 
