@@ -1,50 +1,12 @@
 Provenance of UXLC-39/
 
-These files were copied from a sibling source repository at:
+The 39 XML files here are the books of UXLC. The header of each file gives its version, date
+and build.
 
-  GitRepos-relative path: UXLC-utils/in/UXLC-39
+py/main_uxlc_download_changes.py downloads them from hcanat.us, replacing what was here, and
+Git's log of this folder says when it last did. It first did so on 2026-10-20, in commit
+869234b2, with UXLC 2.6 of 19 Oct 2026, build 27.7.
 
-Files copied:
-  Amos.xml
-  Chronicles_1.xml
-  Chronicles_2.xml
-  Daniel.xml
-  Deuteronomy.xml
-  Ecclesiastes.xml
-  Esther.xml
-  Exodus.xml
-  Ezekiel.xml
-  Ezra.xml
-  Genesis.xml
-  Habakkuk.xml
-  Haggai.xml
-  Hosea.xml
-  Isaiah.xml
-  Jeremiah.xml
-  Job.xml
-  Joel.xml
-  Jonah.xml
-  Joshua.xml
-  Judges.xml
-  Kings_1.xml
-  Kings_2.xml
-  Lamentations.xml
-  Leviticus.xml
-  Malachi.xml
-  Micah.xml
-  Nahum.xml
-  Nehemiah.xml
-  Numbers.xml
-  Obadiah.xml
-  Proverbs.xml
-  Psalms.xml
-  Ruth.xml
-  Samuel_1.xml
-  Samuel_2.xml
-  Song_of_Songs.xml
-  Zechariah.xml
-  Zephaniah.xml
-
-Git commit: 419ebef853a184efac181ca29b4ba45b5f2e4fc5
-
-Date copied: 2026-07-01
+Until that day the folder held UXLC 2.5. The repository wlc-utils had copied it on 2026-07-01
+from UXLC-utils, folder in/UXLC-39, at commit 419ebef853a184efac181ca29b4ba45b5f2e4fc5, and it
+came here with wlc-utils' files on 2026-08-12, in commit f99996f3.

@@ -1,12 +1,7 @@
 Provenance of UXLC-misc/
 
-These files were copied from a sibling source repository at:
+all_changes.json is written here, by the step uxlc-check-changes of py/main_0_mega.py, from
+UXLC's lists of changes under uxlc/in/.
 
-  GitRepos-relative path: UXLC-utils/out/UXLC-misc
-
-Files copied:
-  all_changes.json
-
-Git commit: 4d70cf492108b7515f769db004f12da2df8fd299
-
-Date copied: 2026-08-12
+It began as a copy of the file that UXLC-utils wrote, in its folder out/UXLC-misc. The last such
+copy was made on 2026-08-12, at UXLC-utils' commit 4d70cf492108b7515f769db004f12da2df8fd299.
