@@ -1,6 +1,19 @@
 # The English of MAM's doc-notes
 
-Read this before writing or updating the English in this directory.
+MAM, [Miqra according to the Masorah](https://en.wikisource.org/wiki/User:Dovi/Miqra_according_to_the_Masorah),
+is an edition of the Hebrew Bible. Its documentation notes, which are in Hebrew, say what its sources have
+and why its text is as it is. This directory has those notes in English, as JSON files that set each piece
+of English beside the Hebrew that it translates. Its tables say what the terms and the sigla in the English
+stand for.
+<!-- No non-Dovi equivalent currently exists for this page on en.wikisource.org. -->
+
+**The English is made by AI.** Claude drafted it, and it awaits human review. Avi Kadish is the author of
+the Hebrew, whose source is Hebrew Wikisource.
+
+All of the directory is under CC BY-SA 4.0. [`LICENSE.md`](LICENSE.md) has the terms and the attribution.
+
+Whoever uses the data needs the sections before [For the translator](#for-the-translator). The rest are for
+whoever writes the English.
 
 ## What this directory holds
 
@@ -9,17 +22,8 @@ is the edition `gh-pages/MAM-with-engdoc/`, "MAM with English doc-notes", which 
 doc-notes in English. A few of the site's other pages that show a single doc-note take its English from
 here too, through `py/doc_notes_en/notes.py`.
 
-- [`doc/PLAN-english-doc-notes.md`](../doc/PLAN-english-doc-notes.md) records Ben's decisions on this
-  work, of 2026-12-22, and its phases.
-- [`doc/english-translation-decisions.md`](../doc/english-translation-decisions.md) has his policies
-  for terms, sigla, abbreviations and references to verses.
-
 A **doc-note** is one note of MAM's, on one target in one verse, which is its **lemma**. A **doc-part**
 is one of the parts that the `ש` template separates in it. Each doc-part has its own English.
-
-Avi Kadish is the author of the Hebrew, whose source is Hebrew Wikisource. The Hebrew and the English
-are both under CC BY-SA 4.0, as [`DATA-LICENSES.md`](../DATA-LICENSES.md) says. Claude drafts the
-English, and it awaits human review.
 
 ## Files and entries
 
@@ -29,44 +33,141 @@ There is one JSON file for each file of `MAM-parsed/plus/`, under the same name.
 - `book`, the MAM 39-book identifier, such as `Ruth`;
 - `finished`, the date on which every doc-part of the book had English, or null. A book that has the date
   has its page in the edition;
-- `entries`, one on each line, in the order of MAM's verses.
+- `entries`, one on each line, in the order of MAM's verses and of the doc-parts in each.
+
+This is an entry of Ruth:
+
+```json
+{"cv": "1:2", "he": "ל=שְׂדֵי־מוֹאָ֖ב (אין געיה)", "en": "{ל} = שְׂדֵי־מוֹאָ֖ב (no $gaya)"}
+```
 
 An entry has:
 
 - `cv`, the chapter and verse as MAM numbers them;
 - `he`, the doc-part's Hebrew as MAM-with-doc shows it, as plain text in MAM's order of marks. Its rare
   markup is in the constructs below;
-- `en`, the English, in the same constructs;
-- `why`, in few entries, the reason for an exception to a check, such as
-  `check 4: סימנים here is “signs”`.
+- `en`, the English, in the same constructs, or null in [a doc-part without
+  English](#a-doc-part-without-english);
+- `why`, in few entries, a remark for the translator, which a program that shows the English can ignore. It
+  is the reason for an exception to a check, such as `check 4: סימנים here is “signs”`, or, beside a null
+  `en`, what the English waits for.
 
-**An entry belongs to its doc-part by its verse and its exact Hebrew.** When MAM's Hebrew changes, no entry
-matches it any more, and the doc-part is **behind**. The edition then shows its new Hebrew with a mark, and
-`out/doc-notes-en-behind.json` lists it beside the old Hebrew and its English. Never edit an entry's `he` by
-hand: give the new Hebrew an English of its own, with `take` or `fill`. Both commands also drop each entry
-that no doc-part uses any more, once every doc-part of its verse has English.
+## How to join an entry to its doc-part
+
+**An entry belongs to its doc-part by its verse and its exact Hebrew.** One entry serves every doc-part of
+its verse that has that Hebrew.
+
+`MAM-parsed/plus/` has the doc-parts, in the file of the same name. [Reading
+MAM-parsed-plus](https://bdenckla.github.io/MAM-basics/MAM-parsed/plus/html/mpplus.html) describes its format,
+with a page on [the `נוסח` template](https://bdenckla.github.io/MAM-basics/MAM-parsed/plus/html/mpplus_docnote.html)
+and one on [the `מ:הערה-2` template](https://bdenckla.github.io/MAM-basics/MAM-parsed/plus/html/mpplus_haarah_2.html).
+These steps take you from there to an entry:
+
+1. **Find the doc-notes.** Look in columns C and E of each verse, and in the book's `good_ending_plus`. Each
+   `נוסח` template there is a doc-note, however deep in other templates it stands. So is each `מ:הערה-2`
+   template, unless it is the whole target of a `נוסח`. The doc-notes of column D, on where a seder or a
+   chapter begins, are not here, since MAM-with-doc does not show them.
+2. **Take the verse.** A doc-note in column E has the `cv` of its verse. One in column C is on the space
+   before its verse, and has the `cv` of the verse before that, which may be in the chapter before. One in
+   `good_ending_plus` has the `cv` that `last_chapnver` gives.
+3. **Divide the doc-note into its doc-parts.** They are in the second parameter of the `נוסח`, with a `ש`
+   template between each two. A `מ:הערה-2` has one doc-part, which is its second parameter with `(מ:הערה) `
+   before it. If it is the whole target of a `נוסח`, that doc-part comes before the doc-note's others.
+4. **Make each doc-part plain text.** Its strings stay as they are, and its templates become:
+
+   | Template | In `he` |
+   |---|---|
+   | `מ:לגרמיה-2` | a thin space and a paseq |
+   | `מ:פסק` | a no-break space, a double vertical line and a space |
+   | `מ:אות-ג`, `מ:אות-ק` | `{big:…}`, `{small:…}`, with its first parameter |
+   | `צבע גופן` | `{gray:…}`, with its second parameter. The first is the color, always gray |
+   | `מודגש` | `'''…'''`, with its first parameter |
+   | `מ:אות-מיוחדת-במילה` | its first parameter |
+   | `מ:קישור בהערה` | `[…](…)`, with its second parameter as the label and its first as the address |
+   | `מ:קישור פנימי בהערה` | the same, but its first parameter is the name of a page of Hebrew Wikisource. The address is `https://he.wikisource.org/wiki/` and that name, percent-encoded, with `_` for each space. A colon stays, but after the `#` it is `%3A` |
+
+5. **Find the entry of that verse whose `he` is the same,** taking the marks `"`, `”` and `״` as equal, since
+   MAM-with-doc makes most of the quote marks in abbreviations gershayim.
+
+On 2026-12-25 these steps took every doc-part of MAM to its entry, but for one on Exodus 39:10 that is empty.
 
 Some doc-parts are not here. The edition makes them itself, from trivial ketiv/qere templates, and
 `py/py_misc/trivial_qere_to_doc.py` has their English beside their Hebrew.
 
 ## The constructs
 
-`py/mb_misc/doc_note_english.py` renders them, and raises on anything else.
+| Construct | What it is | Its hover |
+|---|---|---|
+| `$gaya` | a technical term, to show in unpointed Hebrew. An English noun takes a plural, as in `$gaya marks`; the term does not | its transliteration. `terms.json` has the Hebrew and the transliteration |
+| `{ל}`, `{ש1?}`, `{כתי״ל}` | a siglum with its signs | its English explanation, in `sigla.json` under the siglum without its signs. Each sign has a hover of its own |
+| `{!}`, `{?}` | a sign that does not follow a siglum: `the transcription{!}` | what the sign says, in `signs.json` |
+| `{h:ו}`, `{h:אלי קרי}` | other unpointed Hebrew, one letter or more | |
+| a bare pointed word, or several | a quotation from the Bible or a manuscript | |
+| `{q:…}` | a quotation that has something else in it, such as a plus sign or brackets | |
+| `{big:X}`, `{small:X}`, `{gray:X}` | letters set apart within a word, as large, small or gray | |
+| `''…''`, `'''…'''` | italics, as for a book's title, and bold | |
+| `[label](https://…)` | a link | |
+| the printed tradition | the English of דפוסים, in plain words, with a small or a capital T | what it means, in `phrases.json` |
+| `{{corrected\|text\|Hebrew\|note}}` | the correction of a mistake in the Hebrew: the right English, the words of the Hebrew that it corrects, and what the Hebrew has | the note. If the text has hovers of its own, they go into this one, before the note: `zaqef qatan. The Hebrew has …` |
 
-| Write | For |
+So the entry above shows as ל = שְׂדֵי־מוֹאָ֖ב (no געיה), with the hovers “Leningrad Codex” and “gaʿya”.
+
+A link's label, a correction's text, and what is in italics or in bold can have constructs in them. So can a
+bare pointed word, `{h:…}` and `{q:…}`, but only letters set apart.
+
+A quote mark in an abbreviation may be ASCII here, as in the Hebrew. The page shows true gershayim, and so
+can any program: in a siglum, in `{h:…}` and in `{q:…}`, a quote mark between two Hebrew letters is always one.
+
+`py/mb_misc/doc_note_english.py` renders the constructs for the site's pages, and raises on anything else.
+
+## The tables
+
+`tables/` has what the constructs stand for, so that a program in any language can show the English with its
+hovers:
+
+| File | Its items |
 |---|---|
-| `$gaya` | a technical term, in unpointed Hebrew with its transliteration on hover. `py/mam_intro/terms.py` lists them. An English noun takes a plural, as in `$gaya marks`; the term does not |
-| `{ל}`, `{ש1?}`, `{כתי״ל}` | a siglum with its signs, with an English explanation on hover. `py/mam_intro/sigla.py` lists them |
-| `{!}`, `{?}` | a sign that does not follow a siglum: `the transcription{!}` |
-| `{h:ו}`, `{h:אלי קרי}` | other unpointed Hebrew, one letter or more |
-| a bare pointed word, or several | a quotation from the Bible or a manuscript |
-| `{q:…}` | a quotation that has something else in it, such as a plus sign or brackets |
-| `{big:X}`, `{small:X}`, `{gray:X}` | letters set apart within a word |
-| `''…''`, `'''…'''` | italics, as for a book's title, and bold |
-| `[label](https://…)` | a link |
-| `{{corrected\|text\|Hebrew\|note}}` | the correction of a mistake in the Hebrew: the right English, the words of the Hebrew that it corrects, and what the Hebrew has, which shows on hover |
+| [`terms.json`](tables/terms.json) | each term that the English uses, such as `$gaya`: `he`, its Hebrew, and `transliteration` |
+| [`sigla.json`](tables/sigla.json) | each siglum that the English uses, as it is written there but without its signs, such as `א(ס)`: its explanation in Hebrew, `he`, and in English, `en` |
+| [`signs.json`](tables/signs.json) | the signs `?` and `!`: `en`, what each says |
+| [`phrases.json`](tables/phrases.json) | “the printed tradition”, the one phrase that has a hover: `en`, what it means |
 
-A quote mark in an abbreviation may be ASCII here, as in the Hebrew. The page shows true gershayim.
+A table has `provenance`, `schema`, and its items in an object under the name of the file. The tables have a
+folder of their own because each JSON file beside this README has the name of a file of `MAM-parsed/plus/`.
+A command writes them from what the site's pages use, so never edit them by hand.
+
+## A doc-part without English
+
+An entry whose `en` is null marks its doc-part as **untranslated**. Its `why` begins with `untranslated: ` and
+says what the English waits for, as `untranslated: nobody has explained its siglum ט yet` does. On 2026-12-25
+one doc-part was marked, the first of a doc-note on Exodus 36:21.
+
+A doc-part has no English either if MAM's Hebrew has changed since it was translated: no entry matches it any
+more. `out/doc-notes-en-behind.json` lists the doc-parts of both kinds in each book that is finished.
+
+In place of the English, the edition shows the doc-part's Hebrew with a mark.
+
+## For the translator
+
+Read this before writing or updating the English in this directory.
+
+- [`doc/PLAN-english-doc-notes.md`](../doc/PLAN-english-doc-notes.md) records Ben's decisions on this
+  work, of 2026-12-22, and its phases.
+- [`doc/english-translation-decisions.md`](../doc/english-translation-decisions.md) has his policies
+  for terms, sigla, abbreviations and references to verses.
+
+Write the English in [the constructs](#the-constructs). `py/mam_intro/terms.py` lists the terms that there
+are, and `py/mam_intro/sigla.py` the sigla.
+
+When MAM's Hebrew changes, no entry matches it any more, and the doc-part is **behind**. The edition then
+shows its new Hebrew with a mark, and `out/doc-notes-en-behind.json` lists it beside the old Hebrew and its
+English. Never edit an entry's `he` by hand: give the new Hebrew an English of its own, with `take` or `fill`.
+Both commands also drop each entry that no doc-part uses any more, once every doc-part of its verse has
+English.
+
+If a doc-part's English has to wait, mark it as [untranslated](#a-doc-part-without-english) with `take`. The
+list of what is behind then gives the `why`, and the mark stays until `take` or `fill` puts English in its
+place.
 
 ## How to translate
 
@@ -320,11 +421,13 @@ repository's root.
    ```json
    {
      "5": "{ל} = @1 (no $gaya)",
-     "39": {"en": "…", "why": "check 3: …"}
+     "39": {"en": "…", "why": "check 3: …"},
+     "40": {"en": null, "why": "untranslated: …"}
    }
    ```
 
-3. Put the draft into the data. The command checks each entry, and takes none if one has a problem:
+3. Put the draft into the data. The command checks each entry, and takes none if one has a problem. It
+   writes the tables too:
 
    ```powershell
    ./.venv/Scripts/python.exe py/main_doc_notes_en.py take Ruth .novc/doc-notes-en/Ruth-draft.json
@@ -346,11 +449,18 @@ repository's root.
    ./.venv/Scripts/python.exe py/main_mam_with_engdoc.py
    ```
 
-`fill` gives English to every doc-part, in every book, whose pattern has it already. Two doc-parts have
-one pattern if they differ only in their pointed quotations:
+`fill` gives English to every doc-part, in every book, whose pattern has it already, and writes the tables.
+Two doc-parts have one pattern if they differ only in their pointed quotations:
 
 ```powershell
 ./.venv/Scripts/python.exe py/main_doc_notes_en.py fill
+```
+
+`tables` only writes the tables. Run it after a change to a term, a siglum or a hover in `py/mam_intro/` or
+`py/mb_misc/`. Until then `check` fails:
+
+```powershell
+./.venv/Scripts/python.exe py/main_doc_notes_en.py tables
 ```
 
 The docstring of `py/doc_notes_en/checks.py` says what is checked. An entry's `why` exempts it from the

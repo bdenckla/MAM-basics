@@ -374,7 +374,7 @@ _STEPS = [
     ),
     StepRecord("mam-with-doc", main_mam_with_doc.almost_main, None),
     # The same edition with its doc-notes in English, from MAM-doc-notes-en/.  It also writes
-    # out/doc-notes-en-behind.json, the list of the English that the Hebrew has left behind.
+    # out/doc-notes-en-behind.json, the list of the doc-parts that have no English.
     StepRecord("mam-with-engdoc", main_mam_with_engdoc.almost_main, None),
     # run_all, not almost_main, since 2026-08-25.  almost_main is only
     # run_unpinned_latest, so for four months the mega refreshed unpinned-latest on

@@ -64,7 +64,8 @@ _TOKEN_RE = re.compile(
 )
 _SIGLUM_RE = re.compile(r"(?P<siglum>[^?!]*)(?P<signs>[?!]*)")
 _HEBREW_RE = re.compile("[\u0590-\u05ff\ufb1d-\ufb4f]")
-_SIGNS = {
+# The signs, each with its hover.
+SIGNS = {
     "?": "a sign of doubt: this is not certain",
     "!": "a sign of surprise: this is unexpected",
 }
@@ -158,6 +159,38 @@ def _quoted(piece):
     return [(True, gershayim.true_in(kind))]
 
 
+def terms_and_sigla(text):
+    """The terms and the sigla of the text, each as the text writes it, and a siglum without its
+    signs: two sets."""
+    found_terms, found_sigla = set(), set()
+    for piece in _TOKEN_RE.split(_with_letters_marked(text)):
+        inner = _text_inside(piece)
+        if inner is not None:
+            inner_terms, inner_sigla = terms_and_sigla(inner)
+            found_terms |= inner_terms
+            found_sigla |= inner_sigla
+        elif piece.startswith("$"):
+            found_terms.add(piece)
+        elif piece.startswith("{") and ":" not in piece:
+            found_sigla.add(piece[1:-1].rstrip("".join(SIGNS)))
+    # A sign that stands by itself leaves an empty siglum.
+    return found_terms, found_sigla - {""}
+
+
+def _text_inside(piece):
+    """The text inside a correction, a link, bold or italics, which may have constructs of its own,
+    or None for another piece."""
+    for pattern, group in (
+        (_CORRECTED_RE, "text"),
+        (_LINK_RE, "label"),
+        (_BOLD_RE, "text"),
+        (_ITALICS_RE, "text"),
+    ):
+        if match := pattern.fullmatch(piece):
+            return match[group]
+    return None
+
+
 def _with_letters_marked(text):
     return _SET_APART_RE.sub(lambda m: f"{_WAYS[m[1]]}{m[2]}{_CLOSER}", text)
 
@@ -196,7 +229,7 @@ def _siglum(text):
     match = _SIGLUM_RE.fullmatch(gershayim.true_in(text))
     if not (match and text):
         raise ValueError(f"not a siglum: {text!r}")
-    signs = [explained(sign, _SIGNS[sign]) for sign in match["signs"]]
+    signs = [explained(sign, SIGNS[sign]) for sign in match["signs"]]
     siglum = match["siglum"]
     if not siglum:
         return signs

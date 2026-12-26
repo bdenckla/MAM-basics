@@ -12,9 +12,13 @@
 6. The same Hebrew has the same English everywhere.
 7. The files are in their canonical form (data.py), in the order of verses, with the Hebrew in MAM's
    order of marks and the Latin letters precomposed.
+8. The tables of what the constructs stand for are as tables.py makes them.
 
 An entry's ``why``, such as "check 4: סימנים here is “signs”", exempts it from the checks of 3 to 6
 that it names.  A ``why`` that no longer exempts the entry from anything is a problem too.
+
+An entry that marks its doc-part as untranslated has None for its English and a ``why`` that begins
+"untranslated: ", and neither may stand without the other.  Checks 1 to 6 are not made on it.
 
 A doc-part that is behind, or has no English yet, is no problem here: behind.py lists it.
 """
@@ -22,13 +26,14 @@ A doc-part that is behind, or has no English yet, is no problem here: behind.py 
 import re
 from collections import Counter, defaultdict
 
-from doc_notes_en import data, hebrew_side, named_sources
+from doc_notes_en import data, hebrew_side, named_sources, tables
 from mam_intro import verse_refs
 from mb_cmn import bib_locales as tbn
 from mb_cmn import uni_denorm
 from mb_misc import doc_note_english
 
 _WHY_RE = re.compile(r"checks? (?P<numbers>[3-6](?:(?:, | and )[3-6])*): .+")
+_UNTRANSLATED_RE = re.compile("untranslated: .+")
 _COMBINING_LATIN_RE = re.compile("[\u0300-\u034e\u0350-\u036f]")
 
 
@@ -42,19 +47,25 @@ def problems():
         for book in contents["book39s"]:
             for entry in book["entries"]:
                 place = f"{book['book']} {entry['cv']} {entry['he']!r}"
-                exempt = _exempt_from(entry)
-                if 6 not in exempt:
+                if entry["en"] is not None and 6 not in _exempt_from(entry):
                     english_of[entry["he"]].add((entry["en"], place))
                 found.extend(f"{place}: {x}" for x in problems_of(entry))
     for renderings in english_of.values():
         if len({english for english, _place in renderings}) > 1:
             places = "; ".join(f"{place}: {en}" for en, place in sorted(renderings))
             found.append(f"check 6: one Hebrew, more than one English: {places}")
-    return found
+    return found + [f"check 8: {x}" for x in tables.problems()]
 
 
 def problems_of(entry):
-    """The problems of one entry that need no other entry, those of checks 1 to 5."""
+    """The problems of one entry that need no other entry, those of checks 1 to 5 and of a mark."""
+    says_untranslated = _UNTRANSLATED_RE.fullmatch(entry.get("why", "")) is not None
+    if entry["en"] is None:
+        if says_untranslated:
+            return []
+        return ['no English, and no why that begins "untranslated: "']
+    if says_untranslated:
+        return ['English, and a why that begins "untranslated: "']
     try:
         doc_note_english.translation(entry["en"], entry["he"])
         english, hebrew = doc_note_english.without_corrections(entry["en"], entry["he"])
@@ -157,11 +168,13 @@ def _problems_of_form(bk24id, contents):
         found.extend(f"check 7: {k} is there twice" for k, n in keys.items() if n > 1)
         for entry in entries:
             place = f"check 7: {book['book']} {entry['cv']} {entry['he']!r}"
-            if not set(entry) <= {"cv", "he", "en", "why"} or not all(entry.values()):
+            # All but the English of a mark, which problems_of checks.
+            texts = {key: x for key, x in entry.items() if (key, x) != ("en", None)}
+            if not set(entry) <= {"cv", "he", "en", "why"} or not all(texts.values()):
                 found.append(f"{place} has an unknown key or an empty value")
             for side in ("he", "en"):
-                if not uni_denorm.has_std_mark_order(entry[side]):
+                if not uni_denorm.has_std_mark_order(texts.get(side, "")):
                     found.append(f"{place}: marks not in MAM's order in its {side}")
-            if _COMBINING_LATIN_RE.search(entry["en"]):
+            if _COMBINING_LATIN_RE.search(texts.get("en", "")):
                 found.append(f"{place}: a Latin letter with a combining mark")
     return found

@@ -665,14 +665,23 @@ NOT_IN_MEGA: dict[str, str] = {
     ),
     "py/main_doc_notes_en.py take": (
         "Claude-written proposal, not yet reviewed by Ben: it puts a translator's draft"
-        " into MAM-doc-notes-en/, an input of the mam-with-engdoc step.  Recorded in"
-        " MAM-doc-notes-en/README.md, “How a book is worked”."
+        " into MAM-doc-notes-en/, an input of the mam-with-engdoc step, and writes that"
+        " directory's tables.  Recorded in MAM-doc-notes-en/README.md, “How a book is"
+        " worked”."
     ),
     "py/main_doc_notes_en.py fill": (
         "Claude-written proposal, not yet reviewed by Ben: it writes new English into"
         " MAM-doc-notes-en/, an input of the mam-with-engdoc step, from the English of"
-        " the same patterns, and whoever runs it reads what it wrote.  Recorded in"
-        " MAM-doc-notes-en/README.md, “How a book is worked”."
+        " the same patterns, and that directory's tables, and whoever runs it reads what it"
+        " wrote.  Recorded in MAM-doc-notes-en/README.md, “How a book is worked”."
+    ),
+    "py/main_doc_notes_en.py tables": (
+        "Claude-written proposal, not yet reviewed by Ben: it writes"
+        " MAM-doc-notes-en/tables/, which has what the terms, the sigla and the signs of the"
+        " English stand for.  No step of the mega reads them, and"
+        " py/tests/test_doc_notes_en.py fails in the suite while one is out of date.  take"
+        " and fill write them too, so it is run after a change to the hover of a term, a"
+        " siglum or a sign.  Recorded in MAM-doc-notes-en/README.md, “How a book is worked”."
     ),
     "py/main_doc_notes_en.py finish": (
         "Claude-written proposal, not yet reviewed by Ben: it records in"

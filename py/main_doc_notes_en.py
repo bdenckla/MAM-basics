@@ -14,13 +14,17 @@ Subcommands:
     take
         Put a draft of a book's English into the data. The draft is a JSON file that gives the
         English of doc-parts by their numbers in the sheet, with a slot such as @1 for each pointed
-        quotation.
+        quotation. A null with a why that begins "untranslated: " marks a doc-part whose English has
+        to wait.
     fill
         Give English to each doc-part, of every book, whose pattern already has English.
 
     take and fill also drop each entry that no doc-part uses any more, once every doc-part of its
-    verse has English.
+    verse has English, and write the tables.
 
+    tables
+        Write MAM-doc-notes-en/tables/, which has what the terms, the sigla and the signs of the data
+        stand for. Run it after a change to the hover of one of them; check fails until then.
     finish
         Record that a book is finished, today, New York time. It refuses while a doc-part of the
         book has no English.
@@ -31,7 +35,7 @@ import datetime
 import sys
 from pathlib import Path
 
-from doc_notes_en import behind, checks, data, fill, parts, sheet
+from doc_notes_en import behind, checks, data, fill, parts, sheet, tables
 from mb_cmn import bib_locales as tbn
 from mb_cmn import new_york_time
 
@@ -79,13 +83,19 @@ def take(bk39id, draft):
         print(f"{len(problems)} problem(s): nothing taken")
         return 1
     _write(data.read_book(bk39id), doc_parts, added, "taken")
+    write_tables()
     return 0
 
 
 def fill_all():
     """Give English to each doc-part whose pattern has it, in every book."""
     items = {x: data.read_book(x) for x in tbn.ALL_BK39_IDS}
-    entries = [entry for book in items.values() for entry in book["entries"]]
+    # A mark has no English to give.
+    entries = [
+        entry
+        for book in items.values()
+        for entry in data.with_english(book["entries"]).values()
+    ]
     patterns, ambiguous = fill.patterns(entries)
     for hebrew, renderings in ambiguous.items():
         print(f"not filled, with {len(renderings)} renderings: {hebrew!r}")
@@ -103,6 +113,7 @@ def fill_all():
                 continue
             added[doc_part.cv, doc_part.he] = entry
         _write(book, doc_parts, added, "filled")
+    write_tables()
 
 
 def _write(book, doc_parts, added, verb):
@@ -117,6 +128,11 @@ def _write(book, doc_parts, added, verb):
     print(f"{book['book']}: {len(added)} entries {verb}, {len(dropped)} dropped")
     for entry in dropped:
         print(f"  dropped: {entry['cv']} {entry['he']!r}")
+
+
+def write_tables():
+    """Write the tables, and say which of them this changed."""
+    print(f"tables changed: {', '.join(tables.write()) or 'none'}")
 
 
 def finish(bk39id):
@@ -145,6 +161,7 @@ def build_parser():
     subparsers = parser.add_subparsers(dest="subcommand", required=True)
     subparsers.add_parser("check", help="check the data and count what it has")
     subparsers.add_parser("fill", help="fill in what a pattern gives")
+    subparsers.add_parser("tables", help="write the tables of what the constructs mean")
     of_a_book = [
         subparsers.add_parser("sheet", help="write a book's facing sheet"),
         take_parser := subparsers.add_parser("take", help="put a draft into the data"),
@@ -168,6 +185,8 @@ def main():
         sys.exit(take(args.book, args.draft))
     elif args.subcommand == "fill":
         fill_all()
+    elif args.subcommand == "tables":
+        write_tables()
     elif args.subcommand == "finish":
         sys.exit(finish(args.book))
     else:

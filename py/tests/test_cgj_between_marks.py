@@ -46,6 +46,7 @@ _SCANNED_PRODUCT_DIRS = (
     "MAM-simple",
     "MAM-for-Sefaria",
     "MAM-with-doc",
+    "MAM-doc-notes-en",
     "MAM-OSIS",
     "MAM-morphhb",
     "Phonetic-MAM",

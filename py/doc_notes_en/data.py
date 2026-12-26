@@ -2,6 +2,9 @@
 
 MAM-doc-notes-en/README.md describes the format.  There is one file for each file of
 MAM-parsed/plus/, under the same name, and a missing one raises.
+
+An entry whose English is None MARKS its doc-part as untranslated, and its ``why`` says what the
+English waits for.  Such a doc-part has no English, for with_english and for all that use it.
 """
 
 import json
@@ -11,12 +14,13 @@ from mb_cmn import file_io, paths
 
 SCHEMA = "mam-doc-notes-en-v1"
 _KEYS = ("cv", "he", "en", "why")
+DIR = paths.repo_root() / "MAM-doc-notes-en"
 
 
 def path_for(bk24id):
     """The path of the file that has a book, by its name among the 24."""
     name = f"{tbn.ordered_short_dash_full_24(bk24id)}.json"
-    return paths.repo_root() / "MAM-doc-notes-en" / name
+    return DIR / name
 
 
 def read_file(bk24id):
@@ -80,6 +84,11 @@ def canonical_text(contents):
     return "\n".join([*lines, "  ]", "}", ""])
 
 
+def with_english(entries):
+    """The entries that have English, by verse and Hebrew: all but the marks."""
+    return {(x["cv"], x["he"]): x for x in entries if x["en"] is not None}
+
+
 def with_entries(book, doc_parts, added):
     """A book's item with entries added or replaced, in the order of its doc-parts.
 
@@ -87,11 +96,12 @@ def with_entries(book, doc_parts, added):
     while a doc-part of its verse has no English, since it is as a rule that one's old English.
     """
     entries = {(x["cv"], x["he"]): x for x in book["entries"]} | added
+    translated = with_english(entries.values())
     order = {}
     for doc_part in doc_parts:
         if doc_part.he is not None:
             order.setdefault((doc_part.cv, doc_part.he), len(order))
-    lacking = {cv for cv, hebrew in order if (cv, hebrew) not in entries}
+    lacking = {cv for cv, hebrew in order if (cv, hebrew) not in translated}
     keys = sorted(
         (key for key in entries if key in order or key[0] in lacking),
         key=lambda key: (verse_order(key[0]), order.get(key, len(order))),

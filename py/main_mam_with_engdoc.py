@@ -2,8 +2,8 @@
 Generate the edition MAM with English doc-notes, gh-pages/MAM-with-engdoc/: MAM-with-doc's pages,
 with the English of MAM-doc-notes-en/ in place of the Hebrew doc-notes. A book has its page there
 once it is finished. A full run also writes the edition's index and stylesheet, and
-out/doc-notes-en-behind.json, the list of the doc-parts whose Hebrew has changed since they were
-translated.
+out/doc-notes-en-behind.json, the list of the doc-parts that have no English: those whose Hebrew has
+changed since they were translated, and those that the data marks as untranslated.
 """
 
 import sys

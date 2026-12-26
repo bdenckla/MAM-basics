@@ -5,7 +5,8 @@ entry has a number, the same for two that share a verse and a Hebrew, and the sh
 pointed quotations of its Hebrew by their slots (fill.py).
 
 A DRAFT is a JSON object with the English of some doc-parts by their numbers in the sheet, or, for
-an entry with a ``why``, an object with ``en`` and ``why``.
+an entry with a ``why``, an object with ``en`` and ``why``.  With a null ``en``, the entry marks its
+doc-part as untranslated (data.py).
 """
 
 import json
@@ -28,7 +29,7 @@ def numbers(doc_parts):
 def text(book, doc_parts):
     """The sheet of a book, from its item in the data and its doc-parts."""
     number_of = numbers(doc_parts)
-    english = {(x["cv"], x["he"]): x for x in book["entries"]}
+    entries = {(x["cv"], x["he"]): x for x in book["entries"]}
     lines = [f"{book['book']}: {len(number_of)} doc-parts to translate"]
     for doc_part in doc_parts:
         if doc_part.index == 0:
@@ -40,8 +41,9 @@ def text(book, doc_parts):
         lines.append(f"[{number_of[key]}] {doc_part.he}")
         for slot, quoted in enumerate(fill.quotations(doc_part.he), 1):
             lines.append(f"      @{slot} is {quoted}")
-        entry = english.get(key)
-        lines.append(f"      EN: {entry['en'] if entry else '(none)'}")
+        entry = entries.get(key)
+        english = entry["en"] if entry else None
+        lines.append(f"      EN: {'(none)' if english is None else english}")
         if entry and "why" in entry:
             lines.append(f"      WHY: {entry['why']}")
     return "\n".join([*lines, ""])
@@ -55,7 +57,8 @@ def entries_from_draft(path, doc_parts):
         cv, hebrew = key_of[int(number)]
         given = given if isinstance(given, dict) else {"en": given}
         entry = {"cv": cv, "he": hebrew, **given}
-        entry["en"] = fill.without_slots(given["en"], fill.quotations(hebrew))
+        if entry["en"] is not None:
+            entry["en"] = fill.without_slots(entry["en"], fill.quotations(hebrew))
         added[cv, hebrew] = entry
     return added
 

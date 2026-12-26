@@ -26,6 +26,7 @@ Several of the directories below have a README of their own, beside the files it
 - [`MAM-simple/`](MAM-simple/) — JSON MAM exports in three versifications
 - [`MAM-for-Sefaria/`](MAM-for-Sefaria/) — CSV MAM export suitable for Sefaria import; its [encoding documentation](https://bdenckla.github.io/MAM-basics/MAM-for-Sefaria/) is published with this site
 - [`MAM-with-doc/`](MAM-with-doc/README.md) — an HTML edition of MAM with documentation notes; its [published edition](https://bdenckla.github.io/MAM-basics/MAM-with-doc/) is in the site tree
+- [`MAM-doc-notes-en/`](MAM-doc-notes-en/README.md) — the English of MAM's documentation notes as JSON, each part beside the Hebrew that it translates, drafted by Claude and awaiting human review; `main_doc_notes_en.py` works on it, and `main_mam_with_engdoc.py` generates `gh-pages/MAM-with-engdoc/`, MAM-with-doc with its notes in English
 - [`MAM-OSIS/`](MAM-OSIS/README.md) — OSIS MAM exports for conversion to SWORD format, with configuration and documentation
 - [`MAM-morphhb/`](MAM-morphhb/README.md) — MAM's current text in the 2014 OSIS form of openscriptures/morphhb's `MAPM/MAPM.xml`, written by the hand-run `main_mam_morphhb.py`
 - [`Phonetic-MAM/`](Phonetic-MAM/README.md) — the Phonetic MAM display as JSON: MAM's displayed Hebrew with its Sephardic and Ashkenazic transcriptions; `main_phonetic_mam.py` exports it and renders its [published pages](https://bdenckla.github.io/MAM-basics/phonetic-mam/) in the site tree

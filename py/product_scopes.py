@@ -20,8 +20,9 @@ THE THREE TIERS
    outward-facing in the ordinary sense.
 2. DISTRIBUTED DATA.  ``MAM-parsed/`` (whose current parsed payload is
    ``MAM-parsed/plus/``), ``MAM-simple/``, ``MAM-for-Sefaria/``, ``MAM-with-doc/``,
-   ``MAM-OSIS/``, ``MAM-morphhb/``, ``Phonetic-MAM/``, ``Sheva-dagesh-sidecar/``, ``Taamey-D/``,
-   ``Torah-breaks/``, ``Yeivin-ITM/`` and ``out/near-aleppo/``. These are consumed by git
+   ``MAM-doc-notes-en/``, ``MAM-OSIS/``, ``MAM-morphhb/``, ``Phonetic-MAM/``,
+   ``Sheva-dagesh-sidecar/``, ``Taamey-D/``, ``Torah-breaks/``, ``Yeivin-ITM/`` and
+   ``out/near-aleppo/``. These are consumed by git
    URL whether or not Pages serves them, so "not published" is not the same as "not
    distributed": a consumer pinning a path in one of these trees sees a change here
    without any deploy at all.
@@ -80,6 +81,7 @@ _PRODUCT_DIR_NAMES = (
     "MAM-simple",
     "MAM-for-Sefaria",
     "MAM-with-doc",
+    "MAM-doc-notes-en",
     "MAM-OSIS",
     "MAM-morphhb",
     "Phonetic-MAM",

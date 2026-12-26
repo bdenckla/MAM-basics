@@ -73,16 +73,16 @@ def book_pages(book, books):
 
 
 def _part_html(book):
-    english = {(x["cv"], x["he"]): x["en"] for x in book["entries"]}
+    entries = data.with_english(book["entries"])
 
     def part_html(bcvt, part, hebrew_html):
         own_english = parts.english_of_its_own(part)
         if own_english is not None:
             return doc_note_english.elements(own_english)
         hebrew = parts.hebrew_of(part)
-        text = english.get((parts.cv_of(bcvt), hebrew))
-        if text is not None:
-            return doc_note_english.translation(text, hebrew)
+        entry = entries.get((parts.cv_of(bcvt), hebrew))
+        if entry is not None:
+            return doc_note_english.translation(entry["en"], hebrew)
         return [
             mb_html.span_c(
                 "[This Hebrew is new or changed. Its English is not ready.]", "behind"
