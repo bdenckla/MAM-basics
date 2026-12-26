@@ -27,7 +27,7 @@ Subcommands:
         stand for. Run it after a change to the hover of one of them; check fails until then.
     finish
         Record that a book is finished, today, New York time. It refuses while a doc-part of the
-        book has no English.
+        book has neither English nor a mark that says why it has none.
 """
 
 import argparse
@@ -55,7 +55,7 @@ def check():
         total += len(needed)
         with_english += sum((x.cv, x.he) not in lacking for x in needed)
         finished += book["finished"] is not None
-        if book["finished"] and lacking:
+        if lacking:
             print(f"{bk39id}: {len(lacking)} behind; see {behind.PATH.name}")
     print(
         f"{len(problems)} problem(s); {with_english} of {total} doc-parts have English;"
@@ -138,7 +138,13 @@ def write_tables():
 def finish(bk39id):
     """Record today as the date on which a book was finished."""
     book = data.read_book(bk39id)
-    if lacking := behind.without_english(book, _doc_parts(bk39id)):
+    marked = data.marks(book["entries"])
+    lacking = [
+        x
+        for x in behind.without_english(book, _doc_parts(bk39id))
+        if (x.cv, x.he) not in marked
+    ]
+    if lacking:
         for doc_part in lacking:
             print(f"no English: {doc_part.cv} {doc_part.he!r}")
         return 1

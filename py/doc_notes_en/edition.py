@@ -1,11 +1,13 @@
 """The edition MAM-with-engdoc: MAM-with-doc's pages, with the doc-notes in English.
 
-By Ben's decisions 347-3 and 347-6 of 2026-12-22 (doc/PLAN-english-doc-notes.md), the edition is at
-gh-pages/MAM-with-engdoc/, and a book has its page there once every one of its doc-parts has
-English.  After that, a doc-part whose Hebrew changes shows its new Hebrew, marked, until its
-English is revised.  mwd/mwd_write_book.py renders both editions, so the pages of the two have the
-same names and ids, and differ in the doc-notes and the order of the columns alone.  By Ben's decision
-348-1 of 2026-12-23, the English is the rightmost column and the verse numbers are in the middle.
+By Ben's decision 347-6 of 2026-12-22 (doc/PLAN-english-doc-notes.md), the edition is at
+gh-pages/MAM-with-engdoc/.  It has a page for every book.  A doc-part that is behind (behind.py) shows
+its Hebrew, marked, until its English is ready: one whose Hebrew has changed, by his decision 347-3 of
+the same day, and one that the data marks as untranslated, by his decision 54-4 of 2026-12-25.
+
+mwd/mwd_write_book.py renders both editions, so the pages of the two have the same names and ids, and
+differ in the doc-notes and the order of the columns alone.  By Ben's decision 348-1 of 2026-12-23, the
+English is the rightmost column and the verse numbers are in the middle.
 """
 
 from pathlib import Path
@@ -28,21 +30,21 @@ _GENERATOR = "py/main_mam_with_engdoc.py"
 _KEY_TITLE = "How to read a doc-note"
 _KEY_ID = "key"
 _KEY_LINK = (" ", mb_html.anchor_h(_KEY_TITLE, f"index.html#{_KEY_ID}"), ".")
+_BEHIND = "[The English of this is not ready.]"
 
 
 def write(bk39ids):
-    """Write the pages of the finished books among these.  With every book, write the index, the
-    stylesheet and the list of what is behind too."""
+    """Write the pages of these books.  With every book, write the index, the stylesheet and the
+    list of what is behind too."""
     books = parts.read_books(bk39ids)
     items = {bk39id: data.read_book(bk39id) for bk39id in bk39ids}
-    finished = [bk39id for bk39id, item in items.items() if item["finished"]]
-    for bk39id in finished:
-        for name, text in book_pages(items[bk39id], books).items():
+    for item in items.values():
+        for name, text in book_pages(item, books).items():
             _write(OUT_DIR / name, text)
     if tuple(bk39ids) != tbn.ALL_BK39_IDS:
         return
     _write(OUT_DIR / "style.css", _css())
-    _write(OUT_DIR / "index.html", _index(finished))
+    _write(OUT_DIR / "index.html", _index())
     behind.write(
         [behind.item(items[x], parts.doc_parts(x, books)) for x in bk39ids], _GENERATOR
     )
@@ -84,9 +86,7 @@ def _part_html(book):
         if entry is not None:
             return doc_note_english.translation(entry["en"], hebrew)
         return [
-            mb_html.span_c(
-                "[This Hebrew is new or changed. Its English is not ready.]", "behind"
-            ),
+            mb_html.span_c(_BEHIND, "behind"),
             " ",
             mb_html.bdi(hebrew_html, {"lang": "hbo", "dir": "rtl"}),
         ]
@@ -124,8 +124,8 @@ _KEY = (
 )
 
 
-def _index(finished):
-    unfinished = [x for x in tbn.ALL_BK39_IDS if x not in finished]
+def _index():
+    books = [mb_html.anchor_h(x, mwdu.href_for_bkid(x)) for x in tbn.ALL_BK39_IDS]
     sigla_href = f"{_MAM_WITH_DOC}sigil-decoding.html"
     contents = [
         mb_html.heading_level_1(TITLE),
@@ -140,21 +140,7 @@ def _index(finished):
             ]
         ),
         mb_html.heading_level_2("Books"),
-        mb_html.para(
-            [
-                "The doc-notes of these books are in English: ",
-                *_links(finished, ""),
-                ".",
-            ]
-        ),
-        mb_html.para(
-            [
-                "These books are not translated yet. Their links lead to MAM with doc, whose"
-                " doc-notes are in Hebrew: ",
-                *_links(unfinished, _MAM_WITH_DOC),
-                ".",
-            ]
-        ),
+        mb_html.para(my_utils.intersperse(", ", books)),
         mb_html.heading_level_2(_KEY_TITLE, {"id": _KEY_ID}),
         mb_html.unordered_list([doc_note_english.elements(x) for x in _KEY]),
         mb_html.para(
@@ -172,11 +158,6 @@ def _index(finished):
         html_comment=provenance.generated_html_comment(_GENERATOR),
     )
     return mb_html.html_text(contents, write_ctx)
-
-
-def _links(bk39ids, base):
-    links = [mb_html.anchor_h(x, base + mwdu.href_for_bkid(x)) for x in bk39ids]
-    return my_utils.intersperse(", ", links)
 
 
 def _write(path, text):

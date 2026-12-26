@@ -32,7 +32,7 @@ def read_file(bk24id):
 
 
 def read_book(bk39id):
-    """A book's item: its name, the date on which it was finished or None, and its entries."""
+    """A book's item: its name, the date on which it was finished, and its entries."""
     books = read_file(tbn.bk24id(bk39id))["book39s"]
     (book,) = (x for x in books if x["book"] == bk39id)
     return book
@@ -52,15 +52,6 @@ def write_file(bk24id, contents):
     """Write a file in its canonical form."""
     text = canonical_text(contents)
     file_io.with_tmp_openw(str(path_for(bk24id)), {}, lambda fp: fp.write(text))
-
-
-def empty_contents(bk24id):
-    """The contents of a file with no English yet."""
-    books = [
-        {"book": bk39id, "finished": None, "entries": []}
-        for bk39id in tbn.bk39ids_of_bk24(bk24id)
-    ]
-    return {"schema": SCHEMA, "book39s": books}
 
 
 def canonical_text(contents):
@@ -87,6 +78,11 @@ def canonical_text(contents):
 def with_english(entries):
     """The entries that have English, by verse and Hebrew: all but the marks."""
     return {(x["cv"], x["he"]): x for x in entries if x["en"] is not None}
+
+
+def marks(entries):
+    """The entries that mark their doc-part as untranslated, by verse and Hebrew."""
+    return {(x["cv"], x["he"]): x for x in entries if x["en"] is None}
 
 
 def with_entries(book, doc_parts, added):

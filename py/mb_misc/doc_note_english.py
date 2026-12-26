@@ -253,6 +253,8 @@ def _letters(quoted):
 
 
 def _plain(text):
+    if "''" in text:
+        raise ValueError(f"quote marks of italics or bold that do not match: {text!r}")
     plain = _APART_RE.sub(r"\2", text)
     _check_no_bare_term(plain)
     # Where each character of plain stands in the text.

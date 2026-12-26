@@ -3,7 +3,7 @@
   "book39s": [
     {
       "book": "Exodus",
-      "finished": null,
+      "finished": "2026-12-25",
       "entries": [
         {"cv": "1:3", "he": "=ל1,ב,ש,ש1,ק3,ו ובדפוסים", "en": "MAM = {ל1}, {ב}, {ש}, {ש1}, {ק3}, {ו} and the printed tradition"},
         {"cv": "1:3", "he": "ל!=וּבְנְיָמִֽן (בי״ת שווּאה)", "en": "{ל!} = וּבְנְיָמִֽן (with a $shewa under the {h:ב})"},

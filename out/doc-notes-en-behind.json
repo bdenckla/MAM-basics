@@ -9,8 +9,15 @@
     },
     {
       "book": "Exodus",
-      "finished": null,
-      "without_english": 1,
+      "finished": "2026-12-25",
+      "behind": [
+        {
+          "cv": "36:21",
+          "he_now": "=ל?,ב,ש,ש1,ק3,ו,ט (כתיב חסר וי״ו); מ״ק-ל,ב,ש,ק3,ו,ט=ל' חס'. וכך הוא בספרי התורה בכל העדות.",
+          "why": "untranslated: nobody has explained its siglum ט yet",
+          "unused": []
+        }
+      ],
       "unused_elsewhere": []
     },
     {

@@ -31,8 +31,8 @@ There is one JSON file for each file of `MAM-parsed/plus/`, under the same name.
 `book39s`, one item for each of that file's books in its order. Each item has:
 
 - `book`, the MAM 39-book identifier, such as `Ruth`;
-- `finished`, the date on which every doc-part of the book had English, or null. A book that has the date
-  has its page in the edition;
+- `finished`, the date on which the book was finished: each of its doc-parts had English then, or was
+  [marked as untranslated](#a-doc-part-without-english);
 - `entries`, one on each line, in the order of MAM's verses and of the doc-parts in each.
 
 This is an entry of Ruth:
@@ -143,9 +143,9 @@ says what the English waits for, as `untranslated: nobody has explained its sigl
 one doc-part was marked, the first of a doc-note on Exodus 36:21.
 
 A doc-part has no English either if MAM's Hebrew has changed since it was translated: no entry matches it any
-more. `out/doc-notes-en-behind.json` lists the doc-parts of both kinds in each book that is finished.
+more. `out/doc-notes-en-behind.json` lists the doc-parts of both kinds.
 
-In place of the English, the edition shows the doc-part's Hebrew with a mark.
+In place of the English, the edition shows “[The English of this is not ready.]” and the doc-part's Hebrew.
 
 ## For the translator
 
@@ -439,7 +439,8 @@ repository's root.
    ./.venv/Scripts/python.exe py/main_doc_notes_en.py check
    ```
 
-5. When every doc-part of the book has English, record the date, and generate the edition:
+5. When every doc-part of the book has English, or a mark that says why it has none, record the date, and
+   generate the edition:
 
    ```powershell
    ./.venv/Scripts/python.exe py/main_doc_notes_en.py finish Ruth

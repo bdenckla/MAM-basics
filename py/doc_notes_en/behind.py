@@ -6,8 +6,6 @@ The list has each one's Hebrew now, with the ``why`` of a mark, which says what 
 Beside it are the entries of its verse that no doc-part uses any more, which are as a rule its old
 Hebrew and its English.  The generator of MAM-with-engdoc writes the list, so each refresh's diff
 shows which English to revise.
-
-A book that is not finished has only the count of its doc-parts that have no English.
 """
 
 from collections import defaultdict
@@ -23,27 +21,26 @@ def item(book, doc_parts):
     entry_of = {(x["cv"], x["he"]): x for x in book["entries"]}
     wanted = {(x.cv, x.he) for x in doc_parts if x.he is not None}
     without = [(x.cv, x.he) for x in without_english(book, doc_parts)]
+    verses_behind = {cv for cv, _he in without}
     unused = defaultdict(list)
     for key, entry in entry_of.items():
         if key not in wanted:
             unused[entry["cv"]].append(entry)
-    listed = {"book": book["book"], "finished": book["finished"]}
-    if book["finished"] is None:
-        listed["without_english"] = len(without)
-    else:
-        listed["behind"] = [
+    return {
+        "book": book["book"],
+        "finished": book["finished"],
+        "behind": [
             _behind(cv, he, entry_of.get((cv, he)), unused.get(cv, []))
             for cv, he in without
-        ]
-    verses_behind = {cv for cv, _he in without} if book["finished"] else set()
-    # An entry whose doc-part is gone altogether, to be taken out of the data.
-    listed["unused_elsewhere"] = [
-        entry
-        for cv, entries in unused.items()
-        if cv not in verses_behind
-        for entry in entries
-    ]
-    return listed
+        ],
+        # An entry whose doc-part is gone altogether, to be taken out of the data.
+        "unused_elsewhere": [
+            entry
+            for cv, entries in unused.items()
+            if cv not in verses_behind
+            for entry in entries
+        ],
+    }
 
 
 def _behind(cv, hebrew, mark, unused):
