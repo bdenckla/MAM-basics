@@ -33,7 +33,7 @@ no-later-metsil side of the contrast with the Leningrad Codex.
 Recorded from Ben's readings on 2026-09-21. Koren and the Simanim Tanakh each have only one
 metsil in **גַּם־עָֽתָּה׃**: the silluq on **ע** (ayin), as expected.
 
-UXLC 3.9 acquired its second metsil through Daniel Holman's
+UXLC acquired its second metsil through Daniel Holman's
 [change proposal 2022.08.31-17](https://tanach.us/Changes/2022.12.07%20-%20Changes/2022.12.07%20-%20Changes.html?2022.08.31-17).
 The record proposes adding a meteg under the tav and changes the complete chanted word from
 **גַּם־עָֽתָּה׃** to **גַּם־עָֽתָּֽה׃**. Ben independently inspected the manuscript image supplied
@@ -95,7 +95,7 @@ class 1 cases have supporting material on disk.
 
 ## Complete chanted-word forms in the seven-case register
 
-Audited by Codex on 2026-09-21 against the tracked MAM-simple and UXLC 3.9 data. Six of the seven
+Audited by Codex on 2026-09-21 against the tracked MAM-simple and UXLC 2.5 data. Six of the seven
 case-register forms were already complete chanted words. Only 1 Kings 14:14 had been reduced to
 its final atom in the generated page.
 
@@ -108,3 +108,19 @@ Two atom-only forms in the finished report should also be read as complete chant
 
 The maintained generator now takes the final atom together with every preceding atom joined to
 it by maqaf, so a future case-register form cannot silently lose the beginning of a compound.
+
+## 2026-12-26: “UXLC 3.9” should read “UXLC 2.5”
+
+Recorded by Claude (Opus 5.6) on 2026-12-26, New York time. There is no UXLC 3.9. The finished
+report uses that name throughout, from its title, “Verse-final chanted words where UXLC 3.9 or
+WLC 4.22 records a U+05BD later than MAM's last”, to its section 10. The name is evidently a
+misreading of the folder name `in/UXLC-39/`, which the folder's row in `DATA-LICENSES.md` explains.
+When the report was written the folder held UXLC 2.5, of 1 April 2026, so every “UXLC 3.9” in the
+report should read “UXLC 2.5”. The report's findings stand, since the run read the folder's files.
+
+Two earlier entries in this file used the same name until 2026-12-26:
+
+1. In “1 Kings 14:14: Koren and the Simanim Tanakh have the silluq alone”, “UXLC 3.9 acquired its
+   second metsil” now reads “UXLC acquired its second metsil”.
+2. In “Complete chanted-word forms in the seven-case register”, “the tracked MAM-simple and
+   UXLC 3.9 data” now reads “the tracked MAM-simple and UXLC 2.5 data”.

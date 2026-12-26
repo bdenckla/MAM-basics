@@ -281,8 +281,12 @@ doc-notes included in those views.
   those alternatives with maqaf. The doc-note attributes its corresponding
   quotations with maqaf to the transcriber and to Dotan, and says Koren
   has the transcriber's accentuation with a space. WLC 4.22 and UXLC 1.0
-  have merkha and a space. UXLC 3.9 has two meteg marks and maqaf, as
-  the doc-note attributes to Dotan. Daniel Holman's inspection for UXLC
+  have merkha and a space. UXLC 2.6 has two meteg marks and maqaf, as
+  the doc-note attributes to Dotan. (Until 2026-12-26 this entry called
+  that version “UXLC 3.9”, which does not exist. The name is evidently a
+  misreading of the folder name `in/UXLC-39/`, which the folder's row in
+  `DATA-LICENSES.md` explains. UXLC 2.5 still had merkha and a space.)
+  Daniel Holman's inspection for UXLC
   change 2026.08.05-49 reports a clear maqaf on Leningrad page F368A
   and gives the same account of Dotan. The available Leningrad image did
   not independently settle the mark for this pass. The extra first alternative

@@ -27,13 +27,13 @@ protected quotations. Each disposition is already supported by the screen or the
 that follows the lead. The leads should be read as follows:
 
 1. The lead beginning “The target class has 6 members against UXLC 3.9” should read:
-   **Established by the screen: the target class has 6 members against UXLC 3.9 and the same 6
+   **Established by the screen: the target class has 6 members against UXLC 2.5 and the same 6
    against WLC 4.22 — 5 beyond 1 Kings 7:37.**
 2. The lead beginning “Phonetic MAM cannot arbitrate the two undecided members” should read:
    **Not used as evidence: Phonetic MAM cannot arbitrate the two undecided members because its
    verdict restates the mark placement rather than testing the mark placement.**
 3. The lead beginning “The reverse class (v) has 4 members” should read: **Established by the
-   screen: the reverse class (v) has 4 members against UXLC 3.9 and 3 against WLC 4.22, with
+   screen: the reverse class (v) has 4 members against UXLC 2.5 and 3 against WLC 4.22, with
    1 Samuel 17:5 among the members for both transcriptions.**
 4. The lead beginning “mgketer's transcription of Mikra'ot Gedolot ha-Keter is a usable third
    screen” should read: **Established by the third screen: mgketer's transcription of Mikra'ot
@@ -68,3 +68,18 @@ Recorded by Codex at Ben's request. The complete cited family remains in Git his
 
 - [review-findings-2026-09-10-update.md](https://github.com/bdenckla/MAM-basics/blob/6d3426fda4176a9a69f948761490988d8ba43e25/doc/review-findings-2026-09-10-update.md)
 - [review-findings-2026-09-10.md](https://github.com/bdenckla/MAM-basics/blob/6d3426fda4176a9a69f948761490988d8ba43e25/doc/review-findings-2026-09-10.md)
+
+## 2026-12-26: “UXLC 3.9” should read “UXLC 2.5”
+
+Recorded by Claude (Opus 5.6) on 2026-12-26, New York time. There is no UXLC 3.9. The finished
+screen report uses that name throughout, from its title, “Meteg after silluq: MAM's verse-final
+chanted words screened against UXLC 3.9 and WLC 4.22”, to its appendix's table. The name is
+evidently a misreading of the folder name `in/UXLC-39/`, which the folder's row in
+`DATA-LICENSES.md` explains. When the report was written the folder held UXLC 2.5, of 1 April 2026,
+so every “UXLC 3.9” in the report should read “UXLC 2.5”. The report's findings stand, since the
+screen read the folder's files.
+
+In “The four remaining summary leads put their dispositions first” above, the text that replaces
+leads 1 and 3 said “members against UXLC 3.9” until 2026-12-26 and now says “members against
+UXLC 2.5”. The words quoted there from the report's own lead, “The target class has 6 members
+against UXLC 3.9”, stay as the report has them.

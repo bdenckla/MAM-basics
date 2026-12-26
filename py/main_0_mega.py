@@ -825,7 +825,7 @@ _STEPS = [
     # MAM-simple: the post-silluq page's _mam_final_forms lifts MAM's verse-final chanted
     # words from it, and reference_forms reads it for the Phonetic MAM annotation check.
     # wlc-json-and-unicode writes out/wlc422/1verses_03_jsju1s.json: _post_silluq_comparison
-    # reads it to check that WLC 4.22 and UXLC 3.9 agree on the verse-final chanted word at
+    # reads it to check that WLC 4.22 and UXLC agree on the verse-final chanted word at
     # 1 Samuel 17:5.  Nothing else it reads is written by a step; its other inputs include
     # the vendored in/UXLC-39 and the two authored in/meteg_after_silluq_*.json ledgers.
     # Until 2026-08-31 it also had to follow every step writing a subtree, because the

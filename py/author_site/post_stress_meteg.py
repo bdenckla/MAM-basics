@@ -288,7 +288,7 @@ def assert_no_phonetic_mam_annotations(page_paths, survey, post_silluq_cases=Non
     bhs_form = dict(_post_silluq_comparison(survey))["BHS"]
     uxlc_case_forms = {
         case["bcv"]: _verse_final_chanted_word(
-            _uxlc_words(case["bcv"]), bcv=case["bcv"], source="UXLC 3.9"
+            _uxlc_words(case["bcv"]), bcv=case["bcv"], source="UXLC"
         )
         for case in post_silluq_cases
         if case["form_source"] == "uxlc"

@@ -115,3 +115,14 @@ B 55 formerly B 247 (`in/mam-ws-intro/appendices.mediawiki:78`) and describes B 
 continuation (`:93`); the NLI presents both shelfmarks together." This matches the row of
 `doc/sigil-decoding.md` that the 2026-09-26 review's remediation corrected (the 2026-09-29
 review's finding 4.8).
+
+## 2026-12-26: “UXLC 3.9” should read “UXLC 2.5”
+
+Recorded by Claude (Opus 5.6) on 2026-12-26, New York time. There is no UXLC 3.9. The finished Job
+4:12 report uses that name throughout, from its summary's “as UXLC 3.9 and WLC record” to its “The
+counts of UXLC 3.9's leading metegs came from one more script”. The name is evidently a misreading
+of the folder name `in/UXLC-39/`, which the folder's row in `DATA-LICENSES.md` explains. When the
+report was written the folder held UXLC 2.5, of 1 April 2026, so every “UXLC 3.9” in the report
+should read “UXLC 2.5”. So should the one in the words that finding 11.5's entry above quotes from
+the report, “UXLC 3.9 records a leading meteg in 727 atoms,”. The report's findings stand, since
+they were measured on the folder's files.

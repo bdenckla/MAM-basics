@@ -381,7 +381,7 @@ the Aleppo Codex, `../../in/mam-ws-intro/index-aleppo.mediawiki` line 613). Ben'
 from this image on 2026-09-10. The stroke slants like a merkha, but reading it as a merkha is
 implausible. There is nothing under the he.
 
-Why it was cropped: the Leningrad Codex has a second stroke, under the he, as UXLC 3.9 records
+Why it was cropped: the Leningrad Codex has a second stroke, under the he, as UXLC records
 it, יְבָרֲכֶֽנְהֽוּ׃, and Ben confirmed from its image the same day
 ([`leningrad-380A-col2-line3-Ps72v15-yevarkhenhu.png`](../../gh-pages/img/leningrad-380A-col2-line3-Ps72v15-yevarkhenhu.png)). With the stress
 penultimate, that second stroke is a meteg after the silluq. MAM follows the Aleppo Codex here,
@@ -390,7 +390,7 @@ manuscript agrees. The whole account is `../meteg-after-silluq-psalms-72-15.md`.
 
 ## [leningrad-380A-col2-line3-Ps72v15-yevarkhenhu.png](../../gh-pages/img/leningrad-380A-col2-line3-Ps72v15-yevarkhenhu.png)
 
-Psalms 72:15, the verse-final atom יְבָרֲכֶֽנְהֽוּ׃ as UXLC 3.9 records it, on **page F380A, line 3**, in
+Psalms 72:15, the verse-final atom יְבָרֲכֶֽנְהֽוּ׃ as UXLC records it, on **page F380A, line 3**, in
 the early middle of the line.
 
 **The Leningrad Codex has a meteg/silluq stroke under the kaf and another under the he** —
@@ -398,7 +398,7 @@ confirmed by Ben from this image on 2026-09-10. The stroke under the he stands f
 little lower than he expected, but it plainly belongs to this line and not to the line below,
 which would be the other way to read it.
 
-Why it was cropped: UXLC 3.9 and WLC 4.22 record two U+05BD on this word where MAM has
+Why it was cropped: UXLC and WLC 4.22 record two U+05BD on this word where MAM has
 יְבָרְﬞכֶֽנְהוּ, with one, on the kaf, which is its silluq. With that penultimate stress the stroke
 under the he is a meteg after the silluq. MAM follows the Aleppo Codex here, and MAM's note at
 the verse quotes that manuscript with the one mark. The whole account is
@@ -480,11 +480,11 @@ account is `../meteg-after-silluq-job-4-12.md`.
 
 ## [leningrad-398A-Job4v12-menhu.png](../../gh-pages/img/leningrad-398A-Job4v12-menhu.png)
 
-Job 4:12, the verse-final atom מֽ͏ֶנְהֽוּ׃ as UXLC 3.9 records it, on **page F398A**. Ben's crop,
+Job 4:12, the verse-final atom מֽ͏ֶנְהֽוּ׃ as UXLC records it, on **page F398A**. Ben's crop,
 2026-09-10.
 
 **The Leningrad Codex has a meteg/silluq stroke under the mem and another under the he** —
-confirmed by Ben from this image on 2026-09-10. UXLC 3.9 and WLC record the same two marks.
+confirmed by Ben from this image on 2026-09-10. UXLC and WLC record the same two marks.
 
 The stroke under the mem stands to the right of its segol, which UXLC records as a leading meteg.
 Ben calls it an early metsil, metsil being his shorthand for meteg/silluq, because at this word

@@ -20,3 +20,13 @@ card now links `../post-stress-meteg.html` without a fragment." On 2026-11-11 th
 into `gh-pages/post-stress-meteg/`, keeping their file names, and the card now links
 `../post-stress-meteg/post-stress-meteg.html`. The old address, `gh-pages/post-stress-meteg.html`,
 is now a stub that forwards a reader to the page in its folder.
+
+## “UXLC 3.9” should read “UXLC 2.5”, 2026-12-26
+
+Recorded by Claude (Opus 5.6) on 2026-12-26, New York time. There is no UXLC 3.9. In the base's
+item “The texts.”, under “The post-silluq meteg: one case, in the Leningrad Codex, not in MAM”,
+“UXLC 3.9” should read “UXLC 2.5”. The name is evidently a misreading of the folder name `UXLC-39`
+in the path that the item cites, `../UXLC-utils/in/UXLC-39/Samuel_1.xml`; the `in/UXLC-39/` row of
+`DATA-LICENSES.md` explains the 39. UXLC 2.5, of 1 April 2026, was the current version when the base
+was written on 2026-09-03. The item's finding stands: UXLC 2.5 has two U+05BD in the verse-final
+atom of 1 Samuel 17:5.

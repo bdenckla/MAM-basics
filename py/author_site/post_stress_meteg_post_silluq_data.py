@@ -535,7 +535,7 @@ def _case_forms(cases: list[dict], mam_forms: dict[str, str]) -> dict[str, str]:
             forms[bcv] = mam_forms[bcv]
         elif case["form_source"] == "uxlc":
             forms[bcv] = _verse_final_chanted_word(
-                _uxlc_words(bcv), bcv=bcv, source="UXLC 3.9"
+                _uxlc_words(bcv), bcv=bcv, source="UXLC"
             )
         else:  # closed validation above makes this unreachable
             raise ValueError(f"Unknown case form source: {case['form_source']!r}")
@@ -545,7 +545,7 @@ def _case_forms(cases: list[dict], mam_forms: dict[str, str]) -> dict[str, str]:
 def _post_silluq_comparison(survey: dict) -> tuple[tuple[str, str], ...]:
     """The MAM and BHS forms relevant to 1 Samuel 17:5's post-silluq question.
 
-    The row labelled "BHS" is UXLC 3.9's form, asserted equal to WLC 4.22's; no BHS
+    The row labelled "BHS" is UXLC's form, asserted equal to WLC 4.22's; no BHS
     text is read here. The page's claim that BHS has the form rests on Ben's reading of
     the printed BHS on 2026-09-09, which confirms the two marks, meteg after silluq.
     Ben's decision, the same day: the page's wording stands and takes no "checked"
@@ -560,7 +560,7 @@ def _post_silluq_comparison(survey: dict) -> tuple[tuple[str, str], ...]:
         _POST_SILLUQ_VERSE,
         letters,
         must_have=psm.SOF_PASUQ,
-        source="UXLC 3.9",
+        source="UXLC",
     )
     bhs_form_from_wlc = _source_focus_word(
         _wlc_words(_POST_SILLUQ_VERSE),

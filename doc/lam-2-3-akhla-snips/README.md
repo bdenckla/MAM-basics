@@ -67,7 +67,7 @@ read אָֽכְלָ֖ה rather than אָכְלָ֖ה, "and therefore both קמץ
 there, nor does Mikra'ot Gedolot ha-Keter; Metsudah (Lakewood 2001) has one. This crop settles
 what the Leningrad Codex has, which is what MAM follows.
 
-UXLC 3.9 has a meteg on בָּֽחֳרִי and another on לֶֽהָבָ֔ה, plus silluq on the verse-final
+UXLC has a meteg on בָּֽחֳרִי and another on לֶֽהָבָ֔ה, plus silluq on the verse-final
 סָבִֽיב׃. This records the transcription; it does not establish what the Leningrad Codex
 manuscript has.
 
@@ -168,7 +168,7 @@ What MAM's text does not speak to is the sheva. Phonetic MAM does, and agrees it
 `’a·kh(e)·la` at <https://bdenckla.github.io/phonetic-hbo/tnkh/E3-Lamentations/02.html>,
 against `le·’okh·la` for Gen 1:29.
 
-UXLC 3.9 has a meteg on בָּֽחֳרִי and another on לֶֽהָבָ֔ה, plus silluq on the verse-final
+UXLC has a meteg on בָּֽחֳרִי and another on לֶֽהָבָ֔ה, plus silluq on the verse-final
 סָבִֽיב׃. This records the transcription; it does not establish what the Leningrad Codex
 manuscript has.
 
