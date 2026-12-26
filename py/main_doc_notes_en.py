@@ -17,6 +17,10 @@ Subcommands:
         quotation.
     fill
         Give English to each doc-part, of every book, whose pattern already has English.
+
+    take and fill also drop each entry that no doc-part uses any more, once every doc-part of its
+    verse has English.
+
     finish
         Record that a book is finished, today, New York time. It refuses while a doc-part of the
         book has no English.
@@ -74,8 +78,7 @@ def take(bk39id, draft):
         print("\n".join(problems))
         print(f"{len(problems)} problem(s): nothing taken")
         return 1
-    data.write_book(data.with_entries(data.read_book(bk39id), doc_parts, added))
-    print(f"{len(added)} entries of {bk39id} taken")
+    _write(data.read_book(bk39id), doc_parts, added, "taken")
     return 0
 
 
@@ -99,9 +102,21 @@ def fill_all():
                 print(f"not filled: {bk39id} {entry}: {problems}")
                 continue
             added[doc_part.cv, doc_part.he] = entry
-        if added:
-            data.write_book(data.with_entries(book, doc_parts, added))
-            print(f"{bk39id}: {len(added)} entries filled")
+        _write(book, doc_parts, added, "filled")
+
+
+def _write(book, doc_parts, added, verb):
+    """Write a book with the added entries and without those that no doc-part uses, if that
+    changes it, and say how many of each there were."""
+    new = data.with_entries(book, doc_parts, added)
+    if new == book:
+        return
+    data.write_book(new)
+    kept = {(x["cv"], x["he"]) for x in new["entries"]}
+    dropped = [x for x in book["entries"] if (x["cv"], x["he"]) not in kept]
+    print(f"{book['book']}: {len(added)} entries {verb}, {len(dropped)} dropped")
+    for entry in dropped:
+        print(f"  dropped: {entry['cv']} {entry['he']!r}")
 
 
 def finish(bk39id):

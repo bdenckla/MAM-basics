@@ -43,8 +43,8 @@ An entry has:
 **An entry belongs to its doc-part by its verse and its exact Hebrew.** When MAM's Hebrew changes, no entry
 matches it any more, and the doc-part is **behind**. The edition then shows its new Hebrew with a mark, and
 `out/doc-notes-en-behind.json` lists it beside the old Hebrew and its English. Never edit an entry's `he` by
-hand: give the new Hebrew an English of its own, with `take`, which also drops an entry that no doc-part
-uses any more.
+hand: give the new Hebrew an English of its own, with `take` or `fill`. Both commands also drop each entry
+that no doc-part uses any more, once every doc-part of its verse has English.
 
 Some doc-parts are not here. The edition makes them itself, from trivial ketiv/qere templates, and
 `py/py_misc/trivial_qere_to_doc.py` has their English beside their Hebrew.

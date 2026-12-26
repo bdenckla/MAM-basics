@@ -83,15 +83,18 @@ def canonical_text(contents):
 def with_entries(book, doc_parts, added):
     """A book's item with entries added or replaced, in the order of its doc-parts.
 
-    added has each new entry by its verse and Hebrew.  An entry that no doc-part uses stays, after
-    those of its verse that one does.
+    added has each new entry by its verse and Hebrew.  An entry that no doc-part uses stays only
+    while a doc-part of its verse has no English, since it is as a rule that one's old English.
     """
     entries = {(x["cv"], x["he"]): x for x in book["entries"]} | added
     order = {}
     for doc_part in doc_parts:
-        order.setdefault((doc_part.cv, doc_part.he), len(order))
+        if doc_part.he is not None:
+            order.setdefault((doc_part.cv, doc_part.he), len(order))
+    lacking = {cv for cv, hebrew in order if (cv, hebrew) not in entries}
     keys = sorted(
-        entries, key=lambda key: (verse_order(key[0]), order.get(key, len(order)))
+        (key for key in entries if key in order or key[0] in lacking),
+        key=lambda key: (verse_order(key[0]), order.get(key, len(order))),
     )
     return {**book, "entries": [entries[key] for key in keys]}
 
