@@ -76,7 +76,7 @@
         {"cv": "1:17", "he": "קורן, ברויאר, סימנים, מכון ממרא", "en": "Koren, Breuer, the Simanim Tanakh, Mechon Mamre"},
         {"cv": "1:17", "he": "ל!=מוֹרָֽשֵׁיהֶם (חסר סילוק)", "en": "{ל!} = מוֹרָֽשֵׁיהֶם (without a $silluq)"},
         {"cv": "1:17", "he": "הערת המקליד", "en": "WLC’s note"},
-        {"cv": "1:18", "he": "הערת המקליד בתיבה זו אינה מובנת.", "en": "WLC’s note [in a version before 4.20] on this word is not understood."},
+        {"cv": "1:18", "he": "הערת המקליד בתיבה זו אינה מובנת.", "en": "WLC {{corrected|has no note on this word|הערת המקליד בתיבה זו אינה מובנת|The Hebrew says that WLC’s note on this word is not understood. No version from 4.12 to 4.22 has a note on it.}}."},
         {"cv": "1:18", "he": "=ל", "en": "MAM = {ל}"},
         {"cv": "1:18", "he": "ב-BHS ו-BHQ לא גרסו את הגעיה ביו״ד. אמנם שתי הגעיות קיימות בכתי״ל, וכן דעתם של דותן וברויאר.", "en": "BHS and BHQ do not have the $gaya under the {h:י}. However, both $gaya marks are there in {כתי״ל}, and so in the opinion of Dotan and Breuer."}
       ]
@@ -211,7 +211,7 @@
         {"cv": "3:10", "he": "לְנַֽהֲרֵי־כ֑וּשׁ (געיה)", "en": "לְנַֽהֲרֵי־כ֑וּשׁ ($gaya)"},
         {"cv": "3:10", "he": "=א (פ״א דגושה)", "en": "MAM = {א} (with a $dagesh in the {h:פ})"},
         {"cv": "3:10", "he": "ל=בַּת־פוּצַ֔י (חסר דגש בפ״א)", "en": "{ל} = בַּת־פוּצַ֔י (without a $dagesh in the {h:פ})"},
-        {"cv": "3:10", "he": "הערות דותן והמקליד בגירסה 4.14.", "en": "The notes of Dotan and of WLC {{corrected|4.16|4.14|The Hebrew has 4.14. WLC’s own list of its changes shows no note here in 4.14. The note came with 4.16.}}."},
+        {"cv": "3:10", "he": "הערות דותן והמקליד בגירסה 4.14.", "en": "The notes of Dotan and of WLC {{corrected|4.16|4.14|The Hebrew has 4.14. WLC 4.12 and 4.14 have no note here. The note came with 4.16.}}."},
         {"cv": "3:11", "he": "=א (אין געיה)", "en": "MAM = {א} (no $gaya)"},
         {"cv": "3:11", "he": "ל=וְלֹֽא־תוֹסִ֧פִי (געיה)", "en": "{ל} = וְלֹֽא־תוֹסִ֧פִי ($gaya)"},
         {"cv": "3:13", "he": "=א (געיה)", "en": "MAM = {א} ($gaya)"},
@@ -220,7 +220,7 @@
         {"cv": "3:15", "he": "ל=אין פרשה", "en": "{ל} = no $parashah"},
         {"cv": "3:17", "he": "=א", "en": "MAM = {א}"},
         {"cv": "3:17", "he": "ל!=בְּקִרְבֵּ֖ך (חסר שווא)", "en": "{ל!} = בְּקִרְבֵּ֖ך (without a $shewa)"},
-        {"cv": "3:17", "he": "הערת דותן (וכן בהקלדה ללא הערה)", "en": "Dotan’s note (and so in WLC, without a note)"},
+        {"cv": "3:17", "he": "הערת דותן (וכן בהקלדה ללא הערה)", "en": "Dotan’s note (and so in WLC [up to version 4.18], without a note)"},
         {"cv": "3:17", "he": "=א (געיה)", "en": "MAM = {א} ($gaya)"},
         {"cv": "3:17", "he": "ל=יַחֲרִישׁ֙ (אין געיה)", "en": "{ל} = יַחֲרִישׁ֙ (no $gaya)"},
         {"cv": "3:20", "he": "=א", "en": "MAM = {א}"},

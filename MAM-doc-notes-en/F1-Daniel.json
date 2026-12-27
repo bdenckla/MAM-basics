@@ -487,7 +487,7 @@
         {"cv": "10:19", "he": "הקלדה=וָאֹֽמְרָ֛ה", "en": "WLC = וָאֹֽמְרָ֛ה"},
         {"cv": "11:12", "he": "=ש1,ק-מ,ב1,ת451,ש2 ובדפוסים (בטעם מרכא)", "en": "MAM = {ש1}, {ק-מ}, {ב1}, {ת451}, {ש2} and the printed tradition (with the accent $merkha)"},
         {"cv": "11:12", "he": "ל=וְהִפִּ֛יל (בנקודת תביר)", "en": "{ל} = וְהִפִּ֛יל (with a $tevir dot)"},
-        {"cv": "11:12", "he": "הערות ברויאר והמקליד", "en": "The notes of Breuer and WLC [in a version before 4.20]", "why": "check 6: WLC 4.20 and 4.22 have no note here, so this is the note of an older version"},
+        {"cv": "11:12", "he": "הערות ברויאר והמקליד", "en": "The notes of Breuer and WLC [up to version 4.14]", "why": "check 6: WLC 4.14 is the last version with a note here"},
         {"cv": "11:14", "he": "=ל,ק-מ,ב1,ת451,ש2", "en": "MAM = {ל}, {ק-מ}, {ב1}, {ת451}, {ש2}"},
         {"cv": "11:14", "he": "קו הלגרמיה קטן ומטושטש אבל הוא קיים (וכן דעתם של דותן והמקליד)", "en": "The $legarmeh stroke is small and blurred, but it is there (and so in the opinion of Dotan and WLC)"},
         {"cv": "11:14", "he": "ברויאר ציין בספק שהקו נעדר.", "en": "Breuer noted, with a doubt, that the stroke is absent."},

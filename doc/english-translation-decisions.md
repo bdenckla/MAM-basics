@@ -89,12 +89,14 @@ has them, as 63-1 to 63-4. So the policy is:
 1. **Both words are “WLC”,** the Westminster Leningrad Codex, with a version where the Hebrew gives one:
    “WLC 4.14”.
 2. **“UXLC” stands where only UXLC can be meant.** The Unicode/XML Leningrad Codex began from WLC 4.20,
-   and has corrected words and added notes since. Two doc-parts could mean either: Psalms 18:7 has “UXLC”,
-   and Zephaniah 3:17 “WLC”.
+   and has corrected words and added notes since. Two doc-parts could mean either, as far as WLC 4.20 and
+   4.22 could show: Psalms 18:7 has “UXLC”, and Zephaniah 3:17 “WLC”. WLC 4.12 to 4.18, which came that
+   evening, bear both out.
 3. **WLC may itself correct, remark and decide,** as other editions do in the English: “WLC corrected it
    without remarking on it”.
 4. **A version that the Hebrew leaves out goes into square brackets,** if what the doc-part says is not
-   true of the newest WLC: “WLC [up to version 4.20]”, or “WLC’s note [in a version before 4.20]”.
+   true of the newest WLC: “WLC [up to version 4.20]”. A note that WLC has since dropped gets the last
+   version that has it: “WLC’s note [up to version 4.14]”.
 5. **Each “WLC” and “UXLC” of a doc-note has a hover,** which says what the Hebrew has. The introduction's
    appendices define the two names beside the two Hebrew words.
 6. **The siglum ל-מקליד keeps its Hebrew letters,** as every siglum does. Its hover is “the Leningrad Codex

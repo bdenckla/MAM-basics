@@ -203,8 +203,8 @@ transcriber”, and `הקלדה`, “the transcription”. The English names it 
    WLC's own files. At Genesis 5:29, tanach.us's copies of 4.12 to 4.18 lack an accent that WLC's own files have.
 3. **WLC may itself correct, remark and decide:** “WLC corrected it without remarking on it”.
 4. **Add a version that the Hebrew leaves out,** in square brackets, if what the doc-part says is not true of
-   the newest WLC: “WLC [up to version 4.20]”. Where neither WLC 4.20 nor 4.22 has the note that a doc-part
-   cites, write “WLC’s note [in a version before 4.20]”.
+   the newest WLC: “WLC [up to version 4.20]”. Where a doc-part cites a note that WLC has since dropped, name the
+   last version that has the note: “WLC’s note [up to version 4.14]”.
 
 ## Settled English
 
