@@ -142,6 +142,14 @@ say that and second of all it is obvious that one never archives the active comm
 303 limited the exception to the active commander, of which Ben spoke: another session that
 coordinates others is archived in time, so its own archive status still tells Ben something.
 
+Ben, 2026-12-26, of a report that gave only what was new since the one before it: "So I'm
+supposed to read this "final but incomplete" report combined with the other one? I need one
+report that is both final and complete either here in the chat or in a decision document or a
+results document. Don't make me chase upwards in the chat, searching for earlier reports whose
+contents it is my responsibility to synthesize with later reports." He approved the body's
+paragraph on complete reports the same day, as the last of session 64's four decisions: "I concur
+with all 4 of your recommendations."
+
 ## Questions go on a decision page
 
 > Ben, 2026-11-11: "The ergonomics of this workflow are terrible; I've been complaining about it
