@@ -19,11 +19,21 @@ notes for 4.18. Ben saved them on 2026-12-27, with those of 4.16, from the corre
 brought the data files, and they were put here the same day, byte for byte. Who sent them, and
 when, is not recorded here.
 
+Do not rely on what these two documents say of changes between versions. They were probably
+written by hand, so they may name changes that were never made, and leave out changes that
+were. Only an automatic comparison of the data files shows what changed (Ben, 2026-12-27).
+Here are two examples:
+
+- The manual says that the run-on ketiv at “ec8:6”, by which it means Ezekiel 8:6, is new in
+  4.18. All six versions here, 4.12 to 4.22, have the same ketiv there.
+- The release notes count 21 changes of text since 4.16, 16 of them with changes of notes, and
+  five changes of slashes or word division. The two data files differ in the text of 18 words,
+  and in slashes or word division at four places.
+
 The manual is dated 24 May 2013, as the release is. But its PDF was made on 2016-06-09, by its
 own metadata, so it is not the PDF that came out with 4.18, which the release notes call
 `WLCmanual418.pdf`. Nothing here shows whether its text has changed since 2013. Its chart says
-what each of WLC's notes means, and which notes only older versions have. Its counts of the
-words with more than one note, and of the words with note n, are those of the data file.
+what each of WLC's notes means.
 
 The same release notes are in `in/wlc420/` and in `in/wlc422/`, as
 `Old_WLC_ReleaseNotes418.html`, for users who came to 4.20 or 4.22 from an older version. Each
