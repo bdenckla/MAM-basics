@@ -1,0 +1,14 @@
+{
+  "summary": "Zeph 3:10 doc-note: WLC’s note on this word came with version 4.16, not 4.14",
+  "edit-kind": "explicit-replacement",
+  "edits": {
+    "Tsefaniah": [
+      {
+        "ch": "ג",
+        "old": "המקליד בגירסה 4.14",
+        "new": "המקליד בגירסה 4.16",
+        "comment": "Zephaniah 3:10: the doc-note's third doc-part; WLC 4.12 and 4.14 have no note on this word, and 4.16 has two, so the note came with 4.16"
+      }
+    ]
+  }
+}

@@ -2264,6 +2264,64 @@ infrastructure has changed enough to make them misleading examples:
   `GitRepos/MAM-basics`, run artifacts `.novc/mam-ws-bot-intro-runs/20261226-125850-287597-0500/`, and dry
   run `.novc/mam-ws-bot-intro-runs/20261226-125825-443493-0500/`.
 
+## 2026-12-27 — Seven corrections in doc-notes: versions of WLC, two accents and a spelling
+
+- **Purpose:** Correct one detail in each of seven doc-notes.
+  1. **Genesis 40:1 and 46:19, Numbers 15:38 and 32:20.** The second doc-part of each says that WLC has the
+     word with a gaʿya from version 4.12. WLC has the gaʿya from version 4.14, and the edits change 4.12 to
+     4.14.
+  2. **Zephaniah 3:10.** The third doc-part cites WLC's note in version 4.14. The note came with 4.16, and
+     the edit says so.
+  3. **2 Kings 20:11.** The first doc-part names the two accents of MAM's words, וַיִּקְרָ֛א יְשַׁעְיָ֥הוּ, as a
+     merkha and a tevir. The words have a tevir and then a merkha, and the edit puts the names in that order.
+  4. **Daniel 3:24.** The second doc-part quotes a word of the Leningrad Codex that ends in an alef, and says
+     that it is spelled with a he. The edit names the alef.
+- **Checked first:** each word in WLC's own files, from `in/wlc412/` to `in/wlc422/`.
+  - At Genesis 40:1 and at both verses of Numbers, 4.12 has a merkha where 4.14 has the gaʿya. At Genesis
+    46:19, 4.12 has neither. The list of the changes from 4.12 to 4.14 in
+    `in/mam-ws-intro/westminster-typing.mediawiki` has all four words. One more doc-note names 4.12, at
+    Genesis 6:16, and it is right: the list of the changes from 4.10 to 4.12 has it.
+  - At Zephaniah 3:10, 4.12 and 4.14 have no note, and 4.16 has two.
+  - At Daniel 3:24, WLC's word ends in an alef in every version. The manuscript was not consulted.
+  - Three more doc-notes name a merkha and a tevir in the same words as 2 Kings 20:11, at Leviticus 15:28,
+    Numbers 11:18 and Ecclesiastes 6:2. Their words have the accents in that order.
+- **Authorization:** on 2026-12-27 Ben had the seven edits and their summaries before him on a decision page,
+  with each doc-note in Hebrew and English. The page had 14 verses with a mistake, and recommended that his
+  bot make the seven corrections that need no judgment, and that the other seven verses go to Avi, in
+  [MAM-basics issue 425](https://github.com/bdenckla/MAM-basics/issues/425) and
+  [issue 426](https://github.com/bdenckla/MAM-basics/issues/426). The other options were to send Avi all 14,
+  and to have the bot correct all 14. He answered "Follow all your recommendations in the decision document."
+  A Claude Code session wrote the files and ran them that morning.
+- **Safety rule:** a script cut each `old` from the mirror, and each occurs exactly once in its chapter. The
+  seven live chapters, downloaded into a scratch copy of the repository before the runs, equalled the mirror.
+  Each `--no-save` dry run listed exactly its own chapter, and its page equalled the live one with the
+  replacement applied, code point for code point, with one changed line. Each saving run's page equals its dry
+  run's. The live pages, downloaded again after the saves, equal the saving runs' pages.
+- **No post-run download:** the runs had `--no-post-download`, since a refresh was not part of the task. So
+  `in/mam-ws/` and what is made from it keep the seven slips until the next refresh. The English of the seven
+  doc-notes already has the corrections, each with a hover that says what the Hebrew had. The entries fall
+  behind at that refresh, and these hovers can then go.
+- **Near-Aleppo:** the record of 2 Kings 20:11 in `in/near-aleppo/doc-note-review.json` quotes the first
+  doc-part in three places, for that refresh to carry along.
+- **Left as it is:** `doc/intro-doc-audit/notes.json`, a record pinned to its source commit, which quotes the
+  old words.
+- **One-shot:** confirmed 2026-12-27, immediately after the saves: a `--no-save` re-run of each raised
+  "Expected 1 occurrence".
+- **Edit level:** Raw page text string replacement, chapter-targeted.
+- **Runs:** the saves were at 10:56 to 10:58 New York time. Each edit file is in `in/mam-ws-bot-edits/`,
+  with its `.chapters.json` selector. The run artifacts are in the clone `GitRepos2/MAM-basics`, under
+  `.novc/mam-ws-bot-real-runs/`. The one-shot re-runs raised before they wrote any.
+
+| Chapter | Revision | Edit file | Saving run | Dry run |
+|---|---|---|---|---|
+| Genesis 40 | [2987627 → 3110998](https://he.wikisource.org/w/index.php?title=%D7%91%D7%A8%D7%90%D7%A9%D7%99%D7%AA%20%D7%9E%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3110998&oldid=2987627) | `note-genesis-40-1-wlc-version.json` | `20261227-105655-831173-0500` | `20261227-105615-764892-0500` |
+| Genesis 46 | [3099312 → 3110999](https://he.wikisource.org/w/index.php?title=%D7%91%D7%A8%D7%90%D7%A9%D7%99%D7%AA%20%D7%9E%D7%95%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3110999&oldid=3099312) | `note-genesis-46-19-wlc-version.json` | `20261227-105709-254460-0500` | `20261227-105619-513697-0500` |
+| Numbers 15 | [2987718 → 3111000](https://he.wikisource.org/w/index.php?title=%D7%91%D7%9E%D7%93%D7%91%D7%A8%20%D7%98%D7%95%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111000&oldid=2987718) | `note-numbers-15-38-wlc-version.json` | `20261227-105722-783204-0500` | `20261227-105623-012034-0500` |
+| Numbers 32 | [2987735 → 3111001](https://he.wikisource.org/w/index.php?title=%D7%91%D7%9E%D7%93%D7%91%D7%A8%20%D7%9C%D7%91%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111001&oldid=2987735) | `note-numbers-32-20-wlc-version.json` | `20261227-105736-161835-0500` | `20261227-105626-776639-0500` |
+| 2 Kings 20 | [3082890 → 3111002](https://he.wikisource.org/w/index.php?title=%D7%9E%D7%9C%D7%9B%D7%99%D7%9D%20%D7%91%20%D7%9B%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111002&oldid=3082890) | `note-2-kings-20-11-accent-order.json` | `20261227-105749-580990-0500` | `20261227-105630-612268-0500` |
+| Zephaniah 3 | [3079739 → 3111003](https://he.wikisource.org/w/index.php?title=%D7%A6%D7%A4%D7%A0%D7%99%D7%94%20%D7%92%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111003&oldid=3079739) | `note-zephaniah-3-10-wlc-version.json` | `20261227-105802-808800-0500` | `20261227-105634-574374-0500` |
+| Daniel 3 | [3079373 → 3111004](https://he.wikisource.org/w/index.php?title=%D7%93%D7%A0%D7%99%D7%90%D7%9C%20%D7%92%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111004&oldid=3079373) | `note-daniel-3-24-alef-spelling.json` | `20261227-105816-081334-0500` | `20261227-105638-308218-0500` |
+
 ## How to look up the original code
 
 All old versions live in the predecessor repo, `bdenckla/trope`. No forest keeps a clone of it

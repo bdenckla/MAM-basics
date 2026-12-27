@@ -1,0 +1,14 @@
+{
+  "summary": "Dan 3:24 doc-note: the word quoted from the Leningrad Codex ends in an alef, not a he",
+  "edit-kind": "explicit-replacement",
+  "edits": {
+    "Daniel": [
+      {
+        "ch": "ג",
+        "old": "ל!=תְּלָתָ֜א (כתיב ה\"א)",
+        "new": "ל!=תְּלָתָ֜א (כתיב אל\"ף)",
+        "comment": "Daniel 3:24: the doc-note's second doc-part; the word that it quotes from the Leningrad Codex ends in an alef, not a he"
+      }
+    ]
+  }
+}

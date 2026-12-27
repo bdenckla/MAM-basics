@@ -1,0 +1,14 @@
+{
+  "summary": "2 Kgs 20:11 doc-note: MAM’s words have a tevir and then a merkha, not the reverse",
+  "edit-kind": "explicit-replacement",
+  "edits": {
+    "2Kings": [
+      {
+        "ch": "כ",
+        "old": "(מרכא ותביר)",
+        "new": "(תביר ומרכא)",
+        "comment": "2 Kings 20:11: the doc-note's first doc-part names the two accents of MAM's words, a tevir and then a merkha, in the wrong order"
+      }
+    ]
+  }
+}

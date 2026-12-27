@@ -1,0 +1,14 @@
+{
+  "summary": "Num 15:38 doc-note: WLC has the word so from version 4.14, not 4.12",
+  "edit-kind": "explicit-replacement",
+  "edits": {
+    "Numbers": [
+      {
+        "ch": "טו",
+        "old": "מגירסה 4.12",
+        "new": "מגירסה 4.14",
+        "comment": "Numbers 15:38: the doc-note's second doc-part; WLC 4.12 has a merkha in this word, and 4.14 has the gaya, so the change came with 4.14"
+      }
+    ]
+  }
+}
