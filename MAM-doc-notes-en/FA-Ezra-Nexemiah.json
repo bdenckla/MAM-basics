@@ -26,7 +26,7 @@
         {"cv": "2:69", "he": "ל=פרשה סתומה (פסקא באמצע פסוק)", "en": "{ל} = a $setumah $parashah (a break in the middle of a verse)"},
         {"cv": "3:4", "he": "ל=וַֽיַּעֲשׂ֛וּ בגעיה ימנית", "en": "{ל} = וַֽיַּעֲשׂ֛וּ with a $gaya on the right"},
         {"cv": "3:5", "he": "=ש1,ק-מ,ב1 (תיבות מוקפות) וכמו כן בדפוסים", "en": "MAM = {ש1}, {ק-מ}, {ב1} (words joined by $maqaf), and likewise in the printed tradition"},
-        {"cv": "3:5", "he": "ל=וְאַחֲרֵי כֵ֞ן (חסר מקף), וכך ציינו לגביו דותן וברויאר (במהדורת חורב). התיבות צמודות בכתי״ל (וְאַחֲרֵיכֵ֞ן), וכך הכריעו בגרסאות קודמות של ההקלדה, וכעת זה מצוין שם בהערה.", "en": "{ל} = וְאַחֲרֵי כֵ֞ן (without a $maqaf), and so Dotan and Breuer (in the Ḥorev edition) noted with regard to it. The words are run together in {כתי״ל} (וְאַחֲרֵיכֵ֞ן), and so it was decided in earlier versions of WLC, and now this is pointed out there in a note."},
+        {"cv": "3:5", "he": "ל=וְאַחֲרֵי כֵ֞ן (חסר מקף), וכך ציינו לגביו דותן וברויאר (במהדורת חורב). התיבות צמודות בכתי״ל (וְאַחֲרֵיכֵ֞ן), וכך הכריעו בגרסאות קודמות של ההקלדה, וכעת זה מצוין שם בהערה.", "en": "{ל} = וְאַחֲרֵי כֵ֞ן (without a $maqaf), and so Dotan and Breuer (in the Ḥorev edition) noted with regard to it. The words are run together in {כתי״ל} (וְאַחֲרֵיכֵ֞ן), and so it was decided in earlier versions of UXLC, and now this is pointed out there in a note."},
         {"cv": "3:8", "he": "ל=פרשה פתוחה", "en": "{ל} = a $petuxah $parashah"},
         {"cv": "3:11", "he": "ל=וַֽ֠יַּעֲנוּ בגעיה ימנית", "en": "{ל} = וַֽ֠יַּעֲנוּ with a $gaya on the right"},
         {"cv": "3:11", "he": "=ל?,ש1,ק-מ,ב1 (בטעם קדמא)", "en": "MAM = {ל?}, {ש1}, {ק-מ}, {ב1} (with the accent $qadma)"},

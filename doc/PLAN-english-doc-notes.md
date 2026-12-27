@@ -123,7 +123,8 @@ The two words are in 462 doc-parts. The session looked up what each doc-part say
 UXLC 1.0 and 2.6. 454 mean WLC. The six that can only mean UXLC are Genesis 16:2 and 17:20, Exodus 30:36, 2
 Kings 17:15, Song of Songs 4:16 and Ecclesiastes 9:18. In 13 doc-parts, what the Hebrew says is true of WLC up to
 version 4.20 and not of 4.22. Nine more cite a note that neither has, so they can only mean an older version.
-459 entries changed.
+459 entries changed. One of the 454, at Ezra 3:5, later proved to mean UXLC too, as “Codex's review”, below,
+says.
 
 The session then asked a fifth question on the same page, also with a recommendation. Ben answered it at 15:00
 New York time. His whole message:
@@ -757,7 +758,7 @@ what was new but not what to do, and they offered all of Exodus, most of which C
 Findings go to the session that has the batch, or to a fresh one, and a finding about a recurring pattern is
 applied everywhere with `fill`.
 
-Codex has reviewed the English four times, three times on 2026-12-24 and once on 2026-12-26:
+Codex has reviewed the English five times, three times on 2026-12-24 and twice on 2026-12-26:
 
 | What Codex reviewed | At commit |
 |---|---|
@@ -765,15 +766,30 @@ Codex has reviewed the English four times, three times on 2026-12-24 and once on
 | Genesis, Leviticus, 2 Samuel, 2 Kings, Ecclesiastes, Daniel, Ezra and 2 Chronicles | `2af83608` |
 | Numbers 20:19; Deuteronomy 1:3, 6:3, 9:3, 12:31, 14:24 and 31:7; Ezekiel 10:11; Nahum 1:3; Song of Songs 2:7, 4:3 and 8:2; 1 Chronicles 17:20 | `2af83608` |
 | All that was new on 2026-12-26: 199 entries in 35 books, and seven hovers. Also the 44 rows of the README's “Settled in Phase 4”, each in all of the English | `8fa68533` |
+| The 459 entries, in all 24 files, that decisions 63-1 to 63-3 changed at `43d9ccd6`, with their 22 version brackets and three hovers | `80107e3d` |
 
-Of those 199 entries, 191 are the ones that `6cce8204` changed. The other eight are at Exodus 6:6, 8:21, 36:2
+Of the 199 entries, 191 are the ones that `6cce8204` changed. The other eight are at Exodus 6:6, 8:21, 36:2
 and 38:12, Deuteronomy 9:3, Ecclesiastes 2:1 and 4:8, and 2 Chronicles 35:9. The one finding was at Daniel
 3:18, which has “in agreement with” for `בהתאם ל`, where the README has “in keeping with”. That English stays,
 because the doc-note quotes WLC's note q, whose English is “In doing this we agree with L against BHS”
 (`in/mam-ws-intro/westminster-typing.mediawiki`). The README's row now says so.
 
-Decisions 63-1 to 63-3 then changed 459 entries, in all 24 files, at `43d9ccd6`. Ben was given a prompt for
-those the same day. Whoever judges Codex's findings on them adds that review to the table.
+Of the 459 entries, the one finding was at Ezra 3:5, and the English there has been corrected. The doc-part says
+that the transcription ran two words together in earlier versions, and that a note there now points this out. WLC
+has no such note in any version from 4.12 to 4.22, and UXLC has had one since its release of 2024-04-01, so the
+English now says “UXLC”. Codex would have kept “WLC” for the earlier versions, but the newest WLC has the two
+words run together as well. No other doc-part has this fault: all 462 were looked up in WLC 4.12, 4.14, 4.16,
+4.18, 4.20 and 4.22, and in UXLC 1.0 and 2.6.
+
+Codex reported these too, and none of them needs a change to the English:
+
+- **Deuteronomy 28:11** has “WLC’s note of a change” with no version in brackets. That note is most likely the
+  word's row in WLC's list of its changes from 4.12 to 4.14 (`in/mam-ws-intro/westminster-typing.mediawiki`),
+  since no version from 4.14 on has a note on the word.
+- **Deuteronomy 31:25** has a doc-part that is true of WLC only up to version 4.14. The next doc-part says that
+  version 4.16 has the correction.
+- **Ecclesiastes 6:2, Esther 6:11 and Daniel 4:16** have slips in the Hebrew. MAM-basics#430 already had them, as
+  its items 23, 27 and 34.
 
 ## Size and cost
 
