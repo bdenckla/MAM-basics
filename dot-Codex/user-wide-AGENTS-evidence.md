@@ -150,6 +150,14 @@ contents it is my responsibility to synthesize with later reports." He approved 
 paragraph on complete reports the same day, as the last of session 64's four decisions: "I concur
 with all 4 of your recommendations."
 
+Ben, 2026-12-26, to a session that had said it could be archived while its findings about WLC stood
+only on its results page: "where are these recorded? Just buried in this results page? This session
+is not archived while pending issues like this are buried in its results page. Unlike a GitHub issue,
+who would ever return here unless "asking for trouble" with wide-ranging searches like "look for
+pending issues in archived sessions, i.e. session that shouldn't have been archived"?" On 2026-12-27
+he approved the body's paragraph on findings, as decision 63-8: "Follow all your recommendations in
+the decision document."
+
 ## Questions go on a decision page
 
 > Ben, 2026-11-11: "The ergonomics of this workflow are terrible; I've been complaining about it

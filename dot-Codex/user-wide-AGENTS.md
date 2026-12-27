@@ -391,6 +391,11 @@ Ben's active commander, which is never archived, gives no archive status of its 
 and 2026-12-01): which checkout it holds or has released, a push's range or permission, commit
 hashes, and what it told a coordinating session.
 
+A finding that still needs someone to act, such as a mistake to report or a check to make later, also
+keeps the session open until a place that later sessions work from holds it: a GitHub issue, or the
+list of pending work in a tracked document. A results page, a chat report and a notes folder outside
+the repositories do not count (Ben, 2026-12-26).
+
 ## Questions go on a decision page
 
 Put every decision Ben must make on a decision page before asking him about it (Ben, 2026-11-11
