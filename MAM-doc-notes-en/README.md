@@ -198,8 +198,9 @@ transcriber”, and `הקלדה`, “the transcription”. The English names it 
 
 1. **Both words are “WLC”,** with a version where the Hebrew gives one: “WLC 4.14”.
 2. **Write “UXLC” where only UXLC can be meant.** UXLC, the edition at tanach.us, began from WLC 4.20. Since
-   then it has corrected words and added notes. `in/wlc420/` and `in/wlc422/` have WLC, and `in/UXLC-39/` has
-   UXLC as it is now.
+   then it has corrected words and added notes. `in/` has six versions of WLC, from `in/wlc412/` to `in/wlc422/`,
+   and `in/UXLC-39/` has UXLC as it is now. MAM used tanach.us's copies of WLC, which are not always the same as
+   WLC's own files. At Genesis 5:29, tanach.us's copies of 4.12 to 4.18 lack an accent that WLC's own files have.
 3. **WLC may itself correct, remark and decide:** “WLC corrected it without remarking on it”.
 4. **Add a version that the Hebrew leaves out,** in square brackets, if what the doc-part says is not true of
    the newest WLC: “WLC [up to version 4.20]”. Where neither WLC 4.20 nor 4.22 has the note that a doc-part
