@@ -221,6 +221,13 @@ _EXCLUDE_DIR_PREFIXES = (
     "in/UXLC-39/",
     "in/UXLC-misc/",
     "in/Tanach-26.0--UXLC-1.0--2020-04-01/",
+    # WLC's own files, byte for byte. 4.12 to 4.18 were added 2026-12-26, when they held
+    # no decomposed cluster: excluded on the principle, as 4.20 and 4.22 are, not to hide
+    # a finding.
+    "in/wlc412/",
+    "in/wlc414/",
+    "in/wlc416/",
+    "in/wlc418/",
     "in/wlc420/",
     "in/wlc422/",
     "gh-pages/",
