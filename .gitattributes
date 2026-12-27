@@ -69,6 +69,10 @@ in/mam-intro-edition/hebrew-followed/*.mediawiki whitespace=-blank-at-eol
 # only in its deliberate corrections.
 uxlc/in/UXLC-misc-fixed/*.xml whitespace=-blank-at-eol,-space-before-tab
 
+# The release notes of WLC 4.18 are the Groves Center's own file, kept byte for byte
+# (in/wlc418/_provenance.md). One of their lines ends in a space.
+in/wlc418/WLC_ReleaseNotes418.html whitespace=-blank-at-eol
+
 # The changes tab of MAM's old Google Sheet, captured byte for byte on 2026-11-19 for the
 # change-log credits; in/mam-go-changes-tab/manifest.json records its SHA-256. Its rows end in
 # CRLF, but its first cell, the freeze banner, holds a bare LF, which the *.csv rule above

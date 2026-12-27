@@ -7,11 +7,28 @@ and 4.18, which are in `in/wlc412/`, `in/wlc414/` and `in/wlc418/`. It was put h
 day, byte for byte.
 
 It has 3,464,100 bytes, and its MD5 checksum is a94188e13fc30b188bb49ac8c24f2946. Both are as
-WLC's own release notes for 4.16 give them, in `in/wlc420/Old_WLC_ReleaseNotes416.html`.
+WLC's own release notes for 4.16 give them, in `WLC_ReleaseNotes416.html`, beside it.
 
 It is not the same as tanach.us's copy of WLC 4.16. At Genesis 5:29 that copy has a telisha
 gedolah alone, by the lists in `in/mam-ws-intro/westminster-typing.mediawiki`, where this file
 has a gershayim as well.
 
-No program reads this file. It is here for checking what MAM's doc-notes say about WLC, as
-`MAM-doc-notes-en/README.md` says in “WLC and UXLC”.
+`WLC_Manual416.pdf` and `WLC_ReleaseNotes416.html` are the Groves Center's manual and release
+notes for 4.16. Ben saved them on 2026-12-27, with those of 4.18, from the correspondence that
+brought the data files, and they were put here the same day, byte for byte. Who sent them, and
+when, is not recorded here.
+
+The manual is dated 30 April 2012, as the release is. But its PDF was made on 2016-06-09, by
+its own metadata, so it is not the PDF that came out with 4.16, which the release notes call
+`WLCmanual416.pdf`. Nothing here shows whether its text has changed since 2012. Its chart says
+what each of WLC's notes means, and which notes only older versions have. One of its counts is
+out of date: it has “nearly five dozen” places with note Q, but 4.14 has 54 and 4.16 has 101.
+
+The same release notes are in `in/wlc420/` and in `in/wlc422/`, as
+`Old_WLC_ReleaseNotes416.html`, for users who came to 4.20 or 4.22 from an older version. Each
+of those two copies has a note at the top that says so, and leaves out the lines that name the
+executive editor. The rest of the text is the same, word for word.
+
+No program reads these files. The data file is here for checking what MAM's doc-notes say about
+WLC, as `MAM-doc-notes-en/README.md` says in “WLC and UXLC”. The manual and the release notes
+are its documentation.
