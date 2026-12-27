@@ -38,7 +38,8 @@ what each of WLC's notes means.
 The same release notes are in `in/wlc420/` and in `in/wlc422/`, as
 `Old_WLC_ReleaseNotes418.html`, for users who came to 4.20 or 4.22 from an older version. Each
 of those two copies has a note at the top that says so, and leaves out the lines that name the
-executive editor. The rest of the text is the same, word for word.
+executive editor. The rest of the text is the same, word for word, so do not rely on those
+copies for changes either.
 
 No program reads these files. The data file is here for checking what MAM's doc-notes say about
 WLC, as `MAM-doc-notes-en/README.md` says in “WLC and UXLC”. The manual and the release notes
