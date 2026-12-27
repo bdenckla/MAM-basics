@@ -36,7 +36,7 @@
         {"cv": "2:22", "he": "=ל,ש1,ק-מ,ב1 ובדפוסים (בשווא) וכן דותן וברויאר ומג״ה", "en": "MAM = {ל}, {ש1}, {ק-מ}, {ב1} and the printed tradition (with a $shewa), and so Dotan, Breuer and {מג״ה}"},
         {"cv": "2:22", "he": "הקלדה=שֶׁה֥וּא (בסגול בטעות)", "en": "WLC = שֶׁה֥וּא (with a $segol, by mistake)"},
         {"cv": "2:23", "he": "=ל ובדפוסים", "en": "MAM = {ל} and the printed tradition"},
-        {"cv": "2:23", "he": "לפי המקליד עד גירסה 4.18 ל=לִבּ֑ו (חסרה נקודת חולם), אבל בכתי״ל רואים את החולם בבירור מעל הוי״ו קצת לימין, וכן דעתו של דותן.", "en": "According to WLC, up to version 4.18, {ל} = לִבּ֑ו (the $xolam dot is missing), but in {כתי״ל} the $xolam is clearly visible above the {h:ו}, a little to the right, and so in the opinion of Dotan."},
+        {"cv": "2:23", "he": "לפי המקליד עד גירסה 4.18 ל=לִבּ֑ו (חסרה נקודת חולם), אבל בכתי״ל רואים את החולם בבירור מעל הוי״ו קצת לימין, וכן דעתו של דותן.", "en": "According to WLC, [from version 4.12] up to version 4.18, {ל} = לִבּ֑ו (the $xolam dot is missing), but in {כתי״ל} the $xolam is clearly visible above the {h:ו}, a little to the right, and so in the opinion of Dotan."},
         {"cv": "2:26", "he": "=ש1,ק-מ ובדפוסים (כתיב חסר וי״ו)", "en": "MAM = {ש1}, {ק-מ} and the printed tradition (defective spelling, without a {h:ו})"},
         {"cv": "2:26", "he": "ל=לֶאֱס֣וֹף (כתיב מלא וי״ו)", "en": "{ל} = לֶאֱס֣וֹף (full spelling, with a {h:ו})"},
         {"cv": "3:10", "he": "=ק-מ ובדפוסים וקורן (בקמץ) וכן ברויאר ומג״ה", "en": "MAM = {ק-מ}, the printed tradition and Koren (with a $qamats), and so Breuer and {מג״ה}"},

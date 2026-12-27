@@ -204,7 +204,9 @@ transcriber”, and `הקלדה`, “the transcription”. The English names it 
 3. **WLC may itself correct, remark and decide:** “WLC corrected it without remarking on it”.
 4. **Add a version that the Hebrew leaves out,** in square brackets, if what the doc-part says is not true of
    the newest WLC: “WLC [up to version 4.20]”. Where a doc-part cites a note that WLC has since dropped, name the
-   last version that has the note: “WLC’s note [up to version 4.14]”.
+   last version that has the note: “WLC’s note [up to version 4.14]”. If the doc-part is not true of 4.10 either,
+   name the first version as well: “[from version 4.12] up to version 4.18”. tanach.us's list of the changes from
+   4.10 to 4.12 shows that, in `in/mam-ws-intro/westminster-typing.mediawiki`.
 
 ## Settled English
 

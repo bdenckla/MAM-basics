@@ -748,6 +748,17 @@ Daniel 11:12; and 4.18 at Exodus 4:18. The other two are Exodus 20:3 and Obadiah
 Four more doc-parts are true only of older versions, and now say so: Genesis 48:19 and Song of Songs 5:2 and 5:11
 have “[up to version 4.14]”, and Zephaniah 3:17 has “[up to version 4.18]”.
 
+**One range gets its first version too.** The doc-part at Ecclesiastes 2:23 says that the word lacks its ḥolam dot
+in WLC “up to version 4.18”. The six versions bear that out: 4.12 to 4.18 lack the dot, and 4.20 and 4.22 have it.
+But 4.10 had the dot as well, by tanach.us's list of the changes from 4.10 to 4.12. So since 2026-12-27 the English
+has “[from version 4.12] up to version 4.18”. The Hebrew needs no correction, since the version that it names is
+right.
+
+For a note that WLC has since dropped, the English gives only the last version with the note. Nothing in MAM-basics
+shows whether 4.10 had the note too, since tanach.us's lists leave out a change of a note alone: the list from 4.12
+to 4.14 has all 67 places where the words of WLC's own files differ, and none of the 184 where only the notes
+differ.
+
 **Two doc-parts are about versions that MAM-basics does not have.** Numbers 30:2 says that WLC left out the silluq
 “in the first versions”, and Esther 6:11 that WLC had a tevir “in earlier versions”. All six versions have the
 silluq, and none has the tevir. Neither word is in the list of the changes from 4.10 to 4.12, so both doc-parts are
@@ -817,7 +828,7 @@ what was new but not what to do, and they offered all of Exodus, most of which C
 Findings go to the session that has the batch, or to a fresh one, and a finding about a recurring pattern is
 applied everywhere with `fill`.
 
-Codex has reviewed the English five times, three times on 2026-12-24 and twice on 2026-12-26:
+Codex has reviewed the English six times: three times on 2026-12-24, twice on 2026-12-26 and once on 2026-12-27:
 
 | What Codex reviewed | At commit |
 |---|---|
@@ -826,6 +837,7 @@ Codex has reviewed the English five times, three times on 2026-12-24 and twice o
 | Numbers 20:19; Deuteronomy 1:3, 6:3, 9:3, 12:31, 14:24 and 31:7; Ezekiel 10:11; Nahum 1:3; Song of Songs 2:7, 4:3 and 8:2; 1 Chronicles 17:20 | `2af83608` |
 | All that was new on 2026-12-26: 199 entries in 35 books, and seven hovers. Also the 44 rows of the README's “Settled in Phase 4”, each in all of the English | `8fa68533` |
 | The 459 entries, in all 24 files, that decisions 63-1 to 63-3 changed at `43d9ccd6`, with their 22 version brackets and three hovers | `80107e3d` |
+| The 24 entries that changed after `80107e3d`. Also the 45 doc-parts that “What the doc-notes say about WLC”, above, calls right, ten of them among the 24 | `e697be46` |
 
 Of the 199 entries, 191 are the ones that `6cce8204` changed. The other eight are at Exodus 6:6, 8:21, 36:2
 and 38:12, Deuteronomy 9:3, Ecclesiastes 2:1 and 4:8, and 2 Chronicles 35:9. The one finding was at Daniel
@@ -843,12 +855,21 @@ words run together as well. No other doc-part has this fault: all 462 were looke
 Codex reported these too, and none of them needs a change to the English:
 
 - **Deuteronomy 28:11** has “WLC’s note of a change” with no version in brackets. That note is most likely the
-  word's row in WLC's list of its changes from 4.12 to 4.14 (`in/mam-ws-intro/westminster-typing.mediawiki`),
+  word's row in tanach.us's list of the changes from 4.12 to 4.14 (`in/mam-ws-intro/westminster-typing.mediawiki`),
   since no version from 4.14 on has a note on the word.
 - **Deuteronomy 31:25** has a doc-part that is true of WLC only up to version 4.14. The next doc-part says that
   version 4.16 has the correction.
 - **Ecclesiastes 6:2, Esther 6:11 and Daniel 4:16** have slips in the Hebrew. MAM-basics#430 already had them, as
   its items 23, 27 and 34.
+
+Of the 24 entries and the 45 doc-parts, the one finding was at Genesis 5:29, and the English there has been
+corrected. The third doc-part had “tanach.us’s copy of WLC, up to version 4.18”. But tanach.us's copy of 4.10 has
+both accents, so the English now has “tanach.us’s copies of WLC versions 4.12 to 4.18”.
+
+A session then looked for the same fault in all 474 entries about WLC or UXLC: a range that names only its last
+version, though an older version has something else. The session compared each entry's word with the six versions of
+WLC and with tanach.us's three lists of changes, which run from 4.10 to 4.16. One more entry had the fault, at
+Ecclesiastes 2:23. That entry has been corrected too, as “What the doc-notes say about WLC”, above, says.
 
 ## Size and cost
 
