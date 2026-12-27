@@ -103,7 +103,7 @@ answered all of them at 19:52 New York time. His whole message:
 | 54-4 | May Exodus have its page now, with that one doc-part in Hebrew and marked? | **4A.** Yes, and the edition's index loses its list of unfinished books. This departs from 347-3 | 4B, no: Exodus's page waits for Avi's answer |
 | 54-5 | May a fresh session finish Phase 4? | **5A.** Yes | 5B, no: the session that began the phase goes on |
 
-## Decisions of 2026-12-26
+## Decisions of 2026-12-26 and 2026-12-27
 
 Ben asked that morning for a new look at the English of המקליד, “the transcriber”, and הקלדה, “the
 transcription”. [english-translation-decisions.md](english-translation-decisions.md) has his words and the
@@ -134,6 +134,19 @@ New York time. His whole message:
 | Number | Question | Answer | Choices not taken |
 |---|---|---|---|
 | 63-5 | Should every session that translates a doc-note write “WLC”? | **5A.** Yes: the `hebrew-prose` skill has the rule, in `references/terminology.md`, “MAM's המקליד and הקלדה are "WLC" or "UXLC"” | 5B, no: the rule stays with the doc-notes |
+
+That evening the page had two more questions, each with a recommendation. Ben answered both on 2026-12-27, at
+10:50 New York time, in these words:
+
+> Follow all your recommendations in the decision document.
+
+| Number | Question | Answer | Choices not taken |
+|---|---|---|---|
+| 63-6 | Shall the mistakes in 14 verses go to Avi in the open issues, or shall Ben's bot correct them? | **6C.** The bot makes the seven corrections that are certain. The other seven verses go to Avi, as six new items in MAM-basics#425 and #426 | 6A, all 14 go to Avi; 6B, the bot corrects all 14, after Ben has chosen the words for the seven that need a judgment |
+| 63-8 | Shall the common instructions say when a finding keeps a session open? | **8A.** Yes: they have a paragraph on it, in “Final messages begin with one H1 report heading” | 8B, no: each session judges for itself |
+
+“What the doc-notes say about WLC”, below, says what became of the 14 verses. Question 63-7, whether to fetch
+public copies of older versions of WLC, fell away when the versions themselves came.
 
 ## The work, measured
 
@@ -528,16 +541,16 @@ MAM-basics#418, which Ben assigned to Avi on 2026-12-24. Avi settled five of the
 [waiting-on-wikisource-refresh.md](waiting-on-wikisource-refresh.md) says how each refresh marks what is
 done in them.
 
-The comparison turned up four slips that none of these issues has. Ben's bot corrected the first on
+The comparison turned up four slips that none of these issues had. Ben's bot corrected the first on
 Wikisource on 2026-12-24, by decision 53-1: Lamentations 4:16 had `ש1=כתיב`, and now has `ש1-כתיב`. The
 English has it so already, with a hover that can go once the next refresh brings the correction in.
 
-The other three wait on Ben, and Avi has not been told of them, since MAM-basics#418 was long already. Ben
-decides whether his bot corrects them on Wikisource, or whether they go into one of the smaller issues. The
-English has the first two of the three right, with a hover that says what the Hebrew has:
+Ben decided on the other three on 2026-12-27 (63-6). His bot corrected the first two on Wikisource that day,
+and the English has both right already, with hovers that can go in the same way. The third is for Avi, as item
+12 of MAM-basics#426:
 
-- Daniel 3:24 has `(כתיב ה״א)`, on ל!, of a quoted word that ends in אל״ף.
-- 2 Kings 20:11 has `(מרכא ותביר)`. MAM's words have a תביר and then a מרכא.
+- Daniel 3:24 had `(כתיב ה״א)`, on ל!, of a quoted word that ends in אל״ף. It now has `(כתיב אל״ף)`.
+- 2 Kings 20:11 had `(מרכא ותביר)`. MAM's words have a תביר and then a מרכא, and the doc-note now says so.
 - 2 Kings 17:24 says that the תלישא is on the כ״ף, and the word that it quotes there has it on the וי״ו.
 
 It also bore out a guess of MAM-basics#418. The third name at Deuteronomy 9:3, where the Hebrew has דותן a
@@ -687,12 +700,29 @@ a hover that says what the Hebrew has (347-4):
 | Obadiah 1:18 | WLC's note on the word is not understood | No version has a note on it |
 | Zephaniah 3:10 | WLC 4.14 has a note on the word | 4.12 and 4.14 have none. The note came with 4.16 |
 
-By the end of that day Avi had not been told of these twelve, or of the three slips that “What Phase 3 did”,
-above, leaves to Ben: 2 Kings 17:24 and 20:11, and Daniel 3:24. Ben has one decision to make about all of them,
-63-6: which ones his bot corrects on Wikisource, and which go to Avi in MAM-basics#425, #426 and #427, which have
-the doc-notes' other mistakes.
+**What became of them (63-6).** The twelve are in 11 verses. Ben decided on them together with the last three
+slips of “What Phase 3 did”, above, at 2 Kings 17:24 and 20:11 and Daniel 3:24. That makes 14 verses:
 
-**The other 12 of the 14 are right:**
+- **His bot corrected seven** on Wikisource on 2026-12-27: Genesis 40:1 and 46:19, Numbers 15:38 and 32:20, 2 Kings
+  20:11, Zephaniah 3:10 and Daniel 3:24. [ws_bot_edit_history.md](../py/ws/ws_bot_edit_history.md) has the runs.
+- **Seven need Avi's judgment,** and are new items of two open issues. Items 15 to 17 of MAM-basics#425 are
+  Genesis 5:29, Exodus 20:3, and Leviticus 11:42 with Numbers 27:5. Items 11 to 13 of MAM-basics#426 are 2 Kings
+  17:13, 2 Kings 17:24 and Obadiah 1:18. Until Avi answers, the English of 2 Kings 17:24 says what the Hebrew says.
+
+Item 15 of MAM-basics#425 also suggests words for the third doc-part of Genesis 5:29, in case Avi would rather
+keep it than delete it. They follow a pattern that Ben gave on 2026-12-27: “WLC 4.xx has Y (although tanach.us
+version Z has W, due to an error in its conversion of WLC 4.xx)”. Three facts show that error:
+
+1. WLC writes a gershayim that stands before the first letter with a code of its own, 12. Its list of codes,
+   `in/wlc420/supplmt.wts`, has had that code since 7 April 2009, and the file of WLC 4.12 is dated 1 October 2009.
+2. All six versions have the code at two words, Genesis 5:29 and Zephaniah 2:15, and nowhere else.
+3. tanach.us's copy of 4.18 has the telisha gedolah alone at both words. UXLC 1.0, which began from WLC 4.20, has
+   both accents at both. tanach.us's copy of 4.10 had both at Genesis 5:29.
+
+Of the five doc-parts that named version 4.12, four were wrong, and name 4.14 on Wikisource now. The fifth, at
+Genesis 6:16, is right.
+
+**Of the 14 doc-parts that could not be checked before, the other 12 are right:**
 
 | Doc-parts | The six versions |
 |---|---|
@@ -736,6 +766,7 @@ skill then revises their English:
 | Verses | What changed |
 |---|---|
 | Deuteronomy 14:21, 2 Kings 17:13, Lamentations 4:16, 2 Chronicles 35:9 | Ben's bot corrected a slip in each, and two in the one doc-part of 2 Kings 17:13. Where the English has a hover for a slip, the hover goes |
+| Genesis 40:1 and 46:19, Numbers 15:38 and 32:20, 2 Kings 20:11, Zephaniah 3:10, Daniel 3:24 | Ben's bot corrected a slip in each on 2026-12-27 (63-6), so their hovers go |
 | Genesis 43:28, Exodus 8:21, Leviticus 27:28 | Avi corrected the slips of MAM-basics#416, so their hovers go. At Leviticus 27:28 there are two such doc-parts, and both also name more manuscripts now |
 | Genesis 41:50, Exodus 20:3 and 21:35, Leviticus 16:21 | Avi edited them on 2026-12-25. The new Hebrew names the Heidenheim edition, the Letteris edition and `א-צילום`, which the shared tables have already |
 

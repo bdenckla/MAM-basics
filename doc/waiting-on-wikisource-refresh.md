@@ -43,9 +43,10 @@ does not read this list.
 ### At every refresh: mark what is done in the doc-note issues, #423 to #430
 
 - **Due:** at every refresh, until all eight issues are closed. Then delete this item.
-- **What the issues are:** 180 changes to doc-notes and 10 questions about them, for Avi Kadish, each
+- **What the issues are:** 186 changes to doc-notes and 10 questions about them, for Avi Kadish, each
   with a number and a checkbox. The eight took the place of #418 on 2026-12-26, by Ben's decision 56-3
-  that day: “follow all of your recommendations in the decision document”.
+  that day: “follow all of your recommendations in the decision document”. Six of the changes joined
+  #425 and #426 on 2026-12-27, by his decision 63-6.
 - **Work:**
   1. Read the issues that are still open, with their comments. Compare an item with its doc-note in
      the refreshed mirror if the refresh changed that doc-note, or if the item is ticked but has no
