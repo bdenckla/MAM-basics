@@ -668,36 +668,64 @@ has the answer does this:
 
 ### What the doc-notes say about WLC
 
-The look at המקליד and הקלדה on 2026-12-26 turned up seven doc-parts that are wrong about WLC. The English has
-each of them right, with a hover that says what the Hebrew has (347-4):
+WLC 4.12, 4.14, 4.16 and 4.18 came on 2026-12-26 and are in `in/wlc412/`, `in/wlc414/`, `in/wlc416/` and
+`in/wlc418/`. Until then MAM-basics had only 4.20 and 4.22, and 14 doc-parts could not be checked. A session then
+looked up each of the 14 in all six versions, and each of the 41 doc-parts that cite 4.12, 4.14, 4.16 or 4.18. Two
+doc-parts, at Genesis 48:19 and Ecclesiastes 2:1, are in both groups, so there were 53.
 
-| Verses | The Hebrew says | WLC |
+**Twelve doc-parts are wrong about WLC,** four of them in neither group. The English has each of them right, with
+a hover that says what the Hebrew has (347-4):
+
+| Doc-parts | The Hebrew says | WLC |
 |---|---|---|
-| Genesis 40:1 and 46:19, Numbers 15:38 and 32:20 | WLC has the word so from version 4.12 | From version 4.14. WLC's list of its changes from 4.12 to 4.14 has all four |
-| Zephaniah 3:10 | WLC 4.14 has a note on the word | The note came with version 4.16, by WLC's list of its changes from 4.14 to 4.16 |
-| Leviticus 11:42, Numbers 27:5 | WLC did not note the large letter | WLC 4.20 and 4.22 have note 5 at both, “Large letter(s)” |
+| Genesis 5:29, the first and the third | WLC has both accents since version 4.20. Before that it has the telisha gedolah alone | All six versions have both. Only tanach.us's copies of 4.12 to 4.18 have the telisha gedolah alone |
+| Genesis 40:1; Numbers 15:38 and 32:20 | WLC has the gaʿya from version 4.12 | It has the gaʿya from 4.14. 4.12 has a merkha |
+| Genesis 46:19 | WLC has the gaʿya from version 4.12 | It has the gaʿya from 4.14. 4.12 has neither gaʿya nor merkha |
+| Exodus 20:3 | WLC has a note on the word | No version has one on it. Each has one on the second word after it |
+| Leviticus 11:42; Numbers 27:5 | WLC did not note the large letter | All six versions have note 5, “Large letter(s)” |
+| 2 Kings 17:13, the third | Up to version 4.16 the word has a telisha gedolah and then a geresh | In 4.12, 4.14 and 4.16 it has a geresh muqdam and then a telisha qetannah. What the doc-part says of 4.18 is right. The first doc-part had the word with the accents of 4.16 until Ben's bot corrected it (55-1), so the two may have been exchanged |
+| Obadiah 1:18 | WLC's note on the word is not understood | No version has a note on it |
+| Zephaniah 3:10 | WLC 4.14 has a note on the word | 4.12 and 4.14 have none. The note came with 4.16 |
 
-The lists are in `in/mam-ws-intro/westminster-typing.mediawiki`. Avi has not been told of these seven, or of
-the three slips that “What Phase 3 did”, above, leaves to Ben: 2 Kings 17:24 and 20:11, and Daniel 3:24. Ben
-was asked that day whether all ten go into MAM-basics#425, #426 and #427, which have the doc-notes' other
-mistakes.
+By the end of that day Avi had not been told of these twelve, or of the three slips that “What Phase 3 did”,
+above, leaves to Ben: 2 Kings 17:24 and 20:11, and Daniel 3:24. Ben has one decision to make about all of them,
+63-6: which ones his bot corrects on Wikisource, and which go to Avi in MAM-basics#425, #426 and #427, which have
+the doc-notes' other mistakes.
 
-Fourteen more doc-parts can be checked only against an older WLC. MAM-basics has versions 4.20 and 4.22, and
-none of 4.12 to 4.18:
+**The other 12 of the 14 are right:**
 
-| Verses | What is open |
+| Doc-parts | The six versions |
 |---|---|
-| Genesis 31:52; Exodus 14:5 and 20:3; 2 Kings 17:30; Obadiah 1:18; Psalms 21:14 and 25:3; Daniel 11:12 | Which version has the note that the doc-part cites. Neither 4.20 nor 4.22 has it. Chapter 3 of MAM's introduction takes Exodus 14:5 as its example, and says that the note is in UXLC, which has none there now |
-| Genesis 48:19 | Whether 4.16 has a note on the pointing |
-| Psalms 18:7 | Whether 4.14 or 4.16 has the ḥataf. 4.20 and 4.22 do not, and UXLC 2.6 does |
-| Zephaniah 3:17 | Whether 4.14 lacks a note. 4.20 and 4.22 have one, and UXLC 2.6 has none |
-| Song of Songs 5:2 and 5:11 | Whether 4.14 or 4.16 has a note at the second verse alone. 4.18, 4.20 and 4.22 have one at both |
-| Ecclesiastes 2:1 | Whether the note that the doc-part cites is gone from 4.18 |
+| Genesis 31:52 | Note 1 in 4.12 and 4.14 |
+| Genesis 48:19 | Note 1 in 4.12 and 4.14. From 4.16 on, the gaʿya and no note |
+| Exodus 14:5 | Note 3 in 4.12 alone |
+| 2 Kings 17:30; Psalms 21:14 and 25:3; Daniel 11:12 | Note 3 in 4.12 and 4.14 |
+| Psalms 18:7 | No ḥataf in any of them, so the doc-part means UXLC, as the English says |
+| Zephaniah 3:17 | No note up to 4.18. Note U from 4.20 on |
+| Song of Songs 5:2 | No note in 4.12 and 4.14. Note U from 4.16 on |
+| Song of Songs 5:11 | Note 1 in 4.12 and 4.14. Note U from 4.16 on |
+| Ecclesiastes 2:1 | Note 1 in 4.12 and 4.14. None from 4.16 on |
 
-What the doc-notes say of 4.18 at 2 Kings 17:13, Ecclesiastes 2:23, Ezra 3:11 and Ezra 4:12 is right. The study
-in `in/morphhb-corrections-2026-11-13/` compared the whole text of 4.18 with that of 4.20, and its
-`out/40-text-compare-summary.txt` lists the 16 places where the two differ. The note that Exodus 4:18 cites was
-in 4.18: by tanach.us's list of the changes from 4.18 to 4.20, 4.20 dropped it.
+**The other 35 of the 41 are right:** Genesis 6:16, 14:17 and 48:19; Exodus 35:20; Leviticus 10:17 and 20:27;
+Deuteronomy 31:25; 2 Kings 17:24 and 18:27; Obadiah 1:1 and 1:8; Micah 1:15 and 5:7; Haggai 1:10; Zechariah 1:4,
+1:10 and 6:12; Psalms 21:2; Ecclesiastes 2:1 and 2:23; Daniel 2:29, 2:31, 2:37, 2:38, 3:18, 4:22 (two), 4:29 and
+6:1; Ezra 3:11, 4:11, 4:12 (two) and 10:44; Nehemiah 5:7. Genesis 6:16 dates its change to 4.12, and tanach.us's
+list of the changes from 4.10 to 4.12 has it (`in/mam-ws-intro/westminster-typing.mediawiki`).
+
+**The versions that the English adds (63-3).** Nine doc-parts had “[in a version before 4.20]”. Seven now name the
+last version that has the note: 4.12 at Exodus 14:5; 4.14 at Genesis 31:52, 2 Kings 17:30, Psalms 21:14 and 25:3 and
+Daniel 11:12; and 4.18 at Exodus 4:18. The other two are Exodus 20:3 and Obadiah 1:18, where no version has a note.
+Four more doc-parts are true only of older versions, and now say so: Genesis 48:19 and Song of Songs 5:2 and 5:11
+have “[up to version 4.14]”, and Zephaniah 3:17 has “[up to version 4.18]”.
+
+**Two doc-parts are about versions that MAM-basics does not have.** Numbers 30:2 says that WLC left out the silluq
+“in the first versions”, and Esther 6:11 that WLC had a tevir “in earlier versions”. All six versions have the
+silluq, and none has the tevir. Neither word is in the list of the changes from 4.10 to 4.12, so both doc-parts are
+about versions before 4.10. Their English stays as it is.
+
+Chapter 3 of MAM's introduction takes the doc-note at Exodus 14:5 as its example, and says that UXLC had already
+remarked on the word. Of the six versions only 4.12 has a note there, and UXLC 1.0 and 2.6 have none. That sentence
+is a matter for the audit of the introduction, in `doc/intro-doc-audit/`.
 
 ### The next refresh from Hebrew Wikisource
 
