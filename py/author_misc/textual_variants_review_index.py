@@ -8,8 +8,20 @@ https://docs.google.com/document/d/1arLD39IEJwpfbftTMc3yExTdutDIhy6tBmha3ydFLIg/
 A throwaway converter generated this module from the document's zip export of
 2026-12-28, so no prose and no Hebrew was retyped. The export's words agreed with the
 published copy's word for word, except that the published copy still had a first line,
-"Ben Denckla", that the document no longer has. The prose is verbatim, the document's
-own slips included.
+"Ben Denckla", that the document no longer has.
+
+THE WORDS ARE THE DOCUMENT'S, except where Ben's decisions 80-1 to 80-4 of the same day
+changed them. The document has none of these changes:
+
+* fourteen slips are corrected: four in the section on Paratext's Tanakh, three in
+  §1 c2, three in §2 c7, one each in §5 c22 and the Conclusion, and the Hebrew of the
+  headings of §3 c15 and §4 c18.
+* in §3 c14, the erasure turns a bet into a kaf, where the document has the two letters
+  the other way round.
+* the names of vowels, letters and signs have the site's spellings: ḥataf, male, maqaf,
+  shuruq and vav. The names in quotations from the article keep the article's spellings.
+  So does the phrase in §5 c22 that spells out what the article means by "shûreq": the
+  article, too, writes "the letter waw".
 
 THE HEADINGS ARE A LEVEL LOWER. The document's title is the h1, so its headings of the
 first and second level are h2 and h3.
@@ -39,8 +51,8 @@ an English sentence is. Its 33 combining marks of Latin letters, such as the dot
 
 THE REST IS HOUSE STYLE, not rewording:
 
-* the $ keys that dollar_sub requires, each of which renders the document's own
-  spelling. An italic name with no such key is urwotm_common.romanized.
+* the $ keys that dollar_sub requires. Each renders the document's own spelling, apart
+  from the names above. An italic name with no such key is urwotm_common.romanized.
 * bold is author.emphasis, and the italic titles are author.book_title.
 * the headword of a documentation note, blue in the document, has the color that MAM
   with doc gives it, which a dark color scheme lightens.
@@ -350,7 +362,6 @@ _M = urwotm_common.romanized("m")
 _X = urwotm_common.romanized("X")
 _XASER = urwotm_common.romanized("ḥaser")
 _MAPPIQ = urwotm_common.romanized("mappiq")
-_XATEF_PATAX = urwotm_common.romanized("ḥatef pataḥ")
 _XOLEM = urwotm_common.romanized("ḥolem")
 _TET_WITH_DOT = urwotm_common.romanized("ṭet")
 _SHUREQ_WITH_CIRCUMFLEX = urwotm_common.romanized("shûreq")
@@ -359,7 +370,6 @@ _WAW = urwotm_common.romanized("waw")
 _TET = urwotm_common.romanized("tet")
 _SILLUQ = urwotm_common.romanized("silluq")
 _UM_UM = urwotm_common.romanized("um’ûm")
-_MAQQEF = urwotm_common.romanized("maqqef")
 
 _ABSENT_FROM_DA_AT_MIQRA = [
     "It is notable that this quirk is absent from ",
@@ -502,14 +512,14 @@ _PARATEXT_P01 = [
 ]
 _PARATEXT_P02 = [
     "Because I don’t know which Tanakh TV is referring to, I’ll just call it",
-    " “Paratext’s Tanakh.” Though TV notes that Paratext’s Tanakh is is based",
+    " “Paratext’s Tanakh.” Though TV notes that Paratext’s Tanakh is based",
     " on $BHS, this misleadingly suggests that Paratext’s Tanakh is a somewhat",
     " independent source, i.e. this misleadingly suggests that Paratext’s",
-    " Tanakh is an edition that, though based on $BHS, has independent set of",
+    " Tanakh is an edition that, though based on $BHS, has an independent set of",
     " editorial decisions, and therefore is worthy of independent",
     " (confirmatory) citation. I am almost sure that this is not the case. I",
     " am almost sure that Paratext’s Tanakh is simply an unedited version of",
-    " $WLC. $WLC is merely transcription of $BHS, not an edition derived from",
+    " $WLC. $WLC is merely a transcription of $BHS, not an edition derived from",
     " $BHS. While more recent versions of $WLC have started to incorporate",
     " some changes from $BHQ, and $WLC occasionally diverges from $BHS for",
     " other reasons (including by accident), I would still not consider any",
@@ -518,7 +528,7 @@ _PARATEXT_P02 = [
     " strictly speaking Paratext has no edition of Tanakh, independent of $BHS",
     " or otherwise. Rather, Paratext ",
     author.emphasis("provides"),
-    " several editions of Tanakh (all probably a version $WLC), and whichever",
+    " several editions of Tanakh (all probably a version of $WLC), and whichever",
     " one of those was used in TV (and used by LéxATI) should have been cited",
     " directly.",
 ]
@@ -568,11 +578,10 @@ _C02_P02 = [
 _C02_P03 = [
     "There is some visible evidence that the ",
     _XASER,
-    " form in verse 17 in μA was corrected from an original ",
-    urwotm_common.romanized("malei"),
-    " form. This evidence includes the abnormal width of the $hehe, some sort",
-    " of defect (possibly from erasure) in the middle of the $hehe, and what",
-    " appears to be the remains of an earlier, superceded ",
+    " form in verse 17 in μA was corrected from an original $malei form. This",
+    " evidence includes the abnormal width of the $hehe, some sort of defect",
+    " (possibly from erasure) in the middle of the $hehe, and what appears to",
+    " be the remains of an earlier, superseded ",
     _MAPPIQ,
     " in an earlier $hehe. But all this speculation is only tangentially",
     " relevant to the issue at hand.",
@@ -627,9 +636,9 @@ _C02_P05 = [
     ".)",
 ]
 _C02_SIGLA01 = [
-    ["ל1", "μL1", "Firkovitch B17"],
+    ["ל1", "μL1", "Firkovich B17"],
     ["ש", "μS5", "Sassoon 507"],
-    ["ש1", "μS1", "Sasoon 1053"],
+    ["ש1", "μS1", "Sassoon 1053"],
     ["ק3", "—", author.anchor_h("Cairo 18", _URL_CAIRO_18)],
     ["ל3", "—", "EVR-II-B-10"],
     ["ל9", "—", "EVR-II-B-59"],
@@ -696,37 +705,32 @@ _C06_MAM_NOTE01 = [
     ),
 ]
 _H_C07 = ["§2 c7: Gen 10:3 ", author.unpointed("אשכנז")]
-_C07_P01 = [
-    "I disagree with TV’s claim that μS5 has ",
-    _XATEF_PATAX,
-    " under $kaf. Here’s an image of this word (page 1, end of column 1):",
-]
-_C07_P02 = [
-    "Only one of the two dots (probably the lower of the two) of the $shewa in",
-    " question is clearly visible. No trace of any $patax-like mark is",
-    " visible. Thus the two most likely interpretations of the pointing of the",
-    " $kaf in question are either simple $shewa or $xiriq. A $xiriq seems",
-    " unlikely, from context. Thus we are left with simple $shewa as the most",
-    " likely pointing. I should add that in my view, the $patax under the $nun",
-    " is broken, but I suppose its first (right) part could be considered an",
-    " independent mark corresponding to part of a $patax part of a ",
-    _XATEF_PATAX,
-    " belonging to the $kaf. This seems far-fetched, but I thought I should at",
-    " least acknowledge it.",
-]
+_C07_P01 = (
+    "I disagree with TV’s claim that μS5 has $xataf_patax under $kaf. Here’s"
+    " an image of this word (page 1, end of column 1):"
+)
+_C07_P02 = (
+    "Only one of the two dots (probably the lower of the two) of the $shewa"
+    " in question is clearly visible. No trace of any $patax-like mark is"
+    " visible. Thus the two most likely interpretations of the pointing of"
+    " the $kaf in question are either simple $shewa or $xiriq. A $xiriq seems"
+    " unlikely, from context. Thus we are left with simple $shewa as the most"
+    " likely pointing. I should add that in my view, the $patax under the"
+    " $nun is broken, but I suppose its first (right) part could be"
+    " considered an independent mark corresponding to part of a $patax part"
+    " of a $xataf_patax belonging to the $kaf. This seems far-fetched, but I"
+    " thought I should at least acknowledge it."
+)
 _C07_P03 = [
     "$MAM brings not only μS5 (",
     author.unpointed("ש"),
     ") but also some other manuscripts in support of the simple $shewa. (Note",
     " that $MAM uses a simple $shewa with a ",
     urwotm_common.romanized("varika"),
-    " when that $shewa is a ",
-    urwotm_common.romanized("ḥatef shewa"),
-    " in one or more manuscripts of interest.) ",
+    " when that $shewa is a $xataf_shewa in one or more manuscripts of",
+    " interest.) ",
     _DA_AT_MIQRA,
-    " notes the ",
-    _XATEF_PATAX,
-    " of μL and notes the simple $shewa of μS5 (",
+    " notes the $xataf_patax of μL and notes the simple $shewa of μS5 (",
     author.unpointed("ש"),
     ") and the second Rabbinic Bible (BibRab",
     mb_html.sup("2"),
@@ -755,23 +759,18 @@ _C07_P04 = [
     urwotm_common.romanized("Ash"),
     author.emphasis(urwotm_common.romanized("ka")),
     urwotm_common.romanized("naz"),
-    ", depending on whether simple $shewa or ",
-    _XATEF_PATAX,
-    " is present, suggests that TV misunderstands (or disagrees with) other",
-    " nearby sections of Yeivin, such as ",
+    ", depending on whether simple $shewa or $xataf_patax is present,",
+    " suggests that TV misunderstands (or disagrees with) other nearby",
+    " sections of Yeivin, such as ",
     author.anchor_h("#387", _URL_YEIVIN_ITM_387),
-    " (page 281–82). By my understanding of Yeivin, these transliterations,",
-    " assuming as they are intended to be phonetic, create a false difference",
-    " between the simple $shewa and ",
-    _XATEF_PATAX,
-    " versions of this word. These two pointings differ only in that the ",
-    _XATEF_PATAX,
-    " pointing is more phonetically explicit than the simple $shewa pointing.",
-    " In this context, a simple $shewa indicates a vowel of the same quality",
-    " and length as a ",
-    _XATEF_PATAX,
-    ". The only surprise is why this word got a more more phonetically",
-    " explicit pointing than expected.",
+    " (pages 281–82). By my understanding of Yeivin, these transliterations,",
+    " assuming they are intended to be phonetic, create a false difference",
+    " between the simple $shewa and $xataf_patax versions of this word. These",
+    " two pointings differ only in that the $xataf_patax pointing is more",
+    " phonetically explicit than the simple $shewa pointing. In this context,",
+    " a simple $shewa indicates a vowel of the same quality and length as a",
+    " $xataf_patax. The only surprise is why this word got a more",
+    " phonetically explicit pointing than expected.",
 ]
 _C07_P05 = (
     "A third and final issue surrounds TV’s statement that Dotan does not"
@@ -843,13 +842,13 @@ _C14_P02 = [
     "Below is a “raking light” image of this word from μA ",
     author.anchor_h("page 170a", _URL_ALEPPO_170R),
     " col 3 line 18. The speculation of an erasure transforming ",
-    author.unpointed("כ"),
-    " to ",
     author.unpointed("ב"),
+    " to ",
+    author.unpointed("כ"),
     " is well supported by this “raking light” image. I think this image has",
     " only recently become widely available.",
 ]
-_H_C15 = ["§3 c15: Neḥemiah 7:48 ", author.unpointed("הגבה/-א")]
+_H_C15 = ["§3 c15: Neḥemiah 7:48 ", author.unpointed("חגבה/-א")]
 _C15_P01 = [
     "This quirk is noted by ",
     author.anchor_h("$MAM", _URL_MWD_NEH_7_48),
@@ -872,7 +871,7 @@ _C16_P01 = [
     " or JCA often suffice even if BTJC is unavailable:",
 ]
 _H_C17 = ["§4 c17: Psalm 68:27 ", author.unpointed("יהוה/אדני")]
-_H_C18 = ["§4 c18: 2 Kings 12:22 ", author.unpointed("ויוזכד/-ר")]
+_H_C18 = ["§4 c18: 2 Kings 12:22 ", author.unpointed("ויוזבד/-כר")]
 _H_C19 = ["§4 c19: 2 Chronicles 6:42 ", author.unpointed("משיחיך/-חך")]
 _H_C20 = ["§5 c20: Genesis 26:1 ", author.unpointed("אבימלך")]
 _C20_P01 = [
@@ -965,32 +964,23 @@ _C22_OL01 = [
         _TET,
         "? If so, and if we must give it an owner, who owns it: the ",
         _TET,
-        " or the ",
-        _WAW,
-        "? In other words, is the dot somehow a $xolam_xaser dot on the ",
+        " or the $vav? In other words, is the dot somehow a $xolam_xaser dot on",
+        " the ",
         _TET,
-        "? Or is it the expected ",
-        urwotm_common.romanized("ḥolam malei"),
-        " dot (on the ",
-        _WAW,
-        ")?",
+        "? Or is it the expected $xolam_malei dot (on the $vav)?",
     ],
     [
-        "If we give must give the ",
+        "If we must give the ",
         _SILLUQ,
         " an owner, who owns it: the ",
         _TET,
-        ", as expected, or the ",
-        _WAW,
-        "?",
+        ", as expected, or the $vav?",
     ],
-    [
-        "Is there an intentional dot in the ",
-        _WAW,
-        "? If so, and if we must give it a meaning, is it an unexpected ",
-        urwotm_common.romanized("shureq"),
-        " dot or is it an unexpected $dagesh_xazaq?",
-    ],
+    (
+        "Is there an intentional dot in the $vav? If so, and if we must give it a"
+        " meaning, is it an unexpected $shuruq dot or is it an unexpected"
+        " $dagesh_xazaq?"
+    ),
     [
         "Is there an intentional dot in the $bet? If so, and if we must give it a",
         " meaning, presumably it is somehow a ",
@@ -1021,9 +1011,7 @@ _C22_OL02 = [
     [
         "Dotan & TV split as to who owns the dot above the ",
         _TET,
-        ", with Dotan favoring the ",
-        _WAW,
-        ".",
+        ", with Dotan favoring the $vav.",
     ],
     [
         "Dotan places the ",
@@ -1033,15 +1021,13 @@ _C22_OL02 = [
         _SILLUQ,
         " below the ",
         _TET,
-        " in LéxATI but below the ",
-        _WAW,
-        " in the body text.",
+        " in LéxATI but below the $vav in the body text.",
     ],
-    ["Dotan & TV agree that there is a dot in the ", _WAW, "."],
-    [
-        "Dotan & TV split as to whether there is an intentional dot in the $bet.",
-        " One could say that Dotan lets the $rafeh “win”.",
-    ],
+    "Dotan & TV agree that there is a dot in the $vav.",
+    (
+        "Dotan & TV split as to whether there is an intentional dot in the $bet."
+        " One could say that Dotan lets the $rafeh “win”."
+    ),
 ]
 _C22_P08 = (
     "These are all reasonable things to disagree about. The only objective"
@@ -1115,11 +1101,8 @@ _C24_P03 = (
 )
 _H_C25 = ["§6 c25: Jeremiah 7:30 ", author.unpointed("נאום/נאם")]
 _C25_P01 = [
-    "I don’t see any evidence of a ",
-    _MAQQEF,
-    ", whereas TV claims there is a ",
-    _MAQQEF,
-    " that is “very subtle, but noticeable.” From column 1 line 23 of ",
+    "I don’t see any evidence of a $maqaf, whereas TV claims there is a",
+    " $maqaf that is “very subtle, but noticeable.” From column 1 line 23 of ",
     author.anchor_h("page 250a", _URL_LC_F250A),
     ":",
 ]
@@ -1134,7 +1117,7 @@ _C26_P01 = [
 _H_CONCL = "Conclusion"
 _CONCL_P01 = (
     "TV presents careful research on 26 quirks in μL, but has some limitations"
-    " that might be improved upon if the author does similar such work in the"
+    " that might be improved upon if the author does similar work in the"
     " future."
 )
 _H_APPX = "Appendix: link to sheet"

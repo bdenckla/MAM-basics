@@ -7,16 +7,22 @@ and the document itself is
 https://docs.google.com/document/d/1wQlELb2BDyy1VWnToQqf2uq2SU1SSVD2Fqw93GI0y8g/edit
 A throwaway converter generated this module from the document's zip export of
 2026-12-28, whose words agreed with the published copy's word for word, so no
-prose and no Hebrew was retyped. The prose is verbatim, the document's own slips
-included.
+prose and no Hebrew was retyped.
+
+THE WORDS ARE THE DOCUMENT'S, except where Ben's decisions 80-1 to 80-4 of the same
+day changed them. The document has none of these changes:
+
+* in the second table, on Psalm 126:6, the accent under the lamed is named mahapakh in
+  both columns, where the document has merkha, and the legarmeh in the consensus's
+  column is red, as in the first table.
+* the sentence in parentheses on Flender's list has its period inside them.
+* two accents' names have the site's spellings, mahapakh and oleh veyored. The title of
+  Mitchell's Appendix IV and the name in Mitchell's column of the first table keep their
+  spelling, each in a constant with the pragma of py/tests/test_transliterations.py.
 
 THE H1 IS THE DOCUMENT'S NAME. The document has no title in its text, so the h1 is
 its file's name, with the curly quotation marks that the site's main page already
 gave it in its link to the document.
-
-THE ACCENTS' NAMES KEEP THE DOCUMENT'S SPELLINGS, some of which are not those of
-the site's other pages. The names that py/tests/test_transliterations.py flags
-stand in constants of their own, each with that test's pragma.
 
 INVISIBLE CHARACTERS. The document's 16 no-break spaces are ordinary spaces here,
 for the reason that review_of_hebrew_reader_for_the_pentateuch.py gives. Its 24
@@ -25,8 +31,8 @@ composed with their letters (NFC).
 
 THE REST IS HOUSE STYLE, not rewording:
 
-* the $ keys that dollar_sub requires, each of which renders the document's own
-  spelling. An italic name with no such key is urwotm_common.romanized.
+* the $ keys that dollar_sub requires. Each renders the document's own spelling, apart
+  from the two names above. An italic name with no such key is urwotm_common.romanized.
 * bold is author.emphasis, except in the tables' header cells, which a <th> makes
   bold by itself, and the italic titles are author.book_title.
 * the tables' Hebrew is author.hbo_big, since the document drew it at twice the size
@@ -106,11 +112,10 @@ _URL_FLENDER = "http://www.jewish-music.huji.ac.il/index.php/en/content/hebrew-p
 
 _SILLUQ = urwotm_common.romanized("silluq")
 _TIFXA = urwotm_common.romanized("tifḥa")
-_MEHUPPAK = urwotm_common.romanized("mehuppak")  # translit-ok
-_MEHUPPAK_LEGARMEH = urwotm_common.romanized("mehuppak legarmeh")  # translit-ok
+_REVIA_QATAN = urwotm_common.romanized("revia qatan")
+# Mitchell's names: the first in the title of his Appendix IV, the second in the table.
 _OLEH_VEYORED = urwotm_common.romanized("oleh ve-yored")  # translit-ok
 _AYIN_OLEH_VEYORED = urwotm_common.romanized("ʿoleh ve-yored")  # translit-ok
-_REVIA_QATAN = urwotm_common.romanized("revia qatan")
 
 _P01 = [
     "This is a review of ",
@@ -200,12 +205,12 @@ _P09 = [
     " systems, and is viewed as basic to both systems. It is one of the first",
     " things one would typically learn about either system. Immediately",
     " thereafter, one might then move on to learn about $atnax, where one",
-    " would find that things already start to diverge between the two systems.",
-    " Or, in learning about the poetic system, one might move on from ",
+    " would find that things already start to diverge between the two",
+    " systems. Or, in learning about the poetic system, one might move on",
+    " from ",
     _SILLUQ,
-    " to ",
-    _OLEH_VEYORED,
-    " rather than $atnax, showing this divergence even more clearly.",
+    " to $oleh_veyored rather than $atnax, showing this divergence even more",
+    " clearly.",
 ]
 _P10 = (
     "I hope I have shown how surprising it is that Mitchell chooses to"
@@ -246,25 +251,19 @@ _P13 = (
     " edges of) the trope system, but one would expect Mitchell to at least"
     " note this."
 )
-_P14 = [
-    "Far more radical than ignoring this bar's role as $paseq is ignoring its",
-    " role as $legarmeh. The consensus considers $legarmeh to be part of the",
-    " poetic trope system, not as an accent in its own right but as a modifier",
-    " to three other marks: $shalshelet, ",
-    _MEHUPPAK,
-    ", and $azla. Of these three, ",
-    _MEHUPPAK,
-    " would presumably be of great interest to Mitchell since it is one of the",
-    " below-marks. (The below-marks are the marks that he (via Haïk-Vantoura)",
-    " considers to be the most important.) So, it is surprising that Mitchell",
-    " does not at least explain his reasons for rejecting the distinction",
-    " between ",
-    _MEHUPPAK,
-    " and ",
-    _MEHUPPAK_LEGARMEH,
-    ". I.e., it is surprising that he rejects it implicitly rather than",
-    " explicitly.",
-]
+_P14 = (
+    "Far more radical than ignoring this bar's role as $paseq is ignoring its"
+    " role as $legarmeh. The consensus considers $legarmeh to be part of the"
+    " poetic trope system, not as an accent in its own right but as a"
+    " modifier to three other marks: $shalshelet, $mahapakh, and $azla. Of"
+    " these three, $mahapakh would presumably be of great interest to"
+    " Mitchell since it is one of the below-marks. (The below-marks are the"
+    " marks that he (via Haïk-Vantoura) considers to be the most important.)"
+    " So, it is surprising that Mitchell does not at least explain his"
+    " reasons for rejecting the distinction between $mahapakh and $mahapakh"
+    " $legarmeh. I.e., it is surprising that he rejects it implicitly rather"
+    " than explicitly."
+)
 _P15 = (
     "Above I have given Mitchell the benefit of the doubt in my assumption"
     " that he is aware of certain distinctions, but rejects them implicitly,"
@@ -294,7 +293,7 @@ _P17 = [
         _URL_FLENDER,
     ),
     ". (Flender’s list is itself derived from Breuer’s 1989 work on the",
-    " accents).",
+    " accents.)",
 ]
 _P18 = [
     "Flender includes both the ",
@@ -358,8 +357,8 @@ _TABLE01 = [
     [
         author.hbo_big("אֲדֹנָ֤י׀"),
         ["’ă·dó·", author.emphasis("nay")],
-        [_red("generic"), " ", _MEHUPPAK],
-        [_MEHUPPAK, " ", _red("$legarmeh")],
+        [_red("generic"), " $mahapakh"],
+        ["$mahapakh ", _red("$legarmeh")],
     ],
     [author.hbo_big("לֹא־גָבַ֣הּ"), ["ló-ga·", author.emphasis("vah")], "$munax", ""],
     [
@@ -410,14 +409,14 @@ _TABLE02 = [
     [
         author.hbo_big("הָ֘ל֤וֹךְ"),
         ["ha·", author.emphasis("lókh")],
-        [_red("generic"), " $tsinnor", mb_html.line_break(), "$merkha"],
-        [_red("$tsinnorit"), mb_html.line_break(), "$merkha"],
+        [_red("generic"), " $tsinnor", mb_html.line_break(), "$mahapakh"],
+        [_red("$tsinnorit"), mb_html.line_break(), "$mahapakh"],
     ],
     [
         author.hbo_big("יֵלֵ֨ךְ׀"),
         ["yé·", author.emphasis("lékh")],
         [_red("generic"), " $azla"],
-        urwotm_common.romanized("azla legarmeh"),
+        ["$azla ", _red("$legarmeh")],
     ],
     [
         author.hbo_big("וּבָכֹה֮"),
