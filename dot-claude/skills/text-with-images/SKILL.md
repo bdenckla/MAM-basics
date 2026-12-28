@@ -29,6 +29,12 @@ what to look at, and give what words do better: sources, definitions, numbers an
    are stacked" (`references/rendered-prose.md`), applied to images.
 5. **Read every image before using it**, and check what the text says about it against
    the source's data wherever there is data.
+6. **Give printed Hebrew its text and an English translation.** Below an image of a Hebrew
+   passage from a printed book, put a Unicode transcription of the passage and an English
+   translation. If the passage cites a note, show the note in the same way. Ben, 2026-12-27,
+   of a page that pointed to a note in one of Breuer's lists and did not show it: "why not
+   show the the note, including not only a crop of the image but also a Unicode
+   transcription and an English translation?"
 
 In an email draft for Ben, embed each image in the HTML page as a data URI at a fixed CSS
 width, so that his copy and paste carries it, and link the image files in case one does
