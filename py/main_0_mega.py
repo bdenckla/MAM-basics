@@ -520,6 +520,21 @@ _STEPS = [
         " gh-pages/israel-bible-review/index.html and its style.css from"
         " in/israel-bible-review/",
     ),
+    # Added 2026-12-28, when Ben asked for these two reviews to be converted from Google Docs.
+    # Each page's text is in its module, and neither module reads any file, so nothing orders
+    # them; they stand beside the other review that has a folder of its own.
+    StepRecord(
+        "songs-of-ascents-review",
+        main_authored.gen_songs_of_ascents_review,
+        "runs py/main_authored.py gen-songs-of-ascents-review, which writes"
+        " gh-pages/songs-of-ascents-review/index.html",
+    ),
+    StepRecord(
+        "textual-variants-review",
+        main_authored.gen_textual_variants_review,
+        "runs py/main_authored.py gen-textual-variants-review, which writes"
+        " gh-pages/textual-variants-review/index.html",
+    ),
     # Added 2026-12-22 with the pilot chapter of the English edition of MAM's introduction
     # (doc/PLAN-english-intro.md, "Decisions of 2026-12-22").  It reads only in/mam-ws-intro/,
     # in/mam-intro-edition/ and the stylesheet and script beside the modules that write them,

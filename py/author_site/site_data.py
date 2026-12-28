@@ -45,7 +45,6 @@ _MWD_MISC = f"{_MWD}misc/"
 _PHONETIC = "phonetic-mam/index.html"
 _YEIVIN = "yeivin-itm/yeivin_itm.html"
 _TAAMEY_D = "taamey-d/Taamey_D.html"
-_GDOC = "https://docs.google.com/document/d/e"
 _REPO = "https://github.com/bdenckla/MAM-basics"
 _REPO_MAIN = f"{_REPO}/blob/main"
 
@@ -258,13 +257,11 @@ _REVIEWS = Section(
         ),
         _entry(
             f"Review of Mitchell{_RSQM}s {sd.LDQM}The Songs of Ascents{sd.RDQM}",
-            f"{_GDOC}/2PACX-1vRahgc2mWcB5AVwJp7XYcTpmohdh8X3eeAadN0Ute7QbfLMjP9g82wICDi7"
-            "CWaEfyLKtkn-GzE5j6wx/pub",
+            "songs-of-ascents-review/index.html",
         ),
         _entry(
             f"Review of {sd.LDQM}Textual Variants {_ELLIPSIS} B19a {_ELLIPSIS}{sd.RDQM}",
-            f"{_GDOC}/2PACX-1vSD53ZHZQOOu9oppVN3k19zdaOPhvR97tCFdJT1q9WJXze1gzAMfPeAbQao"
-            "-k2EYgzOK2MtyLweOn5h/pub",
+            "textual-variants-review/index.html",
         ),
         _entry(
             f"Review of Chabad{_RSQM}s web Tanakh",

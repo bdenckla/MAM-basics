@@ -915,6 +915,14 @@ _RUNNER_CALLS: dict[str, tuple[str, ...]] = {
     "main_authored.gen_israel_bible_review": (
         "py/main_authored.py gen-israel-bible-review",
     ),
+    # What cmd_gen_songs_of_ascents_review runs.
+    "main_authored.gen_songs_of_ascents_review": (
+        "py/main_authored.py gen-songs-of-ascents-review",
+    ),
+    # What cmd_gen_textual_variants_review runs.
+    "main_authored.gen_textual_variants_review": (
+        "py/main_authored.py gen-textual-variants-review",
+    ),
     # What cmd_gen_mam_intro runs.
     "main_authored.gen_mam_intro": ("py/main_authored.py gen-mam-intro",),
     # What cmd_gen_morphhb_corrections runs.

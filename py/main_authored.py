@@ -35,6 +35,14 @@ Subcommands:
                 Write gh-pages/israel-bible-review/index.html, Ben's review of
                 the Israel Bible, and its style.css, from in/israel-bible-review/
                 (py/author_misc/israel_bible_review_index.py).
+    gen-songs-of-ascents-review
+                Write gh-pages/songs-of-ascents-review/index.html, Ben's review
+                of David C. Mitchell's book "The Songs of Ascents"
+                (py/author_misc/songs_of_ascents_review_index.py).
+    gen-textual-variants-review
+                Write gh-pages/textual-variants-review/index.html, Ben's review
+                of Edson de Faria Francisco's article on 26 quirks of the
+                Leningrad Codex (py/author_misc/textual_variants_review_index.py).
     gen-mam-intro
                 Write gh-pages/mam-intro/, a page for each chapter that the
                 English edition of MAM's introduction has, facing its Hebrew,
@@ -83,6 +91,7 @@ even had a gh-pages (and might have even pre-dated the whole existence of MAM-ba
 those reviews might date back to the "trope" repo days!)"  So the review now has
 gh-pages/israel-bible-review/, a peer of gh-pages/book-of-job/ and gh-pages/clc/, which
 gen-israel-bible-review writes, as gen-mam-for-sefaria-doc writes gh-pages/MAM-for-Sefaria/.
+The two reviews converted from Google Docs on 2026-12-28 have folders of their own likewise.
 
 What this repository's history shows, read on 2026-11-11:
 
@@ -134,6 +143,8 @@ from author_misc import review_of_hebrew_worlds_phonetic_bible as hw_review
 from author_misc import review_of_artscroll_transliterated_linear_siddur as as_review
 from author_misc import review_of_hebrew_reader_for_the_pentateuch as hr_review
 from author_misc import israel_bible_review_index as ib_review
+from author_misc import songs_of_ascents_review_index as sa_review
+from author_misc import textual_variants_review_index as tv_review
 from author_misc import morphhb_corrections_index as mc_page
 from author_misc import mam_parsed_docs_build
 from author_misc import mam4sef_ajf_index
@@ -281,6 +292,26 @@ def cmd_gen_israel_bible_review(_args):
     gen_israel_bible_review()
 
 
+def gen_songs_of_ascents_review():
+    """Write the review of Mitchell's "The Songs of Ascents" into its own folder,
+    gh-pages/songs-of-ascents-review/."""
+    print(f"Generated {sa_review.gen_html_file()}")
+
+
+def cmd_gen_songs_of_ascents_review(_args):
+    gen_songs_of_ascents_review()
+
+
+def gen_textual_variants_review():
+    """Write the review of "Textual Variants … B19a …" into its own folder,
+    gh-pages/textual-variants-review/."""
+    print(f"Generated {tv_review.gen_html_file()}")
+
+
+def cmd_gen_textual_variants_review(_args):
+    gen_textual_variants_review()
+
+
 def gen_mam_intro():
     """Write the English edition of MAM's introduction, facing its Hebrew, into its own
     folder, gh-pages/mam-intro/, with the stylesheet and the script that its pages load.
@@ -397,6 +428,20 @@ def build_parser():
         ),
     )
     sub.add_parser(
+        "gen-songs-of-ascents-review",
+        help=(
+            "Generate gh-pages/songs-of-ascents-review/index.html, the review of"
+            " Mitchell's book 'The Songs of Ascents'."
+        ),
+    )
+    sub.add_parser(
+        "gen-textual-variants-review",
+        help=(
+            "Generate gh-pages/textual-variants-review/index.html, the review of"
+            " Francisco's article on 26 quirks of the Leningrad Codex."
+        ),
+    )
+    sub.add_parser(
         "gen-mam-intro",
         help=(
             "Generate gh-pages/mam-intro/, the English edition of MAM's introduction facing"
@@ -448,6 +493,10 @@ def main():
         cmd_gen_mam_for_sefaria_doc(args)
     elif args.subcommand == "gen-israel-bible-review":
         cmd_gen_israel_bible_review(args)
+    elif args.subcommand == "gen-songs-of-ascents-review":
+        cmd_gen_songs_of_ascents_review(args)
+    elif args.subcommand == "gen-textual-variants-review":
+        cmd_gen_textual_variants_review(args)
     elif args.subcommand == "gen-mam-intro":
         cmd_gen_mam_intro(args)
     elif args.subcommand == "mam-intro-mark-current":
