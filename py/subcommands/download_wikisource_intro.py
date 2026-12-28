@@ -76,13 +76,20 @@ so a section map out of step with the mirror fails the run loudly without keepin
 mirror from being refreshed.  A second run over an unchanged wiki prints an empty list,
 since it compares with what the first run wrote.
 
-THE EDITION'S LIST.  Last, a refresh prints ``drift_report()`` of
+THE EDITION'S LIST.  Then a refresh prints ``drift_report()`` of
 ``mam_intro/edition.py``: each section of the English edition, ``in/mam-intro-edition/``,
 whose Hebrew in the mirror as just written differs from the Hebrew that its English
 follows.  By Ben's decision 328-6 of 2026-12-22, each refresh lists them.  This list does
 not depend on what the run changed: every run prints a section until
 ``py/main_authored.py mam-intro-mark-current`` records that its English has been brought
 up to date, as ``in/mam-intro-edition/README.md`` says.
+
+THE LENINGRAD CODEX'S SPELLING.  Last, a refresh prints ``report()`` of
+``verse_evidence/spelling_lists.py`` for chapters 3 and 4 as just written: each item of
+their lists of unusual spellings where what the item says of the Leningrad Codex differs
+from the UXLC, from MAM's doc-note or from the chapter's other list, and each that the check
+cannot read.  By Ben's decision of 2026-12-28, each refresh checks them.  This list does not
+depend on what the run changed either: every run prints an item until it no longer differs.
 """
 
 import json
@@ -93,6 +100,7 @@ from mb_cmn import paths
 from mb_cmn import polite_download
 from mb_misc import my_utils_for_mainish as my_utils_fm
 from mb_misc import ws_urls
+from verse_evidence import spelling_lists
 from ws import ws_intro_en_section_map
 from ws import ws_revision_api
 
@@ -119,8 +127,8 @@ _SLUG_TO_TITLE = {
 
 
 def run() -> None:
-    """Download the MAM introduction, write the mirror, and print the drift list and the
-    English edition's list."""
+    """Download the MAM introduction, write the mirror, and print the drift list, the
+    English edition's list and the check of the Leningrad Codex's spelling."""
     replaced = _mirrored_wikitexts()
     with polite_download.PoliteDownloader(_DOWNLOAD_CONFIG) as downloader:
         _assert_declared_set_is_live_set(downloader)
@@ -129,6 +137,9 @@ def run() -> None:
     _print_drift_list(replaced, slugs_to_revisions)
     for line in edition.Edition().drift_report():
         print(line)
+    for slug in spelling_lists.PAGES:
+        for line in spelling_lists.report(slug, slugs_to_revisions[slug]["content"]):
+            print(line)
 
 
 def run_from_args(_args) -> None:

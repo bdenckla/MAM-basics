@@ -29,6 +29,14 @@ English follows, so every refresh prints a section until its English is brought 
 [`in/mam-intro-edition/README.md`](../mam-intro-edition/README.md) says. The edition's pages show this
 mirror's Hebrew, so run `py/main_authored.py gen-mam-intro` after a refresh.
 
+Last, a refresh checks what chapters 3 and 4 say of the Leningrad Codex in their lists of unusual
+spellings, as the docstring of
+[`py/verse_evidence/spelling_lists.py`](../../py/verse_evidence/spelling_lists.py) describes. It
+prints each item whose letters differ from the UXLC, from MAM's doc-note or from the chapter's
+other list, and each that it cannot read. Where an item differs, one of them is wrong, and only the
+codex shows which. `py/main_ws_bot.py intro` prints the same check of a page that it is about to
+save. Ben approved the check on 2026-12-28.
+
 | File under `in/mam-ws-intro/` | Wikisource subpage |
 |---|---|
 | `root.mediawiki` | the introduction's root page |

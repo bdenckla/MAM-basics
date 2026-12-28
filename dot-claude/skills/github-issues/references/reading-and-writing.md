@@ -23,6 +23,15 @@ is essential, identify it and explain why. When reviewing Avi's edit for closure
 it accomplishes the stated goal. Avi may express the result differently from the example or
 leave supporting details in the relevant doc-note.
 
+**Look up what a suggestion says of a source, and say what it rests on.** A suggestion that adds,
+moves or removes a siglum such as `ל=` says what a manuscript or an edition has, even when it
+looks like a missing sign or a slip in the notation. Before filing, run
+`py/main_suggestion_lookup.py` on the draft. For each verse it prints MAM's doc-notes, every line
+of the Introduction on the verse, and the verse in the UXLC. Say in the item what the claim rests
+on, as in “MAM's doc-note has it too” or “so has the UXLC”. The doc-notes and the Introduction
+are both MAM's own, so neither proves the other right. If they disagree, or if nothing bears the
+claim out, say so and ask Avi instead.
+
 ### An issue that asks for many changes
 
 MAM-basics #418, filed on 2026-12-23, asked Avi for 195 things in 49,000 characters. Ben,

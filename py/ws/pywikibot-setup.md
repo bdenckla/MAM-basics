@@ -136,6 +136,12 @@ read its whole diff. Each run writes the edited page texts to
 `.novc/mam-ws-bot-intro-runs/<timestamp>/pages/` and the saved pages' diff links to
 `misc/saved-pages.json` there.
 
+Where an edit changes chapter 3 or 4, the run also prints the check of
+`py/verse_evidence/spelling_lists.py` on the page's new text: each item of the chapter's
+lists of unusual spellings whose letters for the Leningrad Codex differ from the UXLC,
+from MAM's doc-note or from the chapter's other list. It stops no save, so read it in
+the `--no-save` run.
+
 ## Other pages of MAM
 
 `main_ws_bot.py pages` edits pages of MAM that neither the chapter bot nor `intro` selects,
