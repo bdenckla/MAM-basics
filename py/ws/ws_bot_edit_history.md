@@ -2322,6 +2322,133 @@ infrastructure has changed enough to make them misleading examples:
 | Zephaniah 3 | [3079739 → 3111003](https://he.wikisource.org/w/index.php?title=%D7%A6%D7%A4%D7%A0%D7%99%D7%94%20%D7%92%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111003&oldid=3079739) | `note-zephaniah-3-10-wlc-version.json` | `20261227-105802-808800-0500` | `20261227-105634-574374-0500` |
 | Daniel 3 | [3079373 → 3111004](https://he.wikisource.org/w/index.php?title=%D7%93%D7%A0%D7%99%D7%90%D7%9C%20%D7%92%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111004&oldid=3079373) | `note-daniel-3-24-alef-spelling.json` | `20261227-105816-081334-0500` | `20261227-105638-308218-0500` |
 
+## 2026-12-28 — Slips in the doc-notes on the Torah and the Prophets
+
+- **Purpose:** Correct 66 small slips in the doc-notes of 56 chapters, such as a misspelled word, a missing
+  parenthesis or a siglum without its comma. They are in three edit files, and the tables below give the
+  number of each item:
+  1. `issue-428-doc-note-slips-torah.json`: 46 of the 51 items of
+     [MAM-basics issue 428](https://github.com/bdenckla/MAM-basics/issues/428), and a second slip at Genesis
+     41:45, “11b” in the table, which that issue does not list.
+  2. `issue-429-doc-note-slips-prophets.json`: 18 of the 23 items of
+     [MAM-basics issue 429](https://github.com/bdenckla/MAM-basics/issues/429).
+  3. `issue-429-item-1-joshua-1-7.json`: item 1 of issue 429.
+- **Not in the runs:** Avi Kadish had made eight of the changes by hand on 2026-12-27. They are items 3, 8, 30
+  and 45 of issue 428, at Genesis 6:16 and 27:46, Leviticus 25:10 and Deuteronomy 2:10, and items 2, 3, 7 and
+  9 of issue 429, two at Joshua 21:22 and one each at 1 Samuel 14:49 and 2 Samuel 7:22. Item 6 of issue 428, at
+  Genesis 13:16, needs no change: the doc-note quotes the manuscript there, as Avi wrote.
+- **Checked first:** whether a correction changes words that a doc-note quotes. Two do, both at Genesis 41:45,
+  in a quotation of note 43 on page 7 of Breuer's *The Biblical Text in the Jerusalem Crown Edition*. Ben's scan
+  of the page has שהטעים and הטעים, where the doc-note had שהטעמים and הטעמים. So the corrections restore
+  Breuer's words.
+- **Authorization:** Avi ticked 47 items of issue 428 and 20 of issue 429, and wrote on 2026-12-27, “As before,
+  whatever I have checked can be corrected automatically”
+  ([on 428](https://github.com/bdenckla/MAM-basics/issues/428#issuecomment-8116127703)) and “All the items here
+  that I checked may be fixed automatically”
+  ([on 429](https://github.com/bdenckla/MAM-basics/issues/429#issuecomment-8114990005)). Avi left Joshua 1:7
+  without a tick, as already corrected by hand, but the page still had the slip. Ben had the corrections and
+  the three edit summaries before him on a decision page, where decisions 76-1 to 76-3 asked whether his bot
+  may make them. He answered on 2026-12-28: “Please follow all your recommendations and carry out the plan”.
+  A Claude Code session wrote the files on 2026-12-27, and the same session ran them on 2026-12-28.
+- **Safety rule:** each `old` occurs exactly once in its live chapter, and in its own verse. The live
+  chapters were downloaded into a scratch copy of the repository before the runs, and nine of them differed
+  from the mirror, by edits that were already known: Genesis 41:50 and Exodus 21:35, which Avi edited on
+  2026-12-25; the siglum at Genesis 43:28, which Avi corrected on 2026-12-24; Numbers 15:38, which the bot
+  corrected on 2026-12-27; and Leviticus 26:28, Numbers 10:8 and 33:9, and Deuteronomy 1:33 and 4:40, which
+  Avi edited on 2026-12-28 for [MAM-basics issue 423](https://github.com/bdenckla/MAM-basics/issues/423).
+  Each `--no-save` dry run changed exactly the chapters of its selector, and every page equalled the live
+  one with its corrections applied, code point for code point. So did every page of the saving runs, and
+  every live page, downloaded again after the saves.
+- **No post-run download:** the runs had `--no-post-download`, since a refresh was not part of the task. So
+  `in/mam-ws/` and what is made from it keep the slips until the next refresh.
+  `doc/PLAN-english-doc-notes.md`, “The next refresh from Hebrew Wikisource”, says what that refresh has to do
+  in the English.
+- **Near-Aleppo:** `in/near-aleppo/doc-note-review.json` quotes a slip at 14 verses, for that refresh to carry
+  along: Genesis 8:13 and 43:28, Exodus 21:11 and 34:7, Leviticus 26:35, Numbers 5:19, Deuteronomy 16:2, Joshua
+  1:7 and 24:8, 1 Samuel 11:3 and 25:11, 2 Samuel 8:16 and 21:12, and Isaiah 27:5. The work on the near-Aleppo
+  page on Genesis 43:28 is an item of `doc/waiting-on-wikisource-refresh.md`.
+- **Left as it is:** what quotes a slip as a record. These are `doc/intro-doc-audit/`,
+  `doc/meteg-after-silluq-search-in-mam-documentation.md` on Numbers 1:10, `doc/PLAN-english-doc-notes.md` on a
+  phase that is done, and the pages in `gh-pages/sheva-dagesh-editions/` on Numbers 5:19 and 15:14 and on
+  Haggai 1:1.
+- **One-shot:** confirmed 2026-12-28, immediately after the saves: a `--no-save` re-run of each raised
+  "Expected 1 occurrence".
+- **Edit level:** Raw page text string replacement, chapter-targeted.
+- **Runs:** the saves were at 2:02 PM to 2:12 PM New York time. Each edit file is in
+  `in/mam-ws-bot-edits/`, with its `.chapters.json` selector. The run artifacts are in the clone `GitRepos/MAM-basics`,
+  under `.novc/mam-ws-bot-real-runs/`. The one-shot re-runs raised before they wrote any.
+
+`issue-428-doc-note-slips-torah.json`, 47 corrections; saving run `20261228-140553-071991-0500`, dry run `20261228-140120-145998-0500`:
+
+| Chapter | Revision | Verses, with the numbers of their items |
+|---|---|---|
+| Genesis 2 | [2987588 → 3111204](https://he.wikisource.org/w/index.php?title=%D7%91%D7%A8%D7%90%D7%A9%D7%99%D7%AA%20%D7%91%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111204&oldid=2987588) | 2:10 (1), 2:18 (2) |
+| Genesis 8 | [2987594 → 3111205](https://he.wikisource.org/w/index.php?title=%D7%91%D7%A8%D7%90%D7%A9%D7%99%D7%AA%20%D7%97%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111205&oldid=2987594) | 8:13 (4) |
+| Genesis 10 | [2987596 → 3111206](https://he.wikisource.org/w/index.php?title=%D7%91%D7%A8%D7%90%D7%A9%D7%99%D7%AA%20%D7%99%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111206&oldid=2987596) | 10:7 (5) |
+| Genesis 22 | [2987609 → 3111207](https://he.wikisource.org/w/index.php?title=%D7%91%D7%A8%D7%90%D7%A9%D7%99%D7%AA%20%D7%9B%D7%91%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111207&oldid=2987609) | 22:12 (7) |
+| Genesis 35 | [2987622 → 3111208](https://he.wikisource.org/w/index.php?title=%D7%91%D7%A8%D7%90%D7%A9%D7%99%D7%AA%20%D7%9C%D7%94%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111208&oldid=2987622) | 35:22 (9) |
+| Genesis 41 | [3110652 → 3111209](https://he.wikisource.org/w/index.php?title=%D7%91%D7%A8%D7%90%D7%A9%D7%99%D7%AA%20%D7%9E%D7%90%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111209&oldid=3110652) | 41:33 (10), 41:45 (11), 41:45 (11b) |
+| Genesis 42 | [2987629 → 3111210](https://he.wikisource.org/w/index.php?title=%D7%91%D7%A8%D7%90%D7%A9%D7%99%D7%AA%20%D7%9E%D7%91%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111210&oldid=2987629) | 42:6 (12) |
+| Genesis 43 | [3110544 → 3111211](https://he.wikisource.org/w/index.php?title=%D7%91%D7%A8%D7%90%D7%A9%D7%99%D7%AA%20%D7%9E%D7%92%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111211&oldid=3110544) | 43:3 (13), 43:28 (14) |
+| Exodus 9 | [3011232 → 3111212](https://he.wikisource.org/w/index.php?title=%D7%A9%D7%9E%D7%95%D7%AA%20%D7%98%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111212&oldid=3011232) | 9:23 (15), 9:35 (16) |
+| Exodus 11 | [2987648 → 3111213](https://he.wikisource.org/w/index.php?title=%D7%A9%D7%9E%D7%95%D7%AA%20%D7%99%D7%90%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111213&oldid=2987648) | 11:10 (17) |
+| Exodus 21 | [3110657 → 3111214](https://he.wikisource.org/w/index.php?title=%D7%A9%D7%9E%D7%95%D7%AA%20%D7%9B%D7%90%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111214&oldid=3110657) | 21:11 (18) |
+| Exodus 34 | [2990927 → 3111215](https://he.wikisource.org/w/index.php?title=%D7%A9%D7%9E%D7%95%D7%AA%20%D7%9C%D7%93%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111215&oldid=2990927) | 34:7 (19), 34:19 (20) |
+| Exodus 36 | [3087537 → 3111216](https://he.wikisource.org/w/index.php?title=%D7%A9%D7%9E%D7%95%D7%AA%20%D7%9C%D7%95%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111216&oldid=3087537) | 36:4 (21) |
+| Leviticus 4 | [2987680 → 3111217](https://he.wikisource.org/w/index.php?title=%D7%95%D7%99%D7%A7%D7%A8%D7%90%20%D7%93%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111217&oldid=2987680) | 4:24 (22), 4:31 (23) |
+| Leviticus 8 | [3003876 → 3111218](https://he.wikisource.org/w/index.php?title=%D7%95%D7%99%D7%A7%D7%A8%D7%90%20%D7%97%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111218&oldid=3003876) | 8:28 (24) |
+| Leviticus 10 | [3101072 → 3111219](https://he.wikisource.org/w/index.php?title=%D7%95%D7%99%D7%A7%D7%A8%D7%90%20%D7%99%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111219&oldid=3101072) | 10:6 (25) |
+| Leviticus 11 | [2987687 → 3111220](https://he.wikisource.org/w/index.php?title=%D7%95%D7%99%D7%A7%D7%A8%D7%90%20%D7%99%D7%90%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111220&oldid=2987687) | 11:4 (26) |
+| Leviticus 13 | [2987689 → 3111221](https://he.wikisource.org/w/index.php?title=%D7%95%D7%99%D7%A7%D7%A8%D7%90%20%D7%99%D7%92%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111221&oldid=2987689) | 13:6 (27) |
+| Leviticus 20 | [2987696 → 3111222](https://he.wikisource.org/w/index.php?title=%D7%95%D7%99%D7%A7%D7%A8%D7%90%20%D7%9B%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111222&oldid=2987696) | 20:17 (28), 20:27 (29) |
+| Leviticus 26 | [3111151 → 3111223](https://he.wikisource.org/w/index.php?title=%D7%95%D7%99%D7%A7%D7%A8%D7%90%20%D7%9B%D7%95%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111223&oldid=3111151) | 26:35 (31) |
+| Numbers 1 | [2990905 → 3111224](https://he.wikisource.org/w/index.php?title=%D7%91%D7%9E%D7%93%D7%91%D7%A8%20%D7%90%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111224&oldid=2990905) | 1:10 (32) |
+| Numbers 5 | [2987708 → 3111225](https://he.wikisource.org/w/index.php?title=%D7%91%D7%9E%D7%93%D7%91%D7%A8%20%D7%94%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111225&oldid=2987708) | 5:19 (33) |
+| Numbers 8 | [2987711 → 3111226](https://he.wikisource.org/w/index.php?title=%D7%91%D7%9E%D7%93%D7%91%D7%A8%20%D7%97%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111226&oldid=2987711) | 8:18 (34) |
+| Numbers 10 | [3111156 → 3111227](https://he.wikisource.org/w/index.php?title=%D7%91%D7%9E%D7%93%D7%91%D7%A8%20%D7%99%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111227&oldid=3111156) | 10:36 (35) |
+| Numbers 14 | [2987717 → 3111228](https://he.wikisource.org/w/index.php?title=%D7%91%D7%9E%D7%93%D7%91%D7%A8%20%D7%99%D7%93%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111228&oldid=2987717) | 14:25 (36) |
+| Numbers 15 | [3111000 → 3111229](https://he.wikisource.org/w/index.php?title=%D7%91%D7%9E%D7%93%D7%91%D7%A8%20%D7%98%D7%95%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111229&oldid=3111000) | 15:14 (37) |
+| Numbers 19 | [2987722 → 3111230](https://he.wikisource.org/w/index.php?title=%D7%91%D7%9E%D7%93%D7%91%D7%A8%20%D7%99%D7%98%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111230&oldid=2987722) | 19:21 (38) |
+| Numbers 22 | [3108088 → 3111231](https://he.wikisource.org/w/index.php?title=%D7%91%D7%9E%D7%93%D7%91%D7%A8%20%D7%9B%D7%91%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111231&oldid=3108088) | 22:5 (39) |
+| Numbers 23 | [2987726 → 3111232](https://he.wikisource.org/w/index.php?title=%D7%91%D7%9E%D7%93%D7%91%D7%A8%20%D7%9B%D7%92%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111232&oldid=2987726) | 23:29 (40) |
+| Numbers 33 | [3111161 → 3111233](https://he.wikisource.org/w/index.php?title=%D7%91%D7%9E%D7%93%D7%91%D7%A8%20%D7%9C%D7%92%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111233&oldid=3111161) | 33:9 (41) |
+| Numbers 35 | [2987738 → 3111234](https://he.wikisource.org/w/index.php?title=%D7%91%D7%9E%D7%93%D7%91%D7%A8%20%D7%9C%D7%94%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111234&oldid=2987738) | 35:28 (42), 35:28 (43) |
+| Deuteronomy 1 | [3111155 → 3111235](https://he.wikisource.org/w/index.php?title=%D7%93%D7%91%D7%A8%D7%99%D7%9D%20%D7%90%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111235&oldid=3111155) | 1:29 (44) |
+| Deuteronomy 3 | [3101103 → 3111236](https://he.wikisource.org/w/index.php?title=%D7%93%D7%91%D7%A8%D7%99%D7%9D%20%D7%92%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111236&oldid=3101103) | 3:25 (46) |
+| Deuteronomy 4 | [3111158 → 3111237](https://he.wikisource.org/w/index.php?title=%D7%93%D7%91%D7%A8%D7%99%D7%9D%20%D7%93%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111237&oldid=3111158) | 4:42 (47) |
+| Deuteronomy 13 | [3007984 → 3111238](https://he.wikisource.org/w/index.php?title=%D7%93%D7%91%D7%A8%D7%99%D7%9D%20%D7%99%D7%92%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111238&oldid=3007984) | 13:15 (48) |
+| Deuteronomy 16 | [3015947 → 3111239](https://he.wikisource.org/w/index.php?title=%D7%93%D7%91%D7%A8%D7%99%D7%9D%20%D7%98%D7%96%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111239&oldid=3015947) | 16:2 (49) |
+| Deuteronomy 25 | [2987764 → 3111240](https://he.wikisource.org/w/index.php?title=%D7%93%D7%91%D7%A8%D7%99%D7%9D%20%D7%9B%D7%94%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111240&oldid=2987764) | 25:19 (50) |
+| Deuteronomy 33 | [3102691 → 3111241](https://he.wikisource.org/w/index.php?title=%D7%93%D7%91%D7%A8%D7%99%D7%9D%20%D7%9C%D7%92%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111241&oldid=3102691) | 33:19 (51) |
+
+`issue-429-doc-note-slips-prophets.json`, 18 corrections; saving run `20261228-140247-092650-0500`, dry run `20261228-140139-550696-0500`:
+
+| Chapter | Revision | Verses, with the numbers of their items |
+|---|---|---|
+| Joshua 24 | [3079005 → 3111186](https://he.wikisource.org/w/index.php?title=%D7%99%D7%94%D7%95%D7%A9%D7%A2%20%D7%9B%D7%93%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111186&oldid=3079005) | 24:8 (4) |
+| Judges 7 | [3079008 → 3111187](https://he.wikisource.org/w/index.php?title=%D7%A9%D7%95%D7%A4%D7%98%D7%99%D7%9D%20%D7%96%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111187&oldid=3079008) | 7:22 (5) |
+| 1 Samuel 11 | [3101076 → 3111188](https://he.wikisource.org/w/index.php?title=%D7%A9%D7%9E%D7%95%D7%90%D7%9C%20%D7%90%20%D7%99%D7%90%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111188&oldid=3101076) | 11:3 (6) |
+| 1 Samuel 25 | [2987841 → 3111189](https://he.wikisource.org/w/index.php?title=%D7%A9%D7%9E%D7%95%D7%90%D7%9C%20%D7%90%20%D7%9B%D7%94%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111189&oldid=2987841) | 25:11 (8) |
+| 2 Samuel 8 | [3010613 → 3111190](https://he.wikisource.org/w/index.php?title=%D7%A9%D7%9E%D7%95%D7%90%D7%9C%20%D7%91%20%D7%97%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111190&oldid=3010613) | 8:16 (10) |
+| 2 Samuel 21 | [3101197 → 3111191](https://he.wikisource.org/w/index.php?title=%D7%A9%D7%9E%D7%95%D7%90%D7%9C%20%D7%91%20%D7%9B%D7%90%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111191&oldid=3101197) | 21:12 (11) |
+| 2 Samuel 22 | [3101080 → 3111192](https://he.wikisource.org/w/index.php?title=%D7%A9%D7%9E%D7%95%D7%90%D7%9C%20%D7%91%20%D7%9B%D7%91%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111192&oldid=3101080) | 22:6 (12) |
+| 1 Kings 3 | [2987874 → 3111193](https://he.wikisource.org/w/index.php?title=%D7%9E%D7%9C%D7%9B%D7%99%D7%9D%20%D7%90%20%D7%92%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111193&oldid=2987874) | 3:20 (13) |
+| 1 Kings 8 | [3088450 → 3111194](https://he.wikisource.org/w/index.php?title=%D7%9E%D7%9C%D7%9B%D7%99%D7%9D%20%D7%90%20%D7%97%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111194&oldid=3088450) | 8:11 (14) |
+| 1 Kings 19 | [2987890 → 3111195](https://he.wikisource.org/w/index.php?title=%D7%9E%D7%9C%D7%9B%D7%99%D7%9D%20%D7%90%20%D7%99%D7%98%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111195&oldid=2987890) | 19:20 (15) |
+| 2 Kings 15 | [2987908 → 3111196](https://he.wikisource.org/w/index.php?title=%D7%9E%D7%9C%D7%9B%D7%99%D7%9D%20%D7%91%20%D7%98%D7%95%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111196&oldid=2987908) | 15:13 (16), 15:30 (17) |
+| 2 Kings 19 | [3099301 → 3111197](https://he.wikisource.org/w/index.php?title=%D7%9E%D7%9C%D7%9B%D7%99%D7%9D%20%D7%91%20%D7%99%D7%98%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111197&oldid=3099301) | 19:25 (18) |
+| Isaiah 27 | [2987945 → 3111198](https://he.wikisource.org/w/index.php?title=%D7%99%D7%A9%D7%A2%D7%99%D7%94%D7%95%20%D7%9B%D7%96%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111198&oldid=2987945) | 27:5 (19) |
+| Isaiah 45 | [3087311 → 3111199](https://he.wikisource.org/w/index.php?title=%D7%99%D7%A9%D7%A2%D7%99%D7%94%D7%95%20%D7%9E%D7%94%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111199&oldid=3087311) | 45:1 (20) |
+| Haggai 1 | [2988134 → 3111200](https://he.wikisource.org/w/index.php?title=%D7%97%D7%92%D7%99%20%D7%90%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111200&oldid=2988134) | 1:1 (21) |
+| Zechariah 8 | [2988143 → 3111202](https://he.wikisource.org/w/index.php?title=%D7%96%D7%9B%D7%A8%D7%99%D7%94%20%D7%97%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111202&oldid=2988143) | 8:23 (22) |
+| Zechariah 9 | [2988144 → 3111203](https://he.wikisource.org/w/index.php?title=%D7%96%D7%9B%D7%A8%D7%99%D7%94%20%D7%98%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111203&oldid=2988144) | 9:15 (23) |
+
+`issue-429-item-1-joshua-1-7.json`, 1 correction; saving run `20261228-140214-066645-0500`, dry run `20261228-140149-899277-0500`:
+
+| Chapter | Revision | Verses, with the numbers of their items |
+|---|---|---|
+| Joshua 1 | [2997899 → 3111185](https://he.wikisource.org/w/index.php?title=%D7%99%D7%94%D7%95%D7%A9%D7%A2%20%D7%90%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111185&oldid=2997899) | 1:7 (1) |
+
 ## How to look up the original code
 
 All old versions live in the predecessor repo, `bdenckla/trope`. No forest keeps a clone of it

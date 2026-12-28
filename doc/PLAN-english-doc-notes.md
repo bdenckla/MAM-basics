@@ -788,6 +788,8 @@ skill then revises their English:
 | Genesis 40:1 and 46:19, Numbers 15:38 and 32:20, 2 Kings 20:11, Zephaniah 3:10, Daniel 3:24 | Ben's bot corrected a slip in each on 2026-12-27 (63-6), so their hovers go |
 | Genesis 43:28, Exodus 8:21, Leviticus 27:28 | Avi corrected the slips of MAM-basics#416, so their hovers go. At Leviticus 27:28 there are two such doc-parts, and both also name more manuscripts now |
 | Genesis 41:50, Exodus 20:3 and 21:35, Leviticus 16:21 | Avi edited them on 2026-12-25. The new Hebrew names the Heidenheim edition, the Letteris edition and `א-צילום`, which the shared tables have already |
+| The 64 verses in the tables of `py/ws/ws_bot_edit_history.md`, under “2026-12-28 — Slips in the doc-notes on the Torah and the Prophets” | Ben's bot corrected 66 slips of the Hebrew. That leaves the English word for word at all but two of the verses. At Genesis 41:33 the hover on the slip goes, and at 1 Kings 3:20 the quoted `{h:מערבי}` becomes `{h:מערבאי}`. The `why` goes at Exodus 34:7, Numbers 10:36, Deuteronomy 4:42 and Joshua 1:7, where the sigla now have their commas and gershayim. At Numbers 33:9 a siglum changes too, by Avi's edit for #423 |
+| Genesis 6:16 and 27:46, Leviticus 25:10, Deuteronomy 2:10, Joshua 21:22, 1 Samuel 14:49, 2 Samuel 7:22 | Avi corrected slips of MAM-basics#428 and #429 by hand on 2026-12-27, two of them at Joshua 21:22, and reworded some of these doc-parts. The `why` at Joshua 21:22 goes |
 
 The near-Aleppo page on Genesis 43:28 has its own copy of that doc-note, and the mega stops there until the
 copy is brought up to date. That work is an item of

@@ -23,22 +23,26 @@ does not read this list.
 - **Page:** בראשית מג/טעמים, the accents page of Genesis 43, page id 236109.
   `in/mam-ws-revisions.json` records its revision under Genesis, chapter מג, and
   `in/mam-ws/A1-Genesis.json` holds its text.
-- **Waits for:** revision 3110544, which was live on 2026-12-25. The mirror holds revision 3079388.
-- **What the revision does:** it corrects a siglum in the doc-note at Genesis 43:28, where `ל,לו,ק3`
-  becomes `ל,ל1,ק3`. `doc/sigil-decoding.md`, "Sigla that are slips", has Avi Kadish's word on it.
+- **Waits for:** revision 3111211, which Ben's bot saved on 2026-12-28. The mirror holds revision
+  3079388.
+- **What the revision does:** together with revision 3110544 before it, it corrects two slips in the
+  second doc-part of the doc-note at Genesis 43:28. Revision 3110544, by Avi Kadish, corrects a siglum,
+  where `ל,לו,ק3` becomes `ל,ל1,ק3`. `doc/sigil-decoding.md`, "Sigla that are slips", has Avi's word
+  on it. The bot's revision corrects a word, where `ביח באות` becomes `ביחד באות`. It is item 14 of #428.
 - **Work:** do it before the mega, which stops at its step `near-aleppo-html` until this is done.
   `py/near_aleppo/doc_genesis_ketiv.py` has a copy of the doc-note, `NOTE_BODY`, and raises "Recheck
   the Genesis 43:28 decision against its exact sources" when MAM's doc-note is not the same.
-  1. Compare the refreshed doc-note with the copy. If that siglum is the only difference, make the
-     same change in `NOTE_BODY`. In the summary below it, write `for {ל}, {ל1} and {ק3}:`, without the
+  1. Compare the refreshed doc-note with the copy. If these two corrections are the only differences,
+     make them in `NOTE_BODY` too. In the summary below it, write `for {ל}, {ל1} and {ק3}:`, without the
      words in square brackets on the slip.
   2. Run `./.venv/Scripts/python.exe py/main_near_aleppo.py --html`. Only that sentence of
      `gh-pages/near-aleppo/ketiv-qere-genesis-43-28.html` should change, as a rehearsal on a scratch
-     copy of the data showed on 2026-12-25.
-- **Approval:** none is needed if that siglum is the only difference. The page's pointed ketiv is an
-  editorial decision inferred from this doc-note, so any other difference goes to Ben first.
+     copy of the data showed on 2026-12-25. The page does not show the bot's word.
+- **Approval:** none is needed if these two corrections are the only differences. Ben approved the bot's
+  word for this copy too on 2026-12-28, in decision 76-1. The page's pointed ketiv is an editorial
+  decision inferred from this doc-note, so any other difference goes to Ben first.
 - **Added:** 2026-12-25, by Claude session 62, which found the check while it compared the page's
-  English with `MAM-doc-notes-en/`.
+  English with `MAM-doc-notes-en/`. Brought up to date on 2026-12-28, after the bot's correction.
 
 ### At every refresh: mark what is done in the doc-note issues, #423 to #430
 
@@ -56,8 +60,11 @@ does not read this list.
        line into a collapsed `<details>` block, “Done and confirmed”, under its heading;
      - a question that Avi has answered: the same, with `**Answered 2027-01-05.**`;
      - a change that Avi says is not needed: the same, with `**No change needed, 2027-01-05.**`;
-     - a change that is done only in part, or an item that is ticked but not done: leave the box empty,
-       and end the item with the date, what is done and what the doc-note still has.
+     - a change that is done only in part, or an item of #423 to #427 that is ticked but not done: leave
+       the box empty, and end the item with the date, what is done and what the doc-note still has;
+     - an item of #428 to #430, the lists of plain slips, that Avi has ticked, but whose change is not
+       made: leave the tick. It says that Ben's bot may make the change, as Avi wrote on #428 and #429 on
+       2026-12-27. Name the item in the refresh's report.
   3. Edit with `py/main_github_issue_edit.py`. The `github-issues` skill, “An issue that asks for many
      changes”, says what to do with the “Edited on” line.
   4. Two items ask what another issue asks too, so one answer settles both: item 12 of #425 and

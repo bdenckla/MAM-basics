@@ -1,0 +1,14 @@
+{
+  "summary": "Correct a small slip in the doc-note on Joshua 1:7, item 1 of https://github.com/bdenckla/MAM-basics/issues/429",
+  "edit-kind": "explicit-replacement",
+  "edits": {
+    "Joshua": [
+      {
+        "ch": "א",
+        "old": "לכתיש2",
+        "new": "לכתי\"ש2",
+        "comment": "Joshua 1:7: issue 429, item 1; doc-part 1 of the doc-note"
+      }
+    ]
+  }
+}

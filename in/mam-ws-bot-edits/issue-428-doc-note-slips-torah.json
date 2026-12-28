@@ -1,0 +1,298 @@
+{
+  "summary": "Correct small slips in the doc-notes, listed in https://github.com/bdenckla/MAM-basics/issues/428, as Dovi agreed",
+  "edit-kind": "explicit-replacement",
+  "edits": {
+    "Genesis": [
+      {
+        "ch": "ב",
+        "old": "מנקודת",
+        "new": "מנוקדת",
+        "comment": "Genesis 2:10: issue 428, item 1; doc-part 2 of the doc-note"
+      },
+      {
+        "ch": "ב",
+        "old": "ותנ\"ך לסבון",
+        "new": "ותנ\"ך ליסבון",
+        "comment": "Genesis 2:18: issue 428, item 2; doc-part 1 of the doc-note"
+      },
+      {
+        "ch": "ח",
+        "old": "כתבי־היד הספדרים",
+        "new": "כתבי־היד הספרדים",
+        "comment": "Genesis 8:13: issue 428, item 4; doc-part 1 of the doc-note"
+      },
+      {
+        "ch": "י",
+        "old": "של טעם רביעי)",
+        "new": "של טעם רביע)",
+        "comment": "Genesis 10:7: issue 428, item 5; doc-part 2 of the doc-note"
+      },
+      {
+        "ch": "כב",
+        "old": "בתיגאן בדפוסים",
+        "new": "בתיגאן ובדפוסים",
+        "comment": "Genesis 22:12: issue 428, item 7; doc-part 1 of the doc-note"
+      },
+      {
+        "ch": "לה",
+        "old": "׃\">{{ש}}ל,ק3,ה,ש2=",
+        "new": "׃>{{ש}}ל,ק3,ה,ש2=",
+        "comment": "Genesis 35:22: issue 428, item 9; doc-part 1 of the doc-note"
+      },
+      {
+        "ch": "מא",
+        "old": "ש,ש,1",
+        "new": "ש,ש1",
+        "comment": "Genesis 41:33: issue 428, item 10; doc-part 1 of the doc-note"
+      },
+      {
+        "ch": "מא",
+        "old": "על ידי שהטעמים את",
+        "new": "על ידי שהטעים את",
+        "comment": "Genesis 41:45: issue 428, item 11; doc-part 2 of the doc-note"
+      },
+      {
+        "ch": "מא",
+        "old": "וגם הטעמים אותה",
+        "new": "וגם הטעים אותה",
+        "comment": "Genesis 41:45: issue 428, item 11b; doc-part 2 of the doc-note"
+      },
+      {
+        "ch": "מב",
+        "old": "יש נקודה ממטושטשת",
+        "new": "יש נקודה מטושטשת",
+        "comment": "Genesis 42:6: issue 428, item 12; doc-part 3 of the doc-note"
+      },
+      {
+        "ch": "מג",
+        "old": "במהדורתו הראשון ציין",
+        "new": "במהדורתו הראשונה ציין",
+        "comment": "Genesis 43:3: issue 428, item 13; doc-part 2 of the doc-note"
+      },
+      {
+        "ch": "מג",
+        "old": "ביח באות",
+        "new": "ביחד באות",
+        "comment": "Genesis 43:28: issue 428, item 14; doc-part 2 of the doc-note"
+      }
+    ],
+    "Exodus": [
+      {
+        "ch": "ט",
+        "old": "(\"\"ותהלך\"",
+        "new": "(\"ותהלך\"",
+        "comment": "Exodus 9:23: issue 428, item 15; doc-part 1 of the doc-note"
+      },
+      {
+        "ch": "ט",
+        "old": "בערת הנוסח",
+        "new": "בהערת הנוסח",
+        "comment": "Exodus 9:35: issue 428, item 16; doc-part 1 of the doc-note"
+      },
+      {
+        "ch": "יא",
+        "old": "והמקליד תיקן בלי העיר",
+        "new": "והמקליד תיקן בלי להעיר",
+        "comment": "Exodus 11:10: issue 428, item 17; doc-part 2 of the doc-note"
+      },
+      {
+        "ch": "כא",
+        "old": "(אין המתיגה)",
+        "new": "(אין מתיגה)",
+        "comment": "Exodus 21:11: issue 428, item 18; doc-part 3 of the doc-note"
+      },
+      {
+        "ch": "לד",
+        "old": "לשש1=",
+        "new": "ל,ש,ש1=",
+        "comment": "Exodus 34:7: issue 428, item 19; doc-part 2 of the doc-note"
+      },
+      {
+        "ch": "לד",
+        "old": "ש1, ובדפוסים",
+        "new": "ש1 ובדפוסים",
+        "comment": "Exodus 34:19: issue 428, item 20; doc-part 1 of the doc-note"
+      },
+      {
+        "ch": "לו",
+        "old": "וכך בקורן)}}",
+        "new": "וכך בקורן}}",
+        "comment": "Exodus 36:4: issue 428, item 21; doc-part 2 of the doc-note"
+      }
+    ],
+    "Levit": [
+      {
+        "ch": "ד",
+        "old": "(נקודת אחת",
+        "new": "(נקודה אחת",
+        "comment": "Leviticus 4:24: issue 428, item 22; doc-part 1 of the doc-note"
+      },
+      {
+        "ch": "ד",
+        "old": "(תיבה מופקת",
+        "new": "(תיבה מוקפת",
+        "comment": "Leviticus 4:31: issue 428, item 23; doc-part 2 of the doc-note"
+      },
+      {
+        "ch": "ח",
+        "old": "דותן המקליד",
+        "new": "דותן והמקליד",
+        "comment": "Leviticus 8:28: issue 428, item 24; doc-part 3 of the doc-note"
+      },
+      {
+        "ch": "י",
+        "old": "מ\"ג נעטטער.}}",
+        "new": "מ\"ג נעטטער).}}",
+        "comment": "Leviticus 10:6: issue 428, item 25; doc-part 2 of the doc-note"
+      },
+      {
+        "ch": "יא",
+        "old": "ומסורת טברניות",
+        "new": "ומסורות טברניות",
+        "comment": "Leviticus 11:4: issue 428, item 26; doc-part 1 of the doc-note"
+      },
+      {
+        "ch": "יג",
+        "old": "ומסורת-ל טברניות",
+        "new": "ומסורת-ל וטברניות",
+        "comment": "Leviticus 13:6: issue 428, item 27; doc-part 1 of the doc-note"
+      },
+      {
+        "ch": "כ",
+        "old": "ק3?, ושיטת-א",
+        "new": "ק3? ושיטת-א",
+        "comment": "Leviticus 20:17: issue 428, item 28; doc-part 1 of the doc-note"
+      },
+      {
+        "ch": "כ",
+        "old": "[החל מגירסה 4.14])",
+        "new": "[החל מגירסה 4.14]",
+        "comment": "Leviticus 20:27: issue 428, item 29; doc-part 1 of the doc-note"
+      },
+      {
+        "ch": "כו",
+        "old": "אך לא נשראה",
+        "new": "אך לא נראה",
+        "comment": "Leviticus 26:35: issue 428, item 31; doc-part 2 of the doc-note"
+      }
+    ],
+    "Numbers": [
+      {
+        "ch": "א",
+        "old": "נסכמת",
+        "new": "נסמכת",
+        "comment": "Numbers 1:10: issue 428, item 32; doc-part 1 of the doc-note"
+      },
+      {
+        "ch": "ה",
+        "old": "בכבתי־היד",
+        "new": "בכתבי־היד",
+        "comment": "Numbers 5:19: issue 428, item 33; doc-part 3 of the doc-note"
+      },
+      {
+        "ch": "ח",
+        "old": "מאפשר הכרעה",
+        "new": "מאפשרת הכרעה",
+        "comment": "Numbers 8:18: issue 428, item 34; doc-part 2 of the doc-note"
+      },
+      {
+        "ch": "י",
+        "old": "(לשש1)",
+        "new": "(ל,ש,ש1)",
+        "comment": "Numbers 10:36: issue 428, item 35; doc-part 1 of the doc-note"
+      },
+      {
+        "ch": "יד",
+        "old": "באות מי\"ם",
+        "new": "באות מ\"ם",
+        "comment": "Numbers 14:25: issue 428, item 36; doc-part 3 of the doc-note"
+      },
+      {
+        "ch": "טו",
+        "old": "[בן] נפלתי=",
+        "new": "[בן] נפתלי=",
+        "comment": "Numbers 15:14: issue 428, item 37; doc-part 1 of the doc-note"
+      },
+      {
+        "ch": "יט",
+        "old": "הצבע השלה",
+        "new": "הצבע שלה",
+        "comment": "Numbers 19:21: issue 428, item 38; doc-part 2 of the doc-note"
+      },
+      {
+        "ch": "כב",
+        "old": "בכתי\"ש2 הוא חסר)",
+        "new": "בכתי\"ש2 הוא חסר",
+        "comment": "Numbers 22:5: issue 428, item 39; doc-part 3 of the doc-note"
+      },
+      {
+        "ch": "כג",
+        "old": "ומלא וי\"ד)",
+        "new": "ומלא יו\"ד)",
+        "comment": "Numbers 23:29: issue 428, item 40; doc-part 2 of the doc-note"
+      },
+      {
+        "ch": "לג",
+        "old": "(מונח וגרשים)",
+        "new": "(מונח וגרשיים)",
+        "comment": "Numbers 33:9: issue 428, item 41; doc-part 1 of the doc-note"
+      },
+      {
+        "ch": "לה",
+        "old": "דפוסים קורן=",
+        "new": "דפוסים וקורן=",
+        "comment": "Numbers 35:28: issue 428, item 42; doc-part 2 of the doc-note"
+      },
+      {
+        "ch": "לה",
+        "old": "וגעיה באל\"ף}}",
+        "new": "וגעיה באל\"ף)}}",
+        "comment": "Numbers 35:28: issue 428, item 43; doc-part 2 of the doc-note"
+      }
+    ],
+    "Deuter": [
+      {
+        "ch": "א",
+        "old": "שנחמקה",
+        "new": "שנמחקה",
+        "comment": "Deuteronomy 1:29: issue 428, item 44; doc-part 5 of the doc-note"
+      },
+      {
+        "ch": "ג",
+        "old": "המלקיד",
+        "new": "המקליד",
+        "comment": "Deuteronomy 3:25: issue 428, item 46; doc-part 2 of the doc-note"
+      },
+      {
+        "ch": "ד",
+        "old": "ש1ק3",
+        "new": "ש1,ק3",
+        "comment": "Deuteronomy 4:42: issue 428, item 47; doc-part 1 of the doc-note"
+      },
+      {
+        "ch": "יג",
+        "old": "(בטעם דרגה)",
+        "new": "(בטעם דרגא)",
+        "comment": "Deuteronomy 13:15: issue 428, item 48; doc-part 2 of the doc-note"
+      },
+      {
+        "ch": "טז",
+        "old": "שם הוא המביא",
+        "new": "שם הוא מביא",
+        "comment": "Deuteronomy 16:2: issue 428, item 49; doc-part 2 of the doc-note"
+      },
+      {
+        "ch": "כה",
+        "old": "דעתו הגר\"א",
+        "new": "דעת הגר\"א",
+        "comment": "Deuteronomy 25:19: issue 428, item 50; doc-part 2 of the doc-note"
+      },
+      {
+        "ch": "לג",
+        "old": "(כתיב חסר וי\")",
+        "new": "(כתיב חסר וי\"ו)",
+        "comment": "Deuteronomy 33:19: issue 428, item 51; doc-part 1 of the doc-note"
+      }
+    ]
+  }
+}

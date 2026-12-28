@@ -67,6 +67,11 @@ place that day, are examples of this style.
    show Ben the smaller issues before you file them. He chose this in decision 56-4, with the
    same words. The two short ones, #409 and #417, only get their numbers and checkboxes then. Ben
    approved those in decision 56-2, so add them without asking him again.
+9. **In a list of plain slips, a tick by Avi means “the bot may correct this”.** Avi ticked 47 of the
+   51 slips of MAM-basics #428 and 20 of the 23 of #429, and wrote on 2026-12-27 that whatever was
+   ticked could be corrected automatically. So such an issue asks Avi to tick each slip that looks
+   right. A session leaves the tick alone until the change is made, and then adds the mark of item 5.
+   Ben approved this item in session 76's decision 76-5, on 2026-12-28.
 
 ### Qamats qatan
 

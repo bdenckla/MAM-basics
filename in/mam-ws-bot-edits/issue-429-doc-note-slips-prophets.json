@@ -1,0 +1,132 @@
+{
+  "summary": "Correct small slips in the doc-notes, listed in https://github.com/bdenckla/MAM-basics/issues/429, as Dovi agreed",
+  "edit-kind": "explicit-replacement",
+  "edits": {
+    "Joshua": [
+      {
+        "ch": "כד",
+        "old": "וכן ממג\"ה",
+        "new": "וכן במג\"ה",
+        "comment": "Joshua 24:8: issue 429, item 4; doc-part 1 of the doc-note"
+      }
+    ],
+    "Judges": [
+      {
+        "ch": "ז",
+        "old": "ונמצאת מתחת",
+        "new": "ונמצא מתחת",
+        "comment": "Judges 7:22: issue 429, item 5; doc-part 1 of the doc-note"
+      }
+    ],
+    "1Samuel": [
+      {
+        "ch": "יא",
+        "old": "וכף במג\"ה",
+        "new": "וכך במג\"ה",
+        "comment": "1 Samuel 11:3: issue 429, item 6; doc-part 2 of the doc-note"
+      },
+      {
+        "ch": "כה",
+        "old": "הקו של הגעיה נכתבה",
+        "new": "הקו של הגעיה נכתב",
+        "comment": "1 Samuel 25:11: issue 429, item 8; doc-part 2 of the doc-note"
+      }
+    ],
+    "2Samuel": [
+      {
+        "ch": "ח",
+        "old": "ברויאר מג\"ה",
+        "new": "ברויאר ומג\"ה",
+        "comment": "2 Samuel 8:16: issue 429, item 10; doc-part 1 of the doc-note"
+      },
+      {
+        "ch": "כא",
+        "old": "יש יש",
+        "new": "יש",
+        "comment": "2 Samuel 21:12: issue 429, item 11; doc-part 5 of the doc-note"
+      },
+      {
+        "ch": "כב",
+        "old": "בטעם במרכא",
+        "new": "בטעם מרכא",
+        "comment": "2 Samuel 22:6: issue 429, item 12; doc-part 1 of the doc-note"
+      }
+    ],
+    "1Kings": [
+      {
+        "ch": "ג",
+        "old": "שיטת מערבי במסורת-ל",
+        "new": "שיטת מערבאי במסורת-ל",
+        "comment": "1 Kings 3:20: issue 429, item 13; doc-part 2 of the doc-note"
+      },
+      {
+        "ch": "ח",
+        "old": "(טעם מנוח)",
+        "new": "(טעם מונח)",
+        "comment": "1 Kings 8:11: issue 429, item 14; doc-part 1 of the doc-note"
+      },
+      {
+        "ch": "יט",
+        "old": "שלושת האפשרויות",
+        "new": "שלוש האפשרויות",
+        "comment": "1 Kings 19:20: issue 429, item 15; doc-part 2 of the doc-note"
+      }
+    ],
+    "2Kings": [
+      {
+        "ch": "טו",
+        "old": "(זי\"ן דגושה{{ש}}",
+        "new": "(זי\"ן דגושה){{ש}}",
+        "comment": "2 Kings 15:13: issue 429, item 16; doc-part 1 of the doc-note"
+      },
+      {
+        "ch": "טו",
+        "old": "ובדפסוים",
+        "new": "ובדפוסים",
+        "comment": "2 Kings 15:30: issue 429, item 17; doc-part 1 of the doc-note"
+      },
+      {
+        "ch": "יט",
+        "old": "(פשטה וזקף קטן)",
+        "new": "(פשטא וזקף קטן)",
+        "comment": "2 Kings 19:25: issue 429, item 18; doc-part 3 of the doc-note"
+      }
+    ],
+    "Isaiah": [
+      {
+        "ch": "כז",
+        "old": "וכך אצל הכריעו",
+        "new": "וכך הכריעו",
+        "comment": "Isaiah 27:5: issue 429, item 19; doc-part 1 of the doc-note"
+      },
+      {
+        "ch": "מה",
+        "old": "(בר, לטריס",
+        "new": "(בער, לטריס",
+        "comment": "Isaiah 45:1: issue 429, item 20; doc-part 2 of the doc-note"
+      }
+    ],
+    "Haggai": [
+      {
+        "ch": "א",
+        "old": "במהדרותנו",
+        "new": "במהדורתנו",
+        "comment": "Haggai 1:1: issue 429, item 21; doc-part 2 of the doc-note"
+      }
+    ],
+    "Zechariah": [
+      {
+        "ch": "ח",
+        "old": "(במרכה",
+        "new": "(במרכא",
+        "comment": "Zechariah 8:23: issue 429, item 22; doc-part 2 of the doc-note"
+      },
+      {
+        "ch": "ט",
+        "old": "במהדורותו הראשונה",
+        "new": "במהדורתו הראשונה",
+        "comment": "Zechariah 9:15: issue 429, item 23; doc-part 3 of the doc-note"
+      }
+    ]
+  }
+}
