@@ -206,7 +206,9 @@ transcriber”, and `הקלדה`, “the transcription”. The English names it 
    the newest WLC: “WLC [up to version 4.20]”. Where a doc-part cites a note that WLC has since dropped, name the
    last version that has the note: “WLC’s note [up to version 4.14]”. If the doc-part is not true of 4.10 either,
    name the first version as well: “[from version 4.12] up to version 4.18”. tanach.us's list of the changes from
-   4.10 to 4.12 shows that, in `in/mam-ws-intro/westminster-typing.mediawiki`.
+   4.10 to 4.12 shows that for a word, in `in/mam-ws-intro/westminster-typing.mediawiki`. The list leaves out a
+   change of a note alone, and has nothing on Zephaniah or Daniel. For those, look in morphhb's first files on
+   GitHub, commit `c299c30a` of openscriptures/morphhb, which are from before 4.12.
 
 ## Settled English
 

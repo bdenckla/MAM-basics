@@ -717,7 +717,8 @@ version Z has W, due to an error in its conversion of WLC 4.xx)”. Three facts 
    `in/wlc420/supplmt.wts`, has had that code since 7 April 2009, and the file of WLC 4.12 is dated 1 October 2009.
 2. All six versions have the code at two words, Genesis 5:29 and Zephaniah 2:15, and nowhere else.
 3. tanach.us's copy of 4.18 has the telisha gedolah alone at both words. UXLC 1.0, which began from WLC 4.20, has
-   both accents at both. tanach.us's copy of 4.10 had both at Genesis 5:29.
+   both accents at both. tanach.us's copy of 4.10 had both at Genesis 5:29, and morphhb's first files, which are
+   from before 4.12, have both at both words.
 
 Of the five doc-parts that named version 4.12, four were wrong, and name 4.14 on Wikisource now. The fifth, at
 Genesis 6:16, is right.
@@ -754,10 +755,17 @@ But 4.10 had the dot as well, by tanach.us's list of the changes from 4.10 to 4.
 has “[from version 4.12] up to version 4.18”. The Hebrew needs no correction, since the version that it names is
 right.
 
-For a note that WLC has since dropped, the English gives only the last version with the note. Nothing in MAM-basics
-shows whether 4.10 had the note too, since tanach.us's lists leave out a change of a note alone: the list from 4.12
-to 4.14 has all 67 places where the words of WLC's own files differ, and none of the 184 where only the notes
-differ.
+For a note that WLC has since dropped, the English gives only the last version with the note. tanach.us's lists do
+not show whether 4.10 had the note too, since they leave out a change of a note alone: the list from 4.12 to 4.14
+has all 67 places where the words of WLC's own files differ, and none of the 186 where only the notes differ. The
+list from 4.10 to 4.12, as copied in `in/mam-ws-intro/westminster-typing.mediawiki`, also has nothing on Zephaniah
+or Daniel.
+
+morphhb's first files on GitHub do show it (commit `c299c30a` of openscriptures/morphhb, 2009-12-28). They were made
+from a copy of WLC at tanach.us that is older than 4.12, and they have 4.10's word in all 442 rows of the list from
+4.10 to 4.12. A session compared them with WLC 4.12 on 2026-12-28. Of the 30 entries whose range ends at a named
+version, 18 are about whether WLC has a note, and for each of the 18 the two have the same notes. So what those
+entries say was true before 4.12 too, and none of them needs a first version.
 
 **Two doc-parts are about versions that MAM-basics does not have.** Numbers 30:2 says that WLC left out the silluq
 “in the first versions”, and Esther 6:11 that WLC had a tevir “in earlier versions”. All six versions have the
@@ -828,7 +836,7 @@ what was new but not what to do, and they offered all of Exodus, most of which C
 Findings go to the session that has the batch, or to a fresh one, and a finding about a recurring pattern is
 applied everywhere with `fill`.
 
-Codex has reviewed the English six times: three times on 2026-12-24, twice on 2026-12-26 and once on 2026-12-27:
+Codex has reviewed the English seven times: three times on 2026-12-24, twice on 2026-12-26 and twice on 2026-12-27:
 
 | What Codex reviewed | At commit |
 |---|---|
@@ -838,6 +846,7 @@ Codex has reviewed the English six times: three times on 2026-12-24, twice on 20
 | All that was new on 2026-12-26: 199 entries in 35 books, and seven hovers. Also the 44 rows of the README's “Settled in Phase 4”, each in all of the English | `8fa68533` |
 | The 459 entries, in all 24 files, that decisions 63-1 to 63-3 changed at `43d9ccd6`, with their 22 version brackets and three hovers | `80107e3d` |
 | The 24 entries that changed after `80107e3d`. Also the 45 doc-parts that “What the doc-notes say about WLC”, above, calls right, ten of them among the 24 | `e697be46` |
+| The two entries that changed after `e697be46`. Also all 30 entries whose range ends at a named version of WLC, those two among them | `4150bb73` |
 
 Of the 199 entries, 191 are the ones that `6cce8204` changed. The other eight are at Exodus 6:6, 8:21, 36:2
 and 38:12, Deuteronomy 9:3, Ecclesiastes 2:1 and 4:8, and 2 Chronicles 35:9. The one finding was at Daniel
@@ -870,6 +879,17 @@ A session then looked for the same fault in all 474 entries about WLC or UXLC: a
 version, though an older version has something else. The session compared each entry's word with the six versions of
 WLC and with tanach.us's three lists of changes, which run from 4.10 to 4.16. One more entry had the fault, at
 Ecclesiastes 2:23. That entry has been corrected too, as “What the doc-notes say about WLC”, above, says.
+
+Of the 30 entries whose range ends at a named version, Codex found none to change. A session checked all 30 again on
+2026-12-28, and agrees. Codex named two things that its evidence did not show. Both are known now, and neither calls
+for a change to the English or to item 15 of MAM-basics#425:
+
+1. **Whether 4.10 had the notes that some of those entries are about.** What the entries say of the notes was true
+   before 4.12 too, as “What the doc-notes say about WLC”, above, says.
+2. **What tanach.us's copies of 4.14 and 4.16 have at Genesis 5:29.** They have the telisha gedolah alone, as its
+   copy of 4.12 does. tanach.us's lists count the accents that changed in each book, and have a row for each. Genesis
+   has 7 from 4.12 to 4.14 and 3 from 4.14 to 4.16, and none of the ten is at 5:29. morphhb's files also have the
+   telisha gedolah alone there after their updates to 4.14 and 4.16.
 
 ## Size and cost
 
