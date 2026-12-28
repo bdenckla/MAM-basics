@@ -2408,7 +2408,7 @@
       "source_thread_id": "01a27a42-6f94-7c42-a0b5-6d2aa0d999cb",
       "quotation": "go ahead and create that github issue and do whatever associated bookkeeping, if any, needs to be done"
     },
-    "status": "wording-correction-approved-by-Ben; submitted-in-issue-397; applied-in-revision-3108576",
+    "status": "wording-correction-approved-by-Ben; submitted-in-issue-397; applied-in-revision-3108576; reopened-in-issue-397",
     "source_base_commit": "89cb865729b0876f1fd32a8a3579eaec80b4fc0c",
     "introduction_revision": 3087740,
     "chapter_revision": {
@@ -2509,6 +2509,24 @@
           "acceptance_url": "https://github.com/bdenckla/MAM-basics/issues/397#issuecomment-7747991083"
         }
       }
+    },
+    "reopened": {
+      "date": "2026-12-28",
+      "authority": {
+        "person": "Ben",
+        "date": "2026-12-28",
+        "source_agent": "Claude Code",
+        "source_thread_id": "08a04e31-9843-40ac-b028-58d0f9736b36",
+        "question": "Psalm 57:9: should the second possibility be deḥi and merkha again, not tarḥa and merkha?",
+        "recommendation": "Ask Avi first. I reopen issue 397, where Avi made the December change, with this evidence and links to the images; they stay in MAM-private, which Avi can open. And I correct the line in issue 414.",
+        "quotation": "I concur with all your recommendations on the decisions page and authorize you to do all that bot work."
+      },
+      "number": 397,
+      "url": "https://github.com/bdenckla/MAM-basics/issues/397#issuecomment-8163685168",
+      "created_at": "2026-12-28T20:42:01Z",
+      "read_back": "identical, 3219 code points",
+      "reasoning": "The doc-note cites the Jerusalem Crown and Mechon Mamre for tarxa and merkha, and this record relied on it. Both have deḥi and merkha, here and at Psalm 108:3, and so the correction of 2026-12-15 seems to have gone the wrong way.",
+      "scope": "Avi is asked in #397 whether the alternative should be deḥi and merkha again in chapter 5, and in the doc-notes on Psalm 57:9 and 108:3. Nothing changes until Avi answers."
     }
   },
   {
@@ -2757,5 +2775,878 @@
         }
       }
     }
+  },
+  {
+    "id": "PS-17-14-MAQAF-BEN-20261228",
+    "case": "PS-17-14-MAQAF",
+    "authority": {
+      "person": "Ben",
+      "date": "2026-12-28",
+      "source_agent": "Claude Code",
+      "source_thread_id": "08a04e31-9843-40ac-b028-58d0f9736b36",
+      "question": "Psalm 17:14: should chapter 2 say that the Leningrad Codex has a maqaf?",
+      "recommendation": "Yes. Your bot makes this change, and a comment on issue 411 says so.",
+      "quotation": "I concur with all your recommendations on the decisions page and authorize you to do all that bot work."
+    },
+    "status": "introduction-correction-approved-by-Ben; applied-in-revision-3111257",
+    "source_base_commit": "89cb865729b0876f1fd32a8a3579eaec80b4fc0c",
+    "introduction_revision": 3087893,
+    "chapter_revision": {
+      "resolved_title": "תהלים יז/טעמים",
+      "page_id": 238314,
+      "requested_title": "תהלים_יז/טעמים",
+      "revision_id": 2988169,
+      "sha256": "02d60f785a07ce5c64b39168f4c1a0e859ede22e9e8a922b4e9cf649268cb33e"
+    },
+    "current": {
+      "claim": "ch2:L649",
+      "quote": "ל=\"מִֽמְתִ֥ים יָדְךָ֨{{מ:לגרמיה|רווח=לא}}\" או \"מִֽמְתִֽים יָדְךָ֨{{מ:לגרמיה|רווח=לא}}\" (אין מרכא ברור בראש התיבה ואין מקף)"
+    },
+    "changes": [
+      {
+        "before": "מִֽמְתִ֥ים יָדְךָ֨",
+        "after": "מִֽמְתִ֥ים־יָדְךָ֨",
+        "purpose": "Give the Leningrad Codex’s form with merkha its maqaf."
+      },
+      {
+        "before": "מִֽמְתִֽים יָדְךָ֨",
+        "after": "מִֽמְתִֽים־יָדְךָ֨",
+        "purpose": "Give the Leningrad Codex’s form with two meteg marks its maqaf."
+      },
+      {
+        "before": " ואין מקף",
+        "after": "",
+        "purpose": "Delete the remark that there is no maqaf."
+      }
+    ],
+    "proposed_quotation": "ל=\"מִֽמְתִ֥ים־יָדְךָ֨{{מ:לגרמיה|רווח=לא}}\" או \"מִֽמְתִֽים־יָדְךָ֨{{מ:לגרמיה|רווח=לא}}\" (אין מרכא ברור בראש התיבה)",
+    "current_label": "Introduction wording at the audit snapshot",
+    "current_explanation": "Both forms that chapter 2 quotes for the Leningrad Codex have a space after the first atom, and the remark says that there is no maqaf.",
+    "proposed_explanation": "Both forms have a maqaf, as in chapter 4 and in the doc-note. The remark now says only that there is no clear merkha at the beginning of the word.",
+    "research_note": "NEXT-PASS-update.md",
+    "research_label": "Ben’s decision and source evidence",
+    "reasoning": "Breuer gives the codex the maqaf in two books, Dotan prints it in BHL, and Daniel Holman, who examined the place for UXLC, calls it “clear and dark” (change 2026.08.05-49).",
+    "scope": "Approval covers the maqaf in both forms and the remark on it. Ben’s bot made the correction, so no proposal was submitted to Avi. A comment on #411, which had asked about the maqaf, reports the correction.",
+    "submission_status": "not-submitted",
+    "application_status": "applied",
+    "proposed_label": "Ben’s approved wording",
+    "issue_comment": {
+      "number": 411,
+      "url": "https://github.com/bdenckla/MAM-basics/issues/411#issuecomment-8163684754",
+      "created_at": "2026-12-28T20:42:00Z",
+      "read_back": "identical, 2880 code points"
+    },
+    "application": {
+      "revision_id": 3111257,
+      "parent_revision_id": 3110676,
+      "diff_url": "https://he.wikisource.org/w/index.php?diff=3111257&oldid=3110676",
+      "report": {
+        "by": "BDencklaBot",
+        "url": "https://he.wikisource.org/w/index.php?diff=3111257&oldid=3110676",
+        "created_at": "2026-12-28T20:19:28Z"
+      },
+      "applied_changes": [
+        0,
+        1,
+        2
+      ],
+      "quote": "ל=\"מִֽמְתִ֥ים־יָדְךָ֨{{מ:לגרמיה|רווח=לא}}\" או \"מִֽמְתִֽים־יָדְךָ֨{{מ:לגרמיה|רווח=לא}}\" (אין מרכא ברור בראש התיבה)",
+      "mirror_commit": "134dc1cd3c62c444b08912e3c64f1a8db1fae39a",
+      "mirror_path": "in/mam-ws-intro/ch2.mediawiki",
+      "mirror_revision_id": 3111257,
+      "label": "Applied Introduction wording, as MAM-basics mirrors it",
+      "explanation": "Ben’s bot added the maqaf to both forms and deleted the remark that there is none.",
+      "recorded": {
+        "date": "2026-12-28",
+        "authority": {
+          "person": "Ben",
+          "date": "2026-12-28",
+          "source_agent": "Claude Code",
+          "source_thread_id": "08a04e31-9843-40ac-b028-58d0f9736b36",
+          "question": "Psalm 17:14: should chapter 2 say that the Leningrad Codex has a maqaf?",
+          "recommendation": "Yes. Your bot makes this change, and a comment on issue 411 says so.",
+          "quotation": "I concur with all your recommendations on the decisions page and authorize you to do all that bot work."
+        }
+      }
+    }
+  },
+  {
+    "id": "DEUT-12-30-BEN-20261228",
+    "case": "L-CANDIDATE-DEUT-12-30",
+    "authority": {
+      "person": "Ben",
+      "date": "2026-12-28",
+      "source_agent": "Claude Code",
+      "source_thread_id": "08a04e31-9843-40ac-b028-58d0f9736b36",
+      "question": "Deuteronomy 12:30: should chapter 3 give the Leningrad Codex revia, with no question mark?",
+      "recommendation": "Yes. Your bot makes this change.",
+      "quotation": "I concur with all your recommendations on the decisions page and authorize you to do all that bot work."
+    },
+    "status": "introduction-correction-approved-by-Ben; applied-in-revision-3111258",
+    "source_base_commit": "89cb865729b0876f1fd32a8a3579eaec80b4fc0c",
+    "introduction_revision": 3087744,
+    "chapter_revision": {
+      "resolved_title": "דברים יב/טעמים",
+      "page_id": 236599,
+      "requested_title": "דברים_יב/טעמים",
+      "revision_id": 2987751,
+      "sha256": "e8270bb3128ee1a1d2557b2a9df475929f9a65309468c401738b180f5befee88"
+    },
+    "current": {
+      "claim": "ch3:L1079",
+      "quote": "(ל?=לֵאמֹ֗ר* או לֵאמֹ֨ר): טעם רביע או טעם קדמא?"
+    },
+    "changes": [
+      {
+        "before": "ל?=לֵאמֹ֗ר* או לֵאמֹ֨ר",
+        "after": "ל=לֵאמֹ֗ר",
+        "purpose": "Give the Leningrad Codex revia alone, with no question mark and no star."
+      },
+      {
+        "before": "טעם רביע או טעם קדמא?",
+        "after": "טעם רביע, לא טעם קדמא",
+        "purpose": "Say that the accent is revia and not qadma."
+      }
+    ],
+    "proposed_quotation": "(ל=לֵאמֹ֗ר): טעם רביע, לא טעם קדמא",
+    "current_label": "Introduction wording at the audit snapshot",
+    "current_explanation": "The Leningrad Codex may have revia, which the star prefers, or qadma.",
+    "proposed_explanation": "The Leningrad Codex has revia, and not qadma.",
+    "research_note": "NEXT-PASS-update.md",
+    "research_label": "Ben’s decision and source evidence",
+    "reasoning": "Ben’s article on this atom, UXLC’s change 2019.09.01-1, WLC 4.22, Dotan and Breuer all give the codex revia. The doc-note gives qadma to WLC alone.",
+    "scope": "Approval covers this entry of chapter 3’s list. Its footnote stays. Ben’s bot made the correction, so no proposal was submitted to Avi.",
+    "submission_status": "not-submitted",
+    "application_status": "applied",
+    "proposed_label": "Ben’s approved wording",
+    "application": {
+      "revision_id": 3111258,
+      "parent_revision_id": 3111246,
+      "diff_url": "https://he.wikisource.org/w/index.php?diff=3111258&oldid=3111246",
+      "report": {
+        "by": "BDencklaBot",
+        "url": "https://he.wikisource.org/w/index.php?diff=3111258&oldid=3111246",
+        "created_at": "2026-12-28T20:19:54Z"
+      },
+      "applied_changes": [
+        0,
+        1
+      ],
+      "quote": "(ל=לֵאמֹ֗ר): טעם רביע, לא טעם קדמא",
+      "mirror_commit": "134dc1cd3c62c444b08912e3c64f1a8db1fae39a",
+      "mirror_path": "in/mam-ws-intro/ch3.mediawiki",
+      "mirror_revision_id": 3111258,
+      "label": "Applied Introduction wording, as MAM-basics mirrors it",
+      "explanation": "Ben’s bot gave the codex revia alone. The footnote still says that the ḥolam dot seems to have joined the mem, and so looks like a qadma.",
+      "recorded": {
+        "date": "2026-12-28",
+        "authority": {
+          "person": "Ben",
+          "date": "2026-12-28",
+          "source_agent": "Claude Code",
+          "source_thread_id": "08a04e31-9843-40ac-b028-58d0f9736b36",
+          "question": "Deuteronomy 12:30: should chapter 3 give the Leningrad Codex revia, with no question mark?",
+          "recommendation": "Yes. Your bot makes this change.",
+          "quotation": "I concur with all your recommendations on the decisions page and authorize you to do all that bot work."
+        }
+      }
+    }
+  },
+  {
+    "id": "DEUT-20-1-BEN-20261228",
+    "case": "SEDER-DESCRIPTION-STRENGTH",
+    "authority": {
+      "person": "Ben",
+      "date": "2026-12-28",
+      "source_agent": "Claude Code",
+      "source_thread_id": "08a04e31-9843-40ac-b028-58d0f9736b36",
+      "question": "Deuteronomy 20:1: should chapter 3 say that Dotan marked the seder as doubtful, not as an error?",
+      "recommendation": "Yes. Your bot makes this change, and the comment on issue 410 says so.",
+      "quotation": "I concur with all your recommendations on the decisions page and authorize you to do all that bot work."
+    },
+    "status": "introduction-correction-approved-by-Ben; applied-in-revision-3111258",
+    "source_base_commit": "89cb865729b0876f1fd32a8a3579eaec80b4fc0c",
+    "introduction_revision": 3087744,
+    "chapter_revision": {
+      "resolved_title": "דברים כ/טעמים",
+      "page_id": 236631,
+      "requested_title": "דברים_כ/טעמים",
+      "revision_id": 2987759,
+      "sha256": "db517c9180af18db138caf3bc1f15fd3bc25ae906c3b7e7bea8c7b8a5ace1383"
+    },
+    "current": {
+      "claim": "ch3:L1405",
+      "quote": "(דותן ציין אותו כטעות {ס})"
+    },
+    "changes": [
+      {
+        "before": "כטעות",
+        "after": "כמסופק",
+        "purpose": "Say that Dotan marked the seder as doubtful, not as an error."
+      }
+    ],
+    "proposed_quotation": "(דותן ציין אותו כמסופק {ס})",
+    "current_label": "Introduction wording at the audit snapshot",
+    "current_explanation": "Chapter 3’s footnote says that Dotan marked this seder as an error.",
+    "proposed_explanation": "Chapter 3’s footnote says that Dotan marked this seder as doubtful, as the doc-note does.",
+    "research_note": "NEXT-PASS-update.md",
+    "research_label": "Ben’s decision and source evidence",
+    "reasoning": "BHL’s foreword (page xviii) says what its curly brackets mean: “Two questionable divisions, with contradictory testimony, are enclosed in curly brackets {ס} (Deut 20:1; 2 Kgs 20:8).” Dotan’s Hebrew editions were not checked.",
+    "scope": "Approval covers one word of the footnote. Ben’s bot made the correction, so no proposal was submitted to Avi. A comment on #410, which had asked which of the two it is, reports the correction.",
+    "submission_status": "not-submitted",
+    "application_status": "applied",
+    "proposed_label": "Ben’s approved wording",
+    "issue_comment": {
+      "number": 410,
+      "url": "https://github.com/bdenckla/MAM-basics/issues/410#issuecomment-8163684383",
+      "created_at": "2026-12-28T20:41:59Z",
+      "read_back": "identical, 1141 code points"
+    },
+    "application": {
+      "revision_id": 3111258,
+      "parent_revision_id": 3111246,
+      "diff_url": "https://he.wikisource.org/w/index.php?diff=3111258&oldid=3111246",
+      "report": {
+        "by": "BDencklaBot",
+        "url": "https://he.wikisource.org/w/index.php?diff=3111258&oldid=3111246",
+        "created_at": "2026-12-28T20:19:54Z"
+      },
+      "applied_changes": [
+        0
+      ],
+      "quote": "(דותן ציין אותו כמסופק {ס})",
+      "mirror_commit": "134dc1cd3c62c444b08912e3c64f1a8db1fae39a",
+      "mirror_path": "in/mam-ws-intro/ch3.mediawiki",
+      "mirror_revision_id": 3111258,
+      "label": "Applied Introduction wording, as MAM-basics mirrors it",
+      "explanation": "Ben’s bot changed “as an error” to “as doubtful”.",
+      "recorded": {
+        "date": "2026-12-28",
+        "authority": {
+          "person": "Ben",
+          "date": "2026-12-28",
+          "source_agent": "Claude Code",
+          "source_thread_id": "08a04e31-9843-40ac-b028-58d0f9736b36",
+          "question": "Deuteronomy 20:1: should chapter 3 say that Dotan marked the seder as doubtful, not as an error?",
+          "recommendation": "Yes. Your bot makes this change, and the comment on issue 410 says so.",
+          "quotation": "I concur with all your recommendations on the decisions page and authorize you to do all that bot work."
+        }
+      }
+    }
+  },
+  {
+    "id": "WESTMINSTER-VERSION-LABEL-BEN-20261228",
+    "case": "westminster-version-label",
+    "authority": {
+      "person": "Ben",
+      "date": "2026-12-28",
+      "source_agent": "Claude Code",
+      "source_thread_id": "08a04e31-9843-40ac-b028-58d0f9736b36",
+      "question": "Five small slips that no open issue lists: should the Introduction be corrected there too?",
+      "recommendation": "Yes, all five. Your bot makes these changes.",
+      "quotation": "I concur with all your recommendations on the decisions page and authorize you to do all that bot work."
+    },
+    "status": "introduction-correction-approved-by-Ben; applied-in-revision-3111262",
+    "source_base_commit": "89cb865729b0876f1fd32a8a3579eaec80b4fc0c",
+    "introduction_revision": 2897781,
+    "current": {
+      "claim": "westminster-typing:L62",
+      "quote": "פירושם של כל ההערות בהקלדת וסטמינסטר בגירסה 4.14:"
+    },
+    "changes": [
+      {
+        "before": "4.14",
+        "after": "4.16",
+        "purpose": "Name the version that the quoted list names."
+      }
+    ],
+    "proposed_quotation": "פירושם של כל ההערות בהקלדת וסטמינסטר בגירסה 4.16:",
+    "current_label": "Introduction wording at the audit snapshot",
+    "current_explanation": "The Introduction calls the second list of WLC’s notes version 4.14’s.",
+    "proposed_explanation": "The Introduction calls the second list of WLC’s notes version 4.16’s.",
+    "research_note": "NEXT-PASS-update.md",
+    "research_label": "Ben’s decision and source evidence",
+    "reasoning": "The list’s counts of WLC’s notes are those of version 4.16’s own file, kind by kind, and of no other version’s from 4.12 to 4.18.",
+    "scope": "Approval covers the label of the second list. The first list is version 4.14’s, as its label says. Ben’s bot made the correction, so no proposal was submitted to Avi.",
+    "submission_status": "not-submitted",
+    "application_status": "applied",
+    "proposed_label": "Ben’s approved wording",
+    "application": {
+      "revision_id": 3111262,
+      "parent_revision_id": 3092678,
+      "diff_url": "https://he.wikisource.org/w/index.php?diff=3111262&oldid=3092678",
+      "report": {
+        "by": "BDencklaBot",
+        "url": "https://he.wikisource.org/w/index.php?diff=3111262&oldid=3092678",
+        "created_at": "2026-12-28T20:21:34Z"
+      },
+      "applied_changes": [
+        0
+      ],
+      "quote": "פירושם של כל ההערות בהקלדת וסטמינסטר בגירסה 4.16:",
+      "context": "המקור [http://tanach.us/Supplements/Notes.xml כאן]. פירושם של כל ההערות בהקלדת וסטמינסטר בגירסה 4.16:",
+      "other_occurrences": [
+        {
+          "context": "המקור [http://tanach.us/Supplements/Notes.xml כאן]. פירושם של כל ההערות בהקלדת וסטמינסטר בגירסה 4.14:",
+          "reason": "The first list of notes is version 4.14’s, as its own heading says."
+        }
+      ],
+      "mirror_commit": "134dc1cd3c62c444b08912e3c64f1a8db1fae39a",
+      "mirror_path": "in/mam-ws-intro/westminster-typing.mediawiki",
+      "mirror_revision_id": 3111262,
+      "label": "Applied Introduction wording, as MAM-basics mirrors it",
+      "explanation": "Ben’s bot changed the label of the second list to version 4.16.",
+      "recorded": {
+        "date": "2026-12-28",
+        "authority": {
+          "person": "Ben",
+          "date": "2026-12-28",
+          "source_agent": "Claude Code",
+          "source_thread_id": "08a04e31-9843-40ac-b028-58d0f9736b36",
+          "question": "Five small slips that no open issue lists: should the Introduction be corrected there too?",
+          "recommendation": "Yes, all five. Your bot makes these changes.",
+          "quotation": "I concur with all your recommendations on the decisions page and authorize you to do all that bot work."
+        }
+      }
+    }
+  },
+  {
+    "id": "ESTH-9-2-BEN-20261228",
+    "case": "NAV-ESTH-9-2",
+    "authority": {
+      "person": "Ben",
+      "date": "2026-12-28",
+      "source_agent": "Claude Code",
+      "source_thread_id": "08a04e31-9843-40ac-b028-58d0f9736b36",
+      "question": "Five small slips that no open issue lists: should the Introduction be corrected there too?",
+      "recommendation": "Yes, all five. Your bot makes these changes.",
+      "quotation": "I concur with all your recommendations on the decisions page and authorize you to do all that bot work."
+    },
+    "status": "introduction-correction-approved-by-Ben; applied-in-revision-3111259",
+    "source_base_commit": "89cb865729b0876f1fd32a8a3579eaec80b4fc0c",
+    "introduction_revision": 3087756,
+    "chapter_revision": {
+      "resolved_title": "אסתר ט/טעמים",
+      "page_id": 239276,
+      "requested_title": "אסתר_ט/טעמים",
+      "revision_id": 3008248,
+      "sha256": "895c50267edb857691a0ee0affc2b932445bb97b8d56444c580a4093aea9f067"
+    },
+    "current": {
+      "claim": "ch4:L398",
+      "quote": "[[אסתר ט/טעמים#ט ג|אסתר ט, ג]]"
+    },
+    "changes": [
+      {
+        "before": "#ט ג|",
+        "after": "#ט ב|",
+        "purpose": "Link to verse 2."
+      },
+      {
+        "before": "אסתר ט, ג",
+        "after": "אסתר ט, ב",
+        "purpose": "Name verse 2."
+      }
+    ],
+    "proposed_quotation": "[[אסתר ט/טעמים#ט ב|אסתר ט, ב]]",
+    "current_label": "Introduction wording at the audit snapshot",
+    "current_explanation": "The row names and links Esther 9:3.",
+    "proposed_explanation": "The row names and links Esther 9:2.",
+    "research_note": "NEXT-PASS-update.md",
+    "research_label": "Ben’s decision and source evidence",
+    "reasoning": "The atom that the row compares is in Esther 9:2, and the doc-note on its first letter is there too.",
+    "scope": "Approval covers this row’s reference and its link. Ben’s bot made the correction, so no proposal was submitted to Avi.",
+    "submission_status": "not-submitted",
+    "application_status": "applied",
+    "proposed_label": "Ben’s approved wording",
+    "application": {
+      "revision_id": 3111259,
+      "parent_revision_id": 3110734,
+      "diff_url": "https://he.wikisource.org/w/index.php?diff=3111259&oldid=3110734",
+      "report": {
+        "by": "BDencklaBot",
+        "url": "https://he.wikisource.org/w/index.php?diff=3111259&oldid=3110734",
+        "created_at": "2026-12-28T20:20:19Z"
+      },
+      "applied_changes": [
+        0,
+        1
+      ],
+      "quote": "[[אסתר ט/טעמים#ט ב|אסתר ט, ב]]",
+      "mirror_commit": "134dc1cd3c62c444b08912e3c64f1a8db1fae39a",
+      "mirror_path": "in/mam-ws-intro/ch4.mediawiki",
+      "mirror_revision_id": 3111259,
+      "label": "Applied Introduction wording, as MAM-basics mirrors it",
+      "explanation": "Ben’s bot changed the reference and its link to Esther 9:2.",
+      "recorded": {
+        "date": "2026-12-28",
+        "authority": {
+          "person": "Ben",
+          "date": "2026-12-28",
+          "source_agent": "Claude Code",
+          "source_thread_id": "08a04e31-9843-40ac-b028-58d0f9736b36",
+          "question": "Five small slips that no open issue lists: should the Introduction be corrected there too?",
+          "recommendation": "Yes, all five. Your bot makes these changes.",
+          "quotation": "I concur with all your recommendations on the decisions page and authorize you to do all that bot work."
+        }
+      }
+    }
+  },
+  {
+    "id": "INDEX-LENINGRAD-TWELVE-BEN-20261228",
+    "case": "NAV-SECTION-TWELVE",
+    "authority": {
+      "person": "Ben",
+      "date": "2026-12-28",
+      "source_agent": "Claude Code",
+      "source_thread_id": "08a04e31-9843-40ac-b028-58d0f9736b36",
+      "question": "Five small slips that no open issue lists: should the Introduction be corrected there too?",
+      "recommendation": "Yes, all five. Your bot makes these changes.",
+      "quotation": "I concur with all your recommendations on the decisions page and authorize you to do all that bot work."
+    },
+    "status": "introduction-correction-approved-by-Ben; applied-in-revision-3111261",
+    "source_base_commit": "89cb865729b0876f1fd32a8a3579eaec80b4fc0c",
+    "introduction_revision": 3083919,
+    "current": {
+      "claim": "index-leningrad:L693",
+      "quote": "ויקיטקסט:מבוא למקרא על פי המסורה/מפתח לכתר ארם צובה#ספר תרי|כתר ארם צובה"
+    },
+    "changes": [
+      {
+        "before": "#ספר תרי|",
+        "after": "#ספר תרי עשר|",
+        "purpose": "Give the link the heading’s full name."
+      }
+    ],
+    "proposed_quotation": "ויקיטקסט:מבוא למקרא על פי המסורה/מפתח לכתר ארם צובה#ספר תרי עשר|כתר ארם צובה",
+    "current_label": "Introduction wording at the audit snapshot",
+    "current_explanation": "The link asks for a heading whose name lacks its last word, so no such heading exists.",
+    "proposed_explanation": "The link asks for the heading of the Twelve in the index of the Aleppo Codex.",
+    "research_note": "NEXT-PASS-update.md",
+    "research_label": "Ben’s decision and source evidence",
+    "reasoning": "The index of the Aleppo Codex has the heading with the complete expression for twelve.",
+    "scope": "Approval covers this link. Ben’s bot made the correction, so no proposal was submitted to Avi.",
+    "submission_status": "not-submitted",
+    "application_status": "applied",
+    "proposed_label": "Ben’s approved wording",
+    "application": {
+      "revision_id": 3111261,
+      "parent_revision_id": 3101880,
+      "diff_url": "https://he.wikisource.org/w/index.php?diff=3111261&oldid=3101880",
+      "report": {
+        "by": "BDencklaBot",
+        "url": "https://he.wikisource.org/w/index.php?diff=3111261&oldid=3101880",
+        "created_at": "2026-12-28T20:21:09Z"
+      },
+      "applied_changes": [
+        0
+      ],
+      "quote": "ויקיטקסט:מבוא למקרא על פי המסורה/מפתח לכתר ארם צובה#ספר תרי עשר|כתר ארם צובה",
+      "mirror_commit": "134dc1cd3c62c444b08912e3c64f1a8db1fae39a",
+      "mirror_path": "in/mam-ws-intro/index-leningrad.mediawiki",
+      "mirror_revision_id": 3111261,
+      "label": "Applied Introduction wording, as MAM-basics mirrors it",
+      "explanation": "Ben’s bot gave the link the heading’s full name. The words that the page shows did not change.",
+      "recorded": {
+        "date": "2026-12-28",
+        "authority": {
+          "person": "Ben",
+          "date": "2026-12-28",
+          "source_agent": "Claude Code",
+          "source_thread_id": "08a04e31-9843-40ac-b028-58d0f9736b36",
+          "question": "Five small slips that no open issue lists: should the Introduction be corrected there too?",
+          "recommendation": "Yes, all five. Your bot makes these changes.",
+          "quotation": "I concur with all your recommendations on the decisions page and authorize you to do all that bot work."
+        }
+      }
+    }
+  },
+  {
+    "id": "DATA-SHEET-GUIDE-TEMPLATES-BEN-20261228",
+    "case": "NAV-SECTION-TEMPLATES",
+    "authority": {
+      "person": "Ben",
+      "date": "2026-12-28",
+      "source_agent": "Claude Code",
+      "source_thread_id": "08a04e31-9843-40ac-b028-58d0f9736b36",
+      "question": "Five small slips that no open issue lists: should the Introduction be corrected there too?",
+      "recommendation": "Yes, all five. Your bot makes these changes.",
+      "quotation": "I concur with all your recommendations on the decisions page and authorize you to do all that bot work."
+    },
+    "status": "introduction-correction-approved-by-Ben; applied-in-revision-3111260",
+    "source_base_commit": "89cb865729b0876f1fd32a8a3579eaec80b4fc0c",
+    "introduction_revision": 3085151,
+    "current": {
+      "claim": "data-sheet-guide:L37",
+      "quote": "ויקיטקסט:מבוא למקרא על פי המסורה/נספחים#רשימת התבניות לעיצוב ותיעוד|ראו כאן"
+    },
+    "changes": [
+      {
+        "before": "לעיצוב ותיעוד",
+        "after": "לתיעוד ועיצוב",
+        "purpose": "Give the link the heading’s words in its order."
+      }
+    ],
+    "proposed_quotation": "ויקיטקסט:מבוא למקרא על פי המסורה/נספחים#רשימת התבניות לתיעוד ועיצוב|ראו כאן",
+    "current_label": "Introduction wording at the audit snapshot",
+    "current_explanation": "The link asks for a heading “list of templates for layout and documentation”, which does not exist.",
+    "proposed_explanation": "The link asks for the heading “list of templates for documentation and layout” in the appendices.",
+    "research_note": "NEXT-PASS-update.md",
+    "research_label": "Ben’s decision and source evidence",
+    "reasoning": "The appendices’ heading has the two words in the other order.",
+    "scope": "Approval covers both of the guide’s links to the list of templates. Ben’s bot made the correction, so no proposal was submitted to Avi.",
+    "submission_status": "not-submitted",
+    "application_status": "applied",
+    "proposed_label": "Ben’s approved wording",
+    "application": {
+      "revision_id": 3111260,
+      "parent_revision_id": 3085151,
+      "diff_url": "https://he.wikisource.org/w/index.php?diff=3111260&oldid=3085151",
+      "report": {
+        "by": "BDencklaBot",
+        "url": "https://he.wikisource.org/w/index.php?diff=3111260&oldid=3085151",
+        "created_at": "2026-12-28T20:20:43Z"
+      },
+      "applied_changes": [
+        0
+      ],
+      "quote": "ויקיטקסט:מבוא למקרא על פי המסורה/נספחים#רשימת התבניות לתיעוד ועיצוב|ראו כאן",
+      "context": "לרשימה מלאה של התבניות לחלוקת הפרשות (ועוד תבניות שמופיעות בטור C) [[ויקיטקסט:מבוא למקרא על פי המסורה/נספחים#רשימת התבניות לתיעוד ועיצוב|ראו כאן]].",
+      "other_occurrences": [
+        {
+          "context": "לרשימה מלאה של התבניות הבאות בתוך הפסוק לעיצוב ולתיעוד הנוסח [[ויקיטקסט:מבוא למקרא על פי המסורה/נספחים#רשימת התבניות לתיעוד ועיצוב|ראו כאן]].",
+          "reason": "The guide’s second link to the same list, corrected in the same edit."
+        }
+      ],
+      "mirror_commit": "134dc1cd3c62c444b08912e3c64f1a8db1fae39a",
+      "mirror_path": "in/mam-ws-intro/data-sheet-guide.mediawiki",
+      "mirror_revision_id": 3111260,
+      "label": "Applied Introduction wording, as MAM-basics mirrors it",
+      "explanation": "Ben’s bot gave both links the heading’s words in its order. The words that the page shows did not change.",
+      "recorded": {
+        "date": "2026-12-28",
+        "authority": {
+          "person": "Ben",
+          "date": "2026-12-28",
+          "source_agent": "Claude Code",
+          "source_thread_id": "08a04e31-9843-40ac-b028-58d0f9736b36",
+          "question": "Five small slips that no open issue lists: should the Introduction be corrected there too?",
+          "recommendation": "Yes, all five. Your bot makes these changes.",
+          "quotation": "I concur with all your recommendations on the decisions page and authorize you to do all that bot work."
+        }
+      }
+    }
+  },
+  {
+    "id": "PS-17-14-FIRST-POINTING-BEN-20261228",
+    "case": "L-CANDIDATE-PS-17-14",
+    "authority": {
+      "person": "Ben",
+      "date": "2026-12-28",
+      "source_agent": "Claude Code",
+      "source_thread_id": "08a04e31-9843-40ac-b028-58d0f9736b36",
+      "question": "The other five cases: may the audit record them as settled, with no change to MAM?",
+      "recommendation": "Yes. The audit records the five as settled, with these sources.",
+      "quotation": "I concur with all your recommendations on the decisions page and authorize you to do all that bot work."
+    },
+    "status": "source-recorded-by-Ben; no-change",
+    "source_base_commit": "89cb865729b0876f1fd32a8a3579eaec80b4fc0c",
+    "introduction_revision": 3087756,
+    "chapter_revision": {
+      "resolved_title": "תהלים יז/טעמים",
+      "page_id": 238314,
+      "requested_title": "תהלים_יז/טעמים",
+      "revision_id": 2988169,
+      "sha256": "02d60f785a07ce5c64b39168f4c1a0e859ede22e9e8a922b4e9cf649268cb33e"
+    },
+    "current": {
+      "claim": "ch4:L514",
+      "quote": "ל?=<מִ֥מְתִֽים־יָדְךָ֨ ׀>* או <מִֽמְתִ֥ים־יָדְךָ֨ ׀> או <מִֽמְתִֽים־יָדְךָ֨ ׀>"
+    },
+    "changes": [],
+    "proposed_quotation": "ל?=<מִ֥מְתִֽים־יָדְךָ֨ ׀>* או <מִֽמְתִ֥ים־יָדְךָ֨ ׀> או <מִֽמְתִֽים־יָדְךָ֨ ׀>",
+    "current_label": "Introduction wording at the audit snapshot",
+    "proposed_label": "No change, by Ben’s decision of 2026-12-28 — a source supports this wording",
+    "current_explanation": "The Leningrad Codex may have merkha and meteg, meteg and merkha, or two meteg marks.",
+    "proposed_explanation": "The Leningrad Codex may have merkha and meteg, meteg and merkha, or two meteg marks.",
+    "research_note": "NEXT-PASS-update.md",
+    "research_label": "Ben’s decision and source evidence",
+    "reasoning": "Breuer gives the codex merkha and meteg, the first of the three, in Da’at Miqra on Psalms (page [36]) and in the list of the Jerusalem Crown’s supplement (page [19]). The doc-note names WLC for the second and Dotan for the third. Which of them the codex has stays uncertain in both passages: “To me, these uncertainties will remain indefinitely.”",
+    "scope": "Records the source only. No Wikisource page, source cache, dataset or edition changed, and no issue was filed.",
+    "submission_status": "not-submitted",
+    "application_status": "unapplied"
+  },
+  {
+    "id": "KINGS-14-7-BEN-20261228",
+    "case": "IMPLICIT-MS-KINGS-14-7",
+    "authority": {
+      "person": "Ben",
+      "date": "2026-12-28",
+      "source_agent": "Claude Code",
+      "source_thread_id": "08a04e31-9843-40ac-b028-58d0f9736b36",
+      "question": "The other five cases: may the audit record them as settled, with no change to MAM?",
+      "recommendation": "Yes. The audit records the five as settled, with these sources.",
+      "quotation": "I concur with all your recommendations on the decisions page and authorize you to do all that bot work."
+    },
+    "status": "source-recorded-by-Ben; no-change",
+    "source_base_commit": "89cb865729b0876f1fd32a8a3579eaec80b4fc0c",
+    "introduction_revision": 3087740,
+    "chapter_revision": {
+      "resolved_title": "מלכים ב יד/טעמים",
+      "page_id": 237233,
+      "requested_title": "מלכים ב_יד/טעמים",
+      "revision_id": 3008010,
+      "sha256": "f7cd44992458e16d81b0679863e1953acdcbbd2ef3d2a7930624b3cdfedfde9c"
+    },
+    "current": {
+      "claim": "ch5:L412",
+      "quote": "(א-כתיב=המֶלַח֙ [א-קרי=מֶלַח֙]): חסר פשטא מלעיל בניגוד לדרכו"
+    },
+    "changes": [],
+    "proposed_quotation": "(א-כתיב=המֶלַח֙ [א-קרי=מֶלַח֙]): חסר פשטא מלעיל בניגוד לדרכו",
+    "current_label": "Introduction wording at the audit snapshot",
+    "proposed_label": "No change, by Ben’s decision of 2026-12-28 — a source supports this wording",
+    "current_explanation": "The Aleppo Codex’s ketiv has segol, pataḥ and one pashta, at the end. The pashta that marks the stress is missing.",
+    "proposed_explanation": "The Aleppo Codex’s ketiv has segol, pataḥ and one pashta, at the end. The pashta that marks the stress is missing.",
+    "research_note": "NEXT-PASS-update.md",
+    "research_label": "Ben’s decision and source evidence",
+    "reasoning": "Breuer gives the codex’s ketiv the same points in Da’at Miqra on Kings (page [219]) and in the list of the Jerusalem Crown’s supplement (page [16]).",
+    "scope": "Records the source only. No Wikisource page, source cache, dataset or edition changed, and no issue was filed.",
+    "submission_status": "not-submitted",
+    "application_status": "unapplied"
+  },
+  {
+    "id": "KINGS-15-25-BEN-20261228",
+    "case": "SPELLING-SOURCE-2KINGS",
+    "authority": {
+      "person": "Ben",
+      "date": "2026-12-28",
+      "source_agent": "Claude Code",
+      "source_thread_id": "08a04e31-9843-40ac-b028-58d0f9736b36",
+      "question": "The other five cases: may the audit record them as settled, with no change to MAM?",
+      "recommendation": "Yes. The audit records the five as settled, with these sources.",
+      "quotation": "I concur with all your recommendations on the decisions page and authorize you to do all that bot work."
+    },
+    "status": "source-recorded-by-Ben; no-change",
+    "source_base_commit": "89cb865729b0876f1fd32a8a3579eaec80b4fc0c",
+    "introduction_revision": 3087756,
+    "chapter_revision": {
+      "resolved_title": "מלכים ב טו/טעמים",
+      "page_id": 237237,
+      "requested_title": "מלכים ב_טו/טעמים",
+      "revision_id": 2987908,
+      "sha256": "85d3bddb249df95b5fff2c15d469c1e902d1cf4a4c5ee49ae2de1c08855fcc46"
+    },
+    "current": {
+      "claim": "ch4:L105",
+      "quote": "מ\"ק-ל תומכת בגירסת המסורה הברורה, אמנם במ\"ג-ל יש הערה משובשת התומכת בגירסת כתי\"ל."
+    },
+    "changes": [],
+    "proposed_quotation": "מ\"ק-ל תומכת בגירסת המסורה הברורה, אמנם במ\"ג-ל יש הערה משובשת התומכת בגירסת כתי\"ל.",
+    "current_label": "Introduction wording at the audit snapshot",
+    "proposed_label": "No change, by Ben’s decision of 2026-12-28 — a source supports this wording",
+    "current_explanation": "The Leningrad Codex’s Masorah Parva supports the short spelling. Its Masorah Gedolah has a garbled note that supports the full one.",
+    "proposed_explanation": "The Leningrad Codex’s Masorah Parva supports the short spelling. Its Masorah Gedolah has a garbled note that supports the full one.",
+    "research_note": "NEXT-PASS-update.md",
+    "research_label": "Ben’s decision and source evidence",
+    "reasoning": "Breuer says the same of both notes in The Biblical Text in the Jerusalem Crown Edition (page 128, with note 46*), and calls the second garbled, as it counts eight places in its total and nine in its detail.",
+    "scope": "Records the source only. No Wikisource page, source cache, dataset or edition changed, and no issue was filed.",
+    "submission_status": "not-submitted",
+    "application_status": "unapplied"
+  },
+  {
+    "id": "JER-48-32-BEN-20261228",
+    "case": "ALL-HATAF-JER-48-32",
+    "authority": {
+      "person": "Ben",
+      "date": "2026-12-28",
+      "source_agent": "Claude Code",
+      "source_thread_id": "08a04e31-9843-40ac-b028-58d0f9736b36",
+      "question": "What next: should I resolve the audit’s other open cases in this way?",
+      "recommendation": "Yes, the 28. You see every comment before I post it. The audit records the five as uncertain, not as inconsistent.",
+      "quotation": "I concur with all your recommendations on the decisions page and authorize you to do all that bot work."
+    },
+    "status": "recorded-as-uncertain-in-both-passages-by-Ben; no-change",
+    "source_base_commit": "89cb865729b0876f1fd32a8a3579eaec80b4fc0c",
+    "introduction_revision": 3087740,
+    "chapter_revision": {
+      "resolved_title": "ירמיהו מח/טעמים",
+      "page_id": 237758,
+      "requested_title": "ירמיהו_מח/טעמים",
+      "revision_id": 3087505,
+      "sha256": "1df616cb1811f0b00bd083394ceb2e911820ae8416ec27b408da6da52c06d751"
+    },
+    "current": {
+      "claim": "ch5:L704",
+      "quote": "רשימה זו אינה כוללת את הפריט [[ירמיהו מח/טעמים#מח לב|מח,לב]] (א=מִבֲּכִ֨י), המובא ברשימות ברויאר. נראה יותר שבכתר יש כאן שווא בלבד (\"מִבְּכִ֨י\"), או שהקו של הפתח נמחק"
+    },
+    "changes": [],
+    "proposed_quotation": "רשימה זו אינה כוללת את הפריט [[ירמיהו מח/טעמים#מח לב|מח,לב]] (א=מִבֲּכִ֨י), המובא ברשימות ברויאר. נראה יותר שבכתר יש כאן שווא בלבד (\"מִבְּכִ֨י\"), או שהקו של הפתח נמחק",
+    "current_label": "Introduction wording at the audit snapshot",
+    "proposed_label": "No change, by Ben’s decision of 2026-12-28 — both passages state the same doubt",
+    "current_explanation": "The footnote to the list says that it leaves out Jeremiah 48:32, which Breuer’s lists have. The Aleppo Codex seems to have only a shewa there, or the stroke of the pataḥ was erased.",
+    "proposed_explanation": "The footnote to the list says that it leaves out Jeremiah 48:32, which Breuer’s lists have. The Aleppo Codex seems to have only a shewa there, or the stroke of the pataḥ was erased.",
+    "research_note": "NEXT-PASS-update.md",
+    "research_label": "Ben’s decision and source evidence",
+    "reasoning": "The doc-note says the same: a stain, or a ḥataf pataḥ whose stroke was erased.",
+    "scope": "Records the doubt only. No evidence was gathered, and no Wikisource page, source cache, dataset or edition changed.",
+    "submission_status": "not-submitted",
+    "application_status": "unapplied"
+  },
+  {
+    "id": "DAN-2-41-BEN-20261228",
+    "case": "L-CANDIDATE-DAN-2-41",
+    "authority": {
+      "person": "Ben",
+      "date": "2026-12-28",
+      "source_agent": "Claude Code",
+      "source_thread_id": "08a04e31-9843-40ac-b028-58d0f9736b36",
+      "question": "What next: should I resolve the audit’s other open cases in this way?",
+      "recommendation": "Yes, the 28. You see every comment before I post it. The audit records the five as uncertain, not as inconsistent.",
+      "quotation": "I concur with all your recommendations on the decisions page and authorize you to do all that bot work."
+    },
+    "status": "recorded-as-uncertain-in-both-passages-by-Ben; no-change",
+    "source_base_commit": "89cb865729b0876f1fd32a8a3579eaec80b4fc0c",
+    "introduction_revision": 3087756,
+    "chapter_revision": {
+      "resolved_title": "דניאל ב/טעמים",
+      "page_id": 239289,
+      "requested_title": "דניאל_ב/טעמים",
+      "revision_id": 2988414,
+      "sha256": "617e32129e7b986cb20e70c1279da74cdf2528b2322ff11b35c5e1d8235a40b6"
+    },
+    "current": {
+      "claim": "ch4:L645",
+      "quote": "(ל?!=<דִֽי פַרְזְלָ֖א> או <דִ֥י פַרְזְלָ֖א>): חסר מקף או מרכא וטפחא (במקום דִֽי־פַרְזְלָ֖א*)?"
+    },
+    "changes": [],
+    "proposed_quotation": "(ל?!=<דִֽי פַרְזְלָ֖א> או <דִ֥י פַרְזְלָ֖א>): חסר מקף או מרכא וטפחא (במקום דִֽי־פַרְזְלָ֖א*)?",
+    "current_label": "Introduction wording at the audit snapshot",
+    "proposed_label": "No change, by Ben’s decision of 2026-12-28 — both passages state the same doubt",
+    "current_explanation": "Does the Leningrad Codex lack the maqaf, or have merkha and tipeḥa?",
+    "proposed_explanation": "Does the Leningrad Codex lack the maqaf, or have merkha and tipeḥa?",
+    "research_note": "NEXT-PASS-update.md",
+    "research_label": "Ben’s decision and source evidence",
+    "reasoning": "The doc-note gives the form with meteg to the codex and the one with merkha to WLC, and says that the second is possible too.",
+    "scope": "Records the doubt only. No evidence was gathered, and no Wikisource page, source cache, dataset or edition changed.",
+    "submission_status": "not-submitted",
+    "application_status": "unapplied"
+  },
+  {
+    "id": "DAN-5-3-BEN-20261228",
+    "case": "L-CANDIDATE-DAN-5-3",
+    "authority": {
+      "person": "Ben",
+      "date": "2026-12-28",
+      "source_agent": "Claude Code",
+      "source_thread_id": "08a04e31-9843-40ac-b028-58d0f9736b36",
+      "question": "What next: should I resolve the audit’s other open cases in this way?",
+      "recommendation": "Yes, the 28. You see every comment before I post it. The audit records the five as uncertain, not as inconsistent.",
+      "quotation": "I concur with all your recommendations on the decisions page and authorize you to do all that bot work."
+    },
+    "status": "recorded-as-uncertain-in-both-passages-by-Ben; no-change",
+    "source_base_commit": "89cb865729b0876f1fd32a8a3579eaec80b4fc0c",
+    "introduction_revision": 3087756,
+    "chapter_revision": {
+      "resolved_title": "דניאל ה/טעמים",
+      "page_id": 239301,
+      "requested_title": "דניאל_ה/טעמים",
+      "revision_id": 2988417,
+      "sha256": "0100f4d7cce00d676e16ea9d8db55179e15c60c6e305821f9501a1d4ff071c02"
+    },
+    "current": {
+      "claim": "ch4:L659",
+      "quote": "(ל?=מִן־הֵֽיכְלָ֛א): געיה ותביר (במקום מרכא בתיבת תביר)?"
+    },
+    "changes": [],
+    "proposed_quotation": "(ל?=מִן־הֵֽיכְלָ֛א): געיה ותביר (במקום מרכא בתיבת תביר)?",
+    "current_label": "Introduction wording at the audit snapshot",
+    "proposed_label": "No change, by Ben’s decision of 2026-12-28 — both passages state the same doubt",
+    "current_explanation": "Does the Leningrad Codex have meteg and tevir, instead of merkha in the word of the tevir?",
+    "proposed_explanation": "Does the Leningrad Codex have meteg and tevir, instead of merkha in the word of the tevir?",
+    "research_note": "NEXT-PASS-update.md",
+    "research_label": "Ben’s decision and source evidence",
+    "reasoning": "The doc-note has a question mark both at the codex’s merkha and at WLC’s meteg.",
+    "scope": "Records the doubt only. No evidence was gathered, and no Wikisource page, source cache, dataset or edition changed.",
+    "submission_status": "not-submitted",
+    "application_status": "unapplied"
+  },
+  {
+    "id": "DAN-12-2-BEN-20261228",
+    "case": "ALL-HATAF-DAN-12-2",
+    "authority": {
+      "person": "Ben",
+      "date": "2026-12-28",
+      "source_agent": "Claude Code",
+      "source_thread_id": "08a04e31-9843-40ac-b028-58d0f9736b36",
+      "question": "What next: should I resolve the audit’s other open cases in this way?",
+      "recommendation": "Yes, the 28. You see every comment before I post it. The audit records the five as uncertain, not as inconsistent.",
+      "quotation": "I concur with all your recommendations on the decisions page and authorize you to do all that bot work."
+    },
+    "status": "recorded-as-uncertain-in-both-passages-by-Ben; no-change",
+    "source_base_commit": "89cb865729b0876f1fd32a8a3579eaec80b4fc0c",
+    "introduction_revision": 3087756,
+    "chapter_revision": {
+      "resolved_title": "דניאל יב/טעמים",
+      "page_id": 239329,
+      "requested_title": "דניאל_יב/טעמים",
+      "revision_id": 3079371,
+      "sha256": "814c85ed602ab07f5b2ccd63cf43a17f195cc44ceea9c3395d4de8de0a17eadc"
+    },
+    "current": {
+      "claim": "ch4:L686",
+      "quote": "(ל?=מִיֲּשֵׁנֵ֥י): בחטף פתח?"
+    },
+    "changes": [],
+    "proposed_quotation": "(ל?=מִיֲּשֵׁנֵ֥י): בחטף פתח?",
+    "current_label": "Introduction wording at the audit snapshot",
+    "proposed_label": "No change, by Ben’s decision of 2026-12-28 — both passages state the same doubt",
+    "current_explanation": "Chapter 4’s list of doubts asks whether the Leningrad Codex has ḥataf pataḥ here. At the audit snapshot it named the verse as 12:12, which has been corrected.",
+    "proposed_explanation": "Chapter 4’s list of doubts asks whether the Leningrad Codex has ḥataf pataḥ here. At the audit snapshot it named the verse as 12:12, which has been corrected.",
+    "research_note": "NEXT-PASS-update.md",
+    "research_label": "Ben’s decision and source evidence",
+    "reasoning": "The doc-note asks the same, and says that Breuer marked the ḥataf as doubtful.",
+    "scope": "Records the doubt only. No evidence was gathered, and no Wikisource page, source cache, dataset or edition changed.",
+    "submission_status": "not-submitted",
+    "application_status": "unapplied"
+  },
+  {
+    "id": "NEH-12-47-BEN-20261228",
+    "case": "L-CANDIDATE-NEH-12-47",
+    "authority": {
+      "person": "Ben",
+      "date": "2026-12-28",
+      "source_agent": "Claude Code",
+      "source_thread_id": "08a04e31-9843-40ac-b028-58d0f9736b36",
+      "question": "What next: should I resolve the audit’s other open cases in this way?",
+      "recommendation": "Yes, the 28. You see every comment before I post it. The audit records the five as uncertain, not as inconsistent.",
+      "quotation": "I concur with all your recommendations on the decisions page and authorize you to do all that bot work."
+    },
+    "status": "recorded-as-uncertain-in-both-passages-by-Ben; no-change",
+    "source_base_commit": "89cb865729b0876f1fd32a8a3579eaec80b4fc0c",
+    "introduction_revision": 3087756,
+    "chapter_revision": {
+      "resolved_title": "נחמיה יב/טעמים",
+      "page_id": 239419,
+      "requested_title": "נחמיה_יב/טעמים",
+      "revision_id": 2988446,
+      "sha256": "9dbfb2f17a0d57d83a03399e73bb05ea09fe96957491ed73c299b16b1c8eb3c9"
+    },
+    "current": {
+      "claim": "ch4:L734",
+      "quote": "(ל?=נֹֽתְנִ֛ים): געיה ותביר (במקום מרכא בתיבת תביר)?"
+    },
+    "changes": [],
+    "proposed_quotation": "(ל?=נֹֽתְנִ֛ים): געיה ותביר (במקום מרכא בתיבת תביר)?",
+    "current_label": "Introduction wording at the audit snapshot",
+    "proposed_label": "No change, by Ben’s decision of 2026-12-28 — both passages state the same doubt",
+    "current_explanation": "Does the Leningrad Codex have meteg and tevir, instead of merkha in the word of the tevir?",
+    "proposed_explanation": "Does the Leningrad Codex have meteg and tevir, instead of merkha in the word of the tevir?",
+    "research_note": "NEXT-PASS-update.md",
+    "research_label": "Ben’s decision and source evidence",
+    "reasoning": "The doc-note gives the meteg to WLC, with a question mark at the codex.",
+    "scope": "Records the doubt only. No evidence was gathered, and no Wikisource page, source cache, dataset or edition changed.",
+    "submission_status": "not-submitted",
+    "application_status": "unapplied"
   }
 ]

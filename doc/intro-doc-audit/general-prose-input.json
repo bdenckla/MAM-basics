@@ -1638,7 +1638,7 @@
       "evidence_paths": [
         "in/mam-ws-intro/westminster-typing.mediawiki"
       ],
-      "remaining_boundary": "Category counters can overlap, the displayed rows are filtered, and the intended unit of most changes is unspecified. Matching legacy machine-readable versions and physical source controls are unavailable; current 4.22 and MAM note counts cannot certify these historical tables."
+      "remaining_boundary": "Category counters can overlap, the displayed rows are filtered, and the intended unit of most changes is unspecified. This pass had no machine-readable copy of those versions and no physical source control; current 4.22 and MAM note counts cannot certify these historical tables. Since 2026-12-26 MAM-basics has the Groves Center's own files of WLC 4.12, 4.14, 4.16 and 4.18, in in/wlc412/ to in/wlc418/, though not of 4.10."
     }
   ]
 }

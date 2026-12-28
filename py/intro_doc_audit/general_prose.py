@@ -169,7 +169,7 @@ def main():
             ),
             "originally_routed_page_units": len(table) + len(historical_framing),
             "separately_read_framing_units": sorted(historical_framing),
-            "boundary": "These 843 remaining Hebrew units belong to quoted historical Westminster typing tables. The page explicitly names historical source versions, but their matching machine-readable inputs and physical source controls are unavailable here. Current WLC4.22 and MAM notes cannot certify those historical tables. Four source-framing units receive separate bounded checks; the table units are routed, not added to the human semantic assessment denominator.",
+            "boundary": "These 843 remaining Hebrew units belong to quoted historical Westminster typing tables. The page explicitly names historical source versions. This pass had no machine-readable copy of them and no physical source control, and current WLC4.22 and MAM notes cannot certify those historical tables. Since 2026-12-26 MAM-basics has the Groves Center's own files of WLC 4.12, 4.14, 4.16 and 4.18, in in/wlc412/ to in/wlc418/, though not of 4.10. Four source-framing units receive separate bounded checks; the table units are routed, not added to the human semantic assessment denominator.",
         },
         "subclaims": subclaims,
     }

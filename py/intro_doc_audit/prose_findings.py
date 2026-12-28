@@ -143,10 +143,10 @@ def main():
                 "Note values",
             ],
             "category_totals": totals,
-            "boundary": "The quoted summary has 60 morphological-division counts, 50 accent counts and 16 vowel counts. These are category counters that may overlap; row filtering and the intended unit of most changes are not defined sufficiently to infer unique-change majority or historical manuscript accuracy. Matching historical machine-readable 4.12/4.14 inputs are unavailable; current 4.22 is a different source/version.",
+            "boundary": "The quoted summary has 60 morphological-division counts, 50 accent counts and 16 vowel counts. These are category counters that may overlap; row filtering and the intended unit of most changes are not defined sufficiently to infer unique-change majority or historical manuscript accuracy. This pass had no machine-readable copy of 4.12 or 4.14, and current 4.22 is a different source/version. Since 2026-12-26 MAM-basics has the Groves Center's own files of both, in in/wlc412/ and in/wlc414/. Their texts differ at the 67 places that the page lists, and nowhere else.",
         },
         "source_url": audit.source_url(wlc_path),
-        "boundary": "Historical source versions are explicitly named in this page. Matching machine-readable legacy versions and physical source controls are unavailable here; current cached WLC 4.22 cannot certify those historical tables. The remaining 843 routed Hebrew table units are not individually semantically assessed.",
+        "boundary": "Historical source versions are explicitly named in this page. This pass had no machine-readable copy of them and no physical source control, and current cached WLC 4.22 cannot certify those historical tables. Since 2026-12-26 MAM-basics has the Groves Center's own files of WLC 4.12, 4.14, 4.16 and 4.18, in in/wlc412/ to in/wlc418/, though not of 4.10. The remaining 843 routed Hebrew table units are not individually semantically assessed.",
     }
     manifest = json.loads(
         (audit.ROOT / "in/mam-ws-intro/manifest.json").read_text(encoding="utf-8")

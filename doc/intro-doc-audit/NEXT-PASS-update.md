@@ -451,3 +451,154 @@ each against the mirror that holds it. Seven have the proposed wording: #383,
   to 3108344.
 - [Song of Songs 4:16](review.html#SHARED-EXPLANATIONS-SONG-4-16), #389: the
   entry says “the letter zayin” where the proposal had “zayin”.
+
+## 2026-12-28 — Outside evidence for nine cases, and Ben’s decisions on them
+
+A pilot gathered evidence from outside MAM for nine cases of this audit: Breuer’s
+and Dotan’s printed books, Yeivin’s book on the Aleppo Codex, UXLC’s change
+records, the older versions of WLC, and photographs of the codices. A Claude
+session gathered it from 2026-12-26 to 2026-12-28. Ben decided from a page that
+showed it, and on 2026-12-28 he approved every recommendation there: “I concur
+with all your recommendations on the decisions page and authorize you to do all
+that bot work.” His bot made nine corrections to the Introduction that day, and
+[`ws_bot_edit_history.md`](../../py/ws/ws_bot_edit_history.md) records them. Eight
+of them belong to seven cases below. The ninth, at Exodus 14:5 in chapter 3,
+belongs to no case here. The images, each with its source, are in MAM-private.
+
+Three contradictions are settled, each by a correction of the Introduction:
+
+- [Psalm 17:14](review.html#PS-17-14-MAQAF), in
+  [revision 3111257](https://he.wikisource.org/w/index.php?diff=3111257&oldid=3110676).
+  The Leningrad Codex has the maqaf that chapter 2 denied it. Breuer gives it one
+  in Da’at Miqra on Psalms (page [36], with note 11) and in the list of the
+  Jerusalem Crown’s supplement (page [19]). Dotan prints it in BHL (page 871).
+  Daniel Holman, who examined the place for UXLC, calls it “clear and dark”
+  ([change 2026.08.05-49](https://tanach.us/Changes/2026.10.19%20-%20Changes/2026.10.19%20-%20Changes.xml?2026.08.05-49)).
+  A [comment on #411](https://github.com/bdenckla/MAM-basics/issues/411#issuecomment-8163684754)
+  reports the correction. It also asks Avi what the rest of chapter 2’s remark
+  means, that there is no clear merkha at the beginning of the word.
+- [Deuteronomy 12:30](review.html#L-CANDIDATE-DEUT-12-30), in
+  [revision 3111258](https://he.wikisource.org/w/index.php?diff=3111258&oldid=3111246).
+  The Leningrad Codex has revia.
+  [Ben’s article on this atom](https://bdenckla.github.io/MAM-basics/MAM-with-doc/misc/urwotm_1_tale_of_the_qadma.html)
+  establishes it “with high confidence” from the color photograph. UXLC changed
+  qadma to revia in [change 2019.09.01-1](https://tanach.us/Changes/2020.02.19%20-%20Changes/2020.02.19%20-%20Changes.xml?2019.09.01-1).
+  WLC has qadma in its versions from 4.12 to 4.20, and revia in 4.22. BHL (page
+  278) and the Jerusalem Crown (page 179) have revia.
+- [Deuteronomy 20:1](review.html#SEDER-DESCRIPTION-STRENGTH), in the same
+  revision. Dotan marked the seder as doubtful, not as an error. BHL’s foreword
+  says on page xviii: “Two questionable divisions, with contradictory testimony,
+  are enclosed in curly brackets {ס} (Deut 20:1; 2 Kgs 20:8).” Dotan’s Hebrew
+  editions were not checked. A
+  [comment on #410](https://github.com/bdenckla/MAM-basics/issues/410#issuecomment-8163684383)
+  reports the correction.
+
+The evidence confirms two corrections that Avi made on 2026-12-15:
+
+- [Psalm 150:3](review.html#PS-150-3-HATAF): the Aleppo Codex has ḥataf pataḥ, by
+  Yeivin (section 3.33, page 43) and by Breuer, in Da’at Miqra on Psalms (page
+  [59]) and in the supplement’s list (page [20]).
+- [Daniel 2:17](review.html#DAN-2-17): the Leningrad Codex has no meteg, by BHL’s
+  Appendix A (page 1236), by the supplement’s list (page [21]) and by UXLC’s
+  approved [change 2023.09.12-2](https://tanach.us/Changes/2024.04.01%20-%20Changes/2024.04.01%20-%20Changes.xml?2023.09.12-2).
+  WLC has a meteg in every version from 4.12 to 4.22.
+
+A third correction of that day seems to have gone the wrong way, so #397 is open
+again:
+
+- [Psalm 57:9](review.html#PS-57-9-ALTERNATIVE) and
+  [Psalm 108:3](review.html#PS-108-3-ALTERNATIVE). Both doc-notes cite the
+  Jerusalem Crown and Mechon Mamre for tarxa and merkha, and this audit relied on
+  that without looking. Those two editions have deḥi and merkha (the Jerusalem
+  Crown on pages 603 and 638). Yeivin lists both atoms among nine in the Aleppo Codex that have
+  deḥi and a stroke in the stressed syllable (section 44.1, page 301). The
+  [comment on #397](https://github.com/bdenckla/MAM-basics/issues/397#issuecomment-8163685168)
+  gives this evidence. It asks Avi whether the second possibility should be deḥi
+  and merkha again, in chapter 5 at 57:9 and in both doc-notes. Until Avi answers,
+  nothing changes, and #414 now says so of 108:3.
+
+Three cases lacked only a source, and Breuer is that source. Nothing changes in
+MAM:
+
+- [Psalm 17:14](review.html#L-CANDIDATE-PS-17-14): the first of chapter 4’s three
+  pointings for the Leningrad Codex is in the same two books, on the same pages.
+- [2 Kings 14:7](review.html#IMPLICIT-MS-KINGS-14-7): the points that chapter 5
+  gives the ketiv in the Aleppo Codex are in Da’at Miqra on Kings (page [219]) and
+  in the supplement’s list (page [16]).
+- [2 Kings 15:25](review.html#SPELLING-SOURCE-2KINGS): what chapter 4’s footnote
+  says of the Leningrad Codex’s two Masorah notes is in *The Biblical Text in the
+  Jerusalem Crown Edition* (page 128, with note 46\*).
+
+Four small slips are corrected too:
+
+- [The second list of WLC’s notes](review.html#westminster-version-label), in
+  [revision 3111262](https://he.wikisource.org/w/index.php?diff=3111262&oldid=3092678),
+  is version 4.16’s and not 4.14’s. WLC’s own file of 4.16 has as many notes of
+  each kind as the list.
+- [Esther 9:2](review.html#NAV-ESTH-9-2), in
+  [revision 3111259](https://he.wikisource.org/w/index.php?diff=3111259&oldid=3110734):
+  chapter 4’s table named and linked 9:3.
+- [The link to the Twelve](review.html#NAV-SECTION-TWELVE), in
+  [revision 3111261](https://he.wikisource.org/w/index.php?diff=3111261&oldid=3101880),
+  and [the two links to the list of templates](review.html#NAV-SECTION-TEMPLATES),
+  in [revision 3111260](https://he.wikisource.org/w/index.php?diff=3111260&oldid=3085151):
+  each asked for a heading that does not exist.
+
+Five cases are doubts that both passages state, so they are not inconsistencies.
+Ben wrote of two such doubts in the pilot: “To me, these uncertainties will remain
+indefinitely.” He approved recording these five as uncertain. No evidence was
+gathered for them:
+
+- [Jeremiah 48:32](review.html#ALL-HATAF-JER-48-32),
+  [Daniel 2:41](review.html#L-CANDIDATE-DAN-2-41),
+  [Daniel 5:3](review.html#L-CANDIDATE-DAN-5-3),
+  [Daniel 12:2](review.html#ALL-HATAF-DAN-12-2) and
+  [Nehemiah 12:47](review.html#L-CANDIDATE-NEH-12-47).
+
+This audit’s lines on the older versions of WLC now say that the files of 4.12,
+4.14, 4.16 and 4.18 have been in MAM-basics since 2026-12-26.
+
+What is still open after this entry:
+
+1. Avi’s answers in #397 and #411, as above.
+2. The doc-note at Psalm 17:14 quotes WLC with a maqaf. No version of WLC from
+   4.12 to 4.22 has one there, and neither does UXLC 1.0. No issue asks about it
+   yet.
+3. [Numbers 10:8](review.html#NUM-10-8-B17-METEG) and
+   [Deuteronomy 1:33](review.html#DEUT-1-33-SASSOON-METEG). Avi settled both on
+   #423, as items 4 and 6. Their cases here wait for the refresh that brings
+   Avi’s edits, as
+   [the list of such work](../waiting-on-wikisource-refresh.md) says.
+4. Twenty-eight more cases, which Ben approved resolving in the same way: say what
+   is inconsistent, give the answer and its source, and ask him only about
+   corrections. He sees each comment before it is posted. Where the sources cannot
+   settle a contradiction, the question goes to Avi with the evidence.
+   - Fourteen are questions in open issues, where the answer goes with its source:
+     - #410: [Genesis 2:10](review.html#GEN-2-10-CHRONOLOGY),
+       [Numbers 1:10 with 10:19](review.html#TORAH-SPELLING-NAMES),
+       [Numbers 22:5](review.html#NUM-22-5-QUALIFIED) and
+       [Deuteronomy 32:6](review.html#TORAH-SPELLING-DEUT32-SHEVA);
+     - #411: [Psalm 31:12](review.html#PS-31-12-HATAF) and
+       [Psalm 39:13](review.html#PS-39-13);
+     - #414: [Joshua 14:7](review.html#JOSH-14-7-SELECTION),
+       [2 Samuel 21:12](review.html#SAM-21-12),
+       [Isaiah 10:15](review.html#ISA-10-15),
+       [55:5](review.html#ISA-55-5-EDITION) and
+       [59:19](review.html#ISA-59-19-MAQAF), and
+       [Psalm 119:138](review.html#PS-119-138);
+     - #425: [Leviticus 3:17](review.html#LEV-3-17-METEG-LABEL);
+     - #427: [Psalm 27:13](review.html#ALEPPO-SPECIAL-PS27).
+   - Fourteen are in no open issue: [Exodus 7:13](review.html#EXOD-7-13-SCOPE),
+     [Deuteronomy 5:13](review.html#STRAND-SCOPE),
+     [2 Samuel 6:5](review.html#ALL-HATAF-SAM-6-5) and
+     [16:23](review.html#IMPLICIT-MS-SAM-16-23),
+     [2 Kings 18:27](review.html#IMPLICIT-MS-KINGS-18-27),
+     [Isaiah 44:14](review.html#ALEPPO-SPECIAL-ISA44),
+     [Jeremiah 31:27](review.html#SPELLING-SOURCE-JEREMIAH),
+     [Ezekiel 17:17](review.html#HATAF-EZEKIEL-SOURCE),
+     [Amos 8:13 to Micah 5:1](review.html#AMOS-MISSING-PAGES),
+     [Psalm 18:2](review.html#PS-18-2-ATTRIBUTION) and
+     [18:7](review.html#L-CANDIDATE-PS-18-7),
+     [Ecclesiastes 1:17](review.html#SPELLING-SOURCE-ECCLESIASTES),
+     [Daniel 5:16](review.html#SPELLING-SOURCE-DANIEL-CHAIN) and
+     [the list of legarmeh before revia](review.html#LEGARMEH-LIST-SCOPE).

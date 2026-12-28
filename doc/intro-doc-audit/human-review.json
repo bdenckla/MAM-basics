@@ -1587,7 +1587,7 @@
     ],
     "section": "discrepancies",
     "title": "Westminster transcription notes — version 4.14 or 4.16?",
-    "issue": "The Introduction introduces a quotation as version 4.14, but the quoted heading names version 4.16.",
+    "issue": "Fixed in Wikisource revision 3111262. The Introduction introduced a quotation as version 4.14, but the quoted heading names version 4.16.",
     "context": "The page “Differences in the Westminster transcription” reproduces a historical legend explaining its transcription-note categories. Version matters because the categories and their totals describe a particular release.",
     "panels": [
       {
@@ -1603,9 +1603,19 @@
         "translation": "Transcription notes in the Westminster Leningrad Codex [4.16]."
       }
     ],
-    "explanation": "These are two version labels for the same reproduced legend. Its arithmetic is internally consistent, but that does not resolve which release the Hebrew introduction is intended to identify. The current repository’s Westminster 4.22 copy is a different release and cannot settle this historical label.",
-    "decision": "Check which historical legend was intended and reconcile the Hebrew release label with the quoted heading.",
-    "reading_forms": []
+    "explanation": "The quoted list is version 4.16’s. WLC’s own file of that version, which MAM-basics has had since 2026-12-26, has as many notes of each kind as the list, 945 in all. The file of version 4.14 has 1,034, as the page’s first list says.",
+    "decision": "On 2026-12-28 Ben approved the label 4.16. His bot made the change that day.",
+    "reading_forms": [],
+    "adjudication": "WESTMINSTER-VERSION-LABEL-BEN-20261228",
+    "revision_history": {
+      "summary": "The first list’s label, version 4.14, is right and stays.",
+      "links": [
+        {
+          "label": "Version 4.16, by Ben’s bot",
+          "url": "https://he.wikisource.org/w/index.php?diff=3111262&oldid=3092678"
+        }
+      ]
+    }
   },
   {
     "id": "seder-year-type",
@@ -1907,7 +1917,7 @@
     ],
     "section": "discrepancies",
     "title": "Psalm 57:9: deḥi or tarxa in the Aleppo alternative",
-    "issue": "The Introduction’s second possible Aleppo pointing has deḥi and merkha; the note’s alternative has tarxa and merkha.",
+    "issue": "Open again since 2026-12-28. The Introduction’s second possible Aleppo pointing had deḥi and merkha; the note’s alternative has tarxa and merkha.",
     "context": "",
     "panels": [
       {
@@ -1923,8 +1933,8 @@
         "note": "Psalms 57:9/2/0"
       }
     ],
-    "explanation": "Both passages prefer deḥi with meteg. Their secondary possibilities differ, and the note leaves that secondary pointing uncertain for both Aleppo and Leningrad.",
-    "decision": "Ben approved asking whether the Introduction should give tarxa and merkha in its uncertain Aleppo alternative, following the doc-note.",
+    "explanation": "Both passages prefer deḥi with meteg, and both leave the second possibility uncertain. On 2026-12-15 the Introduction’s was changed to agree with the note, and that change seems to have gone the wrong way. The note cites the Jerusalem Crown and Mechon Mamre for tarxa and merkha, but both have deḥi and merkha (the Jerusalem Crown on page 603). Chapter 2’s note 110 says so too, of Breuer’s last editions. Yeivin lists this atom among nine in the Aleppo Codex that have deḥi and a stroke in the stressed syllable (section 44.1, page 301).",
+    "decision": "On 2026-12-28 Ben approved asking Avi first whether the second possibility should be deḥi and merkha again, here and in the doc-notes on this verse and on Psalm 108:3. Until Avi answers in #397, nothing changes. Whether the stroke under the resh is a meteg or a merkha stays uncertain in both passages, and that is no inconsistency. Ben said of such doubts: “To me, these uncertainties will remain indefinitely.”",
     "reading_forms": [
       {
         "label": "Shared preferred pointing",
@@ -1946,7 +1956,7 @@
       }
     ],
     "revision_history": {
-      "summary": "The November 2024 Introduction and the March 2025 doc-note both give deḥi and merkha as the uncertain Aleppo alternative. On 9 November 2025 the doc-note named tarxa, expanded its reference to Breuer on the two conjunctives before revia, and encoded tarxa with the Unicode character HEBREW ACCENT TIPEHA. The same series of edits made Leningrad explicitly uncertain for both possibilities. The October 2026 Introduction revision still gives the alternative attested in November 2024. The Introduction’s intent and the codices’ pointing remain unverified.",
+      "summary": "The November 2024 Introduction and the March 2025 doc-note both give deḥi and merkha as the uncertain Aleppo alternative. On 9 November 2025 the doc-note named tarxa, expanded its reference to Breuer on the two conjunctives before revia, and encoded tarxa with the Unicode character HEBREW ACCENT TIPEHA. The same series of edits made Leningrad explicitly uncertain for both possibilities. The October 2026 Introduction revision still gives the alternative attested in November 2024. The Introduction’s intent and the codices’ pointing remain unverified. On 15 December 2026 the Introduction’s alternative was changed to tarxa and merkha too.",
       "links": [
         {
           "label": "Chapter change 2708095",
@@ -1971,6 +1981,18 @@
         {
           "label": "Introduction revision 3088859, October 2026",
           "url": "https://he.wikisource.org/w/index.php?oldid=3088859"
+        },
+        {
+          "label": "Tarxa and merkha named in the Introduction, by Avi",
+          "url": "https://he.wikisource.org/w/index.php?diff=3108545&oldid=3108507"
+        },
+        {
+          "label": "Tarxa encoded there, by Ben’s bot",
+          "url": "https://he.wikisource.org/w/index.php?diff=3108576&oldid=3108545"
+        },
+        {
+          "label": "The evidence, and the question to Avi",
+          "url": "https://github.com/bdenckla/MAM-basics/issues/397#issuecomment-8163685168"
         }
       ]
     },
@@ -1982,9 +2004,9 @@
     "covers": [
       "PS-ALTERNATIVES"
     ],
-    "section": "discrepancies",
+    "section": "tracked",
     "title": "Psalm 108:3: deḥi or tarxa in the Aleppo alternative",
-    "issue": "The Introduction’s second possible Aleppo pointing has deḥi and merkha; the note’s alternative has tarxa and merkha.",
+    "issue": "Asked in #397, together with Psalm 57:9. The Introduction’s second possible Aleppo pointing has deḥi and merkha; the note’s alternative has tarxa and merkha.",
     "context": "",
     "panels": [
       {
@@ -2000,8 +2022,8 @@
         "note": "Psalms 108:3/2/0"
       }
     ],
-    "explanation": "Both passages prefer deḥi with meteg. Their secondary possibilities differ, and the note leaves that secondary Aleppo pointing uncertain.",
-    "decision": "Should the Introduction’s alternative have tarxa and merkha, matching the note, or should the note include a deḥi-and-merkha alternative?",
+    "explanation": "Both passages prefer deḥi with meteg. Here the note seems to be the mistaken one. It cites the Jerusalem Crown and Mechon Mamre for tarxa and merkha, but both have deḥi and merkha (the Jerusalem Crown on page 638). Yeivin lists this atom beside the one at 57:9 (section 44.1, page 301).",
+    "decision": "On 2026-12-28 Ben approved asking Avi first, about both verses. #414, which had listed this place, now asks to change nothing here until #397 is settled.",
     "reading_forms": [
       {
         "label": "Shared preferred pointing",
@@ -2023,7 +2045,7 @@
       }
     ],
     "revision_history": {
-      "summary": "The note initially has deḥi plus merkha as its uncertain alternative. On 9 November 2025 the actual parent-to-child change replaces that alternative by tarxa plus merkha and expressly describes two conjunctives before revia; the preferred deḥi-plus-meteg reading remains. Introduction snapshots before that change and the October 2026 snapshot afterward retain the former deḥi-plus-merkha alternative. This dates later staleness relative to a substantive note correction.",
+      "summary": "The note initially has deḥi plus merkha as its uncertain alternative. On 9 November 2025 the actual parent-to-child change replaces that alternative by tarxa plus merkha and expressly describes two conjunctives before revia; the preferred deḥi-plus-meteg reading remains. Introduction snapshots before that change and the October 2026 snapshot afterward retain the former deḥi-plus-merkha alternative. So the difference dates from that change of the note.",
       "links": [
         {
           "label": "Chapter change 2708102",
@@ -2032,9 +2054,14 @@
         {
           "label": "Chapter change 2963318",
           "url": "https://he.wikisource.org/w/index.php?diff=2963318&oldid=2907694"
+        },
+        {
+          "label": "The evidence, and the question to Avi",
+          "url": "https://github.com/bdenckla/MAM-basics/issues/397#issuecomment-8163685168"
         }
       ]
-    }
+    },
+    "issue_number": 397
   },
   {
     "id": "DAN-2-17",
@@ -2043,7 +2070,7 @@
     ],
     "section": "discrepancies",
     "title": "Daniel 2:17: meteg in the Leningrad quotation",
-    "issue": "Only the Introduction’s Leningrad quotation has meteg on the initial dalet.",
+    "issue": "Fixed in Wikisource revision 3108506. Only the Introduction’s Leningrad quotation had meteg on the initial dalet.",
     "context": "",
     "panels": [
       {
@@ -2059,8 +2086,8 @@
         "note": "Daniel 2:17/2/0"
       }
     ],
-    "explanation": "Both quotations lack dagesh in yod, as their comments state. The incidental meteg on dalet differs.",
-    "decision": "Ben approved removing the meteg from the dalet in the Introduction’s Leningrad quotation.",
+    "explanation": "Both quotations lack dagesh in yod, as their comments state. The meteg on dalet, which no comment mentions, differed. Evidence read in December 2026 confirms the correction. The codex’s form has no meteg in BHL’s Appendix A (page 1236) or in the list of the Jerusalem Crown’s supplement (page [21]). UXLC approved change 2023.09.12-2, which removes the meteg and says that none is apparent in the codex. WLC has a meteg in every version from 4.12 to 4.22.",
+    "decision": "Ben approved removing the meteg from the dalet in the Introduction’s Leningrad quotation. Avi made the change on 2026-12-15.",
     "reading_forms": [
       {
         "label": "Introduction’s Leningrad quotation: meteg on dalet",
@@ -2161,7 +2188,7 @@
     ],
     "section": "discrepancies",
     "title": "Psalm 17:14: maqaf in the Leningrad alternatives",
-    "issue": "The Introduction says the Leningrad alternatives lack maqaf, while both alternatives in the note have it.",
+    "issue": "Fixed in Wikisource revision 3111257. Chapter 2 said that the Leningrad alternatives lack maqaf, while chapter 4 and both alternatives in the note have it.",
     "context": "",
     "panels": [
       {
@@ -2177,8 +2204,8 @@
         "note": "Psalms 17:14/2/0"
       }
     ],
-    "explanation": "The note attributes one alternative to WLC and the other to Dotan, preferring Dotan’s interpretation of Leningrad. Both quotations have maqaf at the boundary where both Introduction quotations have a space.",
-    "decision": "Should both Introduction alternatives have maqaf and the “no maqaf” comment be revised, or does that comment describe a different Leningrad pointing?",
+    "explanation": "The Leningrad Codex has a maqaf here. Breuer gives it one in Da’at Miqra on Psalms (page [36], with note 11) and in the list of the Jerusalem Crown’s supplement (page [19]), Dotan prints it in BHL (page 871), and Daniel Holman, who examined the place for UXLC, calls it “clear and dark” (change 2026.08.05-49). The note attributes one alternative to WLC and the other to Dotan. It quotes WLC with a maqaf, but no version of WLC from 4.12 to 4.22 has one here.",
+    "decision": "On 2026-12-28 Ben approved the maqaf in both of chapter 2’s alternatives, without the remark that there is none. His bot made the change that day. #411 now asks Avi what the rest of the remark means, “there is no clear merkha at the beginning of the word”.",
     "reading_forms": [
       {
         "label": "Introduction: meteg and merkha, with a space",
@@ -2211,9 +2238,19 @@
         {
           "label": "Observed Introduction wording",
           "url": "https://he.wikisource.org/w/index.php?diff=2965129&oldid=2965114"
+        },
+        {
+          "label": "Maqaf added to both forms, by Ben’s bot",
+          "url": "https://he.wikisource.org/w/index.php?diff=3111257&oldid=3110676"
+        },
+        {
+          "label": "Comment on #411",
+          "url": "https://github.com/bdenckla/MAM-basics/issues/411#issuecomment-8163684754"
         }
       ]
-    }
+    },
+    "adjudication": "PS-17-14-MAQAF-BEN-20261228",
+    "issue_number": 411
   },
   {
     "id": "JOSH-14-7-SELECTION",
@@ -2292,7 +2329,7 @@
     ],
     "section": "discrepancies",
     "title": "Psalm 150:3: sheva or ḥataf pataḥ in the first occurrence",
-    "issue": "The Introduction’s first Aleppo quotation has sheva under lamed; the note’s Aleppo quotation has ḥataf pataḥ.",
+    "issue": "Fixed in Wikisource revision 3108507. The Introduction’s first Aleppo quotation had sheva under lamed; the note’s Aleppo quotation has ḥataf pataḥ.",
     "context": "",
     "panels": [
       {
@@ -2308,8 +2345,8 @@
         "note": "Psalms 150:3/2/0"
       }
     ],
-    "explanation": "The discrepancy is under the first lamed of the occurrence with deḥi.",
-    "decision": "Ben approved ḥataf pataḥ under the first lamed in entry [1] of the Introduction’s list.",
+    "explanation": "The discrepancy was under the first lamed of the occurrence with deḥi. Evidence read in December 2026 confirms the correction. Yeivin gives the Aleppo Codex ḥataf pataḥ here (section 3.33, page 43), and so does Breuer, in Da’at Miqra on Psalms (page [59]) and in the list of the Jerusalem Crown’s supplement (page [20]).",
+    "decision": "Ben approved ḥataf pataḥ under the first lamed in entry [1] of the Introduction’s list. Avi made the change on 2026-12-15.",
     "reading_forms": [
       {
         "label": "Introduction: sheva under lamed",
@@ -4938,8 +4975,8 @@
       "IMPLICIT-MS"
     ],
     "section": "questions",
-    "title": "2 Kings 14:7 — pashta omission confirmed; ketiv pointing unresolved",
-    "issue": "Do the Introduction’s ketiv quotations document only the missing pashta helper, or the complete Aleppo ketiv pointing?",
+    "title": "2 Kings 14:7 — the points of the ketiv in the Aleppo Codex",
+    "issue": "Settled: the points that the Introduction gives the Aleppo ketiv are right, according to Breuer.",
     "context": "The Introduction quotes the ketiv with its prefixed he. The local note quotes the qere, and its ketiv parameter is unpointed.",
     "panels": [
       {
@@ -4961,8 +4998,8 @@
         "translation": "{א!} = מֶלַח֙ (without a $pashta on the stressed syllable, which is not the last, contrary to its practice)."
       }
     ],
-    "explanation": "The local note explicitly confirms Aleppo’s missing pashta helper. It does not supply the complete pointed Aleppo ketiv with the prefixed he.",
-    "decision": "Separate the confirmed pashta omission from the ketiv-pointing claim; identify the latter’s source if complete pointing is intended.",
+    "explanation": "Breuer gives the codex’s ketiv segol, pataḥ and one pashta, at its end, in Da’at Miqra on Kings (page [219]) and in the list of the Jerusalem Crown’s supplement (page [16]). The local note confirms the missing pashta from the qere alone, so nothing on MAM’s own pages supported the points of the ketiv.",
+    "decision": "On 2026-12-28 Ben approved recording this source, with no change to either passage.",
     "reading_forms": [
       {
         "label": "Aleppo ketiv quotation — Introduction",
@@ -4989,7 +5026,8 @@
           "url": "https://he.wikisource.org/w/index.php?oldid=2704663"
         }
       ]
-    }
+    },
+    "adjudication": "KINGS-14-7-BEN-20261228"
   },
   {
     "id": "IMPLICIT-MS-KINGS-18-27",
@@ -5349,7 +5387,7 @@
     ],
     "section": "questions",
     "title": "Deuteronomy 12:30 — a doubtful manuscript accent or a transcription choice?",
-    "issue": "Should qadma remain an alternative attributed to the Leningrad Codex when the local note assigns it to the digital transcription?",
+    "issue": "Fixed in Wikisource revision 3111258. Chapter 3 asked whether the Leningrad Codex has revia or qadma, while the local note gives the codex revia and gives qadma to WLC.",
     "context": "The alternatives concern revia versus qadma; the note distinguishes the manuscript from its digital transcription.",
     "panels": [
       {
@@ -5365,8 +5403,8 @@
         "translation": "WLC{!} [up to version 4.20] = לֵאמֹ֨ר (the $qadma accent), following BHS; however, in {כתי״ל} it seems that the dot of the $xolam has joined the letter {h:מ}, and so it looks like a $qadma."
       }
     ],
-    "explanation": "The Introduction leaves two manuscript readings open. The local note explicitly assigns revia to Leningrad and qadma to the transcription, and explains why the manuscript could look like qadma. These are different descriptions of the remaining uncertainty.",
-    "decision": "Decide whether the manuscript reading is still unresolved. If it is, preserve both candidates with their evidence; if the note’s interpretation is accepted, label qadma as the transcription reading.",
+    "explanation": "The codex has revia. Ben’s article on this atom, “The tale of the qadma”, establishes it “with high confidence” from the color photograph. UXLC changed qadma to revia in change 2019.09.01-1. WLC has qadma in every version from 4.12 to 4.20, and revia in 4.22. Two editions have revia as well: BHL (page 278) and the Jerusalem Crown (page 179).",
+    "decision": "On 2026-12-28 Ben approved giving the codex revia, with no question mark. His bot made the change that day.",
     "reading_forms": [
       {
         "label": "Leningrad candidate — revia",
@@ -5382,7 +5420,7 @@
       }
     ],
     "revision_history": {
-      "summary": "Revia is selected throughout the twenty canonical MAM versions. The 18 January 2024 note explicitly adds Leningrad to its support while retaining the transcription alternative. The Introduction keeps doubt but already gives the same joined-ḥolam explanation. A November 2025 edit corrects the note's accent name from pashta to qadma without changing its U+0598 sign. The remaining physical interpretation and degree of certainty are unresolved.",
+      "summary": "Revia is selected throughout the twenty canonical MAM versions. The 18 January 2024 note explicitly adds Leningrad to its support while retaining the transcription alternative. The Introduction keeps doubt but already gives the same joined-ḥolam explanation. A November 2025 edit corrects the note's accent name from pashta to qadma without changing its U+0598 sign. The Introduction kept its doubt until 28 December 2026.",
       "links": [
         {
           "label": "Chapter change 2834323",
@@ -5395,9 +5433,14 @@
         {
           "label": "Earlier Introduction",
           "url": "https://he.wikisource.org/w/index.php?oldid=2834443"
+        },
+        {
+          "label": "Revia alone, by Ben’s bot",
+          "url": "https://he.wikisource.org/w/index.php?diff=3111258&oldid=3111246"
         }
       ]
-    }
+    },
+    "adjudication": "DEUT-12-30-BEN-20261228"
   },
   {
     "id": "L-CANDIDATE-PS-17-14",
@@ -5406,7 +5449,7 @@
     ],
     "section": "questions",
     "title": "Psalm 17:14 — does the first alternative belong to Leningrad?",
-    "issue": "What supports attributing the first merkha-and-meteg alternative to Leningrad, rather than to the other manuscripts named in the local note?",
+    "issue": "Settled: the first alternative, with merkha and meteg, is Breuer’s.",
     "context": "The alternatives differ in the order and interpretation of merkha and meteg within the maqaf compound.",
     "panels": [
       {
@@ -5433,8 +5476,8 @@
         "translation": "{ל} = ‹{q:מִֽמְתִ֥ים־יָדְךָ֨׀}› ($gaya, $merkha and $maqaf, with no $xataf) according to WLC (and so it is in Koren, which omits the $maqaf), or ‹{q:מִֽמְתִֽים־יָדְךָ֨׀}› (both of them $gaya marks) according to Dotan (and that seems the likelier in {כתי״ל})."
       }
     ],
-    "explanation": "The note supports the first accent pattern in other named manuscripts. For Leningrad it records the second pattern from WLC and the third from Dotan, favouring the third. The Introduction also offers the first pattern as a Leningrad possibility, without identifying that additional basis.",
-    "decision": "Identify the report supporting the first Leningrad candidate, or keep it separate as the reading of the other named manuscripts.",
+    "explanation": "Breuer gives the Leningrad Codex that pattern in Da’at Miqra on Psalms (page [36]) and in the list of the Jerusalem Crown’s supplement (page [19]). The note supports the pattern in other named manuscripts; for the codex it records the second pattern from WLC and the third from Dotan, favouring the third.",
+    "decision": "On 2026-12-28 Ben approved recording this source, with no change to either passage. Which of the three patterns the codex has stays uncertain in both passages, and that is no inconsistency. Ben said of such doubts: “To me, these uncertainties will remain indefinitely.”",
     "reading_forms": [
       {
         "label": "Introduction’s Leningrad candidate — merkha then meteg",
@@ -5467,7 +5510,8 @@
           "url": "https://he.wikisource.org/w/index.php?diff=2707400&oldid=2707149"
         }
       ]
-    }
+    },
+    "adjudication": "PS-17-14-FIRST-POINTING-BEN-20261228"
   },
   {
     "id": "L-CANDIDATE-PS-18-7",
@@ -5535,7 +5579,7 @@
     ],
     "section": "questions",
     "title": "Daniel 2:41 — both interpretations remain possible",
-    "issue": "Should the two readings be labelled separately as the manuscript interpretation and the digital transcription’s still-possible alternative?",
+    "issue": "Uncertain in both passages, so not an inconsistency. Both leave open whether the Leningrad Codex has meteg or merkha here.",
     "context": "The two proposed quotations lack maqaf and differ between meteg and merkha; MAM body text has maqaf.",
     "panels": [
       {
@@ -5561,8 +5605,8 @@
         "translation": "WLC = ‹דִ֥י פַרְזְלָ֖א› (with a $merkha), following BHS, and this too is possible."
       }
     ],
-    "explanation": "The note distinguishes the sources but does not reject the transcription’s merkha interpretation.",
-    "decision": "Keep both possible interpretations, with their source labels, unless additional attributed evidence resolves the short line.",
+    "explanation": "The note gives meteg to the codex and merkha to WLC, and says that the merkha is possible too. In November 2026 the note lost the question marks at its first form and gained Dotan among its sources, but it still calls the merkha possible.",
+    "decision": "On 2026-12-28 Ben approved recording this as an uncertainty and not as an inconsistency. Neither passage changes.",
     "reading_forms": [
       {
         "label": "Possible Leningrad quotation — meteg",
@@ -5598,9 +5642,14 @@
         {
           "label": "Introduction 2023-04-21",
           "url": "https://he.wikisource.org/w/index.php?oldid=2746282"
+        },
+        {
+          "label": "The note’s later wording, November 2026",
+          "url": "https://he.wikisource.org/w/index.php?diff=3101156&oldid=2988414"
         }
       ]
-    }
+    },
+    "adjudication": "DAN-2-41-BEN-20261228"
   },
   {
     "id": "L-CANDIDATE-DAN-5-3",
@@ -5609,7 +5658,7 @@
     ],
     "section": "questions",
     "title": "Daniel 5:3 — a possible transcription reading is labelled as a manuscript reading",
-    "issue": "Should the meteg alternative retain the note’s qualification that it may be the Leningrad transcription’s reading?",
+    "issue": "Uncertain in both passages, so not an inconsistency. Both leave open whether the Leningrad Codex has merkha or meteg here.",
     "context": "The disputed line is merkha or meteg in the word accented by tevir.",
     "panels": [
       {
@@ -5625,8 +5674,8 @@
         "translation": "MAM = {ל?}, {ש1}, {ק-מ?} and the method of {א} (a $merkha in the word of the $tevir), and so in Breuer and in {מג״ה}.\n{ל} (WLC){?} = מִן־הֵֽיכְלָ֛א ($gaya and $tevir)."
       }
     ],
-    "explanation": "The note leaves Leningrad uncertain in both assignments and attaches ‘WLC’ to the meteg candidate. The Introduction preserves the uncertainty but omits that source qualification.",
-    "decision": "State whether the candidate concerns the manuscript, its transcription, or both. Retain the transcription qualification until a recorded manuscript reading supports removing it.",
+    "explanation": "The note leaves Leningrad uncertain in both assignments and attaches ‘WLC’ to the meteg candidate. The Introduction preserves the uncertainty without naming WLC, which is a difference in detail.",
+    "decision": "On 2026-12-28 Ben approved recording this as an uncertainty and not as an inconsistency. Neither passage changes.",
     "reading_forms": [
       {
         "label": "MAM body text",
@@ -5659,7 +5708,8 @@
           "url": "https://he.wikisource.org/w/index.php?oldid=2746282"
         }
       ]
-    }
+    },
+    "adjudication": "DAN-5-3-BEN-20261228"
   },
   {
     "id": "L-CANDIDATE-NEH-12-47",
@@ -5668,7 +5718,7 @@
     ],
     "section": "questions",
     "title": "Nehemiah 12:47 — the transcription qualifier is missing from the Introduction",
-    "issue": "Should the possible meteg reading be identified as the Leningrad transcription’s candidate rather than left as an undifferentiated manuscript reading?",
+    "issue": "Uncertain in both passages, so not an inconsistency. Both leave open whether the Leningrad Codex has merkha or meteg here.",
     "context": "The disputed line is merkha or meteg in the word accented by tevir.",
     "panels": [
       {
@@ -5684,8 +5734,8 @@
         "translation": "MAM = {ש1}, {ק-מ?}, {ב1} and the method of {א} (a $merkha in the word of the $tevir).\n{ל?} (WLC), {ק-מ?} = נֹֽתְנִ֛ים ($gaya and $tevir)."
       }
     ],
-    "explanation": "The local note identifies the possible Leningrad alternative through the transcription and also leaves Cambridge uncertain. The Introduction has the same meteg candidate but drops the transcription qualification. Neither passage settles the manuscript’s short line.",
-    "decision": "Keep the source qualification, or identify the attributed manuscript reading that justifies a direct Leningrad assignment.",
+    "explanation": "The local note identifies the possible Leningrad alternative through WLC and also leaves Cambridge uncertain. The Introduction has the same meteg candidate without naming WLC, which is a difference in detail.",
+    "decision": "On 2026-12-28 Ben approved recording this as an uncertainty and not as an inconsistency. Neither passage changes.",
     "reading_forms": [
       {
         "label": "MAM body text",
@@ -5718,7 +5768,8 @@
           "url": "https://he.wikisource.org/w/index.php?oldid=2737602"
         }
       ]
-    }
+    },
+    "adjudication": "NEH-12-47-BEN-20261228"
   },
   {
     "id": "STRAND-SCOPE",
@@ -6034,7 +6085,7 @@
     ],
     "section": "questions",
     "title": "2 Kings 15:25: which Leningrad Masorah note supports each spelling?",
-    "issue": "The Introduction distinguishes the short and long Leningrad Masorah notes, but the verse note gives only general Masorah support.",
+    "issue": "Settled: what the Introduction says of the two Leningrad Masorah notes is Breuer’s.",
     "context": "The Introduction's footnote calls the Leningrad Masorah Gedolah note corrupt.",
     "panels": [
       {
@@ -6056,8 +6107,8 @@
         "translation": "And the masorah notes of {א} and {ל}, and Tiberian ones."
       }
     ],
-    "explanation": "The note supports the selected spelling and the different Leningrad spelling. It does not identify which marginal note is the Masorah Parva or which Masorah Gedolah note is corrupt. Those more specific assertions could be true, but this note does not establish them.",
-    "decision": "Should the Introduction retain the specific Masorah Parva/Masorah Gedolah explanation with a precise supporting citation, or use the general attribution in the verse note?",
+    "explanation": "The verse note names the codex’s Masorah only in general. Breuer says the same as the Introduction in The Biblical Text in the Jerusalem Crown Edition (page 128, with note 46*). The Masorah Parva counts eight full spellings elsewhere, and so supports the short one here. The Masorah Gedolah at 15:30 has this verse among the full spellings, but it is garbled: it counts eight places in its total and nine in its detail.",
+    "decision": "On 2026-12-28 Ben approved recording this source, with no change to either passage.",
     "reading_forms": [
       {
         "label": "MAM body text",
@@ -6085,7 +6136,8 @@
           "url": "https://he.wikisource.org/w/index.php?oldid=2707149"
         }
       ]
-    }
+    },
+    "adjudication": "KINGS-15-25-BEN-20261228"
   },
   {
     "id": "SPELLING-SOURCE-JEREMIAH",
@@ -7022,7 +7074,7 @@
     ],
     "section": "questions",
     "title": "Deuteronomy 20:1: did Dotan describe the seder mark as erroneous or uncertain?",
-    "issue": "The Introduction says Dotan marked this seder as an error; the verse note says he bracketed it as uncertain.",
+    "issue": "Fixed in Wikisource revision 3111258. The Introduction said that Dotan marked this seder as an error, while the verse note says that Dotan bracketed it as uncertain.",
     "context": "The Leningrad seder mark is absent from the seder lists cited by both passages.",
     "panels": [
       {
@@ -7044,11 +7096,11 @@
         "translation": "And it may be that the seder was marked here by mistake, because of the similar verse in the seder that starts at the beginning of the weekly portion “Ki Tetse”."
       }
     ],
-    "explanation": "The note distinguishes Dotan's uncertainty from its suggested explanation for a possible error. The Introduction makes the description attributed to Dotan stronger. Dotan's publication has not been checked for this rewrite.",
-    "decision": "Should the Introduction use the note's wording “uncertain seder,” or retain “error” only with a direct citation showing that this was Dotan's assessment?",
+    "explanation": "Dotan marked it as doubtful. BHL’s foreword says (page xviii): “Two questionable divisions, with contradictory testimony, are enclosed in curly brackets {ס} (Deut 20:1; 2 Kgs 20:8).” That the codex’s mark may itself be a mistake is the note’s own suggestion. Dotan’s Hebrew editions were not checked.",
+    "decision": "On 2026-12-28 Ben approved changing “as an error” to “as doubtful”. His bot made the change that day.",
     "reading_forms": [],
     "revision_history": {
-      "summary": "The Introduction's stronger description of Dotan is observed by April 2014, before the canonical note is added in October 2015. From that addition the note distinguishes Dotan's uncertainty from the author's separate possible-error explanation. Later note wording does not create the difference. Dotan's actual publication and notation convention remain the specific support gap.",
+      "summary": "The Introduction's stronger description of Dotan is observed by April 2014, before the canonical note is added in October 2015. From that addition the note distinguishes Dotan's uncertainty from the author's separate possible-error explanation. Later note wording does not create the difference. BHL’s foreword, read in December 2026, says what the brackets mean.",
       "links": [
         {
           "label": "Chapter change 657112",
@@ -7057,9 +7109,19 @@
         {
           "label": "Earlier Introduction",
           "url": "https://he.wikisource.org/w/index.php?oldid=538454"
+        },
+        {
+          "label": "“As doubtful”, by Ben’s bot",
+          "url": "https://he.wikisource.org/w/index.php?diff=3111258&oldid=3111246"
+        },
+        {
+          "label": "Comment on #410",
+          "url": "https://github.com/bdenckla/MAM-basics/issues/410#issuecomment-8163684383"
         }
       ]
-    }
+    },
+    "adjudication": "DEUT-20-1-BEN-20261228",
+    "issue_number": 410
   },
   {
     "id": "POETIC-COUNTS-TEXT",
@@ -8201,7 +8263,7 @@
     ],
     "section": "discrepancies",
     "title": "Esther 9:2: the initial-letter comparison names verse 3",
-    "issue": "The Introduction labels and links its initial-letter comparison as Esther 9:3; the quoted word is at 9:2.",
+    "issue": "Fixed in Wikisource revision 3111259. The Introduction labelled and linked its initial-letter comparison as Esther 9:3; the quoted word is at 9:2.",
     "context": "The row compares initial lamed with initial bet.",
     "panels": [
       {
@@ -8224,8 +8286,18 @@
       }
     ],
     "explanation": "The compared word belongs to 9:2. The note does not by itself establish the full community comparison, but it confirms which word and verse the row concerns.",
-    "decision": "Correct the row's displayed reference and destination to Esther 9:2.",
-    "reading_forms": []
+    "decision": "On 2026-12-28 Ben approved correcting the reference and its link to Esther 9:2. His bot made the change that day.",
+    "reading_forms": [],
+    "adjudication": "ESTH-9-2-BEN-20261228",
+    "revision_history": {
+      "summary": "The bot changed the printed reference and the link’s destination.",
+      "links": [
+        {
+          "label": "Verse 2, by Ben’s bot",
+          "url": "https://he.wikisource.org/w/index.php?diff=3111259&oldid=3110734"
+        }
+      ]
+    }
   },
   {
     "id": "NAV-PS-118-26",
@@ -8342,7 +8414,7 @@
     ],
     "section": "discrepancies",
     "title": "The Leningrad index's link to the Twelve omits part of the target heading",
-    "issue": "The Leningrad index requests the Aleppo index heading 'Book of the Twelve' with its final Hebrew word omitted.",
+    "issue": "Fixed in Wikisource revision 3111261. The Leningrad index requested the Aleppo index heading ‘Book of the Twelve’ with its final Hebrew word omitted.",
     "context": "The paragraph discusses how much of the Twelve Minor Prophets survives in the Aleppo Codex and directs readers to that book group in the Aleppo index.",
     "panels": [
       {
@@ -8360,9 +8432,19 @@
         "translation": "Book of the Twelve [Minor Prophets]."
       }
     ],
-    "explanation": "The source link ends after the Aramaic word for two; the actual heading includes the complete expression for twelve. The shorter heading is absent from the cached headings and explicit anchors.",
-    "decision": "Make the requested fragment match the full heading for the Twelve. Live template-generated aliases have not been checked.",
-    "reading_forms": []
+    "explanation": "The link ended after the Aramaic word for two; the actual heading includes the complete expression for twelve.",
+    "decision": "On 2026-12-28 Ben approved giving the link the heading’s full name. His bot made the change that day.",
+    "reading_forms": [],
+    "adjudication": "INDEX-LENINGRAD-TWELVE-BEN-20261228",
+    "revision_history": {
+      "summary": "The bot changed the link’s destination, and not the words that the page shows.",
+      "links": [
+        {
+          "label": "The heading’s full name, by Ben’s bot",
+          "url": "https://he.wikisource.org/w/index.php?diff=3111261&oldid=3101880"
+        }
+      ]
+    }
   },
   {
     "id": "NAV-SECTION-TEMPLATES",
@@ -8372,7 +8454,7 @@
     ],
     "section": "discrepancies",
     "title": "The data-sheet guide reverses the words in the template-list heading",
-    "issue": "Both template-list references in the data-sheet guide request 'layout and documentation', while the appendix heading says 'documentation and layout'.",
+    "issue": "Fixed in Wikisource revision 3111260. Both template-list references in the data-sheet guide requested ‘layout and documentation’, while the appendix heading says ‘documentation and layout’.",
     "context": "One reference concerns paragraph-division templates and the other templates within verses. Both intend the same template catalogue in the Introduction appendix.",
     "panels": [
       {
@@ -8396,9 +8478,19 @@
         "translation": "List of templates for documentation and layout."
       }
     ],
-    "explanation": "The two phrases have the same general meaning, but a section destination depends on the actual heading text. The cached appendix has no matching explicit anchor for the reversed wording.",
-    "decision": "Make both references match the appendix's actual heading. Live template-generated aliases have not been checked.",
-    "reading_forms": []
+    "explanation": "The two phrases have the same general meaning, but a section destination depends on the actual heading text.",
+    "decision": "On 2026-12-28 Ben approved giving both links the heading’s words in its order. His bot made the change that day.",
+    "reading_forms": [],
+    "adjudication": "DATA-SHEET-GUIDE-TEMPLATES-BEN-20261228",
+    "revision_history": {
+      "summary": "The bot changed the destination of both links, and not the words that the page shows.",
+      "links": [
+        {
+          "label": "Both links, by Ben’s bot",
+          "url": "https://he.wikisource.org/w/index.php?diff=3111260&oldid=3085151"
+        }
+      ]
+    }
   },
   {
     "id": "ALL-HATAF-SAM-24-16",
@@ -8511,10 +8603,10 @@
     ],
     "section": "questions",
     "title": "Jeremiah 48:32: ḥataf, stain or erased pataḥ stroke?",
-    "issue": "The Aleppo form מִבֲּכִ֨י reported by Breuer is absent from the Jeremiah list.",
+    "issue": "Uncertain in both passages, so not an inconsistency. The Aleppo form מִבֲּכִ֨י reported by Breuer is absent from the Jeremiah list.",
     "context": "The disputed vowel is ḥataf pataḥ on bet. The doc-note’s inspection suggests a stain, or a pataḥ stroke erased to leave sheva.",
-    "explanation": "The note therefore retains a reading dispute rather than confirming the ḥataf.",
-    "decision": "Keep this as an uncertain possible omission, with both the Breuer report and the note’s alternative explanation visible.",
+    "explanation": "The list’s footnote says that it leaves the form out, for the reason that the doc-note gives.",
+    "decision": "On 2026-12-28 Ben approved recording this as an uncertainty and not as an inconsistency. Neither passage changes.",
     "panels": [
       {
         "label": "Doc-note, Jeremiah 48:32",
@@ -8536,7 +8628,8 @@
           "url": "https://he.wikisource.org/w/index.php?oldid=2696987"
         }
       ]
-    }
+    },
+    "adjudication": "JER-48-32-BEN-20261228"
   },
   {
     "id": "ALL-HATAF-DAN-12-2",
@@ -8545,10 +8638,10 @@
     ],
     "section": "questions",
     "title": "Daniel 12:2: uncertain Leningrad ḥataf pataḥ on yod",
-    "issue": "The possible Leningrad form מִיֲּשֵׁנֵ֥י is absent from the Daniel list.",
+    "issue": "Uncertain in both passages, so not an inconsistency. The possible Leningrad form מִיֲּשֵׁנֵ֥י is absent from the Daniel list.",
     "context": "The note writes Leningrad with a question mark (ל?) and describes an indistinct unusual stroke below yod.",
-    "explanation": "Breuer marks the possible ḥataf as uncertain; Dotan and WLC support the form without it.",
-    "decision": "Keep this as an uncertain possible omission; the note does not establish the yod ḥataf.",
+    "explanation": "Breuer marks the possible ḥataf as uncertain; Dotan and WLC support the form without it. The Introduction asks the same question in chapter 4’s list of doubts.",
+    "decision": "On 2026-12-28 Ben approved recording this as an uncertainty and not as an inconsistency. Neither passage changes.",
     "panels": [
       {
         "label": "Doc-note, Daniel 12:2",
@@ -8574,7 +8667,8 @@
           "url": "https://he.wikisource.org/w/index.php?oldid=2841570"
         }
       ]
-    }
+    },
+    "adjudication": "DAN-12-2-BEN-20261228"
   },
   {
     "id": "ALL-HATAF-NEH-6-19",
@@ -8664,7 +8758,7 @@
     "issue": "The Introduction now explains why the Psalm 17:14 entries cite other manuscripts.",
     "context": "The doc-note attributes the mem ḥataf to Sassoon 1053, Cairo 13, St. Petersburg EVR-II-B-55 and Gaster1, and relates it to Aleppo practice.",
     "explanation": "The frozen list caption named Aleppo or Leningrad, while the entry cited Sassoon 1053. Chapter 5 now has a footnote saying that it occasionally includes other manuscripts where Aleppo does not survive. It lists both occurrences from the verse, which is outside the surviving portion of Aleppo.",
-    "decision": "The list retains both occurrences under its clarified scope. The Leningrad quotations in the first doc-note have sheva. The separate maqaf and third-candidate questions concern those Leningrad quotations.",
+    "decision": "The list retains both occurrences under its clarified scope. The Leningrad quotations in the first doc-note have sheva. The separate questions about the maqaf and the third candidate, which concern those Leningrad quotations, were settled on 2026-12-28.",
     "panels": [
       {
         "label": "Introduction — the explicit Sassoon 1053 list entry",

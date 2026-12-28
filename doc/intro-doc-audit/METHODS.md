@@ -347,9 +347,13 @@ ordinary-Hebrew-year wording against its own
 solar-year arithmetic; Isaiah's first-three-types/four-cases grouping; and an incompatible
 Hebrew/Gregorian date pair; and a source label saying WLC 4.14 before its own WLC 4.16
 quotation. The two quoted legend totals add exactly to 1,034 and 945. The historical
-versions are explicitly named, but matching machine-readable legacy inputs and physical
-source controls are unavailable. The 4.12/4.14 summary covers all 39 books and retains
-category counts whose overlap/filtering does not define unique-change majority.
+versions are explicitly named. This pass had no machine-readable copy of those versions
+and no physical source control. Since 2026-12-26 MAM-basics has the Groves Center's own
+files of WLC 4.12, 4.14, 4.16 and 4.18, in `in/wlc412/` to `in/wlc418/`, though not of
+4.10. The files of 4.14 and 4.16 have 1,034 and 945 notes, and the texts of 4.12 and 4.14
+differ at the 67 places that the page lists, and nowhere else. The 4.12/4.14 summary
+covers all 39 books and retains category counts whose overlap/filtering does not define
+unique-change majority.
 Local calendar conversion establishes that 7 Tevet 5774
 is 2013-12-10, while the text pairs it with 10.12.14. The historical event date remains
 unknown. A Job prose reference reverses 9:10 to 10:9, increasing the verse-locator

@@ -3,7 +3,7 @@
 Open [review.html](review.html) for the comparisons and their quoted Hebrew evidence.
 Explanatory prose is translated; Scripture remains in Hebrew. It starts with
 discrepancies, followed by questions about meaning or source and a section for
-cases already tracked in #305–307, #327 and #407.
+cases already tracked in #305–307, #327, #397 and #407.
 Use the Hebrew size slider if needed.
 
 Its published copy, [`gh-pages/intro-doc-audit/index.html`](../../gh-pages/intro-doc-audit/index.html),
