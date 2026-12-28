@@ -2478,7 +2478,7 @@ infrastructure has changed enough to make them misleading examples:
   - At Deuteronomy 12:30 Ben's article on the qadma, UXLC's change 2019.09.01-1, WLC 4.22, Dotan and Breuer all
     have revia.
   - At Deuteronomy 20:1 the foreword of Dotan's BHL says, on page xviii: “Two questionable divisions, with
-    contradictory testimony, are enclosed in curly brackets {ס} (Deut 20:1; 2 Kgs 20:8).” His Hebrew editions were
+    contradictory testimony, are enclosed in curly brackets {ס} (Deut 20:1; 2 Kgs 20:8).” Dotan's Hebrew editions were
     not checked.
   - The second list's counts of WLC's notes are those of version 4.16's file and of no other version's.
 - **Authorization:** on 2026-12-28 Ben had the nine corrections before him on a decision page, each with its passage
