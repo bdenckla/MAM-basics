@@ -16,7 +16,7 @@ Ben, 2026-10-28:
 Each section is therefore one of two kinds:
 
 1. A **CLC change**, a change CLC should make to the text it takes from the UXLC, or has made:
-   sections 8, 11 and 12.
+   sections 8 and 11 to 13.
 2. A **caveat**, tanach.us material outside the UXLC's text, such as a change record, change list
    or note page, that a reader of the UXLC should not take at face value: sections 1 to 7, 9
    and 10.
@@ -361,3 +361,13 @@ Until `408377df`, on 2026-10-28, the definition considered normalization alone a
 reordering, and the list held six more atoms. In each of the six, normalization moves a mark below
 a letter past a mark above it. Fonts place the marks below a letter independently of those above
 it, so that order cannot show, and CLC needs no change for the six.
+
+## 13. A tarḥa at Psalms 69:15 where the UXLC has a meteg, found 2026-12-28
+
+At Psalms 69:15.7 (F379A 2:19) UXLC 2.6 has a meteg under the second mem: וּמִמַּֽעֲמַקֵּי־. In Sefaria's
+photograph, as a Claude session read it, the mark slants like the sure tarḥa marks at Psalms 65:9
+and 104:6, while the meteg at 65:9 is upright. BHL (page 898) and MAM have a tarḥa. At Psalms
+104:6.6 the UXLC made the same change itself, by Daniel Holman's 2023.03.25-94, released in
+2023.07.04.
+
+CLC change, when CLC covers Psalms: a tarḥa in place of that meteg, וּמִמַּ֖עֲמַקֵּי־.
