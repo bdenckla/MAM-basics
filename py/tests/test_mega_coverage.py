@@ -755,6 +755,13 @@ NOT_IN_MEGA: dict[str, str] = {
         " integration of https://github.com/bdenckla/MAM-basics/blob/f72297084ab94aea6fd1274dc1bc3d7ce6acddd5/doc/PLAN-mega-coverage.md (update https://github.com/bdenckla/MAM-basics/blob/f72297084ab94aea6fd1274dc1bc3d7ce6acddd5/doc/PLAN-mega-coverage-update.md) merged main at 225ea3f2, which had"
         " gained the program in 5aae8465."
     ),
+    "py/main_suggestion_lookup.py": (
+        "Ben's decision, 2026-12-28, approving a Claude-written proposal: an on-demand"
+        " lookup that prints what MAM's doc-notes, the Introduction and the UXLC have at"
+        " each verse that a draft names, and writes nothing.  Its module docstring and"
+        " dot-claude/skills/github-issues/references/reading-and-writing.md describe that"
+        " use."
+    ),
     "py/main_hbce_psalms.py compare": (
         "Ben's decision, 2026-09-26, accepting a Claude-written proposal: it compares a"
         " frozen snapshot of HBCE's Psalms transcriptions with MAM, and is run by hand,"

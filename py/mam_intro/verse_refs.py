@@ -206,15 +206,18 @@ def in_english(text):
     """The references to verses in some English that marks none of them, as a doc-note's
     English does not, in order: (book or None, form, chapter, verse).  A name that is no
     shorter for being abbreviated, such as Ruth, counts as whole."""
-    found = []
+    return [reference for _start, reference in places_in_english(text)]
+
+
+def places_in_english(text):
+    """The references that in_english finds, each after the place where it starts."""
     for match in _IN_ENGLISH_RE.finditer(text):
         name = match["book"]
         form = (
             "no book" if name is None else "whole" if name in _BOOKS else "abbreviated"
         )
         book = name if name in _BOOKS else _BOOKS_BY_ABBREVIATION.get(name)
-        found.append((book, form, int(match["chapter"]), int(match["verse"])))
-    return found
+        yield match.start(), (book, form, int(match["chapter"]), int(match["verse"]))
 
 
 def _without_range_end(shown, match):

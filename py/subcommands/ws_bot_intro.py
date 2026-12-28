@@ -20,6 +20,12 @@ each changed page and then refreshes the introduction's mirror, as
 `py/main_download.py fr-ws-intro` does, drift list included, unless `--no-post-download`
 is given. Each run writes its artifacts to a fresh directory under
 .novc/mam-ws-bot-intro-runs/.
+
+For chapters 3 and 4, both kinds of run print the report of
+py/verse_evidence/spelling_lists.py on a changed page's new text, before any save of that
+page: each item of the chapter's lists of unusual spellings where what the item says of the
+Leningrad Codex differs from the UXLC, from MAM's doc-note or from the chapter's other list.
+The report stops no save, so read it in the `--no-save` run.
 """
 
 import json
@@ -34,6 +40,7 @@ from mb_cmn.new_york_time import NEW_YORK
 from mb_misc import my_utils_for_mainish as my_utils_fm
 from subcommands import download_wikisource_intro
 from subcommands import ws_bot_real
+from verse_evidence import spelling_lists
 
 
 def run(edits_path, pywikibot_args, post_download=True, no_save=False):
@@ -63,6 +70,9 @@ def run(edits_path, pywikibot_args, post_download=True, no_save=False):
         if new_text == old_text:
             continue
         changed.append(key)
+        if key in spelling_lists.PAGES:
+            for line in spelling_lists.report(key, new_text):
+                print(line)
         if no_save:
             continue
         oldrevid = page.latest_revision_id
