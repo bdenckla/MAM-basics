@@ -1,0 +1,23 @@
+{
+  "summary": "Exodus 14:5: the remark on the missing shewa is in WLC, up to version 4.12, not in UXLC. Deuteronomy 12:30: the Leningrad Codex has revia, not qadma. Deuteronomy 20:1: Dotan marked the seder as doubtful, not as an error; see https://github.com/bdenckla/MAM-basics/issues/410",
+  "edit-kind": "explicit-replacement",
+  "pages": {
+    "ch3": [
+      {
+        "old": "[https://tanach.us/Tanach.xml?Ex14:5-14:5 בהקלדה הדיגיטלית UXLC]",
+        "new": "בהקלדה הדיגיטלית WLC (עד גירסה 4.12)",
+        "comment": "line 33 of revision 3111246: Exodus 14:5: the transcription that remarks on the missing shewa is WLC, up to version 4.12, and not UXLC"
+      },
+      {
+        "old": "#[[דברים יב/טעמים#יב ל|דברים יב,ל]] (ל?=לֵאמֹ֗ר* או לֵאמֹ֨ר): טעם רביע או טעם קדמא?{{הערה|",
+        "new": "#[[דברים יב/טעמים#יב ל|דברים יב,ל]] (ל=לֵאמֹ֗ר): טעם רביע, לא טעם קדמא{{הערה|",
+        "comment": "line 1090 of revision 3111246: Deuteronomy 12:30: the Leningrad Codex has revia, and the qadma is WLC's, as MAM's note on the verse has it"
+      },
+      {
+        "old": "(דותן ציין אותו כטעות {ס})",
+        "new": "(דותן ציין אותו כמסופק {ס})",
+        "comment": "line 1416 of revision 3111246: Deuteronomy 20:1: Dotan's curly brackets mark the seder as doubtful, not as an error, as MAM's note says"
+      }
+    ]
+  }
+}

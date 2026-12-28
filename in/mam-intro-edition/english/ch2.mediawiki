@@ -648,7 +648,7 @@ The third kind and the fourth kind are the most common and the most prominent, b
 |}
 
 ====D. A word that should have a $maqaf: an accent at the beginning of the word, on an unstressed syllable====
-{{follows|id=should-have-maqaf-unstressed|revision=3108518|date=2026-12-15}}
+{{follows|id=should-have-maqaf-unstressed|revision=3111257|date=2026-12-28}}
 
 '''On the fourth kind (an accent at the beginning of the word, on an unstressed syllable):''' below are full lists of $merkha or $mahapakh at the beginning of the word, on an unstressed syllable. The lists illustrate Rabbi Breuer’s statement about these words, that “their primary accent was omitted, and they are marked with a secondary accent that has been retracted to the beginning of the word, contrary to all the rules of the retraction of the accent.”<ref>Breuer, {{corrected|''Taʿamei ha-Miqra''|טעמי אמ"ת|The Hebrew has טעמי אמ״ת, “The Poetic Accents”.}}, 9.28 (p. 231).</ref>
 
@@ -688,7 +688,7 @@ The third kind and the fourth kind are the most common and the most prominent, b
 '''4. The places where the word is actually joined by $maqaf (a $maqaf in our edition):'''<ref>There is another place in the Aleppo Codex where a word with $merkha is actually joined by $maqaf (כְּמ֥וֹ־עֵ֗שֶׂב in {{v|Psalms 92:8}}), but the example does not belong here, because the accent is not at the beginning of the word. On this $maqaf see Breuer, ''Taʿamei ha-Miqra'', 11.32 (p. 280), and there in note 17: “And this $maqaf is not understood.”</ref>
 #{{v|Psalms 19:15}} ({{corrected|our edition|א|The Hebrew has א, the siglum of the Aleppo Codex, but Psalms 15:1–25:1 is missing from it.}}='''יִ֥הְיֽוּ־'''לְרָצ֨וֹן ׀) =ל;<ref>Here nothing separates the secondary $merkha from the accent; see Breuer, ''Taʿamei ha-Miqra'', 9.23, note 22 (p. 228). On {{corrected|the text of the manuscripts close to the Aleppo Codex|נוסח הכתר וכתבי־היד הקרובים לו|The Hebrew has the text of the Aleppo Codex too, but Psalms 15:1–25:1 is missing from it.}}, see the note on the text of this verse.</ref>
 #{{v|Psalms 7:6}} (א='''יִ֥רַדֹּֽף־'''אוֹיֵ֨ב ׀) ל=יִ֥רַדֹּֽף אוֹיֵ֨ב ׀ (no $maqaf);
-#{{v|Psalms 17:14}} (ש1,ק13='''מִ֥מֲתִֽים־'''יָדְךָ֨ ׀) ל=“מִֽמְתִ֥ים יָדְךָ֨ ׀” or “מִֽמְתִֽים יָדְךָ֨ ׀” (there is no clear $merkha at the beginning of the word, and no $maqaf);
+#{{v|Psalms 17:14}} (ש1,ק13='''מִ֥מֲתִֽים־'''יָדְךָ֨ ׀) ל=“מִֽמְתִ֥ים־יָדְךָ֨ ׀” or “מִֽמְתִֽים־יָדְךָ֨ ׀” (there is no clear $merkha at the beginning of the word);
 #{{v|Psalms 40:9}} (א='''לַ֥עֲשׂוֹת־'''רְצוֹנְךָ֣ אֱלֹהַ֣י חָפָ֑צְתִּי) =ל;
 #{{v|Psalms 78:7}} (א='''מַ֥עַלְלֵי־'''אֵ֑ל) ל=מַ֥עַלְלֵי אֵ֑ל (no $maqaf);<ref>Similar to: נ֥וֹעֲד֑וּ ({{v|Psalms 48:5}}); בְּמַ֥עַלְלֵיהֶ֑ם ({{v|Psalms 106:29}}); עַד־תְּב֥וּנֹֽתֵיכֶ֑ם ({{v|Job 32:11}}).</ref>
 #{{v|Psalms 140:6}} (א='''טָ֥מְנֽוּ־'''גֵאִ֨ים) =ל;

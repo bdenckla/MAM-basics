@@ -1,0 +1,13 @@
+{
+  "summary": "Psalm 17:14: the Leningrad Codex has a maqaf between the two words, as chapter 4 and the documentation note say; see https://github.com/bdenckla/MAM-basics/issues/411",
+  "edit-kind": "explicit-replacement",
+  "pages": {
+    "ch2": [
+      {
+        "old": ") ל=\"מִֽמְתִ֥ים יָדְךָ֨{{מ:לגרמיה|רווח=לא}}\" או \"מִֽמְתִֽים יָדְךָ֨{{מ:לגרמיה|רווח=לא}}\" (אין מרכא ברור בראש התיבה ואין מקף);",
+        "new": ") ל=\"מִֽמְתִ֥ים־יָדְךָ֨{{מ:לגרמיה|רווח=לא}}\" או \"מִֽמְתִֽים־יָדְךָ֨{{מ:לגרמיה|רווח=לא}}\" (אין מרכא ברור בראש התיבה);",
+        "comment": "line 651 of revision 3110676: Psalm 17:14: the Leningrad Codex has a maqaf after the first atom, as chapter 4 and MAM's note on the verse have it"
+      }
+    ]
+  }
+}

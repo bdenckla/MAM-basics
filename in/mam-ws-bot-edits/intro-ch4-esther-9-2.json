@@ -1,0 +1,13 @@
+{
+  "summary": "The verse is Esther 9:2, not 9:3",
+  "edit-kind": "explicit-replacement",
+  "pages": {
+    "ch4": [
+      {
+        "old": "[[אסתר ט/טעמים#ט ג|אסתר ט, ג]]",
+        "new": "[[אסתר ט/טעמים#ט ב|אסתר ט, ב]]",
+        "comment": "line 403 of revision 3110734: the atom of this row is in Esther 9:2"
+      }
+    ]
+  }
+}

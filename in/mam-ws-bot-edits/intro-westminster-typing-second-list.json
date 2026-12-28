@@ -1,0 +1,13 @@
+{
+  "summary": "The second list of notes is that of version 4.16, not 4.14",
+  "edit-kind": "explicit-replacement",
+  "pages": {
+    "westminster-typing": [
+      {
+        "old": "בהקלדת וסטמינסטר בגירסה 4.14:\n\n<div dir=\"ltr\"> \nSupplements\nTranscription notes in the Westminster Leningrad Codex [4.16]",
+        "new": "בהקלדת וסטמינסטר בגירסה 4.16:\n\n<div dir=\"ltr\"> \nSupplements\nTranscription notes in the Westminster Leningrad Codex [4.16]",
+        "comment": "line 62 of revision 3092678: the second list of WLC's notes is version 4.16's, as its own first line says"
+      }
+    ]
+  }
+}

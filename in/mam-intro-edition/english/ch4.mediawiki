@@ -385,7 +385,7 @@ Kimchi’s list is not entirely free of errors, as can be seen by a comparison w
 See the '''[[ויקיטקסט:מבוא למקרא על פי המסורה/פרק ה#מסורת הסופרים בנביאים וכתובים: אותיות מיוחדות|next chapter]]'''.
 
 ==The scribal tradition in the scroll of Esther: special notes==
-{{follows|id=esther-special-notes|revision=3108506|date=2026-12-15}}
+{{follows|id=esther-special-notes|revision=3111259|date=2026-12-28}}
 {{under construction}}
 {|
 |colspan=8|{{large|{{u|'''Special notes on the scroll of Esther'''}}}}<br>The differences among the scrolls in the traditions of Yemen, Sepharad and Ashkenaz, and between the scrolls and the Aleppo Codex
@@ -408,7 +408,7 @@ See the '''[[ויקיטקסט:מבוא למקרא על פי המסורה/פרק 
 |'''וְ'''לַהֲרֹ֨ג
 |The Ashkenazic scrolls have לַהֲרֹ֨ג
 |- bgcolor="red"
-|{{v|Esther 9:3}}
+|{{v|Esther 9:2}}
 |'''לִ'''פְנֵיהֶ֔ם
 |'''לִ'''פְנֵיהֶ֔ם
 |'''לִ'''פְנֵיהֶ֔ם

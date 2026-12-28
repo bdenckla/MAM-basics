@@ -1,0 +1,13 @@
+{
+  "summary": "Mend the link to the Twelve in the index of the Aleppo Codex: it now has the heading's full name",
+  "edit-kind": "explicit-replacement",
+  "pages": {
+    "index-leningrad": [
+      {
+        "old": "מפתח לכתר ארם צובה#ספר תרי|",
+        "new": "מפתח לכתר ארם צובה#ספר תרי עשר|",
+        "comment": "line 700 of revision 3101880: the heading that the link names"
+      }
+    ]
+  }
+}

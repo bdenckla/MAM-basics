@@ -2449,6 +2449,68 @@ infrastructure has changed enough to make them misleading examples:
 |---|---|---|
 | Joshua 1 | [2997899 → 3111185](https://he.wikisource.org/w/index.php?title=%D7%99%D7%94%D7%95%D7%A9%D7%A2%20%D7%90%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111185&oldid=2997899) | 1:7 (1) |
 
+## 2026-12-28 — Nine corrections on six pages of the introduction
+
+- **Purpose:** Correct nine places. They came of a pilot that gathered outside evidence, such as printed books and
+  the change records of UXLC, for nine cases of the audit in `doc/intro-doc-audit/`.
+  1. **Psalm 17:14**, in chapter 2's list of words that should have a maqaf. The Leningrad Codex has a maqaf after
+     the verse's first atom, as chapter 4 and the doc-note say. The edit adds it to both forms that the item quotes
+     for the codex, and deletes the remark that there is none.
+     [MAM-basics issue 411](https://github.com/bdenckla/MAM-basics/issues/411) had asked about it.
+  2. **Exodus 14:5**, in chapter 3's explanation of a doc-note. The remark on the missing shewa is WLC's, up to
+     version 4.12, and not UXLC's, so the link to UXLC goes too.
+  3. **Deuteronomy 12:30**, in chapter 3's list. The codex has revia on לאמר, and the item no longer asks
+     whether it has revia or qadma.
+  4. **Deuteronomy 20:1**, in chapter 3's note 118. Dotan marked the seder as doubtful, not as an error.
+     [MAM-basics issue 410](https://github.com/bdenckla/MAM-basics/issues/410) had asked which of the two it is.
+  5. **Esther 9:2**, in chapter 4's table on Esther. The row named and linked 9:3.
+  6. **Three links** to headings that do not exist: two in the guide to the data sheet, to the list of templates in
+     the appendices, and one in the index of the Leningrad Codex, to the Twelve in the index of the Aleppo Codex.
+  7. **WLC's notes.** The page on WLC has two lists of them, and introduced both as version 4.14's. The second is
+     version 4.16's.
+- **Mapping:** nine edits, and each `comment` names its line and the revision that it was cut from.
+- **Checked first:**
+  - At Psalm 17:14 Breuer gives the codex the maqaf in Da'at Miqra (Psalms, page [36]) and in the Jerusalem Crown's
+    supplement (page [19]). Dotan has it in BHL (page 871), and Daniel Holman, who examined the place for UXLC,
+    calls it “clear and dark” (change 2026.08.05-49). No version of WLC in MAM-basics has it.
+  - At Exodus 14:5 only version 4.12 of the six versions of WLC in MAM-basics has a note, and UXLC 1.0 and 2.6 have
+    none.
+  - At Deuteronomy 12:30 Ben's article on the qadma, UXLC's change 2019.09.01-1, WLC 4.22, Dotan and Breuer all
+    have revia.
+  - At Deuteronomy 20:1 the foreword of Dotan's BHL says, on page xviii: “Two questionable divisions, with
+    contradictory testimony, are enclosed in curly brackets {ס} (Deut 20:1; 2 Kgs 20:8).” His Hebrew editions were
+    not checked.
+  - The second list's counts of WLC's notes are those of version 4.16's file and of no other version's.
+- **Authorization:** on 2026-12-28 Ben had the nine corrections before him on a decision page, each with its passage
+  in Hebrew and in English. The other options were to make none of them, only some, or to leave one to Avi. The
+  page recommended all nine, and he answered: “I concur with all your recommendations on the decisions page and
+  authorize you to do all that bot work.” A Claude Code session wrote the files and ran them that day.
+- **Safety rule:** the mirror was refreshed first, and that brought Avi's edit of the same day on Genesis 7:11 in
+  chapter 3. A script cut each `old` from the refreshed mirror, and each occurs once. Each file's `--no-save` dry
+  run listed exactly its own page, and gave byte for byte the page that the script had computed. A second dry run,
+  just before each save, gave the same. Every changed line was read. No other `main_ws_bot.py` process was running
+  on the machine.
+- **Post-run download:** all thirteen mirrored pages were rewritten, and only these six changed. Each equals its dry
+  run's page byte for byte. The “Drift list” names two sections of the English page on Hebrew Wikisource's data
+  sheet, for columns C and E. That page has no such link, so nothing in it changes.
+- **The English edition:** five sections follow the new revisions, one of chapter 2, three of chapter 3 and one of
+  chapter 4. The other three pages have no English there.
+- **The audit of the introduction against the doc-notes:** its ledger takes these decisions in a commit of its own.
+- **One-shot:** yes. A `--no-save` re-run would raise at its first edit; none was run.
+- **Edit level:** Raw page text string replacement, page-targeted.
+- **Runs:** the saves were at 3:19 PM to 3:21 PM New York time. Each edit file is in `in/mam-ws-bot-edits/`, and has
+  its summary. The run artifacts are in the clone `GitRepos2/MAM-basics`, under
+  `.novc/mam-ws-bot-intro-runs/`.
+
+| Page | Revision | Bytes | Edit file | Saving run | First dry run |
+|---|---|---|---|---|---|
+| Chapter 2 | [3110676 → 3111257](https://he.wikisource.org/w/index.php?title=%D7%95%D7%99%D7%A7%D7%99%D7%98%D7%A7%D7%A1%D7%98%3A%D7%9E%D7%91%D7%95%D7%90%20%D7%9C%D7%9E%D7%A7%D7%A8%D7%90%20%D7%A2%D7%9C%20%D7%A4%D7%99%20%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94%2F%D7%A4%D7%A8%D7%A7%20%D7%91&diff=3111257&oldid=3110676) | 421,717 → 421,703 | `intro-ch2-psalm-17-14-maqaf.json` | `20261228-151918-052998-0500` | `20261228-151636-812953-0500` |
+| Chapter 3 | [3111246 → 3111258](https://he.wikisource.org/w/index.php?title=%D7%95%D7%99%D7%A7%D7%99%D7%98%D7%A7%D7%A1%D7%98%3A%D7%9E%D7%91%D7%95%D7%90%20%D7%9C%D7%9E%D7%A7%D7%A8%D7%90%20%D7%A2%D7%9C%20%D7%A4%D7%99%20%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94%2F%D7%A4%D7%A8%D7%A7%20%D7%92&diff=3111258&oldid=3111246) | 321,492 → 321,451 | `intro-ch3-three-corrections.json` | `20261228-151943-712329-0500` | `20261228-151642-867747-0500` |
+| Chapter 4 | [3110734 → 3111259](https://he.wikisource.org/w/index.php?title=%D7%95%D7%99%D7%A7%D7%99%D7%98%D7%A7%D7%A1%D7%98%3A%D7%9E%D7%91%D7%95%D7%90%20%D7%9C%D7%9E%D7%A7%D7%A8%D7%90%20%D7%A2%D7%9C%20%D7%A4%D7%99%20%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94%2F%D7%A4%D7%A8%D7%A7%20%D7%93&diff=3111259&oldid=3110734) | 102,982, as before | `intro-ch4-esther-9-2.json` | `20261228-152009-622754-0500` | `20261228-151648-116887-0500` |
+| The guide to the data sheet | [3085151 → 3111260](https://he.wikisource.org/w/index.php?title=%D7%95%D7%99%D7%A7%D7%99%D7%98%D7%A7%D7%A1%D7%98%3A%D7%9E%D7%91%D7%95%D7%90%20%D7%9C%D7%9E%D7%A7%D7%A8%D7%90%20%D7%A2%D7%9C%20%D7%A4%D7%99%20%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94%2F%D7%9E%D7%93%D7%A8%D7%99%D7%9A%20%D7%98%D7%9B%D7%A0%D7%99%20%D7%9C%D7%92%D7%99%D7%9C%D7%99%D7%95%D7%9F%20%D7%94%D7%A0%D7%AA%D7%95%D7%A0%D7%99%D7%9D&diff=3111260&oldid=3085151) | 10,063, as before | `intro-data-sheet-guide-template-links.json` | `20261228-152033-637699-0500` | `20261228-151655-633209-0500` |
+| The index of the Leningrad Codex | [3101880 → 3111261](https://he.wikisource.org/w/index.php?title=%D7%95%D7%99%D7%A7%D7%99%D7%98%D7%A7%D7%A1%D7%98%3A%D7%9E%D7%91%D7%95%D7%90%20%D7%9C%D7%9E%D7%A7%D7%A8%D7%90%20%D7%A2%D7%9C%20%D7%A4%D7%99%20%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94%2F%D7%9E%D7%A4%D7%AA%D7%97%20%D7%9C%D7%9B%D7%AA%D7%99%22%D7%9C&diff=3111261&oldid=3101880) | 304,110 → 304,117 | `intro-index-leningrad-link-to-the-twelve.json` | `20261228-152059-039706-0500` | `20261228-151700-373850-0500` |
+| The page on WLC | [3092678 → 3111262](https://he.wikisource.org/w/index.php?title=%D7%95%D7%99%D7%A7%D7%99%D7%98%D7%A7%D7%A1%D7%98%3A%D7%9E%D7%91%D7%95%D7%90%20%D7%9C%D7%9E%D7%A7%D7%A8%D7%90%20%D7%A2%D7%9C%20%D7%A4%D7%99%20%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94%2F%D7%9E%D7%99%D7%93%D7%A2%20%D7%98%D7%9B%D7%A0%D7%99%20%D7%A2%D7%9C%20%D7%94%D7%A7%D7%9C%D7%93%D7%AA%20%D7%95%D7%A1%D7%98%D7%9E%D7%99%D7%A0%D7%A1%D7%98%D7%A8&diff=3111262&oldid=3092678) | 128,665, as before | `intro-westminster-typing-second-list.json` | `20261228-152124-098368-0500` | `20261228-151705-734496-0500` |
+
 ## How to look up the original code
 
 All old versions live in the predecessor repo, `bdenckla/trope`. No forest keeps a clone of it

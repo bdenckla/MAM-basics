@@ -23,7 +23,7 @@ For further details on the method of establishing the text of the Torah, see the
 '''Secondary matters in the systems of points and accents:''' Some fine distinctions were optional, not obligatory, for the Tiberian Masoretes, and were not marked consistently in every manuscript. On these, the group of manuscripts gives us a representative picture of the variety that existed among the Masoretes, and of its limits. These are secondary subjects such as $xataf vowels in non-guttural letters ([[ויקיטקסט:מבוא למקרא על פי המסורה/פרק ב#חטפים באותיות לא גרוניות|general explanation]], [[#מסורת הקוראים בתורה: חטפים באותיות לא גרוניות|list for the Torah]]), unusual $gaya marks ([[#מסורת הקוראים בתורה: סימון הגעיה (המתג)|general explanation]], [[#נוסח הגעיות במהדורתנו|list for the Torah]]), [[ויקיטקסט:מבוא למקרא על פי המסורה/פרק ב#מתיגת הזקף|$metigah with $zaqef]], [[ויקיטקסט:מבוא למקרא על פי המסורה/פרק ב#מרכא בתיבת תביר|$merkha in the word with $tevir]], [[ויקיטקסט:מבוא למקרא על פי המסורה/פרק ב#נקודה בוי"ו עיצורית|a dot in the consonantal ו]], and more. We did not decide these subjects by a definite majority of the manuscripts (a majority that usually does not exist), but by our edition’s design policy (for $xataf vowels in non-guttural letters) or by the consistent practice of the Aleppo Codex (for $metigah with $zaqef, for $merkha in the word with $tevir, and for $gaya marks in כתי"ל that clearly depart from that practice). With the help of the documentation of the text, one can see how the decision on the text fits the data found in the manuscripts, and can also tell which manuscripts are closer to the method of the Aleppo Codex in each particular feature.
 
 ==The documentation of the text==
-{{follows|id=documentation|revision=3108344|date=2026-12-14}}
+{{follows|id=documentation|revision=3111258|date=2026-12-28}}
 
 All the data about the text in [[#יסודות הנוסח|the group of manuscripts]], wherever the text of כתי"ל calls for discussion, are on the editing pages of '''[[מקרא על פי המסורה/תורה#חמישה חומשי תורה|the chapter pages in the Torah]]'''. The data cannot be seen on the page of the chapter itself, which shows only the text of the Bible as finally established. To read the notes on the text in a particular chapter, click '''“{{h|הצג הערות נוסח}}”''' (“Show notes on the text”) at the beginning of the chapter’s page, on the right-hand side, under the navigation bar. Alternatively, the notes also appear on a special site called '''[https://bdenckla.github.io/MAM-with-doc/ “Miqra according to the Masorah, with the notes on the text”]''', where they can be read continuously and studied at leisure.
 
@@ -31,7 +31,7 @@ As said, the data in the notes on the text are actually written on the editing p
 
 :<nowiki>{{נוסח|וַיֹּֽאמְרוּ֙|2==ל1,ב,ש,ש1,ק3,ו ובדפוסים{{ש}}ל!=וַיֹּֽאמרוּ֙ (חסר שווא באות מ"ם){{ש}}הערת המקליד}}</nowiki>
 
-“{{h|נוסח}}” is the name of [[תבנית:נוסח|the template]] inside the curly brackets. The purpose of this template is to gather data about the text of the Bible. Next one sees the word “וַיֹּֽאמְרוּ֙” as it appears in the text established in our edition, and after it the list of the sources that support this decision (after “2==”, which is a technical code). In this case it turns out that this is the text of all the manuscripts in the control group except for כתי"ל, and also of the common printed editions of the Bible. But after a code for a line break (“<nowiki>{{ש}}</nowiki>”), which divides the note into separate parts, one sees that כתי"ל has a clear error: in the word “וַיֹּֽאמְרוּ֙”, the two dots of the $shewa under the מ are missing (“וַיֹּֽא'''מ'''רוּ֙”)! At the end is written “{{h|הערת המקליד}}” (“the transcriber’s note”). That is, [https://tanach.us/Tanach.xml?Ex14:5-14:5 the UXLC digital transcription], the transcription of כתי"ל that was the starting point for our edition, had already noticed this error and remarked on it.
+“{{h|נוסח}}” is the name of [[תבנית:נוסח|the template]] inside the curly brackets. The purpose of this template is to gather data about the text of the Bible. Next one sees the word “וַיֹּֽאמְרוּ֙” as it appears in the text established in our edition, and after it the list of the sources that support this decision (after “2==”, which is a technical code). In this case it turns out that this is the text of all the manuscripts in the control group except for כתי"ל, and also of the common printed editions of the Bible. But after a code for a line break (“<nowiki>{{ש}}</nowiki>”), which divides the note into separate parts, one sees that כתי"ל has a clear error: in the word “וַיֹּֽאמְרוּ֙”, the two dots of the $shewa under the מ are missing (“וַיֹּֽא'''מ'''רוּ֙”)! At the end is written “{{h|הערת המקליד}}” (“the transcriber’s note”). That is, the WLC digital transcription (up to version 4.12), the transcription of כתי"ל that was the starting point for our edition, had already noticed this error and remarked on it.
 
 For another example, this time in a matter of spelling (the text of the letters), see verse 13 on the editing page of '''[[שמות יד/טעמים|the same chapter]]''' (“תֹסִ֛פוּ”):
 
@@ -1073,7 +1073,7 @@ B. $metigah with $zaqef:
 #{{v|Numbers 35:30}} (ל=כָּל־מַ֨כֵּה־נֶ֔פֶשׁ): the place of the $metigah
 
 ===The book of Deuteronomy===
-{{follows|id=deuteronomy|revision=3108344|date=2026-12-14}}
+{{follows|id=deuteronomy|revision=3111258|date=2026-12-28}}
 
 A. {{#lst:ch5|כותרת לרשימה עיקרית לניקוד וטעמים}}
 #{{v|Deuteronomy 1:31}} (ל?!=יִשָׂא־אִ֖ישׁ): lacks $dagesh in the first ש?
@@ -1110,7 +1110,7 @@ A. {{#lst:ch5|כותרת לרשימה עיקרית לניקוד וטעמים}}
 #{{v|Deuteronomy 12:2}} (ל!=רַעֲנָן): lacks $silluq
 #{{v|Deuteronomy 12:3}} (ל!=אֶת־מִזְבּחֹתָ֗ם): lacks $shewa in the ב
 #{{v|Deuteronomy 12:5}} (ל=שָֽׁמָּה): no $dagesh in the ש
-#{{v|Deuteronomy 12:30}} (ל?=לֵאמֹ֗ר* or לֵאמֹ֨ר): the accent $revia or the accent $qadma?<ref>It seems that the $xolam dot joined up with the מ, and so it looks like a $qadma.</ref>
+#{{v|Deuteronomy 12:30}} (ל=לֵאמֹ֗ר): the accent $revia, not the accent $qadma<ref>It seems that the $xolam dot joined up with the מ, and so it looks like a $qadma.</ref>
 #{{v|Deuteronomy 12:31}} (ל?!=כָּל־תּוֹעֲבַ֨ת): $dagesh in the כ?
 #{{v|Deuteronomy 13:10}} (ל?=יָֽדְךָ֛): $gaya and $tevir (instead of $merkha in the word with $tevir)?
 #{{v|Deuteronomy 13:15}} (ל!=וְדָרַשְׁתָּ֧ וְחָקַרְתָּ֧): “וְחָקַרְתָּ֧” with the accent $darga (instead of $tevir)!
@@ -1440,7 +1440,7 @@ If so, perhaps it was fitting in such a case to put the $atnax before the $sillu
 {{follows|id=divisions-for-reading|revision=3108344|date=2026-12-14}}
 
 ===The division of the Torah into sedarim===
-{{follows|id=sedarim|revision=3108344|date=2026-12-14}}
+{{follows|id=sedarim|revision=3111258|date=2026-12-28}}
 
 The division of the Torah into sedarim is mostly a division by subject matter, and it reflects the triennial cycle of reading that was customary in the Land of Israel. In our edition we incorporated the division into sedarim according to two parallel methods:
 *We marked the division of the Torah into 154 sedarim that is accepted in printed editions and well known, including the running number of each and every seder from the beginning of each book (the numbers are given in Hebrew letters, as is well known from the Koren edition).<ref>The running numbers in Hebrew letters (in addition to the letter “ס” marked in the margin) already have a basis in the manuscripts close to the Aleppo Codex and in the later ones, but they are not always carried out there in full.</ref>
@@ -1453,7 +1453,7 @@ The marking of the beginnings of the additional sedarim in ''Sefer ha-Ḥillufim
 *In the book of Exodus (in addition to 29 sedarim): Shemot=1*,<ref>Here the marking of the seder is missing within the text of כתי"ל, but it exists in the list of the sedarim in כתי"ל (and Dotan too supplied it according to the list).</ref> Mishpatim=17*, Ki Tissa=25*, Vayyaqhel=26*.
 *In the book of Leviticus (in addition to 23 sedarim): Vayyiqra=2*, Emor=19*.
 *In the book of Numbers (in addition to 32 sedarim): Naso=5*.
-*In the book of Deuteronomy (in addition to 27 sedarim): Vaʾetḥannan=4*, Reʾeh=11*, Shofetim=15*,<ref>One more place in the portion Shofetim in כתי"ל should be pointed out, namely {{v|Deuteronomy 20:1}}, where an additional seder is marked in the manuscript (seemingly “15**”). But this marking is apparently a mistake, since it is given neither in the list of the sedarim in כתי"ל itself nor in ''Sefer ha-Ḥillufim'' (Dotan noted it as an error {ס}). In our edition we did not tag it with [[תבנית:מ:סדר|the template {{h|מ:סדר}}]], but we remarked on it in a note on the text.</ref> Ki Tetse=16*.
+*In the book of Deuteronomy (in addition to 27 sedarim): Vaʾetḥannan=4*, Reʾeh=11*, Shofetim=15*,<ref>One more place in the portion Shofetim in כתי"ל should be pointed out, namely {{v|Deuteronomy 20:1}}, where an additional seder is marked in the manuscript (seemingly “15**”). But this marking is apparently a mistake, since it is given neither in the list of the sedarim in כתי"ל itself nor in ''Sefer ha-Ḥillufim'' (Dotan noted it as doubtful {ס}). In our edition we did not tag it with [[תבנית:מ:סדר|the template {{h|מ:סדר}}]], but we remarked on it in a note on the text.</ref> Ki Tetse=16*.
 
 There are also two places where the beginning of the seder is slightly different in the accepted division and in the ancient sources:
 *In the portion Emor, a seder [19] begins at Leviticus 23:9 (“כִּֽי־תָבֹ֣אוּ אֶל־הָאָ֗רֶץ”) in the ancient sources, but in the accepted division the seder (19) begins at Leviticus 23:15 (“וּסְפַרְתֶּ֤ם לָכֶם֙”), a slight difference of 6 verses, which are one $parashah.

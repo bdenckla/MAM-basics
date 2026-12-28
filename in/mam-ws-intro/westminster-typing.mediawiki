@@ -59,7 +59,7 @@ Q	Marks a place where we agree with BHQ against BHS in reading L.	54
 
 V	We read one or more vowels in L differently from BHQ.	2
 </div>
-המקור [http://tanach.us/Supplements/Notes.xml כאן]. פירושם של כל ההערות בהקלדת וסטמינסטר בגירסה 4.14:
+המקור [http://tanach.us/Supplements/Notes.xml כאן]. פירושם של כל ההערות בהקלדת וסטמינסטר בגירסה 4.16:
 
 <div dir="ltr"> 
 Supplements

@@ -1,0 +1,18 @@
+{
+  "summary": "Mend two links to the list of templates in the appendices: they now have the heading's words in its order",
+  "edit-kind": "explicit-replacement",
+  "pages": {
+    "data-sheet-guide": [
+      {
+        "old": "(ועוד תבניות שמופיעות בטור C) [[ויקיטקסט:מבוא למקרא על פי המסורה/נספחים#רשימת התבניות לעיצוב ותיעוד|",
+        "new": "(ועוד תבניות שמופיעות בטור C) [[ויקיטקסט:מבוא למקרא על פי המסורה/נספחים#רשימת התבניות לתיעוד ועיצוב|",
+        "comment": "line 37 of revision 3085151: the heading that the link names"
+      },
+      {
+        "old": "לעיצוב ולתיעוד הנוסח [[ויקיטקסט:מבוא למקרא על פי המסורה/נספחים#רשימת התבניות לעיצוב ותיעוד|",
+        "new": "לעיצוב ולתיעוד הנוסח [[ויקיטקסט:מבוא למקרא על פי המסורה/נספחים#רשימת התבניות לתיעוד ועיצוב|",
+        "comment": "line 59 of revision 3085151: the heading that the link names"
+      }
+    ]
+  }
+}

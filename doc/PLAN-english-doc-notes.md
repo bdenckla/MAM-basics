@@ -772,9 +772,9 @@ entries say was true before 4.12 too, and none of them needs a first version.
 silluq, and none has the tevir. Neither word is in the list of the changes from 4.10 to 4.12, so both doc-parts are
 about versions before 4.10. Their English stays as it is.
 
-Chapter 3 of MAM's introduction takes the doc-note at Exodus 14:5 as its example, and says that UXLC had already
-remarked on the word. Of the six versions only 4.12 has a note there, and UXLC 1.0 and 2.6 have none. That sentence
-is a matter for the audit of the introduction, in `doc/intro-doc-audit/`.
+Chapter 3 of MAM's introduction takes the doc-note at Exodus 14:5 as its example, and said that UXLC had already
+remarked on the word. Of the six versions only 4.12 has a note there, and UXLC 1.0 and 2.6 have none. Ben's bot
+corrected the sentence on 2026-12-28: it now names WLC, up to version 4.12.
 
 ### The next refresh from Hebrew Wikisource
 
