@@ -4,7 +4,8 @@ The page is gh-pages/mam-intro/abstract.html, by Ben's word of 2026-12-22 in
 doc/PLAN-english-intro.md, "The abstract is a page of the edition".  Avi Kadish wrote the
 abstract in both languages, so nothing here is this site's translation: each side is its own
 mirror's current text, in/mam-ws-intro/ and in/mam-ws-intro-en/, with nothing corrected.  As on
-the edition's other pages, an abbreviation has true gershayim (gershayim.py).
+the edition's other pages, an abbreviation has true gershayim (gershayim.py) or a true geresh
+(geresh.py).
 
 THE TWO SIDES ARE PARALLEL VERSIONS, not a text and its translation.  Which English section
 goes with which Hebrew one is in in/mam-ws-intro-en-section-map.json, whose lint holds it to
@@ -27,7 +28,7 @@ import re
 import mwparserfromhell
 from mwparserfromhell import nodes
 
-from mam_intro import contents_page, gershayim, inline, markup
+from mam_intro import contents_page, geresh, gershayim, inline, markup
 from mb_author import author
 from mb_cmn import he_wikisource_url, paths, shrink, site_links, uni_denorm
 from mb_cmn.url_percent import pct_fragment, pct_path_component
@@ -418,7 +419,7 @@ class _Renderer:
 
     def text(self, wikitext, page):
         """wikitext, from the wiki page of that title, as a list of strings and elements."""
-        return self._code(mwparserfromhell.parse(wikitext), page)
+        return geresh.in_parts(self._code(mwparserfromhell.parse(wikitext), page))
 
     def _code(self, code, page, in_note=False):
         parts = []
@@ -429,7 +430,7 @@ class _Renderer:
                 continue
             if in_note:
                 raise AbstractError(f"a note within a note: {node}")
-            note = self._code(contents, page, in_note=True)
+            note = geresh.in_parts(self._code(contents, page, in_note=True))
             # The one space that keeps a callout on its text's line, as in the chapters.
             parts.extend(["\N{NO-BREAK SPACE}", self.notes.refer(None, note)])
         return shrink.shrink(parts)

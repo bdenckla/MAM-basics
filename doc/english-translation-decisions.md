@@ -302,7 +302,7 @@ the signs name the source.** Where the Hebrew leaves the siglum out, the English
 2. **90-5:** whether MAM's Hebrew should get the siglum too.
 3. **90-2:** whether both editions should show the true signs, ‹ and ›, where MAM has the typed < and >.
 
-## Abbreviations have true gershayim
+## Abbreviations have true gershayim and a true geresh
 
 Ben, 2026-12-22, in his first input on Chapter 4 of the introduction:
 
@@ -310,8 +310,37 @@ Ben, 2026-12-22, in his first input on Chapter 4 of the introduction:
 
 So a page shows כתי״ל on both sides, while its source may keep the ASCII double quote. In the
 introduction's edition, `py/mam_intro/gershayim.py` makes the change as the page is written. A double
-quote that marks a quotation is no abbreviation's, and stays as it is. So does an ASCII apostrophe
-that abbreviates, as in עמ', which Ben did not mention and which MAM-with-doc's notes keep.
+quote that marks a quotation is no abbreviation's, and stays as it is.
+
+An ASCII apostrophe that abbreviates, as in עמ', stayed as it is typed until 2026-12-29. That day Ben
+asked another session to
+
+> spawn a session investigating whether we can tell, with low change of false positives, when ASCII single quote (apostrophe) is being used as a shorthand for Hebrew punctuation geresh, as in both uses in "with the note ית' י'". (We do something similar, treating many (but not all!) cases of double quote as shorthand for Hebrew punctuation gershayim.)
+
+The new session, 89, found that a program can tell.
+[geresh-typed-as-apostrophe.md](geresh-typed-as-apostrophe.md) keeps the findings. Session 89 asked
+two questions on a decision page, each with a recommendation, and Ben answered at 13:17, New York
+time:
+
+> I concur with both of your recommendations on the decision page.
+
+| Number | Question | Answer | Choices not taken |
+|---|---|---|---|
+| 89-1 | Should our pages have a true geresh where MAM types an apostrophe for one? | **A.** Yes, in the introduction and in all our pages of doc-notes | B, yes, but only in the introduction and the English doc-notes; C, no |
+| 89-2 | Should the Hebrew doc-notes also have true gershayim in the 364 abbreviations that still have a typed double quote? | **A.** Yes, by the rule that the introduction and the English doc-notes use | B, no: keep the closed list that MAM-with-doc had |
+
+So the policy is:
+
+1. **On our pages of the introduction and of the doc-notes, an abbreviation has a true geresh or true
+   gershayim,** in the Hebrew and in the English. The Hebrew doc-notes are in MAM-with-doc and in the
+   near-Aleppo edition. `py/mam_intro/geresh.py` and `py/mam_intro/gershayim.py` tell an
+   abbreviation's mark from a quotation's by rule, as a page is written.
+2. **MAM's text and our data keep the marks as they are typed.** So `he` in `MAM-doc-notes-en/` is as
+   it was, and the English may be typed with either sort of mark. MAM-basics#432 asks whether Ben's
+   bot should put the true marks into MAM's text now and then.
+3. **A new word is judged when it comes.** `out/geresh-words.json` lists the words that have a geresh
+   on these pages, and the quotations whose closing mark could pass for one. So the diff of a refresh
+   from Wikisource shows what the rule did with text that is new to it.
 
 ## References to verses are abbreviated where the Hebrew abbreviates them
 

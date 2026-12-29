@@ -37,8 +37,9 @@ details. This plan reopens none of it:
 - **Terms:** technical terms stay in unpointed Hebrew, with a transliteration on hover.
 - **Sigla:** letters and abbreviations stay in Hebrew, with an English explanation on hover. Whole
   words are translated: דפוסים is "the printed tradition".
-- **Abbreviations and references:** gershayim are true gershayim. A reference to a verse is
-  abbreviated where the Hebrew abbreviates it, and as much.
+- **Abbreviations and references:** gershayim are true gershayim, and since 2026-12-29 a geresh is
+  a true geresh (89-1). A reference to a verse is abbreviated where the Hebrew abbreviates it, and
+  as much.
 - **The Accordance English** of October 2023 is a private check only. Every doc-part is drafted
   afresh, and none of the older English is published.
 - **The English is data first,** and MAM-with-engdoc is its first use. Ben, 2026-12-22:
@@ -799,6 +800,26 @@ about versions before 4.10. Their English stays as it is.
 Chapter 3 of MAM's introduction takes the doc-note at Exodus 14:5 as its example, and said that UXLC had already
 remarked on the word. Of the six versions only 4.12 has a note there, and UXLC 1.0 and 2.6 have none. Ben's bot
 corrected the sentence on 2026-12-28: it now names WLC, up to version 4.12.
+
+### Two stray apostrophes, wiki italics, and the English of Deuteronomy 23:2
+
+The session that studied the typed geresh on 2026-12-29
+([geresh-typed-as-apostrophe.md](geresh-typed-as-apostrophe.md)) found these three things and changed none of them:
+
+1. **Two stray apostrophes in MAM's Hebrew, not corrected.** One is in the doc-note on Jeremiah 31:34, after the last of
+   the pointed words that it quotes. MAM-with-doc and the near-Aleppo edition show it as a geresh, the one false positive
+   of the rule. The other is in chapter 3 of the introduction, after `"ואתחנן"` in the footnote that lists the portions
+   whose third reading ends with `[ע"כ ישראל]`. Both belong in the next list of slips that goes to Ben, who decides
+   whether his bot or Avi corrects them.
+2. **Wiki italics that show as they are typed, not fixed.** The doc-notes on Song of Songs 2:7 and 5:2 have sigla in
+   italics, as in `''ל''`, and MAM-with-doc and the near-Aleppo edition show the apostrophes, since nothing in their
+   programs reads wiki italics. The Hebrew in the data has to keep them, since a doc-part finds its English by it. So the
+   place for a fix is `_html_for_doc_part` in `py/py_misc/mwd_utils.py`, as for the geresh.
+3. **A slip in the English of Deuteronomy 23:2, not corrected.** The Hebrew has `ב"א ונמסר ג"`, with each of the two single
+   letters in bold. The English takes the two double quotes for a pair of quotation marks: “with “{h:א}, and the
+   Masoretic note is {h:ג}””. They are probably marks of the text that MAM quotes. Avi said so of the one at Genesis
+   13:16, in MAM-basics#428 on 2026-12-27: “it's a quotation and the double apostrophe is part of a quotation from the
+   manuscript”. The English leaves such a mark out there and at Genesis 4:23.
 
 ### The next refresh from Hebrew Wikisource
 

@@ -1,4 +1,11 @@
-"""Exports in_str, in_seq"""
+"""The gershayim of a closed list of Hebrew abbreviations.  Exports in_str, in_seq.
+
+MAM's doc-notes get them while they are rendered, for our data as well as for our pages.  The
+Hebrew in MAM-doc-notes-en/ has what this list gives, and a doc-part finds its English by that
+Hebrew, so a longer list would leave doc-parts without their English.  It needs no additions: on
+the pages, mam_intro/gershayim.py and mam_intro/geresh.py see to every other abbreviation by
+rule (mwd_utils.py).
+"""
 
 from mb_misc import hebrew_letter_names as hln
 from mb_cmn import hebrew_punctuation as hpu

@@ -222,10 +222,11 @@ A table runs from a `{|` line to a `|}` line.
   `ל has [X]* / [Y]`, since “or” would say that the manuscript is in doubt. An equals sign stays in a
   definition, a number of the sedarim, a table's legend, an example of wikitext, and a table's cell that
   is all Hebrew.
-- **Gershayim.** The Hebrew types an abbreviation's gershayim as an ASCII double quote, as in `כתי"ל`,
-  and so may the English. The page shows HEBREW PUNCTUATION GERSHAYIM on both sides, by a policy of
-  Ben's. `py/mam_intro/gershayim.py` tells an abbreviation from a quotation. Do not change the quote
-  in a link's target, which is an address.
+- **Gershayim and geresh.** The Hebrew types an abbreviation's gershayim as an ASCII double quote, as in
+  `כתי"ל`, and its geresh as an ASCII apostrophe, as in `עמ'`, and so may the English. The page shows
+  HEBREW PUNCTUATION GERSHAYIM and HEBREW PUNCTUATION GERESH on both sides, by a policy of Ben's.
+  `py/mam_intro/gershayim.py` and `py/mam_intro/geresh.py` tell an abbreviation from a quotation. Do not
+  change either mark in a link's target, which is an address.
 - **Hebrew.** A single letter may stand bare, as in “a doubtful ו”. Any longer unpointed Hebrew that is
   neither a siglum nor in `{{h|…}}` raises. A paragraph, an item or a cell that shows only Hebrew runs
   right to left. `_POINTED_PROSE` in `markup.py` lists the words of the introduction's own prose that have a

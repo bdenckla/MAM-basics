@@ -118,6 +118,7 @@ _GENERATOR_ENTRY_POINTS = (
     "py/main_foi_features_of_interest.py",
     "py/main_fois.py",
     "py/main_gen_misc_authored_english_documents.py",
+    "py/main_geresh_words.py",
     "py/main_letter_small_job.py",
     # py/main_mam4sef.py and py/main_mam_osis.py stood here until 2026-09-12, when Ben
     # took their mam4sef-and-ajf and mam-osis steps out of the mega: "I know of no

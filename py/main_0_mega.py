@@ -60,6 +60,7 @@ import main_authored
 import main_decnreub
 import main_diff
 import main_foi_features_of_interest
+import main_geresh_words
 import main_multimark
 import main_sigil_inventory
 import main_tmpl_survey
@@ -894,6 +895,14 @@ _STEPS = [
         "near-aleppo-html",
         _run_near_aleppo_html,
         "formats stored notes; writes gh-pages/near-aleppo after the build",
+    ),
+    # Added 2026-12-29 with Ben's decisions 89-1 and 89-2.  It reads finished pages, so it stands
+    # after the last of the four steps that write them.
+    StepRecord(
+        "geresh-words",
+        main_geresh_words.almost_main,
+        "must come after mam-with-doc, mam-with-engdoc, mam-intro and near-aleppo-html, whose"
+        " pages it reads; writes out/geresh-words.json",
     ),
     StepRecord(
         "pipeline-graph",

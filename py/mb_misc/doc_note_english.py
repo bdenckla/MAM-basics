@@ -31,7 +31,8 @@ THE TEXT.  An English text has these constructs, and raises on Hebrew outside th
 * ``{{corrected|text|Hebrew|note}}`` is the correction of a mistake in the Hebrew.  The text is the
   right English, the Hebrew is the words that it corrects, and the note, which shows on hover, says
   what the Hebrew has;
-* an abbreviation may have an ASCII double quote for its gershayim, as in the introduction's files.
+* an abbreviation may have an ASCII double quote for its gershayim, and an ASCII apostrophe for a
+  geresh, as in the introduction's files.
 
 A term's transliteration in the text raises too, so that no term is left unconverted.
 "the printed tradition" gets the hover of printed_tradition.py, and "WLC" and "UXLC", the English
@@ -44,7 +45,7 @@ sign has MAM itself before it, so its English opens with "MAM has ", as in "MAM 
 
 import re
 
-from mam_intro import gershayim, markup, sigla, terms
+from mam_intro import geresh, gershayim, markup, sigla, terms
 from mam_intro.explanations import added, corrected, explained
 from mb_author import author
 from mb_misc import mb_html, printed_tradition
@@ -126,6 +127,11 @@ def translation(text, hebrew):
 
 def elements(text):
     """The text as an element's contents: a list of strings and of mb_html's elements."""
+    return geresh.in_parts(_elements(text))
+
+
+def _elements(text):
+    """The same with each geresh as it is typed, for a text or for a part of one."""
     pieces = _TOKEN_RE.split(_with_letters_marked(text))
     return [x for piece in pieces if piece for x in _rendered(piece)]
 
@@ -267,17 +273,17 @@ def _rendered(piece):
     if piece.startswith("$"):
         return [_term(piece)]
     if match := _CORRECTED_RE.fullmatch(piece):
-        return [corrected(elements(match["text"]), match["note"])]
+        return [corrected(_elements(match["text"]), match["note"])]
     if match := _RTL_RE.fullmatch(piece):
-        return [mb_html.bdi(elements(match["text"]), {"dir": "rtl"})]
+        return [mb_html.bdi(_elements(match["text"]), {"dir": "rtl"})]
     if match := _ADDED_RE.fullmatch(piece):
-        return [added(["[", *elements(match["text"]), "]"])]
+        return [added(["[", *_elements(match["text"]), "]"])]
     if match := _LINK_RE.fullmatch(piece):
-        return [mb_html.anchor_h(elements(match["label"]), match["href"])]
+        return [mb_html.anchor_h(_elements(match["label"]), match["href"])]
     if match := _BOLD_RE.fullmatch(piece):
-        return [mb_html.bold(elements(match["text"]))]
+        return [mb_html.bold(_elements(match["text"]))]
     if match := _ITALICS_RE.fullmatch(piece):
-        return [mb_html.emphasis(elements(match["text"]))]
+        return [mb_html.emphasis(_elements(match["text"]))]
     if piece.startswith("{"):
         inner = piece[1:-1]
         if _is_siglum(inner):

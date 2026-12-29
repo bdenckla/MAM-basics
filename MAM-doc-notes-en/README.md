@@ -45,7 +45,8 @@ An entry has:
 
 - `cv`, the chapter and verse as MAM numbers them;
 - `he`, the doc-part's Hebrew as MAM-with-doc shows it, as plain text in MAM's order of marks. Its rare
-  markup is in the constructs below;
+  markup is in the constructs below. In an abbreviation it may have an ASCII `'` or `"` where MAM-with-doc
+  shows a true geresh or true gershayim;
 - `en`, the English, in the same constructs, or null in [a doc-part without
   English](#a-doc-part-without-english);
 - `why`, in few entries, a remark for the translator, which a program that shows the English can ignore. It
@@ -87,7 +88,7 @@ These steps take you from there to an entry:
    | `מ:קישור פנימי בהערה` | the same, but its first parameter is the name of a page of Hebrew Wikisource. The address is `https://he.wikisource.org/wiki/` and that name, percent-encoded, with `_` for each space. A colon stays, but after the `#` it is `%3A` |
 
 5. **Find the entry of that verse whose `he` is the same,** taking the marks `"`, `”` and `״` as equal, since
-   MAM-with-doc makes most of the quote marks in abbreviations gershayim.
+   `he` has gershayim for most of the quote marks in abbreviations.
 
 On 2026-12-25 these steps took every doc-part of MAM to its entry, but for one on Exodus 39:10 that is empty.
 
@@ -121,6 +122,8 @@ constructs in them. So can a bare pointed word, `{h:…}` and `{q:…}`, but onl
 
 A quote mark in an abbreviation may be ASCII here, as in the Hebrew. The page shows true gershayim, and so
 can any program: in a siglum, in `{h:…}` and in `{q:…}`, a quote mark between two Hebrew letters is always one.
+An ASCII apostrophe after a Hebrew letter always stands for a geresh in the English, and the page shows a true
+geresh.
 
 `py/mb_misc/doc_note_english.py` renders the constructs for the site's pages, and raises on anything else.
 

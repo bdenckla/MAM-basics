@@ -15,6 +15,7 @@ once a human has reviewed the translations.
 import functools
 
 from doc_notes_en import notes
+from mam_intro import geresh, gershayim
 from mb_misc import doc_note_english
 from mb_misc import mb_html
 
@@ -26,13 +27,13 @@ _CAVEAT = mb_html.para(
 def english_note(note):
     """Return the English translation of the note, a note as MAM-with-doc shows it,
     followed by the caveat that no human has reviewed the translation."""
-    lemma, hebrew_parts = _lemma_and_parts(note)
-    lacking = [hebrew for hebrew in hebrew_parts if hebrew not in _english_by_hebrew()]
+    lemma, shown_parts = _lemma_and_parts(note)
+    lacking = [shown for shown in shown_parts if shown not in _entries_as_shown()]
     if lacking:
         raise ValueError(f"MAM-doc-notes-en/ has no English for {lacking}, on {lemma}")
     part_0, *others = (
-        doc_note_english.translation(_english_by_hebrew()[hebrew], hebrew)
-        for hebrew in hebrew_parts
+        doc_note_english.translation(english, hebrew)
+        for hebrew, english in map(_entries_as_shown().get, shown_parts)
     )
     if others:
         return (*part_0, mb_html.unordered_list(others), _CAVEAT)
@@ -83,6 +84,12 @@ def _is_element(obj, tag, attr):
 
 
 @functools.cache
-def _english_by_hebrew():
-    """The English of the doc-parts of the books that the page's rows are in."""
-    return notes.english_by_hebrew("Psalms", "Proverbs", "Job")
+def _entries_as_shown():
+    """The Hebrew and the English of the doc-parts of the books that the page's rows are in,
+    by the Hebrew as MAM-with-doc shows it. A page has true gershayim and a true geresh in
+    every abbreviation, and the data does not."""
+    by_hebrew = notes.english_by_hebrew("Psalms", "Proverbs", "Job")
+    return {
+        geresh.true_in(gershayim.true_in(hebrew)): (hebrew, english)
+        for hebrew, english in by_hebrew.items()
+    }
