@@ -230,13 +230,56 @@ So the policy is:
 3. **Any other square bracket in the doc-notes' English is one that the Hebrew has,** such as “[after
    correction]”. `check` counts them on both sides.
 
-The data of the doc-notes has 204 additions. Six of them, each the translation of a quoted Masoretic note within
-one of the Hebrew's own square brackets, had parentheses until then, and have square brackets now, as the others do.
+That day the data of the doc-notes had 204 additions. Six of them, each the translation of a quoted Masoretic note
+within one of the Hebrew's own square brackets, had parentheses until then, and have square brackets now, as the others
+do.
 
 **Not decided yet:** the introduction's English has twelve more square brackets that the Hebrew lacks, at six places in
 chapters 1 and 4 and the appendices. They are plain, as the Hebrew's own brackets are. Question 87-4, of the same day,
 asks Ben whether these should be gray too. The audit page has eight such brackets in its panels on the introduction and
 the Leningrad index, as in “Ecclesiastes 5:17 [linked to 4:7]”, and they wait for the same answer.
+
+## A quotation of *Meʾorot Natan* names its siglum
+
+In the Torah, MAM's doc-notes quote *Meʾorot Natan* between the signs < and >, at 124 places. Most of the quotations
+are a question about the Aleppo Codex that Jacob Saphir sent to Aleppo in 1857, with the answer of Menashe Setihon,
+who looked in the codex. So at Exodus 28:20 the Hebrew has `<סגול? לא כן אלא צֵרי>`. On 2026-12-29 Ben asked for an
+explanation of the signs, which were new to him. The session that gave it asked, as question 90-1 on a decision page,
+whether and where the English should explain them. He answered at 12:47 New York time:
+
+> Regarding 90-1, to me the problem with angle-bracketed phrases such as סגול? לא כן אלא צֵרי and its translation stems from the fact that to me, a "א(ס)=" or "א(ק)=" is missing, i.e. the reader has to do too much work to understand what the angle-bracketed phrase refers to in the preceding sigil list. So ideally we'd fix that in the original but that would probably be to many places (though you are not clear whether in counts such as "wherever Meʾorot Natan is quoted, at 124 places." you're including cases where "א(ק)=" is present). So for now I'd say 90-1C is the closest but instead of
+>
+> <[Saphir asked:] with a סגול? [Setihon answered:] Not so, but with a צירה
+>
+> I'd suggest
+>
+> <[א(ק):] with a סגול?  Not so, but with a צירה
+>
+> (removing "[Setihon answered:]")
+
+| Number | Question | Answer | Choices not taken |
+|---|---|---|---|
+| 90-1 | Should the English edition explain the signs < and >, and where? | **C, with the siglum instead of the words.** In each doc-note, the siglum stands before the question, and nothing before the answer | A, in the key to the doc-notes and in a hover at each quotation, which Claude recommended; B, in the key alone; C as it was asked, with “[Saphir asked:]” and “[Setihon answered:]”; D, nowhere |
+
+As the message says, the count of 124 did not show how many of the places already had a siglum. This does:
+
+| What the Hebrew has | Places | The English |
+|---|---|---|
+| The siglum inside the signs, as א(ס)= | 61 | The same: “<א(ס) has a צירה? Yes>” |
+| The siglum, or the title of the book, in the words that lead up to the signs | 7 | The same, with nothing added |
+| The siglum only in the list of sources before the signs | 49 | The siglum added inside the signs that day: “<[א(ס):] with a רביע? Not so, but with a זקף קטן>” |
+| No such siglum: the list has א(ק) instead | 7 | Nothing added yet |
+
+So the policy is: **a quotation of *Meʾorot Natan* has its siglum inside the signs, unless the words that lead up to
+the signs name the source.** Where the Hebrew leaves the siglum out, the English adds it, as `{{added|{א(ס)}:}}`.
+
+**Not decided yet,** all of them questions to Ben of the same day:
+
+1. **90-4:** which siglum the English adds at the last seven places, which are Exodus 28:15, 28:18, 28:20, 28:41, 32:2,
+   32:3 and 33:11. Ben's example has א(ק), Kimchi's notes, as the list there does, but the words are Saphir's and
+   Setihon's. Question 90-3 asks whether Avi should be asked about these seven.
+2. **90-5:** whether MAM's Hebrew should get the siglum too.
+3. **90-2:** whether both editions should show the true signs, ‹ and ›, where MAM has the typed < and >.
 
 ## Abbreviations have true gershayim
 

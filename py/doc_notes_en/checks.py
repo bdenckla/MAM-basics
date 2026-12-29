@@ -5,9 +5,9 @@
 2. Each siglum with its signs, and each other quotation, is in the Hebrew.
 3. Whatever the English must keep is in it as many times as in the Hebrew: each siglum with its
    signs, each pointed word, each link, each square bracket, and the signs ! and ? of the notation.
-   A bracket that only the English has is in {{added|...}}, which is not counted.  In place of the
-   notation's equals sign the English has words, so it shows none, and a doc-part that opens with an
-   equals sign opens with "MAM has ".
+   A bracket or a siglum that only the English has is in {{added|...}}, and checks 2 and 3 leave it
+   out.  In place of the notation's equals sign the English has words, so it shows none, and a
+   doc-part that opens with an equals sign opens with "MAM has ".
 4. Each source that the Hebrew names in a whole word has its English name in the English
    (named_sources.py).
 5. The references to verses agree, each abbreviated as the Hebrew abbreviates it.

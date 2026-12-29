@@ -314,7 +314,8 @@ What a session knows only from memory goes in as a question.
    checks this now.
 3. New: each siglum with its signs, and each pointed word of the Hebrew, is in the English, as many
    times. This finds what a draft left out. Since 2026-12-28 the English also has no equals sign (83-2), and
-   since 2026-12-29 it has as many square brackets as the Hebrew, apart from those of its additions (87-3).
+   since 2026-12-29 it has as many square brackets as the Hebrew, apart from those of its additions (87-3). A
+   siglum in an addition, as in “[א(ס):]”, is not counted either (90-1).
 4. New: each source that the Hebrew names in a whole word, such as דפוסים, קורן or ברויאר, has its
    English name in the English, from one table of those names.
 5. New: the references to verses agree, compared through `py/mam_intro/verse_refs.py`.

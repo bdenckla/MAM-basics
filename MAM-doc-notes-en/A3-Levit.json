@@ -25,7 +25,7 @@
         {"cv": "4:10", "he": "דפוסים=יוּרָ֔ם (בקמץ)", "en": "The printed tradition has יוּרָ֔ם (with a $qamats)"},
         {"cv": "4:17", "he": "=ל,ל1,ב,ש,ש1,ק3,ו (טפחא ומרכא וסילוק)", "en": "MAM has the same as {ל}, {ל1}, {ב}, {ש}, {ש1}, {ק3}, {ו} (with $tipexa, $merkha and $silluq)"},
         {"cv": "4:17", "he": "דפוסים=אֵֽת־פְּנֵ֖י הַפָּרֹֽכֶת (תיבה מוקפת בגעיה וטפחא, וסילוק)", "en": "The printed tradition has אֵֽת־פְּנֵ֖י הַפָּרֹֽכֶת (a word joined by $maqaf, with a $gaya and a $tipexa, and then $silluq)"},
-        {"cv": "4:20", "he": "=א(ס),ל,ל1,ב,ש,ש1,ק3,ו <רביע? לא כן אלא בזקף קטן>", "en": "MAM has the same as {א(ס)}, {ל}, {ל1}, {ב}, {ש}, {ש1}, {ק3}, {ו} <with a $revia? Not so, but with a $zaqef_qatan>"},
+        {"cv": "4:20", "he": "=א(ס),ל,ל1,ב,ש,ש1,ק3,ו <רביע? לא כן אלא בזקף קטן>", "en": "MAM has the same as {א(ס)}, {ל}, {ל1}, {ב}, {ש}, {ש1}, {ק3}, {ו} <{{added|{א(ס)}:}} with a $revia? Not so, but with a $zaqef_qatan>"},
         {"cv": "4:20", "he": "דפוסים=וְעָשָׂ֣ה לַפָּ֗ר (בטעם רביע)", "en": "The printed tradition has וְעָשָׂ֣ה לַפָּ֗ר (with the accent $revia)"},
         {"cv": "4:24", "he": "=ל,ל1,ב,ש,ש1,ק3,ו (נקודת אחת לטעם רביע) וכן גורסים ברויאר ודותן.", "en": "MAM has the same as {ל}, {ל1}, {ב}, {ש}, {ש1}, {ק3}, {ו} (one dot, for the accent $revia), and so Breuer and Dotan have it."},
         {"cv": "4:24", "he": "הקלדה=אֹת֔וֹ (שתי נקודות לטעם זקף קטן), כנראה טעות ע״פ BHS בעקבות הדפוסים; וכך הוא בקורן.", "en": "WLC has אֹת֔וֹ (two dots, for the accent $zaqef_qatan), apparently a mistake on the basis of BHS, following the printed tradition; and so it is in Koren."},

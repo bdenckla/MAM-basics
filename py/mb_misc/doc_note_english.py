@@ -179,7 +179,8 @@ def links(text):
 def quotations(text):
     """What the text has from the Hebrew, terms apart, in order: a list of pairs, whether it is a
     siglum, and then the siglum with its signs or the quoted Hebrew, as plain text.  The siglum of
-    ``{any:מ״ג}`` is מ״ג."""
+    ``{any:מ״ג}`` is מ״ג.  A siglum in an addition is the English's own, so it is left out.
+    """
     pieces = _TOKEN_RE.split(_with_letters_marked(text))
     return [found for piece in pieces for found in _quoted(piece)]
 
@@ -191,8 +192,10 @@ def _quoted(piece):
         return quotations(match["text"])
     if _ITALICS_RE.fullmatch(piece):
         return []
-    if match := _RTL_RE.fullmatch(piece) or _ADDED_RE.fullmatch(piece):
+    if match := _RTL_RE.fullmatch(piece):
         return quotations(match["text"])
+    if match := _ADDED_RE.fullmatch(piece):
+        return [x for x in quotations(match["text"]) if not x[0]]
     if piece.startswith("{{"):
         raise ValueError(f"a correction among the quotations: {piece!r}")
     if not piece.startswith("{"):

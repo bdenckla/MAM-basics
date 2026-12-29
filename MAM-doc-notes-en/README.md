@@ -213,6 +213,7 @@ decision 83-2 of 2026-12-28 the English has words there, and the check allows no
 | `(געיה)`, `(געיה ומקף)` | (with a $gaya), (with $gaya and $maqaf) |
 | `("יהי" בטעם מונח)` | (the word {h:יהי} with the accent $munax) |
 | `<א(ס)=מתג? כן>`, `<א(ס)=מקף? אינו כן אלא מונח>` | <{א(ס)} has a $meteg? Yes>, <{א(ס)} has a $maqaf? It is not so, but with a $munax> |
+| `<רביע? לא כן אלא בזקף קטן>`, after a list of sources that has `א(ס)` | <{{added\|{א(ס)}:}} with a $revia? Not so, but with a $zaqef_qatan> |
 
 One source “has”. Several sources, or a plural name such as “some books”, “have”. “And” goes before the last
 of a list only if that last one is a name.
@@ -232,8 +233,15 @@ they go together:
   $munax and $zarqa)`;
 - **“and so”** before a source that has no verb of its own: `and so, following them, in Koren`.
 
-Where no word would improve the English, leave the two side by side. So stand `$setumah $parashah`, a word and
-its paseq, and a quotation of ''Meʾorot Natan'' after a list of sources.
+Where no word would improve the English, leave the two side by side. So stand `$setumah $parashah`, and a word
+and its paseq.
+
+**A quotation of ''Meʾorot Natan'' names its siglum** (Ben's decision 90-1). Such a quotation, between the signs
+`<` and `>`, is mostly a question about the Aleppo Codex and its answer. In more than half of them the Hebrew has
+`א(ס)=` inside the signs, or names the source in the words that lead up to them. Where only the list of sources
+has `א(ס)`, the English adds the siglum inside the signs, as in the table's last row, so that nobody has to look
+for it in the list. At seven places in Exodus the list has `א(ק)` and not `א(ס)`: 28:15, 28:18, 28:20, 28:41,
+32:2, 32:3 and 33:11. Which of the two the English adds there is question 90-4, so add neither until Ben answers.
 
 ### WLC and UXLC
 
@@ -332,7 +340,7 @@ order.
 |---|---|
 | `ראו רשימת ברויאר ב"ספיקות שאין להם הכרע", הערה 8 ובספר טעמי המקרא פרק ח` | see Breuer’s list in “Doubts That Cannot Be Resolved”, note 8, and the book ''Taʿamei ha-Miqra'', chapter 8 |
 | `ברויאר, הערת שוליים` / `הערה 23` / `עמ' 184` / `שם` | footnote / note 23 / p. 184, pp. 81–87 / there |
-| `<א(ס)=מתג? כן>` | <{א(ס)} has a $meteg? Yes>. These are the questions and answers of ''Meʾorot Natan'' |
+| `<א(ס)=מתג? כן>` | <{א(ס)} has a $meteg? Yes>. These are the questions and answers of ''Meʾorot Natan''. [Words for the notation](#words-for-the-notation) says what to add where one does not name its siglum |
 | `אינו כן אלא X` / `לא כן אלא X` | It is not so, but X / Not so, but X. A mark takes “with”: but with a $tsere |
 | `כן אבל בלי מתג` | Yes, but without a $meteg |
 | `<א(ס)=מלעיל? כן>` / `מלרע` | stressed on the penultimate syllable? Yes / stressed on the last syllable |
