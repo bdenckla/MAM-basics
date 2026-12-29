@@ -202,6 +202,42 @@ doubt. At five the thing is a sign, but the Hebrew itself has או, or the words
 thing is a manuscript, an edition or a song. Question 88-1, of the same day, asks Ben about them, and question 88-2
 asks whether the `hebrew-prose` skill takes the rule. They stay as they are until he answers.
 
+## No explanation follows רפה, and what only the English has is gray
+
+The doc-notes' English had “[soft]” after the term רפה at 21 places, and “[silent]” at one more. The Hebrew has
+neither word. Ben, 2026-12-29, of “the ד is רפה [soft]” at Proverbs 6:5:
+
+> Do the square brackets indicate something added in the English, i.e. not present in the original? Why is it felt that a translation of רפה (rafeh) is needed? I'm not sure a translation is needed, and if one is needed, I would prefer "without dagesh" to "soft", I think.
+
+A session asked three questions on a decision page, each with a recommendation. Ben answered them at 12:26 New York
+time:
+
+> Follow your recommendations for 87-1 and 87-2. For 87-3, I choose B rather than your recommendation. I assume that the gray will be implemented via a `class` whose name gives some indication of the semantics, and that `class` will be styled gray? That has the advantage (perhaps not currently present?) of having semantic encoding of the distinction between the two types of square-bracketed material.
+
+| Number | Question | Answer | Choices not taken |
+|---|---|---|---|
+| 87-1 | What should follow רפה where a doc-note says that a letter is רפה? | **A.** Nothing | B, “[without a דגש]” after it; C, “without a דגש” in place of it; D, nothing in the line, and the meaning in the hover; E, “[soft]”, as it was |
+| 87-2 | What should the English have where it says “soft” without brackets? | **A.** The term רפה | B, what the letter lacks; C, “soft”, as it was |
+| 87-3 | Should the doc-notes' first page say what square brackets mean? | **B.** Yes, and the brackets that the English adds are gray | A, a line on the first page alone, which Claude recommended; C, nothing |
+
+So the policy is:
+
+1. **The term רפה stands alone,** as other terms do, with its transliteration on hover. “Soft” stands for it in
+   neither translation. It does not stand for רפויה or רפות either, which say of a letter that it is רפה.
+2. **What only the English has is marked as such.** Both translations write it as `{{added|…}}`, and on the pages
+   its class is `added`, which is gray. The doc-notes show it in square brackets. The introduction's brackets, by
+   its decision 337-1, begin with “Added in translation:”.
+3. **Any other square bracket in the doc-notes' English is one that the Hebrew has,** such as “[after
+   correction]”. `check` counts them on both sides.
+
+The data of the doc-notes has 204 additions. Six of them, each the translation of a quoted Masoretic note within
+one of the Hebrew's own square brackets, had parentheses until then, and have square brackets now, as the others do.
+
+**Not decided yet:** the introduction's English has twelve more square brackets that the Hebrew lacks, at six places in
+chapters 1 and 4 and the appendices. They are plain, as the Hebrew's own brackets are. Question 87-4, of the same day,
+asks Ben whether these should be gray too. The audit page has eight such brackets in its panels on the introduction and
+the Leningrad index, as in “Ecclesiastes 5:17 [linked to 4:7]”, and they wait for the same answer.
+
 ## Abbreviations have true gershayim
 
 Ben, 2026-12-22, in his first input on Chapter 4 of the introduction:
@@ -308,7 +344,8 @@ them. Each was compared with it once, the last of them on 2026-12-25, and agrees
    of four records of `doc/intro-doc-audit/adjudications.json`.
 
 On 2026-12-28 the third and the fourth were brought to the words of decision 83-2, above. The first and the
-second had words there already.
+second had words there already. On 2026-12-29 six additions were marked as such, by decision 87-3:
+five in the fourth's panels, and one in the second, on Genesis 43:28. The first and the third have none.
 
 Two choices in them were session 341's. Ben approved the first on 2026-12-22, as decision 347-2 of the
 doc-notes' plan, and changed it on 2026-12-28, with decision 83-2. He has not ruled on the second:

@@ -1669,7 +1669,7 @@
         "label": "Doc-note, 2 Kings 18:27 — Aleppo ketiv",
         "note": "2Kings 18:27/2/1",
         "quote": "א-כתיב=‹[אֵ]שֵ֥נַיְ+יֵהֶ֖ם›, ‹ֵשֵ֥נַיְֵהֶ֖ם›",
-        "translation": "{א-כתיב} has ‹{q:[אֵ]שֵ֥נַיְ+יֵהֶ֖ם}›, ‹{q:ֵשֵ֥נַיְֵהֶ֖ם}›. [The plus sign separates superimposed pointing for font display.]"
+        "translation": "{א-כתיב} has ‹{q:[אֵ]שֵ֥נַיְ+יֵהֶ֖ם}›, ‹{q:ֵשֵ֥נַיְֵהֶ֖ם}›. {{added|The plus sign separates superimposed pointing for font display.}}"
       }
     ],
     "explanation": "The current text of issue #305 records Ben’s conclusion that the doc-note was correct. This audit preserves that tracked result separately from its new comparisons and has not inspected a manuscript scan.",
@@ -5400,7 +5400,7 @@
         "label": "Local note distinguishing the transcription from the manuscript",
         "note": "Deuter 12:30/2/1",
         "quote": "הקלדה!=לֵאמֹ֨ר (טעם קדמא) בעקבות BHS, אמנם בכתי\"ל נראה שנקודת החולם התחברה לאות מ\"ם ולכן נראית כמו קדמא.",
-        "translation": "WLC{!} [up to version 4.20] has לֵאמֹ֨ר (the $qadma accent), following BHS; however, in {כתי״ל} it seems that the dot of the $xolam has joined the letter {h:מ}, and so it looks like a $qadma."
+        "translation": "WLC{!} {{added|up to version 4.20}} has לֵאמֹ֨ר (the $qadma accent), following BHS; however, in {כתי״ל} it seems that the dot of the $xolam has joined the letter {h:מ}, and so it looks like a $qadma."
       }
     ],
     "explanation": "The codex has revia. Ben’s article on this atom, “The tale of the qadma”, establishes it “with high confidence” from the color photograph. UXLC changed qadma to revia in change 2019.09.01-1. WLC has qadma in every version from 4.12 to 4.20, and revia in 4.22. Two editions have revia as well: BHL (page 278) and the Jerusalem Crown (page 179).",
@@ -6600,7 +6600,7 @@
         "label": "MAM note on Isaiah 44:14: Masorah",
         "note": "Isaiah 44:14/2/0",
         "quote": "=מסורת-א באות נו\"ן סופית קטנה <ג' נונין זעיר>",
-        "translation": "MAM has the same as the masorah of {א}, with a small final letter {h:ן}: ‹{h:ג' נונין זעיר}› [“three small {h:נ} letters”]."
+        "translation": "MAM has the same as the masorah of {א}, with a small final letter {h:ן}: ‹{h:ג' נונין זעיר}› {{added|“three small {h:נ} letters”}}."
       },
       {
         "label": "MAM note on Isaiah 44:14: manuscript text",
@@ -7887,7 +7887,7 @@
         "label": "Doc-note at Genesis 18:25",
         "note": "Genesis 18:25/2/0",
         "quote": "ל!=כַצַדִּ֖יק (חסר דגש באות צד\"י) והמקליד תיקן בלי להעיר",
-        "translation": "{ל!} has כַצַדִּ֖יק (without a $dagesh in the letter {h:צ}), and WLC [up to version 4.20] corrected it without remarking on it."
+        "translation": "{ל!} has כַצַדִּ֖יק (without a $dagesh in the letter {h:צ}), and WLC {{added|up to version 4.20}} corrected it without remarking on it."
       }
     ],
     "explanation": "The quoted word and its note identify 18:25, rather than 18:21.",
@@ -8912,7 +8912,7 @@
         "label": "Doc-note, Ezra 8:25",
         "note": "Ezra 8:25/2/0",
         "quote": "ל=יתיר ו'\nחטף קמץ באות קו\"ף כדי להורות על תנועת החולם המורפולוגית הנשמרת בכתיב. והשוו בפסוק הבא.",
-        "translation": "{ל} has the {h:ו} as $yatir [superfluous].\nA $xataf_qamats on the letter {h:ק}, to show the morphological $xolam vowel that is kept in the $ketiv. And compare the next verse."
+        "translation": "{ל} has the {h:ו} as $yatir {{added|superfluous}}.\nA $xataf_qamats on the letter {h:ק}, to show the morphological $xolam vowel that is kept in the $ketiv. And compare the next verse."
       }
     ],
     "reading_forms": [

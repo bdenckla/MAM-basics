@@ -174,7 +174,7 @@ def _intro_section() -> tuple[object, ...]:
                 " the codex it otherwise follows); one that ends a clause is the same"
                 " emphasis on the clause. A question mark beside a source marks doubt."
                 " Sigils and terms are in Hebrew, and hovering over one shows its"
-                " meaning or its transliteration. Square brackets hold our additions."
+                " meaning or its transliteration. Square brackets, in gray, hold our additions."
                 " The lemma shown in each heading is the chanted word as it appears in"
                 " MAM-with-doc — the note states exactly what MAM adopts. See the ",
                 link("key", "#key"),

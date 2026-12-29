@@ -111,12 +111,13 @@ Some doc-parts are not here. The edition makes them itself, from trivial ketiv/q
 | `[label](https://…)` | a link | |
 | the printed tradition | the English of דפוסים, in plain words, with a small or a capital T | what it means, in `phrases.json` |
 | WLC, UXLC | the English of המקליד and הקלדה, in plain letters | what it means, in `phrases.json` |
+| `{{added\|text}}` | what only the English has, such as the translation of a quoted Masoretic note. Show it in square brackets; the site's pages have it in gray too. Any other square bracket is one of the Hebrew's | |
 | `{{corrected\|text\|Hebrew\|note}}` | the correction of a mistake in the Hebrew: the right English, the words of the Hebrew that it corrects, and what the Hebrew has | the note. If the text has hovers of its own, they go into this one, before the note, and end in one period: `zaqef qatan. The Hebrew has …` |
 
 So the entry above shows as ל has שְׂדֵי־מוֹאָ֖ב (no געיה), with the hovers “Leningrad Codex” and “gaʿya”.
 
-A link's label, a correction's text, a `{{rtl|…}}`, and what is in italics or in bold can have constructs in
-them. So can a bare pointed word, `{h:…}` and `{q:…}`, but only letters set apart.
+A link's label, a correction's text, a `{{rtl|…}}`, an `{{added|…}}`, and what is in italics or in bold can have
+constructs in them. So can a bare pointed word, `{h:…}` and `{q:…}`, but only letters set apart.
 
 A quote mark in an abbreviation may be ASCII here, as in the Hebrew. The page shows true gershayim, and so
 can any program: in a siglum, in `{h:…}` and in `{q:…}`, a quote mark between two Hebrew letters is always one.
@@ -175,7 +176,9 @@ place.
 ## How to translate
 
 1. **Say what the doc-part says, and no more.** The English claims nothing of its own about a manuscript. If
-   the Hebrew leaves out something that an English reader needs, put it in square brackets.
+   the Hebrew leaves out something that an English reader needs, put it in `{{added|…}}`, which shows it in
+   square brackets and in gray (Ben's decision 87-3). Do so within one of the Hebrew's own brackets too. Type a
+   square bracket only for one that the Hebrew has: a check counts them.
 2. **Put words for the notation** (Ben's decision 83-2, which changed 347-2). `X=Y` says that the source X
    has Y, so the English says `X has Y`. A doc-part that opens with an equals sign opens with `MAM has the
    same as `. The signs ? and ! stay beside their siglum. Put a space after each comma of a list. [Words for
@@ -220,7 +223,7 @@ they go together:
 - **“as in”** before a pointed word that shows what was said: `the $gaya is on the penultimate syllable, under
   the {h:י}, as in <…>`;
 - **“that is,”** between two forms of one word, such as a typing with a plus sign and the word itself, and
-  before what explains a term: `$shuruq [that is, a $qubuts]`;
+  before what explains a term: `$shuruq {{added|that is, a $qubuts}}`;
 - **“in”** between a mark and the word that has it, and before the sources in a bracket: `with a $qamats in
   <…>`, `(in {ל}, {ל1}, as against {ק3}, {ו})`;
 - **“with the note”** before a Masoretic note, as in `{ש1} [with the note “…”]`, or **“which has”** after a
@@ -243,13 +246,13 @@ transcriber”, and `הקלדה`, “the transcription”. The English names it 
    and `in/UXLC-39/` has UXLC as it is now. MAM used tanach.us's copies of WLC, which are not always the same as
    WLC's own files. At Genesis 5:29, tanach.us's copies of 4.12 to 4.18 lack an accent that WLC's own files have.
 3. **WLC may itself correct, remark and decide:** “WLC corrected it without remarking on it”.
-4. **Add a version that the Hebrew leaves out,** in square brackets, if what the doc-part says is not true of
-   the newest WLC: “WLC [up to version 4.20]”. Where a doc-part cites a note that WLC has since dropped, name the
-   last version that has the note: “WLC’s note [up to version 4.14]”. If the doc-part is not true of 4.10 either,
-   name the first version as well: “[from version 4.12] up to version 4.18”. tanach.us's list of the changes from
-   4.10 to 4.12 shows that for a word, in `in/mam-ws-intro/westminster-typing.mediawiki`. The list leaves out a
-   change of a note alone, and has nothing on Zephaniah or Daniel. For those, look in morphhb's first files on
-   GitHub, commit `c299c30a` of openscriptures/morphhb, which are from before 4.12.
+4. **Add a version that the Hebrew leaves out** if what the doc-part says is not true of the newest WLC:
+   `WLC {{added|up to version 4.20}}`. Where a doc-part cites a note that WLC has since dropped, name the last
+   version that has the note: `WLC’s note {{added|up to version 4.14}}`. If the doc-part is not true of 4.10
+   either, name the first version as well: `{{added|from version 4.12}} up to version 4.18`. tanach.us's list of
+   the changes from 4.10 to 4.12 shows that for a word, in `in/mam-ws-intro/westminster-typing.mediawiki`. The
+   list leaves out a change of a note alone, and has nothing on Zephaniah or Daniel. For those, look in morphhb's
+   first files on GitHub, commit `c299c30a` of openscriptures/morphhb, which are from before 4.12.
 
 ## Settled English
 
@@ -374,26 +377,26 @@ order.
 | `טעם מפסיק` / `טעם מחבר, משרת` | a disjunctive / a conjunctive |
 | `חטף קמץ לסימון תנועת קמץ חטוף` | a $xataf_qamats marking the vowel $qamats_xatuf |
 | `קמץ רחב`, `קמץ קטן`, `קמץ חטוף` | $qamats_raxav, $qq, $qamats_xatuf |
-| `קו״ף שווּאה`, `ה״א רפה`, `מ״ם דגושה` | with a $shewa under the {h:ק}; the {h:ה} is $rafeh [soft]; with a $dagesh in the {h:מ} |
+| `קו״ף שווּאה`, `ה״א רפה`, `מ״ם דגושה` | with a $shewa under the {h:ק}; the {h:ה} is $rafeh; with a $dagesh in the {h:מ} |
 | `סימן רפה` | a $rafeh sign |
 | `עשרת הדברות` / `הטעם העליון` / `הטעם התחתון` | the Decalogue / $taam_elyon / $taam_taxton |
 | `פסק`, `לגרמיה`, `קו של פסק`, `קו של לגרמיה` | $paseq, $legarmeh, a $paseq stroke, a $legarmeh stroke |
 | `רווח של שורה ריקה` / `רווח בסוף השורה` | the space of a blank line / a space at the end of the line |
 | `פרשה פתוחה/סתומה` / `אין פרשה` | a $petuxah/$setumah $parashah / no $parashah |
 | `מסורת קריאה` | a tradition of pronunciation; of an accent, a tradition of chanting |
-| `אות גדולה`, `אות זעירא/קטנה`, `רבתי`, `זעירא` | a large letter, a small letter; in a quoted Masoretic remark keep `{h:רבתי}` [large] |
+| `אות גדולה`, `אות זעירא/קטנה`, `רבתי`, `זעירא` | a large letter, a small letter; in a quoted Masoretic remark keep {h:רבתי} {{added\|large}} |
 | `וי״ו קטיעא` | a truncated {h:ו} |
 | `ניקוד`, `לנקד`, `נקדן` | points or pointing, to point, $naqdan |
 | `הערת קרי` | a $qere note |
 | `המהדורה הדיגיטלית` | the digital edition |
 | `(מרכא בתיבת תביר)` / `(מרכא בטעם תביר)` | (with a $merkha in a word with $tevir) / (with a $merkha together with the accent $tevir) |
-| `(בי״ת רפה)` / `סימן רפה` | (the {h:ב} is $rafeh [soft]) / a $rafeh sign. For a letter that takes no $dagesh, such as {h:א}, the gloss is [silent]. Don’t write “with $rafeh” for the first, since a note may go on to say who has the sign |
+| `(בי״ת רפה)` / `סימן רפה` | (the {h:ב} is $rafeh) / a $rafeh sign. Nothing explains the term, and “soft” never stands for it (Ben's decisions 87-1 and 87-2). Don’t write “with $rafeh” for the first, since a note may go on to say who has the sign |
 | `המוטעמת בטעם טפחא` | when accented with $tipexa |
 | `כמעט ואין געיה` / `דגש מיותר` | almost no $gaya / a superfluous $dagesh |
 | `(בשתי נקודות לזקף קטן)` / `(בנקודה אחת לרביע)` | (with two dots, for $zaqef_qatan) / (with one dot, for $revia) |
-| `ונמסר עליו ג'`, `ומסר עליו` (also misspelled `ונמסר על`) | and the Masoretic note on it is {h:ג'} [“3”] |
-| `לית`, `ל'`, `חס'`, `מל'`, `דגש'` in a quoted Masoretic note | kept in `{h:…}`, glossed “there is no other”, “no other is defective”, “4 are full” |
-| `חדא מלה` / `תרתין מלין` | {h:חדא מלה} [“one word”] / {h:תרתין מלין} [“two words”] |
+| `ונמסר עליו ג'`, `ומסר עליו` (also misspelled `ונמסר על`) | and the Masoretic note on it is {h:ג'} {{added\|“3”}} |
+| `לית`, `ל'`, `חס'`, `מל'`, `דגש'` in a quoted Masoretic note | kept in `{h:…}`, with a translation in `{{added\|…}}`: “there is no other”, “no other is defective”, “4 are full” |
+| `חדא מלה` / `תרתין מלין` | {h:חדא מלה} {{added\|“one word”}} / {h:תרתין מלין} {{added\|“two words”}} |
 | `כמ״ש` | as in {מ״ש} |
 | `אצל ברויאר ומג״ה` | in Breuer and {מג״ה} |
 | `הערת הנוסח על איוב לג,כא` | the note on the text at Job 33:21 |
@@ -405,7 +408,7 @@ order.
 | `המסרן` / `יד שנייה` | the Masorete / a second hand |
 | `התיבות צמודות` | the words are run together |
 | `אות דבוקה` | a joined letter |
-| `לחילוף זה` | of this difference [between Ben Asher and Ben Naphtali] |
+| `לחילוף זה` | of this difference {{added\|between Ben Asher and Ben Naphtali}} |
 | `מונח רביעי`, `מרכא טפחא`, `דרגא תביר` | $munax and $revia, $merkha and $tipexa, $darga and $tevir. Alone in parentheses: (with $munax and $revia) |
 | `והמקליד לא העיר` | and WLC did not remark on it |
 | `רד״ק`, `בשרשים` | Radak, in the ''Shorashim'' |
@@ -414,7 +417,7 @@ order.
 | `=ראו ברויאר, …`, `=לגבי ההקפה ראו…` (an opening equals sign before a sentence, which equates nothing) | See Breuer, …: leave the sign out, with the why `check 3: the opening equals sign stands before a sentence and equates nothing` |
 | `כשיטתו` / `כמנהגו`, `כדרכו` / `בניגוד לשיטתו` | in keeping with its (Breuer’s: his) method / as is its practice / contrary to its method |
 | `מקום ה"עולה"` / `סימן העולה` / `קו מיותר של דחי` | the place of the $oleh / the $oleh mark / a superfluous $dexi stroke. No quotation marks around an accent’s name |
-| `תחום שלטונו של` / `לחלק` / `הצלע השנייה` | the domain of / to divide / the second part [of the verse] |
+| `תחום שלטונו של` / `לחלק` / `הצלע השנייה` | the domain of / to divide / the second part {{added\|of the verse}} |
 | `ע' הפועל` / `בניין פועל` | the second root letter / the {h:פועל} stem |
 | `בכמה דפוסים כגון` | in several editions of the printed tradition, such as |
 | `לפסק`, `פיסוק` | to make a break, the break |
@@ -423,14 +426,14 @@ order.
 | `ואולי נפלה טעות` | and perhaps this is a mistake |
 | `וברויאר תיקן בלי להעיר` | and Breuer corrected it without remarking on it |
 | `(מקום הטעם)` / `(מקום העולה)` | (the place of the accent) / (the place of the $oleh) |
-| `מכאן ואילך חסר בכתר` / `קיים מכאן ואילך` | From here on [the text] is missing from the Aleppo Codex / is extant from here on |
+| `מכאן ואילך חסר בכתר` / `קיים מכאן ואילך` | From here on {{added\|the text}} is missing from the Aleppo Codex / is extant from here on |
 | `יסוד הנוסח` | the basis of the text |
 | `אינו מובהק`, `לא באופן מובהק` | is not distinct, not distinctly |
 | `לפי צבעה` / `הצילום באיכות גבוהה` | judging by its color / the high-quality photograph |
 | `המסרן התחרט` / `ניסיון מחיקה` / `רושם קלוש` | the Masorete had second thoughts / an attempt at erasure / a faint trace |
 | `שם פועל` / `שם על משקל` | an infinitive / a noun on the pattern of |
 | `במילון של דוידזון` | in Davidson’s lexicon |
-| `במידע על מהדורה זו, פרק שני` | in the information on this edition [MAM], chapter 2 |
+| `במידע על מהדורה זו, פרק שני` | in the information on this edition {{added\|MAM}}, chapter 2 |
 | `ייבין, כתר` / `ייבין, מסורה` | Yeivin, ''The Aleppo Codex'' / Yeivin, ''The Biblical Masorah'' |
 | `משפטי הטעמים` / `מכלול` | ''Mishpetei ha-Teʿamim'' / ''Mikhlol'' |
 | `כ״ף סופית`, where no quoted word has the letter ך | the final letter {h:כ} |
@@ -440,7 +443,7 @@ order.
 | `ע״פ קריאתם של` | as read by |
 | `מובלע בתוך` / `לכל היותר` / `שמץ של נקודה` | merged into / at most / a hint of a dot |
 | `סימן קלוש` / `קמט בקלף` / `נטיית הקו` | a faint sign / a crease in the parchment / the slant of the stroke |
-| `ל' וחס'` | {h:ל' וחס'} [“there is no other, and it is defective”] |
+| `ל' וחס'` | {h:ל' וחס'} {{added\|“there is no other, and it is defective”}} |
 | `המקרה המקביל` / `אינו קיים` | the parallel case / is not extant |
 | `קונטרסי-א` | the Masorah quires of {א} |
 | `(כתיב וי״ו אחרי מ״ם)`, at a ketiv/qere | (the $ketiv has a {h:ו} after the {h:מ}) |
@@ -452,20 +455,20 @@ order.
 | `מהדורת סימנים` | the Simanim Tanakh |
 | `יש ספרים=X באות חי״ת גדולה` | Some books have X, with a large letter {h:ח} |
 | `[תיקון]` / `[אחרי תיקון]` / `[מחיקה?]` | [correction] / [after correction] / [erasure?] |
-| `ב"כ` in Kimchi’s words | {h:ב״כ} [in the Aleppo Codex] |
+| `ב"כ` in Kimchi’s words | {h:ב״כ} {{added\|in the Aleppo Codex}} |
 | `מובלעת בתוך ראש האות` | merged into the top of the letter |
 | `תקלדה` | a typing error |
 | `מג״ה המקוון` | the online {מג״ה} |
 | `סימן מחיקה` / `סריטה` | a sign of erasure / a scratch |
 | `כתבי־יד טברנים מובהקים` | clearly Tiberian manuscripts |
-| `קמץ חטוף` where the quoted word has a ḥataf qamats | $qamats_xatuf [that is, a $xataf_qamats] |
-| `שורוק` for the three dots, as in `נקודות שורוק` | $shuruq [that is, a $qubuts] |
+| `קמץ חטוף` where the quoted word has a ḥataf qamats | $qamats_xatuf {{added\|that is, a $xataf_qamats}} |
+| `שורוק` for the three dots, as in `נקודות שורוק` | $shuruq {{added\|that is, a $qubuts}} |
 | `נו״ן הפוכה` | an inverted {h:נ} |
 | `געיה במקום מתיגה` | with a $gaya instead of a $metigah |
 | `ראויה לגעיה` | fit for a $gaya |
 | `והסכמת ב"א-ב"נ` | the agreement of Ben Asher and Ben Naphtali |
 | `קורן-קרי` / `קורן-ניקוד` | Koren’s $qere / Koren’s pointing. Before a quotation: Koren’s $qere is X |
-| `שיטת מדנחאי` / `נוסח מערבאי` | the method of the {h:מדנחאי} [“Easterners”] / the text of the {h:מערבאי} [“Westerners”] |
+| `שיטת מדנחאי` / `נוסח מערבאי` | the method of the {h:מדנחאי} {{added\|“Easterners”}} / the text of the {h:מערבאי} {{added\|“Westerners”}} |
 
 ### Settled in Phase 4
 

@@ -25,6 +25,9 @@ THE TEXT.  An English text has these constructs, and raises on Hebrew outside th
 * ``''...''`` is in italics, as the title of a book is, and ``'''...'''`` in bold;
 * ``[label](https://...)`` is a link.  The label may have terms and sigla in it, and the address has
   no parentheses;
+* ``{{added|text}}`` is something that only the English has, such as the translation of a quoted
+  Masoretic note.  It shows in square brackets and in gray.  A square bracket that the text itself
+  has is one that the Hebrew has too;
 * ``{{corrected|text|Hebrew|note}}`` is the correction of a mistake in the Hebrew.  The text is the
   right English, the Hebrew is the words that it corrects, and the note, which shows on hover, says
   what the Hebrew has;
@@ -42,7 +45,7 @@ sign has MAM itself before it, so its English opens with "MAM has ", as in "MAM 
 import re
 
 from mam_intro import gershayim, markup, sigla, terms
-from mam_intro.explanations import corrected, explained
+from mam_intro.explanations import added, corrected, explained
 from mb_author import author
 from mb_misc import mb_html, printed_tradition
 
@@ -51,6 +54,7 @@ _CORRECTED_RE = re.compile(
     r"\{\{corrected\|(?P<text>(?:[^{}|]|\{[^{}|]*\})+)\|(?P<hebrew>[^{}|]+)\|(?P<note>[^{}|]+)\}\}"
 )
 _RTL_RE = re.compile(r"\{\{rtl\|(?P<text>(?:[^{}]|\{[^{}]*\})+)\}\}")
+_ADDED_RE = re.compile(r"\{\{added\|(?P<text>(?:[^{}]|\{[^{}]*\})+)\}\}")
 _LINK_RE = re.compile(r"\[(?P<label>[^\[\]]+)\]\((?P<href>https?://[^\s()]+)\)")
 _BOLD_RE = re.compile(r"'''(?P<text>.+?)'''")
 _ITALICS_RE = re.compile(r"''(?P<text>.+?)''")
@@ -58,10 +62,11 @@ _TOKEN_RE = re.compile(
     "("
     + "|".join(
         [
-            # As _CORRECTED_RE, _RTL_RE and _LINK_RE, without their groups, which split would
-            # return too.
+            # As _CORRECTED_RE, _RTL_RE, _ADDED_RE and _LINK_RE, without their groups, which split
+            # would return too.
             r"\{\{corrected\|(?:[^{}|]|\{[^{}|]*\})+\|[^{}|]+\|[^{}|]+\}\}",
             r"\{\{rtl\|(?:[^{}]|\{[^{}]*\})+\}\}",
+            r"\{\{added\|(?:[^{}]|\{[^{}]*\})+\}\}",
             r"\[[^\[\]]+\]\(https?://[^\s()]+\)",
             r"\{[^{}]*\}",
             _TERM_RE,
@@ -154,6 +159,11 @@ def with_corrections_as_shown(text):
     return _CORRECTED_RE.sub(r"\g<text>", text)
 
 
+def without_additions(text):
+    """The text without what only the English has."""
+    return _ADDED_RE.sub("", text)
+
+
 def without_constructs(hebrew):
     """The Hebrew of a doc-part as plain text, without its links, its bold and the letters it
     sets apart.  A doc-part's Hebrew has no other construct."""
@@ -181,7 +191,7 @@ def _quoted(piece):
         return quotations(match["text"])
     if _ITALICS_RE.fullmatch(piece):
         return []
-    if match := _RTL_RE.fullmatch(piece):
+    if match := _RTL_RE.fullmatch(piece) or _ADDED_RE.fullmatch(piece):
         return quotations(match["text"])
     if piece.startswith("{{"):
         raise ValueError(f"a correction among the quotations: {piece!r}")
@@ -231,11 +241,12 @@ def hovers(siglum):
 
 
 def _text_inside(piece):
-    """The text inside a correction, a right-to-left item, a link, bold or italics, which may have
-    constructs of its own, or None for another piece."""
+    """The text inside a correction, a right-to-left item, an addition, a link, bold or italics,
+    which may have constructs of its own, or None for another piece."""
     for pattern, group in (
         (_CORRECTED_RE, "text"),
         (_RTL_RE, "text"),
+        (_ADDED_RE, "text"),
         (_LINK_RE, "label"),
         (_BOLD_RE, "text"),
         (_ITALICS_RE, "text"),
@@ -256,6 +267,8 @@ def _rendered(piece):
         return [corrected(elements(match["text"]), match["note"])]
     if match := _RTL_RE.fullmatch(piece):
         return [mb_html.bdi(elements(match["text"]), {"dir": "rtl"})]
+    if match := _ADDED_RE.fullmatch(piece):
+        return [added(["[", *elements(match["text"]), "]"])]
     if match := _LINK_RE.fullmatch(piece):
         return [mb_html.anchor_h(elements(match["label"]), match["href"])]
     if match := _BOLD_RE.fullmatch(piece):

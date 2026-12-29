@@ -34,6 +34,8 @@ span.romanized { font-style: italic; }
 /* A term with a hover, as the browser underlines an abbr's, such as each "the printed
    tradition" that py/mb_misc/printed_tradition.py explains. */
 .explained { text-decoration: underline dotted; cursor: help; }
+/* What only the English of a translation has, as py/mam_intro/explanations.py marks it. */
+.added { color: light-dark(#666, #aaa); }
 .book-title { font-style: italic; }
 *[lang="he"] span.book-title { font-weight: bold; font-style: normal; }
 p, li, blockquote { text-align: justify; }

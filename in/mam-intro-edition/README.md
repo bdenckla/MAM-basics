@@ -194,6 +194,9 @@ A table runs from a `{|` line to a `|}` line.
 - **Quoted notes on a qere without a ketiv, or the reverse.** By Ben's decision 91-1 of 2026-12-29, a quoted
   Masoretic note such as “קרי ולא כתב” has no translation after it. “[read and not written]” translates MAM's
   own words, and stays.
+- **The term רפה.** By Ben's decision 87-2 of 2026-12-29, the English has the term where the Hebrew says that a
+  letter is רפה, with that word or with רפויה or רפות, as in `the first ת is $rafeh`. “Soft” does not stand
+  for it.
 - **Sigla.** `py/mam_intro/sigla.py` has the table of them, and its docstring says how the text's sigla
   are found. A siglum that is a whole word, such as דפוסים, is translated instead (decision 328-7).
 - **Words for the notation.** By Ben's decision 83-1 of 2026-12-28, the English has words where the

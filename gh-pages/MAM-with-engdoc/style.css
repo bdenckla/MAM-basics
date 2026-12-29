@@ -23,4 +23,6 @@ a.lemma:hover { text-decoration: underline; }
     text-underline-offset: 0.2em;
     cursor: help;
 }
+/* What only the English has, in its square brackets, in the gray of the introduction's additions. */
+.added { color: light-dark(#666, #aaa); }
 .behind { color: light-dark(#a34a00, #ffb870); }

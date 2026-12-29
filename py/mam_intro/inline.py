@@ -343,12 +343,13 @@ class Renderer:
         if name == "added" and len(node.params) == 1:
             # The whole parameter, since an address in it may have an equals sign.
             contents = self._addition(str(node.params[0]))
-            return [_added([f"[{_ADDED}: ", *contents, "]"])]
+            return [explanations.added([f"[{_ADDED}: ", *contents, "]"])]
         if name == "added image" and set(given) == {"1", "2", "3"}:
             src = _image_on_site(_only_text(given["1"]))
             image = mb_html.img({"src": src, "alt": _only_text(given["2"])})
-            caption = _added([f"{_ADDED}: ", *self._addition(str(given["3"]))])
-            return [mb_html.span([image, caption], {"class": "added-image"})]
+            caption = [f"{_ADDED}: ", *self._addition(str(given["3"]))]
+            contents = [image, explanations.added(caption)]
+            return [mb_html.span(contents, {"class": "added-image"})]
         raise InlineError(f"unexpected template: {node}")
 
     def _addition(self, wikitext):
@@ -553,11 +554,6 @@ def _set_off_callout(parts):
 
 
 _ADDED = "Added in translation"
-
-
-def _added(contents):
-    """Words that only the English has, which run left to right even within Hebrew."""
-    return mb_html.span(contents, {"class": "added", "dir": "ltr"})
 
 
 def _only_text(code):

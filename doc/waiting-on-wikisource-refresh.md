@@ -34,7 +34,7 @@ does not read this list.
   the Genesis 43:28 decision against its exact sources" when MAM's doc-note is not the same.
   1. Compare the refreshed doc-note with the copy. If these two corrections are the only differences,
      make them in `NOTE_BODY` too. In the summary below it, write `for {ל}, {ל1} and {ק3}:`, without the
-     words in square brackets on the slip.
+     addition on the slip, which the source has as `{{added|…}}`.
   2. Run `./.venv/Scripts/python.exe py/main_near_aleppo.py --html`. Only that sentence of
      `gh-pages/near-aleppo/ketiv-qere-genesis-43-28.html` should change, as a rehearsal on a scratch
      copy of the data showed on 2026-12-25. The page does not show the bot's word.

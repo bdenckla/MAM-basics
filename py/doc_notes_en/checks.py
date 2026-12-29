@@ -4,7 +4,8 @@
    transliteration, and no Hebrew stands outside a construct.
 2. Each siglum with its signs, and each other quotation, is in the Hebrew.
 3. Whatever the English must keep is in it as many times as in the Hebrew: each siglum with its
-   signs, each pointed word, each link, and the signs ! and ? of the notation.  In place of the
+   signs, each pointed word, each link, each square bracket, and the signs ! and ? of the notation.
+   A bracket that only the English has is in {{added|...}}, which is not counted.  In place of the
    notation's equals sign the English has words, so it shows none, and a doc-part that opens with an
    equals sign opens with "MAM has ".
 4. Each source that the Hebrew names in a whole word has its English name in the English
@@ -110,6 +111,7 @@ def _missing_or_added(hebrew, english):
         ("pointed word", hebrew_side.pointed_words(plain_hebrew), words),
         ("link", doc_note_english.links(hebrew), doc_note_english.links(english)),
         ("sign", _signs(hebrew), _signs(english)),
+        ("bracket", _brackets(hebrew), _brackets(english)),
     ]
     found = []
     for kind, in_hebrew, in_english in pairs:
@@ -132,6 +134,12 @@ def _equals_signs(english):
 def _signs(text):
     """The signs of doubt and of surprise in a text, apart from those of a link's address."""
     return re.findall("[!?]", _without_addresses(text))
+
+
+def _brackets(text):
+    """The opening square brackets of a text, apart from those of its links and its additions."""
+    typed = doc_note_english.without_additions(text)
+    return re.findall(r"\[", doc_note_english.without_constructs(typed))
 
 
 def _without_addresses(text):

@@ -793,6 +793,7 @@ h4,.reading-label,.annotation{color:var(--review-muted)}
 .membership th,.membership td{border-color:var(--review-border)}
 .membership th{font-family:serif;background:var(--review-head)}
 .membership .verse{font-family:serif}
+.added{color:light-dark(#666,#aaa)}
 """
 
 

@@ -560,7 +560,7 @@ A. {{#lst:ch5|כותרת לרשימה עיקרית לניקוד וטעמים}}
 #{{v|2 Chronicles 14:6|2 Chr. 14:6}} (א* has וַיָּ֥נַֽח־לָ֖נוּ): with a $maqaf after a word with a conjunctive, needed for reading aloud
 #{{v|2 Chronicles 25:1|2 Chr. 25:1}} (א! has מִירושָׁלָֽיִם): lacks the $shuruq dot<ref name="Yeivin"/>
 #{{v|2 Chronicles 30:21|2 Chr. 30:21}} (א! has הַלְוִיִ֧ם): lacks $dagesh in the י<ref name="Yeivin"/>
-#{{v|2 Chronicles 33:25|2 Chr. 33:25}} (א! has תַֿחְתָּֽיו): the first ת is soft, with a $rafeh sign, after a disjunctive accent
+#{{v|2 Chronicles 33:25|2 Chr. 33:25}} (א! has תַֿחְתָּֽיו): the first ת is $rafeh, with a $rafeh sign, after a disjunctive accent
 #{{v|2 Chronicles 35:9|2 Chr. 35:9}} (א? has וּשְׁמַעְיָ֨הוּ): without $gaya on the מ?
 #{{v|2 Chronicles 36:23|2 Chr. 36:23}} (א! has כּֽה־אָמַ֞ר): lacks the $xolam dot in the כ<ref name="Yeivin"/>
 

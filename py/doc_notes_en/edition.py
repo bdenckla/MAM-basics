@@ -121,6 +121,9 @@ _KEY = (
     " has what the sources {א} and {ל} have. The Hebrew doc-notes have an equals sign for each.",
     "After a source, “{?}” marks a doubt about what it has, and “{!}” marks something"
     " unexpected.",
+    "Some square brackets are in the Hebrew doc-note too, such as [after correction]. Others, in"
+    " gray, hold words that only the English has, such as the translation of a quoted Masoretic"
+    " note: {{added|“there is no other”}}.",
 )
 
 
