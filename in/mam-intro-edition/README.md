@@ -160,7 +160,8 @@ A table runs from a `{|` line to a `|}` line.
 | `{{large\|…}}` | large text: `{{ג\|…}}` |
 | `{{emended\|text\|explanation}}` | text with an explanation on hover, both plain: `{{נוסח\|…\|…}}` |
 | `{{corrected\|text\|Hebrew\|note}}` | the correction of a mistake in the Hebrew, with a note on hover. The Hebrew has no counterpart |
-| `{{added\|text}}` | something that only the English has. The page shows “[Added in translation: text]” in gray. The text may have links, verses, terms and pointed Hebrew in it |
+| `{{added\|text}}` | words that only the English has, such as the translation of a word that it leaves in Hebrew. The page shows “[text]” in gray. The text may have links, verses, terms and pointed Hebrew in it |
+| `{{added remark\|text}}` | a remark or a link of this site's own, which is likewise only in the English. The page shows “[Added in translation: text]” in gray. The text may have the same in it |
 | `{{added image\|file\|alt text\|caption}}` | an image that only the English has, on a line of its own, over “Added in translation: caption”. The file is a path below `gh-pages/`, with plain spaces |
 | `<span style="background-color: orange">…</span>` | the background of a doubtful spelling, and the only span allowed |
 | `<ref>…</ref>` | a footnote: `{{הערה\|…}}` |
@@ -179,12 +180,15 @@ A table runs from a `{|` line to a `|}` line.
   Hebrew has Berakhot 8b.}}`. Its second part is the label of the Hebrew's `{{מקור|…|…}}`, whole.
   A term or a siglum in the first part has no hover of its own: its explanation opens the note's, as in
   “gershayim. The Hebrew has geresh.”
-- **Additions.** By Ben's decision 337-1 of 2026-12-22, the English of Chapter 2 keeps some images,
-  links and explanations of this site's earlier excerpt that the Hebrew does not have, each marked as
-  added in translation. `{{added|…}}` and `{{added image|…|…|…}}` stand within a line, such as at the
-  end of a paragraph, a subitem or a footnote. The check of the English against the Hebrew leaves them
-  out. An addition within another raises, and so does a footnote in one, an image that is not there,
-  and an alt text that is empty or has markup.
+- **Additions.** By Ben's decision 87-4 of 2026-12-29, a square bracket that only the English has is
+  gray, and `{{added|…}}` writes it. So type a plain square bracket only where the Hebrew has one, or
+  has one of a pair. The number of a word within its verse is the exception: the Hebrew's `(כו,ז2)` is
+  `{{v|Genesis 26:7|(26:7)}} [2]`. By his decision 337-1 of 2026-12-22, the English of Chapter 2 keeps
+  some images, links and explanations of this site's earlier excerpt that the Hebrew does not have.
+  `{{added remark|…}}` and `{{added image|…|…|…}}` mark each of these as added in translation. All three
+  constructs stand within a line, such as at the end of a paragraph, a subitem or a footnote. The check
+  of the English against the Hebrew leaves them out. An addition within another raises, and so does a
+  footnote in one, an image that is not there, and an alt text that is empty or has markup.
 - **Terms.** `HEBREW` in `py/mam_intro/terms.py` lists the placeholders. An unknown one raises, and so
   does any listed term's transliteration or placeholder name without its `$`, capitalized or not and with
   or without a plural *s*. For a plural, pluralize an English noun: `$gaya marks`.

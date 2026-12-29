@@ -69,6 +69,27 @@ def note_english(translation, quote):
     )
 
 
+# What only the English has, written as in a doc-note's English.
+_ADDED_RE = re.compile(r"(\{\{added\|[^{}]+\}\})")
+
+
+def passage_english(translation, quotations):
+    """The English of a passage that is no doc-note's, as HTML.
+
+    It is plain, and its Hebrew quotations are listed apart. What only the English has is
+    {{added|...}}, as in a doc-note's English, and looks as it does there.
+    """
+    pieces = _ADDED_RE.split(translation)
+    if len(pieces) > 1 and quotations:
+        raise ValueError("No rule for both an addition and explicit Hebrew quotations")
+    if any("{{added" in piece for piece in pieces[::2]):
+        raise ValueError(f"An addition that is not whole: {translation!r}")
+    return "".join(
+        doc_note_english.html(piece) if index % 2 else prose(piece, quotations)
+        for index, piece in enumerate(pieces)
+    )
+
+
 def visible_wikitext(value):
     """Hide link/format syntax only; retain the quoted Hebrew codepoints."""
     code = mwparserfromhell.parse(value)
@@ -316,7 +337,8 @@ def panel(passage, sources):
             raise ValueError("A doc-note's translation marks its own quotations")
         english = note_english(translation, quote)
     else:
-        english = prose(translation, passage.get("translation_quotes", ()))
+        quotations = passage.get("translation_quotes", ())
+        english = passage_english(translation, quotations)
     return (
         '<div class="passage'
         + (" full-width" if passage.get("full_width") else "")

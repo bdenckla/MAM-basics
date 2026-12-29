@@ -84,7 +84,8 @@ are automatically authoritative. Bare "in the manuscript" does not name Aleppo.
    `py/mb_misc/doc_note_english.py` gives, such as `$merkha`, `{ל!}` and `{h:ו}`; the
    review build renders them and checks each siglum and quoted word against the
    panel's Hebrew. An Introduction passage's translation is still plain English, with
-   its Hebrew quotations listed in `translation_quotes`. In `adjudications.json`,
+   its Hebrew quotations listed in `translation_quotes`. What only the English has is
+   `{{added|…}}` there too, and shows in gray square brackets. In `adjudications.json`,
    `current_translation` and `proposed_translation` translate a doc-note's quotation
    in the same way, and `current_explanation` and `proposed_explanation` are the
    page's own prose about a quotation.

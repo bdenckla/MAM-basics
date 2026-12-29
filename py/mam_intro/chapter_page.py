@@ -410,7 +410,8 @@ class _Page:
                 ]
             ),
             *([_CORRECTIONS_NOTE] if self._render["en"].has_corrections else []),
-            *([_ADDITIONS_NOTE] if self._render["en"].has_additions else []),
+            *([_ADDED_WORDS_NOTE] if self._render["en"].has_added_words else []),
+            *([_ADDED_REMARKS_NOTE] if self._render["en"].has_added_remarks else []),
             mb_html.para(
                 "Links to verses lead to Hebrew Wikisource, and links to other chapters"
                 " to their pages in this edition."
@@ -508,7 +509,11 @@ _CORRECTIONS_NOTE = mb_html.para(
     "In a few places the English corrects a mistake in the Hebrew. Point at the correction"
     " to see what the Hebrew has."
 )
-_ADDITIONS_NOTE = mb_html.para(
+_ADDED_WORDS_NOTE = mb_html.para(
+    "In a few places the English adds words that the Hebrew does not have. They are in gray,"
+    " in square brackets."
+)
+_ADDED_REMARKS_NOTE = mb_html.para(
     "In a few places the English adds an explanation, a link or an image that the Hebrew"
     " does not have. Each is marked “Added in translation”."
 )

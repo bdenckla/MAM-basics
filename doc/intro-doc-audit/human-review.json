@@ -7721,7 +7721,7 @@
         "label": "Introduction, chapter 4: Ecclesiastes",
         "claim": "ch4:L564",
         "quote": "[[קהלת ד/טעמים#ד ז|ה,יז]] (ל!=לֶֽאֶכוֹל־וְ֠לִשְׁתּ֠וֹת): חסרות נקודות החטף באות אל\"ף",
-        "translation": "Ecclesiastes 5:17 [linked to 4:7]: the Leningrad Codex unexpectedly has לֶֽאֶכוֹל־וְ֠לִשְׁתּ֠וֹת without the ḥataf dots under alef."
+        "translation": "Ecclesiastes 5:17 {{added|linked to 4:7}}: the Leningrad Codex unexpectedly has לֶֽאֶכוֹל־וְ֠לִשְׁתּ֠וֹת without the ḥataf dots under alef."
       },
       {
         "label": "Doc-note at Ecclesiastes 5:17",
@@ -7766,7 +7766,7 @@
         "label": "Introduction, chapter 5: Kings",
         "claim": "ch5:L431",
         "quote": "[[מלכים ב כא/טעמים#כא כ|מל\"ב כא,יב]] (א-כתיב=שֹׁ֣מְעָ֔יו)",
-        "translation": "2 Kings 21:12 [linked to 21:20]: the Aleppo Codex's pointed ketiv is שֹׁ֣מְעָ֔יו."
+        "translation": "2 Kings 21:12 {{added|linked to 21:20}}: the Aleppo Codex's pointed ketiv is שֹׁ֣מְעָ֔יו."
       },
       {
         "label": "Doc-note at 2 Kings 21:12",
@@ -7793,7 +7793,7 @@
         "label": "Introduction, chapter 5: Chronicles",
         "claim": "ch5:L561",
         "quote": "[[דברי הימים ב ו/טעמים#ו ז|דה\"ב לד,כב]] (א-כתיב=בֶּן־תׇּוקְהַ֗ת): אין הערת קרי",
-        "translation": "2 Chronicles 34:22 [linked to 6:7]: the Aleppo Codex's ketiv is בֶּן־תׇּוקְהַ֗ת; there is no qere note."
+        "translation": "2 Chronicles 34:22 {{added|linked to 6:7}}: the Aleppo Codex's ketiv is בֶּן־תׇּוקְהַ֗ת; there is no qere note."
       },
       {
         "label": "Doc-note at 2 Chronicles 34:22",
@@ -7820,7 +7820,7 @@
         "label": "Introduction, chapter 5: Proverbs",
         "claim": "ch5:L662",
         "quote": "[[משלי כ/טעמים#כ כה|כה,כ]] (א*=מַ֥עֲדֶה־בֶּ֨גֶד ׀): מקף בתיבת משרת (מרכא כטעם משני)",
-        "translation": "Proverbs 25:20 [linked to 20:25]: the Aleppo Codex has מַ֥עֲדֶה־בֶּ֨גֶד ׀ with maqaf at a word bearing a conjunctive accent (merkha as a secondary accent)."
+        "translation": "Proverbs 25:20 {{added|linked to 20:25}}: the Aleppo Codex has מַ֥עֲדֶה־בֶּ֨גֶד ׀ with maqaf at a word bearing a conjunctive accent (merkha as a secondary accent)."
       },
       {
         "label": "Doc-note at Proverbs 25:20",
@@ -7947,7 +7947,7 @@
         "label": "Introduction, same section: conflicting reference",
         "claim": "ch3:L1401",
         "quote": "שם הוא מתחיל בתחילת פרשת \"חיי שרה\" ולא בבראשית כב,ב",
-        "translation": "There [in Sassoon 507's numbering] it begins at the start of parashat חיי שרה, rather than at Genesis 22:2."
+        "translation": "There {{added|in Sassoon 507's numbering}} it begins at the start of parashat חיי שרה, rather than at Genesis 22:2."
       },
       {
         "label": "Doc-note at Genesis 22:20",
@@ -7974,7 +7974,7 @@
         "label": "Introduction, chapter 2: Words suitable for joining with maqaf",
         "claim": "ch2:L513",
         "quote": "[[תהלים עח/טעמים#עח ז|תהלים סט,ז]] במרכא ויש מקף בכתר.",
-        "translation": "Psalm 69:7 [the link targets 78:7], with merkha and a maqaf in the Aleppo Codex."
+        "translation": "Psalm 69:7 {{added|the link targets 78:7}}, with merkha and a maqaf in the Aleppo Codex."
       }
     ],
     "explanation": "Here the encoded destination identifies the intended verse; the printed chapter number is wrong.",
@@ -8421,7 +8421,7 @@
         "label": "Introduction, Leningrad index: requested heading",
         "claim": "index-leningrad:L693",
         "quote": "מפתח לכתר ארם צובה#ספר תרי",
-        "translation": "Aleppo Codex index: 'Book of Two' [the last word of the expression for twelve is missing]."
+        "translation": "Aleppo Codex index: 'Book of Two' {{added|the last word of the expression for twelve is missing}}."
       },
       {
         "label": "Introduction, Aleppo index: actual book-group heading",
@@ -8429,7 +8429,7 @@
         "path": "in/mam-ws-intro/index-aleppo.mediawiki",
         "line": 452,
         "quote": "ספר תרי עשר",
-        "translation": "Book of the Twelve [Minor Prophets]."
+        "translation": "Book of the Twelve {{added|Minor Prophets}}."
       }
     ],
     "explanation": "The link ended after the Aramaic word for two; the actual heading includes the complete expression for twelve.",
