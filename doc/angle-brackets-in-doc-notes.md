@@ -1,0 +1,217 @@
+# What the signs < and > enclose in MAM's doc-notes
+
+State: live
+
+Written by Claude (Opus 5.6) on 2026-12-29. That day Ben asked for a session “explaining (or at least
+speculating) about the novel (to me at least) use of greater-than and less-than symbols (shorthand for angle
+brackets (aka single guillemets)” in four of MAM's doc-notes, on Numbers 22:17, Genesis 14:5, Genesis 27:33 and
+Exodus 28:20. This record keeps the findings and their sources. Its counts are of MAM's Hebrew at MAM-basics
+commit `b4e8eebdb`.
+
+Two pages, private to Ben, show more doc-notes whole, in Hebrew and in English: the results,
+https://claude.ai/artifact/RqQfMazxm9geUeQwa9aWwS, and the decisions that followed,
+https://claude.ai/artifact/T2fXsLEPuPTDL6nZSpygzs. What was decided for the English is in
+[english-translation-decisions.md](english-translation-decisions.md), “A quotation of *Meʾorot Natan* names its
+siglum”.
+
+## In brief
+
+1. **The signs are quotation marks for what a source has.** Of the 397 pairs, 195 enclose words that a doc-note
+   quotes, such as a Masoretic note. The other 202 enclose a pointed word or words. This is inferred from the
+   counts: no place was found where MAM explains its signs.
+2. **118 of the pairs, all in the Torah, enclose a question about the Aleppo Codex and its answer.** Each of the
+   four doc-notes that Ben asked about has such a pair. Jacob Saphir asked, from Jerusalem, in 1857. Menashe
+   Setihon, in Aleppo, looked in the codex and answered. MAM quotes both from Saphir's list, which is known as
+   *Meʾorot Natan*. Another six pairs enclose notes from the same list that have no question mark.
+3. **Seven of the doc-notes that quote the list, all in Exodus, do not name it.** Their sources have א(ק), the
+   codex by Yehoshua Kimchi's notes, although the words are Saphir's and Setihon's.
+4. **The true signs, ‹ and ›, do the same work** as the typed ones. MAM's doc-notes have ten such pairs.
+
+## The questions and answers of *Meʾorot Natan*
+
+In 5617 (1857) Saphir sent about 550 questions about the Aleppo Codex from Jerusalem to Aleppo. They ask about
+spelling, points and accents in the Torah, the haftarot and Esther. Setihon looked in the codex and answered.
+Saphir recorded the questions and answers in a work and called it *Meʾorot Natan* (Ofer, p. 179; that article
+has the names as Yaakov Sapir and Menashe Sithon). Moshe Goshen-Gottstein found an anonymous copy of the list in
+the library of the Jewish Theological Seminary in New York, the manuscript JTS L 729, and Rafael Zer published
+it in 1986 (Zer, p. 151).
+
+Zer numbers 543 questions. Of these, 422 are about parts of the codex that are lost now, among them nearly all
+those on the Torah, nos. 1–383. Zer compared the other answers with the codex, and found one place where it has
+something else, at no. 492 (Zer, p. 152). A fragment that became known in 1988 bears out two more answers, on
+Exodus 8:7 and 8:11 (Ofer, pp. 179–180). MAM quotes the first of the two in its doc-note on 7:27.
+
+Each question that MAM quotes was looked up in Zer's edition. All 118 are there, and so are the six notes with
+no question mark. “The places”, below, has their numbers. Setihon's answer begins with “yes” 47 times, with “not
+so” or “there is no” 67 times, and in another way 4 times.
+
+The list is a table. No. 29, on Genesis 14:5, has the word `בְּשָׁוֵה`, then what is asked about, `צֵרי`, and
+then the answer, `כן`. MAM writes the row out as `<א(ס)=צֵרי? כן>`. Zer's edition has neither the question mark
+nor the signs, so both are probably MAM's own.
+
+MAM itself names the list as its source:
+
+1. Its Introduction says that a selection of notes on the Aleppo Codex from *Meʾorot Natan* was added to the
+   doc-notes of the Torah in 5774 (2013–2014), and that the same was done for the haftarot and the Five Megillot
+   (`in/mam-ws-intro/appendices.mediawiki`, the footnote on the work of that year).
+2. At Exodus 7:27, 17:14 and 17:16, the doc-note says that the signs hold a note from *Meʾorot Natan*. At 17:14
+   the words before the signs are `נוסח ההערה במאורות נתן`, “the text of the note in *Meʾorot Natan*”.
+3. At Deuteronomy 27:8, the doc-note quotes an answer that has no question with it, and remarks that it is not
+   clear what the question was.
+
+Of the 124 quotations, 61 have the siglum א(ס) inside the signs, and 7 have it, or the title of the book, in the
+words that lead up to the quotation. At 49 only the list of sources before the signs has it, and there the
+English adds it, by Ben's decision 90-1. The last seven are the ones in Exodus.
+
+## Seven doc-notes in Exodus have Kimchi's siglum and not Saphir's
+
+They are at 28:15, 28:18, 28:20, 28:41, 32:2, 32:3 and 33:11. Each quotes a question and its answer from
+Saphir's list, word for word: nos. 172, 173, 174, 179, 187 (at both 32:2 and 32:3) and 192. But their sources
+have א(ק), the Aleppo Codex by Kimchi's notes, and not א(ס), the same codex by Saphir's. At the other 111
+questions the doc-note names א(ס).
+
+Kimchi's notes are a separate testimony. Kimchi traveled to Aleppo in the 19th century, on a mission from the
+rabbis of Jerusalem, to check many details in the codex, and wrote notes in the printed Tanakh of Rabbi Shalom
+Shachna Yellin (`in/mam-ws-intro/ch4.mediawiki`). That Tanakh has a note of Kimchi's at each of the seven
+places, so א(ק) is not out of place among their sources.
+
+At Exodus 28:20 the note stands beside the fourth and fifth lines of print, on leaf n44 of the scan. The large
+writing says `כן`, “so”, and the small writing names a segol under the letter פ. The rest of the small writing
+could not be made out, so the picture does not show which vowel the large “so” confirms, that segol or the tsere
+that the print has. MAM counts Kimchi for the tsere.
+
+That א(ס) is missing at the seven by oversight is only a guess.
+
+## What the 397 pairs enclose
+
+Each pair was sorted by hand, from its whole doc-part. Only a pair that holds nothing but pointed words was
+found by rule. The pairs stand in 311 verses of 33 books.
+
+| What the signs enclose | Pairs | Example |
+|---|---:|---|
+| A question and its answer from *Meʾorot Natan* | 118 | Genesis 14:6: `<א(ס)=בְּהַֽרְרָ֣ם מתג? אין בה מתג>` |
+| A note from *Meʾorot Natan* with no question mark | 6 | Genesis 4:25: `<א(ס)=השי״ן במתג>` |
+| Kimchi's testimony on the Aleppo Codex | 3 | Leviticus 25:10: `<ב"כ יוד ונראה כי נתקן אח"כ>` |
+| A Masoretic note, or another note in a manuscript | 42 | Deuteronomy 32:13: `<יתיר ו'>` |
+| A qere, in letters only | 6 | 2 Samuel 5:2: `<היית המוציא>` |
+| Words of *Minḥat Shai* | 11 | Psalms 80:11: `<בקמץ חטף מפני דגשות הסמ״ך>` |
+| Words of another book or edition | 9 | Deuteronomy 18:13: `<בקצת ספרים הת' רבתי>` |
+| A pointed word or words | 202 | Genesis 2:8: `<גַּ֥ן בְּעֵ֖דֶן>` |
+
+At Nehemiah 7:67, Kimchi's testimony is a question with its answer. At Esther 9:9, *Minḥat Shai* asks a question
+and answers it. At Deuteronomy 28:42 and 28:51 there is a question mark inside the signs, but it is only a sign
+of doubt about a pointed word.
+
+MAM's Introduction uses the signs in the same way. Its English has 44 such pairs, and it does not explain them
+either.
+
+## Two sorts of quotation marks
+
+That MAM has two sorts of quotation marks for two jobs is also an inference. Another session sorted the
+doc-notes' pairs of double quotes in the same way on the same day. Its page, also private to Ben, is
+https://claude.ai/artifact/KEZX1pXsJuL6NkmYxGsA5g. Side by side, the two sorts look like this:
+
+| What the signs enclose | Pairs of < and > | Pairs of double quotes |
+|---|---:|---:|
+| What a source has: a pointed word, a Masoretic note, a question and its answer | 377 | 71 |
+| What a scholar or a book says, such as *Minḥat Shai* | 20 | 47 |
+| What MAM itself names: a word of the verse, a term, a title | 0 | 478 |
+
+That session counted in MAM's wikitext. Its total was checked against `MAM-doc-notes-en/`, and 208 of the 596
+pairs were read again. A few could be sorted either way.
+
+Around pointed Hebrew, the signs show where the quotation begins and ends. That helps most where it is several
+words, and there the signs are far more common. Still, it is a tendency and not a rule:
+
+| Pointed Hebrew right after an equals sign | In the signs | Without them |
+|---|---:|---:|
+| Several chanted words | 90 | 109 |
+| One chanted word that is a maqaf compound | 16 | 696 |
+| One chanted word that is a single atom | 11 | 2,451 |
+
+Two more, each an atom with a vertical stroke after it, are in the signs.
+
+Why MAM has < and > for what a source has is a guess. The typed double quote also stands for gershayim in
+abbreviations. 58 of the 397 pairs have gershayim or a double quote inside them, and in double quotes it would
+be hard to see where they end. And < and > are easy to type.
+
+## The true signs, ‹ and ›
+
+MAM's doc-notes also have ten pairs of true single guillemets, in six verses: Genesis 5:29, Deuteronomy 13:16,
+2 Kings 17:13, 2 Kings 18:27, Zephaniah 2:15 and Ecclesiastes 10:10. Eight of the pairs enclose a pointed word
+or words, and two enclose a note in a margin. MAM's change log has “use ‹› instead of <>” under “BD” on
+2021-12-12, for Genesis 5:29, 2 Kings 17:13 and Zephaniah 2:15 (`in/mam-go-changes-tab/changes.csv`).
+
+## Sources
+
+1. **Zer's edition of the list:** R. I. Zer, “Meorot Nathan by Rabbi Yaʿaqov Sapir”, *Lĕšonénu* 50 (1986),
+   151–213, in Hebrew: https://www.hebrewbooks.org/33644. Pages 151–153 and the rows of all 124 quotations were
+   consulted in page images. MAM's Introduction links this edition as a “second copy”.
+2. **Ofer's article:** Yosef Ofer, “A Fragment of the Aleppo Codex (Exodus 8) that Reached Israel”, *Textus*
+   26 (2016), 173–198:
+   https://bibleproject.huji.ac.il/sites/default/files/he_bible_project/files/a_fragment_of_the_aleppo_codex_exodus_8.pdf.
+   It tells the history of the list too, and cites Zer's edition.
+3. **Kimchi's notes:** the Tanakh of Rabbi Shalom Shachna Yellin, https://archive.org/details/YellinTanakh,
+   leaves n44 to n48.
+4. **MAM's Introduction:** `in/mam-ws-intro/appendices.mediawiki` for the sigla א(ס) and א(ק) and for the work
+   of 5774, and `in/mam-ws-intro/ch4.mediawiki` for Kimchi's journey.
+
+Zer's and Ofer's articles are under copyright, so link to them and do not copy them.
+
+**Not consulted:** the Aleppo Codex itself, and the manuscript of the list. So what this record says of the
+codex is what the list, Zer and Ofer say of it. MAM's Introduction also links a first copy of *Meʾorot Natan*
+and Ofer's article on Kimchi's notes, both on daat.ac.il, which answered with a check for bots, and the
+manuscript, on nli.org.il, which refused the request.
+
+## The places
+
+### The questions and answers of *Meʾorot Natan*, with Zer's numbers
+
+- **Genesis:** 1:3 (1), 1:11 (2 and 3), 1:18 (4), 2:12 (5), 2:22 (6), 3:3 (7), 3:17 (8 and 9), 3:19 (10),
+  4:4 (11), 4:13 (12), 4:16 (13), 4:23 (14), 5:29 (17), 6:3 (18), 6:9 (19), 10:10 (20), 11:29 (21), 11:30 (22),
+  11:31 (23), 12:8 (24), 12:11 (25), 13:16 (26), 14:1 (27), 14:5 (29), 14:6 (28), 14:10 (30), 14:23 (31),
+  15:16 (32), 18:8 (33), 18:18 (34), 18:21 (35), 19:2 (36), 19:21 (37), 19:23 (38), 20:16 (39), 21:9 (40),
+  21:15 (41), 22:8 (43), 22:13 (42), 23:9 (44), 24:21 (45), 26:8 (46), 26:15 (47), 26:29 (48), 27:21 (49),
+  27:25 (50), 27:26 (51), 27:33 (52), 27:38 (53), 28:2 (54), 28:6 (55), 28:9 (56), 28:10 (57), 30:41 (61),
+  37:32 (73), 41:19 (79), 41:33 (80), 41:45 (81), 41:50 (82), 43:12 (84), 44:19 (87), 45:5 (88), 48:9 (90),
+  48:20 (91), 48:22 (92)
+- **Exodus:** 7:27 (99), 17:14 (136), 17:16 (137), 18:5 (138), 20:15 (146), 21:35 (154), 23:29 (166),
+  27:16 (171), 28:15 (172), 28:18 (173), 28:20 (174), 28:41 (179), 29:1 (181), 29:43 (184), 32:2 (187),
+  32:3 (187), 33:11 (192)
+- **Leviticus:** 4:20 (199), 10:4 (208)
+- **Numbers:** 3:27 (243 and 245), 4:7 (248), 10:35 (255), 11:1 (256), 11:8 (257), 11:18 (259), 12:15 (262),
+  15:39 (270), 16:9 (271), 16:13 (271), 18:2 (274), 21:4 (281), 22:17 (285 and 284), 25:12 (296), 25:18 (298 and
+  299), 31:49 (305), 32:38 (304), 32:42 (306)
+- **Deuteronomy:** 1:42 (319), 2:5 (320), 2:10 (322), 5:3 (338–339), 9:25 (348), 14:21 (358), 16:15 (360),
+  19:6 (362), 22:3 (370), 23:2 (372), 26:8 (380)
+
+### The other seven kinds
+
+- **Notes from *Meʾorot Natan* with no question mark, with Zer's numbers, 6:** Genesis 4:25 (15), 5:4 (16),
+  43:26 (86); Exodus 2:3 (96); Deuteronomy 27:8 (381), 28:13 (382)
+- **Kimchi's testimony, 3:** Leviticus 25:10; 2 Kings 17:31; Nehemiah 7:67
+- **Masoretic and other notes in manuscripts, 42:** Genesis 14:1, 14:2, 35:22, 43:26; Exodus 1:19 (2 pairs);
+  Leviticus 23:17; Deuteronomy 32:13 (2 pairs); Judges 7:13; 1 Samuel 14:49; 2 Samuel 7:22, 19:20; 1 Kings
+  12:12, 21:21, 21:29; 2 Kings 5:18, 13:6; Isaiah 18:4, 26:20, 30:5, 44:14, 44:17, 58:14; Ezekiel 21:28, 24:2,
+  40:24, 44:3; Nahum 1:3, 2:1; Psalms 18:46, 27:13 (4 pairs), 89:29; Job 18:15, 33:21; Esther 9:9 (3 pairs);
+  2 Chronicles 34:22
+- **A qere, in letters only, 6:** 2 Samuel 5:2, 21:12; 2 Kings 6:25; Lamentations 4:3 (3 pairs)
+- **Words of *Minḥat Shai*, 11:** Genesis 21:15; 2 Samuel 7:22; 2 Kings 4:3; Nahum 1:3; Haggai 1:1; Psalms
+  27:13, 80:11; Job 19:2; Esther 9:9; Daniel 7:9; 1 Chronicles 27:12
+- **Words of other books and editions, 9:** Leviticus 10:6; Numbers 1:17; Deuteronomy 18:13; Isaiah 30:5 (2
+  pairs); Micah 2:12; Psalms 72:20, 80:11; Esther 9:9
+- **A pointed word or words, 202:** Genesis 2:8, 3:3, 3:17, 5:29, 14:2, 14:8, 18:8, 18:18, 19:28, 23:6, 30:40,
+  31:43, 35:10, 41:19, 42:6, 49:30 (2 pairs); Exodus 3:18, 5:3, 7:10, 9:23, 13:5 (2 pairs), 13:11 (2 pairs),
+  15:1, 15:23, 15:26, 16:13, 20:2 (2 pairs), 20:3 (2 pairs), 36:4; Leviticus 7:36, 8:16, 8:23 (2 pairs), 10:17,
+  17:5; Numbers 1:10, 2:25, 4:49, 7:54, 7:59, 9:10, 9:21, 11:24, 12:15, 14:25 (3 pairs), 18:9, 18:17, 22:17 (2
+  pairs), 22:29, 22:36, 33:9, 36:9; Deuteronomy 1:38, 1:42, 2:5, 5:6 (4 pairs), 6:10, 7:5, 8:3, 11:7, 12:9,
+  14:21, 15:9, 16:2, 16:15, 16:16, 19:6 (2 pairs), 20:6, 20:20, 24:7, 25:19, 28:42, 28:51, 31:12 (2 pairs),
+  32:6, 32:13, 33:28; Joshua 11:12; 1 Samuel 7:10; 2 Samuel 12:1; 1 Kings 17:13, 20:29; 2 Kings 6:25 (3 pairs),
+  17:13, 17:31 (3 pairs), 18:27 (2 pairs); Isaiah 40:7; Jeremiah 32:13; Ezekiel 16:12, 48:10 (4 pairs); Obadiah
+  1:8, 1:12; Jonah 1:3; Micah 5:7; Zephaniah 2:15; Zechariah 8:23; Psalms 8:3, 17:14 (3 pairs), 19:15 (3 pairs),
+  22:30, 31:12, 39:13 (3 pairs), 66:7, 68:36, 70:6, 76:6, 87:5, 92:8, 106:1, 106:48, 109:21, 111:1, 112:1,
+  113:1, 127:2, 135:1, 140:6 (2 pairs), 147:1, 148:1, 148:13, 149:1, 150:1; Proverbs 1:21 (2 pairs), 3:30, 5:19,
+  19:7; Job 9:22 (3 pairs), 17:3, 23:5 (2 pairs), 31:2; Song of Songs 5:2; Lamentations 2:3, 4:16, 5:5 (2
+  pairs), 5:19 (2 pairs); Ecclesiastes 1:9, 2:1, 2:20, 4:8, 5:1 (2 pairs), 6:2, 9:18; Esther 4:11, 5:14; Daniel
+  2:41 (2 pairs), 4:19, 7:19, 8:2; Ezra 4:2, 4:4, 4:14, 6:9, 7:20 (2 pairs); Nehemiah 2:5, 13:11 (4 pairs);
+  1 Chronicles 21:5, 27:12; 2 Chronicles 8:11 (2 pairs), 21:19, 28:18 (2 pairs)
