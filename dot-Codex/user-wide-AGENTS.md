@@ -399,6 +399,11 @@ keeps the session open until a place that later sessions work from holds it: a G
 list of pending work in a tracked document. A results page, a chat report and a notes folder outside
 the repositories do not count (Ben, 2026-12-26).
 
+Research that somebody may want again, such as what the sources say about a date or a reading, also
+keeps the session open until Git holds it (Ben, 2026-12-29): a copy of its finished page, or a short
+record of the findings with their sources. Either one gives the page's link. Research that shows
+anything private, such as a crop of Ben's scans, goes into MAM-private.
+
 ## Questions go on a decision page
 
 Put every decision Ben must make on a decision page before asking him about it (Ben, 2026-11-11
