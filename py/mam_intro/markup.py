@@ -909,8 +909,9 @@ def without_corrections(text):
     return _CORRECTED_RE.sub("", text)
 
 
-# What only the English has: {{added|text}} or {{added image|the file|alt text|the caption}}
-_ADDITION_RE = re.compile(r"\{\{added(?: image)?\|")
+# What only the English has: {{added|words}}, {{added remark|text}} or
+# {{added image|the file|alt text|the caption}}
+_ADDITION_RE = re.compile(r"\{\{added(?: remark| image)?\|")
 
 
 def without_additions(text):

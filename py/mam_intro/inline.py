@@ -177,7 +177,8 @@ class Renderer:
         self.terms = set()
         self.sigla = set()
         self.has_corrections = False
-        self.has_additions = False
+        self.has_added_words = False
+        self.has_added_remarks = False
 
     def text(self, prepared):
         """A prepared text as a list of strings and elements."""
@@ -342,11 +343,16 @@ class Renderer:
                 lambda contents: explanations.corrected(contents, note),
                 self._code(given["1"], in_note),
             )
-        if name == "added" and len(node.params) == 1:
+        if name in ("added", "added remark") and len(node.params) == 1:
             # The whole parameter, since an address in it may have an equals sign.
             contents = self._addition(str(node.params[0]))
+            if name == "added":
+                self.has_added_words = True
+                return [explanations.added(["[", *contents, "]"])]
+            self.has_added_remarks = True
             return [explanations.added([f"[{_ADDED}: ", *contents, "]"])]
         if name == "added image" and set(given) == {"1", "2", "3"}:
+            self.has_added_remarks = True
             src = _image_on_site(_only_text(given["1"]))
             image = mb_html.img({"src": src, "alt": _only_text(given["2"])})
             caption = [f"{_ADDED}: ", *self._addition(str(given["3"]))]
@@ -356,7 +362,6 @@ class Renderer:
 
     def _addition(self, wikitext):
         """The text of something that only the English has."""
-        self.has_additions = True
         # A footnote in it would have none beside it in the Hebrew, so it raises.
         contents = _stripped(self._code(mwparserfromhell.parse(wikitext), in_note=True))
         if not contents:

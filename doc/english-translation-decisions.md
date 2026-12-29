@@ -235,30 +235,60 @@ time:
 
 > Follow your recommendations for 87-1 and 87-2. For 87-3, I choose B rather than your recommendation. I assume that the gray will be implemented via a `class` whose name gives some indication of the semantics, and that `class` will be styled gray? That has the advantage (perhaps not currently present?) of having semantic encoding of the distinction between the two types of square-bracketed material.
 
+A fourth question was about the introduction. Its English had eleven square brackets that its Hebrew does not have, and
+they were black, as the Hebrew's own brackets are. Ben answered at 17:06 New York time on the same day: “87-4A”.
+
 | Number | Question | Answer | Choices not taken |
 |---|---|---|---|
 | 87-1 | What should follow רפה where a doc-note says that a letter is רפה? | **A.** Nothing | B, “[without a דגש]” after it; C, “without a דגש” in place of it; D, nothing in the line, and the meaning in the hover; E, “[soft]”, as it was |
 | 87-2 | What should the English have where it says “soft” without brackets? | **A.** The term רפה | B, what the letter lacks; C, “soft”, as it was |
 | 87-3 | Should the doc-notes' first page say what square brackets mean? | **B.** Yes, and the brackets that the English adds are gray | A, a line on the first page alone, which Claude recommended; C, nothing |
+| 87-4 | Should the eleven brackets that the introduction's English adds be gray too? | **A.** Yes, as in the doc-notes, without the words “Added in translation:” | B, gray, with those words; C, black, as they were; D, the seven that only translate or transliterate a word taken out, and the other four gray |
 
 So the policy is:
 
 1. **The term רפה stands alone,** as other terms do, with its transliteration on hover. “Soft” stands for it in
    neither translation. It does not stand for רפויה or רפות either, which say of a letter that it is רפה.
-2. **What only the English has is marked as such.** Both translations write it as `{{added|…}}`, and on the pages
-   its class is `added`, which is gray. The doc-notes show it in square brackets. The introduction's brackets, by
-   its decision 337-1, begin with “Added in translation:”.
-3. **Any other square bracket in the doc-notes' English is one that the Hebrew has,** such as “[after
-   correction]”. `check` counts them on both sides.
+2. **What only the English has is gray, in square brackets.** Both translations write it as `{{added|…}}`, and on the
+   pages its class is `added`.
+3. **This site's own remarks and images in the introduction also say “Added in translation:”,** by its decision 337-1.
+   Chapter 2 has four such remarks, which are written as `{{added remark|…}}`, and three such images, which are
+   written as `{{added image|…}}`.
+4. **Any other square bracket in the English is one that the Hebrew has,** such as “[after correction]”. In the
+   doc-notes, `check` counts them on both sides. In the introduction, a comparison of the two sides of its pages on
+   the day of the decision found two exceptions. For the second such word of a verse, the Hebrew types the number right
+   after the verse, as in כו,ז2, and the English has “(26:7) [2]”. There are 17 such numbers. And at three places the
+   Hebrew has only the closing bracket of a pair, and the English has both.
 
-That day the data of the doc-notes had 204 additions. Six of them, each the translation of a quoted Masoretic note
-within one of the Hebrew's own square brackets, had parentheses until then, and have square brackets now, as the others
-do.
+That day the data of the doc-notes had 204 additions, apart from the sigla of the next section. Six of them, each the
+translation of a quoted Masoretic note within one of the Hebrew's own square brackets, had parentheses until then, and
+have square brackets now, as the others do.
 
-**Not decided yet:** the introduction's English has twelve more square brackets that the Hebrew lacks, at six places in
-chapters 1 and 4 and the appendices. They are plain, as the Hebrew's own brackets are. Question 87-4, of the same day,
-asks Ben whether these should be gray too. The audit page has eight such brackets in its panels on the introduction and
-the Leningrad index, as in “Ecclesiastes 5:17 [linked to 4:7]”, and they wait for the same answer.
+Three more things changed with 87-4:
+
+1. In note 14 of chapter 1, Ibn Ezra's two phrases stood in translation, each with a word of his Hebrew in the bracket.
+   Now his Hebrew stands in the sentence, and the translation is what the English adds.
+2. The appendices had a twelfth bracket, “5771 [2011]”. The Hebrew has that year too, without a bracket, so it was no
+   addition, and the English now has “5771, 2011”.
+3. The audit page had eight such brackets in its translations of the introduction, as in “Ecclesiastes 5:17 [linked to
+   4:7]”. They are gray too.
+
+The results page, https://claude.ai/artifact/5bhUnW8s3zhvBa2HshQedS, which is private to Ben, shows the passages whole.
+Its findings, in short:
+
+1. **“Soft” did not fit.** At six of the 21 places the letter is ל, ש, נ or ק, which does not have a hard sound and a
+   soft one. At Genesis 26:15 the doc-note itself says what the term means: that there is no דגש in the letter ל.
+2. **The square brackets of the doc-notes.** Of the 204 additions, 109 translate quoted words, such as those of a
+   Masoretic note, 25 say which versions of WLC a doc-note is about, 14 begin with “that is”, and 56 are other words. Of
+   the Hebrew's own 159 pairs, the English has 154. Four, at Numbers 10:35 and 22:17, only fill in the letters of a
+   word, as in בוא[ו]. The fifth is in a doc-note on a seder, before Numbers 18:25, that our pages leave out.
+   [square-and-round-brackets-in-doc-notes.md](square-and-round-brackets-in-doc-notes.md) says what the 159 are for.
+3. **Curly brackets are almost only in the Bible's text.** With his answer to 87-3, Ben asked whether they are used, “in
+   case we need some other kind of bracketing in the future”. They stand around the letter that names a parashah break:
+   the text of MAM-with-doc has {פ} 1,571 times and {ס} 1,982 times. One doc-note has a pair, at Deuteronomy 20:1. It
+   quotes {ס}, the sign with which Dotan's edition, *BHL*, marks a doubtful seder, and our pages leave that doc-note
+   out too. The introduction quotes the same sign in a footnote of chapter 3. It also has the sign of a parashah break
+   once in chapter 2 and twice in chapter 3. Its samples of wikitext have curly brackets as well.
 
 ## A quotation of *Meʾorot Natan* names its siglum
 
