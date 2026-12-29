@@ -38,6 +38,12 @@ a linked worktree uses its home clone's interpreter by absolute path with this s
    `--atom`.
 4. **It needs nothing beyond MAM-basics' tracked data**: no `REPOS_ROOT`, no network, no sibling
    clone. Codex runs it the same way.
+5. **For text about a doc-note, add `--doc-note`.** The command then prints only the two forms that
+   Ben chose for GitHub issues on 2026-12-29, `Psalms 73:1: [mwd](…)` and
+   `Psalms 73:1: [mwd](…) [ws](…)`. The `mwd` link opens where the verse and its doc-notes both
+   show, which for long doc-notes is another page than the `MwD` link's, and the `ws` link opens
+   the chapter at the verse. The `github-issues` skill, in `references/reading-and-writing.md`,
+   “The link for a doc-note”, says when to give `ws`.
 
 `--help` is the full statement, including the versification caveat below.
 
@@ -61,7 +67,7 @@ One markdown link per line, in this order:
 | Label | What it is |
 | --- | --- |
 | `mgketer` | mgketer.org's page for the **chapter** |
-| `MwD` | the verse in MAM-with-doc |
+| `MwD` | the verse in MAM-with-doc, on its book's page, where a long doc-note is only a link to another page |
 | `MAM-ws` | MAM on Hebrew Wikisource, the **chapter's** page |
 | `tica` | the verse at masoretica.org, in the Aleppo Codex |
 | `MM` | the verse at mechon-mamre.org |
@@ -228,7 +234,8 @@ All under the selected MAM-basics checkout. Change a link there, never in this s
 
 1. `py/main_verse_links.py` — the command.
 2. `py/mb_cmn/verse_external_links.py` — the mgketer, MwD, MAM-ws, tica and MM builders for all
-   39 books. It is the shared module `MAM-private/doc/PLAN-share-verse-link-builders.md` designs,
+   39 books, and `doc_note_links`, which builds the `mwd` and `ws` links of `--doc-note`. It is
+   the shared module `MAM-private/doc/PLAN-share-verse-link-builders.md` designs,
    written 2026-09-10 with this command as its only consumer; the plan's other stages are
    paused, so the mgketer diff cards still build their own copies of those links.
 3. `py/hkq_cmn/uxlc_external_links.py` for tanach.us and `py/hkq_cmn/uxlc_manuscript_page.py` for
