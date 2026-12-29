@@ -2511,6 +2511,52 @@ infrastructure has changed enough to make them misleading examples:
 | The index of the Leningrad Codex | [3101880 → 3111261](https://he.wikisource.org/w/index.php?title=%D7%95%D7%99%D7%A7%D7%99%D7%98%D7%A7%D7%A1%D7%98%3A%D7%9E%D7%91%D7%95%D7%90%20%D7%9C%D7%9E%D7%A7%D7%A8%D7%90%20%D7%A2%D7%9C%20%D7%A4%D7%99%20%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94%2F%D7%9E%D7%A4%D7%AA%D7%97%20%D7%9C%D7%9B%D7%AA%D7%99%22%D7%9C&diff=3111261&oldid=3101880) | 304,110 → 304,117 | `intro-index-leningrad-link-to-the-twelve.json` | `20261228-152059-039706-0500` | `20261228-151700-373850-0500` |
 | The page on WLC | [3092678 → 3111262](https://he.wikisource.org/w/index.php?title=%D7%95%D7%99%D7%A7%D7%99%D7%98%D7%A7%D7%A1%D7%98%3A%D7%9E%D7%91%D7%95%D7%90%20%D7%9C%D7%9E%D7%A7%D7%A8%D7%90%20%D7%A2%D7%9C%20%D7%A4%D7%99%20%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94%2F%D7%9E%D7%99%D7%93%D7%A2%20%D7%98%D7%9B%D7%A0%D7%99%20%D7%A2%D7%9C%20%D7%94%D7%A7%D7%9C%D7%93%D7%AA%20%D7%95%D7%A1%D7%98%D7%9E%D7%99%D7%A0%D7%A1%D7%98%D7%A8&diff=3111262&oldid=3092678) | 128,665, as before | `intro-westminster-typing-second-list.json` | `20261228-152124-098368-0500` | `20261228-151705-734496-0500` |
 
+## 2026-12-29 — The doc-note on Leviticus 26:35, corrected again after a later save undid the correction
+
+- **Purpose:** Correct נשראה to נראה in the second doc-part of the doc-note on Leviticus 26:35, item 31 of
+  [MAM-basics issue 428](https://github.com/bdenckla/MAM-basics/issues/428). The bot first corrected it on
+  2026-12-28, as the entry “Slips in the doc-notes on the Torah and the Prophets” records, and the next save of
+  the page undid the correction.
+- **How it was undone:** that save, revision 3111337, is Avi Kadish's, at 10:47 PM New York time on 2026-12-28, for
+  26:28 and [MAM-basics issue 423](https://github.com/bdenckla/MAM-basics/issues/423). Its text is exactly Avi's
+  version of that morning, revision 3111151, with the change at 26:28. The sizes in the page's history, which Ben
+  copied from the site, agree with that to the byte. So that save was most likely made on top of the older version.
+  Avi has not been asked.
+- **Why the wiki did not stop it:** an edit form records the page's latest revision, and a save is merged, or
+  stopped as an edit conflict, only if the page has a newer one by then. When an older revision is opened for
+  editing, the form records the latest revision all the same, so a save from it counts as up to date, and undoes
+  every change made since. The only precaution is a warning above the text. The source is MediaWiki's code at version
+  1.48.0-wmf.9, which the site ran on 2026-12-29: `initialiseForm` in `includes/EditPage/EditPage.php`, and
+  `hasConflict` in `includes/PageEdit/PageEdit.php`. A form left open since the morning's version was the latest would
+  have kept the correction: the wiki merges changes to different lines, and a replay of this case with its merge
+  program did so.
+- **No other correction of the bot's was undone:** on 2026-12-29, before this run, the edit files in
+  `in/mam-ws-bot-edits/` were compared with the live pages. Of 182 edits to chapter pages, the old text was back
+  only here. It was back at none of the 1,091 edits to the introduction's pages, nor of the 23 to the index pages
+  of the Torah, the Prophets and the Writings and to one template's page. Miqra Mevoar's pages were not compared.
+- **Authorization:** on 2026-12-29 Ben had the doc-note, the evidence and the edit summary before him on a decision
+  page, https://claude.ai/artifact/Hab5XW618vz3LAagx8FCf1. Decision 86-2 asked whether to ask Avi first if the
+  correction had been undone on purpose, and the page recommended asking. Ben answered “86-2C”: by option C the bot
+  corrects the slip again at once, without asking, and the save is taken for an accident. A Claude Code session wrote
+  the edit file and ran it that day.
+- **Safety rule:** `old` occurs exactly once in the live chapter. The chapter was downloaded into a scratch copy of
+  the repository shortly before the runs, and was still revision 3111337. The `--no-save` dry run listed exactly this
+  chapter, and its page equalled the live one with the correction applied, code point for code point. So did the
+  saving run's page, and the live page, downloaded again after the save. That page keeps Avi's change at 26:28.
+- **No post-run download:** the run had `--no-post-download`, since a refresh was not part of the task. The mirror
+  has had the slip since before the first correction. So what the entry of 2026-12-28 says of the next refresh, of
+  the English and of near-Aleppo still holds.
+- **One-shot:** confirmed 2026-12-29, immediately after the save: a `--no-save` re-run raised
+  "Expected 1 occurrence".
+- **Edit level:** Raw page text string replacement, chapter-targeted.
+- **Runs:** the save was at 6:18 PM New York time. The edit file is in `in/mam-ws-bot-edits/`, with its
+  `.chapters.json` selector. The run artifacts are in the clone `GitRepos/MAM-basics`, under
+  `.novc/mam-ws-bot-real-runs/`. The one-shot re-run raised before it wrote any.
+
+| Chapter | Revision | Edit file | Saving run | Dry run |
+|---|---|---|---|---|
+| Leviticus 26 | [3111337 → 3111497](https://he.wikisource.org/w/index.php?title=%D7%95%D7%99%D7%A7%D7%A8%D7%90%20%D7%9B%D7%95%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111497&oldid=3111337) | `issue-428-item-31-leviticus-26-35-again.json` | `20261229-181826-097270-0500` | `20261229-181749-884512-0500` |
+
 ## How to look up the original code
 
 All old versions live in the predecessor repo, `bdenckla/trope`. No forest keeps a clone of it

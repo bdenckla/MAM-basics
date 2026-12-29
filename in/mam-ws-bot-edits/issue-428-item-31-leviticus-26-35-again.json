@@ -1,0 +1,14 @@
+{
+  "summary": "Correct again a small slip in the doc-note on Leviticus 26:35, item 31 in https://github.com/bdenckla/MAM-basics/issues/428, as Dovi agreed",
+  "edit-kind": "explicit-replacement",
+  "edits": {
+    "Levit": [
+      {
+        "ch": "כו",
+        "old": "אך לא נשראה",
+        "new": "אך לא נראה",
+        "comment": "Leviticus 26:35: issue 428, item 31; doc-part 2 of the doc-note; corrected on 2026-12-28 and undone by a later save"
+      }
+    ]
+  }
+}
