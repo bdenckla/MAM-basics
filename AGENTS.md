@@ -68,6 +68,10 @@ MAM-private may contain useful information about various online Bibles, useful e
 the need to consult their sites live. Before proposing a fetch from such a site, look there
 first.
 
+When you track down a manuscript, book or text that MAM's Introduction or a doc-note cites, start
+from MAM-private's `doc/reference-sources.md`, the one list of what we can open and where. Add a
+source there when you find one.
+
 A folder here may have a private companion in MAM-private, at `shadow/` followed by the
 folder's path here; MAM-private's `AGENTS.md` gives the convention.
 

@@ -1,5 +1,9 @@
 # Sources and corpora
 
+Where to open a source, such as a manuscript's photographs, a printed edition or an article, is in
+MAM-private's `doc/reference-sources.md`, the one list of what Ben's repositories, his scans and the
+open sites hold. This reference says how to use the sources.
+
 ## The corpora, and which one a claim takes
 
 | | What it is |

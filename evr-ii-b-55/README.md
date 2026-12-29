@@ -502,9 +502,10 @@ image-list session matched the findings sub-agent's quoted words to MAM's atoms 
 
 No NLI download is needed to fill the gap in the download. Ben reports that the other zip in
 Avi's pCloud directory has the rest of the images, but its filename and location within that
-directory have not been recorded and the zip has not been examined. There is no need to locate it
-until the images are wanted. The provenance record gives the measured facts about the download
-in detail.
+directory have not been recorded and the zip has not been examined. MAM-private's
+`doc/reference-sources.md` keeps what we know of the directory, its link included when we have it.
+There is no need to locate the zip until the images are wanted. The provenance record gives the
+measured facts about the download in detail.
 
 For completeness, the NLI access facts found in 2026 remain:
 
