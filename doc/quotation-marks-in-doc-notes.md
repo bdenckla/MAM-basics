@@ -5,9 +5,10 @@ State: live
 Written by Claude (Opus 5.6) on 2026-12-29. That day Ben asked about “the use of double quotes vs angle brackets
 in MAM Intro and doc-notes”: whether it is random or follows a pattern, whether he has an old issue about it,
 and where the curly quotes in the English come from. This record keeps the findings and their sources. Its
-counts are of MAM's Hebrew at MAM-basics commit `d2b59cdd9`, which has the copy of Wikisource of 2026-12-21. The
-corrections that Ben's bot made on Wikisource from then to 2026-12-28 changed none of the pairs that break the
-pattern.
+counts are of MAM's Hebrew at MAM-basics commit `d2b59cdd9`, which has the copy of the doc-notes of 2026-12-21
+and the copy of the Introduction of 2026-12-28. As far as is known, the pairs that break the pattern are all
+still on Wikisource: they were not changed by the corrections that Ben's bot made in the doc-notes between those
+two days, or by the four that Avi Kadish, MAM's editor, made by hand for #428.
 
 Two pages, private to Ben, show the doc-parts whole, in Hebrew and in English: the results,
 https://claude.ai/artifact/KEZX1pXsJuL6NkmYxGsA5g, and the decisions,
@@ -17,14 +18,15 @@ https://claude.ai/artifact/VNb97PnJZxL1ZzuNE2NrU2. What the angle brackets enclo
 ## In brief
 
 1. **The use is not random.** In the doc-notes, angle brackets enclose what a source has, and double quotes
-   enclose what MAM itself names. Of the 993 pairs, 76 break this pattern. It is inferred from the counts: no
-   place was found where MAM explains its marks.
+   enclose what MAM itself names. Of the 993 pairs, 76 break this pattern. It is inferred from the counts. No
+   explanation of the marks was found in the Introduction, or on Wikisource's page about the template of the
+   doc-notes.
 2. **Double quotes are the majority.** The doc-notes have 596 pairs of them and 397 pairs of angle brackets. The
-   Introduction has 1,926 and 44.
+   Introduction has about 1,950 and 44.
 3. **In the English doc-notes the use looks random,** because the English leaves out most of the double quotes
    around a word that MAM names.
-4. **The curly quotes are the English edition's own.** MAM has typed, straight double quotes, apart from twelve
-   curly ones that look like accidents.
+4. **The curly quotes are the English edition's own.** MAM's doc-notes have typed, straight double quotes, apart
+   from twelve curly ones that look like accidents.
 5. **What to do about the two marks is not decided.** It is question 92-1 on the decision page, and it was open
    on 2026-12-29.
 
@@ -56,7 +58,9 @@ stand inside angle brackets. The sort of the angle brackets is the one behind
 the total of the double quotes against `MAM-doc-notes-en/`, and went through 208 of the pairs again. All of the
 sorting is Claude's judgment, and some pairs could be sorted either way.
 
-The counts leave out ten pairs of true guillemets, ‹ and ›. They all enclose what a source has.
+The counts leave out ten pairs of true guillemets, ‹ and ›, in six verses. They all enclose what a source has.
+The two pairs of double guillemets, « and », at 2 Kings 4:7 and Proverbs 6:24, are not quotation marks: each
+encloses an alef that only carries a vowel.
 
 ## Where the pattern is strong, and where it is weak
 
@@ -119,7 +123,7 @@ The rule keeps the marks of 15 more pairs that may seem to break the pattern:
 
 | The mark | Pairs in the doc-notes | Verses | Pairs in the Introduction |
 |---|---:|---:|---:|
-| Angle brackets everywhere | 596 | 364 | up to 1,926 |
+| Angle brackets everywhere | 596 | 364 | up to about 1,950 |
 | Double quotes everywhere | 397, and the ten pairs of true guillemets | 311 | 44 |
 
 With double quotes everywhere, 58 of the 397 pairs would have a double quote or gershayim inside them, so it
@@ -133,46 +137,80 @@ places that were compared, 30 have quotation marks in the English. But the Engli
 brackets, and little is left to show what the double quotes are usually for.
 
 The curly quotes come from a rule in `MAM-doc-notes-en/README.md`, “Use curly quotes and apostrophes”. A Claude
-session wrote it with the first entries, on 2026-12-23 (commit `b6c83f760`). No decision of Ben's behind it was
-found.
+session wrote it with the first entries, on 2026-12-23 (commit `b6c83f760`), when the file was
+`in/doc-notes-en/README.md`. It matches the house style of the site's authored pages, which is older. The
+docstring of `py/author_misc/review_of_hebrew_worlds_phonetic_bible.py` has called curly quotes house style
+since 2026-08-31. A plan for the near-Aleppo study of qere without ketiv, which Codex carried out at Ben's
+request on 2026-10-12, names translations too: “Authored English prose and translations use curly quotes and
+apostrophes; faithful Hebrew note text is unchanged.” It is in
+[near-aleppo-doc-edit-status.md](near-aleppo-doc-edit-status.md), under “Batch the qere-without-ketiv
+presentation edits — 2026-10-12”.
 
 ## The Introduction
 
 The Introduction is running prose, and its double quotes do every job. All 44 pairs of angle brackets there
-enclose what a source has, and 33 of them stand right after an equals sign. Only in its lists of what sources
-have does the pattern give a clear answer about the double quotes. Four pairs stand in such lists: two for
-Psalms 17:14, in chapter 2, and one each for Isaiah 17:9 and 27:5, in chapter 5. The other double quotes there
-were not sorted.
+enclose what a source has, and 33 of them stand right after an equals sign. But what a source has also stands in
+double quotes there, as the Masoretic notes on Ruth 3:5 and 3:17 do in chapter 5. Only in its lists of what
+sources have does the pattern give a clear answer about the double quotes. Four pairs, all around pointed words,
+stand in such lists: two for Psalms 17:14, in chapter 2, and one each for Isaiah 17:9 and 27:5, in chapter 5.
+The other double quotes there were not sorted. They were paired by rule, not one by one, so their count is only
+about right.
 
 ## Slips in these marks
 
-These were found on the way:
+These 20 were found on the way. A pair counts once, and so does a mark that stands alone:
 
-1. At Isaiah 44:8, a quotation in double quotes has no closing mark.
-2. Twelve double quotes in the doc-notes are curly. Two are the pair around על at Numbers 31:16. The other ten
-   stand for gershayim in abbreviations, at Leviticus 24:10 and 27:33, Numbers 27:5, Deuteronomy 10:1 and
-   16:3 (two) and 1 Chronicles 5:41, 8:6 and 17:20 (two).
-3. Two places in the Introduction have one double quote too many: in chapter 2, after טעם המרכא בתיבה, and in
-   the index to the Leningrad Codex, after בנות ציון.
+1. **Curly quotes in the doc-notes, 11:** the pair around על at Numbers 31:16, and ten that stand for gershayim
+   in abbreviations, at Leviticus 24:10 and 27:33, Numbers 27:5, Deuteronomy 10:1 and 16:3 (two) and
+   1 Chronicles 5:41, 8:6 and 17:20 (two).
+2. **Curly quotes in chapter 3 of the Introduction, two:** they stand for gershayim in the names of two letters,
+   שי”ן at Leviticus 24:10 and וי”ו at Deuteronomy 10:1.
+3. **Low and high curly quotes, „ and ”, three pairs:** they are in passages of the Introduction on the frozen
+   Google Sheet, around גרסאות קודמות in the appendices, and around מקרא על פי המסורה and שינויים changes in the
+   guide to the data sheet.
+4. **No closing mark, two:** at Isaiah 44:8, the quotation that begins כיון שהטפחא, and in chapter 2 of the
+   Introduction, in a footnote, the one that begins ויש כתבי־יד, בייחוד אלו. The mark at the end of that
+   footnote's quotation closes another one inside it.
+5. **One double quote too many, two:** in chapter 2 of the Introduction, after טעם המרכא בתיבה, and in the index
+   to the Leningrad Codex, after בנות ציון.
+
+Other slips of these sorts are not in that list, because issues have them:
+
+- #413, open on 2026-12-29: in chapter 2 of the Introduction, a closing mark is missing after תיקון קוראים.
+- #430, open on 2026-12-29: at Psalms 30:4 and Job 19:2, a quotation has no closing mark.
+- #428, closed on 2026-12-28: a double quote too many at Genesis 35:22 and Exodus 9:23, and a closing one
+  missing at Leviticus 25:10. All three are corrected on Wikisource, but the copy of 2026-12-21 still has them.
 
 ## Earlier issues, and Ben's words
 
 - trope#182, “angle brackets used inconsistently in doc-notes”, of 2022-05-26, was open on 2026-12-29. So was
   trope#212, “standardize quotation and abbreviation marks”, of 2023-03-14. Both are Ben's, in a private
   repository. Whether to close them is question 92-2 on the decision page.
+- trope#212 asks for one mark for quotations and one for abbreviations, both in the doc-notes and on the pages
+  that show them, such as MAM-with-doc. One part of it is done: since 2026-12-29 those pages have true gershayim
+  in abbreviations, by Ben's decision 89-2 ([geresh-typed-as-apostrophe.md](geresh-typed-as-apostrophe.md)).
+  What they should show for the angle brackets is question 90-2, on the decision page that
+  [angle-brackets-in-doc-notes.md](angle-brackets-in-doc-notes.md) names. It was open on 2026-12-29.
 - trope#487, “Standardize use of <> in נוסח templates”, of 2026-02-27, was closed as not planned in March 2026.
-  It is about pointed words after an equals sign that have no marks at all.
+  It is about pointed words after an equals sign, some with angle brackets and most with none, and asks whether
+  to take the marks away or to add them. It does not mention double quotes.
+- trope#100, of 2021-12-10 and now closed, is about another matter, but Ben adds there that true angle quotation
+  marks should some day replace the typed ones everywhere.
 - #432, of 2026-12-29, asks whether to replace typed characters, such as < for ‹, with the real ones now and
   then.
+- #256 and #257, both open on 2026-12-29, ask how much the English of the doc-notes should use guillemets.
+- A search of all the issues of Ben's repositories, the retired ones included, found nothing else on the choice
+  between the two marks.
 - In MAM's change log, on 2021-11-25, Ben gave the reason why he had put a typed double quote in place of a
   curly one at Proverbs 8:34: “Even though ASCII dbl. quot. is ugly, it is easy to enter and is our standard.”
   (`in/mam-go-changes-tab/changes.csv`).
 
 ## What is not known
 
-- Whether Avi Kadish, MAM's editor, meant the pattern.
-- Who typed which mark. The page histories on Wikisource may show it, but its robots.txt does not let programs
-  open them, so they were not consulted.
+- Whether Avi Kadish meant the pattern.
+- Who typed which mark, apart from a few that Ben typed: in December 2021 the true guillemets in three of the
+  six verses, and in March 2025 the angle brackets at Psalms 66:7 (trope#465). The page histories on Wikisource
+  may show the rest, but its robots.txt does not let programs open them, so they were not consulted.
 
 ## The places of the double quotes
 
