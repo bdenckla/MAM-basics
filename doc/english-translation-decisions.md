@@ -61,7 +61,7 @@ in Hebrew:
 - The letters and abbreviations, such as א, ל and מג״ה, stay in Hebrew with their hovers.
 - The whole words, such as דפוסים, קורן and ברויאר, become "the printed tradition", Koren and Breuer.
   They are part of the note's sentence and take prefixes such as ב and ו.
-- For example, a note that says `=ל ובדפוסים` becomes "MAM = ל and the printed tradition".
+- For example, a note that says `=ל ובדפוסים` becomes "MAM has the same as ל and the printed tradition".
 
 So the instruction of 2026-11-18 stands, in the `hebrew-prose` skill's `references/terminology.md`,
 "MAM's דפוסים is "the printed tradition"". The choice not taken, 7B, kept every siglum in Hebrew.
@@ -72,6 +72,45 @@ So the instruction of 2026-11-18 stands, in the `hebrew-prose` skill's `referenc
 - The Hebrew hovers are new work. On 2026-12-22 the doc-notes on MAM-with-doc's pages give sigla no
   hover.
 - On paper and Kindle, the printed list covers the sigla too.
+
+## Words stand between a siglum and its Hebrew
+
+In the Hebrew, a siglum and the word that it has often have only a sign between them, as in `ל=X`. In an
+English line the sign shows no direction, so the order of the Hebrew on its two sides is challenging to follow.
+Ben, 2026-12-28:
+
+> I'm noticing that many (though perhaps not all) cases stem from the following problem: Hebrew of different sorts, e.g. a sigil, a word (or worse, a phase) of pointed Hebrew, a word like מקף, are separated by only punctuation from each other. E.g. typically a sigil (or comma-separated sigil list) is only separated from a span of pointed Hebrew by an equals sign. And this punctuation has neutral direction (maybe not always literally neutral in terms of BiDi but in terms of reader perception).
+>
+> So what if we tried to avoid such situations by, for example, always using "has" or "have" or "has the same as" instead of equals. Phases like "(מקף)" could be expanded to "(with a מקף)" or similar.
+
+This is a choice of notation, and the signs that the English had until then were a choice too. Ben said of them
+that day, “it is certainly not a bug”, and of the situation, “it is challenging”.
+
+A session tried his idea on both translations, and asked four questions on a decision page, each with a
+recommendation. Ben answered all of them at 19:44 New York time. His whole message:
+
+> I concur with all of your recommendations.
+
+| Number | Question | Answer | Choices not taken |
+|---|---|---|---|
+| 83-1 | In the introduction's English, should a word or an equals sign join a siglum to its Hebrew? | **D.** A word, as in “ל has …”. Words also stand in place of a slash or a bracket between two sources, and open a bare remark, as in “(with a מקף)” | The equals sign stays. A: a siglum and its Hebrew are two pieces, as they were. B: they are one right-to-left piece. C: everything between two English words is one such piece |
+| 83-2 | And in the English doc-notes, a word or an equals sign? | **D.** A word, as in “ל has …” and “MAM has the same as ל”. This changes 347-2 of the doc-notes' plan | The equals sign stays, as in A or B of 83-1 |
+| 83-3 | May two skills take two texts on this? | **A.** Yes, both. A page copies a translation's line with its markup, says `decision-pages`. An English word stands between two pieces of Hebrew of different sorts, and what is one item is one right-to-left piece, says `references/rendered-prose.md` of `hebrew-prose` | B, only the first text; C, neither |
+| 83-4 | Should the 30 Hebrew words, quotations and sigla that are out of order inside be put right? | **A.** Yes, all 30 | B, no |
+
+So the policy is:
+
+1. **An English word stands between a siglum and its Hebrew,** and between any other two pieces of Hebrew of
+   different sorts where a word improves the English. Each translation's README has its wordings, under “Words for
+   the notation”: `MAM-doc-notes-en/README.md` and `in/mam-intro-edition/README.md`.
+2. **The signs ? and ! stay** beside their siglum, each with a hover, and so does the introduction's asterisk.
+3. **Each lemma stays where it is.** At 1,378 places a doc-note's lemma stands right beside a siglum, and only its
+   color and size part the two.
+4. **What is one item is one right-to-left piece,** such as a quotation of several words, a word with a plus sign
+   in it, or a siglum with its brackets.
+
+Both translations were brought to this policy the same day, and so were the renderings of single doc-notes that
+“The English of single doc-notes”, below, lists.
 
 ## WLC and UXLC for המקליד and הקלדה
 
@@ -219,11 +258,14 @@ them. Each was compared with it once, the last of them on 2026-12-25, and agrees
 4. the doc-notes' panels of `doc/intro-doc-audit/human-review.json`, and the translated quotations
    of four records of `doc/intro-doc-audit/adjudications.json`.
 
-Two choices in them were session 341's. Ben approved the first on 2026-12-22, as decision 347-2 of the
-doc-notes' plan. He has not ruled on the second:
+On 2026-12-28 the third and the fourth were brought to the words of decision 83-2, above. The first and the
+second had words there already.
 
-1. The English keeps the notes' notation. “X = Y” says that source X has Y, the signs ? and ! stay
-   beside their siglum, each with a hover, and a note that opens with “=” opens with “MAM =”.
+Two choices in them were session 341's. Ben approved the first on 2026-12-22, as decision 347-2 of the
+doc-notes' plan, and changed it on 2026-12-28, with decision 83-2. He has not ruled on the second:
+
+1. The English kept the notes' notation. “X = Y” said that source X has Y, and a note that opens with “=” opened
+   with “MAM =”. Now words say both. The signs ? and ! stay beside their siglum, each with a hover.
 2. The policy covers a translation of a note, and a summary that its page calls one. A page's own
    prose that reports what a note says is not a translation, and keeps its terms in transliteration
    and its sources' names in English, as `in/stress-helpers/koren.json` does.

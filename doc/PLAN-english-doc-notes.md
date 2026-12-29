@@ -65,9 +65,10 @@ them at 22:23 New York time. His whole message:
 | 347-6 | What are the edition's address and name? | **6A.** `MAM-with-engdoc`, titled "MAM with English doc-notes" | 6B, another address or title, such as `MAM-with-doc-en` |
 | 347-7 | May the work start? | **7A.** Yes, with the tools and Ruth | 7B, not yet |
 
-Two of these changed on 2026-12-25: 54-4, below, departs from 347-3, and 54-2 replaces 347-5.
+Three of these have changed. On 2026-12-25, 54-4, below, departed from 347-3, and 54-2 replaced 347-5. On
+2026-12-28, 83-2 put words in place of the equals sign that 347-2 had kept.
 
-347-2 settles the first of the two choices of session 341's that
+347-2 settled the first of the two choices of session 341's that
 [english-translation-decisions.md](english-translation-decisions.md) lists. The second one, on a page's
 own prose that reports what a note says, does not affect this plan.
 
@@ -148,6 +149,27 @@ That evening the page had two more questions, each with a recommendation. Ben an
 “What the doc-notes say about WLC”, below, says what became of the 14 verses. Question 63-7, whether to fetch
 public copies of older versions of WLC, fell away when the versions themselves came.
 
+## Decisions of 2026-12-28
+
+In an English line a siglum and its Hebrew, with only an equals sign between them, are challenging to follow. Ben
+suggested words in place of the sign that day, and [english-translation-decisions.md](english-translation-decisions.md),
+“Words stand between a siglum and its Hebrew”, has his words, the policy that came of them, and the four questions
+that a session then asked, each with a recommendation. Ben answered all of them at 19:44 New York time. His whole
+message:
+
+> I concur with all of your recommendations.
+
+Two of the four are about the doc-notes:
+
+| Number | Question | Answer | Choices not taken |
+|---|---|---|---|
+| 83-2 | Should a word or an equals sign join a siglum to its Hebrew? | **D.** A word, as in “ל has …” and “MAM has the same as ל”. A bare remark gets “with”, as in “(with a געיה)”. The signs ? and ! stay, and each lemma stays where it is. This changes 347-2 | A, the equals sign stays, with a siglum and its Hebrew as two pieces, as they were; B, the sign stays, and the two are one right-to-left piece |
+| 83-4 | Should the Hebrew words, quotations and sigla that are out of order inside be put right? | **A.** Yes, all 30, of which 19 are in the doc-notes | B, no |
+
+The same day a session put the words into 5,888 of the 7,145 entries that the data has. “Words for the notation”,
+in `MAM-doc-notes-en/README.md`, says what they are. Six sub-agents then proofread one example of each shape of
+wording against its Hebrew, and each finding was applied to all the entries that have the shape.
+
 ## The work, measured
 
 These are dated figures, measured on 2026-12-22 at commit `b87b303b`, by rendering every book as
@@ -217,7 +239,7 @@ one item for each of that file's books in its order. Each item has:
 An entry of the first verse of Ruth that has a doc-note looks like this:
 
 ```json
-{"cv": "1:2", "he": "א=געיה ימנית (!) אבל במג״ה בשמאל", "en": "{א} = a $gaya on the right ({!}), but in {מג״ה} on the left"}
+{"cv": "1:2", "he": "א=געיה ימנית (!) אבל במג״ה בשמאל", "en": "{א} has a $gaya on the right ({!}), but in {מג״ה} it is on the left"}
 ```
 
 - `cv` is the chapter and verse as MAM numbers them.
@@ -262,9 +284,9 @@ for sigla and signs, `{h:…}` for other unpointed Hebrew, `{q:…}` for a quota
 in it, a bare pointed word, and `''…''` for italics. Phase 1 adds links, bold, and large and small
 letters.
 
-The English keeps the notes' notation (347-2): `X = Y` says that source X has Y, the signs ? and !
-stay beside their siglum with a hover each, and a doc-part that opens with an equals sign opens with
-"MAM = ".
+Words stand for the notes' equals sign (83-2). `X=Y` says that source X has Y, so the English is
+`X has Y`, and a doc-part that opens with an equals sign opens with "MAM has the same as ". The signs
+? and ! stay beside their siglum with a hover each.
 
 `MAM-doc-notes-en/README.md` documents the format, the constructs, and the settled English of
 whatever recurs. It starts from what the introduction and the existing English of single doc-notes
@@ -291,7 +313,7 @@ What a session knows only from memory goes in as a question.
 2. Each siglum with its signs, and each quoted Hebrew word, is in the Hebrew. `doc_note_english.py`
    checks this now.
 3. New: each siglum with its signs, and each pointed word of the Hebrew, is in the English, as many
-   times. This finds what a draft left out.
+   times. This finds what a draft left out. Since 2026-12-28 the English also has no equals sign (83-2).
 4. New: each source that the Hebrew names in a whole word, such as דפוסים, קורן or ברויאר, has its
    English name in the English, from one table of those names.
 5. New: the references to verses agree, compared through `py/mam_intro/verse_refs.py`.
