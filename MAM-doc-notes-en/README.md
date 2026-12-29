@@ -228,7 +228,8 @@ Two pieces of Hebrew can also stand side by side in the middle of a sentence. Pu
 they go together:
 
 - **“as in”** before a pointed word that shows what was said: `the $gaya is on the penultimate syllable, under
-  the {h:י}, as in <…>`;
+  the {h:י}, as in <…>`. If the word shows what the doc-part says is not so, write **“which would be”**: `but not
+  under the letter {h:י} [which would be …]`;
 - **“that is,”** between two forms of one word, such as a typing with a plus sign and the word itself, and
   before what explains a term: `$shuruq {{added|that is, a $qubuts}}`;
 - **“in”** between a mark and the word that has it, and before the sources in a bracket: `with a $qamats in
