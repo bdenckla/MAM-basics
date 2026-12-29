@@ -117,8 +117,8 @@ _KEY = (
     "Hebrew letters and abbreviations such as {א}, {ל} and {מג״ה} are manuscripts and editions."
     " Point at one to see its name.",
     "Technical terms are in Hebrew, such as $gaya. Point at one to see it in Latin letters.",
-    "“{ל} = …” says what the source {ל} has. “MAM = {א}, {ל}” says that MAM has what the"
-    " sources {א} and {ל} have.",
+    "“{ל} has …” says what the source {ל} has. “MAM has the same as {א}, {ל}” says that MAM"
+    " has what the sources {א} and {ל} have. The Hebrew doc-notes have an equals sign for each.",
     "After a source, “{?}” marks a doubt about what it has, and “{!}” marks something"
     " unexpected.",
 )

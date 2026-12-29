@@ -163,7 +163,7 @@ def english(text):
     listed = match["sources"].split(",")
     sources = ", ".join(f"{{{source}}}" for source in listed)
     shown = "none" if listed == ["אין"] else sources
-    return f"$qere = {match['qere']} ({label}: {shown})"
+    return f"The $qere is {match['qere']} ({label}: {shown})"
 
 
 def _prep_log(io_renlog):

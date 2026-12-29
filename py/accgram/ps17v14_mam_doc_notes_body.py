@@ -45,9 +45,10 @@ def body():
                 " (text-variant) documentation notes on this verse, one per chanted word."
                 " Manuscript sigils and the technical names of accents and marks are in"
                 " Hebrew, as in the notes, and hovering over one shows its meaning or its"
-                " transliteration. The implicit subject “MAM” is supplied wherever a note"
-                " begins with “=”. Elsewhere “X = Y” means that source X has Y, where “!”"
-                " beside a source marks surprise and “?” marks doubt. Source: ",
+                " transliteration. The notes have an equals sign where this rendering has"
+                " “has”, and the implicit subject “MAM” is supplied wherever a note begins"
+                " with that sign. Beside a source, “!” marks surprise and “?” marks doubt."
+                " Source: ",
                 link(
                     "MAM-with-doc, Psalms 17:14",
                     accgram_site.href("MAM-with-doc/D1-Psalms.html#c17v14"),

@@ -4,8 +4,9 @@
    transliteration, and no Hebrew stands outside a construct.
 2. Each siglum with its signs, and each other quotation, is in the Hebrew.
 3. Whatever the English must keep is in it as many times as in the Hebrew: each siglum with its
-   signs, each pointed word, each link, and the signs =, ! and ? of the notation.  A doc-part that
-   opens with an equals sign opens with "MAM = ".
+   signs, each pointed word, each link, and the signs ! and ? of the notation.  In place of the
+   notation's equals sign the English has words, so it shows none, and a doc-part that opens with an
+   equals sign opens with "MAM has ".
 4. Each source that the Hebrew names in a whole word has its English name in the English
    (named_sources.py).
 5. The references to verses agree, each abbreviated as the Hebrew abbreviates it.
@@ -74,7 +75,7 @@ def problems_of(entry):
     if "why" in entry and not _WHY_RE.fullmatch(entry["why"]):
         return [f"a why that names no check of 3 to 6: {entry['why']!r}"]
     by_check = {
-        3: _missing_or_added(hebrew, english),
+        3: _missing_or_added(hebrew, english) + _equals_signs(entry["en"]),
         4: _unnamed_sources(hebrew, english),
         5: _references(hebrew, english),
     }
@@ -117,16 +118,26 @@ def _missing_or_added(hebrew, english):
             found.append(f"the English lacks {count} of the {kind} {x!r}")
         for x, count in (in_english - in_hebrew).items():
             found.append(f"the Hebrew lacks {count} of the {kind} {x!r}")
-    if hebrew.startswith("=") and not english.startswith("MAM = "):
-        found.append('the English does not open with "MAM = "')
+    if hebrew.startswith("=") and not english.startswith("MAM has "):
+        found.append('the English does not open with "MAM has "')
     return found
 
 
+def _equals_signs(english):
+    """The problem of an English that shows an equals sign, with its corrections as they show."""
+    shown = _without_addresses(doc_note_english.with_corrections_as_shown(english))
+    return ["the English has an equals sign, not words"] if "=" in shown else []
+
+
 def _signs(text):
-    """The signs of the notation in a text, apart from those of a link's address."""
+    """The signs of doubt and of surprise in a text, apart from those of a link's address."""
+    return re.findall("[!?]", _without_addresses(text))
+
+
+def _without_addresses(text):
     for href in doc_note_english.links(text):
         text = text.replace(href, "")
-    return re.findall("[=!?]", text)
+    return text
 
 
 def _unnamed_sources(hebrew, english):

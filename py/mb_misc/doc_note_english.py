@@ -18,6 +18,8 @@ THE TEXT.  An English text has these constructs, and raises on Hebrew outside th
 * ``{h:ת}`` and ``{h:בנהר פרת}`` are other unpointed Hebrew, one letter or more;
 * a pointed word, or several with spaces or a paseq between them, stands bare.  ``{q:...}`` is
   for a quotation that has something else in it, such as brackets;
+* ``{{rtl|{א}({h:ע,ק})}}`` is one item that has sigla and other Hebrew in it, with only punctuation
+  between them.  It reads from right to left as one piece;
 * ``{big:X}``, ``{small:X}`` and ``{gray:X}`` set letters of a Hebrew word apart, within a bare word
   or within ``{h:...}`` or ``{q:...}``;
 * ``''...''`` is in italics, as the title of a book is, and ``'''...'''`` in bold;
@@ -32,8 +34,9 @@ A term's transliteration in the text raises too, so that no term is left unconve
 "the printed tradition" gets the hover of printed_tradition.py, and "WLC" and "UXLC", the English
 of המקליד and הקלדה, get those of TRANSCRIPTIONS.
 
-THE NOTATION OF THE NOTES.  An equals sign says what a source has.  A note that opens with one
-has MAM itself before it, so its English opens with "MAM = ".
+THE NOTATION OF THE NOTES.  In the Hebrew an equals sign says what a source has, and in the English
+words say it, by Ben's decision 83-2 of 2026-12-28: "{ל} has ...".  A note that opens with an equals
+sign has MAM itself before it, so its English opens with "MAM has ", as in "MAM has the same as {ל}".
 """
 
 import re
@@ -47,6 +50,7 @@ _TERM_RE = r"\$[a-z]\w*"
 _CORRECTED_RE = re.compile(
     r"\{\{corrected\|(?P<text>(?:[^{}|]|\{[^{}|]*\})+)\|(?P<hebrew>[^{}|]+)\|(?P<note>[^{}|]+)\}\}"
 )
+_RTL_RE = re.compile(r"\{\{rtl\|(?P<text>(?:[^{}]|\{[^{}]*\})+)\}\}")
 _LINK_RE = re.compile(r"\[(?P<label>[^\[\]]+)\]\((?P<href>https?://[^\s()]+)\)")
 _BOLD_RE = re.compile(r"'''(?P<text>.+?)'''")
 _ITALICS_RE = re.compile(r"''(?P<text>.+?)''")
@@ -54,8 +58,10 @@ _TOKEN_RE = re.compile(
     "("
     + "|".join(
         [
-            # As _CORRECTED_RE and _LINK_RE, without their groups, which split would return too.
+            # As _CORRECTED_RE, _RTL_RE and _LINK_RE, without their groups, which split would
+            # return too.
             r"\{\{corrected\|(?:[^{}|]|\{[^{}|]*\})+\|[^{}|]+\|[^{}|]+\}\}",
+            r"\{\{rtl\|(?:[^{}]|\{[^{}]*\})+\}\}",
             r"\[[^\[\]]+\]\(https?://[^\s()]+\)",
             r"\{[^{}]*\}",
             _TERM_RE,
@@ -143,6 +149,11 @@ def without_corrections(text, hebrew):
     return _CORRECTED_RE.sub("", text), hebrew
 
 
+def with_corrections_as_shown(text):
+    """The text with each correction as it shows, without the words it corrects and its note."""
+    return _CORRECTED_RE.sub(r"\g<text>", text)
+
+
 def without_constructs(hebrew):
     """The Hebrew of a doc-part as plain text, without its links, its bold and the letters it
     sets apart.  A doc-part's Hebrew has no other construct."""
@@ -170,6 +181,8 @@ def _quoted(piece):
         return quotations(match["text"])
     if _ITALICS_RE.fullmatch(piece):
         return []
+    if match := _RTL_RE.fullmatch(piece):
+        return quotations(match["text"])
     if piece.startswith("{{"):
         raise ValueError(f"a correction among the quotations: {piece!r}")
     if not piece.startswith("{"):
@@ -218,10 +231,11 @@ def hovers(siglum):
 
 
 def _text_inside(piece):
-    """The text inside a correction, a link, bold or italics, which may have constructs of its own,
-    or None for another piece."""
+    """The text inside a correction, a right-to-left item, a link, bold or italics, which may have
+    constructs of its own, or None for another piece."""
     for pattern, group in (
         (_CORRECTED_RE, "text"),
+        (_RTL_RE, "text"),
         (_LINK_RE, "label"),
         (_BOLD_RE, "text"),
         (_ITALICS_RE, "text"),
@@ -240,6 +254,8 @@ def _rendered(piece):
         return [_term(piece)]
     if match := _CORRECTED_RE.fullmatch(piece):
         return [corrected(elements(match["text"]), match["note"])]
+    if match := _RTL_RE.fullmatch(piece):
+        return [mb_html.bdi(elements(match["text"]), {"dir": "rtl"})]
     if match := _LINK_RE.fullmatch(piece):
         return [mb_html.anchor_h(elements(match["label"]), match["href"])]
     if match := _BOLD_RE.fullmatch(piece):

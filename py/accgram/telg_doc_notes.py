@@ -10,8 +10,9 @@ It is the telg analogue of ps17v14-mam-doc-notes.html (the Psalms 17:14 notes).
 
 The English is that of MAM-doc-notes-en/, whose README gives its policy: terms and sigils
 are in unpointed Hebrew with a hover each, the names that are whole words, such as Koren,
-are translated, and a note that opens with "=" opens with "MAM =" here.  The Hebrew of each
-note is shown too, as MAM-with-doc has it.
+are translated, and words stand in place of a note's equals sign, so that a note that opens
+with "=" opens with "MAM has the same as" here.  The Hebrew of each note is shown too, as
+MAM-with-doc has it.
 
 MAM's sigil דפוסים, in the key and in every rendering, is "the printed tradition", as
 the hebrew-prose skill's references/terminology.md says in its section on that sigil.
@@ -164,10 +165,11 @@ def _intro_section() -> tuple[object, ...]:
         ),
         H.para(
             (
-                "Some conventions of the notes, which their English keeps: “X = Y”"
-                " means that source X has Y, and a note that opens with “=” has MAM"
-                " itself before it, so its English opens with “MAM =”. An exclamation"
-                " mark beside a source, as in “X! = Y”, marks what X has as striking or"
+                "Some conventions of the notes: “X = Y” means that source X has Y, and"
+                " a note that opens with “=” has MAM itself before it. Their English"
+                " has words there, “X has Y” and “MAM has the same as Y”. It keeps the"
+                " other signs. An exclamation mark beside a source, as in “X! has Y”,"
+                " marks what X has as striking or"
                 " unexpected (for instance a transcript or edition that departs from"
                 " the codex it otherwise follows); one that ends a clause is the same"
                 " emphasis on the clause. A question mark beside a source marks doubt."
