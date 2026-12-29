@@ -82,8 +82,10 @@ footnote or a doc-part is judged as a whole.
 
 ## Marks that are typed in another way
 
-- **Curly marks.** MAM types six abbreviations with one: עמ’ at Numbers 8:18, ואח”כ at Deuteronomy 16:3, and עמ’,
-  פרופ’, שי”ן and וי”ו in chapter 3 of the Introduction. Our pages have the true marks there too.
+- **Curly marks.** MAM types 15 abbreviations with one: 11 in the doc-notes and four in chapter 3 of the
+  Introduction. The closed list replaces nine of those in the doc-notes, and the two rules take the other six: עמ’ at
+  Numbers 8:18, ואח”כ at Deuteronomy 16:3, and עמ’, פרופ’, שי”ן and וי”ו in chapter 3. So our pages have the true
+  marks in all 15.
 - **Two apostrophes in a row** stay as they are typed, since nearly all are the wiki's signs for italics and bold. One
   pair is neither: at Genesis 43:12, MAM has ג'' in an answer that it quotes from *Meʾorot Natan*.
 
@@ -112,3 +114,13 @@ than the texts, for four reasons:
 **Not judged:** about 230 apostrophes after Hebrew letters on the site's other pages. Most make an English possessive or
 are a program's own quotation marks. Pages that quote MAM's text as it is typed, such as its change log, keep the typed
 double quote as well.
+
+## Two issues on the marks in MAM's own text
+
+- **trope#212,** “standardize quotation and abbreviation marks”, is Ben's, of 2023-03-14, in a private repository, and was
+  open on 2026-12-29. For abbreviations it proposes that the doc-notes' sources have the ASCII double quote alone. It
+  calls the mark that a page shows “a separate and less important question”. It does not name the geresh.
+- **#432,** of 2026-12-29, asks whether to replace typed characters with the real ones now and then.
+
+[quotation-marks-in-doc-notes.md](quotation-marks-in-doc-notes.md) has what is known of MAM's two sorts of quotation
+marks.
