@@ -153,6 +153,20 @@ definition. Elsewhere the introduction needs no change, since its Hebrew says ה
 Westminster transcription”, which names the edition. Its chapter 3 quotes a doc-note's הערת המקליד and
 translates the two words literally, to explain them.
 
+## The Masoretic note quoted at 2 Samuel 8:3 stands without an explanation
+
+Where a doc-note quotes a Masoretic note, the English as a rule puts a translation after it, in square brackets
+and quotation marks. Ben, 2026-12-29, of the one at 2 Samuel 8:3, pasting the opening of the English doc-part:
+
+> spawn a session removing the explanation "is read and not written" in ל-קרי, ק-קרי, ש1-קרי, או״א(97) have “פְּרָֽת קרי ולא כתב” [“is read and not written”]
+
+So the English has the quoted note alone there, since that day. Ben named no other place.
+
+**Not decided yet:** four more doc-notes have an explanation of this kind: “… is written and not read” on 2 Kings
+5:18 and Ruth 3:12, “… is read” on Ruth 3:5, and “… is read and not written” on Ruth 3:17. Chapter 5 of the
+introduction has it too, in its items on Ruth 3:5 and 3:17. Question 91-1, of the same day, asks Ben about all of
+them. They stay as they are until he answers.
+
 ## Abbreviations have true gershayim
 
 Ben, 2026-12-22, in his first input on Chapter 4 of the introduction:

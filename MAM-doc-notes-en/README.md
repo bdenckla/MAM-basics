@@ -288,6 +288,7 @@ first place to look for a word that is not here.
 | `תיבה`, `אות` | word, letter. It is “chanted word” only where “word” would point at the wrong one, as at Ecclesiastes 2:1 and 4:8 |
 | `[אחרי תיקון]`, `[לפני תיקון]` | [after correction], [before correction] |
 | `נקרא ולא נכתב`, `נכתב ולא נקרא` | read and not written, written and not read |
+| `קרי ולא כתב` in the Masoretic note that the doc-note on 2 Samuel 8:3 quotes | kept as it is, with no translation after it (Ben, 2026-12-29) |
 | `יש רווח ניכר ובו עיגול מסורה להערה` | there is a clear space, and in it a Masorah circle for the note |
 | `חסרים ניקוד וטעמים` | there are no points and accents |
 | `ויקרא י,ו (שמיני)` | Leviticus 10:6 (Shemini), the name of the weekly portion |
