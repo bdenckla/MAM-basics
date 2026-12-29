@@ -30,6 +30,17 @@ Ben, 2026-12-20, of a paragraph listing the files, records and lints an option w
 there even a decision I need to make somewhere in that mess, or are you just talking to
 yourself?"
 
+## A line of a translation is copied, not rebuilt
+
+A results or decision page that shows a line of the English edition of MAM's Introduction, or of
+the English doc-notes, copies that line's HTML from the generated page, with its `bdi`, `abbr`,
+`lang` and `dir`, and uses the same font. The page adds no isolation and changes no order of its
+own. If the order of such a line is hard to follow, that is a question about the translation:
+raise it there, and change nothing on the page.
+
+Ben, 2026-12-28, of such a line on a results page: "decision documents should inherit the same
+"smarts" as the translation (wouldn't this be taken directly from the translation?)"
+
 ## Canonical copy
 
 This skill is canonical at `MAM-basics/dot-claude/skills/decision-pages/` and is shared with

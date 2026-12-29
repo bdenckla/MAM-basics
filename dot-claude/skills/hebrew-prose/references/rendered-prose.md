@@ -57,9 +57,8 @@ is a checker error name.
   rendered pages to prose written for Ben** — a bullet or paragraph *beginning* on a Hebrew word
   takes RTL as its base direction and is laid out entirely RTL, English and punctuation and list
   marker with it. Ben, 2026-08-25, of chat bullets that opened that way: *"Your output is hard to
-  read because of BiDi issues."* The fixes and the failed BiDi-control-character detour are in
-  `SKILL.md` §"Rendered prose has extra rules"; this bullet stays the home of the rendered-page
-  half.
+  read because of BiDi issues."* The fixes are in `SKILL.md`, item 8 of its checklist, “Show the
+  Hebrew in Unicode”; this bullet stays the home of the rendered-page half.
 - **Never open a sentence with an abbreviation that cannot be capitalized.** Ben, 2026-08-03, of
   "p. 298's *qadma* fits no configuration either book allows": *"weird to start a sentence with an
   abbreviation like 'p.' since it can't really be capitalized."* Recast so the abbreviation moves
@@ -81,6 +80,20 @@ is a checker error name.
 When adjacent Hebrew spans' order matters, separate them with strong Latin text or appropriate
 HTML isolation. Neutral punctuation alone can join the RTL run. Use isolation for an observed
 ordering problem. Which font a Hebrew run takes is the next section's subject.
+
+Put an English word, not only punctuation, between two pieces of Hebrew of different sorts in an
+English sentence. The sorts are a siglum or a list of sigla, pointed Hebrew, and an unpointed
+word such as מקף. Write “ל has …” rather than “ל = …”, and “(with a מקף)” rather than “(מקף)”.
+The pieces then stand in the order of the English sentence, and nearly always in plain text too.
+Ben, 2026-12-28, of such pieces “separated by only punctuation from each other”: “what if we
+tried to avoid such situations by, for example, always using "has" or "have" or "has the same
+as" instead of equals.”
+
+Isolate as one piece what is one item. A Hebrew word, a quotation of several words, a siglum
+with its brackets, or a ketiv with its qere goes in a single right-to-left isolate, even where a
+hover, a bracket, a plus sign or unpointed words divide it. Pieces isolated one by one stand
+from left to right in an English line, so the item's beginning would land at its left end. The
+items of a list, such as its sigla, keep their English order.
 
 ## Unpointed Hebrew keeps the surrounding font
 
