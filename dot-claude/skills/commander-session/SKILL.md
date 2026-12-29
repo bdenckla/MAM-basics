@@ -123,7 +123,8 @@ meanwhile.
   waits for, such as Ben's answer or another session's push, never a clone, under a name Ben has
   been told, even when nothing about it changed. Ben, 2026-10-31: "when you report state like
   this, please say what's queued." Work waiting on an outside party with no date in view is named
-  when it is queued and again only when it changes.
+  when it is queued and again only when it changes. While the decision page is up to date, the
+  report links it and does not list again what it shows, the queue included (Ben, 2026-12-29).
 - **A prompt for Codex is Ben's once he has it.** The commander names it once, with its
   file, and keeps no queue entry for it: Codex does not report to the commander, so such an
   entry can only go stale. Ben, 2026-12-09, of a Codex prompt still listed after its research

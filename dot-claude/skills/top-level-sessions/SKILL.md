@@ -72,6 +72,7 @@ file name: “how is a cloud session going ot look at local files.”
 
 ## Report
 
-Link the new session as `[its title](#local_<id>)`. Say where it works, at which commit, what its
-brief quotes and what it owns. Say that its reports will appear only in that session, and whether
-this session can now be archived without affecting it.
+Link the new session as `[its title](#local_<id>)`. Say what it will do and which of Ben's words its
+brief quotes. Leave out its checkout and commit, which are bookkeeping by the user-wide section
+“Final messages begin with one H1 report heading”. Say that its reports will appear only in that
+session, and whether this session can now be archived without affecting it.

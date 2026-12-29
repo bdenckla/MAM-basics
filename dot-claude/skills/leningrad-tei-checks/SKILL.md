@@ -66,9 +66,10 @@ screenshot.
 
 ## Reporting to Ben
 
-- Show every text that needs his approval in the transcript itself, in full, and link every local
-  file with a `file:///` link. Ben, 2026-10-31: *"I'm unlikely to look at things you don't give me
-  links to or, even better, show right here in the transcript."*
+- Show every text that needs his approval in full on the decision page, and link every local file
+  with a `file:///` link. Ben, 2026-10-31: *"I'm unlikely to look at things you don't give me links
+  to or, even better, show right here in the transcript."* Since 2026-11-11 such a text goes on the
+  decision page instead, and the chat report does not repeat it.
 - For a page boundary, give beside the crops the transcription's last line of the earlier page and
   first line of the later page, with the index's current break marked, for example by a red ✕.
   Leave out tables of the atoms around the break. Ben, 2026-10-31: *"these tables are almost

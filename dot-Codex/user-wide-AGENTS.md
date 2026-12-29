@@ -371,9 +371,12 @@ Begin every final message with `# Report: <subject>`, with nothing above it, and
 in the turn. Put the direct answer immediately below that heading. The heading names the report's
 subject rather than using a bare `# Report`.
 
-Each report is complete by itself (Ben, 2026-12-26). When news comes after a report, the next
-report gives everything that still holds, with the news worked in, and replaces the earlier one.
-Ben never has to look back for an earlier message or combine two reports.
+Each report is complete together with the task's results page and decision page, where there are
+any (Ben, 2026-12-26). Those pages, not the report, hold the full answer: every report, the first
+included, links them, sums them up very briefly and does not repeat them (Ben, 2026-12-29). Put
+news that comes after a report on the page that it belongs to; the next report says what is new
+and replaces the earlier report. What no page holds is in the report itself. Ben never has to look
+back for an earlier message or combine two reports.
 
 End every final message with one line giving the archive status. If the session is ready, write
 "This session can be archived." If work remains, start with "Keep this session open." and say

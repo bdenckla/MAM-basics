@@ -1,11 +1,12 @@
 ---
 name: decision-pages
-description: Ben's layout rules for a decision page, the page that holds the decisions Ben must make, and for the results page that goes beside it. Use whenever you build or revise a decision page for Ben or decide what goes on one.
+description: Ben's layout rules for a decision page, the page that holds the decisions Ben must make, and for the results page that goes beside it, with what a chat report leaves to those pages. Use whenever you build or revise a decision page or a results page for Ben, decide what goes on one, or write a chat report that links one.
 ---
 
 # Decision pages
 
-The user-wide rule "Questions go on a decision page" governs; this skill adds the page's layout.
+The user-wide rule "Questions go on a decision page" governs; this skill adds the page's layout,
+and what the chat report leaves to the pages.
 
 ## Results go on a results page
 
@@ -19,6 +20,26 @@ should probably be on a "results" page, not a decision page. you are frequently 
 pages as "everything pages", in particular including results as well as decisions on them,
 which I think is a bad idea". He put the rule here rather than in the user-wide body: "I don't
 want this stuff clogging the user-wide file."
+
+## The chat report points to the pages
+
+By the user-wide section "Final messages begin with one H1 report heading", the pages, not the
+report, hold the full answer. A report that goes with a results page or a decision page has only:
+
+1. the direct answer, in a sentence or two, with the results page's link;
+2. each open decision's number and question, with the decision page's link. The options, the
+   recommendation and the reasons stay on the page;
+3. what no page holds, such as the answer to a question that Ben has just asked, or a mistake
+   that the session made;
+4. the archive status.
+
+The other findings, the figures and the sources stay on the results page. A short answer needs no
+page: the report gives it.
+
+Ben, 2026-12-29, of chat reports that repeated their pages: "reports in the chat, whether original
+or additional (later), should reference the decision document and/or results document, only
+summarizing it very briefly, rather than do what you're doing in many cases which is repeat
+almost-wholesale what is already in the decision document and/or result document."
 
 ## An option's consequences are what bears on the choice
 

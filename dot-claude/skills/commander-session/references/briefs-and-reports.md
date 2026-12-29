@@ -82,10 +82,11 @@ section "Task prompts and handoffs" and carries, in this order:
     see, such as the decision page's link and what changed, then what waits on Ben, and ends with
     one line saying whether the session can be archived, and if not, what remains and who must
     act; the first sentence of its `wrap_up` recap, which the sidebar shows, says the same. The
-    user-wide section "Final messages begin with one H1 report heading" says when a session can be
-    archived. The clone the child holds or has released, the push word, push ranges, commit hashes
-    and what it told the commander stay out of the report: the commander gets them by SendMessage,
-    and the child's SendMessage saying it is done releases its clone.
+    user-wide section "Final messages begin with one H1 report heading" says how briefly the report
+    sums up its pages and when a session can be archived. The clone the child holds or has
+    released, the push word, push ranges, commit hashes and what it told the commander stay out of
+    the report: the commander gets them by SendMessage, and the child's SendMessage saying it is
+    done releases its clone.
 
 ## Briefs of particular kinds
 
@@ -229,6 +230,8 @@ section "Task prompts and handoffs" and carries, in this order:
 3. **Every state report lists what is queued,** even when nothing about it changed, under a name
    Ben has been told. Ben, 2026-10-31: "when you report state like this, please say what's queued."
    He had had to ask what a plan named in earlier reports was, and whether a task was queued.
+   Since 2026-12-29 a report does not list again what an up-to-date decision page shows
+   (`SKILL.md`, "Reporting to Ben").
 4. **Work waiting on an outside party with no date in view** is named when it is queued and again
    only when it changes. Ben, 2026-11-04, of a line repeating that a pull request would be posted
    once an outside project's maintainers accepted another: "You don't have to keep telling me this.

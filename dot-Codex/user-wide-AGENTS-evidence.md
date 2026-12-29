@@ -148,7 +148,26 @@ report that is both final and complete either here in the chat or in a decision 
 results document. Don't make me chase upwards in the chat, searching for earlier reports whose
 contents it is my responsibility to synthesize with later reports." He approved the body's
 paragraph on complete reports the same day, as the last of session 64's four decisions: "I concur
-with all 4 of your recommendations."
+with all 4 of your recommendations." That paragraph read:
+
+> Each report is complete by itself (Ben, 2026-12-26). When news comes after a report, the next
+> report gives everything that still holds, with the news worked in, and replaces the earlier one.
+> Ben never has to look back for an earlier message or combine two reports.
+
+Ben tempered that paragraph on 2026-12-29, in a message to a session whose second report had
+answered one question of his and then given its first report again nearly word for word, although
+both reports linked its results page and its decision page: "The recent request, which you are
+following, to always make "the last word" from you complete, i.e. not reference above reports,
+should be tempered with some instruction that there is no need to repeat what already exists in a
+results document or a decision document. Indeed that is true of the original report too, not just
+later modifications. In other words, reports in the chat, whether original or additional (later),
+should reference the decision document and/or results document, only summarizing it very briefly,
+rather than do what you're doing in many cases which is repeat almost-wholesale what is already in
+the decision document and/or result document."
+
+The body says that the pages, "not the report", hold the full answer because the Claude desktop app
+presses the other way. Its instructions to a session, as a session read them that day, call the
+closing message "your answer to the user in full".
 
 Ben, 2026-12-26, to a session that had said it could be archived while its findings about WLC stood
 only on its results page: "where are these recorded? Just buried in this results page? This session
