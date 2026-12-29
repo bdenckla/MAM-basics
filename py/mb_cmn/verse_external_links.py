@@ -13,6 +13,11 @@ Every builder takes a bk39 id (mb_cmn.bib_locales) and serves all 39 books. Two 
 the five land on a chapter page rather than on the verse: mgketer_url and
 wikisource_url take no verse, and a reader finds the verse on the page.
 
+doc_note_links gives two more, for text about a verse's doc-notes, such as an item of
+a GitHub issue. Ben's rule of 2026-12-29 says when to give each: "when a doc-note is at
+issue, always give a "MwD" (MAM with doc) link and only give a "ws" link if editing is
+suggested."
+
 The two book tables at the bottom are the only data here that no other mb_cmn
 table supplies. Both were lifted on 2026-09-10 from the masoretica_name and
 mechon_mamre_code columns of MAM-private's mgketer/py/python_modules/book_metadata.py,
@@ -22,13 +27,17 @@ and "MM" links.
 
 from __future__ import annotations
 
+import functools
+import re
 from dataclasses import dataclass
 from urllib.parse import quote, urlencode
 
 from mb_cmn import bib_locales as tbn
 from mb_cmn import hebrew_verse_numerals as hvn
-from mb_cmn.he_wikisource_url import he_taamim_url
+from mb_cmn import paths
+from mb_cmn.he_wikisource_url import he_page_url, he_taamim_url
 from mb_cmn.mam_bknas_and_std_bknas import he_bk39_name
+from mb_cmn.site_links import site_url
 
 
 @dataclass(frozen=True)
@@ -71,6 +80,25 @@ def verse_links(bk39id: str, chapter: int, verse: int) -> tuple[VerseLink, ...]:
     )
 
 
+def doc_note_links(
+    bk39id: str, chapter: int, verse: int
+) -> tuple[VerseLink, VerseLink]:
+    """The links for text about the verse's doc-notes: mwd always, and ws only for a
+    reader who is asked or invited to edit the page on Wikisource by hand."""
+    return (
+        VerseLink(
+            "mwd",
+            mam_with_doc_notes_url(bk39id, chapter, verse),
+            "This verse and its doc-notes in MAM-with-doc",
+        ),
+        VerseLink(
+            "ws",
+            wikisource_verse_url(bk39id, chapter, verse),
+            "This verse on its chapter's page of MAM on Hebrew Wikisource",
+        ),
+    )
+
+
 def mgketer_url(bk39id: str, chapter: int) -> str:
     """mgketer.org's page for the chapter; it numbers the books as bib_locales does."""
     return f"https://www.mgketer.org/mikra/{tbn.get_bknu(bk39id)}/{chapter}/1/mg/106"
@@ -83,6 +111,39 @@ def mam_with_doc_url(bk39id: str, chapter: int, verse: int) -> str:
     page = quote(f"{osdf}.html")
     return (
         f"https://bdenckla.github.io/MAM-basics/MAM-with-doc/{page}#c{chapter}v{verse}"
+    )
+
+
+def mam_with_doc_notes_url(bk39id: str, chapter: int, verse: int) -> str:
+    """The verse in MAM-with-doc, at the place where its doc-notes show.
+
+    That is mam_with_doc_url's place, unless the verse's doc-notes are long. The book's
+    page has only a link to each long one, and they are on a second page, where each verse
+    has a heading, its text and then its doc-notes. Only the doc-notes have ids there, so
+    the address has the first doc-note's id and, as a text fragment, the heading. A browser
+    goes to the heading, or to the doc-note if it knows no text fragments.
+
+    This reads the book's page, as gh-pages/ has it, and raises if it has no such verse. An
+    address made here is out of date once the verse's doc-notes move to the other page,
+    which they do if they grow long or are cut short.
+    """
+    osdf = tbn.ordered_short_dash_full_39(bk39id)
+    attributes = _mam_with_doc_attributes(osdf)
+    if f'id="c{chapter}v{verse}"' not in attributes:
+        raise ValueError(f"MAM-with-doc has no {bk39id} {chapter}:{verse}")
+    first_note = f"{quote(osdf)}-big-doc.html#c{chapter}v{verse}doc1"
+    if f'href="{first_note}"' not in attributes:
+        return mam_with_doc_url(bk39id, chapter, verse)
+    heading = f"פרק {hvn.INT_TO_STR_DIC[chapter]} פסוק {hvn.INT_TO_STR_DIC[verse]}"
+    return site_url(f"MAM-with-doc/{first_note}:~:text={quote(heading)}")
+
+
+@functools.cache
+def _mam_with_doc_attributes(osdf: str) -> frozenset[str]:
+    """Every id and href on a book's page of MAM-with-doc, as the page has them."""
+    page = paths.gh_pages_dir() / "MAM-with-doc" / f"{osdf}.html"
+    return frozenset(
+        re.findall(r'\b(?:id|href)="[^"]*"', page.read_text(encoding="utf-8"))
     )
 
 
@@ -102,6 +163,13 @@ def near_aleppo_url(bk39id: str, chapter: int, verse: int) -> str:
 def wikisource_url(bk39id: str, chapter: int) -> str:
     """The chapter's page of MAM on Hebrew Wikisource."""
     return he_taamim_url(he_bk39_name(bk39id), hvn.INT_TO_STR_DIC[chapter])
+
+
+def wikisource_verse_url(bk39id: str, chapter: int, verse: int) -> str:
+    """The verse on its chapter's page of MAM on Hebrew Wikisource."""
+    book = he_bk39_name(bk39id).replace(" ", "_")
+    ch, vr = hvn.INT_TO_STR_DIC[chapter], hvn.INT_TO_STR_DIC[verse]
+    return he_page_url(f"{book}_{ch}/טעמים", f"{ch}_{vr}")
 
 
 def masoretica_url(

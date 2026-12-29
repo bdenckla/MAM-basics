@@ -12,8 +12,8 @@ Choose the mechanism that suits the issue.
 Exceptions are allowed when an issue's purpose calls for them, notably an issue explicitly
 intended only for later AI reading. This is Ben's policy of 2026-10-15.
 
-When asking Avi to edit MAM on Wikisource, link to the current chapter page. Use a verse or
-section anchor when it helps locate the passage. If a specific revision or diff supports the
+When asking Avi to edit MAM on Wikisource by hand, link to the current page there. Use a verse
+or section anchor when it helps locate the passage. If a specific revision or diff supports the
 request, give it as a separate evidence link. Avi explained on 2026-12-14 that links to specific
 versions make editing harder. [Avi's comment on MAM-basics #388](https://github.com/bdenckla/MAM-basics/issues/388#issuecomment-7691717743)
 
@@ -31,6 +31,34 @@ of the Introduction on the verse, and the verse in the UXLC. Say in the item wha
 on, as in “MAM's doc-note has it too” or “so has the UXLC”. The doc-notes and the Introduction
 are both MAM's own, so neither proves the other right. If they disagree, or if nothing bears the
 claim out, say so and ask Avi instead.
+
+### The link for a doc-note
+
+Where a doc-note is at issue, name its verse in plain words and link it as `mwd`, the verse in MAM
+with doc, which shows the verse together with its doc-notes. Add `ws`, the chapter on Wikisource,
+only where the reader is asked or invited to edit there by hand. An issue that asks only for a tick
+or an answer, after which Ben's bot makes the edit, has no `ws`.
+
+Ben, 2026-12-29, of [MAM-basics #436](https://github.com/bdenckla/MAM-basics/issues/436), which
+asked for ticks and linked each verse to its chapter on Wikisource: “if the question is about a
+doc-note, that page does not show the doc-notes (unless you open it to edit or switch to its "show
+doc-notes" version, neither of which shows the doc-notes nicely though it does show them). A better
+place to show doc-notes is "MAM with doc".” And: “So, when a doc-note is at issue, always give a
+"MwD" (MAM with doc) link and only give a "ws" link if editing is suggested.”
+
+1. **At the head of an item, or in a table's cell,** write `Psalms 73:1: [mwd](…)` or
+   `Psalms 73:1: [mwd](…) [ws](…)`. The two forms are Ben's: the verse's name itself is no link.
+   Inside a sentence, put the links in parentheses after the name, as in
+   `2 Samuel 7:22 ([mwd](…))`.
+2. **Print both forms with** `py/main_verse_links.py <book> <c:v> --doc-note`, which the
+   `verse-links` skill describes, and never build a link by hand. MAM with doc keeps a verse's
+   long doc-notes on a page of their own, and the command knows which verses those are. A script
+   that writes many items calls `doc_note_links`, in MAM-basics'
+   `py/mb_cmn/verse_external_links.py`.
+3. **Say once, before the first link, what the labels mean**, as in “mwd is the verse in MAM with
+   doc, which shows its doc-notes, and ws is its chapter on Wikisource.”
+4. **If the doc-note has changed on Wikisource since MAM with doc was last published,** quote it in
+   the item as it is now, since the link still shows the older one.
 
 ### An issue that asks for many changes
 
@@ -54,9 +82,9 @@ place that day, are examples of this style.
    MAM-basics' `py/mb_cmn/bib_locales.py`, gives. Any other reasonable division serves too.
 4. **Give every change its own checkbox and its own number**, in a list under its heading. Leave
    none in a table or a paragraph, where nobody can tick it. Write the number as text after the
-   box, as in `- [ ] 12. [Numbers 21:1](…)`, since GitHub does not show a list's own number beside
-   a checkbox. Ben, 2026-12-25, of #418: “only some but not all of the many items of this issue
-   have checkboxes”. He approved this item in session 56's decision 56-2, on 2026-12-26.
+   box, as in `- [ ] 12. Numbers 21:1: [mwd](…)`, since GitHub does not show a list's own number
+   beside a checkbox. Ben, 2026-12-25, of #418: “only some but not all of the many items of this
+   issue have checkboxes”. He approved this item in session 56's decision 56-2, on 2026-12-26.
 5. **A session marks what is done, so that Avi need not.** After each download of MAM from
    Wikisource, or sooner when Avi reports a change, compare the live text with the items. Tick
    each item that is done, add the date, and move it into a collapsed `<details>` block under its
@@ -80,7 +108,8 @@ place that day, are examples of this style.
 9. **In a list of plain slips, a tick by Avi means “the bot may correct this”.** Avi ticked 47 of the
    51 slips of MAM-basics #428 and 20 of the 23 of #429, and wrote on 2026-12-27 that whatever was
    ticked could be corrected automatically. So such an issue asks Avi to tick each slip that looks
-   right. A session leaves the tick alone until the change is made, and then adds the mark of item 5.
+   right, and its links are `mwd` alone, since nobody edits by hand. A session leaves the tick
+   alone until the change is made, and then adds the mark of item 5.
    Ben approved this item in session 76's decision 76-5, on 2026-12-28.
 
 ### Qamats qatan
@@ -221,8 +250,8 @@ them merely because an issue links them; inspect only within the authorized task
       don't mention it in the title/summary of the issue; space is at a premium there, so we don't
       want to say something obvious there."* That day he retitled "Add the = missing before some
       notes' opening sigla on Wikisource" as "Add the = missing before some notes' opening sigla".
-      The body's summary leaves the qualifier out too. A link to the Wikisource page that holds
-      the text to change is a locator, not that qualifier, and stays.
+      The body's summary leaves the qualifier out too. A link is a locator, not that qualifier,
+      and stays: “The link for a doc-note”, above, says which link a doc-note gets.
    2. **A title cites a verse in short BCV notation**: `G4:3`, not `Genesis 4:3`. The book's short
       name runs into the chapter with no space, deliberately. Ben, 2026-10-30: *"use very short
       bcv (book-chapter-verse) notation, e.g. G4:3 not Genesis 4:3 (that's a hard-join between

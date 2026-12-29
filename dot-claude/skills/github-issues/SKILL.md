@@ -30,6 +30,11 @@ throughout:
    that no reader can miss, or both. GitHub's Hebrew is small, and its font draws a qamats
    qatan almost exactly like a qamats gadol. `references/reading-and-writing.md`, "Qamats
    qatan", gives the styling that GitHub keeps and Ben's words.
+7. Where a doc-note of MAM is at issue, name its verse in plain words and link it to MAM with
+   doc, as in `Psalms 73:1: [mwd](…)`. Add `[ws](…)`, the chapter on Wikisource, only where the
+   reader is asked or invited to edit there by hand: a tick that lets Ben's bot make the edit
+   needs none. `references/reading-and-writing.md`, "The link for a doc-note", gives the command
+   that prints both links, and Ben's words.
 
 ## Route by operation
 
