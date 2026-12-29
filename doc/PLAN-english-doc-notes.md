@@ -841,6 +841,31 @@ The near-Aleppo page on Genesis 43:28 has its own copy of that doc-note, and the
 copy is brought up to date. That work is an item of
 [waiting-on-wikisource-refresh.md](waiting-on-wikisource-refresh.md), the list that every refresh reads.
 
+### Slips of the Hebrew that no issue has
+
+The session that checked Codex's review of 2026-12-29 found these slips in MAM's doc-notes, and corrected none of them.
+They belong in the next list of slips that goes to Ben, who decides whether his bot or Avi corrects them. The English
+has the right sense at each, and needs no change:
+
+| Doc-part | The Hebrew has | It should have |
+|---|---|---|
+| Ezekiel 40:26 | `כמו כמו` | `כמו` |
+| Zechariah 12:11, the third | `ועקבותיהם` | `ובעקבותיהם` |
+| Psalms 118:25, the second | `הילסהיימר` | `הילדסהיימר`, the name Hildesheimer |
+| Daniel 3:25, the second | `מסורת=ל,ד` | `מסורת-ל,ד` |
+
+Three more doc-parts may have a slip, but someone has to look at the source first:
+
+1. **Genesis 49:30, the second.** The phrase that it quotes from the printed tradition has a merkha on the word אשר,
+   though the doc-part says that the word is joined by maqaf. The merkha may be left over from MAM's own word. An edition
+   such as Koren would show it.
+2. **Ezekiel 40:24, the second.** The word that it quotes from the Aleppo Codex has the letters of the qere, `ואילמיו`,
+   where the ketiv is `ואילמו`. The doc-part on 40:26 quotes the like word with the letters of its ketiv, `ואלמו`. The
+   page of the codex would show it.
+3. **Song of Songs 5:2, the fourth.** It quotes Yeivin on a dot in the letter ו that stresses the letter's vocalic
+   pronunciation, `מבטאה התנועי`, beside a qubuts for the vowel. The sense seems to need the consonantal pronunciation,
+   `העיצורי`. Section 5.11 of Yeivin's *The Aleppo Codex*, pp. 65–66, would show it.
+
 ## How a batch is worked
 
 This is how the introduction's chapters were worked, with the check against the Accordance English
@@ -876,7 +901,9 @@ the review. The prompt says:
   anything;
 - the commit to review;
 - which entries are new to Codex, worked out against the commits that it has reviewed, and how many there
-  are, so that Codex can check its own list.
+  are, so that Codex can check its own list;
+- the verses of the entries that need the most care, where there are such entries, since the commits do not
+  mark them.
 
 Until 2026-12-25 a session gave Ben only a line that began `Ready for Codex review:`. The last such lines said
 what was new but not what to do, and they offered all of Exodus, most of which Codex had read already.
@@ -884,7 +911,8 @@ what was new but not what to do, and they offered all of Exodus, most of which C
 Findings go to the session that has the batch, or to a fresh one, and a finding about a recurring pattern is
 applied everywhere with `fill`.
 
-Codex has reviewed the English seven times: three times on 2026-12-24, twice on 2026-12-26 and twice on 2026-12-27:
+Codex has reviewed the English eight times: three times on 2026-12-24, twice on 2026-12-26, twice on 2026-12-27 and
+once on 2026-12-29:
 
 | What Codex reviewed | At commit |
 |---|---|
@@ -895,6 +923,7 @@ Codex has reviewed the English seven times: three times on 2026-12-24, twice on 
 | The 459 entries, in all 24 files, that decisions 63-1 to 63-3 changed at `43d9ccd6`, with their 22 version brackets and three hovers | `80107e3d` |
 | The 24 entries that changed after `80107e3d`. Also the 45 doc-parts that “What the doc-notes say about WLC”, above, calls right, ten of them among the 24 | `e697be46` |
 | The two entries that changed after `e697be46`. Also all 30 entries whose range ends at a named version of WLC, those two among them | `4150bb73` |
+| The 5,888 entries, in all 24 files, that decisions 83-2 and 83-4 changed at `b8950ee6` | `c3fbed30` |
 
 Of the 199 entries, 191 are the ones that `6cce8204` changed. The other eight are at Exodus 6:6, 8:21, 36:2
 and 38:12, Deuteronomy 9:3, Ecclesiastes 2:1 and 4:8, and 2 Chronicles 35:9. The one finding was at Daniel
@@ -938,6 +967,22 @@ for a change to the English or to item 15 of MAM-basics#425:
    copy of 4.12 does. tanach.us's lists count the accents that changed in each book, and have a row for each. Genesis
    has 7 from 4.12 to 4.14 and 3 from 4.14 to 4.16, and none of the ten is at 5:29. morphhb's files also have the
    telisha gedolah alone there after their updates to 4.14 and 4.16.
+
+Of the 5,888 entries, Codex found none to change. A session checked that review the same day, and corrected 17 of the
+entries. Codex had the right entries, each with all of its Hebrew and with its English before and after. It was also
+right about the 19 entries that it looked at once more, because a siglum, a term or a quotation had changed along with
+the equals sign. But a session had chosen the new words one by one at 759 places, and Codex could not tell which they
+were, since the commits do not mark them. Codex had also told its readers that minor polish alone was no finding.
+
+The checking session found the 759 places in the log of the change. They are in 633 entries, and it compared each of
+those with its Hebrew. It also looked at all 1,008 places in the English that say of a mark that it is on, in or under a
+letter. It corrected these 17 entries:
+
+1. **Eight had a fault that came with the words for the notation:** Numbers 7:60; Deuteronomy 31:21, 32:6 (two) and
+   32:13; Daniel 7:4; Nehemiah 7:67; 2 Chronicles 25:17. At Numbers 7:60, for example, “as in” stood before a word that
+   the doc-note rejects.
+2. **Nine had an older fault:** 1 Samuel 23:17; Haggai 1:1; Psalms 86:7 and 139:7; Song of Songs 6:12; Ruth 4:4;
+   Esther 9:4; Ezra 4:3 and 4:4. Five of them had a mark “on” a letter that it stands under.
 
 ## Size and cost
 
@@ -993,13 +1038,20 @@ night. From the clone's root:
 ./.venv/Scripts/python.exe py/main_test.py -q -k "doc_notes_en or transliterations or prose or mark_order or h_dot_below or tracked_filenames or product_scopes or mega_coverage or entry_point or site_links or site_index or mam_intro_edition"
 ```
 
+Four more of the site's pages take the English of some doc-notes from the data, as
+[english-translation-decisions.md](english-translation-decisions.md), “The English of single doc-notes”, says. A
+change to one of those doc-notes also needs its page's generator. For the page on דחי with a stress helper that is
+`py/main_foi_features_of_interest.py --foi args-foi-dexi-stress-meteg`. For the other three it is `py/main_accgram.py`
+with `generate-html-telg-doc-notes`, `generate-html-ps17v14-mam-doc-notes` or `generate-html-almost-errors`. Last of
+all, `py/main_geresh_words.py` lists the words that have a geresh on the pages of the introduction and the doc-notes.
+
 A change to `render_book` or to the shared tables also needs `py/main_mam_with_doc.py`, the
 introduction's `py/main_authored.py gen-mam-intro` and the near-Aleppo edition run, with no change
 in their output that is not explained. Then Black on changed Python and `git diff --check`. The last
 commit of a push says what was skipped and why.
 
-**Expected to stay unchanged:** `gh-pages/MAM-with-doc/`, `MAM-parsed/`, every other product, and
-the introduction's pages, except where a new siglum gets its hover there.
+**Expected to stay unchanged:** `gh-pages/MAM-with-doc/`, apart from that page on דחי, `MAM-parsed/`, every other
+product, and the introduction's pages, except where a new siglum gets its hover there.
 
 **Commits** are small: tables, tools, each book's data with its page, and this plan's record. A
 message quotes Ben's words where they govern the change.

@@ -92,7 +92,7 @@
         {"cv": "9:2", "he": "=א(ס),ל,ש1,ק-מ ומסורות-א,ל ומ״ש (אות למ״ד בהתחלה).", "en": "MAM has the same as {א(ס)}, {ל}, {ש1}, {ק-מ}, the Masorah of {א} and of {ל}, and {מ״ש} (the letter {h:ל} at the beginning)."},
         {"cv": "9:2", "he": "מ״ג דפוס ונציה='''בִּ'''פְנֵיהֶ֔ם (אות בי״ת במקום למ״ד בהתחלה); וראו עוד בהערת הנוסח על אסתר ח,יא.", "en": "The Venice printing of {מ״ג} has בִּפְנֵיהֶ֔ם (the letter {h:ב} instead of a {h:ל} at the beginning); see also the note on the text at Esther 8:11."},
         {"cv": "9:4", "he": "=ל", "en": "MAM has the same as {ל}"},
-        {"cv": "9:4", "he": "הקלדה=כִּֽי־גָ֤דוֹל (טעם המהפך בגימ״ל!) בעקבות קריאה מפוקפקת של BHS.", "en": "WLC has כִּֽי־גָ֤דוֹל (the accent $mahapakh on the {h:ג}!), following a dubious version in BHS."},
+        {"cv": "9:4", "he": "הקלדה=כִּֽי־גָ֤דוֹל (טעם המהפך בגימ״ל!) בעקבות קריאה מפוקפקת של BHS.", "en": "WLC has כִּֽי־גָ֤דוֹל (the accent $mahapakh under the {h:ג}!), following a dubious version in BHS."},
         {"cv": "9:7", "he": "=מ״ש באות תי״ו קטנה, וכמו כן בדפוסים וקורן", "en": "MAM has the same as {מ״ש}, with a small letter {h:ת}, and likewise in the printed tradition and in Koren"},
         {"cv": "9:7", "he": "ל,ק-מ,ב1=פַּרְשַׁנְדָּ֛תָא באות תי״ו רגילה", "en": "{ל}, {ק-מ}, {ב1} have פַּרְשַׁנְדָּ֛תָא, with an ordinary letter {h:ת}"},
         {"cv": "9:9", "he": "=מ״ש באות שי״ן קטנה, וכמו כן בדפוסים וקורן", "en": "MAM has the same as {מ״ש}, with a small letter {h:ש}, and likewise in the printed tradition and in Koren"},

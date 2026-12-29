@@ -390,7 +390,7 @@
         {"cv": "6:28", "he": "הערת ברויאר", "en": "Breuer’s note"},
         {"cv": "6:28", "he": "קורן, סימנים, מכון ממרא", "en": "Koren, the Simanim Tanakh, Mechon Mamre"},
         {"cv": "7:4", "he": "=ש1,ק-מ(יתיר י'),ב1(יתיר יוד),ת451(ית' י')", "en": "MAM has the same as {ש1}, {ק-מ} (the {h:י} as $yatir), {ב1} (the {h:יוד} as $yatir), {ת451} (with the note {h:ית' י'} {{added|that is, the {h:י} as $yatir}})"},
-        {"cv": "7:4", "he": "אין ציון לקרי בכתי״ל וכן בהקלדה; והשוו את הכתיב \"גביה\" בפסוק ו'.", "en": "There is no marking of a $qere in {כתי״ל}, and so in WLC; and compare, as the $ketiv, the word {h:גביה} in verse 6."},
+        {"cv": "7:4", "he": "אין ציון לקרי בכתי״ל וכן בהקלדה; והשוו את הכתיב \"גביה\" בפסוק ו'.", "en": "There is no marking of a $qere in {כתי״ל}, and so in WLC; and compare verse 6, where the $ketiv is {h:גביה}."},
         {"cv": "7:7", "he": "=ק-מ,ב1,ת451 ומסורות טברניות ובדפוסים (כתיב ה״א)", "en": "MAM has the same as {ק-מ}, {ב1}, {ת451}, Tiberian Masoretic notes and the printed tradition (spelled with a {h:ה})"},
         {"cv": "7:7", "he": "ל,ש1=יַתִּ֗ירָא (כתיב אל״ף)", "en": "{ל}, {ש1} have יַתִּ֗ירָא (spelled with an {h:א})"},
         {"cv": "7:7", "he": "הערת ברויאר", "en": "Breuer’s note"},

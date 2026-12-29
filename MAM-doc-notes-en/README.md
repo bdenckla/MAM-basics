@@ -380,7 +380,7 @@ order.
 | `כלומר`, `דהיינו` | that is |
 | `שלא כדין` | contrary to the rule |
 | `הברה הראויה לגעיה (קלה)` | a syllable fit for a (light) $gaya |
-| `געיה קלה`, `געיה כבדה`, `געיה כבדה סדירה`, `געיית־שווא` | a light $gaya, a heavy $gaya, a regular heavy $gaya, a $shewa $gaya |
+| `געיה קלה`, `געיה כבדה`, `געיה כבדה סדירה`, `געיית־שווא` | a light $gaya, a heavy $gaya, a regular heavy $gaya, a $gaya with a $shewa |
 | `געיה ימנית`, `שמאלית`, `אמצעית/מרכזית` | a $gaya on the right, on the left, in the middle |
 | `מוקפת` / `מוקפת ל־X` / `בלתי־מוטעמת` | joined by $maqaf / joined by $maqaf to X / unaccented |
 | `("יהי" בטעם מונח)` | (the word {h:יהי} with the accent $munax) |
