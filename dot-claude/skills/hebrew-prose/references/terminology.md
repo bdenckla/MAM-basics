@@ -303,6 +303,20 @@ encodes, write "Unicode" and the code point's name without "HEBREW" and its clas
 ACCENT GERESH" and "Unicode PUNCTUATION GERESH". Ben, the same day: *"no need to fall back to
 the full name; in particular "HEBREW" is in common and thus adds nothing."*
 
+## Two names of one sign take "aka", not "or"
+
+Join two names of one sign with "aka", as in "a מתג (aka געיה) sign", and keep "or" for two signs,
+as in "geresh or gershayim". Where a word such as "called" already says that they are names, "or"
+may stay, as in "also called מאריך or מעמיד". Ben, 2026-12-29: *"My issue with "or" is that it
+could suggest that these are two alternative signs, rather than what they are, which is two
+alternative names for the same sign."*
+
+Between two names of one manuscript or edition, "or" is usually clear, as in "Ms. NY JTS 401 or
+L44a". "Aka" is allowed there, but it is rarely, if ever, needed. Ben, the same day: "usually the
+meaning of "or" is clear in the case of manuscripts and editions. While I don't mean to *forbid*
+the use of aka in the context of a manuscript or edition, I think it would rarely, if ever, be
+needed."
+
 ## Never "witness"
 
 Two objections. In the printed-Decalogue work the subjects are contemporary **printed editions**,

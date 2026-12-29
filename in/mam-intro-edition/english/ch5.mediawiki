@@ -259,7 +259,7 @@ The following list has a maximal collection of the large and small letters in th
 #{{v|Ezekiel 46:22|Ezekiel (46:22)}}: [מְׄהֻׄקְׄצָׄעֽׄוֹׄתׄ]*, as in א,ל
 #{{v|Psalms 27:13|Psalms (27:13)}}: [לׅׄוּׅׄלֵׅׄ֗אׅׄ]*, as in א, but ל has [לׅׄוּלֵׅׄ֗אׅׄ] (as in מ"ק-ל), and מ"ס-ל has [לׅׄוּׄלֵׅׄ֗אׅׄ]
 
-'''C. Inverted נ:''' The phenomenon of the inverted, or set-apart, נ (׆) is found in the Prophets and Writings in [[תהלים קז/טעמים|Psalm 107 in the book of Psalms]] (seven times), while [[ויקיטקסט:מבוא למקרא על פי המסורה/פרק ג#נו"ן הפוכה|in the Torah]] it is found around [[במדבר י/טעמים#י לד|one $parashah]] (twice in all, at the beginning and at the end of the $parashah). The places and the form of the inverted נ in Psalms were established in our edition on the basis of the Aleppo Codex, with a slight adaptation to our edition’s design.
+'''C. Inverted נ:''' The phenomenon of the inverted נ (׆), also called {{h|מנוזרת}} (“set apart”), is found in the Prophets and Writings in [[תהלים קז/טעמים|Psalm 107 in the book of Psalms]] (seven times), while [[ויקיטקסט:מבוא למקרא על פי המסורה/פרק ג#נו"ן הפוכה|in the Torah]] it is found around [[במדבר י/טעמים#י לד|one $parashah]] (twice in all, at the beginning and at the end of the $parashah). The places and the form of the inverted נ in Psalms were established in our edition on the basis of the Aleppo Codex, with a slight adaptation to our edition’s design.
 
 The display of the inverted נ in our edition and in the sources of the text:
 #'''[[תהלים קז/טעמים#קז כג|In our edition]] (Psalm 107, at the following seven verses: 23, 24, 25, 26, 27, 28; 40)'''

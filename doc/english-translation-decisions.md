@@ -183,7 +183,7 @@ Ben, 2026-12-29, with an example from the introduction's chapter 2:
 
 So in both translations “aka” joins two names of one sign, and “or” joins two signs, as in “גרש or גרשיים”. Where
 a word such as “called” already says that they are names, “or” may stay. Chapter 3 has such a place, on the געיה:
-`also called “מאריך” or “מעמיד”`. That exception is Claude's understanding, and Ben has yet to see it.
+`also called “מאריך” or “מעמיד”`.
 
 Four places of the introduction were plain, since the Hebrew has only parentheses there and “or” was the
 translation's own. They were changed the same day:
@@ -197,10 +197,31 @@ translation's own. They were changed the same day:
 
 The doc-notes have no such place: none of the 91 uses of “or” in their English joins two names of one sign.
 
-**Not decided yet:** at 20 more places of the introduction “or” joins two names of one thing, but each raises a
-doubt. At five the thing is a sign, but the Hebrew itself has או, or the words are a quotation of Yeivin. At 15 the
-thing is a manuscript, an edition or a song. Question 88-1, of the same day, asks Ben about them, and question 88-2
-asks whether the `hebrew-prose` skill takes the rule. They stay as they are until he answers.
+At 20 more places of the introduction “or” joined two names of one thing, but each raised a doubt. At five the thing
+was a sign, but the Hebrew itself has או, or the words are a quotation of Yeivin. At 15 the thing was a manuscript, a
+transcription or a song. A session asked two questions on a decision page. Ben answered the same day:
+
+> 88-1B and 88-2A but 88-2A should reflect the decision of 88-1B in that usually the meaning of "or" is clear in the case of manuscripts and editions. While I don't mean to *forbid* the use of aka in the context of a manuscript or edition, I think it would rarely, if ever, be needed.
+
+| Number | Question | Answer | Choices not taken |
+|---|---|---|---|
+| 88-1 | Should “aka” also replace “or” at these 20 places? | **B.** Only at the five with a sign | A, at all 20, which Claude recommended; C, at none of them |
+| 88-2 | May the `hebrew-prose` skill take a text with the rule? | **A.** Yes, with what he says here of manuscripts and editions | B, no |
+
+So “aka” joins two names of one sign whatever word the Hebrew has. The five places were changed the same day. The one
+in chapter 5 has the words that chapter 3 has for the same sign:
+
+| Place | It had | It has |
+|---|---|---|
+| Chapter 2, the item on the 14 verses | “מרכא כפולה” or “תרי טעמי” or “תרין חוטרין” | “מרכא כפולה” aka “תרי טעמי” aka “תרין חוטרין” |
+| Chapter 2, the item on the 16 verses | “קרני פרה” or “פזר גדול” | “קרני פרה” aka “פזר גדול” |
+| The same item, on the conjunctive | “ירח בן יומו” or “גלגל” | “ירח בן יומו” aka “גלגל” |
+| Chapter 2, in a quotation of Yeivin | פסק, or פסיק, is a vertical line | פסק, aka פסיק, is a vertical line |
+| Chapter 5, on the inverted נ | the inverted, or set-apart, נ (׆) is found | the inverted נ (׆), also called מנוזרת (“set apart”), is found |
+
+At the other 15 places, one in chapter 2, one in chapter 3 and 13 in the appendices, “or” stays. “Aka” is allowed
+between two names of one manuscript or edition, but it is rarely, if ever, needed there. The skill has the rule in
+`references/terminology.md`, “Two names of one sign take "aka", not "or"”.
 
 ## No explanation follows רפה, and what only the English has is gray
 

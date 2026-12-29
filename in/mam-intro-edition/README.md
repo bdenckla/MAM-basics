@@ -188,9 +188,11 @@ A table runs from a `{|` line to a `|}` line.
 - **Terms.** `HEBREW` in `py/mam_intro/terms.py` lists the placeholders. An unknown one raises, and so
   does any listed term's transliteration or placeholder name without its `$`, capitalized or not and with
   or without a plural *s*. For a plural, pluralize an English noun: `$gaya marks`.
-- **Two names of one sign.** By Ben's preference of 2026-12-29, “aka” joins them, as in
-  `a $meteg (aka $gaya) sign`. “Or” could suggest two signs, so it joins two signs, as in
-  `$geresh or $gershayim`. Where a word such as “called” already says that they are names, “or” may stay.
+- **Two names of one sign.** By Ben's preference and his decision 88-1, both of 2026-12-29, “aka” joins
+  them, whatever word the Hebrew has, as in `a $meteg (aka $gaya) sign`. “Or” could suggest two signs, so
+  it joins two signs, as in `$geresh or $gershayim`. Where a word such as “called” already says that they
+  are names, “or” may stay. It also stays between two names of a manuscript, a transcription or a song,
+  where its meaning is usually clear.
 - **Quoted notes on a qere without a ketiv, or the reverse.** By Ben's decision 91-1 of 2026-12-29, a quoted
   Masoretic note such as “קרי ולא כתב” has no translation after it. “[read and not written]” translates MAM's
   own words, and stays.

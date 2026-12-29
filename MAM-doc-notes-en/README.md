@@ -196,7 +196,8 @@ place.
 9. Use curly quotes and apostrophes, and precomposed letters such as ḥ. Never say "reading" for what a
    source has.
 10. **Join two names of one sign with "aka",** as in `a $meteg (aka $gaya)`. "Or" could suggest two signs
-    (Ben, 2026-12-29). No doc-part has needed it yet.
+    (Ben, 2026-12-29). No doc-part has needed it yet. Between two names of one manuscript or edition, "or"
+    is usually clear, and stays (decision 88-1).
 
 ### Words for the notation
 
