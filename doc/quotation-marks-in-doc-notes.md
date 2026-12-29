@@ -6,9 +6,8 @@ Written by Claude (Opus 5.6) on 2026-12-29. That day Ben asked about “the use 
 in MAM Intro and doc-notes”: whether it is random or follows a pattern, whether he has an old issue about it,
 and where the curly quotes in the English come from. This record keeps the findings and their sources. Its
 counts are of MAM's Hebrew at MAM-basics commit `d2b59cdd9`, which has the copy of the doc-notes of 2026-12-21
-and the copy of the Introduction of 2026-12-28. As far as is known, the pairs that break the pattern are all
-still on Wikisource: they were not changed by the corrections that Ben's bot made in the doc-notes between those
-two days, or by the four that Avi Kadish, MAM's editor, made by hand for #428.
+and the copy of the Introduction of 2026-12-28. On 2026-12-29 the pairs that break the pattern were still on
+Wikisource, all but the one at 2 Samuel 7:22.
 
 Two pages, private to Ben, show the doc-parts whole, in Hebrew and in English: the results,
 https://claude.ai/artifact/KEZX1pXsJuL6NkmYxGsA5g, and the decisions,
@@ -27,8 +26,9 @@ https://claude.ai/artifact/VNb97PnJZxL1ZzuNE2NrU2. What the angle brackets enclo
    around a word that MAM names.
 4. **The curly quotes are the English edition's own.** MAM's doc-notes have typed, straight double quotes, apart
    from twelve curly ones that look like accidents.
-5. **What to do about the two marks is not decided.** It is question 92-1 on the decision page, and it was open
-   on 2026-12-29.
+5. **Ben chose to keep both marks,** on 2026-12-29, and to correct the pairs that break the pattern (his
+   decision 92-1). #433, #434, #435 and #436 list the corrections, and he ticks there the ones that are right.
+   When this was written, none of them had been made on Wikisource.
 
 ## What each mark encloses
 
@@ -111,6 +111,11 @@ Angle brackets inside a sentence, around what a scholar or a book says:
 - **Words of *Minḥat Shai*, 4:** 2 Samuel 7:22; Nahum 1:3; Psalms 27:13, 80:11
 - **Words of another scholar, book or edition, 4:** Leviticus 10:6; Numbers 1:17; Psalms 72:20, 80:11
 
+The pair at 2 Samuel 7:22 needs no correction any more. Avi Kadish, MAM's editor, reworded that doc-note by hand
+on 2026-12-27, for #429, after the copy of 2026-12-21 was made. The quotation there is now
+`<מ״ש=בספרים מוגהים בכל בבי״ת>`. The siglum of *Minḥat Shai* and an equals sign are inside the angle brackets,
+so the rule keeps them. That leaves 75 pairs to correct, in 57 doc-parts.
+
 The rule keeps the marks of 15 more pairs that may seem to break the pattern:
 
 - **Inside another quotation, 3:** Leviticus 25:10 (2 pairs); Esther 9:9
@@ -158,7 +163,7 @@ about right.
 
 ## Slips in these marks
 
-These 20 were found on the way. A pair counts once, and so does a mark that stands alone:
+These 20 were found on the way, and #433 lists them. A pair counts once, and so does a mark that stands alone:
 
 1. **Curly quotes in the doc-notes, 11:** the pair around על at Numbers 31:16, and ten that stand for gershayim
    in abbreviations, at Leviticus 24:10 and 27:33, Numbers 27:5, Deuteronomy 10:1 and 16:3 (two) and
@@ -181,11 +186,25 @@ Other slips of these sorts are not in that list, because issues have them:
 - #428, closed on 2026-12-28: a double quote too many at Genesis 35:22 and Exodus 9:23, and a closing one
   missing at Leviticus 25:10. All three are corrected on Wikisource, but the copy of 2026-12-21 still has them.
 
+Four slips of other sorts came up as well, and on 2026-12-29 no issue listed them as something to correct:
+
+1. **A misspelled name:** the doc-note on Numbers 26:23 has בן נפלתי for בן נפתלי, “Ben Naphtali”, with two
+   letters swapped. Ben's bot corrected the same slip at Numbers 15:14 on 2026-12-28, for #428.
+2. **A curly apostrophe for a geresh, in three abbreviations:** עמ’ in the doc-note on Numbers 8:18, and עמ’ and
+   פרופ’ in chapter 3 of the Introduction. [geresh-typed-as-apostrophe.md](geresh-typed-as-apostrophe.md) has
+   them too.
+
+The two in the doc-notes were still on Wikisource that day, and the two in the Introduction are in its copy of
+2026-12-28. All four are on the list of slips in the plan of the English doc-notes,
+[PLAN-english-doc-notes.md](PLAN-english-doc-notes.md#slips-of-the-hebrew-that-no-issue-has). Where they should
+go from there is question 92-3 on the decision page, and was open when this was written.
+
 ## Earlier issues, and Ben's words
 
-- trope#182, “angle brackets used inconsistently in doc-notes”, of 2022-05-26, was open on 2026-12-29. So was
-  trope#212, “standardize quotation and abbreviation marks”, of 2023-03-14. Both are Ben's, in a private
-  repository. Whether to close them is question 92-2 on the decision page.
+- trope#182, “angle brackets used inconsistently in doc-notes”, of 2022-05-26, and trope#212, “standardize
+  quotation and abbreviation marks”, of 2023-03-14, are Ben's, in a private repository. A Claude session closed
+  both on 2026-12-29 as not planned, by Ben's decision 92-2, because #433 to #436 take their place. The comments
+  on each say where its parts stand.
 - trope#212 asks for one mark for quotations and one for abbreviations, both in the doc-notes and on the pages
   that show them, such as MAM-with-doc. One part of it is done: since 2026-12-29 those pages have true gershayim
   in abbreviations, by Ben's decision 89-2 ([geresh-typed-as-apostrophe.md](geresh-typed-as-apostrophe.md)).

@@ -118,7 +118,7 @@ double quote as well.
 ## Two issues on the marks in MAM's own text
 
 - **trope#212,** “standardize quotation and abbreviation marks”, is Ben's, of 2023-03-14, in a private repository, and was
-  open on 2026-12-29. For abbreviations it proposes that the doc-notes' sources have the ASCII double quote alone. It
+  closed on 2026-12-29. For abbreviations it proposes that the doc-notes' sources have the ASCII double quote alone. It
   calls the mark that a page shows “a separate and less important question”. It does not name the geresh.
 - **#432,** of 2026-12-29, asks whether to replace typed characters with the real ones now and then.
 

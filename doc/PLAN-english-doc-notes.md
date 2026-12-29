@@ -845,16 +845,24 @@ copy is brought up to date. That work is an item of
 
 ### Slips of the Hebrew that no issue has
 
-The session that checked Codex's review of 2026-12-29 found these slips in MAM's doc-notes, and corrected none of them.
-They belong in the next list of slips that goes to Ben, who decides whether his bot or Avi corrects them. The English
-has the right sense at each, and needs no change:
+The session that checked Codex's review of 2026-12-29 found the first four of these slips, and the session that wrote
+[quotation-marks-in-doc-notes.md](quotation-marks-in-doc-notes.md) that day found the last four. Neither corrected any.
+The English has the right sense at each, and needs no change:
 
-| Doc-part | The Hebrew has | It should have |
+| Doc-part, or place in the Introduction | The Hebrew has | It should have |
 |---|---|---|
 | Ezekiel 40:26 | `כמו כמו` | `כמו` |
 | Zechariah 12:11, the third | `ועקבותיהם` | `ובעקבותיהם` |
 | Psalms 118:25, the second | `הילסהיימר` | `הילדסהיימר`, the name Hildesheimer |
 | Daniel 3:25, the second | `מסורת=ל,ד` | `מסורת-ל,ד` |
+| Numbers 26:23, the first | `בן נפלתי` | `בן נפתלי`, the name Ben Naphtali |
+| Numbers 8:18, the second | `עמ’ 46` | `עמ' 46`, with a straight apostrophe |
+| Chapter 3, the footnote that cites page 67 of Breuer | `עמ’ 67` | `עמ' 67`, with a straight apostrophe |
+| Chapter 3, before the name of Israel Yeivin | `פרופ’` | `פרופ'`, with a straight apostrophe |
+
+Where these eight should go is Ben's decision 92-3, which was open on 2026-12-29: into #433, into an issue of their
+own, to his bot with no issue, or nowhere but this list. The question is on a page that is private to Ben,
+https://claude.ai/artifact/VNb97PnJZxL1ZzuNE2NrU2.
 
 Three more doc-parts may have a slip, but someone has to look at the source first:
 
