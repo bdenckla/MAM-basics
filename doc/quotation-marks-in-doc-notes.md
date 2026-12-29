@@ -189,8 +189,8 @@ Other slips of these sorts are not in that list, because issues have them:
 - trope#212 asks for one mark for quotations and one for abbreviations, both in the doc-notes and on the pages
   that show them, such as MAM-with-doc. One part of it is done: since 2026-12-29 those pages have true gershayim
   in abbreviations, by Ben's decision 89-2 ([geresh-typed-as-apostrophe.md](geresh-typed-as-apostrophe.md)).
-  What they should show for the angle brackets is question 90-2, on the decision page that
-  [angle-brackets-in-doc-notes.md](angle-brackets-in-doc-notes.md) names. It was open on 2026-12-29.
+  Since the same day they show true guillemets for the angle brackets, by his decision 90-2
+  ([english-translation-decisions.md](english-translation-decisions.md)).
 - trope#487, “Standardize use of <> in נוסח templates”, of 2026-02-27, was closed as not planned in March 2026.
   It is about pointed words after an equals sign, some with angle brackets and most with none, and asks whether
   to take the marks away or to add them. It does not mention double quotes.

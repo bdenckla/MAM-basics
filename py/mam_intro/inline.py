@@ -16,7 +16,8 @@ import unicodedata
 import mwparserfromhell
 from mwparserfromhell import nodes
 
-from mam_intro import explanations, geresh, gershayim, markup, sigla, terms, verse_refs
+from mam_intro import explanations, gershayim, markup, sigla, terms, typed_marks
+from mam_intro import verse_refs
 from mb_author import author
 from mb_cmn import he_wikisource_url, paths, shrink, site_links, url_percent
 from mb_misc import mb_html
@@ -181,7 +182,7 @@ class Renderer:
     def text(self, prepared):
         """A prepared text as a list of strings and elements."""
         parts = self._code(mwparserfromhell.parse(prepared), in_note=False)
-        return geresh.in_parts(parts)
+        return typed_marks.in_parts(parts)
 
     def _code(self, code, in_note, is_rtl=False, beside=("", "")):
         """code's strings and elements.  beside is what stands before and after its element."""
@@ -369,7 +370,8 @@ class Renderer:
             if name is None:
                 raise InlineError("a reference to a note with neither name nor text")
             return [self.notes.refer(name, None)]
-        rendered = geresh.in_parts(_stripped(self._code(contents, in_note=True)))
+        rendered = _stripped(self._code(contents, in_note=True))
+        rendered = typed_marks.in_parts(rendered)
         return [self.notes.refer(name, rendered)]
 
     def _underlined(self, contents, in_note):

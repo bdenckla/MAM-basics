@@ -262,7 +262,8 @@ the Leningrad index, as in “Ecclesiastes 5:17 [linked to 4:7]”, and they wai
 
 ## A quotation of *Meʾorot Natan* names its siglum
 
-In the Torah, MAM's doc-notes quote *Meʾorot Natan* between the signs < and >, at 124 places. Most of the quotations
+In the Torah, MAM's doc-notes quote *Meʾorot Natan* between the signs < and >, at 124 places
+([angle-brackets-in-doc-notes.md](angle-brackets-in-doc-notes.md) lists them). Most of the quotations
 are a question about the Aleppo Codex that Jacob Saphir sent to Aleppo in 1857, with the answer of Menashe Setihon,
 who looked in the codex. So at Exodus 28:20 the Hebrew has `<סגול? לא כן אלא צֵרי>`. On 2026-12-29 Ben asked for an
 explanation of the signs, which were new to him. The session that gave it asked, as question 90-1 on a decision page,
@@ -287,20 +288,30 @@ As the message says, the count of 124 did not show how many of the places alread
 | What the Hebrew has | Places | The English |
 |---|---|---|
 | The siglum inside the signs, as א(ס)= | 61 | The same: “<א(ס) has a צירה? Yes>” |
-| The siglum, or the title of the book, in the words that lead up to the signs | 7 | The same, with nothing added |
+| The siglum, or the title of the book, in the words before the quotation | 7 | The same, with nothing added |
 | The siglum only in the list of sources before the signs | 49 | The siglum added inside the signs that day: “<[א(ס):] with a רביע? Not so, but with a זקף קטן>” |
-| No such siglum: the list has א(ק) instead | 7 | Nothing added yet |
+| No such siglum: the list has א(ק) instead | 7 | א(ס) added inside the signs, by decision 90-4 below: “<[א(ס):] with a סגול? Not so, but with a צירה>” |
 
-So the policy is: **a quotation of *Meʾorot Natan* has its siglum inside the signs, unless the words that lead up to
-the signs name the source.** Where the Hebrew leaves the siglum out, the English adds it, as `{{added|{א(ס)}:}}`.
+So the policy is: **a quotation of *Meʾorot Natan* has its siglum inside the signs, unless the words before the
+quotation name the source.** Where the Hebrew leaves the siglum out, the English adds it, as `{{added|{א(ס)}:}}`.
 
-**Not decided yet,** all of them questions to Ben of the same day:
+The last seven places are Exodus 28:15, 28:18, 28:20, 28:41, 32:2, 32:3 and 33:11. Ben's example has א(ק), Kimchi's
+notes, as the list there does, but the words are Saphir's and Setihon's. So the session asked about them, and about
+MAM's Hebrew, on the same page, with a recommendation for each question. Ben answered at 16:58, New York time, on the
+same day:
 
-1. **90-4:** which siglum the English adds at the last seven places, which are Exodus 28:15, 28:18, 28:20, 28:41, 32:2,
-   32:3 and 33:11. Ben's example has א(ק), Kimchi's notes, as the list there does, but the words are Saphir's and
-   Setihon's. Question 90-3 asks whether Avi should be asked about these seven.
-2. **90-5:** whether MAM's Hebrew should get the siglum too.
-3. **90-2:** whether both editions should show the true signs, ‹ and ›, where MAM has the typed < and >.
+> I concur with all of your recommendations on the decision page
+
+| Number | Question | Answer | Choices not taken |
+|---|---|---|---|
+| 90-3 | Should Avi be asked about the siglum at the seven? | **A.** Yes: item 11 of #424 asks whether the list should have א(ס,ק) | B, no |
+| 90-4 | Which siglum should the English add at the seven, for Saphir's list or for Kimchi's notes? | **A.** א(ס), which says whose words they are | B, א(ק), which matches the list; C, nothing until Avi has answered |
+| 90-5 | Should MAM's Hebrew get the siglum too, where it is missing? | **A.** Yes, if Avi agrees: item 12 of #424 asks whether Ben's bot should add it | B, yes, without asking Avi; C, no |
+
+Where MAM's Hebrew gets the siglum, the English says “א(ס) has …”, without brackets, as at the 61. Hebrew Wikisource
+already had it at four of the 49 on 2026-12-29: Genesis 41:50, Exodus 21:35, Numbers 21:4 and Deuteronomy 2:10. The
+data here still had the text of 2026-12-21. Question 90-2 was about the signs themselves:
+“[Quotations have single guillemets](#quotations-have-single-guillemets)”.
 
 ## Abbreviations have true gershayim and a true geresh
 
@@ -341,6 +352,35 @@ So the policy is:
 3. **A new word is judged when it comes.** `out/geresh-words.json` lists the words that have a geresh
    on these pages, and the quotations whose closing mark could pass for one. So the diff of a refresh
    from Wikisource shows what the rule did with text that is new to it.
+
+## Quotations have single guillemets
+
+Around a quotation, such as the words that a manuscript has, MAM's Hebrew types the signs < and >, and the English
+keeps them. They stand for the single guillemets ‹ and ›, which MAM has too, at ten places
+([angle-brackets-in-doc-notes.md](angle-brackets-in-doc-notes.md)). On 2026-12-29 a decision page asked whether our
+pages should show guillemets for the typed signs, and at first the Hebrew doc-notes were to keep those. Ben wrote at
+12:51, New York time:
+
+> Why do you say "The Hebrew doc-notes would still have < and >"? Why wouldn't we use true single guillemets in both Hebrew and English? What does this have to do with whether Taamey D supports them? Yes, it would be nice if Taamey D supported them, and we will get around to that, but I don't see that as blocking, since the rendering agent will fall back to a font that does support them, as it does in the handful of cases that use single guillemets already.
+>
+> Once we decide on this and the geresh punctuation issue, a question confronts us, and should be recorded as its own github issue: should we, while continuing to accept typed shorthands, pursue a policy of replacing them (every once in a while) with their real Unicode counterparts?
+
+So the session recommended guillemets in the Hebrew and in the English, and Ben agreed with it at 16:58, in the words
+that “A quotation of *Meʾorot Natan* names its siglum” quotes above:
+
+| Number | Question | Answer | Choices not taken |
+|---|---|---|---|
+| 90-2 | Should our pages show ‹ and › where MAM has the typed signs < and >? | **A.** Yes, in the Hebrew and in the English | B, no: keep < and > in both; C, “ and ” in the English, and < and > in the Hebrew |
+
+So the policy is:
+
+1. **On our pages of the introduction and of the doc-notes, a quotation that is typed between < and > stands between
+   ‹ and ›,** in the Hebrew and in the English. `py/mam_intro/guillemets.py` finds the quotations by rule, as a page
+   is written.
+2. **MAM's text and our data keep the signs as they are typed.** The last part of Ben's message, on replacing typed
+   characters in MAM's text now and then, is MAM-basics#432.
+3. **What is no quotation shows as it is typed.** In the introduction that is a web address between the signs, the tags
+   of an example of wikitext, and the sign > by itself between a ketiv and its qere, as in בנהר > בנהר פרת.
 
 ## References to verses are abbreviated where the Hebrew abbreviates them
 

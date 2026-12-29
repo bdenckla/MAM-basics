@@ -18,7 +18,7 @@ import re
 from pathlib import Path
 
 from mam_intro import edition as edition_files
-from mam_intro import contents_page, geresh, inline, markup, sigla, terms
+from mam_intro import contents_page, inline, markup, sigla, terms, typed_marks
 from mb_author import author
 from mb_cmn import he_wikisource_url, paths, provenance, site_links
 from mb_misc import mam_attribution, mb_html, styles_authored
@@ -489,7 +489,7 @@ class _Page:
                 mb_html.table_row(
                     [
                         mb_html.table_datum(author.unpointed(siglum), {"dir": "rtl"}),
-                        mb_html.table_datum(geresh.true_in(hebrew), he_attr),
+                        mb_html.table_datum(typed_marks.true_in(hebrew), he_attr),
                         mb_html.table_datum(english, en_attr),
                     ]
                 )
