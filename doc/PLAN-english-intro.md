@@ -100,7 +100,19 @@ time the same day. His whole message:
 
    > all the translation sessions should feel free to create github issues ultimately intended for avi but not yet assigned to avi. I.e. no draft or approval process needed. Or rather, my final assigning of avi will constitute approval, i.e. i'll do any desired editing before assigning.
 
-   Chapter 1's issue is [MAM-basics#408](https://github.com/bdenckla/MAM-basics/issues/408).
+   Chapter 1's issue was [MAM-basics#408](https://github.com/bdenckla/MAM-basics/issues/408). Before Ben
+   gave it to Avi, a session checked each of its 35 items against the sources, and on 2026-12-29 two
+   shorter issues took its place, both unassigned:
+   [MAM-basics#437](https://github.com/bdenckla/MAM-basics/issues/437), 29 small corrections, and
+   [MAM-basics#438](https://github.com/bdenckla/MAM-basics/issues/438), 10 passages to reconsider. The
+   year of the Ḥorev Tanakh, for which #411 points to #408, is item 10 of #438. Ben approved both texts
+   that day, as decisions 81-1 and 81-2. His whole message:
+
+   > I concur with all of your recommendations on the decision page.
+
+   The same message answered 81-3, which applied 328-9 to four more mistakes of the chapter. The English
+   corrects them now, as Ben decided. The choice not taken was that the English wait until Avi has
+   corrected the Hebrew.
 
 Later on 2026-12-22 Ben gave his first input on Chapter 4. Two of its four points are policies for the
 translations, on gershayim and on abbreviated references, and

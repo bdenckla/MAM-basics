@@ -211,6 +211,13 @@ undecided, partially because you provide no English translation of the doc-note 
 would need that translation to help with my decision." On 2026-12-26 he approved the body's
 sentence on Hebrew prose, as decision 55-4.
 
+Ben, 2026-12-28, of a remark on a results page that he could look a year up in the National Library
+of Israel's catalog, which refuses programs: "when my help is asked for, that should be an open
+decision, not just something mentioned in passing and easy to miss and move on from (e.g. archive a
+session with that question pending)". On 2026-12-29 he approved the body's sentence on requests for
+his help, as decision 81-5: "I concur with all of your recommendations on the decision page." The
+option that put the sentence in the `decision-pages` skill, 81-5B, was not chosen.
+
 ## Taamey D is the default font for pointed Hebrew
 
 > Ben, 2026-11-08: "It is somewhere between insulting and amusing that you seem to frequently use
