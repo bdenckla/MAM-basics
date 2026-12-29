@@ -177,6 +177,26 @@ pending issues in archived sessions, i.e. session that shouldn't have been archi
 he approved the body's paragraph on findings, as decision 63-8: "Follow all your recommendations in
 the decision document."
 
+Ben, 2026-12-28, to a session whose page held the evidence for nine cases of MAM-basics' audit of
+MAM's Introduction: "we frequently need to delete old sessions due to disk space reasons... are they
+(and, more relevant here, their artifacts), really gone or do they exist in my claude account in
+Anthropic cloud storage?" and "if I did want to revisit this decision page, should it be turned into
+a git-tracked page or would I likely to be able to recover it from an archived session whose
+remnants had been deleted from my disk(s)?" He had a copy of that page put into Git the same day. On
+2026-12-29 he wrote to another session, whose page held what the sources say about the year of a
+printed Tanakh: "I remained concerned about losing all the great research you've done in this an
+other sessions, when chat transcripts are cleaned up. A small precaution would be (do you agree) to
+put the link to the Claude artifact(s) in some durable location such as a git-tracked file or a
+github issue". He approved the body's paragraph on research that day, as decision 84-2: "84-1A,
+84-2A, 84-3B".
+
+That paragraph asks for the findings as well as the link because a link does not keep the page. The
+two sessions found nothing in Anthropic's help pages that says how long an account like Ben's keeps
+an artifact, and an export of the account's data has the artifacts' links without their text. The
+option that asked only for the link, 84-2B, was not chosen. The paragraph looks forward only:
+decision 84-3 asked whether a session should go through Ben's older artifacts for research that Git
+lacks, and he answered no.
+
 ## Questions go on a decision page
 
 > Ben, 2026-11-11: "The ergonomics of this workflow are terrible; I've been complaining about it
