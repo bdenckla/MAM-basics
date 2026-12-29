@@ -153,19 +153,27 @@ definition. Elsewhere the introduction needs no change, since its Hebrew says ה
 Westminster transcription”, which names the edition. Its chapter 3 quotes a doc-note's הערת המקליד and
 translates the two words literally, to explain them.
 
-## The Masoretic note quoted at 2 Samuel 8:3 stands without an explanation
+## Quoted notes on a qere without a ketiv, or the reverse, have no explanation
 
 Where a doc-note quotes a Masoretic note, the English as a rule puts a translation after it, in square brackets
-and quotation marks. Ben, 2026-12-29, of the one at 2 Samuel 8:3, pasting the opening of the English doc-part:
+and quotation marks. A note that says that a word is read and not written, or written and not read, has none. Ben
+began with the one at 2 Samuel 8:3 on 2026-12-29, pasting the opening of the English doc-part:
 
 > spawn a session removing the explanation "is read and not written" in ל-קרי, ק-קרי, ש1-קרי, או״א(97) have “פְּרָֽת קרי ולא כתב” [“is read and not written”]
 
-So the English has the quoted note alone there, since that day. Ben named no other place.
+Six other places had an explanation of this kind: the doc-notes on 2 Kings 5:18 and on Ruth 3:5, 3:12 and 3:17,
+and the items on Ruth 3:5 and 3:17 in chapter 5 of the introduction. Question 91-1, of the same day, asked whether
+they should lose it too. Ben chose option A:
 
-**Not decided yet:** four more doc-notes have an explanation of this kind: “… is written and not read” on 2 Kings
-5:18 and Ruth 3:12, “… is read” on Ruth 3:5, and “… is read and not written” on Ruth 3:17. Chapter 5 of the
-introduction has it too, in its items on Ruth 3:5 and 3:17. Question 91-1, of the same day, asks Ben about all of
-them. They stay as they are until he answers.
+> remove all six, as you recommend. we assume a reader for whom קרי and כתיב (and those words connected by ולא as in "כתב' ולא קרי'") are comprehensible when left in Hebrew. In addition, the seemingly-simple-but-in-fact-not-so-simple meanings of "read" and "written" in this context require fairly expert interpretation, i.e. putting them in English doesn't do a whole lot to help the beginner anyway. ("Read" meaning more like "recited" or "read out loud" or "in the oral tradition" and "written" meaning more like "written in unpointed scrolls or in the body-text (as opposed to the margins) of pointed codexes".
+
+So none of the seven places has an explanation now, and no such note that is translated later gets one. Two things
+stay, as the page with the question said:
+
+1. **The translation of MAM's own words.** “Read and not written” translates נקרא ולא נכתב in the doc-notes, and
+   “[read and not written]” translates [קרי ולא כתיב] in the two items of chapter 5.
+2. **The translation of other quoted notes,** such as “no other is defective” at Jeremiah 49:8, and
+   “the קרי is עבדך” at Ezra 4:11, where a word is written in one way and read in another.
 
 ## “aka” joins two names of one sign
 

@@ -692,8 +692,8 @@ B. The points in the $ketiv:
 '''The [[מגילת רות/טעמים|scroll of Ruth]] is extant in full in the Aleppo Codex.'''
 
 The points in the $ketiv:
-#{{v|Ruth 3:5}} (א-קרי has {{h|אלי}} [read and not written]): there is a clear space, and in it a Masorah circle for the note “{{h|אלי קרי}}” (“{{h|אלי}} is read”), but there are no points and accents for the word that is read and not written.
-#{{v|Ruth 3:17}} (א-קרי has {{h|אלי}} [read and not written]): there is a clear space, and in it a Masorah circle for the note “{{h|אלי קרי ולא כתב}}” (“{{h|אלי}} is read and not written”), but there are no points and accents for the word that is read and not written.
+#{{v|Ruth 3:5}} (א-קרי has {{h|אלי}} [read and not written]): there is a clear space, and in it a Masorah circle for the note “{{h|אלי קרי}}”, but there are no points and accents for the word that is read and not written.
+#{{v|Ruth 3:17}} (א-קרי has {{h|אלי}} [read and not written]): there is a clear space, and in it a Masorah circle for the note “{{h|אלי קרי ולא כתב}}”, but there are no points and accents for the word that is read and not written.
 
 ===The scroll of the Song of Songs up to “בְּנוֹת צִיּוֹן” (3:11)===
 {{follows|id=song-of-songs|revision=3108576|date=2026-12-15}}
