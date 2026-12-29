@@ -108,7 +108,8 @@ either.
 ## Two sorts of quotation marks
 
 That MAM has two sorts of quotation marks for two jobs is also an inference. Another session sorted the
-doc-notes' pairs of double quotes in the same way on the same day. Its page, also private to Ben, is
+doc-notes' pairs of double quotes in the same way on the same day. Its record is
+[quotation-marks-in-doc-notes.md](quotation-marks-in-doc-notes.md), and its page, also private to Ben, is
 https://claude.ai/artifact/KEZX1pXsJuL6NkmYxGsA5g. Side by side, the two sorts look like this:
 
 | What the signs enclose | Pairs of < and > | Pairs of double quotes |
