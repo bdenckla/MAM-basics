@@ -188,6 +188,9 @@ A table runs from a `{|` line to a `|}` line.
 - **Terms.** `HEBREW` in `py/mam_intro/terms.py` lists the placeholders. An unknown one raises, and so
   does any listed term's transliteration or placeholder name without its `$`, capitalized or not and with
   or without a plural *s*. For a plural, pluralize an English noun: `$gaya marks`.
+- **Two names of one sign.** By Ben's preference of 2026-12-29, “aka” joins them, as in
+  `a $meteg (aka $gaya) sign`. “Or” could suggest two signs, so it joins two signs, as in
+  `$geresh or $gershayim`. Where a word such as “called” already says that they are names, “or” may stay.
 - **Sigla.** `py/mam_intro/sigla.py` has the table of them, and its docstring says how the text's sigla
   are found. A siglum that is a whole word, such as דפוסים, is translated instead (decision 328-7).
 - **Words for the notation.** By Ben's decision 83-1 of 2026-12-28, the English has words where the

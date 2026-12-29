@@ -167,6 +167,33 @@ So the English has the quoted note alone there, since that day. Ben named no oth
 introduction has it too, in its items on Ruth 3:5 and 3:17. Question 91-1, of the same day, asks Ben about all of
 them. They stay as they are until he answers.
 
+## “aka” joins two names of one sign
+
+Ben, 2026-12-29, with an example from the introduction's chapter 2:
+
+> please spawn a session regarding my preference for "aka" rather than "or" in contexts such as "a מתג (or געיה)". My issue with "or" is that it could suggest that these are two alternative signs, rather than what they are, which is two alternative names for the same sign.
+
+So in both translations “aka” joins two names of one sign, and “or” joins two signs, as in “גרש or גרשיים”. Where
+a word such as “called” already says that they are names, “or” may stay. Chapter 3 has such a place, on the געיה:
+`also called “מאריך” or “מעמיד”`. That exception is Claude's understanding, and Ben has yet to see it.
+
+Four places of the introduction were plain, since the Hebrew has only parentheses there and “or” was the
+translation's own. They were changed the same day:
+
+| Place | It had | It has |
+|---|---|---|
+| Chapter 1, on the documentation of the text | a געיה (or מתג) | a געיה (aka מתג) |
+| Chapter 2, on a חטף קמץ in the Aleppo Codex | a קמץ קטן (or קמץ חטוף) | a קמץ קטן (aka קמץ חטוף) |
+| Chapter 2, on a prayer book that marks the stress | a מתג (or געיה) sign | a מתג (aka געיה) sign |
+| Chapter 5, a footnote on קמץ קטן in the section on Psalms | a קמץ קטן (or קמץ חטוף) | a קמץ קטן (aka קמץ חטוף) |
+
+The doc-notes have no such place: none of the 91 uses of “or” in their English joins two names of one sign.
+
+**Not decided yet:** at 20 more places of the introduction “or” joins two names of one thing, but each raises a
+doubt. At five the thing is a sign, but the Hebrew itself has או, or the words are a quotation of Yeivin. At 15 the
+thing is a manuscript, an edition or a song. Question 88-1, of the same day, asks Ben about them, and question 88-2
+asks whether the `hebrew-prose` skill takes the rule. They stay as they are until he answers.
+
 ## Abbreviations have true gershayim
 
 Ben, 2026-12-22, in his first input on Chapter 4 of the introduction:
