@@ -71,11 +71,12 @@ place that day, are examples of this style.
 7. **Assign Avi one issue of a set, and let Ben decide when Avi gets the next.** Avi goes by
    GitHub's emails and seldom looks at the site, as Avi wrote on #418 on 2026-12-25, so an issue
    that is not assigned to Avi waits unseen. This too is part of decision 56-3.
-8. **The older issues on the Introduction wait until Ben is about to give one to Avi.** Divide
-   each of the six long ones then, MAM-basics #408 and #410 to #414, as this section says, and
-   show Ben the smaller issues before you file them. He chose this in decision 56-4, with the
-   same words. The two short ones, #409 and #417, only get their numbers and checkboxes then. Ben
-   approved those in decision 56-2, so add them without asking him again.
+8. **The older issues on the Introduction wait until Ben is about to give one to Avi.** Divide each
+   of the five long ones then, MAM-basics #410 to #414, as this section says, and show Ben the
+   smaller issues before you file them. He chose this in decision 56-4, with the same words. A
+   sixth, #408, was divided so on 2026-12-29, into #437 and #438. The two short ones, #409 and #417,
+   only get their numbers and checkboxes then. Ben approved those in decision 56-2, so add them
+   without asking him again.
 9. **In a list of plain slips, a tick by Avi means “the bot may correct this”.** Avi ticked 47 of the
    51 slips of MAM-basics #428 and 20 of the 23 of #429, and wrote on 2026-12-27 that whatever was
    ticked could be corrected automatically. So such an issue asks Avi to tick each slip that looks

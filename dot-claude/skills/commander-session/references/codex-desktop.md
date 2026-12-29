@@ -67,11 +67,11 @@ including `status --porcelain=v1 -z`. Check unpushed commits as well as dirty fi
 Within one clone, one assigned executor writes, stages and commits at a time. Other agents may read.
 Subagents share the workspace; they do not acquire isolated checkouts by being spawned. Give
 simultaneous writers separate verified checkouts and explicit paths. Do not edit or run generators
-in Claude's forests, `$HOME/GitRepos`, `$HOME/GitRepos2`, `D:/GitRepos5` and `D:/GitRepos6`, and the
-single clones that the policy gives to Claude; read those only with optional Git locks disabled. If
-no suitable clone is free, queue the writing work and continue independent reading.
-A linked worktree requires Ben's request for that task and the worktree skills. Cloud placement
-requires the user request and a verified environment with the task's required inputs.
+in Claude's forests, `$HOME/GitRepos`, `$HOME/GitRepos2`, `$HOME/GitRepos7`, `D:/GitRepos5` and
+`D:/GitRepos6`, and the single clones that the policy gives to Claude; read those only with optional
+Git locks disabled. If no suitable clone is free, queue the writing work and continue independent
+reading. A linked worktree requires Ben's request for that task and the worktree skills. Cloud
+placement requires the user request and a verified environment with the task's required inputs.
 
 Release while waiting: once its work is pushed and the clone is clean, an executor waiting only
 on Ben releases the clone. The executor must ask the commander before any later Git-impacting

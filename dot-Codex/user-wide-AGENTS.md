@@ -112,10 +112,10 @@ opening a file, as an incident of 2026-12-09 showed.
 
 **Each forest has one owning agent**, by Ben's decision of 2026-10-20, so that Claude and Codex
 need not coordinate checkouts with each other. Claude owns `$HOME/GitRepos`, `$HOME/GitRepos2`,
-`D:/GitRepos5` and `D:/GitRepos6`. Codex owns `$HOME/GitRepos3` and, when it needs another
-place, `$HOME/GitRepos4`, which Codex may create. Only a forest's owner edits, commits, runs
-generators or synchronizes clones there, including through a linked worktree whose home clone is
-there; either agent may read any forest.
+`D:/GitRepos5`, `D:/GitRepos6` and, on Ben's laptop only, `$HOME/GitRepos7`. Codex owns
+`$HOME/GitRepos3` and, when it needs another place, `$HOME/GitRepos4`, which Codex may create.
+Only a forest's owner edits, commits, runs generators or synchronizes clones there, including
+through a linked worktree whose home clone is there; either agent may read any forest.
 
 **A single clone is a full clone outside every forest** (Ben, 2026-12-22):
 `D:/single-clones/S<N>/<repository>`, with its own environments and no other repository beside it.
@@ -407,8 +407,10 @@ anything private, such as a crop of Ben's scans, goes into MAM-private.
 ## Questions go on a decision page
 
 Put every decision Ben must make on a decision page before asking him about it (Ben, 2026-11-11
-and 2026-11-12). Use one URL for the page while the task lasts. If no artifact can be published,
-use a local page linked by its `file:///` URL.
+and 2026-11-12). A request for Ben's help, such as a search that a site lets only a person make,
+is such a decision: put it on the page with what he needs to do it, such as a link and a search
+string, never only in a remark (Ben, 2026-12-28). Use one URL for the page while the task lasts.
+If no artifact can be published, use a local page linked by its `file:///` URL.
 
 Keep the complete, current information Ben needs to decide on the page. For each decision, give
 the exact question, what raises it, each option and its consequences, and any recommendation with

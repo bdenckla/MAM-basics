@@ -2,7 +2,8 @@
 
 State: runbook. Ben approved the forest and pinning policy on 2026-09-29 and forest ownership on
 2026-10-20; on 2026-11-20 he gave Claude two more forests and approved where a numbered forest
-may live; on 2026-12-22 he approved the single clones.
+may live; on 2026-12-22 he approved the single clones; on 2026-12-29 he let Claude make another
+forest.
 
 `in/repo_maintenance_policy.json`, `clone_forests`, declares the layout. Each machine's
 `$HOME/GitRepos` is its primary forest; optional `GitRepos<N>` forests have integer N at least 2
@@ -45,6 +46,13 @@ GitRepos6 as absent, as `--forest-status` already does for a drive that is not a
 nothing about the drive. Ben, 2026-12-15: “D: (the d-drive) is not expected to be mounted on this
 machine” and “I don't want to see messages about the d-drive not being mounted, because it isn't
 supposed to be mounted!”
+
+On 2026-12-29 Ben asked the Claude commander whether its work was limited by the clones it could
+give out: “If so, feel free to make another "clone forest", e.g. GitReposN, and allocate it to
+yourself (Claude) (as opposed to ChatGPT/Codex).” The commander judged that it was, so Claude made
+`$HOME/GitRepos7` that day and owns it as well. It is on Ben's laptop only, and any other machine
+treats it like any absent numbered forest. It holds MAM-basics and MAM-private, and no df-tiqqun,
+as `clone_forests`' `roster` entry says.
 
 Only a forest's owner runs the write form of `--sync-forest` on it. The check forms below,
 `--sync-forest <root> --check` and `--forest-status`, fetch but change no checkout, local branch

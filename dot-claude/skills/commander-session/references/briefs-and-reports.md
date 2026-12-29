@@ -126,8 +126,8 @@ section "Task prompts and handoffs" and carries, in this order:
 - **After the start,** a script checks every non-empty line of the brief, and Ben's words, against
   the child's first prompt in its transcript.
 - **A relayed quote of Ben** is checked before the commander acts on it. The quote finder in
-  `tools/` reads the last day's transcripts in the project folders of Claude's four clones and
-  prints Ben's turns that contain a phrase. Another session's quoting of Ben also appears in the
+  `tools/` reads the last day's transcripts in the project folders of Claude's clones and prints
+  Ben's turns that contain a phrase. Another session's quoting of Ben also appears in the
   commander's own transcript, so the finder skips that transcript, and it marks a turn that is a
   cross-session message as the sending session's text.
 
