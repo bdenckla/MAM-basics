@@ -6,7 +6,7 @@ import enum
 import re
 from urllib.parse import quote
 
-from mam_intro import geresh, gershayim
+from mam_intro import gershayim, typed_marks
 from mb_cmn import hebrew_verse_numerals as hvn
 from render_wt import render_element as renel
 from mb_misc import verse_and_friends as vaf
@@ -419,8 +419,9 @@ def _lemma(doc_ctx: _DocCtx, doc_type, doc_index, lemma_ht):
 def _html_for_doc_part(doc_ctx: _DocCtx, doc_part):
     html = hfr.html_for_ren_el(doc_ctx.hfr_ctx, doc_part)
     # The rendered doc-part has true gershayim in the abbreviations of true_gershayim.py's closed
-    # list alone, and no geresh but a typed one.  A page has both marks in every abbreviation.
-    html = geresh.in_parts(gershayim.in_parts(html))
+    # list alone, and no geresh but a typed one.  A page has both marks in every abbreviation, and
+    # guillemets around every quotation that has typed signs.
+    html = typed_marks.in_parts(gershayim.in_parts(html))
     if not (presentation := doc_ctx.presentation):
         return html
     return presentation.part_html(doc_ctx.ver_ndd.bcvt, doc_part, html)

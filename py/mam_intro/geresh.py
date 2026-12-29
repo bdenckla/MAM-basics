@@ -3,7 +3,8 @@
 MAM's Hebrew, and our English after it, type a geresh as an ASCII apostrophe, which is easier to
 type, as they type gershayim as an ASCII double quote (gershayim.py).  By Ben's decision 89-1 of
 2026-12-29, in doc/english-translation-decisions.md, that too is a shorthand, so our pages show
-the true HEBREW PUNCTUATION GERESH.  The texts themselves, and our data, keep the apostrophe.
+the true HEBREW PUNCTUATION GERESH (typed_marks.py).  The texts themselves, and our data, keep the
+apostrophe.
 
 MAM's apostrophes are single quotation marks too, and a closing one stands after a letter just as a
 geresh does.  So the quotations come first:
@@ -54,8 +55,6 @@ _QUOTATION_OR_GERESH_RE = re.compile(
     f"(?P<quotation>{_QUOTATION}|{_CURLY_QUOTATION})"
     f"|{_AFTER_LETTER}(?:{_MARK}|’)(?![A-Za-z])"
 )
-# What stands for an element that has no text to judge.
-_NO_TEXT = "\n"
 
 
 def true_in(text):
@@ -67,50 +66,3 @@ def quotations_in(text):
     """The quotations of the text that have single marks, with their marks."""
     found = _QUOTATION_OR_GERESH_RE.finditer(text)
     return [m["quotation"] for m in found if m["quotation"]]
-
-
-def in_parts(parts):
-    """parts, strings and mb_html's elements, with a true geresh for each mark that stands for one,
-    in the text and in the elements' hovers.
-
-    Bold, a link or a color can stand between the two marks of a quotation, or between a geresh and
-    its letter.  So parts must be the whole text of a paragraph, a footnote or a doc-part, and it is
-    judged as one."""
-    shown, rest = _put_back(parts, true_in(_text(parts)))
-    assert not rest
-    return shown
-
-
-def _text(node):
-    if isinstance(node, str):
-        return node
-    if isinstance(node, (list, tuple)):
-        return "".join(map(_text, node))
-    return _text(node["contents"]) if _has_text(node) else _NO_TEXT
-
-
-def _has_text(element):
-    """Whether an element has text to judge.  A line break has none, and what shows wikitext as it
-    is typed (inline.py) keeps every mark."""
-    is_literal = element.get("attr", {}).get("class") == "literal"
-    return bool(element.get("contents")) and not is_literal
-
-
-def _put_back(node, text):
-    """The node with its share of the text, which begins it, and the rest of the text."""
-    if isinstance(node, str):
-        return text[: len(node)], text[len(node) :]
-    if isinstance(node, (list, tuple)):
-        shown = []
-        for child in node:
-            child, text = _put_back(child, text)
-            shown.append(child)
-        return type(node)(shown), text
-    shown = dict(node)
-    if _has_text(node):
-        shown["contents"], text = _put_back(node["contents"], text)
-    else:
-        text = text.removeprefix(_NO_TEXT)
-    if "title" in node.get("attr", {}):
-        shown["attr"] = {**node["attr"], "title": true_in(node["attr"]["title"])}
-    return shown, text

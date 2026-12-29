@@ -36,7 +36,7 @@ from accgram.almost_errors_html_shared import (
     verse_links,
 )
 from doc_notes_en import notes
-from mam_intro import sigla
+from mam_intro import gershayim, sigla, typed_marks
 from mb_cmn import paths
 from mb_cmn import provenance
 from mb_misc import doc_note_english
@@ -221,10 +221,11 @@ def _english_name(text: str) -> object:
 
 
 def _hebrew_blockquote(note: notes.DocNote) -> object:
-    """The verbatim Hebrew note, RTL, for checking the English against."""
-    contents: list[object] = [H.para(note.hebrew[0])]
-    if note.hebrew[1:]:
-        contents.append(H.unordered_list(note.hebrew[1:]))
+    """The Hebrew note as MAM-with-doc has it, RTL, for checking the English against."""
+    first, *others = (typed_marks.true_in(gershayim.true_in(x)) for x in note.hebrew)
+    contents: list[object] = [H.para(first)]
+    if others:
+        contents.append(H.unordered_list(tuple(others)))
     return H.blockquote(tuple(contents), {"dir": "rtl", "lang": "hbo"})
 
 

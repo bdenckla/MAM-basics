@@ -46,7 +46,8 @@ An entry has:
 - `cv`, the chapter and verse as MAM numbers them;
 - `he`, the doc-part's Hebrew as MAM-with-doc shows it, as plain text in MAM's order of marks. Its rare
   markup is in the constructs below. In an abbreviation it may have an ASCII `'` or `"` where MAM-with-doc
-  shows a true geresh or true gershayim;
+  shows a true geresh or true gershayim, and around a quotation it has `<` and `>` where MAM-with-doc shows ‹
+  and ›;
 - `en`, the English, in the same constructs, or null in [a doc-part without
   English](#a-doc-part-without-english);
 - `why`, in few entries, a remark for the translator, which a program that shows the English can ignore. It
@@ -123,7 +124,8 @@ constructs in them. So can a bare pointed word, `{h:…}` and `{q:…}`, but onl
 A quote mark in an abbreviation may be ASCII here, as in the Hebrew. The page shows true gershayim, and so
 can any program: in a siglum, in `{h:…}` and in `{q:…}`, a quote mark between two Hebrew letters is always one.
 An ASCII apostrophe after a Hebrew letter always stands for a geresh in the English, and the page shows a true
-geresh.
+geresh. The signs `<` and `>` always stand around a quotation, and the page shows the guillemets ‹ and ›. Type
+them where the Hebrew does. At the few places where the Hebrew itself has ‹ and ›, the English has them too.
 
 `py/mb_misc/doc_note_english.py` renders the constructs for the site's pages, and raises on anything else.
 
@@ -240,12 +242,12 @@ they go together:
 Where no word would improve the English, leave the two side by side. So stand `$setumah $parashah`, and a word
 and its paseq.
 
-**A quotation of ''Meʾorot Natan'' names its siglum** (Ben's decision 90-1). Such a quotation, between the signs
-`<` and `>`, is mostly a question about the Aleppo Codex and its answer. In more than half of them the Hebrew has
-`א(ס)=` inside the signs, or names the source in the words that lead up to them. Where only the list of sources
-has `א(ס)`, the English adds the siglum inside the signs, as in the table's last row, so that nobody has to look
-for it in the list. At seven places in Exodus the list has `א(ק)` and not `א(ס)`: 28:15, 28:18, 28:20, 28:41,
-32:2, 32:3 and 33:11. Which of the two the English adds there is question 90-4, so add neither until Ben answers.
+**A quotation of ''Meʾorot Natan'' names its siglum** (Ben's decisions 90-1 and 90-4). Such a quotation, between
+the signs `<` and `>`, is mostly a question about the Aleppo Codex and its answer. In more than half of them the
+Hebrew has `א(ס)=` inside the signs, or names the source in the words before the quotation. Elsewhere the English
+adds the siglum inside the signs, as in the table's last row, so that nobody has to look for it in the list of
+sources. It adds `א(ס)` at seven places in Exodus too, where that list has `א(ק)` instead, since the words there
+are from ''Meʾorot Natan'' as well: 28:15, 28:18, 28:20, 28:41, 32:2, 32:3 and 33:11.
 
 ### WLC and UXLC
 

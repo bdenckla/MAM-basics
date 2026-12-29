@@ -227,6 +227,9 @@ A table runs from a `{|` line to a `|}` line.
   HEBREW PUNCTUATION GERSHAYIM and HEBREW PUNCTUATION GERESH on both sides, by a policy of Ben's.
   `py/mam_intro/gershayim.py` and `py/mam_intro/geresh.py` tell an abbreviation from a quotation. Do not
   change either mark in a link's target, which is an address.
+- **Guillemets.** The Hebrew types the signs `<` and `>` around a quotation, and so may the English. The page
+  shows the single guillemets ‹ and › on both sides, by a policy of Ben's (`py/mam_intro/guillemets.py`). A
+  pair around a web address, a `>` by itself and the tags of an example of wikitext show as they are typed.
 - **Hebrew.** A single letter may stand bare, as in “a doubtful ו”. Any longer unpointed Hebrew that is
   neither a siglum nor in `{{h|…}}` raises. A paragraph, an item or a cell that shows only Hebrew runs
   right to left. `_POINTED_PROSE` in `markup.py` lists the words of the introduction's own prose that have a

@@ -10,9 +10,9 @@ commit `b4e8eebdb`.
 
 Two pages, private to Ben, show more doc-notes whole, in Hebrew and in English: the results,
 https://claude.ai/artifact/RqQfMazxm9geUeQwa9aWwS, and the decisions that followed,
-https://claude.ai/artifact/T2fXsLEPuPTDL6nZSpygzs. What was decided for the English is in
+https://claude.ai/artifact/T2fXsLEPuPTDL6nZSpygzs. What was decided is in
 [english-translation-decisions.md](english-translation-decisions.md), “A quotation of *Meʾorot Natan* names its
-siglum”.
+siglum” and “Quotations have single guillemets”.
 
 ## In brief
 
@@ -25,7 +25,8 @@ siglum”.
    *Meʾorot Natan*. Another six pairs enclose notes from the same list that have no question mark.
 3. **Seven of the doc-notes that quote the list, all in Exodus, do not name it.** Their sources have א(ק), the
    codex by Yehoshua Kimchi's notes, although the words are Saphir's and Setihon's.
-4. **The true signs, ‹ and ›, do the same work** as the typed ones. MAM's doc-notes have ten such pairs.
+4. **The true signs, ‹ and ›, do the same work** as the typed ones. MAM's doc-notes have ten such pairs. Since
+   2026-12-29 our pages show the true signs everywhere, by Ben's decision 90-2.
 
 ## The questions and answers of *Meʾorot Natan*
 
@@ -61,7 +62,12 @@ MAM itself names the list as its source:
 
 Of the 124 quotations, 61 have the siglum א(ס) inside the signs, and 7 have it, or the title of the book, in the
 words that lead up to the quotation. At 49 only the list of sources before the signs has it, and there the
-English adds it, by Ben's decision 90-1. The last seven are the ones in Exodus.
+English adds it, by Ben's decision 90-1. The last seven are the ones in Exodus, and there the English adds it too,
+by his decision 90-4.
+
+By his decision 90-5, item 12 of #424 asks Avi Kadish whether Ben's bot should add the siglum to MAM's Hebrew. The
+item lists 45 places and not 49, because Hebrew Wikisource already had it at four of them on 2026-12-29: Genesis
+41:50, Exodus 21:35, Numbers 21:4 and Deuteronomy 2:10. The counts here are of the text of 2026-12-21.
 
 ## Seven doc-notes in Exodus have Kimchi's siglum and not Saphir's
 
@@ -80,7 +86,8 @@ writing says `כן`, “so”, and the small writing names a segol under the let
 could not be made out, so the picture does not show which vowel the large “so” confirms, that segol or the tsere
 that the print has. MAM counts Kimchi for the tsere.
 
-That א(ס) is missing at the seven by oversight is only a guess.
+That א(ס) is missing at the seven by oversight is only a guess. By Ben's decision 90-3, item 11 of #424 asks Avi
+Kadish about them.
 
 ## What the 397 pairs enclose
 

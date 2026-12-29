@@ -15,7 +15,7 @@ once a human has reviewed the translations.
 import functools
 
 from doc_notes_en import notes
-from mam_intro import geresh, gershayim
+from mam_intro import gershayim, typed_marks
 from mb_misc import doc_note_english
 from mb_misc import mb_html
 
@@ -86,10 +86,10 @@ def _is_element(obj, tag, attr):
 @functools.cache
 def _entries_as_shown():
     """The Hebrew and the English of the doc-parts of the books that the page's rows are in,
-    by the Hebrew as MAM-with-doc shows it. A page has true gershayim and a true geresh in
-    every abbreviation, and the data does not."""
+    by the Hebrew as MAM-with-doc shows it. A page has true gershayim, a true geresh and
+    guillemets for what is typed, and the data does not."""
     by_hebrew = notes.english_by_hebrew("Psalms", "Proverbs", "Job")
     return {
-        geresh.true_in(gershayim.true_in(hebrew)): (hebrew, english)
+        typed_marks.true_in(gershayim.true_in(hebrew)): (hebrew, english)
         for hebrew, english in by_hebrew.items()
     }

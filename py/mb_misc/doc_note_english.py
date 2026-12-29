@@ -32,7 +32,8 @@ THE TEXT.  An English text has these constructs, and raises on Hebrew outside th
   right English, the Hebrew is the words that it corrects, and the note, which shows on hover, says
   what the Hebrew has;
 * an abbreviation may have an ASCII double quote for its gershayim, and an ASCII apostrophe for a
-  geresh, as in the introduction's files.
+  geresh, and a quotation has the signs < and > where the Hebrew does, as in the introduction's
+  files.
 
 A term's transliteration in the text raises too, so that no term is left unconverted.
 "the printed tradition" gets the hover of printed_tradition.py, and "WLC" and "UXLC", the English
@@ -45,7 +46,7 @@ sign has MAM itself before it, so its English opens with "MAM has ", as in "MAM 
 
 import re
 
-from mam_intro import geresh, gershayim, markup, sigla, terms
+from mam_intro import gershayim, markup, sigla, terms, typed_marks
 from mam_intro.explanations import added, corrected, explained
 from mb_author import author
 from mb_misc import mb_html, printed_tradition
@@ -127,11 +128,12 @@ def translation(text, hebrew):
 
 def elements(text):
     """The text as an element's contents: a list of strings and of mb_html's elements."""
-    return geresh.in_parts(_elements(text))
+    return typed_marks.in_parts(_elements(text))
 
 
 def _elements(text):
-    """The same with each geresh as it is typed, for a text or for a part of one."""
+    """The same with each geresh and each sign around a quotation as it is typed, for a text or for
+    a part of one."""
     pieces = _TOKEN_RE.split(_with_letters_marked(text))
     return [x for piece in pieces if piece for x in _rendered(piece)]
 

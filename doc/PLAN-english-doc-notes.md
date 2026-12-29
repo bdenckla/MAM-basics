@@ -40,6 +40,7 @@ details. This plan reopens none of it:
 - **Abbreviations and references:** gershayim are true gershayim, and since 2026-12-29 a geresh is
   a true geresh (89-1). A reference to a verse is abbreviated where the Hebrew abbreviates it, and
   as much.
+- **Quotations:** since 2026-12-29 the pages show ‹ and › where the Hebrew types < and > (90-2).
 - **The Accordance English** of October 2023 is a private check only. Every doc-part is drafted
   afresh, and none of the older English is published.
 - **The English is data first,** and MAM-with-engdoc is its first use. Ben, 2026-12-22:
@@ -316,7 +317,7 @@ What a session knows only from memory goes in as a question.
 3. New: each siglum with its signs, and each pointed word of the Hebrew, is in the English, as many
    times. This finds what a draft left out. Since 2026-12-28 the English also has no equals sign (83-2), and
    since 2026-12-29 it has as many square brackets as the Hebrew, apart from those of its additions (87-3). A
-   siglum in an addition, as in “[א(ס):]”, is not counted either (90-1).
+   siglum in an addition, as in “[א(ס):]”, is not counted either (90-1 and 90-4).
 4. New: each source that the Hebrew names in a whole word, such as דפוסים, קורן or ברויאר, has its
    English name in the English, from one table of those names.
 5. New: the references to verses agree, compared through `py/mam_intro/verse_refs.py`.
@@ -836,6 +837,7 @@ skill then revises their English:
 | The 64 verses in the tables of `py/ws/ws_bot_edit_history.md`, under “2026-12-28 — Slips in the doc-notes on the Torah and the Prophets” | Ben's bot corrected 66 slips of the Hebrew. That leaves the English word for word at all but two of the verses. At Genesis 41:33 the hover on the slip goes, and at 1 Kings 3:20 the quoted `{h:מערבי}` becomes `{h:מערבאי}`. The `why` goes at Exodus 34:7, Numbers 10:36, Deuteronomy 4:42 and Joshua 1:7, where the sigla now have their commas and gershayim. At Numbers 33:9 a siglum changes too, by Avi's edit for #423 |
 | Genesis 6:16 and 27:46, Leviticus 25:10, Deuteronomy 2:10, Joshua 21:22, 1 Samuel 14:49, 2 Samuel 7:22 | Avi corrected slips of MAM-basics#428 and #429 by hand on 2026-12-27, two of them at Joshua 21:22, and reworded some of these doc-parts. The `why` at Joshua 21:22 goes |
 | Leviticus 25:7 and 26:28; Numbers 7:60, 10:8 and 21:4; Deuteronomy 1:33, 2:20, 4:40, 9:3 and 28:49; Zechariah 4:11; Ecclesiastes 5:7; Daniel 4:23, 4:24 and 7:27; Nehemiah 13:13; 1 Chronicles 10:2 | Avi edited them by 2026-12-28 for MAM-basics#423, mostly their lists of sources. At Deuteronomy 9:3 the Hebrew no longer names דותן twice, so the hover on “WLC” goes |
+| Genesis 41:50, Exodus 21:35, Numbers 21:4 and Deuteronomy 2:10, which the rows above name too | The siglum א(ס) now stands inside the signs < and >, so the English says `{א(ס)} has …` there, and its `{{added\|{א(ס)}:}}` goes (90-5) |
 
 The near-Aleppo page on Genesis 43:28 has its own copy of that doc-note, and the mega stops there until the
 copy is brought up to date. That work is an item of
