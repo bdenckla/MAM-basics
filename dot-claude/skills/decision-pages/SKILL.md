@@ -5,8 +5,23 @@ description: Ben's layout rules for a decision page, the page that holds the dec
 
 # Decision pages
 
-The user-wide rule "Questions go on a decision page" governs; this skill adds the page's layout,
-and what the chat report leaves to the pages.
+The user-wide rule "Questions go on a decision page" governs; this skill adds what comes before
+the page, the page's layout, and what the chat report leaves to the pages.
+
+## Ask Ben for a missing fact before putting a choice to him
+
+When a fact that bears on a choice is missing and Ben can supply it by hand, such as a wiki
+page's history that robots.txt bars an agent from reading, ask him for it first. Give the link,
+and say exactly what to copy. Put the choice to him only once the fact is in, never with a
+remark that the fact was not seen. Where something may have been lost, follow every reasonable
+path to the facts before proposing any act.
+
+Ben, 2026-12-29, of a page that recommended an edit and said further down that the page's
+history had not been seen: "when there is important information that I could provide manually,
+please ask for it rather than making a proposal with an "apology" buried in it about how you
+could not do needed (or at least desired) research"; and, since a correction had been lost, "we
+should pursue all reasonable paths to collect information rather than jump to proposing
+actions".
 
 ## Results go on a results page
 
