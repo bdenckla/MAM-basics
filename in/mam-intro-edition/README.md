@@ -126,7 +126,7 @@ A table runs from a `{|` line to a `|}` line.
 | Write | For |
 |---|---|
 | `$dagesh` | a technical term: unpointed Hebrew, with its transliteration on hover |
-| no markup, as in `כתי"ל` and `ל=[…]` | a siglum that is a letter or an abbreviation, typed as in the Hebrew. The page shows gershayim, כתי״ל |
+| no markup, as in `כתי"ל` and `ל has […]` | a siglum that is a letter or an abbreviation, typed as in the Hebrew. The page shows gershayim, כתי״ל |
 | no markup, as in `[כְּתוּבִ֗ים]` and `“בְּנוֹת צִיּוֹן”` | pointed Hebrew |
 | `{{h\|שהתקיף}}` | other unpointed Hebrew, or a phrase that has both pointed and unpointed words. It may have bold and `{{=}}` in it. A phrase whose words are all pointed raises, since it needs no markup |
 | `{{rtl\|…}}` | a passage of several pieces, such as sigla, brackets and pointed words, that is to run right to left as one. A pointed word with a bracket in it, such as `{{rtl\|[הַ]שָּׁמַיִם}}`, raises without it. A quotation needs none for a bold or marked word in it, since `inline.py` keeps its pieces together. The Hebrew has no counterpart |
@@ -190,6 +190,27 @@ A table runs from a `{|` line to a `|}` line.
   or without a plural *s*. For a plural, pluralize an English noun: `$gaya marks`.
 - **Sigla.** `py/mam_intro/sigla.py` has the table of them, and its docstring says how the text's sigla
   are found. A siglum that is a whole word, such as דפוסים, is translated instead (decision 328-7).
+- **Words for the notation.** By Ben's decision 83-1 of 2026-12-28, the English has words where the
+  Hebrew has only a sign between a siglum and a form. An equals sign, a slash or a bracket shows no
+  direction, so without a word the order of the Hebrew beside it is challenging to follow. The signs ?,
+  ! and * stay, on their siglum or form. `sigla.py` finds a siglum by these words, so keep to them:
+
+  | The Hebrew's notation | The English |
+  |---|---|
+  | `ל=X`, `א,ל=X`, `דפוסים=X` | `ל has X`, `א,ל have X`, `the printed tradition has X` |
+  | `ל!=X`, `ל?=X` | `ל! has X`, `ל? has X` |
+  | `(א=X) =ל` | `(א has X), and ל has the same` |
+  | `(א=X) ל=Y` | `(א has X), but ל has Y` |
+  | `[X]* / ל=[Y]` | `[X]*, but ל has [Y]` |
+  | `[X]*=א,ל / [Y] (=ש)` | `[X]*, as in א,ל, or [Y] (as in ש)` |
+  | `(א-כתיב=X [א-קרי=Y])` | `(א-כתיב has X [and א-קרי has Y])` |
+  | `ל=[כתיב X, קרי Y]` | `ל has [X as the $ketiv and Y as the $qere]` |
+  | `(מקף)`, `(געיה ודגש)` | `(with a $maqaf)`, `(with $gaya and $dagesh)` |
+
+  A slash between two forms stays where the second has no source of its own, as in
+  `ל has [X]* / [Y]`, since “or” would say that the manuscript is in doubt. An equals sign stays in a
+  definition, a number of the sedarim, a table's legend, an example of wikitext, and a table's cell that
+  is all Hebrew.
 - **Gershayim.** The Hebrew types an abbreviation's gershayim as an ASCII double quote, as in `כתי"ל`,
   and so may the English. The page shows HEBREW PUNCTUATION GERSHAYIM on both sides, by a policy of
   Ben's. `py/mam_intro/gershayim.py` tells an abbreviation from a quotation. Do not change the quote

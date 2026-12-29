@@ -677,14 +677,12 @@ _SIGN_TEXTS = {
     ),
     "exclamation mark": (
         "An exclamation mark (!) marks a form of the manuscript that is an error or"
-        " unusual. Next to an equals sign, as in !=, it still means that the manuscript"
-        " has the form. It does not mean “is not equal to”."
+        " unusual."
     ),
     "exclamation mark on letters too": (
         "An exclamation mark (!) marks a form of the manuscript that is an error or"
         " unusual. In the list of letters, it marks a spelling that goes against the"
-        " manuscript’s own Masoretic notes. Next to an equals sign, as in !=, it still"
-        " means that the manuscript has the form. It does not mean “is not equal to”."
+        " manuscript’s own Masoretic notes."
     ),
     "question mark": "A question mark (?) marks a form that is in doubt.",
     "number": (

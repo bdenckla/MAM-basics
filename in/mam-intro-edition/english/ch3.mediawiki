@@ -54,22 +54,22 @@ Note that the spelling in our edition is established according to the Torah scro
 '''After the age of the Masorah, in Yemen:''' In addition, Breuer proposed that the Yemenite text is not based on an eclectic method but on '''a perfect work of copying''' from the Aleppo Codex.<ref>See Breuer, ibid., pp. 87–89.</ref> If so, then in the Yemenite text we have definite and accurate testimony to the spelling of the Torah that was in the Aleppo Codex.<ref>Breuer brought several proofs of this, ibid., p. 90. Among them are the testimony of the Yemenite scribes that their books were written “according to the corrected text of the book that is well known in Egypt”; the spelling at the end of the Torah in the Aleppo Codex, which agrees completely with the Masorah (and with the Yemenite text); and the text of the Aleppo Codex in the Prophets and Writings (which is wonderfully accurate compared with all the other manuscripts). To these proofs of Breuer’s one can add the spelling of the passages of the tefillin that Maimonides fixed in the '''''Mishneh Torah''''' ([[רמב"ם הלכות תפילין ומזוזה וספר תורה ב#הלכה ג|Laws of Tefillin, Mezuzah and the Torah Scroll, 2:3–7]]; see also at length Jordan S. Penkower, '''''New Evidence for the Pentateuch Text in the Aleppo Codex''''' [Ramat Gan, Bar-Ilan University Press, 1992], pp. 53–55), and likewise the other existing testimonies about the spelling that was in the Aleppo Codex (such as Rafael Zer, [https://www.daat.ac.il/daat/vl/tohen.asp?id=278 “''Meʾorot Natan'' by Rabbi Jacob Saphir”], '''''Leshonenu''''' {{corrected|50|ל"ה|The Hebrew has volume 35.}}, 1986, pp. 151–213).</ref> It also follows that the Aleppo Codex itself is '''a perfect realization''', the only one of its kind, of the text of the letters in the Torah according to the Masorah (unlike the other manuscripts close to it). This is also clear from its accurate text of the letters in the books of the Prophets and Writings, which has a wonderful accuracy unlike that of any other manuscript.<ref>On this see [[ויקיטקסט:מבוא למקרא על פי המסורה/פרק ה#נוסח האותיות והתיבות בכתר ארם צובה|the fifth chapter]] of the introduction.</ref>
 
 There are, however, also testimonies that in 2 places (and perhaps 3) the spelling in the Aleppo Codex departed from the text that emerges from the Masoretic notes and the other manuscripts, and likewise from the Torah scrolls of all the communities, including Yemen:
-#Exodus, Shemot {{v|Exodus 1:19|(1:19)}}: [אֲלֵהֶ֛ן]* (=all the Torah scrolls) / א=[אֲלֵיהֶ֛ן];<ref>This spelling can perhaps be justified by a Masoretic note in the Aleppo Codex. See also the note on the text at {{v|Exodus 1:19}}.</ref>
-#Leviticus, Qedoshim {{v|Leviticus 19:16|(19:16)}}: [רֵעֶ֑ךָ]* (=all the Torah scrolls) / א=[רֵעֶ֑יךָ].
+#Exodus, Shemot {{v|Exodus 1:19|(1:19)}}: [אֲלֵהֶ֛ן]* (as in all the Torah scrolls), but א has [אֲלֵיהֶ֛ן];<ref>This spelling can perhaps be justified by a Masoretic note in the Aleppo Codex. See also the note on the text at {{v|Exodus 1:19}}.</ref>
+#Leviticus, Qedoshim {{v|Leviticus 19:16|(19:16)}}: [רֵעֶ֑ךָ]* (as in all the Torah scrolls), but א has [רֵעֶ֑יךָ].
 There is also testimony that the original text of the Aleppo Codex in the weekly portion “Behar Sinai” ({{v|Leviticus 25:10}}) was “{{rtl|יוֹבֵ֥ל הִ'''י'''א֙}}” (spelled with a י, against the Masorah), and that later there was apparently an attempt to correct it to “{{rtl|יוֹבֵ֥ל הִ'''ו'''א֙}}” (spelled with a ו, according to the Masorah). In this place the correction may not have succeeded completely, or the ink of the correction may have deteriorated over the years.<ref>See on this at length the note on the text at {{v|Leviticus 25:10}}.</ref>
 
 On the strength of these few spellings, it seems that the text of the letters in the Yemenite scrolls represents the text of the Masorah slightly more accurately than the spelling that was in the Aleppo Codex itself (!).<ref>On these 3 places Yosef Ofer wrote that they hold “a fundamental challenge to the possibility that the text of the Yemenites is founded on the Aleppo Codex. If we wish to make peace between what is written in the Yemenite manuscripts and our findings, we can only propose that the Aleppo Codex was '''one of the sources''' of the text of the Yemenites.” See his article [http://www.daat.ac.il/daat/vl/yosefofer/yosefofer03.pdf “The Aleppo Codex in the Light of M. D. Cassuto’s Notes”], '''''Sefunot''''', new series, volume 4 (19), 1989, p. 339 (the emphasis is ours); and see also ibid., pp. 309–313. In this spirit, it can be proposed that the spelling in the Yemenite scrolls was indeed '''founded''' on the Aleppo Codex, but that corrections were made later in the Yemenite scrolls in the rare places, 2 or 3, where the text copied from the Aleppo Codex contradicted the Masoretic notes in the manuscripts. So the Aleppo Codex is not only “one of the sources” but '''the main source''' of the spelling in the Yemenite scrolls, though '''not the only source'''. An examination of Yemenite manuscripts of the books of the Prophets and Writings gives similar results: there are manuscripts that are wonderfully close to the spelling of the Aleppo Codex but not identical to it, though where the spelling differs from that of the Aleppo Codex there is almost always an adjacent Masoretic note that prescribes the text of the manuscript. Jordan S. Penkower, too, suggested a similar possibility in his attempt to deal with conflicting data about the text of the Aleppo Codex: “According to the first possibility, there are two (or three) exceptional cases in the Aleppo Codex, in which it disagrees with all the accurate Tiberian manuscripts and with the Masorah. It would also follow from these cases that it is the Yemenite manuscripts that are the accurate ones in the Torah, more accurate even than the Aleppo Codex.” And he added in a note: “Even if we assume the first possibility, it does not require the conclusion that the Yemenites did not rely on the Torah scroll of Maimonides that was copied from the Aleppo Codex... In matters of the text there will be in all two (or three) differences between the Yemenites and the Aleppo Codex. Such great closeness, which has no parallel even among the accurate Tiberian manuscripts, is explained by the Yemenites’ having relied on the Torah scroll of Maimonides, which was copied from the Aleppo Codex, and having corrected it.” See '''''New Evidence for the Pentateuch Text in the Aleppo Codex''''' (Ramat Gan: Bar-Ilan University Press, 1992), p. 90, and note 267 there.</ref>
 
 '''The Yemenite scrolls compared with the Sephardic and Ashkenazic scrolls:''' The work of the scholars of Sepharad and Ashkenaz in the field of the Masorah, together with the work of the scholars of Yemen in the field of the Masorah and in accurate copying from the most reliable manuscripts, led to an almost absolute identity of the spelling in the Torah scrolls of all the communities. In the whole Torah, only 9 differences between them remain:
-#Genesis, Bereshit {{v|Genesis 4:13|(4:13)}}: [מִנְּשֹֽׂא]* (=Yemenite scrolls) / [מִנְּשֽׂוֹא] (=Sephardic and Ashkenazic scrolls)
-#Genesis, Noaḥ {{v|Genesis 7:11|(7:11)}}: [מַעְיְנֹת֙]* (=Yemenite scrolls) / [מַעְיְנוֹת֙] (=Sephardic and Ashkenazic scrolls)
-#Genesis, Noaḥ {{v|Genesis 9:29|(9:29)}}: [וַיִּֽהְיוּ֙]* (=Yemenite scrolls) / [וַֽיְהִי֙] (=Sephardic and Ashkenazic scrolls)
-#Exodus, Terumah {{v|Exodus 25:31|(25:31)}}: [תֵּעָשֶׂ֤ה]* (=Yemenite scrolls) / [תֵּיעָשֶׂ֤ה] (=Sephardic and Ashkenazic scrolls)
-#Exodus, Tetsavveh {{v|Exodus 28:26|(28:26)}}: [הָאֵפֹ֖ד]* (=Yemenite scrolls) / [הָאֵפ֖וֹד] (=Sephardic and Ashkenazic scrolls)
-#Numbers, Bemidbar {{v|Numbers 1:17|(1:17)}}: [בְּשֵׁמֹֽת]* (=Yemenite scrolls) / [בְּשֵׁמֽוֹת] (=Sephardic and Ashkenazic scrolls)
-#Numbers, Behaʿalotekha {{v|Numbers 10:10|(10:10)}}: [חׇדְשֵׁיכֶם֒]* (=Yemenite scrolls) / [חָדְשֵׁכֶם֒] (=Sephardic and Ashkenazic scrolls)
-#Numbers, Balaq {{v|Numbers 22:5|(22:5)}}: [בְּעֹ֗ר]* (=Yemenite scrolls) / [בְּע֗וֹר] (=Sephardic and Ashkenazic scrolls)
-#Deuteronomy, Ki Tetse {{v|Deuteronomy 23:2|(23:2)}}: [דַּכָּ֛א]* (=Yemenite scrolls) / [דַּכָּ֛ה] (=Sephardic scrolls and most Ashkenazic scrolls)
+#Genesis, Bereshit {{v|Genesis 4:13|(4:13)}}: [מִנְּשֹֽׂא]* (as in Yemenite scrolls), or [מִנְּשֽׂוֹא] (as in Sephardic and Ashkenazic scrolls)
+#Genesis, Noaḥ {{v|Genesis 7:11|(7:11)}}: [מַעְיְנֹת֙]* (as in Yemenite scrolls), or [מַעְיְנוֹת֙] (as in Sephardic and Ashkenazic scrolls)
+#Genesis, Noaḥ {{v|Genesis 9:29|(9:29)}}: [וַיִּֽהְיוּ֙]* (as in Yemenite scrolls), or [וַֽיְהִי֙] (as in Sephardic and Ashkenazic scrolls)
+#Exodus, Terumah {{v|Exodus 25:31|(25:31)}}: [תֵּעָשֶׂ֤ה]* (as in Yemenite scrolls), or [תֵּיעָשֶׂ֤ה] (as in Sephardic and Ashkenazic scrolls)
+#Exodus, Tetsavveh {{v|Exodus 28:26|(28:26)}}: [הָאֵפֹ֖ד]* (as in Yemenite scrolls), or [הָאֵפ֖וֹד] (as in Sephardic and Ashkenazic scrolls)
+#Numbers, Bemidbar {{v|Numbers 1:17|(1:17)}}: [בְּשֵׁמֹֽת]* (as in Yemenite scrolls), or [בְּשֵׁמֽוֹת] (as in Sephardic and Ashkenazic scrolls)
+#Numbers, Behaʿalotekha {{v|Numbers 10:10|(10:10)}}: [חׇדְשֵׁיכֶם֒]* (as in Yemenite scrolls), or [חָדְשֵׁכֶם֒] (as in Sephardic and Ashkenazic scrolls)
+#Numbers, Balaq {{v|Numbers 22:5|(22:5)}}: [בְּעֹ֗ר]* (as in Yemenite scrolls), or [בְּע֗וֹר] (as in Sephardic and Ashkenazic scrolls)
+#Deuteronomy, Ki Tetse {{v|Deuteronomy 23:2|(23:2)}}: [דַּכָּ֛א]* (as in Yemenite scrolls), or [דַּכָּ֛ה] (as in Sephardic scrolls and most Ashkenazic scrolls)
 
 '''Conclusion:''' No definite testimony to the text of the letters in the Torah according to the Masorah is to be found in any of the manuscripts close to the Aleppo Codex, and it is not right to base the spelling of an edition of the Bible on any such manuscript.<ref>By Breuer’s count (''The Aleppo Codex'', p. 86), the most accurate manuscript for the text of the letters in the Torah is כתי"ש1 (which differs from the spelling of the Masorah in 20 places), then כתי"ש (25 places), and then [https://archive.org/details/BL_Or4445_Torah/page/n63/mode/2up כתי"ב] (65 places) and כתי"ל (about 120 places). On כתי"ל, see the following list for greater accuracy and detail.</ref> But by '''combining''' the Masoretic notes with the eclectic text that emerges from the majority of the Eastern manuscripts, or alternatively by following the Yemenite text, one can reach an accurate text of the letters in the Torah. The spelling in our edition is therefore based on the Yemenite text, with [[#מסורת הסופרים בתורה: הערות מיוחדות|notes added on rare occasions]] in places where this text differs from the other Torah scrolls, or from the text that was in the Aleppo Codex according to testimonies.
 
@@ -81,142 +81,142 @@ On the strength of these few spellings, it seems that the text of the letters in
 '''Listed here are all the places where כתי"ל (the basis of the transcription in our edition) has a spelling different from that of the Yemenite scrolls.''' The list is needed so that the spelling in our edition can be proofread thoroughly, on one side against the Westminster transcription, and on the other side against the text of the Torah scrolls. In each line, the first item is the spelling of the Yemenite scrolls, which agrees with the Masorah, and it is followed by an asterisk (*). The second item is the text of כתי"ל, and it is followed by an exclamation mark (!) where the spelling in כתי"ל contradicts the Masoretic notes in כתי"ל itself.<ref>Besides this list, a computer can always carry out a thorough check, setting the letters of the Westminster transcription of כתי"ל beside those of our edition and those of the Mechon Mamre edition. In every particular case, the full documentation of the text is found on the editing pages of the chapters to which the list links.</ref>
 
 '''The book of Genesis''' (a total of about 20 words with an unusual spelling, one of them only doubtful):
-#Noaḥ {{v|Genesis 8:20|(8:20)}}: [הַטְּהֹרָ֗ה]* / ל=[הַטְּהוֹרָ֗ה]!
-#Noaḥ {{v|Genesis 8:20|(8:20)}}: [הַטָּה֔וֹר]* / ל=[הַטָּהֹ֔ר]!
-#Lekh Lekha {{v|Genesis 13:8|(13:8)}}: [וּבֵינֶ֔ךָ]* / ל=[וּבֵינֶ֔יךָ]
-#Lekh Lekha {{v|Genesis 14:22|(14:22)}}: [הֲרִמֹ֨תִי]* / ל=[הֲרִימֹ֨תִי]
-#Vayyera {{v|Genesis 19:16|(19:16)}}: [וַיַּחֲזִ֨יקוּ]* / ל=[וַיַּחֲזִ֨קוּ]!
-#Vayyera {{v|Genesis 19:20|(19:20)}}: [וְהִ֣וא]* / ל=[וְהִ֣יא]!
-#Ḥayyei Sarah {{v|Genesis 25:3|(25:3)}}: [וּלְטוּשִׁ֖ם]* / ל=[וּלְטוּשִׁ֖ים]
-#Toledot {{v|Genesis 26:7|(26:7)}} [2]: [הִֽוא]* / ל=[הִֽיא]!
-#Toledot {{v|Genesis 27:31|(27:31)}}: [בַּעֲבֻ֖ר]* / ל=[בַּעֲב֖וּר]!
-#Vayyishlaḥ {{v|Genesis 35:5|(35:5)}}: [סְבִיב֣וֹתֵיהֶ֔ם]* / ל=[סְבִיבֹ֣תֵיהֶ֔ם]!
-#Vayyishlaḥ {{v|Genesis 35:23|(35:23)}}: [וּזְבֻלֽוּן]* / ל=[וּזְבוּלֻֽן]!
-#Vayyeshev {{v|Genesis 40:10|(40:10)}}: [וְהִ֤וא]* / ל=[וְהִ֤יא]!
-#Miqqets {{v|Genesis 41:35|(41:35)}}: [הַטֹּב֔וֹת]* / ל=[הַטֹּבֹ֔ת]!
-#Vayyiggash {{v|Genesis 45:15|(45:15)}}: [עֲלֵהֶ֑ם]* / ל=[עֲלֵיהֶ֑ם]!
-#Vayyiggash {{v|Genesis 46:9|(46:9)}}: [וְחֶצְרֹ֥ן]* / ל=[וְחֶצְר֥וֹן]
-#Vayyiggash {{v|Genesis 46:12|(46:12)}}: [חֶצְרֹ֥ן]* / ל=[חֶצְר֥וֹן]
-#Vayyiggash {{v|Genesis 46:13|(46:13)}}: [וְשִׁמְרֹֽן]* / ל=[וְשִׁמְרֽוֹן]
-#Vayyiggash {{v|Genesis 46:14|(46:14)}}: [זְבֻל֑וּן]* / ל=[זְבוּלֻ֑ן]!
-#Vayyiggash {{v|Genesis 47:24|(47:24)}}: [חֲמִישִׁ֖ית]* / ל?=[חֲמִישִׁ֖ת]?!
-#Vayḥi {{v|Genesis 49:13|(49:13)}}: [אֳנִיֹּ֔ת]* / ל=[אֳנִיּ֔וֹת]!
+#Noaḥ {{v|Genesis 8:20|(8:20)}}: [הַטְּהֹרָ֗ה]*, but ל has [הַטְּהוֹרָ֗ה]!
+#Noaḥ {{v|Genesis 8:20|(8:20)}}: [הַטָּה֔וֹר]*, but ל has [הַטָּהֹ֔ר]!
+#Lekh Lekha {{v|Genesis 13:8|(13:8)}}: [וּבֵינֶ֔ךָ]*, but ל has [וּבֵינֶ֔יךָ]
+#Lekh Lekha {{v|Genesis 14:22|(14:22)}}: [הֲרִמֹ֨תִי]*, but ל has [הֲרִימֹ֨תִי]
+#Vayyera {{v|Genesis 19:16|(19:16)}}: [וַיַּחֲזִ֨יקוּ]*, but ל has [וַיַּחֲזִ֨קוּ]!
+#Vayyera {{v|Genesis 19:20|(19:20)}}: [וְהִ֣וא]*, but ל has [וְהִ֣יא]!
+#Ḥayyei Sarah {{v|Genesis 25:3|(25:3)}}: [וּלְטוּשִׁ֖ם]*, but ל has [וּלְטוּשִׁ֖ים]
+#Toledot {{v|Genesis 26:7|(26:7)}} [2]: [הִֽוא]*, but ל has [הִֽיא]!
+#Toledot {{v|Genesis 27:31|(27:31)}}: [בַּעֲבֻ֖ר]*, but ל has [בַּעֲב֖וּר]!
+#Vayyishlaḥ {{v|Genesis 35:5|(35:5)}}: [סְבִיב֣וֹתֵיהֶ֔ם]*, but ל has [סְבִיבֹ֣תֵיהֶ֔ם]!
+#Vayyishlaḥ {{v|Genesis 35:23|(35:23)}}: [וּזְבֻלֽוּן]*, but ל has [וּזְבוּלֻֽן]!
+#Vayyeshev {{v|Genesis 40:10|(40:10)}}: [וְהִ֤וא]*, but ל has [וְהִ֤יא]!
+#Miqqets {{v|Genesis 41:35|(41:35)}}: [הַטֹּב֔וֹת]*, but ל has [הַטֹּבֹ֔ת]!
+#Vayyiggash {{v|Genesis 45:15|(45:15)}}: [עֲלֵהֶ֑ם]*, but ל has [עֲלֵיהֶ֑ם]!
+#Vayyiggash {{v|Genesis 46:9|(46:9)}}: [וְחֶצְרֹ֥ן]*, but ל has [וְחֶצְר֥וֹן]
+#Vayyiggash {{v|Genesis 46:12|(46:12)}}: [חֶצְרֹ֥ן]*, but ל has [חֶצְר֥וֹן]
+#Vayyiggash {{v|Genesis 46:13|(46:13)}}: [וְשִׁמְרֹֽן]*, but ל has [וְשִׁמְרֽוֹן]
+#Vayyiggash {{v|Genesis 46:14|(46:14)}}: [זְבֻל֑וּן]*, but ל has [זְבוּלֻ֑ן]!
+#Vayyiggash {{v|Genesis 47:24|(47:24)}}: [חֲמִישִׁ֖ית]*, but ל? has [חֲמִישִׁ֖ת]?!
+#Vayḥi {{v|Genesis 49:13|(49:13)}}: [אֳנִיֹּ֔ת]*, but ל has [אֳנִיּ֔וֹת]!
 
 '''The book of Exodus''' (a total of 26 words with an unusual spelling, one of them only doubtful):
-#Shemot {{v|Exodus 1:16|(1:16)}}: [הִ֖וא]* / ל=[הִ֖יא]!
-#Shemot {{v|Exodus 4:3|(4:3)}}: [וַיַּשְׁלִכֵ֥הוּ]* / ל=[וַיַּשְׁלִיכֵ֥הוּ] (=מ"ק-ל [!], against the majority of the Masoretic notes and of the manuscripts)
-#Vaʾera {{v|Exodus 6:14|(6:14)}}: [חֶצְרֹ֣ן]* / ל=[חֶצְר֣וֹן]
-#Vaʾera {{v|Exodus 8:15|(8:15)}}: [הַֽחַרְטֻמִּם֙]* / ל=[הַֽחַרְטֻמִּים֙]!
-#Bo {{v|Exodus 10:25|(10:25)}}: [וְעֹלֹ֑ת]* / ל=[וְעֹל֑וֹת]!
-#Bo {{v|Exodus 12:4|(12:4)}}: [מִהְי֣וֹת]* / ל=[מִהְיֹ֣ת]!
-#Beshallaḥ {{v|Exodus 14:13|(14:13)}}: [תֹסִ֛פוּ]* / ל=[תֹסִ֛יפוּ]!
-#Beshallaḥ {{v|Exodus 14:14|(14:14)}}: [תַּחֲרִשֽׁוּן]* / ל=[תַּחֲרִישֽׁוּן]!
-#Beshallaḥ {{v|Exodus 14:22|(14:22)}}: [חוֹמָ֔ה]* / ל=[חֹמָ֔ה]!
-#Yitro {{v|Exodus 19:11|(19:11)}} [2]: [הַשְּׁלִשִׁ֗י]* / ל=[הַשְּׁלִישִׁ֗י]!
-#Yitro {{v|Exodus 19:19|(19:19)}}: [הַשֹּׁפָ֔ר]* / ל=[הַשּׁוֹפָ֔ר]!
-#Mishpatim {{v|Exodus 23:22|(23:22)}}: [שָׁמ֤וֹעַ]* / ל=[שָׁמֹ֤עַ]! (=מ"ק-ל [!], against מ"ג-ל and the majority of the Masoretic notes and of the manuscripts)
-#Terumah {{v|Exodus 25:22|(25:22)}}: [אֲר֣וֹן]* / ל=[אֲרֹ֣ן]!
-#Terumah {{v|Exodus 26:24|(26:24)}}: [תֹֽאֲמִם֮]* / ל=[תֹֽאֲמִים֮]
-#Tetsavveh {{v|Exodus 28:28|(28:28)}} [1]: [הָאֵפוֹד֙]* / ל=[הָאֵפֹד֙]!
-#Tetsavveh {{v|Exodus 29:22|(29:22)}}: [עֲלֵיהֶ֔ן]* / ל=[עֲלֵהֶ֔ן]!
-#Tetsavveh {{v|Exodus 29:40|(29:40)}}: [רְבִיעִ֥ת]* / ל=[רְבִעִ֥ית]
-#Ki Tissa {{v|Exodus 32:34|(32:34)}}: [עֲלֵהֶ֖ם]* / ל=[עֲלֵיהֶ֖ם]!
-#Ki Tissa {{v|Exodus 34:24|(34:24)}}: [גְּבֻלֶ֑ךָ]* / ל=[גְּבוּלֶ֑ךָ]!
-#Vayyaqhel {{v|Exodus 36:13|(36:13)}}: [הַיְרִיעֹ֜ת]* / ל=[הַיְרִעֹ֜ת]
-#Vayyaqhel {{v|Exodus 36:19|(36:19)}}: [אֵילִ֖ם]* / ל=[אֵלִ֖ים]!
-#Vayyaqhel {{v|Exodus 36:21|(36:21)}}: [אַמֹּ֖ת]* / ל?=[אַמּ֖וֹת]?!
-#Vayyaqhel {{v|Exodus 37:3|(37:3)}} [3]: [טַבָּעֹ֔ת]* / ל=[טַבָּע֔וֹת]
-#Vayyaqhel {{v|Exodus 38:10|(38:10)}}: [הָעַמּוּדִ֛ים]* / ל=[הָעַמֻּדִ֛ים]! (=מ"ק-ל [!], against מ"ג-ל and the majority of the manuscripts)
-#Pequdei {{v|Exodus 39:13|(39:13)}}: [מִשְׁבְּצֹ֥ת]* / ל=[מִשְׁבְּצ֥וֹת]!
-#Pequdei {{v|Exodus 39:35|(39:35)}}: [אֲר֥וֹן]* / ל=[אֲרֹ֥ן]!
+#Shemot {{v|Exodus 1:16|(1:16)}}: [הִ֖וא]*, but ל has [הִ֖יא]!
+#Shemot {{v|Exodus 4:3|(4:3)}}: [וַיַּשְׁלִכֵ֥הוּ]*, but ל has [וַיַּשְׁלִיכֵ֥הוּ] (as in מ"ק-ל [!], against the majority of the Masoretic notes and of the manuscripts)
+#Vaʾera {{v|Exodus 6:14|(6:14)}}: [חֶצְרֹ֣ן]*, but ל has [חֶצְר֣וֹן]
+#Vaʾera {{v|Exodus 8:15|(8:15)}}: [הַֽחַרְטֻמִּם֙]*, but ל has [הַֽחַרְטֻמִּים֙]!
+#Bo {{v|Exodus 10:25|(10:25)}}: [וְעֹלֹ֑ת]*, but ל has [וְעֹל֑וֹת]!
+#Bo {{v|Exodus 12:4|(12:4)}}: [מִהְי֣וֹת]*, but ל has [מִהְיֹ֣ת]!
+#Beshallaḥ {{v|Exodus 14:13|(14:13)}}: [תֹסִ֛פוּ]*, but ל has [תֹסִ֛יפוּ]!
+#Beshallaḥ {{v|Exodus 14:14|(14:14)}}: [תַּחֲרִשֽׁוּן]*, but ל has [תַּחֲרִישֽׁוּן]!
+#Beshallaḥ {{v|Exodus 14:22|(14:22)}}: [חוֹמָ֔ה]*, but ל has [חֹמָ֔ה]!
+#Yitro {{v|Exodus 19:11|(19:11)}} [2]: [הַשְּׁלִשִׁ֗י]*, but ל has [הַשְּׁלִישִׁ֗י]!
+#Yitro {{v|Exodus 19:19|(19:19)}}: [הַשֹּׁפָ֔ר]*, but ל has [הַשּׁוֹפָ֔ר]!
+#Mishpatim {{v|Exodus 23:22|(23:22)}}: [שָׁמ֤וֹעַ]*, but ל has [שָׁמֹ֤עַ]! (as in מ"ק-ל [!], against מ"ג-ל and the majority of the Masoretic notes and of the manuscripts)
+#Terumah {{v|Exodus 25:22|(25:22)}}: [אֲר֣וֹן]*, but ל has [אֲרֹ֣ן]!
+#Terumah {{v|Exodus 26:24|(26:24)}}: [תֹֽאֲמִם֮]*, but ל has [תֹֽאֲמִים֮]
+#Tetsavveh {{v|Exodus 28:28|(28:28)}} [1]: [הָאֵפוֹד֙]*, but ל has [הָאֵפֹד֙]!
+#Tetsavveh {{v|Exodus 29:22|(29:22)}}: [עֲלֵיהֶ֔ן]*, but ל has [עֲלֵהֶ֔ן]!
+#Tetsavveh {{v|Exodus 29:40|(29:40)}}: [רְבִיעִ֥ת]*, but ל has [רְבִעִ֥ית]
+#Ki Tissa {{v|Exodus 32:34|(32:34)}}: [עֲלֵהֶ֖ם]*, but ל has [עֲלֵיהֶ֖ם]!
+#Ki Tissa {{v|Exodus 34:24|(34:24)}}: [גְּבֻלֶ֑ךָ]*, but ל has [גְּבוּלֶ֑ךָ]!
+#Vayyaqhel {{v|Exodus 36:13|(36:13)}}: [הַיְרִיעֹ֜ת]*, but ל has [הַיְרִעֹ֜ת]
+#Vayyaqhel {{v|Exodus 36:19|(36:19)}}: [אֵילִ֖ם]*, but ל has [אֵלִ֖ים]!
+#Vayyaqhel {{v|Exodus 36:21|(36:21)}}: [אַמֹּ֖ת]*, but ל? has [אַמּ֖וֹת]?!
+#Vayyaqhel {{v|Exodus 37:3|(37:3)}} [3]: [טַבָּעֹ֔ת]*, but ל has [טַבָּע֔וֹת]
+#Vayyaqhel {{v|Exodus 38:10|(38:10)}}: [הָעַמּוּדִ֛ים]*, but ל has [הָעַמֻּדִ֛ים]! (as in מ"ק-ל [!], against מ"ג-ל and the majority of the manuscripts)
+#Pequdei {{v|Exodus 39:13|(39:13)}}: [מִשְׁבְּצֹ֥ת]*, but ל has [מִשְׁבְּצ֥וֹת]!
+#Pequdei {{v|Exodus 39:35|(39:35)}}: [אֲר֥וֹן]*, but ל has [אֲרֹ֥ן]!
 
 '''The book of Leviticus''' (a total of 14 words with an unusual spelling):
-#Vayyiqra {{v|Leviticus 5:11|(5:11)}}: [הִֽוא]* / ל=[הִֽיא]!
-#Shemini {{v|Leviticus 10:1|(10:1)}}: [וַיַּקְרִ֜יבוּ]* / ל=[וַיַּקְרִ֜בוּ]!
-#Shemini {{v|Leviticus 10:13|(10:13)}}: [קָד֔וֹשׁ]* / ל=[קָדֹ֔שׁ]!
-#Shemini {{v|Leviticus 11:4|(11:4)}}: [וּמִמַּפְרִסֵ֖י]* / ל=[וּמִמַּפְרִיסֵ֖י]
-#Tazria {{v|Leviticus 13:6|(13:6)}}: [הִ֔וא]* / ל=[הִ֔יא]!
-#Metsora {{v|Leviticus 14:10|(14:10)}}: [תְּמִימִ֔ם]* / ל=[תְּמִימִ֔ים]
-#Aḥarei Mot {{v|Leviticus 16:8|(16:8)}}: [גֹּרָל֑וֹת]* / ל=[גּוֹרָל֑וֹת]!
-#Aḥarei Mot {{v|Leviticus 18:29|(18:29)}}: [הַתּוֹעֵבֹ֖ת]* / ל=[הַתּוֹעֵב֖וֹת]!
-#Qedoshim {{v|Leviticus 19:4|(19:4)}}: [הָ֣אֱלִילִ֔ם]* / ל=[הָ֣אֱלִילִ֔ים]!
-#Qedoshim {{v|Leviticus 20:6|(20:6)}}: [לִזְנֹ֖ת]* / ל=[לִזְנ֖וֹת]!
-#Qedoshim {{v|Leviticus 20:18|(20:18)}}: [וְהִ֕וא]* / ל=[וְהִ֕יא]!
-#Emor {{v|Leviticus 23:20|(23:20)}}: [הַבִּכֻּרִ֤ים]* / ל=[הַבִּכּוּרִ֤ים]!
-#Emor {{v|Leviticus 23:38|(23:38)}}: [נִדְבֹ֣תֵיכֶ֔ם]* / ל=[נִדְב֣וֹתֵיכֶ֔ם]!
-#Beḥuqqotai {{v|Leviticus 26:45|(26:45)}}: [לִהְי֥וֹת]* / ל=[לִהְיֹ֥ת]!
+#Vayyiqra {{v|Leviticus 5:11|(5:11)}}: [הִֽוא]*, but ל has [הִֽיא]!
+#Shemini {{v|Leviticus 10:1|(10:1)}}: [וַיַּקְרִ֜יבוּ]*, but ל has [וַיַּקְרִ֜בוּ]!
+#Shemini {{v|Leviticus 10:13|(10:13)}}: [קָד֔וֹשׁ]*, but ל has [קָדֹ֔שׁ]!
+#Shemini {{v|Leviticus 11:4|(11:4)}}: [וּמִמַּפְרִסֵ֖י]*, but ל has [וּמִמַּפְרִיסֵ֖י]
+#Tazria {{v|Leviticus 13:6|(13:6)}}: [הִ֔וא]*, but ל has [הִ֔יא]!
+#Metsora {{v|Leviticus 14:10|(14:10)}}: [תְּמִימִ֔ם]*, but ל has [תְּמִימִ֔ים]
+#Aḥarei Mot {{v|Leviticus 16:8|(16:8)}}: [גֹּרָל֑וֹת]*, but ל has [גּוֹרָל֑וֹת]!
+#Aḥarei Mot {{v|Leviticus 18:29|(18:29)}}: [הַתּוֹעֵבֹ֖ת]*, but ל has [הַתּוֹעֵב֖וֹת]!
+#Qedoshim {{v|Leviticus 19:4|(19:4)}}: [הָ֣אֱלִילִ֔ם]*, but ל has [הָ֣אֱלִילִ֔ים]!
+#Qedoshim {{v|Leviticus 20:6|(20:6)}}: [לִזְנֹ֖ת]*, but ל has [לִזְנ֖וֹת]!
+#Qedoshim {{v|Leviticus 20:18|(20:18)}}: [וְהִ֕וא]*, but ל has [וְהִ֕יא]!
+#Emor {{v|Leviticus 23:20|(23:20)}}: [הַבִּכֻּרִ֤ים]*, but ל has [הַבִּכּוּרִ֤ים]!
+#Emor {{v|Leviticus 23:38|(23:38)}}: [נִדְבֹ֣תֵיכֶ֔ם]*, but ל has [נִדְב֣וֹתֵיכֶ֔ם]!
+#Beḥuqqotai {{v|Leviticus 26:45|(26:45)}}: [לִהְי֥וֹת]*, but ל has [לִהְיֹ֥ת]!
 
 '''The book of Numbers''' (a total of 30 words with an unusual spelling):
-#Bemidbar {{v|Numbers 1:17|(1:17)}}: [בְּשֵׁמֹֽת]* (=Yemenite scrolls) / ל=[בְּשֵׁמֽוֹת]! (=Sephardic and Ashkenazic scrolls)
-#Bemidbar {{v|Numbers 3:2|(3:2)}}: [הַבְּכֹ֣ר]* / ל=[הַבְּכ֣וֹר]!
-#Bemidbar {{v|Numbers 3:42|(3:42)}}: [בְּכ֖וֹר]* / ל=[בְּכֹ֖ר]!
-#Bemidbar {{v|Numbers 3:43|(3:43)}}: [שֵׁמֹ֛ת]* / ל=[שֵׁמ֛וֹת]!
-#Naso {{v|Numbers 7:7|(7:7)}}: [הָעֲגָל֗וֹת]* / ל=[הָעֲגָלֹ֗ת]!
-#Naso {{v|Numbers 7:23|(7:23)}}: [עַתֻּדִ֣ים]* / ל=[עַתּוּדִ֣ים]!
-#Behaʿalotekha {{v|Numbers 9:3|(9:3)}}: [בְּמֹעֲד֑וֹ]* / ל=[בְּמוֹעֲד֑וֹ]!
-#Behaʿalotekha {{v|Numbers 9:7|(9:7)}}: [הַקְרִ֜יב]* / ל=[הַקְרִ֜ב]!
-#Behaʿalotekha {{v|Numbers 9:17|(9:17)}}: [הֵעָל֤וֹת]* / ל=[הֵעָלֹ֤ת]!
-#Behaʿalotekha {{v|Numbers 10:9|(10:9)}}: [בַּחֲצֹצְרֹ֑ת]* / ל=[בַּחֲצֹצְר֑וֹת]!
-#Behaʿalotekha {{v|Numbers 10:16|(10:16)}}: [חֵלֹֽן]* / ל=[חֵלֽוֹן]
-#Behaʿalotekha {{v|Numbers 11:26|(11:26)}}: [עֲלֵהֶ֣ם]* / ל=[עֲלֵיהֶ֣ם]!
-#Shelaḥ {{v|Numbers 13:26|(13:26)}}: [אֹתָ֤ם]* / ל=[אוֹתָ֤ם]!
-#Shelaḥ {{v|Numbers 13:29|(13:29)}} [3]: [יוֹשֵׁ֣ב]* / ל=[יֹשֵׁ֣ב]!
-#Shelaḥ {{v|Numbers 13:32|(13:32)}}: [וַיֹּצִ֜יאוּ]* / ל=[וַיּוֹצִ֜יאוּ]!
-#Shelaḥ {{v|Numbers 15:39|(15:39)}}: [תָת֜וּרוּ]* / ל=[תָתֻ֜רוּ]
-#Ḥuqqat {{v|Numbers 19:7|(19:7)}}: [יָבֹ֣א]* / ל=[יָב֣וֹא]! (=מ"ק-ל [!], against מ"ג-ל and the majority of the manuscripts)
-#Ḥuqqat {{v|Numbers 20:17|(20:17)}}: [גְּבֻלֶֽךָ]* / ל=[גְּבוּלֶֽךָ]!
-#Ḥuqqat {{v|Numbers 21:13|(21:13)}}: [מִגְּבֻ֣ל]* / ל=[מִגְּב֣וּל]
-#Ḥuqqat {{v|Numbers 21:30|(21:30)}}: [דִּיבֹ֑ן]* / ל=[דִּיב֑וֹן]!
-#Balaq {{v|Numbers 22:5|(22:5)}}: [בְּעֹ֗ר]* (=Yemenite scrolls) / ל=[בְּע֗וֹר] (=Sephardic and Ashkenazic scrolls)
-#Balaq {{v|Numbers 22:38|(22:38)}}: [הֲיָכֹ֥ל]* / ל=[הֲיָכ֥וֹל]!
-#Balaq {{v|Numbers 23:29|(23:29)}}: [אֵילִֽם]* / ל=[אֵילִֽים]!
-#Pinḥas {{v|Numbers 26:24|(26:24)}}: [הַיָּשֻׁבִ֑י]* / ל=[הַיָּשׁוּבִ֑י]!
-#Mattot {{v|Numbers 32:22|(32:22)}}: [נְקִיִּ֛ם]* / ל=[נְקִיִּ֛ים]!
-#Masʿei {{v|Numbers 33:35|(33:35)}}: [בְּעֶצְיֹ֥ן]* / ל=[בְּעֶצְי֥וֹן]
-#Masʿei {{v|Numbers 33:36|(33:36)}}: [מֵעֶצְיֹ֣ן]* / ל=[מֵעֶצְי֣וֹן]
-#Masʿei {{v|Numbers 33:52|(33:52)}}: [בָּמוֹתָ֖ם]* (=Torah scrolls of all the communities) / ל=[בָּמֹתָ֖ם] (the manuscripts are divided, and there is no Masoretic note)
-#Masʿei {{v|Numbers 34:11|(34:11)}} [2]: [הַגְּבֻ֔ל]* / ל=[הַגְּב֔וּל]
-#Masʿei {{v|Numbers 35:19|(35:19)}}: [יְמִתֶֽנּוּ]* / ל=[יְמִיתֶֽנּוּ]!
+#Bemidbar {{v|Numbers 1:17|(1:17)}}: [בְּשֵׁמֹֽת]* (as in Yemenite scrolls), but ל has [בְּשֵׁמֽוֹת]! (as in Sephardic and Ashkenazic scrolls)
+#Bemidbar {{v|Numbers 3:2|(3:2)}}: [הַבְּכֹ֣ר]*, but ל has [הַבְּכ֣וֹר]!
+#Bemidbar {{v|Numbers 3:42|(3:42)}}: [בְּכ֖וֹר]*, but ל has [בְּכֹ֖ר]!
+#Bemidbar {{v|Numbers 3:43|(3:43)}}: [שֵׁמֹ֛ת]*, but ל has [שֵׁמ֛וֹת]!
+#Naso {{v|Numbers 7:7|(7:7)}}: [הָעֲגָל֗וֹת]*, but ל has [הָעֲגָלֹ֗ת]!
+#Naso {{v|Numbers 7:23|(7:23)}}: [עַתֻּדִ֣ים]*, but ל has [עַתּוּדִ֣ים]!
+#Behaʿalotekha {{v|Numbers 9:3|(9:3)}}: [בְּמֹעֲד֑וֹ]*, but ל has [בְּמוֹעֲד֑וֹ]!
+#Behaʿalotekha {{v|Numbers 9:7|(9:7)}}: [הַקְרִ֜יב]*, but ל has [הַקְרִ֜ב]!
+#Behaʿalotekha {{v|Numbers 9:17|(9:17)}}: [הֵעָל֤וֹת]*, but ל has [הֵעָלֹ֤ת]!
+#Behaʿalotekha {{v|Numbers 10:9|(10:9)}}: [בַּחֲצֹצְרֹ֑ת]*, but ל has [בַּחֲצֹצְר֑וֹת]!
+#Behaʿalotekha {{v|Numbers 10:16|(10:16)}}: [חֵלֹֽן]*, but ל has [חֵלֽוֹן]
+#Behaʿalotekha {{v|Numbers 11:26|(11:26)}}: [עֲלֵהֶ֣ם]*, but ל has [עֲלֵיהֶ֣ם]!
+#Shelaḥ {{v|Numbers 13:26|(13:26)}}: [אֹתָ֤ם]*, but ל has [אוֹתָ֤ם]!
+#Shelaḥ {{v|Numbers 13:29|(13:29)}} [3]: [יוֹשֵׁ֣ב]*, but ל has [יֹשֵׁ֣ב]!
+#Shelaḥ {{v|Numbers 13:32|(13:32)}}: [וַיֹּצִ֜יאוּ]*, but ל has [וַיּוֹצִ֜יאוּ]!
+#Shelaḥ {{v|Numbers 15:39|(15:39)}}: [תָת֜וּרוּ]*, but ל has [תָתֻ֜רוּ]
+#Ḥuqqat {{v|Numbers 19:7|(19:7)}}: [יָבֹ֣א]*, but ל has [יָב֣וֹא]! (as in מ"ק-ל [!], against מ"ג-ל and the majority of the manuscripts)
+#Ḥuqqat {{v|Numbers 20:17|(20:17)}}: [גְּבֻלֶֽךָ]*, but ל has [גְּבוּלֶֽךָ]!
+#Ḥuqqat {{v|Numbers 21:13|(21:13)}}: [מִגְּבֻ֣ל]*, but ל has [מִגְּב֣וּל]
+#Ḥuqqat {{v|Numbers 21:30|(21:30)}}: [דִּיבֹ֑ן]*, but ל has [דִּיב֑וֹן]!
+#Balaq {{v|Numbers 22:5|(22:5)}}: [בְּעֹ֗ר]* (as in Yemenite scrolls), but ל has [בְּע֗וֹר] (as in Sephardic and Ashkenazic scrolls)
+#Balaq {{v|Numbers 22:38|(22:38)}}: [הֲיָכֹ֥ל]*, but ל has [הֲיָכ֥וֹל]!
+#Balaq {{v|Numbers 23:29|(23:29)}}: [אֵילִֽם]*, but ל has [אֵילִֽים]!
+#Pinḥas {{v|Numbers 26:24|(26:24)}}: [הַיָּשֻׁבִ֑י]*, but ל has [הַיָּשׁוּבִ֑י]!
+#Mattot {{v|Numbers 32:22|(32:22)}}: [נְקִיִּ֛ם]*, but ל has [נְקִיִּ֛ים]!
+#Masʿei {{v|Numbers 33:35|(33:35)}}: [בְּעֶצְיֹ֥ן]*, but ל has [בְּעֶצְי֥וֹן]
+#Masʿei {{v|Numbers 33:36|(33:36)}}: [מֵעֶצְיֹ֣ן]*, but ל has [מֵעֶצְי֣וֹן]
+#Masʿei {{v|Numbers 33:52|(33:52)}}: [בָּמוֹתָ֖ם]* (as in Torah scrolls of all the communities), but ל has [בָּמֹתָ֖ם] (the manuscripts are divided, and there is no Masoretic note)
+#Masʿei {{v|Numbers 34:11|(34:11)}} [2]: [הַגְּבֻ֔ל]*, but ל has [הַגְּב֔וּל]
+#Masʿei {{v|Numbers 35:19|(35:19)}}: [יְמִתֶֽנּוּ]*, but ל has [יְמִיתֶֽנּוּ]!
 
 '''The book of Deuteronomy''' (a total of 38 words with an unusual spelling):
-#Devarim {{v|Deuteronomy 1:15|(1:15)}}: [אוֹתָ֛ם]* / ל=[אֹתָ֛ם]!
-#Devarim {{v|Deuteronomy 2:23|(2:23)}}: [מִכַּפְתֹּ֔ר]* / ל=[מִכַּפְתּ֔וֹר]
-#Devarim {{v|Deuteronomy 3:5|(3:5)}}: [בְּצֻרֹ֛ת]* / ל=[בְּצֻר֛וֹת]!
-#Vaʾetḥannan {{v|Deuteronomy 3:25|(3:25)}}: [וְהַלְּבָנֹֽן]* / ל=[וְהַלְּבָנֽוֹן]!
-#Vaʾetḥannan {{v|Deuteronomy 4:3|(4:3)}}: [הָֽרֹא֔וֹת]* / ל=[הָֽרֹאֹ֔ת]
-#Vaʾetḥannan {{v|Deuteronomy 4:42|(4:42)}}: [מִתְּמֹ֣ל]* / ל=[מִתְּמ֣וֹל]!
-#Vaʾetḥannan {{v|Deuteronomy 4:42|(4:42)}}: [שִׁלְשֹׁ֑ם]* / ל=[שִׁלְשׁ֑וֹם]!
-#Vaʾetḥannan {{v|Deuteronomy 6:9|(6:9)}}: [מְזֻז֥וֹת]* / ל=[מְזוּזֹ֥ת]
-#Vaʾetḥannan {{v|Deuteronomy 6:21|(6:21)}}: [וַיֹּצִיאֵ֧נוּ]* / ל=[וַיּוֹצִיאֵ֧נוּ]!
-#Eqev {{v|Deuteronomy 7:16|(7:16)}}: [תָח֥וֹס]* / ל=[תָחֹ֥ס]!
-#Eqev {{v|Deuteronomy 8:2|(8:2)}}: [הוֹלִֽיכְךָ֜]* / ל=[הֹלִֽיכֲךָ֜]
-#Eqev {{v|Deuteronomy 8:3|(8:3)}}: [הוֹדִֽיעֲךָ֗]* / ל=[הוֹדִֽעֲךָ֗]
-#Eqev {{v|Deuteronomy 8:12|(8:12)}}: [טֹבִ֛ים]* / ל=[טוֹבִ֛ים]!
-#Eqev {{v|Deuteronomy 9:15|(9:15)}}: [לוּחֹ֣ת]* / ל=[לֻחֹ֣ת]
-#Eqev {{v|Deuteronomy 10:11|(10:11)}}: [וְיִֽירְשׁ֣וּ]* / ל=[וְיִֽרְשׁ֣וּ]!
-#Reʾeh {{v|Deuteronomy 12:20|(12:20)}}: [גְּבֻֽלְךָ֮]* / ל=[גְּבֽוּלְךָ֮]!
-#Shofetim {{v|Deuteronomy 18:22|(18:22)}}: [יָבֹ֔א]* / ל=[יָב֔וֹא]!
-#Shofetim {{v|Deuteronomy 20:1|(20:1)}}: [אֹיְבֶ֗ךָ]* / ל=[אֹיְבֶ֗יךָ]!
-#Ki Tetse {{v|Deuteronomy 21:15|(21:15)}}: [הַבְּכֹ֖ר]* / ל=[הַבְּכ֖וֹר]!
-#Ki Tetse {{v|Deuteronomy 22:14|(22:14)}}: [וְהוֹצִ֥א]* / ל=[וְהוֹצִ֥יא]!
-#Ki Tetse {{v|Deuteronomy 24:13|(24:13)}}: [כְּב֣וֹא]* / ל=[כְּבֹ֣א]!
-#Ki Tetse {{v|Deuteronomy 25:7|(25:7)}}: [מֵאֵ֨ן]* / ל=[מֵאֵ֨ין]
-#Ki Tavo {{v|Deuteronomy 28:18|(28:18)}}: [וְעַשְׁתְּרֹ֥ת]* / ל=[וְעַשְׁתְּר֥וֹת]!
-#Ki Tavo {{v|Deuteronomy 28:49|(28:49)}}: [מֵרָחֹק֙]* / ל=[מֵרָחוֹק֙]!
-#Ki Tavo {{v|Deuteronomy 28:52|(28:52)}}: [הַגְּבֹהֹ֣ת]* / ל=[הַגְּבֹה֣וֹת]
-#Ki Tavo {{v|Deuteronomy 28:58|(28:58)}}: [הַכְּתֻבִ֖ים]* / ל=[הַכְּתוּבִ֖ים]!
-#Ki Tavo {{v|Deuteronomy 28:59|(28:59)}}: [גְּדֹלֹת֙]* / ל=[גְּדֹלוֹת֙]!
-#Nitsavim {{v|Deuteronomy 30:9|(30:9)}}: [לְטֹבָ֑ה]* / ל=[לְטוֹבָ֑ה]!
-#Nitsavim {{v|Deuteronomy 30:18|(30:18)}}: [לָב֥וֹא]* / ל=[לָבֹ֥א]!
-#Nitsavim {{v|Deuteronomy 30:19|(30:19)}}: [הַעִדֹ֨תִי]* / ל=[הַעִידֹ֨תִי]!
-#Haʾazinu {{v|Deuteronomy 32:7|(32:7)}}: [דֹּר־וָדֹ֑ר]* / ל=[דּוֹר־וָד֑וֹר]
-#Haʾazinu {{v|Deuteronomy 32:24|(32:24)}}: [בְּהֵמֹת֙]* / ל=[בְּהֵמוֹת֙]
-#Haʾazinu {{v|Deuteronomy 32:27|(32:27)}}: [יָדֵ֣נוּ]* / ל=[יָדֵ֣ינוּ]!
-#Haʾazinu {{v|Deuteronomy 32:34|(32:34)}}: [חָת֖וּם]* / ל=[חָתֻ֖ם]!
-#Vezot Haberakhah {{v|Deuteronomy 33:12|(33:12)}}: [כְּתֵפָ֖יו]* / ל=[כְּתֵיפָ֖יו]
-#Vezot Haberakhah {{v|Deuteronomy 33:19|(33:19)}}: [וּשְׂפֻנֵ֖י]* / ל=[וּשְׂפוּנֵ֖י]
-#Vezot Haberakhah {{v|Deuteronomy 33:25|(33:25)}}: [מִנְעָלֶ֑ךָ]* / ל=[מִנְעָלֶ֑יךָ]
-#Vezot Haberakhah {{v|Deuteronomy 34:11|(34:11)}}: [הָ֨אֹתֹ֜ת]* / ל=[הָ֨אֹת֜וֹת]!
+#Devarim {{v|Deuteronomy 1:15|(1:15)}}: [אוֹתָ֛ם]*, but ל has [אֹתָ֛ם]!
+#Devarim {{v|Deuteronomy 2:23|(2:23)}}: [מִכַּפְתֹּ֔ר]*, but ל has [מִכַּפְתּ֔וֹר]
+#Devarim {{v|Deuteronomy 3:5|(3:5)}}: [בְּצֻרֹ֛ת]*, but ל has [בְּצֻר֛וֹת]!
+#Vaʾetḥannan {{v|Deuteronomy 3:25|(3:25)}}: [וְהַלְּבָנֹֽן]*, but ל has [וְהַלְּבָנֽוֹן]!
+#Vaʾetḥannan {{v|Deuteronomy 4:3|(4:3)}}: [הָֽרֹא֔וֹת]*, but ל has [הָֽרֹאֹ֔ת]
+#Vaʾetḥannan {{v|Deuteronomy 4:42|(4:42)}}: [מִתְּמֹ֣ל]*, but ל has [מִתְּמ֣וֹל]!
+#Vaʾetḥannan {{v|Deuteronomy 4:42|(4:42)}}: [שִׁלְשֹׁ֑ם]*, but ל has [שִׁלְשׁ֑וֹם]!
+#Vaʾetḥannan {{v|Deuteronomy 6:9|(6:9)}}: [מְזֻז֥וֹת]*, but ל has [מְזוּזֹ֥ת]
+#Vaʾetḥannan {{v|Deuteronomy 6:21|(6:21)}}: [וַיֹּצִיאֵ֧נוּ]*, but ל has [וַיּוֹצִיאֵ֧נוּ]!
+#Eqev {{v|Deuteronomy 7:16|(7:16)}}: [תָח֥וֹס]*, but ל has [תָחֹ֥ס]!
+#Eqev {{v|Deuteronomy 8:2|(8:2)}}: [הוֹלִֽיכְךָ֜]*, but ל has [הֹלִֽיכֲךָ֜]
+#Eqev {{v|Deuteronomy 8:3|(8:3)}}: [הוֹדִֽיעֲךָ֗]*, but ל has [הוֹדִֽעֲךָ֗]
+#Eqev {{v|Deuteronomy 8:12|(8:12)}}: [טֹבִ֛ים]*, but ל has [טוֹבִ֛ים]!
+#Eqev {{v|Deuteronomy 9:15|(9:15)}}: [לוּחֹ֣ת]*, but ל has [לֻחֹ֣ת]
+#Eqev {{v|Deuteronomy 10:11|(10:11)}}: [וְיִֽירְשׁ֣וּ]*, but ל has [וְיִֽרְשׁ֣וּ]!
+#Reʾeh {{v|Deuteronomy 12:20|(12:20)}}: [גְּבֻֽלְךָ֮]*, but ל has [גְּבֽוּלְךָ֮]!
+#Shofetim {{v|Deuteronomy 18:22|(18:22)}}: [יָבֹ֔א]*, but ל has [יָב֔וֹא]!
+#Shofetim {{v|Deuteronomy 20:1|(20:1)}}: [אֹיְבֶ֗ךָ]*, but ל has [אֹיְבֶ֗יךָ]!
+#Ki Tetse {{v|Deuteronomy 21:15|(21:15)}}: [הַבְּכֹ֖ר]*, but ל has [הַבְּכ֖וֹר]!
+#Ki Tetse {{v|Deuteronomy 22:14|(22:14)}}: [וְהוֹצִ֥א]*, but ל has [וְהוֹצִ֥יא]!
+#Ki Tetse {{v|Deuteronomy 24:13|(24:13)}}: [כְּב֣וֹא]*, but ל has [כְּבֹ֣א]!
+#Ki Tetse {{v|Deuteronomy 25:7|(25:7)}}: [מֵאֵ֨ן]*, but ל has [מֵאֵ֨ין]
+#Ki Tavo {{v|Deuteronomy 28:18|(28:18)}}: [וְעַשְׁתְּרֹ֥ת]*, but ל has [וְעַשְׁתְּר֥וֹת]!
+#Ki Tavo {{v|Deuteronomy 28:49|(28:49)}}: [מֵרָחֹק֙]*, but ל has [מֵרָחוֹק֙]!
+#Ki Tavo {{v|Deuteronomy 28:52|(28:52)}}: [הַגְּבֹהֹ֣ת]*, but ל has [הַגְּבֹה֣וֹת]
+#Ki Tavo {{v|Deuteronomy 28:58|(28:58)}}: [הַכְּתֻבִ֖ים]*, but ל has [הַכְּתוּבִ֖ים]!
+#Ki Tavo {{v|Deuteronomy 28:59|(28:59)}}: [גְּדֹלֹת֙]*, but ל has [גְּדֹלוֹת֙]!
+#Nitsavim {{v|Deuteronomy 30:9|(30:9)}}: [לְטֹבָ֑ה]*, but ל has [לְטוֹבָ֑ה]!
+#Nitsavim {{v|Deuteronomy 30:18|(30:18)}}: [לָב֥וֹא]*, but ל has [לָבֹ֥א]!
+#Nitsavim {{v|Deuteronomy 30:19|(30:19)}}: [הַעִדֹ֨תִי]*, but ל has [הַעִידֹ֨תִי]!
+#Haʾazinu {{v|Deuteronomy 32:7|(32:7)}}: [דֹּר־וָדֹ֑ר]*, but ל has [דּוֹר־וָד֑וֹר]
+#Haʾazinu {{v|Deuteronomy 32:24|(32:24)}}: [בְּהֵמֹת֙]*, but ל has [בְּהֵמוֹת֙]
+#Haʾazinu {{v|Deuteronomy 32:27|(32:27)}}: [יָדֵ֣נוּ]*, but ל has [יָדֵ֣ינוּ]!
+#Haʾazinu {{v|Deuteronomy 32:34|(32:34)}}: [חָת֖וּם]*, but ל has [חָתֻ֖ם]!
+#Vezot Haberakhah {{v|Deuteronomy 33:12|(33:12)}}: [כְּתֵפָ֖יו]*, but ל has [כְּתֵיפָ֖יו]
+#Vezot Haberakhah {{v|Deuteronomy 33:19|(33:19)}}: [וּשְׂפֻנֵ֖י]*, but ל has [וּשְׂפוּנֵ֖י]
+#Vezot Haberakhah {{v|Deuteronomy 33:25|(33:25)}}: [מִנְעָלֶ֑ךָ]*, but ל has [מִנְעָלֶ֑יךָ]
+#Vezot Haberakhah {{v|Deuteronomy 34:11|(34:11)}}: [הָ֨אֹתֹ֜ת]*, but ל has [הָ֨אֹת֜וֹת]!
 
 ===Summary of the results===
 {{follows|id=summary-of-results|revision=3108344|date=2026-12-14}}
@@ -225,24 +225,24 @@ On the strength of these few spellings, it seems that the text of the letters in
 
 '''כתי"ל compared with the Sephardic and Ashkenazic scrolls and with the Yemenite scrolls:'''
 *In [[#ספרי תימן לעומת ספרי ספרד ואשכנז|2 of the 9 places]], the main text of כתי"ל and the Torah scrolls of Sepharad and Ashkenaz agree, against the Yemenite text:
-*#Numbers, Bemidbar {{v|Numbers 1:17|(1:17)}}: [בְּשֵׁמֹֽת]* (=Yemenite scrolls) / ל=[בְּשֵׁמֽוֹת] (=Sephardic and Ashkenazic scrolls)
-*#Numbers, Balaq {{v|Numbers 22:5|(22:5)}}: [בְּעֹ֗ר]* (=Yemenite scrolls) / ל=[בְּע֗וֹר] (=Sephardic and Ashkenazic scrolls)
+*#Numbers, Bemidbar {{v|Numbers 1:17|(1:17)}}: [בְּשֵׁמֹֽת]* (as in Yemenite scrolls), but ל has [בְּשֵׁמֽוֹת] (as in Sephardic and Ashkenazic scrolls)
+*#Numbers, Balaq {{v|Numbers 22:5|(22:5)}}: [בְּעֹ֗ר]* (as in Yemenite scrolls), but ל has [בְּע֗וֹר] (as in Sephardic and Ashkenazic scrolls)
 *In [[#ספרי תימן לעומת ספרי ספרד ואשכנז|7 of the 9 places]], on the other hand, the main text of כתי"ל and the Torah scrolls of Yemen agree, against the text of Sepharad and Ashkenaz:
-*#Genesis, Bereshit {{v|Genesis 4:13|(4:13)}}: ל=[מִנְּשֹֽׂא]* (=Yemenite scrolls) / [מִנְּשֽׂוֹא] (=Sephardic and Ashkenazic scrolls)
-*#Genesis, Noaḥ {{v|Genesis 7:11|(7:11)}}: ל=[מַעְיְנֹת֙]* (=Yemenite scrolls) / [מַעְיְנוֹת֙] (=Sephardic and Ashkenazic scrolls)
-*#Genesis, Noaḥ {{v|Genesis 9:29|(9:29)}}: ל=[וַיִּֽהְיוּ֙]* (=Yemenite scrolls) / [וַֽיְהִי֙] (=Sephardic and Ashkenazic scrolls)
-*#Exodus, Terumah {{v|Exodus 25:31|(25:31)}}: ל=[תֵּעָשֶׂ֤ה]* (=Yemenite scrolls) / [תֵּיעָשֶׂ֤ה] (=Sephardic and Ashkenazic scrolls)
-*#Exodus, Tetsavveh {{v|Exodus 28:26|(28:26)}}: ל=[הָאֵפֹ֖ד]* (=Yemenite scrolls) / [הָאֵפ֖וֹד] (=Sephardic and Ashkenazic scrolls)
-*#Numbers, Behaʿalotekha {{v|Numbers 10:10|(10:10)}}: ל=[חׇדְשֵׁיכֶם֒]* (=Yemenite scrolls) / [חָדְשֵׁכֶם֒] (=Sephardic and Ashkenazic scrolls)
-*#Deuteronomy, Ki Tetse {{v|Deuteronomy 23:2|(23:2)}}: ל=[דַּכָּ֛א]* (=Yemenite scrolls) / [דַּכָּ֛ה] (=Sephardic scrolls and most Ashkenazic scrolls)
+*#Genesis, Bereshit {{v|Genesis 4:13|(4:13)}}: ל has [מִנְּשֹֽׂא]* (as in Yemenite scrolls), but Sephardic and Ashkenazic scrolls have [מִנְּשֽׂוֹא]
+*#Genesis, Noaḥ {{v|Genesis 7:11|(7:11)}}: ל has [מַעְיְנֹת֙]* (as in Yemenite scrolls), but Sephardic and Ashkenazic scrolls have [מַעְיְנוֹת֙]
+*#Genesis, Noaḥ {{v|Genesis 9:29|(9:29)}}: ל has [וַיִּֽהְיוּ֙]* (as in Yemenite scrolls), but Sephardic and Ashkenazic scrolls have [וַֽיְהִי֙]
+*#Exodus, Terumah {{v|Exodus 25:31|(25:31)}}: ל has [תֵּעָשֶׂ֤ה]* (as in Yemenite scrolls), but Sephardic and Ashkenazic scrolls have [תֵּיעָשֶׂ֤ה]
+*#Exodus, Tetsavveh {{v|Exodus 28:26|(28:26)}}: ל has [הָאֵפֹ֖ד]* (as in Yemenite scrolls), but Sephardic and Ashkenazic scrolls have [הָאֵפ֖וֹד]
+*#Numbers, Behaʿalotekha {{v|Numbers 10:10|(10:10)}}: ל has [חׇדְשֵׁיכֶם֒]* (as in Yemenite scrolls), but Sephardic and Ashkenazic scrolls have [חָדְשֵׁכֶם֒]
+*#Deuteronomy, Ki Tetse {{v|Deuteronomy 23:2|(23:2)}}: ל has [דַּכָּ֛א]* (as in Yemenite scrolls), but Sephardic scrolls and most Ashkenazic scrolls have [דַּכָּ֛ה]
 
 '''כתי"ל at a few places in doubt:''' If one follows Breuer’s method in his book (the Masoretic notes taken together with the majority of the manuscripts), just six letters are left in the whole Torah on which the general method can give no decision, and where the spelling of the Masorah is in doubt (as long as the Yemenite scrolls are left out of account):<ref>Breuer, ibid., p. 84 (chapter 3, section 1.d). These data were correct at the time of his book. Since then, however, more manuscripts have been checked, and above all, new testimonies have come to light about the text that the Aleppo Codex had in the Torah. With their help, the text can already be fixed with certainty at some of these places, which are therefore doubtful no longer.</ref>
-#Genesis, Vayyiggash {{v|Genesis 46:12|(46:12)}}: [חֶצְרֹ֥ן]* (=scrolls of all the communities) / ל=[חֶצְר֥וֹן]
-#Exodus, Beshallaḥ {{v|Exodus 14:22|(14:22)}}: [חוֹמָ֔ה]* (=scrolls of all the communities) / ל=[חֹמָ֔ה]!
-#Numbers, Bemidbar {{v|Numbers 1:17|(1:17)}}: [בְּשֵׁמֹֽת]* (=Yemenite scrolls) / ל=[בְּשֵׁמֽוֹת]! (=Sephardic and Ashkenazic scrolls)
-#Numbers, Behaʿalotekha {{v|Numbers 10:10|(10:10)}}: [חָדְשֵׁכֶם֒] (=Sephardic and Ashkenazic scrolls) / ל=[חׇדְשֵׁיכֶם֒]* (=Yemenite scrolls)
-#Numbers, Balaq {{v|Numbers 22:5|(22:5)}}: [בְּעֹ֗ר]* (=Yemenite scrolls) / ל=[בְּע֗וֹר] (=Sephardic and Ashkenazic scrolls)
-#Numbers, Masʿei {{v|Numbers 33:52|(33:52)}}: [בָּמוֹתָ֖ם]* (=scrolls of all the communities) / ל=[בָּמֹתָ֖ם] (the manuscripts are divided, and there is no Masoretic note)
+#Genesis, Vayyiggash {{v|Genesis 46:12|(46:12)}}: [חֶצְרֹ֥ן]* (as in scrolls of all the communities), but ל has [חֶצְר֥וֹן]
+#Exodus, Beshallaḥ {{v|Exodus 14:22|(14:22)}}: [חוֹמָ֔ה]* (as in scrolls of all the communities), but ל has [חֹמָ֔ה]!
+#Numbers, Bemidbar {{v|Numbers 1:17|(1:17)}}: [בְּשֵׁמֹֽת]* (as in Yemenite scrolls), but ל has [בְּשֵׁמֽוֹת]! (as in Sephardic and Ashkenazic scrolls)
+#Numbers, Behaʿalotekha {{v|Numbers 10:10|(10:10)}}: [חָדְשֵׁכֶם֒] (as in Sephardic and Ashkenazic scrolls), but ל has [חׇדְשֵׁיכֶם֒]* (as in Yemenite scrolls)
+#Numbers, Balaq {{v|Numbers 22:5|(22:5)}}: [בְּעֹ֗ר]* (as in Yemenite scrolls), but ל has [בְּע֗וֹר] (as in Sephardic and Ashkenazic scrolls)
+#Numbers, Masʿei {{v|Numbers 33:52|(33:52)}}: [בָּמוֹתָ֖ם]* (as in scrolls of all the communities), but ל has [בָּמֹתָ֖ם] (the manuscripts are divided, and there is no Masoretic note)
 
 From this it emerges that 3 of the spelling differences among the Torah scrolls (#3, #4, #5) are also on the list of places in doubt by Breuer’s method (at the other six spelling differences, the Yemenite text has an absolute advantage).<ref>Breuer, p. 87.</ref> At two of the three (#3, #5), כתי"ל has the text of the Ashkenazic and Sephardic scrolls, while at the third (#4) the Yemenite text supports that of כתי"ל. It seems that these 3 words, and in fact all six places in doubt, are not simply a case of scribal error through inattention. They are words on which the scribes, quite consciously, found it hard to decide. In other words, the disagreement here is not between manuscripts but within the Masorah.<ref>Based on Breuer, p. 86 (3.2).</ref>
 
@@ -250,17 +250,17 @@ From this it emerges that 3 of the spelling differences among the Torah scrolls 
 {{follows|id=joined-words|revision=3108344|date=2026-12-14}}
 
 '''In the list below we noted every joined word in the Torah (11 words in all) on whose writing these sources differ: the Sephardic and Ashkenazic scrolls, the Yemenite scrolls, the Aleppo Codex (or testimonies to it), and כתי"ל.'''
-#Genesis, Lekh Lekha {{v|Genesis 14:17|(14:17)}}: [כְּדׇרְלָעֹ֔מֶר]* / ל=[כְּדָר־לָעֹ֔מֶר]
-#Genesis, Miqqets {{v|Genesis 41:45|(41:45)}}: [פּ֥וֹטִי פֶ֛רַע]*=ל / [פּֽוֹטִיפֶ֛רַע] (=Yemenite scrolls; and see the [[#מסורת הסופרים בתורה: הערות מיוחדות|special notes on the Torah]])
-#Genesis, Miqqets {{v|Genesis 41:50|(41:50)}}: [פּ֥וֹטִי פֶ֖רַע]*=ל / [פּֽוֹטִיפֶ֖רַע] (=Yemenite scrolls; and see the [[#מסורת הסופרים בתורה: הערות מיוחדות|special notes on the Torah]])
-#Genesis, Vayyiggash {{v|Genesis 46:20|(46:20)}}: [פּ֥וֹטִי פֶ֖רַע]*=ל / [פּֽוֹטִיפֶ֖רַע] (=Yemenite scrolls; and see the [[#מסורת הסופרים בתורה: הערות מיוחדות|special notes on the Torah]])
-#Exodus, Beshallaḥ {{v|Exodus 17:16|(17:16)}}: [כֵּ֣ס יָ֔הּ]*=ל (=Yemenite, Sephardic and Ashkenazic scrolls) / [כֵּ֣סְיָ֔הּ] (=א(ס); and see the [[#מסורת הסופרים בתורה: הערות מיוחדות|special notes on the Torah]])
-#Numbers, Bemidbar {{v|Numbers 1:10|(1:10)}}: [פְּדָהצֽוּר]*=ל? / ל=[פְּדָה צֽוּר]?
-#Numbers, Bemidbar {{v|Numbers 2:12|(2:12)}}: [צוּרִֽישַׁדָּֽי]* / ל=[צוּרִֽי־שַׁדָּֽי]
-#Numbers, Naso {{v|Numbers 7:54|(7:54)}}: [פְּדָהצֽוּר]* / ל=[פְּדָה־צֽוּר]
-#Numbers, Behaʿalotekha {{v|Numbers 10:19|(10:19)}}: [צוּרִֽישַׁדָּֽי]*=ל? / ל=[צוּרִֽי שַׁדָּֽי]?
-#Numbers, Behaʿalotekha {{v|Numbers 10:23|(10:23)}}: [פְּדָהצֽוּר]* / ל=[פְּדָה־צֽוּר]
-#Deuteronomy, Haʾazinu {{v|Deuteronomy 32:6|(32:6)}}: [{{rtl|{{big|הַ}} לְיְהֹוָה֙}}]* / א=[{{rtl|{{big|הַ}} לְיְהוָה֙}}] / ל=[הֲ־לַיהוָה֙] / Yemenite scrolls=[{{big|הַֽ}}לְיהֹוָה֙] (see also the [[#מסורת הסופרים בתורה: הערות מיוחדות|special notes on the Torah]] and the [[#ה לה'|list of the large letters]])
+#Genesis, Lekh Lekha {{v|Genesis 14:17|(14:17)}}: [כְּדׇרְלָעֹ֔מֶר]*, but ל has [כְּדָר־לָעֹ֔מֶר]
+#Genesis, Miqqets {{v|Genesis 41:45|(41:45)}}: [פּ֥וֹטִי פֶ֛רַע]*, as in ל, or [פּֽוֹטִיפֶ֛רַע] (as in Yemenite scrolls; and see the [[#מסורת הסופרים בתורה: הערות מיוחדות|special notes on the Torah]])
+#Genesis, Miqqets {{v|Genesis 41:50|(41:50)}}: [פּ֥וֹטִי פֶ֖רַע]*, as in ל, or [פּֽוֹטִיפֶ֖רַע] (as in Yemenite scrolls; and see the [[#מסורת הסופרים בתורה: הערות מיוחדות|special notes on the Torah]])
+#Genesis, Vayyiggash {{v|Genesis 46:20|(46:20)}}: [פּ֥וֹטִי פֶ֖רַע]*, as in ל, or [פּֽוֹטִיפֶ֖רַע] (as in Yemenite scrolls; and see the [[#מסורת הסופרים בתורה: הערות מיוחדות|special notes on the Torah]])
+#Exodus, Beshallaḥ {{v|Exodus 17:16|(17:16)}}: [כֵּ֣ס יָ֔הּ]*, as in ל (and in Yemenite, Sephardic and Ashkenazic scrolls), or [כֵּ֣סְיָ֔הּ] (as in א(ס); and see the [[#מסורת הסופרים בתורה: הערות מיוחדות|special notes on the Torah]])
+#Numbers, Bemidbar {{v|Numbers 1:10|(1:10)}}: [פְּדָהצֽוּר]*, as in ל?, or ל has [פְּדָה צֽוּר]?
+#Numbers, Bemidbar {{v|Numbers 2:12|(2:12)}}: [צוּרִֽישַׁדָּֽי]*, but ל has [צוּרִֽי־שַׁדָּֽי]
+#Numbers, Naso {{v|Numbers 7:54|(7:54)}}: [פְּדָהצֽוּר]*, but ל has [פְּדָה־צֽוּר]
+#Numbers, Behaʿalotekha {{v|Numbers 10:19|(10:19)}}: [צוּרִֽישַׁדָּֽי]*, as in ל?, or ל has [צוּרִֽי שַׁדָּֽי]?
+#Numbers, Behaʿalotekha {{v|Numbers 10:23|(10:23)}}: [פְּדָהצֽוּר]*, but ל has [פְּדָה־צֽוּר]
+#Deuteronomy, Haʾazinu {{v|Deuteronomy 32:6|(32:6)}}: [{{rtl|{{big|הַ}} לְיְהֹוָה֙}}]*, but א has [{{rtl|{{big|הַ}} לְיְהוָה֙}}], and ל has [הֲ־לַיהוָה֙], and Yemenite scrolls have [{{big|הַֽ}}לְיהֹוָה֙] (see also the [[#מסורת הסופרים בתורה: הערות מיוחדות|special notes on the Torah]] and the [[#ה לה'|list of the large letters]])
 
 From the two words “{{h|כס[ ]יה}}” and “{{h|ה[ ]ליהוה}}” it is clear that, in the particular matter of joined words, the Yemenite scrolls are not absolute testimony to the text of the Aleppo Codex. The same, then, seems to hold for the word “{{h|פוטי[ ]פרע}}” (at 3 places). At all these places, what we gave in the main text of the edition is the text accepted in the Sephardic and Ashkenazic scrolls. The text of the Yemenite scrolls (“{{h|פוטיפרע}}” and “{{big|ה}}ליהוה”), or that of the Aleppo Codex as against the Torah scrolls of all the communities (“{{h|כסיה}}”), we noted in [[#מסורת הסופרים בתורה: הערות מיוחדות|special notes]].
 
@@ -302,29 +302,29 @@ Our edition is meant to be a “$tiqqun_qorim”, and so it is right for it to s
 In the five books of the Torah we also add notes on the differences that exist between the Torah scrolls of our time (by the customs of Sepharad, Ashkenaz and Yemen) and the text of the Aleppo Codex (according to testimonies) in the large and small letters. For the list of the notes on this subject, '''[[ויקיטקסט:מבוא למקרא על פי המסורה/פרק ג#מסורת הסופרים בתורה: הערות מיוחדות|see here (in green)]]'''.
 
 '''Here are all the large and small letters found in the body of our edition’s text (or in the [[ויקיטקסט:מבוא למקרא על פי המסורה/פרק ג#מסורת הסופרים בתורה: הערות מיוחדות|special notes]]):'''
-#'''(large)''' Genesis, Bereshit {{v|Genesis 1:1|(1:1)}}: [{{big|בְּ}}רֵאשִׁ֖ית]* (=מ"ס-ל) / ל=[בְּרֵאשִׁ֖ית]
-#'''(small)''' Genesis, Bereshit {{v|Genesis 2:4|(2:4)}}: [בְּ{{small|הִ}}בָּֽרְאָ֑ם]* (=מ"ס-ל) / ל=[בְּהִבָּֽרְאָ֑ם]
-#'''(large)''' Genesis, Bereshit {{v|Genesis 5:1|(5:1)}}: [סֵ֔פֶר]*=ל / [{{big|סֵ֔}}פֶר] (=Yemenite scrolls; and see the [[#מסורת הסופרים בתורה: הערות מיוחדות|special notes on the Torah]])
-#'''(small)''' Genesis, Ḥayyei Sarah {{v|Genesis 23:2|(23:2)}}: [וְלִבְ{{small|כֹּ}}תָֽהּ]* (=מ"ס-ל) / ל=[וְלִבְכֹּתָֽהּ]
-#'''(small)''' Genesis, Toledot {{v|Genesis 27:46|(27:46)}}: [{{small|קַ֣}}צְתִּי]* (=מ"ס-ל) / ל=[קַ֣צְתִּי]
-#'''(large)''' Exodus, Ki Tissa {{v|Exodus 34:7|(34:7)}}: [{{big|נֹ}}צֵ֥ר]* / ל=[נֹצֵ֥ר] (=Yemenite scrolls; and see the [[#מסורת הסופרים בתורה: הערות מיוחדות|special notes on the Torah]])
-#'''(large)''' Exodus, Ki Tissa {{v|Exodus 34:14|(34:14)}}: [אַחֵ֑{{big|ר}}]* (=מ"ס-ל) / ל=[אַחֵ֑ר]
-#'''(small)''' Leviticus, Vayyiqra {{v|Leviticus 1:1|(1:1)}}: [וַיִּקְרָ֖{{small|א}}]* (=מ"ס-ל) / ל=[וַיִּקְרָ֖א]
-#'''(small)''' Leviticus, Tsav {{v|Leviticus 6:2|(6:2)}}: [{{small|מ}}וֹקְדָ֨ה]* / ל=[מוֹקְדָ֨ה] (=Yemenite scrolls; and see the [[#מסורת הסופרים בתורה: הערות מיוחדות|special notes on the Torah]])
-#'''(large)''' Leviticus, Shemini {{v|Leviticus 11:42|(11:42)}}: [{{rtl|עַל־גָּח֜{{big|וֹ}}ן}}]*=ל (=מ"ס-ל)
-#'''(large)''' Leviticus, Tazria {{v|Leviticus 13:33|(13:33)}}: [וְהִ֨תְ{{big|גַּ}}לָּ֔ח]* (=מ"ס-ל) / ל=[וְהִ֨תְגַּלָּ֔ח]
-#'''(large)''' Numbers, Shelaḥ {{v|Numbers 14:17|(14:17)}}: [{{big|יִ}}גְדַּל]* (=מ"ס-ל) / ל=[יִגְדַּל]
-#'''(small)''' Numbers, Pinḥas {{v|Numbers 25:11|(25:11)}}: [פִּֽינְחָ֨ס]*=ל / [פִּֽ{{small|י}}נְחָ֨ס] (a custom accepted in the Sephardic and Ashkenazic scrolls; and see the [[#מסורת הסופרים בתורה: הערות מיוחדות|special notes on the Torah]])
-#'''(small or a truncated ו)''' Numbers, Pinḥas {{v|Numbers 25:12|(25:12)}}: [שָׁלֽוֹם]*=ל / [שָׁלֽ{{small|וֹ}}ם] (a small ו, or a truncated one, in the Sephardic and Ashkenazic scrolls; and see the [[#מסורת הסופרים בתורה: הערות מיוחדות|special notes on the Torah]])
-#'''(large)''' Numbers, Pinḥas {{v|Numbers 27:5|(27:5)}}: [מִשְׁפָּטָ֖{{big|ן}}]*=ל (=מ"ס-ל)
-#'''(large)''' Deuteronomy, Vaʾetḥannan {{v|Deuteronomy 6:4|(6:4)}}: [שְׁמַ֖{{big|ע}}]*=ל (=מ"ס-ל)
-#'''(large)''' Deuteronomy, Vaʾetḥannan {{v|Deuteronomy 6:4|(6:4)}}: [אֶחָֽ{{big|ד}}]*=ל (=מ"ס-ל)
-#'''(large)''' Deuteronomy, Eqev {{v|Deuteronomy 11:21|(11:21)}}: [עַל־הָאָֽרֶץ]*=ל / [{{rtl|עַל־הָאָֽרֶ{{big|ץ}}}}] (=Yemenite scrolls; and see the [[#מסורת הסופרים בתורה: הערות מיוחדות|special notes on the Torah]])
-#'''{{corrected|(large)|(ק)|The Hebrew has “small”.}}''' Deuteronomy, Ki Tetse {{v|Deuteronomy 22:6|(22:6)}}: [קַן־צִפּ֣וֹר]*=ל / [{{rtl|{{big|קַ}}ן־צִפּ֣וֹר}}] (=Yemenite scrolls and מ"ס-ל!; and see the [[#מסורת הסופרים בתורה: הערות מיוחדות|special notes on the Torah]])
-#'''(large)''' Deuteronomy, Nitsavim {{v|Deuteronomy 29:27|(29:27)}}: [וַיַּשְׁ{{big|לִ}}כֵ֛ם]* (=מ"ס-ל) / א,ל=[וַיַּשְׁלִכֵ֛ם]
-#'''(large)''' Deuteronomy, Haʾazinu {{v|Deuteronomy 32:6|(32:6)}}: [{{rtl|{{big|הַ}} לְיְהוָה֙}}]* (=א,ק3[מ"ק-ק3]) / ל=[הֲ־לַיהוָה֙]; Yemenite scrolls=[{{big|הַֽ}}לְיהוָה֙] (=מ"ס-ל; the list has no space after the letter ה; and see the [[#מסורת הסופרים בתורה: הערות מיוחדות|special notes on the Torah]])
-#'''(small)''' Deuteronomy, Haʾazinu {{v|Deuteronomy 32:18|(32:18)}}: [תֶּ֑שִׁ{{small|י}}]* (=מ"ס-ל) / א,ל=[תֶּ֑שִׁי]
-#'''(large)''' Deuteronomy, Vezot Haberakhah {{v|Deuteronomy 33:29|(33:29)}}: [אַשְׁרֶ֨יךָ]*=א,ל / [{{big|אַ}}שְׁרֶ֨יךָ] (=Yemenite scrolls and מ"ס-ל!; and see the [[#מסורת הסופרים בתורה: הערות מיוחדות|special notes on the Torah]])
+#'''(large)''' Genesis, Bereshit {{v|Genesis 1:1|(1:1)}}: [{{big|בְּ}}רֵאשִׁ֖ית]* (as in מ"ס-ל), but ל has [בְּרֵאשִׁ֖ית]
+#'''(small)''' Genesis, Bereshit {{v|Genesis 2:4|(2:4)}}: [בְּ{{small|הִ}}בָּֽרְאָ֑ם]* (as in מ"ס-ל), but ל has [בְּהִבָּֽרְאָ֑ם]
+#'''(large)''' Genesis, Bereshit {{v|Genesis 5:1|(5:1)}}: [סֵ֔פֶר]*, as in ל, or [{{big|סֵ֔}}פֶר] (as in Yemenite scrolls; and see the [[#מסורת הסופרים בתורה: הערות מיוחדות|special notes on the Torah]])
+#'''(small)''' Genesis, Ḥayyei Sarah {{v|Genesis 23:2|(23:2)}}: [וְלִבְ{{small|כֹּ}}תָֽהּ]* (as in מ"ס-ל), but ל has [וְלִבְכֹּתָֽהּ]
+#'''(small)''' Genesis, Toledot {{v|Genesis 27:46|(27:46)}}: [{{small|קַ֣}}צְתִּי]* (as in מ"ס-ל), but ל has [קַ֣צְתִּי]
+#'''(large)''' Exodus, Ki Tissa {{v|Exodus 34:7|(34:7)}}: [{{big|נֹ}}צֵ֥ר]*, but ל has [נֹצֵ֥ר] (as in Yemenite scrolls; and see the [[#מסורת הסופרים בתורה: הערות מיוחדות|special notes on the Torah]])
+#'''(large)''' Exodus, Ki Tissa {{v|Exodus 34:14|(34:14)}}: [אַחֵ֑{{big|ר}}]* (as in מ"ס-ל), but ל has [אַחֵ֑ר]
+#'''(small)''' Leviticus, Vayyiqra {{v|Leviticus 1:1|(1:1)}}: [וַיִּקְרָ֖{{small|א}}]* (as in מ"ס-ל), but ל has [וַיִּקְרָ֖א]
+#'''(small)''' Leviticus, Tsav {{v|Leviticus 6:2|(6:2)}}: [{{small|מ}}וֹקְדָ֨ה]*, but ל has [מוֹקְדָ֨ה] (as in Yemenite scrolls; and see the [[#מסורת הסופרים בתורה: הערות מיוחדות|special notes on the Torah]])
+#'''(large)''' Leviticus, Shemini {{v|Leviticus 11:42|(11:42)}}: [{{rtl|עַל־גָּח֜{{big|וֹ}}ן}}]*, as in ל (and in מ"ס-ל)
+#'''(large)''' Leviticus, Tazria {{v|Leviticus 13:33|(13:33)}}: [וְהִ֨תְ{{big|גַּ}}לָּ֔ח]* (as in מ"ס-ל), but ל has [וְהִ֨תְגַּלָּ֔ח]
+#'''(large)''' Numbers, Shelaḥ {{v|Numbers 14:17|(14:17)}}: [{{big|יִ}}גְדַּל]* (as in מ"ס-ל), but ל has [יִגְדַּל]
+#'''(small)''' Numbers, Pinḥas {{v|Numbers 25:11|(25:11)}}: [פִּֽינְחָ֨ס]*, as in ל, or [פִּֽ{{small|י}}נְחָ֨ס] (a custom accepted in the Sephardic and Ashkenazic scrolls; and see the [[#מסורת הסופרים בתורה: הערות מיוחדות|special notes on the Torah]])
+#'''(small or a truncated ו)''' Numbers, Pinḥas {{v|Numbers 25:12|(25:12)}}: [שָׁלֽוֹם]*, as in ל, or [שָׁלֽ{{small|וֹ}}ם] (a small ו, or a truncated one, in the Sephardic and Ashkenazic scrolls; and see the [[#מסורת הסופרים בתורה: הערות מיוחדות|special notes on the Torah]])
+#'''(large)''' Numbers, Pinḥas {{v|Numbers 27:5|(27:5)}}: [מִשְׁפָּטָ֖{{big|ן}}]*, as in ל (and in מ"ס-ל)
+#'''(large)''' Deuteronomy, Vaʾetḥannan {{v|Deuteronomy 6:4|(6:4)}}: [שְׁמַ֖{{big|ע}}]*, as in ל (and in מ"ס-ל)
+#'''(large)''' Deuteronomy, Vaʾetḥannan {{v|Deuteronomy 6:4|(6:4)}}: [אֶחָֽ{{big|ד}}]*, as in ל (and in מ"ס-ל)
+#'''(large)''' Deuteronomy, Eqev {{v|Deuteronomy 11:21|(11:21)}}: [עַל־הָאָֽרֶץ]*, as in ל, or [{{rtl|עַל־הָאָֽרֶ{{big|ץ}}}}] (as in Yemenite scrolls; and see the [[#מסורת הסופרים בתורה: הערות מיוחדות|special notes on the Torah]])
+#'''{{corrected|(large)|(ק)|The Hebrew has “small”.}}''' Deuteronomy, Ki Tetse {{v|Deuteronomy 22:6|(22:6)}}: [קַן־צִפּ֣וֹר]*, as in ל, or [{{rtl|{{big|קַ}}ן־צִפּ֣וֹר}}] (as in Yemenite scrolls and מ"ס-ל!; and see the [[#מסורת הסופרים בתורה: הערות מיוחדות|special notes on the Torah]])
+#'''(large)''' Deuteronomy, Nitsavim {{v|Deuteronomy 29:27|(29:27)}}: [וַיַּשְׁ{{big|לִ}}כֵ֛ם]* (as in מ"ס-ל), but א,ל have [וַיַּשְׁלִכֵ֛ם]
+#'''(large)''' Deuteronomy, Haʾazinu {{v|Deuteronomy 32:6|(32:6)}}: [{{rtl|{{big|הַ}} לְיְהוָה֙}}]* (as in א,ק3[מ"ק-ק3]), but ל has [הֲ־לַיהוָה֙]; Yemenite scrolls have [{{big|הַֽ}}לְיהוָה֙] (as in מ"ס-ל; the list has no space after the letter ה; and see the [[#מסורת הסופרים בתורה: הערות מיוחדות|special notes on the Torah]])
+#'''(small)''' Deuteronomy, Haʾazinu {{v|Deuteronomy 32:18|(32:18)}}: [תֶּ֑שִׁ{{small|י}}]* (as in מ"ס-ל), but א,ל have [תֶּ֑שִׁי]
+#'''(large)''' Deuteronomy, Vezot Haberakhah {{v|Deuteronomy 33:29|(33:29)}}: [אַשְׁרֶ֨יךָ]*, as in א,ל, or [{{big|אַ}}שְׁרֶ֨יךָ] (as in Yemenite scrolls and מ"ס-ל!; and see the [[#מסורת הסופרים בתורה: הערות מיוחדות|special notes on the Torah]])
 
 '''The following is a list of additional special letters in the Torah:'''<ref>The main basis for the list of additional letters is the table [http://www.jewishencyclopedia.com/articles/13809-small-and-large-letters in the ''Jewish Encyclopedia'']; the lists [http://www.sofer.co.uk/html/large_letters.html here] and [http://www.win.tue.nl/~aeb/natlang/hebrew/hebrew_bible.html here] were used as well.</ref>
 #'''(large)''' Genesis, Vayyetse {{v|Genesis 30:42|(30:42)}}: [וּבְהַעֲטִ֥י{{big|ף}}]
@@ -338,9 +338,9 @@ In the five books of the Torah we also add notes on the differences that exist b
 #'''(large)''' Exodus, Ki Tissa {{v|Exodus 34:11|(34:11)}}: [{{rtl|{{big|שְׁ}}מׇ֨ר־לְךָ֔}}]
 #'''(large)''' Leviticus, Tsav (8:15 '''or''' 8:23):
 ##[וַיִּשְׁ{{big|חָ֗}}ט] {{v|Leviticus 8:15|(8:15)}}; and according to Tractate Soferim [{{big|וַיִּשְׁחָ֗ט}}] (all the letters)
-##[וַיִּשְׁ{{big|חָ֓}}ט ׀] {{v|Leviticus 8:23|(8:23)}}; and according to Tractate Soferim [{{big|וַיִּשְׁחָ֓ט ׀}}] (all the letters)
+##[{{rtl|וַיִּשְׁ{{big|חָ֓}}ט ׀}}] {{v|Leviticus 8:23|(8:23)}}; and according to Tractate Soferim [{{big|וַיִּשְׁחָ֓ט ׀}}] (all the letters)
 #'''(large)''' Leviticus, Shemini {{v|Leviticus 11:30|(11:30)}}: [וְהַ{{big|לְּ}}טָאָ֑ה]
-#'''(large)''' Numbers, Bemidbar {{v|Numbers 1:18|(1:18)}}: [לְ{{big|גֻ}}לְגְּלֹתָֽם] (=ל?,מ"ס-ל)
+#'''(large)''' Numbers, Bemidbar {{v|Numbers 1:18|(1:18)}}: [לְ{{big|גֻ}}לְגְּלֹתָֽם] (as in ל?,מ"ס-ל)
 #'''(large)''' Numbers, Bemidbar {{v|Numbers 3:16|(3:16)}}: [{{rtl|עַל־{{big|פִּ֣}}י}}]
 #'''(a joined ק)''' Numbers, Naso {{v|Numbers 7:2|(7:2)}}: [עַל־הַפְּקֻדִֽים׃] (a joined ק; and see above, at [[#קו"ף דבוקה 1|the weekly portion Ki Tissa]] [32:25])
 #'''(large)''' Numbers, Shelaḥ {{v|Numbers 13:30|(13:30)}}: [וַיַּ֧הַ{{big|ס}}]
@@ -351,7 +351,7 @@ In the five books of the Torah we also add notes on the differences that exist b
 #'''(large)''' Deuteronomy, Shofetim {{v|Deuteronomy 18:13|(18:13)}}: [{{big|תָּ}}מִ֣ים]
 #'''(large)''' Deuteronomy, Ki Tavo {{v|Deuteronomy 28:68|(28:68)}}: [וְהִתְמַ{{big|כַּ}}רְתֶּ֨ם]
 #'''(large)''' Deuteronomy, Haʾazinu {{v|Deuteronomy 32:4|(32:4)}}: [הַ{{big|צּ}}וּר֙]
-#'''(large)''' Deuteronomy, Haʾazinu {{v|Deuteronomy 32:5|(32:5)}}: [וּ{{big|פְ}}תַלְתֹּֽל׃]
+#'''(large)''' Deuteronomy, Haʾazinu {{v|Deuteronomy 32:5|(32:5)}}: [{{rtl|וּ{{big|פְ}}תַלְתֹּֽל׃}}]
 #'''(large)''' Deuteronomy, Vezot Haberakhah {{v|Deuteronomy 34:12|(34:12)}}: [{{rtl|כׇּל־יִשְׂרָאֵֽ{{big|ל}}׃}}]
 
 ===Dotted letters===
@@ -359,16 +359,16 @@ In the five books of the Torah we also add notes on the differences that exist b
 {{image|MG1525A.djvu|313|The list of the dotted letters in the $masorah_gedolah on the weekly portion Bemidbar (3:39, “וְׄאַׄהֲׄרֹ֛ׄןׄ”) in the Mikra’ot Gedolot (the Venice edition, 1524–1526).}}
 
 Unlike the [[#אותיות גדולות וקטנות|large and small letters]], the dotted letters are marked consistently in the manuscripts, in agreement with the Masoretic lists. There is, however, disagreement about certain details. Here are the dotted letters of the Torah, in our edition and in the main manuscripts:
-#Genesis, Lekh Lekha {{v|Genesis 16:5|(16:5)}}: [וּבֵינֶֽיׄךָ]*=ל
-#Genesis, Vayyera {{v|Genesis 18:9|(18:9)}}: [אֵׄלָ֔יׄוׄ]* / ל=[אֵׄלָׄ֔יׄוׄ] (=מ"ס-ל <4 [dots]>)
-#Genesis, Vayyera {{v|Genesis 19:33|(19:33)}}: [וּבְקוּׄמָֽהּ]*=ל
-#Genesis, Vayyishlaḥ {{v|Genesis 33:4|(33:4)}}: [וַׄיִּׄשָּׁׄקֵ֑ׄהׄוּׄ]*=ל
-#Genesis, Vayyeshev {{v|Genesis 37:12|(37:12)}}: [אֶׄתׄ־צֹ֥אן]*=ל
-#Numbers, Bemidbar {{v|Numbers 3:39|(3:39)}}: [וְׄאַׄהֲׄרֹ֛ׄןׄ]*=ל
-#Numbers, Behaʿalotekha {{v|Numbers 9:10|(9:10)}}: [רְחֹקָ֜הׄ]*=ל
-#Numbers, Ḥuqqat {{v|Numbers 21:30|(21:30)}}: [אֲשֶׁ֖רׄ]*=ל
-#Numbers, Pinḥas {{v|Numbers 29:15|(29:15)}}: [וְעִשָּׂרוֹׄן֙]* / ל=[וְעִשָּׂרׄוֹן֙] (the dot is on the ר!)
-#Deuteronomy, Nitsavim {{v|Deuteronomy 29:28|(29:28)}}: [לָ֤ׄנׄוּׄ וּׄלְׄבָׄנֵׄ֙יׄנׄוּׄ֙ עַׄד־עוֹלָ֔ם]*=א / ל=[לָ֤ׄנׄוּׄ וּׄלְׄבָׄנֵׄ֙יׄנׄוּׄ֙ עַד־עוֹלָ֔ם] (=מ"ס-ל)
+#Genesis, Lekh Lekha {{v|Genesis 16:5|(16:5)}}: [וּבֵינֶֽיׄךָ]*, as in ל
+#Genesis, Vayyera {{v|Genesis 18:9|(18:9)}}: [אֵׄלָ֔יׄוׄ]*, but ל has [אֵׄלָׄ֔יׄוׄ] (as in מ"ס-ל <4 [dots]>)
+#Genesis, Vayyera {{v|Genesis 19:33|(19:33)}}: [וּבְקוּׄמָֽהּ]*, as in ל
+#Genesis, Vayyishlaḥ {{v|Genesis 33:4|(33:4)}}: [וַׄיִּׄשָּׁׄקֵ֑ׄהׄוּׄ]*, as in ל
+#Genesis, Vayyeshev {{v|Genesis 37:12|(37:12)}}: [אֶׄתׄ־צֹ֥אן]*, as in ל
+#Numbers, Bemidbar {{v|Numbers 3:39|(3:39)}}: [וְׄאַׄהֲׄרֹ֛ׄןׄ]*, as in ל
+#Numbers, Behaʿalotekha {{v|Numbers 9:10|(9:10)}}: [רְחֹקָ֜הׄ]*, as in ל
+#Numbers, Ḥuqqat {{v|Numbers 21:30|(21:30)}}: [אֲשֶׁ֖רׄ]*, as in ל
+#Numbers, Pinḥas {{v|Numbers 29:15|(29:15)}}: [וְעִשָּׂרוֹׄן֙]*, but ל has [וְעִשָּׂרׄוֹן֙] (the dot is on the ר!)
+#Deuteronomy, Nitsavim {{v|Deuteronomy 29:28|(29:28)}}: [לָ֤ׄנׄוּׄ וּׄלְׄבָׄנֵׄ֙יׄנׄוּׄ֙ עַׄד־עוֹלָ֔ם]*, as in א, but ל has [לָ֤ׄנׄוּׄ וּׄלְׄבָׄנֵׄ֙יׄנׄוּׄ֙ עַד־עוֹלָ֔ם] (as in מ"ס-ל)
 
 ===The inverted נ===
 {{follows|id=inverted-nun|revision=3108344|date=2026-12-14}}
@@ -577,7 +577,7 @@ There are 27 differences of all these kinds in the Torah (the text of the letter
 |{{v|Numbers 22:5}}
 |[[פרשת בלק/טעמים#כב ה|Balaq]]
 |בְּע֗(וֹ)ר
-|בְּעֹ֗ר?<ref>There are conflicting testimonies here. It seems, though, that the explicit testimony, which is backed by the perfect testimony (everywhere else) of the Yemenite scrolls=בְּעֹ֗ר, is to be preferred to the testimony from silence of {{corrected|א(ר)|א(ס)|The Hebrew has א(ס), Jacob Saphir’s notes. MAM’s note on Numbers 22:5 names א(ר), Cassuto’s notes.}}=בְּע֗וֹר. For full information and references, see the note on the text at [[במדבר כב/הערות נוסח#כב ה|Numbers 22:5]].</ref>
+|בְּעֹ֗ר?<ref>There are conflicting testimonies here. It seems, though, that the explicit testimony, which is backed by the perfect testimony (everywhere else) of the Yemenite scrolls, which have בְּעֹ֗ר, is to be preferred to the testimony from silence of {{corrected|א(ר)|א(ס)|The Hebrew has א(ס), Jacob Saphir’s notes. MAM’s note on Numbers 22:5 names א(ר), Cassuto’s notes.}}, which has בְּע֗וֹר. For full information and references, see the note on the text at [[במדבר כב/הערות נוסח#כב ה|Numbers 22:5]].</ref>
 |בְּעֹ֗ר
 |בְּע֗וֹר
 |בְּעֹ֗ר
@@ -727,7 +727,7 @@ According to Yeivin, the method of pointing in כתי"ל is wonderfully similar 
 '''Definite differences in the points:''' Among the hundreds of thousands of points in the Torah,<ref>According to [http://tanach.us/Supplements/Statistics.xml#CharacterTypes the statistics in the Westminster edition], there are 257,838 points in the Torah, and 1,000,912 in the whole Bible. With such a quantity, it is clear that the examples of definite differences that we give here, and even several hundred scribal errors, do not detract at all from the description of כתי"ל as a very accurate manuscript. Even so, its accuracy does not reach the almost perfect accuracy of the Aleppo Codex.</ref> the Tiberian manuscripts close to the Aleppo Codex have definite differences, which are testimony to a different recitation, in only a few places in the Torah. And in almost every place (except for one), it is the text of one unusual manuscript that differs from its fellows. Breuer gave the following examples:<ref>1.1–3 (p. 35). In the course of proofreading the Torah we found a few further examples, and noted them in the documentation of the text. In time, when we go over the documentation, we will add them to this list.</ref>
 *In two places ({{v|Genesis 41:50}}; {{v|Deuteronomy 31:21}}) there is a disagreement among the manuscripts over $qamats and $patax, and in both places it depends on the disagreement between Ben Asher and Ben Naphtali. In the first case ({{v|Genesis 41:50}}) כתי"ל has the text of Ben Asher, like most of the manuscripts (all but ש). In the second case ({{v|Deuteronomy 31:21}}) two manuscripts (ל, ש1) support the text of Ben Naphtali, and two manuscripts (א, ש) the text of Ben Asher. In both places we noted the disagreements and the full data in the documentation of the text.
 *In three more words in the Torah, כתי"ל has unusual pointing, written deliberately and apparently according to a special tradition of pronunciation (and not a scribal error), in contrast to the other manuscripts: {{v|Leviticus 26:34}}; {{v|Leviticus 26:35}}; {{v|Deuteronomy 22:29}}. In all three places we noted the disagreements and the full data in the documentation of the text.
-*In addition, Breuer noted several features concerning the $dagesh marks in כתי"ל and/or in כתי"ש that seem to be a matter of tendency or method.<ref>Ibid., 1.4–9 (pp. 35–37).</ref> We remarked on them in their places in the documentation of the text, and one of them is worth mentioning: the double marking of $qubuts and $shuruq in a word that has a silent א (הרֻאוּבני/לרֻאוּבני/ולרֻאוּבני). This feature is found in five places in כתי"ל in the Torah and in the book of Joshua ({{v|Numbers 26:7}}; {{v|Deuteronomy 3:12}}; {{corrected|{{v|Deuteronomy 3:16|3:16}}|ג,טו|The Hebrew has Deuteronomy 3:15.}}; {{v|Deuteronomy 4:43|4:43}}; {{v|Joshua 12:6}}), and so it is clear that this is no mere scribal error. But neither is it a complete method, because in other places (such as {{v|Numbers 34:14}}) the pointing is the accepted one, with $shuruq alone (הראוּבני).
+*In addition, Breuer noted several features concerning the $dagesh marks in כתי"ל and/or in כתי"ש that seem to be a matter of tendency or method.<ref>Ibid., 1.4–9 (pp. 35–37).</ref> We remarked on them in their places in the documentation of the text, and one of them is worth mentioning: the double marking of $qubuts and $shuruq in a word that has a silent א (as in הרֻאוּבני, לרֻאוּבני and ולרֻאוּבני). This feature is found in five places in כתי"ל in the Torah and in the book of Joshua ({{v|Numbers 26:7}}; {{v|Deuteronomy 3:12}}; {{corrected|{{v|Deuteronomy 3:16|3:16}}|ג,טו|The Hebrew has Deuteronomy 3:15.}}; {{v|Deuteronomy 4:43|4:43}}; {{v|Joshua 12:6}}), and so it is clear that this is no mere scribal error. But neither is it a complete method, because in other places (such as {{v|Numbers 34:14}}) the pointing is the accepted one, with $shuruq alone (הראוּבני).
 
 '''Unusual pointing and scribal errors:''' Apart from matters of tendency or of method, which express a definite tradition of pronunciation or a deliberate custom of scribes, there are also many examples of unusual pointing in כתי"ל whose source is mere scribal error, or which apparently hold a remnant of pointing according to a different tradition of pronunciation (one that did not fully take root in the course of the proofreading of the manuscript). According to Yeivin, the general accuracy of כתי"ל “falls a little short” of that of the Aleppo Codex, despite the clear similarity between them in the method of pointing. But it seems to fall short by more than “a little”, although this is still a very accurate manuscript. For כתי"ל has many hundreds of errors, although it is still very accurate, whereas the Aleppo Codex is an almost perfect work.
 *$patax and $segol (a remnant of the Babylonian tradition of pronunciation).
@@ -750,23 +750,23 @@ Because the Torah is read in public in an annual cycle, and every small change f
 
 The care and accuracy of כתי"ל are seen clearly in the accents even more than in the points. In the points, as already said, there is at least one case of unusual pointing in most chapters of the Bible, and often more, whereas in the accents we find no errors or unusual accentuation in many chapters. And most of the errors in the accents (which are few in any case) are in marking the place of the accent or in a missing accent, so that they can easily be identified and corrected according to the method of the Aleppo Codex and the manuscripts close to it. This is how Yeivin described the system of accents in כתי"ל:<ref>56.3 (p. 358).</ref>
 
-:In the accents of the twenty-one books it is like '''א''' in almost everything, both in the accentuation as a whole and in the details of its rules. Differences from '''א''' in the accentuation as a whole are very rare. I found, for example: ואמרת֣י אליכ֔ם ('''ל''' {{v|2 Samuel 13:28|2 Sam. 13:28}}; '''א''', '''ק''' and '''ש1''' have $qadma and $azla).
+:In the accents of the twenty-one books it is like '''א''' in almost everything, both in the accentuation as a whole and in the details of its rules. Differences from '''א''' in the accentuation as a whole are very rare. I found, for example: ואמרת֣י אליכ֔ם (in '''ל''' at {{v|2 Samuel 13:28|2 Sam. 13:28}}; '''א''', '''ק''' and '''ש1''' have $qadma and $azla).
 
 :The accentuation of the conjunctives in the poetic accents is almost always as in '''א''', and as handed down in the name of Ben Asher in ''Sefer ha-Ḥillufim''. Sometimes there are corrections in the accentuation of the conjunctives, especially from the text of Ben Naphtali to the text of Ben Asher, as in the conjunctives of $pazer (50.6), and so on.
 
 :The $merkha is marked in '''ל''' in a less clear form than in '''א'''. For this reason the retraction of an accent to the beginning of a word, or the accentuation of one word with two conjunctives, the first of which is $merkha, is marked less clearly in '''ל''' than in '''א'''; and often, in a syllable that has a clear $merkha in '''א''', the sign in '''ל''' looks like a clear $gaya. Sometimes in '''ל''' a $gaya was erased and a $merkha was written, which helps in identifying the accents. The joining of words by $maqaf of the kind described in 41.6 is no more common in '''ל''' than in '''א'''.<ref>This refers to the retraction of an accent to the beginning of a word in the poetic accents, where in some of the cases the word is joined by $maqaf to the word after it.</ref>
 
 The accuracy of all the manuscripts close to the Aleppo Codex, with כתי"ל at their head, is so great that in each of the deviations, few as they are, only a single manuscript is unusual and differs from all its other fellows (and it almost always differs from the accepted text of the printed editions too). Breuer found only one exception in the whole Torah, in which two manuscripts disagree with two others:
-*Numbers, Behaʿalotekha {{v|Numbers 8:18|(8:18)}}: [וָאֶקַּ֖ח אֶת־הַלְוִיִּ֑ם תַּ֥חַת כׇּל־בְּכ֖וֹר בִּבְנֵ֥י יִשְׂרָאֵֽל׃]* (ש, ש1 and the printed tradition) / [וָאֶקַּח֙ אֶת־הַלְוִיִּ֔ם תַּ֥חַת כׇּל־בְּכ֖וֹר בִּבְנֵ֥י יִשְׂרָאֵֽל׃] (ל, ב).
+*Numbers, Behaʿalotekha {{v|Numbers 8:18|(8:18)}}: [וָאֶקַּ֖ח אֶת־הַלְוִיִּ֑ם תַּ֥חַת כׇּל־בְּכ֖וֹר בִּבְנֵ֥י יִשְׂרָאֵֽל׃]* (in ש, ש1 and the printed tradition), or [וָאֶקַּח֙ אֶת־הַלְוִיִּ֔ם תַּ֥חַת כׇּל־בְּכ֖וֹר בִּבְנֵ֥י יִשְׂרָאֵֽל׃] (in ל, ב).
 In our own check, too, of כתי"ל and the Westminster transcription against other manuscripts and editions, we found no further example of this. Breuer also found only three places in the whole Torah with deviations of significance in כתי"ל, where it stands alone against the other manuscripts close to the Aleppo Codex:
-#Genesis, Vayyera {{v|Genesis 20:7|(20:7)}}: [וְאִם־אֵֽינְךָ֣ מֵשִׁ֔יב דַּ֚ע כִּי־מ֣וֹת תָּמ֔וּת אַתָּ֖ה וְכׇל־אֲשֶׁר־לָֽךְ׃]* (ש, ש1 and the printed tradition) / [וְאִם־אֵֽינְךָ֣ מֵשִׁ֗יב דַּ֚ע כִּי־מ֣וֹת תָּמ֔וּת אַתָּ֖ה וְכׇל־אֲשֶׁר־לָֽךְ׃] (ל). The accentuation of כתי"ל is possible, but it may also be that $revia was written instead of $zaqef_qatan (one dot instead of two). It is important to note that among the few deviations of accentuation in כתי"ל in the Bible, and within the tradition of the manuscripts in general (which is usually uniform), the most common and most significant difference is precisely the one between one dot and two, for $revia or for $zaqef_qatan (see, for example, the note on the text at {{v|Joshua 1:7}}).
-#Genesis, Vayyiggash {{v|Genesis 44:20|(44:20)}}: [וְאָחִ֣יו מֵ֔ת וַיִּוָּתֵ֨ר ה֧וּא לְבַדּ֛וֹ לְאִמּ֖וֹ וְאָבִ֥יו אֲהֵבֽוֹ׃]* (ב, ש, ש1 and the printed tradition) / [וְאָחִ֨יו מֵ֜ת וַיִּוָּתֵ֨ר ה֧וּא לְבַדּ֛וֹ לְאִמּ֖וֹ וְאָבִ֥יו אֲהֵבֽוֹ׃] (ל). This accentuation is strange, and it seems that there is an error here in כתי"ל, under the influence of the accents in another verse that is similar to it {{v|Genesis 42:38|(42:38)}}.
-#Deuteronomy, Ki Tavo {{v|Deuteronomy 28:59|(28:59)}}: [מַכּ֤וֹת גְּדֹלֹת֙ וְנֶ֣אֱמָנ֔וֹת וׇחֳלָיִ֖ם רָעִ֥ים וְנֶאֱמָנִֽים׃]* (א, ש, ש1) / [מַכּ֤וֹת גְּדֹלֹת֙ וְנֶ֣אֱמָנ֔וֹת וָחֳלָיִ֥ם רָעִ֖ים וְנֶאֱמָנִֽים׃] (ל and the printed tradition). Since the tradition reflected in the printed editions supports the text of כתי"ל, it is clear that this is no mere scribal error but a different syntactic method.
+#Genesis, Vayyera {{v|Genesis 20:7|(20:7)}}: [וְאִם־אֵֽינְךָ֣ מֵשִׁ֔יב דַּ֚ע כִּי־מ֣וֹת תָּמ֔וּת אַתָּ֖ה וְכׇל־אֲשֶׁר־לָֽךְ׃]* (in ש, ש1 and the printed tradition), or [וְאִם־אֵֽינְךָ֣ מֵשִׁ֗יב דַּ֚ע כִּי־מ֣וֹת תָּמ֔וּת אַתָּ֖ה וְכׇל־אֲשֶׁר־לָֽךְ׃] (in ל). The accentuation of כתי"ל is possible, but it may also be that $revia was written instead of $zaqef_qatan (one dot instead of two). It is important to note that among the few deviations of accentuation in כתי"ל in the Bible, and within the tradition of the manuscripts in general (which is usually uniform), the most common and most significant difference is precisely the one between one dot and two, for $revia or for $zaqef_qatan (see, for example, the note on the text at {{v|Joshua 1:7}}).
+#Genesis, Vayyiggash {{v|Genesis 44:20|(44:20)}}: [וְאָחִ֣יו מֵ֔ת וַיִּוָּתֵ֨ר ה֧וּא לְבַדּ֛וֹ לְאִמּ֖וֹ וְאָבִ֥יו אֲהֵבֽוֹ׃]* (in ב, ש, ש1 and the printed tradition), or [וְאָחִ֨יו מֵ֜ת וַיִּוָּתֵ֨ר ה֧וּא לְבַדּ֛וֹ לְאִמּ֖וֹ וְאָבִ֥יו אֲהֵבֽוֹ׃] (in ל). This accentuation is strange, and it seems that there is an error here in כתי"ל, under the influence of the accents in another verse that is similar to it {{v|Genesis 42:38|(42:38)}}.
+#Deuteronomy, Ki Tavo {{v|Deuteronomy 28:59|(28:59)}}: [מַכּ֤וֹת גְּדֹלֹת֙ וְנֶ֣אֱמָנ֔וֹת וׇחֳלָיִ֖ם רָעִ֥ים וְנֶאֱמָנִֽים׃]* (in א, ש, ש1), or [מַכּ֤וֹת גְּדֹלֹת֙ וְנֶ֣אֱמָנ֔וֹת וָחֳלָיִ֥ם רָעִ֖ים וְנֶאֱמָנִֽים׃] (in ל and the printed tradition). Since the tradition reflected in the printed editions supports the text of כתי"ל, it is clear that this is no mere scribal error but a different syntactic method.
 
 In addition to these three examples we found several more in the course of proofreading כתי"ל in the Torah and in the other places in the Bible missing from the Aleppo Codex, and all of them are noted in their places in the documentation of the text. We intend to add them to this list while checking the {{h|נוסח}} (“text”) templates again.
 
-'''כתי"ש:''' Breuer found that כתי"ש, too, is wonderfully accurate in the text of the accents in the Torah, as much as כתי"ל or even more, and that it too has almost no deviations at all from the shared tradition that is seen in the other manuscripts. In one place only is there a clear scribal error:<ref>See Breuer, ''The Aleppo Codex'', 2.3 (p. 46). Breuer wrote there that there is one more deviation in כתי"ש, in the weekly portion “Beshallaḥ” ({{v|Exodus 14:13}}), and according to what he wrote, כתי"ש=הִֽתְיַצְּב֔וּ with the two dots of $zaqef_qatan (instead of the one dot of $revia in the other manuscripts and the printed tradition). But an examination of the photograph of כתי"ש makes it entirely clear that there is only the one dot of $revia. And Breuer himself did not note this significant difference in his list in ''Daʿat Miqra'' either (the Exodus volume).</ref>
-*Numbers, Bemidbar {{v|Numbers 1:28|(1:28)}}: [מִבֶּ֨ן עֶשְׂרִ֤ים שָׁנָה֙ וָמַ֔עְלָה]* (ל, ש1 and the printed tradition) / [מִבֶּ֨ן עֶשְׂרִ֤ים שָׁנָ֤ה וָמַ֙עְלָה֙] (ש).
+'''כתי"ש:''' Breuer found that כתי"ש, too, is wonderfully accurate in the text of the accents in the Torah, as much as כתי"ל or even more, and that it too has almost no deviations at all from the shared tradition that is seen in the other manuscripts. In one place only is there a clear scribal error:<ref>See Breuer, ''The Aleppo Codex'', 2.3 (p. 46). Breuer wrote there that there is one more deviation in כתי"ש, in the weekly portion “Beshallaḥ” ({{v|Exodus 14:13}}), and according to what he wrote, כתי"ש has הִֽתְיַצְּב֔וּ with the two dots of $zaqef_qatan (instead of the one dot of $revia in the other manuscripts and the printed tradition). But an examination of the photograph of כתי"ש makes it entirely clear that there is only the one dot of $revia. And Breuer himself did not note this significant difference in his list in ''Daʿat Miqra'' either (the Exodus volume).</ref>
+*Numbers, Bemidbar {{v|Numbers 1:28|(1:28)}}: [מִבֶּ֨ן עֶשְׂרִ֤ים שָׁנָה֙ וָמַ֔עְלָה]* (in ל, ש1 and the printed tradition), or [מִבֶּ֨ן עֶשְׂרִ֤ים שָׁנָ֤ה וָמַ֙עְלָה֙] (in ש).
 
 '''The agreement of כתי"ל and כתי"ש:''' This single example is an exception, and it proves the rule: כתי"ל and כתי"ש are wonderfully accurate in the text of the accents in the Torah, and there are almost no differences of significance between them in the whole Torah. The text of the accents in the Torah can therefore be established with full confidence according to the agreement of the two.
 
@@ -790,367 +790,367 @@ F. For similar lists for the books of the Prophets and Writings, see '''[[ויק
 {{follows|id=genesis|revision=3108344|date=2026-12-14}}
 
 A. {{#lst:ch5|כותרת לרשימה עיקרית לניקוד וטעמים}}
-#{{v|Genesis 2:6}} (ל=אֶֽת־כָּל־פְּנֵֽי־הָֽאֲדָמָֽה): {{h|פני}} is followed by $maqaf and has $gaya, instead of the accent $merkha
-#{{v|Genesis 2:18}} (ל!=אֶֽעֱשֶׂהּ־לּ֥וֹ): a dot in the ה
-#{{v|Genesis 4:18}} (ל!=וּמְחִיּיָאֵ֗ל): the place of the $qamats
-#{{v|Genesis 5:29}} (ל*=זֶ֞֠ה): $gershayim and $telisha_gedolah at the start of the word, as is the practice of the Aleppo Codex
-#{{v|Genesis 6:16}} (ל?!=תְּכַלֶ֣נָּה): lacks $dagesh in the ל?
-#{{v|Genesis 7:23}} (ל!=וַיִשָּׁ֧אֶר): lacks $dagesh in the י
-#{{v|Genesis 9:24}} (ל=אֲשֶׁר־עָֽשָׂה־ל֖וֹ): {{h|עשה}} has $gaya and is followed by $maqaf, instead of the accent $merkha
-#{{v|Genesis 14:10}} (ל!=הַשִׂדִּ֗ים): lacks $dagesh in the ש
-#{{v|Genesis 14:17}} (ל!=אַחַרֵ֣י): lacks the dots of the $xataf in the ח
-#{{v|Genesis 15:2}} (ל!=וַיֹּ֣אמֶּר): $dagesh in the מ
-#{{v|Genesis 15:10}} (ל!=וְאֶת־הַצִפֹּ֖ר): lacks $dagesh in the צ
-#{{v|Genesis 18:18}} (ל!=וְנִ֨בְרְכוּ ב֔וֹ): lacks $maqaf
-#{{corrected|{{v|Genesis 18:25}}|בראשית יח,כא|The Hebrew has Genesis 18:21.}} (ל!=כַצַדִּ֖יק): lacks $dagesh in the צ
-#{{v|Genesis 20:7}} (ל=מֵשִׁ֗יב): the one dot of $revia, instead of the two dots of $zaqef_qatan
-#{{v|Genesis 22:3}} (ל?!=וַֽיַחֲבֹשׁ֙): lacks $dagesh in the י?
-#{{v|Genesis 22:12}} (ל!=מְא֑וּמָּה): $dagesh in the second מ
-#{{v|Genesis 23:9}} (ל=יִתְּנֶ֥נָּה לִ֛י): no $dagesh in the ל
-#{{v|Genesis 24:36}} (ל=וַיִּתֶּן־לּ֖וֹ): $dagesh in the ל
-#{{v|Genesis 24:53}} (ל!=וַיִתֵּ֖ן): lacks $dagesh in the י
-#{{v|Genesis 25:5}} (ל!=וַיִתֵּ֧ן): lacks $dagesh in the י
-#{{v|Genesis 25:6}} (ל!=בּנוֹ֙): lacks $shewa in the ב
-#{{v|Genesis 26:1}} (ל!=אֶל־אֲבִימֶּ֥לֶךְ): $dagesh in the מ
-#{{v|Genesis 26:16}} (ל?=כִּֽי־עָצַ֥מְתָּ־מִמֶּ֖נּוּ or כִּֽי־עָצַֽמְתָּ־מִמֶּ֖נּוּ): $maqaf after a word with a conjunctive (instead of “כִּֽי־עָצַ֥מְתָּ מִמֶּ֖נּוּ”), or both words, {{h|כי עצמת}}, are followed by $maqaf and have $gaya?
-#{{v|Genesis 27:29}} (ל=וְיִשְׁתַּחֲוּ֥וּ): a dot in the consonantal ו
-#{{v|Genesis 30:18}} (ל?!=יִשָׂשּכָֽר): lacks $dagesh in the first ש? $dagesh in the second ש?
-#{{v|Genesis 30:19}} (ל!=לְּיַעֲקֹֽב): $dagesh in the ל
-#{{v|Genesis 30:37}} (ל!=וְעֶרְמ֑וֹן): $segol in the ע instead of $patax
-#{{v|Genesis 31:51}} (ל!=הַמַצֵּבָ֔ה): lacks $dagesh in the מ
-#{{v|Genesis 32:18}} (ל!=יִֽפְגָּֿשְׁךָ֞): $dagesh in the ג and a $rafeh sign on it, instead of a ג without $dagesh
-#{{v|Genesis 32:18}} (ל!=וִשְׁאֵֽלְךָ֙): a single $xiriq dot in the ו
-#{{v|Genesis 32:24}} (ל!=אֶת־אֲשֶׁר־לוֹ): lacks $silluq on the ל
-#{{v|Genesis 34:11}} (ל!=אֶל־אָבִ֣יה): lacks $qamats in the ה
-#{{v|Genesis 34:28}} (ל?!=וְאֶת־חֲמֹרֵיהֶּ֑ם): a dot in the ה?
-#{{v|Genesis 35:22}} (ל!=רְאוּבֵ֔֗ן): $zaqef_qatan and $revia, with the accents in reverse order
-#{{v|Genesis 36:13}} (ל!=אֵ֣לֶּ֣ה): the accent $munax twice, on the א and on the ל
-#{{v|Genesis 38:11}} (ל!=בְנְ֔י): the נ has the two dots of a $shewa
-#{{v|Genesis 38:16}} (ל=מַה־תִּתֶּן־לִּ֔י): $dagesh in the ל
-#{{v|Genesis 38:18}} (ל=אֶתֶּן־לָּךְ֒): $dagesh in the ל
-#{{v|Genesis 38:18}} (ל=וַיִּתֶּן־לָּ֛הּ): $dagesh in the ל
-#{{v|Genesis 38:26}} (ל!=לְדַעְתָּֽה): lacks the $mappiq dot in the ה
-#{{v|Genesis 39:19}} (ל?!=עָ֥שָׂהּ): a $mappiq dot in the ה?
-#{{v|Genesis 39:23}} (ל!=בֵּית־הַסֹּהַ֗ר): the place of the accent
-#{{v|Genesis 40:3}} (ל!=הַטַבָּחִ֖ים): lacks $dagesh in the ט
-#{{v|Genesis 40:17}} (ל=הָֽעֶלְי֔וֹן): the two dots of the accent $zaqef_qatan, instead of the one dot of $revia
-#{{v|Genesis 41:7}} (ל!=הַֽשִׁבֳּלִ֔ים): lacks $dagesh in the ש
-#{{v|Genesis 41:24}} (ל!=הָשִׁבֳּלִ֣ים): $qamats in the ה, and lacks $dagesh in the ש
-#{{v|Genesis 41:24}} (ל?=הַֽשִׁבֳּלִ֖ים): lacks $dagesh in the ש?
-#{{v|Genesis 41:27}} (ל!=הַֽשִׁבֳּלִים֙): lacks $dagesh in the ש
-#{{v|Genesis 41:46}} (ל!=וַֽיַּעְבֹ֖ר): $shewa in the ע instead of a $xataf
-#{{v|Genesis 42:6}} (ל?=וַיִּשְׁתַּֽחֲוּוּ־ל֥וֹ): a dot in the consonantal ו?
-#{{v|Genesis 42:36}} (ל!=אֵינֶּ֙נּוּ֙): $dagesh in the first נ
-#{{v|Genesis 43:7}} (ל!=וַנַ֨גֶּד־ל֔וֹ): lacks $dagesh in the נ
-#{{v|Genesis 43:28}} (ל-כתיב=וַיִּֽשְׁתַּחֲוֻּֽ; ל-קרי=וַיִּֽשְׁתַּחֲוּֽוּ): a dot in the consonantal ו<ref>See also list C below.</ref>
-#{{v|Genesis 44:20}} (ל!=וְאָחִ֨יו מֵ֜ת): with the accents $qadma and $azla, instead of $munax and $zaqef_qatan
-#{{v|Genesis 45:6}} (ל!=וְקָצִּֽיר): $dagesh in the צ
-#{{v|Genesis 46:13}} (ל=יִשָׂשכָ֑ר): lacks $dagesh in the first ש
-#{{v|Genesis 46:13}} (ל=וּפֻוָּ֖ה): $dagesh in the second ו
-#{{v|Genesis 49:8}} (ל=יִשְׁתַּחֲוּ֥וּ): a dot in the consonantal ו
-#{{v|Genesis 49:26}} (ל!=תִּֽהְיֶ֙ין֙): lacks $qamats in the ן
-#{{v|Genesis 50:1}} (ל!=וַיִפֹּ֥ל): lacks $dagesh in the י
+#{{v|Genesis 2:6}} (ל has אֶֽת־כָּל־פְּנֵֽי־הָֽאֲדָמָֽה): the word {{h|פני}} is followed by $maqaf and has $gaya, instead of the accent $merkha
+#{{v|Genesis 2:18}} (ל! has אֶֽעֱשֶׂהּ־לּ֥וֹ): a dot in the ה
+#{{v|Genesis 4:18}} (ל! has וּמְחִיּיָאֵ֗ל): the place of the $qamats
+#{{v|Genesis 5:29}} (ל* has זֶ֞֠ה): with $gershayim and $telisha_gedolah at the start of the word, as is the practice of the Aleppo Codex
+#{{v|Genesis 6:16}} (ל?! has תְּכַלֶ֣נָּה): lacks $dagesh in the ל?
+#{{v|Genesis 7:23}} (ל! has וַיִשָּׁ֧אֶר): lacks $dagesh in the י
+#{{v|Genesis 9:24}} (ל has אֲשֶׁר־עָֽשָׂה־ל֖וֹ): the word {{h|עשה}} has $gaya and is followed by $maqaf, instead of the accent $merkha
+#{{v|Genesis 14:10}} (ל! has הַשִׂדִּ֗ים): lacks $dagesh in the ש
+#{{v|Genesis 14:17}} (ל! has אַחַרֵ֣י): lacks the dots of the $xataf in the ח
+#{{v|Genesis 15:2}} (ל! has וַיֹּ֣אמֶּר): with a $dagesh in the מ
+#{{v|Genesis 15:10}} (ל! has וְאֶת־הַצִפֹּ֖ר): lacks $dagesh in the צ
+#{{v|Genesis 18:18}} (ל! has וְנִ֨בְרְכוּ ב֔וֹ): lacks $maqaf
+#{{corrected|{{v|Genesis 18:25}}|בראשית יח,כא|The Hebrew has Genesis 18:21.}} (ל! has כַצַדִּ֖יק): lacks $dagesh in the צ
+#{{v|Genesis 20:7}} (ל has מֵשִׁ֗יב): the one dot of $revia, instead of the two dots of $zaqef_qatan
+#{{v|Genesis 22:3}} (ל?! has וַֽיַחֲבֹשׁ֙): lacks $dagesh in the י?
+#{{v|Genesis 22:12}} (ל! has מְא֑וּמָּה): with a $dagesh in the second מ
+#{{v|Genesis 23:9}} (ל has יִתְּנֶ֥נָּה לִ֛י): no $dagesh in the ל
+#{{v|Genesis 24:36}} (ל has וַיִּתֶּן־לּ֖וֹ): with a $dagesh in the ל
+#{{v|Genesis 24:53}} (ל! has וַיִתֵּ֖ן): lacks $dagesh in the י
+#{{v|Genesis 25:5}} (ל! has וַיִתֵּ֧ן): lacks $dagesh in the י
+#{{v|Genesis 25:6}} (ל! has בּנוֹ֙): lacks $shewa in the ב
+#{{v|Genesis 26:1}} (ל! has אֶל־אֲבִימֶּ֥לֶךְ): with a $dagesh in the מ
+#{{v|Genesis 26:16}} (ל? has כִּֽי־עָצַ֥מְתָּ־מִמֶּ֖נּוּ or כִּֽי־עָצַֽמְתָּ־מִמֶּ֖נּוּ): with a $maqaf after a word with a conjunctive (instead of “כִּֽי־עָצַ֥מְתָּ מִמֶּ֖נּוּ”), or both words, {{h|כי עצמת}}, are followed by $maqaf and have $gaya?
+#{{v|Genesis 27:29}} (ל has וְיִשְׁתַּחֲוּ֥וּ): a dot in the consonantal ו
+#{{v|Genesis 30:18}} (ל?! has יִשָׂשּכָֽר): lacks $dagesh in the first ש? has $dagesh in the second ש?
+#{{v|Genesis 30:19}} (ל! has לְּיַעֲקֹֽב): with a $dagesh in the ל
+#{{v|Genesis 30:37}} (ל! has וְעֶרְמ֑וֹן): with a $segol in the ע instead of $patax
+#{{v|Genesis 31:51}} (ל! has הַמַצֵּבָ֔ה): lacks $dagesh in the מ
+#{{v|Genesis 32:18}} (ל! has יִֽפְגָּֿשְׁךָ֞): with a $dagesh in the ג and a $rafeh sign on it, instead of a ג without $dagesh
+#{{v|Genesis 32:18}} (ל! has וִשְׁאֵֽלְךָ֙): a single $xiriq dot in the ו
+#{{v|Genesis 32:24}} (ל! has אֶת־אֲשֶׁר־לוֹ): lacks $silluq on the ל
+#{{v|Genesis 34:11}} (ל! has אֶל־אָבִ֣יה): lacks $qamats in the ה
+#{{v|Genesis 34:28}} (ל?! has וְאֶת־חֲמֹרֵיהֶּ֑ם): a dot in the ה?
+#{{v|Genesis 35:22}} (ל! has רְאוּבֵ֔֗ן): with $zaqef_qatan and $revia, with the accents in reverse order
+#{{v|Genesis 36:13}} (ל! has אֵ֣לֶּ֣ה): the accent $munax twice, on the א and on the ל
+#{{v|Genesis 38:11}} (ל! has בְנְ֔י): the נ has the two dots of a $shewa
+#{{v|Genesis 38:16}} (ל has מַה־תִּתֶּן־לִּ֔י): with a $dagesh in the ל
+#{{v|Genesis 38:18}} (ל has אֶתֶּן־לָּךְ֒): with a $dagesh in the ל
+#{{v|Genesis 38:18}} (ל has וַיִּתֶּן־לָּ֛הּ): with a $dagesh in the ל
+#{{v|Genesis 38:26}} (ל! has לְדַעְתָּֽה): lacks the $mappiq dot in the ה
+#{{v|Genesis 39:19}} (ל?! has עָ֥שָׂהּ): a $mappiq dot in the ה?
+#{{v|Genesis 39:23}} (ל! has בֵּית־הַסֹּהַ֗ר): the place of the accent
+#{{v|Genesis 40:3}} (ל! has הַטַבָּחִ֖ים): lacks $dagesh in the ט
+#{{v|Genesis 40:17}} (ל has הָֽעֶלְי֔וֹן): the two dots of the accent $zaqef_qatan, instead of the one dot of $revia
+#{{v|Genesis 41:7}} (ל! has הַֽשִׁבֳּלִ֔ים): lacks $dagesh in the ש
+#{{v|Genesis 41:24}} (ל! has הָשִׁבֳּלִ֣ים): with a $qamats in the ה, and without $dagesh in the ש
+#{{v|Genesis 41:24}} (ל? has הַֽשִׁבֳּלִ֖ים): lacks $dagesh in the ש?
+#{{v|Genesis 41:27}} (ל! has הַֽשִׁבֳּלִים֙): lacks $dagesh in the ש
+#{{v|Genesis 41:46}} (ל! has וַֽיַּעְבֹ֖ר): with a $shewa in the ע instead of a $xataf
+#{{v|Genesis 42:6}} (ל? has וַיִּשְׁתַּֽחֲוּוּ־ל֥וֹ): a dot in the consonantal ו?
+#{{v|Genesis 42:36}} (ל! has אֵינֶּ֙נּוּ֙): with a $dagesh in the first נ
+#{{v|Genesis 43:7}} (ל! has וַנַ֨גֶּד־ל֔וֹ): lacks $dagesh in the נ
+#{{v|Genesis 43:28}} (ל-כתיב has וַיִּֽשְׁתַּחֲוֻּֽ, and ל-קרי has וַיִּֽשְׁתַּחֲוּֽוּ): a dot in the consonantal ו<ref>See also list C below.</ref>
+#{{v|Genesis 44:20}} (ל! has וְאָחִ֨יו מֵ֜ת): with the accents $qadma and $azla, instead of $munax and $zaqef_qatan
+#{{v|Genesis 45:6}} (ל! has וְקָצִּֽיר): with a $dagesh in the צ
+#{{v|Genesis 46:13}} (ל has יִשָׂשכָ֑ר): lacks $dagesh in the first ש
+#{{v|Genesis 46:13}} (ל has וּפֻוָּ֖ה): with a $dagesh in the second ו
+#{{v|Genesis 49:8}} (ל has יִשְׁתַּחֲוּ֥וּ): a dot in the consonantal ו
+#{{v|Genesis 49:26}} (ל! has תִּֽהְיֶ֙ין֙): lacks $qamats in the ן
+#{{v|Genesis 50:1}} (ל! has וַיִפֹּ֥ל): lacks $dagesh in the י
 
 B. $metigah with $zaqef:
-#{{v|Genesis 7:8}} (ל=וּמִן־הַ֨בְּהֵמָ֔ה): the place of the $metigah
-#{{v|Genesis 13:5}} (ל=וְגַם־לְל֔וֹט): no $metigah
-#{{v|Genesis 19:27}} (ל=אֶל־הַ֨מָּק֔וֹם): the place of the $metigah
-#{{v|Genesis 22:2}} (ל=וְלֶךְ־לְךָ֔): no $metigah
-#{{v|Genesis 27:41}} (ל=עַל־הַ֨בְּרָכָ֔ה): the place of the $metigah
-#{{v|Genesis 32:24}} (ל=וַיִּקָּחֵ֔ם): no $metigah
-#{{v|Genesis 35:1}} (ל=בְּבָרְחֲךָ֔): no $metigah
-#{{v|Genesis 41:12}} (ל=וַנְּ֨סַפֶּר־ל֔וֹ): the place of the $metigah
-#{{v|Genesis 45:14}} (ל=וּבִנְיָמִ֔ן): no $metigah
-#{{v|Genesis 49:29}} (ל=אֶל־הַ֨מְּעָרָ֔ה): the place of the $metigah
+#{{v|Genesis 7:8}} (ל has וּמִן־הַ֨בְּהֵמָ֔ה): the place of the $metigah
+#{{v|Genesis 13:5}} (ל has וְגַם־לְל֔וֹט): no $metigah
+#{{v|Genesis 19:27}} (ל has אֶל־הַ֨מָּק֔וֹם): the place of the $metigah
+#{{v|Genesis 22:2}} (ל has וְלֶךְ־לְךָ֔): no $metigah
+#{{v|Genesis 27:41}} (ל has עַל־הַ֨בְּרָכָ֔ה): the place of the $metigah
+#{{v|Genesis 32:24}} (ל has וַיִּקָּחֵ֔ם): no $metigah
+#{{v|Genesis 35:1}} (ל has בְּבָרְחֲךָ֔): no $metigah
+#{{v|Genesis 41:12}} (ל has וַנְּ֨סַפֶּר־ל֔וֹ): the place of the $metigah
+#{{v|Genesis 45:14}} (ל has וּבִנְיָמִ֔ן): no $metigah
+#{{v|Genesis 49:29}} (ל has אֶל־הַ֨מְּעָרָ֔ה): the place of the $metigah
 
 C. The points in the $ketiv:
-#{{v|Genesis 14:2}} (ל-כתיב=צְבֹיִי֔ם): the place of the accent
-#{{v|Genesis 14:8}} (ל-כתיב=צְבֹייִ֔ם): the place of the $xiriq and of the accent
-#{{v|Genesis 43:28}} (ל-כתיב=וַיִּֽשְׁתַּחֲוֻּֽ; ל-קרי=וַיִּֽשְׁתַּחֲוּֽוּ): a dot in the consonantal ו<ref>See also list A above.</ref>
+#{{v|Genesis 14:2}} (ל-כתיב has צְבֹיִי֔ם): the place of the accent
+#{{v|Genesis 14:8}} (ל-כתיב has צְבֹייִ֔ם): the place of the $xiriq and of the accent
+#{{v|Genesis 43:28}} (ל-כתיב has וַיִּֽשְׁתַּחֲוֻּֽ, and ל-קרי has וַיִּֽשְׁתַּחֲוּֽוּ): a dot in the consonantal ו<ref>See also list A above.</ref>
 
 ===The book of Exodus===
 {{follows|id=exodus|revision=3108344|date=2026-12-14}}
 
 A. {{#lst:ch5|כותרת לרשימה עיקרית לניקוד וטעמים}}
-#{{v|Exodus 1:3}} (ל!=וּבְנְיָמִֽן): the ב has $shewa
-#{{v|Exodus 1:15}} (ל!=מֶ֣לֶך): lacks $shewa in the ך
-#{{v|Exodus 2:10}} (ל!=וַיִגְדַּ֣ל): lacks $dagesh in the י
-#{{v|Exodus 4:10}} (ל!=דַּבֶּרְךָ): lacks the accent $tipexa
-#{{v|Exodus 4:31}} (ל=וַיִּֽשְׁתַּחֲוּֽוּ): a dot in the consonantal ו
-#{{v|Exodus 5:18}} (ל!=תִּתֵּֽנּוּ): $dagesh in the נ
-#{{v|Exodus 6:27}} (ל!=מֶֽלֶך־מִצְרַ֔יִם): lacks $shewa in the ך
-#{{v|Exodus 7:4}} (ל?!=וְנָתַתִּ֛י): with a $tevir dot?
-#{{v|Exodus 7:10}} (ל!=<וַיַּ֣עַשׂוּ כֵ֔ן>): lacks the dots of the $xataf in the ע
-#{{v|Exodus 7:20}} (ל?=וַיֵּהָֽפְכ֛וּ): {{corrected|$gaya and $tevir|געיה ומרכא|The Hebrew has gaya and merkha.}} instead of $merkha in the word with $tevir?
-#{{v|Exodus 8:3}} (ל!=הַֽחֲרְטֻמִּ֖ים): with the dots of a $xataf in the ח
-#{{v|Exodus 8:5}} (ל!=וַיֹּ֣אמֶר): with the accent $munax instead of $qadma
-#{{v|Exodus 9:11}} (ל!=בַּֽחֲרְטֻמִּ֖ם): with the dots of a $xataf in the ח
-#{{v|Exodus 9:22}} (ל!=אֶל־מֹשֶׁה): lacks the $revia dot
-#{{v|Exodus 10:24}} (ל!=יֵלֵ֥ך): lacks $shewa in the ך
-#{{v|Exodus 10:28}} (ל=אֶל־תֹּ֙סֶף֙): the א has $segol
-#{{v|Exodus 11:6}} (ל=וְהָֽיְתָ֛ה): $gaya and $tevir (instead of $merkha in the word with $tevir)
-#{{v|Exodus 11:8}} (ל=וְהִשְׁתַּֽחֲוּוּ־לִ֣י): a dot in the consonantal ו
-#{{v|Exodus 11:10}} (ל=וַיְּחַזֵּ֤ק): $dagesh in the י
-#{{v|Exodus 12:7}} (ל,ו=וְנָֽתְנ֛וּ): $gaya and $tevir (instead of $merkha in the word with $tevir)
-#{{v|Exodus 12:27}} (ל=וַיִּֽשְׁתַּחֲוּֽוּ): a dot in the consonantal ו
-#{{v|Exodus 12:41}} (ל=יָֽצְא֛וּ): $gaya and $tevir (instead of $merkha in the word with $tevir)
-#{{v|Exodus 12:45}} (ל=לֹא־יֹ֥אכַל־בּֽוֹ): the second $maqaf is after a word with a conjunctive
-#{{v|Exodus 14:5}} (ל!=וַיֹּֽאמרוּ֙): lacks $shewa in the מ
-#{{v|Exodus 14:9}} (ל!=וַיַּשִׂ֤יגוּ): lacks $dagesh in the ש
-#{{v|Exodus 14:11}} (ל!=הַֽמִבְּלִ֤י): lacks the dots of the $xataf in the interrogative ה
-#{{v|Exodus 14:13}} (ל!=הִֽתְיַצְב֗וּ): lacks $dagesh in the צ
-#{{v|Exodus 16:9}} (ל!=וַיֹ֤אמֶר): lacks $dagesh in the י
-#{{v|Exodus 16:29}} (ל!=הַשַׁבָּת֒): lacks $dagesh in the ש
-#{{v|Exodus 18:25}} (ל!=וַיִתֵּ֥ן): lacks $dagesh in the י
-#{{v|Exodus 20:2}} (ל!=לֹֽ֣א יִהְיֶ֥ה־לְךָ֛֩): lacks $maqaf after {{h|לא}} for $taam_taxton, and there is only one line on the second י, slanting like a $merkha; but it is reasonable to suppose that the line on the י serves both as the $merkha of $taam_taxton and as the $gaya of $taam_elyon.
-#{{v|Exodus 20:3}} (ל!=<לֹֽ֣א תַֽעֲשֶׂ֨ה־לְךָ֥֣>): lacks $maqaf after {{h|לא}} for $taam_taxton
-#{{v|Exodus 20:3}} (ל!=וְכׇל־תְּמוּנָ֡֔ה): $pazer for $taam_elyon before $zaqef_qatan for $taam_taxton
-#{{v|Exodus 20:3}} (ל!=מִמַּ֡֔עַל): $pazer for $taam_elyon before $zaqef_qatan for $taam_taxton
-#{{v|Exodus 20:3}} (ל!=וַאֲשֶׁ֥֣ר): $merkha and $munax on the ש, although both $taam_taxton and $taam_elyon have $merkha
-#{{v|Exodus 20:4}} (ל!=לֹֽא־תִשְׁתַּחְוֶ֥֣ה): the ח has $shewa instead of $xataf_patax
-#{{v|Exodus 20:7}} (ל!=הַשַׁבָּ֖֜ת): lacks $dagesh in the ש
-#{{v|Exodus 20:9}} (ל!=אֱלֹהֶ֑֑֗יךָ): the accent $atnax was written twice under the ה, before the $segol and after it (!)
-#{{v|Exodus 20:9}} (ל!=כָל־מְלָאכָ֡֜ה): $pazer for $taam_elyon before $azla for $taam_taxton
-#{{v|Exodus 20:9}} (ל!=וּבִנְךָֽ֣־וּ֠בִתֶּ֗ךָ): $gaya for $taam_elyon before $munax for $taam_taxton (on the first ך)
-#{{v|Exodus 20:10}} (ל!=הַשַׁבָּ֖ת): lacks $dagesh in the ש
-#{{v|Exodus 21:9}} (ל!=יַעֲשֶׂה־לָּֽה): lacks the $mappiq dot in the second ה
-#{{v|Exodus 21:11}} (ל!=לָ֑ה): lacks the $mappiq dot in the ה
-#{{v|Exodus 22:21}} (ל?=לֹּ֥א תְעַנּֽוּן): $dagesh in the ל?
-#{{v|Exodus 22:28}} (ל=תִּתֶּן־לִּֽי): $dagesh in the ל
-#{{v|Exodus 26:3}} (ל?!=תִּֽהְיֶ֙יּןָ֙): $dagesh in the second י?
-#{{v|Exodus 27:5}} (ל?!=כַּרְכֹּ֥בּ): $dagesh in the ב?
-#{{v|Exodus 27:15}} (ל!=חְמֵ֥שׁ): $shewa in the ח
-#{{v|Exodus 28:1}} (ל?=אִתּ֔וֹ): the two dots of the accent $zaqef_qatan?
-#{{v|Exodus 28:10}} (ל!=הַשִׁשָּׁ֧ה): lacks $dagesh in the first ש
-#{{v|Exodus 28:27}} (ל!=מֶחְבַּרְתּ֑וֹ): $segol in the מ
-#{{v|Exodus 29:22}} (ל!=וְאֶת־הֲחֵ֙לֶב֙): $xataf_patax in the ה
-#{{v|Exodus 29:23}} (ל!=וַֽחַלַּ֨ת): $patax in the ו
-#{{v|Exodus 30:8}} (ל!=הָעֲרְבַּ֖יִם): $xataf_patax in the ע
-#{{v|Exodus 30:36}} (ל?=מִמֶ֜נָּה [2]): lacks $dagesh in the second מ?
-#{{v|Exodus 31:15}} (ל!=הַשַׁבָּ֖ת): lacks $dagesh in the ש
-#{{v|Exodus 32:17}} (ל!=בַּֽמַּחֲנֶה): lacks $silluq
-#{{v|Exodus 32:19}} (ל!=וַיְּשַׁבֵּ֥ר): $dagesh in the י
-#{{v|Exodus 33:10}} (ל=וְהִֽשְׁתַּחֲוּ֔וּ): a dot in the consonantal ו
-#{{v|Exodus 33:16}} (ל!=וְנִפְלֵ֙ינוּ֙): $tsere in the ל (instead of $xiriq)
-#{{v|Exodus 34:19}} (ל!=וָשֶֽׁה): the dot of the ש is on the right
-#{{v|Exodus 35:3}} (ל!=הַשַׁבָּֽת): lacks $dagesh in the ש
-#{{v|Exodus 35:7}} (ל!=שִׂטִּֽים): the dot of the ש is on the left
-#{{v|Exodus 35:20}} (ל=וַיֵּֽצְא֛וּ): $gaya and $tevir (instead of $merkha in the word with $tevir)
-#{{v|Exodus 35:26}} (ל=טָוּ֖וּ): a dot in the consonantal ו
-#{{v|Exodus 35:32}} (ל!=מַֽחַשָׁבֹ֑ת): lacks the dots of the $xataf in the ח
-#{{v|Exodus 38:12}} (ל?!=עַמּוּדֵיהֶ֥ם): with the line of the accent $merkha instead of $munax?<ref>It may be that only the lower line of the accent $munax was left out.</ref>
-#{{v|Exodus 38:20}} (ל!=וְֽכׇל הַיְתֵדֹ֞ת): lacks $maqaf
-#{{v|Exodus 38:21}} (ל=הַלְוִּיִּ֔ם): a dot in the consonantal ו
-#{{v|Exodus 39:20}} (ל!=מִלְמַ֙טָּה֙): lacks $dagesh in the ל
-#{{v|Exodus 39:20}} (ל!=מֶחְבַּרְתּ֑וֹ): $segol in the מ
+#{{v|Exodus 1:3}} (ל! has וּבְנְיָמִֽן): the ב has $shewa
+#{{v|Exodus 1:15}} (ל! has מֶ֣לֶך): lacks $shewa in the ך
+#{{v|Exodus 2:10}} (ל! has וַיִגְדַּ֣ל): lacks $dagesh in the י
+#{{v|Exodus 4:10}} (ל! has דַּבֶּרְךָ): lacks the accent $tipexa
+#{{v|Exodus 4:31}} (ל has וַיִּֽשְׁתַּחֲוּֽוּ): a dot in the consonantal ו
+#{{v|Exodus 5:18}} (ל! has תִּתֵּֽנּוּ): with a $dagesh in the נ
+#{{v|Exodus 6:27}} (ל! has מֶֽלֶך־מִצְרַ֔יִם): lacks $shewa in the ך
+#{{v|Exodus 7:4}} (ל?! has וְנָתַתִּ֛י): with a $tevir dot?
+#{{v|Exodus 7:10}} (ל! has <וַיַּ֣עַשׂוּ כֵ֔ן>): lacks the dots of the $xataf in the ע
+#{{v|Exodus 7:20}} (ל? has וַיֵּהָֽפְכ֛וּ): with {{corrected|$gaya and $tevir|געיה ומרכא|The Hebrew has gaya and merkha.}} instead of $merkha in the word with $tevir?
+#{{v|Exodus 8:3}} (ל! has הַֽחֲרְטֻמִּ֖ים): with the dots of a $xataf in the ח
+#{{v|Exodus 8:5}} (ל! has וַיֹּ֣אמֶר): with the accent $munax instead of $qadma
+#{{v|Exodus 9:11}} (ל! has בַּֽחֲרְטֻמִּ֖ם): with the dots of a $xataf in the ח
+#{{v|Exodus 9:22}} (ל! has אֶל־מֹשֶׁה): lacks the $revia dot
+#{{v|Exodus 10:24}} (ל! has יֵלֵ֥ך): lacks $shewa in the ך
+#{{v|Exodus 10:28}} (ל has אֶל־תֹּ֙סֶף֙): the א has $segol
+#{{v|Exodus 11:6}} (ל has וְהָֽיְתָ֛ה): with $gaya and $tevir (instead of $merkha in the word with $tevir)
+#{{v|Exodus 11:8}} (ל has וְהִשְׁתַּֽחֲוּוּ־לִ֣י): a dot in the consonantal ו
+#{{v|Exodus 11:10}} (ל has וַיְּחַזֵּ֤ק): with a $dagesh in the י
+#{{v|Exodus 12:7}} (ל,ו have וְנָֽתְנ֛וּ): with $gaya and $tevir (instead of $merkha in the word with $tevir)
+#{{v|Exodus 12:27}} (ל has וַיִּֽשְׁתַּחֲוּֽוּ): a dot in the consonantal ו
+#{{v|Exodus 12:41}} (ל has יָֽצְא֛וּ): with $gaya and $tevir (instead of $merkha in the word with $tevir)
+#{{v|Exodus 12:45}} (ל has לֹא־יֹ֥אכַל־בּֽוֹ): the second $maqaf is after a word with a conjunctive
+#{{v|Exodus 14:5}} (ל! has וַיֹּֽאמרוּ֙): lacks $shewa in the מ
+#{{v|Exodus 14:9}} (ל! has וַיַּשִׂ֤יגוּ): lacks $dagesh in the ש
+#{{v|Exodus 14:11}} (ל! has הַֽמִבְּלִ֤י): lacks the dots of the $xataf in the interrogative ה
+#{{v|Exodus 14:13}} (ל! has הִֽתְיַצְב֗וּ): lacks $dagesh in the צ
+#{{v|Exodus 16:9}} (ל! has וַיֹ֤אמֶר): lacks $dagesh in the י
+#{{v|Exodus 16:29}} (ל! has הַשַׁבָּת֒): lacks $dagesh in the ש
+#{{v|Exodus 18:25}} (ל! has וַיִתֵּ֥ן): lacks $dagesh in the י
+#{{v|Exodus 20:2}} (ל! has לֹֽ֣א יִהְיֶ֥ה־לְךָ֛֩): lacks $maqaf after {{h|לא}} for $taam_taxton, and there is only one line on the second י, slanting like a $merkha; but it is reasonable to suppose that the line on the י serves both as the $merkha of $taam_taxton and as the $gaya of $taam_elyon.
+#{{v|Exodus 20:3}} (ל! has <לֹֽ֣א תַֽעֲשֶׂ֨ה־לְךָ֥֣>): lacks $maqaf after {{h|לא}} for $taam_taxton
+#{{v|Exodus 20:3}} (ל! has וְכׇל־תְּמוּנָ֡֔ה): with a $pazer for $taam_elyon before a $zaqef_qatan for $taam_taxton
+#{{v|Exodus 20:3}} (ל! has מִמַּ֡֔עַל): with a $pazer for $taam_elyon before a $zaqef_qatan for $taam_taxton
+#{{v|Exodus 20:3}} (ל! has וַאֲשֶׁ֥֣ר): with $merkha and $munax on the ש, although both $taam_taxton and $taam_elyon have $merkha
+#{{v|Exodus 20:4}} (ל! has לֹֽא־תִשְׁתַּחְוֶ֥֣ה): the ח has $shewa instead of $xataf_patax
+#{{v|Exodus 20:7}} (ל! has הַשַׁבָּ֖֜ת): lacks $dagesh in the ש
+#{{v|Exodus 20:9}} (ל! has אֱלֹהֶ֑֑֗יךָ): the accent $atnax was written twice under the ה, before the $segol and after it (!)
+#{{v|Exodus 20:9}} (ל! has כָל־מְלָאכָ֡֜ה): with a $pazer for $taam_elyon before an $azla for $taam_taxton
+#{{v|Exodus 20:9}} (ל! has וּבִנְךָֽ֣־וּ֠בִתֶּ֗ךָ): with a $gaya for $taam_elyon before a $munax for $taam_taxton (on the first ך)
+#{{v|Exodus 20:10}} (ל! has הַשַׁבָּ֖ת): lacks $dagesh in the ש
+#{{v|Exodus 21:9}} (ל! has יַעֲשֶׂה־לָּֽה): lacks the $mappiq dot in the second ה
+#{{v|Exodus 21:11}} (ל! has לָ֑ה): lacks the $mappiq dot in the ה
+#{{v|Exodus 22:21}} (ל? has לֹּ֥א תְעַנּֽוּן): with a $dagesh in the ל?
+#{{v|Exodus 22:28}} (ל has תִּתֶּן־לִּֽי): with a $dagesh in the ל
+#{{v|Exodus 26:3}} (ל?! has תִּֽהְיֶ֙יּןָ֙): with a $dagesh in the second י?
+#{{v|Exodus 27:5}} (ל?! has כַּרְכֹּ֥בּ): with a $dagesh in the ב?
+#{{v|Exodus 27:15}} (ל! has חְמֵ֥שׁ): with a $shewa in the ח
+#{{v|Exodus 28:1}} (ל? has אִתּ֔וֹ): the two dots of the accent $zaqef_qatan?
+#{{v|Exodus 28:10}} (ל! has הַשִׁשָּׁ֧ה): lacks $dagesh in the first ש
+#{{v|Exodus 28:27}} (ל! has מֶחְבַּרְתּ֑וֹ): with a $segol in the מ
+#{{v|Exodus 29:22}} (ל! has וְאֶת־הֲחֵ֙לֶב֙): with a $xataf_patax in the ה
+#{{v|Exodus 29:23}} (ל! has וַֽחַלַּ֨ת): with a $patax in the ו
+#{{v|Exodus 30:8}} (ל! has הָעֲרְבַּ֖יִם): with a $xataf_patax in the ע
+#{{v|Exodus 30:36}} (ל? has מִמֶ֜נָּה [2]): lacks $dagesh in the second מ?
+#{{v|Exodus 31:15}} (ל! has הַשַׁבָּ֖ת): lacks $dagesh in the ש
+#{{v|Exodus 32:17}} (ל! has בַּֽמַּחֲנֶה): lacks $silluq
+#{{v|Exodus 32:19}} (ל! has וַיְּשַׁבֵּ֥ר): with a $dagesh in the י
+#{{v|Exodus 33:10}} (ל has וְהִֽשְׁתַּחֲוּ֔וּ): a dot in the consonantal ו
+#{{v|Exodus 33:16}} (ל! has וְנִפְלֵ֙ינוּ֙): with a $tsere in the ל (instead of $xiriq)
+#{{v|Exodus 34:19}} (ל! has וָשֶֽׁה): the dot of the ש is on the right
+#{{v|Exodus 35:3}} (ל! has הַשַׁבָּֽת): lacks $dagesh in the ש
+#{{v|Exodus 35:7}} (ל! has שִׂטִּֽים): the dot of the ש is on the left
+#{{v|Exodus 35:20}} (ל has וַיֵּֽצְא֛וּ): with $gaya and $tevir (instead of $merkha in the word with $tevir)
+#{{v|Exodus 35:26}} (ל has טָוּ֖וּ): a dot in the consonantal ו
+#{{v|Exodus 35:32}} (ל! has מַֽחַשָׁבֹ֑ת): lacks the dots of the $xataf in the ח
+#{{v|Exodus 38:12}} (ל?! has עַמּוּדֵיהֶ֥ם): with the line of the accent $merkha instead of $munax?<ref>It may be that only the lower line of the accent $munax was left out.</ref>
+#{{v|Exodus 38:20}} (ל! has וְֽכׇל הַיְתֵדֹ֞ת): lacks $maqaf
+#{{v|Exodus 38:21}} (ל has הַלְוִּיִּ֔ם): a dot in the consonantal ו
+#{{v|Exodus 39:20}} (ל! has מִלְמַ֙טָּה֙): lacks $dagesh in the ל
+#{{v|Exodus 39:20}} (ל! has מֶחְבַּרְתּ֑וֹ): with a $segol in the מ
 
 B. $xataf_qamats marking the vowel $qamats_xatuf:
-#{{v|Exodus 37:25}} (ל=רֳחְבּ֜וֹ): $qq in our edition
+#{{v|Exodus 37:25}} (ל has רֳחְבּ֜וֹ): with a $qq in our edition
 
 C. $metigah with $zaqef:
-#{{v|Exodus 8:1}} (ל=עַל־הַ֨נְּהָרֹ֔ת): the place of the $metigah
-#{{v|Exodus 21:11}} (ל=וְאִם־שְׁלָ֨שׁ־אֵ֔לֶּה): the place of the $metigah
-#{{v|Exodus 25:20}} (ל=אֶל־הַכַּפֹּ֔רֶת): no $metigah
-#{{v|Exodus 25:34}} (ל=מְשֻׁקָּדִ֔ים): no $metigah
-#{{v|Exodus 26:17}} (ל=מְשֻׁלָּבֹ֔ת): no $metigah
-#{{v|Exodus 30:32}} (ל=וּבְמַ֨תְכֻּנְתּ֔וֹ): the place of the $metigah
-#{{v|Exodus 34:1}} (ל=אֶת־הַדְּבָרִ֔ים): no $metigah
-#{{v|Exodus 35:11}} (ל=אֶת־הַ֨מִּשְׁכָּ֔ן): the place of the $metigah
-#{{v|Exodus 35:26}} (ל=וְכׇל־הַ֨נָּשִׁ֔ים): the place of the $metigah
-#{{v|Exodus 36:22}} (ל=מְשֻׁלָּבֹ֔ת): no $metigah
-#{{v|Exodus 37:9}} (ל=אֶל־הַכַּפֹּ֔רֶת): no $metigah
-#{{v|Exodus 37:16}} (ל=וְאֶת־הַקְּשָׂוֺ֔ת): no $metigah
-#{{v|Exodus 39:10}} (ל=וַיְמַלְאוּ־ב֔וֹ): no $metigah
+#{{v|Exodus 8:1}} (ל has עַל־הַ֨נְּהָרֹ֔ת): the place of the $metigah
+#{{v|Exodus 21:11}} (ל has וְאִם־שְׁלָ֨שׁ־אֵ֔לֶּה): the place of the $metigah
+#{{v|Exodus 25:20}} (ל has אֶל־הַכַּפֹּ֔רֶת): no $metigah
+#{{v|Exodus 25:34}} (ל has מְשֻׁקָּדִ֔ים): no $metigah
+#{{v|Exodus 26:17}} (ל has מְשֻׁלָּבֹ֔ת): no $metigah
+#{{v|Exodus 30:32}} (ל has וּבְמַ֨תְכֻּנְתּ֔וֹ): the place of the $metigah
+#{{v|Exodus 34:1}} (ל has אֶת־הַדְּבָרִ֔ים): no $metigah
+#{{v|Exodus 35:11}} (ל has אֶת־הַ֨מִּשְׁכָּ֔ן): the place of the $metigah
+#{{v|Exodus 35:26}} (ל has וְכׇל־הַ֨נָּשִׁ֔ים): the place of the $metigah
+#{{v|Exodus 36:22}} (ל has מְשֻׁלָּבֹ֔ת): no $metigah
+#{{v|Exodus 37:9}} (ל has אֶל־הַכַּפֹּ֔רֶת): no $metigah
+#{{v|Exodus 37:16}} (ל has וְאֶת־הַקְּשָׂוֺ֔ת): no $metigah
+#{{v|Exodus 39:10}} (ל has וַיְמַלְאוּ־ב֔וֹ): no $metigah
 
 ===The book of Leviticus===
 {{follows|id=leviticus|revision=3108344|date=2026-12-14}}
 
 A. {{#lst:ch5|כותרת לרשימה עיקרית לניקוד וטעמים}}
-#{{v|Leviticus 4:35}} (ל!=וְאֶת־כׇּל־חֶלְבָּ֣ה): lacks the $mappiq dot in the ה
-#{{v|Leviticus 5:7}} (ל!=תַגִּ֣יע): lacks $furtive_patax in the ע
-#{{v|Leviticus 5:12}} (ל!=אֶת־אַזְכָּרָתָה֙): lacks the $mappiq dot in the ה
-#{{v|Leviticus 6:3}} (ל!=אֶת־הַדֶּ֗שׁן): lacks $segol in the ש
-#{{v|Leviticus 6:6}} (ל!=תִכְבֶֽה): lacks $dagesh in the ב
-#{{v|Leviticus 7:12}} (ל!=בַשָּֽׁמֶן): lacks $dagesh in the ב
-#{{v|Leviticus 8:16}} (ל!=<וְאֶֽת חֶלְבְּהֶ֑ן>): lacks $maqaf
-#{{v|Leviticus 8:24}} (ל!=וַיִתֵּ֨ן): lacks $dagesh in the י
-#{{v|Leviticus 8:28}} (ל!=וַיִקַּ֨ח): lacks $dagesh in the י
-#{{v|Leviticus 8:29}} (ל!=וַיִקַּ֤ח): lacks $dagesh in the י
-#{{v|Leviticus 10:1}} (ל!=וַיִתְּנ֤וּ): lacks $dagesh in the י
-#{{v|Leviticus 10:4}} (ל=קִ֠רְב֞וּ): $telisha_gedolah and $gershayim, as is the practice of most of the manuscripts, each accent on the letter that suits it.<ref>Our edition has “קִ֞֠רְב֞֠וּ”, by the method of the Aleppo Codex on the first letter ($gershayim and then $telisha_gedolah), and also with the accent doubled on the stressed syllable.</ref>
-#{{v|Leviticus 13:3}} (ל!=הַנֶּ֙גֶע֙): $segol in the ג
-#{{v|Leviticus 13:26}} (ל!=אֵֽין־בַּבֶּהֶ֙רֶת֙): $segol in the second ב
-#{{v|Leviticus 13:50}} (ל!=אֶת־הַנָ֑גַע): lacks $dagesh in the נ
-#{{v|Leviticus 14:21}} (ל!=בָּ֥לוּל): the accent $merkha is on the ב
-#{{v|Leviticus 14:25}} (ל!=אֹֽזֶן־הַמִטַּהֵ֖ר): lacks $dagesh in the מ
-#{{v|Leviticus 14:53}} (ל!=אֶת־הַצִפֹּ֧ר): lacks $dagesh in the צ
-#{{v|Leviticus 15:8}} (ל!=וְכִֽי־יָרֹ֛ק): with a $tevir dot (instead of $merkha)
-#{{v|Leviticus 16:21}} (ל=עַ֨ל): $qadma instead of $munax
-#{{v|Leviticus 24:10}} (ל!=הַיִּשְׁרְאֵלִ֔ית): with the dot of the ש on the right
-#{{v|Leviticus 25:20}} (ל?!=מַה־נֹּאכַ֤֖ל): $mahapakh and $tipexa together on the כ?
-#{{v|Leviticus 25:46}} (ל!=וְהִתְנַחֲלְתֶּ֨ם): $xataf_patax in the ח
-#{{v|Leviticus 26:28}} (ל!=עַל־חַטֹּאתֵיכֶם): lacks $silluq
-#{{v|Leviticus 26:34}} (ל=הֳשַׁמָּ֔ה): $xataf_qamats in the first ה, and no $dagesh in the ש
-#{{v|Leviticus 26:35}} (ל=הָשַׁמָּ֖ה): no $dagesh in the ש
-#{{v|Leviticus 26:43}} (ל=בָּהְּשַׁמָּה֙): $mappiq in the first ה
-#{{v|Leviticus 27:33}} (ל=יִֽהְיֶה־קֹ֖דֶשׁ): lacks $dagesh in the ק, as against the previous verse
+#{{v|Leviticus 4:35}} (ל! has וְאֶת־כׇּל־חֶלְבָּ֣ה): lacks the $mappiq dot in the ה
+#{{v|Leviticus 5:7}} (ל! has תַגִּ֣יע): lacks $furtive_patax in the ע
+#{{v|Leviticus 5:12}} (ל! has אֶת־אַזְכָּרָתָה֙): lacks the $mappiq dot in the ה
+#{{v|Leviticus 6:3}} (ל! has אֶת־הַדֶּ֗שׁן): lacks $segol in the ש
+#{{v|Leviticus 6:6}} (ל! has תִכְבֶֽה): lacks $dagesh in the ב
+#{{v|Leviticus 7:12}} (ל! has בַשָּֽׁמֶן): lacks $dagesh in the ב
+#{{v|Leviticus 8:16}} (ל! has <וְאֶֽת חֶלְבְּהֶ֑ן>): lacks $maqaf
+#{{v|Leviticus 8:24}} (ל! has וַיִתֵּ֨ן): lacks $dagesh in the י
+#{{v|Leviticus 8:28}} (ל! has וַיִקַּ֨ח): lacks $dagesh in the י
+#{{v|Leviticus 8:29}} (ל! has וַיִקַּ֤ח): lacks $dagesh in the י
+#{{v|Leviticus 10:1}} (ל! has וַיִתְּנ֤וּ): lacks $dagesh in the י
+#{{v|Leviticus 10:4}} (ל has קִ֠רְב֞וּ): with $telisha_gedolah and $gershayim, as is the practice of most of the manuscripts, each accent on the letter that suits it.<ref>Our edition has “קִ֞֠רְב֞֠וּ”, by the method of the Aleppo Codex on the first letter ($gershayim and then $telisha_gedolah), and also with the accent doubled on the stressed syllable.</ref>
+#{{v|Leviticus 13:3}} (ל! has הַנֶּ֙גֶע֙): with a $segol in the ג
+#{{v|Leviticus 13:26}} (ל! has אֵֽין־בַּבֶּהֶ֙רֶת֙): with a $segol in the second ב
+#{{v|Leviticus 13:50}} (ל! has אֶת־הַנָ֑גַע): lacks $dagesh in the נ
+#{{v|Leviticus 14:21}} (ל! has בָּ֥לוּל): the accent $merkha is on the ב
+#{{v|Leviticus 14:25}} (ל! has אֹֽזֶן־הַמִטַּהֵ֖ר): lacks $dagesh in the מ
+#{{v|Leviticus 14:53}} (ל! has אֶת־הַצִפֹּ֧ר): lacks $dagesh in the צ
+#{{v|Leviticus 15:8}} (ל! has וְכִֽי־יָרֹ֛ק): with a $tevir dot (instead of $merkha)
+#{{v|Leviticus 16:21}} (ל has עַ֨ל): with a $qadma instead of $munax
+#{{v|Leviticus 24:10}} (ל! has הַיִּשְׁרְאֵלִ֔ית): with the dot of the ש on the right
+#{{v|Leviticus 25:20}} (ל?! has מַה־נֹּאכַ֤֖ל): with $mahapakh and $tipexa together on the כ?
+#{{v|Leviticus 25:46}} (ל! has וְהִתְנַחֲלְתֶּ֨ם): with a $xataf_patax in the ח
+#{{v|Leviticus 26:28}} (ל! has עַל־חַטֹּאתֵיכֶם): lacks $silluq
+#{{v|Leviticus 26:34}} (ל has הֳשַׁמָּ֔ה): with a $xataf_qamats in the first ה, and no $dagesh in the ש
+#{{v|Leviticus 26:35}} (ל has הָשַׁמָּ֖ה): no $dagesh in the ש
+#{{v|Leviticus 26:43}} (ל has בָּהְּשַׁמָּה֙): with a $mappiq in the first ה
+#{{v|Leviticus 27:33}} (ל has יִֽהְיֶה־קֹ֖דֶשׁ): lacks $dagesh in the ק, as against the previous verse
 
 B. $xataf_qamats marking the vowel $qamats_xatuf:
-#{{v|Leviticus 26:34}} (ל=הֳשַׁמָּ֔ה): $qq in our edition (and see also items {{corrected|25, 26 and 27|26, 27, 28|The Hebrew has 26, 27 and 28.}} of list A above, and the text of the Aleppo Codex at {{v|2 Chronicles 36:21|2 Chr. 36:21}})
+#{{v|Leviticus 26:34}} (ל has הֳשַׁמָּ֔ה): with a $qq in our edition (and see also items {{corrected|25, 26 and 27|26, 27, 28|The Hebrew has 26, 27 and 28.}} of list A above, and the text of the Aleppo Codex at {{v|2 Chronicles 36:21|2 Chr. 36:21}})
 
 C. $metigah with $zaqef:
-#{{v|Leviticus 7:25}} (ל=מִן־הַ֨בְּהֵמָ֔ה): the place of the $metigah
-#{{v|Leviticus 8:20}} (ל=וְאֶת־הָאַ֔יִל): no $metigah
-#{{v|Leviticus 9:19}} (ל=וּמִן־הָאַ֔יִל): no $metigah
-#{{v|Leviticus 11:14}} (ל=וְאֶת־הַ֨דָּאָ֔ה): the place of the $metigah
-#{{v|Leviticus 11:33}} (ל=וְכָל־כְּלִי־חֶ֔רֶשׂ): no $metigah
-#{{v|Leviticus 15:12}} (ל=וְכָל־כְּלִי־עֵ֔ץ): no $metigah
-#{{v|Leviticus 15:22}} (ל=וְכָל־הַנֹּגֵ֔עַ): no $metigah
-#{{v|Leviticus 20:17}} (ל=וְנִכְרְת֔וּ): no $metigah
-#{{v|Leviticus 21:8}} (ל=וְקִדַּשְׁתּ֔וֹ): no $metigah
-#{{v|Leviticus 22:12}} (ל=וּבַת־כֹּהֵ֔ן): no $metigah
-#{{v|Leviticus 25:12}} (ל=מִן־הַ֨שָּׂדֶ֔ה): the place of the $metigah
-#{{v|Leviticus 27:9}} (ל=וְאִם־בְּהֵמָ֔ה): no $metigah
-#{{v|Leviticus 27:25}} (ל=וְכָל־עֶרְכְּךָ֔): no $metigah
+#{{v|Leviticus 7:25}} (ל has מִן־הַ֨בְּהֵמָ֔ה): the place of the $metigah
+#{{v|Leviticus 8:20}} (ל has וְאֶת־הָאַ֔יִל): no $metigah
+#{{v|Leviticus 9:19}} (ל has וּמִן־הָאַ֔יִל): no $metigah
+#{{v|Leviticus 11:14}} (ל has וְאֶת־הַ֨דָּאָ֔ה): the place of the $metigah
+#{{v|Leviticus 11:33}} (ל has וְכָל־כְּלִי־חֶ֔רֶשׂ): no $metigah
+#{{v|Leviticus 15:12}} (ל has וְכָל־כְּלִי־עֵ֔ץ): no $metigah
+#{{v|Leviticus 15:22}} (ל has וְכָל־הַנֹּגֵ֔עַ): no $metigah
+#{{v|Leviticus 20:17}} (ל has וְנִכְרְת֔וּ): no $metigah
+#{{v|Leviticus 21:8}} (ל has וְקִדַּשְׁתּ֔וֹ): no $metigah
+#{{v|Leviticus 22:12}} (ל has וּבַת־כֹּהֵ֔ן): no $metigah
+#{{v|Leviticus 25:12}} (ל has מִן־הַ֨שָּׂדֶ֔ה): the place of the $metigah
+#{{v|Leviticus 27:9}} (ל has וְאִם־בְּהֵמָ֔ה): no $metigah
+#{{v|Leviticus 27:25}} (ל has וְכָל־עֶרְכְּךָ֔): no $metigah
 
 ===The book of Numbers===
 {{follows|id=numbers|revision=3108344|date=2026-12-14}}
 
 A. {{#lst:ch5|כותרת לרשימה עיקרית לניקוד וטעמים}}
-#{{v|Numbers 2:14}} (ל!=וְמַטֵּ֖ה): $shewa in the ו
-#{{v|Numbers 2:15}} (ל!=חֲמִשָׁ֤ה): lacks $dagesh in the ש
-#{{v|Numbers 3:30}} (ל!=אֶלִיצָפָ֖ן): lacks the dots of the $xataf in the א
-#{{v|Numbers 4:49}} (ל!=בְּיַד מֹשֶׁ֔ה): lacks $maqaf
+#{{v|Numbers 2:14}} (ל! has וְמַטֵּ֖ה): with a $shewa in the ו
+#{{v|Numbers 2:15}} (ל! has חֲמִשָׁ֤ה): lacks $dagesh in the ש
+#{{v|Numbers 3:30}} (ל! has אֶלִיצָפָ֖ן): lacks the dots of the $xataf in the א
+#{{v|Numbers 4:49}} (ל! has בְּיַד מֹשֶׁ֔ה): lacks $maqaf
 #{{v|Numbers 7:18}}: from here on most of the words in כתי"ל have no points (and so too in other manuscripts and in some of the printed editions), until the end of the twelfth day ([[במדבר ז/טעמים#ז פג|verse 83]]); the accents and the $gaya are marked.
-#{{v|Numbers 7:60}} (ל!=בִנְיָמ֑͏ִן): the $atnax is to the right of the $xiriq in the מ
-#{{v|Numbers 7:72}} (ל!=בָּן־עׇכְרָֽן): $qamats in the ב
-#{{v|Numbers 8:18}} (ל=וָאֶקַּח֙ אֶת־הַלְוִיִּ֔ם): $pashta and $zaqef_qatan instead of $tipexa and $atnax
-#{{v|Numbers 9:3}} (ל!=הָֽעֲרְבַּ֛יִם): $xataf_patax in the ע
-#{{v|Numbers 10:9}} (ל!=וֲנִזְכַּרְתֶּ֗ם): $xataf_patax in the ו
-#{{v|Numbers 10:15}} (ל=יִשָׂשכָ֑ר): lacks $dagesh in the first ש
-#{{v|Numbers 11:26}} (ל!=וַיִשָּׁאֲר֣וּ): lacks $dagesh in the י
-#{{v|Numbers 12:9}} (ל!=וַיִּֽחַרְאַ֧ף): the two words were joined with no space between them (instead of $maqaf), and a $shewa was even written in the ר!
-#{{v|Numbers 15:38}} (ל?=וְנָֽתְנ֛וּ): $gaya and $tevir (instead of $merkha in the word with $tevir)?
-#{{v|Numbers 16:21}} (ל!=וַאַכַלֶּ֥ה): lacks the dots of the $xataf in the א
-#{{v|Numbers 16:27}} (ל!=מִשְׁכַּן־קֹ֛רֶח): {{corrected|$segol in the ר|סגול באות קו"ף|The Hebrew has segol in the ק.}}
-#{{v|Numbers 17:12}} (ל!=אֶל־תּ֣וֹך): lacks $shewa in the ך
-#{{v|Numbers 17:27}} (ל?!=אָבָֽדְנּוּ): a $dagesh dot in the נ?
-#{{v|Numbers 19:21}} (ל?!=לָּהֶ֖ם): $dagesh in the ל?
-#{{v|Numbers 21:1}} (ל?=הָאֳתָרִ֑ים): {{corrected|$xataf_qamats|קמץ חטוף|The Hebrew has qamats ḥatuf.}} in the א?
-#{{v|Numbers 22:9}} (ל?!=הָאֶ֖לֶּה): $segol in the א?
-#{{v|Numbers 22:23}} (ל?!=מִן־הַדֶ֔רֶךְ): lacks $dagesh in the ד?
-#{{v|Numbers 24:13}} (ל!=מִלִבִּ֑י): lacks $dagesh in the ל
-#{{v|Numbers 25:2}} (ל=וַיִּֽשְׁתַּחֲוּ֖וּ): a dot in the consonantal ו
-#{{v|Numbers 26:7}} (ל=הָרֻֽאוּבֵנִ֑י): $qubuts and $shuruq in the second syllable
-#{{v|Numbers 26:60}} (ל!=וַיִוָּלֵ֣ד): lacks $dagesh in the י
-#{{v|Numbers 27:9}} (ל!=לְאֶחָיו): lacks $silluq
-#{{v|Numbers 31:32}} (ל?=וַחֲמֵֽשֶׁת־אֲלָפִֽים or וַחֲמֵ֥שֶׁת־אֲלָפִֽים): {{h|וחמשת}} is followed by $maqaf and has $gaya, or $maqaf after a word with a conjunctive (instead of “וַחֲמֵ֥שֶׁת אֲלָפִֽים”)?
-#{{v|Numbers 32:20}} (ל?=אִם־תֵּחָֽלְצ֛וּ): $gaya and $tevir (instead of $merkha in the word with $tevir)?
-#{{v|Numbers 33:14}} (ל?!=וַיַֽחֲנוּ֙): lacks $dagesh in the י, and has a doubtful $gaya on that same י, on the right (instead of on the first ו)
-#{{v|Numbers 34:26}} (ל=בְנֵֽי־יִשָׂשכָ֖ר): no $dagesh in the first ש
-#{{v|Numbers 34:28}} (ל?=פְּדַהְּאֵ֖ל): a $mappiq dot in the ה
-#{{v|Numbers 35:20}} (ל!=יֶהְדָּפֶ֑נּוּ): lacks the dots of the $xataf_qamats in the ד
-#{{v|Numbers 36:1}} (ל?=וַֽיִקְרְב֞וּ): lacks $dagesh in the י?
+#{{v|Numbers 7:60}} (ל! has בִנְיָמ֑͏ִן): the $atnax is to the right of the $xiriq in the מ
+#{{v|Numbers 7:72}} (ל! has בָּן־עׇכְרָֽן): with a $qamats in the ב
+#{{v|Numbers 8:18}} (ל has וָאֶקַּח֙ אֶת־הַלְוִיִּ֔ם): with $pashta and $zaqef_qatan instead of $tipexa and $atnax
+#{{v|Numbers 9:3}} (ל! has הָֽעֲרְבַּ֛יִם): with a $xataf_patax in the ע
+#{{v|Numbers 10:9}} (ל! has וֲנִזְכַּרְתֶּ֗ם): with a $xataf_patax in the ו
+#{{v|Numbers 10:15}} (ל has יִשָׂשכָ֑ר): lacks $dagesh in the first ש
+#{{v|Numbers 11:26}} (ל! has וַיִשָּׁאֲר֣וּ): lacks $dagesh in the י
+#{{v|Numbers 12:9}} (ל! has וַיִּֽחַרְאַ֧ף): the two words were joined with no space between them (instead of $maqaf), and a $shewa was even written in the ר!
+#{{v|Numbers 15:38}} (ל? has וְנָֽתְנ֛וּ): with $gaya and $tevir (instead of $merkha in the word with $tevir)?
+#{{v|Numbers 16:21}} (ל! has וַאַכַלֶּ֥ה): lacks the dots of the $xataf in the א
+#{{v|Numbers 16:27}} (ל! has מִשְׁכַּן־קֹ֛רֶח): with a {{corrected|$segol in the ר|סגול באות קו"ף|The Hebrew has segol in the ק.}}
+#{{v|Numbers 17:12}} (ל! has אֶל־תּ֣וֹך): lacks $shewa in the ך
+#{{v|Numbers 17:27}} (ל?! has אָבָֽדְנּוּ): a $dagesh dot in the נ?
+#{{v|Numbers 19:21}} (ל?! has לָּהֶ֖ם): with a $dagesh in the ל?
+#{{v|Numbers 21:1}} (ל? has הָאֳתָרִ֑ים): with a {{corrected|$xataf_qamats|קמץ חטוף|The Hebrew has qamats ḥatuf.}} in the א?
+#{{v|Numbers 22:9}} (ל?! has הָאֶ֖לֶּה): with a $segol in the א?
+#{{v|Numbers 22:23}} (ל?! has מִן־הַדֶ֔רֶךְ): lacks $dagesh in the ד?
+#{{v|Numbers 24:13}} (ל! has מִלִבִּ֑י): lacks $dagesh in the ל
+#{{v|Numbers 25:2}} (ל has וַיִּֽשְׁתַּחֲוּ֖וּ): a dot in the consonantal ו
+#{{v|Numbers 26:7}} (ל has הָרֻֽאוּבֵנִ֑י): with $qubuts and $shuruq in the second syllable
+#{{v|Numbers 26:60}} (ל! has וַיִוָּלֵ֣ד): lacks $dagesh in the י
+#{{v|Numbers 27:9}} (ל! has לְאֶחָיו): lacks $silluq
+#{{v|Numbers 31:32}} (ל? has וַחֲמֵֽשֶׁת־אֲלָפִֽים or וַחֲמֵ֥שֶׁת־אֲלָפִֽים): the word {{h|וחמשת}} is followed by $maqaf and has $gaya, or there is a $maqaf after a word with a conjunctive (instead of “וַחֲמֵ֥שֶׁת אֲלָפִֽים”)?
+#{{v|Numbers 32:20}} (ל? has אִם־תֵּחָֽלְצ֛וּ): with $gaya and $tevir (instead of $merkha in the word with $tevir)?
+#{{v|Numbers 33:14}} (ל?! has וַיַֽחֲנוּ֙): lacks $dagesh in the י, and has a doubtful $gaya on that same י, on the right (instead of on the first ו)
+#{{v|Numbers 34:26}} (ל has בְנֵֽי־יִשָׂשכָ֖ר): no $dagesh in the first ש
+#{{v|Numbers 34:28}} (ל? has פְּדַהְּאֵ֖ל): a $mappiq dot in the ה
+#{{v|Numbers 35:20}} (ל! has יֶהְדָּפֶ֑נּוּ): lacks the dots of the $xataf_qamats in the ד
+#{{v|Numbers 36:1}} (ל? has וַֽיִקְרְב֞וּ): lacks $dagesh in the י?
 
 B. $metigah with $zaqef:
-#{{v|Numbers 3:36}} (ל=וְכָל־כֵּלָ֔יו): no $metigah
-#{{v|Numbers 4:27}} (ל=לְכָל־מַשָּׂאָ֔ם): no $metigah
-#{{v|Numbers 4:32}} (ל=לְכָל־כְּלֵיהֶ֔ם): no $metigah
-#{{v|Numbers 6:10}} (ל=אֶל־הַכֹּהֵ֔ן): no $metigah
-#{{v|Numbers 8:8}} (ל=וּמִנְחָת֔וֹ): no $metigah
-#{{v|Numbers 10:14}} (ל=וְעַל־צְבָא֔וֹ): no $metigah
-#{{v|Numbers 10:18}} (ל=וְעַל־צְבָא֔וֹ): no $metigah
-#{{v|Numbers 10:22}} (ל=וְעַל־צְבָא֔וֹ): no $metigah
-#{{v|Numbers 10:25}} (ל=וְעַל־צְבָא֔וֹ): no $metigah
-#{{v|Numbers 10:26}} (ל=וְעַל־צְבָ֔א): no $metigah
-#{{v|Numbers 18:29}} (ל=מִכָּל־חֶלְבּ֔וֹ): no $metigah
-#{{v|Numbers 28:28}} (ל=וּמִנְחָתָ֔ם): no $metigah
-#{{v|Numbers 29:3}} (ל=וּמִנְחָתָ֔ם): no $metigah
-#{{v|Numbers 29:9}} (ל=וּמִנְחָתָ֔ם): no $metigah
-#{{v|Numbers 29:14}} (ל=וּמִנְחָתָ֔ם): no $metigah
-#{{v|Numbers 31:35}} (ל=מִן־הַ֨נָּשִׁ֔ים): the place of the $metigah
-#{{v|Numbers 32:33}} (ל=וְאֶת־מַמְלֶ֔כֶת): no $metigah
-#{{v|Numbers 35:30}} (ל=כָּל־מַ֨כֵּה־נֶ֔פֶשׁ): the place of the $metigah
+#{{v|Numbers 3:36}} (ל has וְכָל־כֵּלָ֔יו): no $metigah
+#{{v|Numbers 4:27}} (ל has לְכָל־מַשָּׂאָ֔ם): no $metigah
+#{{v|Numbers 4:32}} (ל has לְכָל־כְּלֵיהֶ֔ם): no $metigah
+#{{v|Numbers 6:10}} (ל has אֶל־הַכֹּהֵ֔ן): no $metigah
+#{{v|Numbers 8:8}} (ל has וּמִנְחָת֔וֹ): no $metigah
+#{{v|Numbers 10:14}} (ל has וְעַל־צְבָא֔וֹ): no $metigah
+#{{v|Numbers 10:18}} (ל has וְעַל־צְבָא֔וֹ): no $metigah
+#{{v|Numbers 10:22}} (ל has וְעַל־צְבָא֔וֹ): no $metigah
+#{{v|Numbers 10:25}} (ל has וְעַל־צְבָא֔וֹ): no $metigah
+#{{v|Numbers 10:26}} (ל has וְעַל־צְבָ֔א): no $metigah
+#{{v|Numbers 18:29}} (ל has מִכָּל־חֶלְבּ֔וֹ): no $metigah
+#{{v|Numbers 28:28}} (ל has וּמִנְחָתָ֔ם): no $metigah
+#{{v|Numbers 29:3}} (ל has וּמִנְחָתָ֔ם): no $metigah
+#{{v|Numbers 29:9}} (ל has וּמִנְחָתָ֔ם): no $metigah
+#{{v|Numbers 29:14}} (ל has וּמִנְחָתָ֔ם): no $metigah
+#{{v|Numbers 31:35}} (ל has מִן־הַ֨נָּשִׁ֔ים): the place of the $metigah
+#{{v|Numbers 32:33}} (ל has וְאֶת־מַמְלֶ֔כֶת): no $metigah
+#{{v|Numbers 35:30}} (ל has כָּל־מַ֨כֵּה־נֶ֔פֶשׁ): the place of the $metigah
 
 ===The book of Deuteronomy===
 {{follows|id=deuteronomy|revision=3111258|date=2026-12-28}}
 
 A. {{#lst:ch5|כותרת לרשימה עיקרית לניקוד וטעמים}}
-#{{v|Deuteronomy 1:31}} (ל?!=יִשָׂא־אִ֖ישׁ): lacks $dagesh in the first ש?
-#{{v|Deuteronomy 1:38}} (ל=בִּן נוּן֙): lacks $maqaf
-#{{v|Deuteronomy 1:39}} (ל?!=יִירָשֽׁוּהָּ): a superfluous $mappiq dot in the ה?
-#{{v|Deuteronomy 2:9}} (ל!=אֶל־תָּ֙צַר֙): {{h|אל}} with $segol
-#{{v|Deuteronomy 3:12}} (ל=לָרֻֽאוּבֵנִ֖י): $qubuts and $shuruq in the second syllable
-#{{v|Deuteronomy 3:16}} (ל=וְלָרֻאוּבֵנִ֨י): $qubuts and $shuruq in the second syllable
-#{{v|Deuteronomy 3:22}} (ל?!=תִּ+תְּירָא֑וּם (תִּ͏ְירָא֑וּם)): a reversed $xataf_xiriq in the ת?
-#{{v|Deuteronomy 3:24}} (ל=יְהֹוִ֗ה): a $xolam dot in the Tetragrammaton, in the manuscript itself?
-#{{v|Deuteronomy 4:7}} (ל?!=בְּכָּל־קׇרְאֵ֖נוּ): a superfluous $dagesh in the כ?
-#{{v|Deuteronomy 4:21}} (ל!=הִתְאַנֶּף־בִּ֖י): $segol in the נ
-#{{v|Deuteronomy 4:35}} (ל!=מִלְבַדּֽוֹ): lacks $dagesh in the ל
-#{{v|Deuteronomy 4:43}} (ל=לָרֻֽאוּבֵנִ֑י): $qubuts and $shuruq in the second syllable
-#{{v|Deuteronomy 4:40}} (ל!=עַל־הַ֣אֲדָמָ֔ה): $patax (instead of $qamats) in the first ה
-#{{v|Deuteronomy 5:6}} (ל!=<אָֽנֹכִי֙ יְהֹוָ֣ה אֱלֹהֶ֔יךָ>): {{corrected|lacks the $tipexa in {{h|אנכי}}|חסרים המרכא ב"אנכי"|The Hebrew has merkha.}} and the $atnax in {{h|אלהיך}} for $taam_elyon
-#{{v|Deuteronomy 5:6}} (ל!=<לֹ֣א יִהְיֶ֥ה־לְךָ֛֩>): lacks $maqaf after {{h|לא}} for $taam_taxton
-#{{v|Deuteronomy 5:7}} (ל!=לֹֽ֣א־תַעֲשֶֽׂה־לְךָ֥֣): lacks $qadma on the ש for $taam_taxton
-#{{v|Deuteronomy 5:11}} (ל!=הַשַׁבָּ֖֨ת): lacks $dagesh in the ש
-#{{v|Deuteronomy 5:12}} (ל!=שֵׁ֣֤שֶׁת): $munax for $taam_elyon before $mahapakh for $taam_taxton
-#{{v|Deuteronomy 5:12}} (ל!=יָמִ֣ים): lacks $pashta for $taam_taxton
-#{{v|Deuteronomy 5:13}} (ל!=לַיהֹוָ֣֥ה): $munax for $taam_elyon before $merkha for $taam_taxton
-#{{v|Deuteronomy 5:14}} (ל!=הַשַׁבָּֽת): lacks $dagesh in the ש
-#{{v|Deuteronomy 5:16}} (ל=תִּֿרְצָֽח): lacks $tipexa for $taam_taxton<ref>Breuer suggested that the vertical line under the צ serves in כתי"ל as $tipexa and $silluq at once.</ref>
-#{{v|Deuteronomy 5:16}} (ל!=תִּֿנְאָֽ֑ף): $silluq for $taam_elyon before $atnax for $taam_taxton
-#{{v|Deuteronomy 6:3}} (ל!=אֲבֹ֙תֶיךָ֙): the $pashta that marks the stress is on the ב (instead of the ת)
-#{{v|Deuteronomy 7:8}} (ל!=וּמִשָּׁמְר֤וּ): a $shuruq dot in the last ו (instead of $xolam)
-#{{v|Deuteronomy 8:3}} (ל!=אֶת הַמָּן֙): lacks $maqaf
-#{{v|Deuteronomy 9:3}} (ל!=וְהַֽאַבַדְתָּם֙): lacks the dots of the $xataf in the א
-#{{v|Deuteronomy 10:1}} (ל!=שְׁנֵֽי־לֻוחֹ֤ת): with {{corrected|the three dots of a $qubuts|בנקודות שורוק|The Hebrew has “the dots of a shuruq”.}} despite the full spelling with a ו
-#{{v|Deuteronomy 10:6}} (ל=נָֽסְע֛וּ): $gaya and $tevir (instead of $merkha in the word with $tevir)
-#{{v|Deuteronomy 10:15}} (ל!=הַזֶּה): lacks $silluq
-#{{v|Deuteronomy 10:22}} (ל!=מִצְרָ֑יְמָהּ): a $mappiq dot in the ה
-#{{v|Deuteronomy 12:2}} (ל!=רַעֲנָן): lacks $silluq
-#{{v|Deuteronomy 12:3}} (ל!=אֶת־מִזְבּחֹתָ֗ם): lacks $shewa in the ב
-#{{v|Deuteronomy 12:5}} (ל=שָֽׁמָּה): no $dagesh in the ש
-#{{v|Deuteronomy 12:30}} (ל=לֵאמֹ֗ר): the accent $revia, not the accent $qadma<ref>It seems that the $xolam dot joined up with the מ, and so it looks like a $qadma.</ref>
-#{{v|Deuteronomy 12:31}} (ל?!=כָּל־תּוֹעֲבַ֨ת): $dagesh in the כ?
-#{{v|Deuteronomy 13:10}} (ל?=יָֽדְךָ֛): $gaya and $tevir (instead of $merkha in the word with $tevir)?
-#{{v|Deuteronomy 13:15}} (ל!=וְדָרַשְׁתָּ֧ וְחָקַרְתָּ֧): “וְחָקַרְתָּ֧” with the accent $darga (instead of $tevir)!
-#{{v|Deuteronomy 13:16}} (ל?=אֶת־יֹֽשְׁבֵ֛י): $gaya and $tevir (instead of $merkha in the word with $tevir)?
-#{{v|Deuteronomy 15:9}} (ל!=עִם לְבָבְךָ֨): lacks $maqaf
-#{{v|Deuteronomy 16:3}} (ל?=תִּזְכֹּר֔): with the accent $zaqef_qatan (instead of $revia)?
-#{{v|Deuteronomy 17:7}} (ל!=מִּקִּרְבֶּֽךָ): $dagesh in the מ
-#{{v|Deuteronomy 18:4}} (ל=תִּתֶּן־לּֽוֹ): $dagesh in the ל
-#{{v|Deuteronomy 18:14}} (ל?!=נָ֛תַן): with a $tevir dot (instead of $merkha)?
-#{{v|Deuteronomy 20:12}} (ל?!=עָלֶֽיהָּ): a $mappiq dot in the ה?
-#{{v|Deuteronomy 21:11}} (ל!=וְרָאִיתָ֙): lacks the $pashta that marks the stress
-#{{v|Deuteronomy 21:13}} (ל=וְהֵסִ֩ירָה֩): the accent is doubled in the manuscript
-#{{v|Deuteronomy 21:18}} (ל!=וְיסְּר֣וּ): lacks $xiriq in the י
-#{{v|Deuteronomy 22:18}} (ל=וְלָֽקְח֛וּ): $gaya and $tevir (instead of $merkha in the word with $tevir)
-#{{v|Deuteronomy 22:19}} (ל!=לְשַּׁלְּחָ֖הּ): $dagesh in the ש
-#{{v|Deuteronomy 22:29}} (ל!=שַׁלְּחָ֖הֿ): a $rafeh sign on the ה (instead of $mappiq)
-#{{v|Deuteronomy 23:12}} (ל!=הַֽמַּחֲנֶה): lacks $silluq
-#{{v|Deuteronomy 23:13}} (ל=שָׁ֖מָּה): no $dagesh in the ש
-#{{v|Deuteronomy 23:18}} (ל!=יִשְׂרָאֵל): lacks $silluq
-#{{v|Deuteronomy 24:10}} (ל!=בְרֵֽעֲךָ): lacks the accent $tipexa
-#{{v|Deuteronomy 24:16}} (ל!=אִ֥יש): lacks the right-hand dot of the ש
-#{{v|Deuteronomy 25:18}} (ל!=אַֽחַרֶ֔יךָ): lacks the dots of the $xataf in the ח
-#{{v|Deuteronomy 25:11}} (ל?!=וִקָֽרְבָה֙): lacks the second dot of the $shewa in the ו?
-#{{v|Deuteronomy 27:14}} (ל?=וְאָֽמְר֛וּ): $gaya and $tevir (instead of $merkha in the word with $tevir)?
-#{{v|Deuteronomy 28:1}} (ל?!=תִּשְׁמַּע֙): $dagesh in the מ?
-#{{v|Deuteronomy 28:11}} (ל!=בְהַמְתְּךָ֖): $patax in the ה
-#{{v|Deuteronomy 29:25}} (א=וַיִּֽשְׁתַּחֲוּ֖וּ): a dot in the consonantal ו
+#{{v|Deuteronomy 1:31}} (ל?! has יִשָׂא־אִ֖ישׁ): lacks $dagesh in the first ש?
+#{{v|Deuteronomy 1:38}} (ל has בִּן נוּן֙): lacks $maqaf
+#{{v|Deuteronomy 1:39}} (ל?! has יִירָשֽׁוּהָּ): a superfluous $mappiq dot in the ה?
+#{{v|Deuteronomy 2:9}} (ל! has אֶל־תָּ֙צַר֙): the word {{h|אל}} with a $segol
+#{{v|Deuteronomy 3:12}} (ל has לָרֻֽאוּבֵנִ֖י): with $qubuts and $shuruq in the second syllable
+#{{v|Deuteronomy 3:16}} (ל has וְלָרֻאוּבֵנִ֨י): with $qubuts and $shuruq in the second syllable
+#{{v|Deuteronomy 3:22}} (ל?! has {{rtl|תִּ+תְּירָא֑וּם}} (that is, תִּ͏ְירָא֑וּם)): a reversed $xataf_xiriq in the ת?
+#{{v|Deuteronomy 3:24}} (ל has יְהֹוִ֗ה): a $xolam dot in the Tetragrammaton, in the manuscript itself?
+#{{v|Deuteronomy 4:7}} (ל?! has בְּכָּל־קׇרְאֵ֖נוּ): a superfluous $dagesh in the כ?
+#{{v|Deuteronomy 4:21}} (ל! has הִתְאַנֶּף־בִּ֖י): with a $segol in the נ
+#{{v|Deuteronomy 4:35}} (ל! has מִלְבַדּֽוֹ): lacks $dagesh in the ל
+#{{v|Deuteronomy 4:43}} (ל has לָרֻֽאוּבֵנִ֑י): with $qubuts and $shuruq in the second syllable
+#{{v|Deuteronomy 4:40}} (ל! has עַל־הַ֣אֲדָמָ֔ה): with a $patax (instead of $qamats) in the first ה
+#{{v|Deuteronomy 5:6}} (ל! has <אָֽנֹכִי֙ יְהֹוָ֣ה אֱלֹהֶ֔יךָ>): {{corrected|lacks the $tipexa in {{h|אנכי}}|חסרים המרכא ב"אנכי"|The Hebrew has merkha.}} and the $atnax in {{h|אלהיך}} for $taam_elyon
+#{{v|Deuteronomy 5:6}} (ל! has <לֹ֣א יִהְיֶ֥ה־לְךָ֛֩>): lacks $maqaf after {{h|לא}} for $taam_taxton
+#{{v|Deuteronomy 5:7}} (ל! has לֹֽ֣א־תַעֲשֶֽׂה־לְךָ֥֣): lacks $qadma on the ש for $taam_taxton
+#{{v|Deuteronomy 5:11}} (ל! has הַשַׁבָּ֖֨ת): lacks $dagesh in the ש
+#{{v|Deuteronomy 5:12}} (ל! has שֵׁ֣֤שֶׁת): with a $munax for $taam_elyon before a $mahapakh for $taam_taxton
+#{{v|Deuteronomy 5:12}} (ל! has יָמִ֣ים): lacks $pashta for $taam_taxton
+#{{v|Deuteronomy 5:13}} (ל! has לַיהֹוָ֣֥ה): with a $munax for $taam_elyon before a $merkha for $taam_taxton
+#{{v|Deuteronomy 5:14}} (ל! has הַשַׁבָּֽת): lacks $dagesh in the ש
+#{{v|Deuteronomy 5:16}} (ל has תִּֿרְצָֽח): lacks $tipexa for $taam_taxton<ref>Breuer suggested that the vertical line under the צ serves in כתי"ל as $tipexa and $silluq at once.</ref>
+#{{v|Deuteronomy 5:16}} (ל! has תִּֿנְאָֽ֑ף): with a $silluq for $taam_elyon before an $atnax for $taam_taxton
+#{{v|Deuteronomy 6:3}} (ל! has אֲבֹ֙תֶיךָ֙): the $pashta that marks the stress is on the ב (instead of the ת)
+#{{v|Deuteronomy 7:8}} (ל! has וּמִשָּׁמְר֤וּ): a $shuruq dot in the last ו (instead of $xolam)
+#{{v|Deuteronomy 8:3}} (ל! has אֶת הַמָּן֙): lacks $maqaf
+#{{v|Deuteronomy 9:3}} (ל! has וְהַֽאַבַדְתָּם֙): lacks the dots of the $xataf in the א
+#{{v|Deuteronomy 10:1}} (ל! has שְׁנֵֽי־לֻוחֹ֤ת): with {{corrected|the three dots of a $qubuts|בנקודות שורוק|The Hebrew has “the dots of a shuruq”.}} despite the full spelling with a ו
+#{{v|Deuteronomy 10:6}} (ל has נָֽסְע֛וּ): with $gaya and $tevir (instead of $merkha in the word with $tevir)
+#{{v|Deuteronomy 10:15}} (ל! has הַזֶּה): lacks $silluq
+#{{v|Deuteronomy 10:22}} (ל! has מִצְרָ֑יְמָהּ): a $mappiq dot in the ה
+#{{v|Deuteronomy 12:2}} (ל! has רַעֲנָן): lacks $silluq
+#{{v|Deuteronomy 12:3}} (ל! has אֶת־מִזְבּחֹתָ֗ם): lacks $shewa in the ב
+#{{v|Deuteronomy 12:5}} (ל has שָֽׁמָּה): no $dagesh in the ש
+#{{v|Deuteronomy 12:30}} (ל has לֵאמֹ֗ר): the accent $revia, not the accent $qadma<ref>It seems that the $xolam dot joined up with the מ, and so it looks like a $qadma.</ref>
+#{{v|Deuteronomy 12:31}} (ל?! has כָּל־תּוֹעֲבַ֨ת): with a $dagesh in the כ?
+#{{v|Deuteronomy 13:10}} (ל? has יָֽדְךָ֛): with $gaya and $tevir (instead of $merkha in the word with $tevir)?
+#{{v|Deuteronomy 13:15}} (ל! has וְדָרַשְׁתָּ֧ וְחָקַרְתָּ֧): the word “וְחָקַרְתָּ֧” with the accent $darga (instead of $tevir)!
+#{{v|Deuteronomy 13:16}} (ל? has אֶת־יֹֽשְׁבֵ֛י): with $gaya and $tevir (instead of $merkha in the word with $tevir)?
+#{{v|Deuteronomy 15:9}} (ל! has עִם לְבָבְךָ֨): lacks $maqaf
+#{{v|Deuteronomy 16:3}} (ל? has תִּזְכֹּר֔): with the accent $zaqef_qatan (instead of $revia)?
+#{{v|Deuteronomy 17:7}} (ל! has מִּקִּרְבֶּֽךָ): with a $dagesh in the מ
+#{{v|Deuteronomy 18:4}} (ל has תִּתֶּן־לּֽוֹ): with a $dagesh in the ל
+#{{v|Deuteronomy 18:14}} (ל?! has נָ֛תַן): with a $tevir dot (instead of $merkha)?
+#{{v|Deuteronomy 20:12}} (ל?! has עָלֶֽיהָּ): a $mappiq dot in the ה?
+#{{v|Deuteronomy 21:11}} (ל! has וְרָאִיתָ֙): lacks the $pashta that marks the stress
+#{{v|Deuteronomy 21:13}} (ל has וְהֵסִ֩ירָה֩): the accent is doubled in the manuscript
+#{{v|Deuteronomy 21:18}} (ל! has וְיסְּר֣וּ): lacks $xiriq in the י
+#{{v|Deuteronomy 22:18}} (ל has וְלָֽקְח֛וּ): with $gaya and $tevir (instead of $merkha in the word with $tevir)
+#{{v|Deuteronomy 22:19}} (ל! has לְשַּׁלְּחָ֖הּ): with a $dagesh in the ש
+#{{v|Deuteronomy 22:29}} (ל! has שַׁלְּחָ֖הֿ): a $rafeh sign on the ה (instead of $mappiq)
+#{{v|Deuteronomy 23:12}} (ל! has הַֽמַּחֲנֶה): lacks $silluq
+#{{v|Deuteronomy 23:13}} (ל has שָׁ֖מָּה): no $dagesh in the ש
+#{{v|Deuteronomy 23:18}} (ל! has יִשְׂרָאֵל): lacks $silluq
+#{{v|Deuteronomy 24:10}} (ל! has בְרֵֽעֲךָ): lacks the accent $tipexa
+#{{v|Deuteronomy 24:16}} (ל! has אִ֥יש): lacks the right-hand dot of the ש
+#{{v|Deuteronomy 25:18}} (ל! has אַֽחַרֶ֔יךָ): lacks the dots of the $xataf in the ח
+#{{v|Deuteronomy 25:11}} (ל?! has וִקָֽרְבָה֙): lacks the second dot of the $shewa in the ו?
+#{{v|Deuteronomy 27:14}} (ל? has וְאָֽמְר֛וּ): with $gaya and $tevir (instead of $merkha in the word with $tevir)?
+#{{v|Deuteronomy 28:1}} (ל?! has תִּשְׁמַּע֙): with a $dagesh in the מ?
+#{{v|Deuteronomy 28:11}} (ל! has בְהַמְתְּךָ֖): with a $patax in the ה
+#{{v|Deuteronomy 29:25}} (א has וַיִּֽשְׁתַּחֲוּ֖וּ): a dot in the consonantal ו
 
 B. $metigah with $zaqef:
-#{{v|Deuteronomy 10:2}} (ל=אֶת־הַדְּבָרִ֔ים): no $metigah
-#{{v|Deuteronomy 12:1}} (ל=כָּל־הַיָּמִ֔ים): no $metigah
-#{{v|Deuteronomy 13:12}} (ל=וְכָל־יִשְׂרָאֵ֔ל): no $metigah
-#{{v|Deuteronomy 17:8}} (ל=אֶל־הַמָּק֔וֹם): no $metigah
-#{{v|Deuteronomy 17:9}} (ל=וְאֶל־הַשֹּׁפֵ֔ט): no $metigah
+#{{v|Deuteronomy 10:2}} (ל has אֶת־הַדְּבָרִ֔ים): no $metigah
+#{{v|Deuteronomy 12:1}} (ל has כָּל־הַיָּמִ֔ים): no $metigah
+#{{v|Deuteronomy 13:12}} (ל has וְכָל־יִשְׂרָאֵ֔ל): no $metigah
+#{{v|Deuteronomy 17:8}} (ל has אֶל־הַמָּק֔וֹם): no $metigah
+#{{v|Deuteronomy 17:9}} (ל has וְאֶל־הַשֹּׁפֵ֔ט): no $metigah
 
 C. The points in the $ketiv:
-#{{v|Deuteronomy 22:16}} (ל-כתיב!=הַֽנַּעַרָ֖): lacks the dots of the $xataf in the ע
-#{{v|Deuteronomy 28:27}} (א-כתיב!=וּבַעְפֹלִ֔ים): no $dagesh in the ע, so that the $qere “וּבַטְחֹרִ֔ים” lacks $dagesh in the ט
-#{{v|Deuteronomy 28:30}} (א-כתיב!=יִשְׁגָלֶ֔נָּה): no $dagesh in the ג, so that the $qere “יִשְׁכָבֶ֔נָּה” lacks $dagesh in the כ
-#{{v|Deuteronomy 29:22}} (א=וּצְבֹיִי֔ם): the place of the $xiriq in relation to the accent (there is no $ketiv note)
+#{{v|Deuteronomy 22:16}} (ל-כתיב! has הַֽנַּעַרָ֖): lacks the dots of the $xataf in the ע
+#{{v|Deuteronomy 28:27}} (א-כתיב! has וּבַעְפֹלִ֔ים): no $dagesh in the ע, so that “וּבַטְחֹרִ֔ים”, the $qere, lacks $dagesh in the ט
+#{{v|Deuteronomy 28:30}} (א-כתיב! has יִשְׁגָלֶ֔נָּה): no $dagesh in the ג, so that “יִשְׁכָבֶ֔נָּה”, the $qere, lacks $dagesh in the כ
+#{{v|Deuteronomy 29:22}} (א has וּצְבֹיִי֔ם): the place of the $xiriq in relation to the accent (there is no $ketiv note)
 
 ==The readers’ tradition in the Torah: $xataf vowels in non-guttural letters==
 {{follows|id=xatafs-under-non-gutturals|revision=3108344|date=2026-12-14}}
@@ -1158,15 +1158,15 @@ C. The points in the $ketiv:
 The following is a list of '''$xataf vowels in non-guttural letters in the Torah''' in כתי"ל or in the Aleppo Codex.<ref>Rarely, in places where the Aleppo Codex is not extant, we gave items from further manuscripts.</ref> These $xataf vowels serve to show that '''the $shewa is vocal''', and in their place we added in our edition a special sign above the letter that has the $shewa (for a detailed explanation, see '''[[ויקיטקסט:מבוא למקרא על פי המסורה/פרק ב#חטפים באותיות לא גרוניות|the second chapter]]''' of the introduction to our edition). For the list of the $xataf vowels in the books of the Prophets and Writings, see '''[[ויקיטקסט:מבוא למקרא על פי המסורה/פרק ה#מסורת הקוראים בנ"ך: חטפים באותיות לא גרוניות|here]]'''.
 
 
-'''[[מקרא על פי המסורה/תורה#ספר בראשית|The book of Genesis]]''' (34 items): {{v|Genesis 1:18|1:18}} (א[ס],ל=וּֽלֲהַבְדִּ֔יל); {{corrected|{{v|Genesis 2:12|2:12}}|א,יב|The Hebrew has Genesis 1:12.}} (א[ס],ל=וּֽזֲהַ֛ב); {{corrected|{{v|Genesis 2:23|2:23}}|א,כג|The Hebrew has Genesis 1:23.}} (ל=לֻֽקֳחָה־זֹּֽאת [{{u|$xataf_qamats}}]); {{v|Genesis 3:17|3:17}} (א[ס],ל=תֹּֽאכֲלֶ֔נָּה); {{v|Genesis 10:3|10:3}} (ל=אַשְׁכֲּנַ֥ז); {{v|Genesis 12:3|12:3}} (ל=וַאֲבָֽרֲכָה֙); {{v|Genesis 18:21|18:21}} (א[ס],ל=אֵֽרֲדָה־נָּ֣א); {{v|Genesis 22:18|22:18}} (ל=וְהִתְבָּרֲכ֣וּ); {{v|Genesis 24:60|24:60}} (ל=וַיְבָרֲכ֤וּ); {{v|Genesis 25:22|25:22}} (ל=וַיִּתְרֹֽצֲצ֤וּ); {{v|Genesis 26:4|26:4}} (ל=וְהִתְבָּרֲכ֣וּ); {{v|Genesis 26:12|26:12}} (ל=וַֽיְבָרֲכֵ֖הוּ); {{v|Genesis 27:19|27:19}} (ל=תְּבָרֲכַ֥נִּי); {{v|Genesis 27:27|27:27}} (ל=וַֽיְבָרֲכֵ֑הוּ); {{v|Genesis 27:27|27:27}} (ל=בֵּרֲכ֖וֹ); {{v|Genesis 27:29|27:29}} (ל=וּֽמְבָרֲכֶ֖יךָ); {{v|Genesis 27:31|27:31}} (ל=תְּבָרֲכַ֥נִּי); {{v|Genesis 27:33|27:33}} (ל=וָאֲבָרֲכֵ֑הוּ); {{v|Genesis 27:34|27:34}} (ל=בָּרֲכֵ֥נִי); {{v|Genesis 27:38|27:38}} (א[ס]=הַֽבֲרָכָ֨ה); {{v|Genesis 27:38|27:38}} (ל=בָּרֲכֵ֥נִי); {{v|Genesis 27:41|27:41}} (ל=בֵּרֲכ֖וֹ); {{v|Genesis 28:6|28:6}} (א[ס],ל=בְּבָרֲכ֣וֹ); {{v|Genesis 28:14|28:14}} (ל=וְנִבְרֲכ֥וּ); {{v|Genesis 29:3|29:3}} (א[ס],ל=וְגָלֲל֤וּ); {{v|Genesis 29:8|29:8}} (ל=וְגָֽלֲלוּ֙); {{v|Genesis 30:27|30:27}} (ל=וַיְבָרֲכֵ֥נִי); {{v|Genesis 30:38|30:38}} (ל=בָּרֳהָטִ֖ים [{{u|$xataf_qamats}}]); {{v|Genesis 30:38|30:38}} (א[ס],ל=בְּשִֽׁקֲת֣וֹת); {{v|Genesis 30:41|30:41}} (ל=בָּרֳהָטִ֑ים [{{u|$xataf_qamats}}]); {{v|Genesis 38:12|38:12}} (ל=עַל־גֹּֽזֲזֵ֤י); {{v|Genesis 48:9|48:9}} (ל=וַאֲבָרֲכֵֽם); {{v|Genesis 48:20|48:20}} (ל=וַיְבָ֨רֲכֵ֜ם); {{v|Genesis 49:23|49:23}} (ל=וַֽיְמָרֲרֻ֖הוּ).
+'''[[מקרא על פי המסורה/תורה#ספר בראשית|The book of Genesis]]''' (34 items): {{v|Genesis 1:18|1:18}} (א[ס],ל have וּֽלֲהַבְדִּ֔יל); {{corrected|{{v|Genesis 2:12|2:12}}|א,יב|The Hebrew has Genesis 1:12.}} (א[ס],ל have וּֽזֲהַ֛ב); {{corrected|{{v|Genesis 2:23|2:23}}|א,כג|The Hebrew has Genesis 1:23.}} (ל has לֻֽקֳחָה־זֹּֽאת [with a {{u|$xataf_qamats}}]); {{v|Genesis 3:17|3:17}} (א[ס],ל have תֹּֽאכֲלֶ֔נָּה); {{v|Genesis 10:3|10:3}} (ל has אַשְׁכֲּנַ֥ז); {{v|Genesis 12:3|12:3}} (ל has וַאֲבָֽרֲכָה֙); {{v|Genesis 18:21|18:21}} (א[ס],ל have אֵֽרֲדָה־נָּ֣א); {{v|Genesis 22:18|22:18}} (ל has וְהִתְבָּרֲכ֣וּ); {{v|Genesis 24:60|24:60}} (ל has וַיְבָרֲכ֤וּ); {{v|Genesis 25:22|25:22}} (ל has וַיִּתְרֹֽצֲצ֤וּ); {{v|Genesis 26:4|26:4}} (ל has וְהִתְבָּרֲכ֣וּ); {{v|Genesis 26:12|26:12}} (ל has וַֽיְבָרֲכֵ֖הוּ); {{v|Genesis 27:19|27:19}} (ל has תְּבָרֲכַ֥נִּי); {{v|Genesis 27:27|27:27}} (ל has וַֽיְבָרֲכֵ֑הוּ); {{v|Genesis 27:27|27:27}} (ל has בֵּרֲכ֖וֹ); {{v|Genesis 27:29|27:29}} (ל has וּֽמְבָרֲכֶ֖יךָ); {{v|Genesis 27:31|27:31}} (ל has תְּבָרֲכַ֥נִּי); {{v|Genesis 27:33|27:33}} (ל has וָאֲבָרֲכֵ֑הוּ); {{v|Genesis 27:34|27:34}} (ל has בָּרֲכֵ֥נִי); {{v|Genesis 27:38|27:38}} (א[ס] has הַֽבֲרָכָ֨ה); {{v|Genesis 27:38|27:38}} (ל has בָּרֲכֵ֥נִי); {{v|Genesis 27:41|27:41}} (ל has בֵּרֲכ֖וֹ); {{v|Genesis 28:6|28:6}} (א[ס],ל have בְּבָרֲכ֣וֹ); {{v|Genesis 28:14|28:14}} (ל has וְנִבְרֲכ֥וּ); {{v|Genesis 29:3|29:3}} (א[ס],ל have וְגָלֲל֤וּ); {{v|Genesis 29:8|29:8}} (ל has וְגָֽלֲלוּ֙); {{v|Genesis 30:27|30:27}} (ל has וַיְבָרֲכֵ֥נִי); {{v|Genesis 30:38|30:38}} (ל has בָּרֳהָטִ֖ים [with a {{u|$xataf_qamats}}]); {{v|Genesis 30:38|30:38}} (א[ס],ל have בְּשִֽׁקֲת֣וֹת); {{v|Genesis 30:41|30:41}} (ל has בָּרֳהָטִ֑ים [with a {{u|$xataf_qamats}}]); {{v|Genesis 38:12|38:12}} (ל has עַל־גֹּֽזֲזֵ֤י); {{v|Genesis 48:9|48:9}} (ל has וַאֲבָרֲכֵֽם); {{v|Genesis 48:20|48:20}} (ל has וַיְבָ֨רֲכֵ֜ם); {{v|Genesis 49:23|49:23}} (ל has וַֽיְמָרֲרֻ֖הוּ).
 
-'''[[מקרא על פי המסורה/תורה#ספר שמות|The book of Exodus]]''' (16 items): {{v|Exodus 3:18|3:18}} (ל=נֵֽלֲכָה־נָּ֞א); {{v|Exodus 4:18|4:18}} (ל=אֵ֣לֲכָה); {{v|Exodus 5:3|5:3}} (ל=נֵ֣לֲכָה); {{v|Exodus 7:27|7:27}} (א[ס]=בַּֽצֲפַרְדְּעִֽים); {{v|Exodus 7:29|7:29}} (א[ס]=הַֽצֲפַרְדְּעִֽים); {{v|Exodus 8:1|8:1}} (א[ס]=אֶת־הַֽצֲפַרְדְּעִ֖ים); {{v|Exodus 8:3|8:3}} (א[ס]=אֶת־הַֽצֲפַרְדְּעִ֖ים); {{v|Exodus 8:4|8:4}} (א[ס]=הַֽצֲפַרְדְּעִ֔ים); {{v|Exodus 8:5|8:5}} (א[ס],ל=הַֽצֲפַרְדְּעִ֔ים); {{v|Exodus 8:7|8:7}} (א[ס]=הַֽצֲפַרְדְּעִ֗ים); {{v|Exodus 8:8|8:8}} (א[ס]=הַֽצֲפַרְדְּעִ֖ים); {{v|Exodus 8:9|8:9}} (א[ס]=הַֽצֲפַרְדְּעִ֔ים); {{v|Exodus 8:11|8:11}} (א[ס]=הָֽרֲוָחָ֔ה); {{v|Exodus 15:10|15:10}} (ל=צָֽלֲלוּ֙); {{v|Exodus 23:29|23:29}} (א[ס]=אֲגָרֲשֶׁ֛נּוּ); {{v|Exodus 23:30|23:30}} (א[ס]=אֲגָרֲשֶׁ֖נּוּ).
+'''[[מקרא על פי המסורה/תורה#ספר שמות|The book of Exodus]]''' (16 items): {{v|Exodus 3:18|3:18}} (ל has נֵֽלֲכָה־נָּ֞א); {{v|Exodus 4:18|4:18}} (ל has אֵ֣לֲכָה); {{v|Exodus 5:3|5:3}} (ל has נֵ֣לֲכָה); {{v|Exodus 7:27|7:27}} (א[ס] has בַּֽצֲפַרְדְּעִֽים); {{v|Exodus 7:29|7:29}} (א[ס] has הַֽצֲפַרְדְּעִֽים); {{v|Exodus 8:1|8:1}} (א[ס] has אֶת־הַֽצֲפַרְדְּעִ֖ים); {{v|Exodus 8:3|8:3}} (א[ס] has אֶת־הַֽצֲפַרְדְּעִ֖ים); {{v|Exodus 8:4|8:4}} (א[ס] has הַֽצֲפַרְדְּעִ֔ים); {{v|Exodus 8:5|8:5}} (א[ס],ל have הַֽצֲפַרְדְּעִ֔ים); {{v|Exodus 8:7|8:7}} (א[ס] has הַֽצֲפַרְדְּעִ֗ים); {{v|Exodus 8:8|8:8}} (א[ס] has הַֽצֲפַרְדְּעִ֖ים); {{v|Exodus 8:9|8:9}} (א[ס] has הַֽצֲפַרְדְּעִ֔ים); {{v|Exodus 8:11|8:11}} (א[ס] has הָֽרֲוָחָ֔ה); {{v|Exodus 15:10|15:10}} (ל has צָֽלֲלוּ֙); {{v|Exodus 23:29|23:29}} (א[ס] has אֲגָרֲשֶׁ֛נּוּ); {{v|Exodus 23:30|23:30}} (א[ס] has אֲגָרֲשֶׁ֖נּוּ).
 
-'''[[מקרא על פי המסורה/תורה#ספר ויקרא|The book of Leviticus]]''' (4 items): {{v|Leviticus 6:11|6:11}} (ל=יֹֽאכֲלֶ֔נָּה); {{v|Leviticus 6:19|6:19}} (ל=יֹאכֲלֶ֑נָּה); {{v|Leviticus 9:23|9:23}} (ל=וַֽיְבָרֲכ֖וּ); {{v|Leviticus 10:10|10:10}} (ל=וּֽלֲהַבְדִּ֔יל).
+'''[[מקרא על פי המסורה/תורה#ספר ויקרא|The book of Leviticus]]''' (4 items): {{v|Leviticus 6:11|6:11}} (ל has יֹֽאכֲלֶ֔נָּה); {{v|Leviticus 6:19|6:19}} (ל has יֹאכֲלֶ֑נָּה); {{v|Leviticus 9:23|9:23}} (ל has וַֽיְבָרֲכ֖וּ); {{v|Leviticus 10:10|10:10}} (ל has וּֽלֲהַבְדִּ֔יל).
 
-'''[[מקרא על פי המסורה/תורה#ספר במדבר|The book of Numbers]]''' (19 items): {{v|Numbers 3:27|3:27}} (א[ס]=הַקֳּהָתִֽי [{{u|$xataf_qamats}}]); {{v|Numbers 4:7|4:7}} (א[ס]=אֶת־הַקֳּעָרֹ֤ת [{{u|$xataf_qamats}}]); {{v|Numbers 5:18|5:18}} (ל=הַמְאָֽרֲרִֽים); {{v|Numbers 5:19|5:19}} (ל=הַֽמְאָרֲרִ֖ים); {{v|Numbers 5:24|5:24}} (ל=הַמְאָֽרֲרִ֑ים [1]); {{v|Numbers 5:24|5:24}} (ל=הַֽמְאָרֲרִ֖ים [2]); {{v|Numbers 5:27|5:27}} (ל=הַמְאָֽרֲרִים֙); {{v|Numbers 5:28|5:28}} (ב,ו=וְנִזְרֳעָ֥ה [{{u|$xataf_qamats}}]); {{v|Numbers 6:23|6:23}} (ל=תְבָרֲכ֖וּ); {{v|Numbers 6:27|6:27}} (ל=אֲבָרֲכֵֽם); {{v|Numbers 16:32|16:32}} (ל=כׇּל־הָרֲכֽוּשׁ); {{v|Numbers 18:10|18:10}} (ל=תֹּאכֲלֶ֑נּוּ); {{v|Numbers 18:13|18:13}} (ל=יֹאכֲלֶֽנּוּ); {{v|Numbers 23:18|23:18}} (ל=וּֽשֲׁמָ֔ע); {{v|Numbers 23:25|23:25}} (ל=תְבָרֲכֶֽנּוּ); {{v|Numbers 24:9|24:9}} (ל=מְבָרֲכֶ֣יךָ); {{v|Numbers 25:18|25:18}} (א[ס]=כִּ֣י צֹרֲרִ֥ים); {{v|Numbers 32:35|32:35}} (ל=וְיָגְבֳּהָֽה [{{u|$xataf_qamats}}]); {{v|Numbers 33:55|33:55}} (ל=וְצָרֲר֣וּ).
+'''[[מקרא על פי המסורה/תורה#ספר במדבר|The book of Numbers]]''' (19 items): {{v|Numbers 3:27|3:27}} (א[ס] has הַקֳּהָתִֽי [with a {{u|$xataf_qamats}}]); {{v|Numbers 4:7|4:7}} (א[ס] has אֶת־הַקֳּעָרֹ֤ת [with a {{u|$xataf_qamats}}]); {{v|Numbers 5:18|5:18}} (ל has הַמְאָֽרֲרִֽים); {{v|Numbers 5:19|5:19}} (ל has הַֽמְאָרֲרִ֖ים); {{v|Numbers 5:24|5:24}} (ל has הַמְאָֽרֲרִ֑ים [1]); {{v|Numbers 5:24|5:24}} (ל has הַֽמְאָרֲרִ֖ים [2]); {{v|Numbers 5:27|5:27}} (ל has הַמְאָֽרֲרִים֙); {{v|Numbers 5:28|5:28}} (ב,ו have וְנִזְרֳעָ֥ה [with a {{u|$xataf_qamats}}]); {{v|Numbers 6:23|6:23}} (ל has תְבָרֲכ֖וּ); {{v|Numbers 6:27|6:27}} (ל has אֲבָרֲכֵֽם); {{v|Numbers 16:32|16:32}} (ל has כׇּל־הָרֲכֽוּשׁ); {{v|Numbers 18:10|18:10}} (ל has תֹּאכֲלֶ֑נּוּ); {{v|Numbers 18:13|18:13}} (ל has יֹאכֲלֶֽנּוּ); {{v|Numbers 23:18|23:18}} (ל has וּֽשֲׁמָ֔ע); {{v|Numbers 23:25|23:25}} (ל has תְבָרֲכֶֽנּוּ); {{v|Numbers 24:9|24:9}} (ל has מְבָרֲכֶ֣יךָ); {{v|Numbers 25:18|25:18}} (א[ס] has כִּ֣י צֹרֲרִ֥ים); {{v|Numbers 32:35|32:35}} (ל has וְיָגְבֳּהָֽה [with a {{u|$xataf_qamats}}]); {{v|Numbers 33:55|33:55}} (ל has וְצָרֲר֣וּ).
 
-'''[[מקרא על פי המסורה/תורה#ספר דברים|The book of Deuteronomy]]''' (12 items): {{v|Deuteronomy 5:23|5:23}} (ל=וּֽשֲׁמָ֔ע); {{v|Deuteronomy 8:2|8:2}} (ל=הֹלִֽיכֲךָ֜); {{v|Deuteronomy 8:15|8:15}} (ל=הַמּוֹלִ֨יכֲךָ֜); {{v|Deuteronomy 15:20|15:20}} (ל=תֹאכֲלֶ֙נּוּ֙); {{v|Deuteronomy 15:22|15:22}} (ל=תֹּאכֲלֶ֑נּוּ); {{v|Deuteronomy 24:13|24:13}} (ל=וּבֵֽרֲכֶ֑ךָּ); {{v|Deuteronomy 28:39|28:39}} (א=תֹאכֲלֶ֖נּוּ); {{v|Deuteronomy 29:7|29:7}} (א=הַֽמֲנַשִּֽׁי); {{v|Deuteronomy 32:10|32:10}} (א=יְסֹבֲבֶ֙נְהוּ֙ יְב֣וֹנֲנֵ֔הוּ); {{v|Deuteronomy 32:18|32:18}} (א=מְחֹלֲלֶֽךָ); {{v|Deuteronomy 32:36|32:36}} (א=כִּֽי־אָ֣זֲלַת).
+'''[[מקרא על פי המסורה/תורה#ספר דברים|The book of Deuteronomy]]''' (12 items): {{v|Deuteronomy 5:23|5:23}} (ל has וּֽשֲׁמָ֔ע); {{v|Deuteronomy 8:2|8:2}} (ל has הֹלִֽיכֲךָ֜); {{v|Deuteronomy 8:15|8:15}} (ל has הַמּוֹלִ֨יכֲךָ֜); {{v|Deuteronomy 15:20|15:20}} (ל has תֹאכֲלֶ֙נּוּ֙); {{v|Deuteronomy 15:22|15:22}} (ל has תֹּאכֲלֶ֑נּוּ); {{v|Deuteronomy 24:13|24:13}} (ל has וּבֵֽרֲכֶ֑ךָּ); {{v|Deuteronomy 28:39|28:39}} (א has תֹאכֲלֶ֖נּוּ); {{v|Deuteronomy 29:7|29:7}} (א has הַֽמֲנַשִּֽׁי); {{v|Deuteronomy 32:10|32:10}} (א has יְסֹבֲבֶ֙נְהוּ֙ יְב֣וֹנֲנֵ֔הוּ); {{v|Deuteronomy 32:18|32:18}} (א has מְחֹלֲלֶֽךָ); {{v|Deuteronomy 32:36|32:36}} (א has כִּֽי־אָ֣זֲלַת).
 
 ==The readers’ tradition in the Torah: the marking of the $gaya (the $meteg)==
 {{follows|id=gaya|revision=3108344|date=2026-12-14}}
@@ -1174,7 +1174,7 @@ The following is a list of '''$xataf vowels in non-guttural letters in the Torah
 ===Basic definitions and Breuer’s method===
 {{follows|id=breuers-method|revision=3108344|date=2026-12-14}}
 
-The $gaya (הַגַּעְיָה, also called “{{h|מאריך}}” or “{{h|מעמיד}}” or “$meteg”), a small vertical line under the letter, usually written to the left of the points, is the only mark that cannot be reconstructed with almost absolute certainty in every place in the parts missing from the Aleppo Codex. This difficulty concerns mainly the light $gaya,<ref>The situation is different with other kinds of $gaya marks, such as the heavy $gaya marks in closed syllables, for which there are clear rules of the Masorah, and whose marking in the Tiberian manuscripts is almost identical. On the marking of the $gaya in כתי"ל Yeivin summed up: “In its $gaya marks it resembles '''א''' almost completely in all the kinds of the heavy $gaya and in the $shewa $gaya, and for the most part also in the $gaya for correct pronunciation, but it marks the various kinds of the light $gaya more often than '''א''' does” (56.3, p. 358).</ref> which according to the rules is marked in an open syllable, with a long or a short vowel, that is not adjacent to the accent.<ref>See Yeivin, 15.1, p. 138; Cohen, introductory chapters in the Kings volume, note 7.</ref>
+The $gaya (with its points, הַגַּעְיָה; also called “{{h|מאריך}}” or “{{h|מעמיד}}” or “$meteg”), a small vertical line under the letter, usually written to the left of the points, is the only mark that cannot be reconstructed with almost absolute certainty in every place in the parts missing from the Aleppo Codex. This difficulty concerns mainly the light $gaya,<ref>The situation is different with other kinds of $gaya marks, such as the heavy $gaya marks in closed syllables, for which there are clear rules of the Masorah, and whose marking in the Tiberian manuscripts is almost identical. On the marking of the $gaya in כתי"ל Yeivin summed up: “In its $gaya marks it resembles '''א''' almost completely in all the kinds of the heavy $gaya and in the $gaya with a $shewa, and for the most part also in the $gaya for correct pronunciation, but it marks the various kinds of the light $gaya more often than '''א''' does” (56.3, p. 358).</ref> which according to the rules is marked in an open syllable, with a long or a short vowel, that is not adjacent to the accent.<ref>See Yeivin, 15.1, p. 138; Cohen, introductory chapters in the Kings volume, note 7.</ref>
 
 According to Rabbi Breuer’s method, the $gaya comes “to indicate a secondary stress ({{h|נחץ משני}}) in addition to the main stress. {{h|נחץ}} is a stress that is not rendered by melody, as distinct from the stress marked by the accents, which is rendered by melody... The Torah reader must stress this syllable with a secondary stress, and the main stress in the word is on the accented syllable.”<ref>From the “Instructions for the Reader” at the beginning of the Ḥorev $tiqqun_qorim according to Breuer’s method, p. 17; the words are based on what Breuer wrote in '''''Taʿamei ha-Miqra''''', p. 173.</ref> Israel Yeivin, however, proposed a broader and richer description of the function of the $gaya marks as a whole, and emphasized their place in the melodic system of the accents:
 
@@ -1299,15 +1299,15 @@ To sum up, it seems that Rabbi Breuer’s decision on the matter of the $gaya ma
 
 '''A list of the exceptions:''' Below is a list of the places in the Torah where we did '''not''' accept the text of the $gaya marks in כתי"ל. For further information on each item, including information on the text in further Tiberian manuscripts, see the documentation of the text (on the editing pages of the chapters).<ref>Information on unusual $gaya marks in כתי"ל in the Prophets and Writings, in the places missing from the Aleppo Codex, is included in [[ויקיטקסט:מבוא למקרא על פי המסורה/פרק ד#מסורת הקוראים בנ"ך: נוסח הניקוד והטעמים בכתי"ל|the list of the unusual places in the points and accents of כתי"ל]].</ref>
 
-'''[[מקרא על פי המסורה/תורה#ספר בראשית|The book of Genesis]]''' (38 items): {{v|Genesis 2:7|2:7}} (ל=וַֽיְהִ֥י); {{v|Genesis 5:3|5:3}} (ל=וַֽיְחִ֣י); {{v|Genesis 5:9|5:9}} (ל=וַֽיְחִ֥י); {{v|Genesis 5:10|5:10}} (ל=וַֽיְחִ֣י); {{v|Genesis 5:12|5:12}} (ל=וַֽיְחִ֥י); {{v|Genesis 5:15|5:15}} (ל=וַֽיְחִ֣י); {{v|Genesis 5:16|5:16}} (ל=וַֽיְחִ֣י); {{v|Genesis 5:26|5:26}} (ל=וַֽיְחִ֣י); {{v|Genesis 6:16|6:16}} (ל?=תַּֽעֲשֶׂ֣ה); {{v|Genesis 7:10|7:10}} (ל=וַֽיְהִ֖י); {{v|Genesis 7:11|7:11}} (ל=כׇּֽל־מַעְיְנֹת֙); {{v|Genesis 7:12|7:12}} (ל=וַֽיְהִ֥י); {{v|Genesis 8:6|8:6}} (ל=וַֽיְהִ֕י); {{v|Genesis 8:13|8:13}} (ל=וַֽ֠יְהִי); {{v|Genesis 10:19|10:19}} (ל=וַֽיְהִ֞י); {{v|Genesis 10:30|10:30}} (ל=וַֽיְהִ֥י); {{v|Genesis 11:1|11:1}} (ל=וַֽיְהִ֥י); {{v|Genesis 11:2|11:2}} (ל=וַֽיְהִ֖י); {{v|Genesis 11:13|11:13}} (ל=וַֽיְחִ֣י); {{v|Genesis 18:15|18:15}} (ל=וַיֹּ֥אמֶר ׀ לֹ֖א); {{v|Genesis 19:13|19:13}} (ל=כִּֽי־גָֽדְלָ֤ה); {{v|Genesis 25:31|25:31}} (ל=אֶת־בְּכֹֽרָתְךָ֖); {{v|Genesis 27:1|27:1}} (ל=וַיְהִי֙); {{v|Genesis 31:43|31:43}} (ל=מָֽה־אֶֽעֱשֶׂ֤ה); {{v|Genesis 31:52|31:52}} (ל?=לֹֽא־אֶֽעֱבֹ֤ר); {{v|Genesis 32:26|32:26}} (ל=בְּהֵֽאָבְק֖וֹ); {{v|Genesis 35:3|35:3}} (ל=וַיְהִי֙); {{v|Genesis 36:18|36:18}} (ל=אָֽהֳלִיבָמָ֛ה [2]); {{v|Genesis 37:23|37:23}} (ל=וַֽיְהִ֕י); {{v|Genesis 38:18|38:18}} (ל=הָֽעֵרָבוֹן֮); {{v|Genesis 38:24|38:24}} (ל=לֵֽאמֹר֙); {{v|Genesis 39:11|39:11}} (ל=וַיְהִי֙); {{v|Genesis 39:13|39:13}} (ל=וַיְהִי֙); {{v|Genesis 43:21|43:21}} (ל=וַֽיְהִ֞י); {{v|Genesis 44:24|44:24}} (ל=וַיְהִי֙); {{v|Genesis 45:14|45:14}} (ל?=בִנְיָמִֽן־אָחִ֖יו); {{v|Genesis 46:19|46:19}} (ל?=יַֽעֲקֹ֔ב); {{v|Genesis 49:18|49:18}} (ל=לִֽישׁוּעָתְךָ֖).
+'''[[מקרא על פי המסורה/תורה#ספר בראשית|The book of Genesis]]''' (38 items): {{v|Genesis 2:7|2:7}} (ל has וַֽיְהִ֥י); {{v|Genesis 5:3|5:3}} (ל has וַֽיְחִ֣י); {{v|Genesis 5:9|5:9}} (ל has וַֽיְחִ֥י); {{v|Genesis 5:10|5:10}} (ל has וַֽיְחִ֣י); {{v|Genesis 5:12|5:12}} (ל has וַֽיְחִ֥י); {{v|Genesis 5:15|5:15}} (ל has וַֽיְחִ֣י); {{v|Genesis 5:16|5:16}} (ל has וַֽיְחִ֣י); {{v|Genesis 5:26|5:26}} (ל has וַֽיְחִ֣י); {{v|Genesis 6:16|6:16}} (ל? has תַּֽעֲשֶׂ֣ה); {{v|Genesis 7:10|7:10}} (ל has וַֽיְהִ֖י); {{v|Genesis 7:11|7:11}} (ל has כׇּֽל־מַעְיְנֹת֙); {{v|Genesis 7:12|7:12}} (ל has וַֽיְהִ֥י); {{v|Genesis 8:6|8:6}} (ל has וַֽיְהִ֕י); {{v|Genesis 8:13|8:13}} (ל has וַֽ֠יְהִי); {{v|Genesis 10:19|10:19}} (ל has וַֽיְהִ֞י); {{v|Genesis 10:30|10:30}} (ל has וַֽיְהִ֥י); {{v|Genesis 11:1|11:1}} (ל has וַֽיְהִ֥י); {{v|Genesis 11:2|11:2}} (ל has וַֽיְהִ֖י); {{v|Genesis 11:13|11:13}} (ל has וַֽיְחִ֣י); {{v|Genesis 18:15|18:15}} (ל has וַיֹּ֥אמֶר ׀ לֹ֖א); {{v|Genesis 19:13|19:13}} (ל has כִּֽי־גָֽדְלָ֤ה); {{v|Genesis 25:31|25:31}} (ל has אֶת־בְּכֹֽרָתְךָ֖); {{v|Genesis 27:1|27:1}} (ל has וַיְהִי֙); {{v|Genesis 31:43|31:43}} (ל has מָֽה־אֶֽעֱשֶׂ֤ה); {{v|Genesis 31:52|31:52}} (ל? has לֹֽא־אֶֽעֱבֹ֤ר); {{v|Genesis 32:26|32:26}} (ל has בְּהֵֽאָבְק֖וֹ); {{v|Genesis 35:3|35:3}} (ל has וַיְהִי֙); {{v|Genesis 36:18|36:18}} (ל has אָֽהֳלִיבָמָ֛ה [2]); {{v|Genesis 37:23|37:23}} (ל has וַֽיְהִ֕י); {{v|Genesis 38:18|38:18}} (ל has הָֽעֵרָבוֹן֮); {{v|Genesis 38:24|38:24}} (ל has לֵֽאמֹר֙); {{v|Genesis 39:11|39:11}} (ל has וַיְהִי֙); {{v|Genesis 39:13|39:13}} (ל has וַיְהִי֙); {{v|Genesis 43:21|43:21}} (ל has וַֽיְהִ֞י); {{v|Genesis 44:24|44:24}} (ל has וַיְהִי֙); {{v|Genesis 45:14|45:14}} (ל? has בִנְיָמִֽן־אָחִ֖יו); {{v|Genesis 46:19|46:19}} (ל? has יַֽעֲקֹ֔ב); {{v|Genesis 49:18|49:18}} (ל has לִֽישׁוּעָתְךָ֖).
 
-'''[[מקרא על פי המסורה/תורה#ספר שמות|The book of Exodus]]''' (14 items): {{v|Exodus 1:21|1:21}} (ל=כִּֽי־יָֽרְא֥וּ); {{v|Exodus 5:4|5:4}} (ל=מִמַּֽעֲשָׂ֑יו); {{v|Exodus 7:13|7:13}} (ל=וַיֶּחֱזַק֙); {{v|Exodus 8:21|8:21}} (ל=לֵֽאלֹהֵיכֶ֖ם); {{v|Exodus 9:35|9:35}} (ל=וַֽיֶּחֱזַק֙); {{v|Exodus 13:5|13:5}} (ל=כִֽי־יְבִֽיאֲךָ֣); {{v|Exodus 13:11|13:11}} (ל=כִּֽי־יְבִֽאֲךָ֤); {{v|Exodus 15:26|15:26}} (ל=כָּֽל־הַמַּֽחֲלָ֞ה); {{v|Exodus 20:3|20:3}} (ל=תַֽעֲשֶׂ֨ה־לְךָ֥֣); {{v|Exodus 21:14|21:14}} (ל?=וְכִי־יָזִ֥ד); {{v|Exodus 24:11|24:11}} (ל=וַֽיֶּחֱזוּ֙); {{v|Exodus 30:10|30:10}} (ל=קֹֽדֶשׁ־קָֽדָשִׁ֥ים); {{v|Exodus 32:30|32:30}} (ל=וַיְהִי֙); {{v|Exodus 36:13|36:13}} (ל=וַֽיְהִ֥י).
+'''[[מקרא על פי המסורה/תורה#ספר שמות|The book of Exodus]]''' (14 items): {{v|Exodus 1:21|1:21}} (ל has כִּֽי־יָֽרְא֥וּ); {{v|Exodus 5:4|5:4}} (ל has מִמַּֽעֲשָׂ֑יו); {{v|Exodus 7:13|7:13}} (ל has וַיֶּחֱזַק֙); {{v|Exodus 8:21|8:21}} (ל has לֵֽאלֹהֵיכֶ֖ם); {{v|Exodus 9:35|9:35}} (ל has וַֽיֶּחֱזַק֙); {{v|Exodus 13:5|13:5}} (ל has כִֽי־יְבִֽיאֲךָ֣); {{v|Exodus 13:11|13:11}} (ל has כִּֽי־יְבִֽאֲךָ֤); {{v|Exodus 15:26|15:26}} (ל has כָּֽל־הַמַּֽחֲלָ֞ה); {{v|Exodus 20:3|20:3}} (ל has תַֽעֲשֶׂ֨ה־לְךָ֥֣); {{v|Exodus 21:14|21:14}} (ל? has וְכִי־יָזִ֥ד); {{v|Exodus 24:11|24:11}} (ל has וַֽיֶּחֱזוּ֙); {{v|Exodus 30:10|30:10}} (ל has קֹֽדֶשׁ־קָֽדָשִׁ֥ים); {{v|Exodus 32:30|32:30}} (ל has וַיְהִי֙); {{v|Exodus 36:13|36:13}} (ל has וַֽיְהִ֥י).
 
-'''[[מקרא על פי המסורה/תורה#ספר ויקרא|The book of Leviticus]]''' (10 items): {{v|Leviticus 1:5|1:5}} (ל=הַֽכֹּֽהֲנִים֙); {{v|Leviticus 3:17|3:17}} (ל=מֽוֹשְׁבֹתֵיכֶ֑ם); {{v|Leviticus 8:11|8:11}} (ל=עַֽל־הַמִּזְבֵּ֖חַ); {{v|Leviticus 9:1|9:1}} (ל=וַיְהִי֙); {{v|Leviticus 20:27|20:27}} (ל?=כִּֽי־יִהְיֶ֨ה); {{v|Leviticus 23:3|23:3}} (ל=מֽוֹשְׁבֹתֵיכֶֽם); {{v|Leviticus 23:31|23:31}} (ל=מֹֽשְׁבֹֽתֵיכֶֽם); {{v|Leviticus 23:44|23:44}} (ל=אֶת־מֹעֲדֵ֖י); {{v|Leviticus 25:28|25:28}} (ל=לֹֽא־מָֽצְאָ֜ה); {{v|Leviticus 27:28|27:28}} (ל=קֹֽדֶשׁ־קׇֽדָשִׁ֥ים).
+'''[[מקרא על פי המסורה/תורה#ספר ויקרא|The book of Leviticus]]''' (10 items): {{v|Leviticus 1:5|1:5}} (ל has הַֽכֹּֽהֲנִים֙); {{v|Leviticus 3:17|3:17}} (ל has מֽוֹשְׁבֹתֵיכֶ֑ם); {{v|Leviticus 8:11|8:11}} (ל has עַֽל־הַמִּזְבֵּ֖חַ); {{v|Leviticus 9:1|9:1}} (ל has וַיְהִי֙); {{v|Leviticus 20:27|20:27}} (ל? has כִּֽי־יִהְיֶ֨ה); {{v|Leviticus 23:3|23:3}} (ל has מֽוֹשְׁבֹתֵיכֶֽם); {{v|Leviticus 23:31|23:31}} (ל has מֹֽשְׁבֹֽתֵיכֶֽם); {{v|Leviticus 23:44|23:44}} (ל has אֶת־מֹעֲדֵ֖י); {{v|Leviticus 25:28|25:28}} (ל has לֹֽא־מָֽצְאָ֜ה); {{v|Leviticus 27:28|27:28}} (ל has קֹֽדֶשׁ־קׇֽדָשִׁ֥ים).
 
-'''[[מקרא על פי המסורה/תורה#ספר במדבר|The book of Numbers]]''' (19 items): {{v|Numbers 3:6|3:6}} (ל=וְהַֽעֲמַדְתָּ֣ or וְֽהַעֲמַדְתָּ֣);<ref>There is a $gaya in כתי"ל, but it is not clear whether it belongs to the letter ו or to the letter ה, and we omitted it according to the overwhelming majority of the manuscripts close to the Aleppo Codex.</ref> {{v|Numbers 3:27|3:27}} (ל=הָֽעָזִּיאֵלִ֑י); {{v|Numbers 4:32|4:32}} (ל=וִֽיתֵדֹתָם֙); {{v|Numbers 5:21|5:21}} (ל=אֶֽת־הָֽאִשָּׁה֮); {{v|Numbers 10:8|10:8}} (ל=בַּֽחֲצֹצְר֑וֹת); {{v|Numbers 11:24|11:24}} (ל=וַֽיַּעֲמֵ֥ד); {{v|Numbers 14:25|14:25}} (ל=וְהָֽעֲמָלֵקִ֥י וְהַֽכְּנַעֲנִ֖י); {{v|Numbers 14:38|14:38}} (ל=הַֽהֹלְכִ֖ים); {{v|Numbers 15:14|15:14}} (ל=אֲשֶֽׁר־בְּתֽוֹכְכֶם֙); {{v|Numbers 15:40|15:40}} (ל=לֵֽאלֹהֵיכֶֽם); {{v|Numbers 16:18|16:18}} (ל?=וַֽיַּעַמְד֗וּ); {{v|Numbers 16:31|16:31}} (ל=וַיְהִי֙); {{v|Numbers 17:21|17:21}} (ל=כָּֽל־נְשִֽׂיאֵיהֶ֡ם); {{v|Numbers 18:2|18:2}} (ל=וִֽישָׁרְת֑וּךָ); {{v|Numbers 25:2|25:2}} (ל=לֵֽאלֹהֵיהֶֽן); {{v|Numbers 26:31|26:31}} (ל=הָֽאַשְׂרִֽאֵלִ֑י); {{v|Numbers 31:32|31:32}} (ל=וַיְהִי֙); {{v|Numbers 33:3|33:3}} (ל?=הָֽרִאשׁ֔וֹן); {{v|Numbers 35:33|35:33}} (ל?=וְלֹא־תַחֲנִ֣יפוּ).
+'''[[מקרא על פי המסורה/תורה#ספר במדבר|The book of Numbers]]''' (19 items): {{v|Numbers 3:6|3:6}} (ל has וְהַֽעֲמַדְתָּ֣ or וְֽהַעֲמַדְתָּ֣);<ref>There is a $gaya in כתי"ל, but it is not clear whether it belongs to the letter ו or to the letter ה, and we omitted it according to the overwhelming majority of the manuscripts close to the Aleppo Codex.</ref> {{v|Numbers 3:27|3:27}} (ל has הָֽעָזִּיאֵלִ֑י); {{v|Numbers 4:32|4:32}} (ל has וִֽיתֵדֹתָם֙); {{v|Numbers 5:21|5:21}} (ל has אֶֽת־הָֽאִשָּׁה֮); {{v|Numbers 10:8|10:8}} (ל has בַּֽחֲצֹצְר֑וֹת); {{v|Numbers 11:24|11:24}} (ל has וַֽיַּעֲמֵ֥ד); {{v|Numbers 14:25|14:25}} (ל has וְהָֽעֲמָלֵקִ֥י וְהַֽכְּנַעֲנִ֖י); {{v|Numbers 14:38|14:38}} (ל has הַֽהֹלְכִ֖ים); {{v|Numbers 15:14|15:14}} (ל has אֲשֶֽׁר־בְּתֽוֹכְכֶם֙); {{v|Numbers 15:40|15:40}} (ל has לֵֽאלֹהֵיכֶֽם); {{v|Numbers 16:18|16:18}} (ל? has וַֽיַּעַמְד֗וּ); {{v|Numbers 16:31|16:31}} (ל has וַיְהִי֙); {{v|Numbers 17:21|17:21}} (ל has כָּֽל־נְשִֽׂיאֵיהֶ֡ם); {{v|Numbers 18:2|18:2}} (ל has וִֽישָׁרְת֑וּךָ); {{v|Numbers 25:2|25:2}} (ל has לֵֽאלֹהֵיהֶֽן); {{v|Numbers 26:31|26:31}} (ל has הָֽאַשְׂרִֽאֵלִ֑י); {{v|Numbers 31:32|31:32}} (ל has וַיְהִי֙); {{v|Numbers 33:3|33:3}} (ל? has הָֽרִאשׁ֔וֹן); {{v|Numbers 35:33|35:33}} (ל? has וְלֹא־תַחֲנִ֣יפוּ).
 
-'''[[מקרא על פי המסורה/תורה#ספר דברים|The book of Deuteronomy]]''' (18 items): {{v|Deuteronomy 1:3|1:3}} (ל=וַיְהִי֙); {{v|Deuteronomy 1:29|1:29}} (ל=לֹא־תַֽעַרְצ֥וּן וְֽלֹא־תִֽירְא֖וּן); {{v|Deuteronomy 1:33|1:33}} (ל=לַֽחֲנֹֽתְכֶ֑ם); {{v|Deuteronomy 7:8|7:8}} (ל=מֵֽאַהֲבַ֨ת); {{v|Deuteronomy 7:13|7:13}} (ל=וְתִֽירֹשְׁךָ֣); {{v|Deuteronomy 8:3|8:3}} (ל=וַיַּֽאֲכִֽלְךָ֤); {{v|Deuteronomy 8:16|8:16}} (ל=הַמַּֽאֲכִ֨לְךָ֥); {{v|Deuteronomy 11:14|11:14}} (ל=וְתִֽירֹשְׁךָ֖); {{v|Deuteronomy 11:24|11:24}} (ל=הָֽאַחֲר֔וֹן); {{v|Deuteronomy 11:25|11:25}} (ל=וּמֽוֹרַאֲכֶ֜ם); {{v|Deuteronomy 12:17|12:17}} (ל=וְתִֽירֹשְׁךָ֣); {{v|Deuteronomy 12:20|12:20}} (ל=אֶֽת־גְּבֽוּלְךָ֮); {{v|Deuteronomy 12:30|12:30}} (ל=לֵֽאלֹהֵיהֶ֜ם); {{v|Deuteronomy 12:31|12:31}} (ל=לֵֽאלֹהֵיהֶֽם); {{v|Deuteronomy 14:23|14:23}} (ל=תִּֽירֹשְׁךָ֣); {{v|Deuteronomy 18:4|18:4}} (ל=תִּֽירֹשְׁךָ֣); {{v|Deuteronomy 20:18|20:18}} (ל=לֵֽאלֹהֵיהֶ֑ם); {{v|Deuteronomy 28:11}} (ל?=וְהוֹתִֽרְךָ֤).
+'''[[מקרא על פי המסורה/תורה#ספר דברים|The book of Deuteronomy]]''' (18 items): {{v|Deuteronomy 1:3|1:3}} (ל has וַיְהִי֙); {{v|Deuteronomy 1:29|1:29}} (ל has לֹא־תַֽעַרְצ֥וּן וְֽלֹא־תִֽירְא֖וּן); {{v|Deuteronomy 1:33|1:33}} (ל has לַֽחֲנֹֽתְכֶ֑ם); {{v|Deuteronomy 7:8|7:8}} (ל has מֵֽאַהֲבַ֨ת); {{v|Deuteronomy 7:13|7:13}} (ל has וְתִֽירֹשְׁךָ֣); {{v|Deuteronomy 8:3|8:3}} (ל has וַיַּֽאֲכִֽלְךָ֤); {{v|Deuteronomy 8:16|8:16}} (ל has הַמַּֽאֲכִ֨לְךָ֥); {{v|Deuteronomy 11:14|11:14}} (ל has וְתִֽירֹשְׁךָ֖); {{v|Deuteronomy 11:24|11:24}} (ל has הָֽאַחֲר֔וֹן); {{v|Deuteronomy 11:25|11:25}} (ל has וּמֽוֹרַאֲכֶ֜ם); {{v|Deuteronomy 12:17|12:17}} (ל has וְתִֽירֹשְׁךָ֣); {{v|Deuteronomy 12:20|12:20}} (ל has אֶֽת־גְּבֽוּלְךָ֮); {{v|Deuteronomy 12:30|12:30}} (ל has לֵֽאלֹהֵיהֶ֜ם); {{v|Deuteronomy 12:31|12:31}} (ל has לֵֽאלֹהֵיהֶֽם); {{v|Deuteronomy 14:23|14:23}} (ל has תִּֽירֹשְׁךָ֣); {{v|Deuteronomy 18:4|18:4}} (ל has תִּֽירֹשְׁךָ֣); {{v|Deuteronomy 20:18|20:18}} (ל has לֵֽאלֹהֵיהֶ֑ם); {{v|Deuteronomy 28:11}} (ל? has וְהוֹתִֽרְךָ֤).
 
 Despite all the exceptions (98 items in the list), we kept the text of the $gaya marks of כתי"ל in the overwhelming majority of the Torah and in the other places missing from the Aleppo Codex, and we did not try to bring it closer to the text of the $gaya marks that was in the Aleppo Codex (by a full reconstruction according to all the tendencies of the Aleppo Codex in writing $gaya marks). There are two practical reasons for our decision to give only the $gaya marks recorded in the manuscripts (apart from the unusual places):
 #Reconstructing the $gaya marks and/or adding them in every word in the Bible fit for them requires a great deal of work, and this is at present beyond our means, given the project’s contributors. But it will always be possible to upgrade our edition in the future in one of these ways, or to carry them out in derivative editions.
@@ -1327,7 +1327,7 @@ When this section on the subject of the $gaya marks was being written, Rabbi Bre
 
 In addition, Breuer wrote that his method reflects a fixed element in the marking of the $gaya in printed editions, and we had noted exactly the same fact. In Breuer’s words: “All the editions of the Bible accepted in Israel for more than a hundred years (at least) have the custom of marking a light $gaya in every word fit for it by its structure—without any regard for its accent—and every veteran reader who is expert in his reading takes care to stress the words of the Bible according to this text.”<ref>P. 286.</ref> He also remarked: “Cohen explains at length from where this custom reached our editions. His words on this matter are very interesting and instructive, but they do not contradict my words, for I too admit that this method—taken as a whole—is contrary to the method of Ben Asher. The question of how it was accepted in our editions makes no difference to this discussion.”<ref>Ibid.</ref>
 
-In a note at the end of the discussion of the $gaya marks in his article, Breuer also addressed the question of their musical function: “In my book on the accents I wrote that the $gaya indicates a secondary stress that is not rendered by melody. Cohen claims that this definition applies only to the method of my edition, in which the light $gaya does not depend on melody at all. But it seems to me that this is a mistake, for in my edition too there are many $gaya marks that do depend on melody—heavy $gaya marks and $shewa $gaya marks—and even so I wrote this definition, since it seemed to me that the dependence of the $gaya on melody does not yet prove that it is also rendered by melody; for it may be that only a certain melody requires a secondary stress before it. It may also be that the melody of the accent always begins already at the secondary stress of the $gaya—even in a case where, in everyone’s opinion, the $gaya does not depend on the accent, like the $gaya of וְיִֽצְק֥וּ. Accordingly, the definition of the $gaya must be changed a little: it indicates a secondary stress and not a melody.”<ref>Note 12, pp. 288–289.</ref> However, the words of Yeivin and Cohen on this matter seem more likely.
+In a note at the end of the discussion of the $gaya marks in his article, Breuer also addressed the question of their musical function: “In my book on the accents I wrote that the $gaya indicates a secondary stress that is not rendered by melody. Cohen claims that this definition applies only to the method of my edition, in which the light $gaya does not depend on melody at all. But it seems to me that this is a mistake, for in my edition too there are many $gaya marks that do depend on melody—heavy $gaya marks and $gaya marks with a $shewa—and even so I wrote this definition, since it seemed to me that the dependence of the $gaya on melody does not yet prove that it is also rendered by melody; for it may be that only a certain melody requires a secondary stress before it. It may also be that the melody of the accent always begins already at the secondary stress of the $gaya—even in a case where, in everyone’s opinion, the $gaya does not depend on the accent, like the $gaya of וְיִֽצְק֥וּ. Accordingly, the definition of the $gaya must be changed a little: it indicates a secondary stress and not a melody.”<ref>Note 12, pp. 288–289.</ref> However, the words of Yeivin and Cohen on this matter seem more likely.
 
 On the marking of the $gaya by Samuel ben Jacob, the $naqdan of כתי"ל, Cohen wrote that taken as a whole it faithfully reflects the custom of the Tiberian manuscripts and is very similar to the Aleppo Codex. Breuer, by contrast, stressed the $gaya marks in כתי"ל that at times depart from the rules completely: “Ben Asher would vary the pointing only in those matters in which he had no tradition at all and which the rules of grammar had not firmly fixed, whereas Samuel ben Jacob changed his method in matters in which the laws of accentuation and the tradition of recitation had fixed a binding text, from which no $naqdan is permitted to deviate”.<ref>Ibid., p. 288.</ref> In fact, according to Breuer there are only about 10 exceptions in the Aleppo Codex in the whole Bible ($gaya marks not according to the rules), whereas in כתי"ל there are about 45 in the Torah alone (!).<ref>Breuer recorded them ibid., p. 287. First he gave 5 internal contradictions in כתי"ל, in which $gaya marks were written properly in a certain word, and in another place $gaya marks were written improperly in the same word (Genesis 36:18 [“{{h|אהליבמה}}” twice in the same verse]; Leviticus 3:17 and 23:3 and 23:31 as against 23:14 [“{{h|משבתיכם}}”]; Numbers 10:8 as against 10:10 [{{h|בחצצרות}}/{{h|בחצצרת}}]). Then Breuer wrote: “To these must be added about forty more words in the Torah in which the $gaya is marked improperly: a light $gaya beside another $gaya—and also a $gaya in the first of two syllables fit for a light $gaya. It turns out that these puzzling accentuations are found in the Leningrad Codex in more than forty-five places '''in the Torah alone''', whereas in the Aleppo Codex they are found '''in the whole Bible''' in close to ten places only.” And there, in a note (8) on “in the Torah alone”, he wrote: “These are the places that I found: Gen. 19:13; 25:31; 31:43; 32:26; 36:18; 38:18; 49:18; Exod. 1:21; '''8:21'''; '''13:5''', 11; 15:26; '''30:10'''; Lev. 1:5; 3:17; 23:3, 31; 25:28; '''27:28'''; Num. 3:27; 4:32; 5:21; 10:8; '''14:25, 38'''; 15:14, 40; '''17:21'''; 18:2; 25:2; 26:31; Deut. '''1:29''', 33; 7:8, '''13'''; 8:3; '''11:14''', 24, '''25'''; 12:17, 20, 30, 31; '''14:23; 18:4; 20:18'''. In the places in bold, {{corrected|the puzzling accentuation|ההדגשה התמוהה|The Hebrew has “the puzzling emphasis”.}} is also found in '''ל<sup>מ</sup>'''.” Correction according to this list was carried out in our edition by Ḥeshvan 5780 (November 2019): in words that have a $gaya in כתי"ל, but where the $gaya is not in the right place in the word according to the rules, we marked it in the right place in our edition and gave the data in detail in the documentation of the text (in most cases other manuscripts and editions were also checked). Likewise, wherever there are two or more $gaya marks in כתי"ל in one word (or in words joined by $maqaf), we marked only one $gaya in our edition, in the place suited to it according to the rules (there is one exception, in {{v|Numbers 15:14}} [אֲשֶׁר־בְּתֽוֹכְכֶם֙], where there are two $gaya marks in כתי"ל, but there is definite testimony that in Ben Asher’s text there is no heavy $gaya on the ש, and so we kept the light $gaya on the ת; see the note on the text there). A full list of the corrections is found [[ויקיטקסט:מבוא למקרא על פי המסורה/נספחים#געיות (מתגים) בתורה|here]].</ref> Even so, it seems that there is no real disagreement between Breuer and Cohen on this subject (despite Breuer’s words “but Cohen disagrees with me on this matter too”). Rather, each of them stresses a different side that is reflected in the data: Cohen speaks of the general situation, despite the occasional exceptions in כתי"ל, whereas Breuer stresses the deviations, which are not few. Breuer’s conclusion on this matter is a little surprising: “If we copy the text of the $gaya marks of the Leningrad Codex in every place where the Aleppo Codex has not survived, we will deviate from the text of the Aleppo Codex in more than two thousand words. That was enough to deter me from taking this path”.<ref>Ibid.</ref> Yet this is exactly the path that Breuer chose to take in marking the long $gaya marks in all his editions! So too in our edition, the $gaya marks are now marked consistently according to כתי"ל {{corrected|almost without corrections|בלי תיקונים|The Hebrew has “without corrections”.}}, but as we said, the hope is [[#סימון הגעיות במהדורתנו|to carry out in the future the documentation and display of several methods in parallel, and to let the user choose among them at will]]. In the meantime, we will wait for redeemers who will be ready to carry out the various methods for the good of all.<ref>For full documentation of the text of the $gaya marks in כתי"ל in the whole Bible, within a useful digital edition, see [http://tanach.us/Tanach.xml the Westminster edition].</ref>
 
@@ -1348,7 +1348,7 @@ In the Decalogue in the book of Exodus ([[פרשת יתרו/טעמים|the weekl
 *'''$taam_taxton''' is based on a division of the Decalogue by a pattern of verses of ordinary length. In it there are sometimes several verses within one long commandment, or, conversely, several short commandments within one verse. The accentuation of the verses, too, follows this pattern of verses of ordinary length. In the manuscripts, $taam_taxton has 12 verses in all.
 *'''$taam_elyon''' is based on a division into ten commandments, in which each commandment is exactly one “verse”. So we find that in the manuscripts $taam_elyon has exactly ten verses, the number of the commandments. Some of these “verses”, however, are much longer than an ordinary verse (for the long commandments), and some of them are much shorter than an ordinary verse (for the short commandments). The accentuation of the unusual “verses”, too, follows their unusual length.
 
-In the double accentuation of the manuscripts there is a general effort to see to it that if and when two different accents come one after the other on one letter (one for $taam_taxton and one for $taam_elyon), the accent of $taam_taxton is written first and the accent of $taam_elyon after it.<ref>In כתי"ש, $taam_taxton is called “$taama_qadma” (“the early accentuation”). It is marked there specially and consistently, by notes of the $masorah_qetanah that say “$taama_qadma” at the beginning of every verse in the first five commandments (for only among them is there more than one verse within one “commandment”, and not among the last five), both in Exodus and in Deuteronomy. See Breuer, ''The Aleppo Codex'', 2.10 (p. 59).</ref> This rule is clear and definite, despite a few slips of one manuscript as against the rest of the manuscripts close to the Aleppo Codex.<ref>Those slips are documented on the editing pages of the relevant chapters ([[שמות כ/טעמים|Exodus 20]] and [[דברים ה/טעמים|Deuteronomy 5]]). For a clear presentation of the full data and of the conclusion drawn from them, see Breuer, ''The Aleppo Codex'', 2.18 (pp. 58–59).</ref>
+In the double accentuation of the manuscripts there is a general effort to see to it that if and when two different accents come one after the other on one letter (one for $taam_taxton and one for $taam_elyon), the accent of $taam_taxton is written first and the accent of $taam_elyon after it.<ref>In כתי"ש, the name of $taam_taxton is “$taama_qadma” (“the early accentuation”). It is marked there specially and consistently, by notes of the $masorah_qetanah that say “$taama_qadma” at the beginning of every verse in the first five commandments (for only among them is there more than one verse within one “commandment”, and not among the last five), both in Exodus and in Deuteronomy. See Breuer, ''The Aleppo Codex'', 2.10 (p. 59).</ref> This rule is clear and definite, despite a few slips of one manuscript as against the rest of the manuscripts close to the Aleppo Codex.<ref>Those slips are documented on the editing pages of the relevant chapters ([[שמות כ/טעמים|Exodus 20]] and [[דברים ה/טעמים|Deuteronomy 5]]). For a clear presentation of the full data and of the conclusion drawn from them, see Breuer, ''The Aleppo Codex'', 2.18 (pp. 58–59).</ref>
 
 The first accentuation, “$taam_taxton”, which, as said, divides the text of the Bible by a pattern of ordinary verses even in the Decalogue, reflects the tradition of recitation and accentuation of the Bible scholars in Tiberias. The second accentuation, “$taam_elyon”, reflects the Babylonian tradition of recitation, which defines the Decalogue according to '''the midrashic tradition that the Babylonians had'''. On the homily of Rabbi Simlai, cited in the Gemara {{source|מכות כד א|Makkot 24a}}, the Babylonian Talmud says:
 :'''From the mouth of the Almighty we heard “{{h|אנכי}}” (“I am”) and “{{h|לא יהיה לך}}” (“You shall have no”).'''
@@ -1402,7 +1402,7 @@ The verse numbers in our edition will follow $taam_taxton in the manuscripts, li
 {{image|Damascus Codex (Torah) 1Genesis.djvu|61|The verse of the story of Reuben in כתי"ש (with the mark “$taama_qadma” in it)}}
 
 Apart from the Decalogue, there is one more verse in the Bible in which we find a double system of accents. This is the verse of the story of Reuben in [[פרשת וישלח/טעמים|the weekly portion “Vayyishlaḥ”]] ({{v|Genesis 35:22}}):<ref>This section is based on Breuer, ''The Aleppo Codex'', appendix B, “The Two Accentuations of the Story of Reuben” (pp. 289–292).</ref>
-:{{rtl|וַיְהִ֗י בִּשְׁכֹּ֤ן יִשְׂרָאֵל֙ בָּאָ֣רֶץ הַהִ֔וא וַיֵּ֣לֶךְ {{emended|רְאוּבֵ֗֔ן|2=MAM = ש and מ"ש (revia and zaqef qatan); ל=רְאוּבֵ֔֗ן (zaqef qatan and revia, the two accents standing in the opposite order). Breuer was in doubt whether the revia exists in כתי"ל, but an examination of the manuscript shows that it does (and Dotan established this too).}} וַיִּשְׁכַּ֕ב֙ אֶת־בִּלְהָ֖ה֙ פִּילֶ֣גֶשׁ אָבִ֑֔יו וַיִּשְׁמַ֖ע יִשְׂרָאֵֽ֑ל}}
+:{{rtl|וַיְהִ֗י בִּשְׁכֹּ֤ן יִשְׂרָאֵל֙ בָּאָ֣רֶץ הַהִ֔וא וַיֵּ֣לֶךְ {{emended|רְאוּבֵ֗֔ן|2=MAM has the same as ש and מ"ש (with revia and zaqef qatan); ל has רְאוּבֵ֔֗ן (with zaqef qatan and revia, the two accents standing in the opposite order). Breuer was in doubt whether the revia exists in כתי"ל, but an examination of the manuscript shows that it does (and Dotan established this too).}} וַיִּשְׁכַּ֕ב֙ אֶת־בִּלְהָ֖ה֙ פִּילֶ֣גֶשׁ אָבִ֑֔יו וַיִּשְׁמַ֖ע יִשְׂרָאֵֽ֑ל}}
 
 (A) According to the system of accents that is written second in the manuscripts, which ends with $silluq (the end of a verse), this unit is an independent verse, and it has no direct connection to the next verse (which comes after the space of a $petuxah $parashah):
 :וַיְהִ֗י בִּשְׁכֹּ֤ן יִשְׂרָאֵל֙ בָּאָ֣רֶץ הַהִ֔וא וַיֵּ֣לֶךְ רְאוּבֵ֔ן וַיִּשְׁכַּ֕ב אֶת־בִּלְהָ֖ה פִּילֶ֣גֶשׁ אָבִ֑יו וַיִּשְׁמַ֖ע יִשְׂרָאֵֽל׃ {פ} וַיִּֽהְי֥וּ בְנֵֽי־יַעֲקֹ֖ב שְׁנֵ֥ים עָשָֽׂר׃

@@ -18,8 +18,11 @@ module finds them by their spelling, on both sides alike:
   Hebrew prefix or not (gershayim.py has already put the gershayim in), but not מ״ג before
   the name of a press other than Venice's, where it means any edition of its kind;
 * a letter, such as ל, or a letter with a number or a suffix, such as ש1 or ל-קרי, only in the
-  notation of the variants: before an equals sign, with or without the signs ?, ! and *; in a
-  list of sigla before one; or after one;
+  notation of the variants, alone or in a list of sigla, with or without the signs ?, ! and *.
+  The Hebrew's notation has an equals sign, and the siglum stands before it or after it.  The
+  English has words in its place, by Ben's decision 83-1 of 2026-12-28, and the siglum stands
+  before “has” or “have”, or after “as in”, “that is”, “(in” or a pointed word and “in”.  A
+  letter after “the” is only a letter, as in “the first ו has a shewa”;
 * three or more of them in a list, such as ל, ל1, ב or (ל,ש,ו), if the list is in
   parentheses or has a siglum with a number;
 * one alone in parentheses after a space, as in “the manuscript (ל)”, but not א, ב or ד,
@@ -296,7 +299,18 @@ _LIST_RE = re.compile(f'(?<![א-ת0-9"״{_MARKS}-]){_LETTERS_WITH_SIGNS}(?=\\[?=
 # After one, which stands after a bracket.  Not the first letter of a pointed word, which has a
 # mark after it.
 _AFTER_RE = re.compile(
-    f'(?:(?<=\\]=)|(?<=\\]\\*=)){_LETTERS_WITH_SIGNS}(?![א-ת0-9"״\\[={_MARKS}-])'
+    f'(?:(?<=\\]=)|(?<=\\]\\*=)|(?<=\\) =)|(?<=[(\\[]=)){_LETTERS_WITH_SIGNS}(?![א-ת0-9"״={_MARKS}-])'
+)
+# The same in the words of the English, where a list may have a space after a comma and end with
+# the printed tradition.
+_ENGLISH_LIST = f"{_LETTER}{_SIGNS}(?:, ?{_LETTER}{_SIGNS})*"
+_BEFORE_HAS_RE = re.compile(
+    f'(?<![א-ת0-9"״{_MARKS}-])(?<!the )(?<!the first ){_ENGLISH_LIST}'
+    "(?=(?: and the printed tradition)? (?:has|have)\\b)"
+)
+_AFTER_WORDS_RE = re.compile(
+    f"(?:(?<=as in )|(?<=that is, )|(?<=\\(in )|(?<=[א-ת{_MARKS}] in ))"
+    f'{_ENGLISH_LIST}(?![א-ת0-9"״{_MARKS}-])'
 )
 _PARENTHESIZED_RE = re.compile(f"(?<= \\()(?![אבד]\\)){_LETTER}(?=\\)(?![א-ת]))")
 _LONG_LIST_RE = re.compile(
@@ -313,7 +327,7 @@ _QUOTED_RE = re.compile(f'["“](?P<siglum>{_LETTER})["”]')
 def split(text, is_whole_element=False):
     """text as (is a siglum, substring) pairs, in order, with nothing dropped."""
     spans = [m.span("siglum") for m in _ABBREVIATION_RE.finditer(text)]
-    for pattern in (_LIST_RE, _AFTER_RE):
+    for pattern in (_LIST_RE, _AFTER_RE, _BEFORE_HAS_RE, _AFTER_WORDS_RE):
         for match in pattern.finditer(text):
             start = match.start()
             for letter in _LETTER_RE.finditer(match.group()):
