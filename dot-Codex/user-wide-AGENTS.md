@@ -407,8 +407,10 @@ anything private, such as a crop of Ben's scans, goes into MAM-private.
 ## Questions go on a decision page
 
 Put every decision Ben must make on a decision page before asking him about it (Ben, 2026-11-11
-and 2026-11-12). Use one URL for the page while the task lasts. If no artifact can be published,
-use a local page linked by its `file:///` URL.
+and 2026-11-12). A request for Ben's help, such as a search that a site lets only a person make,
+is such a decision: put it on the page with what he needs to do it, such as a link and a search
+string, never only in a remark (Ben, 2026-12-28). Use one URL for the page while the task lasts.
+If no artifact can be published, use a local page linked by its `file:///` URL.
 
 Keep the complete, current information Ben needs to decide on the page. For each decision, give
 the exact question, what raises it, each option and its consequences, and any recommendation with
