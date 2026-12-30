@@ -124,7 +124,8 @@ part among them. These counts are of the manuscript's marks:
    mark, p = 0.009). In the haftarot and Esther, a letter that stands for itself mostly has one mark.
 2. **The double mark may be short for the letter's name,** which often has a double mark too. This is an inference.
    At no. 378, the question has `העי״ן` and the answer has `הע״`. MAM takes it so at two places: it completes the
-   `בק״` of no. 284 as `בק"[ף]` at Numbers 22:17, and has `כף"` for the `כ״` of no. 322 at Deuteronomy 2:10.
+   `בק״` of no. 284 as `בק"[ף]` at Numbers 22:17, and the `כ״` of no. 322 as `כ"[ף]` at Deuteronomy 2:10. There it had
+   `כף"` until Avi Kadish changed it, by 2026-12-27.
 3. **The words beside a letter show that it is a number,** such as `ונמסר עליו`, “and the Masoretic note on it is”.
 
 A page that is private to Ben, https://claude.ai/artifact/7HjrHU6mvEbeUDy4SHz1CL, has a picture of each of the 66
@@ -148,11 +149,47 @@ Wikisource that shows the doc-notes left them out, and had the last doc-part and
 italics. The page without the doc-notes has no italics there. Whether to correct the marks is Ben's decision 96-1, in
 [PLAN-english-doc-notes.md](PLAN-english-doc-notes.md), “Stray apostrophes and wiki italics in MAM's Hebrew”.
 
-**Where MAM types the double mark.** The manuscript has it above the last letter, and the edition has it after that
-letter. MAM types it before the last letter, and has that letter in bold, at Genesis 4:23 (`וה"א`), Genesis 13:16
-(`ב"ז`) and Deuteronomy 23:2 (`ב"א`). Avi Kadish says of the one at Genesis 13:16 that it “is part of a quotation from
-the manuscript” (#428). At Deuteronomy 23:2, `לא כן אלא ב"א ונמסר ג"` has two such marks, which look like a pair of
-quotation marks. Our English took them for one until 2026-12-29, when a session corrected it.
+**Where MAM has the double mark.** The manuscript has it above the word, and the edition has it after the last letter.
+In five of the 124 quotations, MAM has it at a letter that stands for itself. In three it is before the letter, which is
+in bold, and in two it is after the letter:
+
+| Doc-note on | No. | MAM has | It means | The mark is |
+|---|---:|---|---|---|
+| Genesis 4:23 | 14 | `וה"א` | “and the alef” | before the letter |
+| Genesis 13:16 | 26 | `ב"ז` | “under the zayin” | before the letter |
+| Numbers 22:17 | 284 | `בק"[ף]` | “under the qof” | after the letter |
+| Deuteronomy 2:10 | 322 | `כ"[ף]` | “the kaf” | after the letter |
+| Deuteronomy 23:2 | 372 | `ב"א` | “with an alef” | before the letter |
+
+Ben wrote on 2026-12-29: “To me, if the choice is between before and after, after is the better choice. If for some
+reason a hyper-diplomatic transcription were required, really in some cases like the Deut 23:2 case the gershayim
+should be ABOVE the letter (the alef), not before it.” Four things bear on it:
+
+1. **The edition has the mark after the letter in all nine words that are a prefix, one letter and a mark** (nos. 14,
+   26, 284, 372, 378, 427, 428, 429 and 477). So the mark's place tells such a word from an abbreviation. In the answer
+   of no. 372, the abbreviation of “not so” has the mark before its last letter, and “with an alef” has it after.
+2. **MAM has the mark after the letter elsewhere.** Each numeral that has a mark has it there, as in the `ג"` of
+   Deuteronomy 23:2. So do Numbers 22:17 and Deuteronomy 2:10, but there a letter in brackets comes after it. And
+   Deuteronomy 23:2 had `בא"` until the end of 2024. The public repository
+   [MAM-parsed](https://github.com/bdenckla/MAM-parsed) has `בא"` from 2021-09-01 (`2b98bbd37f`) to 2024-12-17
+   (`b5e8f942c6`), and `ב"א` in its next commit, of 2024-12-31, New York time (`4a1f97c534`). The quotations at Genesis
+   4:23 and 13:16 are new in that same commit, with the mark before the letter. No word of Avi's was found on why the
+   mark moved.
+3. **Before the letter, the mark looks like something else.** In nine other doc-notes `ב"א` is Ben Asher, as at Genesis
+   34:3. A Claude session took the mark of `ב"ז` for an opening quotation mark (item 6 of #428). And the two marks of
+   `לא כן אלא ב"א ונמסר ג"`, at Deuteronomy 23:2, look like a pair of quotation marks. Our English took them for one
+   until 2026-12-29, when a session corrected it.
+4. **The strokes of the manuscript stand on the side where MAM has the mark.** With the letter's left edge at 0% and its
+   right edge at 100%, the middle of the two strokes is at 91%, 105% and 118% where MAM has the mark before the letter
+   (nos. 14, 26 and 372), and at −16% and −23% where MAM has it after (nos. 284 and 322). So Avi may have followed the
+   manuscript. That is an inference. Avi says only that the mark at Genesis 13:16 “is part of a quotation from the
+   manuscript”, and that the change at Deuteronomy 2:10 is “faithful to the manuscript” (#428). But the copyist had no
+   fixed place for the mark. At ten letters with no prefix (nos. 93, 175, 182, 189, 200, 217, 258, 322, 384 and 411),
+   the middle of the strokes is between −92% and 71%: above the letter or to its left, that is, after it.
+
+A page that is private to Ben, https://claude.ai/artifact/YJwNCBVTERgmCd2Ukts1og, has pictures of the five words in
+the edition and in the manuscript. Whether to ask Avi about moving the three marks is Ben's decision 101-1, open since
+2026-12-29, on another page that is private to him, https://claude.ai/artifact/Qp5mVRUtWFc4sVSea59fXV.
 
 ## What the 397 pairs enclose
 
