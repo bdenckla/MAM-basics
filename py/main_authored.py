@@ -43,6 +43,12 @@ Subcommands:
                 Write gh-pages/textual-variants-review/index.html, Ben's review
                 of Edson de Faria Francisco's article on 26 quirks of the
                 Leningrad Codex (py/author_misc/textual_variants_review_index.py).
+    gen-intro-doc-evidence
+                Write gh-pages/intro-doc-evidence/, the open questions about places
+                where MAM's Introduction and its doc-notes do not agree: a page for
+                each question, with its evidence, the index of them and their
+                style.css, from in/intro-doc-evidence/
+                (py/intro_doc_evidence/build.py).
     gen-mam-intro
                 Write gh-pages/mam-intro/, a page for each chapter that the
                 English edition of MAM's introduction has, facing its Hebrew,
@@ -155,6 +161,7 @@ from author_site import site_data
 from author_site import site_index
 from author_site import stress_helper_comparison
 from author_site import unicode_proposals
+from intro_doc_evidence import build as intro_doc_evidence_build
 from mam_intro import abstract as mam_intro_abstract
 from mam_intro import chapter_page as mam_intro_chapter_page
 from mam_intro import contents_page as mam_intro_contents_page
@@ -312,6 +319,16 @@ def cmd_gen_textual_variants_review(_args):
     gen_textual_variants_review()
 
 
+def gen_intro_doc_evidence():
+    """Write the pages about places where MAM's Introduction and its doc-notes do not agree
+    into their own folder, gh-pages/intro-doc-evidence/."""
+    print(f"Generated {intro_doc_evidence_build.gen_html_files()}")
+
+
+def cmd_gen_intro_doc_evidence(_args):
+    gen_intro_doc_evidence()
+
+
 def gen_mam_intro():
     """Write the English edition of MAM's introduction, facing its Hebrew, into its own
     folder, gh-pages/mam-intro/, with the stylesheet and the script that its pages load.
@@ -442,6 +459,14 @@ def build_parser():
         ),
     )
     sub.add_parser(
+        "gen-intro-doc-evidence",
+        help=(
+            "Generate gh-pages/intro-doc-evidence/, a page for each open question about a"
+            " place where MAM's Introduction and its doc-notes do not agree, with their"
+            " index, from in/intro-doc-evidence/."
+        ),
+    )
+    sub.add_parser(
         "gen-mam-intro",
         help=(
             "Generate gh-pages/mam-intro/, the English edition of MAM's introduction facing"
@@ -497,6 +522,8 @@ def main():
         cmd_gen_songs_of_ascents_review(args)
     elif args.subcommand == "gen-textual-variants-review":
         cmd_gen_textual_variants_review(args)
+    elif args.subcommand == "gen-intro-doc-evidence":
+        cmd_gen_intro_doc_evidence(args)
     elif args.subcommand == "gen-mam-intro":
         cmd_gen_mam_intro(args)
     elif args.subcommand == "mam-intro-mark-current":

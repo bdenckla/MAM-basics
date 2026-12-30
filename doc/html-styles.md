@@ -73,6 +73,10 @@ The review of the Israel Bible, `gh-pages/israel-bible-review/index.html`, loads
 the stylesheet too; `py/author_misc/israel_bible_review_index.py` marks its
 links itself, as the helper would.
 
+The pages about places where MAM's Introduction and its doc-notes do not agree,
+`gh-pages/intro-doc-evidence/`, load the stylesheet and use the helper, through
+`py/intro_doc_evidence/build.py`.
+
 The pages of the introduction's English edition, `gh-pages/mam-intro/`, load the
 stylesheet and use the helper, through `py/mam_intro/chapter_page.py`. Their footnote
 callouts, and the numbers that lead back to them, are the exception that the helper's
@@ -83,7 +87,8 @@ When changing these rules, regenerate the near-Aleppo pages with
 `py/main_near_aleppo.py --html`, the top-level index with
 `py/main_authored.py gen-site`, MAM-with-doc's features of interest with
 `py/main_foi_features_of_interest.py`, the review of the Israel Bible with
-`py/main_authored.py gen-israel-bible-review`, and the introduction's English edition
+`py/main_authored.py gen-israel-bible-review`, the pages of `intro-doc-evidence/` with
+`py/main_authored.py gen-intro-doc-evidence`, and the introduction's English edition
 with `py/main_authored.py gen-mam-intro`. The completed offline
 final-punctuation review extract was retired on 2026-10-11.
 

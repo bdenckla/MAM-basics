@@ -1,0 +1,1282 @@
+{
+ "quoted_on": "2026-12-29",
+ "pages": {
+  "genesis-2v10": {
+   "both": [
+    {
+     "heading": "The Introduction, chapter 3, footnote 50",
+     "address": "https://bdenckla.github.io/MAM-basics/mam-intro/ch3.html#fn-en-50",
+     "texts": [
+      [
+       "במיוחד יש לציין את התופעה של <mark>דגש בלתי-צפוי</mark> באותיות גרוניות, כגון <mark><bdi lang=\"hbo\">וְנָהָרּ֙</bdi></mark> (<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%91%D7%A8%D7%90%D7%A9%D7%99%D7%AA_%D7%90/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%90_%D7%99\">בראשית א,י</a>), <bdi lang=\"hbo\">רַּבִּֽים</bdi> (<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%A7%D7%94%D7%9C%D7%AA_%D7%96/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%96_%D7%9B%D7%98\">קהלת ז,כט</a>), <bdi lang=\"hbo\">הַהּֽוּא</bdi> (<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%A7%D7%94%D7%9C%D7%AA_%D7%98/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%98_%D7%98%D7%95\">קהלת ט,טו</a>), <bdi lang=\"hbo\">רַּבָּ֣תִי</bdi> (<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%90%D7%99%D7%9B%D7%94_%D7%90/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%90_%D7%90\">איכה א,א</a>).",
+       "Especially worth noting is the feature of <mark>an unexpected <abbr class=\"explained\" title=\"dagesh\"><bdi>דגש</bdi></abbr></mark> in guttural letters, such as <mark><bdi lang=\"hbo\">וְנָהָרּ֙</bdi></mark> (<abbr class=\"explained\" title=\"The Hebrew has Genesis 1:10.\"><a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%91%D7%A8%D7%90%D7%A9%D7%99%D7%AA_%D7%91/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%91_%D7%99\">Genesis 2:10</a></abbr> <span class=\"added\">[the Hebrew has 1:10]</span>), <bdi lang=\"hbo\">רַּבִּֽים</bdi> (<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%A7%D7%94%D7%9C%D7%AA_%D7%96/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%96_%D7%9B%D7%98\">Ecclesiastes 7:29</a>), <bdi lang=\"hbo\">הַהּֽוּא</bdi> (<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%A7%D7%94%D7%9C%D7%AA_%D7%98/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%98_%D7%98%D7%95\">Ecclesiastes 9:15</a>), <bdi lang=\"hbo\">רַּבָּ֣תִי</bdi> (<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%90%D7%99%D7%9B%D7%94_%D7%90/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%90_%D7%90\">Lamentations 1:1</a>)."
+      ]
+     ]
+    },
+    {
+     "heading": "The doc-note at Genesis 2:10",
+     "address": "https://bdenckla.github.io/MAM-basics/MAM-with-engdoc/A1-Genesis.html#c2v10",
+     "texts": [
+      [
+       "=ל,ה,ש2 ובדפוסים",
+       "MAM has the same as <abbr class=\"explained\" title=\"Leningrad Codex\"><bdi>ל</bdi></abbr>, <abbr class=\"explained\" title=\"Codex Hilleli\"><bdi>ה</bdi></abbr>, <abbr class=\"explained\" title=\"Keter Shem Tov, Sassoon 82\"><bdi>ש2</bdi></abbr> and <span class=\"explained\" title=\"In MAM’s notes, דפוסים, which we usually translate as “the printed tradition”, means the customary text of a selection of widespread editions from the 19th and early 20th centuries, in the lineage of the second Venice Miqraot Gedolot. The notes cite that Venice edition, and Koren, apart.\">the printed tradition</span>"
+      ],
+      [
+       "בהקלדה ניקד \"<bdi lang=\"hbo\">וְנָהָרּ֙</bdi>\" ברי״ש מנקודת (!) בגרסאות קודמות ע״פ הצילום של כתי״ל בשחור ולבן, אבל עיון בצילום הצבעוני מראה שמדובר <mark>בכתם בקלף</mark>.",
+       "In <abbr class=\"explained\" title=\"In MAM’s notes, המקליד (“the transcriber”) and הקלדה (“the transcription”), which we translate as “WLC”, mean the Westminster Leningrad Codex, the digital transcription of the Leningrad Codex from which MAM began.\">WLC</abbr> the word was pointed <bdi lang=\"hbo\">וְנָהָרּ֙</bdi>, with a dotted <bdi>ר</bdi> (<abbr class=\"explained\" title=\"a sign of surprise: this is unexpected\">!</abbr>), in earlier versions, according to the black-and-white photograph of <abbr class=\"explained\" title=\"Leningrad Codex\"><bdi>כתי״ל</bdi></abbr>, but an examination of the color photograph shows that this is <mark>a stain on the parchment</mark>."
+      ]
+     ]
+    }
+   ],
+   "changes": [
+    {
+     "heading": "The Introduction, chapter 3, footnote 50",
+     "address": "https://bdenckla.github.io/MAM-basics/mam-intro/ch3.html#fn-en-50",
+     "now": [
+      "במיוחד יש לציין את התופעה של דגש בלתי-צפוי באותיות גרוניות, כגון <mark><bdi lang=\"hbo\">וְנָהָרּ֙</bdi> (<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%91%D7%A8%D7%90%D7%A9%D7%99%D7%AA_%D7%90/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%90_%D7%99\">בראשית א,י</a>), </mark><bdi lang=\"hbo\">רַּבִּֽים</bdi> (<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%A7%D7%94%D7%9C%D7%AA_%D7%96/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%96_%D7%9B%D7%98\">קהלת ז,כט</a>), <bdi lang=\"hbo\">הַהּֽוּא</bdi> (<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%A7%D7%94%D7%9C%D7%AA_%D7%98/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%98_%D7%98%D7%95\">קהלת ט,טו</a>), <bdi lang=\"hbo\">רַּבָּ֣תִי</bdi> (<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%90%D7%99%D7%9B%D7%94_%D7%90/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%90_%D7%90\">איכה א,א</a>).",
+      "Especially worth noting is the feature of an unexpected <abbr class=\"explained\" title=\"dagesh\"><bdi>דגש</bdi></abbr> in guttural letters, such as <mark><bdi lang=\"hbo\">וְנָהָרּ֙</bdi> (<abbr class=\"explained\" title=\"The Hebrew has Genesis 1:10.\"><a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%91%D7%A8%D7%90%D7%A9%D7%99%D7%AA_%D7%91/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%91_%D7%99\">Genesis 2:10</a></abbr> <span class=\"added\">[the Hebrew has 1:10]</span>), </mark><bdi lang=\"hbo\">רַּבִּֽים</bdi> (<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%A7%D7%94%D7%9C%D7%AA_%D7%96/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%96_%D7%9B%D7%98\">Ecclesiastes 7:29</a>), <bdi lang=\"hbo\">הַהּֽוּא</bdi> (<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%A7%D7%94%D7%9C%D7%AA_%D7%98/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%98_%D7%98%D7%95\">Ecclesiastes 9:15</a>), <bdi lang=\"hbo\">רַּבָּ֣תִי</bdi> (<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%90%D7%99%D7%9B%D7%94_%D7%90/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%90_%D7%90\">Lamentations 1:1</a>)."
+     ],
+     "proposed": [
+      "במיוחד יש לציין את התופעה של דגש בלתי-צפוי באותיות גרוניות, כגון <bdi lang=\"hbo\">רַּבִּֽים</bdi> (<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%A7%D7%94%D7%9C%D7%AA_%D7%96/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%96_%D7%9B%D7%98\">קהלת ז,כט</a>), <bdi lang=\"hbo\">הַהּֽוּא</bdi> (<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%A7%D7%94%D7%9C%D7%AA_%D7%98/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%98_%D7%98%D7%95\">קהלת ט,טו</a>), <bdi lang=\"hbo\">רַּבָּ֣תִי</bdi> (<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%90%D7%99%D7%9B%D7%94_%D7%90/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%90_%D7%90\">איכה א,א</a>).",
+      "Especially worth noting is the feature of an unexpected <abbr class=\"explained\" title=\"dagesh\"><bdi>דגש</bdi></abbr> in guttural letters, such as <bdi lang=\"hbo\">רַּבִּֽים</bdi> (<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%A7%D7%94%D7%9C%D7%AA_%D7%96/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%96_%D7%9B%D7%98\">Ecclesiastes 7:29</a>), <bdi lang=\"hbo\">הַהּֽוּא</bdi> (<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%A7%D7%94%D7%9C%D7%AA_%D7%98/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%98_%D7%98%D7%95\">Ecclesiastes 9:15</a>), <bdi lang=\"hbo\">רַּבָּ֣תִי</bdi> (<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%90%D7%99%D7%9B%D7%94_%D7%90/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%90_%D7%90\">Lamentations 1:1</a>)."
+     ]
+    }
+   ],
+   "forms": {
+    "mam": "<bdi dir=\"rtl\"><bdi lang=\"hbo\">וְנָהָר֙</bdi></bdi>",
+    "leningrad": "<bdi lang=\"hbo\">וְנָהָרּ֙</bdi>"
+   }
+  },
+  "leviticus-3v17": {
+   "both": [
+    {
+     "heading": "The doc-note at Leviticus 3:17, the first three of its five doc-parts",
+     "address": "https://bdenckla.github.io/MAM-basics/MAM-with-engdoc/A3-Levit.html#c3v17",
+     "texts": [
+      [
+       "=ל-מ,ש,ו; ראו רשימת ברויאר ב\"ספיקות שאין להם הכרע\", הערה 8 ובספר טעמי המקרא פרק ח (וכך ברויאר ומג״ה). המקום מטושטש בכתי״ל1; ברור שאין געיה במי״ם, אבל אולי יתכן שנשאר סימן קלוש של געיה בבי״ת.",
+       "MAM has the same as <abbr class=\"explained\" title=\"Lehmann manuscript (Torah)\"><bdi style=\"white-space: nowrap\">ל-מ</bdi></abbr>, <abbr class=\"explained\" title=\"Sassoon 507 (Torah)\"><bdi>ש</bdi></abbr>, <abbr class=\"explained\" title=\"Washington, Museum of the Bible, Ms. 882 (Torah)\"><bdi>ו</bdi></abbr>; see Breuer’s list in “Doubts That Cannot Be Resolved”, note 8, and the book <em>Taʿamei ha-Miqra</em>, chapter 8 (and so Breuer and <abbr class=\"explained\" title=\"Mikra’ot Gedolot Haketer\"><bdi>מג״ה</bdi></abbr>). The place is blurred in <abbr class=\"explained\" title=\"St. Petersburg, Firkovich B 17 (Torah)\"><bdi>כתי״ל1</bdi></abbr>; it is clear that there is no <abbr class=\"explained\" title=\"gaʿya\"><bdi>געיה</bdi></abbr> under the <bdi>מ</bdi>, but perhaps it is possible that a faint sign of a <abbr class=\"explained\" title=\"gaʿya\"><bdi>געיה</bdi></abbr> remains under the <bdi>ב</bdi>."
+      ],
+      [
+       "ל=<bdi lang=\"hbo\">מֽוֹשְׁבֹתֵיכֶ֑ם</bdi> (!), אמנם עיון בצילום כתב היד אולי מראה געיה מחוקה שנייה (?) גם תחת הבי״ת.",
+       "<abbr class=\"explained\" title=\"Leningrad Codex\"><bdi>ל</bdi></abbr> has <bdi lang=\"hbo\">מֽוֹשְׁבֹתֵיכֶ֑ם</bdi> (<abbr class=\"explained\" title=\"a sign of surprise: this is unexpected\">!</abbr>); however, an examination of the photograph of the manuscript perhaps shows a second, erased <abbr class=\"explained\" title=\"gaʿya\"><bdi>געיה</bdi></abbr> (<abbr class=\"explained\" title=\"a sign of doubt: this is not certain\">?</abbr>) under the <bdi>ב</bdi> too."
+      ],
+      [
+       "ל1?,ב,ש1[ביד שניה]=<mark><bdi lang=\"hbo\">מוֹשְׁבֹֽתֵיכֶ֑ם</bdi></mark> <mark>(אין געיה)</mark>",
+       "<abbr class=\"explained\" title=\"St. Petersburg, Firkovich B 17 (Torah)\"><bdi>ל1</bdi></abbr><abbr class=\"explained\" title=\"a sign of doubt: this is not certain\">?</abbr>, <abbr class=\"explained\" title=\"British Library Or. 4445 (Torah)\"><bdi>ב</bdi></abbr>, <abbr class=\"explained\" title=\"Sassoon 1053\"><bdi>ש1</bdi></abbr> [by a second hand] have <mark><bdi lang=\"hbo\">מוֹשְׁבֹֽתֵיכֶ֑ם</bdi></mark> <mark>(no <abbr class=\"explained\" title=\"gaʿya\"><bdi>געיה</bdi></abbr>)</mark>"
+      ]
+     ]
+    },
+    {
+     "heading": "The doc-note at Leviticus 23:3 on the same atom, the third of its four doc-parts",
+     "address": "https://bdenckla.github.io/MAM-basics/MAM-with-engdoc/A3-Levit.html#c23v3",
+     "texts": [
+      [
+       "ל1,ב,ש1=<bdi lang=\"hbo\">מוֹשְׁבֹתֵיכֶֽם</bdi> (אין געיה)",
+       "<abbr class=\"explained\" title=\"St. Petersburg, Firkovich B 17 (Torah)\"><bdi>ל1</bdi></abbr>, <abbr class=\"explained\" title=\"British Library Or. 4445 (Torah)\"><bdi>ב</bdi></abbr>, <abbr class=\"explained\" title=\"Sassoon 1053\"><bdi>ש1</bdi></abbr> have <bdi lang=\"hbo\">מוֹשְׁבֹתֵיכֶֽם</bdi> (no <abbr class=\"explained\" title=\"gaʿya\"><bdi>געיה</bdi></abbr>)"
+      ]
+     ]
+    }
+   ],
+   "changes": [
+    {
+     "heading": "The doc-note at Leviticus 3:17, third doc-part",
+     "address": "https://bdenckla.github.io/MAM-basics/MAM-with-engdoc/A3-Levit.html#c3v17",
+     "now": [
+      "ל1?,ב,ש1[ביד שניה]=<mark><bdi lang=\"hbo\">מוֹשְׁבֹֽתֵיכֶ֑ם</bdi></mark> (אין געיה)",
+      "<abbr class=\"explained\" title=\"St. Petersburg, Firkovich B 17 (Torah)\"><bdi>ל1</bdi></abbr><abbr class=\"explained\" title=\"a sign of doubt: this is not certain\">?</abbr>, <abbr class=\"explained\" title=\"British Library Or. 4445 (Torah)\"><bdi>ב</bdi></abbr>, <abbr class=\"explained\" title=\"Sassoon 1053\"><bdi>ש1</bdi></abbr> [by a second hand] have <mark><bdi lang=\"hbo\">מוֹשְׁבֹֽתֵיכֶ֑ם</bdi></mark> (no <abbr class=\"explained\" title=\"gaʿya\"><bdi>געיה</bdi></abbr>)"
+     ],
+     "proposed": [
+      "ל1?,ב,ש1[ביד שניה]=<mark><bdi lang=\"hbo\">מוֹשְׁבֹתֵיכֶ֑ם</bdi></mark> (אין געיה)",
+      "<abbr class=\"explained\" title=\"St. Petersburg, Firkovich B 17 (Torah)\"><bdi>ל1</bdi></abbr><abbr class=\"explained\" title=\"a sign of doubt: this is not certain\">?</abbr>, <abbr class=\"explained\" title=\"British Library Or. 4445 (Torah)\"><bdi>ב</bdi></abbr>, <abbr class=\"explained\" title=\"Sassoon 1053\"><bdi>ש1</bdi></abbr> [by a second hand] have <mark><bdi lang=\"hbo\">מוֹשְׁבֹתֵיכֶ֑ם</bdi></mark> (no <abbr class=\"explained\" title=\"gaʿya\"><bdi>געיה</bdi></abbr>)"
+     ]
+    }
+   ],
+   "forms": {
+    "mam": "<bdi dir=\"rtl\"><bdi lang=\"hbo\">מוֹשְׁבֹֽתֵיכֶ֑ם</bdi></bdi>",
+    "without": "<bdi lang=\"hbo\">מוֹשְׁבֹתֵיכֶ֑ם</bdi>"
+   }
+  },
+  "numbers-1v10": {
+   "both": [
+    {
+     "heading": "The Introduction, chapter 3, the list of joined words",
+     "address": "https://bdenckla.github.io/MAM-basics/mam-intro/ch3.html#joined-words",
+     "texts": [
+      [
+       "במדבר, במדבר <a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%91%D7%9E%D7%93%D7%91%D7%A8_%D7%90/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%90_%D7%99\">(א,י)</a>: [<bdi lang=\"hbo\">פְּדָהצֽוּר</bdi>]*=<mark><abbr class=\"explained\" title=\"כתב־יד לנינגרד\">ל</abbr>? / <abbr class=\"explained\" title=\"כתב־יד לנינגרד\">ל</abbr>=[<bdi lang=\"hbo\">פְּדָה צֽוּר</bdi>]?</mark>",
+       "Numbers, Bemidbar <a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%91%D7%9E%D7%93%D7%91%D7%A8_%D7%90/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%90_%D7%99\">(1:10)</a>: [<bdi lang=\"hbo\">פְּדָהצֽוּר</bdi>]*, as in <mark><abbr class=\"explained\" title=\"Leningrad Codex\"><bdi>ל</bdi></abbr>?, or <abbr class=\"explained\" title=\"Leningrad Codex\"><bdi>ל</bdi></abbr> has [<bdi lang=\"hbo\">פְּדָה צֽוּר</bdi>]?</mark>"
+      ]
+     ]
+    },
+    {
+     "heading": "The doc-note at Numbers 1:10",
+     "address": "https://bdenckla.github.io/MAM-basics/MAM-with-engdoc/A4-Numbers.html#c1v10",
+     "texts": [
+      [
+       "=ל,ב,ש1,ק3 ומסורת טברנית וספרי התורה בכל העדות (<mark>\"פדהצור\" תיבה אחת</mark>); בכל כתבי־היד האלה אין מקף ואין שווא מתחת לאות ה״א, אך מכיוון שאין טעם עצמאי ב\"<bdi lang=\"hbo\">בֶּן־פְּדָה</bdi>\" יוצא שהיא נסכמת אל הסילוק ב\"<bdi lang=\"hbo\">צֽוּר</bdi>\". והשווה להלן בפרשת <bdi lang=\"hbo\">נשֹא</bdi> (ז,נד; ז,נט) ובהערות הנוסח שם.",
+       "MAM has the same as <abbr class=\"explained\" title=\"Leningrad Codex\"><bdi>ל</bdi></abbr>, <abbr class=\"explained\" title=\"British Library Or. 4445 (Torah)\"><bdi>ב</bdi></abbr>, <abbr class=\"explained\" title=\"Sassoon 1053\"><bdi>ש1</bdi></abbr>, <abbr class=\"explained\" title=\"Cairo 18 (Torah)\"><bdi>ק3</bdi></abbr>, a Tiberian Masoretic note and the Torah scrolls of all the communities (<mark><bdi>פדהצור</bdi> is one word</mark>); in all these manuscripts there is no <abbr class=\"explained\" title=\"maqaf\"><bdi>מקף</bdi></abbr> and no <abbr class=\"explained\" title=\"shewa\"><bdi>שווא</bdi></abbr> under the letter <bdi>ה</bdi>, but since there is no independent accent in <bdi lang=\"hbo\">בֶּן־פְּדָה</bdi>, it follows that it is attached to the <abbr class=\"explained\" title=\"silluq\"><bdi>סילוק</bdi></abbr> in <bdi lang=\"hbo\">צֽוּר</bdi>. Compare below, in the weekly portion Naso (7:54; 7:59), and in the notes on the text there."
+      ],
+      [
+       "ל1,ש,ו=‹<bdi lang=\"hbo\">בֶּן־פְּדָה־צֽוּר</bdi>› (\"פדה צור\" בשתי תיבות מוקפות)",
+       "<abbr class=\"explained\" title=\"St. Petersburg, Firkovich B 17 (Torah)\"><bdi>ל1</bdi></abbr>, <abbr class=\"explained\" title=\"Sassoon 507 (Torah)\"><bdi>ש</bdi></abbr>, <abbr class=\"explained\" title=\"Washington, Museum of the Bible, Ms. 882 (Torah)\"><bdi>ו</bdi></abbr> have ‹<bdi lang=\"hbo\">בֶּן־פְּדָה־צֽוּר</bdi>› (with <bdi>פדה צור</bdi> as two words joined by <abbr class=\"explained\" title=\"maqaf\"><bdi>מקף</bdi></abbr>)"
+      ]
+     ]
+    }
+   ],
+   "changes": [
+    {
+     "heading": "The Introduction, chapter 3, the list of joined words",
+     "address": "https://bdenckla.github.io/MAM-basics/mam-intro/ch3.html#joined-words",
+     "now": [
+      "<mark>במדבר, במדבר <a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%91%D7%9E%D7%93%D7%91%D7%A8_%D7%90/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%90_%D7%99\">(א,י)</a>: [<bdi lang=\"hbo\">פְּדָהצֽוּר</bdi>]*=<abbr class=\"explained\" title=\"כתב־יד לנינגרד\">ל</abbr>? / <abbr class=\"explained\" title=\"כתב־יד לנינגרד\">ל</abbr>=[<bdi lang=\"hbo\">פְּדָה צֽוּר</bdi>]?</mark>",
+      "<mark>Numbers, Bemidbar <a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%91%D7%9E%D7%93%D7%91%D7%A8_%D7%90/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%90_%D7%99\">(1:10)</a>: [<bdi lang=\"hbo\">פְּדָהצֽוּר</bdi>]*, as in <abbr class=\"explained\" title=\"Leningrad Codex\"><bdi>ל</bdi></abbr>?, or <abbr class=\"explained\" title=\"Leningrad Codex\"><bdi>ל</bdi></abbr> has [<bdi lang=\"hbo\">פְּדָה צֽוּר</bdi>]?</mark>"
+     ],
+     "proposed": null
+    }
+   ],
+   "forms": {
+    "mam": "<bdi dir=\"rtl\"><bdi lang=\"hbo\">פְּדָהצֽוּר</bdi></bdi>",
+    "two": "<bdi lang=\"hbo\">פְּדָה צֽוּר</bdi>"
+   }
+  },
+  "numbers-10v19": {
+   "both": [
+    {
+     "heading": "The Introduction, chapter 3, the list of joined words",
+     "address": "https://bdenckla.github.io/MAM-basics/mam-intro/ch3.html#joined-words",
+     "texts": [
+      [
+       "במדבר, בהעלֹתך <a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%91%D7%9E%D7%93%D7%91%D7%A8_%D7%99/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%99_%D7%99%D7%98\">(י,יט)</a>: [<bdi lang=\"hbo\">צוּרִֽישַׁדָּֽי</bdi>]*=<mark><abbr class=\"explained\" title=\"כתב־יד לנינגרד\">ל</abbr>? / <abbr class=\"explained\" title=\"כתב־יד לנינגרד\">ל</abbr>=[<bdi lang=\"hbo\">צוּרִֽי שַׁדָּֽי</bdi>]?</mark>",
+       "Numbers, Behaʿalotekha <a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%91%D7%9E%D7%93%D7%91%D7%A8_%D7%99/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%99_%D7%99%D7%98\">(10:19)</a>: [<bdi lang=\"hbo\">צוּרִֽישַׁדָּֽי</bdi>]*, as in <mark><abbr class=\"explained\" title=\"Leningrad Codex\"><bdi>ל</bdi></abbr>?, or <abbr class=\"explained\" title=\"Leningrad Codex\"><bdi>ל</bdi></abbr> has [<bdi lang=\"hbo\">צוּרִֽי שַׁדָּֽי</bdi>]?</mark>"
+      ]
+     ]
+    },
+    {
+     "heading": "The doc-note at Numbers 10:19",
+     "address": "https://bdenckla.github.io/MAM-basics/MAM-with-engdoc/A4-Numbers.html#c10v19",
+     "texts": [
+      [
+       "=ל1,ב,ש1,ק3,ו ומסורת טברנית ומ״ש",
+       "MAM has the same as <abbr class=\"explained\" title=\"St. Petersburg, Firkovich B 17 (Torah)\"><bdi>ל1</bdi></abbr>, <abbr class=\"explained\" title=\"British Library Or. 4445 (Torah)\"><bdi>ב</bdi></abbr>, <abbr class=\"explained\" title=\"Sassoon 1053\"><bdi>ש1</bdi></abbr>, <abbr class=\"explained\" title=\"Cairo 18 (Torah)\"><bdi>ק3</bdi></abbr>, <abbr class=\"explained\" title=\"Washington, Museum of the Bible, Ms. 882 (Torah)\"><bdi>ו</bdi></abbr>, a Tiberian Masoretic note and <abbr class=\"explained\" title=\"Minḥat Shai\"><bdi>מ״ש</bdi></abbr>"
+      ],
+      [
+       "<mark>ל=</mark><bdi lang=\"hbo\">צוּרִֽי</bdi> <bdi lang=\"hbo\">שַׁדָּֽי</bdi> (<mark>שתי תיבות</mark>)",
+       "<mark><abbr class=\"explained\" title=\"Leningrad Codex\"><bdi>ל</bdi></abbr> has</mark> <bdi lang=\"hbo\">צוּרִֽי שַׁדָּֽי</bdi> (<mark>two words</mark>)"
+      ],
+      [
+       "ש=<bdi lang=\"hbo\">צוּרִֽי־שַׁדָּֽי</bdi> (תיבות מוקפות)",
+       "<abbr class=\"explained\" title=\"Sassoon 507 (Torah)\"><bdi>ש</bdi></abbr> has <bdi lang=\"hbo\">צוּרִֽי־שַׁדָּֽי</bdi> (words joined by <abbr class=\"explained\" title=\"maqaf\"><bdi>מקף</bdi></abbr>)"
+      ]
+     ]
+    }
+   ],
+   "changes": [
+    {
+     "heading": "The doc-note at Numbers 10:19, second doc-part",
+     "address": "https://bdenckla.github.io/MAM-basics/MAM-with-engdoc/A4-Numbers.html#c10v19",
+     "now": [
+      "<mark>ל=</mark><bdi lang=\"hbo\">צוּרִֽי</bdi> <bdi lang=\"hbo\">שַׁדָּֽי</bdi> (שתי תיבות)",
+      "<mark><abbr class=\"explained\" title=\"Leningrad Codex\"><bdi>ל</bdi></abbr></mark> has <bdi lang=\"hbo\">צוּרִֽי שַׁדָּֽי</bdi> (two words)"
+     ],
+     "proposed": [
+      "<mark>ל?=</mark><bdi lang=\"hbo\">צוּרִֽי</bdi> <bdi lang=\"hbo\">שַׁדָּֽי</bdi> (שתי תיבות)",
+      "<mark><abbr class=\"explained\" title=\"Leningrad Codex\"><bdi>ל</bdi></abbr>?</mark> has <bdi lang=\"hbo\">צוּרִֽי שַׁדָּֽי</bdi> (two words)"
+     ]
+    }
+   ],
+   "forms": {
+    "mam": "<bdi dir=\"rtl\"><bdi lang=\"hbo\">צוּרִֽישַׁדָּֽי</bdi></bdi>",
+    "two": "<bdi lang=\"hbo\">צוּרִֽי שַׁדָּֽי</bdi>"
+   }
+  },
+  "numbers-22v5": {
+   "both": [
+    {
+     "heading": "The Introduction, chapter 3, footnote 33",
+     "address": "https://bdenckla.github.io/MAM-basics/mam-intro/ch3.html#fn-en-33",
+     "texts": [
+      [
+       "יש כאן עדויות חולקות, ואולם נראה שעדיפה העדות המפורשת המגובה בעדות המושלמת (בכל מקום אחר) של ספרי תימן=<bdi lang=\"hbo\">בְּעֹ֗ר</bdi>, לעומת העדות שבשתיקה של <abbr class=\"explained\" title=\"נוסח הכתר לפי הערותיו של יעקב ספיר ב„מאורות נתן”\"><mark>א(ס)</mark></abbr>=<bdi lang=\"hbo\">בְּע֗וֹר</bdi>. למידע מלא והפניות, ראו בהערת הנוסח על <a href=\"https://he.wikisource.org/wiki/%D7%91%D7%9E%D7%93%D7%91%D7%A8_%D7%9B%D7%91/%D7%94%D7%A2%D7%A8%D7%95%D7%AA_%D7%A0%D7%95%D7%A1%D7%97#%D7%9B%D7%91_%D7%94\">במדבר כב,ה</a>.",
+       "There are conflicting testimonies here. It seems, though, that the explicit testimony, which is backed by the perfect testimony (everywhere else) of the Yemenite scrolls, which have <bdi lang=\"hbo\">בְּעֹ֗ר</bdi>, is to be preferred to the testimony from silence of <mark><abbr class=\"explained\" title=\"the Aleppo Codex according to M. D. Cassuto’s notes. The Hebrew has א(ס), Jacob Saphir’s notes. MAM’s note on Numbers 22:5 names א(ר), Cassuto’s notes.\"><bdi>א(ר)</bdi></abbr> <span class=\"added\">[the Hebrew has <bdi>א(ס)</bdi>]</span></mark>, which has <bdi lang=\"hbo\">בְּע֗וֹר</bdi>. For full information and references, see the note on the text at <a href=\"https://he.wikisource.org/wiki/%D7%91%D7%9E%D7%93%D7%91%D7%A8_%D7%9B%D7%91/%D7%94%D7%A2%D7%A8%D7%95%D7%AA_%D7%A0%D7%95%D7%A1%D7%97#%D7%9B%D7%91_%D7%94\">Numbers 22:5</a>."
+      ]
+     ]
+    },
+    {
+     "heading": "The doc-note at Numbers 22:5, the second and the fourth of its four doc-parts",
+     "address": "https://bdenckla.github.io/MAM-basics/MAM-with-engdoc/A4-Numbers.html#c22v5",
+     "texts": [
+      [
+       "<mark>א(ר)</mark>,ל,ב,ש[תיקון ביד שניה?],פטרבורג-EVR-II-B-8=<bdi lang=\"hbo\">בְּע֗וֹר</bdi> (כתיב מלא וי״ו) ומסורת מ״ג דפוס ונציה ומ״ש וספרי אשכנז וספרד.",
+       "<abbr class=\"explained\" title=\"the Aleppo Codex according to M. D. Cassuto’s notes\"><bdi><mark>א(ר)</mark></bdi></abbr>, <abbr class=\"explained\" title=\"Leningrad Codex\"><bdi>ל</bdi></abbr>, <abbr class=\"explained\" title=\"British Library Or. 4445 (Torah)\"><bdi>ב</bdi></abbr>, <abbr class=\"explained\" title=\"Sassoon 507 (Torah)\"><bdi>ש</bdi></abbr> [correction by a second hand?] and St. Petersburg EVR II B 8 have <bdi lang=\"hbo\">בְּע֗וֹר</bdi> (full spelling, with a <bdi>ו</bdi>), and so do the Masorah of the Venice printing of <abbr class=\"explained\" title=\"Mikra’ot Gedolot, Venice, second edition (1524–1526)\"><bdi>מ״ג</bdi></abbr>, <abbr class=\"explained\" title=\"Minḥat Shai\"><bdi>מ״ש</bdi></abbr>, and the Ashkenazic and Sephardic scrolls."
+      ],
+      [
+       "לגבי הנוסח בכתר יש עדויות סותרות: לפי העדות שבשתיקה של <mark>א(ר)</mark>, א=<bdi lang=\"hbo\">בְּע֗וֹר</bdi> (ראו עופר, כתר ארם צובה לאור רשימות קאסוטו, עמ׳ 311); ואולם לפי ספרי תימן וגם לפי עדות מובהקת של הרב שמואל ויטל בשו״ת באר מים חיים סימן כ״ז, א(ו), א=<bdi lang=\"hbo\">בְּעֹ֗ר</bdi> (ראו עופר, שם, עמ׳ 335-336). נראה שלגבי נוסח הכתר, עדיפה עדות מובהקת הנתמכת ע״י נוסח תימן (שהוא מושלם בכל אות אחרת בתורה) מאשר עדות שבשתיקה של <mark>א(ר)</mark>.",
+       "With regard to the text in the Aleppo Codex there are contradictory testimonies: according to the testimony from silence of <abbr class=\"explained\" title=\"the Aleppo Codex according to M. D. Cassuto’s notes\"><bdi><mark>א(ר)</mark></bdi></abbr>, <abbr class=\"explained\" title=\"Aleppo Codex\"><bdi>א</bdi></abbr> has <bdi lang=\"hbo\">בְּע֗וֹר</bdi> (see Ofer, “The Aleppo Codex in the Light of M. D. Cassuto’s Notes”, p. 311); but according to the Yemenite scrolls, and also according to the clear testimony of Rabbi Shemuel Vital in the responsa <em>Beʾer Mayim Ḥayyim</em>, no. 27 (<abbr class=\"explained\" title=\"the Aleppo Codex according to Rabbi Shemuel Vital’s notes in Beʾer Mayim Ḥayyim\"><bdi>א(ו)</bdi></abbr>), <abbr class=\"explained\" title=\"Aleppo Codex\"><bdi>א</bdi></abbr> has <bdi lang=\"hbo\">בְּעֹ֗ר</bdi> (see Ofer, there, pp. 335–336). It seems that with regard to the text of the Aleppo Codex, clear testimony that is supported by the Yemenite text (which is perfect in every other letter in the Torah) is preferable to the testimony from silence of <abbr class=\"explained\" title=\"the Aleppo Codex according to M. D. Cassuto’s notes\"><bdi><mark>א(ר)</mark></bdi></abbr>."
+      ]
+     ]
+    }
+   ],
+   "changes": [
+    {
+     "heading": "The Introduction, chapter 3, footnote 33",
+     "address": "https://bdenckla.github.io/MAM-basics/mam-intro/ch3.html#fn-en-33",
+     "now": [
+      "יש כאן עדויות חולקות, ואולם נראה שעדיפה העדות המפורשת המגובה בעדות המושלמת (בכל מקום אחר) של ספרי תימן=<bdi lang=\"hbo\">בְּעֹ֗ר</bdi>, לעומת העדות שבשתיקה של <mark><abbr class=\"explained\" title=\"נוסח הכתר לפי הערותיו של יעקב ספיר ב„מאורות נתן”\">א(ס)</abbr></mark>=<bdi lang=\"hbo\">בְּע֗וֹר</bdi>. למידע מלא והפניות, ראו בהערת הנוסח על <a href=\"https://he.wikisource.org/wiki/%D7%91%D7%9E%D7%93%D7%91%D7%A8_%D7%9B%D7%91/%D7%94%D7%A2%D7%A8%D7%95%D7%AA_%D7%A0%D7%95%D7%A1%D7%97#%D7%9B%D7%91_%D7%94\">במדבר כב,ה</a>.",
+      "There are conflicting testimonies here. It seems, though, that the explicit testimony, which is backed by the perfect testimony (everywhere else) of the Yemenite scrolls, which have <bdi lang=\"hbo\">בְּעֹ֗ר</bdi>, is to be preferred to the testimony from silence of <abbr class=\"explained\" title=\"the Aleppo Codex according to M. D. Cassuto’s notes. The Hebrew has א(ס), Jacob Saphir’s notes. MAM’s note on Numbers 22:5 names א(ר), Cassuto’s notes.\"><bdi>א(ר)</bdi></abbr> <span class=\"added\"><mark>[the Hebrew has <bdi>א(ס)</bdi>]</mark></span>, which has <bdi lang=\"hbo\">בְּע֗וֹר</bdi>. For full information and references, see the note on the text at <a href=\"https://he.wikisource.org/wiki/%D7%91%D7%9E%D7%93%D7%91%D7%A8_%D7%9B%D7%91/%D7%94%D7%A2%D7%A8%D7%95%D7%AA_%D7%A0%D7%95%D7%A1%D7%97#%D7%9B%D7%91_%D7%94\">Numbers 22:5</a>."
+     ],
+     "proposed": [
+      "יש כאן עדויות חולקות, ואולם נראה שעדיפה העדות המפורשת המגובה בעדות המושלמת (בכל מקום אחר) של ספרי תימן=<bdi lang=\"hbo\">בְּעֹ֗ר</bdi>, לעומת העדות שבשתיקה של <mark><abbr class=\"explained\" title=\"נוסח הכתר לפי רשימותיו של משה דוד קאסוטו\">א(ר)</abbr></mark>=<bdi lang=\"hbo\">בְּע֗וֹר</bdi>. למידע מלא והפניות, ראו בהערת הנוסח על <a href=\"https://he.wikisource.org/wiki/%D7%91%D7%9E%D7%93%D7%91%D7%A8_%D7%9B%D7%91/%D7%94%D7%A2%D7%A8%D7%95%D7%AA_%D7%A0%D7%95%D7%A1%D7%97#%D7%9B%D7%91_%D7%94\">במדבר כב,ה</a>.",
+      "There are conflicting testimonies here. It seems, though, that the explicit testimony, which is backed by the perfect testimony (everywhere else) of the Yemenite scrolls, which have <bdi lang=\"hbo\">בְּעֹ֗ר</bdi>, is to be preferred to the testimony from silence of <abbr class=\"explained\" title=\"the Aleppo Codex according to M. D. Cassuto’s notes\"><bdi>א(ר)</bdi></abbr>, which has <bdi lang=\"hbo\">בְּע֗וֹר</bdi>. For full information and references, see the note on the text at <a href=\"https://he.wikisource.org/wiki/%D7%91%D7%9E%D7%93%D7%91%D7%A8_%D7%9B%D7%91/%D7%94%D7%A2%D7%A8%D7%95%D7%AA_%D7%A0%D7%95%D7%A1%D7%97#%D7%9B%D7%91_%D7%94\">Numbers 22:5</a>."
+     ]
+    }
+   ],
+   "forms": {
+    "mam": "<bdi dir=\"rtl\"><bdi lang=\"hbo\">בְּעֹ֗ר</bdi></bdi>",
+    "with-vav": "<bdi lang=\"hbo\">בְּע֗וֹר</bdi>"
+   }
+  },
+  "deuteronomy-5v13": {
+   "both": [
+    {
+     "heading": "The Introduction, chapter 3, the list of differences in Deuteronomy",
+     "address": "https://bdenckla.github.io/MAM-basics/mam-intro/ch3.html#deuteronomy",
+     "texts": [
+      [
+       "<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%93%D7%91%D7%A8%D7%99%D7%9D_%D7%94/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%94_%D7%99%D7%92\">דברים ה,יג</a> <abbr class=\"explained\" title=\"כתב־יד לנינגרד\">ל</abbr>!=(<bdi lang=\"hbo\">לַיהֹוָ֣֥ה</bdi>): <mark>מונח לטעם העליון לפני מרכא לטעם התחתון</mark>",
+       "<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%93%D7%91%D7%A8%D7%99%D7%9D_%D7%94/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%94_%D7%99%D7%92\">Deuteronomy 5:13</a> (<abbr class=\"explained\" title=\"Leningrad Codex\"><bdi>ל</bdi></abbr>! has <bdi lang=\"hbo\">לַיהֹוָ֣֥ה</bdi>): <mark>with a <abbr class=\"explained\" title=\"munaḥ\"><bdi>מונח</bdi></abbr> for <abbr class=\"explained\" title=\"ha-taʿam ha-ʿelyon\"><bdi>הטעם העליון</bdi></abbr> before a <abbr class=\"explained\" title=\"merkha\"><bdi>מרכא</bdi></abbr> for <abbr class=\"explained\" title=\"ha-taʿam ha-taḥton\"><bdi>הטעם התחתון</bdi></abbr></mark>"
+      ]
+     ]
+    },
+    {
+     "heading": "The doc-note at Deuteronomy 5:13, the first two of its three doc-parts",
+     "address": "https://bdenckla.github.io/MAM-basics/MAM-with-engdoc/A5-Deuter.html#c5v13",
+     "texts": [
+      [
+       "=א(צילום)?,ל1,ש,ש1,ק3,ו,ל3,פטרבורג-EVR-II-B-8 (טעם מונח בלבד לטעם התחתון והעליון כאחד) וכמו כן בדפוסים",
+       "MAM has the same as <abbr class=\"explained\" title=\"the photographs of a few pages of the Torah in the Aleppo Codex\"><bdi>א(צילום)</bdi></abbr><abbr class=\"explained\" title=\"a sign of doubt: this is not certain\">?</abbr>, <abbr class=\"explained\" title=\"St. Petersburg, Firkovich B 17 (Torah)\"><bdi>ל1</bdi></abbr>, <abbr class=\"explained\" title=\"Sassoon 507 (Torah)\"><bdi>ש</bdi></abbr>, <abbr class=\"explained\" title=\"Sassoon 1053\"><bdi>ש1</bdi></abbr>, <abbr class=\"explained\" title=\"Cairo 18 (Torah)\"><bdi>ק3</bdi></abbr>, <abbr class=\"explained\" title=\"Washington, Museum of the Bible, Ms. 882 (Torah)\"><bdi>ו</bdi></abbr>, <abbr class=\"explained\" title=\"St. Petersburg EVR II B 10 (Torah)\"><bdi>ל3</bdi></abbr> and St. Petersburg EVR II B 8 (only the accent <abbr class=\"explained\" title=\"munaḥ\"><bdi>מונח</bdi></abbr>, for <abbr class=\"explained\" title=\"ha-taʿam ha-taḥton\"><bdi>הטעם התחתון</bdi></abbr> and <abbr class=\"explained\" title=\"ha-taʿam ha-ʿelyon\"><bdi>הטעם העליון</bdi></abbr> alike), and likewise in <span class=\"explained\" title=\"In MAM’s notes, דפוסים, which we usually translate as “the printed tradition”, means the customary text of a selection of widespread editions from the 19th and early 20th centuries, in the lineage of the second Venice Miqraot Gedolot. The notes cite that Venice edition, and Koren, apart.\">the printed tradition</span>"
+      ],
+      [
+       "ל!=<bdi lang=\"hbo\">לַיהֹוָ֣֥ה</bdi> (<mark>מונח ומרכא</mark>)",
+       "<abbr class=\"explained\" title=\"Leningrad Codex\"><bdi>ל</bdi></abbr><abbr class=\"explained\" title=\"a sign of surprise: this is unexpected\">!</abbr> has <bdi lang=\"hbo\">לַיהֹוָ֣֥ה</bdi> (<mark>with <abbr class=\"explained\" title=\"munaḥ\"><bdi>מונח</bdi></abbr> and <abbr class=\"explained\" title=\"merkha\"><bdi>מרכא</bdi></abbr></mark>)"
+      ]
+     ]
+    }
+   ],
+   "changes": [
+    {
+     "heading": "The Introduction, chapter 3, the list of differences in Deuteronomy",
+     "address": "https://bdenckla.github.io/MAM-basics/mam-intro/ch3.html#deuteronomy",
+     "now": [
+      "<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%93%D7%91%D7%A8%D7%99%D7%9D_%D7%94/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%94_%D7%99%D7%92\">דברים ה,יג</a> <mark><abbr class=\"explained\" title=\"כתב־יד לנינגרד\">ל</abbr>!=(</mark><bdi lang=\"hbo\">לַיהֹוָ֣֥ה</bdi>): <mark>מונח לטעם העליון לפני מרכא לטעם התחתון</mark>",
+      "<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%93%D7%91%D7%A8%D7%99%D7%9D_%D7%94/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%94_%D7%99%D7%92\">Deuteronomy 5:13</a> (<abbr class=\"explained\" title=\"Leningrad Codex\"><bdi>ל</bdi></abbr>! has <bdi lang=\"hbo\">לַיהֹוָ֣֥ה</bdi>): with a <abbr class=\"explained\" title=\"munaḥ\"><bdi>מונח</bdi></abbr><mark> for <abbr class=\"explained\" title=\"ha-taʿam ha-ʿelyon\"><bdi>הטעם העליון</bdi></abbr> before </mark>a <abbr class=\"explained\" title=\"merkha\"><bdi>מרכא</bdi></abbr><mark> for <abbr class=\"explained\" title=\"ha-taʿam ha-taḥton\"><bdi>הטעם התחתון</bdi></abbr></mark>"
+     ],
+     "proposed": [
+      "<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%93%D7%91%D7%A8%D7%99%D7%9D_%D7%94/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%94_%D7%99%D7%92\">דברים ה,יג</a> <mark>(<abbr class=\"explained\" title=\"כתב־יד לנינגרד\">ל</abbr>!=</mark><bdi lang=\"hbo\">לַיהֹוָ֣֥ה</bdi>): <mark>מונח ומרכא</mark>",
+      "<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%93%D7%91%D7%A8%D7%99%D7%9D_%D7%94/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%94_%D7%99%D7%92\">Deuteronomy 5:13</a> (<abbr class=\"explained\" title=\"Leningrad Codex\"><bdi>ל</bdi></abbr>! has <bdi lang=\"hbo\">לַיהֹוָ֣֥ה</bdi>): with a <abbr class=\"explained\" title=\"munaḥ\"><bdi>מונח</bdi></abbr><mark> and </mark>a <abbr class=\"explained\" title=\"merkha\"><bdi>מרכא</bdi></abbr>"
+     ]
+    }
+   ],
+   "forms": {
+    "mam": "<bdi dir=\"rtl\"><bdi lang=\"hbo\">לַיהֹוָ֣ה</bdi></bdi>",
+    "leningrad": "<bdi lang=\"hbo\">לַיהֹוָ֣֥ה</bdi>"
+   }
+  },
+  "deuteronomy-32v6": {
+   "both": [
+    {
+     "heading": "The Introduction, chapter 3, the list of joined words",
+     "address": "https://bdenckla.github.io/MAM-basics/mam-intro/ch3.html#joined-words",
+     "texts": [
+      [
+       "דברים, האזינו <a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%93%D7%91%D7%A8%D7%99%D7%9D_%D7%9C%D7%91/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%9C%D7%91_%D7%95\">(לב,ו)</a>: [<bdi lang=\"hbo\"><span class=\"large-letter\">הַ</span></bdi> <bdi lang=\"hbo\">לְיְהֹוָה֙</bdi>]* / <abbr class=\"explained\" title=\"כתר ארם צובה\">א</abbr>=[<bdi lang=\"hbo\"><span class=\"large-letter\">הַ</span></bdi> <bdi lang=\"hbo\">לְיְהוָה֙</bdi>] / <abbr class=\"explained\" title=\"כתב־יד לנינגרד\">ל</abbr>=[<mark><bdi lang=\"hbo\">הֲ־לַיהוָה֙</bdi></mark>] / ספרי תימן=[<bdi lang=\"hbo\"><span class=\"large-letter\">הַֽ</span>לְיהֹוָה֙</bdi>] (וראו גם ב<a href=\"https://bdenckla.github.io/MAM-basics/mam-intro/ch3.html#special-notes\">הערות מיוחדות על התורה</a> וב<a href=\"https://bdenckla.github.io/MAM-basics/mam-intro/ch3.html#large-and-small-letters-57ff4e\">רשימת האותיות הגדולות</a>)",
+       "Deuteronomy, Haʾazinu <a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%93%D7%91%D7%A8%D7%99%D7%9D_%D7%9C%D7%91/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%9C%D7%91_%D7%95\">(32:6)</a>: [<bdi dir=\"rtl\"><bdi lang=\"hbo\"><span class=\"large-letter\">הַ</span></bdi> <bdi lang=\"hbo\">לְיְהֹוָה֙</bdi></bdi>]*, but <abbr class=\"explained\" title=\"Aleppo Codex\"><bdi>א</bdi></abbr> has [<bdi dir=\"rtl\"><bdi lang=\"hbo\"><span class=\"large-letter\">הַ</span></bdi> <bdi lang=\"hbo\">לְיְהוָה֙</bdi></bdi>], and <abbr class=\"explained\" title=\"Leningrad Codex\"><bdi>ל</bdi></abbr> has [<mark><bdi lang=\"hbo\">הֲ־לַיהוָה֙</bdi></mark>], and Yemenite scrolls have [<bdi lang=\"hbo\"><span class=\"large-letter\">הַֽ</span>לְיהֹוָה֙</bdi>] (see also the <a href=\"https://bdenckla.github.io/MAM-basics/mam-intro/ch3.html#special-notes\">special notes on the Torah</a> and the <a href=\"https://bdenckla.github.io/MAM-basics/mam-intro/ch3.html#large-and-small-letters-57ff4e\">list of the large letters</a>)"
+      ]
+     ]
+    },
+    {
+     "heading": "The Introduction, chapter 3, the list of large and small letters",
+     "address": "https://bdenckla.github.io/MAM-basics/mam-intro/ch3.html#large-and-small-letters",
+     "texts": [
+      [
+       "<b>(ג)</b> דברים, האזינו <a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%93%D7%91%D7%A8%D7%99%D7%9D_%D7%9C%D7%91/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%9C%D7%91_%D7%95\">(לב,ו)</a>: [<bdi lang=\"hbo\"><span class=\"large-letter\">הַ</span></bdi> <bdi lang=\"hbo\">לְיְהוָה֙</bdi>]* (=<abbr class=\"explained\" title=\"כתר ארם צובה\">א</abbr>,<abbr class=\"explained\" title=\"כתב־יד קהיר 18 (תורה)\">ק3</abbr>[<abbr class=\"explained\" title=\"המסורה הקטנה בכתב־יד קהיר 18\"><span class=\"unbroken\">מ״ק-ק3</span></abbr>]) / <abbr class=\"explained\" title=\"כתב־יד לנינגרד\">ל</abbr>=[<mark><bdi lang=\"hbo\">הֲ־לַיהוָה֙</bdi></mark>]; ספרי תימן=[<bdi lang=\"hbo\"><span class=\"large-letter\">הַֽ</span>לְיהוָה֙</bdi>] (=<abbr class=\"explained\" title=\"המסורה הסופית בכתב־יד לנינגרד\"><span class=\"unbroken\">מ״ס-ל</span></abbr>, אין רווח אחרי אות ה״א ברשימה; וראו ב<a href=\"https://bdenckla.github.io/MAM-basics/mam-intro/ch3.html#special-notes\">הערות מיוחדות על תורה</a>)",
+       "<b>(large)</b> Deuteronomy, Haʾazinu <a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%93%D7%91%D7%A8%D7%99%D7%9D_%D7%9C%D7%91/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%9C%D7%91_%D7%95\">(32:6)</a>: [<bdi dir=\"rtl\"><bdi lang=\"hbo\"><span class=\"large-letter\">הַ</span></bdi> <bdi lang=\"hbo\">לְיְהוָה֙</bdi></bdi>]* (as in <abbr class=\"explained\" title=\"Aleppo Codex\"><bdi>א</bdi></abbr>,<abbr class=\"explained\" title=\"Cairo 18 (Torah)\"><bdi>ק3</bdi></abbr>[<abbr class=\"explained\" title=\"the masorah qetannah of Cairo 18\"><bdi><span class=\"unbroken\">מ״ק-ק3</span></bdi></abbr>]), but <abbr class=\"explained\" title=\"Leningrad Codex\"><bdi>ל</bdi></abbr> has [<mark><bdi lang=\"hbo\">הֲ־לַיהוָה֙</bdi></mark>]; Yemenite scrolls have [<bdi lang=\"hbo\"><span class=\"large-letter\">הַֽ</span>לְיהוָה֙</bdi>] (as in <abbr class=\"explained\" title=\"the masorah sofit of the Leningrad Codex\"><bdi><span class=\"unbroken\">מ״ס-ל</span></bdi></abbr>; the list has no space after the letter <bdi>ה</bdi>; and see the <a href=\"https://bdenckla.github.io/MAM-basics/mam-intro/ch3.html#special-notes\">special notes on the Torah</a>)"
+      ]
+     ]
+    },
+    {
+     "heading": "The doc-note at Deuteronomy 32:6, the second of its six doc-parts",
+     "address": "https://bdenckla.github.io/MAM-basics/MAM-with-engdoc/A5-Deuter.html#c32v6",
+     "texts": [
+      [
+       "ל=<mark><bdi lang=\"hbo\">הֲ־לַיְהוָה֙</bdi></mark> (חטף פתח באות ה״א, תיבות מוקפות, פתח באות למ״ד <mark>ושווא באות יו״ד</mark>)",
+       "<abbr class=\"explained\" title=\"Leningrad Codex\"><bdi>ל</bdi></abbr> has <mark><bdi lang=\"hbo\">הֲ־לַיְהוָה֙</bdi></mark> (with a <abbr class=\"explained\" title=\"ḥataf pataḥ\"><bdi>חטף פתח</bdi></abbr> under the letter <bdi>ה</bdi>, words joined by <abbr class=\"explained\" title=\"maqaf\"><bdi>מקף</bdi></abbr>, a <abbr class=\"explained\" title=\"pataḥ\"><bdi>פתח</bdi></abbr> under the letter <bdi>ל</bdi> and <mark>a <abbr class=\"explained\" title=\"shewa\"><bdi>שווא</bdi></abbr> under the letter <bdi>י</bdi></mark>)"
+      ]
+     ]
+    }
+   ],
+   "changes": [
+    {
+     "heading": "The Introduction, chapter 3, the list of joined words",
+     "address": "https://bdenckla.github.io/MAM-basics/mam-intro/ch3.html#joined-words",
+     "now": [
+      "דברים, האזינו <a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%93%D7%91%D7%A8%D7%99%D7%9D_%D7%9C%D7%91/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%9C%D7%91_%D7%95\">(לב,ו)</a>: [<bdi lang=\"hbo\"><span class=\"large-letter\">הַ</span></bdi> <bdi lang=\"hbo\">לְיְהֹוָה֙</bdi>]* / <abbr class=\"explained\" title=\"כתר ארם צובה\">א</abbr>=[<bdi lang=\"hbo\"><span class=\"large-letter\">הַ</span></bdi> <bdi lang=\"hbo\">לְיְהוָה֙</bdi>] / <abbr class=\"explained\" title=\"כתב־יד לנינגרד\">ל</abbr>=[<bdi lang=\"hbo\">הֲ־<mark>לַיהוָה֙</mark></bdi>] / ספרי תימן=[<bdi lang=\"hbo\"><span class=\"large-letter\">הַֽ</span>לְיהֹוָה֙</bdi>] (וראו גם ב<a href=\"https://bdenckla.github.io/MAM-basics/mam-intro/ch3.html#special-notes\">הערות מיוחדות על התורה</a> וב<a href=\"https://bdenckla.github.io/MAM-basics/mam-intro/ch3.html#large-and-small-letters-57ff4e\">רשימת האותיות הגדולות</a>)",
+      "Deuteronomy, Haʾazinu <a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%93%D7%91%D7%A8%D7%99%D7%9D_%D7%9C%D7%91/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%9C%D7%91_%D7%95\">(32:6)</a>: [<bdi dir=\"rtl\"><bdi lang=\"hbo\"><span class=\"large-letter\">הַ</span></bdi> <bdi lang=\"hbo\">לְיְהֹוָה֙</bdi></bdi>]*, but <abbr class=\"explained\" title=\"Aleppo Codex\"><bdi>א</bdi></abbr> has [<bdi dir=\"rtl\"><bdi lang=\"hbo\"><span class=\"large-letter\">הַ</span></bdi> <bdi lang=\"hbo\">לְיְהוָה֙</bdi></bdi>], and <abbr class=\"explained\" title=\"Leningrad Codex\"><bdi>ל</bdi></abbr> has [<bdi lang=\"hbo\">הֲ־<mark>לַיהוָה֙</mark></bdi>], and Yemenite scrolls have [<bdi lang=\"hbo\"><span class=\"large-letter\">הַֽ</span>לְיהֹוָה֙</bdi>] (see also the <a href=\"https://bdenckla.github.io/MAM-basics/mam-intro/ch3.html#special-notes\">special notes on the Torah</a> and the <a href=\"https://bdenckla.github.io/MAM-basics/mam-intro/ch3.html#large-and-small-letters-57ff4e\">list of the large letters</a>)"
+     ],
+     "proposed": [
+      "דברים, האזינו <a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%93%D7%91%D7%A8%D7%99%D7%9D_%D7%9C%D7%91/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%9C%D7%91_%D7%95\">(לב,ו)</a>: [<bdi lang=\"hbo\"><span class=\"large-letter\">הַ</span></bdi> <bdi lang=\"hbo\">לְיְהֹוָה֙</bdi>]* / <abbr class=\"explained\" title=\"כתר ארם צובה\">א</abbr>=[<bdi lang=\"hbo\"><span class=\"large-letter\">הַ</span></bdi> <bdi lang=\"hbo\">לְיְהוָה֙</bdi>] / <abbr class=\"explained\" title=\"כתב־יד לנינגרד\">ל</abbr>=[<bdi lang=\"hbo\">הֲ־<mark>לַיְהוָה֙</mark></bdi>] / ספרי תימן=[<bdi lang=\"hbo\"><span class=\"large-letter\">הַֽ</span>לְיהֹוָה֙</bdi>] (וראו גם ב<a href=\"https://bdenckla.github.io/MAM-basics/mam-intro/ch3.html#special-notes\">הערות מיוחדות על התורה</a> וב<a href=\"https://bdenckla.github.io/MAM-basics/mam-intro/ch3.html#large-and-small-letters-57ff4e\">רשימת האותיות הגדולות</a>)",
+      "Deuteronomy, Haʾazinu <a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%93%D7%91%D7%A8%D7%99%D7%9D_%D7%9C%D7%91/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%9C%D7%91_%D7%95\">(32:6)</a>: [<bdi dir=\"rtl\"><bdi lang=\"hbo\"><span class=\"large-letter\">הַ</span></bdi> <bdi lang=\"hbo\">לְיְהֹוָה֙</bdi></bdi>]*, but <abbr class=\"explained\" title=\"Aleppo Codex\"><bdi>א</bdi></abbr> has [<bdi dir=\"rtl\"><bdi lang=\"hbo\"><span class=\"large-letter\">הַ</span></bdi> <bdi lang=\"hbo\">לְיְהוָה֙</bdi></bdi>], and <abbr class=\"explained\" title=\"Leningrad Codex\"><bdi>ל</bdi></abbr> has [<bdi lang=\"hbo\">הֲ־<mark>לַיְהוָה֙</mark></bdi>], and Yemenite scrolls have [<bdi lang=\"hbo\"><span class=\"large-letter\">הַֽ</span>לְיהֹוָה֙</bdi>] (see also the <a href=\"https://bdenckla.github.io/MAM-basics/mam-intro/ch3.html#special-notes\">special notes on the Torah</a> and the <a href=\"https://bdenckla.github.io/MAM-basics/mam-intro/ch3.html#large-and-small-letters-57ff4e\">list of the large letters</a>)"
+     ]
+    },
+    {
+     "heading": "The Introduction, chapter 3, the list of large and small letters",
+     "address": "https://bdenckla.github.io/MAM-basics/mam-intro/ch3.html#large-and-small-letters",
+     "now": [
+      "<b>(ג)</b> דברים, האזינו <a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%93%D7%91%D7%A8%D7%99%D7%9D_%D7%9C%D7%91/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%9C%D7%91_%D7%95\">(לב,ו)</a>: [<bdi lang=\"hbo\"><span class=\"large-letter\">הַ</span></bdi> <bdi lang=\"hbo\">לְיְהוָה֙</bdi>]* (=<abbr class=\"explained\" title=\"כתר ארם צובה\">א</abbr>,<abbr class=\"explained\" title=\"כתב־יד קהיר 18 (תורה)\">ק3</abbr>[<abbr class=\"explained\" title=\"המסורה הקטנה בכתב־יד קהיר 18\"><span class=\"unbroken\">מ״ק-ק3</span></abbr>]) / <abbr class=\"explained\" title=\"כתב־יד לנינגרד\">ל</abbr>=[<bdi lang=\"hbo\">הֲ־<mark>לַיהוָה֙</mark></bdi>]; ספרי תימן=[<bdi lang=\"hbo\"><span class=\"large-letter\">הַֽ</span>לְיהוָה֙</bdi>] (=<abbr class=\"explained\" title=\"המסורה הסופית בכתב־יד לנינגרד\"><span class=\"unbroken\">מ״ס-ל</span></abbr>, אין רווח אחרי אות ה״א ברשימה; וראו ב<a href=\"https://bdenckla.github.io/MAM-basics/mam-intro/ch3.html#special-notes\">הערות מיוחדות על תורה</a>)",
+      "<b>(large)</b> Deuteronomy, Haʾazinu <a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%93%D7%91%D7%A8%D7%99%D7%9D_%D7%9C%D7%91/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%9C%D7%91_%D7%95\">(32:6)</a>: [<bdi dir=\"rtl\"><bdi lang=\"hbo\"><span class=\"large-letter\">הַ</span></bdi> <bdi lang=\"hbo\">לְיְהוָה֙</bdi></bdi>]* (as in <abbr class=\"explained\" title=\"Aleppo Codex\"><bdi>א</bdi></abbr>,<abbr class=\"explained\" title=\"Cairo 18 (Torah)\"><bdi>ק3</bdi></abbr>[<abbr class=\"explained\" title=\"the masorah qetannah of Cairo 18\"><bdi><span class=\"unbroken\">מ״ק-ק3</span></bdi></abbr>]), but <abbr class=\"explained\" title=\"Leningrad Codex\"><bdi>ל</bdi></abbr> has [<bdi lang=\"hbo\">הֲ־<mark>לַיהוָה֙</mark></bdi>]; Yemenite scrolls have [<bdi lang=\"hbo\"><span class=\"large-letter\">הַֽ</span>לְיהוָה֙</bdi>] (as in <abbr class=\"explained\" title=\"the masorah sofit of the Leningrad Codex\"><bdi><span class=\"unbroken\">מ״ס-ל</span></bdi></abbr>; the list has no space after the letter <bdi>ה</bdi>; and see the <a href=\"https://bdenckla.github.io/MAM-basics/mam-intro/ch3.html#special-notes\">special notes on the Torah</a>)"
+     ],
+     "proposed": [
+      "<b>(ג)</b> דברים, האזינו <a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%93%D7%91%D7%A8%D7%99%D7%9D_%D7%9C%D7%91/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%9C%D7%91_%D7%95\">(לב,ו)</a>: [<bdi lang=\"hbo\"><span class=\"large-letter\">הַ</span></bdi> <bdi lang=\"hbo\">לְיְהוָה֙</bdi>]* (=<abbr class=\"explained\" title=\"כתר ארם צובה\">א</abbr>,<abbr class=\"explained\" title=\"כתב־יד קהיר 18 (תורה)\">ק3</abbr>[<abbr class=\"explained\" title=\"המסורה הקטנה בכתב־יד קהיר 18\"><span class=\"unbroken\">מ״ק-ק3</span></abbr>]) / <abbr class=\"explained\" title=\"כתב־יד לנינגרד\">ל</abbr>=[<bdi lang=\"hbo\">הֲ־<mark>לַיְהוָה֙</mark></bdi>]; ספרי תימן=[<bdi lang=\"hbo\"><span class=\"large-letter\">הַֽ</span>לְיהוָה֙</bdi>] (=<abbr class=\"explained\" title=\"המסורה הסופית בכתב־יד לנינגרד\"><span class=\"unbroken\">מ״ס-ל</span></abbr>, אין רווח אחרי אות ה״א ברשימה; וראו ב<a href=\"https://bdenckla.github.io/MAM-basics/mam-intro/ch3.html#special-notes\">הערות מיוחדות על תורה</a>)",
+      "<b>(large)</b> Deuteronomy, Haʾazinu <a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%93%D7%91%D7%A8%D7%99%D7%9D_%D7%9C%D7%91/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%9C%D7%91_%D7%95\">(32:6)</a>: [<bdi dir=\"rtl\"><bdi lang=\"hbo\"><span class=\"large-letter\">הַ</span></bdi> <bdi lang=\"hbo\">לְיְהוָה֙</bdi></bdi>]* (as in <abbr class=\"explained\" title=\"Aleppo Codex\"><bdi>א</bdi></abbr>,<abbr class=\"explained\" title=\"Cairo 18 (Torah)\"><bdi>ק3</bdi></abbr>[<abbr class=\"explained\" title=\"the masorah qetannah of Cairo 18\"><bdi><span class=\"unbroken\">מ״ק-ק3</span></bdi></abbr>]), but <abbr class=\"explained\" title=\"Leningrad Codex\"><bdi>ל</bdi></abbr> has [<bdi lang=\"hbo\">הֲ־<mark>לַיְהוָה֙</mark></bdi>]; Yemenite scrolls have [<bdi lang=\"hbo\"><span class=\"large-letter\">הַֽ</span>לְיהוָה֙</bdi>] (as in <abbr class=\"explained\" title=\"the masorah sofit of the Leningrad Codex\"><bdi><span class=\"unbroken\">מ״ס-ל</span></bdi></abbr>; the list has no space after the letter <bdi>ה</bdi>; and see the <a href=\"https://bdenckla.github.io/MAM-basics/mam-intro/ch3.html#special-notes\">special notes on the Torah</a>)"
+     ]
+    }
+   ],
+   "forms": {
+    "mam": "<bdi lang=\"hbo\"><span class=\"large-letter\">הַ</span> לְיְהֹוָה֙</bdi>",
+    "chapter-3": "<bdi lang=\"hbo\">הֲ־לַיהוָה֙</bdi>",
+    "doc-note": "<bdi lang=\"hbo\">הֲ־לַיְהוָה֙</bdi>"
+   }
+  },
+  "joshua-14v7": {
+   "both": [
+    {
+     "heading": "The Introduction, chapter 5, the book of Joshua",
+     "address": "https://bdenckla.github.io/MAM-basics/mam-intro/ch5.html#joshua",
+     "texts": [
+      [
+       "<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%99%D7%94%D7%95%D7%A9%D7%A2_%D7%99%D7%93/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%99%D7%93_%D7%96\">יד,ז</a> (<mark><abbr class=\"explained\" title=\"כתר ארם צובה\">א</abbr>*</mark>=<bdi lang=\"hbo\">עִם־לְֽבָבִֽי</bdi>): <mark>געיה בלמ״ד</mark>",
+       "<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%99%D7%94%D7%95%D7%A9%D7%A2_%D7%99%D7%93/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%99%D7%93_%D7%96\">14:7</a> (<mark><abbr class=\"explained\" title=\"Aleppo Codex\"><bdi>א</bdi></abbr>*</mark> has <bdi lang=\"hbo\">עִם־לְֽבָבִֽי</bdi>): <mark>with a <abbr class=\"explained\" title=\"gaʿya\"><bdi>געיה</bdi></abbr> on the <bdi>ל</bdi></mark>"
+      ]
+     ]
+    },
+    {
+     "heading": "The doc-note at Joshua 14:7",
+     "address": "https://bdenckla.github.io/MAM-basics/MAM-with-engdoc/B1-Joshua.html#c14v7",
+     "texts": [
+      [
+       "=<mark>א?</mark>,ל <mark>(אין געיה)</mark>, וכך אצל ברויאר וכמו כן בדפוסים.",
+       "MAM has the same as <mark><abbr class=\"explained\" title=\"Aleppo Codex\"><bdi>א</bdi></abbr><abbr class=\"explained\" title=\"a sign of doubt: this is not certain\">?</abbr></mark>, <abbr class=\"explained\" title=\"Leningrad Codex\"><bdi>ל</bdi></abbr> <mark>(no <abbr class=\"explained\" title=\"gaʿya\"><bdi>געיה</bdi></abbr>)</mark>, and so in Breuer, and likewise in <span class=\"explained\" title=\"In MAM’s notes, דפוסים, which we usually translate as “the printed tradition”, means the customary text of a selection of widespread editions from the 19th and early 20th centuries, in the lineage of the second Venice Miqraot Gedolot. The notes cite that Venice edition, and Koren, apart.\">the printed tradition</span>."
+      ],
+      [
+       "<mark>א?</mark>=<bdi lang=\"hbo\">עִם־לְֽבָבִֽי</bdi> <mark>(געיה באות ל?)</mark>; בכתר יש דיו מתחת לאות למ״ד משמאל לנקודות השווא, ואולי הייתה כוונה לכתוב כאן געיה. כך הכריעו במג״ה בדפוס, אבל במהדורת מג״ה הדיגיטלית אין געיה.",
+       "<mark><abbr class=\"explained\" title=\"Aleppo Codex\"><bdi>א</bdi></abbr><abbr class=\"explained\" title=\"a sign of doubt: this is not certain\">?</abbr></mark> has <bdi lang=\"hbo\">עִם־לְֽבָבִֽי</bdi> <mark>(with a <abbr class=\"explained\" title=\"gaʿya\"><bdi>געיה</bdi></abbr> under the letter <bdi>ל</bdi>?)</mark>; in the Aleppo Codex there is ink under the letter <bdi>ל</bdi>, to the left of the dots of the <abbr class=\"explained\" title=\"shewa\"><bdi>שווא</bdi></abbr>, and perhaps the intention was to write a <abbr class=\"explained\" title=\"gaʿya\"><bdi>געיה</bdi></abbr> here. So it was decided in the printed <abbr class=\"explained\" title=\"Mikra’ot Gedolot Haketer\"><bdi>מג״ה</bdi></abbr>, but in the digital edition of <abbr class=\"explained\" title=\"Mikra’ot Gedolot Haketer\"><bdi>מג״ה</bdi></abbr> there is no <abbr class=\"explained\" title=\"gaʿya\"><bdi>געיה</bdi></abbr>."
+      ]
+     ]
+    }
+   ],
+   "changes": [
+    {
+     "heading": "The Introduction, chapter 5, the book of Joshua",
+     "address": "https://bdenckla.github.io/MAM-basics/mam-intro/ch5.html#joshua",
+     "now": [
+      "<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%99%D7%94%D7%95%D7%A9%D7%A2_%D7%99%D7%93/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%99%D7%93_%D7%96\">יד,ז</a> (<abbr class=\"explained\" title=\"כתר ארם צובה\">א</abbr><mark>*=</mark><bdi lang=\"hbo\">עִם־לְֽבָבִֽי</bdi>): געיה <mark>בלמ״ד</mark>",
+      "<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%99%D7%94%D7%95%D7%A9%D7%A2_%D7%99%D7%93/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%99%D7%93_%D7%96\">14:7</a> (<abbr class=\"explained\" title=\"Aleppo Codex\"><bdi>א</bdi></abbr><mark>* has</mark> <bdi lang=\"hbo\">עִם־לְֽבָבִֽי</bdi>): with a <abbr class=\"explained\" title=\"gaʿya\"><bdi>געיה</bdi></abbr> <mark>on the <bdi>ל</bdi></mark>"
+     ],
+     "proposed": [
+      "<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%99%D7%94%D7%95%D7%A9%D7%A2_%D7%99%D7%93/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%99%D7%93_%D7%96\">יד,ז</a> (<abbr class=\"explained\" title=\"כתר ארם צובה\">א</abbr><mark>?=</mark><bdi lang=\"hbo\">עִם־לְֽבָבִֽי</bdi>): געיה <mark>בלמ״ד?</mark>",
+      "<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%99%D7%94%D7%95%D7%A9%D7%A2_%D7%99%D7%93/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%99%D7%93_%D7%96\">14:7</a> (<abbr class=\"explained\" title=\"Aleppo Codex\"><bdi>א</bdi></abbr><mark>? has</mark> <bdi lang=\"hbo\">עִם־לְֽבָבִֽי</bdi>): with a <abbr class=\"explained\" title=\"gaʿya\"><bdi>געיה</bdi></abbr> <mark>on the <bdi>ל</bdi>?</mark>"
+     ]
+    }
+   ],
+   "forms": {
+    "mam": "<bdi dir=\"rtl\"><bdi lang=\"hbo\">עִם־</bdi><bdi lang=\"hbo\">לְבָבִֽי</bdi></bdi>",
+    "chapter-5": "<bdi lang=\"hbo\">עִם־לְֽבָבִֽי</bdi>"
+   }
+  },
+  "2-samuel-6v5": {
+   "both": [
+    {
+     "heading": "The Introduction, chapter 2, the rule for a ḥataf under a letter that is no guttural",
+     "address": "https://bdenckla.github.io/MAM-basics/mam-intro/ch2.html#xatafs-under-non-gutturals",
+     "texts": [
+      [
+       "[…] אבל נוסח הפנים שבה לא יציג תמיד את נוסח הכתר באופן מכני, כי הוא לא מיועד למומחים בתחום המסורה אלא לקוראים בימינו (המבחינים בין שווא נע לחטף). שיטת העיצוב שבה תשקף אם כן את המגמה הזו בתיעודם המלא, <mark>אבל באי-סימונם של החטפים באותיות לא גרוניות בתור חטפים</mark>.",
+       "[…] But its main text will not always show the text of the Aleppo Codex mechanically, because it is meant not for experts in the Masorah but for readers in our time (who distinguish between a <abbr class=\"explained\" title=\"shewa naʿ\"><bdi>שווא נע</bdi></abbr> and a <abbr class=\"explained\" title=\"ḥataf\"><bdi>חטף</bdi></abbr>). Its design method will therefore reflect this aim by fully documenting the <abbr class=\"explained\" title=\"ḥataf\"><bdi>חטף</bdi></abbr> vowels under non-guttural letters, <mark>but not marking them as <abbr class=\"explained\" title=\"ḥataf\"><bdi>חטף</bdi></abbr> vowels</mark>."
+      ]
+     ]
+    },
+    {
+     "heading": "The Introduction, chapter 2, the next paragraph: the exception",
+     "address": "https://bdenckla.github.io/MAM-basics/mam-intro/ch2.html#xatafs-under-non-gutturals",
+     "texts": [
+      [
+       "<mark>יוצא מן הכלל חטף קמץ</mark> בכתר שתפקידו מורפולוגי, כגון חטף קמץ הבא להורות על תנועת \"o\" קצרה בדומה לקמץ קטן (חטוף), בצורות כגון <bdi lang=\"hbo\">קֳדָשִׁים</bdi> הבאה בכתר לעתים קרובות במקום <bdi lang=\"hbo\">קָדָשִׁים</bdi> (שתי הצורות מופיעות בכמה מקומות בכתר) ובאופן דומה \"<bdi lang=\"hbo\">שׇׁרָשָׁיו</bdi>\", וכמו כן בשם \"<bdi lang=\"hbo\">מׇרְדֳּכַי</bdi>\" במגילת אסתר. <sup>[note 78]</sup>",
+       "<mark>An exception is a <abbr class=\"explained\" title=\"ḥataf qamats\"><bdi>חטף קמץ</bdi></abbr></mark> in the Aleppo Codex whose role is morphological, such as a <abbr class=\"explained\" title=\"ḥataf qamats\"><bdi>חטף קמץ</bdi></abbr> that shows a short “o” vowel, like a <abbr class=\"explained\" title=\"qamats qatan\"><bdi>קמץ קטן</bdi></abbr> (aka <abbr class=\"explained\" title=\"qamats ḥatuf\"><bdi>קמץ חטוף</bdi></abbr>), in forms such as <bdi lang=\"hbo\">קֳדָשִׁים</bdi>, which often appears in the Aleppo Codex instead of <bdi lang=\"hbo\">קָדָשִׁים</bdi> (both forms appear in a number of places in the Aleppo Codex), and similarly “<bdi lang=\"hbo\">שׇׁרָשָׁיו</bdi>”, and also in the name “<bdi lang=\"hbo\">מׇרְדֳּכַי</bdi>” in the scroll of Esther. <sup>[note 78]</sup>"
+      ]
+     ]
+    },
+    {
+     "heading": "The Introduction, chapter 2, the paragraph after that: the shewa and the small sign",
+     "address": "https://bdenckla.github.io/MAM-basics/mam-intro/ch2.html#xatafs-under-non-gutturals",
+     "texts": [
+      [
+       "לכן במקום חטף באות לא-גרונית, הבא בכתבי־היד כדי להורות על הנעת השווא, <mark>מופיע במהדותרנו שווא פשוט</mark>. אמנם גם הוספנו סימן עדין מעל האות, כדי שהקורא ידע שמדובר על שווא נע, וכי בעלי המסורה סימנו את האות הזאת באופן מיוחד כדי למנוע טעות. […]",
+       "So where the manuscripts have a <abbr class=\"explained\" title=\"ḥataf\"><bdi>חטף</bdi></abbr> under a non-guttural letter to show that the <abbr class=\"explained\" title=\"shewa\"><bdi>שווא</bdi></abbr> is vocal, <mark>our edition has a simple <abbr class=\"explained\" title=\"shewa\"><bdi>שווא</bdi></abbr></mark>. But we also added a delicate sign above the letter, so that the reader will know that this is a <abbr class=\"explained\" title=\"shewa naʿ\"><bdi>שווא נע</bdi></abbr>, and that the Masoretes marked this letter in a special way to prevent error. […]"
+      ]
+     ]
+    }
+   ],
+   "forms": {
+    "mam": "<bdi dir=\"rtl\"><bdi lang=\"hbo\">וּֽבְצֶלְצֱלִֽים</bdi></bdi>",
+    "by-the-rule": "<bdi dir=\"rtl\"><bdi lang=\"hbo\">וּֽבְצֶלְצְﬞלִֽים</bdi></bdi>"
+   }
+  },
+  "2-samuel-16v23": {
+   "both": [
+    {
+     "heading": "The Introduction, chapter 5, the book of Samuel",
+     "address": "https://bdenckla.github.io/MAM-basics/mam-intro/ch5.html#samuel",
+     "texts": [
+      [
+       "<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%A9%D7%9E%D7%95%D7%90%D7%9C_%D7%91_%D7%98%D7%96/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%98%D7%96_%D7%9B%D7%92\">שמ״ב טז,כג</a> (<abbr class=\"explained\" title=\"הכתיב בכתר ארם צובה\"><span class=\"unbroken\"><mark>א-כתיב</mark></span></abbr>=<bdi lang=\"hbo\">יִשְׁאַל־֯</bdi> ): יש רווח צר בלבד ואין ניקוד לתיבה \"<bdi lang=\"hbo\">אִ֖ישׁ</bdi>\" הנקראת ולא נכתבת",
+       "<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%A9%D7%9E%D7%95%D7%90%D7%9C_%D7%91_%D7%98%D7%96/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%98%D7%96_%D7%9B%D7%92\">2 Sam. 16:23</a> (<abbr class=\"explained\" title=\"the ketiv of the Aleppo Codex\"><bdi><span class=\"unbroken\"><mark>א-כתיב</mark></span></bdi></abbr> has <bdi lang=\"hbo\">יִשְׁאַל־֯</bdi> ): there is only a narrow space, and there are no points, for the word “<bdi lang=\"hbo\">אִ֖ישׁ</bdi>”, which is read and not written"
+      ]
+     ]
+    },
+    {
+     "heading": "The doc-note at 2 Samuel 16:23",
+     "address": "https://bdenckla.github.io/MAM-basics/MAM-with-engdoc/BB-2Samuel.html#c16v23",
+     "texts": [
+      [
+       "<mark>יש רווח צר בלבד</mark> ואין ניקוד לתיבה \"<bdi lang=\"hbo\">אִ֖ישׁ</bdi>\" הנקראת ולא נכתבת.",
+       "<mark>There is only a narrow space</mark>, and there are no points for the word “<bdi lang=\"hbo\">אִ֖ישׁ</bdi>”, which is read and not written."
+      ]
+     ]
+    }
+   ],
+   "changes": [
+    {
+     "heading": "The doc-note at 2 Samuel 16:23",
+     "address": "https://bdenckla.github.io/MAM-basics/MAM-with-engdoc/BB-2Samuel.html#c16v23",
+     "now": [
+      "<mark>יש רווח</mark> צר בלבד ואין ניקוד לתיבה \"<bdi lang=\"hbo\">אִ֖ישׁ</bdi>\" הנקראת ולא נכתבת.",
+      "<mark>There is only a narrow space, and there are no points</mark> for the word “<bdi lang=\"hbo\">אִ֖ישׁ</bdi>”, which is read and not written."
+     ],
+     "proposed": [
+      "<mark><abbr class=\"explained\" title=\"כתר ארם צובה\">א</abbr>=יש רווח</mark> צר בלבד ואין ניקוד לתיבה \"<bdi lang=\"hbo\">אִ֖ישׁ</bdi>\" הנקראת ולא נכתבת.",
+      "<mark><abbr class=\"explained\" title=\"Aleppo Codex\"><bdi>א</bdi></abbr> has only a narrow space, and no points</mark> for the word “<bdi lang=\"hbo\">אִ֖ישׁ</bdi>”, which is read and not written."
+     ]
+    }
+   ],
+   "forms": {
+    "mam": "<bdi dir=\"rtl\"><bdi dir=\"rtl\"><bdi lang=\"hbo\">יִשְׁאַל־</bdi></bdi>[<bdi dir=\"rtl\"><bdi lang=\"hbo\">אִ֖ישׁ</bdi></bdi>]</bdi>",
+    "aleppo": "<bdi lang=\"hbo\">יִשְׁאַל־֯</bdi>"
+   }
+  },
+  "2-samuel-21v12": {
+   "both": [
+    {
+     "heading": "The Introduction, chapter 5, the book of Samuel: two items, one after the other",
+     "address": "https://bdenckla.github.io/MAM-basics/mam-intro/ch5.html#samuel",
+     "texts": [
+      [
+       "<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%A9%D7%9E%D7%95%D7%90%D7%9C_%D7%91_%D7%9B%D7%90/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%9B%D7%90_%D7%99%D7%91\">שמ״ב כא,יב</a> (<abbr class=\"explained\" title=\"הכתיב בכתר ארם צובה\"><span class=\"unbroken\">א-כתיב</span></abbr>=<bdi lang=\"hbo\">תְּלָוֻ֥ם</bdi>)",
+       "<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%A9%D7%9E%D7%95%D7%90%D7%9C_%D7%91_%D7%9B%D7%90/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%9B%D7%90_%D7%99%D7%91\">2 Sam. 21:12</a> (<abbr class=\"explained\" title=\"the ketiv of the Aleppo Codex\"><bdi><span class=\"unbroken\">א-כתיב</span></bdi></abbr> has <bdi lang=\"hbo\">תְּלָוֻ֥ם</bdi>)"
+      ],
+      [
+       "<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%A9%D7%9E%D7%95%D7%90%D7%9C_%D7%91_%D7%9B%D7%90/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%9B%D7%90_%D7%99%D7%91\">שמ״ב כא,יב</a> (<abbr class=\"explained\" title=\"הכתיב בכתר ארם צובה\"><span class=\"unbroken\">א-כתיב</span></abbr>=<bdi lang=\"hbo\">שָׁםָּ ה֙פְּלִשְׁתִּ֔ים</bdi>): <mark>הערת קרי אחת לשתי התיבות</mark>",
+       "<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%A9%D7%9E%D7%95%D7%90%D7%9C_%D7%91_%D7%9B%D7%90/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%9B%D7%90_%D7%99%D7%91\">2 Sam. 21:12</a> (<abbr class=\"explained\" title=\"the ketiv of the Aleppo Codex\"><bdi><span class=\"unbroken\">א-כתיב</span></bdi></abbr> has <bdi lang=\"hbo\">שָׁםָּ ה֙פְּלִשְׁתִּ֔ים</bdi>): <mark>one <abbr class=\"explained\" title=\"qere\"><bdi>קרי</bdi></abbr> note for the two words</mark>"
+      ]
+     ]
+    },
+    {
+     "heading": "The doc-note at 2 Samuel 21:12, the first three of its five doc-parts",
+     "address": "https://bdenckla.github.io/MAM-basics/MAM-with-engdoc/BB-2Samuel.html#c21v12",
+     "texts": [
+      [
+       "א-כתיב=<bdi lang=\"hbo\">תְּלָוֻ֥֯ם</bdi> <bdi lang=\"hbo\">שָׁםָּ֯</bdi> <bdi lang=\"hbo\">ה֙פְּלִשְׁתִּ֔ים</bdi>",
+       "<abbr class=\"explained\" title=\"the ketiv of the Aleppo Codex\"><bdi style=\"white-space: nowrap\">א-כתיב</bdi></abbr> has <bdi lang=\"hbo\">תְּלָוֻ֥֯ם שָׁםָּ֯ ה֙פְּלִשְׁתִּ֔ים</bdi>"
+      ],
+      [
+       "א-קרי=‹תלאום שמה פלשתים› (<mark>הערת קרי אחת לשלוש תיבות ביחד</mark>), וכך גם בכתי״ש1. במג״ה ציינו \"קרי וכתיב\" לכל תיבה לחוד; ואילו ברויאר הביא הערת קרי אחת לשלושת התיבות (וכך גם בקורן).",
+       "<abbr class=\"explained\" title=\"the qere of the Aleppo Codex\"><bdi style=\"white-space: nowrap\">א-קרי</bdi></abbr> has ‹<bdi>תלאום שמה פלשתים</bdi>› (<mark>one <abbr class=\"explained\" title=\"qere\"><bdi>קרי</bdi></abbr> note for three words together</mark>), and so in <abbr class=\"explained\" title=\"Sassoon 1053\"><bdi>כתי״ש1</bdi></abbr> too. In <abbr class=\"explained\" title=\"Mikra’ot Gedolot Haketer\"><bdi>מג״ה</bdi></abbr> they noted “<abbr class=\"explained\" title=\"qere\"><bdi>קרי</bdi></abbr> and <abbr class=\"explained\" title=\"ketiv\"><bdi>כתיב</bdi></abbr>” for each word separately, whereas Breuer gave one <abbr class=\"explained\" title=\"qere\"><bdi>קרי</bdi></abbr> note for the three words (and so in Koren too)."
+      ],
+      [
+       "בכתי״ק יש שתי הערות קרי: \"תלאום\" ו\"שמה פלשתים\"; ההערה הראשונה מתייחסת לכתיב חסר אל״ף (\"תלום\"), והשנייה לאיזו תיבה שייכת האות ה״א (\"שמה\" לפי הקרי, \"הפלשתים\" לפי הכתיב).",
+       "In <abbr class=\"explained\" title=\"Cairo Codex of the Prophets\"><bdi>כתי״ק</bdi></abbr> there are two <abbr class=\"explained\" title=\"qere\"><bdi>קרי</bdi></abbr> notes: <bdi>תלאום</bdi> and <bdi>שמה פלשתים</bdi>; the first note refers to the defective spelling, without an <bdi>א</bdi> (that is, <bdi>תלום</bdi>), and the second to the question of which word the letter <bdi>ה</bdi> belongs to (<bdi>שמה</bdi> according to the <abbr class=\"explained\" title=\"qere\"><bdi>קרי</bdi></abbr>, and <bdi>הפלשתים</bdi> according to the <abbr class=\"explained\" title=\"ketiv\"><bdi>כתיב</bdi></abbr>)."
+      ]
+     ]
+    }
+   ],
+   "changes": [
+    {
+     "heading": "The Introduction, chapter 5, the book of Samuel",
+     "address": "https://bdenckla.github.io/MAM-basics/mam-intro/ch5.html#samuel",
+     "now": [
+      "<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%A9%D7%9E%D7%95%D7%90%D7%9C_%D7%91_%D7%9B%D7%90/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%9B%D7%90_%D7%99%D7%91\">שמ״ב כא,יב</a> (<abbr class=\"explained\" title=\"הכתיב בכתר ארם צובה\"><span class=\"unbroken\">א-כתיב</span></abbr>=<bdi lang=\"hbo\">שָׁםָּ ה֙פְּלִשְׁתִּ֔ים</bdi>): הערת קרי אחת <mark>לשתי התיבות</mark>",
+      "<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%A9%D7%9E%D7%95%D7%90%D7%9C_%D7%91_%D7%9B%D7%90/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%9B%D7%90_%D7%99%D7%91\">2 Sam. 21:12</a> (<abbr class=\"explained\" title=\"the ketiv of the Aleppo Codex\"><bdi><span class=\"unbroken\">א-כתיב</span></bdi></abbr> has <bdi lang=\"hbo\">שָׁםָּ ה֙פְּלִשְׁתִּ֔ים</bdi>): one <abbr class=\"explained\" title=\"qere\"><bdi>קרי</bdi></abbr> note <mark>for the two words</mark>"
+     ],
+     "proposed": [
+      "<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%A9%D7%9E%D7%95%D7%90%D7%9C_%D7%91_%D7%9B%D7%90/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%9B%D7%90_%D7%99%D7%91\">שמ״ב כא,יב</a> (<abbr class=\"explained\" title=\"הכתיב בכתר ארם צובה\"><span class=\"unbroken\">א-כתיב</span></abbr>=<bdi lang=\"hbo\">שָׁםָּ ה֙פְּלִשְׁתִּ֔ים</bdi>): הערת קרי אחת <mark>לשלוש תיבות ביחד</mark>",
+      "<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%A9%D7%9E%D7%95%D7%90%D7%9C_%D7%91_%D7%9B%D7%90/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%9B%D7%90_%D7%99%D7%91\">2 Sam. 21:12</a> (<abbr class=\"explained\" title=\"the ketiv of the Aleppo Codex\"><bdi><span class=\"unbroken\">א-כתיב</span></bdi></abbr> has <bdi lang=\"hbo\">שָׁםָּ ה֙פְּלִשְׁתִּ֔ים</bdi>): one <abbr class=\"explained\" title=\"qere\"><bdi>קרי</bdi></abbr> note <mark>for three words together</mark>"
+     ]
+    },
+    {
+     "heading": "The Introduction, chapter 2, footnote 10",
+     "address": "https://bdenckla.github.io/MAM-basics/mam-intro/ch2.html#fn-en-10",
+     "now": [
+      "יש רצף כזה של \"קרי וכתיב\" <mark>ב-15 פסוקים</mark> במקרא: <a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%99%D7%94%D7%95%D7%A9%D7%A2_%D7%99%D7%97/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%99%D7%97_%D7%99%D7%98\">יהושע יח,יט</a>; <mark><a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%A9%D7%9E%D7%95%D7%90%D7%9C_%D7%91_%D7%9B%D7%90/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%9B%D7%90_%D7%99%D7%91\">שמ״ב כא,יב</a> (תיבה אחת ועוד שתי תיבות מיד לאחריה); </mark><a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%9E%D7%9C%D7%9B%D7%99%D7%9D_%D7%91_%D7%93/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%93_%D7%9B%D7%92\">מל״ב ד,כג</a>; […]",
+      "There is such a sequence of <abbr class=\"explained\" title=\"qere\"><bdi>קרי</bdi></abbr> and <abbr class=\"explained\" title=\"ketiv\"><bdi>כתיב</bdi></abbr> <mark>in 15 verses</mark> in the Bible: <a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%99%D7%94%D7%95%D7%A9%D7%A2_%D7%99%D7%97/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%99%D7%97_%D7%99%D7%98\">Joshua 18:19</a>; <mark><a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%A9%D7%9E%D7%95%D7%90%D7%9C_%D7%91_%D7%9B%D7%90/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%9B%D7%90_%D7%99%D7%91\">2 Sam. 21:12</a> (one word, and two more words immediately after it); </mark><a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%9E%D7%9C%D7%9B%D7%99%D7%9D_%D7%91_%D7%93/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%93_%D7%9B%D7%92\">2 Kgs. 4:23</a>; […]"
+     ],
+     "proposed": [
+      "יש רצף כזה של \"קרי וכתיב\" <mark>ב-14 פסוקים</mark> במקרא: <a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%99%D7%94%D7%95%D7%A9%D7%A2_%D7%99%D7%97/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%99%D7%97_%D7%99%D7%98\">יהושע יח,יט</a>; <a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%9E%D7%9C%D7%9B%D7%99%D7%9D_%D7%91_%D7%93/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%93_%D7%9B%D7%92\">מל״ב ד,כג</a>; […]",
+      "There is such a sequence of <abbr class=\"explained\" title=\"qere\"><bdi>קרי</bdi></abbr> and <abbr class=\"explained\" title=\"ketiv\"><bdi>כתיב</bdi></abbr> <mark>in 14 verses</mark> in the Bible: <a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%99%D7%94%D7%95%D7%A9%D7%A2_%D7%99%D7%97/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%99%D7%97_%D7%99%D7%98\">Joshua 18:19</a>; <a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%9E%D7%9C%D7%9B%D7%99%D7%9D_%D7%91_%D7%93/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%93_%D7%9B%D7%92\">2 Kgs. 4:23</a>; […]"
+     ]
+    },
+    {
+     "heading": "The Introduction, chapter 2, footnote 11",
+     "address": "https://bdenckla.github.io/MAM-basics/mam-intro/ch2.html#fn-en-11",
+     "now": [
+      "<mark>ב-9 מקומות</mark> בכתר ארם צובה יש הערת \"קרי\" <b>אחת</b> עבור <b>שתי</b> תיבות רצופות (לא היו דוגמאות מהסוג הזה בחלקים המבוססים על <abbr class=\"explained\" title=\"כתב־יד לנינגרד\">כתי״ל</abbr>): <a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%A9%D7%9E%D7%95%D7%90%D7%9C_%D7%90_%D7%9B/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%9B_%D7%91\">שמ״א כ,ב</a>; <a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%A9%D7%9E%D7%95%D7%90%D7%9C_%D7%91_%D7%94/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%94_%D7%91\">שמ״ב ה,ב</a>; <mark><a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%A9%D7%9E%D7%95%D7%90%D7%9C_%D7%91_%D7%9B%D7%90/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%9B%D7%90_%D7%99%D7%91\">שמ״ב כא,יב</a> (מיד אחרי קרי וכתיב של תיבה אחת); </mark><a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%9E%D7%9C%D7%9B%D7%99%D7%9D_%D7%90_%D7%99%D7%96/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%99%D7%96_%D7%98%D7%95\">מל״א יז,טו</a>; […]",
+      "<mark>In 9 places</mark> the Aleppo Codex has <b>one</b> <abbr class=\"explained\" title=\"qere\"><bdi>קרי</bdi></abbr> note for <b>two</b> consecutive words (there were no examples of this kind in the parts based on <abbr class=\"explained\" title=\"Leningrad Codex\"><bdi>כתי״ל</bdi></abbr>): <a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%A9%D7%9E%D7%95%D7%90%D7%9C_%D7%90_%D7%9B/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%9B_%D7%91\">1 Sam. 20:2</a>; <a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%A9%D7%9E%D7%95%D7%90%D7%9C_%D7%91_%D7%94/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%94_%D7%91\">2 Sam. 5:2</a>; <mark><a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%A9%D7%9E%D7%95%D7%90%D7%9C_%D7%91_%D7%9B%D7%90/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%9B%D7%90_%D7%99%D7%91\">2 Sam. 21:12</a> (immediately after <abbr class=\"explained\" title=\"qere\"><bdi>קרי</bdi></abbr> and <abbr class=\"explained\" title=\"ketiv\"><bdi>כתיב</bdi></abbr> of one word); </mark><a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%9E%D7%9C%D7%9B%D7%99%D7%9D_%D7%90_%D7%99%D7%96/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%99%D7%96_%D7%98%D7%95\">1 Kgs. 17:15</a>; […]"
+     ],
+     "proposed": [
+      "<mark>ב-8 מקומות</mark> בכתר ארם צובה יש הערת \"קרי\" <b>אחת</b> עבור <b>שתי</b> תיבות רצופות (לא היו דוגמאות מהסוג הזה בחלקים המבוססים על <abbr class=\"explained\" title=\"כתב־יד לנינגרד\">כתי״ל</abbr>): <a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%A9%D7%9E%D7%95%D7%90%D7%9C_%D7%90_%D7%9B/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%9B_%D7%91\">שמ״א כ,ב</a>; <a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%A9%D7%9E%D7%95%D7%90%D7%9C_%D7%91_%D7%94/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%94_%D7%91\">שמ״ב ה,ב</a>; <a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%9E%D7%9C%D7%9B%D7%99%D7%9D_%D7%90_%D7%99%D7%96/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%99%D7%96_%D7%98%D7%95\">מל״א יז,טו</a>; […]",
+      "<mark>In 8 places</mark> the Aleppo Codex has <b>one</b> <abbr class=\"explained\" title=\"qere\"><bdi>קרי</bdi></abbr> note for <b>two</b> consecutive words (there were no examples of this kind in the parts based on <abbr class=\"explained\" title=\"Leningrad Codex\"><bdi>כתי״ל</bdi></abbr>): <a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%A9%D7%9E%D7%95%D7%90%D7%9C_%D7%90_%D7%9B/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%9B_%D7%91\">1 Sam. 20:2</a>; <a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%A9%D7%9E%D7%95%D7%90%D7%9C_%D7%91_%D7%94/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%94_%D7%91\">2 Sam. 5:2</a>; <a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%9E%D7%9C%D7%9B%D7%99%D7%9D_%D7%90_%D7%99%D7%96/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%99%D7%96_%D7%98%D7%95\">1 Kgs. 17:15</a>; […]"
+     ]
+    },
+    {
+     "heading": "The Introduction’s appendices, the list of templates",
+     "address": "https://bdenckla.github.io/MAM-basics/mam-intro/appendices.html#qere-ketiv-templates",
+     "now": [
+      "<b><a href=\"https://he.wikisource.org/wiki/%D7%AA%D7%91%D7%A0%D7%99%D7%AA:%D7%9E:%D7%9B%D7%95%22%D7%A7_%D7%A9%D7%9C_%D7%A9%D7%AA%D7%99_%D7%9E%D7%99%D7%9C%D7%99%D7%9D_%D7%91%D7%94%D7%A2%D7%A8%D7%94_%D7%90%D7%97%D7%AA\">תבנית:מ:כו״ק של שתי מילים בהערה אחת</a> <mark>(9 הערות מסורה)</mark>:</b> <a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%A9%D7%9E%D7%95%D7%90%D7%9C_%D7%90_%D7%9B/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%9B_%D7%91\">שמ״א כ,ב</a>; <a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%A9%D7%9E%D7%95%D7%90%D7%9C_%D7%91_%D7%94/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%94_%D7%91\">שמ״ב ה,ב</a>; <mark><a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%A9%D7%9E%D7%95%D7%90%D7%9C_%D7%91_%D7%9B%D7%90/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%9B%D7%90_%D7%99%D7%91\">שמ״ב כא,יב</a> (מיד אחרי עוד אחד); </mark><a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%9E%D7%9C%D7%9B%D7%99%D7%9D_%D7%90_%D7%99%D7%96/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%99%D7%96_%D7%98%D7%95\">מל״א יז,טו</a>; […]",
+      "<b><a href=\"https://he.wikisource.org/wiki/%D7%AA%D7%91%D7%A0%D7%99%D7%AA:%D7%9E:%D7%9B%D7%95%22%D7%A7_%D7%A9%D7%9C_%D7%A9%D7%AA%D7%99_%D7%9E%D7%99%D7%9C%D7%99%D7%9D_%D7%91%D7%94%D7%A2%D7%A8%D7%94_%D7%90%D7%97%D7%AA\"><bdi>תבנית:מ:כו״ק של שתי מילים בהערה אחת</bdi></a> <mark>(9 Masoretic notes)</mark>:</b> <a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%A9%D7%9E%D7%95%D7%90%D7%9C_%D7%90_%D7%9B/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%9B_%D7%91\">1 Sam. 20:2</a>; <a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%A9%D7%9E%D7%95%D7%90%D7%9C_%D7%91_%D7%94/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%94_%D7%91\">2 Sam. 5:2</a>; <mark><a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%A9%D7%9E%D7%95%D7%90%D7%9C_%D7%91_%D7%9B%D7%90/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%9B%D7%90_%D7%99%D7%91\">2 Sam. 21:12</a> (immediately after another <abbr class=\"explained\" title=\"qere\"><bdi>קרי</bdi></abbr> and <abbr class=\"explained\" title=\"ketiv\"><bdi>כתיב</bdi></abbr>); </mark><a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%9E%D7%9C%D7%9B%D7%99%D7%9D_%D7%90_%D7%99%D7%96/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%99%D7%96_%D7%98%D7%95\">1 Kgs. 17:15</a>; […]"
+     ],
+     "proposed": [
+      "<b><a href=\"https://he.wikisource.org/wiki/%D7%AA%D7%91%D7%A0%D7%99%D7%AA:%D7%9E:%D7%9B%D7%95%22%D7%A7_%D7%A9%D7%9C_%D7%A9%D7%AA%D7%99_%D7%9E%D7%99%D7%9C%D7%99%D7%9D_%D7%91%D7%94%D7%A2%D7%A8%D7%94_%D7%90%D7%97%D7%AA\">תבנית:מ:כו״ק של שתי מילים בהערה אחת</a> <mark>(8 הערות מסורה)</mark>:</b> <a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%A9%D7%9E%D7%95%D7%90%D7%9C_%D7%90_%D7%9B/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%9B_%D7%91\">שמ״א כ,ב</a>; <a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%A9%D7%9E%D7%95%D7%90%D7%9C_%D7%91_%D7%94/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%94_%D7%91\">שמ״ב ה,ב</a>; <a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%9E%D7%9C%D7%9B%D7%99%D7%9D_%D7%90_%D7%99%D7%96/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%99%D7%96_%D7%98%D7%95\">מל״א יז,טו</a>; […]",
+      "<b><a href=\"https://he.wikisource.org/wiki/%D7%AA%D7%91%D7%A0%D7%99%D7%AA:%D7%9E:%D7%9B%D7%95%22%D7%A7_%D7%A9%D7%9C_%D7%A9%D7%AA%D7%99_%D7%9E%D7%99%D7%9C%D7%99%D7%9D_%D7%91%D7%94%D7%A2%D7%A8%D7%94_%D7%90%D7%97%D7%AA\"><bdi>תבנית:מ:כו״ק של שתי מילים בהערה אחת</bdi></a> <mark>(8 Masoretic notes)</mark>:</b> <a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%A9%D7%9E%D7%95%D7%90%D7%9C_%D7%90_%D7%9B/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%9B_%D7%91\">1 Sam. 20:2</a>; <a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%A9%D7%9E%D7%95%D7%90%D7%9C_%D7%91_%D7%94/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%94_%D7%91\">2 Sam. 5:2</a>; <a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%9E%D7%9C%D7%9B%D7%99%D7%9D_%D7%90_%D7%99%D7%96/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%99%D7%96_%D7%98%D7%95\">1 Kgs. 17:15</a>; […]"
+     ]
+    }
+   ],
+   "forms": {
+    "ketiv": "<bdi dir=\"rtl\"><bdi dir=\"rtl\"><bdi>תלום</bdi> <bdi>שם</bdi> <bdi>הפלשתים</bdi></bdi></bdi>",
+    "qere": "<bdi dir=\"rtl\"><bdi lang=\"hbo\">תְּלָא֥וּם</bdi> <bdi lang=\"hbo\">שָׁ֙מָּה֙</bdi> <bdi lang=\"hbo\">פְּלִשְׁתִּ֔ים</bdi></bdi>"
+   }
+  },
+  "isaiah-10v15": {
+   "both": [
+    {
+     "heading": "The Introduction, chapter 5, the list of doubts in Isaiah",
+     "address": "https://bdenckla.github.io/MAM-basics/mam-intro/ch5.html#isaiah-as-example",
+     "texts": [
+      [
+       "ספק קל לגבי קביעת אות אחת בכתר: \"<mark><bdi lang=\"hbo\">מְרִימָ֔</bdi>[י]ו</mark>\" (<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%99%D7%A9%D7%A2%D7%99%D7%94%D7%95_%D7%99/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%99_%D7%98%D7%95\">י,טו</a>).",
+       "A slight doubt about establishing one letter in the Aleppo Codex: “<bdi dir=\"rtl\"><mark><bdi lang=\"hbo\">מְרִימָ֔</bdi>[<bdi>י</bdi>]<bdi>ו</bdi></mark></bdi>” (<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%99%D7%A9%D7%A2%D7%99%D7%94%D7%95_%D7%99/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%99_%D7%98%D7%95\">10:15</a>)."
+      ]
+     ]
+    },
+    {
+     "heading": "The Introduction, chapter 5, the table of spellings: the Aleppo Codex / another spelling",
+     "address": "https://bdenckla.github.io/MAM-basics/mam-intro/ch5.html#letters-and-words",
+     "texts": [
+      [
+       "<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%99%D7%A9%D7%A2%D7%99%D7%94%D7%95_%D7%99/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%99_%D7%98%D7%95\">ישעיהו י,טו</a>: <mark><bdi lang=\"hbo\">מְרִימָ֔ו</bdi></mark>? / <bdi lang=\"hbo\">מְרִימָ֔<span class=\"marked-letter\">י</span>ו</bdi>*",
+       "<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%99%D7%A9%D7%A2%D7%99%D7%94%D7%95_%D7%99/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%99_%D7%98%D7%95\">Isaiah 10:15</a>: <mark><bdi lang=\"hbo\">מְרִימָ֔ו</bdi></mark>? / <bdi lang=\"hbo\">מְרִימָ֔<span class=\"marked-letter\">י</span>ו</bdi>*"
+      ]
+     ]
+    },
+    {
+     "heading": "The Introduction, chapter 5, another item on the same atom",
+     "address": "https://bdenckla.github.io/MAM-basics/mam-intro/ch5.html#isaiah-as-example",
+     "texts": [
+      [
+       "ספק קל לגבי אות אחת: בתיבת \"<bdi lang=\"hbo\">מְרִימָ֔יו</bdi>\" (<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%99%D7%A9%D7%A2%D7%99%D7%94%D7%95_%D7%99/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%99_%D7%98%D7%95\">י,טו</a>) <mark>נמחק החלק התחתון ביו״ד הראשונה</mark>, אבל האות קיימת ברובה. גם בכתבי־יד אחרים הקרובים לכתר (<abbr class=\"explained\" title=\"כתב־יד לנינגרד\">ל</abbr>,<abbr class=\"explained\" title=\"כתב־יד קהיר לנביאים\">ק</abbr>,<abbr class=\"explained\" title=\"כתב־יד ששון 1053\">ש1</abbr>) נכתבה התיבה מלאה עם יו״ד פעמיים. ייתכן שהמוחק ויתר על המחיקה באמצע, אבל לא שב כדי להשלים את החלק המחוק. ובכל מקרה האות קיימת בפועל בכתר כמו בכתבי־היד ובדפוסים (וכך גם במהדורות ברויאר, במקראות גדולות הכתר, ובמכון ממרא). לכן תופיעה במהדורתנו \"<bdi lang=\"hbo\">מְרִימָ֔יו</bdi>\" בכתיב מלא בלי שום ציון; שאר המידע לגבי האות המסופקת יהיה בתיעוד הנוסח, והמילה תופיעה ב<a href=\"https://bdenckla.github.io/MAM-basics/mam-intro/ch5.html#letters-and-words\">רשימת המקומות החריגים בנוסח הכתיב בכתר</a>.",
+       "A slight doubt about one letter: in the word “<bdi lang=\"hbo\">מְרִימָ֔יו</bdi>” (<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%99%D7%A9%D7%A2%D7%99%D7%94%D7%95_%D7%99/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%99_%D7%98%D7%95\">10:15</a>), <mark>the lower part of the first <bdi>י</bdi> was erased</mark>, but most of the letter is there. In other manuscripts close to the Aleppo Codex (<abbr class=\"explained\" title=\"Leningrad Codex\"><bdi>ל</bdi></abbr>,<abbr class=\"explained\" title=\"Cairo Codex of the Prophets\"><bdi>ק</bdi></abbr>,<abbr class=\"explained\" title=\"Sassoon 1053\"><bdi>ש1</bdi></abbr>), too, the word was written in full spelling, with <bdi>י</bdi> twice. It is possible that whoever was erasing gave up the erasure in the middle, but did not go back to restore the part that had been erased. In any case, the letter is in fact there in the Aleppo Codex, as in the manuscripts and in <span class=\"explained\" title=\"In MAM’s notes, דפוסים, which we usually translate as “the printed tradition”, means the customary text of a selection of widespread editions from the 19th and early 20th centuries, in the lineage of the second Venice Miqraot Gedolot. The notes cite that Venice edition, and Koren, apart.\">the printed tradition</span> (and so too in Breuer’s editions, in Mikra’ot Gedolot Haketer and in Mechon Mamre). Therefore “<bdi lang=\"hbo\">מְרִימָ֔יו</bdi>” will appear in our edition in full spelling, without any mark; the rest of the information about the doubtful letter will be in the documentation of the text, and the word will appear in <a href=\"https://bdenckla.github.io/MAM-basics/mam-intro/ch5.html#letters-and-words\">the list of the unusual places in the spelling of the Aleppo Codex</a>."
+      ]
+     ]
+    },
+    {
+     "heading": "The doc-note at Isaiah 10:15, the second of its three doc-parts",
+     "address": "https://bdenckla.github.io/MAM-basics/MAM-with-engdoc/C1-Isaiah.html#c10v15",
+     "texts": [
+      [
+       "א=<mark><bdi lang=\"hbo\">מְרִמָ֔יו</bdi></mark>? <mark>החלק התחתון נמחק ביו״ד הראשונה</mark> בכתי״א, ונראה שהמוחק ויתר על המחיקה באמצע, אבל לא השלים את החלק שאותו מחק.",
+       "<abbr class=\"explained\" title=\"Aleppo Codex\"><bdi>א</bdi></abbr> has <mark><bdi lang=\"hbo\">מְרִמָ֔יו</bdi></mark><abbr class=\"explained\" title=\"a sign of doubt: this is not certain\">?</abbr> <mark>The lower part of the first <bdi>י</bdi> was erased</mark> in <abbr class=\"explained\" title=\"Aleppo Codex\"><bdi>כתי״א</bdi></abbr>, and it seems that whoever was erasing gave up the erasure in the middle, but did not fill in the part that had been erased."
+      ]
+     ]
+    }
+   ],
+   "changes": [
+    {
+     "heading": "The Introduction, chapter 5, the list of doubts in Isaiah",
+     "address": "https://bdenckla.github.io/MAM-basics/mam-intro/ch5.html#isaiah-as-example",
+     "now": [
+      "ספק קל לגבי קביעת אות אחת בכתר: \"<mark><bdi lang=\"hbo\">מְרִימָ֔</bdi>[י]ו</mark>\" (<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%99%D7%A9%D7%A2%D7%99%D7%94%D7%95_%D7%99/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%99_%D7%98%D7%95\">י,טו</a>).",
+      "A slight doubt about establishing one letter in the Aleppo Codex: “<mark><bdi dir=\"rtl\"><bdi lang=\"hbo\">מְרִימָ֔</bdi>[<bdi>י</bdi>]<bdi>ו</bdi></bdi></mark>” (<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%99%D7%A9%D7%A2%D7%99%D7%94%D7%95_%D7%99/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%99_%D7%98%D7%95\">10:15</a>)."
+     ],
+     "proposed": [
+      "ספק קל לגבי קביעת אות אחת בכתר: \"<mark><bdi lang=\"hbo\">מְרִ</bdi>[י]<bdi lang=\"hbo\">מָ֔יו</bdi></mark>\" (<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%99%D7%A9%D7%A2%D7%99%D7%94%D7%95_%D7%99/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%99_%D7%98%D7%95\">י,טו</a>).",
+      "A slight doubt about establishing one letter in the Aleppo Codex: “<mark><bdi dir=\"rtl\"><bdi lang=\"hbo\">מְרִ</bdi>[<bdi>י</bdi>]<bdi lang=\"hbo\">מָ֔יו</bdi></bdi></mark>” (<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%99%D7%A9%D7%A2%D7%99%D7%94%D7%95_%D7%99/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%99_%D7%98%D7%95\">10:15</a>)."
+     ]
+    },
+    {
+     "heading": "The Introduction, chapter 5, the table of spellings: the Aleppo Codex / another spelling",
+     "address": "https://bdenckla.github.io/MAM-basics/mam-intro/ch5.html#letters-and-words",
+     "now": [
+      "<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%99%D7%A9%D7%A2%D7%99%D7%94%D7%95_%D7%99/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%99_%D7%98%D7%95\">ישעיהו י,טו</a>: <mark><bdi lang=\"hbo\">מְרִימָ֔ו</bdi>?</mark> / <mark><bdi lang=\"hbo\">מְרִימָ֔<span class=\"marked-letter\">י</span>ו</bdi>*</mark>",
+      "<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%99%D7%A9%D7%A2%D7%99%D7%94%D7%95_%D7%99/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%99_%D7%98%D7%95\">Isaiah 10:15</a>: <mark><bdi lang=\"hbo\">מְרִימָ֔ו</bdi>?</mark> / <mark><bdi lang=\"hbo\">מְרִימָ֔<span class=\"marked-letter\">י</span>ו</bdi>*</mark>"
+     ],
+     "proposed": [
+      "<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%99%D7%A9%D7%A2%D7%99%D7%94%D7%95_%D7%99/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%99_%D7%98%D7%95\">ישעיהו י,טו</a>: <mark><bdi lang=\"hbo\">מְרִמָ֔יו</bdi>?</mark> / <mark><bdi lang=\"hbo\">מְרִ<span class=\"marked-letter\">י</span>מָ֔יו</bdi>*</mark>",
+      "<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%99%D7%A9%D7%A2%D7%99%D7%94%D7%95_%D7%99/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%99_%D7%98%D7%95\">Isaiah 10:15</a>: <mark><bdi lang=\"hbo\">מְרִמָ֔יו</bdi>?</mark> / <mark><bdi lang=\"hbo\">מְרִ<span class=\"marked-letter\">י</span>מָ֔יו</bdi>*</mark>"
+     ]
+    }
+   ],
+   "forms": {
+    "mam": "<bdi dir=\"rtl\"><bdi lang=\"hbo\">מְרִימָ֔יו</bdi></bdi>",
+    "list-of-doubts": "<bdi dir=\"rtl\"><bdi lang=\"hbo\">מְרִימָ֔</bdi>[י]ו</bdi>",
+    "doc-note": "<bdi lang=\"hbo\">מְרִמָ֔יו</bdi>"
+   }
+  },
+  "isaiah-55v5": {
+   "both": [
+    {
+     "heading": "The Introduction, chapter 5, the list of doubts in Isaiah",
+     "address": "https://bdenckla.github.io/MAM-basics/mam-intro/ch5.html#isaiah-as-example",
+     "texts": [
+      [
+       "ספק לגבי טעם (<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%99%D7%A9%D7%A2%D7%99%D7%94%D7%95_%D7%A0%D7%94/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%A0%D7%94_%D7%94\">נה,ה</a>): \"<bdi lang=\"hbo\">וְלִקְד֛וֹשׁ</bdi>\" או \"<bdi lang=\"hbo\">וְלִקְד֥וֹשׁ</bdi>\"? הצורה השנייה מתאימה יותר לכללי הטעמים: \"<bdi lang=\"hbo\">לְמַ֙עַן֙ יְהֹוָ֣ה אֱלֹהֶ֔יךָ וְלִקְד֥וֹשׁ יִשְׂרָאֵ֖ל כִּ֥י פֵֽאֲרָֽךְ׃</bdi>\", וכך מופיע בכתבי־היד האחרים הקרובים לכתר (ל,ק) ובדפוסים; <mark>וכן הכריעו ברויאר ו<abbr class=\"explained\" title=\"מקראות גדולות הכתר\">מג״ה</abbr></mark>. <sup>[note 8]</sup>",
+       "A doubt about an accent (<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%99%D7%A9%D7%A2%D7%99%D7%94%D7%95_%D7%A0%D7%94/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%A0%D7%94_%D7%94\">55:5</a>): “<bdi lang=\"hbo\">וְלִקְד֛וֹשׁ</bdi>” or “<bdi lang=\"hbo\">וְלִקְד֥וֹשׁ</bdi>”? The second form fits the rules of the accents better: “<bdi lang=\"hbo\">לְמַ֙עַן֙ יְהֹוָ֣ה אֱלֹהֶ֔יךָ וְלִקְד֥וֹשׁ יִשְׂרָאֵ֖ל כִּ֥י פֵֽאֲרָֽךְ׃</bdi>”, and so it appears in the other manuscripts close to the Aleppo Codex (<bdi>ל</bdi>,<bdi>ק</bdi>) and in <span class=\"explained\" title=\"In MAM’s notes, דפוסים, which we usually translate as “the printed tradition”, means the customary text of a selection of widespread editions from the 19th and early 20th centuries, in the lineage of the second Venice Miqraot Gedolot. The notes cite that Venice edition, and Koren, apart.\">the printed tradition</span>; and <mark>Breuer and <abbr class=\"explained\" title=\"Mikra’ot Gedolot Haketer\"><bdi>מג״ה</bdi></abbr> decided so too</mark>. <sup>[note 8]</sup>"
+      ]
+     ]
+    },
+    {
+     "heading": "The doc-note at Isaiah 55:5",
+     "address": "https://bdenckla.github.io/MAM-basics/MAM-with-engdoc/C1-Isaiah.html#c55v5",
+     "texts": [
+      [
+       "=ל,ק וכן בדפוסים",
+       "MAM has the same as <abbr class=\"explained\" title=\"Leningrad Codex\"><bdi>ל</bdi></abbr>, <abbr class=\"explained\" title=\"Cairo Codex of the Prophets\"><bdi>ק</bdi></abbr>, and so in <span class=\"explained\" title=\"In MAM’s notes, דפוסים, which we usually translate as “the printed tradition”, means the customary text of a selection of widespread editions from the 19th and early 20th centuries, in the lineage of the second Venice Miqraot Gedolot. The notes cite that Venice edition, and Koren, apart.\">the printed tradition</span>"
+      ],
+      [
+       "א=<bdi lang=\"hbo\">וְלִקְד֛וֹשׁ</bdi> לפי ברויאר ומקראות גדולות הכתר (ברויאר תיקן \"<bdi lang=\"hbo\">וְלִקְד֥וֹשׁ</bdi>\" על פי כתבי־היד הקרובים, <mark>ואילו במקראות הכתר הביאו \"<bdi lang=\"hbo\">וְלִקְד֛וֹשׁ</bdi>\"</mark>). ואמנם מהצבע והצורה של נקודת התביר ייתכן שהוא כתם ובאמת יש כאן מרכא.",
+       "<abbr class=\"explained\" title=\"Aleppo Codex\"><bdi>א</bdi></abbr> has <bdi lang=\"hbo\">וְלִקְד֛וֹשׁ</bdi> according to Breuer and Mikra’ot Gedolot Haketer (Breuer corrected it to “<bdi lang=\"hbo\">וְלִקְד֥וֹשׁ</bdi>”, according to the manuscripts close to <span class=\"added\" dir=\"ltr\">[the Aleppo Codex]</span>, <mark>whereas Mikra’ot Gedolot Haketer gave “<bdi lang=\"hbo\">וְלִקְד֛וֹשׁ</bdi>”</mark>). However, from the color and the shape of the dot of the <abbr class=\"explained\" title=\"tevir\"><bdi>תביר</bdi></abbr>, it is possible that it is a stain, and that there is really a <abbr class=\"explained\" title=\"merkha\"><bdi>מרכא</bdi></abbr> here."
+      ],
+      [
+       "<mark>קורן, ברויאר, דותן, סימנים, מכון ממרא</mark>",
+       "<mark>Koren, Breuer, Dotan, the Simanim Tanakh, Mechon Mamre</mark>"
+      ]
+     ]
+    }
+   ],
+   "forms": {
+    "mam": "<bdi dir=\"rtl\"><bdi lang=\"hbo\">וְלִקְד֥וֹשׁ</bdi></bdi>",
+    "tevir": "<bdi lang=\"hbo\">וְלִקְד֛וֹשׁ</bdi>"
+   }
+  },
+  "isaiah-59v19": {
+   "both": [
+    {
+     "heading": "The Introduction, chapter 5, the special features of Isaiah",
+     "address": "https://bdenckla.github.io/MAM-basics/mam-intro/ch5.html#isaiah-as-example",
+     "texts": [
+      [
+       "מקף בתיבת משרת (4-5 מקומות): […] ג. \"<bdi lang=\"hbo\">ר֥וּחַ־יְהוָ֖ה</bdi>\"? (<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%99%D7%A9%D7%A2%D7%99%D7%94%D7%95_%D7%A0%D7%98/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%A0%D7%98_%D7%99%D7%98\">נט,יט</a> לפי ברויאר, וכך נראה יותר מעיון בכתב־היד, <mark>וכן הוא גם בכתבי־היד הקרובים לכתר [<abbr class=\"explained\" title=\"כתב־יד לנינגרד\">ל</abbr>,<abbr class=\"explained\" title=\"כתב־יד ששון 1053\">ש1</abbr>,<abbr class=\"explained\" title=\"כתב־יד קהיר לנביאים\">ק</abbr>,<abbr class=\"explained\" title=\"כתב־יד פטרבורג EVR II B 55 (נביאים וכתובים)\"><span class=\"unbroken\">ל-א</span></abbr>,<abbr class=\"explained\" title=\"כתב־יד קהיר 25 (נביאים אחרונים)\">ק25</abbr>] ובדפוסים</mark>; אבל אולי צריך לקרוא <bdi lang=\"hbo\">רֽוּחַ־יְהוָ֖ה</bdi> כמו שקבעו במקראות גדולות הכתר); […]",
+       "<abbr class=\"explained\" title=\"maqaf\"><bdi>מקף</bdi></abbr> after a word with a conjunctive (4–5 places): […] C. “<bdi lang=\"hbo\">ר֥וּחַ־יְהוָ֖ה</bdi>”? (<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%99%D7%A9%D7%A2%D7%99%D7%94%D7%95_%D7%A0%D7%98/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%A0%D7%98_%D7%99%D7%98\">59:19</a> according to Breuer; this also seems more likely from an examination of the manuscript, and <mark>it is so too in the manuscripts close to the Aleppo Codex [<abbr class=\"explained\" title=\"Leningrad Codex\"><bdi>ל</bdi></abbr>,<abbr class=\"explained\" title=\"Sassoon 1053\"><bdi>ש1</bdi></abbr>,<abbr class=\"explained\" title=\"Cairo Codex of the Prophets\"><bdi>ק</bdi></abbr>,<abbr class=\"explained\" title=\"St. Petersburg EVR II B 55 (Prophets and Writings)\"><bdi><span class=\"unbroken\">ל-א</span></bdi></abbr>,<abbr class=\"explained\" title=\"Cairo 25 (Latter Prophets)\"><bdi>ק25</bdi></abbr>] and in <span class=\"explained\" title=\"In MAM’s notes, דפוסים, which we usually translate as “the printed tradition”, means the customary text of a selection of widespread editions from the 19th and early 20th centuries, in the lineage of the second Venice Miqraot Gedolot. The notes cite that Venice edition, and Koren, apart.\">the printed tradition</span></mark>; but perhaps one should read <bdi lang=\"hbo\">רֽוּחַ־יְהוָ֖ה</bdi>, as Mikra’ot Gedolot Haketer decided); […]"
+      ]
+     ]
+    },
+    {
+     "heading": "The doc-note at Isaiah 59:19 on these two atoms",
+     "address": "https://bdenckla.github.io/MAM-basics/MAM-with-engdoc/C1-Isaiah.html#c59v19",
+     "texts": [
+      [
+       "<mark>=ל,ש1,ק,ל-א,ק25,ב1,ש2 (מרכא וטפחא)</mark>; וכמו כן בתיג׳אן ובכתבי־היד הספרדים ובדפוסים (בגינצבורג אין הערה על גירסה אחרת), וכך בקורן וסימנים ומכון ממרא.",
+       "<mark>MAM has the same as <abbr class=\"explained\" title=\"Leningrad Codex\"><bdi>ל</bdi></abbr>, <abbr class=\"explained\" title=\"Sassoon 1053\"><bdi>ש1</bdi></abbr>, <abbr class=\"explained\" title=\"Cairo Codex of the Prophets\"><bdi>ק</bdi></abbr>, <abbr class=\"explained\" title=\"St. Petersburg EVR II B 55 (Prophets and Writings)\"><bdi style=\"white-space: nowrap\">ל-א</bdi></abbr>, <abbr class=\"explained\" title=\"Cairo 25 (Latter Prophets)\"><bdi>ק25</bdi></abbr>, <abbr class=\"explained\" title=\"British Library Or. 2210, Or. 2211 and Or. 2375 (Prophets and Writings)\"><bdi>ב1</bdi></abbr>, <abbr class=\"explained\" title=\"Keter Shem Tov, Sassoon 82\"><bdi>ש2</bdi></abbr> (with <abbr class=\"explained\" title=\"merkha\"><bdi>מרכא</bdi></abbr> and <abbr class=\"explained\" title=\"tipeḥa\"><bdi>טפחא</bdi></abbr>)</mark>; and likewise in the <em>tījān</em>, in the Sephardic manuscripts and in <span class=\"explained\" title=\"In MAM’s notes, דפוסים, which we usually translate as “the printed tradition”, means the customary text of a selection of widespread editions from the 19th and early 20th centuries, in the lineage of the second Venice Miqraot Gedolot. The notes cite that Venice edition, and Koren, apart.\">the printed tradition</span> (in Ginsburg there is no note on another version), and so in Koren, the Simanim Tanakh and Mechon Mamre."
+      ],
+      [
+       "א?=<bdi lang=\"hbo\">ר֥וּחַ־יְהֹוָ֖ה</bdi> (מרכא וטפחא, ומקף בתיבת המשרת); כך הכריע ברויאר, ובכתב־היד הקו באות רי״ש נטוי כמרכא.",
+       "<abbr class=\"explained\" title=\"Aleppo Codex\"><bdi>א</bdi></abbr><abbr class=\"explained\" title=\"a sign of doubt: this is not certain\">?</abbr> has <bdi lang=\"hbo\">ר֥וּחַ־יְהֹוָ֖ה</bdi> (with <abbr class=\"explained\" title=\"merkha\"><bdi>מרכא</bdi></abbr> and <abbr class=\"explained\" title=\"tipeḥa\"><bdi>טפחא</bdi></abbr>, and with a <abbr class=\"explained\" title=\"maqaf\"><bdi>מקף</bdi></abbr> after the word with a conjunctive); so Breuer decided, and in the manuscript the stroke under the letter <bdi>ר</bdi> slants like a <abbr class=\"explained\" title=\"merkha\"><bdi>מרכא</bdi></abbr>."
+      ],
+      [
+       "א?=<bdi lang=\"hbo\">רֽוּחַ־יְהֹוָ֖ה</bdi> (געיה בתיבה מוקפת?), וכך הכריעו במג״ה.",
+       "<abbr class=\"explained\" title=\"Aleppo Codex\"><bdi>א</bdi></abbr><abbr class=\"explained\" title=\"a sign of doubt: this is not certain\">?</abbr> has <bdi lang=\"hbo\">רֽוּחַ־יְהֹוָ֖ה</bdi> (with a <abbr class=\"explained\" title=\"gaʿya\"><bdi>געיה</bdi></abbr> in a word joined by <abbr class=\"explained\" title=\"maqaf\"><bdi>מקף</bdi></abbr>?), and so <abbr class=\"explained\" title=\"Mikra’ot Gedolot Haketer\"><bdi>מג״ה</bdi></abbr> decided."
+      ]
+     ]
+    }
+   ],
+   "changes": [
+    {
+     "heading": "The Introduction, chapter 5, the special features of Isaiah",
+     "address": "https://bdenckla.github.io/MAM-basics/mam-intro/ch5.html#isaiah-as-example",
+     "now": [
+      "מקף בתיבת משרת (4-5 מקומות): […] ג. \"<bdi lang=\"hbo\">ר֥וּחַ־יְהוָ֖ה</bdi>\"? (<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%99%D7%A9%D7%A2%D7%99%D7%94%D7%95_%D7%A0%D7%98/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%A0%D7%98_%D7%99%D7%98\">נט,יט</a> לפי ברויאר, וכך נראה יותר מעיון בכתב־היד, <mark>וכן הוא גם בכתבי־היד הקרובים לכתר [<abbr class=\"explained\" title=\"כתב־יד לנינגרד\">ל</abbr>,<abbr class=\"explained\" title=\"כתב־יד ששון 1053\">ש1</abbr>,<abbr class=\"explained\" title=\"כתב־יד קהיר לנביאים\">ק</abbr>,<abbr class=\"explained\" title=\"כתב־יד פטרבורג EVR II B 55 (נביאים וכתובים)\"><span class=\"unbroken\">ל-א</span></abbr>,<abbr class=\"explained\" title=\"כתב־יד קהיר 25 (נביאים אחרונים)\">ק25</abbr>] ובדפוסים</mark>; אבל אולי צריך לקרוא <bdi lang=\"hbo\">רֽוּחַ־יְהוָ֖ה</bdi> כמו שקבעו במקראות גדולות הכתר); […]",
+      "<abbr class=\"explained\" title=\"maqaf\"><bdi>מקף</bdi></abbr> after a word with a conjunctive (4–5 places): […] C. “<bdi lang=\"hbo\">ר֥וּחַ־יְהוָ֖ה</bdi>”? (<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%99%D7%A9%D7%A2%D7%99%D7%94%D7%95_%D7%A0%D7%98/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%A0%D7%98_%D7%99%D7%98\">59:19</a> according to Breuer; this also seems more likely from an examination of the manuscript, and <mark>it is so too in the manuscripts close to the Aleppo Codex [<abbr class=\"explained\" title=\"Leningrad Codex\"><bdi>ל</bdi></abbr>,<abbr class=\"explained\" title=\"Sassoon 1053\"><bdi>ש1</bdi></abbr>,<abbr class=\"explained\" title=\"Cairo Codex of the Prophets\"><bdi>ק</bdi></abbr>,<abbr class=\"explained\" title=\"St. Petersburg EVR II B 55 (Prophets and Writings)\"><bdi><span class=\"unbroken\">ל-א</span></bdi></abbr>,<abbr class=\"explained\" title=\"Cairo 25 (Latter Prophets)\"><bdi>ק25</bdi></abbr>] and in <span class=\"explained\" title=\"In MAM’s notes, דפוסים, which we usually translate as “the printed tradition”, means the customary text of a selection of widespread editions from the 19th and early 20th centuries, in the lineage of the second Venice Miqraot Gedolot. The notes cite that Venice edition, and Koren, apart.\">the printed tradition</span></mark>; but perhaps one should read <bdi lang=\"hbo\">רֽוּחַ־יְהוָ֖ה</bdi>, as Mikra’ot Gedolot Haketer decided); […]"
+     ],
+     "proposed": [
+      "מקף בתיבת משרת (4-5 מקומות): […] ג. \"<bdi lang=\"hbo\">ר֥וּחַ־יְהוָ֖ה</bdi>\"? (<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%99%D7%A9%D7%A2%D7%99%D7%94%D7%95_%D7%A0%D7%98/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%A0%D7%98_%D7%99%D7%98\">נט,יט</a> לפי ברויאר, וכך נראה יותר מעיון בכתב־היד, <mark>והמרכא מופיע גם בכתבי־היד הקרובים לכתר [<abbr class=\"explained\" title=\"כתב־יד לנינגרד\">ל</abbr>,<abbr class=\"explained\" title=\"כתב־יד ששון 1053\">ש1</abbr>,<abbr class=\"explained\" title=\"כתב־יד קהיר לנביאים\">ק</abbr>,<abbr class=\"explained\" title=\"כתב־יד פטרבורג EVR II B 55 (נביאים וכתובים)\"><span class=\"unbroken\">ל-א</span></abbr>,<abbr class=\"explained\" title=\"כתב־יד קהיר 25 (נביאים אחרונים)\">ק25</abbr>] ובדפוסים, בלי מקף</mark>; אבל אולי צריך לקרוא <bdi lang=\"hbo\">רֽוּחַ־יְהוָ֖ה</bdi> כמו שקבעו במקראות גדולות הכתר); […]",
+      "<abbr class=\"explained\" title=\"maqaf\"><bdi>מקף</bdi></abbr> after a word with a conjunctive (4–5 places): […] C. “<bdi lang=\"hbo\">ר֥וּחַ־יְהוָ֖ה</bdi>”? (<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%99%D7%A9%D7%A2%D7%99%D7%94%D7%95_%D7%A0%D7%98/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%A0%D7%98_%D7%99%D7%98\">59:19</a> according to Breuer; this also seems more likely from an examination of the manuscript, and <mark>the <abbr class=\"explained\" title=\"merkha\"><bdi>מרכא</bdi></abbr> is also in the manuscripts close to the Aleppo Codex [<abbr class=\"explained\" title=\"Leningrad Codex\"><bdi>ל</bdi></abbr>,<abbr class=\"explained\" title=\"Sassoon 1053\"><bdi>ש1</bdi></abbr>,<abbr class=\"explained\" title=\"Cairo Codex of the Prophets\"><bdi>ק</bdi></abbr>,<abbr class=\"explained\" title=\"St. Petersburg EVR II B 55 (Prophets and Writings)\"><bdi><span class=\"unbroken\">ל-א</span></bdi></abbr>,<abbr class=\"explained\" title=\"Cairo 25 (Latter Prophets)\"><bdi>ק25</bdi></abbr>] and in <span class=\"explained\" title=\"In MAM’s notes, דפוסים, which we usually translate as “the printed tradition”, means the customary text of a selection of widespread editions from the 19th and early 20th centuries, in the lineage of the second Venice Miqraot Gedolot. The notes cite that Venice edition, and Koren, apart.\">the printed tradition</span>, without a <abbr class=\"explained\" title=\"maqaf\"><bdi>מקף</bdi></abbr></mark>; but perhaps one should read <bdi lang=\"hbo\">רֽוּחַ־יְהוָ֖ה</bdi>, as Mikra’ot Gedolot Haketer decided); […]"
+     ]
+    }
+   ],
+   "forms": {
+    "mam": "<bdi dir=\"rtl\"><bdi lang=\"hbo\">ר֥וּחַ</bdi> <bdi lang=\"hbo\">יְהֹוָ֖ה</bdi></bdi>",
+    "with-maqaf": "<bdi lang=\"hbo\">ר֥וּחַ־יְהֹוָ֖ה</bdi>"
+   }
+  },
+  "ezekiel-17v17": {
+   "both": [
+    {
+     "heading": "The Introduction, chapter 5, the list of ḥataf vowels under non-guttural letters",
+     "address": "https://bdenckla.github.io/MAM-basics/mam-intro/ch5.html#xataf-vowels",
+     "texts": [
+      [
+       "<b><a href=\"https://he.wikisource.org/wiki/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94/%D7%A0%D7%91%D7%99%D7%90%D7%99%D7%9D#%D7%A1%D7%A4%D7%A8_%D7%99%D7%97%D7%96%D7%A7%D7%90%D7%9C\">ספר יחזקאל</a></b> (55 פריטים): […] <a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%99%D7%97%D7%96%D7%A7%D7%90%D7%9C_%D7%99%D7%96/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%99%D7%96_%D7%99%D7%96\">יז,יז</a> (<abbr class=\"explained\" title=\"כתב־יד לנינגרד\"><mark>ל</mark></abbr>=<bdi lang=\"hbo\">סֹלֲלָ֖ה</bdi>); […]",
+       "<b><a href=\"https://he.wikisource.org/wiki/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94/%D7%A0%D7%91%D7%99%D7%90%D7%99%D7%9D#%D7%A1%D7%A4%D7%A8_%D7%99%D7%97%D7%96%D7%A7%D7%90%D7%9C\">The book of Ezekiel</a></b> (55 items): […] <a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%99%D7%97%D7%96%D7%A7%D7%90%D7%9C_%D7%99%D7%96/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%99%D7%96_%D7%99%D7%96\">17:17</a> (<abbr class=\"explained\" title=\"Leningrad Codex\"><bdi><mark>ל</mark></bdi></abbr> has <bdi lang=\"hbo\">סֹלֲלָ֖ה</bdi>); […]"
+      ]
+     ]
+    },
+    {
+     "heading": "The doc-note at Ezekiel 17:17",
+     "address": "https://bdenckla.github.io/MAM-basics/MAM-with-engdoc/C3-Ezekiel.html#c17v17",
+     "texts": [
+      [
+       "<mark>א</mark>=<bdi lang=\"hbo\">סֹלֲלָ֖ה</bdi> (חטף)",
+       "<abbr class=\"explained\" title=\"Aleppo Codex\"><bdi><mark>א</mark></bdi></abbr> has <bdi lang=\"hbo\">סֹלֲלָ֖ה</bdi> (with a <abbr class=\"explained\" title=\"ḥataf\"><bdi>חטף</bdi></abbr>)"
+      ]
+     ]
+    }
+   ],
+   "changes": [
+    {
+     "heading": "The Introduction, chapter 5, the list of ḥataf vowels under non-guttural letters",
+     "address": "https://bdenckla.github.io/MAM-basics/mam-intro/ch5.html#xataf-vowels",
+     "now": [
+      "<b><a href=\"https://he.wikisource.org/wiki/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94/%D7%A0%D7%91%D7%99%D7%90%D7%99%D7%9D#%D7%A1%D7%A4%D7%A8_%D7%99%D7%97%D7%96%D7%A7%D7%90%D7%9C\">ספר יחזקאל</a></b> (55 פריטים): […] <mark><a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%99%D7%97%D7%96%D7%A7%D7%90%D7%9C_%D7%99%D7%96/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%99%D7%96_%D7%99%D7%96\">יז,יז</a> (<abbr class=\"explained\" title=\"כתב־יד לנינגרד\">ל</abbr></mark>=<bdi lang=\"hbo\">סֹלֲלָ֖ה</bdi>); […]",
+      "<b><a href=\"https://he.wikisource.org/wiki/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94/%D7%A0%D7%91%D7%99%D7%90%D7%99%D7%9D#%D7%A1%D7%A4%D7%A8_%D7%99%D7%97%D7%96%D7%A7%D7%90%D7%9C\">The book of Ezekiel</a></b> (55 items): […] <mark><a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%99%D7%97%D7%96%D7%A7%D7%90%D7%9C_%D7%99%D7%96/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%99%D7%96_%D7%99%D7%96\">17:17</a> (<abbr class=\"explained\" title=\"Leningrad Codex\"><bdi>ל</bdi></abbr></mark> has <bdi lang=\"hbo\">סֹלֲלָ֖ה</bdi>); […]"
+     ],
+     "proposed": [
+      "<b><a href=\"https://he.wikisource.org/wiki/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94/%D7%A0%D7%91%D7%99%D7%90%D7%99%D7%9D#%D7%A1%D7%A4%D7%A8_%D7%99%D7%97%D7%96%D7%A7%D7%90%D7%9C\">ספר יחזקאל</a></b> (55 פריטים): […] <mark><a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%99%D7%97%D7%96%D7%A7%D7%90%D7%9C_%D7%99%D7%96/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%99%D7%96_%D7%99%D7%96\">יז,יז</a> (<abbr class=\"explained\" title=\"כתר ארם צובה\">א</abbr></mark>=<bdi lang=\"hbo\">סֹלֲלָ֖ה</bdi>); […]",
+      "<b><a href=\"https://he.wikisource.org/wiki/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94/%D7%A0%D7%91%D7%99%D7%90%D7%99%D7%9D#%D7%A1%D7%A4%D7%A8_%D7%99%D7%97%D7%96%D7%A7%D7%90%D7%9C\">The book of Ezekiel</a></b> (55 items): […] <mark><a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%99%D7%97%D7%96%D7%A7%D7%90%D7%9C_%D7%99%D7%96/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%99%D7%96_%D7%99%D7%96\">17:17</a> (<abbr class=\"explained\" title=\"Aleppo Codex\"><bdi>א</bdi></abbr></mark> has <bdi lang=\"hbo\">סֹלֲלָ֖ה</bdi>); […]"
+     ]
+    }
+   ],
+   "forms": {
+    "mam": "<bdi lang=\"hbo\">סֹלְﬞלָ֖ה</bdi>",
+    "xataf": "<bdi lang=\"hbo\">סֹלֲלָ֖ה</bdi>"
+   }
+  },
+  "amos-8v13": {
+   "both": [
+    {
+     "heading": "The Introduction, chapter 4, the list of the lost leaves",
+     "address": "https://bdenckla.github.io/MAM-basics/mam-intro/ch4.html#missing-places",
+     "texts": [
+      [
+       "<span class=\"underlined\">במקום הראשון</span> חסרים <mark>שלושה דפים</mark>; החלק החסר מתחיל במילים \"<bdi lang=\"hbo\">בַּיּ֨וֹם הַה֜וּא תִּ֠תְעַלַּ֠פְנָה</bdi>...\" (<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%A2%D7%9E%D7%95%D7%A1_%D7%97/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%97_%D7%99%D7%92\">עמוס ח,יג</a>), <a href=\"https://he.wikisource.org/wiki/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94/%D7%A0%D7%91%D7%99%D7%90%D7%99%D7%9D#%D7%A2%D6%B9%D7%91%D7%93%D7%99%D7%94\">עֹבדיה</a> ו<a href=\"https://he.wikisource.org/wiki/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94/%D7%A0%D7%91%D7%99%D7%90%D7%99%D7%9D#%D7%99%D7%95%D7%A0%D7%94\">יונה</a> חסרים בו לגמרי, והוא מסתיים במילים \"...<bdi lang=\"hbo\">וּמוֹצָאֹתָ֥יו מִקֶּ֖דֶם</bdi>\" (<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%9E%D7%99%D7%9B%D7%94_%D7%94/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%94_%D7%90\">מיכה ה,א</a>).",
+       "<span class=\"underlined\">In the first place</span>, <mark>three leaves</mark> are missing. The missing part begins with the words “<bdi lang=\"hbo\">בַּיּ֨וֹם הַה֜וּא תִּ֠תְעַלַּ֠פְנָה...</bdi>” (<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%A2%D7%9E%D7%95%D7%A1_%D7%97/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%97_%D7%99%D7%92\">Amos 8:13</a>), takes in the whole of <a href=\"https://he.wikisource.org/wiki/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94/%D7%A0%D7%91%D7%99%D7%90%D7%99%D7%9D#%D7%A2%D6%B9%D7%91%D7%93%D7%99%D7%94\">Obadiah</a> and <a href=\"https://he.wikisource.org/wiki/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94/%D7%A0%D7%91%D7%99%D7%90%D7%99%D7%9D#%D7%99%D7%95%D7%A0%D7%94\">Jonah</a>, and ends with the words “<bdi lang=\"hbo\">...וּמוֹצָאֹתָ֥יו מִקֶּ֖דֶם</bdi>” (<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%9E%D7%99%D7%9B%D7%94_%D7%94/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%94_%D7%90\">Micah 5:1</a>)."
+      ]
+     ]
+    },
+    {
+     "heading": "The doc-note at Amos 8:13",
+     "address": "https://bdenckla.github.io/MAM-basics/MAM-with-engdoc/CC-Amos.html#c8v13",
+     "texts": [
+      [
+       "מכאן ואילך חסרים <mark>ארבעה דפים</mark> בכתר ארם צובה. חסרים סוף נבואת עמוס (ח׳-ט׳), נבואת <bdi lang=\"hbo\">עֹבדיה</bdi> כולה (א׳), נבואת יונה כולה (א׳-ד׳), ותחילת נבואת מיכה (א׳-ה׳; עד מיכה ה,א אחרי התיבה \"<bdi lang=\"hbo\">מִקֶּ֖דֶם</bdi>\"). יסוד הנוסח בחלק החסר הוא כתי״ל.",
+       "From here on, <mark>four leaves</mark> are missing from the Aleppo Codex. Missing are the end of the prophecy of Amos (8–9), the whole of the prophecy of Obadiah (1), the whole of the prophecy of Jonah (1–4), and the beginning of the prophecy of Micah (1–5; up to Micah 5:1, after the word <bdi lang=\"hbo\">מִקֶּ֖דֶם</bdi>). The basis of the text in the missing part is <abbr class=\"explained\" title=\"Leningrad Codex\"><bdi>כתי״ל</bdi></abbr>."
+      ]
+     ]
+    }
+   ],
+   "changes": [
+    {
+     "heading": "The doc-note at Amos 8:13",
+     "address": "https://bdenckla.github.io/MAM-basics/MAM-with-engdoc/CC-Amos.html#c8v13",
+     "now": [
+      "מכאן ואילך חסרים <mark>ארבעה דפים</mark> בכתר ארם צובה. […]",
+      "From here on, <mark>four leaves</mark> are missing from the Aleppo Codex. […]"
+     ],
+     "proposed": [
+      "מכאן ואילך חסרים <mark>שלושה דפים</mark> בכתר ארם צובה. […]",
+      "From here on, <mark>three leaves</mark> are missing from the Aleppo Codex. […]"
+     ]
+    }
+   ]
+  },
+  "psalm-17v14": {
+   "both": [
+    {
+     "heading": "The doc-note at Psalm 17:14 on these two atoms, the third of its four doc-parts",
+     "address": "https://bdenckla.github.io/MAM-basics/MAM-with-engdoc/D1-Psalms.html#c17v14",
+     "texts": [
+      [
+       "ל=‹<mark><bdi lang=\"hbo\">מִֽמְתִ֥ים־יָדְךָ֨ ׀</bdi></mark>› (געיה ומרכא ומקף, ואין חטף) לפי <mark>המקליד (וכן הוא בקורן בהשמטת המקף)</mark>, או ‹<bdi lang=\"hbo\">מִֽמְתִֽים־יָדְךָ֨ ׀</bdi>› (שתיהן געיות) לפי דותן (וכך נראה יותר בכתי״ל).",
+       "<abbr class=\"explained\" title=\"Leningrad Codex\"><bdi>ל</bdi></abbr> has ‹<mark><bdi lang=\"hbo\" dir=\"rtl\">מִֽמְתִ֥ים־יָדְךָ֨&thinsp;׀</bdi></mark>› (with <abbr class=\"explained\" title=\"gaʿya\"><bdi>געיה</bdi></abbr>, <abbr class=\"explained\" title=\"merkha\"><bdi>מרכא</bdi></abbr> and <abbr class=\"explained\" title=\"maqaf\"><bdi>מקף</bdi></abbr>, and no <abbr class=\"explained\" title=\"ḥataf\"><bdi>חטף</bdi></abbr>) according to <mark><abbr class=\"explained\" title=\"In MAM’s notes, המקליד (“the transcriber”) and הקלדה (“the transcription”), which we translate as “WLC”, mean the Westminster Leningrad Codex, the digital transcription of the Leningrad Codex from which MAM began.\">WLC</abbr> (and so it is in Koren, which omits the <abbr class=\"explained\" title=\"maqaf\"><bdi>מקף</bdi></abbr>)</mark>, or ‹<bdi lang=\"hbo\" dir=\"rtl\">מִֽמְתִֽים־יָדְךָ֨&thinsp;׀</bdi>› (both of them <abbr class=\"explained\" title=\"gaʿya\"><bdi>געיה</bdi></abbr> marks) according to Dotan (and that seems more likely in <abbr class=\"explained\" title=\"Leningrad Codex\"><bdi>כתי״ל</bdi></abbr>)."
+      ]
+     ]
+    }
+   ],
+   "changes": [
+    {
+     "heading": "The doc-note at Psalm 17:14, third doc-part",
+     "address": "https://bdenckla.github.io/MAM-basics/MAM-with-engdoc/D1-Psalms.html#c17v14",
+     "now": [
+      "ל=‹<mark><bdi lang=\"hbo\">מִֽמְתִ֥ים־יָדְךָ֨ ׀</bdi></mark>› (געיה ומרכא <mark>ומקף</mark>, ואין חטף) לפי המקליד (וכן הוא בקורן<mark> בהשמטת המקף</mark>), או ‹<bdi lang=\"hbo\">מִֽמְתִֽים־יָדְךָ֨ ׀</bdi>› (<mark>שתיהן געיות</mark>) לפי דותן (וכך נראה יותר בכתי״ל).",
+      "<abbr class=\"explained\" title=\"Leningrad Codex\"><bdi>ל</bdi></abbr> has ‹<mark><bdi lang=\"hbo\" dir=\"rtl\">מִֽמְתִ֥ים־יָדְךָ֨&thinsp;׀</bdi></mark>› (with <abbr class=\"explained\" title=\"gaʿya\"><bdi>געיה</bdi></abbr><mark>, <abbr class=\"explained\" title=\"merkha\"><bdi>מרכא</bdi></abbr> and <abbr class=\"explained\" title=\"maqaf\"><bdi>מקף</bdi></abbr></mark>, and no <abbr class=\"explained\" title=\"ḥataf\"><bdi>חטף</bdi></abbr>) according to <abbr class=\"explained\" title=\"In MAM’s notes, המקליד (“the transcriber”) and הקלדה (“the transcription”), which we translate as “WLC”, mean the Westminster Leningrad Codex, the digital transcription of the Leningrad Codex from which MAM began.\">WLC</abbr> (and so it is in Koren<mark>, which omits the <abbr class=\"explained\" title=\"maqaf\"><bdi>מקף</bdi></abbr></mark>), or ‹<bdi lang=\"hbo\" dir=\"rtl\">מִֽמְתִֽים־יָדְךָ֨&thinsp;׀</bdi>› (both of them <abbr class=\"explained\" title=\"gaʿya\"><bdi>געיה</bdi></abbr><mark> marks</mark>) according to Dotan (and that seems more likely in <abbr class=\"explained\" title=\"Leningrad Codex\"><bdi>כתי״ל</bdi></abbr>)."
+     ],
+     "proposed": [
+      "ל=‹<mark><bdi lang=\"hbo\">מִֽמְתִ֥ים יָדְךָ֨ ׀</bdi></mark>› (געיה ומרכא <mark>בלי מקף</mark>, ואין חטף) לפי המקליד (וכן הוא בקורן), או ‹<bdi lang=\"hbo\">מִֽמְתִֽים־יָדְךָ֨ ׀</bdi>› (<mark>שתיהן געיות, ומקף</mark>) לפי דותן (וכך נראה יותר בכתי״ל).",
+      "<abbr class=\"explained\" title=\"Leningrad Codex\"><bdi>ל</bdi></abbr> has ‹<mark><bdi lang=\"hbo\" dir=\"rtl\">מִֽמְתִ֥ים יָדְךָ֨&thinsp;׀</bdi></mark>› (with <abbr class=\"explained\" title=\"gaʿya\"><bdi>געיה</bdi></abbr><mark> and <abbr class=\"explained\" title=\"merkha\"><bdi>מרכא</bdi></abbr>, without a <abbr class=\"explained\" title=\"maqaf\"><bdi>מקף</bdi></abbr></mark>, and no <abbr class=\"explained\" title=\"ḥataf\"><bdi>חטף</bdi></abbr>) according to <abbr class=\"explained\" title=\"In MAM’s notes, המקליד (“the transcriber”) and הקלדה (“the transcription”), which we translate as “WLC”, mean the Westminster Leningrad Codex, the digital transcription of the Leningrad Codex from which MAM began.\">WLC</abbr> (and so it is in Koren), or ‹<bdi lang=\"hbo\" dir=\"rtl\">מִֽמְתִֽים־יָדְךָ֨&thinsp;׀</bdi>› (both of them <abbr class=\"explained\" title=\"gaʿya\"><bdi>געיה</bdi></abbr><mark> marks, and a <abbr class=\"explained\" title=\"maqaf\"><bdi>מקף</bdi></abbr></mark>) according to Dotan (and that seems more likely in <abbr class=\"explained\" title=\"Leningrad Codex\"><bdi>כתי״ל</bdi></abbr>)."
+     ]
+    }
+   ],
+   "forms": {
+    "mam": "<bdi lang=\"hbo\">מִ֥מְﬞתִֽים־יָדְךָ֨&thinsp;׀</bdi>",
+    "doc-note": "<bdi lang=\"hbo\">מִֽמְתִ֥ים־יָדְךָ֨ ׀</bdi>",
+    "without-maqaf": "<bdi lang=\"hbo\">מִֽמְתִ֥ים יָדְךָ֨ ׀</bdi>",
+    "dotan": "<bdi lang=\"hbo\">מִֽמְתִֽים־יָדְךָ֨ ׀</bdi>"
+   },
+   "pieces": {
+    "uxlc": "<bdi lang=\"hbo\">מִֽמְתִֽים־יָדְךָ֨ ׀</bdi>",
+    "wlc": "MI75/M:TI71YM<mark> </mark>YFD/:KF6305"
+   }
+  },
+  "psalm-18v2": {
+   "both": [
+    {
+     "heading": "The Introduction, chapter 5, the book of Psalms",
+     "address": "https://bdenckla.github.io/MAM-basics/mam-intro/ch5.html#psalms",
+     "texts": [
+      [
+       "<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%AA%D7%94%D7%9C%D7%99%D7%9D_%D7%99%D7%97/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%99%D7%97_%D7%91\">יח,ב</a> (<abbr class=\"explained\" title=\"כתר ארם צובה\"><mark>א</mark></abbr>=<bdi lang=\"hbo\">אֶרְחָמְךָ֖</bdi>): לכאורה קמץ רחב לפני כללי הדקדוק, אבל המדקדקים הספרדים ציינו מסורת שהקמץ חטוף",
+       "<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%AA%D7%94%D7%9C%D7%99%D7%9D_%D7%99%D7%97/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%99%D7%97_%D7%91\">18:2</a> (<abbr class=\"explained\" title=\"Aleppo Codex\"><bdi><mark>א</mark></bdi></abbr> has <bdi lang=\"hbo\">אֶרְחָמְךָ֖</bdi>): apparently a <abbr class=\"explained\" title=\"qamats raḥav\"><bdi>קמץ רחב</bdi></abbr> according to the rules of grammar, but the Sephardic grammarians noted a tradition that the <abbr class=\"explained\" title=\"qamats\"><bdi>קמץ</bdi></abbr> is a <abbr class=\"explained\" title=\"qamats ḥatuf\"><bdi>קמץ חטוף</bdi></abbr>"
+      ]
+     ]
+    },
+    {
+     "heading": "The doc-note at Psalm 18:2",
+     "address": "https://bdenckla.github.io/MAM-basics/MAM-with-engdoc/D1-Psalms.html#c18v2",
+     "texts": [
+      [
+       "מדובר על אחד מפעלי <bdi lang=\"hbo\">אֶפְעַל</bdi> שהרי ע׳ הפועל אות גרונית, ואם כן הקמץ אמור להיות קמץ רחב (ראו ויינברג, 3.2.3.2 בפסקת \"NOTE\" שבה יש רשימה של פעלים מהסוג הזה והתיבה הזאת ביניהם). אך המדקדקים הספרדים (ראו רד״ק, מאירי) מציינים מסורת שהקמץ חטוף, וגם במ״ש הביא מסורת זו למרות הסתייגות ע״פ כללי הדקדוק (\"קבלנו קריאתו בקמץ חטוף אשר לא כדת בהיות העי״ן גרונית\"). גם המילון של דוידזון מציין כאן קמץ קטן; והשוו תהלים פא,ח. בכתבי־היד (<mark>ל,ש1,ק13,גסטר1</mark>) אין געיה בתיבה זו והספק נשאר.",
+       "This is one of the <bdi lang=\"hbo\">אֶפְעַל</bdi> verbs, since the second root letter is a guttural, and so the <abbr class=\"explained\" title=\"qamats\"><bdi>קמץ</bdi></abbr> should be a <abbr class=\"explained\" title=\"qamats raḥav\"><bdi>קמץ רחב</bdi></abbr> (see Weinberg, 3.2.3.2, in the paragraph “NOTE”, which has a list of verbs of this kind, with this word among them). But the Sephardic grammarians (see Radak, Meiri) note a tradition that the <abbr class=\"explained\" title=\"qamats\"><bdi>קמץ</bdi></abbr> is a <abbr class=\"explained\" title=\"qamats ḥatuf\"><bdi>קמץ חטוף</bdi></abbr>, and <abbr class=\"explained\" title=\"Minḥat Shai\"><bdi>מ״ש</bdi></abbr> too cites this tradition, despite a reservation based on the rules of grammar (“we have received its pronunciation with a <abbr class=\"explained\" title=\"qamats ḥatuf\"><bdi>קמץ חטוף</bdi></abbr>, which is not according to the rule, since the second root letter is a guttural”). Davidson’s lexicon too notes a <abbr class=\"explained\" title=\"qamats qatan\"><bdi>קמץ קטן</bdi></abbr> here; compare Psalms 81:8. In the manuscripts (<mark><abbr class=\"explained\" title=\"Leningrad Codex\"><bdi>ל</bdi></abbr>, <abbr class=\"explained\" title=\"Sassoon 1053\"><bdi>ש1</bdi></abbr>, <abbr class=\"explained\" title=\"Cairo 13 (Writings)\"><bdi>ק13</bdi></abbr>, <abbr class=\"explained\" title=\"the first Gaster manuscript, British Library Or. 9879 (parts of the Writings)\"><bdi>גסטר1</bdi></abbr></mark>) there is no <abbr class=\"explained\" title=\"gaʿya\"><bdi>געיה</bdi></abbr> in this word, and the doubt remains."
+      ]
+     ]
+    }
+   ],
+   "changes": [
+    {
+     "heading": "The Introduction, chapter 5, the book of Psalms",
+     "address": "https://bdenckla.github.io/MAM-basics/mam-intro/ch5.html#psalms",
+     "now": [
+      "<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%AA%D7%94%D7%9C%D7%99%D7%9D_%D7%99%D7%97/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%99%D7%97_%D7%91\">יח,ב</a> (<mark><abbr class=\"explained\" title=\"כתר ארם צובה\">א</abbr>=</mark><bdi lang=\"hbo\">אֶרְחָמְךָ֖</bdi>): לכאורה קמץ רחב לפני כללי הדקדוק, אבל המדקדקים הספרדים ציינו מסורת שהקמץ חטוף",
+      "<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%AA%D7%94%D7%9C%D7%99%D7%9D_%D7%99%D7%97/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%99%D7%97_%D7%91\">18:2</a> (<mark><abbr class=\"explained\" title=\"Aleppo Codex\"><bdi>א</bdi></abbr> has</mark> <bdi lang=\"hbo\">אֶרְחָמְךָ֖</bdi>): apparently a <abbr class=\"explained\" title=\"qamats raḥav\"><bdi>קמץ רחב</bdi></abbr> according to the rules of grammar, but the Sephardic grammarians noted a tradition that the <abbr class=\"explained\" title=\"qamats\"><bdi>קמץ</bdi></abbr> is a <abbr class=\"explained\" title=\"qamats ḥatuf\"><bdi>קמץ חטוף</bdi></abbr>"
+     ],
+     "proposed": [
+      "<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%AA%D7%94%D7%9C%D7%99%D7%9D_%D7%99%D7%97/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%99%D7%97_%D7%91\">יח,ב</a> (<mark><abbr class=\"explained\" title=\"כתב־יד לנינגרד\">ל</abbr>,<abbr class=\"explained\" title=\"כתב־יד ששון 1053\">ש1</abbr>,<abbr class=\"explained\" title=\"כתב־יד קהיר 13 (כתובים)\">ק13</abbr>,<abbr class=\"explained\" title=\"כתב־יד גסטר הראשונה, הספרייה הבריטית Or. 9879 (קטעים מהכתובים)\">גסטר1</abbr>=</mark><bdi lang=\"hbo\">אֶרְחָמְךָ֖</bdi>): לכאורה קמץ רחב לפני כללי הדקדוק, אבל המדקדקים הספרדים ציינו מסורת שהקמץ חטוף",
+      "<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%AA%D7%94%D7%9C%D7%99%D7%9D_%D7%99%D7%97/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%99%D7%97_%D7%91\">18:2</a> (<mark><abbr class=\"explained\" title=\"Leningrad Codex\"><bdi>ל</bdi></abbr>,<abbr class=\"explained\" title=\"Sassoon 1053\"><bdi>ש1</bdi></abbr>,<abbr class=\"explained\" title=\"Cairo 13 (Writings)\"><bdi>ק13</bdi></abbr>,<abbr class=\"explained\" title=\"first Gaster manuscript, British Library Or. 9879 (parts of the Writings)\"><bdi>גסטר1</bdi></abbr> have</mark> <bdi lang=\"hbo\">אֶרְחָמְךָ֖</bdi>): apparently a <abbr class=\"explained\" title=\"qamats raḥav\"><bdi>קמץ רחב</bdi></abbr> according to the rules of grammar, but the Sephardic grammarians noted a tradition that the <abbr class=\"explained\" title=\"qamats\"><bdi>קמץ</bdi></abbr> is a <abbr class=\"explained\" title=\"qamats ḥatuf\"><bdi>קמץ חטוף</bdi></abbr>"
+     ]
+    }
+   ],
+   "forms": {
+    "mam": "<bdi lang=\"hbo\">אֶרְחׇמְךָ֖</bdi>",
+    "chapter-5": "<bdi lang=\"hbo\">אֶרְחָמְךָ֖</bdi>"
+   },
+   "pieces": {
+    "chapter-5-81v8": [
+     "<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%AA%D7%94%D7%9C%D7%99%D7%9D_%D7%A4%D7%90/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%A4%D7%90_%D7%91\">פא,ח</a> (<abbr class=\"explained\" title=\"כתר ארם צובה\">א</abbr>=<bdi lang=\"hbo\">אֶבְחָנְךָ֨</bdi>): לכאורה קמץ רחב לפני כללי הדקדוק, אבל המדקדקים הספרדים ציינו מסורת שהקמץ חטוף",
+     "<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%AA%D7%94%D7%9C%D7%99%D7%9D_%D7%A4%D7%90/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%A4%D7%90_%D7%97\">81:8</a> (<abbr class=\"explained\" title=\"Aleppo Codex\"><bdi>א</bdi></abbr> has <bdi lang=\"hbo\">אֶבְחָנְךָ֨</bdi>): apparently a <abbr class=\"explained\" title=\"qamats raḥav\"><bdi>קמץ רחב</bdi></abbr> according to the rules of grammar, but the Sephardic grammarians noted a tradition that the <abbr class=\"explained\" title=\"qamats\"><bdi>קמץ</bdi></abbr> is a <abbr class=\"explained\" title=\"qamats ḥatuf\"><bdi>קמץ חטוף</bdi></abbr>"
+    ]
+   }
+  },
+  "psalm-18v7": {
+   "both": [
+    {
+     "heading": "The Introduction, chapter 4, the list of doubts",
+     "address": "https://bdenckla.github.io/MAM-basics/mam-intro/ch4.html#psalms",
+     "texts": [
+      [
+       "<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%AA%D7%94%D7%9C%D7%99%D7%9D_%D7%99%D7%97/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%99%D7%97_%D7%96\">יח,ז</a> (<abbr class=\"explained\" title=\"כתב־יד לנינגרד\">ל</abbr>?=<bdi lang=\"hbo\">אֶ֥קֲרָ֣א</bdi>* <mark>או <bdi lang=\"hbo\">אֶֽקֲרָ֣א</bdi></mark>): מרכא ומונח* <mark>או געיה ומונח?</mark>",
+       "<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%AA%D7%94%D7%9C%D7%99%D7%9D_%D7%99%D7%97/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%99%D7%97_%D7%96\">18:7</a> (<abbr class=\"explained\" title=\"Leningrad Codex\"><bdi>ל</bdi></abbr>? has <bdi lang=\"hbo\">אֶ֥קֲרָ֣א</bdi>* <mark>or <bdi lang=\"hbo\">אֶֽקֲרָ֣א</bdi></mark>): with <abbr class=\"explained\" title=\"merkha\"><bdi>מרכא</bdi></abbr> and <abbr class=\"explained\" title=\"munaḥ\"><bdi>מונח</bdi></abbr>*, <mark>or with <abbr class=\"explained\" title=\"gaʿya\"><bdi>געיה</bdi></abbr> and <abbr class=\"explained\" title=\"munaḥ\"><bdi>מונח</bdi></abbr>?</mark>"
+      ]
+     ]
+    },
+    {
+     "heading": "The Introduction, chapter 2, the atoms that have a ḥataf after a merkha",
+     "address": "https://bdenckla.github.io/MAM-basics/mam-intro/ch2.html#secondary-merkha-and-shewa",
+     "texts": [
+      [
+       "<b>חטף הבא אחרי מרכא כטעם משני (25 מקומות), כגון:</b> […] <abbr class=\"explained\" title=\"כתב־יד לנינגרד\">ל</abbr>,<abbr class=\"explained\" title=\"כתב־יד פטרבורג EVR II B 55 (נביאים וכתובים)\"><span class=\"unbroken\">ל-א</span></abbr>=<mark><bdi lang=\"hbo\">אֶ֥קֲרָ֣א</bdi></mark> (<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%AA%D7%94%D7%9C%D7%99%D7%9D_%D7%99%D7%97/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%99%D7%97_%D7%96\">תהלים יח,ז</a>); […]",
+       "<b>A <abbr class=\"explained\" title=\"ḥataf\"><bdi>חטף</bdi></abbr> that follows a <abbr class=\"explained\" title=\"merkha\"><bdi>מרכא</bdi></abbr> as a secondary accent (25 places), such as:</b> […] <abbr class=\"explained\" title=\"Leningrad Codex\"><bdi>ל</bdi></abbr>,<abbr class=\"explained\" title=\"St. Petersburg EVR II B 55 (Prophets and Writings)\"><bdi><span class=\"unbroken\">ל-א</span></bdi></abbr> have <mark><bdi lang=\"hbo\">אֶ֥קֲרָ֣א</bdi></mark> (<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%AA%D7%94%D7%9C%D7%99%D7%9D_%D7%99%D7%97/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%99%D7%97_%D7%96\">Psalms 18:7</a>); […]"
+      ]
+     ]
+    },
+    {
+     "heading": "The Introduction, chapter 5, the list of ḥataf vowels under non-guttural letters",
+     "address": "https://bdenckla.github.io/MAM-basics/mam-intro/ch5.html#xataf-vowels",
+     "texts": [
+      [
+       "<b><a href=\"https://he.wikisource.org/wiki/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94/%D7%9B%D7%AA%D7%95%D7%91%D7%99%D7%9D#%D7%A1%D7%A4%D7%A8_%D7%AA%D7%94%D7%9C%D7%99%D7%9D\">ספר תהלים</a></b> (172 פריטים): […] <a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%AA%D7%94%D7%9C%D7%99%D7%9D_%D7%99%D7%97/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%99%D7%97_%D7%96\">יח,ז</a> (<abbr class=\"explained\" title=\"כתב־יד לנינגרד\">ל</abbr>=<mark><bdi lang=\"hbo\">אֶ֥קֲרָ֣א</bdi></mark>); […]",
+       "<b><a href=\"https://he.wikisource.org/wiki/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94/%D7%9B%D7%AA%D7%95%D7%91%D7%99%D7%9D#%D7%A1%D7%A4%D7%A8_%D7%AA%D7%94%D7%9C%D7%99%D7%9D\">The book of Psalms</a></b> (172 items): […] <a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%AA%D7%94%D7%9C%D7%99%D7%9D_%D7%99%D7%97/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%99%D7%97_%D7%96\">18:7</a> (<abbr class=\"explained\" title=\"Leningrad Codex\"><bdi>ל</bdi></abbr> has <mark><bdi lang=\"hbo\">אֶ֥קֲרָ֣א</bdi></mark>); […]"
+      ]
+     ]
+    },
+    {
+     "heading": "The doc-note at Psalm 18:7",
+     "address": "https://bdenckla.github.io/MAM-basics/MAM-with-engdoc/D1-Psalms.html#c18v7",
+     "texts": [
+      [
+       "ל,ל-א,גסטר1,שיטת-א=<mark><bdi lang=\"hbo\">אֶ֥קֲרָ֣א</bdi></mark> (<mark>מרכא כטעם משני</mark> ואחריה חטף), וראו ברויאר, טעמי המקרא, עמ׳ 277.",
+       "<abbr class=\"explained\" title=\"Leningrad Codex\"><bdi>ל</bdi></abbr>, <abbr class=\"explained\" title=\"St. Petersburg EVR II B 55 (Prophets and Writings)\"><bdi style=\"white-space: nowrap\">ל-א</bdi></abbr>, <abbr class=\"explained\" title=\"the first Gaster manuscript, British Library Or. 9879 (parts of the Writings)\"><bdi>גסטר1</bdi></abbr> and the method of <abbr class=\"explained\" title=\"Aleppo Codex\"><bdi>א</bdi></abbr> have <mark><bdi lang=\"hbo\">אֶ֥קֲרָ֣א</bdi></mark> (<mark>with a <abbr class=\"explained\" title=\"merkha\"><bdi>מרכא</bdi></abbr> as a secondary accent</mark>, and after it a <abbr class=\"explained\" title=\"ḥataf\"><bdi>חטף</bdi></abbr>); see Breuer, <em>Taʿamei ha-Miqra</em>, p. 277."
+      ],
+      [
+       "ש1,ק13=<bdi lang=\"hbo\">אֶ֥קְרָ֣א</bdi> (אין חטף) וכך אצל ברויאר ומג״ה",
+       "<abbr class=\"explained\" title=\"Sassoon 1053\"><bdi>ש1</bdi></abbr>, <abbr class=\"explained\" title=\"Cairo 13 (Writings)\"><bdi>ק13</bdi></abbr> have <bdi lang=\"hbo\">אֶ֥קְרָ֣א</bdi> (no <abbr class=\"explained\" title=\"ḥataf\"><bdi>חטף</bdi></abbr>), and so in Breuer and <abbr class=\"explained\" title=\"Mikra’ot Gedolot Haketer\"><bdi>מג״ה</bdi></abbr>"
+      ],
+      [
+       "הקלדה=<bdi lang=\"hbo\">אֶֽקֲרָ֣א</bdi> (געיה וחטף)",
+       "<abbr class=\"explained\" title=\"In MAM’s notes, המקליד (“the transcriber”) and הקלדה (“the transcription”), which we translate here as “UXLC”, mean the Unicode/XML Leningrad Codex, the edition at tanach.us that began from WLC 4.20 and has been corrected since.\">UXLC</abbr> has <bdi lang=\"hbo\">אֶֽקֲרָ֣א</bdi> (with <abbr class=\"explained\" title=\"gaʿya\"><bdi>געיה</bdi></abbr> and <abbr class=\"explained\" title=\"ḥataf\"><bdi>חטף</bdi></abbr>)"
+      ]
+     ]
+    }
+   ],
+   "forms": {
+    "mam": "<bdi lang=\"hbo\">אֶ֥קְﬞרָ֣א</bdi>",
+    "merkha": "<bdi lang=\"hbo\">אֶ֥קֲרָ֣א</bdi>",
+    "meteg": "<bdi lang=\"hbo\">אֶֽקֲרָ֣א</bdi>"
+   }
+  },
+  "psalm-27v13": {
+   "both": [
+    {
+     "heading": "The Introduction, chapter 5, the list of special letters",
+     "address": "https://bdenckla.github.io/MAM-basics/mam-intro/ch5.html#special-letters",
+     "texts": [
+      [
+       "<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%AA%D7%94%D7%9C%D7%99%D7%9D_%D7%9B%D7%96/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%9B%D7%96_%D7%99%D7%92\">תהלים (כז,יג)</a>: [<bdi lang=\"hbo\">לׅׄוּׅׄלֵׅׄ֗אׅׄ</bdi>]*=<abbr class=\"explained\" title=\"כתר ארם צובה\">א</abbr> / <abbr class=\"explained\" title=\"כתב־יד לנינגרד\">ל</abbr>=[<bdi lang=\"hbo\">לׅׄוּלֵׅׄ֗אׅׄ</bdi>] (<mark>=<abbr class=\"explained\" title=\"המסורה הקטנה בכתב־יד לנינגרד\"><span class=\"unbroken\">מ״ק-ל</span></abbr></mark>) / <abbr class=\"explained\" title=\"המסורה הסופית בכתב־יד לנינגרד\"><span class=\"unbroken\">מ״ס-ל</span></abbr>=[<bdi lang=\"hbo\">לׅׄוּׄלֵׅׄ֗אׅׄ</bdi>]",
+       "<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%AA%D7%94%D7%9C%D7%99%D7%9D_%D7%9B%D7%96/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%9B%D7%96_%D7%99%D7%92\">Psalms (27:13)</a>: [<bdi lang=\"hbo\">לׅׄוּׅׄלֵׅׄ֗אׅׄ</bdi>]*, as in <abbr class=\"explained\" title=\"Aleppo Codex\"><bdi>א</bdi></abbr>, but <abbr class=\"explained\" title=\"Leningrad Codex\"><bdi>ל</bdi></abbr> has [<bdi lang=\"hbo\">לׅׄוּלֵׅׄ֗אׅׄ</bdi>] (<mark>as in <abbr class=\"explained\" title=\"the masorah qetannah of the Leningrad Codex\"><bdi><span class=\"unbroken\">מ״ק-ל</span></bdi></abbr></mark>), and <abbr class=\"explained\" title=\"the masorah sofit of the Leningrad Codex\"><bdi><span class=\"unbroken\">מ״ס-ל</span></bdi></abbr> has [<bdi lang=\"hbo\">לׅׄוּׄלֵׅׄ֗אׅׄ</bdi>]"
+      ]
+     ]
+    },
+    {
+     "heading": "The doc-note at Psalm 27:13, the first two of its three doc-parts",
+     "address": "https://bdenckla.github.io/MAM-basics/MAM-with-engdoc/D1-Psalms.html#c27v13",
+     "texts": [
+      [
+       "=א ומסורת-א ‹נקוד מלמע׳ ולמטה› ודעה ראשונה במנחת שי (\"כן הוא בספרים מדוייקים וכן מצאתי במסורה כתב־יד: דין נקוד למעלה ולמטה ושארא כי אם לעיל\")",
+       "MAM has the same as <abbr class=\"explained\" title=\"Aleppo Codex\"><bdi>א</bdi></abbr>, the Masorah of <abbr class=\"explained\" title=\"Aleppo Codex\"><bdi>א</bdi></abbr>, which has ‹<bdi>נקוד מלמע׳ ולמטה</bdi>› <span class=\"added\" dir=\"ltr\">[“dotted above and below”]</span>, and the first opinion in <em>Minḥat Shai</em> (“so it is in accurate books, and so I found in a manuscript Masorah: <bdi>דין נקוד למעלה ולמטה ושארא כי אם לעיל</bdi>” <span class=\"added\" dir=\"ltr\">[“this one is dotted above and below, and the rest only above”]</span>)"
+      ],
+      [
+       "לש1=<bdi lang=\"hbo\">לׅׄוּלֵׅ֗ׄאׅׄ</bdi> (שתי נקודות למעלה ולמטה בשלוש אותיות לל״א) <mark>בהתאם למ״ק-א</mark> ‹נקוד׳ מלעיל ומלרע ב׳[ר] מ׳[ן] אות ו וחד מן ה׳י׳ נקוד׳›, וכן בדותן ובהקלדת וסטמינסטר, וכן הוא בדפוסים ובקורן וסימנים",
+       "<abbr class=\"explained\" title=\"Leningrad Codex\"><bdi>ל</bdi></abbr>, <abbr class=\"explained\" title=\"Sassoon 1053\"><bdi>ש1</bdi></abbr> have <bdi lang=\"hbo\">לׅׄוּלֵׅ֗ׄאׅׄ</bdi> (two dots, above and below, on the three letters <bdi>לל״א</bdi>), <mark>in keeping with <abbr class=\"explained\" title=\"the masorah qetannah of the Aleppo Codex\"><bdi style=\"white-space: nowrap\">מ״ק-א</bdi></abbr></mark>, which has ‹<bdi>נקוד׳ מלעיל ומלרע ב׳[ר] מ׳[ן] אות ו וחד מן ה׳י׳ נקוד׳</bdi>› <span class=\"added\" dir=\"ltr\">[“dotted above and below, except for the letter <bdi>ו</bdi>, and one of 15 that are dotted”]</span>, and so in Dotan and in <abbr class=\"explained\" title=\"In MAM’s notes, המקליד (“the transcriber”) and הקלדה (“the transcription”), which we translate as “WLC”, mean the Westminster Leningrad Codex, the digital transcription of the Leningrad Codex from which MAM began.\">WLC</abbr>, and so it is in <span class=\"explained\" title=\"In MAM’s notes, דפוסים, which we usually translate as “the printed tradition”, means the customary text of a selection of widespread editions from the 19th and early 20th centuries, in the lineage of the second Venice Miqraot Gedolot. The notes cite that Venice edition, and Koren, apart.\">the printed tradition</span>, in Koren and in the Simanim Tanakh"
+      ]
+     ]
+    }
+   ],
+   "changes": [
+    {
+     "heading": "The doc-note at Psalm 27:13, second doc-part",
+     "address": "https://bdenckla.github.io/MAM-basics/MAM-with-engdoc/D1-Psalms.html#c27v13",
+     "now": [
+      "<mark>לש1</mark>=<bdi lang=\"hbo\">לׅׄוּלֵׅ֗ׄאׅׄ</bdi> (שתי נקודות למעלה ולמטה בשלוש אותיות לל״א) בהתאם ל<mark>מ״ק-א</mark> ‹נקוד׳ מלעיל ומלרע ב׳[ר] מ׳[ן] אות ו וחד מן ה׳י׳ נקוד׳›, וכן בדותן ובהקלדת וסטמינסטר, וכן הוא בדפוסים ובקורן וסימנים",
+      "<abbr class=\"explained\" title=\"Leningrad Codex\"><bdi>ל</bdi></abbr>, <abbr class=\"explained\" title=\"Sassoon 1053\"><bdi>ש1</bdi></abbr> have <bdi lang=\"hbo\">לׅׄוּלֵׅ֗ׄאׅׄ</bdi> (two dots, above and below, on the three letters <bdi>לל״א</bdi>), in keeping with <mark><abbr class=\"explained\" title=\"the masorah qetannah of the Aleppo Codex\"><bdi style=\"white-space: nowrap\">מ״ק-א</bdi></abbr></mark>, which has ‹<bdi>נקוד׳ מלעיל ומלרע ב׳[ר] מ׳[ן] אות ו וחד מן ה׳י׳ נקוד׳</bdi>› <span class=\"added\" dir=\"ltr\">[“dotted above and below, except for the letter <bdi>ו</bdi>, and one of 15 that are dotted”]</span>, and so in Dotan and in <abbr class=\"explained\" title=\"In MAM’s notes, המקליד (“the transcriber”) and הקלדה (“the transcription”), which we translate as “WLC”, mean the Westminster Leningrad Codex, the digital transcription of the Leningrad Codex from which MAM began.\">WLC</abbr>, and so it is in <span class=\"explained\" title=\"In MAM’s notes, דפוסים, which we usually translate as “the printed tradition”, means the customary text of a selection of widespread editions from the 19th and early 20th centuries, in the lineage of the second Venice Miqraot Gedolot. The notes cite that Venice edition, and Koren, apart.\">the printed tradition</span>, in Koren and in the Simanim Tanakh"
+     ],
+     "proposed": [
+      "<mark>ל,ש1</mark>=<bdi lang=\"hbo\">לׅׄוּלֵׅ֗ׄאׅׄ</bdi> (שתי נקודות למעלה ולמטה בשלוש אותיות לל״א) בהתאם ל<mark>מ״ק-ל</mark> ‹נקוד׳ מלעיל ומלרע ב׳[ר] מ׳[ן] אות ו וחד מן ה׳י׳ נקוד׳›, וכן בדותן ובהקלדת וסטמינסטר, וכן הוא בדפוסים ובקורן וסימנים",
+      "<abbr class=\"explained\" title=\"Leningrad Codex\"><bdi>ל</bdi></abbr>, <abbr class=\"explained\" title=\"Sassoon 1053\"><bdi>ש1</bdi></abbr> have <bdi lang=\"hbo\">לׅׄוּלֵׅ֗ׄאׅׄ</bdi> (two dots, above and below, on the three letters <bdi>לל״א</bdi>), in keeping with <mark><abbr class=\"explained\" title=\"the masorah qetannah of the Leningrad Codex\"><bdi style=\"white-space: nowrap\">מ״ק-ל</bdi></abbr></mark>, which has ‹<bdi>נקוד׳ מלעיל ומלרע ב׳[ר] מ׳[ן] אות ו וחד מן ה׳י׳ נקוד׳</bdi>› <span class=\"added\" dir=\"ltr\">[“dotted above and below, except for the letter <bdi>ו</bdi>, and one of 15 that are dotted”]</span>, and so in Dotan and in <abbr class=\"explained\" title=\"In MAM’s notes, המקליד (“the transcriber”) and הקלדה (“the transcription”), which we translate as “WLC”, mean the Westminster Leningrad Codex, the digital transcription of the Leningrad Codex from which MAM began.\">WLC</abbr>, and so it is in <span class=\"explained\" title=\"In MAM’s notes, דפוסים, which we usually translate as “the printed tradition”, means the customary text of a selection of widespread editions from the 19th and early 20th centuries, in the lineage of the second Venice Miqraot Gedolot. The notes cite that Venice edition, and Koren, apart.\">the printed tradition</span>, in Koren and in the Simanim Tanakh"
+     ]
+    }
+   ],
+   "forms": {
+    "mam": "<bdi dir=\"rtl\"><bdi lang=\"hbo\">לׅׄוּׅׄלֵׅ֗ׄאׅׄ</bdi></bdi>",
+    "six": "<bdi lang=\"hbo\">לׅׄוּלֵׅׄ֗אׅׄ</bdi>"
+   }
+  },
+  "psalm-31v12": {
+   "both": [
+    {
+     "heading": "The Introduction, chapter 2, the atoms that have a plain shewa after a merkha",
+     "address": "https://bdenckla.github.io/MAM-basics/mam-intro/ch2.html#secondary-merkha-and-shewa",
+     "texts": [
+      [
+       "<b>3. קיים מיעוט ניכר של מקומות שבהם <mark>לא הקפיד מסרן הכתר לכתוב חטף</mark> כדי להורות לקורא על הנעת השווא.</b> אך גם במקומות האלה דרושה חציצה בין המרכא המשני לבין הטעם העיקרי, והמרכא מניע את השווא הבא אחריו (11 מקומות): […] <bdi lang=\"hbo\">סַ֥לְעִ֥י</bdi> (<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%AA%D7%94%D7%9C%D7%99%D7%9D_%D7%99%D7%97/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%99%D7%97_%D7%92\">תהלים יח,ג</a>); <sup>[note 174]</sup> <mark><bdi lang=\"hbo\">וְלִ֥שְׁכֵנַ֨י׀</bdi></mark> (<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%AA%D7%94%D7%9C%D7%99%D7%9D_%D7%9C%D7%90/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%9C%D7%90_%D7%99%D7%91\">תהלים לא,יב</a>); <bdi lang=\"hbo\">פָּ֥תְח֣וּ</bdi> (<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%AA%D7%94%D7%9C%D7%99%D7%9D_%D7%9C%D7%96/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%9C%D7%96_%D7%99%D7%93\">תהלים לז,יד</a>); […]",
+       "<b>3. There is a considerable minority of places in which the Masorete of the Aleppo Codex <mark>did not take care to write a <abbr class=\"explained\" title=\"ḥataf\"><bdi>חטף</bdi></abbr></mark> in order to instruct the reader to make the <abbr class=\"explained\" title=\"shewa\"><bdi>שווא</bdi></abbr> vocal.</b> But in these places too something must separate the secondary <abbr class=\"explained\" title=\"merkha\"><bdi>מרכא</bdi></abbr> from the primary accent, and the <abbr class=\"explained\" title=\"merkha\"><bdi>מרכא</bdi></abbr> makes the <abbr class=\"explained\" title=\"shewa\"><bdi>שווא</bdi></abbr> that follows it vocal (11 places): […] <bdi lang=\"hbo\">סַ֥לְעִ֥י</bdi> (<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%AA%D7%94%D7%9C%D7%99%D7%9D_%D7%99%D7%97/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%99%D7%97_%D7%92\">Psalms 18:3</a>); <sup>[note 174]</sup> <mark><bdi lang=\"hbo\">וְלִ֥שְׁכֵנַ֨י׀</bdi></mark> (<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%AA%D7%94%D7%9C%D7%99%D7%9D_%D7%9C%D7%90/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%9C%D7%90_%D7%99%D7%91\">Psalms 31:12</a>); <bdi lang=\"hbo\">פָּ֥תְח֣וּ</bdi> (<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%AA%D7%94%D7%9C%D7%99%D7%9D_%D7%9C%D7%96/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%9C%D7%96_%D7%99%D7%93\">Psalms 37:14</a>); […]"
+      ]
+     ]
+    },
+    {
+     "heading": "The Introduction, chapter 5, the list of ḥataf vowels under non-guttural letters",
+     "address": "https://bdenckla.github.io/MAM-basics/mam-intro/ch5.html#xataf-vowels",
+     "texts": [
+      [
+       "<b><a href=\"https://he.wikisource.org/wiki/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94/%D7%9B%D7%AA%D7%95%D7%91%D7%99%D7%9D#%D7%A1%D7%A4%D7%A8_%D7%AA%D7%94%D7%9C%D7%99%D7%9D\">ספר תהלים</a></b> (172 פריטים): […] <a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%AA%D7%94%D7%9C%D7%99%D7%9D_%D7%9C%D7%90/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%9C%D7%90_%D7%99%D7%91\">לא,יב</a> לא,יב (<abbr class=\"explained\" title=\"כתר ארם צובה\">א</abbr>=<mark><bdi lang=\"hbo\">וְלִ֥שֲׁכֵנַ֨י ׀</bdi></mark>); […]",
+       "<b><a href=\"https://he.wikisource.org/wiki/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94/%D7%9B%D7%AA%D7%95%D7%91%D7%99%D7%9D#%D7%A1%D7%A4%D7%A8_%D7%AA%D7%94%D7%9C%D7%99%D7%9D\">The book of Psalms</a></b> (172 items): […] <a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%AA%D7%94%D7%9C%D7%99%D7%9D_%D7%9C%D7%90/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%9C%D7%90_%D7%99%D7%91\">31:12</a> (<abbr class=\"explained\" title=\"Aleppo Codex\"><bdi>א</bdi></abbr> has <mark><bdi lang=\"hbo\">וְלִ֥שֲׁכֵנַ֨י ׀</bdi></mark>); […]"
+      ]
+     ]
+    },
+    {
+     "heading": "The doc-note at Psalm 31:12 on this atom",
+     "address": "https://bdenckla.github.io/MAM-basics/MAM-with-engdoc/D1-Psalms.html#c31v12",
+     "texts": [
+      [
+       "א=‹<mark><bdi lang=\"hbo\">וְלִ֥שֲׁכֵנַ֨י ׀</bdi></mark>› <mark>(חטף)</mark>",
+       "<abbr class=\"explained\" title=\"Aleppo Codex\"><bdi>א</bdi></abbr> has ‹<mark><bdi lang=\"hbo\">וְלִ֥שֲׁכֵנַ֨י&thinsp;׀</bdi></mark>› <mark>(with a <abbr class=\"explained\" title=\"ḥataf\"><bdi>חטף</bdi></abbr>)</mark>"
+      ]
+     ]
+    }
+   ],
+   "changes": [
+    {
+     "heading": "The Introduction, chapter 2, the atoms that have a ḥataf after a merkha",
+     "address": "https://bdenckla.github.io/MAM-basics/mam-intro/ch2.html#secondary-merkha-and-shewa",
+     "now": [
+      "<b>חטף הבא אחרי מרכא כטעם משני (<mark>25 מקומות</mark>), כגון:</b> […] <abbr class=\"explained\" title=\"כתב־יד לנינגרד\">ל</abbr>,<abbr class=\"explained\" title=\"כתב־יד פטרבורג EVR II B 55 (נביאים וכתובים)\"><span class=\"unbroken\">ל-א</span></abbr>=<bdi lang=\"hbo\">אֶ֥קֲרָ֣א</bdi> (<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%AA%D7%94%D7%9C%D7%99%D7%9D_%D7%99%D7%97/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%99%D7%97_%D7%96\">תהלים יח,ז</a>); <abbr class=\"explained\" title=\"כתר ארם צובה\">א</abbr>=<bdi lang=\"hbo\">שִׁ֥מֳעָֽה<span class=\"color-gray\">־</span>תְפִלָּתִ֨י ׀</bdi> (<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%AA%D7%94%D7%9C%D7%99%D7%9D_%D7%9C%D7%98/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%9C%D7%98_%D7%99%D7%92\">תהלים לט,יג</a>); […]",
+      "<b>A <abbr class=\"explained\" title=\"ḥataf\"><bdi>חטף</bdi></abbr> that follows a <abbr class=\"explained\" title=\"merkha\"><bdi>מרכא</bdi></abbr> as a secondary accent (<mark>25 places</mark>), such as:</b> […] <abbr class=\"explained\" title=\"Leningrad Codex\"><bdi>ל</bdi></abbr>,<abbr class=\"explained\" title=\"St. Petersburg EVR II B 55 (Prophets and Writings)\"><bdi><span class=\"unbroken\">ל-א</span></bdi></abbr> have <bdi lang=\"hbo\">אֶ֥קֲרָ֣א</bdi> (<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%AA%D7%94%D7%9C%D7%99%D7%9D_%D7%99%D7%97/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%99%D7%97_%D7%96\">Psalms 18:7</a>); <abbr class=\"explained\" title=\"Aleppo Codex\"><bdi>א</bdi></abbr> has <bdi lang=\"hbo\">שִׁ֥מֳעָֽה<span class=\"color-gray\">־</span>תְפִלָּתִ֨י ׀</bdi> (<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%AA%D7%94%D7%9C%D7%99%D7%9D_%D7%9C%D7%98/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%9C%D7%98_%D7%99%D7%92\">Psalms 39:13</a>); […]"
+     ],
+     "proposed": [
+      "<b>חטף הבא אחרי מרכא כטעם משני (<mark>26 מקומות</mark>), כגון:</b> […] <abbr class=\"explained\" title=\"כתב־יד לנינגרד\">ל</abbr>,<abbr class=\"explained\" title=\"כתב־יד פטרבורג EVR II B 55 (נביאים וכתובים)\"><span class=\"unbroken\">ל-א</span></abbr>=<bdi lang=\"hbo\">אֶ֥קֲרָ֣א</bdi> (<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%AA%D7%94%D7%9C%D7%99%D7%9D_%D7%99%D7%97/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%99%D7%97_%D7%96\">תהלים יח,ז</a>); <mark><abbr class=\"explained\" title=\"כתר ארם צובה\">א</abbr>=<bdi lang=\"hbo\">וְלִ֥שֲׁכֵנַ֨י ׀</bdi> (<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%AA%D7%94%D7%9C%D7%99%D7%9D_%D7%9C%D7%90/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%9C%D7%90_%D7%99%D7%91\">תהלים לא,יב</a>);</mark> <abbr class=\"explained\" title=\"כתר ארם צובה\">א</abbr>=<bdi lang=\"hbo\">שִׁ֥מֳעָֽה<span class=\"color-gray\">־</span>תְפִלָּתִ֨י ׀</bdi> (<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%AA%D7%94%D7%9C%D7%99%D7%9D_%D7%9C%D7%98/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%9C%D7%98_%D7%99%D7%92\">תהלים לט,יג</a>); […]",
+      "<b>A <abbr class=\"explained\" title=\"ḥataf\"><bdi>חטף</bdi></abbr> that follows a <abbr class=\"explained\" title=\"merkha\"><bdi>מרכא</bdi></abbr> as a secondary accent (<mark>26 places</mark>), such as:</b> […] <abbr class=\"explained\" title=\"Leningrad Codex\"><bdi>ל</bdi></abbr>,<abbr class=\"explained\" title=\"St. Petersburg EVR II B 55 (Prophets and Writings)\"><bdi><span class=\"unbroken\">ל-א</span></bdi></abbr> have <bdi lang=\"hbo\">אֶ֥קֲרָ֣א</bdi> (<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%AA%D7%94%D7%9C%D7%99%D7%9D_%D7%99%D7%97/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%99%D7%97_%D7%96\">Psalms 18:7</a>); <mark><abbr class=\"explained\" title=\"Aleppo Codex\"><bdi>א</bdi></abbr> has <bdi lang=\"hbo\">וְלִ֥שֲׁכֵנַ֨י ׀</bdi> (<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%AA%D7%94%D7%9C%D7%99%D7%9D_%D7%9C%D7%90/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%9C%D7%90_%D7%99%D7%91\">Psalms 31:12</a>);</mark> <abbr class=\"explained\" title=\"Aleppo Codex\"><bdi>א</bdi></abbr> has <bdi lang=\"hbo\">שִׁ֥מֳעָֽה<span class=\"color-gray\">־</span>תְפִלָּתִ֨י ׀</bdi> (<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%AA%D7%94%D7%9C%D7%99%D7%9D_%D7%9C%D7%98/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%9C%D7%98_%D7%99%D7%92\">Psalms 39:13</a>); […]"
+     ]
+    },
+    {
+     "heading": "The Introduction, chapter 2, the atoms that have a plain shewa after a merkha",
+     "address": "https://bdenckla.github.io/MAM-basics/mam-intro/ch2.html#secondary-merkha-and-shewa",
+     "now": [
+      "<b>3. קיים מיעוט ניכר של מקומות שבהם לא הקפיד מסרן הכתר לכתוב חטף כדי להורות לקורא על הנעת השווא.</b> אך גם במקומות האלה דרושה חציצה בין המרכא המשני לבין הטעם העיקרי, והמרכא מניע את השווא הבא אחריו (<mark>11 מקומות</mark>): […] <bdi lang=\"hbo\">סַ֥לְעִ֥י</bdi> (<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%AA%D7%94%D7%9C%D7%99%D7%9D_%D7%99%D7%97/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%99%D7%97_%D7%92\">תהלים יח,ג</a>); <sup>[note 174]</sup> <mark><bdi lang=\"hbo\">וְלִ֥שְׁכֵנַ֨י׀</bdi> (<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%AA%D7%94%D7%9C%D7%99%D7%9D_%D7%9C%D7%90/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%9C%D7%90_%D7%99%D7%91\">תהלים לא,יב</a>); </mark><bdi lang=\"hbo\">פָּ֥תְח֣וּ</bdi> (<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%AA%D7%94%D7%9C%D7%99%D7%9D_%D7%9C%D7%96/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%9C%D7%96_%D7%99%D7%93\">תהלים לז,יד</a>); […]",
+      "<b>3. There is a considerable minority of places in which the Masorete of the Aleppo Codex did not take care to write a <abbr class=\"explained\" title=\"ḥataf\"><bdi>חטף</bdi></abbr> in order to instruct the reader to make the <abbr class=\"explained\" title=\"shewa\"><bdi>שווא</bdi></abbr> vocal.</b> But in these places too something must separate the secondary <abbr class=\"explained\" title=\"merkha\"><bdi>מרכא</bdi></abbr> from the primary accent, and the <abbr class=\"explained\" title=\"merkha\"><bdi>מרכא</bdi></abbr> makes the <abbr class=\"explained\" title=\"shewa\"><bdi>שווא</bdi></abbr> that follows it vocal (<mark>11 places</mark>): […] <bdi lang=\"hbo\">סַ֥לְעִ֥י</bdi> (<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%AA%D7%94%D7%9C%D7%99%D7%9D_%D7%99%D7%97/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%99%D7%97_%D7%92\">Psalms 18:3</a>); <sup>[note 174]</sup> <mark><bdi lang=\"hbo\">וְלִ֥שְׁכֵנַ֨י׀</bdi> (<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%AA%D7%94%D7%9C%D7%99%D7%9D_%D7%9C%D7%90/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%9C%D7%90_%D7%99%D7%91\">Psalms 31:12</a>); </mark><bdi lang=\"hbo\">פָּ֥תְח֣וּ</bdi> (<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%AA%D7%94%D7%9C%D7%99%D7%9D_%D7%9C%D7%96/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%9C%D7%96_%D7%99%D7%93\">Psalms 37:14</a>); […]"
+     ],
+     "proposed": [
+      "<b>3. קיים מיעוט ניכר של מקומות שבהם לא הקפיד מסרן הכתר לכתוב חטף כדי להורות לקורא על הנעת השווא.</b> אך גם במקומות האלה דרושה חציצה בין המרכא המשני לבין הטעם העיקרי, והמרכא מניע את השווא הבא אחריו (<mark>10 מקומות</mark>): […] <bdi lang=\"hbo\">סַ֥לְעִ֥י</bdi> (<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%AA%D7%94%D7%9C%D7%99%D7%9D_%D7%99%D7%97/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%99%D7%97_%D7%92\">תהלים יח,ג</a>); <sup>[note 174]</sup> <bdi lang=\"hbo\">פָּ֥תְח֣וּ</bdi> (<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%AA%D7%94%D7%9C%D7%99%D7%9D_%D7%9C%D7%96/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%9C%D7%96_%D7%99%D7%93\">תהלים לז,יד</a>); […]",
+      "<b>3. There is a considerable minority of places in which the Masorete of the Aleppo Codex did not take care to write a <abbr class=\"explained\" title=\"ḥataf\"><bdi>חטף</bdi></abbr> in order to instruct the reader to make the <abbr class=\"explained\" title=\"shewa\"><bdi>שווא</bdi></abbr> vocal.</b> But in these places too something must separate the secondary <abbr class=\"explained\" title=\"merkha\"><bdi>מרכא</bdi></abbr> from the primary accent, and the <abbr class=\"explained\" title=\"merkha\"><bdi>מרכא</bdi></abbr> makes the <abbr class=\"explained\" title=\"shewa\"><bdi>שווא</bdi></abbr> that follows it vocal (<mark>10 places</mark>): […] <bdi lang=\"hbo\">סַ֥לְעִ֥י</bdi> (<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%AA%D7%94%D7%9C%D7%99%D7%9D_%D7%99%D7%97/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%99%D7%97_%D7%92\">Psalms 18:3</a>); <sup>[note 174]</sup> <bdi lang=\"hbo\">פָּ֥תְח֣וּ</bdi> (<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%AA%D7%94%D7%9C%D7%99%D7%9D_%D7%9C%D7%96/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%9C%D7%96_%D7%99%D7%93\">Psalms 37:14</a>); […]"
+     ]
+    },
+    {
+     "heading": "The Introduction, chapter 2, a table with the atom as it is in MAM’s text",
+     "address": "https://bdenckla.github.io/MAM-basics/mam-intro/ch2.html#should-have-maqaf-tiny-words",
+     "now": [
+      "<mark><bdi lang=\"hbo\">וְלִ֥שְׁכֵנַ֨י ׀</bdi></mark> (<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%AA%D7%94%D7%9C%D7%99%D7%9D_%D7%9C%D7%90/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%9C%D7%90_%D7%99%D7%91\">לא,יב</a>)",
+      "<mark><bdi lang=\"hbo\">וְלִ֥שְׁכֵנַ֨י ׀</bdi></mark> (<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%AA%D7%94%D7%9C%D7%99%D7%9D_%D7%9C%D7%90/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%9C%D7%90_%D7%99%D7%91\">31:12</a>)"
+     ],
+     "proposed": [
+      "<mark><bdi lang=\"hbo\">וְלִ֥שְׁﬞכֵנַ֨י ׀</bdi></mark> (<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%AA%D7%94%D7%9C%D7%99%D7%9D_%D7%9C%D7%90/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%9C%D7%90_%D7%99%D7%91\">לא,יב</a>)",
+      "<mark><bdi lang=\"hbo\">וְלִ֥שְׁﬞכֵנַ֨י ׀</bdi></mark> (<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%AA%D7%94%D7%9C%D7%99%D7%9D_%D7%9C%D7%90/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%9C%D7%90_%D7%99%D7%91\">31:12</a>)"
+     ]
+    },
+    {
+     "heading": "The Introduction, chapter 5, the list of ḥataf vowels under non-guttural letters",
+     "address": "https://bdenckla.github.io/MAM-basics/mam-intro/ch5.html#xataf-vowels",
+     "now": [
+      "<b><a href=\"https://he.wikisource.org/wiki/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94/%D7%9B%D7%AA%D7%95%D7%91%D7%99%D7%9D#%D7%A1%D7%A4%D7%A8_%D7%AA%D7%94%D7%9C%D7%99%D7%9D\">ספר תהלים</a></b> (172 פריטים): […] <a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%AA%D7%94%D7%9C%D7%99%D7%9D_%D7%9C%D7%90/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%9C%D7%90_%D7%99%D7%91\">לא,יב</a> <mark>לא,יב</mark> (<abbr class=\"explained\" title=\"כתר ארם צובה\">א</abbr>=<bdi lang=\"hbo\">מִכׇּל־צֹרֲרַ֨י</bdi>); […] <a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%AA%D7%94%D7%9C%D7%99%D7%9D_%D7%9C%D7%90/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%9C%D7%90_%D7%99%D7%91\">לא,יב</a> <mark>לא,יב</mark> (<abbr class=\"explained\" title=\"כתר ארם צובה\">א</abbr>=<bdi lang=\"hbo\">וְלִ֥שֲׁכֵנַ֨י ׀</bdi>); […] <a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%AA%D7%94%D7%9C%D7%99%D7%9D_%D7%9C%D7%90/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%9C%D7%90_%D7%99%D7%91\">לא,יב</a> <mark>לא,יב</mark> (<abbr class=\"explained\" title=\"כתר ארם צובה\">א</abbr>=<bdi lang=\"hbo\">נָדֲד֥וּ</bdi>); […]",
+      "<b><a href=\"https://he.wikisource.org/wiki/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94/%D7%9B%D7%AA%D7%95%D7%91%D7%99%D7%9D#%D7%A1%D7%A4%D7%A8_%D7%AA%D7%94%D7%9C%D7%99%D7%9D\">The book of Psalms</a></b> (172 items): […] <a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%AA%D7%94%D7%9C%D7%99%D7%9D_%D7%9C%D7%90/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%9C%D7%90_%D7%99%D7%91\">31:12</a> (<abbr class=\"explained\" title=\"Aleppo Codex\"><bdi>א</bdi></abbr> has <bdi lang=\"hbo\">מִכׇּל־צֹרֲרַ֨י</bdi>); […] <a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%AA%D7%94%D7%9C%D7%99%D7%9D_%D7%9C%D7%90/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%9C%D7%90_%D7%99%D7%91\">31:12</a> (<abbr class=\"explained\" title=\"Aleppo Codex\"><bdi>א</bdi></abbr> has <bdi lang=\"hbo\">וְלִ֥שֲׁכֵנַ֨י ׀</bdi>); […] <a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%AA%D7%94%D7%9C%D7%99%D7%9D_%D7%9C%D7%90/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%9C%D7%90_%D7%99%D7%91\">31:12</a> (<abbr class=\"explained\" title=\"Aleppo Codex\"><bdi>א</bdi></abbr> has <bdi lang=\"hbo\">נָדֲד֥וּ</bdi>); […]"
+     ],
+     "proposed": [
+      "<b><a href=\"https://he.wikisource.org/wiki/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94/%D7%9B%D7%AA%D7%95%D7%91%D7%99%D7%9D#%D7%A1%D7%A4%D7%A8_%D7%AA%D7%94%D7%9C%D7%99%D7%9D\">ספר תהלים</a></b> (172 פריטים): […] <a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%AA%D7%94%D7%9C%D7%99%D7%9D_%D7%9C%D7%90/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%9C%D7%90_%D7%99%D7%91\">לא,יב</a> (<abbr class=\"explained\" title=\"כתר ארם צובה\">א</abbr>=<bdi lang=\"hbo\">מִכׇּל־צֹרֲרַ֨י</bdi>); […] <a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%AA%D7%94%D7%9C%D7%99%D7%9D_%D7%9C%D7%90/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%9C%D7%90_%D7%99%D7%91\">לא,יב</a> (<abbr class=\"explained\" title=\"כתר ארם צובה\">א</abbr>=<bdi lang=\"hbo\">וְלִ֥שֲׁכֵנַ֨י ׀</bdi>); […] <a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%AA%D7%94%D7%9C%D7%99%D7%9D_%D7%9C%D7%90/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%9C%D7%90_%D7%99%D7%91\">לא,יב</a> (<abbr class=\"explained\" title=\"כתר ארם צובה\">א</abbr>=<bdi lang=\"hbo\">נָדֲד֥וּ</bdi>); […]",
+      "<b><a href=\"https://he.wikisource.org/wiki/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94/%D7%9B%D7%AA%D7%95%D7%91%D7%99%D7%9D#%D7%A1%D7%A4%D7%A8_%D7%AA%D7%94%D7%9C%D7%99%D7%9D\">The book of Psalms</a></b> (172 items): […] <a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%AA%D7%94%D7%9C%D7%99%D7%9D_%D7%9C%D7%90/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%9C%D7%90_%D7%99%D7%91\">31:12</a> (<abbr class=\"explained\" title=\"Aleppo Codex\"><bdi>א</bdi></abbr> has <bdi lang=\"hbo\">מִכׇּל־צֹרֲרַ֨י</bdi>); […] <a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%AA%D7%94%D7%9C%D7%99%D7%9D_%D7%9C%D7%90/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%9C%D7%90_%D7%99%D7%91\">31:12</a> (<abbr class=\"explained\" title=\"Aleppo Codex\"><bdi>א</bdi></abbr> has <bdi lang=\"hbo\">וְלִ֥שֲׁכֵנַ֨י ׀</bdi>); […] <a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%AA%D7%94%D7%9C%D7%99%D7%9D_%D7%9C%D7%90/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%9C%D7%90_%D7%99%D7%91\">31:12</a> (<abbr class=\"explained\" title=\"Aleppo Codex\"><bdi>א</bdi></abbr> has <bdi lang=\"hbo\">נָדֲד֥וּ</bdi>); […]"
+     ]
+    }
+   ],
+   "forms": {
+    "mam": "<bdi lang=\"hbo\">וְלִ֥שְׁﬞכֵנַ֨י&thinsp;׀</bdi>",
+    "chapter-2": "<bdi lang=\"hbo\">וְלִ֥שְׁכֵנַ֨י׀</bdi>",
+    "xataf": "<bdi lang=\"hbo\">וְלִ֥שֲׁכֵנַ֨י ׀</bdi>"
+   }
+  },
+  "psalm-39v13": {
+   "both": [
+    {
+     "heading": "The Introduction, chapter 2, on this chanted word in the two codices",
+     "address": "https://bdenckla.github.io/MAM-basics/mam-intro/ch2.html#secondary-merkha-and-shewa",
+     "texts": [
+      [
+       "<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%AA%D7%94%D7%9C%D7%99%D7%9D_%D7%9C%D7%98/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%9C%D7%98_%D7%99%D7%92\">תהלים לט,יג</a> (<abbr class=\"explained\" title=\"כתר ארם צובה\">א</abbr>=<b><bdi lang=\"hbo\">שִׁ֥מֳעָֽה</bdi></b> <bdi lang=\"hbo\">תְפִלָּתִ֨י ׀</bdi>) <abbr class=\"explained\" title=\"כתב־יד לנינגרד\">ל</abbr>=<mark><bdi lang=\"hbo\">שִׁ֥מְעָֽה־תְפִלָּתִ֨י ׀</bdi></mark> (מקף);",
+       "<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%AA%D7%94%D7%9C%D7%99%D7%9D_%D7%9C%D7%98/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%9C%D7%98_%D7%99%D7%92\">Psalms 39:13</a> (<abbr class=\"explained\" title=\"Aleppo Codex\"><bdi>א</bdi></abbr> has <bdi dir=\"rtl\"><b><bdi lang=\"hbo\">שִׁ֥מֳעָֽה</bdi></b> <bdi lang=\"hbo\">תְפִלָּתִ֨י ׀</bdi></bdi>), but <abbr class=\"explained\" title=\"Leningrad Codex\"><bdi>ל</bdi></abbr> has <mark><bdi lang=\"hbo\">שִׁ֥מְעָֽה־תְפִלָּתִ֨י ׀</bdi></mark> (with a <abbr class=\"explained\" title=\"maqaf\"><bdi>מקף</bdi></abbr>);"
+      ]
+     ]
+    },
+    {
+     "heading": "The doc-note at Psalm 39:13",
+     "address": "https://bdenckla.github.io/MAM-basics/MAM-with-engdoc/D1-Psalms.html#c39v13",
+     "texts": [
+      [
+       "א=‹<bdi lang=\"hbo\">שִׁ֥מֳעָֽה</bdi> <bdi lang=\"hbo\">תְפִלָּתִ֨י׀</bdi>› (חטף קמץ באות מ״ם) או ‹<bdi lang=\"hbo\">שִׁ֥מֲעָֽה</bdi> <bdi lang=\"hbo\">תְפִלָּתִ֨י׀</bdi>› (חטף פתח); בצילום אפשר להבחין היטב בנקודת חטף מטושטשת. לפי ברויאר חטף קמץ ולפי מג״ה חטף פתח.",
+       "<abbr class=\"explained\" title=\"Aleppo Codex\"><bdi>א</bdi></abbr> has ‹<bdi lang=\"hbo\">שִׁ֥מֳעָֽה תְפִלָּתִ֨י׀</bdi>› (with a <abbr class=\"explained\" title=\"ḥataf qamats\"><bdi>חטף קמץ</bdi></abbr> under the letter <bdi>מ</bdi>) or ‹<bdi lang=\"hbo\">שִׁ֥מֲעָֽה תְפִלָּתִ֨י׀</bdi>› (with a <abbr class=\"explained\" title=\"ḥataf pataḥ\"><bdi>חטף פתח</bdi></abbr>); in the photograph a blurred <abbr class=\"explained\" title=\"ḥataf\"><bdi>חטף</bdi></abbr> dot can be clearly made out. According to Breuer, it is a <abbr class=\"explained\" title=\"ḥataf qamats\"><bdi>חטף קמץ</bdi></abbr>, and according to <abbr class=\"explained\" title=\"Mikra’ot Gedolot Haketer\"><bdi>מג״ה</bdi></abbr>, a <abbr class=\"explained\" title=\"ḥataf pataḥ\"><bdi>חטף פתח</bdi></abbr>."
+      ],
+      [
+       "ל=‹<mark><bdi lang=\"hbo\">שִֽׁמְעָ֥ה־תְפִלָּתִ֨י׀</bdi></mark>› (מ״ם שוואה ומקף)",
+       "<abbr class=\"explained\" title=\"Leningrad Codex\"><bdi>ל</bdi></abbr> has ‹<mark><bdi lang=\"hbo\">שִֽׁמְעָ֥ה־תְפִלָּתִ֨י׀</bdi></mark>› (with a <abbr class=\"explained\" title=\"shewa\"><bdi>שווא</bdi></abbr> under the <bdi>מ</bdi>, and with a <abbr class=\"explained\" title=\"maqaf\"><bdi>מקף</bdi></abbr>)"
+      ]
+     ]
+    }
+   ],
+   "changes": [
+    {
+     "heading": "The doc-note at Psalm 39:13, second doc-part",
+     "address": "https://bdenckla.github.io/MAM-basics/MAM-with-engdoc/D1-Psalms.html#c39v13",
+     "now": [
+      "ל=‹<mark><bdi lang=\"hbo\">שִֽׁמְעָ֥ה־תְפִלָּתִ֨י׀</bdi></mark>› (מ״ם שוואה ומקף)",
+      "<abbr class=\"explained\" title=\"Leningrad Codex\"><bdi>ל</bdi></abbr> has ‹<mark><bdi lang=\"hbo\">שִֽׁמְעָ֥ה־תְפִלָּתִ֨י׀</bdi></mark>› (with a <abbr class=\"explained\" title=\"shewa\"><bdi>שווא</bdi></abbr> under the <bdi>מ</bdi>, and with a <abbr class=\"explained\" title=\"maqaf\"><bdi>מקף</bdi></abbr>)"
+     ],
+     "proposed": [
+      "ל=‹<mark><bdi lang=\"hbo\">שִׁ֥מְעָֽה־תְפִלָּתִ֨י׀</bdi></mark>› (מ״ם שוואה ומקף)",
+      "<abbr class=\"explained\" title=\"Leningrad Codex\"><bdi>ל</bdi></abbr> has ‹<mark><bdi lang=\"hbo\">שִׁ֥מְעָֽה־תְפִלָּתִ֨י׀</bdi></mark>› (with a <abbr class=\"explained\" title=\"shewa\"><bdi>שווא</bdi></abbr> under the <bdi>מ</bdi>, and with a <abbr class=\"explained\" title=\"maqaf\"><bdi>מקף</bdi></abbr>)"
+     ]
+    }
+   ],
+   "forms": {
+    "mam": "<bdi lang=\"hbo\">שִׁ֥מְﬞעָֽה<span class=\"mam-implicit-maqaf\">־</span>תְפִלָּתִ֨י&thinsp;׀</bdi>",
+    "chapter-2": "<bdi lang=\"hbo\">שִׁ֥מְעָֽה־תְפִלָּתִ֨י ׀</bdi>",
+    "doc-note": "<bdi lang=\"hbo\">שִֽׁמְעָ֥ה־תְפִלָּתִ֨י׀</bdi>"
+   }
+  },
+  "psalm-119v138": {
+   "both": [
+    {
+     "heading": "The Introduction, chapter 5, the book of Psalms",
+     "address": "https://bdenckla.github.io/MAM-basics/mam-intro/ch5.html#psalms",
+     "texts": [
+      [
+       "<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%AA%D7%94%D7%9C%D7%99%D7%9D_%D7%A7%D7%99%D7%98/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%A7%D7%99%D7%98_%D7%A7%D7%9C%D7%97\">קיט,קלח</a> (<mark><bdi lang=\"hbo\">וֶֽאֱמוּנָ֥֗ה</bdi></mark>): נקודת רביע מיותרת באות נו״ן בנוסף למרכא",
+       "<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%AA%D7%94%D7%9C%D7%99%D7%9D_%D7%A7%D7%99%D7%98/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%A7%D7%99%D7%98_%D7%A7%D7%9C%D7%97\">119:138</a> (<mark><bdi lang=\"hbo\">וֶֽאֱמוּנָ֥֗ה</bdi></mark>): a superfluous <abbr class=\"explained\" title=\"revia\"><bdi>רביע</bdi></abbr> dot on the <bdi>נ</bdi>, in addition to the <abbr class=\"explained\" title=\"merkha\"><bdi>מרכא</bdi></abbr>"
+      ]
+     ]
+    },
+    {
+     "heading": "The doc-note at Psalm 119:138",
+     "address": "https://bdenckla.github.io/MAM-basics/MAM-with-engdoc/D1-Psalms.html#c119v138",
+     "texts": [
+      [
+       "=ל,ש1 ובדפוסים (וכן הכריעו ברויאר ומג״ה)",
+       "MAM has the same as <abbr class=\"explained\" title=\"Leningrad Codex\"><bdi>ל</bdi></abbr>, <abbr class=\"explained\" title=\"Sassoon 1053\"><bdi>ש1</bdi></abbr> and <span class=\"explained\" title=\"In MAM’s notes, דפוסים, which we usually translate as “the printed tradition”, means the customary text of a selection of widespread editions from the 19th and early 20th centuries, in the lineage of the second Venice Miqraot Gedolot. The notes cite that Venice edition, and Koren, apart.\">the printed tradition</span> (and so Breuer and <abbr class=\"explained\" title=\"Mikra’ot Gedolot Haketer\"><bdi>מג״ה</bdi></abbr> decided)"
+      ],
+      [
+       "<mark>א!</mark>=<mark><bdi lang=\"hbo\">וֶאֱמוּנָ֥֗ה</bdi></mark> (נקודת רביע מיותרת באות נו״ן בנוסף למרכא)",
+       "<mark><abbr class=\"explained\" title=\"Aleppo Codex\"><bdi>א</bdi></abbr><abbr class=\"explained\" title=\"a sign of surprise: this is unexpected\">!</abbr></mark> has <mark><bdi lang=\"hbo\">וֶאֱמוּנָ֥֗ה</bdi></mark> (a superfluous <abbr class=\"explained\" title=\"revia\"><bdi>רביע</bdi></abbr> dot on the letter <bdi>נ</bdi>, in addition to the <abbr class=\"explained\" title=\"merkha\"><bdi>מרכא</bdi></abbr>)"
+      ]
+     ]
+    }
+   ],
+   "changes": [
+    {
+     "heading": "The Introduction, chapter 5, the book of Psalms",
+     "address": "https://bdenckla.github.io/MAM-basics/mam-intro/ch5.html#psalms",
+     "now": [
+      "<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%AA%D7%94%D7%9C%D7%99%D7%9D_%D7%A7%D7%99%D7%98/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%A7%D7%99%D7%98_%D7%A7%D7%9C%D7%97\">קיט,קלח</a> (<mark><bdi lang=\"hbo\">וֶֽאֱמוּנָ֥֗ה</bdi></mark>): נקודת רביע מיותרת באות נו״ן בנוסף למרכא",
+      "<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%AA%D7%94%D7%9C%D7%99%D7%9D_%D7%A7%D7%99%D7%98/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%A7%D7%99%D7%98_%D7%A7%D7%9C%D7%97\">119:138</a> (<mark><bdi lang=\"hbo\">וֶֽאֱמוּנָ֥֗ה</bdi></mark>): a superfluous <abbr class=\"explained\" title=\"revia\"><bdi>רביע</bdi></abbr> dot on the <bdi>נ</bdi>, in addition to the <abbr class=\"explained\" title=\"merkha\"><bdi>מרכא</bdi></abbr>"
+     ],
+     "proposed": [
+      "<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%AA%D7%94%D7%9C%D7%99%D7%9D_%D7%A7%D7%99%D7%98/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%A7%D7%99%D7%98_%D7%A7%D7%9C%D7%97\">קיט,קלח</a> (<mark><abbr class=\"explained\" title=\"כתר ארם צובה\">א</abbr>!=<bdi lang=\"hbo\">וֶאֱמוּנָ֥֗ה</bdi></mark>): נקודת רביע מיותרת באות נו״ן בנוסף למרכא",
+      "<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%AA%D7%94%D7%9C%D7%99%D7%9D_%D7%A7%D7%99%D7%98/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%A7%D7%99%D7%98_%D7%A7%D7%9C%D7%97\">119:138</a> (<mark><abbr class=\"explained\" title=\"Aleppo Codex\"><bdi>א</bdi></abbr>! has <bdi lang=\"hbo\">וֶאֱמוּנָ֥֗ה</bdi></mark>): a superfluous <abbr class=\"explained\" title=\"revia\"><bdi>רביע</bdi></abbr> dot on the <bdi>נ</bdi>, in addition to the <abbr class=\"explained\" title=\"merkha\"><bdi>מרכא</bdi></abbr>"
+     ]
+    }
+   ],
+   "forms": {
+    "mam": "<bdi dir=\"rtl\"><bdi lang=\"hbo\">וֶאֱמוּנָ֥ה</bdi></bdi>",
+    "chapter-5": "<bdi lang=\"hbo\">וֶֽאֱמוּנָ֥֗ה</bdi>",
+    "doc-note": "<bdi lang=\"hbo\">וֶאֱמוּנָ֥֗ה</bdi>"
+   }
+  },
+  "ecclesiastes-1v17": {
+   "both": [
+    {
+     "heading": "The Introduction, chapter 4, the list of spellings in Ecclesiastes",
+     "address": "https://bdenckla.github.io/MAM-basics/mam-intro/ch4.html#unusual-letters",
+     "texts": [
+      [
+       "<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%A7%D7%94%D7%9C%D7%AA_%D7%90/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%90_%D7%99%D7%96\">א,יז</a>: [<bdi lang=\"hbo\">הוֹלֵלֹ֖ת</bdi>]* / <abbr class=\"explained\" title=\"כתב־יד לנינגרד\">ל</abbr>=[<bdi lang=\"hbo\">הוֹלֵל֖וֹת</bdi>]<mark>!</mark> <sup>[note 9]</sup> / דפוסים=[<bdi lang=\"hbo\">הֹֽלֵל֖וֹת</bdi>]",
+       "<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%A7%D7%94%D7%9C%D7%AA_%D7%90/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%90_%D7%99%D7%96\">1:17</a>: [<bdi lang=\"hbo\">הוֹלֵלֹ֖ת</bdi>]*, but <abbr class=\"explained\" title=\"Leningrad Codex\"><bdi>ל</bdi></abbr> has [<bdi lang=\"hbo\">הוֹלֵל֖וֹת</bdi>]<mark>!</mark> <sup>[note 9]</sup>, and <span class=\"explained\" title=\"In MAM’s notes, דפוסים, which we usually translate as “the printed tradition”, means the customary text of a selection of widespread editions from the 19th and early 20th centuries, in the lineage of the second Venice Miqraot Gedolot. The notes cite that Venice edition, and Koren, apart.\">the printed tradition</span> has [<bdi lang=\"hbo\">הֹֽלֵל֖וֹת</bdi>]"
+      ]
+     ]
+    },
+    {
+     "heading": "The Introduction, chapter 4, the key to the lists",
+     "address": "https://bdenckla.github.io/MAM-basics/mam-intro/ch4.html#unusual-letters",
+     "texts": [
+      [
+       "<b>נוסח הכתיב ב<abbr class=\"explained\" title=\"כתב־יד לנינגרד\">כתי״ל</abbr>:</b> מובאות כאן התיבות ב<abbr class=\"explained\" title=\"כתב־יד לנינגרד\">כתי״ל</abbr> שהכתיב שלהן ראוי לציון. הפריט הראשון בכל שורה ברשימה הוא נוסח הכתיב המתאים למסורה והמופיע במהדורתנו ואחריו כוכבית (*). הפריט השני הוא נוסח אחר של הכתיב שנדחה במהדורתנו – בדרך כלל זה נוסחו של <abbr class=\"explained\" title=\"כתב־יד לנינגרד\">כתי״ל</abbr> – ואחריו <mark>סימן קריאה (!) במקרים שבהם הכתיב ב<abbr class=\"explained\" title=\"כתב־יד לנינגרד\">כתי״ל</abbr> סותר את הערות המסורה שבתוך <abbr class=\"explained\" title=\"כתב־יד לנינגרד\">כתי״ל</abbr> עצמו</mark>.",
+       "<b>The spelling in <abbr class=\"explained\" title=\"Leningrad Codex\"><bdi>כתי״ל</bdi></abbr>:</b> this section gives the words in <abbr class=\"explained\" title=\"Leningrad Codex\"><bdi>כתי״ל</bdi></abbr> whose spelling is worth noting. The first item in each line of the list is the spelling that agrees with the Masorah and appears in our edition, and it is followed by an asterisk (*). The second item is another spelling, which was rejected in our edition—usually the spelling of <abbr class=\"explained\" title=\"Leningrad Codex\"><bdi>כתי״ל</bdi></abbr>—and it is followed by <mark>an exclamation mark (!) where the spelling in <abbr class=\"explained\" title=\"Leningrad Codex\"><bdi>כתי״ל</bdi></abbr> contradicts the Masoretic notes in <abbr class=\"explained\" title=\"Leningrad Codex\"><bdi>כתי״ל</bdi></abbr> itself</mark>."
+      ]
+     ]
+    },
+    {
+     "heading": "The doc-note at Ecclesiastes 1:17, the second of its three doc-parts",
+     "address": "https://bdenckla.github.io/MAM-basics/MAM-with-engdoc/E4-Ecclesiastes.html#c1v17",
+     "texts": [
+      [
+       "ל=<bdi lang=\"hbo\">הוֹלֵל֖וֹת</bdi> (כתיב מלא וי״ו ומלא וי״ו), וכן בדותן ובהקלדה. ברויאר ציין ל=<bdi lang=\"hbo\">הוֹלֵלֹ֖ת</bdi> (כמו ברוב כתבי־היד), אבל הוי״ו השנייה ברורה בכתי״ל. האזור מטושטש, וייתכן שלדעתו של ברויאר יש סימני מחיקה לוי״ו; אולם גם אם היה ניסיון כזה למחיקה הוא לא צלח.",
+       "<abbr class=\"explained\" title=\"Leningrad Codex\"><bdi>ל</bdi></abbr> has <bdi lang=\"hbo\">הוֹלֵל֖וֹת</bdi> (full spelling, with a <bdi>ו</bdi>, and full, with a <bdi>ו</bdi>), and so in Dotan and in <abbr class=\"explained\" title=\"In MAM’s notes, המקליד (“the transcriber”) and הקלדה (“the transcription”), which we translate as “WLC”, mean the Westminster Leningrad Codex, the digital transcription of the Leningrad Codex from which MAM began.\">WLC</abbr>. Breuer noted that <abbr class=\"explained\" title=\"Leningrad Codex\"><bdi>ל</bdi></abbr> has <bdi lang=\"hbo\">הוֹלֵלֹ֖ת</bdi> (as in most of the manuscripts), but the second <bdi>ו</bdi> is clear in <abbr class=\"explained\" title=\"Leningrad Codex\"><bdi>כתי״ל</bdi></abbr>. The area is blurred, and it is possible that in Breuer’s opinion there are signs of an erasure of the <bdi>ו</bdi>; but even if there was such an attempt at erasure, it did not succeed."
+      ]
+     ]
+    }
+   ],
+   "changes": [
+    {
+     "heading": "The Introduction, chapter 4, the list of spellings in Ecclesiastes",
+     "address": "https://bdenckla.github.io/MAM-basics/mam-intro/ch4.html#unusual-letters",
+     "now": [
+      "<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%A7%D7%94%D7%9C%D7%AA_%D7%90/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%90_%D7%99%D7%96\">א,יז</a>: [<bdi lang=\"hbo\">הוֹלֵלֹ֖ת</bdi>]* / <abbr class=\"explained\" title=\"כתב־יד לנינגרד\">ל</abbr>=[<bdi lang=\"hbo\">הוֹלֵל֖וֹת</bdi>]<mark>!</mark> <sup>[note 9]</sup> / דפוסים=[<bdi lang=\"hbo\">הֹֽלֵל֖וֹת</bdi>]",
+      "<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%A7%D7%94%D7%9C%D7%AA_%D7%90/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%90_%D7%99%D7%96\">1:17</a>: [<bdi lang=\"hbo\">הוֹלֵלֹ֖ת</bdi>]*, but <abbr class=\"explained\" title=\"Leningrad Codex\"><bdi>ל</bdi></abbr> has [<bdi lang=\"hbo\">הוֹלֵל֖וֹת</bdi>]<mark>!</mark> <sup>[note 9]</sup>, and <span class=\"explained\" title=\"In MAM’s notes, דפוסים, which we usually translate as “the printed tradition”, means the customary text of a selection of widespread editions from the 19th and early 20th centuries, in the lineage of the second Venice Miqraot Gedolot. The notes cite that Venice edition, and Koren, apart.\">the printed tradition</span> has [<bdi lang=\"hbo\">הֹֽלֵל֖וֹת</bdi>]"
+     ],
+     "proposed": [
+      "<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%A7%D7%94%D7%9C%D7%AA_%D7%90/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%90_%D7%99%D7%96\">א,יז</a>: [<bdi lang=\"hbo\">הוֹלֵלֹ֖ת</bdi>]* / <abbr class=\"explained\" title=\"כתב־יד לנינגרד\">ל</abbr>=[<bdi lang=\"hbo\">הוֹלֵל֖וֹת</bdi>] <sup>[note 9]</sup> / דפוסים=[<bdi lang=\"hbo\">הֹֽלֵל֖וֹת</bdi>]",
+      "<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%A7%D7%94%D7%9C%D7%AA_%D7%90/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%90_%D7%99%D7%96\">1:17</a>: [<bdi lang=\"hbo\">הוֹלֵלֹ֖ת</bdi>]*, but <abbr class=\"explained\" title=\"Leningrad Codex\"><bdi>ל</bdi></abbr> has [<bdi lang=\"hbo\">הוֹלֵל֖וֹת</bdi>] <sup>[note 9]</sup>, and <span class=\"explained\" title=\"In MAM’s notes, דפוסים, which we usually translate as “the printed tradition”, means the customary text of a selection of widespread editions from the 19th and early 20th centuries, in the lineage of the second Venice Miqraot Gedolot. The notes cite that Venice edition, and Koren, apart.\">the printed tradition</span> has [<bdi lang=\"hbo\">הֹֽלֵל֖וֹת</bdi>]"
+     ]
+    }
+   ],
+   "forms": {
+    "mam": "<bdi dir=\"rtl\"><bdi lang=\"hbo\">הוֹלֵלֹ֖ת</bdi></bdi>",
+    "two": "<bdi lang=\"hbo\">הוֹלֵל֖וֹת</bdi>"
+   },
+   "pieces": {
+    "chapter-4-5v7": [
+     "<span class=\"doubt\"><a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%93%D7%A0%D7%99%D7%90%D7%9C_%D7%94/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%94_%D7%96\">ה,ז</a> [<bdi lang=\"hbo\">וְהַֽמְנִוכָ֤א</bdi> כתיב, <bdi lang=\"hbo\">וְהַֽמְנִיכָ֤א</bdi> קרי]* / <abbr class=\"explained\" title=\"כתב־יד לנינגרד\">ל</abbr>=[<bdi lang=\"hbo\">וְהַֽמְונִכָ֤א</bdi> כתיב, <bdi lang=\"hbo\">וְהַֽמְנִיכָ֤א</bdi> קרי]! (ראו <a href=\"https://bdenckla.github.io/MAM-basics/mam-intro/ch4.html#doubts\">ברשימת הספקות</a>)</span>",
+     "<span class=\"doubt\"><a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%93%D7%A0%D7%99%D7%90%D7%9C_%D7%94/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%94_%D7%96\">5:7</a>: [<bdi lang=\"hbo\">וְהַֽמְנִוכָ֤א</bdi> as the <abbr class=\"explained\" title=\"ketiv\"><bdi>כתיב</bdi></abbr> and <bdi lang=\"hbo\">וְהַֽמְנִיכָ֤א</bdi> as the <abbr class=\"explained\" title=\"qere\"><bdi>קרי</bdi></abbr>]*, but <abbr class=\"explained\" title=\"Leningrad Codex\"><bdi>ל</bdi></abbr> has [<bdi lang=\"hbo\">וְהַֽמְונִכָ֤א</bdi> as the <abbr class=\"explained\" title=\"ketiv\"><bdi>כתיב</bdi></abbr> and <bdi lang=\"hbo\">וְהַֽמְנִיכָ֤א</bdi> as the <abbr class=\"explained\" title=\"qere\"><bdi>קרי</bdi></abbr>]! (<a href=\"https://bdenckla.github.io/MAM-basics/mam-intro/ch4.html#doubts\">see the list of doubts</a>)</span>"
+    ],
+    "chapter-4-5v29": [
+     "<span class=\"doubt\"><a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%93%D7%A0%D7%99%D7%90%D7%9C_%D7%94/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%94_%D7%9B%D7%98\">ה,כט</a> [<bdi lang=\"hbo\">וְהַֽמְנִוכָ֥א</bdi> כתיב, <bdi lang=\"hbo\">וְהַֽמְנִיכָ֥א</bdi> קרי]* / <abbr class=\"explained\" title=\"כתב־יד לנינגרד\">ל</abbr>=[<bdi lang=\"hbo\">וְהַֽמְונִכָ֥א</bdi> כתיב, <bdi lang=\"hbo\">וְהַֽמְנִיכָ֥א</bdi> קרי]! (ראו <a href=\"https://bdenckla.github.io/MAM-basics/mam-intro/ch4.html#doubts\">ברשימת הספקות</a>)</span>",
+     "<span class=\"doubt\"><a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%93%D7%A0%D7%99%D7%90%D7%9C_%D7%94/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%94_%D7%9B%D7%98\">5:29</a>: [<bdi lang=\"hbo\">וְהַֽמְנִוכָ֥א</bdi> as the <abbr class=\"explained\" title=\"ketiv\"><bdi>כתיב</bdi></abbr> and <bdi lang=\"hbo\">וְהַֽמְנִיכָ֥א</bdi> as the <abbr class=\"explained\" title=\"qere\"><bdi>קרי</bdi></abbr>]*, but <abbr class=\"explained\" title=\"Leningrad Codex\"><bdi>ל</bdi></abbr> has [<bdi lang=\"hbo\">וְהַֽמְונִכָ֥א</bdi> as the <abbr class=\"explained\" title=\"ketiv\"><bdi>כתיב</bdi></abbr> and <bdi lang=\"hbo\">וְהַֽמְנִיכָ֥א</bdi> as the <abbr class=\"explained\" title=\"qere\"><bdi>קרי</bdi></abbr>]! (<a href=\"https://bdenckla.github.io/MAM-basics/mam-intro/ch4.html#doubts\">see the list of doubts</a>)</span>"
+    ],
+    "doc-note-5v7": [
+     "ל-כתיב=<bdi lang=\"hbo\">וְהַֽמְונִכָ֤א</bdi> (כתיב וי״ו אחרי מ״ם לפני נו״ן) וכן בקורן; וראו להלן בפסוק כ״ט.",
+     "<abbr class=\"explained\" title=\"the ketiv of the Leningrad Codex\"><bdi style=\"white-space: nowrap\">ל-כתיב</bdi></abbr> has <bdi lang=\"hbo\">וְהַֽמְונִכָ֤א</bdi> (the <abbr class=\"explained\" title=\"ketiv\"><bdi>כתיב</bdi></abbr> has a <bdi>ו</bdi> after the <bdi>מ</bdi>, before the <bdi>נ</bdi>), and so in Koren; see below, in verse 29."
+    ],
+    "doc-note-5v29": [
+     "ל-כתיב!,ש1,ב1=<bdi lang=\"hbo\">וְהַֽמְונִכָ֥א</bdi> (כתיב וי״ו אחרי מ״ם לפני נו״ן) וכן בקורן; וראו לעיל פסוק ז׳.",
+     "<abbr class=\"explained\" title=\"the ketiv of the Leningrad Codex\"><bdi style=\"white-space: nowrap\">ל-כתיב</bdi></abbr><abbr class=\"explained\" title=\"a sign of surprise: this is unexpected\">!</abbr>, <abbr class=\"explained\" title=\"Sassoon 1053\"><bdi>ש1</bdi></abbr>, <abbr class=\"explained\" title=\"British Library Or. 2210, Or. 2211 and Or. 2375 (Prophets and Writings)\"><bdi>ב1</bdi></abbr> have <bdi lang=\"hbo\">וְהַֽמְונִכָ֥א</bdi> (the <abbr class=\"explained\" title=\"ketiv\"><bdi>כתיב</bdi></abbr> has a <bdi>ו</bdi> after the <bdi>מ</bdi>, before the <bdi>נ</bdi>), and so in Koren; see above, verse 7."
+    ],
+    "chapter-4-footnote-9": [
+     "נוסח <abbr class=\"explained\" title=\"כתב־יד לנינגרד\">כתי״ל</abbr> לתיבה הובא ברשימות ברויאר כזהה לרוב כתבי־היד, כנראה בטעות. וראו בתיעוד הנוסח על תיבה זו.",
+     "The spelling of <abbr class=\"explained\" title=\"Leningrad Codex\"><bdi>כתי״ל</bdi></abbr> for this word is given in Breuer’s lists as the same as that of most of the manuscripts, apparently by mistake. See the documentation of the text on this word."
+    ]
+   }
+  },
+  "legarmeh-before-revia": {
+   "both": [
+    {
+     "heading": "The Introduction, chapter 2, footnote 53, three of the books that it lists",
+     "address": "https://bdenckla.github.io/MAM-basics/mam-intro/ch2.html#fn-en-53",
+     "texts": [
+      [
+       "[…] <b>שמואל</b> <span class=\"underlined\">שמ״א</span> <a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%A9%D7%9E%D7%95%D7%90%D7%9C_%D7%90_%D7%99%D7%90/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%99%D7%90_%D7%98\"><mark>יא,ט</mark></a>; <a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%A9%D7%9E%D7%95%D7%90%D7%9C_%D7%90_%D7%99%D7%90/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%99%D7%90_%D7%99%D7%91\"><mark>יא,יב2</mark></a>; <a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%A9%D7%9E%D7%95%D7%90%D7%9C_%D7%90_%D7%98%D7%96/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%98%D7%96_%D7%94\">טז,ה</a>; […] <b>זכריה</b> <a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%96%D7%9B%D7%A8%D7%99%D7%94_%D7%90/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%90_%D7%97\">א,ח</a>; <a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%96%D7%9B%D7%A8%D7%99%D7%94_%D7%95/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%95_%D7%98%D7%95\">ו,טו</a>; <a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%96%D7%9B%D7%A8%D7%99%D7%94_%D7%99/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%99_%D7%99%D7%91\"><mark>י,יב2</mark></a>; […] <b>דברי הימים</b> <span class=\"underlined\">דה״א</span> <a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%93%D7%91%D7%A8%D7%99_%D7%94%D7%99%D7%9E%D7%99%D7%9D_%D7%90_%D7%92/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%92_%D7%90\">ג,א2</a>; <a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%93%D7%91%D7%A8%D7%99_%D7%94%D7%99%D7%9E%D7%99%D7%9D_%D7%90_%D7%99%D7%97/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%99%D7%97_%D7%99\"><mark>יח,י</mark></a>; <span class=\"underlined\">דה״ב</span> <a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%93%D7%91%D7%A8%D7%99_%D7%94%D7%99%D7%9E%D7%99%D7%9D_%D7%91_%D7%93/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%93_%D7%91\">ד,ב2</a>; <a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%93%D7%91%D7%A8%D7%99_%D7%94%D7%99%D7%9E%D7%99%D7%9D_%D7%91_%D7%9B%D7%90/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%9B%D7%90_%D7%99%D7%98\">כא,יט</a>. […]",
+       "[…] <b>Samuel</b> <span class=\"underlined\">1 Sam.</span> <abbr class=\"explained\" title=\"The Hebrew has 1 Samuel 11:9.\"><a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%A9%D7%9E%D7%95%D7%90%D7%9C_%D7%90_%D7%98/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%98_%D7%98\">9:9</a></abbr> <span class=\"added\"><mark>[the Hebrew has 11:9]</mark></span>; <abbr class=\"explained\" title=\"The Hebrew has 1 Samuel 11:12b.\"><a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%A9%D7%9E%D7%95%D7%90%D7%9C_%D7%90_%D7%98/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%98_%D7%99%D7%91\">9:12</a>b</abbr> <span class=\"added\"><mark>[the Hebrew has 11:12b]</mark></span>; <a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%A9%D7%9E%D7%95%D7%90%D7%9C_%D7%90_%D7%98%D7%96/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%98%D7%96_%D7%94\">16:5</a>; […] <b>Zechariah</b> <a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%96%D7%9B%D7%A8%D7%99%D7%94_%D7%90/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%90_%D7%97\">1:8</a>; <a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%96%D7%9B%D7%A8%D7%99%D7%94_%D7%95/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%95_%D7%98%D7%95\">6:15</a>; <abbr class=\"explained\" title=\"The Hebrew has Zechariah 10:12b.\"><a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%96%D7%9B%D7%A8%D7%99%D7%94_%D7%99%D7%93/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%99%D7%93_%D7%99%D7%91\">14:12</a>b</abbr> <span class=\"added\"><mark>[the Hebrew has 10:12b]</mark></span>; […] <b>Chronicles</b> <span class=\"underlined\">1 Chr.</span> <a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%93%D7%91%D7%A8%D7%99_%D7%94%D7%99%D7%9E%D7%99%D7%9D_%D7%90_%D7%92/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%92_%D7%90\">3:1</a>b; <abbr class=\"explained\" title=\"The Hebrew has 1 Chronicles 18:10.\"><a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%93%D7%91%D7%A8%D7%99_%D7%94%D7%99%D7%9E%D7%99%D7%9D_%D7%90_%D7%9B%D7%97/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%9B%D7%97_%D7%99\">28:10</a></abbr> <span class=\"added\"><mark>[the Hebrew has 18:10]</mark></span>; <span class=\"underlined\">2 Chr.</span> <a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%93%D7%91%D7%A8%D7%99_%D7%94%D7%99%D7%9E%D7%99%D7%9D_%D7%91_%D7%93/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%93_%D7%91\">4:2</a>b; <a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%93%D7%91%D7%A8%D7%99_%D7%94%D7%99%D7%9E%D7%99%D7%9D_%D7%91_%D7%9B%D7%90/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%9B%D7%90_%D7%99%D7%98\">21:19</a>. […]"
+      ]
+     ]
+    }
+   ],
+   "changes": [
+    {
+     "heading": "The Introduction, chapter 2, footnote 53",
+     "address": "https://bdenckla.github.io/MAM-basics/mam-intro/ch2.html#fn-en-53",
+     "now": [
+      "[…] <b>שמואל</b> <span class=\"underlined\">שמ״א</span> <mark><a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%A9%D7%9E%D7%95%D7%90%D7%9C_%D7%90_%D7%99%D7%90/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%99%D7%90_%D7%98\">יא,ט</a></mark>; <mark><a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%A9%D7%9E%D7%95%D7%90%D7%9C_%D7%90_%D7%99%D7%90/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%99%D7%90_%D7%99%D7%91\">יא,יב2</a></mark>; <a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%A9%D7%9E%D7%95%D7%90%D7%9C_%D7%90_%D7%98%D7%96/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%98%D7%96_%D7%94\">טז,ה</a>; […] <b>זכריה</b> <a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%96%D7%9B%D7%A8%D7%99%D7%94_%D7%90/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%90_%D7%97\">א,ח</a>; <a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%96%D7%9B%D7%A8%D7%99%D7%94_%D7%95/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%95_%D7%98%D7%95\">ו,טו</a>; <mark><a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%96%D7%9B%D7%A8%D7%99%D7%94_%D7%99/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%99_%D7%99%D7%91\">י,יב2</a></mark>; […] <b>דברי הימים</b> <span class=\"underlined\">דה״א</span> <a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%93%D7%91%D7%A8%D7%99_%D7%94%D7%99%D7%9E%D7%99%D7%9D_%D7%90_%D7%92/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%92_%D7%90\">ג,א2</a>; <mark><a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%93%D7%91%D7%A8%D7%99_%D7%94%D7%99%D7%9E%D7%99%D7%9D_%D7%90_%D7%99%D7%97/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%99%D7%97_%D7%99\">יח,י</a></mark>; <span class=\"underlined\">דה״ב</span> <a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%93%D7%91%D7%A8%D7%99_%D7%94%D7%99%D7%9E%D7%99%D7%9D_%D7%91_%D7%93/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%93_%D7%91\">ד,ב2</a>; <a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%93%D7%91%D7%A8%D7%99_%D7%94%D7%99%D7%9E%D7%99%D7%9D_%D7%91_%D7%9B%D7%90/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%9B%D7%90_%D7%99%D7%98\">כא,יט</a>. […]",
+      "[…] <b>Samuel</b> <span class=\"underlined\">1 Sam.</span> <abbr class=\"explained\" title=\"The Hebrew has 1 Samuel 11:9.\"><a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%A9%D7%9E%D7%95%D7%90%D7%9C_%D7%90_%D7%98/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%98_%D7%98\">9:9</a></abbr> <span class=\"added\"><mark>[the Hebrew has 11:9]</mark></span>; <abbr class=\"explained\" title=\"The Hebrew has 1 Samuel 11:12b.\"><a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%A9%D7%9E%D7%95%D7%90%D7%9C_%D7%90_%D7%98/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%98_%D7%99%D7%91\">9:12</a>b</abbr> <span class=\"added\"><mark>[the Hebrew has 11:12b]</mark></span>; <a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%A9%D7%9E%D7%95%D7%90%D7%9C_%D7%90_%D7%98%D7%96/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%98%D7%96_%D7%94\">16:5</a>; […] <b>Zechariah</b> <a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%96%D7%9B%D7%A8%D7%99%D7%94_%D7%90/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%90_%D7%97\">1:8</a>; <a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%96%D7%9B%D7%A8%D7%99%D7%94_%D7%95/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%95_%D7%98%D7%95\">6:15</a>; <abbr class=\"explained\" title=\"The Hebrew has Zechariah 10:12b.\"><a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%96%D7%9B%D7%A8%D7%99%D7%94_%D7%99%D7%93/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%99%D7%93_%D7%99%D7%91\">14:12</a>b</abbr> <span class=\"added\"><mark>[the Hebrew has 10:12b]</mark></span>; […] <b>Chronicles</b> <span class=\"underlined\">1 Chr.</span> <a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%93%D7%91%D7%A8%D7%99_%D7%94%D7%99%D7%9E%D7%99%D7%9D_%D7%90_%D7%92/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%92_%D7%90\">3:1</a>b; <abbr class=\"explained\" title=\"The Hebrew has 1 Chronicles 18:10.\"><a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%93%D7%91%D7%A8%D7%99_%D7%94%D7%99%D7%9E%D7%99%D7%9D_%D7%90_%D7%9B%D7%97/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%9B%D7%97_%D7%99\">28:10</a></abbr> <span class=\"added\"><mark>[the Hebrew has 18:10]</mark></span>; <span class=\"underlined\">2 Chr.</span> <a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%93%D7%91%D7%A8%D7%99_%D7%94%D7%99%D7%9E%D7%99%D7%9D_%D7%91_%D7%93/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%93_%D7%91\">4:2</a>b; <a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%93%D7%91%D7%A8%D7%99_%D7%94%D7%99%D7%9E%D7%99%D7%9D_%D7%91_%D7%9B%D7%90/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%9B%D7%90_%D7%99%D7%98\">21:19</a>. […]"
+     ],
+     "proposed": [
+      "[…] <b>שמואל</b> <span class=\"underlined\">שמ״א</span> <mark><a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%A9%D7%9E%D7%95%D7%90%D7%9C_%D7%90_%D7%98/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%98_%D7%98\">ט,ט</a></mark>; <mark><a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%A9%D7%9E%D7%95%D7%90%D7%9C_%D7%90_%D7%98/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%98_%D7%99%D7%91\">ט,יב2</a></mark>; <a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%A9%D7%9E%D7%95%D7%90%D7%9C_%D7%90_%D7%98%D7%96/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%98%D7%96_%D7%94\">טז,ה</a>; […] <b>זכריה</b> <a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%96%D7%9B%D7%A8%D7%99%D7%94_%D7%90/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%90_%D7%97\">א,ח</a>; <a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%96%D7%9B%D7%A8%D7%99%D7%94_%D7%95/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%95_%D7%98%D7%95\">ו,טו</a>; <mark><a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%96%D7%9B%D7%A8%D7%99%D7%94_%D7%99%D7%93/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%99%D7%93_%D7%99%D7%91\">יד,יב2</a></mark>; […] <b>דברי הימים</b> <span class=\"underlined\">דה״א</span> <a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%93%D7%91%D7%A8%D7%99_%D7%94%D7%99%D7%9E%D7%99%D7%9D_%D7%90_%D7%92/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%92_%D7%90\">ג,א2</a>; <mark><a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%93%D7%91%D7%A8%D7%99_%D7%94%D7%99%D7%9E%D7%99%D7%9D_%D7%90_%D7%9B%D7%97/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%9B%D7%97_%D7%99\">כח,י</a></mark>; <span class=\"underlined\">דה״ב</span> <a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%93%D7%91%D7%A8%D7%99_%D7%94%D7%99%D7%9E%D7%99%D7%9D_%D7%91_%D7%93/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%93_%D7%91\">ד,ב2</a>; <a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%93%D7%91%D7%A8%D7%99_%D7%94%D7%99%D7%9E%D7%99%D7%9D_%D7%91_%D7%9B%D7%90/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%9B%D7%90_%D7%99%D7%98\">כא,יט</a>. […]",
+      "[…] <b>Samuel</b> <span class=\"underlined\">1 Sam.</span> <a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%A9%D7%9E%D7%95%D7%90%D7%9C_%D7%90_%D7%98/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%98_%D7%98\">9:9</a>; <a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%A9%D7%9E%D7%95%D7%90%D7%9C_%D7%90_%D7%98/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%98_%D7%99%D7%91\">9:12</a>b; <a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%A9%D7%9E%D7%95%D7%90%D7%9C_%D7%90_%D7%98%D7%96/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%98%D7%96_%D7%94\">16:5</a>; […] <b>Zechariah</b> <a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%96%D7%9B%D7%A8%D7%99%D7%94_%D7%90/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%90_%D7%97\">1:8</a>; <a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%96%D7%9B%D7%A8%D7%99%D7%94_%D7%95/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%95_%D7%98%D7%95\">6:15</a>; <a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%96%D7%9B%D7%A8%D7%99%D7%94_%D7%99%D7%93/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%99%D7%93_%D7%99%D7%91\">14:12</a>b; […] <b>Chronicles</b> <span class=\"underlined\">1 Chr.</span> <a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%93%D7%91%D7%A8%D7%99_%D7%94%D7%99%D7%9E%D7%99%D7%9D_%D7%90_%D7%92/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%92_%D7%90\">3:1</a>b; <a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%93%D7%91%D7%A8%D7%99_%D7%94%D7%99%D7%9E%D7%99%D7%9D_%D7%90_%D7%9B%D7%97/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%9B%D7%97_%D7%99\">28:10</a>; <span class=\"underlined\">2 Chr.</span> <a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%93%D7%91%D7%A8%D7%99_%D7%94%D7%99%D7%9E%D7%99%D7%9D_%D7%91_%D7%93/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%93_%D7%91\">4:2</a>b; <a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%93%D7%91%D7%A8%D7%99_%D7%94%D7%99%D7%9E%D7%99%D7%9D_%D7%91_%D7%9B%D7%90/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%9B%D7%90_%D7%99%D7%98\">21:19</a>. […]"
+     ]
+    }
+   ]
+  }
+ }
+}

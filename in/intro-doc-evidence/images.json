@@ -1,0 +1,1685 @@
+{
+ "photographs": {
+  "aleppo-108v": {
+   "name": "Aleppo Codex, page 108v",
+   "address": "https://archive.org/details/aleppo-codex/page/n215/mode/1up"
+  },
+  "aleppo-126r": {
+   "name": "Aleppo Codex, page 126r",
+   "address": "https://archive.org/details/aleppo-codex/page/n250/mode/1up"
+  },
+  "aleppo-127v": {
+   "name": "Aleppo Codex, page 127v",
+   "address": "https://archive.org/details/aleppo-codex/page/n253/mode/1up"
+  },
+  "aleppo-14v": {
+   "name": "Aleppo Codex, page 14v",
+   "address": "https://archive.org/details/aleppo-codex/page/n27/mode/1up"
+  },
+  "aleppo-171r": {
+   "name": "Aleppo Codex, page 171r",
+   "address": "https://archive.org/details/aleppo-codex/page/n340/mode/1up"
+  },
+  "aleppo-244v": {
+   "name": "Aleppo Codex, page 244v",
+   "address": "https://archive.org/details/aleppo-codex/page/n489/mode/1up"
+  },
+  "aleppo-245r": {
+   "name": "Aleppo Codex, page 245r",
+   "address": "https://archive.org/details/aleppo-codex/page/n490/mode/1up"
+  },
+  "aleppo-265v": {
+   "name": "Aleppo Codex, page 265v",
+   "address": "https://archive.org/details/aleppo-codex/page/n531/mode/1up"
+  },
+  "aleppo-58v": {
+   "name": "Aleppo Codex, page 58v",
+   "address": "https://archive.org/details/aleppo-codex/page/n115/mode/1up"
+  },
+  "aleppo-65r": {
+   "name": "Aleppo Codex, page 65r",
+   "address": "https://archive.org/details/aleppo-codex/page/n128/mode/1up"
+  },
+  "aleppo-68v": {
+   "name": "Aleppo Codex, page 68v",
+   "address": "https://archive.org/details/aleppo-codex/page/n135/mode/1up"
+  },
+  "leningrad-F002A": {
+   "name": "Leningrad Codex, page F002A",
+   "address": "https://manuscripts.sefaria.org/leningrad-color/BIB_LENCDX_F002A.jpg"
+  },
+  "leningrad-F057B": {
+   "name": "Leningrad Codex, page F057B",
+   "address": "https://manuscripts.sefaria.org/leningrad-color/BIB_LENCDX_F057B.jpg"
+  },
+  "leningrad-F074A": {
+   "name": "Leningrad Codex, page F074A",
+   "address": "https://manuscripts.sefaria.org/leningrad-color/BIB_LENCDX_F074A.jpg"
+  },
+  "leningrad-F081A": {
+   "name": "Leningrad Codex, page F081A",
+   "address": "https://manuscripts.sefaria.org/leningrad-color/BIB_LENCDX_F081A.jpg"
+  },
+  "leningrad-F102B": {
+   "name": "Leningrad Codex, page F102B",
+   "address": "https://manuscripts.sefaria.org/leningrad-color/BIB_LENCDX_F102B.jpg"
+  },
+  "leningrad-F118B": {
+   "name": "Leningrad Codex, page F118B",
+   "address": "https://manuscripts.sefaria.org/leningrad-color/BIB_LENCDX_F118B.jpg"
+  },
+  "leningrad-F171B": {
+   "name": "Leningrad Codex, page F171B",
+   "address": "https://manuscripts.sefaria.org/leningrad-color/BIB_LENCDX_F171B.jpg"
+  },
+  "leningrad-F241B": {
+   "name": "Leningrad Codex, page F241B",
+   "address": "https://manuscripts.sefaria.org/leningrad-color/BIB_LENCDX_F241B.jpg"
+  },
+  "leningrad-F243A": {
+   "name": "Leningrad Codex, page F243A",
+   "address": "https://manuscripts.sefaria.org/leningrad-color/BIB_LENCDX_F243A.jpg"
+  },
+  "leningrad-F284B": {
+   "name": "Leningrad Codex, page F284B",
+   "address": "https://manuscripts.sefaria.org/leningrad-color/BIB_LENCDX_F284B.jpg"
+  },
+  "leningrad-F368A": {
+   "name": "Leningrad Codex, page F368A",
+   "address": "https://manuscripts.sefaria.org/leningrad-color/BIB_LENCDX_F368A.jpg"
+  },
+  "leningrad-F370B": {
+   "name": "Leningrad Codex, page F370B",
+   "address": "https://manuscripts.sefaria.org/leningrad-color/BIB_LENCDX_F370B.jpg"
+  },
+  "leningrad-F373A": {
+   "name": "Leningrad Codex, page F373A",
+   "address": "https://manuscripts.sefaria.org/leningrad-color/BIB_LENCDX_F373A.jpg"
+  },
+  "leningrad-F377A": {
+   "name": "Leningrad Codex, page F377A",
+   "address": "https://manuscripts.sefaria.org/leningrad-color/BIB_LENCDX_F377A.jpg"
+  },
+  "leningrad-F392A": {
+   "name": "Leningrad Codex, page F392A",
+   "address": "https://manuscripts.sefaria.org/leningrad-color/BIB_LENCDX_F392A.jpg"
+  },
+  "leningrad-F425B": {
+   "name": "Leningrad Codex, page F425B",
+   "address": "https://manuscripts.sefaria.org/leningrad-color/BIB_LENCDX_F425B.jpg"
+  },
+  "leningrad-F428A": {
+   "name": "Leningrad Codex, page F428A",
+   "address": "https://manuscripts.sefaria.org/leningrad-color/BIB_LENCDX_F428A.jpg"
+  },
+  "leningrad-F428B": {
+   "name": "Leningrad Codex, page F428B",
+   "address": "https://manuscripts.sefaria.org/leningrad-color/BIB_LENCDX_F428B.jpg"
+  },
+  "leningrad-F429A": {
+   "name": "Leningrad Codex, page F429A",
+   "address": "https://manuscripts.sefaria.org/leningrad-color/BIB_LENCDX_F429A.jpg"
+  },
+  "leningrad-F430A": {
+   "name": "Leningrad Codex, page F430A",
+   "address": "https://manuscripts.sefaria.org/leningrad-color/BIB_LENCDX_F430A.jpg"
+  },
+  "or4445-n179": {
+   "name": "Or. 4445, image n179 at archive.org",
+   "address": "https://archive.org/details/BL_Or4445_Torah/page/n179/mode/1up"
+  },
+  "sassoon1053-n091": {
+   "name": "Sassoon 1053, image n91 at archive.org",
+   "address": "https://archive.org/details/tanakh-ms-sassoon-1053-color-images/page/n91/mode/1up"
+  },
+  "sassoon1053-n647": {
+   "name": "Sassoon 1053, the page numbered 640",
+   "address": "https://archive.org/details/tanakh-ms-sassoon-1053-color-images/page/n647/mode/1up"
+  }
+ },
+ "images": {
+  "gen2-photo": {
+   "what": "Leningrad Codex, page F002A, column 3, line 1: [[ונהר]], Genesis 2:10",
+   "look": "The dot in the [[ר]], the last letter, is orange-brown. The letters and the points are black.",
+   "size": [
+    146,
+    121
+   ],
+   "alt": "Leningrad Codex, page F002A, column 3, line 1, Genesis 2:10",
+   "rem": 31.0,
+   "photograph": "leningrad-F002A"
+  },
+  "gen2-photo-wide": {
+   "what": "Leningrad Codex, page F002A, column 3, lines 1 to 3, with the margin above them",
+   "look": "The same dot, in the third atom of line 1; above it the brown spots in the margin; and in [[הגן]], line 2, and [[יפרד]], line 3, black dagesh marks. The small circles above the letters call for notes of the Masorah.",
+   "size": [
+    770,
+    372
+   ],
+   "rem": 52,
+   "photograph": "leningrad-F002A"
+  },
+  "gen2-photo-dagesh": {
+   "what": "Leningrad Codex, page F002A, column 3, line 3: [[יפרד]], Genesis 2:10",
+   "look": "An undisputed dagesh, to compare: the dot in the [[פ]] is as black as the letters.",
+   "size": [
+    160,
+    115
+   ],
+   "alt": "Leningrad Codex, page F002A, column 3, line 3, Genesis 2:10",
+   "rem": 34.0,
+   "photograph": "leningrad-F002A"
+  },
+  "gen2-golinets-specks": {
+   "what": "Golinets, article in KUSATU 15 (2013), page 248",
+   "look": "What Golinets says of the dots in such letters.",
+   "size": [
+    1260,
+    260
+   ],
+   "rem": 52.0
+  },
+  "gen2-golinets-brown": {
+   "what": "Golinets, article in KUSATU 15 (2013), page 248, lower down",
+   "look": "The color of the specks and of the text, and when color is not enough.",
+   "size": [
+    1260,
+    303
+   ],
+   "rem": 52.0
+  },
+  "gen2-golinets-others": {
+   "what": "Golinets, article in KUSATU 15 (2013), page 252, on what page 251 lists",
+   "look": "Ecclesiastes 9:15 and Lamentations 1:1 are among them.",
+   "size": [
+    1260,
+    307
+   ],
+   "rem": 52.0
+  },
+  "gen2-golinets-eccl": {
+   "what": "Golinets, article in KUSATU 15 (2013), page 251: the entry for Ecclesiastes 9:15",
+   "look": "Before the two slashes stand the editions that have no dot in the second [[ה]], and after them those that have one.",
+   "size": [
+    1220,
+    116
+   ],
+   "rem": 50.3
+  },
+  "gen2-golinets-lam": {
+   "what": "Golinets, article in KUSATU 15 (2013), page 251: the entry for Lamentations 1:1",
+   "look": "Before the two slashes stand the editions that have no dot in the [[ר]], and after them those that have one.",
+   "size": [
+    1220,
+    118
+   ],
+   "rem": 50.3
+  },
+  "eccl7v29-leningrad": {
+   "what": "Leningrad Codex, page F428A, column 2, line 11: [[רבים]], the end of Ecclesiastes 7:29",
+   "look": "The dot in the [[ר]], the first letter, is smaller and paler than the dagesh in the [[ב]], the next letter.",
+   "size": [
+    169,
+    115
+   ],
+   "alt": "Leningrad Codex, page F428A, column 2, line 11, the end of Ecclesiastes 7:29",
+   "rem": 35.9,
+   "photograph": "leningrad-F428A"
+  },
+  "eccl9v15-leningrad": {
+   "what": "Leningrad Codex, page F429A, column 1, line 15: [[ההוא]], the end of Ecclesiastes 9:15",
+   "look": "The spot is in the second [[ה]], with a brown smear beside it. The dot in the [[ו]] is black.",
+   "size": [
+    232,
+    120
+   ],
+   "alt": "Leningrad Codex, page F429A, column 1, line 15, the end of Ecclesiastes 9:15",
+   "rem": 49.3,
+   "photograph": "leningrad-F429A"
+  },
+  "lam1-leningrad": {
+   "what": "Leningrad Codex, page F430A, column 1, line 4 including one blank line (line 3 if only non-blank lines are counted): the second [[רבתי]] of Lamentations 1:1",
+   "look": "The spot in the [[ר]], the first letter, has the color of the dagesh in the [[ב]], the next letter.",
+   "size": [
+    232,
+    124
+   ],
+   "alt": "Leningrad Codex, page F430A, column 1, line 4, an atom of Lamentations 1:1",
+   "rem": 49.3,
+   "photograph": "leningrad-F430A"
+  },
+  "gen2-bhl": {
+   "what": "Dotan, Biblia Hebraica Leningradensia, page 7: Genesis 2:9–10",
+   "look": "The [[ר]] of [[ונהר]] has no dot.",
+   "size": [
+    1386,
+    151
+   ],
+   "rem": 50.2
+  },
+  "num1-photo": {
+   "what": "Leningrad Codex, page F074A, column 1, line 16: Numbers 1:10",
+   "look": "At the left end of the line [[פדה]] and [[צור]] stand as close together as letters inside other atoms.",
+   "size": [
+    835,
+    140
+   ],
+   "rem": 52,
+   "photograph": "leningrad-F074A"
+  },
+  "num1-photo-near": {
+   "what": "Leningrad Codex, page F074A, column 1, line 16: Numbers 1:10, enlarged",
+   "look": "At the arrow, the gap between [[פדה]] and [[צור]].",
+   "size": [
+    295,
+    130
+   ],
+   "rem": 52,
+   "pointers": [
+    [
+     "above",
+     40
+    ]
+   ],
+   "photograph": "leningrad-F074A"
+  },
+  "num1-breuer": {
+   "what": "Breuer’s list in Da’at Miqra, Numbers, page [39]: the entry for Numbers 1:10",
+   "look": "The first sign after the colon, [[ל]], is the Leningrad Codex, with one atom. The question mark belongs to another source, Minḥat Shai.",
+   "size": [
+    1310,
+    120
+   ],
+   "rem": 49.9
+  },
+  "num10-photo": {
+   "what": "Leningrad Codex, page F081A, column 3, lines 19 and 20: Numbers 10:19",
+   "look": "In the second line the gap between [[צורי]] and [[שדי]], at the right, is as wide as gaps between other atoms.",
+   "size": [
+    785,
+    183
+   ],
+   "rem": 52,
+   "photograph": "leningrad-F081A"
+  },
+  "num10-photo-near": {
+   "what": "Leningrad Codex, page F081A, column 3, line 20: Numbers 10:19, enlarged",
+   "look": "At the arrow, a pale patch between two brown stubs, one at the head of the [[ש]] at its left and one at the head of the [[י]] at its right.",
+   "size": [
+    350,
+    130
+   ],
+   "rem": 52,
+   "pointers": [
+    [
+     "above",
+     51.5
+    ]
+   ],
+   "photograph": "leningrad-F081A"
+  },
+  "num10-breuer": {
+   "what": "Breuer’s list in Da’at Miqra, Numbers, page [41]: the entry for Numbers 10:19",
+   "look": "At the end of the second line [[ל]], the Leningrad Codex, has a question mark. The two atoms stand before it.",
+   "size": [
+    1355,
+    221
+   ],
+   "rem": 51.7
+  },
+  "num10-bhl": {
+   "what": "Dotan, Biblia Hebraica Leningradensia, page 212: the end of Numbers 10:19",
+   "look": "The last atom is the name, undivided.",
+   "size": [
+    804,
+    153
+   ],
+   "rem": 29.1
+  },
+  "num22-penkower-77": {
+   "what": "Penkower, New Evidence for the Pentateuch Text in the Aleppo Codex, page 77: the end of note 204",
+   "look": "The part in parentheses is about Sithon’s list, which does not mention this atom.",
+   "size": [
+    1752,
+    179
+   ],
+   "rem": 52
+  },
+  "num22-penkower-87": {
+   "what": "Penkower, New Evidence for the Pentateuch Text in the Aleppo Codex, page 87",
+   "look": "Numbers 22:5 stands at the end of the second line and the start of the third. The last two lines say that Sithon’s testimony does not have [[בער]].",
+   "size": [
+    1800,
+    345
+   ],
+   "rem": 52
+  },
+  "num22-sapir": {
+   "what": "Penkower, New Evidence for the Pentateuch Text in the Aleppo Codex, page 108, table 2: the words of Saphir’s notes from Numbers 19:18 to 24:8",
+   "look": "From chapter 22, [[כב]], the table has verse 33 only. Verse 5 is not there.",
+   "size": [
+    370,
+    282
+   ],
+   "rem": 22.0
+  },
+  "num22-penkower-87-note": {
+   "what": "Penkower, New Evidence for the Pentateuch Text in the Aleppo Codex, page 87, note 251, which the passage of page 87 cites",
+   "look": "The note is about Exodus 25:31, and not about this verse.",
+   "size": [
+    1800,
+    116
+   ],
+   "rem": 52
+  },
+  "num22-penkower-68": {
+   "what": "Penkower, New Evidence for the Pentateuch Text in the Aleppo Codex, page 68: the end of note 180, which note 204 cites",
+   "look": "Numbers 22:5 stands at the end of the fourth line and in the fifth: first the Yemenite manuscripts, with [[בער]], and then the text accepted today, with [[בעור]].",
+   "size": [
+    1767,
+    299
+   ],
+   "rem": 52
+  },
+  "deut32-photo": {
+   "what": "Leningrad Codex, page F118B, the right column of the song, line 5: the start of Deuteronomy 32:6",
+   "look": "At the arrow, under the [[י]], two dots stand one above the other: a shewa.",
+   "size": [
+    264,
+    134
+   ],
+   "rem": 52,
+   "pointers": [
+    [
+     "below",
+     46
+    ]
+   ],
+   "photograph": "leningrad-F118B"
+  },
+  "deut32-photo-31-29": {
+   "what": "Leningrad Codex, page F118B: the divine name in Deuteronomy 31:29",
+   "look": "An undisputed shewa on the same page, to compare: the two dots at the arrow.",
+   "size": [
+    166,
+    116
+   ],
+   "rem": 35.3,
+   "pointers": [
+    [
+     "below",
+     84
+    ]
+   ],
+   "photograph": "leningrad-F118B"
+  },
+  "deut32-photo-32-3": {
+   "what": "Leningrad Codex, page F118B: the divine name in Deuteronomy 32:3",
+   "look": "Another undisputed shewa on the same page: the two dots at the arrow.",
+   "size": [
+    140,
+    94
+   ],
+   "rem": 29.8,
+   "pointers": [
+    [
+     "below",
+     91
+    ]
+   ],
+   "photograph": "leningrad-F118B"
+  },
+  "lev3-or4445": {
+   "what": "Or. 4445, image n179 at archive.org, column 3, line 5: [[מושבתיכם]], Leviticus 3:17",
+   "look": "At the arrow, under the [[ב]], there is no stroke. The three tall strokes at the lower edge are the necks of lamed letters in the next line.",
+   "size": [
+    675,
+    238
+   ],
+   "alt": "Or. 4445, image n179 at archive.org, column 3, line 5, Leviticus 3:17",
+   "rem": 52,
+   "pointers": [
+    [
+     "below",
+     53
+    ]
+   ],
+   "photograph": "or4445-n179"
+  },
+  "lev3-or4445-silluq": {
+   "what": "Or. 4445, image n179 at archive.org, column 3, line 3: [[ליהוה]], the end of Leviticus 3:16",
+   "look": "An undisputed silluq on the same page, to compare: the stroke at the arrow.",
+   "size": [
+    349,
+    311
+   ],
+   "alt": "Or. 4445, image n179 at archive.org, column 3, line 3, the end of Leviticus 3:16",
+   "rem": 34,
+   "pointers": [
+    [
+     "below",
+     33
+    ]
+   ],
+   "photograph": "or4445-n179"
+  },
+  "lev3-sassoon1053": {
+   "what": "Sassoon 1053, image n91 at archive.org, column 1, line 7: [[מושבתיכם]], Leviticus 3:17",
+   "look": "At the arrow, under the [[ב]], there is no stroke, but the parchment is gray and rubbed.",
+   "size": [
+    780,
+    280
+   ],
+   "alt": "Sassoon 1053, image n91 at archive.org, column 1, line 7, Leviticus 3:17",
+   "rem": 52,
+   "pointers": [
+    [
+     "below",
+     48
+    ]
+   ],
+   "photograph": "sassoon1053-n091"
+  },
+  "lev3-sassoon1053-silluq": {
+   "what": "Sassoon 1053, image n91 at archive.org, column 1, line 8: [[תאכלו]], the end of Leviticus 3:17",
+   "look": "An undisputed silluq in the next line, to compare: the thin stroke at the arrow.",
+   "size": [
+    422,
+    185
+   ],
+   "alt": "Sassoon 1053, image n91 at archive.org, column 1, line 8, the end of Leviticus 3:17",
+   "rem": 52,
+   "pointers": [
+    [
+     "below",
+     35
+    ]
+   ],
+   "photograph": "sassoon1053-n091"
+  },
+  "lev3-leningrad": {
+   "what": "Leningrad Codex, page F057B, column 3, line 26: [[מושבתיכם]], Leviticus 3:17",
+   "look": "A meteg stands under the [[מ]], at the right. At the arrow, under the [[ב]], are a short stub and a reddish patch.",
+   "size": [
+    325,
+    116
+   ],
+   "alt": "Leningrad Codex, page F057B, column 3, line 26, Leviticus 3:17",
+   "rem": 52,
+   "pointers": [
+    [
+     "below",
+     48
+    ]
+   ],
+   "photograph": "leningrad-F057B"
+  },
+  "lev3-crown": {
+   "what": "The Jerusalem Crown, lists of what the manuscripts have, page [14]: the entry for Leviticus 3:17",
+   "look": "First the Leningrad Codex, with the meteg under the [[מ]], and in parentheses the Lehmann manuscript, with the meteg under the [[ב]].",
+   "size": [
+    490,
+    203
+   ],
+   "rem": 23.0
+  },
+  "deut5-photo": {
+   "what": "Leningrad Codex, page F102B, column 1, line 18: [[ליהוה]], Deuteronomy 5:13",
+   "look": "At the arrow, left of the qamats, are two strokes that touch each other. The thick shape at the lower left is the top of a lamed in the next line.",
+   "size": [
+    199,
+    128
+   ],
+   "alt": "Leningrad Codex, page F102B, column 1, line 18, Deuteronomy 5:13",
+   "rem": 42.3,
+   "pointers": [
+    [
+     "below",
+     34
+    ]
+   ],
+   "photograph": "leningrad-F102B"
+  },
+  "deut5-photo-merkha": {
+   "what": "Leningrad Codex, page F102B, column 1, line 11: [[ישא]], Deuteronomy 5:10",
+   "look": "An undisputed merkha in the same column, to compare: the stroke at the arrow.",
+   "size": [
+    160,
+    128
+   ],
+   "alt": "Leningrad Codex, page F102B, column 1, line 11, Deuteronomy 5:10",
+   "rem": 34.0,
+   "pointers": [
+    [
+     "below",
+     51
+    ]
+   ],
+   "photograph": "leningrad-F102B"
+  },
+  "deut5-breuer": {
+   "what": "Breuer’s list in Da’at Miqra, Deuteronomy, page [47]: the entry for Deuteronomy 5:13",
+   "look": "First the other sources, with a munaḥ under the [[ה]], and then the Leningrad Codex, with a munaḥ and a merkha.",
+   "size": [
+    830,
+    125
+   ],
+   "rem": 31.6
+  },
+  "deut5-crown-taxton": {
+   "what": "The Jerusalem Crown, supplement, page [3]: Deuteronomy 5:13 with the accents of the [[תחתון]]",
+   "look": "The accent below the [[ו]] of the first atom is a munaḥ.",
+   "size": [
+    323,
+    111
+   ],
+   "alt": "The Jerusalem Crown, supplement, page [3]: Deuteronomy 5:13 with the lower accents",
+   "rem": 15.1
+  },
+  "deut5-crown-elyon": {
+   "what": "The Jerusalem Crown, supplement, page [3]: Deuteronomy 5:13 with the accents of the [[עליון]]",
+   "look": "The accent below the [[ו]] of the first atom is a munaḥ here too.",
+   "size": [
+    321,
+    110
+   ],
+   "alt": "The Jerusalem Crown, supplement, page [3]: Deuteronomy 5:13 with the upper accents",
+   "rem": 15.0
+  },
+  "deut5-breuer-notes": {
+   "what": "Breuer’s notes in Da’at Miqra, Deuteronomy, page [47], notes 7 and 8, on Deuteronomy 5:16",
+   "look": "At Deuteronomy 5:16 Breuer does say to which cantillation a mark belongs. The entry for 5:13 has no such note.",
+   "size": [
+    1274,
+    192
+   ],
+   "rem": 48.6
+  },
+  "deut5-itm-atnax": {
+   "what": "Yeivin, @ITM@, page 179, section 213",
+   "look": "The conjunctive before atnaḥ. The next atom has atnaḥ in the [[תחתון]].",
+   "size": [
+    1800,
+    89
+   ],
+   "alt": "Yeivin, Introduction to the Tiberian Masorah, page 179, section 213",
+   "rem": 52
+  },
+  "deut5-itm-revia": {
+   "what": "Yeivin, @ITM@, page 214, section 278",
+   "look": "The conjunctive between legarmeh and revia. In the [[עליון]] the atom before this one has legarmeh, and the next one has revia.",
+   "size": [
+    1800,
+    215
+   ],
+   "alt": "Yeivin, Introduction to the Tiberian Masorah, page 214, section 278",
+   "rem": 52
+  },
+  "jos14-photo": {
+   "what": "Aleppo Codex, page 14v, column 1, line 9: the end of Joshua 14:7",
+   "look": "At the arrow, left of the two dots of the shewa under the [[ל]], is the worn brown streak.",
+   "size": [
+    360,
+    142
+   ],
+   "rem": 52,
+   "pointers": [
+    [
+     "below",
+     61.5
+    ]
+   ],
+   "photograph": "aleppo-14v"
+  },
+  "jos14-photo-certain": {
+   "what": "Aleppo Codex, page 14v, column 1, line 1: Joshua 14:6",
+   "look": "An undisputed meteg on the same page, to compare: the stroke at the arrow.",
+   "size": [
+    310,
+    110
+   ],
+   "rem": 52,
+   "pointers": [
+    [
+     "below",
+     80
+    ]
+   ],
+   "photograph": "aleppo-14v"
+  },
+  "jos14-crown": {
+   "what": "The Jerusalem Crown, page 217: the end of Joshua 14:7 and the start of 14:8",
+   "look": "The [[ל]] at the start of the second line has a shewa and no meteg.",
+   "size": [
+    838,
+    266
+   ],
+   "rem": 29.3
+  },
+  "jos14-breuer": {
+   "what": "Breuer’s list in Da’at Miqra, Joshua, page [61]: the first entries for chapter 14",
+   "look": "The entries go from verse 6 to verse 8. Verse 7 has none.",
+   "size": [
+    768,
+    297
+   ],
+   "rem": 29.3
+  },
+  "jos14-key": {
+   "what": "The key to Breuer’s list in Da’at Miqra, Joshua, page [58]",
+   "look": "The last sentence says which disagreements about a gaya the list includes.",
+   "size": [
+    1800,
+    200
+   ],
+   "rem": 52
+  },
+  "sam21-photo": {
+   "what": "Aleppo Codex, page 68v, column 3, lines 1 to 3, with the margin at its right: 2 Samuel 21:12",
+   "look": "The three atoms of the ketiv are in the first line. The note stands at their right, in the margin.",
+   "size": [
+    1060,
+    422
+   ],
+   "rem": 52,
+   "photograph": "aleppo-68v"
+  },
+  "sam21-note": {
+   "what": "Aleppo Codex, page 68v: the note in the margin beside column 3, lines 1 to 3, enlarged",
+   "look": "The three atoms of the qere stand one under another. After the last one is the one [[ק]].",
+   "size": [
+    230,
+    335
+   ],
+   "rem": 22,
+   "photograph": "aleppo-68v"
+  },
+  "sam21-others": {
+   "what": "Aleppo Codex, page 68v, the margin at the right of column 3, lower down: beside 2 Samuel 21:9 and 21:16",
+   "look": "The first note has a [[ק]], and the last one [[קרי]]. The dotted [[ל]] between them is another kind of note, “nowhere else”.",
+   "size": [
+    230,
+    390
+   ],
+   "rem": 22,
+   "photograph": "aleppo-68v"
+  },
+  "isa10-photo": {
+   "what": "Aleppo Codex, page 108v, column 3, line 3: Isaiah 10:15",
+   "look": "The atom is the first at the right.",
+   "size": [
+    635,
+    140
+   ],
+   "rem": 52,
+   "photograph": "aleppo-108v"
+  },
+  "isa10-close": {
+   "what": "Aleppo Codex, page 108v, column 3, line 3: the first atom, enlarged",
+   "look": "At the arrow, after the [[ר]], is the first [[י]]: its head alone, above a rubbed patch. The second [[י]], near the left end, is whole.",
+   "size": [
+    240,
+    120
+   ],
+   "rem": 51.0,
+   "pointers": [
+    [
+     "below",
+     53
+    ]
+   ],
+   "photograph": "aleppo-108v"
+  },
+  "isa10-breuer": {
+   "what": "Breuer’s list in Da’at Miqra, Isaiah, page [67]: the entry for Isaiah 10:15",
+   "look": "The Aleppo Codex’s spelling, the second, lacks the first [[י]], and its sign has a question mark.",
+   "size": [
+    864,
+    101
+   ],
+   "rem": 32.9
+  },
+  "isa10-nusax": {
+   "what": "Breuer, The Biblical Text in the Jerusalem Crown Edition, page 141: the entry for Isaiah 10:15",
+   "look": "The last spelling, the Aleppo Codex’s, lacks the first [[י]], and has a question mark.",
+   "size": [
+    1800,
+    80
+   ],
+   "rem": 52
+  },
+  "isa10-crown": {
+   "what": "The Jerusalem Crown, lists of what the manuscripts have, page [17]: the entry for Isaiah 10:15",
+   "look": "The first [[י]] is missing here too, with a question mark.",
+   "size": [
+    440,
+    111
+   ],
+   "rem": 20.6
+  },
+  "sam6-photo": {
+   "what": "Aleppo Codex, page 58v, column 2, line 2: the end of 2 Samuel 6:5",
+   "look": "At the arrow, under the second [[צ]], stand five dots, a ḥataf segol. The first [[צ]], at the right, has the three dots of a segol.",
+   "size": [
+    363,
+    148
+   ],
+   "rem": 52,
+   "pointers": [
+    [
+     "below",
+     46
+    ]
+   ],
+   "photograph": "aleppo-58v"
+  },
+  "sam6-photo-certain": {
+   "what": "Aleppo Codex, page 58v, column 2, line 4: [[האלהים]], 2 Samuel 6:6",
+   "look": "An undisputed ḥataf segol on the same page, to compare: the five dots at the arrow.",
+   "size": [
+    309,
+    124
+   ],
+   "alt": "Aleppo Codex, page 58v, column 2, line 4, 2 Samuel 6:6",
+   "rem": 52,
+   "pointers": [
+    [
+     "below",
+     70
+    ]
+   ],
+   "photograph": "aleppo-58v"
+  },
+  "sam6-photo-len": {
+   "what": "Leningrad Codex, page F171B, column 2, line 10: the end of 2 Samuel 6:5",
+   "look": "At the arrows, under each [[צ]], stand the three dots of a segol.",
+   "size": [
+    296,
+    112
+   ],
+   "rem": 52,
+   "pointers": [
+    [
+     "below",
+     37
+    ],
+    [
+     "below",
+     72.5
+    ]
+   ],
+   "photograph": "leningrad-F171B"
+  },
+  "sam6-breuer": {
+   "what": "Breuer’s list in Da’at Miqra, Samuel, page [174]: the entry for 2 Samuel 6:5",
+   "look": "First the Aleppo Codex and others, with a ḥataf segol under the second [[צ]], and then the Leningrad Codex, with a segol.",
+   "size": [
+    1322,
+    207
+   ],
+   "rem": 50.4
+  },
+  "sam6-yeivin": {
+   "what": "Yeivin, The Aleppo Codex of the Bible, page 37, on ḥataf vowels under letters that are not gutturals",
+   "look": "The atom from 2 Samuel 6:5 comes first. What Yeivin quotes without a sign is the Aleppo Codex’s.",
+   "size": [
+    1264,
+    80
+   ],
+   "rem": 46.6
+  },
+  "sam16-photo": {
+   "what": "Aleppo Codex, page 65r, column 2, line 10, with the margin at its right: 2 Samuel 16:23",
+   "look": "At the arrow, between [[ישאל]] and [[בדבר]], is the gap, with a circle above it and nothing in it. The note in the margin says [[איש קרי ולא כתב]], “[[איש]] is read and not written”.",
+   "size": [
+    1020,
+    255
+   ],
+   "rem": 52,
+   "pointers": [
+    [
+     "above",
+     22.5
+    ]
+   ],
+   "photograph": "aleppo-65r"
+  },
+  "sam16-breuer": {
+   "what": "Breuer’s list in Da’at Miqra, Samuel, page [177]: the entry for 2 Samuel 16:23",
+   "look": "First the Leningrad Codex and others, with the ḥiriq and the tipeḥa of [[איש]] in the gap, and then the Aleppo Codex, with nothing in it.",
+   "size": [
+    1201,
+    102
+   ],
+   "rem": 45.8
+  },
+  "sam16-bhl": {
+   "what": "Dotan, Biblia Hebraica Leningradensia, page 473: 2 Samuel 16:23, from the Leningrad Codex",
+   "look": "In the Leningrad Codex’s gap, after [[ישאל]], stand the ḥiriq and the tipeḥa of [[איש]].",
+   "size": [
+    834,
+    146
+   ],
+   "rem": 30.2
+  },
+  "sam16-yeivin": {
+   "what": "Yeivin, The Aleppo Codex of the Bible, page 77, on qere without ketiv",
+   "look": "The first sentence is about the Leningrad Codex, [[ל]], and the next ones about the Aleppo Codex, [[א]].",
+   "size": [
+    1767,
+    463
+   ],
+   "rem": 52
+  },
+  "isa55-aleppo": {
+   "what": "Aleppo Codex, page 126r, column 2, line 1: Isaiah 55:5",
+   "look": "At the arrow, under the [[ד]], are a stroke and, at its left, a dot.",
+   "size": [
+    287,
+    194
+   ],
+   "rem": 52,
+   "pointers": [
+    [
+     "below",
+     42.5
+    ]
+   ],
+   "photograph": "aleppo-126r"
+  },
+  "isa55-aleppo-tevir": {
+   "what": "Aleppo Codex, page 126r, column 1, line 6: Isaiah 54:16",
+   "look": "Two undisputed accents on the same page, to compare: at the arrow on the right a tevir, and at the arrow on the left a merkha.",
+   "size": [
+    449,
+    133
+   ],
+   "rem": 52,
+   "pointers": [
+    [
+     "below",
+     32
+    ],
+    [
+     "below",
+     57.5
+    ]
+   ],
+   "photograph": "aleppo-126r"
+  },
+  "isa55-leningrad": {
+   "what": "Leningrad Codex, page F241B, column 2, line 11: Isaiah 55:5",
+   "look": "At the arrow, under the [[ד]], is a merkha.",
+   "size": [
+    255,
+    152
+   ],
+   "rem": 52,
+   "pointers": [
+    [
+     "below",
+     47
+    ]
+   ],
+   "photograph": "leningrad-F241B"
+  },
+  "isa55-breuer": {
+   "what": "Breuer’s list in Da’at Miqra, Isaiah, page [73]: the entry for Isaiah 55:5",
+   "look": "First the Leningrad Codex and others, with a merkha, and then the Aleppo Codex, with a tevir.",
+   "size": [
+    1044,
+    118
+   ],
+   "rem": 39.8
+  },
+  "isa59-leningrad": {
+   "what": "Leningrad Codex, page F243A, column 2, line 13: Isaiah 59:19",
+   "look": "At the arrow, between [[רוח]] and the divine name, there is no maqaf.",
+   "size": [
+    347,
+    119
+   ],
+   "rem": 52,
+   "pointers": [
+    [
+     "above",
+     43
+    ]
+   ],
+   "photograph": "leningrad-F243A"
+  },
+  "isa59-aleppo": {
+   "what": "Aleppo Codex, page 127v, column 2, line 17: Isaiah 59:19",
+   "look": "At the arrow is the Aleppo Codex’s maqaf.",
+   "size": [
+    617,
+    123
+   ],
+   "rem": 52,
+   "pointers": [
+    [
+     "above",
+     59
+    ]
+   ],
+   "photograph": "aleppo-127v"
+  },
+  "isa59-breuer": {
+   "what": "Breuer’s list in Da’at Miqra, Isaiah, page [74]: the entry for Isaiah 59:19",
+   "look": "First the Leningrad Codex, the Cairo Codex and the Second Rabbinic Bible, without a maqaf, and then the Aleppo Codex, with one.",
+   "size": [
+    790,
+    109
+   ],
+   "rem": 30.1
+  },
+  "isa59-yeivin": {
+   "what": "Yeivin, The Aleppo Codex of the Bible, page 236, section 29.3",
+   "look": "The first example is the one from Isaiah 59:19.",
+   "size": [
+    1800,
+    158
+   ],
+   "rem": 52
+  },
+  "ps27-leningrad": {
+   "what": "Leningrad Codex, page F370B, column 1, line 11: [[לולא]], Psalm 27:13",
+   "look": "Six large black dots: one above and one below each [[ל]] and the [[א]], and none at the [[ו]]. The paler spots are not in ink.",
+   "size": [
+    184,
+    150
+   ],
+   "alt": "Leningrad Codex, page F370B, column 1, line 11, Psalm 27:13",
+   "rem": 34,
+   "photograph": "leningrad-F370B"
+  },
+  "ps27-leningrad-note": {
+   "what": "Leningrad Codex, page F370B, the note in the margin beside column 1, line 11",
+   "look": "The last words make an exception of the [[ו]].",
+   "size": [
+    152,
+    314
+   ],
+   "rem": 17,
+   "photograph": "leningrad-F370B"
+  },
+  "ps27-aleppo": {
+   "what": "Aleppo Codex, page 244v, column 1, line 2: [[לולא]], Psalm 27:13",
+   "look": "Eight large dots: one above and one below each of the four letters, the [[ו]] too.",
+   "size": [
+    172,
+    147
+   ],
+   "alt": "Aleppo Codex, page 244v, column 1, line 2, Psalm 27:13",
+   "rem": 34,
+   "photograph": "aleppo-244v"
+  },
+  "ps27-aleppo-note": {
+   "what": "Aleppo Codex, page 244v, the notes in the margin beside column 1, line 2",
+   "look": "The note at the left names no exception.",
+   "size": [
+    258,
+    186
+   ],
+   "rem": 52,
+   "photograph": "aleppo-244v"
+  },
+  "ps27-sassoon": {
+   "what": "Sassoon 1053, the page numbered 640: [[לולא]], Psalm 27:13",
+   "look": "Six large dots, as in the Leningrad Codex: none at the [[ו]].",
+   "size": [
+    292,
+    321
+   ],
+   "alt": "Sassoon 1053, the page numbered 640, Psalm 27:13",
+   "rem": 34,
+   "photograph": "sassoon1053-n647"
+  },
+  "ps27-breuer-entry": {
+   "what": "Breuer, The Biblical Text in the Jerusalem Crown Edition, page 251: the entry for Psalm 27:13",
+   "look": "First the Aleppo Codex, with eight dots and the words of its Masorah Parva; then the Leningrad Codex and Sassoon 1053, with six; below them other sources, with seven and with three. Notes 23 and 24 belong to this entry.",
+   "size": [
+    1800,
+    254
+   ],
+   "rem": 52
+  },
+  "ps27-breuer-note": {
+   "what": "Breuer, The Biblical Text in the Jerusalem Crown Edition, page 251, note 23, on Psalm 27:13",
+   "look": "Breuer quotes the note of the Leningrad Codex, with its exception.",
+   "size": [
+    1800,
+    70
+   ],
+   "rem": 52
+  },
+  "ps27-breuer-note24": {
+   "what": "Breuer, The Biblical Text in the Jerusalem Crown Edition, page 251, note 24, which note 23 cites",
+   "look": "Note 24 is about the sources that have seven dots.",
+   "size": [
+    1800,
+    266
+   ],
+   "rem": 52
+  },
+  "ezek17-aleppo": {
+   "what": "Aleppo Codex, page 171r, column 1, line 14: Ezekiel 17:17",
+   "look": "At the arrow, under the first [[ל]] of the atom at the left, stand a shewa and a pataḥ side by side: a ḥataf pataḥ.",
+   "size": [
+    341,
+    178
+   ],
+   "rem": 52,
+   "pointers": [
+    [
+     "below",
+     30
+    ]
+   ],
+   "photograph": "aleppo-171r"
+  },
+  "ezek17-leningrad": {
+   "what": "Leningrad Codex, page F284B, column 2, line 5: Ezekiel 17:17",
+   "look": "At the arrow, under the same letter, stands a shewa alone.",
+   "size": [
+    410,
+    145
+   ],
+   "rem": 52,
+   "pointers": [
+    [
+     "below",
+     28
+    ]
+   ],
+   "photograph": "leningrad-F284B"
+  },
+  "ezek17-breuer": {
+   "what": "Breuer’s list in Da’at Miqra, Ezekiel, page [42]: the entry for Ezekiel 17:17",
+   "look": "First the Leningrad Codex and others, with a shewa, and then the Aleppo Codex, with a ḥataf pataḥ and the number of note 12.",
+   "size": [
+    840,
+    106
+   ],
+   "rem": 32.0
+  },
+  "ezek17-breuer-note12": {
+   "what": "Breuer’s notes in Da’at Miqra, Ezekiel, page [42], note 12, which the entry cites",
+   "look": "Note 12 only sends the reader to note 1.",
+   "size": [
+    418,
+    85
+   ],
+   "rem": 15.9
+  },
+  "ezek17-breuer-note1": {
+   "what": "Breuer’s notes in Da’at Miqra, Ezekiel, page [39], note 1, which note 12 cites",
+   "look": "Note 1 is about all such ḥataf vowels. By it Minḥat Shai prefers the shewa alone.",
+   "size": [
+    1800,
+    56
+   ],
+   "rem": 52
+  },
+  "ezek17-crown-list": {
+   "what": "The Jerusalem Crown, lists of what the manuscripts have, page [18]: the entry for Ezekiel 17:17",
+   "look": "The atom has a ḥataf pataḥ, and no sign after it, which means the Aleppo Codex. An entry from the Leningrad Codex would have a [[ל]] in parentheses.",
+   "size": [
+    330,
+    109
+   ],
+   "rem": 15.5
+  },
+  "ps17-koren": {
+   "what": "The Koren Classic Tanakh, Psalms, page 7: Psalm 17:14",
+   "look": "A space stands between the two atoms, and no maqaf. The mark under the [[ת]] is a merkha.",
+   "size": [
+    614,
+    175
+   ],
+   "rem": 16.5
+  },
+  "ps17-bhl": {
+   "what": "Dotan, Biblia Hebraica Leningradensia, page 871: Psalm 17:14",
+   "look": "A maqaf joins the two atoms. The mark under the [[ת]] is a meteg.",
+   "size": [
+    448,
+    138
+   ],
+   "rem": 16.2
+  },
+  "ps18v2-leningrad": {
+   "what": "Leningrad Codex, page F368A, column 2, line 21: Psalm 18:2",
+   "look": "At the arrow, under the [[ח]], is a line with a faint dot below it: a qamats, with no meteg beside it.",
+   "size": [
+    276,
+    132
+   ],
+   "rem": 52,
+   "pointers": [
+    [
+     "below",
+     52
+    ]
+   ],
+   "photograph": "leningrad-F368A"
+  },
+  "ps18v2-breuer-lost": {
+   "what": "Breuer’s notes in Da’at Miqra, Psalms, page [31], note 1",
+   "look": "By this note Psalms 15:1 to 25:1 are not preserved in the Aleppo Codex.",
+   "size": [
+    1346,
+    100
+   ],
+   "rem": 51.3
+  },
+  "ps18v2-breuer": {
+   "what": "Breuer’s list in Da’at Miqra, Psalms, page [36]: the entry for Psalm 18:2",
+   "look": "The Aleppo Codex, [[א]], is not among the sources for Psalm 18:2.",
+   "size": [
+    1050,
+    109
+   ],
+   "rem": 40.0
+  },
+  "ps18v2-breuer-81-8": {
+   "what": "Breuer’s list in Da’at Miqra, Psalms, page [48]: the entry for Psalm 81:8",
+   "look": "The Aleppo Codex, [[א]], is among the sources for Psalm 81:8.",
+   "size": [
+    930,
+    110
+   ],
+   "rem": 35.5
+  },
+  "ps18v7-photo": {
+   "what": "Leningrad Codex, page F368A, column 2, line 27: [[אקרא]], Psalm 18:7",
+   "look": "At the arrow, left of the three dots of the vowel, is the stroke in question.",
+   "size": [
+    217,
+    118
+   ],
+   "alt": "Leningrad Codex, page F368A, column 2, line 27, Psalm 18:7",
+   "rem": 46.1,
+   "pointers": [
+    [
+     "below",
+     82.5
+    ]
+   ],
+   "photograph": "leningrad-F368A"
+  },
+  "ps18v7-compare": {
+   "what": "Leningrad Codex, page F368A, column 2, line 23: Psalm 18:3",
+   "look": "Two undisputed marks on the same page, to compare: at the arrow on the right a meteg, and at the arrow on the left a merkha.",
+   "size": [
+    157,
+    109
+   ],
+   "rem": 33.4,
+   "pointers": [
+    [
+     "below",
+     17
+    ],
+    [
+     "below",
+     78
+    ]
+   ],
+   "photograph": "leningrad-F368A"
+  },
+  "ps18v7-yeivin-word": {
+   "what": "Yeivin, The Aleppo Codex of the Bible, page 328, section 48.9, a list of atoms with a merkha and a munaḥ",
+   "look": "The last of these atoms is the one from Psalm 18:7. It has a merkha under the [[א]].",
+   "size": [
+    1162,
+    155
+   ],
+   "rem": 41.0
+  },
+  "ps18v7-yeivin-manuscripts": {
+   "what": "Yeivin, The Aleppo Codex of the Bible, page 328, section 48.9, the start of the next line, which belongs to that atom",
+   "look": "The first manuscript that Yeivin names for that atom, [[ל]], is the Leningrad Codex.",
+   "size": [
+    930,
+    135
+   ],
+   "rem": 34.9
+  },
+  "ps18v7-yeivin-shape": {
+   "what": "Yeivin, The Aleppo Codex of the Bible, page 329, section 48.11",
+   "look": "Yeivin on why such a merkha is taken for a gaya.",
+   "size": [
+    1800,
+    393
+   ],
+   "rem": 52
+  },
+  "ps18v7-crown-list": {
+   "what": "The Jerusalem Crown, lists of what the manuscripts have, page [19]: the entry for Psalm 18:7",
+   "look": "The atom has a merkha under the [[א]]. The sign [[ל]] after it is the Leningrad Codex.",
+   "size": [
+    426,
+    112
+   ],
+   "rem": 20.0
+  },
+  "ps18v7-bhl": {
+   "what": "Dotan, Biblia Hebraica Leningradensia, page 871: Psalm 18:7",
+   "look": "The mark under the [[א]] is a meteg.",
+   "size": [
+    246,
+    120
+   ],
+   "rem": 8.9
+  },
+  "ps31-aleppo": {
+   "what": "Aleppo Codex, page 245r, column 1, line 9: [[ולשכני]], Psalm 31:12",
+   "look": "At the arrow, under the [[ש]], stand a shewa and a pataḥ side by side: a ḥataf pataḥ.",
+   "size": [
+    228,
+    150
+   ],
+   "alt": "Aleppo Codex, page 245r, column 1, line 9, Psalm 31:12",
+   "rem": 48.4,
+   "pointers": [
+    [
+     "below",
+     56
+    ]
+   ],
+   "photograph": "aleppo-245r"
+  },
+  "ps31-aleppo-compare": {
+   "what": "Aleppo Codex, page 245r, column 1, line 8: [[צררי]], Psalm 31:12",
+   "look": "An undisputed ḥataf pataḥ in the line above, to compare: the marks at the arrow, under the first [[ר]], of which little ink is left.",
+   "size": [
+    169,
+    122
+   ],
+   "alt": "Aleppo Codex, page 245r, column 1, line 8, Psalm 31:12",
+   "rem": 35.9,
+   "pointers": [
+    [
+     "below",
+     54
+    ]
+   ],
+   "photograph": "aleppo-245r"
+  },
+  "ps31-crown-list": {
+   "what": "The Jerusalem Crown, lists of what the manuscripts have, page [19]: the entry for Psalm 31:12",
+   "look": "The [[ש]] has a ḥataf pataḥ.",
+   "size": [
+    389,
+    114
+   ],
+   "rem": 18.2
+  },
+  "ps31-breuer": {
+   "what": "Breuer’s list in Da’at Miqra, Psalms, page [39]: the two entries for the atom in Psalm 31:12",
+   "look": "In both entries the Aleppo Codex, [[א]], and the Leningrad Codex, [[ל]], have the ḥataf pataḥ.",
+   "size": [
+    1070,
+    217
+   ],
+   "rem": 40.8
+  },
+  "ps31-yeivin-word": {
+   "what": "Yeivin, The Aleppo Codex of the Bible, page 347, section 51.7: the atom from Psalm 31:12",
+   "look": "The [[ש]] has a ḥataf pataḥ.",
+   "size": [
+    223,
+    137
+   ],
+   "rem": 10.7
+  },
+  "ps31-yeivin": {
+   "what": "Yeivin, The Aleppo Codex of the Bible, page 347, section 51.7: the parenthesis after the atom",
+   "look": "The first manuscript that Yeivin names for that atom, [[א]], is the Aleppo Codex.",
+   "size": [
+    1800,
+    154
+   ],
+   "rem": 52
+  },
+  "ps39-leningrad": {
+   "what": "Leningrad Codex, page F373A, column 2, line 13: the end of Psalm 39:12 and the start of 39:13",
+   "look": "The atom at the left, with an arrow at the stroke under the [[ש]] and one at the stroke under the [[ע]]. The stroke under the [[ס]], at the right, is the silluq of verse 12.",
+   "size": [
+    389,
+    136
+   ],
+   "rem": 52,
+   "pointers": [
+    [
+     "below",
+     19.5
+    ],
+    [
+     "below",
+     46
+    ]
+   ],
+   "photograph": "leningrad-F373A"
+  },
+  "ps39-leningrad-merkha": {
+   "what": "Leningrad Codex, page F373A, column 2, line 14: [[תחרש]], Psalm 39:13",
+   "look": "An undisputed merkha in the next line, to compare: the stroke at the arrow.",
+   "size": [
+    173,
+    106
+   ],
+   "alt": "Leningrad Codex, page F373A, column 2, line 14, Psalm 39:13",
+   "rem": 36.8,
+   "pointers": [
+    [
+     "below",
+     35
+    ]
+   ],
+   "photograph": "leningrad-F373A"
+  },
+  "ps39-yeivin-leningrad": {
+   "what": "Yeivin, The Aleppo Codex of the Bible, page 347, section 51.8, on Psalm 39:13",
+   "look": "The Leningrad Codex’s atom comes first, with a merkha under the [[ש]] and a gaya under the [[ע]].",
+   "size": [
+    601,
+    113
+   ],
+   "rem": 26.7
+  },
+  "ps39-breuer": {
+   "what": "Breuer’s list in Da’at Miqra, Psalms, page [40]: the two entries for the atom in Psalm 39:13",
+   "look": "In the second entry the Leningrad Codex, [[ל]], has a merkha under the [[ש]] and a gaya under the [[ע]]. The Second Rabbinic Bible, [[ד]], has them the other way round.",
+   "size": [
+    1237,
+    204
+   ],
+   "rem": 47.2
+  },
+  "ps39-bhl": {
+   "what": "Dotan, Biblia Hebraica Leningradensia, page 883: Psalm 39:13",
+   "look": "The marks under the [[ש]] and under the [[ע]] are both a meteg.",
+   "size": [
+    567,
+    170
+   ],
+   "rem": 20.6
+  },
+  "ps39-leningrad-masorah": {
+   "what": "Leningrad Codex, page F377A, the left margin: the atoms [[שמעה תפלתי]] in the Masorah on Psalm 59:6",
+   "look": "The same atom in the codex’s Masorah on Psalm 59:6: one stroke under the [[ש]], at the right, and one under the [[ע]].",
+   "size": [
+    186,
+    136
+   ],
+   "alt": "Leningrad Codex, page F377A, the left margin: two atoms in the Masorah on Psalm 59:6",
+   "rem": 34,
+   "photograph": "leningrad-F377A"
+  },
+  "ps39-leningrad-masorah-compare": {
+   "what": "Leningrad Codex, page F377A, the left margin: the atoms [[יהוה אלהים צבאות]] in the Masorah on Psalm 59:6",
+   "look": "Two undisputed marks in the same note, to compare: a meteg in the first line and a merkha in the second. They lean alike, so the strokes of this note settle nothing.",
+   "size": [
+    144,
+    180
+   ],
+   "alt": "Leningrad Codex, page F377A, the left margin: three atoms in the Masorah on Psalm 59:6",
+   "rem": 26,
+   "photograph": "leningrad-F377A"
+  },
+  "ps39-yeivin-masorah": {
+   "what": "Yeivin, The Aleppo Codex of the Bible, page 339, note 7, quoting the Masorah Magna of the Leningrad Codex on Psalm 59:6",
+   "look": "Yeivin has a merkha under the [[ש]] and a gaya under the [[ע]].",
+   "size": [
+    425,
+    132
+   ],
+   "rem": 25.2
+  },
+  "ps39-yeivin-rule": {
+   "what": "Yeivin, The Aleppo Codex of the Bible, page 347, section 51.8",
+   "look": "By this rule the accent of such an atom is a merkha at its start, with a gaya in the syllable that would otherwise have the accent.",
+   "size": [
+    1800,
+    232
+   ],
+   "rem": 52
+  },
+  "ps119-aleppo": {
+   "what": "Aleppo Codex, page 265v, column 1, line 19 including two blank lines (line 17 if only non-blank lines are counted): [[ואמונה מאד]], Psalm 119:138",
+   "look": "At the arrow, above the [[נ]], is the superfluous dot. Under the first [[ו]], at the right edge, there is no meteg.",
+   "size": [
+    455,
+    132
+   ],
+   "alt": "Aleppo Codex, page 265v, column 1, line 19 including two blank lines (line 17 if only non-blank lines are counted), Psalm 119:138",
+   "rem": 52,
+   "pointers": [
+    [
+     "above",
+     57
+    ]
+   ],
+   "photograph": "aleppo-265v"
+  },
+  "ps119-crown-list": {
+   "what": "The Jerusalem Crown, lists of what the manuscripts have, page [20]: the entry for Psalm 119:138",
+   "look": "The [[נ]] has the revia dot, and the first [[ו]] has no meteg.",
+   "size": [
+    434,
+    109
+   ],
+   "rem": 20.3
+  },
+  "ps119-breuer": {
+   "what": "Breuer’s list in Da’at Miqra, Psalms, page [55]: the entry for Psalm 119:138",
+   "look": "The last atom is the Aleppo Codex’s, with a merkha and a revia at the [[נ]].",
+   "size": [
+    939,
+    111
+   ],
+   "rem": 35.8
+  },
+  "ps119-leningrad": {
+   "what": "Leningrad Codex, page F392A, column 2, line 24 including three blank lines (line 21 if only non-blank lines are counted): [[ואמונה]], Psalm 119:138",
+   "look": "At the arrow, under the first [[ו]], is a meteg. Above the [[נ]] there is no dot.",
+   "size": [
+    268,
+    118
+   ],
+   "alt": "Leningrad Codex, page F392A, column 2, line 24 including three blank lines (line 21 if only non-blank lines are counted), Psalm 119:138",
+   "rem": 52,
+   "pointers": [
+    [
+     "below",
+     88
+    ]
+   ],
+   "photograph": "leningrad-F392A"
+  },
+  "eccl1-leningrad": {
+   "what": "Leningrad Codex, page F425B, column 1, line 17: the first atom, Ecclesiastes 1:17",
+   "look": "One [[ו]] stands after the [[ה]], and another after the second [[ל]]. The ink has flaked: the gray smear is where the right leg of the [[ת]] was.",
+   "size": [
+    286,
+    160
+   ],
+   "rem": 52,
+   "photograph": "leningrad-F425B"
+  },
+  "eccl1-leningrad-margin": {
+   "what": "Leningrad Codex, page F425B, column 1, lines 16 and 17, with the margin at their right",
+   "look": "No circle can be seen above the first atom of the lower line, [[הוללות]]. The circle at the right end of the upper line stands before [[לבי]], and the upper [[ל]] in the margin belongs to that line. Below it stands [[ל כת]]. The small ring above the first [[ו]] of [[הוללות]] is the ḥiriq of the [[ב]] in the line above.",
+   "size": [
+    782,
+    269
+   ],
+   "rem": 52,
+   "photograph": "leningrad-F425B"
+  },
+  "eccl2v12-leningrad": {
+   "what": "Leningrad Codex, page F425B, column 3, line 8: Ecclesiastes 2:12",
+   "look": "The atom at the left end of the line, [[והוללות]], has no circle above it. The tiny circle stands above [[חכמה]].",
+   "size": [
+    800,
+    162
+   ],
+   "rem": 52,
+   "photograph": "leningrad-F425B"
+  },
+  "eccl7v25-leningrad": {
+   "what": "Leningrad Codex, page F428A, column 1, line 23, with the margin at its right: Ecclesiastes 7:25",
+   "look": "The atom at the right end of the line, [[הוללות]], has no circle above it. The circle stands above the next atom, [[ומוצא]], and the notes in the margin belong to it.",
+   "size": [
+    626,
+    154
+   ],
+   "rem": 52,
+   "photograph": "leningrad-F428A"
+  },
+  "eccl9v3-leningrad": {
+   "what": "Leningrad Codex, page F428B, column 2, line 15, with the margin at its right: Ecclesiastes 9:3",
+   "look": "The first atom of the line, [[והוללות]], has no circle above it, and the margin has no note.",
+   "size": [
+    525,
+    146
+   ],
+   "rem": 52,
+   "photograph": "leningrad-F428B"
+  },
+  "eccl10v13-leningrad": {
+   "what": "Leningrad Codex, page F429A, column 2, line 26, with the margin at its right: Ecclesiastes 10:13",
+   "look": "The atom [[הוללות]] has no circle above it, and the margin has no note.",
+   "size": [
+    640,
+    140
+   ],
+   "rem": 52,
+   "photograph": "leningrad-F429A"
+  },
+  "eccl1-crown-list": {
+   "what": "The Jerusalem Crown, lists of what the manuscripts have, page [21]: the entry for Ecclesiastes 1:17",
+   "look": "The Leningrad Codex has two vav letters by this list, with a question mark.",
+   "size": [
+    432,
+    135
+   ],
+   "rem": 20.2
+  },
+  "eccl1-breuer": {
+   "what": "Breuer’s list in Da’at Miqra, The Five Megillot, page [XV]: the entry for Ecclesiastes 1:17",
+   "look": "The first spelling, with one [[ו]], is the Leningrad Codex’s by this list. It cites notes 9 and 13.",
+   "size": [
+    760,
+    91
+   ],
+   "rem": 29.0
+  },
+  "eccl1-breuer-note9": {
+   "what": "Breuer’s notes in Da’at Miqra, The Five Megillot, page [XIII], note 9, which the entry cites",
+   "look": "Note 9 adds a manuscript that has the same spelling.",
+   "size": [
+    690,
+    90
+   ],
+   "rem": 26.3
+  },
+  "eccl1-breuer-note13": {
+   "what": "Breuer’s notes in Da’at Miqra, The Five Megillot, page [XIV], note 13, which the entry cites",
+   "look": "Note 13 adds another.",
+   "size": [
+    900,
+    95
+   ],
+   "rem": 34.3
+  },
+  "eccl1-jc3": {
+   "what": "Breuer, The Biblical Text in the Jerusalem Crown Edition, page 316: the entries for Ecclesiastes 1:17 and 2:8",
+   "look": "At 1:17 Breuer gives the Leningrad Codex one [[ו]], and quotes no note of the Masorah. At 2:8 Breuer does quote one, of the Leningrad Codex among others.",
+   "size": [
+    1800,
+    230
+   ],
+   "rem": 52
+  },
+  "eccl1-jc3-note1": {
+   "what": "Breuer, The Biblical Text in the Jerusalem Crown Edition, page 316, note 1, which the second entry cites",
+   "look": "Note 1 is about the note of the Masorah at 2:8, and not about 1:17.",
+   "size": [
+    1800,
+    57
+   ],
+   "rem": 52
+  },
+  "legarmeh-wickes": {
+   "what": "Wickes, A Treatise on the Accentuation of the Twenty-One So-Called Prose Books of the Old Testament, page 129",
+   "look": "The list has 1 Sam. ix. 9 and 12b, Zech. xiv. 12b and 1 Chr. xxviii. 10. Under Judg. it also has xx. 31b and xxi. 19 and 22.",
+   "size": [
+    1800,
+    781
+   ],
+   "rem": 52
+  },
+  "legarmeh-breuer-1sam9v9": {
+   "what": "Breuer, @CoS@, ch. 6 §11 (p. 234 in the Wengrov English translation)",
+   "look": "The verse is 1 Samuel 9:9.",
+   "size": [
+    1061,
+    161
+   ],
+   "alt": "Breuer, The Cantillation of Scripture, ch. 6 §11 (p. 234 in the Wengrov English translation)",
+   "rem": 33.2
+  },
+  "legarmeh-breuer-ata": {
+   "what": "Breuer, @CoS@, ch. 6 §11 (p. 235 in the Wengrov English translation)",
+   "look": "The first verse is 1 Chronicles 28:10, and the last is 1 Samuel 9:12.",
+   "size": [
+    995,
+    613
+   ],
+   "alt": "Breuer, The Cantillation of Scripture, ch. 6 §11 (p. 235 in the Wengrov English translation)",
+   "rem": 31.1
+  },
+  "legarmeh-breuer-zech14": {
+   "what": "Breuer, @CoS@, ch. 6 §11 (p. 236 in the Wengrov English translation)",
+   "look": "The verse is Zechariah 14:12.",
+   "size": [
+    972,
+    180
+   ],
+   "alt": "Breuer, The Cantillation of Scripture, ch. 6 §11 (p. 236 in the Wengrov English translation)",
+   "rem": 30.4
+  },
+  "legarmeh-breuer-judg20-21": {
+   "what": "Breuer, @CoS@, ch. 6 §11 (p. 234 in the Wengrov English translation), lower down",
+   "look": "Judges 21:19 is in the first entry, and Judges 20:31 in the second.",
+   "size": [
+    1250,
+    320
+   ],
+   "alt": "Breuer, The Cantillation of Scripture, ch. 6 §11 (p. 234 in the Wengrov English translation), lower down",
+   "rem": 39.1
+  },
+  "legarmeh-breuer-judg21v22": {
+   "what": "Breuer, @CoS@, ch. 6 §11 (p. 236 in the Wengrov English translation), higher up",
+   "look": "The verse is Judges 21:22.",
+   "size": [
+    926,
+    160
+   ],
+   "alt": "Breuer, The Cantillation of Scripture, ch. 6 §11 (p. 236 in the Wengrov English translation), higher up",
+   "rem": 28.9
+  },
+  "legarmeh-yeivin": {
+   "what": "Yeivin, The Biblical Masorah, page 178, section 306",
+   "look": "The second example is from Leviticus 13:3.",
+   "size": [
+    1800,
+    93
+   ],
+   "rem": 52
+  }
+ }
+}

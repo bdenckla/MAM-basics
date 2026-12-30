@@ -931,6 +931,18 @@ _STEPS = [
         " gh-pages/MAM-for-Sefaria/index.html, unicode-names/index.html and"
         " ajf/index.html; must come after mam-simple",
     ),
+    # Added 2026-12-29, when Ben asked for a page for each open question about a place where
+    # MAM's Introduction and its doc-notes do not agree.  What the pages quote is in
+    # in/intro-doc-evidence/, which no step writes.  But the step raises on a link to a place
+    # that another of the site's pages no longer has, so it stands after the steps that write
+    # those pages, and near the end, so that such a failure stops few other steps.
+    StepRecord(
+        "intro-doc-evidence",
+        main_authored.gen_intro_doc_evidence,
+        "runs py/main_authored.py gen-intro-doc-evidence, which writes"
+        " gh-pages/intro-doc-evidence/ from in/intro-doc-evidence/; must come after"
+        " mam-with-engdoc, mam-intro and near-aleppo-html, whose pages it links",
+    ),
     # Added 2026-10-28, when Taamey D's sources, build and pages moved here from hbofonts
     # (Phase 2 of MAM-private's doc/PLAN-evacuate-hbofonts-into-MAM-basics.md).  It reads
     # only its own code, the font version in py/taamey_d_build/font_version.py and the frozen
