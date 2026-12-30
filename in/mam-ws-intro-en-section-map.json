@@ -217,7 +217,7 @@
         "evaluation_slices": [
           "root-abstract"
         ],
-        "note": "The Hebrew abstract now transcludes this section from the Appendices. The English list omits Base HaSefer. (Codex, 2026-12-09.)"
+        "note": "The Hebrew abstract transcludes this section from the Appendices. Since an edit of 2026-12-14, the English list has Base Hasefer, as the Hebrew does, and two sites that the Hebrew lacks, the Institute for Hebrew Bible Manuscript Research and Masoretica. It no longer has Accordance, which the Hebrew does. (Claude, 2026-12-30.)"
       },
       {
         "english": "Article in English: \"Miqra as Oral Torah, Written Torah and Digital Torah\"",

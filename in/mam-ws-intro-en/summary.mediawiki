@@ -84,11 +84,19 @@ Every change made to ''Miqra according to the Masorah'' is documented. You can b
 #'''[[:s:he:רש"י מנוקד על המקרא|Rashi's commentary on the Torah and the Five ''Megillot'']]''' in an edition designed for students, which is included within '''[[:s:he:מקרא ותרגום ורש"י|''Miqra, Targum ve-Rashi'']]''' and '''[[:s:he:מקרא ורש"י|''Miqra ve-Rashi'']]'''.
 
 ==External Applications==
-*'''Miqra according to the Masorah''' serves as the text of the Tanakh within '''[http://mg.alhatorah.org/ Mikraot Gedolot AlHatorah]'''.
-*'''Miqra according to the Masorah''' has been available at '''[https://www.sefaria.org.il/Genesis.1?vhe=Miqra_according_to_the_Masorah&lang=bi&aliyot=0 Sefaria]''' since 4 Shevat 5781 (January 17, 2021) and became the default Hebrew version of the Tanakh there on 9 Sivan 5781 (May 20, 2021).
-*A module for '''Miqra according to the Masorah''' was developed for '''[https://www.accordancebible.com/ Accordance Bible Software]''' (the text remains open content).
 
-Work on these applications led to the correction of minor errors, improving the accuracy of the text.
+'''Online Hebrew libraries:'''
+#''Miqra according to the Masorah'' serves as the text of the Tanakh within '''[http://mg.alhatorah.org/ Mikraot Gedolot AlHatorah]'''.
+#''Miqra according to the Masorah'' has been the default Hebrew version of the Tanakh at '''[https://www.sefaria.org.il/Genesis.1?vhe=Miqra_according_to_the_Masorah&lang=bi&aliyot=0 Sefaria]''' since 9 Sivan 5781 (May 20, 2021), where it was first made available on 4 Shevat 5781 (January 17, 2021).
+
+'''Online Resources for Scholars:'''
+#''Miqra according to the Masorah'' is shown alongside the images of biblical manuscripts at [https://ihbmr.com/manuscripts The Institute for Hebrew Bible Manuscript Research].
+#''Miqra according to the Masorah'', in a derivative called "near-Aleppo," is shown alongside the images of biblical manuscripts at [https://www.masoretica.org/ Masoretica].
+
+'''Other Educational Websites:'''
+#''Miqra according to the Masorah'' is the text of the Tanakh at ''[https://www.basehasefer.com/#/ Base Hasefer]''.
+
+Work on many of these applications led to the correction of minor errors, improving the accuracy of the text and its documentation.
 
 ==Article in English: "''Miqra'' as Oral Torah, Written Torah and Digital Torah"==
 

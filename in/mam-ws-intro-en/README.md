@@ -24,7 +24,9 @@ under the slug of the Hebrew page it translates**, so `ch3.mediawiki` here trans
 `in/mam-ws-intro/ch3.mediawiki`. A Hebrew page with no English page, such as `ch4`, has no file
 here. The pairing is checked on every refresh rather than declared: each Hebrew page paired with
 an English page with text must end with exactly one interlanguage link to it, or to a redirect
-to it, and every other Hebrew page must have none.
+to it, and every other Hebrew page must have none. Chapters 2 and 3 are declared exceptions: on
+2026-12-25 Avi Kadish's edits gave their Hebrew pages a link to this site's bilingual edition and
+took out the one to English Wikisource.
 
 Refresh with this command, run from the repository root:
 

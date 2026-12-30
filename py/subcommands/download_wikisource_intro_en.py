@@ -19,10 +19,13 @@ of ``in/mam-ws-intro/ch3.mediawiki``.  A Hebrew slug with no English page, such 
 ``_assert_pairs_are_interlanguage_links`` checks the pages with text: a page of the
 Hebrew mirror paired with one must carry exactly one interlanguage link to English
 Wikisource, naming its English page or a redirect to it, and every other page of the
-Hebrew mirror must carry none.  ``_REDIRECT_SLUG_TO_TARGET_SLUG`` declares the
-redirect, which is mirrored as the redirect it is, as the Hebrew mirror mirrors its
-own, under the slug of the Hebrew redirect it parallels: ``technical-guide`` is a
-redirect on both wikis, and the redirect checks fail unless each leads to its own
+Hebrew mirror must carry none.  Chapters 2 and 3 are the exceptions: Avi Kadish's edits
+of 2026-12-25 gave their Hebrew pages a link to this site's bilingual edition and took
+out the one to English Wikisource, so ``_UNLINKED_SLUGS`` declares their pairing, and
+the check is that they still have no such link.  ``_REDIRECT_SLUG_TO_TARGET_SLUG``
+declares the redirect, which is mirrored as the redirect it is, as the Hebrew mirror
+mirrors its own, under the slug of the Hebrew redirect it parallels: ``technical-guide``
+is a redirect on both wikis, and the redirect checks fail unless each leads to its own
 wiki's page of ``data-sheet-guide``.  The manifest gives each page the four fields of
 the Hebrew manifest, ``title``, ``revid``, ``timestamp`` and ``size``, and adds
 ``hebrew_title``, the counterpart's title as the Hebrew manifest records it.
@@ -80,6 +83,9 @@ _SLUG_TO_TITLE = {
 # Slug of each declared redirect -> slug of the declared page with text it leads to.
 # The Hebrew page of the same slug is a redirect to that slug's Hebrew page.
 _REDIRECT_SLUG_TO_TARGET_SLUG = {"technical-guide": "data-sheet-guide"}
+# Slugs of the pages with text whose Hebrew page has had no interlanguage link to its
+# English page since 2026-12-25.  If one gets its link back, take its slug out of here.
+_UNLINKED_SLUGS = ("ch2", "ch3")
 
 
 def run() -> None:
@@ -125,16 +131,16 @@ def _interlanguage_targets(hebrew_pages):
     """Slug -> the English title that the Hebrew page's interlanguage link names.
 
     Every page of the Hebrew mirror is read.  A page paired with an English page with
-    text must have exactly one such link.  Any other must have none, since a link from
-    it would name an English page that this mirror does not pair with it; the Hebrew
-    redirect has none, and the redirect checks pair it instead.
+    text must have exactly one such link, unless _UNLINKED_SLUGS has it.  Any other must
+    have none, since a link from it would name an English page that this mirror does not
+    pair with it; the Hebrew redirect has none, and the redirect checks pair it instead.
     """
-    paired_slugs = text_slugs()
+    linked_slugs = [slug for slug in text_slugs() if slug not in _UNLINKED_SLUGS]
     targets = {}
     for slug in hebrew_pages:
         wikitext = download_wikisource_intro.page_path(slug).read_text(encoding="utf-8")
         links = [link.strip() for link in _INTERLANGUAGE_LINK_RE.findall(wikitext)]
-        if slug in paired_slugs:
+        if slug in linked_slugs:
             assert len(links) == 1, (
                 "a paired Hebrew page's English links",
                 slug,
@@ -142,7 +148,11 @@ def _interlanguage_targets(hebrew_pages):
             )
             targets[slug] = links[0]
         else:
-            assert not links, ("an unpaired Hebrew page links English", slug, links)
+            assert not links, (
+                "a Hebrew page declared to have no English link has one",
+                slug,
+                links,
+            )
     return targets
 
 
@@ -201,12 +211,10 @@ def _assert_pairs_are_interlanguage_links(downloader, interlanguage_targets) -> 
     a client of its own, because a ChapterClient refuses to see one page under two
     requested titles, and the redirect and its target are exactly that.
     """
-    paired_slugs = text_slugs()
     client = ws_revision_api.ChapterClient(downloader, _API_PHP)
-    targets = [interlanguage_targets[slug] for slug in paired_slugs]
-    results = client.by_titles(targets, content=False)
-    for slug in paired_slugs:
-        identity, _lines = results[interlanguage_targets[slug]]
+    results = client.by_titles(list(interlanguage_targets.values()), content=False)
+    for slug, target in interlanguage_targets.items():
+        identity, _lines = results[target]
         assert identity["resolved_title"] == _SLUG_TO_TITLE[slug], (slug, identity)
 
 
@@ -308,8 +316,8 @@ _API_PHP = "https://en.wikisource.org/w/api.php"
 _USER_NAMESPACE = 2
 # An interlanguage link to English Wikisource, wherever it is and however its prefix is
 # capitalized, since MediaWiki reads it so.  Each paired page of the Hebrew mirror ends
-# with one, alone on its line.  An inline [[:EN:...]] link, whose colon comes first, is
-# an ordinary link, and this does not match it.
+# with one, alone on its line, but for those of _UNLINKED_SLUGS.  An inline [[:EN:...]]
+# link, whose colon comes first, is an ordinary link, and this does not match it.
 _INTERLANGUAGE_LINK_RE = re.compile(
     r"\[\[\s*en\s*:([^\]|]+)(?:\|[^\]]*)?\]\]", re.IGNORECASE
 )
