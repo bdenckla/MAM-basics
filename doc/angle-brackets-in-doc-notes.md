@@ -37,7 +37,7 @@ spelling, points and accents in the Torah, the haftarot and Esther. Setihon look
 Saphir recorded the questions and answers in a work and called it *Meʾorot Natan* (Ofer, p. 179; that article
 has the names as Yaakov Sapir and Menashe Sithon). Moshe Goshen-Gottstein found an anonymous copy of the list in
 the library of the Jewish Theological Seminary in New York, the manuscript JTS L 729, and Rafael Zer published
-it in 1986 (Zer, p. 151).
+it in 1986, in an article that this record calls Zer's edition (Zer, p. 151).
 
 Clear images of the manuscript have been at the Internet Archive since 2026-06-25, in the public domain. The page
 there names it JTS Ms. 1154, dates it to 1855 and calls it Saphir's own autograph. Zer says that it is not in
@@ -218,12 +218,13 @@ or words, and two enclose a note in a margin. MAM's change log has “use ‹›
 ## Sources
 
 1. **Zer's edition of the list:** R. I. Zer, “Meorot Nathan by Rabbi Yaʿaqov Sapir”, *Lĕšonénu* 50, nos. 3–4
-   (1986), 151–213, in Hebrew: https://www.hebrewbooks.org/33644. Pages 151–153, the rows of all 124 quotations,
-   and all 543 entries for their single letters were consulted in page images. MAM's Introduction links this
-   edition as a “second copy”. The Internet Archive's page on the manuscript names the issue, and
+   (1986), 151–213, in Hebrew. Pages 151–153, the rows of all 124 quotations, and all 543 entries for their
+   single letters were consulted in page images from https://www.hebrewbooks.org/33644, which MAM's Introduction
+   links as a “second copy”. JSTOR has a much sharper scan, https://www.jstor.org/stable/24359260, and nos. 411,
+   415, 477 and 478 were checked again in it. MAM-private's `doc/reference-sources.md`, section 4, says where a
+   session opens that scan. The Internet Archive's page on the manuscript names the issue, and
    [Hebrew Wiktionary's list of the journal's issues](https://he.wiktionary.org/wiki/%D7%AA%D7%91%D7%A0%D7%99%D7%AA:%D7%9C%D7%A9%D7%95%D7%A0%D7%A0%D7%95/%D7%A8%D7%A9%D7%99%D7%9E%D7%94_%D7%9E%D7%9C%D7%90%D7%94)
-   dates it to Nisan–Tammuz 5746 and gives it pp. 137–260. MAM-private's `doc/reference-sources.md`, section 6,
-   lists where else the edition can be found.
+   dates it to Nisan–Tammuz 5746 and gives it pp. 137–260.
 2. **The manuscript of the list:** https://archive.org/details/meorot-natan-yaaqov-saphir-1855-images. Each of its
    images shows two pages. The manuscript was consulted at the 66 places of “The marks at single letters in the
    list” and at nos. 16, 29, 38 and 42, and not for the rest of the 124 quotations.
