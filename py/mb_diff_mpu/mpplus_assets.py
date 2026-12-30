@@ -153,6 +153,7 @@ table.summary tr.total-row { font-weight: 600; cursor: default; }
 .letter-large { font-size: 130%; }
 .letter-small { font-size: 75%; }
 .letter-hung { vertical-align: super; font-size: 85%; }
+.quoted-sigil { font-family: "Courier New", monospace; }
 @media (max-width: 700px) {
   .change-display { flex-direction: column; align-items: flex-start; }
 }

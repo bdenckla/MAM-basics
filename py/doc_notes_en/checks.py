@@ -107,7 +107,7 @@ def _missing_or_added(hebrew, english):
         for word in hebrew_side.pointed_words(x)
     ]
     pairs = [
-        ("siglum", hebrew_side.sigla_with_signs(plain_hebrew), signless),
+        ("siglum", hebrew_side.sigla_with_signs(hebrew), signless),
         ("pointed word", hebrew_side.pointed_words(plain_hebrew), words),
         ("link", doc_note_english.links(hebrew), doc_note_english.links(english)),
         ("sign", _signs(hebrew), _signs(english)),

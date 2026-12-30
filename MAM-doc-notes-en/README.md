@@ -84,6 +84,7 @@ These steps take you from there to an entry:
    | `מ:אות-ג`, `מ:אות-ק` | `{big:…}`, `{small:…}`, with its first parameter |
    | `צבע גופן` | `{gray:…}`, with its second parameter. The first is the color, always gray |
    | `מודגש` | `'''…'''`, with its first parameter |
+   | `מ:כינוי בציטוט` | `{…}`, with its first parameter. It is a siglum inside a quotation from a scholar’s book, the only siglum that the Hebrew marks |
    | `מ:אות-מיוחדת-במילה` | its first parameter |
    | `מ:קישור בהערה` | `[…](…)`, with its second parameter as the label and its first as the address |
    | `מ:קישור פנימי בהערה` | the same, but its first parameter is the name of a page of Hebrew Wikisource. The address is `https://he.wikisource.org/wiki/` and that name, percent-encoded, with `_` for each space. A colon stays, but after the `#` it is `%3A` |

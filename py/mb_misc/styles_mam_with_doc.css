@@ -33,6 +33,12 @@ span.mam-implicit-maqaf { color: gray; }
 /* A note's text that MAM colors with the template צבע גופן: one class for each color
    of template_names.FONT_COLOR_CSS, in py/py_misc/ren_html_from_ren_el_mapping.py. */
 span.mam-font-color-gray { color: gray; }
+/* The sigil of a manuscript or of a printed edition in a quotation from a scholar's book, whose
+   own type sets it apart: the template מ:כינוי בציטוט. Ben chose a monospaced font for it
+   (96-6, 2026-12-30) over Hebrew Wikisource's italics: this edition has no italics, and a letter
+   that a browser slants runs into the one beside it. The font is named because "monospace" alone
+   leaves Hebrew letters to a fallback font. */
+span.mam-quoted-sigil { font-family: "Courier New", monospace; }
 /* A sof pasuq that a FOI page adds for context: py/foi/foi_gray_marks.py. */
 span.foi-gray-sof-pasuq { color: gray; }
 span.mam-note-callout { color: light-dark(red, pink); }

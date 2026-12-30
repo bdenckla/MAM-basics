@@ -75,6 +75,7 @@ PARSER_STAGE_TEMPLATE_ARG_COUNTS = {
     "מ:ירושלם": frozenset({1, 2}),
     "מ:ירושלמה": frozenset({2}),
     "מ:כו״ק מיוחד": frozenset({3}),
+    "מ:כינוי בציטוט": frozenset({1}),
     "מ:כל קמץ קטן מרכא": frozenset({0}),
     "מ:כפול": frozenset({3}),
     "מ:לגרמיה-2": frozenset({0}),

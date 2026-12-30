@@ -52,6 +52,7 @@ _END_DOCNOTE = frozenset(
         "מ:קישור פנימי בהערה",
         "מודגש",
         "צבע גופן",
+        "מ:כינוי בציטוט",
     }
 )
 RANK_GROUPS_FOR_PLUS_C: tuple[frozenset[str], ...] = (

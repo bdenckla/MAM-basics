@@ -100,10 +100,18 @@ def _mam_target_clause(hctx, tmpl):
     return added_clauses.labelled_clause(nap.MAM_TARGET, mam_text, separator="=")
 
 
-def _handle_bold(hctx, tmpl):
+def _handle_note_text_yyy(ren_tag, hctx, tmpl):
     assert wtp.template_len(tmpl) == 2
     contents = wt_help.render_wtseq(hctx, wtp.template_element(tmpl, 1))
-    return renel.mk_ren_el_tc("mam-bold", contents)
+    return renel.mk_ren_el_tc(ren_tag, contents)
+
+
+def _handle_bold(hctx, tmpl):
+    return _handle_note_text_yyy("mam-bold", hctx, tmpl)
+
+
+def _handle_quoted_sigil(hctx, tmpl):
+    return _handle_note_text_yyy("mam-quoted-sigil", hctx, tmpl)
 
 
 def _handle_font_color(hctx, tmpl):
@@ -681,6 +689,7 @@ _HANDLER_SPECS_FOR_WHITESPACE = {
 _HANDLER_SPECS_FOR_MISC = {
     str: {_MASK_ECL: _handle_wikitext_str, _MASK_P: _handle_wikitext_str_in_doc_part},
     "מודגש": {_MASK_P: _handle_bold},
+    tmpln.QUOTED_SIGIL: {_MASK_P: _handle_quoted_sigil},
     tmpln.FONT_COLOR: {_MASK_P: _handle_font_color},
     "מ:קישור בהערה": {_MASK_P: _handle_anchor_with_href_external},
     "מ:קישור פנימי בהערה": {_MASK_P: _handle_anchor_with_href_internal},

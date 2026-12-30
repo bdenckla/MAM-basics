@@ -50,6 +50,8 @@ _ARGUMENT_WITH_TEXT = {
     "גלגל-2": 1,
     "מודגש": 1,
     tmpln.FONT_COLOR: 2,
+    # A sigil in a quotation.
+    tmpln.QUOTED_SIGIL: 1,
     # A link, whose text is its second argument.
     "מ:קישור בהערה": 2,
     "מ:קישור פנימי בהערה": 2,

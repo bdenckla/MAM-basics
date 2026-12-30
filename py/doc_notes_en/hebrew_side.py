@@ -1,9 +1,9 @@
 """What a doc-part's Hebrew has that its English must have too: its sigla, its pointed words and its
 references to verses.
 
-The Hebrew is Avi Kadish's prose and marks none of these, so this module finds them by their
-spelling, for the checks of checks.py.  It can be wrong about a letter that is only a letter: an
-entry's ``why`` then says so.
+The Hebrew is Avi Kadish's prose and marks none of these but a siglum inside a quotation, so this
+module finds the others by their spelling, for the checks of checks.py.  It can be wrong about a
+letter that is only a letter: an entry's ``why`` then says so.
 """
 
 import re
@@ -164,8 +164,16 @@ def _may_have_no_book(match, text, last_end):
     }
 
 
-def sigla_with_signs(text):
-    """The sigla in some plain Hebrew, each with its signs, in order."""
+def sigla_with_signs(hebrew):
+    """The sigla in a doc-part's Hebrew, each with its signs: first those inside quotations, which
+    MAM marks, and then the others, in order."""
+    quoted = doc_note_english.QUOTED_SIGLUM_RE.findall(hebrew)
+    # A hyphen in the place of each keeps a prefix before it, as in ב{ל}, from passing for a siglum.
+    rest = doc_note_english.QUOTED_SIGLUM_RE.sub("-", hebrew)
+    return [gershayim.true_in(x) for x in quoted] + _sigla_by_spelling(plain(rest))
+
+
+def _sigla_by_spelling(text):
     for match, *_ in reversed(references(text)):
         blank = "\N{REPLACEMENT CHARACTER}" * (match.end() - match.start())
         text = text[: match.start()] + blank + text[match.end() :]

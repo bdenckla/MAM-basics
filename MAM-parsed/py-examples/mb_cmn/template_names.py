@@ -71,6 +71,13 @@ def font_color_css(params):
     return FONT_COLOR_CSS[value]
 
 
+# The sigil of a manuscript or of a printed edition inside a quotation from a scholar's book,
+# such as Yeivin's or Breuer's, in one of MAM's documentation notes: {{מ:כינוי בציטוט|ל}}.  The name
+# says what the letters are and not how they look: Hebrew Wikisource shows them in italics, and
+# each of our editions in its own way (Ben's decisions 96-2 and 96-6, 2026-12-30).
+QUOTED_SIGIL = "מ:כינוי בציטוט"
+
+
 LATIN_SHORTS = {
     "כו״ק": "k1q1-kq",  # 1
     "קו״כ": "k1q1-qk",  # 2
@@ -194,6 +201,7 @@ CURRENT_PLUS_TMPL_NAMES = frozenset(
         "מ:רווח לספר בתהלים בפסוק הראשון",
         "מ:ששש",
         "מודגש",
+        QUOTED_SIGIL,
         "נוסח",
         "סס",
         "ססס",
@@ -308,6 +316,7 @@ CURRENT_PLUS_PARAM_POLICY = {
         frozenset({"ד", "ס"}),
     ),
     "מודגש": (frozenset({"1"}), frozenset({"1"})),
+    QUOTED_SIGIL: (frozenset({"1"}), frozenset({"1"})),
     FONT_COLOR: (frozenset({"1", "2"}), frozenset({"1", "2"})),
     "נוסח": (frozenset({"1", "2"}), frozenset({"1", "2"})),
 }

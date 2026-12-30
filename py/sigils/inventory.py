@@ -23,8 +23,9 @@ _GERESH_OR_GERSHAYIM = "'\"\u2019\u201d\u05f3\u05f4"
 # hyphen of MAM's compounds, and a geresh or gershayim.  The prose pattern counts a single
 # letter, bare or before a question or exclamation mark, only when none of them comes before
 # it, and a bare letter only when none comes after it either: that is, when it stands alone, as
-# a real siglum does.  It thereby misses a siglum quoted between apostrophes, such as ''ל'' at
-# Song of Songs 5:2.
+# a real siglum does.  It thereby misses a siglum between apostrophes, such as ''ל'' in the
+# italics of wikitext.  A siglum inside a quotation from a scholar's book is counted by its own
+# template instead, template_names.QUOTED_SIGIL.
 _IN_WORD_CHARS = (
     r"\w\u0591-\u05bd\u05bf\u05c1\u05c2\u05c4\u05c5\u05c7\u05be\ufb1e\u034f\-"
     + _GERESH_OR_GERSHAYIM
@@ -123,8 +124,12 @@ def build_inventory(mam_parsed_path=None):
                                 "lhs-equals-token",
                             )
                         found_any = True
-                    prose_scan_text = _without_pointed_hebrew(note_text)
-                    for token in _prose_abbreviation_tokens(prose_scan_text):
+                    quoted_sigla, rest = _quoted_sigla_and_the_rest(tmpl)
+                    prose_scan_text = _without_pointed_hebrew(rest)
+                    for token in (
+                        *quoted_sigla,
+                        *_prose_abbreviation_tokens(prose_scan_text),
+                    ):
                         _add_example(
                             prose_examples,
                             token,
@@ -180,12 +185,24 @@ def _note_text(tmpl):
     return _note_node_to_text(arg2)
 
 
-def _note_node_to_text(node):
-    """Render the visible text of a current MAM documentation-note body."""
+def _quoted_sigla_and_the_rest(tmpl):
+    """The sigla that a note marks inside its quotations, and its text with a hyphen in the place of
+    each.  The hyphen keeps a prefix before a siglum, such as ב, from passing for another.
+    """
+    quoted_sigla = []
+    rest = _note_node_to_text(wtp.template_param_val(tmpl, "2"), quoted_sigla)
+    return quoted_sigla, rest
+
+
+def _note_node_to_text(node, quoted_sigla=None):
+    """Render the visible text of a current MAM documentation-note body.
+
+    With a list for quoted_sigla, each siglum that has template_names.QUOTED_SIGIL goes into the
+    list, and a hyphen stands in its place in the text."""
     if isinstance(node, str):
         return node
     if isinstance(node, list):
-        return "".join(_note_node_to_text(item) for item in node)
+        return "".join(_note_node_to_text(item, quoted_sigla) for item in node)
     if not isinstance(node, dict) or not wtp.is_template(node):
         raise TypeError(f"unclassified MAM note-body node: {type(node).__name__}")
 
@@ -200,12 +217,18 @@ def _note_node_to_text(node):
         "מ:אות תלויה",
         template_names.SLH_WORD,
     }:
-        return _note_node_to_text(wtp.template_param_val(node, "1"))
+        return _note_node_to_text(wtp.template_param_val(node, "1"), quoted_sigla)
     if name in {"מ:קישור בהערה", "מ:קישור פנימי בהערה"}:
-        return _note_node_to_text(wtp.template_param_val(node, "2"))
+        return _note_node_to_text(wtp.template_param_val(node, "2"), quoted_sigla)
     if name == template_names.FONT_COLOR:
         # Parameter 1 names the color; parameter 2 is the note's colored text.
-        return _note_node_to_text(wtp.template_param_val(node, "2"))
+        return _note_node_to_text(wtp.template_param_val(node, "2"), quoted_sigla)
+    if name == template_names.QUOTED_SIGIL:
+        siglum = _note_node_to_text(wtp.template_param_val(node, "1"))
+        if quoted_sigla is None:
+            return siglum
+        quoted_sigla.append(siglum)
+        return "-"
     if name in {"מ:לגרמיה-2", "מ:פסק"}:
         return hpu.PASOLEG
     raise ValueError(f"unclassified MAM note-body template: {name!r}")

@@ -79,6 +79,9 @@ _TOKEN_RE = re.compile(
     + ")"
 )
 _SIGLUM_RE = re.compile(r"(?P<siglum>[^?!]*)(?P<signs>[?!]*)")
+# The construct of a siglum in a doc-part's Hebrew, which has it only for one inside a quotation,
+# the only kind that MAM marks: template_names.QUOTED_SIGIL.
+QUOTED_SIGLUM_RE = re.compile(r"\{([^{}:]+)\}")
 _HEBREW_RE = re.compile("[\u0590-\u05ff\ufb1d-\ufb4f]")
 # The signs, each with its hover.
 SIGNS = {
@@ -173,9 +176,11 @@ def without_additions(text):
 
 
 def without_constructs(hebrew):
-    """The Hebrew of a doc-part as plain text, without its links, its bold and the letters it
-    sets apart.  A doc-part's Hebrew has no other construct."""
+    """The Hebrew of a doc-part as plain text, without its links, its bold, the letters it sets
+    apart and the braces of a siglum in a quotation.  A doc-part's Hebrew has no other construct.
+    """
     hebrew = _SET_APART_RE.sub(r"\2", hebrew)
+    hebrew = QUOTED_SIGLUM_RE.sub(r"\1", hebrew)
     return _BOLD_RE.sub(r"\g<text>", _LINK_RE.sub(r"\g<label>", hebrew))
 
 

@@ -28,6 +28,7 @@ _MARKUP = {
     "mam-letter-small": "{{small:{}}}",
     "mam-font-color-gray": "{{gray:{}}}",
     "mam-bold": "'''{}'''",
+    "mam-quoted-sigil": "{{{}}}",
 }
 
 

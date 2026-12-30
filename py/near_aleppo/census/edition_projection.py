@@ -71,6 +71,8 @@ _EDITION_KEYS = {
     # A note's colored text: parameter 1 names the color and parameter 2 is note
     # prose, so neither belongs to the Scripture stream.
     "צבע גופן": (),
+    # The sigil of a quotation in a note, which is note prose too.
+    "מ:כינוי בציטוט": (),
     "ר0": (),
     "ר1": (),
     "ר2": (),
@@ -139,6 +141,7 @@ _EDITION_KEYSETS = {
     "מ:אות תלויה": _keysets(("1",)),
     "מודגש": _keysets(("1",)),
     "צבע גופן": _keysets(("1", "2")),  # Isaiah 26:20's note, from 2026-12-14
+    "מ:כינוי בציטוט": _keysets(("1",)),  # declared before its first use, 2026-12-30
     "ר0": _keysets(()),
     "ר1": _keysets(()),
     "ר2": _keysets(()),

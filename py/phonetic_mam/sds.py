@@ -287,6 +287,8 @@ _PASEQ = "מ:פסק"
 # A note's colored text, {{צבע גופן|<color>|<text>}}: like the note links, it is
 # copied unchanged, since a note is never Scripture text.
 _FONT_COLOR = "צבע גופן"
+# The sigil of a quotation in a note, {{מ:כינוי בציטוט|<sigil>}}, is copied unchanged too.
+_QUOTED_SIGIL = "מ:כינוי בציטוט"
 _LETTER_TEMPLATES = ("מ:אות-ג", "מ:אות-ק", "מ:אות תלויה")
 _PARASHAH_LAYOUT = (
     "מ:אין פרשה בתחילת פרק",
@@ -319,6 +321,7 @@ _SOURCE_COPIES = (
     "מ:קישור בהערה",
     "מ:קישור פנימי בהערה",
     _FONT_COLOR,
+    _QUOTED_SIGIL,
     "ש",
     _LEGARMEH,
 )
@@ -368,6 +371,7 @@ _SOURCE_REQUIRED_PARAMS = {
             "מ:ספר חדש",
             "מ:רווח בתרי עשר בפסוק הראשון",
             "מ:רווח לספר בתהלים בפסוק הראשון",
+            _QUOTED_SIGIL,
         ),
         ("1",),
     ),

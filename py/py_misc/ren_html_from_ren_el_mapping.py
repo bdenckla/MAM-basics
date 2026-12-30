@@ -46,6 +46,9 @@ _HT_SPANS_FOR_MAM_WITH_DOC = [
     #
     "mam-implicit-maqaf",
     "mam-good-ending",
+    #
+    # The sigil of a quotation in a doc-note: template_names.QUOTED_SIGIL.
+    "mam-quoted-sigil",
 ]
 _HT_BRS_FOR_MAM_WITH_DOC = [
     "mam-br-before-good-ending",
