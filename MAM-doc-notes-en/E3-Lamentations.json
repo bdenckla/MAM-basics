@@ -76,7 +76,7 @@
         {"cv": "4:15", "he": "=ק-מ ומסורות-א,ל וטברניות ובדפוסים (כתיב חסר יו״ד)", "en": "MAM has the same as {ק-מ}, the Masorah of {א} and of {ל}, Tiberian Masoretic notes and the printed tradition (defective spelling, without a {h:י})"},
         {"cv": "4:15", "he": "ל,ש1=יוֹסִ֖יפוּ (כתיב מלא יו״ד)", "en": "{ל}, {ש1} have יוֹסִ֖יפוּ (full spelling, with a {h:י})"},
         {"cv": "4:16", "he": "ל-כתיב!=זְקֵנִ֖ים (חסרות שלושת הנקודות של שורוק לפני האות זי״ן)", "en": "{ל-כתיב!} has זְקֵנִ֖ים (the three dots of a $shuruq {{added|that is, a $qubuts}} before the letter {h:ז} are missing)"},
-        {"cv": "4:16", "he": "ש1=כתיב,ק-מ-כתיב=< ֻזְקֵנִ֖ים>", "en": "{{corrected|{ש1-כתיב}|ש1=כתיב|The Hebrew has an equals sign instead of the hyphen.}}, {ק-מ-כתיב} have < ֻזְקֵנִ֖ים>"},
+        {"cv": "4:16", "he": "ש1-כתיב,ק-מ-כתיב=< ֻזְקֵנִ֖ים>", "en": "{ש1-כתיב}, {ק-מ-כתיב} have < ֻזְקֵנִ֖ים>"},
         {"cv": "4:18", "he": "=ש1,ק-מ ובדפוסים וקורן (כתיב חסר יו״ד אחרי האות צד״י)", "en": "MAM has the same as {ש1}, {ק-מ}, the printed tradition and Koren (defective spelling, without a {h:י} after the letter {h:צ})"},
         {"cv": "4:18", "he": "ל=קִצֵּ֛ינוּ (כתיב מלא יו״ד אחרי האות צד״י)", "en": "{ל} has קִצֵּ֛ינוּ (full spelling, with a {h:י} after the letter {h:צ})"},
         {"cv": "4:18", "he": "ל=קִצֵּֽינוּ (כתיב מלא יו״ד אחרי האות צד״י)", "en": "{ל} has קִצֵּֽינוּ (full spelling, with a {h:י} after the letter {h:צ})"},

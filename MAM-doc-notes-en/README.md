@@ -391,6 +391,8 @@ order.
 | `מ״ג דפוס ונציה` | the Venice printing of {מ״ג}. `מ״ג-ונציה` is the siglum |
 | `מ״ג ורשה`, `מ״ג נטר` | the Warsaw printing of {any:מ״ג}, the Netter printing of {any:מ״ג} |
 | `ליסר`, `בער`, `לטריס`, `היידנהיים`, `גינצבורג` | Leeser, Baer, Letteris, Heidenheim, Ginsburg |
+| `דפוס היידנהיים` / `דפוס לטריס` | the Heidenheim edition / the Letteris edition |
+| `כתבי־יד מאת שמואל בן יעקב` | manuscripts by Samuel ben Jacob |
 | `חלק מהדפוסים` / `רוב הדפוסים` / `דפוסים רבים` / `יש דפוסים=` | part of the printed tradition / most of the printed tradition / much of the printed tradition / some of the printed tradition has |
 | `תיגאן בכתב־יד` / `תאג' חבשוש` / `תאג' דפוס ראשון` | the manuscript $tijan / the Ḥabshush $taj / the first printed $taj |
 | `חלק הדקדוק` | the grammatical part (of the first printed $taj) |
