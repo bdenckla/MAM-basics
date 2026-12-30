@@ -73,6 +73,13 @@ So the instruction of 2026-11-18 stands, in the `hebrew-prose` skill's `referenc
   hover.
 - On paper and Kindle, the printed list covers the sigla too.
 
+**A siglum in a quotation looks like any other siglum.** Yeivin's and Breuer's books set their sigla in a
+type of their own. At Daniel 3:5 the English had most of Breuer's in bold, as the Hebrew did, until 2026-12-30.
+That day, question 96-6 on a decision page asked how our two Hebrew editions should show the sigla of such
+quotations, and said that the English needs nothing like it: a siglum there stands out already, as Hebrew
+letters among English words, and shows its source's name on hover. Ben's answer, “96-6B”, was a monospaced
+font for MAM-with-doc and the near-Aleppo edition, so the bold left the English.
+
 ## Words stand between a siglum and its Hebrew
 
 In the Hebrew, a siglum and the word that it has often have only a sign between them, as in `ל=X`. In an
