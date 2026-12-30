@@ -10,9 +10,12 @@ MAM-basics commit `b4e8eebdb`, which has the copy of Wikisource of 2026-12-21.
 Two pages, private to Ben, show the doc-parts in question whole, in Hebrew and in English: the results,
 https://claude.ai/artifact/BQqi7HRrLdnpNmjDfiRmEU, and the decisions,
 https://claude.ai/artifact/GZQbVRuc9151wtXrCYMPvj. On 2026-12-29 Ben answered the first two decisions, “93-1A
-93-2B”: both types stay, the pairs that break the pattern are to be corrected, and no issue is filed. The
-corrections are ready for Ben's bot, and the third decision, 93-3, asks Ben to approve them. Nothing has been
-changed on Wikisource yet. Two records of the same day are on the quotation marks:
+93-2B”: both types stay, the pairs that break the pattern are to be corrected, and no issue is filed. The third
+decision, 93-3, asked whether Ben's bot may make the corrections, and Ben answered “93-3A”, which is yes. The
+bot made them that night, in 16 chapters. [ws_bot_edit_history.md](../py/ws/ws_bot_edit_history.md) has the run,
+under “2026-12-29 — Square and round brackets in the doc-notes”. The copy of the chapters in this repository,
+and the editions, still have the old brackets until the next refresh from Wikisource. Nobody has asked Avi
+Kadish about the corrections. Two records of the same day are on the quotation marks:
 [angle-brackets-in-doc-notes.md](angle-brackets-in-doc-notes.md) and
 [quotation-marks-in-doc-notes.md](quotation-marks-in-doc-notes.md).
 
@@ -23,7 +26,8 @@ changed on Wikisource yet. Two records of the same day are on the quotation mark
    and square ones at Genesis 46:9.
 2. **Where each type stands is nearly consistent.** Square brackets stand right after a siglum, inside round
    brackets, inside a quotation and inside a pointed word. Round brackets stand in MAM's own sentences, and in a
-   siglum such as א(ס). Of the 5,537 pairs, 26 break that pattern, in 19 doc-parts.
+   siglum such as א(ס). Of the 5,537 pairs, 26 broke that pattern, in 19 doc-parts, until the bot corrected
+   them.
 3. **The pattern is inferred from the counts.** No place was found where MAM explains the brackets of its
    doc-notes. Whether Avi Kadish means the pattern is not known, but Avi's newest brackets follow it (“When the
    square brackets came in”, below).
@@ -46,7 +50,7 @@ changed on Wikisource yet. Two records of the same day are on the quotation mark
 
 </div>
 
-The numbers in bold are the pairs that break the pattern. Each of the 159 square pairs was read in its whole
+The numbers in bold are the pairs that broke the pattern. Each of the 159 square pairs was read in its whole
 doc-part. The round pairs were sorted by rule, and those that stand where square brackets are usual were read.
 Some pairs could be sorted either way, and all of the sorting is Claude's judgment.
 
@@ -70,9 +74,9 @@ Three findings go with it:
    For example, `ימנית`, “on the right”, has round brackets at Deuteronomy 1:33, in a sentence, and square ones
    at Exodus 15:23, where it stands inside round ones.
 
-## The 26 pairs that break the pattern
+## The 26 pairs that broke the pattern
 
-By the rule, these 15 pairs would change from round to square:
+By the rule, the bot changed these 15 pairs from round to square. The table has them as they were:
 
 <div align="center">
 
@@ -94,7 +98,7 @@ By the rule, these 15 pairs would change from round to square:
 
 </div>
 
-And these 11, which stand in MAM's own sentences, would change from square to round:
+And it changed these 11, which stand in MAM's own sentences, from square to round:
 
 <div align="center">
 
@@ -114,15 +118,19 @@ And these 11, which stand in MAM's own sentences, would change from square to ro
    stands in a sentence of MAM's, and it is counted so.
 2. About a dozen round pairs in Genesis, such as the first one at Genesis 5:3, are about the last source of a
    list and stand after a space. Their words make that plain, and the rule leaves them as they are.
-3. One slip is not among the 26. At Numbers 18:25, the note on the seder opens a round bracket before `להלן`,
-   “below”, and never closes it. It is to be corrected with them.
+3. One slip is not among the 26. At Numbers 18:25, the note on the seder opened a round bracket before `להלן`,
+   “below”, and never closed it. The bot has added the missing one.
 4. The first version of this record had 27 pairs. The one at Micah 2:12, `(ישעיהו ה,יז)`, was a mistake of
    Claude's. It stands in a quotation from Radak's *Sefer ha-Shorashim*, and the edition of Berlin 1847 has that
    reference in round brackets too, on page 68. So the brackets are the quoted book's, and they stay.
 5. At Jeremiah 11:10, MAM quotes Minḥat Shai, whose text at Sefaria has no reference there. So the reference is
-   taken for MAM's addition. At Nehemiah 7:67, the remark inside the quotation speaks of Kimḥi in the third
-   person, as other doc-notes do, and it is taken for an addition of MAM's too. The article by Yosef Ofer from
-   which MAM has Kimḥi's notes was not consulted.
+   MAM's addition. At Nehemiah 7:67, MAM quotes a note about the Aleppo Codex, on a verse that some Bibles add
+   after 7:67. The note stands in the margin of the Bible in which Yehoshua Kimḥi recorded what the codex has.
+   It is a question by the Bible's owner, R. Shalom Shachna Yellin, and Kimḥi's answer, `כן לא נכתב הפסק`, “Yes,
+   the verse is not written”. The remark after it in MAM's quotation says that Kimḥi also deleted the verse's
+   first word and put the verse in round brackets. It is not in the note. It describes the page, where the word
+   is struck out and a round bracket closes the verse. Yosef Ofer's article gives the same note, also without
+   the remark. So the remark is MAM's addition too.
 6. At Job 5:27, `בניה` is Benaya, the scribe who wrote ב1. At Leviticus 3:17 and 18:20, a remark on a “second
    hand”, `יד שניה`, stands right after a siglum in square brackets.
 
@@ -130,9 +138,9 @@ Three choices were put to Ben: to correct these pairs, which Ben chose, to corre
 types as most printed books do. The third choice would keep square brackets only inside round ones, inside a
 quotation and inside a pointed word. It would change 85 pairs in 65 verses.
 
-On 2026-12-29 the chapters that had changed since the copy were downloaded into a scratch copy. The same 26
-pairs break the pattern there, and no others do. The corrections are 20 replacements in 16 chapters, with the
-slip at Numbers 18:25.
+On 2026-12-29, before the bot's run, the chapters that had changed since the copy were downloaded into a scratch
+copy. The same 26 pairs broke the pattern there, and no others did. The corrections were 20 replacements in 16
+chapters, with the slip at Numbers 18:25.
 
 ## When the square brackets came in
 
@@ -149,7 +157,8 @@ Avi's newest brackets follow the pattern. By 2026-12-28, for #423, Avi typed thr
 `ש[רפה]` at Numbers 21:4, `ש[תיקון]` at Deuteronomy 28:49 and `ב1[תיקון?]` at Daniel 4:24. For #428, Avi added a
 missing letter to a quotation, `כ"[ף]` at Deuteronomy 2:10. All four have square brackets. On the other side,
 Avi edited two of the doc-parts in the tables above, at Genesis 41:50 on 2026-12-25 and at 1 Samuel 14:49 on
-2026-12-27, and approved a change to a third, at Leviticus 20:27. Their brackets stayed as they were.
+2026-12-27, and approved a change to a third, at Leviticus 20:27. Their brackets stayed as they were until the
+bot's run.
 
 ## The other types of bracket
 
@@ -193,20 +202,23 @@ too, so they follow the pattern.
 
 ## What depends on the type of a bracket
 
-When a bracket in a doc-note changes its type on Wikisource, these need a look after the next download:
+When a bracket in a doc-note changes its type on Wikisource, these need a look after the next download. For the
+corrections of 2026-12-29, [waiting-on-wikisource-refresh.md](waiting-on-wikisource-refresh.md) says what that
+refresh has to do.
 
 1. The English in `MAM-doc-notes-en/`. Its check, `py/main_doc_notes_en.py check`, wants as many square brackets
    in the English as in the Hebrew.
 2. The key of the English edition, in `py/doc_notes_en/edition.py`. It gives [after correction] as an example of
    square brackets that the Hebrew has too.
 3. `_is_a_siglum`, in `py/doc_notes_en/hebrew_side.py`. It takes ג for a siglum only before an equals sign or a
-   round bracket, which is for Psalms 18:46, one of the 26 pairs. When the corrections were tried in a scratch
-   copy, this was the one problem that the check found, so the function has to take a square bracket too.
+   round bracket, which is for Psalms 18:46, where the round bracket is now a square one. When the corrections
+   were tried in a scratch copy, this was the one problem that the check found, so the function has to take a
+   square bracket too.
 4. The siglum `א[לאחר תיקון]`, from Judges 7:13, which two of near-Aleppo's modules name:
    `py/near_aleppo/phase3_policies.py` and `py/near_aleppo/census/nusach_aleppo_readings.py`. It is not one of
    the 26 pairs.
-5. Near-Aleppo's ledger of reviewed notes, `in/near-aleppo/doc-note-review.json`. It quotes three of the 19
-   doc-parts, at 1 Samuel 14:49, Jeremiah 11:10 and Daniel 7:4.
+5. Near-Aleppo's ledger of reviewed notes, `in/near-aleppo/doc-note-review.json`. It quotes four of the 19
+   doc-parts, at 1 Samuel 14:49, Jeremiah 11:10, Daniel 3:5 and Daniel 7:4.
 
 ## Sources
 
@@ -218,8 +230,14 @@ When a bracket in a doc-note changes its type on Wikisource, these need a look a
 4. **Radak's *Sefer ha-Shorashim*,** Berlin 1847, page 68, right column, lines 1 and 2, seen in the scan at
    https://archive.org/details/sefer-ha-shorashim-berlin-1847-images (its image n75).
 5. **Minḥat Shai:** Sefaria's text, in its public export.
-6. **The change log:** `in/mam-go-changes-tab/changes.csv`, the rows of 22 to 28 August 2023.
-7. **The older copies:** `in/mam-go-2021-12-07/` and `in/mam-go-2023-04-06/` in Ben's private repository
+6. **Kimḥi's note at Nehemiah 7:67:** Yellin's Bible, London 1837, seen in the scan at
+   https://archive.org/details/YellinTanakh (its image n456); and Yosef Ofer, “The Aleppo Codex and the Bible of
+   R. Shalom Shachna Yelin” (in Hebrew), in the jubilee volume for Mordechai Breuer, Jerusalem 1992, pages 295
+   to 353, here page 347, read in the Internet Archive's copy:
+   https://web.archive.org/web/20241219080728/http://yosefofer.com/papers/Jubilee%20Rabbi%20Mordechai%20Breuer.pdf
+   (its page 54).
+7. **The change log:** `in/mam-go-changes-tab/changes.csv`, the rows of 22 to 28 August 2023.
+8. **The older copies:** `in/mam-go-2021-12-07/` and `in/mam-go-2023-04-06/` in Ben's private repository
    `trope`, and `MAM-parsed/historical/` here.
 
 No earlier issue of Ben's was found on square against round brackets in the doc-notes. The nearest are #287,
@@ -227,8 +245,7 @@ above, and two on the biblical text: trope#406 (private tracker), on the bracket
 trope#444 (private tracker), on those of the aliyot's labels. All three are closed.
 
 **Not consulted:** the page histories on Wikisource, which may show who typed which bracket and when. The site's
-robots.txt bars programs from them. Nor was the article by Yosef Ofer, which daat.ac.il did not let a program
-open.
+robots.txt bars programs from them.
 
 ## The pairs, by place
 

@@ -81,6 +81,33 @@ does not read this list.
 - **Approval:** none is needed. Ben approved both corrections on 2026-12-29, in decision 96-1.
 - **Added:** 2026-12-29, by Claude session 96, which ran the bot.
 
+### Brackets changed in 19 doc-parts: their English, and four of near-Aleppo's reviews
+
+- **Pages:** the accents pages of 15 chapters: Genesis 2, 7, 41 and 45; Leviticus 20; Numbers 32;
+  1 Samuel 14; Jeremiah 11; Psalms 18; Job 5; Song of Songs 3; Esther 9; Daniel 3 and 7; and Nehemiah 7.
+  `in/mam-ws-revisions.json` records their revisions, and `in/mam-ws/` holds their texts.
+- **Waits for:** revisions 3111520 to 3111534, which Ben's bot saved on 2026-12-29, one for each of these
+  chapters. `py/ws/ws_bot_edit_history.md` has them in a table, with the revisions before them, under
+  “2026-12-29 — Square and round brackets in the doc-notes”.
+- **What the revisions do:** they change 26 pairs of brackets, 15 from round to square and 11 from square
+  to round. `doc/square-and-round-brackets-in-doc-notes.md` has each pair.
+- **Work:**
+  1. In `py/doc_notes_en/hebrew_side.py`, `_is_a_siglum` takes ג for a siglum only before `=` or `(`. Add
+     `[`, because the second doc-part of Psalms 18:46 now begins `ג[לאחר תיקון]=`. The comment above
+     `_NUMBER_NOT_SIGLUM` quotes it with round brackets, so change that too. Without this,
+     `py/main_doc_notes_en.py check` finds a problem at that verse.
+  2. The `mam-wikisource-refresh` skill, "Revise the doc-notes' English before the mega", finds the 19
+     doc-parts, since their Hebrew has changed. Change the same brackets in the English, which is all that
+     17 of them need. At Genesis 41:50 and 1 Samuel 14:49, Avi Kadish has changed words of the Hebrew
+     too, on 2026-12-25 and 2026-12-27.
+  3. The mega's step `near-aleppo-build` sets near-Aleppo's reviews of 1 Samuel 14:49, Jeremiah 11:10,
+     Daniel 3:5 and Daniel 7:4 back to pending, and stops. No review depends on a bracket, so carry the
+     four across, as the skill's `references/dependent-refresh.md` says under "Checks that a text change
+     can trip". In a rehearsal on a scratch copy of the data, on 2026-12-29, the build passed once the
+     four had the new brackets.
+- **Approval:** none is needed. Ben approved the corrections on 2026-12-29, in decision 93-3.
+- **Added:** 2026-12-29, by Claude session 93, which ran the bot.
+
 ### The audit of the Introduction: record two cases that #423 settled
 
 - **Pages:** במדבר י/טעמים and דברים א/טעמים, the accents pages of Numbers 10 and Deuteronomy 1, page

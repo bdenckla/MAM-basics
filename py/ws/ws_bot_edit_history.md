@@ -2677,6 +2677,62 @@ infrastructure has changed enough to make them misleading examples:
 | Jeremiah 31 | [3092656 → 3111508](https://he.wikisource.org/w/index.php?title=%D7%99%D7%A8%D7%9E%D7%99%D7%94%D7%95%20%D7%9C%D7%90%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111508&oldid=3092656) | 31:34, the only doc-part | `'" (ל"ב כ"ה)` | `" (ל"ב כ"ה)` |
 | Chapter 3 of the introduction | [3111504 → 3111509](https://he.wikisource.org/w/index.php?title=%D7%95%D7%99%D7%A7%D7%99%D7%98%D7%A7%D7%A1%D7%98%3A%D7%9E%D7%91%D7%95%D7%90%20%D7%9C%D7%9E%D7%A7%D7%A8%D7%90%20%D7%A2%D7%9C%20%D7%A4%D7%99%20%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94%2F%D7%A4%D7%A8%D7%A7%20%D7%92&diff=3111509&oldid=3111504) | a footnote on the aliyah portions | `"ואתחנן"'` | `"ואתחנן"` |
 
+## 2026-12-29 — Square and round brackets in the doc-notes: 26 pairs that broke the pattern, and one left open
+
+- **Purpose:** Give 26 pairs of brackets, in 19 doc-parts, the type that the doc-notes almost always have in such a
+  place. Square brackets stand right after a siglum around a remark on that source, inside round brackets, and inside
+  a quotation around what MAM adds. Round brackets stand in MAM's own sentences. So 15 pairs became square, and 11
+  became round. A second run closed a round bracket that was left open, in the note on the seder at Numbers 18:25. The
+  table below has the chapters. `doc/square-and-round-brackets-in-doc-notes.md` has each pair, and the findings.
+- **Checked first:** the live chapters of 2026-12-29 had the same 26 pairs that break the pattern as the mirror, and no
+  others. The record says why the brackets at Jeremiah 11:10 and Nehemiah 7:67 hold MAM's words, and not those of the
+  books that MAM quotes there.
+- **Authorization:** on 2026-12-29 Ben had two questions before him on a decision page,
+  https://claude.ai/artifact/GZQbVRuc9151wtXrCYMPvj, and answered “93-1A 93-2B”: both types of bracket stay, the pairs
+  that break the pattern are corrected, and no issue is filed. The page then had all of the corrections, 20 of them,
+  each doc-part whole in Hebrew and in English, with the two edit summaries. Decision 93-3 asked whether his bot may
+  make them, and the page recommended it. He answered “93-3A”. A Claude Code session wrote the edit files and ran them
+  that night. Nobody has asked Avi Kadish about the corrections.
+- **Safety rule:** each `old` occurs exactly once in its live page. The live chapters were downloaded into a scratch
+  copy of the repository just before the runs. Each `--no-save` dry run listed exactly the chapters of its selector.
+  Every page equalled the live one with its corrections applied, code point for code point: one bracket in place of
+  another at 52 places, in 19 lines, and one bracket added at Numbers 18:25. So did every page of the saving runs, and
+  every live page, downloaded again after the saves. No other `main_ws_bot.py` process was running on the machine.
+- **The chapters' mirror:** the runs had `--no-post-download`, since a refresh was not part of the task. So
+  `in/mam-ws/` and what is made from it keep the old brackets until the next refresh.
+  `doc/waiting-on-wikisource-refresh.md` says what the English then needs.
+- **Near-Aleppo:** the records of 1 Samuel 14:49, Jeremiah 11:10, Daniel 3:5 and Daniel 7:4 in
+  `in/near-aleppo/doc-note-review.json` quote their doc-parts with the old brackets, for that refresh to carry along.
+- **Left as it is:** `doc/intro-doc-audit/`, a record pinned to its source commit, which quotes some of these doc-parts
+  as they were.
+- **One-shot:** confirmed 2026-12-29, immediately after the saves: a `--no-save` re-run of each raised
+  "Expected 1 occurrence".
+- **Edit level:** Raw page text string replacement, chapter-targeted.
+- **Runs:** the saves were at 11:48 PM to 11:50 PM New York time. The edit files are in `in/mam-ws-bot-edits/`:
+  `doc-note-bracket-types.json` and `note-numbers-18-25-round-bracket.json`, each with its `.chapters.json` selector.
+  The run artifacts are in the clone `GitRepos/MAM-basics`. Under `.novc/mam-ws-bot-real-runs/`, the saving runs are
+  `20261229-234759-182102-0500` and `20261229-235032-898146-0500`, and the dry runs `20261229-234722-073680-0500` and
+  `20261229-234718-022898-0500`. The one-shot re-runs raised before they wrote any.
+
+| Chapter | Revision | Where, and what changed |
+|---|---|---|
+| Genesis 2 | [3111204 → 3111520](https://he.wikisource.org/w/index.php?title=%D7%91%D7%A8%D7%90%D7%A9%D7%99%D7%AA%20%D7%91%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111520&oldid=3111204) | 2:8, doc-part 1: 1 pair to square |
+| Genesis 7 | [3111247 → 3111521](https://he.wikisource.org/w/index.php?title=%D7%91%D7%A8%D7%90%D7%A9%D7%99%D7%AA%20%D7%96%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111521&oldid=3111247) | 7:11, doc-part 1: 1 pair to square |
+| Genesis 41 | [3111209 → 3111522](https://he.wikisource.org/w/index.php?title=%D7%91%D7%A8%D7%90%D7%A9%D7%99%D7%AA%20%D7%9E%D7%90%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111522&oldid=3111209) | 41:35, doc-part 1: 1 pair to square; 41:50, doc-part 1: 1 pair to square |
+| Genesis 45 | [2987632 → 3111523](https://he.wikisource.org/w/index.php?title=%D7%91%D7%A8%D7%90%D7%A9%D7%99%D7%AA%20%D7%9E%D7%94%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111523&oldid=2987632) | 45:15, doc-part 1: 1 pair to square |
+| Leviticus 20 | [3111222 → 3111524](https://he.wikisource.org/w/index.php?title=%D7%95%D7%99%D7%A7%D7%A8%D7%90%20%D7%9B%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111524&oldid=3111222) | 20:27, doc-part 1: 1 pair to round |
+| Numbers 18 | [2987721 → 3111535](https://he.wikisource.org/w/index.php?title=%D7%91%D7%9E%D7%93%D7%91%D7%A8%20%D7%99%D7%97%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111535&oldid=2987721) | 18:25, the note on the seder: a closing round bracket added |
+| Numbers 32 | [3111001 → 3111525](https://he.wikisource.org/w/index.php?title=%D7%91%D7%9E%D7%93%D7%91%D7%A8%20%D7%9C%D7%91%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111525&oldid=3111001) | 32:16, doc-part 2: 1 pair to square |
+| 1 Samuel 14 | [3110881 → 3111526](https://he.wikisource.org/w/index.php?title=%D7%A9%D7%9E%D7%95%D7%90%D7%9C%20%D7%90%20%D7%99%D7%93%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111526&oldid=3110881) | 14:49, doc-part 1: 1 pair to round |
+| Jeremiah 11 | [3102676 → 3111527](https://he.wikisource.org/w/index.php?title=%D7%99%D7%A8%D7%9E%D7%99%D7%94%D7%95%20%D7%99%D7%90%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111527&oldid=3102676) | 11:10, doc-part 3: 1 pair to square |
+| Psalms 18 | [3108307 → 3111528](https://he.wikisource.org/w/index.php?title=%D7%AA%D7%94%D7%9C%D7%99%D7%9D%20%D7%99%D7%97%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111528&oldid=3108307) | 18:46, doc-part 2: 1 pair to square |
+| Job 5 | [3008044 → 3111529](https://he.wikisource.org/w/index.php?title=%D7%90%D7%99%D7%95%D7%91%20%D7%94%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111529&oldid=3008044) | 5:27, doc-part 2: 1 pair to square |
+| Song of Songs 3 | [2988378 → 3111530](https://he.wikisource.org/w/index.php?title=%D7%A9%D7%99%D7%A8%20%D7%94%D7%A9%D7%99%D7%A8%D7%99%D7%9D%20%D7%92%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111530&oldid=2988378) | 3:11, doc-part 2: 1 pair to square |
+| Esther 9 | [3008248 → 3111531](https://he.wikisource.org/w/index.php?title=%D7%90%D7%A1%D7%AA%D7%A8%20%D7%98%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111531&oldid=3008248) | 9:9, doc-part 2: 6 pairs to round; 9:16, doc-part 2: 1 pair to round |
+| Daniel 3 | [3111503 → 3111532](https://he.wikisource.org/w/index.php?title=%D7%93%D7%A0%D7%99%D7%90%D7%9C%20%D7%92%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111532&oldid=3111503) | 3:5, doc-part 1: 1 pair to round; 3:25, doc-part 1: 1 pair to square |
+| Daniel 7 | [3111166 → 3111533](https://he.wikisource.org/w/index.php?title=%D7%93%D7%A0%D7%99%D7%90%D7%9C%20%D7%96%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111533&oldid=3111166) | 7:4, doc-part 1: 3 pairs to square; 7:9, doc-part 1: 1 pair to round |
+| Nehemiah 7 | [2988441 → 3111534](https://he.wikisource.org/w/index.php?title=%D7%A0%D7%97%D7%9E%D7%99%D7%94%20%D7%96%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111534&oldid=2988441) | 7:67, doc-part 1: 1 pair to square |
+
 ## How to look up the original code
 
 All old versions live in the predecessor repo, `bdenckla/trope`. No forest keeps a clone of it

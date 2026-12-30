@@ -1,0 +1,142 @@
+{
+  "summary": "Brackets in doc-notes: square ones for a remark right after a siglum, inside round brackets or inside a quotation, and round ones elsewhere, as almost everywhere already; see https://github.com/bdenckla/MAM-basics/blob/main/doc/square-and-round-brackets-in-doc-notes.md",
+  "edit-kind": "explicit-replacement",
+  "edits": {
+    "Genesis": [
+      {
+        "ch": "ב",
+        "old": "=ל(לגבי הטעמים),ל1,ש2 (\"גן\"",
+        "new": "=ל[לגבי הטעמים],ל1,ש2 (\"גן\"",
+        "comment": "Genesis 2:8: correction 1; doc-part 1 of the doc-note"
+      },
+      {
+        "ch": "ז",
+        "old": "=א(ק,ר),ל,ו,ל9,פטרבורג-EVR-II-B-8,ש2(נגד הרמ\"ה!)",
+        "new": "=א(ק,ר),ל,ו,ל9,פטרבורג-EVR-II-B-8,ש2[נגד הרמ\"ה!]",
+        "comment": "Genesis 7:11: correction 2; doc-part 1 of the doc-note"
+      },
+      {
+        "ch": "מא",
+        "old": "=ל1,ב,ש,ש1(ההתחלה חסרה אבל מלא וי\"ו בסוף),ק3,ו,ה,ש2",
+        "new": "=ל1,ב,ש,ש1[ההתחלה חסרה אבל מלא וי\"ו בסוף],ק3,ו,ה,ש2",
+        "comment": "Genesis 41:35: correction 3; doc-part 1 of the doc-note"
+      },
+      {
+        "ch": "מא",
+        "old": "=א(ס),ל,ב,ש1,ק3(לאחר תיקון),ו,ש2",
+        "new": "=א(ס),ל,ב,ש1,ק3[לאחר תיקון],ו,ש2",
+        "comment": "Genesis 41:50: correction 4; doc-part 1 of the doc-note"
+      },
+      {
+        "ch": "מה",
+        "old": "=ל1,ב,ש,ש1,ק3(לאחר תיקון),ו",
+        "new": "=ל1,ב,ש,ש1,ק3[לאחר תיקון],ו",
+        "comment": "Genesis 45:15: correction 5; doc-part 1 of the doc-note"
+      }
+    ],
+    "Levit": [
+      {
+        "ch": "כ",
+        "old": "והמקליד [החל מגירסה 4.14],",
+        "new": "והמקליד (החל מגירסה 4.14),",
+        "comment": "Leviticus 20:27: correction 14; doc-part 1 of the doc-note"
+      }
+    ],
+    "Numbers": [
+      {
+        "ch": "לב",
+        "old": "(טעם המונח בוי\"ו (!), טעות",
+        "new": "(טעם המונח בוי\"ו [!], טעות",
+        "comment": "Numbers 32:16: correction 9; doc-part 2 of the doc-note"
+      }
+    ],
+    "1Samuel": [
+      {
+        "ch": "יד",
+        "old": "המקומות: שמ\"א יד,מט [כאן]; שמ\"א",
+        "new": "המקומות: שמ\"א יד,מט (כאן); שמ\"א",
+        "comment": "1 Samuel 14:49: correction 15; doc-part 1 of the doc-note"
+      }
+    ],
+    "Jeremiah": [
+      {
+        "ch": "יא",
+        "old": "בפרשת בהעלתך (במדבר יא,ח).\"",
+        "new": "בפרשת בהעלתך [במדבר יא,ח].\"",
+        "comment": "Jeremiah 11:10: correction 12; doc-part 3 of the doc-note"
+      }
+    ],
+    "Psalms": [
+      {
+        "ch": "יח",
+        "old": "ג(לאחר תיקון)=מִמִּסְגְּרֽוֹתֵיהֶֽם",
+        "new": "ג[לאחר תיקון]=מִמִּסְגְּרֽוֹתֵיהֶֽם",
+        "comment": "Psalms 18:46: correction 6; doc-part 2 of the doc-note"
+      }
+    ],
+    "Job": [
+      {
+        "ch": "ה",
+        "old": "ב1(בניה)=הִנֵּה־זֹ֭את (דחי),",
+        "new": "ב1[בניה]=הִנֵּה־זֹ֭את (דחי),",
+        "comment": "Job 5:27: correction 7; doc-part 2 of the doc-note"
+      }
+    ],
+    "Song of Songs": [
+      {
+        "ch": "ג",
+        "old": "שֶׁ֖עִטְּרָה־לּ֤וֹ בטפחא (!)",
+        "new": "שֶׁ֖עִטְּרָה־לּ֤וֹ בטפחא [!]",
+        "comment": "Song of Songs 3:11: correction 10; doc-part 2 of the doc-note"
+      }
+    ],
+    "Esther": [
+      {
+        "ch": "ט",
+        "old": "טולדו [לאחר תיקון], כתר דמשק [לאחר תיקון], הברפורד [נמסר עליו ל' וחס'], פרמה2668 [לאחר תיקון], ש2 [לאחר תיקון], קטלוניה, וליסבון [לאחר תיקון ונמסר עליו <ל' וחס'>].",
+        "new": "טולדו (לאחר תיקון), כתר דמשק (לאחר תיקון), הברפורד (נמסר עליו ל' וחס'), פרמה2668 (לאחר תיקון), ש2 (לאחר תיקון), קטלוניה, וליסבון (לאחר תיקון ונמסר עליו <ל' וחס'>).",
+        "comment": "Esther 9:9: correction 16; doc-part 2 of the doc-note"
+      },
+      {
+        "ch": "ט",
+        "old": "הביא עוד כת\"י [ש2] שתומך",
+        "new": "הביא עוד כת\"י (ש2) שתומך",
+        "comment": "Esther 9:16: correction 17; doc-part 2 of the doc-note"
+      }
+    ],
+    "Daniel": [
+      {
+        "ch": "ג",
+        "old": "ו{{מ:קישור בהערה|1=https://archive.org/details/lisbon-bible-images/page/n1221/mode/1up?view=theater|2=ליסבון}} [לאחר תיקון בראשון ובשלישי].",
+        "new": "ו{{מ:קישור בהערה|1=https://archive.org/details/lisbon-bible-images/page/n1221/mode/1up?view=theater|2=ליסבון}} (לאחר תיקון בראשון ובשלישי).",
+        "comment": "Daniel 3:5: correction 18; doc-part 1 of the doc-note"
+      },
+      {
+        "ch": "ג",
+        "old": "חד\" (והוא כנראה \"ועבד נגוא\" ג,כט);",
+        "new": "חד\" [והוא כנראה \"ועבד נגוא\" ג,כט];",
+        "comment": "Daniel 3:25: correction 11; doc-part 1 of the doc-note"
+      },
+      {
+        "ch": "ז",
+        "old": "=ש1,ק-מ(יתיר י'),ב1(יתיר יוד),ת451(ית' י')",
+        "new": "=ש1,ק-מ[יתיר י'],ב1[יתיר יוד],ת451[ית' י']",
+        "comment": "Daniel 7:4: correction 8; doc-part 1 of the doc-note"
+      },
+      {
+        "ch": "ז",
+        "old": "בתנ\"ך לסבון [לאחר תיקון],",
+        "new": "בתנ\"ך לסבון (לאחר תיקון),",
+        "comment": "Daniel 7:9: correction 19; doc-part 1 of the doc-note"
+      }
+    ],
+    "Nehemiah": [
+      {
+        "ch": "ז",
+        "old": "הפסק (קמחי עוד מחק את המילה הראשונה \"סוּסֵיהֶ֕ם\" והכניס את כל הפסוק לתוך סוגריים עגולים).>",
+        "new": "הפסק [קמחי עוד מחק את המילה הראשונה \"סוּסֵיהֶ֕ם\" והכניס את כל הפסוק לתוך סוגריים עגולים].>",
+        "comment": "Nehemiah 7:67: correction 13; doc-part 1 of the doc-note"
+      }
+    ]
+  }
+}
