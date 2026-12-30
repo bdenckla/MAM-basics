@@ -402,11 +402,6 @@
     "gm": true
   },
   {
-    "bcv_short": "G7:11",
-    "fp": "qq/(mos)",
-    "r": "כׇּֽל־"
-  },
-  {
     "bcv_short": "G9:27",
     "fp": "qq/(mos)",
     "r": "בְּאׇֽהֳלֵי־שֵׁ֑ם"
@@ -1742,6 +1737,11 @@
     "bcv_short": "Ee48:10",
     "fp": "rare/geresh-telisha-gedolah",
     "r": "וּ֜֠לְאֵ֜֠לֶּה"
+  },
+  {
+    "bcv_short": "2K17:13",
+    "fp": "rare/geresh-telisha-gedolah/doc-part-n",
+    "r": "שֻׁ֜֠בוּ"
   },
   {
     "bcv_short": "Ee48:10",

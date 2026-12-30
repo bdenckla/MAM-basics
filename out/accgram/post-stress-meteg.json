@@ -247,12 +247,12 @@
   "whole_census_comparison_counts": {
    "cant-alef": {
     "chanted words checked": 262819,
-    "meteg before the stressed syllable": 14759,
+    "meteg before the stressed syllable": 14758,
     "meteg after the stressed syllable": 234
    },
    "cant-bet": {
     "chanted words checked": 262818,
-    "meteg before the stressed syllable": 14760,
+    "meteg before the stressed syllable": 14759,
     "meteg after the stressed syllable": 234
    }
   },
@@ -301,7 +301,7 @@
  "counts": {
   "prose verses": {
    "chanted words checked": 233277,
-   "meteg before the stressed syllable": 12955,
+   "meteg before the stressed syllable": 12954,
    "meteg in the stressed syllable, no sof pasuq": 0,
    "meteg after the stressed syllable": 179,
    "silluq": 18738,
@@ -361,7 +361,7 @@
   "what": "MBS_O counts chanted words with one or more U+05BD meteg marks before the stress and none after it. MAS counts chanted words with one or more U+05BD meteg marks after the stress, irrespective of the number before it.",
   "by_system": {
    "prose verses": {
-    "mbs_only": 12842,
+    "mbs_only": 12841,
     "mas": 179
    },
    "poetic verses": {
@@ -21975,8 +21975,8 @@
   "verses_compared": 23184,
   "verses_on_one_side_only": [],
   "dual_cantillation_verses_left_out": 18,
-  "metegs_in_the_surveyed_snapshot": 38155,
-  "metegs_in_mam_simple_today": 38164,
+  "metegs_in_the_surveyed_snapshot": 38154,
+  "metegs_in_mam_simple_today": 38163,
   "verses_differing": 9,
   "differences": [
    {

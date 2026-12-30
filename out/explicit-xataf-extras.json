@@ -125,11 +125,25 @@
       "translation": "LC has ḥataf pataḥ in ayin (MAM has pataḥ)."
     },
     {
+      "ref": "Exodus 32:2",
+      "target_word": "פָּֽרְקוּ֙",
+      "docnote_comment": "=א(ק),ל,ל1,ב,ש,ש1,ק3,ו <חטף פתח? לא כן אלא שוא לבד> (ההערה נמסרה לשתי התיבות ביחד בפסוק הבא)",
+      "category": "uncertain-xataf",
+      "translation": "Question: ḥataf pataḥ in resh? Answer: no, shewa only."
+    },
+    {
+      "ref": "Exodus 32:3",
+      "target_word": "וַיִּתְפָּֽרְקוּ֙",
+      "docnote_comment": "=א(ק),ל,ל1,ב,ש,ש1,ק3,ו <חטף פתח? לא כן אלא שוא לבד>",
+      "category": "uncertain-xataf",
+      "translation": "Question: ḥataf pataḥ in resh? Answer: no, shewa only."
+    },
+    {
       "ref": "Exodus 33:11",
       "target_word": "וּמְשָׁ֨רְת֜וֹ",
-      "docnote_comment": "=א(ק),ל,ל1,ב,ש,ש1,ק3,ו <חתף פתח? לא כן אלא שוא לבד> (אין חטף)",
+      "docnote_comment": "=א(ק),ל,ל1,ב,ש,ש1,ק3,ו <חטף פתח? לא כן אלא שוא לבד> (אין חטף)",
       "category": "uncertain-xataf",
-      "translation": "Question: ḥataf pataḥ in shin? Answer: no, shewa only. No ḥataf."
+      "translation": "Question: ḥataf pataḥ in resh? Answer: no, shewa only. No ḥataf."
     },
     {
       "ref": "Exodus 35:32",
@@ -225,7 +239,7 @@
     {
       "ref": "Deuter 9:3",
       "target_word": "וְהַֽאֲבַדְתָּם֙",
-      "docnote_comment": "=ל1,ש,ש1,ק3,ו,ל3,ל9 (חטף פתח באות אל\"ף) וכמו כן בדפוסים וקורןל!=וְהַֽאַבַדְתָּם֙ (חסרות נקודות החטף באות אל\"ף)הערות דותן וברויאר ודותן",
+      "docnote_comment": "=ל1,ש,ש1,ק3,ו,ל3,ל9 (חטף פתח באות אל\"ף) וכמו כן בדפוסים וקורןל!=וְהַֽאַבַדְתָּם֙ (חסרות נקודות החטף באות אל\"ף)הערות דותן וברויאר",
       "category": "lc-differs",
       "translation": "LC missing ḥataf dots in alef (MAM has ḥataf pataḥ)."
     },
@@ -274,7 +288,7 @@
     {
       "ref": "1Kings 19:20",
       "target_word": "אֶשְּׁקָה־נָּא֙",
-      "docnote_comment": "=א,ל (בשווא)חלק מהדפוסים וקורן=אֶשֳּׂקָה־נָּא֙ (בחטף קמץ), ק=אֶשֲּׂקָה־נָּא֙ (בחטף פתח) ויש דפוסים גם כך, כולם בעקבות מ\"ש שהתלבט בין שלושת האפשרויותמ\"ג=אֶשְׂקָה־נָּא֙ (בנקודת שי\"ן שמאלית!)",
+      "docnote_comment": "=א,ל (בשווא)חלק מהדפוסים וקורן=אֶשֳּׂקָה־נָּא֙ (בחטף קמץ), ק=אֶשֲּׂקָה־נָּא֙ (בחטף פתח) ויש דפוסים גם כך, כולם בעקבות מ\"ש שהתלבט בין שלוש האפשרויותמ\"ג=אֶשְׂקָה־נָּא֙ (בנקודת שי\"ן שמאלית!)",
       "category": "vowel-discussion",
       "translation": "AC and LC have shewa. Part of the printed tradition and Koren: ḥataf qamats. Q: ḥataf pataḥ. MS debated all three options. MG: left shin dot."
     },

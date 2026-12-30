@@ -227,13 +227,13 @@
    },
    {
     "bcv": "G7:11",
-    "hebrew": "כׇּֽל־מַעְיְנֹת֙",
+    "hebrew": "כׇּל־מַעְיְנֹת֙",
     "transcription": "kol-ma`.y^.!nOt",
     "qamats_variant": null,
     "pattern": "FR2",
     "fine_pattern": "FR2m",
     "accent_class": "disj",
-    "target_meteg": true,
+    "target_meteg": false,
     "accent_on_target": null,
     "other_meteg_count": null
    },
@@ -72754,8 +72754,8 @@
    "FR2": {
     "cwg": 99,
     "csg": 394,
-    "dwg": 619,
-    "dsg": 35
+    "dwg": 618,
+    "dsg": 36
    },
    "FR3": {
     "cwg": 31,
@@ -73743,6 +73743,18 @@
     "target_meteg": false,
     "accent_on_target": null,
     "other_meteg_count": 1
+   },
+   {
+    "bcv": "G7:11",
+    "hebrew": "כׇּל־מַעְיְנֹת֙",
+    "transcription": "kol-ma`.y^.!nOt",
+    "qamats_variant": null,
+    "pattern": "FR2",
+    "fine_pattern": "FR2m",
+    "accent_class": "disj",
+    "target_meteg": false,
+    "accent_on_target": null,
+    "other_meteg_count": null
    },
    {
     "bcv": "G13:12",

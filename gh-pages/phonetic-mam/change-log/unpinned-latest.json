@@ -11,11 +11,197 @@
   "date": null
  },
  "counts": {
-  "words": 21,
+  "words": 22,
   "sd_only": 4,
   "bookkeeping": 628
  },
  "verses": [
+  {
+   "book": "Genesis",
+   "chapter": 7,
+   "verse": 11,
+   "mam_text_changed": true,
+   "mam_card": "../../MAM-with-doc/change-log/unpinned-latest.html#verse-Genesis-7-11",
+   "words": [
+    {
+     "old": {
+      "hebrew": [
+       [
+        "כׇּֽל־מַעְיְנֹת֙"
+       ]
+      ],
+      "transcriptions": {
+       "sephardic": [
+        [
+         "kol-ma‘·y",
+         {
+          "kind": "superscript-e"
+         },
+         "·",
+         {
+          "kind": "stressed",
+          "content": [
+           "nót"
+          ]
+         }
+        ]
+       ],
+       "ashkenazic": [
+        [
+         "kol-ma‘·y",
+         {
+          "kind": "superscript-e"
+         },
+         "·",
+         {
+          "kind": "stressed",
+          "content": [
+           "nós"
+          ]
+         }
+        ]
+       ]
+      }
+     },
+     "new": {
+      "hebrew": [
+       [
+        "כׇּל־מַעְיְנֹת֙"
+       ]
+      ],
+      "transcriptions": {
+       "sephardic": [
+        [
+         "kol-ma‘·y",
+         {
+          "kind": "superscript-e"
+         },
+         "·",
+         {
+          "kind": "stressed",
+          "content": [
+           "nót"
+          ]
+         }
+        ]
+       ],
+       "ashkenazic": [
+        [
+         "kol-ma‘·y",
+         {
+          "kind": "superscript-e"
+         },
+         "·",
+         {
+          "kind": "stressed",
+          "content": [
+           "nós"
+          ]
+         }
+        ]
+       ]
+      }
+     },
+     "causes": [
+      "text"
+     ],
+     "atoms": [
+      {
+       "causes": [
+        "text"
+       ],
+       "address": [
+        [
+         2,
+         1,
+         "tmpl_params",
+         "1",
+         "tmpl_params",
+         "1"
+        ],
+        0
+       ],
+       "old_atom": "כׇּֽל",
+       "new_atom": "כׇּל",
+       "letters": [],
+       "marked_by": [
+        "rules",
+        "rules"
+       ],
+       "entry": null,
+       "reasons": []
+      }
+     ]
+    }
+   ],
+   "sd_only": [],
+   "row_edits": [
+    {
+     "old_start": 12,
+     "old_end": 13,
+     "new_rows": [
+      {
+       "hebrew": [
+        [
+         "כׇּל־מַעְיְנֹת֙"
+        ]
+       ],
+       "transcriptions": {
+        "sephardic": [
+         [
+          "kol-ma‘·y",
+          {
+           "kind": "superscript-e"
+          },
+          "·",
+          {
+           "kind": "stressed",
+           "content": [
+            "nót"
+           ]
+          }
+         ]
+        ],
+        "ashkenazic": [
+         [
+          "kol-ma‘·y",
+          {
+           "kind": "superscript-e"
+          },
+          "·",
+          {
+           "kind": "stressed",
+           "content": [
+            "nós"
+           ]
+          }
+         ]
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "sd_edits": [
+    {
+     "old_start": 8,
+     "old_end": 9,
+     "new_atoms": [
+      {
+       "generic": "כׇּל",
+       "states": [
+        [
+         1,
+         "כ",
+         null,
+         "not hazaq"
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
   {
    "book": "Judges",
    "chapter": 7,
@@ -2079,7 +2265,7 @@
    "book": "Daniel",
    "chapter": 3,
    "verse": 5,
-   "mam_text_changed": false,
+   "mam_text_changed": true,
    "mam_card": null,
    "words": [
     {

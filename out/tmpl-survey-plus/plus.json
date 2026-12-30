@@ -12264,6 +12264,13 @@
     },
     {
       "wtel_type": "tmpl",
+      "wtel_subtype": "מ:אות לתשומת לב",
+      "count_C": 0,
+      "count_D": 0,
+      "count_E": 7
+    },
+    {
+      "wtel_type": "tmpl",
       "wtel_subtype": "מ:אות תלויה",
       "count_C": 0,
       "count_D": 0,
@@ -12331,6 +12338,13 @@
       "count_C": 0,
       "count_D": 0,
       "count_E": 37
+    },
+    {
+      "wtel_type": "tmpl",
+      "wtel_subtype": "מ:כינוי בציטוט",
+      "count_C": 0,
+      "count_D": 0,
+      "count_E": 26
     },
     {
       "wtel_type": "tmpl",
@@ -12456,7 +12470,7 @@
       "wtel_subtype": "מודגש",
       "count_C": 0,
       "count_D": 0,
-      "count_E": 19
+      "count_E": 8
     },
     {
       "wtel_type": "tmpl",
@@ -12772,7 +12786,7 @@
     },
     {
       "stack": "E/מ:כפול/נוסח/ש",
-      "count": 58
+      "count": 59
     },
     {
       "stack": "E/מ:כפול/סס",
@@ -12855,6 +12869,10 @@
       "count": 2
     },
     {
+      "stack": "E/נוסח/מ:אות לתשומת לב",
+      "count": 7
+    },
+    {
       "stack": "E/נוסח/מ:אות-מיוחדת-במילה",
       "count": 75
     },
@@ -12911,6 +12929,10 @@
       "count": 3
     },
     {
+      "stack": "E/נוסח/מ:כינוי בציטוט",
+      "count": 26
+    },
+    {
       "stack": "E/נוסח/מ:לגרמיה-2",
       "count": 78
     },
@@ -12960,7 +12982,7 @@
     },
     {
       "stack": "E/נוסח/מודגש",
-      "count": 19
+      "count": 8
     },
     {
       "stack": "E/נוסח/סס",
@@ -13004,7 +13026,7 @@
     },
     {
       "stack": "E/נוסח/ש",
-      "count": 3233
+      "count": 3232
     },
     {
       "stack": "E/סס",
@@ -13077,6 +13099,12 @@
       "variations": 2
     },
     {
+      "wtel_subtype": "מ:אות לתשומת לב",
+      "arg_count": 1,
+      "count": 7,
+      "variations": 1
+    },
+    {
       "wtel_subtype": "מ:אות תלויה",
       "arg_count": 1,
       "count": 4,
@@ -13134,6 +13162,12 @@
       "wtel_subtype": "מ:כו״ק מיוחד",
       "arg_count": 3,
       "count": 37,
+      "variations": 1
+    },
+    {
+      "wtel_subtype": "מ:כינוי בציטוט",
+      "arg_count": 1,
+      "count": 26,
       "variations": 1
     },
     {
@@ -13289,7 +13323,7 @@
     {
       "wtel_subtype": "מודגש",
       "arg_count": 1,
-      "count": 19,
+      "count": 8,
       "variations": 1
     },
     {
@@ -13415,10 +13449,10 @@
       "total": 568
     },
     "plus-E": {
-      "fully_checked": 4210,
+      "fully_checked": 4232,
       "partially_checked": 0,
       "totally_unchecked": 0,
-      "total": 4210
+      "total": 4232
     }
   },
   "normal_order_cov_top_paths_by_case": {
@@ -13494,7 +13528,7 @@
       "fully_checked": [
         {
           "stack": "E/נוסח/ש",
-          "count": 3233
+          "count": 3232
         },
         {
           "stack": "E/נוסח/כו״ק",
@@ -13510,7 +13544,7 @@
         },
         {
           "stack": "E/מ:כפול/נוסח/ש",
-          "count": 58
+          "count": 59
         },
         {
           "stack": "E/נוסח/מ:אות-מיוחדת-במילה/מ:אות-ג",

@@ -4116,10 +4116,9 @@ h,_,z,·,∵,(rev),h
 SPACE
 n,i,b,:,q,:,3,v,·,(pash)
 SPACE
-k,·,oa,(mos),l,-
 START scrdfftar sdt-starpos=after-word
 START sdt-target
-m,_,3,:,y,:,n,o,τ,(pash)
+k,·,oa,l,-,m,_,3,:,y,:,n,o,τ,(pash)
 STOP sdt-target
 START sdt-note
 b,σ,p,r,y
