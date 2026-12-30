@@ -2986,6 +2986,52 @@ infrastructure has changed enough to make them misleading examples:
 The number 3111661, of the first save on Exodus 32, was not looked up. It is the only one between those of the saves
 before and after it.
 
+## 2026-12-30 — Small slips in the doc-notes on Deuteronomy 25:19, Esther 8:11, Lamentations 4:3 and Daniel 5:10
+
+- **Purpose:** Correct slips in four doc-notes: the title of an article by Mordechai Breuer, the link to it in two
+  doc-notes, and two adjectives. They came up while a session judged Codex's review of the doc-notes' English, and no
+  issue had any of them. The table below has them.
+- **Checked first:**
+  1. **Deuteronomy 25:19 and Esther 8:11.** Both doc-notes link to the same article, in *Megadim* 10. Its own first
+     page has `מקראות`, “verses”, in the title, as the doc-note on Esther 8:11 has. The one on Deuteronomy 25:19
+     had `ספקות`, “doubts”. The address that both had gave an error on 2026-12-30. The new one opens the same
+     article.
+  2. **Lamentations 4:3.** The noun is definite, `בכתבי־היד`, so its adjective needs the article too.
+  3. **Daniel 5:10.** The noun, `גלגל`, is masculine, and its adjective was feminine.
+- **Authorization:** on 2026-12-30 Ben had the corrections before him on a decision page,
+  https://claude.ai/artifact/SKp8W2iPYkxa92sLADpvxt, each of the four doc-notes whole, in Hebrew and in English, with
+  the edit summary. Decision 106-2 asked whether his bot may make them, and the page recommended it. He answered “I
+  concur with all of your recommendations on the decision page.” A Claude Code session wrote the edit file and ran it
+  that afternoon. Nobody has asked Avi Kadish about the corrections.
+- **Safety rule:** each `old` occurs exactly once in its live page. The four chapters were downloaded into a scratch
+  copy of the repository just before the run. Daniel 5 equalled the mirror. The other three had only the bot's own
+  earlier corrections besides, those of 2026-12-28 in Deuteronomy 25, of 2026-12-30 in Esther 8 and of 2026-12-24 in
+  Lamentations 4. The `--no-save` dry run listed exactly the four pages of the selector. Every page equalled the live
+  one with its correction applied, code point for code point, with one changed line. So did every page of the saving
+  run, and every live page, downloaded again after the saves. No other `main_ws_bot.py` process was running on the
+  machine.
+- **The chapters' mirror:** the run had `--no-post-download`. Another session was working on a refresh then, whose
+  download had ended an hour before. So `in/mam-ws/` and what is made from it keep the slips until the refresh after
+  that one. `doc/waiting-on-wikisource-refresh.md` says what the English and near-Aleppo's reviews then need.
+- **Left as it is:** `doc/intro-doc-audit/`, a record pinned to its source commit, which quotes these doc-parts as
+  they were.
+- **One-shot:** confirmed 2026-12-30, immediately after the saves: a `--no-save` re-run raised
+  "Expected 1 occurrence".
+- **Edit level:** Raw page text string replacement, chapter-targeted.
+- **Runs:** the saves were at 5:47 PM and 5:48 PM New York time. The edit file is
+  `in/mam-ws-bot-edits/doc-note-slips-deuteronomy-25-esther-8-lamentations-4-daniel-5.json`, with its `.chapters.json`
+  selector. The run artifacts are in the clone `GitRepos/MAM-basics`, under `.novc/mam-ws-bot-real-runs/`: the saving
+  run is `20261230-174741-084057-0500` and the dry run `20261230-174718-364247-0500`. The one-shot re-run raised
+  before it wrote any.
+
+| Page | Revision | Where | It had | It has |
+|---|---|---|---|---|
+| Deuteronomy 25 | [3111240 → 3111766](https://he.wikisource.org/w/index.php?title=%D7%93%D7%91%D7%A8%D7%99%D7%9D%20%D7%9B%D7%94%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111766&oldid=3111240) | 25:19, the last doc-part, in the title | `ספקות שיש להם הכרע` | `מקראות שיש להם הכרע` |
+| Deuteronomy 25 | the same | 25:19, the last doc-part, in the link | `https://www.herzog.ac.il/` | `https://kitveyet.herzog.ac.il/` |
+| Esther 8 | [3111652 → 3111767](https://he.wikisource.org/w/index.php?title=%D7%90%D7%A1%D7%AA%D7%A8%20%D7%97%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111767&oldid=3111652) | 8:11, the doc-part on the Ashkenazic scrolls, in the link | `https://www.herzog.ac.il/` | `https://kitveyet.herzog.ac.il/` |
+| Lamentations 4 | [3110651 → 3111768](https://he.wikisource.org/w/index.php?title=%D7%90%D7%99%D7%9B%D7%94%20%D7%93%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111768&oldid=3110651) | 4:3, doc-part 2 | `בכתבי־היד ספרדים` | `בכתבי־היד הספרדים` |
+| Daniel 5 | [2988417 → 3111769](https://he.wikisource.org/w/index.php?title=%D7%93%D7%A0%D7%99%D7%90%D7%9C%20%D7%94%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111769&oldid=2988417) | 5:10, doc-part 2 | `גלגל המסורה קרובה` | `גלגל המסורה קרוב` |
+
 ## How to look up the original code
 
 All old versions live in the predecessor repo, `bdenckla/trope`. No forest keeps a clone of it

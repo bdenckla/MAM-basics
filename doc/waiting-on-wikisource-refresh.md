@@ -367,3 +367,33 @@ does not read this list.
 - **Approval:** none is needed for these marks, which Ben approved in advance on 2026-12-26, in
   decision 56-1.
 - **Added:** 2026-12-26, by Claude session 56, which divided #418.
+
+### Small slips at Deuteronomy 25:19, Esther 8:11, Lamentations 4:3 and Daniel 5:10: the English, and two of near-Aleppo's reviews
+
+- **Pages:** דברים כה/טעמים, אסתר ח/טעמים, איכה ד/טעמים and דניאל ה/טעמים, the accents pages of Deuteronomy 25, Esther
+  8, Lamentations 4 and Daniel 5, page ids 236651, 239272, 235987 and 239301. `in/mam-ws-revisions.json` records their
+  revisions, and `in/mam-ws/` holds their texts.
+- **Waits for:** revisions 3111766 to 3111769, which Ben's bot saved on 2026-12-30, one for each of these chapters, in
+  this order. They came an hour after the download of that day's refresh. The mirror held revisions 2987764, 3008239,
+  3101000 and 2988417 when the bot ran, and that refresh brings 3111240, 3111652 and 3110651 for the first three.
+- **What the revisions do:** at Deuteronomy 25:19, in the last doc-part, the title of an article by Mordechai
+  Breuer begins with `מקראות`, where it had `ספקות`. The link to the article, there and in the doc-part of Esther
+  8:11 on the Ashkenazic scrolls, has the address `https://kitveyet.herzog.ac.il/vtc/tvunot/mega10_broyer.pdf`,
+  where it had `https://www.herzog.ac.il/vtc/tvunot/mega10_broyer.pdf`. In the second doc-part of Lamentations 4:3,
+  the word `ספרדים` becomes `הספרדים`, and in that of Daniel 5:10, `קרובה` becomes `קרוב`.
+- **Work:**
+  1. The `mam-wikisource-refresh` skill, "Revise the doc-notes' English before the mega", finds the four doc-parts,
+     since their Hebrew has changed.
+     - Deuteronomy 25:19: the title loses its `{{corrected|…}}`, and the link gets the new address. So the English has
+       `[“Verses That Can Be Resolved”](https://kitveyet.herzog.ac.il/vtc/tvunot/mega10_broyer.pdf)`. The `why` stays.
+     - Esther 8:11: the link gets the new address, and nothing else changes.
+     - Lamentations 4:3 and Daniel 5:10: the English stays word for word.
+  2. The mega's step `near-aleppo-build` sets near-Aleppo's reviews `E3-Lamentations 4:3 note 1 נוסח` and
+     `F1-Daniel 5:10 note 1 נוסח` back to pending, and stops. Neither review depends on the change, so carry both
+     across with the new clauses, as the skill's `references/dependent-refresh.md` says under "Checks that a text change can trip".
+
+  In a rehearsal on a scratch copy of the data, on 2026-12-30, with these four corrections alone, both steps worked.
+  The check of the English passed, and so did near-Aleppo's build. In near-Aleppo's data only these four doc-notes
+  changed.
+- **Approval:** none is needed. Ben approved the corrections on 2026-12-30, in decision 106-2.
+- **Added:** 2026-12-30, by Claude session 106, which ran the bot.

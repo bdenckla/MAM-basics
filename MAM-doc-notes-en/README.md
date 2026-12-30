@@ -736,8 +736,9 @@ sub-agents found these four to correct. Each had its fault before the changes th
 
 1. **Numbers 7:60,** the second doc-part. The English said that the atnaḥ is “not under the letter” yod “as
    Dotan remarked”, which could mean that Dotan agrees. MAM rejects Dotan's remark that the atnaḥ is there.
-2. **Deuteronomy 25:19,** the fourth. The Hebrew has a wrong title for Breuer's article in *Megadim* 10, and
-   the English had followed it. It now has the right one, in a `{{corrected|…}}`.
+2. **Deuteronomy 25:19,** the fourth. The Hebrew had a wrong title for Breuer's article in *Megadim* 10, and
+   the English had followed it. The English got the right one, in a `{{corrected|…}}`. That goes with the
+   refresh that brings the Hebrew's own correction, which Ben's bot made on Wikisource the same day.
 3. **Ecclesiastes 6:10,** the second. The English left a parenthesis open, as the Hebrew does. At the other 21
    doc-parts where a round bracket of the Hebrew has no partner, the English has pairs.
 4. **Exodus 17:16,** the third. `חדא מלה` lacked its settled English.
