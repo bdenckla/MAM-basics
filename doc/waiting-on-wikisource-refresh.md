@@ -81,6 +81,48 @@ does not read this list.
 - **Approval:** none is needed. Ben approved both corrections on 2026-12-29, in decision 96-1.
 - **Added:** 2026-12-29, by Claude session 96, which ran the bot.
 
+### The English of the other doc-parts that Ben's bot and Avi changed from 2026-12-24 to 2026-12-29
+
+- **Pages:** the accents pages of the chapters named below. `in/mam-ws-revisions.json` records their
+  revisions, and `in/mam-ws/` holds their texts.
+- **Waits for:** the revisions of these changes. `py/ws/ws_bot_edit_history.md` has the numbers of the
+  bot's. Those of Avi Kadish's are not recorded here.
+- **What the revisions do, and what the English then needs:**
+  1. Deuteronomy 14:21, 2 Kings 17:13, Lamentations 4:16 and 2 Chronicles 35:9: the bot corrected a slip
+     in each, and two in the first doc-part of 2 Kings 17:13. The hovers on these slips go. Deuteronomy
+     14:21 has none.
+  2. Genesis 40:1 and 46:19, Numbers 15:38 and 32:20, 2 Kings 20:11, Zephaniah 3:10 and Daniel 3:24: the
+     bot corrected a slip in each on 2026-12-27 (63-6). Their hovers go.
+  3. Genesis 43:28, Exodus 8:21 and Leviticus 27:28: Avi corrected the slips of #416. Their hovers go. At
+     Leviticus 27:28 there are two such doc-parts, and both also name more manuscripts now.
+  4. Genesis 41:50, Exodus 20:3 and 21:35 and Leviticus 16:21: Avi edited them on 2026-12-25. The new Hebrew
+     names the Heidenheim edition, the Letteris edition and `א-צילום`, which the shared tables have already.
+  5. The 64 verses in the tables of the bot's history under “2026-12-28 — Slips in the doc-notes on the Torah
+     and the Prophets”: the bot corrected 66 slips. The English stays word for word, but for two verses. At
+     Genesis 41:33 the hover on the slip goes, and at 1 Kings 3:20 the quoted `{h:מערבי}` becomes
+     `{h:מערבאי}`. The `why` goes at Exodus 34:7, Numbers 10:36, Deuteronomy 4:42 and Joshua 1:7, where the
+     sigla now have their commas and gershayim. At Numbers 33:9 a siglum changes too, by Avi's edit for #423.
+  6. Genesis 6:16 and 27:46, Leviticus 25:10, Deuteronomy 2:10, Joshua 21:22, 1 Samuel 14:49 and 2 Samuel
+     7:22: Avi corrected slips of #428 and #429 by hand on 2026-12-27, two of them at Joshua 21:22, and
+     reworded some of these doc-parts. The `why` at Joshua 21:22 goes.
+  7. Leviticus 25:7 and 26:28; Numbers 7:60, 10:8 and 21:4; Deuteronomy 1:33, 2:20, 4:40, 9:3 and 28:49;
+     Zechariah 4:11; Ecclesiastes 5:7; Daniel 4:23, 4:24 and 7:27; Nehemiah 13:13; 1 Chronicles 10:2: Avi
+     edited them by 2026-12-28 for #423, mostly their lists of sources. At Deuteronomy 9:3 the Hebrew no
+     longer names דותן twice, so the hover on “WLC” goes.
+  8. Numbers 8:18 and 26:23, Ezekiel 40:26, Zechariah 12:11, Psalms 118:25 and Daniel 3:25: the bot corrected
+     a slip in each on 2026-12-29 (92-3). The English stays word for word.
+  9. Genesis 41:50, Exodus 21:35, Numbers 21:4 and Deuteronomy 2:10, which are above too: the siglum א(ס) now
+     stands inside the signs < and >. So the English says `{א(ס)} has …` there, and its
+     `{{added|{א(ס)}:}}` goes (90-5).
+- **Work:** the `mam-wikisource-refresh` skill, "Revise the doc-notes' English before the mega", finds all
+  these doc-parts, since their Hebrew has changed, and says how to revise them. The list above has what is
+  known of each in advance. The items on Genesis 43:12 and Jeremiah 31:34, above, and on brackets, below,
+  have more doc-parts, and the refresh can bring changes that no item has.
+- **Approval:** none is needed. Ben approved his bot's corrections before each run, and the others are
+  Avi's own.
+- **Added:** 2026-12-30, by Claude session 95. The list was in `doc/PLAN-english-doc-notes.md`, which Ben
+  closed that day, by decision 95-1.
+
 ### near-Aleppo's table of maqaf differences: a siglum has left the list at 1 Chronicles 10:2
 
 - **Page:** דברי הימים א י/טעמים, the accents page of 1 Chronicles 10, page id 239464.
@@ -199,7 +241,11 @@ does not read this list.
      changes”, says what to do with the “Edited on” line.
   4. Two items ask what another issue asks too, so one answer settles both: item 12 of #425 and
      question 1 of #419, and item 11 of #427 and question 2 of #420.
-  5. Write no comment on the issues unless Ben asks for one, since a comment can send Avi an email.
+  5. An answer to a question of #424 can change our English even where the Hebrew stays the same. Questions
+     1 to 4 are about sigla, and question 7 is about the English at 2 Kings 17:31. Question 1 is also about
+     the one doc-part that has no English, the first on Exodus 36:21. Once Avi has answered it, give that
+     doc-part its English, as `MAM-doc-notes-en/README.md`, “The doc-part on Exodus 36:21”, says.
+  6. Write no comment on the issues unless Ben asks for one, since a comment can send Avi an email.
      When every item of an issue is done, answered or not needed, close the issue with a comment that
      says so. Name in the refresh's report the issues that are left, since Ben decides when Avi gets
      the next one.

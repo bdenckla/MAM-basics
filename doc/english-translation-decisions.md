@@ -5,7 +5,7 @@ State: live. Written by Claude (Opus 5.6) on 2026-12-22, from Ben's answers that
 This file holds the decisions that both translations share or are likely to, and the ones about the
 doc-notes. The introduction's plan is [PLAN-english-intro.md](PLAN-english-intro.md), and the
 doc-notes' is [PLAN-english-doc-notes.md](PLAN-english-doc-notes.md), which Ben approved on
-2026-12-22.
+2026-12-22 and closed on 2026-12-30.
 
 ## Technical terms stay in unpointed Hebrew, with a transliteration on hover
 

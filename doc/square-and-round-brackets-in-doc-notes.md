@@ -226,7 +226,7 @@ refresh has to do.
 2. **MAM's Introduction:** `in/mam-ws-intro/`, at the same commit.
 3. **Avi's edits of December 2026:** Avi's comments on #423, of 2026-12-28, and on #428, of 2026-12-27;
    `py/ws/ws_bot_edit_history.md`; and `doc/PLAN-english-doc-notes.md`, “The next refresh from Hebrew
-   Wikisource”.
+   Wikisource”, as it was at `eb1177618`.
 4. **Radak's *Sefer ha-Shorashim*,** Berlin 1847, page 68, right column, lines 1 and 2, seen in the scan at
    https://archive.org/details/sefer-ha-shorashim-berlin-1847-images (its image n75).
 5. **Minḥat Shai:** Sefaria's text, in its public export.

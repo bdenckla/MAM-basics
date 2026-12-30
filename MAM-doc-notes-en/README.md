@@ -148,8 +148,8 @@ A command writes them from what the site's pages use, so never edit them by hand
 ## A doc-part without English
 
 An entry whose `en` is null marks its doc-part as **untranslated**. Its `why` begins with `untranslated: ` and
-says what the English waits for, as `untranslated: nobody has explained its siglum ט yet` does. On 2026-12-25
-one doc-part was marked, the first of a doc-note on Exodus 36:21.
+says what the English waits for, as `untranslated: nobody has explained its siglum ט yet` does. Since 2026-12-25
+one doc-part is marked, [the first of a doc-note on Exodus 36:21](#the-doc-part-on-exodus-3621).
 
 A doc-part has no English either if MAM's Hebrew has changed since it was translated: no entry matches it any
 more. `out/doc-notes-en-behind.json` lists the doc-parts of both kinds.
@@ -160,10 +160,15 @@ In place of the English, the edition shows “[The English of this is not ready.
 
 Read this before writing or updating the English in this directory.
 
-- [`doc/PLAN-english-doc-notes.md`](../doc/PLAN-english-doc-notes.md) records Ben's decisions on this
-  work, its phases, and what is left to do.
-- [`doc/english-translation-decisions.md`](../doc/english-translation-decisions.md) has his policies
+- [`doc/english-translation-decisions.md`](../doc/english-translation-decisions.md) has Ben's policies
   for terms, sigla, abbreviations and references to verses.
+- The `hebrew-prose` skill, with its `references/mam-basics.md`, has the rules for prose about accents. In this
+  translation “word” stands for תיבה, in place of the skill's rule to name the unit.
+- [`doc/waiting-on-wikisource-refresh.md`](../doc/waiting-on-wikisource-refresh.md) has what the next refresh
+  from Hebrew Wikisource has to do in this English.
+- [`doc/PLAN-english-doc-notes.md`](../doc/PLAN-english-doc-notes.md) is the finished plan of this work. It
+  records Ben's decisions on the work, what each phase did, and what came of Codex's first eight reviews. Ben
+  closed it on 2026-12-30 (95-1), and nothing more goes into it.
 
 Write the English in [the constructs](#the-constructs). `py/mam_intro/terms.py` lists the terms that there
 are, and `py/mam_intro/sigla.py` the sigla.
@@ -177,6 +182,25 @@ English.
 If a doc-part's English has to wait, mark it as [untranslated](#a-doc-part-without-english) with `take`. The
 list of what is behind then gives the `why`, and the mark stays until `take` or `fill` puts English in its
 place.
+
+### The doc-part on Exodus 36:21
+
+The first doc-part of [the doc-note there](https://bdenckla.github.io/MAM-basics/MAM-with-doc/A2-Exodus.html#c36v21)
+has the siglum ט, twice, and nobody has explained that siglum. [Question 1 of issue
+424](https://github.com/bdenckla/MAM-basics/issues/424) asks Avi what it means. Once Avi has answered, a session
+gives the doc-part its English:
+
+1. Put the siglum into `py/mam_intro/sigla.py`, with both hovers, and into
+   [`doc/sigil-decoding.md`](../doc/sigil-decoding.md), whose section “Sigla that are slips” ends by calling it
+   unexplained.
+2. Write the English, and put it into the data with `take`, as [How a book is worked](#how-a-book-is-worked)
+   says. It takes the place of the mark. If the siglum is a slip, the English has the right one in a
+   `{{corrected|…}}`.
+3. Do what [After a change to the English](#after-a-change-to-the-english) says. The doc-part is then no longer
+   in `out/doc-notes-en-behind.json`.
+4. Take this section out, with the sentence under [A doc-part without English](#a-doc-part-without-english) that
+   links to it. `doc/english-translation-decisions.md`, “The introduction comes first”, and
+   `doc/waiting-on-wikisource-refresh.md` name the doc-part too.
 
 ## How to translate
 
@@ -539,7 +563,7 @@ The rows are from Phase 4, which made the wording of the books agree. Slashes di
 
 ## How a book is worked
 
-The plan's “How a batch is worked” has the steps and who takes each. These are the commands, from the
+The finished plan's “How a batch is worked” has the steps and who takes each. These are the commands, from the
 repository's root.
 
 1. Write the book's sheet, `.novc/doc-notes-en/Ruth-sheet.txt`. It numbers the doc-parts and lists the slots
@@ -602,3 +626,81 @@ check, 3 to 6, that it names.
 
 The older English of the doc-notes, made for Accordance, is a private check only. Nothing of it goes into
 these files, a commit message, an issue or a page.
+
+## After a change to the English
+
+1. Run `check` and generate the edition, by the commands in steps 4 and 5 above. Read the diff of each page that
+   changed.
+2. Four more of the site's pages take the English of some doc-notes from these files.
+   [`doc/english-translation-decisions.md`](../doc/english-translation-decisions.md), “The English of single
+   doc-notes”, names them. After a change to one of those doc-notes, run its page's generator. This one is for the
+   page on דחי with a stress helper:
+
+   ```powershell
+   ./.venv/Scripts/python.exe py/main_foi_features_of_interest.py --foi args-foi-dexi-stress-meteg
+   ```
+
+   For the other three it is `py/main_accgram.py`, with `generate-html-telg-doc-notes`,
+   `generate-html-ps17v14-mam-doc-notes` or `generate-html-almost-errors`.
+3. A change to a shared table, such as `py/mam_intro/sigla.py`, or to `render_book`, in
+   `py/mwd/mwd_write_book.py`, can reach MAM-with-doc, the introduction and the near-Aleppo edition too. Generate
+   their pages, and explain every change in them:
+
+   ```powershell
+   ./.venv/Scripts/python.exe py/main_mam_with_doc.py
+   ```
+
+   ```powershell
+   ./.venv/Scripts/python.exe py/main_authored.py gen-mam-intro
+   ```
+
+   ```powershell
+   ./.venv/Scripts/python.exe py/main_near_aleppo.py --html
+   ```
+
+4. After the pages, write the list of the words that have a geresh on them:
+
+   ```powershell
+   ./.venv/Scripts/python.exe py/main_geresh_words.py
+   ```
+
+5. Run the tests that read the English or the pages:
+
+   ```powershell
+   ./.venv/Scripts/python.exe py/main_test.py -q -k "doc_notes_en or transliterations or prose or mark_order or h_dot_below or tracked_filenames or product_scopes or mega_coverage or entry_point or site_links or site_index or mam_intro_edition"
+   ```
+
+6. Push. If the English has changed in substance, give Ben a prompt for [Codex's review](#codexs-review).
+
+## Codex's review
+
+Ben passes the English to Codex himself. After a push that changes the English in substance, the session gives him
+a prompt that he can paste, in its report or on the page that the report links. No session waits for the review.
+The prompt says:
+
+- what to do: compare each entry's English with the Hebrew beside it, and report findings without changing
+  anything;
+- the commit to review;
+- which entries are new to Codex, and how many there are, so that Codex can check its own list;
+- the verses of the entries that need the most care, where there are such entries, since the commits do not
+  mark them.
+
+A fresh session, or the one that changed the English, judges the findings. It applies a finding about a wording
+that recurs wherever that wording stands.
+
+This table has every review. By the one at `c3fbed30`, Codex had reviewed every entry that had English then. So
+what is new to Codex is each entry whose Hebrew or English has changed since the last commit in the table.
+
+| When | What Codex reviewed | At commit |
+|---|---|---|
+| 2026-12-24 | All 39 books, but for the 13 doc-parts that had no English then | `71edb5cb` |
+| 2026-12-24 | Genesis, Leviticus, 2 Samuel, 2 Kings, Ecclesiastes, Daniel, Ezra and 2 Chronicles | `2af83608` |
+| 2026-12-24 | Numbers 20:19; Deuteronomy 1:3, 6:3, 9:3, 12:31, 14:24 and 31:7; Ezekiel 10:11; Nahum 1:3; Song of Songs 2:7, 4:3 and 8:2; 1 Chronicles 17:20 | `2af83608` |
+| 2026-12-26 | All that was new that day: 199 entries in 35 books, and seven hovers. Also the 44 rows of [Settled in Phase 4](#settled-in-phase-4), each in all of the English | `8fa68533` |
+| 2026-12-26 | The 459 entries, in all 24 files, that decisions 63-1 to 63-3 changed at `43d9ccd6`, with their 22 version brackets and three hovers | `80107e3d` |
+| 2026-12-27 | The 24 entries that changed after `80107e3d`. Also the 45 doc-parts that the plan's “What the doc-notes say about WLC” calls right, ten of them among the 24 | `e697be46` |
+| 2026-12-27 | The two entries that changed after `e697be46`. Also all 30 entries whose range ends at a named version of WLC, those two among them | `4150bb73` |
+| 2026-12-29 | The 5,888 entries, in all 24 files, that decisions 83-2 and 83-4 changed at `b8950ee6` | `c3fbed30` |
+
+What came of these eight is in [`doc/PLAN-english-doc-notes.md`](../doc/PLAN-english-doc-notes.md), “Codex's
+review”. For a later review, add its row here, and say below the table what came of it.
