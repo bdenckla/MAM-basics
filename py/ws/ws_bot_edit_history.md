@@ -2649,8 +2649,8 @@ infrastructure has changed enough to make them misleading examples:
   changed line. So did every page of the saving runs, and every live page, downloaded again after the saves. No other
   `main_ws_bot.py` process was running on the machine.
 - **The chapters' mirror:** their runs had `--no-post-download`, since a refresh was not part of the task. So
-  `in/mam-ws/` and what is made from it keep the two slips until the next refresh. `doc/PLAN-english-doc-notes.md`,
-  “The next refresh from Hebrew Wikisource”, says what the English then needs.
+  `in/mam-ws/` and what is made from it keep the two slips until the next refresh.
+  `doc/waiting-on-wikisource-refresh.md` says what the English then needs.
 - **The introduction's mirror:** its run refreshed it. All thirteen mirrored pages were rewritten, and only chapter 3
   changed. The “Drift list” was empty.
 - **The English edition of the introduction:** the section of chapter 3 on the aliyah portions follows the new revision,
