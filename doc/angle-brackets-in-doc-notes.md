@@ -27,6 +27,8 @@ siglum” and “Quotations have single guillemets”.
    codex by Yehoshua Kimchi's notes, although the words are Saphir's and Setihon's.
 4. **The true signs, ‹ and ›, do the same work** as the typed ones. MAM's doc-notes have ten such pairs. Since
    2026-12-29 our pages show the true signs everywhere, by Ben's decision 90-2.
+5. **The mark at a single letter of Saphir's list, be it one or double, does not say whether the letter is a
+   number.** “The marks at single letters in the list”, below, has the counts, and how MAM types these marks.
 
 ## The questions and answers of *Meʾorot Natan*
 
@@ -36,6 +38,12 @@ Saphir recorded the questions and answers in a work and called it *Meʾorot Nata
 has the names as Yaakov Sapir and Menashe Sithon). Moshe Goshen-Gottstein found an anonymous copy of the list in
 the library of the Jewish Theological Seminary in New York, the manuscript JTS L 729, and Rafael Zer published
 it in 1986 (Zer, p. 151).
+
+Clear images of the manuscript have been at the Internet Archive since 2026-06-25, in the public domain. The page
+there names it JTS Ms. 1154, dates it to 1855 and calls it Saphir's own autograph. Zer says that it is not in
+Saphir's hand: an unknown person copied it, and was not strict about copying Scripture exactly (p. 151). This
+record does not decide between the two. That it is one and the same manuscript is an inference from its words,
+which are those of Zer's edition wherever the two were compared. It even has the ג that Zer strikes out at no. 42.
 
 Zer numbers 543 questions. Of these, 422 are about parts of the codex that are lost now, among them nearly all
 those on the Torah, nos. 1–383. Zer compared the other answers with the codex, and found one place where it has
@@ -88,6 +96,61 @@ that the print has. MAM counts Kimchi for the tsere.
 
 That א(ס) is missing at the seven by oversight is only a guess. By Ben's decision 90-3, item 11 of #424 asks Avi
 Kadish about them.
+
+## The marks at single letters in the list
+
+On 2026-12-29 Ben asked of Zer's edition: “Is there any rhyme or reason to when a double mark is used (in the
+(terribly) scanned edition) vs. a single mark? E.g. when referring to the letter gimel is a single mark used, and
+when referring to the numeral 3 is a double mark used?” There is no such rule. The mark does not tell a number from
+a letter.
+
+A single letter stands for a number, for itself or for a word at 66 places in the 543 entries. A session looked up
+each place in the edition and in the manuscript. The two have the same mark at 62 of the 66, all 37 of the Torah
+part among them. These counts are of the manuscript's marks:
+
+| The letter stands for | Part of the list | One mark | Double mark | No mark |
+|---|---|---:|---:|---:|
+| A number | Torah | 5 | 3 | 7 |
+| A number | Haftarot and Esther | 2 | 1 | 6 |
+| Itself | Torah | 1 | 14 | 1 |
+| Itself | Haftarot and Esther | 7 | 2 | 1 |
+| The word “qamats” | Torah | 0 | 3 | 0 |
+| The word “qamats” | Haftarot and Esther | 1 | 9 | 0 |
+| Another word | Torah | 1 | 2 | 0 |
+
+1. **In the Torah part, a letter that stands for itself nearly always has the double mark.** A number there has one
+   mark, a double mark or none. That difference is more than chance (Fisher's exact test of one mark against a double
+   mark, p = 0.009). In the haftarot and Esther, a letter that stands for itself mostly has one mark.
+2. **The double mark may be short for the letter's name,** which often has a double mark too. This is an inference.
+   At no. 378, the question has `העי״ן` and the answer has `הע״`. MAM takes it so at two places: it completes the
+   `בק״` of no. 284 as `בק"[ף]` at Numbers 22:17, and has `כף"` for the `כ״` of no. 322 at Deuteronomy 2:10.
+3. **The words beside a letter show that it is a number,** such as `ונמסר עליו`, “and the Masoretic note on it is”.
+
+A page that is private to Ben, https://claude.ai/artifact/7HjrHU6mvEbeUDy4SHz1CL, has a picture of each of the 66
+places in the manuscript. “The places”, below, has their numbers.
+
+**What MAM types.** MAM's quotations have eight of the numbers. Five of them are counts in a Masoretic note:
+
+| Doc-note on | No. | The manuscript and the edition have | MAM types |
+|---|---:|---|---|
+| Genesis 41:33 | 80 | one mark | `ה'` |
+| Genesis 43:12 | 84 | a double mark | `ג''` |
+| Genesis 43:26 | 86 | no mark | `ב'` |
+| Exodus 28:15 | 172 | one mark | `ב'` |
+| Deuteronomy 23:2 | 372 | a double mark | `ג"` |
+
+The other three have no mark in the list, and MAM adds none: the ב of `ב מלות`, “2 words”, at Genesis 41:45 (no. 81),
+and the two of `א[חת]` and `וא[חת]`, “one”, which MAM completes at Numbers 10:35 (no. 255).
+
+At Genesis 43:12 the wiki takes the two apostrophes for the start of italics. On 2026-12-29 Hebrew Wikisource left
+them out, and had the rest of the verse's doc-note in italics. Whether to correct that is Ben's decision 96-1, in
+[PLAN-english-doc-notes.md](PLAN-english-doc-notes.md), “Stray apostrophes and wiki italics in MAM's Hebrew”.
+
+**Where MAM types the double mark.** The manuscript has it above the last letter, and the edition has it after that
+letter. MAM types it before the last letter, and has that letter in bold, at Genesis 4:23 (`וה"א`), Genesis 13:16
+(`ב"ז`) and Deuteronomy 23:2 (`ב"א`). Avi Kadish says of the one at Genesis 13:16 that it “is part of a quotation from
+the manuscript” (#428). At Deuteronomy 23:2, `לא כן אלא ב"א ונמסר ג"` has two such marks, which look like a pair of
+quotation marks. Our English took them for one until 2026-12-29, when a session corrected it.
 
 ## What the 397 pairs enclose
 
@@ -153,23 +216,27 @@ or words, and two enclose a note in a margin. MAM's change log has “use ‹›
 ## Sources
 
 1. **Zer's edition of the list:** R. I. Zer, “Meorot Nathan by Rabbi Yaʿaqov Sapir”, *Lĕšonénu* 50 (1986),
-   151–213, in Hebrew: https://www.hebrewbooks.org/33644. Pages 151–153 and the rows of all 124 quotations were
-   consulted in page images. MAM's Introduction links this edition as a “second copy”.
-2. **Ofer's article:** Yosef Ofer, “A Fragment of the Aleppo Codex (Exodus 8) that Reached Israel”, *Textus*
+   151–213, in Hebrew: https://www.hebrewbooks.org/33644. Pages 151–153, the rows of all 124 quotations, and all
+   543 entries for their single letters were consulted in page images. MAM's Introduction links this edition as a
+   “second copy”.
+2. **The manuscript of the list:** https://archive.org/details/meorot-natan-yaaqov-saphir-1855-images. Each of its
+   images shows two pages. The manuscript was consulted at the 66 places of “The marks at single letters in the
+   list”, and not for the rest of the 124 quotations.
+3. **Ofer's article:** Yosef Ofer, “A Fragment of the Aleppo Codex (Exodus 8) that Reached Israel”, *Textus*
    26 (2016), 173–198:
    https://bibleproject.huji.ac.il/sites/default/files/he_bible_project/files/a_fragment_of_the_aleppo_codex_exodus_8.pdf.
    It tells the history of the list too, and cites Zer's edition.
-3. **Kimchi's notes:** the Tanakh of Rabbi Shalom Shachna Yellin, https://archive.org/details/YellinTanakh,
+4. **Kimchi's notes:** the Tanakh of Rabbi Shalom Shachna Yellin, https://archive.org/details/YellinTanakh,
    leaves n44 to n48.
-4. **MAM's Introduction:** `in/mam-ws-intro/appendices.mediawiki` for the sigla א(ס) and א(ק) and for the work
+5. **MAM's Introduction:** `in/mam-ws-intro/appendices.mediawiki` for the sigla א(ס) and א(ק) and for the work
    of 5774, and `in/mam-ws-intro/ch4.mediawiki` for Kimchi's journey.
 
 Zer's and Ofer's articles are under copyright, so link to them and do not copy them.
 
-**Not consulted:** the Aleppo Codex itself, and the manuscript of the list. So what this record says of the
-codex is what the list, Zer and Ofer say of it. MAM's Introduction also links a first copy of *Meʾorot Natan*
-and Ofer's article on Kimchi's notes, both on daat.ac.il, which answered with a check for bots, and the
-manuscript, on nli.org.il, which refused the request.
+**Not consulted:** the Aleppo Codex itself. So what this record says of the codex is what the list, Zer and Ofer
+say of it. MAM's Introduction also links a first copy of *Meʾorot Natan* and Ofer's article on Kimchi's notes, both
+on daat.ac.il, which answered with a check for bots. It links the manuscript on nli.org.il, which refused the
+request. The Internet Archive's page gives that same address as the source of its images.
 
 ## The places
 
@@ -223,3 +290,15 @@ manuscript, on nli.org.il, which refused the request.
   pairs), 5:19 (2 pairs); Ecclesiastes 1:9, 2:1, 2:20, 4:8, 5:1 (2 pairs), 6:2, 9:18; Esther 4:11, 5:14; Daniel
   2:41 (2 pairs), 4:19, 7:19, 8:2; Ezra 4:2, 4:4, 4:14, 6:9, 7:20 (2 pairs); Nehemiah 2:5, 13:11 (4 pairs);
   1 Chronicles 21:5, 27:12; 2 Chronicles 8:11 (2 pairs), 21:19, 28:18 (2 pairs)
+
+### The single letters of *Meʾorot Natan*, by Zer's numbers
+
+The marks are the manuscript's. Zer's edition differs at four places: it has one mark at nos. 411, 415, 477 and 478.
+
+- **A number, 24:** one mark at 80, 172, 253, 317, 353, 419 and 428; a double mark at 84, 328, 372 and 415; no mark
+  at 81, 86, 109, 176, 255 (twice), 295, 421, 424, 425, 478 and 542 (twice)
+- **The letter itself, 26:** one mark at 374, 425, 427, 429, 445, 473, 475 and 513; a double mark at 14, 26, 93, 175,
+  182, 189, 200, 217, 258, 284, 322, 372, 378, 384, 411 and 477; no mark at 86 and 424
+- **The word “qamats”, as ק, 13:** one mark at 425; a double mark at 244, 250, 361, 396, 397, 399, 403, 408, 410, 419,
+  422 and 529
+- **Another word, 3:** one mark at 177, for קל; a double mark at 276 and 375, probably for קרי and פתח

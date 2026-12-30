@@ -802,25 +802,31 @@ Chapter 3 of MAM's introduction takes the doc-note at Exodus 14:5 as its example
 remarked on the word. Of the six versions only 4.12 has a note there, and UXLC 1.0 and 2.6 have none. Ben's bot
 corrected the sentence on 2026-12-28: it now names WLC, up to version 4.12.
 
-### Two stray apostrophes, wiki italics, and the English of Deuteronomy 23:2
+### Stray apostrophes and wiki italics in MAM's Hebrew
 
-The session that studied the typed geresh on 2026-12-29
-([geresh-typed-as-apostrophe.md](geresh-typed-as-apostrophe.md)) found these three things and changed none of them:
+Nothing is changed at these places yet. Each waits for Ben's answer to one of the decisions 96-1 to 96-3, which were open
+on 2026-12-29. The questions are on a page that is private to him, https://claude.ai/artifact/DGRqKj6yKmyJNxm9GQFJPo.
+Our English is right at each place:
 
-1. **Two stray apostrophes in MAM's Hebrew, not corrected.** One is in the doc-note on Jeremiah 31:34, after the last of
-   the pointed words that it quotes. MAM-with-doc and the near-Aleppo edition show it as a geresh, the one false positive
-   of the rule. The other is in chapter 3 of the introduction, after `"ואתחנן"` in the footnote that lists the portions
-   whose third reading ends with `[ע"כ ישראל]`. Both belong in the next list of slips that goes to Ben, who decides
-   whether his bot or Avi corrects them.
-2. **Wiki italics that show as they are typed, not fixed.** The doc-notes on Song of Songs 2:7 and 5:2 have sigla in
-   italics, as in `''ל''`, and MAM-with-doc and the near-Aleppo edition show the apostrophes, since nothing in their
-   programs reads wiki italics. The Hebrew in the data has to keep them, since a doc-part finds its English by it. So the
-   place for a fix is `_html_for_doc_part` in `py/py_misc/mwd_utils.py`, as for the geresh.
-3. **A slip in the English of Deuteronomy 23:2, not corrected.** The Hebrew has `ב"א ונמסר ג"`, with each of the two single
-   letters in bold. The English takes the two double quotes for a pair of quotation marks: “with “{h:א}, and the
-   Masoretic note is {h:ג}””. They are probably marks of the text that MAM quotes. Avi said so of the one at Genesis
-   13:16, in MAM-basics#428 on 2026-12-27: “it's a quotation and the double apostrophe is part of a quotation from the
-   manuscript”. The English leaves such a mark out there and at Genesis 4:23.
+| Place | The Hebrew has | What Ben is asked | Decision |
+|---|---|---|---|
+| The doc-note on Jeremiah 31:34 | A stray apostrophe after the last of the pointed words that it quotes: `'" (ל"ב כ"ה)`. MAM-with-doc and the near-Aleppo edition show it as a geresh | May his bot delete it? | 96-1 |
+| Chapter 3 of the introduction, note 123 | A stray apostrophe: `"ואתחנן"'`. MAM-basics#410 has it already, as the last row of “Typing slips” | May his bot delete it? | 96-1 |
+| The doc-note on Genesis 43:12 | Two apostrophes for one double mark: `ונמסר עליו ג''`. The wiki takes them for the start of italics. [angle-brackets-in-doc-notes.md](angle-brackets-in-doc-notes.md), “The marks at single letters in the list”, has the evidence | May his bot type them as one double quote, or else delete one of them? | 96-1 |
+| The doc-notes on Song of Songs 2:7 and 5:2 | Yeivin's sigla in the wiki's italics, as in `''ל''`. MAM-with-doc and the near-Aleppo edition show the apostrophes, since nothing in their programs reads wiki italics | Should the two editions show italics, or plain letters? | 96-2 |
+| The same two doc-notes | Three words that are not those of Yeivin's *The Aleppo Codex*: `וכן ל` at 2:7, where the book has `וכך ל` (p. 218), and `מקומות` and `שהניקוד` at 5:2, where the book has `דוגמות` and `הניקוד` (p. 65) | May a comment on MAM-basics#430 tell Avi, as its items 52 to 54? | 96-3 |
+
+Once Ben has answered, a session carries the answers out:
+
+1. **96-1.** If his bot corrects chapter 3, the row in MAM-basics#410 has to say so. The verses that the bot corrects join
+   the table of “The next refresh from Hebrew Wikisource”, below. At Genesis 43:12, a double quote in the Hebrew means
+   `{h:ג}` in the English, where it has `{h:ג'}` now. [geresh-typed-as-apostrophe.md](geresh-typed-as-apostrophe.md)
+   names both verses, and needs a line on what was done.
+2. **96-2.** The place for the change is `_html_for_doc_part` in `py/py_misc/mwd_utils.py`, before the geresh is put in.
+   The data keep the apostrophes, since a doc-part finds its English by its Hebrew. Only a pair of double apostrophes is
+   italics. The one at Genesis 43:12 has no partner, so it needs an exception until a refresh brings its correction. In
+   Yeivin's book, the sigla are in a lighter type than the words beside them.
+3. **96-3.** The comment goes on MAM-basics#430, whose last item was no. 51 on 2026-12-29.
 
 ### The next refresh from Hebrew Wikisource
 
@@ -864,7 +870,7 @@ Where these eight should go is Ben's decision 92-3, which was open on 2026-12-29
 own, to his bot with no issue, or nowhere but this list. The question is on a page that is private to Ben,
 https://claude.ai/artifact/VNb97PnJZxL1ZzuNE2NrU2.
 
-Three more doc-parts may have a slip, but someone has to look at the source first:
+Two more doc-parts may have a slip, but someone has to look at the source first:
 
 1. **Genesis 49:30, the second.** The phrase that it quotes from the printed tradition has a merkha on the word אשר,
    though the doc-part says that the word is joined by maqaf. The merkha may be left over from MAM's own word. An edition
@@ -872,9 +878,10 @@ Three more doc-parts may have a slip, but someone has to look at the source firs
 2. **Ezekiel 40:24, the second.** The word that it quotes from the Aleppo Codex has the letters of the qere, `ואילמיו`,
    where the ketiv is `ואילמו`. The doc-part on 40:26 quotes the like word with the letters of its ketiv, `ואלמו`. The
    page of the codex would show it.
-3. **Song of Songs 5:2, the fourth.** It quotes Yeivin on a dot in the letter ו that stresses the letter's vocalic
-   pronunciation, `מבטאה התנועי`, beside a qubuts for the vowel. The sense seems to need the consonantal pronunciation,
-   `העיצורי`. Section 5.11 of Yeivin's *The Aleppo Codex*, pp. 65–66, would show it.
+
+The fourth doc-part on Song of Songs 5:2 has no such slip. It quotes Yeivin on a dot in the letter ו that stresses the
+letter's vocalic pronunciation, `מבטאה התנועי`, where the sense seems to need the consonantal one, `העיצורי`. But those
+are the words of Yeivin's *The Aleppo Codex*, p. 66.
 
 ## How a batch is worked
 
