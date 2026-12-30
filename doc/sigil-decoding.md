@@ -208,6 +208,7 @@ translation-policy glossary.)
 | ל1 | Ms Leningrad Firkovich B17 | Confirmed | Accordance header, Wikisource | |
 | ל3 | Ms St. Petersburg EVR-II-B-10 | Confirmed | Wikisource | In the Wikisource appendix, the paired eastern Torah manuscripts `[ל3 ו-ל9]` are then listed as `EVR-II-B-10` and `EVR-II-B-59`; under the stronger Wikisource weighting, that is sufficient here. |
 | ל9 | Ms St. Petersburg EVR-II-B-59 | Confirmed | Wikisource | Wikisource explicitly glosses this as כת״י ל9. |
+| ל12 | Ms St. Petersburg EVR-II-B-94 | Confirmed | Yeivin, *The Aleppo Codex*, chapter 56, section 22, p. 369 | Yeivin's sigil. The doc-notes have it twice, at Song of Songs 2:7, in a quotation from Yeivin's book. |
 | ל13 | Ms St. Petersburg EVR-II-B-34, the manuscript of the rows ל34 and פטרבורג-EVR-II-B-34 below | Confirmed | Yeivin, *The Aleppo Codex*, chapter 56, section 23, p. 370 | Yeivin's sigil. The introduction has it once, beside ת, in a footnote of chapter 2 on Psalms 54:8. The doc-notes have it once, at Song of Songs 2:7, in a quotation from Yeivin's book. |
 | ל34 | Ms EBP. II B 34 in Saint Petersburg | Confirmed | Accordance header, Wikisource | |
 | פטרבורג-EVR-II-B-8 | St. Petersburg Ms EVR-II-B-8 | Confirmed | MAM-with-doc corpus evidence | The shelfmark is already explicit in the corpus form; sometimes written without the first hyphen as `פטרבורגEVR-II-B-8`. |
