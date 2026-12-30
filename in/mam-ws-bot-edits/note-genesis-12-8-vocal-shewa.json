@@ -1,0 +1,14 @@
+{
+  "summary": "Genesis 12:8: in the quotation from Meʾorot Natan, שוא נע, “a vocal shewa”, not שוא נא, as in its manuscript and in Zer’s article",
+  "edit-kind": "explicit-replacement",
+  "edits": {
+    "Genesis": [
+      {
+        "ch": "יב",
+        "old": "שוא נא ותיבה אחת",
+        "new": "שוא נע ותיבה אחת",
+        "comment": "Genesis 12:8: the doc-part that quotes Meʾorot Natan"
+      }
+    ]
+  }
+}

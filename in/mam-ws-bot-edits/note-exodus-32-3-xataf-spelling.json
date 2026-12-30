@@ -1,0 +1,14 @@
+{
+  "summary": "Exodus 32:3: in the doc-note, spell חטף with ט, not חתף",
+  "edit-kind": "explicit-replacement",
+  "edits": {
+    "Exodus": [
+      {
+        "ch": "לב",
+        "old": "<חתף פתח? לא כן אלא שוא לבד>}}",
+        "new": "<חטף פתח? לא כן אלא שוא לבד>}}",
+        "comment": "Exodus 32:3: the doc-part that quotes Meʾorot Natan"
+      }
+    ]
+  }
+}

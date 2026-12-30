@@ -2929,6 +2929,63 @@ infrastructure has changed enough to make them misleading examples:
 | Esther 8 | [3008239 → 3111652](https://he.wikisource.org/w/index.php?title=%D7%90%D7%A1%D7%AA%D7%A8%20%D7%97%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111652&oldid=3008239) | 8:11, the doc-part on the Ashkenazic scrolls | `{{מ:אות לתשומת לב\|ב}}פניהם` once, `{{מ:אות לתשומת לב\|ו}}להרג` twice, `{{מ:אות לתשומת לב\|ל}}פניהם` twice |
 | Esther 9 | [3111531 → 3111653](https://he.wikisource.org/w/index.php?title=%D7%90%D7%A1%D7%AA%D7%A8%20%D7%98%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111653&oldid=3111531) | 9:2, the doc-part on the Venice printing | `{{מ:אות לתשומת לב\|בִּ}}פְנֵיהֶ֔ם` |
 
+## 2026-12-30 — One word corrected in each of five quotations from *Meʾorot Natan*
+
+- **Purpose:** Correct one word in each of five doc-notes that quote *Meʾorot Natan*, Jacob Saphir's list of questions
+  and answers about the Aleppo Codex. At Genesis 12:8 and 26:15, MAM had another word than the list. At Exodus 32:2,
+  32:3 and 33:11, it had a misspelled one. The table below has them.
+- **Checked first:** a session compared all 124 of MAM's quotations from the list with Rafael Zer's edition of it, and
+  each one that differs with the list's manuscript too. `doc/angle-brackets-in-doc-notes.md`, “Where MAM's quotations
+  differ from the list”, has everything that it found.
+  1. **Genesis 12:8.** The edition and the manuscript both have `נע`, “vocal”, of a shewa. MAM had `נא`.
+  2. **Genesis 26:15.** Both have `והואו`, “and the vav”. MAM had `והוא`, “and it”. MAM's own words after the quotation
+     fit the list's: they say that the letter ו has no gaʿya.
+  3. **Exodus 32:2, 32:3 and 33:11.** MAM had `חתף` for `חטף`, “ḥataf”. The list has only the abbreviation `ח״פ`, which
+     MAM writes out. In its other doc-notes, nearly 800 times, MAM has `חטף`.
+- **Not in these runs:** the quotations at Genesis 4:23 and 13:16 and Deuteronomy 23:2, whose bold letters the entry
+  above leaves to another session. Ben decided on 2026-12-30 how they change, and then asked for one look for all such
+  letters and all numbers in the quotations. That is still open, as `doc/angle-brackets-in-doc-notes.md`, “What Ben
+  decided, and what is open”, says.
+- **Authorization:** on 2026-12-30 Ben had the five before him on a decision page,
+  https://claude.ai/artifact/Qp5mVRUtWFc4sVSea59fXV, each doc-part whole, in Hebrew and in English, with the five edits
+  and their edit summaries. Decision 101-3 asked whether his bot may make them, and the page recommended it. He answered
+  “101-3A”. A Claude Code session wrote the edit files and ran them that morning. Nobody has asked Avi Kadish about the
+  corrections.
+- **Safety rule:** each `old` occurs exactly once in its live page. The four chapters were downloaded into a scratch
+  copy of the repository just before the runs, and equalled their mirrors. Each `--no-save` dry run listed exactly the
+  one page of its edit file. Every page equalled the live one with its correction applied, code point for code point,
+  with one changed line. So did every page of the saving runs, and every live page, downloaded again after the saves. No
+  other `main_ws_bot.py` process was running on the machine.
+- **The chapters' mirror:** the runs had `--no-post-download`, since a refresh was not part of the task. So `in/mam-ws/`
+  and what is made from it keep the old words until the next refresh. `doc/waiting-on-wikisource-refresh.md` says what
+  the English and the list of doc-notes on ḥataf vowels then need.
+- **Near-Aleppo:** it has no review of these five doc-notes, and a rehearsal built it with the corrections.
+- **Left as it is:** what quotes the old words as a record. These are `doc/intro-doc-audit/` and the pages in
+  `gh-pages/sheva-dagesh-editions/` on Exodus 32:2, 32:3 and 33:11.
+- **One-shot:** confirmed 2026-12-30, immediately after the saves: a `--no-save` re-run of each raised
+  "Expected 1 occurrence".
+- **Edit level:** Raw page text string replacement, chapter-targeted.
+- **Runs:** the saves were at 10:22 AM and 10:23 AM New York time. The edit files are in `in/mam-ws-bot-edits/`, each
+  with its `.chapters.json` selector: `note-genesis-12-8-vocal-shewa.json`, `note-genesis-26-15-vav.json`,
+  `note-exodus-32-2-xataf-spelling.json`, `note-exodus-32-3-xataf-spelling.json` and
+  `note-exodus-33-11-xataf-spelling.json`. The run artifacts are in the clone `GitRepos7/MAM-basics`, under
+  `.novc/mam-ws-bot-real-runs/`. In the same order, the saving runs are `20261230-102242-533998-0500`,
+  `20261230-102257-147449-0500`, `20261230-102311-290902-0500`, `20261230-102325-243596-0500` and
+  `20261230-102339-182304-0500`, and the dry runs `20261230-102203-747885-0500`, `20261230-102209-354250-0500`,
+  `20261230-102214-625448-0500`, `20261230-102219-746085-0500` and `20261230-102224-832834-0500`. The one-shot re-runs
+  raised before they wrote any.
+
+| Page | Revision | Where | It had | It has |
+|---|---|---|---|---|
+| Genesis 12 | [2987598 → 3111659](https://he.wikisource.org/w/index.php?title=%D7%91%D7%A8%D7%90%D7%A9%D7%99%D7%AA%20%D7%99%D7%91%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111659&oldid=2987598) | 12:8, the quotation | `שוא נא ותיבה אחת` | `שוא נע ותיבה אחת` |
+| Genesis 26 | [2987613 → 3111660](https://he.wikisource.org/w/index.php?title=%D7%91%D7%A8%D7%90%D7%A9%D7%99%D7%AA%20%D7%9B%D7%95%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111660&oldid=2987613) | 26:15, the quotation | `כן והוא בלי מתג` | `כן והואו בלי מתג` |
+| Exodus 32 | [3007976 → 3111661](https://he.wikisource.org/w/index.php?title=%D7%A9%D7%9E%D7%95%D7%AA%20%D7%9C%D7%91%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111661&oldid=3007976) | 32:2, the quotation | `חתף פתח` | `חטף פתח` |
+| Exodus 32 | [3111661 → 3111662](https://he.wikisource.org/w/index.php?title=%D7%A9%D7%9E%D7%95%D7%AA%20%D7%9C%D7%91%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111662&oldid=3111661) | 32:3, the quotation | `חתף פתח` | `חטף פתח` |
+| Exodus 33 | [2987669 → 3111663](https://he.wikisource.org/w/index.php?title=%D7%A9%D7%9E%D7%95%D7%AA%20%D7%9C%D7%92%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111663&oldid=2987669) | 33:11, the quotation | `חתף פתח` | `חטף פתח` |
+
+The number 3111661, of the first save on Exodus 32, was not looked up. It is the only one between those of the saves
+before and after it.
+
 ## How to look up the original code
 
 All old versions live in the predecessor repo, `bdenckla/trope`. No forest keeps a clone of it

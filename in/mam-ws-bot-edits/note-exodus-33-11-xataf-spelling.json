@@ -1,0 +1,14 @@
+{
+  "summary": "Exodus 33:11: in the doc-note, spell חטף with ט, not חתף",
+  "edit-kind": "explicit-replacement",
+  "edits": {
+    "Exodus": [
+      {
+        "ch": "לג",
+        "old": "<חתף פתח? לא כן אלא שוא לבד> (אין חטף)",
+        "new": "<חטף פתח? לא כן אלא שוא לבד> (אין חטף)",
+        "comment": "Exodus 33:11: the doc-part that quotes Meʾorot Natan"
+      }
+    ]
+  }
+}

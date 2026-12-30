@@ -288,6 +288,32 @@ does not read this list.
   editions show the templates in 96-6 and 96-8.
 - **Added:** 2026-12-30, by Claude session 96, which ran the bot.
 
+### One word corrected at Genesis 12:8 and 26:15 and at Exodus 32:2, 32:3 and 33:11: the English, and the list of ḥataf notes
+
+- **Pages:** בראשית יב/טעמים, בראשית כו/טעמים, שמות לב/טעמים and שמות לג/טעמים, the accents pages of Genesis 12 and 26
+  and Exodus 32 and 33, page ids 235950, 236040, 236265 and 236269. `in/mam-ws-revisions.json` records their revisions,
+  and `in/mam-ws/` holds their texts.
+- **Waits for:** revisions 3111659, 3111660, 3111662 and 3111663, which Ben's bot saved on 2026-12-30. The mirror holds
+  revisions 2987598, 2987613, 3007976 and 2987669.
+- **What the revisions do:** each corrects one word in a quotation from *Meʾorot Natan*. At Genesis 12:8, `שוא נא`
+  becomes `שוא נע`. At Genesis 26:15, `והוא`, “and it”, becomes `והואו`, “and the vav”. At the three verses of Exodus,
+  `חתף` becomes `חטף`.
+- **Work:**
+  1. The `mam-wikisource-refresh` skill, "Revise the doc-notes' English before the mega", finds the five doc-parts,
+     since their Hebrew has changed. In the English of Genesis 26:15, `Yes, and it is without a $meteg` becomes
+     `Yes, and the {h:ו} without a $meteg`. The English of the other four stays word for word.
+  2. The mega's step `explicit-xataf` finds the word `חטף` in the doc-notes on Exodus 32:2 and 32:3 now, so
+     `out/explicit-xataf-extras.json` gains both, as "uncategorized". Give each an entry in
+     `in/explicit-xataf-extras-annotations.json`, before that of Exodus 33:11, with the word as the output has it and
+     the category "uncertain-xataf", as there. The summary for each is “Question: ḥataf pataḥ in resh? Answer: no,
+     shewa only.” The entry of Exodus 33:11 has “in shin”, which is a slip: the shewa is in the resh there too. So
+     correct that word.
+
+  In a rehearsal on a scratch copy of the data, on 2026-12-30, with the live pages of the four chapters, both steps
+  worked. near-Aleppo's build passed, and none of its reviews reopened.
+- **Approval:** none is needed. Ben approved the corrections on 2026-12-30, in decision 101-3.
+- **Added:** 2026-12-30, by Claude session 101, which ran the bot.
+
 ### The audit of the Introduction: record two cases that #423 settled
 
 - **Pages:** במדבר י/טעמים and דברים א/טעמים, the accents pages of Numbers 10 and Deuteronomy 1, page
