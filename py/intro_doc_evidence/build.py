@@ -34,7 +34,6 @@ NO_CONTRADICTION = (
     "Daniel 5:16",
 )
 CASES = 28
-EDITOR = "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi"
 SHEETS = tuple(
     site_links.site_href_from_folder(H.FOLDER, target)
     for target in (
@@ -45,14 +44,6 @@ SHEETS = tuple(
 )
 ARROWS = site_links.site_href_from_folder(
     H.FOLDER, f"near-aleppo/{link_presentation.STYLESHEET}"
-)
-MAM = (
-    f"MAM, Miqra according to the Masorah, is {H.link(EDITOR, 'Seth (Avi) Kadish')}’s edition of the Hebrew Bible on"
-    " Hebrew Wikisource. Its"
-    f" {H.link(site_links.SITE_URL + 'mam-intro/index.html', 'Introduction')} describes the edition and lists notable"
-    " places in the manuscripts. Its doc-notes say, verse by verse, what manuscripts and printed editions have. This site"
-    f" shows them {H.link(site_links.SITE_URL + 'MAM-with-doc/index.html', 'in Hebrew')} and"
-    f" {H.link(site_links.SITE_URL + 'MAM-with-engdoc/index.html', 'in English')}."
 )
 CAVEAT = (
     "<em>AI-generated page, not yet reviewed by a human.</em> Claude, an AI model, wrote it on "
@@ -94,36 +85,6 @@ def document(title, body, name, wide=False):
 
 def _listed(items):
     return items[0] if len(items) == 1 else ", ".join(items[:-1]) + " and " + items[-1]
-
-
-def intro(text):
-    """What a reader of the page needs to know first."""
-    out = MAM
-    named = re.findall(
-        r"\b[Cc]hapters? ([1-5])\b(?:, ([1-5])\b)?(?: and ([1-5])\b)?", text
-    )
-    if chapters := sorted({number for found in named for number in found if number}):
-        out += f" The Introduction has numbered chapters: {_listed([f'“chapter {number}”' for number in chapters])} on this"
-        out += (
-            " page is one of them"
-            if len(chapters) == 1
-            else f" page are {NUMBERS[len(chapters)]} of them"
-        )
-        out += (
-            ", not a chapter of the Bible."
-            if len(chapters) == 1
-            else ", not chapters of the Bible."
-        )
-    if "doc-part" in text:
-        out += " A doc-note may have several parts, which are called doc-parts here."
-    if re.search(r"\b(atom|chanted word)s?\b", text):
-        out += " An atom is what stands between spaces or maqaf marks"
-        out += (
-            ", and a chanted word is one atom, or several that maqaf marks join."
-            if "chanted word" in text
-            else "."
-        )
-    return f"<p>{out}</p>"
 
 
 def where_followed(page):
@@ -179,13 +140,12 @@ def page_body(page):
     signs = notes.signs(body)
     assert signs or "#signs" not in body, page.slug
     images = re.findall(r'<img src="img/([^"]+)\.jpg"', body)
-    shown, explained = (re.sub(r"<[^>]+>", "", markup) for markup in (body, signs))
+    shown = re.sub(r"<[^>]+>", "", body)
     return "\n".join(
         (
             f'<p>{H.link("index.html", f"All {len(PAGES)} questions")}</p>',
             f"<h1>{H.rich(f'{page.place}: {page.question}')}</h1>",
             f'<p class="ai-caveat">{state}</p>',
-            intro(shown + explained),
             body,
             signs,
             "<h2>Sources, and how this page was made</h2>",
@@ -218,7 +178,6 @@ def index_body():
         len(PAGES) == others + 2
     )  # one case has two pages, and Psalm 17:14 is none of the 28
     about = (
-        f"<p>{MAM} An atom is what stands between spaces or maqaf marks.</p>",
         "<p>An AI-made comparison of the Introduction with the doc-notes found cases where the two might not agree. For"
         f" {CASES} of them Claude, an AI model, looked for evidence outside MAM: in photographs of manuscripts, in"
         " printed books, and in digital transcriptions and their change records. In"

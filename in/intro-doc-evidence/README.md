@@ -13,7 +13,9 @@ transcriptions) is within fair use."
 So nothing has been changed in MAM. On 22 pages Claude proposes a change, and three leave a question open. A page's last
 sections name the issue, or the issues, where its question is followed. The site's own index does not list the pages. The
 questions come from the audit in [`doc/intro-doc-audit/`](../../doc/intro-doc-audit/README.md), whose cards link the
-pages. The pages do not link the audit's page, because Ben asked on 2026-10-31 that no other page do so.
+pages. The pages do not link the audit's page, because Ben asked on 2026-10-31 that no other page do so. They have no
+paragraph on what MAM, its Introduction and its doc-notes are. Each page, and the index, had one until 2026-12-30, when
+Ben asked for it to be deleted.
 
 ## Which file holds what
 
