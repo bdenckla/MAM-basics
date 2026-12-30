@@ -135,7 +135,7 @@ places in the manuscript. “The places”, below, has their numbers.
 | Doc-note on | No. | The manuscript and the edition have | MAM types |
 |---|---:|---|---|
 | Genesis 41:33 | 80 | one mark | `ה'` |
-| Genesis 43:12 | 84 | a double mark | `ג''` |
+| Genesis 43:12 | 84 | a double mark | `ג''`, and since 2026-12-29 `ג"` |
 | Genesis 43:26 | 86 | no mark | `ב'` |
 | Exodus 28:15 | 172 | one mark | `ב'` |
 | Deuteronomy 23:2 | 372 | a double mark | `ג"` |
