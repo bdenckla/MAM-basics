@@ -79,12 +79,18 @@ are no part of the change that its page proposes.
 Claude Opus 5.6 sessions gathered it on 2026-12-28 and wrote the pages on 2026-12-29.
 
 - **Printed books.** One agent transcribed and translated the passages. A second agent transcribed the same images without
-  seeing the first text. Every difference between the two was settled on enlarged images.
-- **Photographs of manuscripts.** Agents that did not know the questions described what 55 of the 60 photographs show.
-  Four wrong images planted among them were all noticed. Two more photographs, each of a note in a margin, were
-  transcribed twice. No second agent saw the other three: `eccl9v3-leningrad`, `isa59-aleppo` and
-  `jos14-photo-certain`. A page says what is seen in a photograph as Claude's judgment.
+  seeing the first text. Every difference between the two was settled on enlarged images. Ten images have no
+  transcription, and no second agent saw them: eight are in English, and two show Psalm 17:14 in printed Bibles.
+- **Photographs of manuscripts.** Agents that did not know the questions described what 63 of the 65 photographs show.
+  They noticed all of the seven images planted among them with a wrong label, and three false statements about what an
+  image shows. The other two photographs, each of a note in a margin, were transcribed twice. A page says what is seen
+  in a photograph as Claude's judgment.
+- **Photographs that the pages do not show.** At Isaiah 59:19, Psalm 18:2 and Leviticus 3:17 the pages say in words
+  what four more manuscripts have, since those photographs are not public. Claude looked at them on the evening of
+  2026-12-29, and one of those agents described them too. MAM-private has a record of them.
 - **What the pages say of WLC and UXLC** comes from the data files in `in/wlc412/` to `in/wlc422/` and `in/UXLC-39/`, and
   from UXLC's change records in `in/UXLC-misc/all_changes.json`.
 - **The pages' statements** were checked against the sources by agents that had not written them, once in a first draft and
-  again in the present words, and one agent read the first draft of every page as a newcomer would.
+  again in their later words. The sentences that were added on the evening of 2026-12-29, on manuscripts that had not been
+  seen before, rest on the agents' descriptions of the photographs. One agent read the first draft of every page as a
+  newcomer would.

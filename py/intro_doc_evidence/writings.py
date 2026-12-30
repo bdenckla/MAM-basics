@@ -133,12 +133,11 @@ PAGES = (
         more=(
             "Breuer’s list in Da’at Miqra at the two verses:",
             *images("ps18v2-breuer", "ps18v2-breuer-81-8"),
-            "The Leningrad Codex, one of the four manuscripts:",
-            *images("ps18v2-leningrad"),
-        ),
-        unchecked=(
-            "Of the doc-note’s four manuscripts, only the Leningrad Codex was checked in a photograph, and Sassoon 1053 in"
-            " Breuer’s list. Cairo 13 and Or. 9879 were not checked.",
+            "In photographs, each of the doc-note’s four manuscripts has a qamats under the [[ח]] and no meteg. Three of the"
+            " four are the Leningrad Codex, Sassoon 1053 and Or. 9879:",
+            *images("ps18v2-leningrad", "ps18v2-sassoon1053", "ps18v2-or9879"),
+            "The fourth is Cairo 13. Claude saw it in a photograph that is not shown here. Its qamats is faint, and no stroke"
+            " stands beside it.",
         ),
         issues=(445,),
     ),

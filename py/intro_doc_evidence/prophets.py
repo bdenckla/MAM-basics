@@ -310,8 +310,7 @@ PAGES = (
         "should the Introduction’s chapter 5 say that the manuscripts close to the Aleppo Codex have no maqaf?",
         "The Aleppo Codex joins [[רוח יהוה]] with a maqaf. The Introduction (chapter 5) says that the manuscripts close to it do"
         " so too, and the doc-note gives them no maqaf.",
-        "Yes. The Leningrad Codex has the merkha and no maqaf, and by Breuer’s list so do the Cairo Codex and the Second"
-        " Rabbinic Bible.",
+        "Yes. In photographs, none of the five manuscripts that chapter 5 names here has a maqaf.",
         wrong=(
             "The Aleppo Codex joins [[רוח יהוה]] with a maqaf, though the first atom seems to have a merkha, a conjunctive accent. The"
             " Introduction’s chapter 5 says that it is so too in the manuscripts close to that codex and in the printed"
@@ -324,10 +323,21 @@ PAGES = (
         ),
         key=("In chapter 5’s item, square brackets enclose a list of manuscripts.",),
         answer=(
-            "The doc-note is right. In the photograph the Leningrad Codex has no maqaf.",
-            *images("isa59-leningrad"),
-            "By Breuer’s list in Da’at Miqra, the Cairo Codex and the Second Rabbinic Bible have no maqaf either. What they"
-            " share with the Aleppo Codex, by that list, is the merkha.",
+            "The doc-note is right. In photographs, none of the five manuscripts that chapter 5 names here has a maqaf"
+            " between the two atoms. Three of the five are the Leningrad Codex, Sassoon 1053 and the Cairo Codex:",
+            *images(
+                "isa59-leningrad",
+                "isa59-sassoon1053",
+                "isa59-sassoon1053-maqaf",
+                "isa59-cairo",
+            ),
+            "The other two are EVR II B 55 and Cairo 25. Claude saw them in photographs that are not shown here. Neither has"
+            " a maqaf between these atoms, and in both of them other maqaf marks near this place are clear.",
+            "Under the [[ר]] each of the five has one stroke. It leans like a merkha in Sassoon 1053 and the Cairo Codex, and"
+            " less in the Leningrad Codex and EVR II B 55. In Cairo 25 it is almost upright. The doc-note takes it for a"
+            " merkha in all five. That fits, since an atom with no maqaf after it normally has an accent of its own.",
+            "Breuer’s list in Da’at Miqra gives no maqaf to the Leningrad Codex, the Cairo Codex and the Second Rabbinic"
+            " Bible. What they share with the Aleppo Codex, by that list, is the merkha.",
             *images("isa59-breuer"),
             "As for the printed tradition, "
             + link(
@@ -345,10 +355,6 @@ PAGES = (
             "The Aleppo Codex, and Yeivin on a maqaf after a conjunctive in it:",
             *images("isa59-aleppo", "isa59-yeivin"),
             "Dotan’s edition of the Leningrad Codex has no maqaf either.",
-        ),
-        unchecked=(
-            "The Cairo Codex was not seen, only what Breuer’s list says of it. Three other manuscripts that chapter 5 names here"
-            " were not seen either: Sassoon 1053, EVR II B 55 and Cairo 25.",
         ),
         issues=(414,),
     ),

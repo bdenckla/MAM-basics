@@ -44,6 +44,10 @@
    "name": "Aleppo Codex, page 68v",
    "address": "https://archive.org/details/aleppo-codex/page/n135/mode/1up"
   },
+  "cairo-n345": {
+   "name": "Cairo Codex (facsimile), image n345 at archive.org",
+   "address": "https://archive.org/details/HBOCAIR_DBS_HS/page/n345/mode/1up"
+  },
   "leningrad-F002A": {
    "name": "Leningrad Codex, page F002A",
    "address": "https://manuscripts.sefaria.org/leningrad-color/BIB_LENCDX_F002A.jpg"
@@ -128,9 +132,21 @@
    "name": "Or. 4445, image n179 at archive.org",
    "address": "https://archive.org/details/BL_Or4445_Torah/page/n179/mode/1up"
   },
+  "or9879-n009": {
+   "name": "Or. 9879, image n9 at archive.org",
+   "address": "https://archive.org/details/ketuvim-fragments-bl-or-9879-images/page/n9/mode/1up"
+  },
   "sassoon1053-n091": {
    "name": "Sassoon 1053, image n91 at archive.org",
    "address": "https://archive.org/details/tanakh-ms-sassoon-1053-color-images/page/n91/mode/1up"
+  },
+  "sassoon1053-n421": {
+   "name": "Sassoon 1053, image n421 at archive.org",
+   "address": "https://archive.org/details/tanakh-ms-sassoon-1053-color-images/page/n421/mode/1up"
+  },
+  "sassoon1053-n643": {
+   "name": "Sassoon 1053, image n643 at archive.org",
+   "address": "https://archive.org/details/tanakh-ms-sassoon-1053-color-images/page/n643/mode/1up"
   },
   "sassoon1053-n647": {
    "name": "Sassoon 1053, the page numbered 640",
@@ -964,6 +980,54 @@
    ],
    "photograph": "aleppo-127v"
   },
+  "isa59-sassoon1053": {
+   "what": "Sassoon 1053, image n421 at archive.org, column 1, line 15: Isaiah 59:19",
+   "look": "At the arrow, between [[רוח]] and the divine name, there is no maqaf.",
+   "size": [
+    630,
+    210
+   ],
+   "rem": 52,
+   "pointers": [
+    [
+     "above",
+     56.5
+    ]
+   ],
+   "photograph": "sassoon1053-n421"
+  },
+  "isa59-sassoon1053-maqaf": {
+   "what": "Sassoon 1053, image n421 at archive.org, column 1, the start of line 15: Isaiah 59:19",
+   "look": "An undisputed maqaf in the same line, to compare: the thin brown line at the arrow, between [[כי]] and [[יבא]].",
+   "size": [
+    405,
+    160
+   ],
+   "rem": 34,
+   "pointers": [
+    [
+     "above",
+     60
+    ]
+   ],
+   "photograph": "sassoon1053-n421"
+  },
+  "isa59-cairo": {
+   "what": "Cairo Codex (facsimile), image n345 at archive.org, column 1, lines 15 to 17: Isaiah 59:19",
+   "look": "At the arrow, after [[רוח]] at the end of the third line, there is no maqaf. The two lines above end in [[וממזרח]] and [[כי]], each with a maqaf: the thin line that sticks out at the left.",
+   "size": [
+    737,
+    336
+   ],
+   "rem": 52,
+   "pointers": [
+    [
+     "below",
+     9
+    ]
+   ],
+   "photograph": "cairo-n345"
+  },
   "isa59-breuer": {
    "what": "Breuer’s list in Da’at Miqra, Isaiah, page [74]: the entry for Isaiah 59:19",
    "look": "First the Leningrad Codex, the Cairo Codex and the Second Rabbinic Bible, without a maqaf, and then the Aleppo Codex, with one.",
@@ -1163,6 +1227,40 @@
     ]
    ],
    "photograph": "leningrad-F368A"
+  },
+  "ps18v2-sassoon1053": {
+   "what": "Sassoon 1053, image n643 at archive.org, column 2, line 25: [[ארחמך]], Psalm 18:2",
+   "look": "At the arrow, under the [[ח]], is a brown line with a dot below it: a qamats, with no meteg beside it.",
+   "size": [
+    555,
+    245
+   ],
+   "alt": "Sassoon 1053, image n643 at archive.org, column 2, line 25, Psalm 18:2",
+   "rem": 52,
+   "pointers": [
+    [
+     "below",
+     55.3
+    ]
+   ],
+   "photograph": "sassoon1053-n643"
+  },
+  "ps18v2-or9879": {
+   "what": "Or. 9879, image n9 at archive.org, line 10: [[ארחמך]], Psalm 18:2",
+   "look": "At the arrow, under the [[ח]], is a line with a dot below it: a qamats, with no meteg beside it.",
+   "size": [
+    400,
+    233
+   ],
+   "alt": "Or. 9879, image n9 at archive.org, line 10, Psalm 18:2",
+   "rem": 52,
+   "pointers": [
+    [
+     "below",
+     51.8
+    ]
+   ],
+   "photograph": "or9879-n009"
   },
   "ps18v2-breuer-lost": {
    "what": "Breuer’s notes in Da’at Miqra, Psalms, page [31], note 1",

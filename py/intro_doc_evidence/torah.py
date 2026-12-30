@@ -88,7 +88,8 @@ PAGES = (
         answer=(
             "The photographs of two of the three manuscripts show no meteg under the [[ב]]. In that of Or. 4445 nothing"
             " stands there. In that of Sassoon 1053 there is no stroke either, but a gray rubbed patch lies where a meteg would"
-            " stand, so this manuscript is less certain.",
+            " stand, so this manuscript is less certain. The third, Firkovich B 17, is blurred there, and its photograph"
+            " settles nothing.",
             *images("lev3-or4445", "lev3-sassoon1053"),
             "The doc-notes at Leviticus 23:14 and 23:31 also quote the atom from these three manuscripts without a meteg."
             " What the third doc-part quotes at 3:17 is the same as MAM’s own text, meteg and all, so the meteg was probably"
@@ -98,6 +99,11 @@ PAGES = (
         more=(
             "An undisputed silluq in each of the two manuscripts, to compare:",
             *images("lev3-or4445-silluq", "lev3-sassoon1053-silluq"),
+            "Firkovich B 17, the third manuscript, is blurred here, as the doc-note’s first doc-part says. Claude saw it in a"
+            " photograph that is not shown here. Under the [[מ]] is a gray smudge, in which no stroke can be seen. Under the"
+            " [[ב]], at the edge of a dark stain, is a pale gray patch with no clear shape. So the photograph does not settle"
+            " whether a meteg stood under the [[ב]], and the third doc-part rightly has a question mark after this"
+            " manuscript’s sign, [[ל1]].",
             "The Leningrad Codex has its meteg under the first letter and perhaps, as the doc-note’s second doc-part says, an"
             " erased one under the [[ב]]:",
             *images("lev3-leningrad", "lev3-crown"),
@@ -105,9 +111,7 @@ PAGES = (
             " in gaya marks, so its silence says nothing about this one.",
         ),
         unchecked=(
-            "No photograph of Firkovich B 17 was at hand. The doc-note’s first doc-part says that the place is blurred in this"
-            " manuscript, and that a faint sign of a gaya may remain under the [[ב]]. Breuer’s “Doubts That Cannot Be"
-            " Resolved”, which the same doc-part cites, was not at hand either.",
+            "Breuer’s “Doubts That Cannot Be Resolved”, which the doc-note’s first doc-part cites, was not at hand.",
         ),
         issues=(425,),
     ),
