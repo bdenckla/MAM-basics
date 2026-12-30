@@ -703,4 +703,6 @@ what is new to Codex is each entry whose Hebrew or English has changed since the
 | 2026-12-29 | The 5,888 entries, in all 24 files, that decisions 83-2 and 83-4 changed at `b8950ee6` | `c3fbed30` |
 
 What came of these eight is in [`doc/PLAN-english-doc-notes.md`](../doc/PLAN-english-doc-notes.md), “Codex's
-review”. For a later review, add its row here, and say below the table what came of it.
+review”. The eighth also has [a results page](https://claude.ai/artifact/D5kTHpQm1XgBv1Y5fXkKZr), private to Ben. It
+shows the 17 corrections that followed, and has the prompt for the next review, of the 255 entries that had changed
+by `0784b6289`. For a later review, add its row here, and say below the table what came of it.
