@@ -715,3 +715,19 @@ of these in photographs, and they agree with MAM’s doc-notes:
   the doc-note says. Its photograph does not settle whether a meteg stood under the bet.
 
 What the pages propose has not changed.
+
+## 2026-12-30 — Avi’s corrections at Numbers 10:8 and Deuteronomy 1:33 are in the mirror
+
+The refresh from Wikisource of 2026-12-30 brought both corrections, which Avi made on
+2026-12-28 for #423. The two cases are now under “Already tracked” and not “Reviewed”,
+because that issue settled them and no decision recorded in this audit did. In each, a
+manuscript was on both sides of the question whether an atom has a meteg. Avi took it out
+of the list of manuscripts that agree with MAM’s text, which has the meteg:
+
+- [Numbers 10:8](review.html#NUM-10-8-B17-METEG), item 4 of the issue: Firkovich B17, in
+  [revision 3111227](https://he.wikisource.org/w/index.php?diff=3111227&oldid=2990906).
+- [Deuteronomy 1:33](review.html#DEUT-1-33-SASSOON-METEG), item 6: Sassoon 1053, in
+  [revision 3111235](https://he.wikisource.org/w/index.php?diff=3111235&oldid=2987740).
+
+So item 3 at the end of the entry of 2026-12-28 is done. Still open are the twenty-five
+questions of 2026-12-29, each in its issue, and Avi’s answers in #397 and #411.

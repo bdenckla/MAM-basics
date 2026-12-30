@@ -18,23 +18,6 @@ does not read this list.
 
 ## Items
 
-### The audit of the Introduction: record two cases that #423 settled
-
-- **Pages:** במדבר י/טעמים and דברים א/טעמים, the accents pages of Numbers 10 and Deuteronomy 1, page
-  ids 236446 and 236555. `in/mam-ws-revisions.json` records their revisions under Numbers, chapter י,
-  and Deuteronomy, chapter א. `in/mam-ws/A4-Numbers.json` and `in/mam-ws/A5-Deuter.json` hold their texts.
-- **Waits for:** the revisions of 2026-12-28 in which Avi Kadish did items 4 and 6 of #423. Their
-  numbers are not recorded here. The mirror holds revisions 2990906 and 2987740.
-- **What the revisions do:** the doc-note at Numbers 10:8 had the siglum of Firkovich B17 on both sides
-  of the question whether an atom has a meteg, and the one at Deuteronomy 1:33 had that of Sassoon 1053
-  on both. A Claude session confirmed on #423, on 2026-12-28, that Avi corrected both.
-- **Work:** in `doc/intro-doc-audit/human-review.json`, the cases `NUM-10-8-B17-METEG` and
-  `DEUT-1-33-SASSOON-METEG` still ask which side is right. Say in each what the doc-note has now and which
-  revision made the change, move it to the section `tracked` with `issue_number` 423, and add #423 to the
-  list of tracked issues in that folder's `README.md`. Then rebuild the page as its `RUNBOOK.md` says.
-- **Approval:** none is needed to record what the issue settled.
-- **Added:** 2026-12-28, by Claude session 70, which recorded Ben's decisions of that day in the audit.
-
 ### At every refresh: mark what is done in the doc-note issues, #423 to #430
 
 - **Due:** at every refresh, until all eight issues are closed. Then delete this item.

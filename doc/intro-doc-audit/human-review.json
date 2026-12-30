@@ -2582,9 +2582,9 @@
     "covers": [
       "DOCNOTE-METEG-PROSE"
     ],
-    "section": "discrepancies",
+    "section": "tracked",
     "title": "Numbers 10:8: Firkovich B17 meteg attribution",
-    "issue": "The note assigns Firkovich B17 both the pointing with meteg on tsadi and the pointing without meteg.",
+    "issue": "Fixed on Wikisource, as revision 3111227 shows. The doc-note gave Firkovich B17 both the pointing with a meteg on tsadi and the pointing without a meteg.",
     "context": "",
     "panels": [
       {
@@ -2600,8 +2600,8 @@
         "note": "Numbers 10:8/2/0"
       }
     ],
-    "explanation": "The opening agreement list includes Firkovich B17 among the manuscripts agreeing with MAM body text. The later quotation assigns it the no-meteg pointing as well.",
-    "decision": "Should Firkovich B17 be listed with meteg on tsadi or with no meteg?",
+    "explanation": "The doc-note’s opening list, of manuscripts that agree with MAM’s text, no longer names Firkovich B17. The quotation without a meteg still does, so the doc-note now gives that manuscript one pointing.",
+    "decision": "Item 4 of issue #423 asked Avi about this, and Avi corrected the doc-note on 2026-12-28. The passages below are as they stood at the audit snapshot.",
     "reading_forms": [
       {
         "label": "MAM body text: meteg on tsadi, attributed to Firkovich B17",
@@ -2631,18 +2631,27 @@
         {
           "label": "Conflicting replacement",
           "url": "https://he.wikisource.org/w/index.php?diff=2826766&oldid=2809587"
+        },
+        {
+          "label": "Correction, in 3111227",
+          "url": "https://he.wikisource.org/w/index.php?diff=3111227&oldid=2990906"
+        },
+        {
+          "label": "Item 4 of issue #423",
+          "url": "https://github.com/bdenckla/MAM-basics/issues/423"
         }
       ]
-    }
+    },
+    "issue_number": 423
   },
   {
     "id": "DEUT-1-33-SASSOON-METEG",
     "covers": [
       "DOCNOTE-METEG-PROSE"
     ],
-    "section": "discrepancies",
+    "section": "tracked",
     "title": "Deuteronomy 1:33: Sassoon 1053 meteg attribution",
-    "issue": "The note assigns Sassoon 1053 both the pointing with meteg on nun and the pointing without meteg.",
+    "issue": "Fixed on Wikisource, as revision 3111235 shows. The doc-note gave Sassoon 1053 both the pointing with a meteg on nun and the pointing without a meteg.",
     "context": "",
     "panels": [
       {
@@ -2658,8 +2667,8 @@
         "note": "Deuter 1:33/2/0"
       }
     ],
-    "explanation": "The opening agreement list includes Sassoon 1053 among the manuscripts agreeing with MAM body text. The later quotation assigns it the no-meteg pointing as well.",
-    "decision": "Should Sassoon 1053 be listed with meteg on nun or with no meteg?",
+    "explanation": "The doc-note’s opening list, of manuscripts that agree with MAM’s text, no longer names Sassoon 1053. The quotation without a meteg still does, so the doc-note now gives that manuscript one pointing.",
+    "decision": "Item 6 of issue #423 asked Avi about this, and Avi corrected the doc-note on 2026-12-28. The passages below are as they stood at the audit snapshot.",
     "reading_forms": [
       {
         "label": "MAM body text: meteg on nun, attributed to Sassoon 1053",
@@ -2681,9 +2690,18 @@
         {
           "label": "Conflicting agreement expansion",
           "url": "https://he.wikisource.org/w/index.php?oldid=2764992"
+        },
+        {
+          "label": "Correction, in 3111235",
+          "url": "https://he.wikisource.org/w/index.php?diff=3111235&oldid=2987740"
+        },
+        {
+          "label": "Item 6 of issue #423",
+          "url": "https://github.com/bdenckla/MAM-basics/issues/423"
         }
       ]
-    }
+    },
+    "issue_number": 423
   },
   {
     "id": "PS-30-12-NOTE-LABEL",

@@ -3,11 +3,11 @@
   "purpose": "Presentation coverage and exact-quotation verification. User adjudications, proposals and their applications are recorded separately; rendering does not establish semantic consistency.",
   "readable_cases": 155,
   "sections": {
-    "discrepancies": 73,
+    "discrepancies": 71,
     "questions": 32,
     "scope": 3,
     "agree": 5,
-    "tracked": 42
+    "tracked": 44
   },
   "prior_findings_questions_and_tracked": {
     "covered": 63,
