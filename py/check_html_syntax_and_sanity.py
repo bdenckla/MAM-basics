@@ -430,6 +430,10 @@ def _fragment_found(fragment: str, ids) -> bool:
     percent-decoding, so an id with non-ASCII characters or parentheses may be linked either
     way.  Found 2026-11-11, when the links that the FOI pages' percent-encoded fragments
     reach became relative and so faced this check."""
+    # What follows :~: is a fragment directive, such as words to scroll to, which a browser
+    # sets aside before it looks for an ID.  Added 2026-12-29 for the links to long doc-notes
+    # that mb_cmn/verse_external_links.py builds.
+    fragment = fragment.partition(":~:")[0]
     return fragment in ids or unquote(fragment) in ids
 
 

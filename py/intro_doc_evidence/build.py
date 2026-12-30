@@ -50,8 +50,9 @@ MAM = (
     f"MAM, Miqra according to the Masorah, is {H.link(EDITOR, 'Seth (Avi) Kadish')}’s edition of the Hebrew Bible on"
     " Hebrew Wikisource. Its"
     f" {H.link(site_links.SITE_URL + 'mam-intro/index.html', 'Introduction')} describes the edition and lists notable"
-    f" places in the manuscripts. Its {H.link(site_links.SITE_URL + 'MAM-with-engdoc/index.html', 'doc-notes')} say,"
-    " verse by verse, what manuscripts and printed editions have."
+    " places in the manuscripts. Its doc-notes say, verse by verse, what manuscripts and printed editions have. This site"
+    f" shows them {H.link(site_links.SITE_URL + 'MAM-with-doc/index.html', 'in Hebrew')} and"
+    f" {H.link(site_links.SITE_URL + 'MAM-with-engdoc/index.html', 'in English')}."
 )
 CAVEAT = (
     "<em>AI-generated page, not yet reviewed by a human.</em> Claude, an AI model, wrote it on "
