@@ -7,8 +7,8 @@ speculating) about the novel (to me at least) use of greater-than and less-than 
 brackets (aka single guillemets)” in four of MAM's doc-notes, on Numbers 22:17, Genesis 14:5, Genesis 27:33 and
 Exodus 28:20. This record keeps the findings and their sources. Its counts are of MAM's Hebrew at MAM-basics
 commit `b4e8eebdb`. On 2026-12-30 another Claude session (Opus 5.6) added what it had found out for Ben about the
-letters, numbers and marks in MAM's quotations from Saphir's list. Those counts are of the pages on Hebrew
-Wikisource, as they were that morning at 9:52 AM, New York time.
+letters, numbers and marks in MAM's quotations from Saphir's list, and about the parentheses in the list's edition. Its
+counts of the quotations are of the pages on Hebrew Wikisource, as they were that morning at 9:52 AM, New York time.
 
 Two pages, private to Ben, show more doc-notes whole, in Hebrew and in English: the results,
 https://claude.ai/artifact/RqQfMazxm9geUeQwa9aWwS, and the decisions that followed,
@@ -32,10 +32,12 @@ siglum” and “Quotations have single guillemets”.
 5. **The mark at a single letter of Saphir's list, be it one or double, does not say whether the letter is a
    number.** “The marks at single letters in the list”, below, has the counts.
 6. **In MAM's quotations from the list, a single letter stands for itself at six places and for a number nine
-   times.** The words around it tell which. But the six look three ways, and the nine look four. Ben decided on
-   2026-12-30 how three of the six change. How all of each kind should look is still open (“How MAM types them” and
-   “What Ben decided, and what is open”, below).
-7. **Eleven of the 124 quotations had another word than the list, or a misspelled one.** Ben's bot corrected five of
+   times.** The words around it tell which. But the six look three ways, and the nine look four. On 2026-12-30 Ben
+   decided that the numbers stay as they are, but for one that gets `[=3]`, and that the letters get one look. Which look
+   that is, is still open (“How MAM types them” and “What Ben decided, and what is open”, below).
+7. **In the list's edition, parentheses nearly always enclose what the edition takes for an error,** and square
+   brackets have what should stand there instead (“What the edition's parentheses and square brackets mean”, below).
+8. **Eleven of the 124 quotations had another word than the list, or a misspelled one.** Ben's bot corrected five of
    them on 2026-12-30 (“Where MAM's quotations differ from the list”, below).
 
 ## The questions and answers of *Meʾorot Natan*
@@ -52,7 +54,8 @@ there names it JTS Ms. 1154, dates it to 1855 and calls it Saphir's own autograp
 Saphir's hand: an unknown person copied it, and was not strict about copying Scripture exactly (p. 151). This
 record does not decide between the two. That it is one and the same manuscript is an inference from its words.
 Wherever the two were compared, they are those of Zer's edition, but for the spelling of one word, at no. 34. The
-manuscript even has the slips that Zer corrects in brackets at nos. 16, 29, 38 and 42.
+manuscript even has the slips that the edition puts in parentheses, wherever that was checked and could be made out
+(“What the edition's parentheses and square brackets mean”, below).
 
 Zer numbers 543 questions. Of these, 422 are about parts of the codex that are lost now, among them nearly all
 those on the Torah, nos. 1–383. Zer compared the other answers with the codex, and found one place where it has
@@ -127,8 +130,8 @@ part among them. These counts are of the manuscript's marks:
 | The word “qamats” | Haftarot and Esther | 1 | 9 | 0 |
 | Another word | Torah | 1 | 2 | 0 |
 
-Two entries are left out: no. 42, whose ג the edition strikes out as a slip, and no. 121, where the manuscript has no
-single letter but the word `ובגעיא`, “and with a gaʿya”.
+Two entries are left out: no. 42, whose ג the edition has in parentheses, as an error, and no. 121, where the manuscript
+has no single letter but the word `ובגעיא`, “and with a gaʿya”.
 
 1. **In the Torah part, a letter that stands for itself nearly always has the double mark.** A number there has one
    mark, a double mark or none. That difference is more than chance (Fisher's exact test of one mark against a double
@@ -175,8 +178,9 @@ The manuscript and the edition have the same marks at all of these places. The b
 Genesis 43:26 are MAM's own, and MAM's quotations from the list have bold nowhere else. The numbers at Genesis 41:33,
 43:12 and 43:26, Exodus 28:15 and Deuteronomy 23:2 are counts in a Masoretic note.
 
-At Genesis 22:13 the edition strikes the number out, as a slip. But the number fits, since the two chanted words that
-the question quotes have three pataḥs. MAM has it, as the manuscript does.
+At Genesis 22:13 the edition has the number in parentheses, so it takes the number for an error. Its note on the question
+(p. 185) cites *Minḥat Shai* for two pataḥ marks, which may be why. But the number fits, since the two chanted words that
+the question quotes have three pataḥ marks, one in `נאחז` and two in `בסבך`. MAM has the number, as the manuscript does.
 
 The quotations also write out 34 letters' names, such as `השי"ן`, “the shin”. Eleven of them have a double mark before
 the last letter. The list has it too at four of these, at Genesis 4:25, 18:8 and 41:19 and Deuteronomy 23:2. It has no
@@ -252,22 +256,72 @@ in all eleven letters' names that have one.
 
 ### What Ben decided, and what is open
 
-1. **The three marks before a letter (101-1), decided on 2026-12-30.** Nobody asks Avi. The mark goes after the letter,
-   the rest of the letter's name follows in square brackets, as at Deuteronomy 2:10, and all of the bold goes, that of
-   the ג at Deuteronomy 23:2 too. Ben wrote: “the bold was trying to make up for deficiences/ambiguities that I now think
-   are address by (a) putting the gershayim after the letter (b) putting the rest of the letter name in square brackets
-   (as is already done elsewhere, i.e. this is not unprecedented, it is just choosing one of the two (the better) system
-   for this that MAM already used)”.
-2. **One look for each kind, open since 2026-12-30.** Decision 101-4 asks how a letter that stands for itself should
-   look, and 101-5 how a number should. Both are on a page that is private to Ben,
-   https://claude.ai/artifact/Qp5mVRUtWFc4sVSea59fXV. It has every place as it is and as it would be, and the text of
-   each edit.
+What follows is as of 2026-12-30. The open decisions are on a page that is private to Ben,
+https://claude.ai/artifact/Qp5mVRUtWFc4sVSea59fXV. It has every place as it is and as it would be, and the text of each
+edit.
 
-No edit of 101-1 has been made yet. They wait for the two answers, so that Ben's bot edits each doc-note only once. With
-the looks that the page recommends, it would edit 11 doc-notes.
+1. **The three marks before a letter (101-1).** Nobody asks Avi. The mark goes after the letter, the rest of the letter's
+   name follows in square brackets, and all of the bold goes, that of the ג at Deuteronomy 23:2 too. Ben wrote: “the bold
+   was trying to make up for deficiences/ambiguities that I now think are address by (a) putting the gershayim after the
+   letter (b) putting the rest of the letter name in square brackets (as is already done elsewhere, i.e. this is not
+   unprecedented, it is just choosing one of the two (the better) system for this that MAM already used)”.
+2. **What stands in the brackets at the six letters (101-6), open.** Ben first took `כ"[ף]` at Deuteronomy 2:10 and
+   `בק"[וף]` at Numbers 22:17 as the models, with `א["לף]` at Genesis 43:26, where the list has no mark. He then saw that
+   `בק"[וף]` implies `בק"וף`, “which I think would normally be written with the gershayim later, like this בקו"ף, right?”
+   MAM bears him out: all 2,027 names of three or more letters that have the mark in its chapters have it before the last
+   letter, and so do all 517 in its Introduction. So he asked about another form, `בק" [בקו"ף]`, with the whole word after
+   the abbreviation.
+3. **The seven names to which MAM adds a double mark (101-4).** They keep it.
+4. **The nine numbers (101-5).** Only the ג of Genesis 22:13 gets its number in brackets, as `ג [=3]`. The doc-note there
+   also gets an explanation. Ben gave its content: “Zer has gimel in parens, possibly indicating that it finds it
+   superfluous, although we feel it does make sense as a count of the patax marks (not pataxs plural, by the way) in the
+   two words in question (1 patax in נאחז, and 2 patax marks in בסבך)”. The other eight stay as they are, but for the
+   bold at Deuteronomy 23:2. Of a number in a Masoretic note Ben wrote that “in the context of ונמסר and ונמסר עליו and
+   ונמסר על (are there any others like them) it is clear that a number is intended”. Of the two at Numbers 10:35 he wrote:
+   “it seems to me that א[חת] is a fine equivalent for א [=1] so those two (in one span) should be left alone”.
+5. **The corrections at Numbers 10:35 (101-7), open in part.** For `(הפ") [לפ"=לפניה]`, Ben wrote: “My suggestion is now
+   to have <א[חת] [לפניה] וא[חת] אחריה> and then explain that <[לפניה]> is what we take לפ" to be short for, and לפ" is
+   what we assume the הפ" in the original to mean, i.e. we assume that the ה was intended to be a ל.” It is open whether
+   `(כתמונת) [תמונתן]`, in the same quotation, becomes `[תמונתן]` in the same way.
+6. **The edits (101-8), open.** Ben's bot makes none of them before he has approved their texts. They are in eight
+   doc-notes, or in seven if the letters keep the form of Deuteronomy 2:10: Genesis 4:23, 13:16, 22:13 and 43:26, Numbers
+   10:35 and 22:17, and Deuteronomy 2:10 and 23:2.
+
+Our pages turn a typed double mark into a true gershayim only before the last letter of a word. So MAM with doc still
+has ten typed ones in the text of 2026-12-21, nine of them in doc-notes that quote the list: beside a bracket, before a
+bold letter or at the end of a word. The rule, in `py/mam_intro/gershayim.py`, is to get longer together with the edits.
 
 Another page that is private to Ben, https://claude.ai/artifact/YJwNCBVTERgmCd2Ukts1og, has pictures of all fifteen
-letters in the manuscript, and of the five with a double mark in the edition too.
+letters in the manuscript, and of the five with a double mark in the edition too. It also has pictures of the edition's
+parentheses at nos. 42, 255, 401 and 441, each with the same words in the manuscript.
+
+## What the edition's parentheses and square brackets mean
+
+Zer's edition does not explain these signs, either in its introduction or in its list of abbreviations and signs. On
+2026-12-30 Ben had an idea: “Perhaps "parens as suggested deletion" is also being used with <(הפ") [לפ"=לפניה]>, which
+now makes more sense to me”. A session then looked at each of the 42 pairs of parentheses in the 543 entries, on pp.
+160–182. Ben is right: 40 of them enclose something that the edition takes for an error.
+
+| What the parentheses enclose | Pairs | Zer's numbers |
+|---|---:|---|
+| The number of a chapter or a verse, with the edition's correction next to it in square brackets | 25 | 16, 29, 38, 98, 135, 143, 146, 158, 195, 199, 211, 224, 239, 241, 250, 300, 304, 325, 337, 339, 340, 355, 421, 508 and 536 |
+| A letter, a word or an abbreviation, with the edition's correction next to it in square brackets | 10 | 228, 240, 255 (twice), 356, 405, 413 (twice), 435 and 441 |
+| The name of a Torah portion, with the edition's correction below it in square brackets | 1 | 438 |
+| A word that the edition moves one row down, where it has it in square brackets | 2 | 165 and 435 |
+| A single letter, with nothing in its place | 2 | 42 and 401 |
+| A question mark, alone or after a word: a doubt | 2 | 72 and 416 |
+
+The two single letters are the ג of Genesis 22:13, and a vav before two words of Obadiah 1:5 that have none in MAM.
+
+The manuscript was consulted at all fifteen letters, words, abbreviations and names. It has fourteen of them, with no
+sign around them. At no. 405 it could not be made out whether the manuscript has the letter in the parentheses or the one
+in the square brackets. So the parentheses mean that the manuscript has something, and that the edition takes it for an
+error.
+
+MAM's quotations take these signs over at Numbers 10:35 (no. 255). `(הפ") [לפ"=לפניה]` is in the answer, on where the two
+inverted nun marks stand, and `(כתמונת) [תמונתן]` is in the question, on their shape. Only `=לפניה`, “before it”, is
+MAM's own. It says what the edition's `לפ"` is short for. The one other pair of parentheses in the 124 quotations, at
+Genesis 12:8, encloses a remark of the list itself.
 
 ## Where MAM's quotations differ from the list
 
@@ -286,8 +340,13 @@ different ways. Eleven quotations had another word than the list, or a misspelle
    has `בו` for `בה`.
 
 At two places where the manuscript and the edition differ, MAM has what the manuscript has: `תיביר` at Genesis 18:18
-(no. 34), for the edition's `תביר`, and the ג of Genesis 22:13 (no. 42), which the edition strikes out. Both quotations
-came into MAM in late 2024.
+(no. 34), for the edition's `תביר`, and the ג of Genesis 22:13 (no. 42), which the edition has in parentheses. Both
+quotations came into MAM in late 2024.
+
+At Exodus 23:29 (no. 166) MAM follows the edition, but without its brackets. The answer there is `כן תרויהון`, “yes, both
+of them”. The manuscript has the second word one row higher, at no. 165, on Exodus 23:21. The edition moves it down to no.
+166, in square brackets, and MAM leaves the brackets out. No other quotation was found that leaves out the edition's
+square brackets. The session told Ben that it would leave this one as it is.
 
 ## What the 397 pairs enclose
 
@@ -356,16 +415,18 @@ or words, and two enclose a note in a margin. MAM's change log has “use ‹›
    (1986), 151–213, in Hebrew. Pages 151–153, the rows of all 124 quotations, and all 543 entries for their
    single letters were consulted in page images from https://www.hebrewbooks.org/33644, which MAM's Introduction
    links as a “second copy”. JSTOR has a much sharper scan, https://www.jstor.org/stable/24359260. All 543 entries
-   were gone through again in it, and it has the same 66 single letters with the same marks. MAM-private's
-   `doc/reference-sources.md`, section 4, says where a session opens that scan. The Internet Archive's page on the
-   manuscript names the issue, and
+   were gone through again in it, and it has the same 66 single letters with the same marks. On 2026-12-30 they were
+   gone through once more there, for their parentheses and square brackets, with the notes on nos. 42 and 255 (pp. 185
+   and 197). MAM-private's `doc/reference-sources.md`, section 4, says where a session opens that scan. The Internet
+   Archive's page on the manuscript names the issue, and
    [Hebrew Wiktionary's list of the journal's issues](https://he.wiktionary.org/wiki/%D7%AA%D7%91%D7%A0%D7%99%D7%AA:%D7%9C%D7%A9%D7%95%D7%A0%D7%A0%D7%95/%D7%A8%D7%A9%D7%99%D7%9E%D7%94_%D7%9E%D7%9C%D7%90%D7%94)
    dates it to Nisan–Tammuz 5746 and gives it pp. 137–260.
 2. **The manuscript of the list:** https://archive.org/details/meorot-natan-yaaqov-saphir-1855-images. Each of its
    images shows two pages. The manuscript was consulted at the 66 places of “The marks at single letters in the
    list” and at nos. 16, 29, 38 and 42. On 2026-12-30 it was also consulted at the eleven letters' names that MAM types
-   with a double mark, at the seven places where the list has the name of the letter ה, and wherever a quotation of
-   MAM's differs from the edition. It was not consulted for the rest of the 124 quotations.
+   with a double mark, at the seven places where the list has the name of the letter ה, wherever a quotation of MAM's
+   differs from the edition, and wherever the edition's parentheses enclose a letter, a word, an abbreviation or a name.
+   It was not consulted for the rest of the 124 quotations.
 3. **Ofer's article:** Yosef Ofer, “A Fragment of the Aleppo Codex (Exodus 8) that Reached Israel”, *Textus*
    26 (2016), 173–198:
    https://bibleproject.huji.ac.il/sites/default/files/he_bible_project/files/a_fragment_of_the_aleppo_codex_exodus_8.pdf.
