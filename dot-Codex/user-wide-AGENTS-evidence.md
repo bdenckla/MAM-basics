@@ -225,6 +225,18 @@ session with that question pending)". On 2026-12-29 he approved the body's sente
 his help, as decision 81-5: "I concur with all of your recommendations on the decision page." The
 option that put the sentence in the `decision-pages` skill, 81-5B, was not chosen.
 
+## Pages need not fit a phone
+
+Ben, 2026-12-30, of a chat report that spoke of tables too wide for a phone: "Often you are
+concerned about phone-type widths (presumably phone in portrait mode). Please note somewhere that no
+HTML generated, temporary or permanent, of any of my work in MAM-basics or MAM-private, need worry
+about being viewed in such a narrow viewport." On 2026-11-22 he had said of three pages with Hebrew
+and English side by side: "I took a look at desktop width and those pages look fine. I'm not that
+concerned about how they look at phone width." The body's second sentence keeps his request of
+2026-11-11 that tables adapt to "a narrow browser window" (commit 270a9ce01). That one was about a
+window on a computer: by the commit's estimate, two tables lost their left edge in a window 1,024
+pixels wide.
+
 ## Taamey D is the default font for pointed Hebrew
 
 > Ben, 2026-11-08: "It is somewhere between insulting and amusing that you seem to frequently use

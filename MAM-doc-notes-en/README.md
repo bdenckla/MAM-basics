@@ -678,9 +678,15 @@ these files, a commit message, an issue or a page.
    ./.venv/Scripts/python.exe py/main_test.py -q -k "doc_notes_en or transliterations or prose or mark_order or h_dot_below or tracked_filenames or product_scopes or mega_coverage or entry_point or site_links or site_index or mam_intro_edition"
    ```
 
-6. Push. If the English has changed in substance, give Ben a prompt for [Codex's review](#codexs-review).
+6. Push. If the English has changed in substance, do as [Codex's review](#codexs-review) says.
 
 ## Codex's review
+
+**The next review is deferred.** Ben, 2026-12-30, with a prompt for it before him: “I'd like to defer a Codex
+review for a while.” Until he asks for one, no session gives him a prompt, however much the English changes. At
+`f96fdcdb`, 173 entries were new to Codex. In 166 of them only the name of the Yemenite codices had changed, which
+a script can check. Of the other seven, the four that the ninth review led to, at the end of this section, need the
+most care: nobody but the session that corrected them has checked their new words.
 
 Ben passes the English to Codex himself. After a push that changes the English in substance, the session gives him
 a prompt that he can paste, in its report or on the page that the report links. No session waits for the review.
@@ -732,8 +738,9 @@ sub-agents found these four to correct. Each had its fault before the changes th
 
 1. **Numbers 7:60,** the second doc-part. The English said that the atnaḥ is “not under the letter” yod “as
    Dotan remarked”, which could mean that Dotan agrees. MAM rejects Dotan's remark that the atnaḥ is there.
-2. **Deuteronomy 25:19,** the fourth. The Hebrew has a wrong title for Breuer's article in *Megadim* 10, and
-   the English had followed it. It now has the right one, in a `{{corrected|…}}`.
+2. **Deuteronomy 25:19,** the fourth. The Hebrew had a wrong title for Breuer's article in *Megadim* 10, and
+   the English had followed it. The English got the right one, in a `{{corrected|…}}`. That goes with the
+   refresh that brings the Hebrew's own correction, which Ben's bot made on Wikisource the same day.
 3. **Ecclesiastes 6:10,** the second. The English left a parenthesis open, as the Hebrew does. At the other 21
    doc-parts where a round bracket of the Hebrew has no partner, the English has pairs.
 4. **Exodus 17:16,** the third. `חדא מלה` lacked its settled English.

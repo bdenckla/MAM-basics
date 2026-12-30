@@ -1,0 +1,38 @@
+{
+  "summary": "Correct small slips in the doc-notes on Deut 25:19 (an article’s title and its link), Esther 8:11 (the same link), Lam 4:3 and Dan 5:10",
+  "edit-kind": "explicit-replacement",
+  "edits": {
+    "Deuter": [
+      {
+        "ch": "כה",
+        "old": "{{מ:קישור בהערה|1=https://www.herzog.ac.il/vtc/tvunot/mega10_broyer.pdf|2=\"ספקות שיש להם הכרע\"}}",
+        "new": "{{מ:קישור בהערה|1=https://kitveyet.herzog.ac.il/vtc/tvunot/mega10_broyer.pdf|2=\"מקראות שיש להם הכרע\"}}",
+        "comment": "Deuteronomy 25:19: the last doc-part: the title of Breuer's article in Megadim 10, and the article's new address"
+      }
+    ],
+    "Esther": [
+      {
+        "ch": "ח",
+        "old": "{{מ:קישור בהערה|1=https://www.herzog.ac.il/vtc/tvunot/mega10_broyer.pdf|2=\"מקראות שיש להם הכרע\"}}",
+        "new": "{{מ:קישור בהערה|1=https://kitveyet.herzog.ac.il/vtc/tvunot/mega10_broyer.pdf|2=\"מקראות שיש להם הכרע\"}}",
+        "comment": "Esther 8:11: the last doc-part of the first doc-note: the new address of the same article"
+      }
+    ],
+    "Lamentations": [
+      {
+        "ch": "ד",
+        "old": "בכתבי־היד ספרדים ואצל ברויאר",
+        "new": "בכתבי־היד הספרדים ואצל ברויאר",
+        "comment": "Lamentations 4:3: doc-part 2 of the doc-note: the adjective is definite, as its noun is"
+      }
+    ],
+    "Daniel": [
+      {
+        "ch": "ה",
+        "old": "גלגל המסורה קרובה לאות יו\"ד הראשונה",
+        "new": "גלגל המסורה קרוב לאות יו\"ד הראשונה",
+        "comment": "Daniel 5:10: doc-part 2 of the doc-note: the adjective is masculine, as its noun is"
+      }
+    ]
+  }
+}

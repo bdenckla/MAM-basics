@@ -827,17 +827,15 @@ A Masoretic note has a dot above a letter that is a numeral or an abbreviation, 
 else", and כת̇, "written". Transcribe that dot with Unicode COMBINING DOT ABOVE, which the SBL Hebrew
 manual calls the masorah or number dot (page 15; MAM-private's `sbl-hebrew-manual/` has a copy).
 Unicode UPPER DOT is only for the extraordinary points of the Bible's text, as at Psalm 27:13 (page 14
-of the manual). A source may have Unicode UPPER DOT in a Masoretic note, as the *Masora Thesaurus* in
-Accordance does. Change it, and say so where the transcription's origin is recorded.
+of the manual).
 
 Ben, 2026-12-30, of a page that had transcribed the dots of a note in BHS's margin: *"are you using
 extraordinary dot above to transcribe the above-dot in BHS? If so, please use COMBINING DOT ABOVE
 instead, and note this as a policy"*. He had already chosen that character for such dots on
 2026-11-18, for a private OCR export, as MAM-basics#372 records.
 
-The dot is neither a point nor an accent, so a letter that has it keeps the font of the text around
-it, by `references/rendered-prose.md`, "Unpointed Hebrew keeps the surrounding font". Taamey D has no
-anchor for this dot, and so does not place it above its letter; MAM-basics#372 asks for one.
+Taamey D has no anchor for this dot, and so does not place it above its letter; MAM-basics#372 asks
+for one. Until it has one, a letter with the dot keeps the font of the text around it.
 
 ## Sheva, shewa, and `MUDGASH`
 
@@ -1057,6 +1055,11 @@ qetannah`, `qarney parah`, `ḥolam male`, `gaʿya`, and `maqaf`, never `maqqef`
 spellings.
 
 Tet and tav both use plain `t`/`T` in Ben's transliteration; do not introduce ṭ/Ṭ.
+
+Ben, 2026-12-30, of “tījān” in the English doc-notes: *"I don't like the over-bars in tījān, i.e. I
+don't like the technical transliteration style."* So no transliteration of ours has a bar over a
+vowel. The name of the Yemenite codices stays in Hebrew, as תיג׳אן, with a hover that says what they
+are. MAM-basics' `doc/english-translation-decisions.md` has the rest.
 
 - **ḥet (ח) is never `h`.** ASCII **`x`/`X`** almost everywhere hand-written — identifiers
   (`DEXI`, `MUNAX`, `TARXA`) and free-text comments/docstrings (`dexi`, `munax`, `tarxa`). Real

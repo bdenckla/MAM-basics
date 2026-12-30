@@ -461,6 +461,14 @@ These rules apply to pages, docstrings, comments, commit messages, issues, plans
 Center tables horizontally by default in authored pages and documents, while preserving
 their natural content width. Apply a different alignment when Ben requests it.
 
+## Pages need not fit a phone
+
+No HTML made in the work on MAM-basics or MAM-private, temporary or permanent, artifacts included,
+needs to suit a viewport as narrow as a phone's in portrait (Ben, 2026-12-30): do not design for
+that width, check a page at it or report on it. A table that breaks out of the text column still
+adapts to a narrow window on a computer, as MAM-basics' `doc/html-styles.md`, “Prose documents”,
+says.
+
 ## Taamey D is the default font for pointed Hebrew
 
 Wherever an agent chooses the font of pointed Hebrew, in a page, a document or an image, in any

@@ -79,14 +79,18 @@ Ben, 2026-12-28, of such a line on a results page: "decision documents should in
 
 ## A doc-note's link shows the doc-note
 
-Link a MAM doc-note, on either page and in the report, to MAM with doc, or to its English edition
-where the English is at issue. Link the chapter on Wikisource, whose page does not show the
-doc-notes, only where somebody is asked or invited to edit there by hand. The `verse-links` skill,
-“The link for a doc-note”, has the command that prints the links, and the rest of the rule.
+On a decision page, link a MAM doc-note to its English edition, MAM-with-engdoc. On a results page
+and in the report, link it to MAM with doc, or to the English edition where the English is at issue.
+Link the chapter on Wikisource, whose page does not show the doc-notes, only where somebody is asked
+or invited to edit there by hand. The `verse-links` skill, “The link for a doc-note”, has the command
+that prints the links, and the rest of the rule.
 
 Ben, 2026-12-29, of an issue that linked each verse to its chapter on Wikisource: "A better place to
 show doc-notes is "MAM with doc"." That day he chose to have his rule for issues hold wherever a
-session links a doc-note, in session 97's decision 97-2 A.
+session links a doc-note, in session 97's decision 97-2 A. On 2026-12-30 he asked of a decision page
+that linked to MAM with doc: "In the decision document, can you give links to mwed (MAM-with-engdoc)
+rather than MAM-with-doc (mwd) please?" That day he chose to have it hold for every decision page, in
+session 101's decision 101-9 A.
 
 ## Canonical copy
 
