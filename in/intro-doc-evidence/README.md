@@ -96,11 +96,12 @@ are no part of the change that its page proposes.
 ## How the evidence was made and checked
 
 Claude Opus 5.6 sessions gathered it on 2026-12-28 and wrote the pages on 2026-12-29. The page on Ecclesiastes 1:17 was
-revised twice on 2026-12-30, after Ben's questions about it. In the morning he asked, among other things, for the
+revised three times on 2026-12-30, after Ben's questions about it. In the morning he asked, among other things, for the
 photograph without its color, for the entries of Breuer's *The Biblical Text in the Jerusalem Crown Edition* at all five
 places of the noun, and for other places where a vav was joined to the tav after it. In the afternoon he pointed out that
 the page looked for a contradicting Masoretic note only beside the place itself, while such a note can stand anywhere in
-the codex. He also asked for images that show the margins on both sides and the whole chanted word.
+the codex. He also asked for images that show the margins on both sides and the whole chanted word. In the evening he
+looked for the noun in the *Masora Thesaurus*, and found no entry for either of its two forms.
 
 - **Printed books.** One agent transcribed and translated the passages. A second agent transcribed the same images without
   seeing the first text. Every difference between the two was settled on enlarged images. Ten images have no
