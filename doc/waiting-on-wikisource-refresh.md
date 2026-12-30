@@ -18,29 +18,6 @@ does not read this list.
 
 ## Items
 
-### near-Aleppo's copy of MAM's doc-note on Jeremiah 31:34: delete a stray apostrophe
-
-- **Page:** ירמיהו לא/טעמים, the accents page of Jeremiah 31, page id 237690.
-  `in/mam-ws-revisions.json` records its revision under Jeremiah, chapter לא, and
-  `in/mam-ws/C2-Jeremiah.json` holds its text.
-- **Waits for:** revision 3111508, which Ben's bot saved on 2026-12-29. The mirror holds revision
-  3092656.
-- **What the revision does:** it deletes an apostrophe that stands for nothing from the doc-note at
-  Jeremiah 31:34, where `'" (ל"ב כ"ה)` becomes `" (ל"ב כ"ה)`.
-- **Work:** do it before the mega, which stops at its step `near-aleppo-build` until this is done.
-  `py/near_aleppo/aleppo_availability.py` has the doc-note word for word in `_CLAUSE_KINDS`, with
-  `_Kind.TORN_START`, and raises "unrecognized Aleppo coverage clause" when MAM's doc-note is not the
-  same.
-  1. Compare the refreshed doc-note with the copy. If the apostrophe is the only difference, delete it
-     from the copy too, with the backslash before it.
-  2. Run `./.venv/Scripts/python.exe py/main_near_aleppo.py --build`, and then the same with `--html`.
-     At Jeremiah 31:34 one line of `out/near-aleppo/plus/C2-Jeremiah.json` and one of
-     `gh-pages/near-aleppo/edition/C2-Jeremiah.html` should change, each only by the apostrophe, as a
-     rehearsal on a scratch copy of the data showed on 2026-12-29.
-- **Approval:** none is needed if the apostrophe is the only difference. Ben approved its deletion on
-  2026-12-29, in decision 96-1.
-- **Added:** 2026-12-29, by Claude session 96, which ran the bot.
-
 ### near-Aleppo's table of maqaf differences: a siglum has left the list at 1 Chronicles 10:2
 
 - **Page:** דברי הימים א י/טעמים, the accents page of 1 Chronicles 10, page id 239464.
