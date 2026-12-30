@@ -177,6 +177,13 @@ pending issues in archived sessions, i.e. session that shouldn't have been archi
 he approved the body's paragraph on findings, as decision 63-8: "Follow all your recommendations in
 the decision document."
 
+Ben, 2026-12-29, to a session that had put a misspelled name in a doc-note only on its results page,
+and had told him so: "That seems like a recipe for having this forgotten about. Don't you think (I
+do) it would be better to make it an open decision regarding whether it should get a github issue of
+its own, be added to an existing github issue, etc.?" The body already asked for an issue or a list
+of pending work, but not that Ben choose between them. He approved the body's sentence on where such
+a finding goes, and the one after it, that day, as decision 92-4: "92-4A".
+
 Ben, 2026-12-28, to a session whose page held the evidence for nine cases of MAM-basics' audit of
 MAM's Introduction: "we frequently need to delete old sessions due to disk space reasons... are they
 (and, more relevant here, their artifacts), really gone or do they exist in my claude account in

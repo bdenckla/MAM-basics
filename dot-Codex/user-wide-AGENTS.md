@@ -397,7 +397,10 @@ hashes, and what it told a coordinating session.
 A finding that still needs someone to act, such as a mistake to report or a check to make later, also
 keeps the session open until a place that later sessions work from holds it: a GitHub issue, or the
 list of pending work in a tracked document. A results page, a chat report and a notes folder outside
-the repositories do not count (Ben, 2026-12-26).
+the repositories do not count (Ben, 2026-12-26). Where such a finding should go is an open decision,
+unless Ben has already said where: ask him on the decision page whether it gets an issue of its own,
+goes into an existing issue or is handled in another way (Ben, 2026-12-29). One decision can cover
+several findings.
 
 Research that somebody may want again, such as what the sources say about a date or a reading, also
 keeps the session open until Git holds it (Ben, 2026-12-29): a copy of its finished page, or a short
