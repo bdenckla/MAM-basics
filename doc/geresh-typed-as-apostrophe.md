@@ -39,10 +39,10 @@ addresses and file names, 7 in Hebrew that our English corrects and does not sho
 A session judged each of the 1,295 by eye. Two sub-agents shared them out and judged them again, without the first
 answers, and the two sets of judgments agree on every one.
 
-**The false positive** is at Jeremiah 31:34, where MAM has an apostrophe that stands for nothing after the last of some
+**The false positive** was at Jeremiah 31:34, where MAM had an apostrophe that stood for nothing after the last of some
 pointed words. The rule has no exception for it, because MAM puts a geresh after a pointed letter in four other places.
-Ben's bot deleted that apostrophe on Wikisource on 2026-12-29, by his decision 96-1, so the next refresh takes the false
-positive away.
+Ben's bot deleted that apostrophe on Wikisource on 2026-12-29, by his decision 96-1, and the refresh of 2026-12-30 took
+the false positive away.
 
 ## Simpler rules do worse
 

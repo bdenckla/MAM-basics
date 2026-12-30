@@ -77,6 +77,10 @@ has `ל,לו,ק3=` in the ketiv explanation and `ל,ל1,ק3=` in the qere explan
 The comments themselves do not explicitly decode לו as ל1 or ל,ו. Do not add an
 alias, repair the corpus, or count a fourth manuscript from that unresolved spelling.
 
+That spelling is settled since: Avi said on #416 on 2026-12-24 that לו was a slip for ל1, and the
+refresh of 2026-12-30 brought the correction into this repository. See
+[sigil-decoding.md](sigil-decoding.md), “Sigla that are slips”.
+
 ## Public synchronization and remaining work
 
 [MAM-with-doc/README.md](../MAM-with-doc/README.md) identifies
@@ -95,8 +99,7 @@ The remaining questions are unchanged:
 2. Revised qualifier-row totals require re-derivation against one declared current corpus and
    counting population. Verify the existing cells before changing them; distinguish
    hyphenated-compound occurrences from semantic attestations in revised notes.
-3. Genesis 43:28's spelling remains unresolved unless the
-   final source revision supplies explicit evidence.
+3. Genesis 43:28's spelling remained unresolved until 2026-12-24, as said above.
 
 No new siglum identity, universal qualifier-scope rule, revised table total,
 or source-data correction is adopted. The guides state the one-list scopes of

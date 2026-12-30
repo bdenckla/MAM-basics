@@ -13,8 +13,8 @@ https://claude.ai/artifact/GZQbVRuc9151wtXrCYMPvj. On 2026-12-29 Ben answered th
 93-2B”: both types stay, the pairs that break the pattern are to be corrected, and no issue is filed. The third
 decision, 93-3, asked whether Ben's bot may make the corrections, and Ben answered “93-3A”, which is yes. The
 bot made them that night, in 16 chapters. [ws_bot_edit_history.md](../py/ws/ws_bot_edit_history.md) has the run,
-under “2026-12-29 — Square and round brackets in the doc-notes”. The copy of the chapters in this repository,
-and the editions, still have the old brackets until the next refresh from Wikisource. Nobody has asked Avi
+under “2026-12-29 — Square and round brackets in the doc-notes”. The refresh from Wikisource of 2026-12-30
+brought them into the copy of the chapters in this repository, and into the editions. Nobody has asked Avi
 Kadish about the corrections. Two records of the same day are on the quotation marks:
 [angle-brackets-in-doc-notes.md](angle-brackets-in-doc-notes.md) and
 [quotation-marks-in-doc-notes.md](quotation-marks-in-doc-notes.md).
@@ -203,17 +203,15 @@ too, so they follow the pattern.
 ## What depends on the type of a bracket
 
 When a bracket in a doc-note changes its type on Wikisource, these need a look after the next download. For the
-corrections of 2026-12-29, [waiting-on-wikisource-refresh.md](waiting-on-wikisource-refresh.md) says what that
-refresh has to do.
+corrections of 2026-12-29, they had it with the refresh of 2026-12-30.
 
 1. The English in `MAM-doc-notes-en/`. Its check, `py/main_doc_notes_en.py check`, wants as many square brackets
    in the English as in the Hebrew.
 2. The key of the English edition, in `py/doc_notes_en/edition.py`. It gives [after correction] as an example of
    square brackets that the Hebrew has too.
 3. `_is_a_siglum`, in `py/doc_notes_en/hebrew_side.py`. It takes ג for a siglum only before an equals sign or a
-   round bracket, which is for Psalms 18:46, where the round bracket is now a square one. When the corrections
-   were tried in a scratch copy, this was the one problem that the check found, so the function has to take a
-   square bracket too.
+   bracket of either type, which is for Psalms 18:46. The bracket there was round until the corrections of
+   2026-12-29, and until the refresh of 2026-12-30 the function took no square one.
 4. The siglum `א[לאחר תיקון]`, from Judges 7:13, which two of near-Aleppo's modules name:
    `py/near_aleppo/phase3_policies.py` and `py/near_aleppo/census/nusach_aleppo_readings.py`. It is not one of
    the 26 pairs.
