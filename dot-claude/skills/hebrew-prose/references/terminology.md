@@ -1056,6 +1056,11 @@ spellings.
 
 Tet and tav both use plain `t`/`T` in Ben's transliteration; do not introduce ṭ/Ṭ.
 
+Ben, 2026-12-30, of “tījān” in the English doc-notes: *"I don't like the over-bars in tījān, i.e. I
+don't like the technical transliteration style."* So no transliteration of ours has a bar over a
+vowel. The name of the Yemenite codices stays in Hebrew, as תיג׳אן, with a hover that says what they
+are. MAM-basics' `doc/english-translation-decisions.md` has the rest.
+
 - **ḥet (ח) is never `h`.** ASCII **`x`/`X`** almost everywhere hand-written — identifiers
   (`DEXI`, `MUNAX`, `TARXA`) and free-text comments/docstrings (`dexi`, `munax`, `tarxa`). Real
   Unicode **ḥ** is reserved for string-literal *values* that flow to rendered output or test

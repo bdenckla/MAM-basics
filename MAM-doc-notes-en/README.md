@@ -676,9 +676,15 @@ these files, a commit message, an issue or a page.
    ./.venv/Scripts/python.exe py/main_test.py -q -k "doc_notes_en or transliterations or prose or mark_order or h_dot_below or tracked_filenames or product_scopes or mega_coverage or entry_point or site_links or site_index or mam_intro_edition"
    ```
 
-6. Push. If the English has changed in substance, give Ben a prompt for [Codex's review](#codexs-review).
+6. Push. If the English has changed in substance, do as [Codex's review](#codexs-review) says.
 
 ## Codex's review
+
+**The next review is deferred.** Ben, 2026-12-30, with a prompt for it before him: “I'd like to defer a Codex
+review for a while.” Until he asks for one, no session gives him a prompt, however much the English changes. At
+`f96fdcdb`, 173 entries were new to Codex. In 166 of them only the name of the Yemenite codices had changed, which
+a script can check. Of the other seven, the four that the ninth review led to, at the end of this section, need the
+most care: nobody but the session that corrected them has checked their new words.
 
 Ben passes the English to Codex himself. After a push that changes the English in substance, the session gives him
 a prompt that he can paste, in its report or on the page that the report links. No session waits for the review.
