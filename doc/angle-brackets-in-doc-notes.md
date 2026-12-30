@@ -43,7 +43,8 @@ Clear images of the manuscript have been at the Internet Archive since 2026-06-2
 there names it JTS Ms. 1154, dates it to 1855 and calls it Saphir's own autograph. Zer says that it is not in
 Saphir's hand: an unknown person copied it, and was not strict about copying Scripture exactly (p. 151). This
 record does not decide between the two. That it is one and the same manuscript is an inference from its words,
-which are those of Zer's edition wherever the two were compared. It even has the ג that Zer strikes out at no. 42.
+which are those of Zer's edition wherever the two were compared. It even has the slips that Zer corrects in
+brackets at nos. 16, 29, 38 and 42.
 
 Zer numbers 543 questions. Of these, 422 are about parts of the codex that are lost now, among them nearly all
 those on the Torah, nos. 1–383. Zer compared the other answers with the codex, and found one place where it has
@@ -215,13 +216,16 @@ or words, and two enclose a note in a margin. MAM's change log has “use ‹›
 
 ## Sources
 
-1. **Zer's edition of the list:** R. I. Zer, “Meorot Nathan by Rabbi Yaʿaqov Sapir”, *Lĕšonénu* 50 (1986),
-   151–213, in Hebrew: https://www.hebrewbooks.org/33644. Pages 151–153, the rows of all 124 quotations, and all
-   543 entries for their single letters were consulted in page images. MAM's Introduction links this edition as a
-   “second copy”.
+1. **Zer's edition of the list:** R. I. Zer, “Meorot Nathan by Rabbi Yaʿaqov Sapir”, *Lĕšonénu* 50, nos. 3–4
+   (1986), 151–213, in Hebrew: https://www.hebrewbooks.org/33644. Pages 151–153, the rows of all 124 quotations,
+   and all 543 entries for their single letters were consulted in page images. MAM's Introduction links this
+   edition as a “second copy”. The Internet Archive's page on the manuscript names the issue, and
+   [Hebrew Wiktionary's list of the journal's issues](https://he.wiktionary.org/wiki/%D7%AA%D7%91%D7%A0%D7%99%D7%AA:%D7%9C%D7%A9%D7%95%D7%A0%D7%A0%D7%95/%D7%A8%D7%A9%D7%99%D7%9E%D7%94_%D7%9E%D7%9C%D7%90%D7%94)
+   dates it to Nisan–Tammuz 5746 and gives it pp. 137–260. MAM-private's `doc/reference-sources.md`, section 6,
+   lists where else the edition can be found.
 2. **The manuscript of the list:** https://archive.org/details/meorot-natan-yaaqov-saphir-1855-images. Each of its
    images shows two pages. The manuscript was consulted at the 66 places of “The marks at single letters in the
-   list”, and not for the rest of the 124 quotations.
+   list” and at nos. 16, 29, 38 and 42, and not for the rest of the 124 quotations.
 3. **Ofer's article:** Yosef Ofer, “A Fragment of the Aleppo Codex (Exodus 8) that Reached Israel”, *Textus*
    26 (2016), 173–198:
    https://bibleproject.huji.ac.il/sites/default/files/he_bible_project/files/a_fragment_of_the_aleppo_codex_exodus_8.pdf.
