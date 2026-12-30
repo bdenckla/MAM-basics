@@ -2,8 +2,8 @@
 
 Open [review.html](review.html) for the comparisons and their quoted Hebrew evidence.
 Explanatory prose is translated; Scripture remains in Hebrew. It starts with
-discrepancies, followed by questions about meaning or source and a section for
-cases already tracked in #305–307, #327, #397 and #407.
+discrepancies, followed by questions about meaning or source, cases where outside
+evidence found no contradiction, and cases that a GitHub issue already tracks.
 Use the Hebrew size slider if needed.
 
 Its published copy, [`gh-pages/intro-doc-audit/index.html`](../../gh-pages/intro-doc-audit/index.html),

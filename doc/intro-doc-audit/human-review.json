@@ -2127,10 +2127,9 @@
     "covers": [
       "PS-39-13"
     ],
-    "section": "discrepancies",
+    "section": "tracked",
     "title": "Psalm 39:13: merkha and meteg positions in the Leningrad quotation",
-    "issue": "The Introduction has merkha on shin and meteg on ayin; the note has meteg on shin and merkha on ayin.",
-    "context": "",
+    "issue": "Open in #411. In the Leningrad Codex’s שמעה the Introduction (chapter 2) has a merkha and then a meteg, and the doc-note a meteg and then a merkha.",
     "panels": [
       {
         "label": "Introduction, Chapter 2: meteg on the stressed syllable or sheva",
@@ -2151,8 +2150,8 @@
         "note": "Psalms 39:13/2/0"
       }
     ],
-    "explanation": "The same Leningrad quotation occurs in two Introduction subsections. Both agree with the note on sheva under mem and on maqaf, but differ in the positions of merkha and meteg.",
-    "decision": "Which placement should both passages give for Leningrad: merkha–meteg or meteg–merkha?",
+    "explanation": "Should the merkha and the meteg in the doc-note’s quotation from the Leningrad Codex change places? Claude’s answer, from evidence outside MAM: Yes. Yeivin and Breuer both have the merkha first, as chapter 2 has it.",
+    "decision": "Ben has not decided this. On 2026-12-29 he suggested that each such question have a web page of its own, to which its issue points. Nothing has changed in MAM.",
     "reading_forms": [
       {
         "label": "Introduction: merkha on shin, meteg on ayin",
@@ -2179,7 +2178,14 @@
           "url": "https://he.wikisource.org/w/index.php?diff=2997806&oldid=2997805"
         }
       ]
-    }
+    },
+    "issue_number": 411,
+    "evidence_pages": [
+      {
+        "label": "Psalm 39:13",
+        "url": "https://bdenckla.github.io/MAM-basics/intro-doc-evidence/psalm-39v13.html"
+      }
+    ]
   },
   {
     "id": "PS-17-14-MAQAF",
@@ -2250,17 +2256,28 @@
       ]
     },
     "adjudication": "PS-17-14-MAQAF-BEN-20261228",
-    "issue_number": 411
+    "issue_number": 411,
+    "evidence_pages": [
+      {
+        "label": "Psalm 17:14, WLC in the doc-note",
+        "url": "https://bdenckla.github.io/MAM-basics/intro-doc-evidence/psalm-17v14.html"
+      }
+    ],
+    "spin_off_issues": [
+      {
+        "label": "#444: the maqaf that the doc-note gives WLC",
+        "url": "https://github.com/bdenckla/MAM-basics/issues/444"
+      }
+    ]
   },
   {
     "id": "JOSH-14-7-SELECTION",
     "covers": [
       "JOSH-14-7-SELECTION"
     ],
-    "section": "discrepancies",
+    "section": "tracked",
     "title": "Joshua 14:7: preferred meteg and current MAM body text",
-    "issue": "The Introduction prefers meteg on lamed, while MAM body text lacks it and the note retains it as an uncertain Aleppo alternative.",
-    "context": "",
+    "issue": "Open in #414. The Introduction (chapter 5) gives לבבי a meteg in the Aleppo Codex, and marks this as MAM’s own text. MAM’s text has no meteg there, and the doc-note doubts that the codex has one.",
     "panels": [
       {
         "label": "Introduction, Chapter 5: Joshua",
@@ -2281,8 +2298,8 @@
         "note": "Joshua 14:7/2/0"
       }
     ],
-    "explanation": "The starred Introduction quotation is the note’s uncertain alternative. The note describes ink beside the sheva dots under lamed without deciding whether it was intended as meteg.",
-    "decision": "Should the Introduction’s preferred pointing match MAM body text without lamed meteg, leaving the meteg quotation as an uncertain Aleppo alternative?",
+    "explanation": "Should the Introduction’s chapter 5 give the Aleppo Codex’s meteg a question mark, and no asterisk? Claude’s answer, from evidence outside MAM: Yes. MAM’s text has no such meteg, and the photograph leaves it in doubt whether the codex has one.",
+    "decision": "Ben has not decided this. On 2026-12-29 he suggested that each such question have a web page of its own, to which its issue points. Nothing has changed in MAM.",
     "reading_forms": [
       {
         "label": "Introduction’s preferred Aleppo pointing",
@@ -2320,7 +2337,14 @@
           "url": "https://he.wikisource.org/w/index.php?oldid=3087740"
         }
       ]
-    }
+    },
+    "issue_number": 414,
+    "evidence_pages": [
+      {
+        "label": "Joshua 14:7",
+        "url": "https://bdenckla.github.io/MAM-basics/intro-doc-evidence/joshua-14v7.html"
+      }
+    ]
   },
   {
     "id": "PS-150-3-HATAF",
@@ -2499,10 +2523,9 @@
     "covers": [
       "DOCNOTE-METEG-PROSE"
     ],
-    "section": "questions",
+    "section": "tracked",
     "title": "Leviticus 3:17: scope of “no meteg”",
-    "issue": "The note labels a quotation with meteg on bet “no meteg.”",
-    "context": "",
+    "issue": "Open in #425. The doc-note contradicts itself: it quotes מושבתיכם from three manuscripts with a meteg, and says that they have none.",
     "panels": [
       {
         "label": "Leviticus 3:17 note: Leningrad quotation",
@@ -2517,8 +2540,8 @@
         "note": "Levit 3:17/2/0"
       }
     ],
-    "explanation": "The alternative lacks Leningrad’s meteg on mem but has meteg on bet. The label could be mistaken or could refer specifically to mem. The Firkovich B17 attribution remains uncertain, and the Sassoon 1053 attribution specifies a second hand.",
-    "decision": "Does “no meteg” mean “no meteg on mem,” or should the alternative quotation lack meteg on bet?",
+    "explanation": "Should the meteg in the doc-note’s quotation be deleted? Claude’s answer, from evidence outside MAM: Yes. In photographs, two of the three manuscripts that it quotes have no meteg there, and the doc-note itself says that there is none.",
+    "decision": "Ben has not decided this. On 2026-12-29 he suggested that each such question have a web page of its own, to which its issue points. Nothing has changed in MAM.",
     "reading_forms": [
       {
         "label": "Leningrad quotation: meteg on mem",
@@ -2545,7 +2568,14 @@
           "url": "https://he.wikisource.org/w/index.php?oldid=810664"
         }
       ]
-    }
+    },
+    "issue_number": 425,
+    "evidence_pages": [
+      {
+        "label": "Leviticus 3:17",
+        "url": "https://bdenckla.github.io/MAM-basics/intro-doc-evidence/leviticus-3v17.html"
+      }
+    ]
   },
   {
     "id": "NUM-10-8-B17-METEG",
@@ -2727,10 +2757,9 @@
     "covers": [
       "PS-31-12-HATAF"
     ],
-    "section": "discrepancies",
+    "section": "tracked",
     "title": "Psalm 31:12: ḥataf pataḥ in the Aleppo quotation",
-    "issue": "The Introduction includes the word among Aleppo’s missing-ḥataf examples; the note gives Aleppo ḥataf pataḥ.",
-    "context": "",
+    "issue": "Open in #411 and #414. The Introduction’s chapter 2 counts ולשכני among the atoms that have a plain shewa in the Aleppo Codex. Its chapter 5 and the doc-note give it a ḥataf pataḥ.",
     "panels": [
       {
         "label": "Introduction, Chapter 2: explanation of this group",
@@ -2751,8 +2780,8 @@
         "note": "Psalms 31:12/2/1"
       }
     ],
-    "explanation": "The Introduction’s specimen has plain sheva under shin, consistent with its list heading. The note explicitly attributes ḥataf pataḥ to Aleppo at that shin.",
-    "decision": "Should this example have ḥataf pataḥ and leave the missing-ḥataf list, or should the note’s Aleppo attribution be revised?",
+    "explanation": "Should the Introduction’s chapter 2 list ולשכני among the atoms that have a ḥataf? Claude’s answer, from evidence outside MAM: Yes. The Aleppo Codex has a ḥataf pataḥ there, not a plain shewa.",
+    "decision": "Ben has not decided this. On 2026-12-29 he suggested that each such question have a web page of its own, to which its issue points. Nothing has changed in MAM.",
     "reading_forms": [
       {
         "label": "Introduction: sheva under shin",
@@ -2779,7 +2808,14 @@
           "url": "https://he.wikisource.org/w/index.php?diff=2995849&oldid=2988183"
         }
       ]
-    }
+    },
+    "issue_number": 411,
+    "evidence_pages": [
+      {
+        "label": "Psalm 31:12",
+        "url": "https://bdenckla.github.io/MAM-basics/intro-doc-evidence/psalm-31v12.html"
+      }
+    ]
   },
   {
     "id": "PS-53-6-LETTER-NAME",
@@ -3928,10 +3964,9 @@
     "covers": [
       "ISA-10-15"
     ],
-    "section": "discrepancies",
+    "section": "tracked",
     "title": "Isaiah 10:15 — which yod is partly erased?",
-    "issue": "The Aleppo spelling table omits the second yod, while the Introduction's explanation and the verse note discuss the first yod.",
-    "context": "The table and the detailed explanation identify different yod positions in מְרִימָ֔יו.",
+    "issue": "Open in #414. The Introduction (chapter 5) marks the second י of מרימיו in the Aleppo Codex as doubtful in two places. In another place, as in the doc-note, it is the first י that is half erased.",
     "panels": [
       {
         "label": "Introduction, chapter 5: Aleppo spelling table, Aleppo-text column",
@@ -3952,8 +3987,8 @@
         "note": "Isaiah 10:15/2/0"
       }
     ],
-    "explanation": "The table's quoted letters are mem–resh–yod–mem–vav; the doc-note's uncertain quotation has mem–resh–mem–yod–vav. The earlier summary also brackets the second-yod position, while the detailed explanation names the first. MAM body text has both yod letters.",
-    "decision": "Choose whether to correct the table and bracketed summary to mark the first yod as uncertain, following the detailed explanation, or revise the explanation if the second yod was intended.",
+    "explanation": "Should the Introduction’s chapter 5 mark the first י as the doubtful letter, not the second? Claude’s answer, from evidence outside MAM: Yes. In the photograph of the Aleppo Codex the first י has lost its lower half, and the second is whole.",
+    "decision": "Ben has not decided this. On 2026-12-29 he suggested that each such question have a web page of its own, to which its issue points. Nothing has changed in MAM.",
     "reading_forms": [
       {
         "label": "Table's Aleppo quotation",
@@ -3990,7 +4025,14 @@
           "url": "https://he.wikisource.org/w/index.php?oldid=2696987"
         }
       ]
-    }
+    },
+    "issue_number": 414,
+    "evidence_pages": [
+      {
+        "label": "Isaiah 10:15",
+        "url": "https://bdenckla.github.io/MAM-basics/intro-doc-evidence/isaiah-10v15.html"
+      }
+    ]
   },
   {
     "id": "SPECIAL-LETTER-2SAM-21-19",
@@ -4265,10 +4307,9 @@
     "covers": [
       "ISA-59-19-MAQAF"
     ],
-    "section": "discrepancies",
+    "section": "tracked",
     "title": "Isaiah 59:19 — maqaf attribution to nearby sources",
-    "issue": "The Introduction's nearby-source agreement clause may concern the complete maqaf compound or specifically merkha; the doc-note gives those sources the spaced MAM text.",
-    "context": "Both accounts retain uncertainty about Aleppo's mark before the maqaf.",
+    "issue": "Open in #414. The Aleppo Codex joins רוח יהוה with a maqaf. The Introduction (chapter 5) says that the manuscripts close to it do so too, and the doc-note gives them no maqaf.",
     "panels": [
       {
         "label": "Introduction, chapter 5: Isaiah as an example of the method",
@@ -4289,8 +4330,8 @@
         "note": "Isaiah 59:19/2/0"
       }
     ],
-    "explanation": "A whole-compound reading of the Introduction gives an apparent attribution mismatch. An accent-only reading may agree with the doc-note. The historical note alternates between grouping these claims and separating them, while its selected MAM pointing stays spaced; history does not settle the Introduction clause’s intended scope.",
-    "decision": "Clarify what the Introduction's agreement clause covers before proposing any change to the source attribution.",
+    "explanation": "Should the Introduction’s chapter 5 say that the manuscripts close to the Aleppo Codex have no maqaf? Claude’s answer, from evidence outside MAM: Yes. The Leningrad Codex has the merkha and no maqaf, and by Breuer’s list so do the Cairo Codex and the Second Rabbinic Bible.",
+    "decision": "Ben has not decided this. On 2026-12-29 he suggested that each such question have a web page of its own, to which its issue points. Nothing has changed in MAM.",
     "reading_forms": [
       {
         "label": "Introduction's uncertain quotation; nearby-source clause scope unresolved",
@@ -4334,17 +4375,23 @@
           "url": "https://he.wikisource.org/w/index.php?oldid=3087740"
         }
       ]
-    }
+    },
+    "issue_number": 414,
+    "evidence_pages": [
+      {
+        "label": "Isaiah 59:19",
+        "url": "https://bdenckla.github.io/MAM-basics/intro-doc-evidence/isaiah-59v19.html"
+      }
+    ]
   },
   {
     "id": "ISA-55-5-EDITION",
     "covers": [
       "ISA-55-5-EDITION"
     ],
-    "section": "questions",
+    "section": "tracked",
     "title": "Isaiah 55:5 — did HaKeter print merkha or tevir?",
-    "issue": "The Introduction says HaKeter chose merkha, while the verse note says HaKeter printed tevir.",
-    "context": "The comparison concerns tevir versus merkha on וְלִקְד֥וֹשׁ.",
+    "issue": "Open in #414. The Introduction (chapter 5) says that the edition Mikra’ot Gedolot Haketer decided for a merkha on ולקדוש. The doc-note says that it has a tevir.",
     "panels": [
       {
         "label": "Introduction, chapter 5: Isaiah as an example of the method",
@@ -4365,8 +4412,8 @@
         "note": "Isaiah 55:5/2/0"
       }
     ],
-    "explanation": "The texts agree about Breuer's choice and MAM has merkha. They disagree about what HaKeter printed. The printed HaKeter passage has not been inspected for this draft.",
-    "decision": "Confirm which HaKeter edition or version the passage means, then correct either the Introduction's claim of agreement or the note's tevir attribution.",
+    "explanation": "Which accent does Mikra’ot Gedolot Haketer have on ולקדוש? The evidence leaves this open. Its digital edition has a merkha. The printed volume was not seen, and either passage may mean it.",
+    "decision": "Ben has not decided this. On 2026-12-29 he suggested that each such question have a web page of its own, to which its issue points. Nothing has changed in MAM.",
     "reading_forms": [
       {
         "label": "MAM body text",
@@ -4396,7 +4443,14 @@
           "url": "https://he.wikisource.org/w/index.php?oldid=1934798"
         }
       ]
-    }
+    },
+    "issue_number": 414,
+    "evidence_pages": [
+      {
+        "label": "Isaiah 55:5",
+        "url": "https://bdenckla.github.io/MAM-basics/intro-doc-evidence/isaiah-55v5.html"
+      }
+    ]
   },
   {
     "id": "SONG-2-17-ACCENT-NAME",
@@ -4478,26 +4532,26 @@
     "covers": [
       "AMOS-MISSING-PAGES"
     ],
-    "section": "questions",
-    "title": "Amos 8:13 to Micah 5:1 — three missing pages or four?",
-    "issue": "The Introduction says three pages are missing from Aleppo; the Amos note says four for the same passage.",
+    "section": "tracked",
+    "title": "Amos 8:13 to Micah 5:1 — three lost leaves or four?",
+    "issue": "Open in #443. The Introduction (chapter 4) says that the Aleppo Codex has lost three leaves here, and the doc-note says four.",
     "context": "This gap contains the end of Amos, all of Obadiah and Jonah, and the beginning of Micah.",
     "panels": [
       {
         "label": "Introduction, chapter 4: Missing parts of the Aleppo Codex",
         "claim": "ch4:L30",
         "quote": "חסרים שלושה דפים",
-        "translation": "Three pages are missing."
+        "translation": "Three leaves are missing."
       },
       {
         "label": "Amos 8:13 verse note",
         "quote": "מכאן ואילך חסרים ארבעה דפים בכתר ארם צובה.",
-        "translation": "From here on, four pages are missing in the Aleppo Codex.",
+        "translation": "From here on, four leaves are missing in the Aleppo Codex.",
         "note": "Amos 8:13/2/0"
       }
     ],
-    "explanation": "Both descriptions begin at Amos 8:13 and end after מִקֶּ֖דֶם in Micah 5:1, so they concern the same gap. The cached wording does not explain whether a different page-count convention or a later revision accounts for the difference.",
-    "decision": "Choose the intended count and make the two descriptions agree; if “pages” is being used in different senses, state the units explicitly.",
+    "explanation": "Should the doc-note say that three leaves are lost, not four? Claude’s answer, from evidence outside MAM: Yes. By a count of letters, the lost text filled about three leaves.",
+    "decision": "Ben has not decided this. On 2026-12-29 he suggested that each such question have a web page of its own, to which its issue points. Nothing has changed in MAM.",
     "reading_forms": [
       {
         "label": "Introduction: gap-start quotation",
@@ -4524,7 +4578,14 @@
           "url": "https://he.wikisource.org/w/index.php?oldid=2707149"
         }
       ]
-    }
+    },
+    "issue_number": 443,
+    "evidence_pages": [
+      {
+        "label": "Amos 8:13",
+        "url": "https://bdenckla.github.io/MAM-basics/intro-doc-evidence/amos-8v13.html"
+      }
+    ]
   },
   {
     "id": "PS-15-1-QUOTE",
@@ -4591,10 +4652,9 @@
     "covers": [
       "NUM-22-5-QUALIFIED"
     ],
-    "section": "questions",
+    "section": "tracked",
     "title": "Numbers 22:5 — Sapir or Cassuto's lists for the vav-inclusive spelling?",
-    "issue": "The Introduction credits the implied full-vav spelling to Sapir, while the verse note credits it to Cassuto's lists.",
-    "context": "MAM body text omits vav; the discrepancy concerns attribution of the alternative spelling.",
+    "issue": "Open in #410. The Aleppo Codex has lost this page. As the testimony for בעור there, the Introduction (chapter 3, footnote 33) names the silence of Saphir’s notes, and the doc-note that of Cassuto’s lists. Both prefer the testimonies for בער.",
     "panels": [
       {
         "label": "Introduction, chapter 3: Special notes on Torah",
@@ -4615,8 +4675,8 @@
         "note": "Numbers 22:5/2/0"
       }
     ],
-    "explanation": "Both texts prefer the explicit testimony for the spelling without vav. They differ over the person whose silence is being treated as support for the alternative: Sapir in the Introduction, Cassuto's lists in the note.",
-    "decision": "Confirm which report is intended; change the Introduction's attribution to Cassuto's lists if the verse note is correct, or explain Sapir's separate evidence if both reports matter.",
+    "explanation": "Should the Introduction’s chapter 3 name Cassuto’s lists, א(ר), and not Saphir’s notes, א(ס)? Claude’s answer, from evidence outside MAM: Yes. The silence is that of a list of differences that Cassuto copied.",
+    "decision": "Ben has not decided this. On 2026-12-29 he suggested that each such question have a web page of its own, to which its issue points. Nothing has changed in MAM.",
     "reading_forms": [
       {
         "label": "Introduction: spelling attributed to Sapir's silence",
@@ -4647,7 +4707,18 @@
           "url": "https://he.wikisource.org/w/index.php?oldid=2809595"
         }
       ]
-    }
+    },
+    "issue_number": 410,
+    "evidence_pages": [
+      {
+        "label": "Numbers 22:5",
+        "url": "https://bdenckla.github.io/MAM-basics/intro-doc-evidence/numbers-22v5.html"
+      }
+    ],
+    "prose_quotes": [
+      "א(ר)",
+      "א(ס)"
+    ]
   },
   {
     "id": "GEN-2-10-CHRONOLOGY",
@@ -4655,9 +4726,9 @@
       "GEN-2-10-CHRONOLOGY",
       "navigation:ch3:L707:Genesis 2:10"
     ],
-    "section": "discrepancies",
+    "section": "tracked",
     "title": "Genesis 2:10 — an old transcription dot presented as a manuscript example",
-    "issue": "The Introduction treats the dotted resh as a Leningrad manuscript example, but the current note describes it as a rejected reading from earlier digital transcriptions.",
+    "issue": "Open in #410. The Introduction (chapter 3, footnote 50) gives ונהר in the Leningrad Codex as an example of an unexpected dagesh. The doc-note says that the dot is a stain.",
     "context": "The example occurs at Genesis 2:10; the Introduction's link and caption name 1:10.",
     "panels": [
       {
@@ -4673,8 +4744,8 @@
         "note": "Genesis 2:10/2/0"
       }
     ],
-    "explanation": "The note explicitly places the dotted word in earlier transcription versions and attributes the undotted word to Leningrad. The Introduction still presents the older reading as a manuscript anomaly and links to the wrong chapter. The color-image judgment here is the note's report.",
-    "decision": "Correct the link to Genesis 2:10 and either describe this as a superseded transcription reading or choose a different manuscript example for the paragraph.",
+    "explanation": "Should the Introduction’s chapter 3 stop quoting ונהר as an example of an unexpected dagesh? Claude’s answer, from evidence outside MAM: Yes. The dot is a stain on the parchment, not a dagesh.",
+    "decision": "Ben has not decided this. On 2026-12-29 he suggested that each such question have a web page of its own, to which its issue points. Nothing has changed in MAM.",
     "reading_forms": [
       {
         "label": "Introduction's dotted-resh quotation",
@@ -4713,7 +4784,14 @@
           "url": "https://he.wikisource.org/w/index.php?oldid=1287557"
         }
       ]
-    }
+    },
+    "issue_number": 410,
+    "evidence_pages": [
+      {
+        "label": "Genesis 2:10",
+        "url": "https://bdenckla.github.io/MAM-basics/intro-doc-evidence/genesis-2v10.html"
+      }
+    ]
   },
   {
     "id": "SAM-21-12",
@@ -4722,10 +4800,9 @@
       "2SAM-21-12-QERE-SCOPE",
       "CATALOGUE-SCOPE"
     ],
-    "section": "questions",
+    "section": "tracked",
     "title": "2 Samuel 21:12 — one qere note for two words or three?",
-    "issue": "Does chapter 5 describe a two-word subset or the complete Aleppo qere note?",
-    "context": "The issue is the scope of the qere note and the appendix’s two-word and three-word catalogues.",
+    "issue": "Open in #414, #413 and #412. The Introduction (chapter 5) says that one qere note of the Aleppo Codex serves two atoms. The doc-note says that it serves three.",
     "panels": [
       {
         "label": "Introduction, chapter 5 — Aleppo ketiv and qere-note scope",
@@ -4752,8 +4829,8 @@
         "translation": "Nine masoretic notes: 1 Samuel 20:2; 2 Samuel 5:2; 2 Samuel 21:12 (immediately after another one)."
       }
     ],
-    "explanation": "Chapter 5 quotes only שָׁםָּ ה֙פְּלִשְׁתִּ֔ים, whereas the local note describes one Aleppo qere note for all three words. The appendix includes this verse in both its nine-item two-word catalogue and its three-word catalogue. Current MAM has one three-word template here and eight two-word templates. The note describes different two-note arrangements in Cairo and Leningrad, so a manuscript-note count and MAM’s template count need not count the same objects.",
-    "decision": "Specify any intended two-word subset and the manuscript arrangement or MAM template population counted by the appendix.",
+    "explanation": "Should the Introduction’s chapter 5 say that one qere note serves all three atoms? Claude’s answer, from evidence outside MAM: Yes. The Aleppo Codex has a single note, with one ק, for the three atoms. Three counts elsewhere in the Introduction would change too.",
+    "decision": "Ben has not decided this. On 2026-12-29 he suggested that each such question have a web page of its own, to which its issue points. Nothing has changed in MAM.",
     "reading_forms": [
       {
         "label": "Aleppo ketiv quotation — chapter 5",
@@ -4789,7 +4866,14 @@
           "url": "https://he.wikisource.org/w/index.php?diff=2844021&oldid=2842697"
         }
       ]
-    }
+    },
+    "issue_number": 414,
+    "evidence_pages": [
+      {
+        "label": "2 Samuel 21:12",
+        "url": "https://bdenckla.github.io/MAM-basics/intro-doc-evidence/2-samuel-21v12.html"
+      }
+    ]
   },
   {
     "id": "SUMMARY-VISIBILITY",
@@ -4921,10 +5005,9 @@
     "covers": [
       "IMPLICIT-MS"
     ],
-    "section": "questions",
+    "section": "tracked",
     "title": "2 Samuel 16:23 — does the unnamed gap note describe Aleppo?",
-    "issue": "Does the local note on the qere velo ketiv אִ֖ישׁ refer specifically to the Aleppo Codex?",
-    "context": "Both passages describe a narrow gap without the qere’s pointing.",
+    "issue": "Open in #441. The doc-note says that there is only a narrow space for איש, which is read but not written, and does not say in which manuscript. The Introduction (chapter 5) says it of the Aleppo Codex.",
     "panels": [
       {
         "label": "Introduction, chapter 5 — Aleppo ketiv and qere velo ketiv",
@@ -4939,8 +5022,8 @@
         "translation": "There is only a narrow space, and no pointing, for the word “אִ֖ישׁ”, which is read and not written."
       }
     ],
-    "explanation": "The descriptions agree word for word, but only the Introduction names the Aleppo Codex. The local note does not name a manuscript. Its agreement confirms the description, without identifying the source.",
-    "decision": "Confirm that this note is intended as an Aleppo description, preferably with the source of the recorded reading. Until then, distinguish the Introduction’s attribution from the unnamed local description.",
+    "explanation": "Should the doc-note say that it is about the Aleppo Codex? Claude’s answer, from evidence outside MAM: Yes. In the Aleppo Codex the space is empty. Other sources have two marks in it.",
+    "decision": "Ben has not decided this. On 2026-12-29 he suggested that each such question have a web page of its own, to which its issue points. Nothing has changed in MAM.",
     "reading_forms": [
       {
         "label": "Aleppo ketiv quotation — chapter 5",
@@ -4967,7 +5050,14 @@
           "url": "https://he.wikisource.org/w/index.php?diff=2700734&oldid=2700733"
         }
       ]
-    }
+    },
+    "issue_number": 441,
+    "evidence_pages": [
+      {
+        "label": "2 Samuel 16:23",
+        "url": "https://bdenckla.github.io/MAM-basics/intro-doc-evidence/2-samuel-16v23.html"
+      }
+    ]
   },
   {
     "id": "IMPLICIT-MS-KINGS-14-7",
@@ -5034,10 +5124,9 @@
     "covers": [
       "IMPLICIT-MS"
     ],
-    "section": "questions",
+    "section": "agree",
     "title": "2 Kings 18:27 — source of the quoted Aleppo ketiv and qere pointing",
-    "issue": "What recorded source supports the Aleppo ketiv חֹרָיהָ֗ם and qere צוֹאָתָ֗ם quotations?",
-    "context": "The Introduction attributes both ketiv and qere pointing to Aleppo, but the local notes annotate separate targets.",
+    "issue": "No contradiction: the doc-notes only leave this pair out. The Introduction gives the Aleppo Codex the pointed ketiv חריהם and the pointed qere צואתם, and no doc-note on the verse speaks of them.",
     "panels": [
       {
         "label": "Introduction, chapter 5 — Aleppo ketiv and qere quotations",
@@ -5046,8 +5135,8 @@
         "translation": "Aleppo Codex ketiv: חֹרָיהָ֗ם; qere: צוֹאָתָ֗ם. Compare Isaiah 36:12."
       }
     ],
-    "explanation": "MAM has this ketiv/qere pair, but no local note on the pair supplies that Aleppo pointing. The other notes concern separate targets, so their Aleppo attributions cannot establish this quotation.",
-    "decision": "Identify an attributed description or source for this pair. Otherwise state that the pointing is quoted by the Introduction but not supplied by its local note.",
+    "explanation": "The Introduction is right, mark by mark. The photograph of page 100r of the Aleppo Codex shows it.",
+    "decision": "Nothing needs to change in either passage. A Claude session found this on 2026-12-28. It is not a decision of Ben’s.",
     "reading_forms": [
       {
         "label": "Aleppo ketiv quotation — Introduction",
@@ -5268,10 +5357,9 @@
     "covers": [
       "PS-119-138"
     ],
-    "section": "questions",
+    "section": "tracked",
     "title": "Psalm 119:138 — an initial meteg appears only in the Introduction example",
-    "issue": "Is the meteg on the initial vav a reading aid in the example, or is it intended as part of the manuscript quotation?",
-    "context": "Both passages describe an extra revia on nun in addition to merkha; only the Introduction includes initial meteg.",
+    "issue": "Open in #414. Both report a superfluous dot on ואמונה. The doc-note says it of the Aleppo Codex. The item in the Introduction (chapter 5) has no manuscript’s sign, and what it quotes has a meteg too.",
     "panels": [
       {
         "label": "Introduction, chapter 5 — Psalm 119:138",
@@ -5286,8 +5374,8 @@
         "translation": "{א!} has וֶאֱמוּנָ֥֗ה (a superfluous $revia dot on the letter {h:נ}, in addition to the $merkha)."
       }
     ],
-    "explanation": "The Introduction also has a meteg on the initial vav; the Aleppo quotation in the note does not. The Introduction’s entry does not explicitly name a manuscript beside its form, so the extra meteg should not automatically be attributed to Aleppo.",
-    "decision": "If the example is a full quotation, identify the source for the initial meteg.",
+    "explanation": "Should the Introduction’s chapter 5 quote ואמונה from the Aleppo Codex, without the meteg? Claude’s answer, from evidence outside MAM: Yes. The Aleppo Codex has the superfluous dot, and no meteg. The meteg is the Leningrad Codex’s.",
+    "decision": "Ben has not decided this. On 2026-12-29 he suggested that each such question have a web page of its own, to which its issue points. Nothing has changed in MAM.",
     "reading_forms": [
       {
         "label": "Introduction’s example",
@@ -5314,16 +5402,23 @@
           "url": "https://he.wikisource.org/w/index.php?diff=2708214&oldid=1414784"
         }
       ]
-    }
+    },
+    "issue_number": 414,
+    "evidence_pages": [
+      {
+        "label": "Psalm 119:138",
+        "url": "https://bdenckla.github.io/MAM-basics/intro-doc-evidence/psalm-119v138.html"
+      }
+    ]
   },
   {
     "id": "PS-18-2-ATTRIBUTION",
     "covers": [
       "PS-18-2-ATTRIBUTION"
     ],
-    "section": "questions",
+    "section": "tracked",
     "title": "Psalm 18:2 — why is this pointing attributed to the missing Aleppo pages?",
-    "issue": "What Aleppo report supports the attribution of אֶרְחָמְךָ֖ within the codex’s missing section?",
+    "issue": "Open in #445. The Introduction (chapter 5) quotes ארחמך from the Aleppo Codex, which is lost at this verse. The doc-note names four other manuscripts.",
     "context": "The qamats question and the Aleppo attribution are separate issues.",
     "panels": [
       {
@@ -5345,8 +5440,8 @@
         "translation": "In the manuscripts ({ל}, {ש1}, {ק13}, {גסטר1}) there is no $gaya in this word, and the doubt remains."
       }
     ],
-    "explanation": "Chapter 4 places the loss between Psalm 15:1 and Psalm 25:1, which includes this verse. The local note discusses reading tradition and other named manuscripts, without supplying an Aleppo report. A prior report or shorthand may explain the chapter 5 attribution; its grammatical discussion alone does not establish that attribution.",
-    "decision": "Identify the Aleppo report, or qualify the attribution as reading tradition or editorial convention.",
+    "explanation": "Should the Introduction’s chapter 5 name the doc-note’s four manuscripts, not the Aleppo Codex? Claude’s answer, from evidence outside MAM: Yes. The Aleppo Codex is lost at this verse.",
+    "decision": "Ben has not decided this. On 2026-12-29 he suggested that each such question have a web page of its own, to which its issue points. Nothing has changed in MAM.",
     "reading_forms": [
       {
         "label": "Aleppo quotation — Introduction",
@@ -5378,7 +5473,14 @@
           "url": "https://he.wikisource.org/w/index.php?diff=2966768&oldid=2964958"
         }
       ]
-    }
+    },
+    "issue_number": 445,
+    "evidence_pages": [
+      {
+        "label": "Psalm 18:2",
+        "url": "https://bdenckla.github.io/MAM-basics/intro-doc-evidence/psalm-18v2.html"
+      }
+    ]
   },
   {
     "id": "L-CANDIDATE-DEUT-12-30",
@@ -5518,10 +5620,9 @@
     "covers": [
       "L-CANDIDATE-SCOPE"
     ],
-    "section": "questions",
+    "section": "tracked",
     "title": "Psalm 18:7 — merkha in Leningrad, meteg in the transcription",
-    "issue": "Is meteg still a possible manuscript reading here, or should the Introduction identify it specifically as the digital transcription’s reading?",
-    "context": "The question concerns secondary merkha versus meteg before the ḥataf vowel and munaḥ.",
+    "issue": "Open in #446. The Introduction’s chapter 4 doubts whether the Leningrad Codex has a merkha or a meteg under the א of אקרא. Its chapters 2 and 5, and the doc-note, have a merkha without a doubt.",
     "panels": [
       {
         "label": "Introduction, chapter 4 — possible Leningrad readings",
@@ -5542,8 +5643,8 @@
         "translation": "UXLC has אֶֽקֲרָ֣א (with $gaya and $xataf)."
       }
     ],
-    "explanation": "The local note attributes merkha to Leningrad and meteg to the transcription. Its appeal to Aleppo’s general practice is not a quotation from a surviving Aleppo page.",
-    "decision": "Clarify whether the Introduction preserves an unresolved manuscript interpretation or lists the transcription as an alternative source.",
+    "explanation": "Should four passages say the same about the mark under the א of אקרא? The evidence leaves this open. Some sources have a merkha in the Leningrad Codex’s אקרא, and others a meteg.",
+    "decision": "Ben has not decided this. On 2026-12-29 he suggested that each such question have a web page of its own, to which its issue points. Nothing has changed in MAM.",
     "reading_forms": [
       {
         "label": "Leningrad quotation — secondary merkha",
@@ -5570,7 +5671,14 @@
           "url": "https://he.wikisource.org/w/index.php?diff=2707405&oldid=2707401"
         }
       ]
-    }
+    },
+    "issue_number": 446,
+    "evidence_pages": [
+      {
+        "label": "Psalm 18:7",
+        "url": "https://bdenckla.github.io/MAM-basics/intro-doc-evidence/psalm-18v7.html"
+      }
+    ]
   },
   {
     "id": "L-CANDIDATE-DAN-2-41",
@@ -5776,10 +5884,9 @@
     "covers": [
       "STRAND-SCOPE"
     ],
-    "section": "questions",
+    "section": "tracked",
     "title": "Deuteronomy 5:13 — which accent belongs to which Decalogue accentuation?",
-    "issue": "What supports assigning munaḥ to the upper accentuation and merkha to the lower accentuation?",
-    "context": "The Leningrad quotation has munaḥ and merkha together.",
+    "issue": "Open in #439. At ליהוה the Leningrad Codex has a munaḥ and a merkha. The Introduction (chapter 3) gives one to each of the Decalogue’s two cantillations, and the doc-note does not.",
     "panels": [
       {
         "label": "Introduction, chapter 3 — allocation to the two Decalogue accentuations",
@@ -5794,8 +5901,8 @@
         "translation": "{ל!} has לַיהֹוָ֣֥ה (with $munax and $merkha)."
       }
     ],
-    "explanation": "The Introduction additionally assigns each accent to a particular Decalogue accentuation. The note does not supply that assignment.",
-    "decision": "Identify the basis for the allocation, or describe the two accents without assigning them to upper and lower accentuation.",
+    "explanation": "Should the Introduction’s chapter 3 stop dividing the Leningrad Codex’s two accents between the two cantillations? Claude’s answer, from evidence outside MAM: Yes. Both cantillations have a munaḥ here, so the merkha fits neither.",
+    "decision": "Ben has not decided this. On 2026-12-29 he suggested that each such question have a web page of its own, to which its issue points. Nothing has changed in MAM.",
     "reading_forms": [
       {
         "label": "Leningrad quotation — munaḥ and merkha",
@@ -5816,7 +5923,14 @@
           "url": "https://he.wikisource.org/w/index.php?oldid=2812137"
         }
       ]
-    }
+    },
+    "issue_number": 439,
+    "evidence_pages": [
+      {
+        "label": "Deuteronomy 5:13",
+        "url": "https://bdenckla.github.io/MAM-basics/intro-doc-evidence/deuteronomy-5v13.html"
+      }
+    ]
   },
   {
     "id": "SHARED-EXPLANATIONS-SONG-4-16",
@@ -6144,10 +6258,9 @@
     "covers": [
       "SPELLING-SOURCE-PRECISION"
     ],
-    "section": "questions",
+    "section": "agree",
     "title": "Jeremiah 31:27: is the support specifically Aleppo's Masorah Parva?",
-    "issue": "The Introduction names the Aleppo Codex's Masorah Parva; the verse note names the Aleppo Masorah without identifying the short marginal note.",
-    "context": "The selected spelling lacks the vav present in the Leningrad alternative.",
+    "issue": "No contradiction: both passages mean the same Masorah note. For the spelling the Introduction names the Aleppo Codex’s Masorah Parva, and the doc-note the codex’s Masorah.",
     "panels": [
       {
         "label": "Introduction, chapter 4: Leningrad spelling differences",
@@ -6162,8 +6275,8 @@
         "translation": "MAM has the same as the masorah of {א} (and so in Breuer and in {מג״ה})."
       }
     ],
-    "explanation": "The spelling choice agrees. “Aleppo Masorah” does not specify whether the evidence is in the short marginal notes, the longer notes, or another Masoretic list.",
-    "decision": "Should the Introduction keep the more specific Masorah Parva attribution with its supporting reference, or say simply “Aleppo Masorah,” as the note does?",
+    "explanation": "The Aleppo Codex is lost at this verse. The Masorah note stands beside the same atom at Jeremiah 18:9, in the side margin of page 141r, so it is Masorah Parva, and Breuer calls it that (The Biblical Text in the Jerusalem Crown Edition, pages 176 and 183). It says that the spelling with a vav occurs twice. By Breuer the two places are Jeremiah 1:10 and 18:9.",
+    "decision": "Nothing needs to change in either passage. A Claude session found this on 2026-12-28. It is not a decision of Ben’s.",
     "reading_forms": [
       {
         "label": "Selected spelling",
@@ -6201,10 +6314,9 @@
     "covers": [
       "SPELLING-SOURCE-PRECISION"
     ],
-    "section": "questions",
+    "section": "tracked",
     "title": "Ecclesiastes 1:17: what supports the exclamation mark on Leningrad's spelling?",
-    "issue": "The Introduction's exclamation mark asserts a conflict with the Leningrad Codex's Masorah, but the verse note gives the spelling without citing that conflict.",
-    "context": "Chapter 4 uses ! specifically where the Leningrad spelling contradicts Masorah notes within that codex.",
+    "issue": "Open in #447. The Introduction (chapter 4) has an exclamation mark at the Leningrad Codex’s spelling of הוללות, which by its key means that a Masoretic note of the codex contradicts the spelling. The doc-note mentions no such note.",
     "panels": [
       {
         "label": "Introduction, chapter 4: meaning of the exclamation mark",
@@ -6229,8 +6341,8 @@
         "translation": "{ל} has הוֹלֵל֖וֹת (full spelling, with a {h:ו}, and defective spelling, without a {h:ו}), and so in Dotan and in WLC."
       }
     ],
-    "explanation": "The note explains why the Leningrad spelling differs from Breuer's report. It does not identify a Leningrad Masorah note contradicting that spelling. The exclamation mark therefore adds a separate claim beyond the spelling comparison.",
-    "decision": "Should the exclamation mark remain with an explicit reference to the conflicting Leningrad Masorah note, or be omitted if the entry is only a spelling comparison?",
+    "explanation": "Should the exclamation mark in the Introduction’s chapter 4 be deleted? Claude’s answer, from evidence outside MAM: Yes, it seems. No Masoretic note of the codex that contradicts the spelling was found.",
+    "decision": "Ben has not decided this. On 2026-12-29 he suggested that each such question have a web page of its own, to which its issue points. Nothing has changed in MAM.",
     "reading_forms": [
       {
         "label": "Selected spelling",
@@ -6261,7 +6373,14 @@
           "url": "https://he.wikisource.org/w/index.php?diff=2714101&oldid=1379884"
         }
       ]
-    }
+    },
+    "issue_number": 447,
+    "evidence_pages": [
+      {
+        "label": "Ecclesiastes 1:17",
+        "url": "https://bdenckla.github.io/MAM-basics/intro-doc-evidence/ecclesiastes-1v17.html"
+      }
+    ]
   },
   {
     "id": "ECCLESIASTES-1-17-SPELLING-DESCRIPTION",
@@ -6305,10 +6424,9 @@
     "covers": [
       "SPELLING-SOURCE-PRECISION"
     ],
-    "section": "questions",
+    "section": "agree",
     "title": "Daniel 5:16: what supports the Leningrad attribution for the pointed ketiv and qere?",
-    "issue": "The Introduction attributes the pointed ketiv and qere to Leningrad, but the verse notes do not document that attribution for this word.",
-    "context": "The corresponding MAM template has an unpointed ketiv and a pointed qere, without an attached annotation for this word.",
+    "issue": "No contradiction: the doc-notes only leave this pair out. The Introduction gives the Leningrad Codex the pointed ketiv והמונכא and the pointed qere והמניכא, and no doc-note on the verse speaks of them.",
     "panels": [
       {
         "label": "Introduction, chapter 4: difficult spelling decisions",
@@ -6317,8 +6435,8 @@
         "translation": "Leningrad Codex: וְהַֽמְונִכָ֤א (ketiv), וְהַֽמְנִיכָ֤א (qere), starred."
       }
     ],
-    "explanation": "The Introduction labels both ketiv and qere. The verse notes address other words rather than identifying the Leningrad evidence for this particular pointed ketiv and qere.",
-    "decision": "Should the entry retain the explicit Leningrad attribution with supporting evidence, or distinguish the Introduction's pointed ketiv and qere from what is directly documented for Leningrad?",
+    "explanation": "The Introduction is right. The photograph of page F442A of the Leningrad Codex shows it.",
+    "decision": "Nothing needs to change in either passage. A Claude session found this on 2026-12-28. It is not a decision of Ben’s.",
     "reading_forms": [
       {
         "label": "Introduction: pointed ketiv",
@@ -6447,10 +6565,9 @@
     "covers": [
       "TORAH-SPELLING-SCOPE"
     ],
-    "section": "questions",
+    "section": "tracked",
     "title": "Numbers 1:10 and 10:19: should the Leningrad spacing still have question marks?",
-    "issue": "The Introduction qualifies both unspaced and spaced Leningrad alternatives with question marks; the current notes describe the Leningrad spacing directly.",
-    "context": "The two entries concern compound-name spelling.",
+    "issue": "Open in #410. Numbers 1:10: The Introduction (chapter 3, the list of joined words) doubts whether the Leningrad Codex has פדהצור as one atom or as two. The doc-note gives one, without a doubt. Numbers 10:19: The Introduction (chapter 3, the list of joined words) doubts whether the Leningrad Codex has צורישדי as one atom or as two. The doc-note gives two, without a doubt.",
     "panels": [
       {
         "label": "Introduction, chapter 3: compound names, Numbers 1:10",
@@ -6485,8 +6602,8 @@
         "translation": "{ל} has צוּרִֽי שַׁדָּֽי (two words)."
       }
     ],
-    "explanation": "The Numbers 1:10 note includes Leningrad among the manuscripts with one word; the Numbers 10:19 note explicitly gives two words for Leningrad. The current notes therefore offer definite descriptions where the Introduction retains question marks. This does not establish when the descriptions became definite.",
-    "decision": "Should these Introduction entries follow the present notes without question marks, or retain the uncertainty as a deliberately recorded earlier assessment?",
+    "explanation": "Numbers 1:10: Should פדהצור be deleted from the list of joined words in the Introduction’s chapter 3? Claude’s answer, from evidence outside MAM: Yes. The Leningrad Codex has one atom there, and no source that was consulted doubts it. Numbers 10:19: Should the doc-note have the question mark that the Introduction’s chapter 3 has? Claude’s answer, from evidence outside MAM: Yes. The doubt is real: Breuer has a question mark too, and a maqaf may have been erased there.",
+    "decision": "Ben has not decided this. On 2026-12-29 he suggested that each such question have a web page of its own, to which its issue points. Nothing has changed in MAM.",
     "reading_forms": [
       {
         "label": "Introduction: Numbers 1:10, unspaced",
@@ -6525,7 +6642,18 @@
           "url": "https://he.wikisource.org/w/index.php?diff=519608&oldid=519598"
         }
       ]
-    }
+    },
+    "issue_number": 410,
+    "evidence_pages": [
+      {
+        "label": "Numbers 1:10",
+        "url": "https://bdenckla.github.io/MAM-basics/intro-doc-evidence/numbers-1v10.html"
+      },
+      {
+        "label": "Numbers 10:19",
+        "url": "https://bdenckla.github.io/MAM-basics/intro-doc-evidence/numbers-10v19.html"
+      }
+    ]
   },
   {
     "id": "TORAH-SPELLING-DEUT32-SHEVA",
@@ -6533,10 +6661,9 @@
       "TORAH-SPELLING-SCOPE",
       "NEXT-DEUT-SHEVA"
     ],
-    "section": "questions",
+    "section": "tracked",
     "title": "Deuteronomy 32:6: should the Leningrad quotation include the yod's sheva?",
-    "issue": "The Introduction's Leningrad quotation lacks a sheva that the note both includes and describes.",
-    "context": "The comparison comes from the Introduction's joined-and-separate-words list.",
+    "issue": "Open in #410. The Introduction (chapter 3) quotes ליהוה from the Leningrad Codex in two lists with no point under the י. The doc-note has a shewa there.",
     "panels": [
       {
         "label": "Introduction, chapter 3: joined and separate words",
@@ -6554,8 +6681,8 @@
         "translation": "{ל} has הֲ־לַיְהוָה֙ (with a $xataf_patax on the letter {h:ה}, words joined by a $maqaf, a $patax on the letter {h:ל} and a $shewa on the letter {h:י})."
       }
     ],
-    "explanation": "The joining agrees. The Introduction has no sheva beneath yod; the note expressly says there is one. Omitting a ḥolam dot from a manuscript quotation does not explain omission of this different vowel sign.",
-    "decision": "Should the Introduction reproduce the sheva described in the note, or explicitly identify this example as illustrating joining without complete vowel notation?",
+    "explanation": "Should the Introduction’s chapter 3 quote the Leningrad Codex’s ליהוה with a shewa, in two lists? Claude’s answer, from evidence outside MAM: Yes. The shewa under the י is clear in the photograph.",
+    "decision": "Ben has not decided this. On 2026-12-29 he suggested that each such question have a web page of its own, to which its issue points. Nothing has changed in MAM.",
     "reading_forms": [
       {
         "label": "Introduction: Leningrad quotation",
@@ -6578,17 +6705,23 @@
           "url": "https://he.wikisource.org/w/index.php?diff=2835957&oldid=2821665"
         }
       ]
-    }
+    },
+    "issue_number": 410,
+    "evidence_pages": [
+      {
+        "label": "Deuteronomy 32:6",
+        "url": "https://bdenckla.github.io/MAM-basics/intro-doc-evidence/deuteronomy-32v6.html"
+      }
+    ]
   },
   {
     "id": "ALEPPO-SPECIAL-ISA44",
     "covers": [
       "ALEPPO-SPECIAL-SOURCE-PRECISION"
     ],
-    "section": "questions",
+    "section": "agree",
     "title": "Isaiah 44:14: which Aleppo Masorah source calls for a small final nun?",
-    "issue": "The Introduction specifically names Aleppo's Masorah Parva, while the note names the Aleppo Masorah more generally.",
-    "context": "The note separates the letter-size instruction in the Masorah from its execution in the Aleppo text.",
+    "issue": "No contradiction: both passages mean the same Masorah note. For the small nun the Introduction names the Aleppo Codex’s Masorah Parva, and the doc-note the codex’s Masorah.",
     "panels": [
       {
         "label": "Introduction, chapter 5: small letters",
@@ -6609,8 +6742,8 @@
         "translation": "{א} has אֹ֖רֶן (an ordinary letter)."
       }
     ],
-    "explanation": "The note distinguishes the Masorah's instruction from the ordinary-sized nun in the codex's text. It does not identify the instruction specifically as a Masorah Parva note.",
-    "decision": "Should the Introduction retain the specific Masorah Parva attribution with its location, or use the broader Aleppo Masorah attribution in the verse note?",
+    "explanation": "The Masorah note, ג נונין זעיר (“three small nuns”), stands in the side margin of page 121v of the codex, so it is Masorah Parva. The nun in the codex’s text has the ordinary form, as the doc-note says.",
+    "decision": "Nothing needs to change in either passage. A Claude session found this on 2026-12-28. It is not a decision of Ben’s.",
     "reading_forms": [
       {
         "label": "Aleppo quotation in the note: ordinary final nun",
@@ -6642,10 +6775,9 @@
     "covers": [
       "ALEPPO-SPECIAL-SOURCE-PRECISION"
     ],
-    "section": "questions",
+    "section": "tracked",
     "title": "Psalm 27:13: which manuscript's Masorah supports the six-dot pattern?",
-    "issue": "The Introduction associates the six-dot Leningrad spelling with Leningrad's Masorah Parva; the note specifically cites Aleppo's Masorah Parva for that pattern.",
-    "context": "The exceptional-dot pattern agrees; the marginal-source attribution differs.",
+    "issue": "Open in #427 and #430. The Introduction (chapter 5) says that the Leningrad Codex’s six dots at לולא agree with that codex’s own Masorah Parva. The doc-note says that they agree with the Aleppo Codex’s.",
     "panels": [
       {
         "label": "Introduction, chapter 5: exceptionally dotted letters",
@@ -6663,8 +6795,8 @@
         "translation": "{ל}, {ש1} have לׅׄוּלֵׅ֗ׄאׅׄ (two dots, above and below, on three letters, {h:ל}, {h:ל} and {h:א}), in keeping with {מ״ק-א}."
       }
     ],
-    "explanation": "The quoted Leningrad dot pattern agrees. The specific Masorah attribution differs: Leningrad in the Introduction, Aleppo in the note. Both manuscripts could have supporting notes, so this is not evidence that one attribution is false.",
-    "decision": "Should the Introduction identify a separate supporting Leningrad Masorah note, or use the Aleppo Masorah Parva attribution already stated in the verse note?",
+    "explanation": "Should the doc-note cite the Leningrad Codex’s own Masorah Parva, not the Aleppo Codex’s? Claude’s answer, from evidence outside MAM: Yes. The doc-note’s quotation, except its last clause, fits the note in the Leningrad Codex’s margin.",
+    "decision": "Ben has not decided this. On 2026-12-29 he suggested that each such question have a web page of its own, to which its issue points. Nothing has changed in MAM.",
     "reading_forms": [
       {
         "label": "Introduction: Leningrad dotted spelling",
@@ -6687,7 +6819,14 @@
           "url": "https://he.wikisource.org/w/index.php?diff=1291119&oldid=1288581"
         }
       ]
-    }
+    },
+    "issue_number": 427,
+    "evidence_pages": [
+      {
+        "label": "Psalm 27:13",
+        "url": "https://bdenckla.github.io/MAM-basics/intro-doc-evidence/psalm-27v13.html"
+      }
+    ]
   },
   {
     "id": "ALEPPO-SIZE-QUOTATIONS",
@@ -6814,10 +6953,9 @@
     "covers": [
       "EXOD-7-13-SCOPE"
     ],
-    "section": "questions",
+    "section": "agree",
     "title": "Exodus 7:13: does the note attribute the yod meteg to Leningrad?",
-    "issue": "The Introduction's Leningrad quotation lacks meteg, while the note's opening agreement includes Leningrad beside MAM's word with meteg.",
-    "context": "The note's opening agreement is followed by separate accounts of the vav meteg and the yod meteg.",
+    "issue": "No contradiction. The Introduction’s Leningrad quotation has no meteg. MAM’s text has one under the yod, and the doc-note opens by naming the Leningrad Codex among the manuscripts that agree with MAM.",
     "panels": [
       {
         "label": "Introduction, chapter 3: light meteg examples",
@@ -6846,8 +6984,8 @@
         "translation": "In the manuscripts {ב}, {ש}, {ק3}, {ו} there is a light $gaya on the letter {h:י}."
       }
     ],
-    "explanation": "The opening agreement appears to include Leningrad in the pointed MAM word. The explanation names other manuscripts for the yod meteg but does not name Leningrad there. It is unclear whether the opening agreement is limited to the absence of heavy meteg beneath the initial vav, rather than agreement in every mark.",
-    "decision": "Should the note separate agreement about the vav from agreement about the yod meteg, and state explicitly which of those claims includes Leningrad?",
+    "explanation": "The opening of the doc-note is about a heavy meteg, under the vav, and the manuscripts that it names have none. For the light meteg, under the yod, the doc-note names four other manuscripts, and not the Leningrad Codex. In the photograph of page F035A the codex has no meteg in this atom, only a faintly pink patch beside the vowel of the yod. By Yeivin, a meteg was erased there (The Aleppo Codex of the Bible, page 99).",
+    "decision": "Nothing needs to change in either passage. A Claude session found this on 2026-12-28. It is not a decision of Ben’s.",
     "reading_forms": [
       {
         "label": "Introduction: Leningrad quotation",
@@ -6963,10 +7101,9 @@
     "covers": [
       "HATAF-SOURCE-SCOPE"
     ],
-    "section": "questions",
+    "section": "tracked",
     "title": "Ezekiel 17:17: which codex has this ḥataf?",
-    "issue": "The Introduction names Leningrad for this ḥataf; the verse note names Aleppo.",
-    "context": "Both specimens have ḥataf pataḥ beneath the same lamed.",
+    "issue": "Open in #442. The Introduction (chapter 5) gives the ḥataf of סללה to the Leningrad Codex, and the doc-note gives it to the Aleppo Codex.",
     "panels": [
       {
         "label": "Introduction, chapter 5: Ezekiel ḥataf list",
@@ -6981,8 +7118,8 @@
         "translation": "{א} has סֹלֲלָ֖ה (with a $xataf)."
       }
     ],
-    "explanation": "The word and vowel sign agree, but the named manuscript differs. The note's Aleppo attribution does not rule out the same sign in Leningrad; it simply does not establish the Introduction's Leningrad attribution.",
-    "decision": "Should the Introduction name Aleppo, as the verse note does, or retain the Leningrad attribution with separate support?",
+    "explanation": "Should the Introduction’s chapter 5 give the ḥataf to the Aleppo Codex, not to the Leningrad Codex? Claude’s answer, from evidence outside MAM: Yes. The Aleppo Codex has a ḥataf pataḥ there, and the Leningrad Codex a plain shewa.",
+    "decision": "Ben has not decided this. On 2026-12-29 he suggested that each such question have a web page of its own, to which its issue points. Nothing has changed in MAM.",
     "reading_forms": [
       {
         "label": "Introduction: attributed to Leningrad",
@@ -7013,7 +7150,14 @@
           "url": "https://he.wikisource.org/w/index.php?oldid=2698679"
         }
       ]
-    }
+    },
+    "issue_number": 442,
+    "evidence_pages": [
+      {
+        "label": "Ezekiel 17:17",
+        "url": "https://bdenckla.github.io/MAM-basics/intro-doc-evidence/ezekiel-17v17.html"
+      }
+    ]
   },
   {
     "id": "HATAF-PROVERBS-ADDITION",
@@ -7174,10 +7318,9 @@
     "covers": [
       "LEGARMEH-LIST-SCOPE"
     ],
-    "section": "questions",
+    "section": "tracked",
     "title": "Legarmeh before revia: a Wickes-based list or a list of current MAM verses?",
-    "issue": "The Introduction lists passages that do not have the expected legarmeh in current MAM, without distinguishing a historical list from the edition's current accentuation.",
-    "context": "The Introduction names Wickes's list as its principal basis.",
+    "issue": "Open in #46 and #413. Footnote 53 of the Introduction’s chapter 2 lists verses where a legarmeh stands right before a revia. At four of them MAM’s text has no legarmeh.",
     "panels": [
       {
         "label": "Introduction, chapter 2: legarmeh next to revia",
@@ -7204,8 +7347,8 @@
         "translation": "1 Chronicles 18:10."
       }
     ],
-    "explanation": "Current MAM lacks the listed legarmeh at 1 Samuel 11:9 and 11:12, Zechariah 10:12, and 1 Chronicles 18:10. Some of these current verses also lack revia. Correcting the other mistaken verse links in this list does not account for these remaining differences. There is no pertinent annotation establishing the historical source's accentuation at these four places.",
-    "decision": "Should the list retain Wickes's entries and explicitly identify the differences from current MAM, or be recast as a list of MAM passages with its historical source discussed separately?",
+    "explanation": "Should four verse numbers be corrected? Claude’s answer, from evidence outside MAM: Yes. Wickes’s list, which the footnote mainly follows, has the four right ones.",
+    "decision": "Ben has not decided this. On 2026-12-29 he suggested that each such question have a web page of its own, to which its issue points. Nothing has changed in MAM.",
     "reading_forms": [
       {
         "label": "MAM body text: 1 Samuel 11:9",
@@ -7280,7 +7423,14 @@
           "url": "https://he.wikisource.org/w/index.php?diff=667579&oldid=408653"
         }
       ]
-    }
+    },
+    "issue_number": 46,
+    "evidence_pages": [
+      {
+        "label": "The Introduction’s chapter 2, footnote 53",
+        "url": "https://bdenckla.github.io/MAM-basics/intro-doc-evidence/legarmeh-before-revia.html"
+      }
+    ]
   },
   {
     "id": "ISA-44-24-KETIV-MAQAF",
@@ -8717,12 +8867,12 @@
     "covers": [
       "ALL-HATAF-SAM-6-5"
     ],
-    "section": "questions",
+    "section": "tracked",
     "title": "2 Samuel 6:5: a retained tsadi ḥataf segol with no explanation",
-    "issue": "MAM has וּֽבְצֶלְצֱלִֽים, with ḥataf segol on tsadi; the Samuel list omits it.",
+    "issue": "Open in #440. MAM’s text has a ḥataf segol under the second צ of ובצלצלים. By the rule of the Introduction’s chapter 2 a shewa would stand there, and the one exception that it names does not cover this place.",
     "context": "There is no doc-note at this word.",
-    "explanation": "MAM’s vowel establishes the written form, but supplies neither an Aleppo/Leningrad attribution nor a statement that this tsadi ḥataf marks optional vocal sheva.",
-    "decision": "Keep the manuscript attribution and vowel function unresolved. The edition form alone does not establish a list omission or a morphological exclusion.",
+    "explanation": "Should the exception in the Introduction’s chapter 2 cover the ḥataf segol too? The evidence leaves this open. MAM’s text has such a ḥataf segol at eight places, and chapter 2 does not mention them.",
+    "decision": "Ben has not decided this. On 2026-12-29 he suggested that each such question have a web page of its own, to which its issue points. Nothing has changed in MAM.",
     "panels": [
       {
         "label": "MAM body text, 2 Samuel 6:5",
@@ -8746,7 +8896,14 @@
           "url": "https://he.wikisource.org/w/index.php?oldid=2700730"
         }
       ]
-    }
+    },
+    "issue_number": 440,
+    "evidence_pages": [
+      {
+        "label": "2 Samuel 6:5",
+        "url": "https://bdenckla.github.io/MAM-basics/intro-doc-evidence/2-samuel-6v5.html"
+      }
+    ]
   },
   {
     "id": "ALL-HATAF-PS-17-14-SOURCE",

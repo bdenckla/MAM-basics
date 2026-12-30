@@ -29,6 +29,12 @@ or Wikisource. Any later application or submission needs its own recorded scope.
 - `adjudications.json` owns Ben's substantive decisions and their authority,
   exact proposed edits and application/submission status. Companion adjudication
   notes provide context. Preserve every existing decision.
+- A case’s `evidence_pages` link its pages in
+  [`gh-pages/intro-doc-evidence/`](../../gh-pages/intro-doc-evidence/index.html), which
+  have evidence from outside MAM: photographs of manuscripts, and passages of printed
+  books. [`in/intro-doc-evidence/README.md`](../../in/intro-doc-evidence/README.md) says
+  how they are made and what must follow when a question is settled. They do not link
+  this audit’s page, which Ben wants no other page to link.
 - `claims.json`, `notes.json`, the source captures and `source-pin.json` retain
   the original evidence at `89cb865729b0876f1fd32a8a3579eaec80b4fc0c`.
   `snapshot.py` reads raw passages and context from that Git commit. Newer files
@@ -37,9 +43,10 @@ or Wikisource. Any later application or submission needs its own recorded scope.
 - `review.html` and `human-review-coverage.json` are generated. Opening or
   collapsing a case is UI state only; it is neither a decision nor completion.
 - `review` also writes `gh-pages/intro-doc-audit/index.html`, the page's published
-  copy. It differs from `review.html` only in its font path and in linking this
-  directory's notes on GitHub. Ben asked on 2026-10-31 that the page be served from
-  gh-pages as an orphan: no page links to it, so only its URL,
+  copy. It differs from `review.html` only in its font path, in linking this
+  directory's notes on GitHub, and in the paths of its links to other pages of the
+  site, whose full addresses the records keep. Ben asked on 2026-10-31 that the page
+  be served from gh-pages as an orphan: no page links to it, so only its URL,
   <https://bdenckla.github.io/MAM-basics/intro-doc-audit/>, reaches it. A change to
   it reaches the site at Ben's next dispatch of the Pages workflow.
 - Every quoted passage links to the live Wikisource page: an Introduction
@@ -123,6 +130,10 @@ linked adjudication records Ben's substantive authority and a `by-Ben` status.
 Do not move a case by changing its original section, setting a UI flag, closing
 its disclosure, or treating an independent check as Ben's approval. The Reviewed
 group and its cases start collapsed; they remain available for inspection.
+
+The section `agree`, **No contradiction**, holds cases where evidence from outside both
+passages shows that they agree, or that one of them is only silent. A session's finding
+is enough for it, and the case's `decision` says that it is no decision of Ben's.
 
 ## Commands and scope
 

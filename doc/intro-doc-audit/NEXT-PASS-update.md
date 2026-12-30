@@ -602,3 +602,90 @@ What is still open after this entry:
      [Ecclesiastes 1:17](review.html#SPELLING-SOURCE-ECCLESIASTES),
      [Daniel 5:16](review.html#SPELLING-SOURCE-DANIEL-CHAIN) and
      [the list of legarmeh before revia](review.html#LEGARMEH-LIST-SCOPE).
+
+## 2026-12-29 — Outside evidence for the 28 other cases, and a public page for each question
+
+Claude sessions gathered evidence from outside MAM, of the pilot’s kinds, for the
+twenty-eight cases that item 4 at the end of the entry above lists, and for the
+doc-note at Psalm 17:14 that its item 2 is about. On 2026-12-28 a session put
+twenty-three decisions to Ben on a private page. Ben answered on 2026-12-29:
+
+> Rather than resolving all (or any) of these decisions here, I suggest that each one
+> of them be made a GitHub Pages-served web page of its own, pointed to from the
+> relevant github issue (they are all already mentioned in a github issue right? If
+> not, give each one not already pointed to its own thin github issue). Assume that
+> the small amount of copyrighted material involved (e.g. Da'at Miqra crops and
+> Unicode transcriptions) is within fair use.
+
+So nothing was decided, and nothing has changed in MAM. Twenty-five questions have a
+page each, and [the pages’ index](../../gh-pages/intro-doc-evidence/index.html) gives
+every question with Claude’s answer.
+[`in/intro-doc-evidence/README.md`](../../in/intro-doc-evidence/README.md) says how the
+pages are made, and what must follow when a question is settled. The cards of these
+cases are now under “Already tracked”. Each question is followed in an issue:
+
+- #410: [Genesis 2:10](review.html#GEN-2-10-CHRONOLOGY),
+  [Numbers 1:10 with 10:19](review.html#TORAH-SPELLING-NAMES), which has two pages,
+  [Numbers 22:5](review.html#NUM-22-5-QUALIFIED) and
+  [Deuteronomy 32:6](review.html#TORAH-SPELLING-DEUT32-SHEVA).
+- #411: [Psalm 31:12](review.html#PS-31-12-HATAF), which is in #414 too, and
+  [Psalm 39:13](review.html#PS-39-13).
+- #414: [Joshua 14:7](review.html#JOSH-14-7-SELECTION),
+  [2 Samuel 21:12](review.html#SAM-21-12), which is in #412 and #413 too,
+  [Isaiah 10:15](review.html#ISA-10-15), [55:5](review.html#ISA-55-5-EDITION) and
+  [59:19](review.html#ISA-59-19-MAQAF), and
+  [Psalm 119:138](review.html#PS-119-138).
+- #425: [Leviticus 3:17](review.html#LEV-3-17-METEG-LABEL).
+- #427: [Psalm 27:13](review.html#ALEPPO-SPECIAL-PS27), which is in #430 too.
+- #46: [the list of legarmeh before revia](review.html#LEGARMEH-LIST-SCOPE), whose four
+  verses are in #413 too.
+- Nine issues of 2026-12-29, one for each question that no open issue asked:
+  [Deuteronomy 5:13](review.html#STRAND-SCOPE) in #439,
+  [2 Samuel 6:5](review.html#ALL-HATAF-SAM-6-5) in #440,
+  [2 Samuel 16:23](review.html#IMPLICIT-MS-SAM-16-23) in #441,
+  [Ezekiel 17:17](review.html#HATAF-EZEKIEL-SOURCE) in #442,
+  [Amos 8:13](review.html#AMOS-MISSING-PAGES) in #443,
+  [the doc-note at Psalm 17:14](review.html#PS-17-14-MAQAF) in #444,
+  [Psalm 18:2](review.html#PS-18-2-ATTRIBUTION) in #445,
+  [Psalm 18:7](review.html#L-CANDIDATE-PS-18-7) in #446 and
+  [Ecclesiastes 1:17](review.html#SPELLING-SOURCE-ECCLESIASTES) in #447.
+
+On twenty-two pages Claude proposes a change, and shows its words. On three the
+evidence leaves the question open: 2 Samuel 6:5, Isaiah 55:5 and Psalm 18:7.
+
+Five of the twenty-eight cases are no contradiction: the two passages agree, or one of
+them is only silent. Nothing needs to change, and these cases have a section of their
+own here, “No contradiction”. This is Claude’s finding, not a decision of Ben’s. The
+images are in MAM-private.
+
+- [Exodus 7:13](review.html#EXOD-7-13-SCOPE). The doc-note’s opening, which names the
+  Leningrad Codex, is about a heavy meteg, under the vav. For the light meteg, under the
+  yod, the doc-note names four other manuscripts. The photograph of page F035A shows no
+  meteg in the atom, and by Yeivin one was erased there (*The Aleppo Codex of the Bible*,
+  page 99).
+- [2 Kings 18:27](review.html#IMPLICIT-MS-KINGS-18-27). The photograph of page 100r of
+  the Aleppo Codex has every mark that chapter 5 gives the ketiv and the qere.
+- [Isaiah 44:14](review.html#ALEPPO-SPECIAL-ISA44). The Masorah note on the small nun
+  stands in the side margin of page 121v of the Aleppo Codex, so it is Masorah Parva.
+- [Jeremiah 31:27](review.html#SPELLING-SOURCE-JEREMIAH). The Masorah note on the
+  spelling stands beside Jeremiah 18:9, in the side margin of page 141r of the Aleppo
+  Codex. It is Masorah Parva, and Breuer calls it that (*The Biblical Text in the
+  Jerusalem Crown Edition*, pages 176 and 183).
+- [Daniel 5:16](review.html#SPELLING-SOURCE-DANIEL-CHAIN). The photograph of page F442A
+  of the Leningrad Codex has the ketiv and the qere that chapter 4 gives it.
+
+The entry above says that fourteen of the twenty-eight are in no open issue. Thirteen
+were in none. The fourteenth, the list of legarmeh before revia, was the subject of #46.
+
+What is still open after this entry:
+
+1. The twenty-five questions, each in its issue. Five of the pages also have a related
+   question at the end: Genesis 2:10, on two other examples in the same footnote; Psalm
+   18:7, on what the doc-note says of Mikra’ot Gedolot Haketer; Psalm 27:13, on what it
+   says of the printed tradition; Ecclesiastes 1:17, on an exclamation mark that the
+   doc-note at Daniel 5:7 seems to lack; and the list of legarmeh, on nine places that it
+   does not have.
+2. A comment on each of the older issues that links its pages. The issues of 2026-12-29
+   link theirs. The links work once the site has been deployed.
+3. Items 1 and 3 of the entry above: Avi’s answers in #397 and #411, and Numbers 10:8
+   and Deuteronomy 1:33, which wait for a refresh.
