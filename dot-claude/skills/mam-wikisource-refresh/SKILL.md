@@ -142,6 +142,18 @@ in a commit of its own that quotes him, never on an agent's reading of Wikisourc
 refresh's change came from such a contributor's report, as 2 Samuel 4:6 did on 2026-11-19,
 say so to Ben with the report's link, and record nothing until he answers.
 
+## Check that the bot's corrections are still there
+
+A refresh's diff cannot show a correction of the bot's that a later save undid before the refresh:
+the page then has the mirror's old text again. So once the source change is committed, compare the
+mirror with each edit file in `in/mam-ws-bot-edits/` whose run came after the last refresh, as
+`py/ws/ws_bot_edit_history.md` dates it. Each `new` should be there, and no `old`. Name every
+undone correction to Ben, and make it again only on his word.
+
+On 2026-12-28 the next save of Leviticus 26 undid the bot's correction at 26:35, most likely
+because it was made on top of an older version of the page. The mirror did not have the correction
+yet, so no refresh's diff would have shown the loss.
+
 ## Complete the dependent refresh
 
 When chapter data or chapter metadata changed, read and follow
