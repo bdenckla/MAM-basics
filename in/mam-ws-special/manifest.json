@@ -294,10 +294,10 @@
       "resolved_title": "שמואל ב כב/טעמים",
       "page_id": 237083,
       "requested_title": "שמואל ב כב/טעמים",
-      "revision_id": 3101080,
-      "revision_timestamp": "2026-11-02T14:56:34Z",
-      "byte_size": 17589,
-      "sha256": "439b31daf58f62331ba62e6285e8841132dde7885a926f2bbb928d16c4799ca4"
+      "revision_id": 3111192,
+      "revision_timestamp": "2026-12-28T19:03:56Z",
+      "byte_size": 17587,
+      "sha256": "7b4b143b3e5e05a4a0fa5410669c26228815ee1cc8874ff0cf90ceaa677ebcd4"
     },
     "ecclesiastes-3": {
       "resolved_title": "קהלת ג/טעמים",
@@ -312,10 +312,10 @@
       "resolved_title": "אסתר ט/טעמים",
       "page_id": 239276,
       "requested_title": "אסתר ט/טעמים",
-      "revision_id": 3008248,
-      "revision_timestamp": "2026-04-28T05:26:23Z",
-      "byte_size": 26581,
-      "sha256": "8e931f8381d62b9fcd7edad4be11abe3b5c65d40b333dc820f69bb2bafd0a9a3"
+      "revision_id": 3111653,
+      "revision_timestamp": "2026-12-30T15:05:59Z",
+      "byte_size": 26598,
+      "sha256": "6c6466ffd66f0387cd973cd0fc223304dc977db0fd8e9152d5951fe81c324389"
     },
     "1-chronicles-16": {
       "resolved_title": "דברי הימים א טז/טעמים",
