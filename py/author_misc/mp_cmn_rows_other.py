@@ -117,6 +117,16 @@ OTHER_ROWS = [
         " The only color is אפור, gray.",
     ],
     [
+        author.unpointed("מ:כינוי בציטוט"),
+        "The sigil of a manuscript or of a printed edition inside a quotation from a scholar’s book,"
+        " within the notes argument (param 2) of נוסח. Param 1 is the sigil.",
+    ],
+    [
+        author.unpointed("מ:אות לתשומת לב"),
+        "A letter that the note draws attention to, within the notes argument (param 2) of נוסח."
+        " Param 1 is the letter, with its points if it is pointed.",
+    ],
+    [
         author.unpointed("ש"),
         "Doc-part separator within the notes argument (param 2) of נוסח.",
     ],
@@ -128,6 +138,14 @@ MODAG_ONLY_IN_DOCNOTE_PARAM2 = (
 
 FONT_COLOR_ONLY_IN_DOCNOTE_PARAM2 = (
     "Template צבע גופן appears only within the notes argument (param 2) of נוסח."
+)
+
+QUOTED_SIGIL_ONLY_IN_DOCNOTE_PARAM2 = (
+    "Template מ:כינוי בציטוט appears only within the notes argument (param 2) of נוסח."
+)
+
+ATTENTION_LETTER_ONLY_IN_DOCNOTE_PARAM2 = (
+    "Template מ:אות לתשומת לב appears only within the notes argument (param 2) of נוסח."
 )
 
 SH_ONLY_IN_DOCNOTE_PARAM2 = (
@@ -174,6 +192,8 @@ CLAIM_DEFS = (
                 "נוסח",
                 "מודגש",
                 "צבע גופן",
+                "מ:כינוי בציטוט",
+                "מ:אות לתשומת לב",
                 "ש",
                 # Called in the books' good endings.
                 "מ:סיום בטוב",
@@ -213,6 +233,28 @@ CLAIM_DEFS = (
         },
     ),
     _claim_def(
+        "mp.plus.templates.quoted-sigil.only-in-docnote-param2",
+        QUOTED_SIGIL_ONLY_IN_DOCNOTE_PARAM2,
+        kind="struct",
+        subject="mp:plus",
+        data={
+            "template": "מ:כינוי בציטוט",
+            "parent_template": "נוסח",
+            "parent_param": "2",
+        },
+    ),
+    _claim_def(
+        "mp.plus.templates.attention-letter.only-in-docnote-param2",
+        ATTENTION_LETTER_ONLY_IN_DOCNOTE_PARAM2,
+        kind="struct",
+        subject="mp:plus",
+        data={
+            "template": "מ:אות לתשומת לב",
+            "parent_template": "נוסח",
+            "parent_param": "2",
+        },
+    ),
+    _claim_def(
         "mp.plus.templates.sh.only-in-docnote-param2",
         SH_ONLY_IN_DOCNOTE_PARAM2,
         kind="struct",
@@ -240,6 +282,8 @@ OTHER_ROW_TEMPLATE_NAMES = (
     "נוסח",
     "מודגש",
     "צבע גופן",
+    "מ:כינוי בציטוט",
+    "מ:אות לתשומת לב",
     "ש",
 )
 
@@ -320,6 +364,8 @@ def other_rows_shared_core(*, docnote_doc=_DOCNOTE_DOC):
         OTHER_ROW_BY_TEMPLATE["ש"],
         OTHER_ROW_BY_TEMPLATE["מודגש"],
         OTHER_ROW_BY_TEMPLATE["צבע גופן"],
+        OTHER_ROW_BY_TEMPLATE["מ:כינוי בציטוט"],
+        OTHER_ROW_BY_TEMPLATE["מ:אות לתשומת לב"],
         *_docnote_note_links_rows(),
     ]
 
