@@ -95,6 +95,31 @@ The sources list gives the color photograph and 1976 facsimile for each page.
 The [Job line-break data](doc/aleppo-line-breaks.md#job-page-table) already covers all
 24 pages that contain Job, in the flat-stream format described there.
 
+## Two leaves are in each other's place in the scan of the 1976 facsimile
+
+The scan of the facsimile edition of 1976 at Wikimedia Commons,
+[`2_File-Aleppo-fascimile_FULL.pdf`](https://commons.wikimedia.org/wiki/File:2_File-Aleppo-fascimile_FULL.pdf),
+has leaves 184 and 189 in each other's place. The number that the facsimile has at the foot of each page
+shows it:
+
+| Page of the PDF | Printed number | Page ID | What the page has | Where it belongs |
+| ---: | ---: | --- | --- | ---: |
+| 371 | 377 | 189r | Ezekiel 46:24–47:22 | 381 |
+| 372 | 378 | 189v | Ezekiel 47:22–48:20 | 382 |
+| 381 | 367 | 184r | Ezekiel 39:15–40:7 | 371 |
+| 382 | 368 | 184v | Ezekiel 40:8–40:33 | 372 |
+
+A Claude session looked at the printed numbers of all 592 pages on 2026-12-30, and the others are in order. The
+mistake is older than the file at Commons, since other copies of the same scan have it too:
+
+1. [the copy at the Internet Archive](https://archive.org/details/Aleppo_Codex_fascimile_edition);
+2. [`Aleppo-fascimile2b-Neviim-Aharonim.pdf`](https://commons.wikimedia.org/wiki/File:Aleppo-fascimile2b-Neviim-Aharonim.pdf)
+   at Commons, the part from Isaiah to the Twelve. There, pages 159 and 160 should trade places with pages 169 and
+   170. Only these four pages and the four next to them were looked at.
+
+Ben decided on 2026-12-30 to put a corrected copy in place of the first file (decision 92-7 of that session). Once the
+file's history at Commons has a second version, the table is out of date.
+
 ## Conventions
 
 - A page ID is `{leaf_number}{r|v}`: for example, `270r` is leaf 270 recto.

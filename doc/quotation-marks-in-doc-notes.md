@@ -28,7 +28,8 @@ https://claude.ai/artifact/VNb97PnJZxL1ZzuNE2NrU2. What the angle brackets enclo
    from twelve curly ones that look like accidents.
 5. **Ben chose to keep both marks,** on 2026-12-29, and to correct the pairs that break the pattern (his
    decision 92-1). #433, #434, #435 and #436 list the corrections, and he ticks there the ones that are right.
-   When this was written, none of them had been made on Wikisource.
+   When this was written, none of them had been made on Wikisource. The curly quotes at Numbers 31:16, item 19 of
+   #433, were corrected on 2026-12-30.
 
 ## What each mark encloses
 
@@ -167,7 +168,8 @@ These 20 were found on the way, and #433 lists them. A pair counts once, and so 
 
 1. **Curly quotes in the doc-notes, 11:** the pair around על at Numbers 31:16, and ten that stand for gershayim
    in abbreviations, at Leviticus 24:10 and 27:33, Numbers 27:5, Deuteronomy 10:1 and 16:3 (two) and
-   1 Chronicles 5:41, 8:6 and 17:20 (two).
+   1 Chronicles 5:41, 8:6 and 17:20 (two). The pair was also the wrong way round for Hebrew, as Ben noted: each
+   mark curled away from על. His bot made it straight on 2026-12-30.
 2. **Curly quotes in chapter 3 of the Introduction, two:** they stand for gershayim in the names of two letters,
    שי”ן at Leviticus 24:10 and וי”ו at Deuteronomy 10:1.
 3. **Low and high curly quotes, „ and ”, three pairs:** they are in passages of the Introduction on the frozen
@@ -197,6 +199,27 @@ Four slips of other sorts came up as well, and no issue listed them as something
 Ben's bot corrected all four on Wikisource on 2026-12-29, together with four that another session had found, by his
 decision 92-3: “Regarding 92-3, just fix all 8 now.” The bot's edit history, `py/ws/ws_bot_edit_history.md`, has them
 under that date. The copy of the doc-notes of 2026-12-21 still has the two of the doc-notes.
+
+Two more slips are in what a doc-note says that a source has. Ben's bot corrected both on Wikisource on
+2026-12-30, by his decision 92-5, together with the curly quotes at Numbers 31:16:
+
+1. **A merkha too many, at Genesis 49:30.** The second doc-part says that in the printed tradition and in Koren the
+   word אשר is joined by maqaf, and פני has a merkha. The phrase that it quotes from them had the maqaf, but it had a
+   merkha at אשר as well. Koren has only the maqaf, on page 78 of its Torah. No other printed edition was looked at,
+   but the merkha can hardly be right in any of them:
+   - The doc-part gives each word one mark, for the printed tradition and Koren alike.
+   - None of the 234,676 chanted words in MAM's prose verses has two merkha accents. Were אשר a chanted word of its
+     own, the tipeḥa of ממרא would have two merkha accents as its servants, and no tipeḥa in MAM's prose verses has
+     that.
+   - MAM's own phrase has a merkha at אשר. The quotation was probably made from a copy of it, with that merkha left
+     behind.
+2. **A yod too many, at Ezekiel 40:24.** The second doc-note gives the last ketiv/qere word as the Aleppo Codex has
+   it. It had a yod before the last letter, as the qere has. The codex has none there, on page 184 verso.
+   near-Aleppo followed the doc-note, and lost the yod on the same day.
+
+The poetic verses differ, as Ben supposed. There, 18 of MAM's chanted words have two merkha accents. In 13 of them the
+first is a secondary merkha, which Breuer describes in *The Cantillation of Scripture*, ch. 9 §§23–25. In the other
+five, the second is the lower half of an oleh veyored.
 
 ## Earlier issues, and Ben's words
 

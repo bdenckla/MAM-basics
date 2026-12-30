@@ -70,13 +70,11 @@
     "oleh on a letter without the yored, unchanged (unselected parameter)": 0,
     "oleh on the yored's letter: removal agreeing with the codex form its note quotes": 13,
     "ketiv/qere apparatus: template replaced by the codex form its note quotes": 13,
-    "ketiv/qere apparatus: template replaced by its pointed ketiv": 4,
-    "ketiv/qere apparatus: template replaced by its pointed qere, the spelling its note's prose gives the codex": 1,
+    "ketiv/qere apparatus: template replaced by its pointed ketiv": 5,
     "ketiv/qere apparatus: template replaced by MAM's ketiv pointed by the transplant": 2,
     "ketiv/qere apparatus: template kept where the codex form is doubt-marked": 1,
     "ketiv/qere apparatus: transplant agreeing with the codex form a note quotes": 12,
-    "ketiv/qere apparatus: transplant agreeing with MAM's pointed ketiv": 4,
-    "ketiv/qere apparatus: pointed qere equal to the form its note's prose gives the codex, less the form's masorah circles": 1,
+    "ketiv/qere apparatus: transplant agreeing with MAM's pointed ketiv": 5,
     "hataf on a non-guttural: sheva and varika replaced by a hataf patah": 619,
     "hataf on a non-guttural: sheva and varika replaced by a hataf qamats": 50,
     "hataf on a non-guttural: varika replaced by a hiriq, the sheva kept": 5,
@@ -186,11 +184,9 @@
     "ketiv/qere apparatus: template replaced by its pointed ketiv": [
       ["B1-Joshua", "3", "4"],
       ["C3-Ezekiel", "40", "24"],
+      ["C3-Ezekiel", "40", "24"],
       ["C3-Ezekiel", "40", "25"],
       ["C3-Ezekiel", "40", "26"]
-    ],
-    "ketiv/qere apparatus: template replaced by its pointed qere, the spelling its note's prose gives the codex": [
-      ["C3-Ezekiel", "40", "24"]
     ],
     "ketiv/qere apparatus: template replaced by MAM's ketiv pointed by the transplant": [
       ["C1-Isaiah", "26", "20"],

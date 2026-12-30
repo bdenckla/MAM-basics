@@ -1,0 +1,30 @@
+{
+  "summary": "Correct small slips in the doc-notes on Gen 49:30, Num 31:16 and Ezek 40:24, one in each",
+  "edit-kind": "explicit-replacement",
+  "edits": {
+    "Genesis": [
+      {
+        "ch": "מט",
+        "old": "דפוסים וקורן=<אֲשֶׁ֥ר־",
+        "new": "דפוסים וקורן=<אֲשֶׁר־",
+        "comment": "Genesis 49:30: doc-part 2 of the doc-note: the printed tradition and Koren have a maqaf and no merkha at the first word"
+      }
+    ],
+    "Numbers": [
+      {
+        "ch": "לא",
+        "old": "(“על” מוקפת ו\"דבר\" בטעם מונח",
+        "new": "(\"על\" מוקפת ו\"דבר\" בטעם מונח",
+        "comment": "Numbers 31:16: doc-part 2 of the doc-note: straight double quotes, not curly ones"
+      }
+    ],
+    "Ezekiel": [
+      {
+        "ch": "מ",
+        "old": "(וְאֵ֣֯ילַמָּ֔יו֯)",
+        "new": "(וְאֵ֣֯ילַמָּ֔ו֯)",
+        "comment": "Ezekiel 40:24: the doc-note on the last word: the codex has no yod before the last letter"
+      }
+    ]
+  }
+}

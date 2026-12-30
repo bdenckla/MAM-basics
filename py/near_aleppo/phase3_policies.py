@@ -46,8 +46,7 @@ quotation of the codex is independent of the list or the criterion a policy
 follows, so the removals of the revia mugrash and of the oleh on the yored's letter
 are checked against the notes whose targets hold them, and the ketiv/qere
 apparatus's transplant is checked against the codex forms its notes quote and
-against MAM's pointed ketiv, and the pointed qere it takes at one site against the
-form the note there gives the codex in prose. The hataf on a non-guttural reads
+against MAM's pointed ketiv. The hataf on a non-guttural reads
 each vowel from the note whose target holds the varika, asserts that MAM-basics'
 inference gives the same vowel, and checks each restored letter against a form the
 note quotes. Each stress helper in a note's target, stripped or kept, is checked
@@ -80,7 +79,6 @@ HATAF_SEGOL = "\N{HEBREW POINT HATAF SEGOL}"
 HIRIQ = "\N{HEBREW POINT HIRIQ}"
 HOLAM = "\N{HEBREW POINT HOLAM}"
 MAQAF = "\N{HEBREW PUNCTUATION MAQAF}"
-MASORA_CIRCLE = "\N{HEBREW MARK MASORA CIRCLE}"
 OLE = "\N{HEBREW ACCENT OLE}"
 PASEQ = "\N{HEBREW PUNCTUATION PASEQ}"
 PASHTA = "\N{HEBREW ACCENT PASHTA}"
@@ -242,32 +240,30 @@ _KQ_QAMATS_QATAN_REMOVED_VERSES = (
 # note's א clause gives the codex the qere's letters and denies an explicit qere
 # note.
 _KQ_FORM_WITH_QERE_LETTERS_VERSES = (("C3-Ezekiel", "24", "2"),)
-# At these four the template is a מ:קו״כ-אם-2, whose parameter 1 is already the
-# pointed ketiv. The note quotes no codex form, so parameter 1 replaces the template.
+# At these five sites the template is a מ:קו״כ-אם-2, whose parameter 1 is already the
+# pointed ketiv. No clause headed by the codex's siglum quotes its form, so parameter 1
+# replaces the template.
 # At Ezekiel 40:24's first site, 40:25 and 40:26 the note denies a qere note in prose.
-# At Ezekiel 40:24 the template is identified by the parameter-2 ketiv given here;
-# the other site belongs to _KQ_POINTED_QERE_VERSES. Ezekiel 40:26's second note
-# says the codex has a masorah circle but no qere note, which the policy treats as
-# a denial; the verse's other מ:קו״כ-אם-2 stands in no note and remains.
-# At Joshua 3:4 the note quotes מ"ק-א=ב', glossed as twice in this form with
-# different spellings, one of the four named masorah-note policy choices.
+# Ezekiel 40:26's second note says the codex has a masorah circle but no qere note,
+# which the policy treats as a denial; the verse's other מ:קו״כ-אם-2 stands in no note
+# and remains.
+# The other two sites are among the four named masorah-note policy choices. At
+# Joshua 3:4 the note quotes מ"ק-א=ב', glossed as twice in this form with different
+# spellings, and at Ezekiel 40:24's second site מ"ק-א=<ד' מל>, four times written
+# plene, on a word with two masorah circles.
+# At Ezekiel 40:24 each site's template is identified by the parameter-2 ketiv given
+# here. The second site's note gives the codex's word in parentheses. By a slip, that
+# word had a yod before its final vav, as the qere has, until Ben's bot corrected the
+# note on 2026-12-30, and near-Aleppo had the yod too. The codex has no such yod, on
+# page 184 verso.
 _KQ_POINTED_KETIV_FAMILY = "מ:קו״כ-אם-2"
 _KQ_POINTED_KETIV_VERSES = (
     (("B1-Joshua", "3", "4"), None),
     (("C3-Ezekiel", "40", "24"), "אילו"),
+    (("C3-Ezekiel", "40", "24"), "ואילמו"),
     (("C3-Ezekiel", "40", "25"), None),
     (("C3-Ezekiel", "40", "26"), None),
 )
-# At Ezekiel 40:24's second site the template is a מ:קו״כ-אם-2 too. The note records
-# an explicit qere note in the Leningrad Codex, and attributes two masorah circles
-# and the spelling with a yod before the final vav to the Aleppo Codex. It quotes
-# מ"ק-א=<ד' מל>, four times written plene. Parameter 3, MAM's pointed qere, replaces
-# the template and must equal that parenthesized form less its two HEBREW MARK
-# MASORA CIRCLE, since masorah circles are excluded from the dataset.
-# This named policy follows the spelling MAM's prose attributes to the codex;
-# parameter 1 lacks that yod and is an alternative the policy does not take.
-_KQ_POINTED_QERE_FAMILY = "מ:קו״כ-אם-2"
-_KQ_POINTED_QERE_VERSES = ((("C3-Ezekiel", "40", "24"), "ואילמו"),)
 # At these two MAM's ketiv, pointed by the transplant, replaces the template, by
 # family. At Isaiah 26:20 the מ:כו״ק מיוחד's agreeing clause,
 # '=א-כתיב אבל כדרכו אין הערת "קרי"', says the codex has MAM's ketiv and no qere
@@ -299,8 +295,6 @@ _KQ_KEPT_FAMILY = "קו״כ"
 _KQ_KEPT_VERSES = (("C2-Jeremiah", "33", "26"),)
 # The sigla heading a clause that quotes the codex's text of the atom.
 _KQ_CODEX_HEADS = frozenset({"א", "א-כתיב"})
-# A run in parentheses in a note's clause, where _prose_form looks for a form.
-_PARENTHESIZED = re.compile(r"\(([^()]*)\)")
 
 # The maqaf policy follows chapter 2 of MAM's introduction, section
 # "עקביות במקפים". The table names 13 codex-citing differing clauses to apply:
@@ -578,10 +572,6 @@ _KQ_FORM_FROM_NOTE = (
     "ketiv/qere apparatus: template replaced by the codex form its note quotes"
 )
 _KQ_POINTED_KETIV = "ketiv/qere apparatus: template replaced by its pointed ketiv"
-_KQ_POINTED_QERE = (
-    "ketiv/qere apparatus: template replaced by its pointed qere, the spelling its "
-    "note's prose gives the codex"
-)
 _KQ_TRANSPLANT = (
     "ketiv/qere apparatus: template replaced by MAM's ketiv pointed by the transplant"
 )
@@ -591,10 +581,6 @@ _KQ_AGREES_WITH_FORM = (
 )
 _KQ_AGREES_WITH_POINTED_KETIV = (
     "ketiv/qere apparatus: transplant agreeing with MAM's pointed ketiv"
-)
-_KQ_POINTED_QERE_AS_QUOTED = (
-    "ketiv/qere apparatus: pointed qere equal to the form its note's prose gives the "
-    "codex, less the form's masorah circles"
 )
 _HATAF_PATAH_RESTORED = (
     "hataf on a non-guttural: sheva and varika replaced by a hataf patah"
@@ -697,10 +683,6 @@ _KQ_SITES = _sites_by_verse(
     + [
         (verse, _KQ_POINTED_KETIV, _KQ_POINTED_KETIV_FAMILY, ketiv)
         for verse, ketiv in _KQ_POINTED_KETIV_VERSES
-    ]
-    + [
-        (verse, _KQ_POINTED_QERE, _KQ_POINTED_QERE_FAMILY, ketiv)
-        for verse, ketiv in _KQ_POINTED_QERE_VERSES
     ]
     + [(verse, _KQ_TRANSPLANT, family, None) for verse, family in _KQ_TRANSPLANT_VERSES]
     + [(verse, _KQ_KEPT, _KQ_KEPT_FAMILY, None) for verse in _KQ_KEPT_VERSES]
@@ -1198,10 +1180,6 @@ class Policies:
           HEBREW POINT QAMATS QATAN is changed to HEBREW POINT QAMATS in both;
         - pointed ketiv: no clause headed א or א-כתיב. Parameter 1 replaces the
           template, and must equal the transplant of parameter 3 onto parameter 2;
-        - pointed qere: no clause headed א or א-כתיב, and one form in parentheses
-          in the note's prose, as _prose_form reads it, with two HEBREW MARK MASORA
-          CIRCLE. Parameter 3 replaces the template, and must equal that form less
-          its circles;
         - transplant: no clause headed א or א-כתיב, and at a verse of
           _KQ_TRANSPLANT_KETIV_AGREEING_VERSES an agreeing clause whose first
           siglum is א-כתיב. The transplant of the qere onto the ketiv replaces the
@@ -1265,23 +1243,6 @@ class Policies:
                     "differs from the pointed ketiv"
                 )
             self.counts[_KQ_AGREES_WITH_POINTED_KETIV] += 1
-        elif disposition == _KQ_POINTED_QERE:
-            if headed:
-                raise AssertionError(
-                    f"{verse}: a note quoting the codex's form at a {family} whose "
-                    "pointed qere is to replace it"
-                )
-            replacement = params["3"]
-            form = _prose_form(body, verse)
-            if (
-                form.count(MASORA_CIRCLE) != 2
-                or form.replace(MASORA_CIRCLE, "") != replacement
-            ):
-                raise AssertionError(
-                    f"{verse}: the form the note gives the codex in prose is not the "
-                    "pointed qere with two HEBREW MARK MASORA CIRCLE"
-                )
-            self.counts[_KQ_POINTED_QERE_AS_QUOTED] += 1
         elif disposition == _KQ_TRANSPLANT:
             agreeing = [sigla[0] for head, sigla, _ in clauses if not head]
             if headed or (
@@ -2100,23 +2061,6 @@ def _note_form_less_target(elements, index, headed, verse):
             f"{verse}: the note's codex form has letters other than those expected"
         )
     return remainder
-
-
-def _prose_form(body, verse):
-    """The one form a note body gives in prose: the one run in parentheses, among
-    its clauses as _clauses reads them, that holds a mark. Any other number raises.
-    """
-    forms = [
-        run
-        for clause in _clauses(body, verse)
-        for run in _PARENTHESIZED.findall(clause)
-        if any(char in _MARKS for char in run)
-    ]
-    if len(forms) != 1:
-        raise AssertionError(
-            f"{verse}: {len(forms)} forms in parentheses in the note's prose, not 1"
-        )
-    return forms[0]
 
 
 def _hataf_forms(body, verse):

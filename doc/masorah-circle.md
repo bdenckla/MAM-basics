@@ -6,7 +6,7 @@ manual calls it the masora circle. This document records what the SBL Hebrew Fon
 Unicode's texts and Taamey D say about where the circle is stored in text, where a font draws it
 and how a line breaks around it. Ben asked on 2026-11-27 that this research be kept in Git, so
 that it need not be redone from the manual. The manual and Unicode were read, and the renderings
-below measured, on 2026-11-27.
+below measured, on 2026-11-27. The trial of a circle between two letters is of 2026-12-30.
 
 ## In brief
 
@@ -28,6 +28,9 @@ below measured, on 2026-11-27.
    SBL Hebrew centres a circle over a maqaf and over a word space, which it widens for the
    circle. Taamey D draws a circle stored after a maqaf or a space at that character's left
    edge.
+5. **Taamey D could draw a circle between two letters,** with one more glyph and one more
+   substitution, as a trial showed. Ben chose to settle this together with the other cases of
+   #326.
 
 ## Sources
 
@@ -167,6 +170,30 @@ Windows applications such as Word, was tested.
 
 A circle over a maqaf or a word space would be centred in Taamey D, as in SBL Hebrew, only if
 the font gave the maqaf and the space anchors for the circle; it gives them none today.
+
+### A trial of the circle between two letters, 2026-12-30
+
+Ben asked on 2026-12-29 whether Taamey D can draw a circle between two letters. He asked because of
+Ezekiel 40:24. MAM's second doc-note there gives the last ketiv/qere word as the Aleppo Codex has it,
+with two Masorah circles, and he takes the second one to mark the place of the yod that the qere has
+between the last two letters, a mem and a vav. MAM encodes that circle after the vav. In the codex,
+on page 184 verso, it stands above the right edge of the vav.
+
+Taamey D 1.24 cannot do it. Encoded as in the manual, the circle is drawn above the mem, on its
+zaqef qatan, both by HarfBuzz 15.0.0 and in Edge 159. A trial copy of the font can, with two additions:
+
+1. a second glyph of the circle, a copy of `masoracircle` that is in no mark class, so that nothing
+   attaches it to a letter;
+2. a ligature substitution in a lookup of its own, the last one of the feature `ccmp`, which puts
+   that glyph in place of a ZWNJ and the circle after it.
+
+HarfBuzz and Edge then draw the circle between the two letters. Safari and Word were not tried. The
+trial changed nothing else, and no part of it is in the font's sources.
+
+By his decision 92-8, of 2026-12-30, the font does not change for this now: #326 has the case too, so
+that one change to the font can settle all of them. Until then, the circle at Ezekiel 40:24 stays
+encoded after the vav. MAM's documentation notes have ten circles, at Leviticus 25:20, 2 Samuel 5:2
+and 21:12, Jeremiah 50:29, and Ezekiel 40:24 and 40:26, and none of them is encoded after a ZWNJ.
 
 ## The encodings side by side
 
