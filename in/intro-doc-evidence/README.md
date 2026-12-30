@@ -30,6 +30,8 @@ Ben asked for it to be deleted.
   retyped. The heading of a passage from a doc-note links MAM with doc, by Ben's decision of 2026-12-29 on every such
   link. So the file has the doc-note's verse, under `doc_note`, and the generator finds the page that shows the
   doc-note: long ones are on a second page. A passage from the Introduction has its `address` in the site's edition.
+  One passage is from neither: the *Masora Thesaurus*'s entry on the page on Ecclesiastes 1:17, which Ben copied from
+  Accordance on 2026-12-30.
 - `printed-passages.json` has the Hebrew text and the English translation of each passage of a printed book, or of a
   margin, that an image shows, with the characters that each kind of passage may hold. The generator fails on any other
   character. In a text, `{^11}` is a raised number.
@@ -78,18 +80,23 @@ are no part of the change that its page proposes.
 
 ## How the evidence was made and checked
 
-Claude Opus 5.6 sessions gathered it on 2026-12-28 and wrote the pages on 2026-12-29.
+Claude Opus 5.6 sessions gathered it on 2026-12-28 and wrote the pages on 2026-12-29. The page on Ecclesiastes 1:17 was
+revised on 2026-12-30, after Ben's questions about it. He asked, among other things, for the photograph without its color,
+for the entries of Breuer's *The Biblical Text in the Jerusalem Crown Edition* at all five places of the noun, and for
+other places where a vav was joined to the tav after it.
 
 - **Printed books.** One agent transcribed and translated the passages. A second agent transcribed the same images without
   seeing the first text. Every difference between the two was settled on enlarged images. Ten images have no
   transcription, and no second agent saw them: eight are in English, and two show Psalm 17:14 in printed Bibles.
-- **Photographs of manuscripts.** Agents that did not know the questions described what 63 of the 65 photographs show.
+- **Photographs of manuscripts.** Agents that did not know the questions described what 69 of the 71 photographs show.
   They noticed all of the seven images planted among them with a wrong label, and three false statements about what an
   image shows. The other two photographs, each of a note in a margin, were transcribed twice. A page says what is seen
-  in a photograph as Claude's judgment.
+  in a photograph as Claude's judgment. Six of the 71 came in on 2026-12-30, with nothing planted among them.
 - **Photographs that the pages do not show.** At Isaiah 59:19, Psalm 18:2 and Leviticus 3:17 the pages say in words
   what four more manuscripts have, since those photographs are not public. Claude looked at them on the evening of
   2026-12-29, and one of those agents described them too. MAM-private has a record of them.
+- **What the page on Ecclesiastes 1:17 says of BHQ and the *Masora Thesaurus*** comes from Ben, who looked them up in
+  Accordance. Claude has seen neither.
 - **What the pages say of WLC and UXLC** comes from the data files in `in/wlc412/` to `in/wlc422/` and `in/UXLC-39/`, and
   from UXLC's change records in `in/UXLC-misc/all_changes.json`.
 - **The pages' statements** were checked against the sources by agents that had not written them, once in a first draft and

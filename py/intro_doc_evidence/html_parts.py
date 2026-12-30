@@ -29,7 +29,11 @@ TITLES = (
     "New Evidence for the Pentateuch Text in the Aleppo Codex",
     "A Treatise on the Accentuation of the Twenty-One So-Called Prose Books of the Old Testament",
     "Biblia Hebraica Leningradensia",
+    "The Leningrad Codex: A Facsimile Edition",
+    "Biblia Hebraica Stuttgartensia",
+    "Biblia Hebraica Quinta",
     "Biblia Hebraica",
+    "Masora Thesaurus",
 )
 _MARKS = (
     "\N{HEBREW ACCENT ETNAHTA}-\N{HEBREW POINT METEG}\N{HEBREW POINT RAFE}\N{HEBREW POINT SHIN DOT}"
@@ -66,9 +70,16 @@ def isolated(text):
     return _RUN.sub(run, html.escape(text, quote=False))
 
 
+def _cite(title):
+    """A title in italics.  The lints of our prose leave alone one that spells "Masorah" without its last letter."""
+    if title[0] == "Masora Thesaurus":
+        return f'<cite data-hebrew-plural-ok="the title that the work gives itself">{title[0]}</cite>'
+    return f"<cite>{title[0]}</cite>"
+
+
 def rich(text):
     """A string of the page modules, or a caption, as HTML."""
-    text = re.sub("|".join(map(re.escape, TITLES)), r"<cite>\g<0></cite>", text)
+    text = re.sub("|".join(map(re.escape, TITLES)), _cite, text)
     for short, book in (("@ITM@", cited.itm()), ("@CoS@", cited.cos())):
         text = text.replace(short, el_to_str_no_wbr(book))
     return re.sub(r"\[\[([^\]]+)\]\]", r"<bdi>\1</bdi>", text)
@@ -213,6 +224,8 @@ def numbered(*items):
 
 
 def _raised(markup):
+    """Raised numbers and letters.  A Latin letter is isolated, or it would turn the Hebrew between two of them."""
+    markup = re.sub(r"\{\^([a-z]+)\}", r"<sup><bdi>\1</bdi></sup>", markup)
     return re.sub(r"\{\^([^}]+)\}", r"<sup>\1</sup>", markup)
 
 

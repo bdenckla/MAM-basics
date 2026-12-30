@@ -377,7 +377,7 @@ PAGES = (
                 " codex",
                 "mam",
             ),
-            ("The ḥataf that both passages speak of", "xataf"),
+            ("The ḥataf that chapter 5 and the doc-note speak of", "xataf"),
         ),
         answer=(
             "The doc-note is right. In the photographs the Aleppo Codex has a ḥataf pataḥ, and the Leningrad Codex a plain"

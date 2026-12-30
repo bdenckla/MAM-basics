@@ -1371,6 +1371,22 @@
     "chapter-4-footnote-9": [
      "נוסח <abbr class=\"explained\" title=\"כתב־יד לנינגרד\">כתי״ל</abbr> לתיבה הובא ברשימות ברויאר כזהה לרוב כתבי־היד, כנראה בטעות. וראו בתיעוד הנוסח על תיבה זו.",
      "The spelling of <abbr class=\"explained\" title=\"Leningrad Codex\"><bdi>כתי״ל</bdi></abbr> for this word is given in Breuer’s lists as the same as that of most of the manuscripts, apparently by mistake. See the documentation of the text on this word."
+    ],
+    "doc-note-exodus-36v21": [
+     "ל?!=<bdi lang=\"hbo\">אַמּ֖וֹת</bdi> (כתיב מלא וי״ו?); נראה שהכתיב המקורי היה מלא, והמסרן ניסה לתקן לכתיב חסר לפי הערת המסורה על ידי חיבור של האות וי״ו לאות תי״ו למעלה, אך לא סיים למחוק את הרגל הימנית המקורית של התי״ו (שעכשיו נראית כמו רגל אמצעית).",
+     "<abbr class=\"explained\" title=\"Leningrad Codex\"><bdi>ל</bdi></abbr><abbr class=\"explained\" title=\"a sign of doubt: this is not certain\">?</abbr><abbr class=\"explained\" title=\"a sign of surprise: this is unexpected\">!</abbr> has <bdi lang=\"hbo\">אַמּ֖וֹת</bdi> (full spelling, with a <bdi>ו</bdi>?); it seems that the original spelling was full, and that the Masorete tried to correct it to defective spelling, according to the Masoretic note, by joining the letter <bdi>ו</bdi> to the letter <bdi>ת</bdi> at the top, but did not finish erasing the original right leg of the <bdi>ת</bdi> (which now looks like a middle leg)."
+    ],
+    "doc-note-ezra-2v42": [
+     "ל?!=<bdi lang=\"hbo\">טַלְמ֣וֹן</bdi> (כתיב מלא וי״ו?), וכן דעתו של דותן (אבל נראה שהיה נסיון בלתי-מוצלח למחוק את הוי״ו, ונשאר רק גגו אולי בגלל הרצון לשמור על נקודת החולם).",
+     "<abbr class=\"explained\" title=\"Leningrad Codex\"><bdi>ל</bdi></abbr><abbr class=\"explained\" title=\"a sign of doubt: this is not certain\">?</abbr><abbr class=\"explained\" title=\"a sign of surprise: this is unexpected\">!</abbr> has <bdi lang=\"hbo\">טַלְמ֣וֹן</bdi> (full spelling, with a <bdi>ו</bdi>?), and so in the opinion of Dotan (but it seems that there was an unsuccessful attempt to erase the <bdi>ו</bdi>, and only its top remained, perhaps because of the wish to keep the <abbr class=\"explained\" title=\"ḥolam\"><bdi>חולם</bdi></abbr> dot)."
+    ],
+    "chapter-4-ezra-2v42": [
+     "<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%A2%D7%96%D7%A8%D7%90_%D7%91/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%91_%D7%9E%D7%91\">עזרא ב,מב</a>: [<bdi lang=\"hbo\">טַלְמֹ֣ן</bdi>]* / <abbr class=\"explained\" title=\"כתב־יד לנינגרד\">ל</abbr>=[<bdi lang=\"hbo\">טַלְמ֣וֹן</bdi>]?!",
+     "<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%A2%D7%96%D7%A8%D7%90_%D7%91/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%91_%D7%9E%D7%91\">Ezra 2:42</a>: [<bdi lang=\"hbo\">טַלְמֹ֣ן</bdi>]*, but <abbr class=\"explained\" title=\"Leningrad Codex\"><bdi>ל</bdi></abbr> has [<bdi lang=\"hbo\">טַלְמ֣וֹן</bdi>]?!"
+    ],
+    "masora-thesaurus": [
+     "<bdi lang=\"hbo\">וְשִׂכְלוּת</bdi><br><bdi lang=\"hbo\">לׄ</bdi> <bdi lang=\"hbo\">כתׄ</bdi><sup>1</sup><br>1. כלומר, <bdi lang=\"hbo\">לׄ</bdi> כתיב בשין שׂמאלית. ד למקום־העיגון: \"<bdi lang=\"hbo\">לׄ</bdi> כתי׳ סי׳ן בסי׳\".",
+     "<bdi lang=\"hbo\">וְשִׂכְלוּת</bdi><br>Nowhere else so written.<sup>1</sup><br>1. That is, nowhere else written with a left-hand shin [a sin]. The Second Rabbinic Bible, at the place of anchoring [this atom]: “nowhere else written, a sin <bdi>בסי׳</bdi> [perhaps “in the book”]”."
     ]
    }
   },

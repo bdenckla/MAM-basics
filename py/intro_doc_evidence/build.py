@@ -46,8 +46,7 @@ ARROWS = site_links.site_href_from_folder(
     H.FOLDER, f"near-aleppo/{link_presentation.STYLESHEET}"
 )
 CAVEAT = (
-    "<em>AI-generated page, not yet reviewed by a human.</em> Claude, an AI model, wrote it on "
-    + WRITTEN
+    "<em>AI-generated page, not yet reviewed by a human.</em> Claude, an AI model, "
 )
 NUMBERS = ("no", "one", "two", "three", "four", "five")
 
@@ -87,6 +86,12 @@ def _listed(items):
     return items[0] if len(items) == 1 else ", ".join(items[:-1]) + " and " + items[-1]
 
 
+def caveat(page):
+    """Who wrote the page, and when."""
+    revised = f" and revised it on {page.revised}" if page.revised else ""
+    return f"{CAVEAT}wrote it on {WRITTEN}{revised}"
+
+
 def where_followed(page):
     """Links to the issue and to the change records of UXLC."""
     out = ["On GitHub: " + ", ".join(issue(number) for number in page.issues) + "."]
@@ -108,7 +113,7 @@ def page_body(page):
     parts = [("What does not agree", "\n".join(wrong))]
     if page.change:
         assert not page.left and quoted["changes"], page.slug
-        state = f"{CAVEAT}, and proposes a change. Nobody has decided on it, and nothing has been changed in MAM."
+        state = f"{caveat(page)}, and proposes a change. Nobody has decided on it, and nothing has been changed in MAM."
         change = (
             "<p>Claude proposes this change. What changes is highlighted.</p>\n"
             + section(page.change)
@@ -122,11 +127,15 @@ def page_body(page):
         ]
     else:
         assert page.left and "changes" not in quoted, page.slug
-        state = f"{CAVEAT}. The question is open: nothing has been changed in MAM."
+        state = (
+            f"{caveat(page)}. The question is open: nothing has been changed in MAM."
+        )
         parts += [
             ("What the sources say", section(page.answer)),
             ("What is left to decide", section(page.left)),
         ]
+    if page.second:
+        parts.append((page.second[0], section(page.second[1:])))
     parts += [
         ("More evidence", section(page.more)),
         ("What was not checked", section(page.unchecked)),
@@ -173,6 +182,11 @@ def index_body():
             f'<span class="unbroken">{issue(number)}</span>' for number in page.issues
         )
         rows.append((f"{place}: {page.question}", page.gist, page.brief, issues))
+    revised = "".join(
+        f" It revised the page on {page.place} on {page.revised}."
+        for page in PAGES
+        if page.revised
+    )
     others = CASES - len(NO_CONTRADICTION)
     assert (
         len(PAGES) == others + 2
@@ -192,7 +206,7 @@ def index_body():
         f" {NUMBERS[len(PAGES) - len(proposals)]} leave a question open. Nobody has decided on any of them, and nothing"
         " has been changed in MAM.</p>",
         '<p class="ai-caveat"><em>AI-generated pages, not yet reviewed by a human.</em> Claude, an AI model, wrote them'
-        f" on {WRITTEN}.</p>",
+        f" on {WRITTEN}.{revised}</p>",
     )
     return "\n".join(
         (

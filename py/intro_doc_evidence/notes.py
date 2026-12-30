@@ -35,6 +35,30 @@ SOURCES = (
         " Its Appendix A lists places where Dotan’s text departs from the codex.",
     ),
     (
+        r"Biblia Hebraica Stuttgartensia",
+        "<b>BHS</b>: Biblia Hebraica Stuttgartensia, an edition of the Leningrad Codex (5th edition, Stuttgart: Deutsche"
+        " Bibelgesellschaft, 1997). Gérard E. Weil edited its Masorah. The image is from"
+        ' <a href="https://archive.org/details/biblia-hebraica-stuttgartensia-bhs-5th_202210">a copy at the Internet'
+        " Archive</a>.",
+    ),
+    (
+        r"Biblia Hebraica Quinta",
+        "<b>BHQ</b>: Biblia Hebraica Quinta, the edition of the Leningrad Codex that is to replace BHS. Its volume 18, the"
+        " Megilloth, is of 2004.",
+    ),
+    (
+        r"Masora Thesaurus",
+        "<b>The Masora Thesaurus</b>: Aron Dotan and Nurit Reich’s collection of the Masoretic notes of the Leningrad Codex,"
+        " arranged by the atoms that the notes are about. It is part of the Bible program Accordance.",
+    ),
+    (
+        r"the facsimile edition of 1998",
+        "<b>The facsimile edition of 1998</b>: The Leningrad Codex: A Facsimile Edition, edited by David Noel Freedman (Grand"
+        " Rapids: Eerdmans, 1998). Its photographs are the ones that Sefaria shows in color, and most of its pages are"
+        ' printed in black and white. The image is from <a href="https://archive.org/details/Leningrad_Codex">a scan at the'
+        " Internet Archive</a>.",
+    ),
+    (
         r"\bCoS\b",
         "<b>@CoS@</b>: Mordechai Breuer’s book on the accents, in Wengrov’s English translation.",
     ),
@@ -113,6 +137,7 @@ TERMS = {
     "הטעם העליון": "the upper cantillation of the Decalogue, which divides it by commandments",
     "תחתון": "the lower cantillation of the Decalogue, which divides it by verses",
     "עליון": "the upper cantillation of the Decalogue, which divides it by commandments",
+    "חולם": "a vowel point, a dot above the letter",
     "חטף": "a shewa with the points of a short vowel beside it",
     "חטף פתח": "a shewa with a pataḥ beside it",
     "חטף קמץ": "a shewa with a qamats beside it",
@@ -202,7 +227,7 @@ def key(both, passages, own):
 
 def signs(markup):
     """What the signs of manuscripts and books and the Hebrew terms on a page mean: a heading and a table."""
-    sources, terms = set(), set()
+    sources, terms, others = set(), set(), set()
     printed = ""
     for text, title in _hovered(markup):
         if text in TERMS:
@@ -214,10 +239,10 @@ def signs(markup):
             for name, words in _MASORAHS:
                 meaning = meaning.replace(name, words)
             sources.add((meaning[0].upper() + meaning[1:], text))
+        elif text in ("?", "!", "WLC", "UXLC"):
+            others.add((text, title[0].upper() + title[1:]))
         else:
-            assert text in ("?", "!", "WLC", "UXLC") or title.startswith(
-                "The Hebrew has "
-            ), text
+            assert title.startswith("The Hebrew has "), text
     rows = [
         (f"[[{sign}]]", meaning)
         for meaning, sign in sorted(sources, key=lambda row: (row[0].lower(), row[1]))
@@ -227,8 +252,11 @@ def signs(markup):
         for name, term in sorted(terms, key=lambda row: (row[0].lower(), row[1]))
     ]
     if printed:
-        words = re.sub("[א-ת]+", r"[[\g<0>]]", html.escape(printed, quote=False))
-        rows.append((PRINTED[0].upper() + PRINTED[1:], words))
+        others.add((PRINTED[0].upper() + PRINTED[1:], printed))
+    rows += [
+        (sign, re.sub("[א-ת]+", r"[[\g<0>]]", html.escape(meaning, quote=False)))
+        for sign, meaning in sorted(others)
+    ]
     if not rows:
         return ""
     heading = '<h2 id="signs">The signs and Hebrew terms on this page</h2>\n'

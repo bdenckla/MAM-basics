@@ -41,6 +41,7 @@ class Page:
     enlarged: (
         tuple
     ) = ()  # which of the changed passages has its atom shown enlarged, from 0, and the words above it
+    second: tuple = ()  # a second question: its heading, then its section
     left: tuple = ()  # what is left to decide
     more: tuple = ()
     unchecked: tuple = ()
@@ -48,6 +49,7 @@ class Page:
     uxlc: (
         tuple
     ) = ()  # change records, such as 2021.04.01/2020.12.29-1, perhaps with a remark after a space
+    revised: str = ""  # the day of its last revision, if it had one
 
 
 def images(*names):

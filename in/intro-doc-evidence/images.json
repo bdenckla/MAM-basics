@@ -52,6 +52,10 @@
    "name": "Leningrad Codex, page F002A",
    "address": "https://manuscripts.sefaria.org/leningrad-color/BIB_LENCDX_F002A.jpg"
   },
+  "leningrad-F053B": {
+   "name": "Leningrad Codex, page F053B",
+   "address": "https://manuscripts.sefaria.org/leningrad-color/BIB_LENCDX_F053B.jpg"
+  },
   "leningrad-F057B": {
    "name": "Leningrad Codex, page F057B",
    "address": "https://manuscripts.sefaria.org/leningrad-color/BIB_LENCDX_F057B.jpg"
@@ -71,6 +75,10 @@
   "leningrad-F118B": {
    "name": "Leningrad Codex, page F118B",
    "address": "https://manuscripts.sefaria.org/leningrad-color/BIB_LENCDX_F118B.jpg"
+  },
+  "leningrad-F169A": {
+   "name": "Leningrad Codex, page F169A",
+   "address": "https://manuscripts.sefaria.org/leningrad-color/BIB_LENCDX_F169A.jpg"
   },
   "leningrad-F171B": {
    "name": "Leningrad Codex, page F171B",
@@ -108,9 +116,17 @@
    "name": "Leningrad Codex, page F392A",
    "address": "https://manuscripts.sefaria.org/leningrad-color/BIB_LENCDX_F392A.jpg"
   },
+  "leningrad-F410B": {
+   "name": "Leningrad Codex, page F410B",
+   "address": "https://manuscripts.sefaria.org/leningrad-color/BIB_LENCDX_F410B.jpg"
+  },
   "leningrad-F425B": {
    "name": "Leningrad Codex, page F425B",
    "address": "https://manuscripts.sefaria.org/leningrad-color/BIB_LENCDX_F425B.jpg"
+  },
+  "leningrad-F425B-1998": {
+   "name": "Leningrad Codex, page F425B, in the facsimile edition of 1998",
+   "address": "https://archive.org/details/Leningrad_Codex/Leningrad/page/n854/mode/1up"
   },
   "leningrad-F428A": {
    "name": "Leningrad Codex, page F428A",
@@ -127,6 +143,10 @@
   "leningrad-F430A": {
    "name": "Leningrad Codex, page F430A",
    "address": "https://manuscripts.sefaria.org/leningrad-color/BIB_LENCDX_F430A.jpg"
+  },
+  "leningrad-F448A": {
+   "name": "Leningrad Codex, page F448A",
+   "address": "https://manuscripts.sefaria.org/leningrad-color/BIB_LENCDX_F448A.jpg"
   },
   "or4445-n179": {
    "name": "Or. 4445, image n179 at archive.org",
@@ -1597,19 +1617,18 @@
    ],
    "photograph": "leningrad-F392A"
   },
-  "eccl1-leningrad": {
-   "what": "Leningrad Codex, page F425B, column 1, line 17: the first atom, Ecclesiastes 1:17",
-   "look": "One [[ו]] stands after the [[ה]], and another after the second [[ל]]. The ink has flaked: the gray smear is where the right leg of the [[ת]] was.",
+  "eccl1-bhs": {
+   "what": "BHS, page 1337: the end of a line of Ecclesiastes 1:17, with the margin at its left",
+   "look": "At the right is [[הוללות]], and next to it [[ושכלות]], with the circle. The first [[ל]] in the margin belongs to another circle of the line. The raised b and c lead to notes on other manuscripts: several have a shuruq in [[הוללות]], as at 10:13, and many have a [[ס]] in [[ושכלות]].",
    "size": [
-    286,
-    160
+    1007,
+    126
    ],
-   "rem": 52,
-   "photograph": "leningrad-F425B"
+   "rem": 34
   },
   "eccl1-leningrad-margin": {
    "what": "Leningrad Codex, page F425B, column 1, lines 16 and 17, with the margin at their right",
-   "look": "No circle can be seen above the first atom of the lower line, [[הוללות]]. The circle at the right end of the upper line stands before [[לבי]], and the upper [[ל]] in the margin belongs to that line. Below it stands [[ל כת]]. The small ring above the first [[ו]] of [[הוללות]] is the ḥiriq of the [[ב]] in the line above.",
+   "look": "No circle can be seen above the first atom of the lower line, [[הוללות]], or above the next, [[ושכלות]]. The circle at the right end of the upper line stands before [[לבי]], and the upper [[ל]] in the margin belongs to that line. Below it stands [[ל כת]]. The small ring above the first [[ו]] of [[הוללות]] is the ḥiriq of the [[ב]] in the line above.",
    "size": [
     782,
     269
@@ -1617,54 +1636,135 @@
    "rem": 52,
    "photograph": "leningrad-F425B"
   },
-  "eccl2v12-leningrad": {
-   "what": "Leningrad Codex, page F425B, column 3, line 8: Ecclesiastes 2:12",
-   "look": "The atom at the left end of the line, [[והוללות]], has no circle above it. The tiny circle stands above [[חכמה]].",
+  "eccl1-leningrad": {
+   "what": "Leningrad Codex, page F425B, column 1, line 17: the first atom, Ecclesiastes 1:17",
+   "look": "At the arrow, a gray smear stands where the right leg of the [[ת]] would be. The top of the [[ת]] runs on into the [[ו]] at its right.",
    "size": [
-    800,
-    162
+    286,
+    160
    ],
    "rem": 52,
+   "pointers": [
+    [
+     "below",
+     28
+    ]
+   ],
    "photograph": "leningrad-F425B"
   },
-  "eccl7v25-leningrad": {
-   "what": "Leningrad Codex, page F428A, column 1, line 23, with the margin at its right: Ecclesiastes 7:25",
-   "look": "The atom at the right end of the line, [[הוללות]], has no circle above it. The circle stands above the next atom, [[ומוצא]], and the notes in the margin belong to it.",
+  "eccl1-leningrad-gray": {
+   "what": "Leningrad Codex, page F425B, the same image without its color",
+   "look": "Where the ink of other strokes has flaked off, the parchment inside their outlines is as light as the parchment around them. At the arrow it is darker, and has no outline.",
    "size": [
-    626,
-    154
+    286,
+    160
    ],
    "rem": 52,
-   "photograph": "leningrad-F428A"
+   "pointers": [
+    [
+     "below",
+     28
+    ]
+   ],
+   "photograph": "leningrad-F425B"
   },
-  "eccl9v3-leningrad": {
-   "what": "Leningrad Codex, page F428B, column 2, line 15, with the margin at its right: Ecclesiastes 9:3",
-   "look": "The first atom of the line, [[והוללות]], has no circle above it, and the margin has no note.",
+  "eccl1-leningrad-1998": {
+   "what": "Leningrad Codex, page F425B, in the facsimile edition of 1998: the same place",
+   "look": "The facsimile prints the same photograph in black and white. Its contrast is so strong that the upper half of the smear looks like a black leg.",
    "size": [
-    525,
-    146
+    1184,
+    661
    ],
    "rem": 52,
-   "photograph": "leningrad-F428B"
+   "pointers": [
+    [
+     "below",
+     28
+    ]
+   ],
+   "photograph": "leningrad-F425B-1998"
   },
-  "eccl10v13-leningrad": {
-   "what": "Leningrad Codex, page F429A, column 2, line 26, with the margin at its right: Ecclesiastes 10:13",
-   "look": "The atom [[הוללות]] has no circle above it, and the margin has no note.",
+  "ex36-leningrad": {
+   "what": "Leningrad Codex, page F053B, column 3, line 14: Exodus 36:21",
+   "look": "The arrow stands below the old right leg of the [[ת]], which has a gray smear at its left. Browner ink joins the top of the [[ת]] to the former [[ו]] at the right.",
    "size": [
-    640,
-    140
+    700,
+    455
+   ],
+   "rem": 34.8,
+   "pointers": [
+    [
+     "below",
+     29
+    ]
+   ],
+   "photograph": "leningrad-F053B"
+  },
+  "prov3-leningrad": {
+   "what": "Leningrad Codex, page F410B, column 1, line 18 including one blank line (line 17 if only non-blank lines are counted): Proverbs 3:17",
+   "look": "The arrow stands below the middle leg of the [[ת]] of [[נתיבתיה]]. By Dotan’s Appendix A, the leg at its right was a [[ו]].",
+   "size": [
+    1048,
+    440
    ],
    "rem": 52,
-   "photograph": "leningrad-F429A"
-  },
-  "eccl1-crown-list": {
-   "what": "The Jerusalem Crown, lists of what the manuscripts have, page [21]: the entry for Ecclesiastes 1:17",
-   "look": "The Leningrad Codex has two vav letters by this list, with a question mark.",
-   "size": [
-    432,
-    135
+   "pointers": [
+    [
+     "below",
+     38.5
+    ]
    ],
-   "rem": 20.2
+   "photograph": "leningrad-F410B"
+  },
+  "prov3-bhl": {
+   "what": "Dotan, Biblia Hebraica Leningradensia, page 949: the end of Proverbs 3:17",
+   "look": "Dotan’s text has no [[ו]] after the [[ב]].",
+   "size": [
+    752,
+    145
+   ],
+   "rem": 27.2
+  },
+  "prov3-bhl-appendix": {
+   "what": "Dotan, Biblia Hebraica Leningradensia, Appendix A, page 1235: the entry for Proverbs 3:17",
+   "look": "Here the first hand has a [[ו]] after the [[ב]]. By Dotan’s key, “p.m.” (prima manus) is the version by the first hand, which was changed later.",
+   "size": [
+    740,
+    95
+   ],
+   "rem": 26.8
+  },
+  "sam2-leningrad": {
+   "what": "Leningrad Codex, page F169A, column 2, line 12: 2 Samuel 2:5",
+   "look": "The arrow stands below a stain under the left end of the [[ר]] of [[ברכים]], whose top is long enough to cover the place of a [[ו]].",
+   "size": [
+    625,
+    435
+   ],
+   "rem": 31.1,
+   "pointers": [
+    [
+     "below",
+     57
+    ]
+   ],
+   "photograph": "leningrad-F169A"
+  },
+  "ezra2-leningrad": {
+   "what": "Leningrad Codex, page F448A, column 3, line 18: Ezra 2:42",
+   "look": "Of the [[ו]] of [[טלמון]] only the head is left, with the ḥolam dot above it. The arrow stands below the gray smear of its leg.",
+   "size": [
+    800,
+    520
+   ],
+   "rem": 39.8,
+   "pointers": [
+    [
+     "below",
+     24
+    ]
+   ],
+   "photograph": "leningrad-F448A"
   },
   "eccl1-breuer": {
    "what": "Breuer’s list in Da’at Miqra, The Five Megillot, page [XV]: the entry for Ecclesiastes 1:17",
@@ -1693,23 +1793,108 @@
    ],
    "rem": 34.3
   },
+  "eccl1-crown-list": {
+   "what": "The Jerusalem Crown, lists of what the manuscripts have, page [21]: the entry for Ecclesiastes 1:17",
+   "look": "The Leningrad Codex has two vav letters by this list, with a question mark.",
+   "size": [
+    432,
+    135
+   ],
+   "rem": 20.2
+  },
   "eccl1-jc3": {
-   "what": "Breuer, The Biblical Text in the Jerusalem Crown Edition, page 316: the entries for Ecclesiastes 1:17 and 2:8",
-   "look": "At 1:17 Breuer gives the Leningrad Codex one [[ו]], and quotes no note of the Masorah. At 2:8 Breuer does quote one, of the Leningrad Codex among others.",
+   "what": "Breuer, The Biblical Text in the Jerusalem Crown Edition, page 316: the entry for Ecclesiastes 1:17",
+   "look": "Breuer gives the Leningrad Codex, [[ל]], one [[ו]], as in MAM’s text, and quotes no note of the Masorah.",
    "size": [
     1800,
-    230
+    78
    ],
    "rem": 52
   },
-  "eccl1-jc3-note1": {
-   "what": "Breuer, The Biblical Text in the Jerusalem Crown Edition, page 316, note 1, which the second entry cites",
-   "look": "Note 1 is about the note of the Masorah at 2:8, and not about 1:17.",
+  "eccl2v12-jc3": {
+   "what": "Breuer, The Biblical Text in the Jerusalem Crown Edition, page 316: no entry for Ecclesiastes 2:12",
+   "look": "After the entry for 2:8 comes the one for 2:15.",
    "size": [
-    1800,
-    57
+    700,
+    345
    ],
-   "rem": 52
+   "rem": 12.9
+  },
+  "eccl7v25-jc3": {
+   "what": "Breuer, The Biblical Text in the Jerusalem Crown Edition, page 318: no entry for Ecclesiastes 7:25",
+   "look": "After the entry for 7:6 comes the one for 8:2.",
+   "size": [
+    665,
+    605
+   ],
+   "rem": 12.2
+  },
+  "eccl9v3-jc3-before": {
+   "what": "Breuer, The Biblical Text in the Jerusalem Crown Edition, page 318: no entry for Ecclesiastes 9:3",
+   "look": "The last entry of this page is for 9:2.",
+   "size": [
+    665,
+    190
+   ],
+   "rem": 12.2
+  },
+  "eccl9v3-jc3-after": {
+   "what": "Breuer, The Biblical Text in the Jerusalem Crown Edition, page 319, which follows",
+   "look": "The first entry of this page is for 9:9.",
+   "size": [
+    610,
+    160
+   ],
+   "rem": 11.2
+  },
+  "eccl10v13-jc3": {
+   "what": "Breuer, The Biblical Text in the Jerusalem Crown Edition, page 319: no entry for Ecclesiastes 10:13",
+   "look": "After the entry for 10:8 comes the one for 10:16.",
+   "size": [
+    610,
+    360
+   ],
+   "rem": 11.2
+  },
+  "eccl2v12-leningrad": {
+   "what": "Leningrad Codex, page F425B, column 3, line 8: Ecclesiastes 2:12",
+   "look": "The atom at the left end of the line, [[והוללות]], has no circle above it.",
+   "size": [
+    800,
+    162
+   ],
+   "rem": 52,
+   "photograph": "leningrad-F425B"
+  },
+  "eccl7v25-leningrad": {
+   "what": "Leningrad Codex, page F428A, column 1, line 23, with the margin at its right: Ecclesiastes 7:25",
+   "look": "The atom at the right end of the line, [[הוללות]], has no circle above it. The circle stands above the next atom, [[ומוצא]], and the note in the margin, a [[ל]], belongs to it.",
+   "size": [
+    626,
+    154
+   ],
+   "rem": 52,
+   "photograph": "leningrad-F428A"
+  },
+  "eccl9v3-leningrad": {
+   "what": "Leningrad Codex, page F428B, column 2, line 15, with the margin at its right: Ecclesiastes 9:3",
+   "look": "The first atom of the line, [[והוללות]], has no circle above it, and the margin has no note.",
+   "size": [
+    525,
+    146
+   ],
+   "rem": 52,
+   "photograph": "leningrad-F428B"
+  },
+  "eccl10v13-leningrad": {
+   "what": "Leningrad Codex, page F429A, column 2, line 26, with the margin at its right: Ecclesiastes 10:13",
+   "look": "The atom [[הוללות]] has no circle above it, and the margin has no note.",
+   "size": [
+    640,
+    140
+   ],
+   "rem": 52,
+   "photograph": "leningrad-F429A"
   },
   "legarmeh-wickes": {
    "what": "Wickes, A Treatise on the Accentuation of the Twenty-One So-Called Prose Books of the Old Testament, page 129",

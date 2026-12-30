@@ -27,6 +27,44 @@
    "NO-BREAK SPACE",
    "SPACE"
   ],
+  "BHL, Appendix A": [
+   "the Hebrew letters",
+   "the digits",
+   "COLON",
+   "FULL STOP",
+   "HEBREW ACCENT MUNAH",
+   "HEBREW ACCENT TIPEHA",
+   "HEBREW POINT HIRIQ",
+   "HEBREW POINT HOLAM",
+   "HEBREW POINT QAMATS",
+   "HEBREW POINT SEGOL",
+   "HEBREW POINT SHEVA",
+   "LATIN SMALL LETTER M",
+   "LATIN SMALL LETTER P",
+   "LEFT PARENTHESIS",
+   "RIGHT PARENTHESIS",
+   "SPACE"
+  ],
+  "BHS, text and margin": [
+   "the Hebrew letters",
+   "FULL STOP",
+   "HEBREW ACCENT ETNAHTA",
+   "HEBREW ACCENT TIPEHA",
+   "HEBREW ACCENT ZAQEF GADOL",
+   "HEBREW MARK MASORA CIRCLE",
+   "HEBREW MARK UPPER DOT",
+   "HEBREW POINT DAGESH OR MAPIQ",
+   "HEBREW POINT HIRIQ",
+   "HEBREW POINT HOLAM",
+   "HEBREW POINT PATAH",
+   "HEBREW POINT QAMATS",
+   "HEBREW POINT SHEVA",
+   "HEBREW POINT SIN DOT",
+   "HEBREW POINT TSERE",
+   "LATIN SMALL LETTER B",
+   "LATIN SMALL LETTER C",
+   "SPACE"
+  ],
   "Jerusalem Crown, text": [
    "the Hebrew letters",
    "the digits",
@@ -206,6 +244,23 @@
    "LEFT PARENTHESIS",
    "RIGHT PARENTHESIS",
    "SEMICOLON",
+   "SPACE"
+  ],
+  "The Biblical Text, verse numbers and lemmas": [
+   "the Hebrew letters",
+   "COMMA",
+   "HEBREW POINT DAGESH OR MAPIQ",
+   "HEBREW POINT HATAF PATAH",
+   "HEBREW POINT HIRIQ",
+   "HEBREW POINT HOLAM",
+   "HEBREW POINT PATAH",
+   "HEBREW POINT QAMATS",
+   "HEBREW POINT QUBUTS",
+   "HEBREW POINT SEGOL",
+   "HEBREW POINT SHEVA",
+   "HEBREW POINT SHIN DOT",
+   "HEBREW POINT TSERE",
+   "HYPHEN-MINUS",
    "SPACE"
   ],
   "Yeivin": [
@@ -754,12 +809,28 @@
    ],
    "en": "138) <<ואמונ֥ה מאֽד>>: the Leningrad Codex, Sassoon 1053, the Second Rabbinic Bible. <<ואמונ֥֗ה>>: the Aleppo Codex"
   },
-  "eccl1-crown-list": {
-   "region": "Jerusalem Crown, lists",
+  "eccl1-bhs": {
+   "region": "BHS, text and margin",
    "he": [
-    "א,יז הוֹלֵל֖וֹת (?)"
+    "הוֹלֵל֖וֹת{^b} וְשִׂכְ֯ל֑וּת{^c} יָדַ֕עְתִּי",
+    "לׄ . לׄ כתׄ כן"
    ],
-   "en": "1:17 [the Leningrad Codex has] <<הוֹלֵל֖וֹת>> (?)"
+   "en": "madness{^b} and folly{^c}; I knew / [In the margin:] Nowhere else. Nowhere else so written.",
+   "entries": true
+  },
+  "prov3-bhl": {
+   "region": "BHL, text",
+   "he": [
+    "וְֽכָל־נְתִ֖יבֹתֶ֣יהָ שָׁלֽוֹם׃"
+   ],
+   "en": "and all her paths are peace."
+  },
+  "prov3-bhl-appendix": {
+   "region": "BHL, Appendix A",
+   "he": [
+    "3:17 נְתִ֖יבוֹתֶ֣יהָ (p.m.)"
+   ],
+   "en": "3:17 <<נְתִ֖יבוֹתֶ֣יהָ>> [“her paths”] (by the first hand)"
   },
   "eccl1-breuer": {
    "region": "Da'at Miqra, list of variants",
@@ -768,13 +839,73 @@
    ],
    "en": "17) [[הוללת]]{^9}: the Leningrad Codex{^13}. [[הללות]]: the Second Rabbinic Bible"
   },
+  "eccl1-breuer-note9": {
+   "region": "Da'at Miqra, notes",
+   "he": [
+    "9 כן גם בכ״י ששון 1053."
+   ],
+   "en": "9 So too in manuscript Sassoon 1053."
+  },
+  "eccl1-breuer-note13": {
+   "region": "Da'at Miqra, notes",
+   "he": [
+    "13 וכן בכ״י Cambridge Add. 1753."
+   ],
+   "en": "13 And so in manuscript Cambridge Add. 1753."
+  },
+  "eccl1-crown-list": {
+   "region": "Jerusalem Crown, lists",
+   "he": [
+    "א,יז הוֹלֵל֖וֹת (?)"
+   ],
+   "en": "1:17 [the Leningrad Codex has] <<הוֹלֵל֖וֹת>> (?)"
+  },
   "eccl1-jc3": {
    "region": "The Biblical Text, entries",
    "he": [
-    "א, יז הוֹלֵלֹת א{^ק}לש{^1}ק{^מ}ב{^1}ש{^2} הֹלֵלוֹת: ד",
-    "ב, ח וְתַעֲנֻגוֹת ש{^1}ק{^מ}ב{^1}ש{^2}ד; מ״ג-ק{^מ}ל כאן: ותענגות ב׳ חס׳ בליש׳{^1}... וְתַעֲנוּגֹת: ל"
+    "א, יז הוֹלֵלֹת א{^ק}לש{^1}ק{^מ}ב{^1}ש{^2} הֹלֵלוֹת: ד"
    ],
-   "en": "1:17 <<הוֹלֵלֹת>> the Aleppo Codex, by Joshua Kimḥi’s notes; the Leningrad Codex; Sassoon 1053; Cambridge Add. 1753; Or. 2375; Sassoon 82. <<הֹלֵלוֹת>>: the Second Rabbinic Bible / 2:8 <<וְתַעֲנֻגוֹת>> Sassoon 1053, Cambridge Add. 1753, Or. 2375, Sassoon 82, the Second Rabbinic Bible; the Masorah Magna of Cambridge Add. 1753 and of the Leningrad Codex here: “[[ותענגות]], 2 defective in this expression{^1}...” <<וְתַעֲנוּגֹת>>: the Leningrad Codex",
+   "en": "1:17 <<הוֹלֵלֹת>> the Aleppo Codex, by Joshua Kimḥi’s notes; the Leningrad Codex; Sassoon 1053; Cambridge Add. 1753; Or. 2375; Sassoon 82. <<הֹלֵלוֹת>>: the Second Rabbinic Bible"
+  },
+  "eccl2v12-jc3": {
+   "region": "The Biblical Text, verse numbers and lemmas",
+   "he": [
+    "ב, ח וְתַעֲנֻגוֹת",
+    "ב, טו יֹתֵר"
+   ],
+   "en": "2:8 <<וְתַעֲנֻגוֹת>> / 2:15 <<יֹתֵר>>",
+   "entries": true
+  },
+  "eccl7v25-jc3": {
+   "region": "The Biblical Text, verse numbers and lemmas",
+   "he": [
+    "ז, ו וְגַם",
+    "ח, ב שְׁמֹר"
+   ],
+   "en": "7:6 <<וְגַם>> / 8:2 <<שְׁמֹר>>",
+   "entries": true
+  },
+  "eccl9v3-jc3-before": {
+   "region": "The Biblical Text, verse numbers and lemmas",
+   "he": [
+    "ט, ב כַּחֹטֶא"
+   ],
+   "en": "9:2 <<כַּחֹטֶא>>"
+  },
+  "eccl9v3-jc3-after": {
+   "region": "The Biblical Text, verse numbers and lemmas",
+   "he": [
+    "ט, ט הוּא"
+   ],
+   "en": "9:9 <<הוּא>>"
+  },
+  "eccl10v13-jc3": {
+   "region": "The Biblical Text, verse numbers and lemmas",
+   "he": [
+    "י, ח יִפּוֹל",
+    "י, טז אִי-לָךְ"
+   ],
+   "en": "10:8 <<יִפּוֹל>> / 10:16 <<אִי-לָךְ>>",
    "entries": true
   },
   "legarmeh-breuer-1sam9v9": {
@@ -849,27 +980,6 @@
     "1. ראה את דברי מ״ש לבר׳ יב ג: ואני בתומי אלך בדרך הספרים שהם כולם בשוא לבד והמדקדק לקרותן כהוגן תבוא עליו ברכה."
    ],
    "en": "1. See the words of Minḥat Shai on Genesis 12:3: And I will walk in my integrity, in the way of the books, which are all with a [[שוא]] alone; and whoever takes care to read them properly, may a blessing come upon them."
-  },
-  "eccl1-breuer-note9": {
-   "region": "Da'at Miqra, notes",
-   "he": [
-    "9 כן גם בכ״י ששון 1053."
-   ],
-   "en": "9 So too in manuscript Sassoon 1053."
-  },
-  "eccl1-breuer-note13": {
-   "region": "Da'at Miqra, notes",
-   "he": [
-    "13 וכן בכ״י Cambridge Add. 1753."
-   ],
-   "en": "13 And so in manuscript Cambridge Add. 1753."
-  },
-  "eccl1-jc3-note1": {
-   "region": "The Biblical Text, notes",
-   "he": [
-    "1. פירוטם: תַּעֲנֻגֶיהָ (מי׳ ב, ט), וְתַעֲנֻגוֹת (כאן). מ״ג זו מתייחסת אפוא לכל לשונות תַּעֲנוּג; והיא מונה את החסרים ו אחרי הנ׳."
-   ],
-   "en": "1. Their list: <<תַּעֲנֻגֶיהָ>> (Micah 2:9), <<וְתַעֲנֻגוֹת>> (here). So this Masorah Magna is about all the forms of <<תַּעֲנוּג>>; and it counts those that lack a [[ו]] after the [[נ]]."
   },
   "ps27-breuer-entry": {
    "region": "The Biblical Text, entries",

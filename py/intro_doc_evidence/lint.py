@@ -16,8 +16,8 @@ _BLOCKS = {
     "caption",
     "summary",
 }  # none of them opens with Hebrew
-# names in the Introduction's Hebrew prose that have one point; they keep the font of the prose
-_IN_PROSE = {"בהעלֹתך", "עֹבדיה"}
+# words of Hebrew prose that have one point, in the Introduction and in a book; they keep the font of the prose
+_IN_PROSE = {"בהעלֹתך", "עֹבדיה", "שׂמאלית"}
 
 
 class _Page(HTMLParser):

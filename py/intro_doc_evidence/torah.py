@@ -212,10 +212,10 @@ PAGES = (
         "Yes. The silence is that of a list of differences that Cassuto copied.",
         wrong=(
             "The Aleppo Codex has lost its page with this verse, so its spelling is known only from testimonies. Some of them"
-            " say that it had [[בער]], without a [[ו]]. Against them both texts set a testimony from silence: somebody noted"
-            " where the codex differs from a book that has [[בעור]], and does not mention this atom, as if the codex had the"
-            " same. The Introduction’s chapter 3 means the silence of Saphir’s notes, whose sign is [[א(ס)]]. The doc-note"
-            " means the silence of Cassuto’s lists, whose sign is [[א(ר)]].",
+            " say that it had [[בער]], without a [[ו]]. Against them both the Introduction and the doc-note set a testimony from"
+            " silence: somebody noted where the codex differs from a book that has [[בעור]], and does not mention this atom, as"
+            " if the codex had the same. The Introduction’s chapter 3 means the silence of Saphir’s notes, whose sign is"
+            " [[א(ס)]]. The doc-note means the silence of Cassuto’s lists, whose sign is [[א(ר)]].",
             "The Hebrew of chapter 3 has [[א(ס)]]. Its English translation already has [[א(ר)]].",
         ),
         forms=(
@@ -261,7 +261,7 @@ PAGES = (
         forms=(
             ("MAM’s text, in both cantillations: a munaḥ", "mam"),
             (
-                "The Leningrad Codex, by both passages: a munaḥ and a merkha",
+                "The Leningrad Codex, by chapter 3 and by the doc-note: a munaḥ and a merkha",
                 "leningrad",
             ),
         ),
