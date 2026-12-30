@@ -1,0 +1,13 @@
+{
+  "summary": "Chapter 4: Baer’s copy of the Masorah quires is in MS Moscow 1500, not 1550",
+  "edit-kind": "explicit-replacement",
+  "pages": {
+    "ch4": [
+      {
+        "old": "(כ\"י מוסקבה 1550)",
+        "new": "(כ\"י מוסקבה 1500)",
+        "comment": "line 343 of revision 3111259: footnote 17 of our edition, on Baer's archive"
+      }
+    ]
+  }
+}

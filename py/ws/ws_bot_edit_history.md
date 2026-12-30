@@ -2733,6 +2733,51 @@ infrastructure has changed enough to make them misleading examples:
 | Daniel 7 | [3111166 → 3111533](https://he.wikisource.org/w/index.php?title=%D7%93%D7%A0%D7%99%D7%90%D7%9C%20%D7%96%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111533&oldid=3111166) | 7:4, doc-part 1: 3 pairs to square; 7:9, doc-part 1: 1 pair to round |
 | Nehemiah 7 | [2988441 → 3111534](https://he.wikisource.org/w/index.php?title=%D7%A0%D7%97%D7%9E%D7%99%D7%94%20%D7%96%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111534&oldid=2988441) | 7:67, doc-part 1: 1 pair to square |
 
+## 2026-12-30 — A sigil at Psalms 80:16, and the number of a manuscript in chapter 4 of the introduction
+
+- **Purpose:** Call Cambridge Add. 1753 ק-מ at Psalms 80:16 too, where the doc-note had ת, which other doc-notes have
+  for another manuscript. And correct the number of the manuscript that has Seligman Baer's copy of the Masorah quires of
+  the Aleppo Codex. The table below has both.
+- **Checked first:**
+  1. **Psalms 80:16.** In the doc-notes on Psalms 18:46 and 49:15, ת is Yeivin's sigil, for a manuscript of Psalms from
+     the Cairo Genizah (`doc/sigil-decoding.md`, “Accordance Y / Hebrew ת / Cambridge Add. 1753”). At 80:16 it was
+     Cambridge Add. 1753: MAM's Accordance edition has `Y` there, and its list of sigils gives `Y` for that
+     manuscript. Five other doc-notes on Psalms, at 17:12, 24:4, 27:13, 84:4 and 144:15, had ת for it at the start of
+     2023, and had ק-מ by October of that year. The manuscripts do not decide it: the doc-note says that ת has no large
+     letter there, and neither of the two has one.
+  2. **Chapter 4.** The manuscript itself has the number 1500, which a session read in a photograph of the first leaf of
+     Baer's copy. MAM-private's `doc/reference-sources.md` says where.
+- **Authorization:** on 2026-12-30 Ben had both edits and their edit summaries before him on a decision page,
+  https://claude.ai/artifact/SHszUBfVkd3eygnBJpoE1t. Decisions 99-2 and 99-3 asked whether his bot may make them, and the
+  page recommended both. He answered “I concur with both of your recommendations in the decision document.” A Claude Code
+  session wrote the edit files and ran them that night. Nobody has asked Avi Kadish about either correction.
+- **Safety rule:** each `old` occurs exactly once in its live page. Psalms 80 and the introduction were downloaded into a
+  scratch copy of the repository just before the runs, and equalled their mirrors. Each `--no-save` dry run listed exactly
+  the one page of its edit file. Both pages equalled the live ones with the correction applied, code point for code point,
+  with one changed line. So did both pages of the saving runs, and both live pages, downloaded again after the saves. No
+  other `main_ws_bot.py` process was running on the machine.
+- **The chapter's mirror:** its run had `--no-post-download`, since a refresh was not part of the task. So `in/mam-ws/` and
+  what is made from it have ת at 80:16 until the next refresh. `doc/waiting-on-wikisource-refresh.md` says what the
+  English and near-Aleppo's review of the doc-note then need.
+- **The introduction's mirror:** its run refreshed it. All thirteen mirrored pages were rewritten, and only chapter 4
+  changed. The “Drift list” was empty.
+- **The English edition of the introduction:** its section on the Masorah quires follows the new revision, and has the
+  number 1500 too.
+- **One-shot:** confirmed 2026-12-30, immediately after the saves: a `--no-save` re-run of each raised
+  "Expected 1 occurrence".
+- **Edit level:** Raw page text string replacement, chapter-targeted, and page-targeted for the introduction.
+- **Runs:** both saves were at 12:35 AM New York time. The edit files are in `in/mam-ws-bot-edits/`:
+  `note-psalms-80-16-siglum.json`, with its `.chapters.json` selector, and `intro-ch4-baer-manuscript-number.json`. The run
+  artifacts are in the clone `GitRepos/MAM-basics`. Under `.novc/mam-ws-bot-real-runs/`, the saving run is
+  `20261230-003452-641959-0500` and the dry run `20261230-003417-609782-0500`. Under `.novc/mam-ws-bot-intro-runs/`, the
+  saving run is `20261230-003517-485295-0500` and the dry run `20261230-003421-964315-0500`. The one-shot re-runs raised
+  before they wrote any.
+
+| Page | Revision | Where | It had | It has |
+|---|---|---|---|---|
+| Psalms 80 | [3099195 → 3111536](https://he.wikisource.org/w/index.php?title=%D7%AA%D7%94%D7%9C%D7%99%D7%9D%20%D7%A4%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111536&oldid=3099195) | 80:16, doc-part 2 | `א,ל,ש1,ת=` | `א,ל,ש1,ק-מ=` |
+| Chapter 4 of the introduction | [3111259 → 3111537](https://he.wikisource.org/w/index.php?title=%D7%95%D7%99%D7%A7%D7%99%D7%98%D7%A7%D7%A1%D7%98%3A%D7%9E%D7%91%D7%95%D7%90%20%D7%9C%D7%9E%D7%A7%D7%A8%D7%90%20%D7%A2%D7%9C%20%D7%A4%D7%99%20%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94%2F%D7%A4%D7%A8%D7%A7%20%D7%93&diff=3111537&oldid=3111259) | the footnote on Baer's archive | `(כ"י מוסקבה 1550)` | `(כ"י מוסקבה 1500)` |
+
 ## How to look up the original code
 
 All old versions live in the predecessor repo, `bdenckla/trope`. No forest keeps a clone of it

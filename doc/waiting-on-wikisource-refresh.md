@@ -134,6 +134,29 @@ does not read this list.
 - **Approval:** none is needed. Ben approved the corrections on 2026-12-29, in decision 93-3.
 - **Added:** 2026-12-29, by Claude session 93, which ran the bot.
 
+### A sigil changed at Psalms 80:16: the English, and near-Aleppo's review
+
+- **Page:** תהלים פ/טעמים, the accents page of Psalms 80, page id 238566. `in/mam-ws-revisions.json` records its
+  revision under Psalms, chapter פ, and `in/mam-ws/D1-Psalms.json` holds its text.
+- **Waits for:** revision 3111536, which Ben's bot saved on 2026-12-30. The mirror holds revision 3099195.
+- **What the revision does:** the second doc-part of the doc-note at Psalms 80:16 begins `א,ל,ש1,ק-מ=`, where it
+  had `א,ל,ש1,ת=`.
+- **Work:**
+  1. The `mam-wikisource-refresh` skill, "Revise the doc-notes' English before the mega", finds the
+     doc-part, since its Hebrew has changed. Its `fill` command writes the English, in which `{ת}` becomes
+     `{ק-מ}` and nothing else changes. Until then `gh-pages/MAM-with-engdoc/D1-Psalms.html` explains the ת
+     of this doc-part as leaves from the Cairo Genizah, which it is only at Psalms 18:46 and 49:15.
+  2. The mega's step `near-aleppo-build` sets near-Aleppo's review `D1-Psalms 80:16 note 1 נוסח` back to
+     pending, and stops. The review does not depend on the sigil, so carry it across, with `ק-מ` for `ת` in
+     its near-Aleppo clause, as the skill's `references/dependent-refresh.md` says under "Checks that a
+     text change can trip".
+
+  In a rehearsal on a scratch copy of the data, on 2026-12-30, the build passed once the review was carried
+  across. One line changed in each of the pages of Psalms in MAM with doc, in MAM-with-engdoc and in the
+  near-Aleppo edition.
+- **Approval:** none is needed. Ben approved the edit on 2026-12-30, in decision 99-2.
+- **Added:** 2026-12-30, by Claude session 99, which ran the bot.
+
 ### The audit of the Introduction: record two cases that #423 settled
 
 - **Pages:** במדבר י/טעמים and דברים א/טעמים, the accents pages of Numbers 10 and Deuteronomy 1, page

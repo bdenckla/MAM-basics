@@ -1,0 +1,14 @@
+{
+  "summary": "Psalms 80:16: in the doc-note, call Cambridge Add. 1753 ק-מ, as elsewhere in MAM, not ת",
+  "edit-kind": "explicit-replacement",
+  "edits": {
+    "Psalms": [
+      {
+        "ch": "פ",
+        "old": "א,ל,ש1,ת=וְ֭כַנָּה (אין אות גדולה)",
+        "new": "א,ל,ש1,ק-מ=וְ֭כַנָּה (אין אות גדולה)",
+        "comment": "Psalms 80:16: doc-part 2 of the doc-note"
+      }
+    ]
+  }
+}
