@@ -186,18 +186,17 @@ Other slips of these sorts are not in that list, because issues have them:
 - #428, closed on 2026-12-28: a double quote too many at Genesis 35:22 and Exodus 9:23, and a closing one
   missing at Leviticus 25:10. All three are corrected on Wikisource, but the copy of 2026-12-21 still has them.
 
-Four slips of other sorts came up as well, and on 2026-12-29 no issue listed them as something to correct:
+Four slips of other sorts came up as well, and no issue listed them as something to correct:
 
-1. **A misspelled name:** the doc-note on Numbers 26:23 has בן נפלתי for בן נפתלי, “Ben Naphtali”, with two
-   letters swapped. Ben's bot corrected the same slip at Numbers 15:14 on 2026-12-28, for #428.
+1. **A misspelled name:** the doc-note on Numbers 26:23 had בן נפלתי for בן נפתלי, “Ben Naphtali”, with two
+   letters swapped. Ben's bot had corrected the same slip at Numbers 15:14 on 2026-12-28, for #428.
 2. **A curly apostrophe for a geresh, in three abbreviations:** עמ’ in the doc-note on Numbers 8:18, and עמ’ and
    פרופ’ in chapter 3 of the Introduction. [geresh-typed-as-apostrophe.md](geresh-typed-as-apostrophe.md) has
    them too.
 
-The two in the doc-notes were still on Wikisource that day, and the two in the Introduction are in its copy of
-2026-12-28. All four are on the list of slips in the plan of the English doc-notes,
-[PLAN-english-doc-notes.md](PLAN-english-doc-notes.md#slips-of-the-hebrew-that-no-issue-has). Where they should
-go from there is question 92-3 on the decision page, and was open when this was written.
+Ben's bot corrected all four on Wikisource on 2026-12-29, together with four that another session had found, by his
+decision 92-3: “Regarding 92-3, just fix all 8 now.” The bot's edit history, `py/ws/ws_bot_edit_history.md`, has them
+under that date. The copy of the doc-notes of 2026-12-21 still has the two of the doc-notes.
 
 ## Earlier issues, and Ben's words
 

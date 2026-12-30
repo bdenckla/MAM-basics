@@ -2557,6 +2557,71 @@ infrastructure has changed enough to make them misleading examples:
 |---|---|---|---|---|
 | Leviticus 26 | [3111337 → 3111497](https://he.wikisource.org/w/index.php?title=%D7%95%D7%99%D7%A7%D7%A8%D7%90%20%D7%9B%D7%95%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111497&oldid=3111337) | `issue-428-item-31-leviticus-26-35-again.json` | `20261229-181826-097270-0500` | `20261229-181749-884512-0500` |
 
+## 2026-12-29 — Eight small slips that no issue listed, in six doc-notes and in chapter 3 of the introduction
+
+- **Purpose:** Correct eight small slips that two sessions found that day, and that no issue listed as something to
+  correct. The table below has them.
+- **Checked first:** how MAM's chapters and introduction have the same words elsewhere.
+  1. **Numbers 26:23.** Two letters were swapped in the name Ben Naphtali. The bot had corrected the same slip at
+     Numbers 15:14 on 2026-12-28, for [MAM-basics issue 428](https://github.com/bdenckla/MAM-basics/issues/428).
+  2. **Numbers 8:18, and chapter 3 at two places.** An abbreviation had a curly apostrophe. These were the only
+     curly apostrophes in the mirrors of the chapters and of the introduction. The same two abbreviations have a
+     straight one there about 430 times.
+  3. **Ezekiel 40:26.** The word כמו was typed twice.
+  4. **Zechariah 12:11.** The word ועקבותיהם, “and following them”, lacked the letter ב, which it has in its five
+     other places.
+  5. **Psalms 118:25.** The name Hildesheimer lacked the letter ד, which it has in its three other places.
+  6. **Daniel 3:25.** An equals sign stood between the word מסורת and the sigla ל,ד. The four other places that have
+     these sigla after the word, one of them in the same doc-note, have a hyphen.
+
+  None of the eight stands in words that a doc-note or the introduction quotes.
+- **Authorization:** on 2026-12-29 Ben had the eight before him on a decision page,
+  https://claude.ai/artifact/VNb97PnJZxL1ZzuNE2NrU2, each with what MAM has and what it should have. Where more than an
+  apostrophe changes, the page had the doc-note whole, in Hebrew and in English. Decision 92-3 asked where the slips
+  should go, and the page recommended adding them to
+  [MAM-basics issue 433](https://github.com/bdenckla/MAM-basics/issues/433). By its option D, his answer would approve
+  the corrections, for the bot's next run. He answered: “Regarding 92-3, just fix all 8 now.” So the bot made them at
+  once. The page did not have the two edit summaries, and nobody has asked Avi Kadish about the corrections. A Claude
+  Code session wrote the edit files and ran them that evening.
+- **Safety rule:** each `old` occurs exactly once in its live page. The six chapters and the introduction were
+  downloaded into a scratch copy of the repository just before the runs. They equalled the mirrors, but for the bot's
+  own earlier corrections at Numbers 8:18 and Daniel 3:24. Each `--no-save` dry run listed exactly the pages of its
+  edit file. Every page equalled the live one with its corrections applied, code point for code point, with one
+  changed line in each chapter and two in chapter 3 of the introduction. So did every page of the saving runs, and
+  every live page, downloaded again after the saves. No other `main_ws_bot.py` process was running on the machine.
+- **The chapters' mirror:** their run had `--no-post-download`, since a refresh was not part of the task. So
+  `in/mam-ws/` and what is made from it keep the six slips until the next refresh. The English of the six doc-parts
+  has the right sense already, without a hover, so its words stay at that refresh.
+- **The introduction's mirror:** its run refreshed it. All thirteen mirrored pages were rewritten, and only chapter 3
+  changed. The “Drift list” names two sections of chapter 3 of the English page on Wikisource, for the footnote that
+  cites page 67 of Breuer. An apostrophe's shape does not reach the English, so nothing in it changes.
+- **The English edition of the introduction:** two sections of chapter 3 follow the new revision, and their English
+  stays. The page had a true geresh at both places already, so only the revision and its date change there.
+- **Near-Aleppo:** the record of Ezekiel 40:26 in `in/near-aleppo/doc-note-review.json` quotes the doc-part with its
+  slip in three places, for the next refresh of the chapters to carry along.
+- **Left as it is:** `doc/intro-doc-audit/`, a record pinned to its source commit, and `hbce-psalms/out/`, a frozen
+  record of one run. Both quote some of these slips.
+- **One-shot:** confirmed 2026-12-29, immediately after the saves: a `--no-save` re-run of each raised
+  "Expected 1 occurrence".
+- **Edit level:** Raw page text string replacement, chapter-targeted, and page-targeted for the introduction.
+- **Runs:** the saves were at 8:03 PM to 8:05 PM New York time. The edit files are in `in/mam-ws-bot-edits/`:
+  `doc-note-slips-in-no-issue.json`, with its `.chapters.json` selector, and `intro-ch3-two-curly-apostrophes.json`.
+  The run artifacts are in the clone `GitRepos/MAM-basics`. Under `.novc/mam-ws-bot-real-runs/`, the saving run is
+  `20261229-200325-230492-0500` and the dry run `20261229-200252-006293-0500`. Under `.novc/mam-ws-bot-intro-runs/`,
+  the saving run is `20261229-200429-264672-0500` and the dry run `20261229-200258-322365-0500`. The one-shot re-runs
+  raised before they wrote any.
+
+| Page | Revision | Where | It had | It has |
+|---|---|---|---|---|
+| Numbers 8 | [3111226 → 3111498](https://he.wikisource.org/w/index.php?title=%D7%91%D7%9E%D7%93%D7%91%D7%A8%20%D7%97%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111498&oldid=3111226) | 8:18, doc-part 2 | עמ’ 46 | עמ' 46 |
+| Numbers 26 | [3101101 → 3111499](https://he.wikisource.org/w/index.php?title=%D7%91%D7%9E%D7%93%D7%91%D7%A8%20%D7%9B%D7%95%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111499&oldid=3101101) | 26:23, doc-part 1 | בן נפלתי | בן נפתלי |
+| Ezekiel 40 | [3008026 → 3111500](https://he.wikisource.org/w/index.php?title=%D7%99%D7%97%D7%96%D7%A7%D7%90%D7%9C%20%D7%9E%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111500&oldid=3008026) | 40:26, doc-part 1 | כמו כמו | כמו |
+| Zechariah 12 | [2988147 → 3111501](https://he.wikisource.org/w/index.php?title=%D7%96%D7%9B%D7%A8%D7%99%D7%94%20%D7%99%D7%91%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111501&oldid=2988147) | 12:11, doc-part 3 | ועקבותיהם | ובעקבותיהם |
+| Psalms 118 | [2988270 → 3111502](https://he.wikisource.org/w/index.php?title=%D7%AA%D7%94%D7%9C%D7%99%D7%9D%20%D7%A7%D7%99%D7%97%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111502&oldid=2988270) | 118:25, doc-part 2 | הילסהיימר | הילדסהיימר |
+| Daniel 3 | [3111004 → 3111503](https://he.wikisource.org/w/index.php?title=%D7%93%D7%A0%D7%99%D7%90%D7%9C%20%D7%92%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111503&oldid=3111004) | 3:25, doc-part 2 | מסורת=ל,ד | מסורת-ל,ד |
+| Chapter 3 of the introduction | [3111258 → 3111504](https://he.wikisource.org/w/index.php?title=%D7%95%D7%99%D7%A7%D7%99%D7%98%D7%A7%D7%A1%D7%98%3A%D7%9E%D7%91%D7%95%D7%90%20%D7%9C%D7%9E%D7%A7%D7%A8%D7%90%20%D7%A2%D7%9C%20%D7%A4%D7%99%20%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94%2F%D7%A4%D7%A8%D7%A7%20%D7%92&diff=3111504&oldid=3111258) | a footnote that cites page 67 of Breuer | עמ’ 67 | עמ' 67 |
+| Chapter 3 of the introduction | [3111258 → 3111504](https://he.wikisource.org/w/index.php?title=%D7%95%D7%99%D7%A7%D7%99%D7%98%D7%A7%D7%A1%D7%98%3A%D7%9E%D7%91%D7%95%D7%90%20%D7%9C%D7%9E%D7%A7%D7%A8%D7%90%20%D7%A2%D7%9C%20%D7%A4%D7%99%20%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94%2F%D7%A4%D7%A8%D7%A7%20%D7%92&diff=3111504&oldid=3111258) | before the name of Israel Yeivin | פרופ’ ישראל | פרופ' ישראל |
+
 ## How to look up the original code
 
 All old versions live in the predecessor repo, `bdenckla/trope`. No forest keeps a clone of it

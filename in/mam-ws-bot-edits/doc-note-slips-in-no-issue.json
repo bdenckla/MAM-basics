@@ -1,0 +1,52 @@
+{
+  "summary": "Correct small slips in the doc-notes on Num 8:18, Num 26:23, Ezek 40:26, Zech 12:11, Ps 118:25 and Dan 3:25, one in each",
+  "edit-kind": "explicit-replacement",
+  "edits": {
+    "Numbers": [
+      {
+        "ch": "ח",
+        "old": "עמ’ 46",
+        "new": "עמ' 46",
+        "comment": "Numbers 8:18: doc-part 2 of the doc-note: a straight apostrophe, not a curly one"
+      },
+      {
+        "ch": "כו",
+        "old": "בן נפלתי",
+        "new": "בן נפתלי",
+        "comment": "Numbers 26:23: doc-part 1 of the doc-note: two letters were swapped in the name Ben Naphtali"
+      }
+    ],
+    "Ezekiel": [
+      {
+        "ch": "מ",
+        "old": "כמו כמו",
+        "new": "כמו",
+        "comment": "Ezekiel 40:26: doc-part 1 of the doc-note: a word was typed twice"
+      }
+    ],
+    "Zechariah": [
+      {
+        "ch": "יב",
+        "old": "ועקבותיהם",
+        "new": "ובעקבותיהם",
+        "comment": "Zechariah 12:11: doc-part 3 of the doc-note: a letter was missing"
+      }
+    ],
+    "Psalms": [
+      {
+        "ch": "קיח",
+        "old": "הילסהיימר",
+        "new": "הילדסהיימר",
+        "comment": "Psalms 118:25: doc-part 2 of the doc-note: a letter was missing in the name Hildesheimer"
+      }
+    ],
+    "Daniel": [
+      {
+        "ch": "ג",
+        "old": "מסורת=ל,ד",
+        "new": "מסורת-ל,ד",
+        "comment": "Daniel 3:25: doc-part 2 of the doc-note: a hyphen, not an equals sign, joins the word to the sigla"
+      }
+    ]
+  }
+}

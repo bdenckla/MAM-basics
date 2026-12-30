@@ -662,7 +662,7 @@ There are 27 differences of all these kinds in the Torah (the text of the letter
 See [[מקרא על פי המסורה/תורה כתיב|'''the Torah according to the scribal tradition''' (in the letters of the $ketiv only)]].
 
 ==The scribal tradition in the Torah compared with the readers’ tradition: the difference in accuracy==
-{{follows|id=scribes-and-readers|revision=3108344|date=2026-12-14}}
+{{follows|id=scribes-and-readers|revision=3111504|date=2026-12-30}}
 
 There is a difference in principle between the tradition of '''writing''' that is reflected in the manuscripts and the tradition of '''recitation''' (that is, the pronunciation and the melody) that is found in them. The text of '''the letters''' in the manuscripts is not uniform at all, but '''the points and accents of the words''' are uniform in almost every place. Breuer’s findings show that the text of the accents that emerges from the manuscripts is wonderfully stable, and even in the accepted text of the printed editions we do not find many differences of importance; in its accents, the text of the printed editions is more accurate even than some of the manuscripts. Much the same is true of the points: their text in the manuscripts is stable and uniform, and there are no disagreements of principle in it, whereas in the accepted text of the printed editions the number of differences is indeed noticeable, but not especially large.
 
@@ -709,7 +709,7 @@ It appears, then, that the '''tradition of recitation''' of the Tiberian Masoret
 An edition of the Bible based on the Aleppo Codex and the manuscripts close to it will therefore be a faithful representative of the Tiberian readers’ tradition, as a whole and in its details.
 
 ==The readers’ tradition in the Torah: the use of כתי"ל as the basis for the points and accents==
-{{follows|id=basis-for-points-and-accents|revision=3108344|date=2026-12-14}}
+{{follows|id=basis-for-points-and-accents|revision=3111504|date=2026-12-30}}
 
 In his book '''''The Aleppo Codex of the Bible: A Study of Its Vocalization and Accentuation''''', Prof. Israel Yeivin compared the points and accents of the Aleppo Codex with those of the manuscripts close to it and far from it (and even with the customs of the printed editions). At the end of his book he summed up:
 

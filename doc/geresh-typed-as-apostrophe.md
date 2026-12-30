@@ -85,7 +85,8 @@ footnote or a doc-part is judged as a whole.
 - **Curly marks.** MAM types 15 abbreviations with one: 11 in the doc-notes and four in chapter 3 of the
   Introduction. The closed list replaces nine of those in the doc-notes, and the two rules take the other six: עמ’ at
   Numbers 8:18, ואח”כ at Deuteronomy 16:3, and עמ’, פרופ’, שי”ן and וי”ו in chapter 3. So our pages have the true
-  marks in all 15.
+  marks in all 15. On 2026-12-29 Ben's bot typed three of them straight on Wikisource, by his decision 92-3: עמ’ at
+  Numbers 8:18, and עמ’ and פרופ’ in chapter 3.
 - **Two apostrophes in a row** stay as they are typed, since nearly all are the wiki's signs for italics and bold. One
   pair is neither: at Genesis 43:12, MAM has ג'' in an answer that it quotes from *Meʾorot Natan*, which has one double
   mark there ([angle-brackets-in-doc-notes.md](angle-brackets-in-doc-notes.md), “The marks at single letters in the

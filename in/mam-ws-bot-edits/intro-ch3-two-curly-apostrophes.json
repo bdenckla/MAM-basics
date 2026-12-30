@@ -1,0 +1,18 @@
+{
+  "summary": "Use a straight apostrophe in two abbreviations, as in the rest of the chapter, in place of a curly one",
+  "edit-kind": "explicit-replacement",
+  "pages": {
+    "ch3": [
+      {
+        "old": "עמ’ 67",
+        "new": "עמ' 67",
+        "comment": "line 693 of revision 3111258: a footnote that cites page 67 of Breuer: a straight apostrophe, not a curly one"
+      },
+      {
+        "old": "פרופ’ ",
+        "new": "פרופ' ",
+        "comment": "line 699 of revision 3111258: before the name of Israel Yeivin: a straight apostrophe, not a curly one"
+      }
+    ]
+  }
+}

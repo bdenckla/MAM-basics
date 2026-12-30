@@ -843,6 +843,7 @@ skill then revises their English:
 | The 64 verses in the tables of `py/ws/ws_bot_edit_history.md`, under “2026-12-28 — Slips in the doc-notes on the Torah and the Prophets” | Ben's bot corrected 66 slips of the Hebrew. That leaves the English word for word at all but two of the verses. At Genesis 41:33 the hover on the slip goes, and at 1 Kings 3:20 the quoted `{h:מערבי}` becomes `{h:מערבאי}`. The `why` goes at Exodus 34:7, Numbers 10:36, Deuteronomy 4:42 and Joshua 1:7, where the sigla now have their commas and gershayim. At Numbers 33:9 a siglum changes too, by Avi's edit for #423 |
 | Genesis 6:16 and 27:46, Leviticus 25:10, Deuteronomy 2:10, Joshua 21:22, 1 Samuel 14:49, 2 Samuel 7:22 | Avi corrected slips of MAM-basics#428 and #429 by hand on 2026-12-27, two of them at Joshua 21:22, and reworded some of these doc-parts. The `why` at Joshua 21:22 goes |
 | Leviticus 25:7 and 26:28; Numbers 7:60, 10:8 and 21:4; Deuteronomy 1:33, 2:20, 4:40, 9:3 and 28:49; Zechariah 4:11; Ecclesiastes 5:7; Daniel 4:23, 4:24 and 7:27; Nehemiah 13:13; 1 Chronicles 10:2 | Avi edited them by 2026-12-28 for MAM-basics#423, mostly their lists of sources. At Deuteronomy 9:3 the Hebrew no longer names דותן twice, so the hover on “WLC” goes |
+| Numbers 8:18 and 26:23, Ezekiel 40:26, Zechariah 12:11, Psalms 118:25, Daniel 3:25 | Ben's bot corrected a slip in each on 2026-12-29 (92-3). That leaves the English word for word |
 | Genesis 41:50, Exodus 21:35, Numbers 21:4 and Deuteronomy 2:10, which the rows above name too | The siglum א(ס) now stands inside the signs < and >, so the English says `{א(ס)} has …` there, and its `{{added\|{א(ס)}:}}` goes (90-5) |
 
 The near-Aleppo page on Genesis 43:28 has its own copy of that doc-note, and the mega stops there until the
@@ -851,33 +852,25 @@ copy is brought up to date. That work is an item of
 
 ### Slips of the Hebrew that no issue has
 
-The session that checked Codex's review of 2026-12-29 found the first four of these slips, and the session that wrote
-[quotation-marks-in-doc-notes.md](quotation-marks-in-doc-notes.md) that day found the last four. Neither corrected any.
-The English has the right sense at each, and needs no change:
+Ben's bot corrected the eight slips that were listed here, six in doc-notes and two in chapter 3 of the Introduction,
+on 2026-12-29, by his decision 92-3: “Regarding 92-3, just fix all 8 now.” `py/ws/ws_bot_edit_history.md` has them,
+under “2026-12-29 — Eight small slips that no issue listed”. The English had the right sense at each, and needed no
+change.
 
-| Doc-part, or place in the Introduction | The Hebrew has | It should have |
-|---|---|---|
-| Ezekiel 40:26 | `כמו כמו` | `כמו` |
-| Zechariah 12:11, the third | `ועקבותיהם` | `ובעקבותיהם` |
-| Psalms 118:25, the second | `הילסהיימר` | `הילדסהיימר`, the name Hildesheimer |
-| Daniel 3:25, the second | `מסורת=ל,ד` | `מסורת-ל,ד` |
-| Numbers 26:23, the first | `בן נפלתי` | `בן נפתלי`, the name Ben Naphtali |
-| Numbers 8:18, the second | `עמ’ 46` | `עמ' 46`, with a straight apostrophe |
-| Chapter 3, the footnote that cites page 67 of Breuer | `עמ’ 67` | `עמ' 67`, with a straight apostrophe |
-| Chapter 3, before the name of Israel Yeivin | `פרופ’` | `פרופ'`, with a straight apostrophe |
+Two more doc-parts were listed here as possible slips. A look at a source of each, on 2026-12-29, showed that both
+have one:
 
-Where these eight should go is Ben's decision 92-3, which was open on 2026-12-29: into #433, into an issue of their
-own, to his bot with no issue, or nowhere but this list. The question is on a page that is private to Ben,
+1. **Genesis 49:30, the second.** It gives the phrase of the printed tradition and of Koren with a merkha on the
+   word אשר, though it says that the word is joined by maqaf. Koren, printed page 78, has the maqaf and no merkha.
+   The merkha is probably left over from MAM's own word.
+2. **Ezekiel 40:24, the second.** It gives the word of the Aleppo Codex as `ואילמיו`, with the letters of the qere.
+   Page 184 verso of the codex has `ואילמו`, with the letters of the ketiv, at the end of the first line of its left
+   column, in [the Internet Archive's picture](https://archive.org/details/aleppo-codex/page/n367/mode/1up).
+   near-Aleppo has the yod too, because it follows this doc-part there, by a policy that
+   `py/near_aleppo/phase3_policies.py` names.
+
+What to do about the two is Ben's decision 92-5, open since 2026-12-29, on a page that is private to him,
 https://claude.ai/artifact/VNb97PnJZxL1ZzuNE2NrU2.
-
-Two more doc-parts may have a slip, but someone has to look at the source first:
-
-1. **Genesis 49:30, the second.** The phrase that it quotes from the printed tradition has a merkha on the word אשר,
-   though the doc-part says that the word is joined by maqaf. The merkha may be left over from MAM's own word. An edition
-   such as Koren would show it.
-2. **Ezekiel 40:24, the second.** The word that it quotes from the Aleppo Codex has the letters of the qere, `ואילמיו`,
-   where the ketiv is `ואילמו`. The doc-part on 40:26 quotes the like word with the letters of its ketiv, `ואלמו`. The
-   page of the codex would show it.
 
 The fourth doc-part on Song of Songs 5:2 has no such slip. It quotes Yeivin on a dot in the letter ו that stresses the
 letter's vocalic pronunciation, `מבטאה התנועי`, where the sense seems to need the consonantal one, `העיצורי`. But those
