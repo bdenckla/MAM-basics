@@ -11,11 +11,13 @@ from mb_cmn import template_names, ws_tmpl2
 # validate_template raises on any template name or parameter identity not listed here.
 _SHAPES = {
     "כו״ק": template_names.KETIV_FIRST_PARAM_ORDERS,
+    "מ:אות לתשומת לב": (("1",),),
     "מ:אות-ג": (("1",),),
     "מ:אות-מיוחדת-במילה": (("1", "2", "3", "4", "5"),),
     "מ:אות-ק": (("1",),),
     "מ:הערה-2": (("1", "2", "3"),),
     "מ:כו״ק מיוחד": (("1", "2", "סוג"),),
+    "מ:כינוי בציטוט": (("1",),),
     "מ:כפול": (("כפול", "א", "ב"),),
     "מ:לגרמיה-2": ((),),
     "מ:פסק": ((),),
