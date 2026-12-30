@@ -821,6 +821,24 @@ writing on it. A line holding only erased writing or only a Masorah note is not 
 description says what it holds. Charles Loder's TEI, MAM-basics' Leningrad index and its line
 data for other manuscripts count IB; the UXLC's change records count NIB.
 
+## The dot of a Masoretic note is Unicode COMBINING DOT ABOVE
+
+A Masoretic note has a dot above a letter that is a numeral or an abbreviation, as in ל̇, "nowhere
+else", and כת̇, "written". Transcribe that dot with Unicode COMBINING DOT ABOVE, which the SBL Hebrew
+manual calls the masorah or number dot (page 15; MAM-private's `sbl-hebrew-manual/` has a copy).
+Unicode UPPER DOT is only for the extraordinary points of the Bible's text, as at Psalm 27:13 (page 14
+of the manual). A source may have Unicode UPPER DOT in a Masoretic note, as the *Masora Thesaurus* in
+Accordance does. Change it, and say so where the transcription's origin is recorded.
+
+Ben, 2026-12-30, of a page that had transcribed the dots of a note in BHS's margin: *"are you using
+extraordinary dot above to transcribe the above-dot in BHS? If so, please use COMBINING DOT ABOVE
+instead, and note this as a policy"*. He had already chosen that character for such dots on
+2026-11-18, for a private OCR export, as MAM-basics#372 records.
+
+The dot is neither a point nor an accent, so a letter that has it keeps the font of the text around
+it, by `references/rendered-prose.md`, "Unpointed Hebrew keeps the surrounding font". Taamey D has no
+anchor for this dot, and so does not place it above its letter; MAM-basics#372 asks for one.
+
 ## Sheva, shewa, and `MUDGASH`
 
 - **Use `sheva` only when the text stays close to a Unicode code point.** A short lowercase name

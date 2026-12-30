@@ -49,6 +49,9 @@ class Page:
     uxlc: (
         tuple
     ) = ()  # change records, such as 2021.04.01/2020.12.29-1, perhaps with a remark after a space
+    signs: (
+        tuple
+    ) = ()  # (sign, what it means) where the table of signs lacks it, or would say something else
     revised: str = ""  # the day of its last revision, if it had one
 
 

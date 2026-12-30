@@ -146,7 +146,7 @@ def page_body(page):
     body = "\n".join(
         f"<h2>{H.rich(heading)}</h2>\n{text}" for heading, text in parts if text
     )
-    signs = notes.signs(body)
+    signs = notes.signs(body, page.signs)
     assert signs or "#signs" not in body, page.slug
     images = re.findall(r'<img src="img/([^"]+)\.jpg"', body)
     shown = re.sub(r"<[^>]+>", "", body)

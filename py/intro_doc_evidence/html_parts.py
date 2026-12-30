@@ -45,9 +45,10 @@ HEBREW = re.compile(
     f"[\N{HEBREW LETTER ALEF}-\N{HEBREW PUNCTUATION GERSHAYIM}{_MARKS}]"
 )
 # a run of letters and marks, with the no-break space that a mark without a letter stands on, and with the
-# stroke of a legarmeh or a paseq that a space sets apart from it
+# stroke of a legarmeh or a paseq that a space sets apart from it.  The dot above a letter of a Masoretic note is
+# COMBINING DOT ABOVE, by Ben's policy of 2026-12-30: it is no point, so such a letter keeps the font around it.
 _RUN = re.compile(
-    f"(?:[\N{HEBREW LETTER ALEF}-\N{HEBREW PUNCTUATION GERSHAYIM}{_MARKS}{MAQAF}"
+    f"(?:[\N{HEBREW LETTER ALEF}-\N{HEBREW PUNCTUATION GERSHAYIM}{_MARKS}{MAQAF}\N{COMBINING DOT ABOVE}"
     f"\N{ZERO WIDTH JOINER}\N{COMBINING GRAPHEME JOINER}]|\N{NO-BREAK SPACE}(?=[{_MARKS}]))+"
     "(?:[ \N{NO-BREAK SPACE}\N{THIN SPACE}]\N{HEBREW PUNCTUATION PASEQ})?"
 )
@@ -109,11 +110,13 @@ def _cell(markup):
 
 
 def claims(*rows):
-    """Passages in Hebrew and in English.  A row is a heading, or a (Hebrew, English) pair."""
+    """Passages in Hebrew and in English.  A row is a heading, a (Hebrew, English) pair, or the Hebrew alone."""
     out = ""
     for row in rows:
         if isinstance(row, str):
             out += f'<tr><th colspan="2" scope="colgroup">{row}</th></tr>\n'
+        elif len(row) == 1:
+            out += f'<tr><td dir="rtl" colspan="2">{relinked(row[0])}</td></tr>\n'
         else:
             out += f'<tr><td dir="rtl">{relinked(row[0])}</td>{_cell(relinked(row[1]))}</tr>\n'
     return f'<div class="wide"><table class="grid note">\n{out}</table></div>'
@@ -268,26 +271,34 @@ def _hebrew(text, quoted):
 
 
 def transcribed(name):
-    """The passage that an image shows, as an (Hebrew, English) pair of HTML, or None."""
+    """The passage that an image shows, as a row of claims, or None.
+
+    A passage that has only words of the Bible has no translation, so its row is the Hebrew alone.  One whose line
+    runs from left to right in its book, as in the appendix of an English edition, does so here too.
+    """
     entry = data.transcription(name)
     if entry is None:
         return None
     entries = entry.get("entries")
-    quoted = re.findall("<<(.*?)>>", entry["en"])
+    quoted = re.findall("<<(.*?)>>", entry.get("en", ""))
     hebrew = _hebrew(("\n" if entries else " ").join(entry["he"]), quoted).replace(
         "\n", "<br>"
-    )
+    ) + (" […]" if entry.get("goes_on") else "")
+    if entry.get("left_to_right"):
+        hebrew = f'<bdi dir="ltr">{hebrew}</bdi>'
+    if "en" not in entry:
+        return (hebrew,)
     english = html.escape(entry["en"], quote=False)
     english = re.sub(r"&lt;&lt;(.*?)&gt;&gt;", _form, english)
     english = _raised(re.sub(r"\[\[([^\]]+)\]\]", _term, english))
     if entries:
         assert " / " in english or len(entry["he"]) == 1, name
         english = english.replace(" / ", "<br>")
-    return hebrew + (" […]" if entry.get("goes_on") else ""), english
+    return hebrew, english
 
 
 def figure(name):
-    """One image: its source, what to look at, the image, and below it its text and translation.
+    """One image: its source, what to look at, the image, and below it its text and any translation.
 
     The name of a photographed page links to the photograph of the whole page, and the image to its own file.
     An arrow stands outside the image, above or below the place that it points at.

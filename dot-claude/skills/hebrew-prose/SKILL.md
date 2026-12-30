@@ -1,6 +1,6 @@
 ---
 name: hebrew-prose
-description: Ben's house rules for writing, editing, or reviewing any prose about Hebrew accentuation or cantillation, including rendered pages, docstrings, comments, commit messages, issue text, and chat. Use whenever text discusses accents, cantillation, maqaf, meteg, paseq or legarmeh, strands, the Decalogues' two cantillations, or the prose and poetic systems. Also use for terminology for unpointed Biblical Hebrew, for manuscript-versus-transcription prose beyond accentuation, for any prose that names a manuscript page or folio, such as "page F159A", and for any prose that names the parts of a MAM documentation note, which are doc-parts or clauses, never lines, and for any English rendering of a MAM documentation note, whose דפוסים is "the printed tradition". Also use for the layout of any page or document, on any subject, that puts introductory material before a big table.
+description: Ben's house rules for writing, editing, or reviewing any prose about Hebrew accentuation or cantillation, including rendered pages, docstrings, comments, commit messages, issue text, and chat. Use whenever text discusses accents, cantillation, maqaf, meteg, paseq or legarmeh, strands, the Decalogues' two cantillations, or the prose and poetic systems. Also use for terminology for unpointed Biblical Hebrew, for manuscript-versus-transcription prose beyond accentuation, for any prose that names a manuscript page or folio, such as "page F159A", for any transcription of a Masoretic note, whose dots are COMBINING DOT ABOVE, and for any prose that names the parts of a MAM documentation note, which are doc-parts or clauses, never lines, and for any English rendering of a MAM documentation note, whose דפוסים is "the printed tradition". Also use for the layout of any page or document, on any subject, that puts introductory material before a big table.
 ---
 
 # Hebrew accentuation prose
@@ -101,6 +101,9 @@ the repository-specific reference before writing. Load only the references neede
 - **A precise term, transliteration, name, or exemption:** read `references/terminology.md`.
 - **A manuscript page or folio locator, such as "page F159A":** read `references/terminology.md`,
   “A manuscript page is named as a page, never as "folio 57a"”.
+- **A transcription of a Masoretic note:** the dot above its letters is Unicode COMBINING DOT
+  ABOVE, never Unicode UPPER DOT; read `references/terminology.md`, “The dot of a Masoretic note is
+  Unicode COMBINING DOT ABOVE”.
 - **The parts of a MAM documentation note that the `ש` template separates:** call them doc-parts
   or clauses, never lines, and paragraphs only where their `<p>` formatting is the subject; read
   `references/terminology.md`, “A doc-note's parts are doc-parts or clauses, never lines”.

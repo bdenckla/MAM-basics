@@ -6,7 +6,8 @@ import re
 from intro_doc_evidence import html_parts as H
 from mam_intro import sigla, terms as intro_terms
 
-# a pattern that a page's text has when it names a source -> the source
+# a pattern that a page's text has when it names a source -> the source.  @BTJC@ is the short name of Breuer's book
+# on the Jerusalem Crown, in parentheses, on a page that uses it.
 SOURCES = (
     (
         r"Da’at Miqra",
@@ -17,7 +18,7 @@ SOURCES = (
     ),
     (
         r"Breuer, The Biblical Text|The Biblical Text in the Jerusalem Crown",
-        "<b>The Biblical Text in the Jerusalem Crown Edition</b>: Mordechai Breuer,"
+        "<b>The Biblical Text in the Jerusalem Crown Edition</b>@BTJC@: Mordechai Breuer,"
         ' <span data-hebrew-plural-ok="the title that the book gives itself in English">The Biblical Text in the'
         " Jerusalem Crown Edition and Its Sources in the Masora and Manuscripts</span> (Jerusalem: Keren Ha-Masora, 2003;"
         " in Hebrew). It is about the letters and the Masorah.",
@@ -39,7 +40,7 @@ SOURCES = (
         "<b>BHS</b>: Biblia Hebraica Stuttgartensia, an edition of the Leningrad Codex (5th edition, Stuttgart: Deutsche"
         " Bibelgesellschaft, 1997). Gérard E. Weil edited its Masorah. The image is from"
         ' <a href="https://archive.org/details/biblia-hebraica-stuttgartensia-bhs-5th_202210">a copy at the Internet'
-        " Archive</a>.",
+        " Archive</a>. Weil’s preface was read in the Russian translation at the front of that copy.",
     ),
     (
         r"Biblia Hebraica Quinta",
@@ -49,7 +50,7 @@ SOURCES = (
     (
         r"Masora Thesaurus",
         "<b>The Masora Thesaurus</b>: Aron Dotan and Nurit Reich’s collection of the Masoretic notes of the Leningrad Codex,"
-        " arranged by the atoms that the notes are about. It is part of the Bible program Accordance.",
+        " arranged by the words that the notes are about. It is part of the Bible program Accordance.",
     ),
     (
         r"the facsimile edition of 1998",
@@ -226,8 +227,12 @@ def key(both, passages, own):
     return f'<p class="key">{H.rich(" ".join(out))}</p>'
 
 
-def signs(markup):
-    """What the signs of manuscripts and books and the Hebrew terms on a page mean: a heading and a table."""
+def signs(markup, own=()):
+    """What the signs of manuscripts and books and the Hebrew terms on a page mean: a heading and a table.
+
+    own has the page's own words for a sign, in place of the general ones, and the signs that no hover explains.
+    """
+    own = dict(own)
     sources, terms, others = set(), set(), set()
     printed = ""
     for text, title in _hovered(markup):
@@ -257,9 +262,14 @@ def signs(markup):
     if printed:
         others.add((PRINTED[0].upper() + PRINTED[1:], printed))
     rows += [
-        (sign, re.sub("[א-ת]+", r"[[\g<0>]]", html.escape(meaning, quote=False)))
+        (
+            sign,
+            own.pop(sign, "")
+            or re.sub("[א-ת]+", r"[[\g<0>]]", html.escape(meaning, quote=False)),
+        )
         for sign, meaning in sorted(others)
     ]
+    rows += own.items()
     if not rows:
         return ""
     heading = '<h2 id="signs">The signs and Hebrew terms on this page</h2>\n'
@@ -270,8 +280,9 @@ def signs(markup):
 
 def named(text):
     """The sources that the page's text names."""
+    short = " (BTJC)" if re.search(r"\bBTJC\b", text) else ""
     items = "".join(
-        f"<li>{H.rich(source)}</li>\n"
+        f"<li>{H.rich(source.replace('@BTJC@', short))}</li>\n"
         for pattern, source in SOURCES
         if re.search(pattern, text)
     )
@@ -290,10 +301,11 @@ def about(text, has_images, has_arrows, has_transcription, quoted_on):
         )
     if has_transcription:
         out.append(
-            "The Hebrew text under an image of a book, and its English translation, are Claude’s too. A second agent"
+            "The Hebrew text under an image, and any English translation of it, are Claude’s too. Words of the Bible are"
+            " translated only where their meaning matters here. In that English, square brackets hold words that the"
+            " translation adds. Where the book itself has square brackets, the English has round ones. A second agent"
             " transcribed the same images without seeing the first transcription, and every difference was settled on"
-            " enlarged images. In that English, square brackets hold words that the translation adds. Where the book"
-            " itself has square brackets, the English has round ones."
+            " enlarged images."
         )
     if has_images:
         added = " The arrows beside them are added here." if has_arrows else ""

@@ -4,6 +4,7 @@ in/intro-doc-evidence/README.md says what the files hold and how they were made.
 """
 
 import json
+import re
 import unicodedata
 from functools import lru_cache
 
@@ -13,6 +14,8 @@ from mb_cmn.uni_denorm import has_std_mark_order
 FOLDER = paths.repo_root() / "in" / "intro-doc-evidence"
 LETTERS = "the Hebrew letters"
 DIGITS = "the digits"
+# what an entry of printed-passages.json may have; the README says what each means
+_KEYS = {"region", "he", "en", "entries", "goes_on", "left_to_right", "remark"}
 
 
 @lru_cache(maxsize=None)
@@ -38,7 +41,7 @@ def photograph(name):
 
 
 def transcription(name):
-    """The text and the translation of the passage that an image shows, or None."""
+    """The text of the passage that an image shows, with any translation, or None."""
     return load("printed-passages.json")["passages"].get(name)
 
 
@@ -55,11 +58,33 @@ def characters(region):
     return out
 
 
+def _unmarked_words(line):
+    """The Hebrew words of a line that have neither a point nor an accent."""
+    first, last = "\N{HEBREW ACCENT ETNAHTA}", "\N{HEBREW POINT QAMATS QATAN}"
+    return [
+        word
+        for word in re.split(r"[\s\N{HEBREW PUNCTUATION MAQAF}]+", line)
+        if re.search("[\N{HEBREW LETTER ALEF}-\N{HEBREW LETTER TAV}]", word)
+        and not any(
+            first <= char <= last and unicodedata.combining(char) for char in word
+        )
+    ]
+
+
 def check():
-    """Raise if a transcription has a character outside its region's set, or marks out of MAM's order."""
+    """Raise if a transcription has a character outside its region's set, or marks out of MAM's order.
+
+    Raise too if one that has more than words of the Bible has no translation.  Ben, 2026-12-30: "only translate
+    Bible words in the rare case in which their meaning is at issue".  A word with neither a point nor an accent is
+    taken to be the book's own.
+    """
     for name, entry in load("printed-passages.json")["passages"].items():
+        if unknown := set(entry) - _KEYS:
+            raise ValueError(f"{name}: unknown keys: {sorted(unknown)}")
         allowed = characters(entry["region"]) | set("{^}")  # {^11} is a raised number
         for line in entry["he"]:
+            if "en" not in entry and (words := _unmarked_words(line)):
+                raise ValueError(f"{name}: no translation: {ascii(words)}")
             if outside := {
                 unicodedata.name(char) for char in line if char not in allowed
             }:

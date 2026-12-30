@@ -47,12 +47,12 @@
   ],
   "BHS, text and margin": [
    "the Hebrew letters",
+   "COMBINING DOT ABOVE",
    "FULL STOP",
    "HEBREW ACCENT ETNAHTA",
    "HEBREW ACCENT TIPEHA",
    "HEBREW ACCENT ZAQEF GADOL",
    "HEBREW MARK MASORA CIRCLE",
-   "HEBREW MARK UPPER DOT",
    "HEBREW POINT DAGESH OR MAPIQ",
    "HEBREW POINT HIRIQ",
    "HEBREW POINT HOLAM",
@@ -375,13 +375,18 @@
   "Masorah Parva, the Aleppo Codex": [
    "the Hebrew letters",
    "the digits",
-   "HEBREW MARK UPPER DOT",
+   "COMBINING DOT ABOVE",
    "SPACE"
   ],
   "Masorah Parva, the Leningrad Codex": [
    "the Hebrew letters",
    "the digits",
-   "HEBREW MARK UPPER DOT",
+   "COMBINING DOT ABOVE",
+   "SPACE"
+  ],
+  "Masorah Magna, the Leningrad Codex": [
+   "the Hebrew letters",
+   "COMBINING DOT ABOVE",
    "SPACE"
   ]
  },
@@ -391,7 +396,6 @@
    "he": [
     "ט֥וֹב וָרָֽע׃ וְנָהָר֙ יֹצֵ֣א מֵעֵ֔דֶן לְהַשְׁק֖וֹת 10"
    ],
-   "en": "[…] good and evil. 10 [in the margin] And a river goes out of Eden to water […]",
    "goes_on": true
   },
   "num1-breuer": {
@@ -413,8 +417,7 @@
    "region": "BHL, text",
    "he": [
     "שְׁלֻֽמִיאֵ֖ל בֶּן־צוּרִֽישַׁדָּֽי׃"
-   ],
-   "en": "Shelumiel son of Zurishaddai."
+   ]
   },
   "num22-penkower-77": {
    "region": "Penkower, notes",
@@ -495,15 +498,13 @@
    "region": "Jerusalem Crown, text",
    "he": [
     "לַֽיהֹוָ֣ה אֱלֹהֶ֑יךָ"
-   ],
-   "en": "[…] to the LORD your God [with the accents of the [[תחתון]] cantillation]"
+   ]
   },
   "deut5-crown-elyon": {
    "region": "Jerusalem Crown, text",
    "he": [
     "לַֽיהֹוָ֣ה אֱלֹהֶ֗יךָ"
-   ],
-   "en": "[…] to the LORD your God [with the accents of the [[עליון]] cantillation]"
+   ]
   },
   "jos14-crown": {
    "region": "Jerusalem Crown, text",
@@ -511,7 +512,6 @@
     "וָֽאָשֵׁ֤ב אֹתוֹ֙ דָּבָ֔ר כַּֽאֲשֶׁ֖ר עִם־",
     "לְבָבִֽי׃ וְאַחַי֙ אֲשֶׁ֣ר עָל֣וּ עִמִּ֔י"
    ],
-   "en": "[14:7] and I brought him back a report as it was in my heart. [14:8] And my brothers who went up with me",
    "goes_on": true
   },
   "jos14-breuer": {
@@ -581,7 +581,6 @@
    "he": [
     "כַּאֲשֶׁ֥ר יִשְׁאַל־ ִ֖ בִּדְבַ֣ר"
    ],
-   "en": "as [a man] would inquire of the oracle [of God; in the gap stand only the ḥiriq and the tipeḥa of the qere [[איש]], “a man”]",
    "goes_on": true
   },
   "sam16-yeivin": {
@@ -630,20 +629,20 @@
   "ps27-leningrad-note": {
    "region": "Masorah Parva, the Leningrad Codex",
    "he": [
-    "לׄ",
+    "ל̇",
     "נקוד",
     "מלעל",
     "ומלרע",
-    "בׄ מׄ",
-    "וׄ"
+    "ב̇ מ̇",
+    "ו̇"
    ],
    "en": "[It occurs so] nowhere else, dotted above and below, except [the] [[ו]]"
   },
   "ps27-aleppo-note": {
    "region": "Masorah Parva, the Aleppo Codex",
    "he": [
-    "דׄ כת א",
-    "נקוד מלמעׄ ולמטה"
+    "ד̇ כת א",
+    "נקוד מלמע̇ ולמטה"
    ],
    "en": "[The note at the right:] 4 [times] written with an [[א]] / [The note at the left:] dotted above and below",
    "entries": true
@@ -721,8 +720,7 @@
    "region": "BHL, text",
    "he": [
     "אֶֽקֲרָ֣א"
-   ],
-   "en": "<<אֶֽקֲרָ֣א>> [“I call”]"
+   ]
   },
   "ps31-crown-list": {
    "region": "Jerusalem Crown, lists",
@@ -744,8 +742,7 @@
    "region": "Yeivin",
    "he": [
     "וְלִ֥שֲׁכֵנַ֨י׀"
-   ],
-   "en": "<<וְלִ֥שֲׁכֵנַ֨י׀>>"
+   ]
   },
   "ps31-yeivin": {
    "region": "Yeivin",
@@ -776,15 +773,13 @@
    "region": "BHL, text",
    "he": [
     "שִֽׁמְעָֽה־תְפִלָּתִ֨י ׀"
-   ],
-   "en": "<<שִֽׁמְעָֽה־תְפִלָּתִ֨י ׀>> [“Hear my prayer”]"
+   ]
   },
   "ps39-yeivin-masorah": {
    "region": "Yeivin",
    "he": [
     "שִ֥מעֽה־תפלת֨י׀"
-   ],
-   "en": "<<שִ֥מעֽה־תפלת֨י׀>>"
+   ]
   },
   "ps39-yeivin-rule": {
    "region": "Yeivin",
@@ -813,24 +808,42 @@
    "region": "BHS, text and margin",
    "he": [
     "הוֹלֵל֖וֹת{^b} וְשִׂכְ֯ל֑וּת{^c} יָדַ֕עְתִּי",
-    "לׄ . לׄ כתׄ כן"
+    "ל̇ . ל̇ כת̇ כן"
    ],
-   "en": "madness{^b} and folly{^c}; I knew / [In the margin:] Nowhere else. Nowhere else so written.",
+   "en": "[The words of the verse] / [In the margin:] Nowhere else. Nowhere else so written.",
    "entries": true
+  },
+  "esther6-leningrad": {
+   "region": "Masorah Parva, the Leningrad Codex",
+   "he": [
+    "ז̇",
+    "מל̇"
+   ],
+   "en": "Seven times full"
+  },
+  "esther6-leningrad-masorah": {
+   "region": "Masorah Magna, the Leningrad Codex",
+   "he": [
+    "יותר ז̇ מל̇ בליש̇ וסימנה̇ איש אל יותר ואת",
+    "היותר ואל תתחכם ויותר ממנו וחב̇ מה לעני",
+    "יודע למי יחפץ"
+   ],
+   "en": "[[יותר]] is seven times full in this and similar forms, and the places are: [[איש אל יותר]] [Exodus 16:19], [[ואת היותר]] [1 Samuel 15:15], [[ואל תתחכם]] [Ecclesiastes 7:16], [[ויותר ממנו]] and the similar passage [2 Samuel 8:4 and 1 Chronicles 18:4], [[מה לעני יודע]] [Ecclesiastes 6:8], [[למי יחפץ]] [Esther 6:6]",
+   "remark": "The sign after the last word is left out. It is a small circle filled with ink, between two pairs of short strokes."
   },
   "prov3-bhl": {
    "region": "BHL, text",
    "he": [
     "וְֽכָל־נְתִ֖יבֹתֶ֣יהָ שָׁלֽוֹם׃"
-   ],
-   "en": "and all her paths are peace."
+   ]
   },
   "prov3-bhl-appendix": {
    "region": "BHL, Appendix A",
    "he": [
     "3:17 נְתִ֖יבוֹתֶ֣יהָ (p.m.)"
    ],
-   "en": "3:17 <<נְתִ֖יבוֹתֶ֣יהָ>> [“her paths”] (by the first hand)"
+   "en": "3:17 <<נְתִ֖יבוֹתֶ֣יהָ>> (by the first hand)",
+   "left_to_right": true
   },
   "eccl1-breuer": {
    "region": "Da'at Miqra, list of variants",
@@ -912,8 +925,7 @@
    "region": "The Cantillation of Scripture, list",
    "he": [
     "לְפָנִ֣ים ׀ בְּיִשְׂרָאֵ֗ל (I Sam. 9:9)"
-   ],
-   "en": "<<לְפָנִ֣ים ׀ בְּיִשְׂרָאֵ֗ל>> [in the book’s English: “Formerly, this is what people in Israel would say”] (1 Samuel 9:9)"
+   ]
   },
   "legarmeh-breuer-ata": {
    "region": "The Cantillation of Scripture, list",
@@ -923,15 +935,13 @@
     "וְעַתָּ֣ה ׀ מֵ֗ת (II Sam. 12:23)",
     "מַהֵ֣ר ׀ עַתָּ֗ה (I Sam. 9:12)"
    ],
-   "en": "<<רְאֵ֣ה ׀ עַתָּ֗ה>> [in the book’s English: “See now”] (1 Chronicles 28:10) / <<וְעַתָּ֣ה ׀ רְאֵ֗ה>> [“Now look”] (1 Samuel 26:16) / <<וְעַתָּ֣ה ׀ מֵ֗ת>> [“But now that he is dead”] (2 Samuel 12:23) / <<מַהֵ֣ר ׀ עַתָּ֗ה>> [“Hurry now”] (1 Samuel 9:12)",
    "entries": true
   },
   "legarmeh-breuer-zech14": {
    "region": "The Cantillation of Scripture, list",
    "he": [
     "הָמֵ֣ק ׀ בְּשָׂר֗וֹ (Zach. 14:12)"
-   ],
-   "en": "<<הָמֵ֣ק ׀ בְּשָׂר֗וֹ>> [in the book’s English: “Each one’s flesh will melt away”] (Zechariah 14:12)"
+   ]
   },
   "legarmeh-breuer-judg20-21": {
    "region": "The Cantillation of Scripture, list",
@@ -939,15 +949,13 @@
     "מִיָּמִ֣ים ׀ יָמִ֗ימָה (Jud. 11:40; 21:19)",
     "כְּפַ֣עַם ׀ בְּפַ֗עַם (Jud. 20:31)"
    ],
-   "en": "<<מִיָּמִ֣ים ׀ יָמִ֗ימָה>> [in the book’s English: “from year to year”] (Judges 11:40; 21:19) / <<כְּפַ֣עַם ׀ בְּפַ֗עַם>> [“as on previous times”] (Judges 20:31)",
    "entries": true
   },
   "legarmeh-breuer-judg21v22": {
    "region": "The Cantillation of Scripture, list",
    "he": [
     "לָרִ֣יב ׀ אֵלֵ֗ינוּ (Jud. 21:22)"
-   ],
-   "en": "<<לָרִ֣יב ׀ אֵלֵ֗ינוּ>> [in the book’s English: “to protest to us”] (Judges 21:22)"
+   ]
   },
   "legarmeh-yeivin": {
    "region": "Yeivin",
@@ -965,7 +973,7 @@
     "אות ז׳; ללמדנו, שיש ז׳ נקודות בתיבה זו - כנוסח ק{^מ}. אך הקריאה במ״ס-ל איננה ודאי. אפשר, שהנקודה שעל גבי",
     "הו׳ נמחקה, וז׳ תוקנה לו׳. תיקונים אלה הם על פי נוסח לש{^1} כאן, המכיר רק ו׳ נקודות."
    ],
-   "en": "24. The Masorah Parva of Cambridge Add. 1753 here fits the text of Cambridge Add. 1753: “<<לוּלֵא>> dotted above and below, except [the] [[ו]], below”. And something like this is handed down also in Okhlah we-Okhlah 96, in the list of the words that have dots: “<<לׅׄוּׄלֵׅׄאׅׄ>> I had believed that I would see the goodness of the LORD (here): that word is dotted above and below, except the [[ו]], which is not dotted below”. And see also the list “Fifteen dotted [words] that are in Scripture” in the Masorah finalis of the Leningrad Codex; the word is dotted there like this: <<לׅׄוּׄלֵׅׄאׅׄ>>, and at its side is the letter [[ז]] [as a numeral, 7]; this teaches us that there are 7 dots in this word, like the text of Cambridge Add. 1753. But how the Masorah finalis of the Leningrad Codex is to be read is not certain. It may be that the dot above the [[ו]] was erased, and the [[ז]] corrected to [[ו]] [6]. These corrections are according to the text of the Leningrad Codex and Sassoon 1053 here, which knows only 6 dots."
+   "en": "24. The Masorah Parva of Cambridge Add. 1753 here fits the text of Cambridge Add. 1753: “<<לוּלֵא>> dotted above and below, except [the] [[ו]], below”. And something like this is handed down also in Okhlah we-Okhlah 96, in the list of the words that have dots: “<<לׅׄוּׄלֵׅׄאׅׄ>> [[האמנתי לראות בטוב ה׳]] (here): that word is dotted above and below, except the [[ו]], which is not dotted below”. And see also the list “Fifteen dotted [words] that are in Scripture” in the Masorah finalis of the Leningrad Codex; the word is dotted there like this: <<לׅׄוּׄלֵׅׄאׅׄ>>, and at its side is the letter [[ז]] [as a numeral, 7]; this teaches us that there are 7 dots in this word, like the text of Cambridge Add. 1753. But how the Masorah finalis of the Leningrad Codex is to be read is not certain. It may be that the dot above the [[ו]] was erased, and the [[ז]] corrected to [[ו]] [6]. These corrections are according to the text of the Leningrad Codex and Sassoon 1053 here, which knows only 6 dots."
   },
   "ezek17-breuer-note12": {
    "region": "Da'at Miqra, notes",

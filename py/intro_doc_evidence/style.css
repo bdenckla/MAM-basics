@@ -19,7 +19,7 @@ table { border-collapse: collapse; margin: 0.9em auto; }
 }
 .grid td[dir="rtl"] { text-align: right; }
 .grid th { background-color: light-dark(#f1f1ee, #262625); }
-.note td { width: 50%; }
+.note td:not([colspan]) { width: 50%; }
 .signs td:first-child { white-space: nowrap; }
 .counts td:not(:first-child) { text-align: right; }
 /* The line under the first table that says what its signs mean. */

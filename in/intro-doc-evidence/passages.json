@@ -1385,8 +1385,20 @@
      "<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%A2%D7%96%D7%A8%D7%90_%D7%91/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%91_%D7%9E%D7%91\">Ezra 2:42</a>: [<bdi lang=\"hbo\">טַלְמֹ֣ן</bdi>]*, but <abbr class=\"explained\" title=\"Leningrad Codex\"><bdi>ל</bdi></abbr> has [<bdi lang=\"hbo\">טַלְמ֣וֹן</bdi>]?!"
     ],
     "masora-thesaurus": [
-     "<bdi lang=\"hbo\">וְשִׂכְלוּת</bdi><br><bdi lang=\"hbo\">לׄ</bdi> <bdi lang=\"hbo\">כתׄ</bdi><sup>1</sup><br>1. כלומר, <bdi lang=\"hbo\">לׄ</bdi> כתיב בשין שׂמאלית. ד למקום־העיגון: \"<bdi lang=\"hbo\">לׄ</bdi> כתי׳ סי׳ן בסי׳\".",
-     "<bdi lang=\"hbo\">וְשִׂכְלוּת</bdi><br>Nowhere else so written.<sup>1</sup><br>1. That is, nowhere else written with a left-hand shin [a sin]. The Second Rabbinic Bible, at the place of anchoring [this atom]: “nowhere else written, a sin <bdi>בסי׳</bdi> [perhaps “in the book”]”."
+     "<bdi lang=\"hbo\">וְשִׂכְלוּת</bdi><br><bdi>ל̇</bdi> <bdi>כת̇</bdi><sup>1</sup><br>1. כלומר, <bdi>ל̇</bdi> כתיב בשין שׂמאלית. ד למקום־העיגון: \"<bdi>ל̇</bdi> כתי׳ סי׳ן בסי׳\".",
+     "<bdi lang=\"hbo\">וְשִׂכְלוּת</bdi><br>Nowhere else so written.<sup>1</sup><br>1. That is, nowhere else written with a left-dotted shin [a sin]. The Second Rabbinic Bible, at the place of anchoring [this word]: “nowhere else written [with] a sin in the book [Ecclesiastes]”."
+    ],
+    "chapter-4-ezra-10v44": [
+     "<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%A2%D7%96%D7%A8%D7%90_%D7%99/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%99_%D7%9E%D7%93\">עזרא י,מד</a> [<bdi lang=\"hbo\">נָשְׂא֖יּ</bdi> כתיב, <bdi lang=\"hbo\">נָשְׂא֖וּ</bdi> קרי]* / <abbr class=\"explained\" title=\"כתב־יד לנינגרד\">ל</abbr>?=[<bdi lang=\"hbo\">נָשְׂא֖וּ</bdi>] <sup>[note 11]</sup>",
+     "<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%A2%D7%96%D7%A8%D7%90_%D7%99/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%99_%D7%9E%D7%93\">Ezra 10:44</a>: [<bdi lang=\"hbo\">נָשְׂא֖יּ</bdi> as the <abbr class=\"explained\" title=\"ketiv\"><bdi>כתיב</bdi></abbr> and <bdi lang=\"hbo\">נָשְׂא֖וּ</bdi> as the <abbr class=\"explained\" title=\"qere\"><bdi>קרי</bdi></abbr>]*, but <abbr class=\"explained\" title=\"Leningrad Codex\"><bdi>ל</bdi></abbr>? has [<bdi lang=\"hbo\">נָשְׂא֖וּ</bdi>] <sup>[note 11]</sup>"
+    ],
+    "chapter-4-footnote-11": [
+     "ב<abbr class=\"explained\" title=\"כתב־יד לנינגרד\">כתי״ל</abbr> יש כאן ניסיון לבצע תיקון, אולי ע״י יד מאוחרת.",
+     "In <abbr class=\"explained\" title=\"Leningrad Codex\"><bdi>כתי״ל</bdi></abbr> there is an attempt at a correction here, perhaps by a later hand."
+    ],
+    "with-a-question-mark": [
+     "<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%A7%D7%94%D7%9C%D7%AA_%D7%90/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%90_%D7%99%D7%96\">א,יז</a>: [<bdi lang=\"hbo\">הוֹלֵלֹ֖ת</bdi>]* / <abbr class=\"explained\" title=\"כתב־יד לנינגרד\">ל</abbr><mark>?</mark>=[<bdi lang=\"hbo\">הוֹלֵל֖וֹת</bdi>] <sup>[note 9]</sup> / דפוסים=[<bdi lang=\"hbo\">הֹֽלֵל֖וֹת</bdi>]",
+     "<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%A7%D7%94%D7%9C%D7%AA_%D7%90/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%90_%D7%99%D7%96\">1:17</a>: [<bdi lang=\"hbo\">הוֹלֵלֹ֖ת</bdi>]*, but <abbr class=\"explained\" title=\"Leningrad Codex\"><bdi>ל</bdi></abbr><mark>?</mark> has [<bdi lang=\"hbo\">הוֹלֵל֖וֹת</bdi>] <sup>[note 9]</sup>, and <span class=\"explained\" title=\"In MAM’s notes, דפוסים, which we usually translate as “the printed tradition”, means the customary text of a selection of widespread editions from the 19th and early 20th centuries, in the lineage of the second Venice Miqraot Gedolot. The notes cite that Venice edition, and Koren, apart.\">the printed tradition</span> has [<bdi lang=\"hbo\">הֹֽלֵל֖וֹת</bdi>]"
     ]
    }
   },

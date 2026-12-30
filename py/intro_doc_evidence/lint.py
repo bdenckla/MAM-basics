@@ -18,6 +18,9 @@ _BLOCKS = {
 }  # none of them opens with Hebrew
 # words of Hebrew prose that have one point, in the Introduction and in a book; they keep the font of the prose
 _IN_PROSE = {"בהעלֹתך", "עֹבדיה", "שׂמאלית"}
+# a Latin abbreviation such as p.m., unless a word follows it.  Where text runs from right to left its last period
+# goes to its left, as Ben saw on 2026-12-30: "it reads .p.m (dot-p-dot-m) not p.m."
+_ABBREVIATION = re.compile(r"\b(?:[A-Za-z]\.){2,}(?!\s*\w)")
 
 
 class _Page(HTMLParser):
@@ -87,6 +90,18 @@ class _Page(HTMLParser):
         )
         if HEBREW.search(data) and not isolated:
             self.errors.append(f"Hebrew that is not isolated: {ascii(data[:60])}")
+        nearest = next(
+            (
+                found.get("dir", "auto")
+                for tag, found, _ in reversed(self.stack)
+                if tag == "bdi" or "dir" in found
+            ),
+            "ltr",
+        )
+        if nearest == "rtl" and _ABBREVIATION.search(data):
+            self.errors.append(
+                f"an abbreviation whose last period goes astray: {ascii(data[:60])}"
+            )
         pointed = {
             word
             for word in re.split(

@@ -31,12 +31,25 @@ Ben asked for it to be deleted.
   link. So the file has the doc-note's verse, under `doc_note`, and the generator finds the page that shows the
   doc-note: long ones are on a second page. A passage from the Introduction has its `address` in the site's edition.
   One passage is from neither: the *Masora Thesaurus*'s entry on the page on Ecclesiastes 1:17, which Ben copied from
-  Accordance on 2026-12-30.
+  Accordance on 2026-12-30. In Accordance the dot above a letter of a Masoretic note is Unicode UPPER DOT; here it is
+  COMBINING DOT ABOVE, as in `printed-passages.json`. The piece `with-a-question-mark` on the same page is no quotation:
+  it is chapter 4's item as it would be with a question mark.
   One word of one passage changed after that day: in the English of the doc-note on Isaiah 59:19, the name of the
   Yemenite codices was put into Hebrew on 2026-12-30, as Ben wished for every page.
-- `printed-passages.json` has the Hebrew text and the English translation of each passage of a printed book, or of a
-  margin, that an image shows, with the characters that each kind of passage may hold. The generator fails on any other
-  character. In a text, `{^11}` is a raised number.
+- `printed-passages.json` has the text of each passage of a printed book, or of a Masoretic note, that an image shows,
+  with the characters that each kind of passage may hold. The generator fails on any other character. An entry has:
+  - `region`, the kind of passage;
+  - `he`, the text, line by line. In it `{^11}` is a raised number. The dot above a letter of a Masoretic note is
+    COMBINING DOT ABOVE, and Unicode UPPER DOT is only for the Bible's extraordinary points, by Ben's policy of
+    2026-12-30, which the `hebrew-prose` skill has in its `references/terminology.md`;
+  - `en`, the English translation. A passage that has only words of the Bible has none, unless their meaning is at issue.
+    Ben, 2026-12-30: "only translate Bible words in the rare case in which their meaning is at issue". The generator
+    fails on a passage without a translation that has any unpointed Hebrew;
+  - `entries`, where each line is an entry of its own. The page keeps the lines apart, and the English has " / " between
+    them;
+  - `goes_on`, where the source's text goes on after the passage. The page adds "[…]";
+  - `left_to_right`, where the line runs from left to right in its book, as in the appendix of an English edition;
+  - `remark`, a remark on the transcription, which the page does not show.
 - `images.json` has each image's caption and size, the width at which it is shown, where the arrows beside it stand, and
   the address of the photograph that a crop comes from.
 - The images are tracked only as published, in `gh-pages/intro-doc-evidence/img/`. MAM-private records which scan or
@@ -83,17 +96,21 @@ are no part of the change that its page proposes.
 ## How the evidence was made and checked
 
 Claude Opus 5.6 sessions gathered it on 2026-12-28 and wrote the pages on 2026-12-29. The page on Ecclesiastes 1:17 was
-revised on 2026-12-30, after Ben's questions about it. He asked, among other things, for the photograph without its color,
-for the entries of Breuer's *The Biblical Text in the Jerusalem Crown Edition* at all five places of the noun, and for
-other places where a vav was joined to the tav after it.
+revised twice on 2026-12-30, after Ben's questions about it. In the morning he asked, among other things, for the
+photograph without its color, for the entries of Breuer's *The Biblical Text in the Jerusalem Crown Edition* at all five
+places of the noun, and for other places where a vav was joined to the tav after it. In the afternoon he pointed out that
+the page looked for a contradicting Masoretic note only beside the place itself, while such a note can stand anywhere in
+the codex. He also asked for images that show the margins on both sides and the whole chanted word.
 
 - **Printed books.** One agent transcribed and translated the passages. A second agent transcribed the same images without
   seeing the first text. Every difference between the two was settled on enlarged images. Ten images have no
   transcription, and no second agent saw them: eight are in English, and two show Psalm 17:14 in printed Bibles.
-- **Photographs of manuscripts.** Agents that did not know the questions described what 69 of the 71 photographs show.
+- **Photographs of manuscripts.** Agents that did not know the questions described what 70 of the 74 photographs show.
   They noticed all of the seven images planted among them with a wrong label, and three false statements about what an
-  image shows. The other two photographs, each of a note in a margin, were transcribed twice. A page says what is seen
-  in a photograph as Claude's judgment. Six of the 71 came in on 2026-12-30, with nothing planted among them.
+  image shows. The other four photographs, each of a Masoretic note, were transcribed twice. A page says what is seen
+  in a photograph as Claude's judgment. Nine of the 74 came in on 2026-12-30, with nothing planted among them. That
+  afternoon seven of the photographs were also cut again with more around them, and an agent that did not know the
+  question looked at them anew.
 - **Photographs that the pages do not show.** At Isaiah 59:19, Psalm 18:2 and Leviticus 3:17 the pages say in words
   what four more manuscripts have, since those photographs are not public. Claude looked at them on the evening of
   2026-12-29, and one of those agents described them too. MAM-private has a record of them.
@@ -104,4 +121,6 @@ other places where a vav was joined to the tav after it.
 - **The pages' statements** were checked against the sources by agents that had not written them, once in a first draft and
   again in their later words. The sentences that were added on the evening of 2026-12-29, on manuscripts that had not been
   seen before, rest on the agents' descriptions of the photographs. One agent read the first draft of every page as a
-  newcomer would.
+  newcomer would. On the afternoon of 2026-12-30 an agent that had not worked on the page on Ecclesiastes 1:17 compared its
+  statements with the sources and its captions with the images. Each point that the agent raised was checked in its source
+  before the page was changed.

@@ -144,6 +144,10 @@
    "name": "Leningrad Codex, page F430A",
    "address": "https://manuscripts.sefaria.org/leningrad-color/BIB_LENCDX_F430A.jpg"
   },
+  "leningrad-F435B": {
+   "name": "Leningrad Codex, page F435B",
+   "address": "https://manuscripts.sefaria.org/leningrad-color/BIB_LENCDX_F435B.jpg"
+  },
   "leningrad-F448A": {
    "name": "Leningrad Codex, page F448A",
    "address": "https://manuscripts.sefaria.org/leningrad-color/BIB_LENCDX_F448A.jpg"
@@ -1627,17 +1631,47 @@
    "rem": 34
   },
   "eccl1-leningrad-margin": {
-   "what": "Leningrad Codex, page F425B, column 1, lines 16 and 17, with the margin at their right",
-   "look": "No circle can be seen above the first atom of the lower line, [[הוללות]], or above the next, [[ושכלות]]. The circle at the right end of the upper line stands before [[לבי]], and the upper [[ל]] in the margin belongs to that line. Below it stands [[ל כת]]. The small ring above the first [[ו]] of [[הוללות]] is the ḥiriq of the [[ב]] in the line above.",
+   "what": "Leningrad Codex, page F425B, column 1, lines 16 to 19, with the margins on both sides and the edge of column 2",
+   "look": "No circle can be seen above [[הוללות]], the first word of the second whole line, line 17, or above the next, [[ושכלות]]. At the right, [[ל כת]] stands beside line 17. The [[ל]] above it belongs to line 16, where a circle stands before [[לבי]], and the [[לג]] below it stands beside line 19. The notes at the left belong to column 2, where their circles stand: [[ל]] at [[שהיו]], and [[ל וחס]], “nowhere else, and defective”, at [[וסגלת]]. The strokes at the lower left are the tops of the next notes. The small ring above the first [[ו]] of [[הוללות]] is the ḥiriq of the [[ב]] in the line above.",
    "size": [
-    782,
-    269
+    1560,
+    414
+   ],
+   "rem": 52,
+   "photograph": "leningrad-F425B"
+  },
+  "esther6-leningrad": {
+   "what": "Leningrad Codex, page F435B, column 1, line 22, with the margin at its right: Esther 6:6",
+   "look": "A circle stands above the second word of the line, [[יותר]].",
+   "size": [
+    1279,
+    156
+   ],
+   "rem": 52,
+   "photograph": "leningrad-F435B"
+  },
+  "esther6-leningrad-masorah": {
+   "what": "Leningrad Codex, page F435B, the Masorah Magna above column 3",
+   "look": "The list names each place by a few words of its verse.",
+   "size": [
+    1246,
+    308
+   ],
+   "rem": 52,
+   "photograph": "leningrad-F435B"
+  },
+  "eccl2v15-leningrad": {
+   "what": "Leningrad Codex, page F425B, column 3, line 21, with the margins on both sides and the edge of column 2: Ecclesiastes 2:15",
+   "look": "The second word of the line, [[יותר]], has its [[ו]] and no circle, and no note stands beside the line at the left. The round blot under the gap before [[יותר]] is a circle filled with ink, which belongs to the next line, to [[שגם]]. The [[ד]] at the right belongs to column 2, to [[והוספתי]], which has the circle.",
+   "size": [
+    1560,
+    172
    ],
    "rem": 52,
    "photograph": "leningrad-F425B"
   },
   "eccl1-leningrad": {
-   "what": "Leningrad Codex, page F425B, column 1, line 17: the first atom, Ecclesiastes 1:17",
+   "what": "Leningrad Codex, page F425B, column 1, line 17: the first word, Ecclesiastes 1:17",
    "look": "At the arrow, a gray smear stands where the right leg of the [[ת]] would be. The top of the [[ת]] runs on into the [[ו]] at its right.",
    "size": [
     286,
@@ -1654,7 +1688,7 @@
   },
   "eccl1-leningrad-gray": {
    "what": "Leningrad Codex, page F425B, the same image without its color",
-   "look": "Where the ink of other strokes has flaked off, the parchment inside their outlines is as light as the parchment around them. At the arrow it is darker, and has no outline.",
+   "look": "Where the ink of other strokes has flaked off, the parchment inside their outlines is as light as the parchment around them. At the arrow it is darker, and has no black outline.",
    "size": [
     286,
     160
@@ -1686,7 +1720,7 @@
   },
   "ex36-leningrad": {
    "what": "Leningrad Codex, page F053B, column 3, line 14: Exodus 36:21",
-   "look": "The arrow stands below the old right leg of the [[ת]], which has a gray smear at its left. Browner ink joins the top of the [[ת]] to the former [[ו]] at the right.",
+   "look": "The arrow stands below the old right leg of the [[ת]], which has a gray smear at its left. Browner ink joins the top of the [[ת]] to the former [[ו]] at the right. The circle above the word belongs to a Masoretic note.",
    "size": [
     700,
     455
@@ -1702,16 +1736,16 @@
   },
   "prov3-leningrad": {
    "what": "Leningrad Codex, page F410B, column 1, line 18 including one blank line (line 17 if only non-blank lines are counted): Proverbs 3:17",
-   "look": "The arrow stands below the middle leg of the [[ת]] of [[נתיבתיה]]. By Dotan’s Appendix A, the leg at its right was a [[ו]].",
+   "look": "This is the whole chanted word, [[וכל־נתיבתיה]]; the thin stroke between the [[ל]] and the [[נ]] is its maqaf. The arrow stands below the middle leg of the second [[ת]]. By Dotan’s Appendix A, the leg at its right was a [[ו]]. The rafeh above this [[ת]] is in two pieces. The first [[ת]] has run together with a letter too, the [[נ]] before it, and a thin brown stroke stands in the space between them. Neither is in question here.",
    "size": [
-    1048,
-    440
+    1260,
+    357
    ],
    "rem": 52,
    "pointers": [
     [
      "below",
-     38.5
+     26.7
     ]
    ],
    "photograph": "leningrad-F410B"
@@ -1736,7 +1770,7 @@
   },
   "sam2-leningrad": {
    "what": "Leningrad Codex, page F169A, column 2, line 12: 2 Samuel 2:5",
-   "look": "The arrow stands below a stain under the left end of the [[ר]] of [[ברכים]], whose top is long enough to cover the place of a [[ו]].",
+   "look": "The arrow stands below a stain under the left end of the [[ר]] of [[ברכים]], whose top is long enough to cover the place of a [[ו]]. The circle above the word belongs to a Masoretic note in the margin, [[ג]], “three times”, which does not speak of the spelling.",
    "size": [
     625,
     435
@@ -1752,16 +1786,16 @@
   },
   "ezra2-leningrad": {
    "what": "Leningrad Codex, page F448A, column 3, line 18: Ezra 2:42",
-   "look": "Of the [[ו]] of [[טלמון]] only the head is left, with the ḥolam dot above it. The arrow stands below the gray smear of its leg.",
+   "look": "This is the whole chanted word, [[בני־טלמון]]. Of its [[ו]] hardly more than the head is left, with the ḥolam dot above it. The arrow stands below a gray smear where its leg would be. Two more gray stains stand where no letter is, one at the left of the top of the [[ל]] and one below the [[נ]] of [[בני]].",
    "size": [
-    800,
-    520
+    1210,
+    524
    ],
-   "rem": 39.8,
+   "rem": 52,
    "pointers": [
     [
      "below",
-     24
+     15.7
     ]
    ],
    "photograph": "leningrad-F448A"
@@ -1804,7 +1838,7 @@
   },
   "eccl1-jc3": {
    "what": "Breuer, The Biblical Text in the Jerusalem Crown Edition, page 316: the entry for Ecclesiastes 1:17",
-   "look": "Breuer gives the Leningrad Codex, [[ל]], one [[ו]], as in MAM’s text, and quotes no note of the Masorah.",
+   "look": "Breuer gives the Leningrad Codex, [[ל]], one [[ו]], as in MAM’s text, and quotes no note of the Masorah. BTJC’s key has “Add. 5702” for Cambridge Add. 1753, by mistake.",
    "size": [
     1800,
     78
@@ -1857,41 +1891,41 @@
    "rem": 11.2
   },
   "eccl2v12-leningrad": {
-   "what": "Leningrad Codex, page F425B, column 3, line 8: Ecclesiastes 2:12",
-   "look": "The atom at the left end of the line, [[והוללות]], has no circle above it.",
+   "what": "Leningrad Codex, page F425B, column 3, lines 8 and 9, with the margins on both sides and the edge of column 2: Ecclesiastes 2:12",
+   "look": "The last word of line 8, the upper line, is [[והוללות]]. It has no circle above it, and no note stands beside line 8 at the left: the [[כד]] stands beside line 9 and belongs to its [[מה]], whose circle is filled with ink. The two signs at the end of line 9 only fill it up. The note at the right, “three times at the head of a verse”, belongs to column 2, to [[עשיתי]], which has the circle and is the head of Ec 2:5.",
    "size": [
-    800,
-    162
+    1800,
+    235
    ],
    "rem": 52,
    "photograph": "leningrad-F425B"
   },
   "eccl7v25-leningrad": {
-   "what": "Leningrad Codex, page F428A, column 1, line 23, with the margin at its right: Ecclesiastes 7:25",
-   "look": "The atom at the right end of the line, [[הוללות]], has no circle above it. The circle stands above the next atom, [[ומוצא]], and the note in the margin, a [[ל]], belongs to it.",
+   "what": "Leningrad Codex, page F428A, column 1, lines 22 and 23, with the margins on both sides and the edge of column 2: Ecclesiastes 7:25",
+   "look": "The first word of line 23, the lower line, is [[הוללות]]. It has no circle above it. The circle of line 23 stands above the next word, [[ומוצא]], and the [[ל]] at the right belongs to it. The three dots under this [[ל]] are a segol, and say what is counted: [[ומוצא]] has a segol nowhere else. Line 22 has three circles and three notes, one at the right and two at the left: [[ה]] for [[ולדעת]], [[יז]] for [[רשע]] and [[ל]] for [[כסל]]. The circle above [[ולדעת]] is filled with ink.",
    "size": [
-    626,
-    154
+    1468,
+    254
    ],
    "rem": 52,
    "photograph": "leningrad-F428A"
   },
   "eccl9v3-leningrad": {
-   "what": "Leningrad Codex, page F428B, column 2, line 15, with the margin at its right: Ecclesiastes 9:3",
-   "look": "The first atom of the line, [[והוללות]], has no circle above it, and the margin has no note.",
+   "what": "Leningrad Codex, page F428B, column 2, line 15, with the margins on both sides: Ecclesiastes 9:3",
+   "look": "The first word of the line, [[והוללות]], has no circle above it, and no note stands beside the line on either side. The faint gray letters in the two margins are notes on the other side of the leaf, which show through. The dark dot at the right is no note.",
    "size": [
-    525,
-    146
+    1275,
+    170
    ],
    "rem": 52,
    "photograph": "leningrad-F428B"
   },
   "eccl10v13-leningrad": {
-   "what": "Leningrad Codex, page F429A, column 2, line 26, with the margin at its right: Ecclesiastes 10:13",
-   "look": "The atom [[הוללות]] has no circle above it, and the margin has no note.",
+   "what": "Leningrad Codex, page F429A, column 2, lines 24 to 26, with the margins on both sides and the edge of column 1: Ecclesiastes 10:13",
+   "look": "The second word of line 26, the lowest, is [[הוללות]]. It has no circle above it, and no note stands beside line 26. The note at the left, [[ג ראש פסוק]], “three times at the head of a verse”, belongs to [[תחלת]], the head of the verse, whose circle is filled with ink. The [[ל]] at the right belongs to column 1, where BHS has it at Ec 10:1. The dark dot above [[יביע]] there is another circle filled with ink.",
    "size": [
-    640,
-    140
+    1760,
+    355
    ],
    "rem": 52,
    "photograph": "leningrad-F429A"
