@@ -81,6 +81,32 @@ does not read this list.
 - **Approval:** none is needed. Ben approved both corrections on 2026-12-29, in decision 96-1.
 - **Added:** 2026-12-29, by Claude session 96, which ran the bot.
 
+### near-Aleppo's table of maqaf differences: a siglum has left the list at 1 Chronicles 10:2
+
+- **Page:** דברי הימים א י/טעמים, the accents page of 1 Chronicles 10, page id 239464.
+  `in/mam-ws-revisions.json` records its revision under 1Chronicles, chapter י, and
+  `in/mam-ws/FC-1Chronicles.json` holds its text.
+- **Waits for:** revision 3111160, in which Avi Kadish did item 11 of #423. The mirror holds revision
+  2988457.
+- **What the revision does:** the second doc-part of the doc-note at 1 Chronicles 10:2 begins `א,ל=`,
+  where it had `א,ל,ש2?=`.
+- **Work:** do it before the mega, which stops at its step `near-aleppo-build` until this is done. In
+  `py/near_aleppo/phase3_policies.py`, `_MAQAF_READINGS` names that doc-part by its exact list of sigla,
+  and `_maqaf_note` raises "maqaf-differing codex clause heads not in the policy table" when MAM's
+  doc-note has another list.
+  1. Compare the refreshed doc-part with the old one. If `,ש2?` is all that has gone, change `א,ל,ש2?` to
+     `א,ל` in the table.
+  2. The step then sets near-Aleppo's review of this doc-note back to pending, as it does with every
+     changed doc-note that the ledger has. The review does not depend on ש2, so carry it across, with the
+     same change in its near-Aleppo clause.
+
+  In a rehearsal on a scratch copy of the data, on 2026-12-30, with the changes to near-Aleppo at Genesis
+  43:28 and Jeremiah 31:34 above made too, near-Aleppo's word at 1 Chronicles 10:2 stayed as it is, and no
+  other code stopped the build. With the pages as they were on 2026-12-29, 29 reviews were pending.
+- **Approval:** none is needed if `,ש2?` is all that has gone. The table takes from the doc-part that the
+  Aleppo Codex has a maqaf there, and the doc-part still says so.
+- **Added:** 2026-12-30, by Claude session 93, which rehearsed the refresh for the next item.
+
 ### Brackets changed in 19 doc-parts: their English, and four of near-Aleppo's reviews
 
 - **Pages:** the accents pages of 15 chapters: Genesis 2, 7, 41 and 45; Leviticus 20; Numbers 32;
