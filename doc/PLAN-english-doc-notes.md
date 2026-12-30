@@ -853,8 +853,6 @@ skill then revises their English:
 | Leviticus 25:7 and 26:28; Numbers 7:60, 10:8 and 21:4; Deuteronomy 1:33, 2:20, 4:40, 9:3 and 28:49; Zechariah 4:11; Ecclesiastes 5:7; Daniel 4:23, 4:24 and 7:27; Nehemiah 13:13; 1 Chronicles 10:2 | Avi edited them by 2026-12-28 for MAM-basics#423, mostly their lists of sources. At Deuteronomy 9:3 the Hebrew no longer names דותן twice, so the hover on “WLC” goes |
 | Numbers 8:18 and 26:23, Ezekiel 40:26, Zechariah 12:11, Psalms 118:25, Daniel 3:25 | Ben's bot corrected a slip in each on 2026-12-29 (92-3). That leaves the English word for word |
 | Genesis 41:50, Exodus 21:35, Numbers 21:4 and Deuteronomy 2:10, which the rows above name too | The siglum א(ס) now stands inside the signs < and >, so the English says `{א(ס)} has …` there, and its `{{added\|{א(ס)}:}}` goes (90-5) |
-| Genesis 43:12 | Ben's bot typed the double mark after ג as one double quote on 2026-12-29 (96-1), so the English says `{h:ג}` there and no longer `{h:ג'}` |
-| Jeremiah 31:34 | Ben's bot deleted a stray apostrophe on 2026-12-29 (96-1). That leaves the English word for word. near-Aleppo's copy of this doc-note has to follow: [waiting-on-wikisource-refresh.md](waiting-on-wikisource-refresh.md) has the item |
 
 The near-Aleppo page on Genesis 43:28 has its own copy of that doc-note, and the mega stops there until the
 copy is brought up to date. That work is an item of

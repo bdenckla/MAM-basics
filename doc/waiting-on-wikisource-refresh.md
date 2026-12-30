@@ -67,6 +67,20 @@ does not read this list.
   2026-12-29, in decision 96-1.
 - **Added:** 2026-12-29, by Claude session 96, which ran the bot.
 
+### The English of the doc-notes on Genesis 43:12 and Jeremiah 31:34
+
+- **Pages:** בראשית מג/טעמים and ירמיהו לא/טעמים, the accents pages of Genesis 43 and Jeremiah 31, page
+  ids 236109 and 237690. The two items above say where the mirror records them.
+- **Waits for:** revisions 3111507 and 3111508, which Ben's bot saved on 2026-12-29. The mirror holds
+  revisions 3079388 and 3092656.
+- **What the revisions do:** at Genesis 43:12, the first doc-part has `ג"` where it had `ג''`. At
+  Jeremiah 31:34, the doc-note loses a stray apostrophe.
+- **Work:** the `mam-wikisource-refresh` skill, "Revise the doc-notes' English before the mega", finds
+  both doc-parts, since their Hebrew has changed. In the English of Genesis 43:12, `{h:ג'}` becomes
+  `{h:ג}`. The English of Jeremiah 31:34 stays word for word.
+- **Approval:** none is needed. Ben approved both corrections on 2026-12-29, in decision 96-1.
+- **Added:** 2026-12-29, by Claude session 96, which ran the bot.
+
 ### The audit of the Introduction: record two cases that #423 settled
 
 - **Pages:** במדבר י/טעמים and דברים א/טעמים, the accents pages of Numbers 10 and Deuteronomy 1, page
