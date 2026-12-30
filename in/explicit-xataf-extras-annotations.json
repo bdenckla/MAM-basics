@@ -90,10 +90,22 @@
     "translation": "LC has ḥataf pataḥ in ayin (MAM has pataḥ)."
   },
   {
+    "ref": "Exodus 32:2",
+    "target_word": "פָּֽרְקוּ֙",
+    "category": "uncertain-xataf",
+    "translation": "Question: ḥataf pataḥ in resh? Answer: no, shewa only."
+  },
+  {
+    "ref": "Exodus 32:3",
+    "target_word": "וַיִּתְפָּֽרְקוּ֙",
+    "category": "uncertain-xataf",
+    "translation": "Question: ḥataf pataḥ in resh? Answer: no, shewa only."
+  },
+  {
     "ref": "Exodus 33:11",
     "target_word": "וּמְשָׁ֨רְת֜וֹ",
     "category": "uncertain-xataf",
-    "translation": "Question: ḥataf pataḥ in shin? Answer: no, shewa only. No ḥataf."
+    "translation": "Question: ḥataf pataḥ in resh? Answer: no, shewa only. No ḥataf."
   },
   {
     "ref": "Exodus 35:32",
