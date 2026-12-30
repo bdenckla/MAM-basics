@@ -31,8 +31,8 @@ module finds them by their spelling, on both sides alike:
 * one after the words “Ms.” or כת״י, as in “Ms. ל3”;
 * one with a letter in brackets, as א(ס) and א[ס] are, and א-צילום, wherever they stand;
 * one that is the whole text of its element, as the bold ל of “according to ל” is, with or
-  without quotation marks round it in the element, except ו and ת, which are more often the
-  letters.  The caller says whether it is (inline.py), since a prefix before a link, and a
+  without quotation marks round it in the element, except ו, which is more often the letter.
+  The caller says whether it is (inline.py), since a prefix before a link, and a
   bold letter of a word or of a verse's number, look the same.
 
 A letter anywhere else is a letter.
@@ -84,10 +84,11 @@ _MANUSCRIPTS = {
         "כתב־יד סנקט פטרבורג, פירקוביץ' II 34",
         "St. Petersburg, Firkovich II 34",
     ),
-    # Yeivin's siglum for the manuscript that MAM calls ק-מ.
+    # Yeivin's siglum for a manuscript of Psalms of which the Genizah had parts (The Aleppo Codex,
+    # chapter 56, section 30, pp. 374-375).  Not Cambridge Add. 1753, which MAM calls ק-מ.
     "ת": (
-        "כתב־יד קיימברידג' Add. 1753 (כתובים)",
-        "Cambridge Add. 1753 (Writings)",
+        "דפים מגניזת קהיר בקיימברידג', באוקספורד ובניו יורק (קטעים מתהלים)",
+        "leaves from the Cairo Genizah at Cambridge, Oxford and New York (parts of Psalms)",
     ),
     "ב1": (
         "כתב־יד לונדון, הספרייה הבריטית Or. 2210, Or. 2211 ו־Or. 2375 (נביאים וכתובים)",
@@ -342,7 +343,7 @@ def split(text, is_whole_element=False):
         spans.extend(m.span() for m in pattern.finditer(text))
     quoted = _QUOTED_RE.fullmatch(text)
     letter = quoted["siglum"] if quoted else text
-    is_letter = letter in _LETTER_SIGLA and "-" not in letter and letter not in "ות"
+    is_letter = letter in _LETTER_SIGLA and "-" not in letter and letter != "ו"
     if is_whole_element and is_letter and not spans:
         # As the bold ד of a quotation from Breuer is, or the bold “א” of a list of names.
         spans.append(quoted.span("siglum") if quoted else (0, len(text)))

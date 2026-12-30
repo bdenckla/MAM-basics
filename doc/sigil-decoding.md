@@ -208,6 +208,7 @@ translation-policy glossary.)
 | ל1 | Ms Leningrad Firkovich B17 | Confirmed | Accordance header, Wikisource | |
 | ל3 | Ms St. Petersburg EVR-II-B-10 | Confirmed | Wikisource | In the Wikisource appendix, the paired eastern Torah manuscripts `[ל3 ו-ל9]` are then listed as `EVR-II-B-10` and `EVR-II-B-59`; under the stronger Wikisource weighting, that is sufficient here. |
 | ל9 | Ms St. Petersburg EVR-II-B-59 | Confirmed | Wikisource | Wikisource explicitly glosses this as כת״י ל9. |
+| ל13 | Ms St. Petersburg EVR-II-B-34, the manuscript of the rows ל34 and פטרבורג-EVR-II-B-34 below | Confirmed | Yeivin, *The Aleppo Codex*, chapter 56, section 23, p. 370 | Yeivin's sigil. The introduction has it once, beside ת, in a footnote of chapter 2 on Psalms 54:8. The doc-notes have it once, at Song of Songs 2:7, in a quotation from Yeivin's book. |
 | ל34 | Ms EBP. II B 34 in Saint Petersburg | Confirmed | Accordance header, Wikisource | |
 | פטרבורג-EVR-II-B-8 | St. Petersburg Ms EVR-II-B-8 | Confirmed | MAM-with-doc corpus evidence | The shelfmark is already explicit in the corpus form; sometimes written without the first hyphen as `פטרבורגEVR-II-B-8`. |
 | פטרבורג-EVR-II-B-80 | St. Petersburg Ms EVR-II-B-80 | Confirmed | MAM-with-doc corpus evidence | The shelfmark is already explicit in the corpus form; sometimes written without the first hyphen as `פטרבורגEVR-II-B-80`, often with folio references such as `(8ב)` and `(16א)`. |
@@ -217,7 +218,7 @@ translation-policy glossary.)
 | ש | Ms Sassoon 507 | Confirmed | Accordance header, Wikisource | Also appears as כתי״ש in prose contexts. |
 | ש1 | Ms Sassoon 1053 | Confirmed | Accordance header, Wikisource | |
 | ש2 | Ms Sassoon 82 ("Keter Shem Tov") | Confirmed | JC3 sigil list, MAM-with-doc corpus evidence | Often a Sephardic manuscript in prose explanations. |
-| ת | Ms Cambridge Add. 1753, cited as Y in Accordance | Confirmed | Accordance header | The Hebrew sigil is confirmed in the Accordance header, but see the note below about preferred display form. |
+| ת | A manuscript of Psalms, parts of which were found in the Cairo Genizah: leaves at Cambridge, Oxford and New York | Confirmed | Yeivin, *The Aleppo Codex*, chapter 56, section 30, pp. 374–375 | Yeivin's sigil. The doc-notes have it at Psalms 18:46 and 49:15, and the introduction in two footnotes of chapter 2, on Psalms 49:15 and 54:8. Until 2026-12-30 this row gave an older use, for Cambridge Add. 1753, which is now under "Retired sigla" below. |
 | ת451 | Yemenite Ketuvim manuscript by Joseph ben Benaya, 1484–85; formerly Meir Benayahu Ms T 451, present location unknown | Confirmed | Wikisource | `כתי"ת451` in the appendix. Cited in Daniel beside ק-מ and ב1. **MAM's sigil ב2 named this same manuscript.** Avi Kadish chose ב2 first, for its proximity to ב1, then abandoned it — ב2 is used in the literature for other things, and the manuscript is not in the British Library — and switched to the number the manuscript had when Meir Benayahu held it. So the appendix has an entry for ת451 and none at all for ב2, and could not have had one: it describes the finished edition, and a sigil MAM moved off before publishing does not appear in it. That is the silence item 6 of "Source Hierarchy" above states in general, and `ד` is the other instance of it. The corpus was repointed on 2026-08-27; see "Retired sigla" below and the `ב2` section further down. |
 | ל-א | Ms St. Petersburg Evr. II B 55 | Confirmed | Wikisource | Newer than the Accordance list. The mirrored appendix calls B 55 formerly B 247 at line 78 and describes B 247 as a direct continuation at line 93. The NLI presents both shelfmarks together. The corpus also cites B 247 at Job 21:24; this record does not resolve that citation's relation to the EVR README's Chronicles-only description. |
 | ק13 | Cairo 13 (Writings), Eastern script, written 1028 by Zechariah ben Anan; complete | Confirmed | Wikisource | The appendix's entry is `כתי"ק13 (כתובים, כתיבה מזרחית מאת זכריה בן ענן, שנת ד' תשפ"ח [1028]); שלם`, and its entry for St Petersburg EVR-II-B-8 calls Zechariah ben Anan "the scribe of כת"י קהיר 13 for the Writings" — so ק13 is a Cairo manuscript, numbered like ק2 (Cairo 27), ק3 (Cairo 18) and ק25 (Cairo 25). Until 2026-08-23 this row said "Ms Cambridge T-S 13", which is also what `py/accgram/ps17v14_mam_doc_notes_body.py` glossed it as on its rendered page `gh-pages/wlc/accgram/ps17v14-mam-doc-notes.html`; that gloss had no source behind it in the appendix, and under this document's weighting Wikisource wins. The page's gloss was changed to "Cairo 13" on 2026-08-23, so the row and the page now agree. |
@@ -234,6 +235,7 @@ stands.
 | ב2 | ת451 — the Yemenite Ketuvim manuscript by Joseph ben Benaya, 1484–85, formerly Meir Benayahu Ms T 451 | 2026-08-27, in 32 places over six chapters of Daniel — 17 in chapter 7, 2 in 8, 3 in 9, 3 in 10, 6 in 11, 1 in 12 | Wikisource page history; MAM's Sefaria and Accordance derivatives until each refreshes; this repo's git history before `8fe3dff`; and any prose written against MAM before that date, this file included |
 | ממ | מכון ממרא, Mechon Mamre's online edition, by the initials of its name | 2026-11-02, by #342, in 22 places over 19 chapters: 1 Samuel 11:10, 14:38, 23:26 and 29:2; Jeremiah 2:2, 3:12, 3:24, 8:3 and 37:16; Psalms 37:14, 37:36, 51:11, 51:16, 67:5, 86:9, 88:3, 127:2 and 140:4; Job 12:19 and 17:3; Daniel 4:21; and Ezra 5:10. A 23rd, at 2 Kings 19:25, went on 2026-10-31, when Avi Kadish rewrote that note's clauses for #345 | Wikisource page history; MAM's Sefaria and Accordance derivatives until each refreshes; this repo's git history before `55f5c399`, and before `35c60966` for 2 Kings 19:25; and records pinned to an earlier state, such as `doc/intro-doc-audit/` and `hbce-psalms/out/` |
 | מ"מ | מכון ממרא, Mechon Mamre, as the translation code and the Accordance header decode it; the translation code marks one mapping with a comment questioning it | 2026-11-02, by #342, in seven places: Deuteronomy 26:7, Joshua 9:23, 1 Samuel 1:23, 2 Samuel 22:40, and Psalms 24:4, 31:24 and 119:14 | Wikisource page history; MAM's Sefaria and Accordance derivatives until each refreshes; this repo's git history before `55f5c399`; and records pinned to an earlier state, such as `doc/intro-doc-audit/` |
+| ת | ק-מ, Cambridge Add. 1753. MAM still has ת for another manuscript, as its row above says | 2026-12-30, at Psalms 80:16, the last place that had it with this meaning | Wikisource page history; MAM's Accordance edition, as `Y`; and this repo's text of MAM until a refresh brings in revision 3111536 of Psalms 80 |
 
 The distinction from `ד` in the edition table below is worth stating, because the two were resolved
 on the same day and look alike. The corpus still has `ד` at eleven sites, so its row there is a
@@ -367,7 +369,8 @@ to write Psalms 80:16's run of sigla `אלש1ת` as the list `א,ל,ש1,ת`. Nei
 made on the wiki when #341 was filed. Avi made both on 2026-10-30, in revisions 3099196 and
 3099197 of Isaiah 56 and revision 3099195 of Psalms 80, and the Wikisource refresh `35c60966`
 of 2026-11-02 brought them into the mirror. The corpus now writes `מסורת-ל,ד` and `א,ל,ש1,ת`,
-so a re-derivation from it reads this site as `ל` and `ד` without the correction.
+so a re-derivation from it reads this site as `ל` and `ד` without the correction. On 2026-12-30
+Ben's bot wrote `ק-מ` for the `ת` of Psalms 80:16, as "Retired sigla" above says.
 
 #### How a qualifier attaches
 
@@ -652,6 +655,13 @@ Current working conclusion: `ל-מ` in this workstream should be treated as the 
 ### Accordance Y / Hebrew ת / Cambridge Add. 1753
 
 The Accordance header uses `Y` for the manuscript it describes as Cambridge Add. 1753 and explains the Latin letter as standing for Yemenite.
+
+Until 2026-12-30 this file took that for the meaning of ת at every place that has it. But MAM's doc-notes used ת for two manuscripts:
+
+- At Psalms 80:16 it was Cambridge Add. 1753, which MAM otherwise calls `ק-מ`. The Accordance edition has `Y` there.
+- At Psalms 18:46 and 49:15 it is Yeivin's sigil, for the manuscript of Psalms from the Genizah. At 18:46 the doc-note quotes a marginal note of ת that begins לבן נפתלי, "for Ben Naphtali". Yeivin says that ת has few notes, mainly of ketiv and qere and of the differences between Ben Asher and Ben Naphtali. Cambridge Add. 1753 has no such note there (folio 42 verso). At 49:15 the doc-note says that ת has the accent of its word twice. Cambridge Add. 1753 has it once (folio 49 verso).
+
+A Claude session read Yeivin's pages and both folios on 2026-12-29, and Ben wrote that day: "Obviously a sigil cannot mean two different things in the same context, where, to me, all doc-notes form a single context." On 2026-12-30 he approved writing `ק-מ` at 80:16, and his bot did so. MAM-private's `doc/reference-sources.md` has the rest of the evidence.
 
 For translation/display purposes, the Hebrew-first goal suggests that we should avoid normalizing everything into Latin sigla such as `Y` in user-facing English prose. The underlying identification is still useful, but the preferred visible form may remain Hebrew.
 

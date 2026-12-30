@@ -52,7 +52,7 @@
     "כתי״ש": {"he": "כתב־יד ששון 507, „כתר דמשק” (תורה)", "en": "Sassoon 507 (Torah)"},
     "כתי״ש1": {"he": "כתב־יד ששון 1053", "en": "Sassoon 1053"},
     "כתי״ש2": {"he": "„כתר שם טוב”, כתב־יד ששון 82", "en": "Keter Shem Tov, Sassoon 82"},
-    "כתי״ת": {"he": "כתב־יד קיימברידג' Add. 1753 (כתובים)", "en": "Cambridge Add. 1753 (Writings)"},
+    "כתי״ת": {"he": "דפים מגניזת קהיר בקיימברידג', באוקספורד ובניו יורק (קטעים מתהלים)", "en": "leaves from the Cairo Genizah at Cambridge, Oxford and New York (parts of Psalms)"},
     "ל": {"he": "כתב־יד לנינגרד", "en": "Leningrad Codex"},
     "ל-א": {"he": "כתב־יד פטרבורג EVR II B 55 (נביאים וכתובים)", "en": "St. Petersburg EVR II B 55 (Prophets and Writings)"},
     "ל-גדולות": {"he": "רשימת האותיות הגדולות בכתב־יד לנינגרד", "en": "the list of large letters of the Leningrad Codex"},
@@ -107,7 +107,7 @@
     "ש2": {"he": "„כתר שם טוב”, כתב־יד ששון 82", "en": "Keter Shem Tov, Sassoon 82"},
     "ש2-כתיב": {"he": "הכתיב ב„כתר שם טוב”, כתב־יד ששון 82", "en": "the ketiv of Keter Shem Tov, Sassoon 82"},
     "ש2-קרי": {"he": "הקרי ב„כתר שם טוב”, כתב־יד ששון 82", "en": "the qere of Keter Shem Tov, Sassoon 82"},
-    "ת": {"he": "כתב־יד קיימברידג' Add. 1753 (כתובים)", "en": "Cambridge Add. 1753 (Writings)"},
+    "ת": {"he": "דפים מגניזת קהיר בקיימברידג', באוקספורד ובניו יורק (קטעים מתהלים)", "en": "leaves from the Cairo Genizah at Cambridge, Oxford and New York (parts of Psalms)"},
     "ת451": {"he": "כתב־יד תימני, לשעבר מאיר בניהו ת 451 (כתובים)", "en": "a Yemenite manuscript, formerly Meir Benayahu T 451 (Writings)"}
   }
 }
