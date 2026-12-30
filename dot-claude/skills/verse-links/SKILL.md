@@ -89,10 +89,14 @@ have it hold wherever a session links a doc-note, in session 97's decision 97-2 
 
 1. **Copy the links from the output of `--doc-note`.** A script that writes many calls
    `doc_note_links` and `mam_with_engdoc_notes_url`, in `py/mb_cmn/verse_external_links.py`.
-2. **Say once what the labels mean** in a text that uses `mwd` and `ws`. An email has no labels:
+2. **Try a link to the English edition before you give it.** The site is deployed by hand, so a page
+   that is new on `main` is not live yet: on 2026-12-29 the live site had only Ruth in that edition.
+   Where the page is not live, link MAM with doc and quote the English. Pages under `gh-pages/` need
+   no such try, since they are deployed together with the edition.
+3. **Say once what the labels mean** in a text that uses `mwd` and `ws`. An email has no labels:
    its links stand under English words, as the user-wide section “Emails written for Ben to send”
    says.
-3. **Leave pages that are already published as they are.**
+4. **Leave pages that are already published as they are.**
 
 For an issue, the `github-issues` skill has more, in `references/reading-and-writing.md`, “The link
 for a doc-note”: how to write an item, and what to link where the Introduction's own text is at
