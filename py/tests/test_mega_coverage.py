@@ -923,6 +923,10 @@ _RUNNER_CALLS: dict[str, tuple[str, ...]] = {
     "main_authored.gen_textual_variants_review": (
         "py/main_authored.py gen-textual-variants-review",
     ),
+    # What cmd_gen_intro_doc_evidence runs.
+    "main_authored.gen_intro_doc_evidence": (
+        "py/main_authored.py gen-intro-doc-evidence",
+    ),
     # What cmd_gen_mam_intro runs.
     "main_authored.gen_mam_intro": ("py/main_authored.py gen-mam-intro",),
     # What cmd_gen_morphhb_corrections runs.

@@ -1,0 +1,885 @@
+{
+ "characters_of_each_region": {
+  "BHL, text": [
+   "the Hebrew letters",
+   "the digits",
+   "HEBREW ACCENT MERKHA",
+   "HEBREW ACCENT MUNAH",
+   "HEBREW ACCENT PASHTA",
+   "HEBREW ACCENT QADMA",
+   "HEBREW ACCENT TIPEHA",
+   "HEBREW ACCENT ZAQEF QATAN",
+   "HEBREW POINT DAGESH OR MAPIQ",
+   "HEBREW POINT HATAF PATAH",
+   "HEBREW POINT HIRIQ",
+   "HEBREW POINT HOLAM",
+   "HEBREW POINT METEG",
+   "HEBREW POINT PATAH",
+   "HEBREW POINT QAMATS",
+   "HEBREW POINT QUBUTS",
+   "HEBREW POINT SEGOL",
+   "HEBREW POINT SHEVA",
+   "HEBREW POINT SHIN DOT",
+   "HEBREW POINT TSERE",
+   "HEBREW PUNCTUATION MAQAF",
+   "HEBREW PUNCTUATION PASEQ",
+   "HEBREW PUNCTUATION SOF PASUQ",
+   "NO-BREAK SPACE",
+   "SPACE"
+  ],
+  "Jerusalem Crown, text": [
+   "the Hebrew letters",
+   "the digits",
+   "HEBREW ACCENT ETNAHTA",
+   "HEBREW ACCENT MAHAPAKH",
+   "HEBREW ACCENT MERKHA",
+   "HEBREW ACCENT MUNAH",
+   "HEBREW ACCENT PASHTA",
+   "HEBREW ACCENT REVIA",
+   "HEBREW ACCENT TIPEHA",
+   "HEBREW ACCENT ZAQEF QATAN",
+   "HEBREW POINT DAGESH OR MAPIQ",
+   "HEBREW POINT HATAF PATAH",
+   "HEBREW POINT HATAF SEGOL",
+   "HEBREW POINT HIRIQ",
+   "HEBREW POINT HOLAM",
+   "HEBREW POINT METEG",
+   "HEBREW POINT PATAH",
+   "HEBREW POINT QAMATS",
+   "HEBREW POINT SEGOL",
+   "HEBREW POINT SHEVA",
+   "HEBREW POINT SHIN DOT",
+   "HEBREW POINT TSERE",
+   "HEBREW PUNCTUATION MAQAF",
+   "HEBREW PUNCTUATION SOF PASUQ",
+   "SPACE"
+  ],
+  "Jerusalem Crown, lists": [
+   "the Hebrew letters",
+   "the digits",
+   "COLON",
+   "COMMA",
+   "HEBREW ACCENT ETNAHTA",
+   "HEBREW ACCENT MERKHA",
+   "HEBREW ACCENT MUNAH",
+   "HEBREW ACCENT QADMA",
+   "HEBREW ACCENT REVIA",
+   "HEBREW ACCENT TIPEHA",
+   "HEBREW ACCENT ZAQEF QATAN",
+   "HEBREW POINT DAGESH OR MAPIQ",
+   "HEBREW POINT HATAF PATAH",
+   "HEBREW POINT HATAF SEGOL",
+   "HEBREW POINT HIRIQ",
+   "HEBREW POINT HOLAM",
+   "HEBREW POINT METEG",
+   "HEBREW POINT PATAH",
+   "HEBREW POINT QAMATS",
+   "HEBREW POINT SEGOL",
+   "HEBREW POINT SHEVA",
+   "HEBREW POINT SHIN DOT",
+   "HEBREW POINT TSERE",
+   "HEBREW PUNCTUATION MAQAF",
+   "HEBREW PUNCTUATION PASEQ",
+   "LEFT PARENTHESIS",
+   "QUESTION MARK",
+   "RIGHT PARENTHESIS",
+   "SPACE"
+  ],
+  "Da'at Miqra, list of variants": [
+   "the Hebrew letters",
+   "the digits",
+   "COLON",
+   "COMMA",
+   "FULL STOP",
+   "HEBREW ACCENT ETNAHTA",
+   "HEBREW ACCENT MERKHA",
+   "HEBREW ACCENT MUNAH",
+   "HEBREW ACCENT PASHTA",
+   "HEBREW ACCENT QADMA",
+   "HEBREW ACCENT REVIA",
+   "HEBREW ACCENT TEVIR",
+   "HEBREW ACCENT TIPEHA",
+   "HEBREW POINT HATAF PATAH",
+   "HEBREW POINT HATAF QAMATS",
+   "HEBREW POINT HATAF SEGOL",
+   "HEBREW POINT HIRIQ",
+   "HEBREW POINT METEG",
+   "HEBREW POINT PATAH",
+   "HEBREW POINT QAMATS",
+   "HEBREW POINT SEGOL",
+   "HEBREW POINT SHEVA",
+   "HEBREW POINT SIN DOT",
+   "HEBREW PUNCTUATION GERESH",
+   "HEBREW PUNCTUATION GERSHAYIM",
+   "HEBREW PUNCTUATION MAQAF",
+   "HEBREW PUNCTUATION PASEQ",
+   "NO-BREAK SPACE",
+   "QUESTION MARK",
+   "RIGHT PARENTHESIS",
+   "SPACE"
+  ],
+  "Da'at Miqra, key to the list": [
+   "the Hebrew letters",
+   "the digits",
+   "COMMA",
+   "EN DASH",
+   "FULL STOP",
+   "HEBREW PUNCTUATION GERSHAYIM",
+   "SEMICOLON",
+   "SPACE"
+  ],
+  "Da'at Miqra, notes": [
+   "the Hebrew letters",
+   "the digits",
+   "COLON",
+   "COMMA",
+   "EN DASH",
+   "FULL STOP",
+   "HEBREW POINT SIN DOT",
+   "HEBREW PUNCTUATION GERESH",
+   "HEBREW PUNCTUATION GERSHAYIM",
+   "HEBREW PUNCTUATION MAQAF",
+   "LATIN CAPITAL LETTER A",
+   "LATIN CAPITAL LETTER C",
+   "LATIN SMALL LETTER A",
+   "LATIN SMALL LETTER B",
+   "LATIN SMALL LETTER D",
+   "LATIN SMALL LETTER E",
+   "LATIN SMALL LETTER G",
+   "LATIN SMALL LETTER I",
+   "LATIN SMALL LETTER M",
+   "LATIN SMALL LETTER R",
+   "LEFT PARENTHESIS",
+   "RIGHT PARENTHESIS",
+   "SEMICOLON",
+   "SPACE"
+  ],
+  "The Biblical Text, entries": [
+   "the Hebrew letters",
+   "the digits",
+   "ASTERISK",
+   "COLON",
+   "COMMA",
+   "FULL STOP",
+   "HEBREW MARK LOWER DOT",
+   "HEBREW MARK UPPER DOT",
+   "HEBREW POINT DAGESH OR MAPIQ",
+   "HEBREW POINT HATAF PATAH",
+   "HEBREW POINT HIRIQ",
+   "HEBREW POINT HOLAM",
+   "HEBREW POINT PATAH",
+   "HEBREW POINT QAMATS",
+   "HEBREW POINT QUBUTS",
+   "HEBREW POINT SHEVA",
+   "HEBREW POINT TSERE",
+   "HEBREW PUNCTUATION GERESH",
+   "HEBREW PUNCTUATION GERSHAYIM",
+   "HYPHEN-MINUS",
+   "LEFT PARENTHESIS",
+   "QUESTION MARK",
+   "RIGHT PARENTHESIS",
+   "SEMICOLON",
+   "SPACE"
+  ],
+  "The Biblical Text, notes": [
+   "the Hebrew letters",
+   "the digits",
+   "ASTERISK",
+   "COLON",
+   "COMMA",
+   "FULL STOP",
+   "HEBREW MARK LOWER DOT",
+   "HEBREW MARK UPPER DOT",
+   "HEBREW POINT DAGESH OR MAPIQ",
+   "HEBREW POINT HATAF PATAH",
+   "HEBREW POINT HIRIQ",
+   "HEBREW POINT HOLAM",
+   "HEBREW POINT PATAH",
+   "HEBREW POINT QAMATS",
+   "HEBREW POINT QUBUTS",
+   "HEBREW POINT SEGOL",
+   "HEBREW POINT SHEVA",
+   "HEBREW POINT TSERE",
+   "HEBREW PUNCTUATION GERESH",
+   "HEBREW PUNCTUATION GERSHAYIM",
+   "HYPHEN-MINUS",
+   "LEFT PARENTHESIS",
+   "RIGHT PARENTHESIS",
+   "SEMICOLON",
+   "SPACE"
+  ],
+  "Yeivin": [
+   "the Hebrew letters",
+   "the digits",
+   "COLON",
+   "COMMA",
+   "EXCLAMATION MARK",
+   "FULL STOP",
+   "HEBREW ACCENT GERESH",
+   "HEBREW ACCENT MERKHA",
+   "HEBREW ACCENT MUNAH",
+   "HEBREW ACCENT PASHTA",
+   "HEBREW ACCENT QADMA",
+   "HEBREW ACCENT REVIA",
+   "HEBREW ACCENT TIPEHA",
+   "HEBREW MARK MASORA CIRCLE",
+   "HEBREW POINT DAGESH OR MAPIQ",
+   "HEBREW POINT HATAF PATAH",
+   "HEBREW POINT HATAF SEGOL",
+   "HEBREW POINT HIRIQ",
+   "HEBREW POINT HOLAM",
+   "HEBREW POINT METEG",
+   "HEBREW POINT PATAH",
+   "HEBREW POINT QAMATS",
+   "HEBREW POINT SEGOL",
+   "HEBREW POINT SHEVA",
+   "HEBREW POINT SHIN DOT",
+   "HEBREW POINT TSERE",
+   "HEBREW PUNCTUATION GERESH",
+   "HEBREW PUNCTUATION GERSHAYIM",
+   "HEBREW PUNCTUATION MAQAF",
+   "HEBREW PUNCTUATION PASEQ",
+   "LEFT PARENTHESIS",
+   "LEFT SQUARE BRACKET",
+   "NO-BREAK SPACE",
+   "RIGHT PARENTHESIS",
+   "RIGHT SQUARE BRACKET",
+   "SEMICOLON",
+   "SPACE"
+  ],
+  "Penkower, text": [
+   "the Hebrew letters",
+   "the digits",
+   "COLON",
+   "COMMA",
+   "FULL STOP",
+   "HEBREW PUNCTUATION GERESH",
+   "HEBREW PUNCTUATION GERSHAYIM",
+   "LEFT PARENTHESIS",
+   "RIGHT PARENTHESIS",
+   "SEMICOLON",
+   "SPACE"
+  ],
+  "Penkower, notes": [
+   "the Hebrew letters",
+   "the digits",
+   "COLON",
+   "COMMA",
+   "FULL STOP",
+   "HEBREW PUNCTUATION GERESH",
+   "HEBREW PUNCTUATION GERSHAYIM",
+   "HEBREW PUNCTUATION MAQAF",
+   "HYPHEN-MINUS",
+   "LEFT PARENTHESIS",
+   "LEFT SQUARE BRACKET",
+   "RIGHT PARENTHESIS",
+   "RIGHT SQUARE BRACKET",
+   "SEMICOLON",
+   "SOLIDUS",
+   "SPACE"
+  ],
+  "Penkower, table 2": [
+   "the Hebrew letters",
+   "the digits",
+   "COMMA",
+   "SPACE"
+  ],
+  "The Cantillation of Scripture, list": [
+   "the Hebrew letters",
+   "the digits",
+   "COLON",
+   "FULL STOP",
+   "HEBREW ACCENT MUNAH",
+   "HEBREW ACCENT REVIA",
+   "HEBREW POINT DAGESH OR MAPIQ",
+   "HEBREW POINT HIRIQ",
+   "HEBREW POINT HOLAM",
+   "HEBREW POINT PATAH",
+   "HEBREW POINT QAMATS",
+   "HEBREW POINT SHEVA",
+   "HEBREW POINT SIN DOT",
+   "HEBREW POINT TSERE",
+   "HEBREW PUNCTUATION PASEQ",
+   "LATIN CAPITAL LETTER C",
+   "LATIN CAPITAL LETTER I",
+   "LATIN CAPITAL LETTER J",
+   "LATIN CAPITAL LETTER S",
+   "LATIN CAPITAL LETTER Z",
+   "LATIN SMALL LETTER A",
+   "LATIN SMALL LETTER C",
+   "LATIN SMALL LETTER D",
+   "LATIN SMALL LETTER H",
+   "LATIN SMALL LETTER M",
+   "LATIN SMALL LETTER R",
+   "LATIN SMALL LETTER U",
+   "LEFT PARENTHESIS",
+   "RIGHT PARENTHESIS",
+   "SEMICOLON",
+   "SPACE"
+  ],
+  "Masorah Parva, the Aleppo Codex": [
+   "the Hebrew letters",
+   "the digits",
+   "HEBREW MARK UPPER DOT",
+   "SPACE"
+  ],
+  "Masorah Parva, the Leningrad Codex": [
+   "the Hebrew letters",
+   "the digits",
+   "HEBREW MARK UPPER DOT",
+   "SPACE"
+  ]
+ },
+ "passages": {
+  "gen2-bhl": {
+   "region": "BHL, text",
+   "he": [
+    "ט֥וֹב וָרָֽע׃ וְנָהָר֙ יֹצֵ֣א מֵעֵ֔דֶן לְהַשְׁק֖וֹת 10"
+   ],
+   "en": "[…] good and evil. 10 [in the margin] And a river goes out of Eden to water […]",
+   "goes_on": true
+  },
+  "num1-breuer": {
+   "region": "Da'at Miqra, list of variants",
+   "he": [
+    "י) פדהצֽור: לשׂד, מ״ש?, מ״ג־ שׂ. פדה־צֽור: ש"
+   ],
+   "en": "10) <<פדהצֽור>>: the Leningrad Codex, Sassoon 1053, the Second Rabbinic Bible, Minḥat Shai (?), the Masorah Magna of Sassoon 1053. <<פדה־צֽור>>: Sassoon 507"
+  },
+  "num10-breuer": {
+   "region": "Da'at Miqra, list of variants",
+   "he": [
+    "יט) צורִֽישדֽי: שׂ, מ״ש, מ״ג־שׂ במ׳ א. צורִֽי־שדֽי:",
+    "ש. צורִ֥י שדֽי: ל?ד"
+   ],
+   "en": "19) <<צורִֽישדֽי>>: Sassoon 1053, Minḥat Shai, the Masorah Magna of Sassoon 1053 at Numbers 1. <<צורִֽי־שדֽי>>: Sassoon 507. <<צורִ֥י שדֽי>>: the Leningrad Codex (?), the Second Rabbinic Bible"
+  },
+  "num10-bhl": {
+   "region": "BHL, text",
+   "he": [
+    "שְׁלֻֽמִיאֵ֖ל בֶּן־צוּרִֽישַׁדָּֽי׃"
+   ],
+   "en": "Shelumiel son of Zurishaddai."
+  },
+  "num22-penkower-77": {
+   "region": "Penkower, notes",
+   "he": [
+    "על ספרי אשכנז, וראה לעיל, סוף הערה 180. (אלא שכאן, ברשימתו של סתהון, לא נזכר שבכתר כתוב",
+    "׳בער׳, במ׳ כב, 5 [וכפי שהעיד עמאדי], למרות שב׳חומש התארתאס׳ כתוב ׳בעור׳; וכנראה לא דייק",
+    "בכך סתהון - או שמא טעה קאסוטו בהעתקת הרשימה)."
+   ],
+   "en": "[… the books of Yemen differ] from the books of Ashkenaz, and see above, the end of note 180. (But here, in Sithon’s list, it is not mentioned that in the Crown [the Aleppo Codex] ‘[[בער]]’ is written, at Numbers 22:5 (as Amadi testified), although in the ‘Tartas Ḥumash’ ‘[[בעור]]’ is written; and apparently Sithon was not exact in this, or perhaps Cassuto made a mistake in copying the list.)"
+  },
+  "num22-penkower-87": {
+   "region": "Penkower, text",
+   "he": [
+    "ענייני כתיב: בשישה חילופים מתאימה רשימתו של ויטל לעדותו של עמאדי",
+    "(שמ׳ כה, 31 ׳תעשה׳;{^251} שמ׳ כח, 26 ׳האפד׳; במ׳ א, 17 ׳בשמת׳; במ׳ י, 10 ׳חדשיכם׳; במ׳",
+    "כב, 5 ׳בער׳; דב׳ כג, 2 ׳דכא׳). בנוסף על כך, מעיד ויטל לגבי הכתר: ויק׳ יט, 16 ׳רעיך׳; ויק׳",
+    "כה, 10 ׳היא׳ (ביו״ד, ולא בוא״ו). כזכור, דוגמאות אחרונות אלה (ואף הראשונות, להוציא",
+    "את ׳בער׳) הן בדיוק העדות שמעיד מאוחר יותר סתהון, אשר אף הוסיף את שמ׳ א, 19"
+   ],
+   "en": "Matters of spelling: in six differences Vital’s list agrees with Amadi’s testimony (Exodus 25:31 ‘[[תעשה]]’;{^251} Exodus 28:26 ‘[[האפד]]’; Numbers 1:17 ‘[[בשמת]]’; Numbers 10:10 ‘[[חדשיכם]]’; Numbers 22:5 ‘[[בער]]’; Deuteronomy 23:2 ‘[[דכא]]’). In addition, Vital testifies about the Crown [the Aleppo Codex]: Leviticus 19:16 ‘[[רעיך]]’; Leviticus 25:10 ‘[[היא]]’ (with a yod, and not with a vav). As will be remembered, these last examples (and the first ones too, except ‘[[בער]]’) are exactly the testimony that Sithon gives later, who also added Exodus 1:19 […]",
+   "goes_on": true
+  },
+  "num22-sapir": {
+   "region": "Penkower, table 2",
+   "he": [
+    "יט, 18 הנפשות",
+    "כ, 17 ושמאול",
+    "כב, 33 החייתי",
+    "כד, 8 מוציאו"
+   ],
+   "en": "19:18 [[הנפשות]] / 20:17 [[ושמאול]] / 22:33 [[החייתי]] / 24:8 [[מוציאו]]",
+   "entries": true
+  },
+  "num22-penkower-87-note": {
+   "region": "Penkower, notes",
+   "he": [
+    "251 במקרה זה החליף ויטל בטעות את הדעות בין הכתר לבין רוב הספרים; ראה לעיל, הערה 236. ויש",
+    "לתקנו על־פי סתהון ועמאדי."
+   ],
+   "en": "251 In this case Vital mistakenly exchanged the views of the Crown [the Aleppo Codex] and of most of the books; see above, note 236. This should be corrected according to Sithon and Amadi."
+  },
+  "num22-penkower-68": {
+   "region": "Penkower, notes",
+   "he": [
+    "ואלו הם תשעת המקומות בתורה (שלושה מהם בס׳ בראשית, שישה בס׳ שמות-דברים), שבהם",
+    "חולק נוסח ספרי תימן המדויקים (הנוסח הראשון שלהלן) על הנוסח המקובל היום אצל האשכנזים",
+    "(על־פי רמ״ה-רמד״ל-מ״ש): בר׳ ד, 13 מנשא/ מנשוא; ז, 11 מעינת/ מעינות; ט, 29 ויהיו/ ויהי; שמ׳ כה",
+    "31 תעשה/ תיעשה; כח, 26 האפד/ האפוד; במ׳ א, 17 בשמת/ בשמות; י, 10 חדשיכם/ חדשכם; כב, 5",
+    "בער/ בעור; דב׳ כג, 2 דכא/ דכה."
+   ],
+   "en": "And these are the nine places in the Torah (three of them in the book of Genesis, six in the books of Exodus–Deuteronomy) where the text of the exact books of Yemen (the first text below) differs from the text accepted today among the Ashkenazim (according to Rabbi Meir Halevi Abulafia, Rabbi Menaḥem di Lonzano and Minḥat Shai): Genesis 4:13 [[מנשא]]/ [[מנשוא]]; 7:11 [[מעינת]]/ [[מעינות]]; 9:29 [[ויהיו]]/ [[ויהי]]; Exodus 25:31 [[תעשה]]/ [[תיעשה]]; 28:26 [[האפד]]/ [[האפוד]]; Numbers 1:17 [[בשמת]]/ [[בשמות]]; 10:10 [[חדשיכם]]/ [[חדשכם]]; 22:5 [[בער]]/ [[בעור]]; Deuteronomy 23:2 [[דכא]]/ [[דכה]]."
+  },
+  "lev3-crown": {
+   "region": "Jerusalem Crown, lists",
+   "he": [
+    "ג,יז מֽוֹשְׁבֹתֵיכֶ֑ם",
+    "(ל{^מ}: מוֹשְׁבֹֽ)"
+   ],
+   "en": "3:17 [the Leningrad Codex has] <<מֽוֹשְׁבֹתֵיכֶ֑ם>> (the Lehmann manuscript: <<מוֹשְׁבֹֽ>>)"
+  },
+  "deut5-breuer": {
+   "region": "Da'at Miqra, list of variants",
+   "he": [
+    "יג) לה֣׳ אלה֑֗יך: ששׂד. לה֣֥׳: ל"
+   ],
+   "en": "13) <<לה֣׳ אלה֑֗יך>>: Sassoon 507, Sassoon 1053, the Second Rabbinic Bible. <<לה֣֥׳>>: the Leningrad Codex"
+  },
+  "deut5-breuer-notes": {
+   "region": "Da'at Miqra, notes",
+   "he": [
+    "7 בנוסח לששׂ וד הובאו כאן רק סימני הטעם התחתון.",
+    "8 בל יש בתיבה זו רק הסילוק של הטעם העליון."
+   ],
+   "en": "7 For the text of the Leningrad Codex, Sassoon 507, Sassoon 1053 and the Second Rabbinic Bible, only the signs of the [[תחתון]] cantillation are given here. / 8 The Leningrad Codex has in this word only the silluq of the [[עליון]] cantillation.",
+   "entries": true
+  },
+  "deut5-crown-taxton": {
+   "region": "Jerusalem Crown, text",
+   "he": [
+    "לַֽיהֹוָ֣ה אֱלֹהֶ֑יךָ"
+   ],
+   "en": "[…] to the LORD your God [with the accents of the [[תחתון]] cantillation]"
+  },
+  "deut5-crown-elyon": {
+   "region": "Jerusalem Crown, text",
+   "he": [
+    "לַֽיהֹוָ֣ה אֱלֹהֶ֗יךָ"
+   ],
+   "en": "[…] to the LORD your God [with the accents of the [[עליון]] cantillation]"
+  },
+  "jos14-crown": {
+   "region": "Jerusalem Crown, text",
+   "he": [
+    "וָֽאָשֵׁ֤ב אֹתוֹ֙ דָּבָ֔ר כַּֽאֲשֶׁ֖ר עִם־",
+    "לְבָבִֽי׃ וְאַחַי֙ אֲשֶׁ֣ר עָל֣וּ עִמִּ֔י"
+   ],
+   "en": "[14:7] and I brought him back a report as it was in my heart. [14:8] And my brothers who went up with me",
+   "goes_on": true
+  },
+  "jos14-breuer": {
+   "region": "Da'at Miqra, list of variants",
+   "he": [
+    "יד",
+    "ו) אדותיך: אל. אדתיך: ד",
+    "ח) המסִיו: אל. המסִיוְ: ד"
+   ],
+   "en": "[Chapter] 14 / 6) [[אדותיך]]: the Aleppo Codex, the Leningrad Codex. [[אדתיך]]: the Second Rabbinic Bible / 8) <<המסִיו>>: the Aleppo Codex, the Leningrad Codex. <<המסִיוְ>>: the Second Rabbinic Bible",
+   "entries": true
+  },
+  "jos14-key": {
+   "region": "Da'at Miqra, key to the list",
+   "he": [
+    "ברשימת חילופי הנוסחאות לא נכללו מחלקות בענין פתוחות וסתומות. אף לא נכללו בה",
+    "רוב המחלקות בענין הגעיות; אבל נכללו בה המחלקות שבין א, ל, מ״ש – בענין געיות",
+    "כבדות וגעיות שוא."
+   ],
+   "en": "The list of variants does not include disagreements about open and closed paragraphs. Nor does it include most of the disagreements about gaya marks; but it does include the disagreements between the Aleppo Codex, the Leningrad Codex and Minḥat Shai about heavy gaya marks and gaya marks on a shewa."
+  },
+  "isa10-breuer": {
+   "region": "Da'at Miqra, list of variants",
+   "he": [
+    "טו) מרימיו: לקד. מרמיו: א?"
+   ],
+   "en": "15) [[מרימיו]]: the Leningrad Codex, the Cairo Codex, the Second Rabbinic Bible. [[מרמיו]]: the Aleppo Codex (?)"
+  },
+  "isa10-nusax": {
+   "region": "The Biblical Text, entries",
+   "he": [
+    "י, טו מְרִימָיו לקש{^1}ד מְרִמָיו: א?"
+   ],
+   "en": "10:15 <<מְרִימָיו>> the Leningrad Codex, the Cairo Codex, Sassoon 1053, the Second Rabbinic Bible. <<מְרִמָיו>>: the Aleppo Codex (?)"
+  },
+  "isa10-crown": {
+   "region": "Jerusalem Crown, lists",
+   "he": [
+    "י,טו ־מְרִמָ֔יו (?)"
+   ],
+   "en": "10:15 [the Aleppo Codex has] <<־מְרִמָ֔יו>> (?)"
+  },
+  "sam6-breuer": {
+   "region": "Da'at Miqra, list of variants",
+   "he": [
+    "ה) ובצלצֱלים: אקד, מ״ש?. ובצלצֶלים: ל.",
+    "ובצלצְלים: מ״ש?"
+   ],
+   "en": "5) <<ובצלצֱלים>>: the Aleppo Codex, the Cairo Codex, the Second Rabbinic Bible, Minḥat Shai (?). <<ובצלצֶלים>>: the Leningrad Codex. <<ובצלצְלים>>: Minḥat Shai (?)"
+  },
+  "sam6-yeivin": {
+   "region": "Yeivin",
+   "he": [
+    "חטף־סגול: וּֽבְצֶלְצֱלִֽים (שמ״ב ו,ה), אבל: בְּֽצִלְצְלֵ֥י (תה׳ קנ,ה)."
+   ],
+   "en": "Ḥataf segol: <<וּֽבְצֶלְצֱלִֽים>> (2 Samuel 6:5), but: <<בְּֽצִלְצְלֵ֥י>> (Psalm 150:5)."
+  },
+  "sam16-breuer": {
+   "region": "Da'at Miqra, list of variants",
+   "he": [
+    "כג) כאש֥ר ישאל־ ִ֖: לקד. כאש֥ר ישאל־: א"
+   ],
+   "en": "23) <<כאש֥ר ישאל־ ִ֖>>: the Leningrad Codex, the Cairo Codex, the Second Rabbinic Bible. <<כאש֥ר ישאל־>> [with no points in the gap]: the Aleppo Codex"
+  },
+  "sam16-bhl": {
+   "region": "BHL, text",
+   "he": [
+    "כַּאֲשֶׁ֥ר יִשְׁאַל־ ִ֖ בִּדְבַ֣ר"
+   ],
+   "en": "as [a man] would inquire of the oracle [of God; in the gap stand only the ḥiriq and the tipeḥa of the qere [[איש]], “a man”]",
+   "goes_on": true
+  },
+  "sam16-yeivin": {
+   "region": "Yeivin",
+   "he": [
+    "ד. קרי ולא כתיב (אכלה ואכלה, רשימה 97). ספרינו, וכן ל, נוהגים במקומות קרי ולא",
+    "כתיב לרשום את סימני הניקוד והטעם של התיבה החסרה (בלי האותיות), ובגליון את",
+    "אותיותיה. לפי שיטת א, כיוון שהאותיות אינן בטקסט והניקוד צמוד להן, צריך היה לצפות",
+    "שגם הניקוד לא יסומן בטקסט. ואכן, ב־6 מ־10 המקומות של קרי ולא כתיב כך הנוהג בא,",
+    "למשל: יָמִ֥ים ֯ (יר׳ לא,לח), באים קרי ולא כתב. ב־4 ממקומות אלו (שמ״ב טז,כג; יר׳ לא,לח;",
+    "נ,כט; רות ג,יז) באה הערה: ״קרי ולא כתב״, וב־2 (שמ״ב ח,ג; רות ג,ה), רק: ״קרי״. ב־3"
+   ],
+   "en": "D. Qere without ketiv (Okhla we-Okhla, list 97). In the places of qere without ketiv our books, and the Leningrad Codex too, put down the points and the accent of the missing word (without the letters), and its letters in the margin. By the Aleppo Codex’s method, since the letters are not in the text and the points go closely with them, one would expect the points not to be marked in the text either. And indeed, in 6 of the 10 places of qere without ketiv this is the practice in the Aleppo Codex, for example: <<יָמִ֥ים ֯>> (Jeremiah 31:38), [with the note] [[באים]], read and not written. In 4 of these places (2 Samuel 16:23; Jeremiah 31:38; 50:29; Ruth 3:17) there is the note “read and not written”, and in 2 (2 Samuel 8:3; Ruth 3:5) only “read”. In 3 […]",
+   "goes_on": true
+  },
+  "isa55-breuer": {
+   "region": "Da'at Miqra, list of variants",
+   "he": [
+    "ה) ולקד֥וש ישרא֖ל: לקד. ולקד֛וש: א"
+   ],
+   "en": "5) <<ולקד֥וש ישרא֖ל>>: the Leningrad Codex, the Cairo Codex, the Second Rabbinic Bible. <<ולקד֛וש>>: the Aleppo Codex"
+  },
+  "isa59-breuer": {
+   "region": "Da'at Miqra, list of variants",
+   "he": [
+    "יט) ר֥וח ה֖׳: לקד. ר֥וח־: א"
+   ],
+   "en": "19) <<ר֥וח ה֖׳>> [the second word is the divine name, shortened]: the Leningrad Codex, the Cairo Codex, the Second Rabbinic Bible. <<ר֥וח־>> [with a maqaf]: the Aleppo Codex"
+  },
+  "isa59-yeivin": {
+   "region": "Yeivin",
+   "he": [
+    "צירופים אחרים שבהם מסומן מקף אחר תיבה מוטעמת במשרת, בא: ר֥וּחַ־יְהוָ֖ה",
+    "(יש׳ נט,יט), אִם־לֹ֥א־שֵׁרִותִ֖ךָ (יר׳ טו,יא), אֲשֶׁר־אֵ֨ין־מִשְׁפָּטָ֜ם (שם מט,יב; אך שמא אחר ״אין״"
+   ],
+   "en": "Other combinations in which a [[מקף]] is marked after a word that has a conjunctive accent, in the Aleppo Codex: <<ר֥וּחַ־יְהוָ֖ה>> (Isaiah 59:19), <<אִם־לֹ֥א־שֵׁרִותִ֖ךָ>> (Jeremiah 15:11), <<אֲשֶׁר־אֵ֨ין־מִשְׁפָּטָ֜ם>> (Jeremiah 49:12; but perhaps after “[[אין]]” [the sentence goes on: there is only a spatter of ink]",
+   "goes_on": true
+  },
+  "ps27-breuer-note": {
+   "region": "The Biblical Text, notes",
+   "he": [
+    "23. מ״ק-ל כאן מתאימה לנוסח לש{^1}: לוּלֵא ל׳ נקוד מלעל ומלרע ב׳ מ׳ ו׳. וראה גם הערה 24."
+   ],
+   "en": "23. The Masorah Parva of the Leningrad Codex here fits the text of the Leningrad Codex and of Sassoon 1053: <<לוּלֵא>> [occurs so] nowhere else, dotted above and below, except [the] [[ו]]. See also note 24."
+  },
+  "ps27-leningrad-note": {
+   "region": "Masorah Parva, the Leningrad Codex",
+   "he": [
+    "לׄ",
+    "נקוד",
+    "מלעל",
+    "ומלרע",
+    "בׄ מׄ",
+    "וׄ"
+   ],
+   "en": "[It occurs so] nowhere else, dotted above and below, except [the] [[ו]]"
+  },
+  "ps27-aleppo-note": {
+   "region": "Masorah Parva, the Aleppo Codex",
+   "he": [
+    "דׄ כת א",
+    "נקוד מלמעׄ ולמטה"
+   ],
+   "en": "[The note at the right:] 4 [times] written with an [[א]] / [The note at the left:] dotted above and below",
+   "entries": true
+  },
+  "ezek17-breuer": {
+   "region": "Da'at Miqra, list of variants",
+   "he": [
+    "יז) סלְלה: לקד. סלֲלה{^12}: א"
+   ],
+   "en": "17) <<סלְלה>>: the Leningrad Codex, the Cairo Codex, the Second Rabbinic Bible. <<סלֲלה>>{^12}: the Aleppo Codex"
+  },
+  "ezek17-crown-list": {
+   "region": "Jerusalem Crown, lists",
+   "he": [
+    "יז,יז סֹלֲלָ֖ה"
+   ],
+   "en": "17:17 [the Aleppo Codex has] <<סֹלֲלָ֖ה>>"
+  },
+  "ps18v2-breuer-lost": {
+   "region": "Da'at Miqra, notes",
+   "he": [
+    "1 או ב־ל – במקום ש־א לא נשתמר בו (טו א – כה א)."
+   ],
+   "en": "1 Or in the Leningrad Codex, where the Aleppo Codex is not preserved (15:1 to 25:1)."
+  },
+  "ps18v2-breuer": {
+   "region": "Da'at Miqra, list of variants",
+   "he": [
+    "ב) ארחָמְך֖: לשׂ, מ״ש?. ארחָֽמְך֖: מ״ש?"
+   ],
+   "en": "2) <<ארחָמְך֖>>: the Leningrad Codex, Sassoon 1053, Minḥat Shai (?). <<ארחָֽמְך֖>>: Minḥat Shai (?)"
+  },
+  "ps18v2-breuer-81-8": {
+   "region": "Da'at Miqra, list of variants",
+   "he": [
+    "ח) אבחָֽנְך֨: ל. אבחָנְך֨: אשׂד, מ״ש"
+   ],
+   "en": "8) <<אבחָֽנְך֨>>: the Leningrad Codex. <<אבחָנְך֨>>: the Aleppo Codex, Sassoon 1053, the Second Rabbinic Bible, Minḥat Shai"
+  },
+  "ps18v7-yeivin-word": {
+   "region": "Yeivin",
+   "he": [
+    "נִ֥דֲר֣וּ (עו,יב), אִ֥מֲר֣וֹת (יב,ז), אֶ֥קֲרָ֣א"
+   ],
+   "en": "<<נִ֥דֲר֣וּ>> (76:12), <<אִ֥מֲר֣וֹת>> (12:7), <<אֶ֥קֲרָ֣א>> […]",
+   "goes_on": true
+  },
+  "ps18v7-yeivin-manuscripts": {
+   "region": "Yeivin",
+   "he": [
+    "(לל{^6}ל{^13}גש{^1} יח,ז; ל{^6}ל{^13}ש{^1} קְ)."
+   ],
+   "en": "(the Leningrad Codex; Firkovich II 115; Firkovich II 34; British Museum Or. 9879; Sassoon 1053: 18:7; Firkovich II 115 and II 34 and Sassoon 1053: <<קְ>>)."
+  },
+  "ps18v7-yeivin-shape": {
+   "region": "Yeivin",
+   "he": [
+    "11. המרכא שבדוגמות המובאות למעלה, 9, רשום בכתבי־יד מאוחרים במקצת (כך",
+    "לעתים קרובות כבר בל!) כגעיה, ומהברים מאוחרים חושבים סימן זה לגעיה. אבל בכתבי־יד",
+    "עתיקים וכן בדברי הקדמונים סימן זה עדיין מרכא הוא. כך, לוי, בקטע המובא למעלה, מא.4,",
+    "יודע על הטעמת טעם, ולא געיה, לפני השוא בתיבות: אֶבֲחַר, אֶקֲרָא. אלפאסי, בקטע המובא",
+    "שם, מדבר על מרכא בתיבות: שָׁמְרָה, אֶקֲרָא, זִבְחֵי."
+   ],
+   "en": "11. The [[מרכא]] in the examples given above, 9, is marked in somewhat later manuscripts (often so already in the Leningrad Codex!) like a [[געיה]], and later authors take this sign for a [[געיה]]. But in old manuscripts, and also in the words of the ancients, this sign is still a [[מרכא]]. So [the old treatise published by] Levy, in the passage quoted above, 41.4, knows of an accent, and not a [[געיה]], before the [[שוא]] in the words <<אֶבֲחַר>>, <<אֶקֲרָא>>. Al-Fasi, in the passage quoted there, speaks of a [[מרכא]] in the words <<שָׁמְרָה>>, <<אֶקֲרָא>>, <<זִבְחֵי>>.",
+   "remark": "In line 2 the print has a he, by mistake, for the het of ומחברים (and authors); it is transcribed as printed."
+  },
+  "ps18v7-crown-list": {
+   "region": "Jerusalem Crown, lists",
+   "he": [
+    "יח,ז אֶ֥קֲרָ֣א (ל)"
+   ],
+   "en": "18:7 <<אֶ֥קֲרָ֣א>> (the Leningrad Codex)"
+  },
+  "ps18v7-bhl": {
+   "region": "BHL, text",
+   "he": [
+    "אֶֽקֲרָ֣א"
+   ],
+   "en": "<<אֶֽקֲרָ֣א>> [“I call”]"
+  },
+  "ps31-crown-list": {
+   "region": "Jerusalem Crown, lists",
+   "he": [
+    "לא,יב וְלִ֥שֲׁכֵנַ֨י ׀"
+   ],
+   "en": "31:12 [the Aleppo Codex has] <<וְלִ֥שֲׁכֵנַ֨י ׀>>"
+  },
+  "ps31-breuer": {
+   "region": "Da'at Miqra, list of variants",
+   "he": [
+    "יב) ולשְכני: שׂד. ולשֲכני: אל",
+    "יב) ולִ֥שֲכנ֨י׀: אל. ולִ֥שְֽכנ֨י: שׂ. ולִֽשְכנ֨י׀: ד"
+   ],
+   "en": "12) <<ולשְכני>>: Sassoon 1053, the Second Rabbinic Bible. <<ולשֲכני>>: the Aleppo Codex, the Leningrad Codex / 12) <<ולִ֥שֲכנ֨י׀>>: the Aleppo Codex, the Leningrad Codex. <<ולִ֥שְֽכנ֨י>>: Sassoon 1053. <<ולִֽשְכנ֨י׀>>: the Second Rabbinic Bible",
+   "entries": true
+  },
+  "ps31-yeivin-word": {
+   "region": "Yeivin",
+   "he": [
+    "וְלִ֥שֲׁכֵנַ֨י׀"
+   ],
+   "en": "<<וְלִ֥שֲׁכֵנַ֨י׀>>"
+  },
+  "ps31-yeivin": {
+   "region": "Yeivin",
+   "he": [
+    "(אל{^6} לא,יב; ל תוקנה געיה למרכא; גש{^1} וְלִ֥שְֽׁכֵנַ֨י׀ [ש{^1} בלי פסק, כנראה בטעות]; מס״ג ל:",
+    "״בן אשר... ולשֲכני בן נפתלי... ולשְֽכני״, אך אין זה נזכר בחילופים), וּ֥תְהִי־ע֨וֹד׀ (א ו,י;"
+   ],
+   "en": "(the Aleppo Codex and Firkovich II 115, 31:12; in the Leningrad Codex a [[געיה]] was corrected to a [[מרכא]]; British Museum Or. 9879 and Sassoon 1053: <<וְלִ֥שְֽׁכֵנַ֨י׀>> (Sassoon 1053 without a [[פסק]], apparently by mistake); the Masorah Magna of the Leningrad Codex: “Ben Asher... <<ולשֲכני>> Ben Naftali... <<ולשְֽכני>>”, but this is not mentioned in the [[חילופים]] [the lists of differences between Ben Asher and Ben Naftali]), [the next example:] <<וּ֥תְהִי־ע֨וֹד׀>> (Job 6:10; […]",
+   "goes_on": true
+  },
+  "ps39-yeivin-leningrad": {
+   "region": "Yeivin",
+   "he": [
+    "ל שִׁ֥מְעָֽה־; ש{^1} שִׁ֥מְעָֽה"
+   ],
+   "en": "the Leningrad Codex <<שִׁ֥מְעָֽה־>>; Sassoon 1053 <<שִׁ֥מְעָֽה>>"
+  },
+  "ps39-breuer": {
+   "region": "Da'at Miqra, list of variants",
+   "he": [
+    "יג) שמְעה: לשׂד, מ״ש?. שמֳעה: א, מ״ש?",
+    "יג) שִ֥מעָֽה תפלת֨י׀: אשׂ. שִ֥מעָֽה־: ל. שִֽמעָ֥ה: ד"
+   ],
+   "en": "13) <<שמְעה>>: the Leningrad Codex, Sassoon 1053, the Second Rabbinic Bible, Minḥat Shai (?). <<שמֳעה>>: the Aleppo Codex, Minḥat Shai (?) / 13) <<שִ֥מעָֽה תפלת֨י׀>>: the Aleppo Codex, Sassoon 1053. <<שִ֥מעָֽה־>>: the Leningrad Codex. <<שִֽמעָ֥ה>>: the Second Rabbinic Bible",
+   "entries": true
+  },
+  "ps39-bhl": {
+   "region": "BHL, text",
+   "he": [
+    "שִֽׁמְעָֽה־תְפִלָּתִ֨י ׀"
+   ],
+   "en": "<<שִֽׁמְעָֽה־תְפִלָּתִ֨י ׀>> [“Hear my prayer”]"
+  },
+  "ps39-yeivin-masorah": {
+   "region": "Yeivin",
+   "he": [
+    "שִ֥מעֽה־תפלת֨י׀"
+   ],
+   "en": "<<שִ֥מעֽה־תפלת֨י׀>>"
+  },
+  "ps39-yeivin-rule": {
+   "region": "Yeivin",
+   "he": [
+    "8. ב־6 דוגמות נסוג טעמו של משרת הלגרמיה לראש תיבה, ובהברת הטעם המקורית",
+    "באה געיה (מא.5); אין היא מתחלפת בגעית־שוא, כברביע גדול. המשרת מרכא. בכל",
+    "הדוגמות הלגרמיה בא לפני פזר:"
+   ],
+   "en": "8. In 6 examples the accent of the servant of the [[לגרמיה]] is drawn back to the start of the word, and a [[געיה]] comes in the syllable that originally had the accent (41.5); it does not alternate with a [[שוא]]-[[געיה]], as in the [[רביע גדול]]. The servant is a [[מרכא]]. In all the examples the [[לגרמיה]] comes before a [[פזר]]:"
+  },
+  "ps119-crown-list": {
+   "region": "Jerusalem Crown, lists",
+   "he": [
+    "קיט,קלח וֶאֱמוּנָ֥֗ה"
+   ],
+   "en": "119:138 [the Aleppo Codex has] <<וֶאֱמוּנָ֥֗ה>>"
+  },
+  "ps119-breuer": {
+   "region": "Da'at Miqra, list of variants",
+   "he": [
+    "קלח) ואמונ֥ה מאֽד: לשׂד. ואמונ֥֗ה: א"
+   ],
+   "en": "138) <<ואמונ֥ה מאֽד>>: the Leningrad Codex, Sassoon 1053, the Second Rabbinic Bible. <<ואמונ֥֗ה>>: the Aleppo Codex"
+  },
+  "eccl1-crown-list": {
+   "region": "Jerusalem Crown, lists",
+   "he": [
+    "א,יז הוֹלֵל֖וֹת (?)"
+   ],
+   "en": "1:17 [the Leningrad Codex has] <<הוֹלֵל֖וֹת>> (?)"
+  },
+  "eccl1-breuer": {
+   "region": "Da'at Miqra, list of variants",
+   "he": [
+    "יז) הוללת{^9}: ל{^13}. הללות: ד"
+   ],
+   "en": "17) [[הוללת]]{^9}: the Leningrad Codex{^13}. [[הללות]]: the Second Rabbinic Bible"
+  },
+  "eccl1-jc3": {
+   "region": "The Biblical Text, entries",
+   "he": [
+    "א, יז הוֹלֵלֹת א{^ק}לש{^1}ק{^מ}ב{^1}ש{^2} הֹלֵלוֹת: ד",
+    "ב, ח וְתַעֲנֻגוֹת ש{^1}ק{^מ}ב{^1}ש{^2}ד; מ״ג-ק{^מ}ל כאן: ותענגות ב׳ חס׳ בליש׳{^1}... וְתַעֲנוּגֹת: ל"
+   ],
+   "en": "1:17 <<הוֹלֵלֹת>> the Aleppo Codex, by Joshua Kimḥi’s notes; the Leningrad Codex; Sassoon 1053; Cambridge Add. 1753; Or. 2375; Sassoon 82. <<הֹלֵלוֹת>>: the Second Rabbinic Bible / 2:8 <<וְתַעֲנֻגוֹת>> Sassoon 1053, Cambridge Add. 1753, Or. 2375, Sassoon 82, the Second Rabbinic Bible; the Masorah Magna of Cambridge Add. 1753 and of the Leningrad Codex here: “[[ותענגות]], 2 defective in this expression{^1}...” <<וְתַעֲנוּגֹת>>: the Leningrad Codex",
+   "entries": true
+  },
+  "legarmeh-breuer-1sam9v9": {
+   "region": "The Cantillation of Scripture, list",
+   "he": [
+    "לְפָנִ֣ים ׀ בְּיִשְׂרָאֵ֗ל (I Sam. 9:9)"
+   ],
+   "en": "<<לְפָנִ֣ים ׀ בְּיִשְׂרָאֵ֗ל>> [in the book’s English: “Formerly, this is what people in Israel would say”] (1 Samuel 9:9)"
+  },
+  "legarmeh-breuer-ata": {
+   "region": "The Cantillation of Scripture, list",
+   "he": [
+    "רְאֵ֣ה ׀ עַתָּ֗ה (I Chr. 28:10)",
+    "וְעַתָּ֣ה ׀ רְאֵ֗ה (I Sam. 26:16)",
+    "וְעַתָּ֣ה ׀ מֵ֗ת (II Sam. 12:23)",
+    "מַהֵ֣ר ׀ עַתָּ֗ה (I Sam. 9:12)"
+   ],
+   "en": "<<רְאֵ֣ה ׀ עַתָּ֗ה>> [in the book’s English: “See now”] (1 Chronicles 28:10) / <<וְעַתָּ֣ה ׀ רְאֵ֗ה>> [“Now look”] (1 Samuel 26:16) / <<וְעַתָּ֣ה ׀ מֵ֗ת>> [“But now that he is dead”] (2 Samuel 12:23) / <<מַהֵ֣ר ׀ עַתָּ֗ה>> [“Hurry now”] (1 Samuel 9:12)",
+   "entries": true
+  },
+  "legarmeh-breuer-zech14": {
+   "region": "The Cantillation of Scripture, list",
+   "he": [
+    "הָמֵ֣ק ׀ בְּשָׂר֗וֹ (Zach. 14:12)"
+   ],
+   "en": "<<הָמֵ֣ק ׀ בְּשָׂר֗וֹ>> [in the book’s English: “Each one’s flesh will melt away”] (Zechariah 14:12)"
+  },
+  "legarmeh-breuer-judg20-21": {
+   "region": "The Cantillation of Scripture, list",
+   "he": [
+    "מִיָּמִ֣ים ׀ יָמִ֗ימָה (Jud. 11:40; 21:19)",
+    "כְּפַ֣עַם ׀ בְּפַ֗עַם (Jud. 20:31)"
+   ],
+   "en": "<<מִיָּמִ֣ים ׀ יָמִ֗ימָה>> [in the book’s English: “from year to year”] (Judges 11:40; 21:19) / <<כְּפַ֣עַם ׀ בְּפַ֗עַם>> [“as on previous times”] (Judges 20:31)",
+   "entries": true
+  },
+  "legarmeh-breuer-judg21v22": {
+   "region": "The Cantillation of Scripture, list",
+   "he": [
+    "לָרִ֣יב ׀ אֵלֵ֗ינוּ (Jud. 21:22)"
+   ],
+   "en": "<<לָרִ֣יב ׀ אֵלֵ֗ינוּ>> [in the book’s English: “to protest to us”] (Judges 21:22)"
+  },
+  "legarmeh-yeivin": {
+   "region": "Yeivin",
+   "he": [
+    "בא הלגרמיה במישרין לפני רביע, כגון: זֶ֣ה ׀ יִתְּנ֗וּ (שמ׳ ל, יג), הָפַ֣ךְ ׀ לָבָ֗ן (וי׳ יג, ג)."
+   ],
+   "en": "[Sometimes] the [[לגרמיה]] comes directly before a [[רביע]], such as: <<זֶ֣ה ׀ יִתְּנ֗וּ>> (Exodus 30:13), <<הָפַ֣ךְ ׀ לָבָ֗ן>> (Leviticus 13:3)."
+  },
+  "ps27-breuer-note24": {
+   "region": "The Biblical Text, notes",
+   "he": [
+    "24. מ״ק-ק{^מ} כאן מתאימה לנוסח ק{^מ}: ״לוּלֵא נקוד מלמעל׳ ומלמטה בר מן ו׳ מלמטה״. וכעין זה נמסר גם באו״א 96",
+    "ברשימת התיבות שיש בהן נקודות: ״לׅׄוּׄלֵׅׄאׅׄ האמנתי לראות בטוב ה׳ (כאן) אותה מלה נקדה מלעיל ומלרע בר מן הוי״ו אינה",
+    "נקדה מלרע״. וראה גם ברשימת ״חמש עשרה נקדות אשר במקרא״ שבמ״ס-ל; התיבה מנוקדת שם כך: לׅׄוּׄלֵׅׄאׅׄ - ובצידה",
+    "אות ז׳; ללמדנו, שיש ז׳ נקודות בתיבה זו - כנוסח ק{^מ}. אך הקריאה במ״ס-ל איננה ודאי. אפשר, שהנקודה שעל גבי",
+    "הו׳ נמחקה, וז׳ תוקנה לו׳. תיקונים אלה הם על פי נוסח לש{^1} כאן, המכיר רק ו׳ נקודות."
+   ],
+   "en": "24. The Masorah Parva of Cambridge Add. 1753 here fits the text of Cambridge Add. 1753: “<<לוּלֵא>> dotted above and below, except [the] [[ו]], below”. And something like this is handed down also in Okhlah we-Okhlah 96, in the list of the words that have dots: “<<לׅׄוּׄלֵׅׄאׅׄ>> I had believed that I would see the goodness of the LORD (here): that word is dotted above and below, except the [[ו]], which is not dotted below”. And see also the list “Fifteen dotted [words] that are in Scripture” in the Masorah finalis of the Leningrad Codex; the word is dotted there like this: <<לׅׄוּׄלֵׅׄאׅׄ>>, and at its side is the letter [[ז]] [as a numeral, 7]; this teaches us that there are 7 dots in this word, like the text of Cambridge Add. 1753. But how the Masorah finalis of the Leningrad Codex is to be read is not certain. It may be that the dot above the [[ו]] was erased, and the [[ז]] corrected to [[ו]] [6]. These corrections are according to the text of the Leningrad Codex and Sassoon 1053 here, which knows only 6 dots."
+  },
+  "ezek17-breuer-note12": {
+   "region": "Da'at Miqra, notes",
+   "he": [
+    "12. ראה הערה 1."
+   ],
+   "en": "12. See note 1."
+  },
+  "ezek17-breuer-note1": {
+   "region": "Da'at Miqra, notes",
+   "he": [
+    "1. ראה את דברי מ״ש לבר׳ יב ג: ואני בתומי אלך בדרך הספרים שהם כולם בשוא לבד והמדקדק לקרותן כהוגן תבוא עליו ברכה."
+   ],
+   "en": "1. See the words of Minḥat Shai on Genesis 12:3: And I will walk in my integrity, in the way of the books, which are all with a [[שוא]] alone; and whoever takes care to read them properly, may a blessing come upon them."
+  },
+  "eccl1-breuer-note9": {
+   "region": "Da'at Miqra, notes",
+   "he": [
+    "9 כן גם בכ״י ששון 1053."
+   ],
+   "en": "9 So too in manuscript Sassoon 1053."
+  },
+  "eccl1-breuer-note13": {
+   "region": "Da'at Miqra, notes",
+   "he": [
+    "13 וכן בכ״י Cambridge Add. 1753."
+   ],
+   "en": "13 And so in manuscript Cambridge Add. 1753."
+  },
+  "eccl1-jc3-note1": {
+   "region": "The Biblical Text, notes",
+   "he": [
+    "1. פירוטם: תַּעֲנֻגֶיהָ (מי׳ ב, ט), וְתַעֲנֻגוֹת (כאן). מ״ג זו מתייחסת אפוא לכל לשונות תַּעֲנוּג; והיא מונה את החסרים ו אחרי הנ׳."
+   ],
+   "en": "1. Their list: <<תַּעֲנֻגֶיהָ>> (Micah 2:9), <<וְתַעֲנֻגוֹת>> (here). So this Masorah Magna is about all the forms of <<תַּעֲנוּג>>; and it counts those that lack a [[ו]] after the [[נ]]."
+  },
+  "ps27-breuer-entry": {
+   "region": "The Biblical Text, entries",
+   "he": [
+    "כז, יג לׅׄוּׅׄלֵׅׄאׅׄ א, מ״ש?; מ״ק-אד כאן: לוּלֵא נקוד מלמע׳ ולמטה לׅׄוּלֵׅׄאׅׄ: לש{^1} {^23}",
+    "לׅׄוּׄלֵׅׄאׅׄ: ק{^מ}, מ״ש?{^24}",
+    "לׄוּלֵׄאׄ: ד"
+   ],
+   "en": "27:13 <<לׅׄוּׅׄלֵׅׄאׅׄ>> the Aleppo Codex, Minḥat Shai?; the Masorah Parva of the Aleppo Codex and of the Second Rabbinic Bible here: <<לוּלֵא>> dotted above and below. <<לׅׄוּלֵׅׄאׅׄ>>: the Leningrad Codex, Sassoon 1053 {^23} / <<לׅׄוּׄלֵׅׄאׅׄ>>: Cambridge Add. 1753, Minḥat Shai?{^24} / <<לׄוּלֵׄאׄ>>: the Second Rabbinic Bible",
+   "entries": true
+  }
+ }
+}

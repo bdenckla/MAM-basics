@@ -1,0 +1,88 @@
+# The pages on places where MAM's Introduction and doc-notes do not agree: their inputs
+
+State: live
+
+`gh-pages/intro-doc-evidence/` has a page for each of 25 questions, and an index of them. Each question is about a
+place where MAM's Introduction and MAM's documentation notes do not agree, or where one of them seems wrong. Ben,
+2026-12-29, of 23 decisions that a Claude session had put to him: "Rather than resolving all (or any) of these decisions
+here, I suggest that each one of them be made a GitHub Pages-served web page of its own, pointed to from the relevant
+github issue (they are all already mentioned in a github issue right? If not, give each one not already pointed to its
+own thin github issue). Assume that the small amount of copyrighted material involved (e.g. Da'at Miqra crops and Unicode
+transcriptions) is within fair use."
+
+So nothing has been changed in MAM. On 22 pages Claude proposes a change, and three leave a question open. A page's last
+sections name the issue, or the issues, where its question is followed. The site's own index does not list the pages. The
+questions come from the audit in [`doc/intro-doc-audit/`](../../doc/intro-doc-audit/README.md), whose cards link the
+pages. The pages do not link the audit's page, because Ben asked on 2026-10-31 that no other page do so.
+
+## Which file holds what
+
+- The pages' words are in three modules of [`py/intro_doc_evidence/`](../../py/intro_doc_evidence/): `torah.py`,
+  `prophets.py` and `writings.py`, one `Page` for each question. `page.py` there says what a `Page` holds, `notes.py`
+  names the sources and explains the signs, and `build.py` has the frame and the index.
+- `passages.json` has what the pages quote from the Introduction and the doc-notes, in Hebrew and English: under `both`,
+  the passages that do not agree; under `changes`, each passage that a proposed change touches, as it is and as proposed;
+  under `forms`, the atoms that a page sets one above the other; and under `pieces`, what a page quotes further down. All
+  of it is frozen as it was on the day that `quoted_on` gives, since it is what the question is about. It was lifted by
+  script from the site's English edition of the Introduction, from `MAM-doc-notes-en/` and from MAM's text, never
+  retyped.
+- `printed-passages.json` has the Hebrew text and the English translation of each passage of a printed book, or of a
+  margin, that an image shows, with the characters that each kind of passage may hold. The generator fails on any other
+  character. In a text, `{^11}` is a raised number.
+- `images.json` has each image's caption and size, the width at which it is shown, where the arrows beside it stand, and
+  the address of the photograph that a crop comes from.
+- The images are tracked only as published, in `gh-pages/intro-doc-evidence/img/`. MAM-private records which scan or
+  photograph, and which part of it, each one was cut from. It also has the evidence on the five cases of the audit in
+  which the Introduction and the doc-notes do not contradict each other.
+
+## How to build and check
+
+From the MAM-basics root:
+
+```powershell
+./.venv/Scripts/python.exe py/main_authored.py gen-intro-doc-evidence
+```
+
+The generator checks the pages that it has written: the marks' order, the isolation and font of the Hebrew, every
+relative link and its place, and that each image is shown. If the Introduction's edition or MAM with doc no longer has a
+place that a page links, it fails. Then correct the address in `passages.json` or in the page's module; the quoted passage
+stays as it is.
+
+## When a question is settled
+
+1. On its page, say what was decided, by whom and when, and what was changed. The box at the top, which `build.py` puts on
+   every page, must then no longer say that nobody has decided, or that nothing has been changed in MAM.
+2. The passages stay as they were on the day that `quoted_on` gives.
+3. Say so in the issue that links the page, and on the case's card in the audit.
+
+## What must follow when one of the changes is made
+
+A copy of a doc-note's text elsewhere has to follow a corrected doc-note:
+
+- **Amos 8:13:** `py/near_aleppo/aleppo_availability.py`, in `_CLAUSE_KINDS`, has the doc-note's text word for word, and
+  the near-Aleppo build stops at a text that it does not know.
+- **2 Samuel 16:23:** the case `2S16-23` of `in/near-aleppo/qere-without-ketiv-mam-notes-en.json` and of
+  `in/near-aleppo/qere-without-ketiv-readings.json`, and note 1 at this verse in `in/near-aleppo/doc-note-review.json`.
+- **Psalms 17:14 and 39:13:** note 1 at each verse in `in/near-aleppo/doc-note-review.json`.
+- **Psalm 39:13:** the row at this verse in `gh-pages/sheva-dagesh-editions/`, whose doc-note comes from MAM's data when
+  `py/main_sd_editions.py export-comparison` is run by hand.
+- **Leviticus 3:17 and Psalm 27:13:** the items on them in issues #425, #427 and #430 get their ticks only after the
+  correction.
+
+Chapter 2's footnote 53, on the legarmeh, also has six links with a right label and a wrong address. They are in #413, and
+are no part of the change that its page proposes.
+
+## How the evidence was made and checked
+
+Claude Opus 5.6 sessions gathered it on 2026-12-28 and wrote the pages on 2026-12-29.
+
+- **Printed books.** One agent transcribed and translated the passages. A second agent transcribed the same images without
+  seeing the first text. Every difference between the two was settled on enlarged images.
+- **Photographs of manuscripts.** Agents that did not know the questions described what 55 of the 60 photographs show.
+  Four wrong images planted among them were all noticed. Two more photographs, each of a note in a margin, were
+  transcribed twice. No second agent saw the other three: `eccl9v3-leningrad`, `isa59-aleppo` and
+  `jos14-photo-certain`. A page says what is seen in a photograph as Claude's judgment.
+- **What the pages say of WLC and UXLC** comes from the data files in `in/wlc412/` to `in/wlc422/` and `in/UXLC-39/`, and
+  from UXLC's change records in `in/UXLC-misc/all_changes.json`.
+- **The pages' statements** were checked against the sources by agents that had not written them, once in a first draft and
+  again in the present words, and one agent read the first draft of every page as a newcomer would.
