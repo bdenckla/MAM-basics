@@ -50,8 +50,9 @@ MAM = (
     f"MAM, Miqra according to the Masorah, is {H.link(EDITOR, 'Seth (Avi) Kadish')}’s edition of the Hebrew Bible on"
     " Hebrew Wikisource. Its"
     f" {H.link(site_links.SITE_URL + 'mam-intro/index.html', 'Introduction')} describes the edition and lists notable"
-    f" places in the manuscripts. Its {H.link(site_links.SITE_URL + 'MAM-with-engdoc/index.html', 'doc-notes')} say,"
-    " verse by verse, what manuscripts and printed editions have."
+    " places in the manuscripts. Its doc-notes say, verse by verse, what manuscripts and printed editions have. This site"
+    f" shows them {H.link(site_links.SITE_URL + 'MAM-with-doc/index.html', 'in Hebrew')} and"
+    f" {H.link(site_links.SITE_URL + 'MAM-with-engdoc/index.html', 'in English')}."
 )
 CAVEAT = (
     "<em>AI-generated page, not yet reviewed by a human.</em> Claude, an AI model, wrote it on "
@@ -127,19 +128,11 @@ def intro(text):
 
 def where_followed(page):
     """Links to the issue and to the change records of UXLC."""
-    out = []
-    if page.issues:
-        out.append(
-            "On GitHub: " + ", ".join(issue(number) for number in page.issues) + "."
-        )
+    out = ["On GitHub: " + ", ".join(issue(number) for number in page.issues) + "."]
     if page.uxlc:
         records = ", ".join(H.uxlc_change(*ref.split(" ", 1)) for ref in page.uxlc)
         out.append(f"About the same place, in the change records of UXLC: {records}.")
-    return (
-        "<ul>\n" + "".join(f"<li>{item}</li>\n" for item in out) + "</ul>"
-        if out
-        else ""
-    )
+    return "<ul>\n" + "".join(f"<li>{item}</li>\n" for item in out) + "</ul>"
 
 
 def page_body(page):
@@ -216,12 +209,8 @@ def index_body():
     rows = []
     for page in PAGES:
         place = H.link(f"{page.slug}.html", page.place)
-        issues = (
-            ", ".join(
-                f'<span class="unbroken">{issue(number)}</span>'
-                for number in page.issues
-            )
-            or "none yet"
+        issues = ", ".join(
+            f'<span class="unbroken">{issue(number)}</span>' for number in page.issues
         )
         rows.append((f"{place}: {page.question}", page.gist, page.brief, issues))
     others = CASES - len(NO_CONTRADICTION)

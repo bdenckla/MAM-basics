@@ -12,7 +12,7 @@ from accgram import almost_errors_html_shared as cited
 from accgram.rtms_report import expand_uxlc_change_ref
 from intro_doc_evidence import data
 from mam_intro import terms
-from mb_cmn import site_links
+from mb_cmn import site_links, verse_external_links
 from mb_cmn.uni_denorm import give_std_mark_order
 from py_html.wlc_utils_html import el_to_str_no_wbr
 
@@ -108,11 +108,22 @@ def claims(*rows):
     return f'<div class="wide"><table class="grid note">\n{out}</table></div>'
 
 
+def place(passage):
+    """The address of a passage: its doc-note's in MAM with doc, or its own in the Introduction.
+
+    Ben decided on 2026-12-29 that a doc-note's link goes to MAM with doc.  Long doc-notes are on a second page
+    there, so the address is found each time that the pages are written.
+    """
+    if "doc_note" in passage:
+        return verse_external_links.mam_with_doc_notes_url(*passage["doc_note"])
+    return passage["address"]
+
+
 def both(slug):
     """The passages that disagree, each under a heading that links to it."""
     rows = []
     for passage in data.quoted(slug)["both"]:
-        rows += [link(passage["address"], passage["heading"]), *passage["texts"]]
+        rows += [link(place(passage), passage["heading"]), *passage["texts"]]
     return claims(*rows)
 
 
@@ -120,7 +131,7 @@ def changes(slug):
     """Every passage that would change, as it is and as proposed."""
     rows = []
     for change in data.quoted(slug)["changes"]:
-        rows += [link(change["address"], change["heading"]) + ", now", change["now"]]
+        rows += [link(place(change), change["heading"]) + ", now", change["now"]]
         rows += (
             ["Proposed", change["proposed"]]
             if change["proposed"]

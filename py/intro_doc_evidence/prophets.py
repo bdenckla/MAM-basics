@@ -110,6 +110,7 @@ PAGES = (
             *images("sam6-photo-len"),
             "The Jerusalem Crown’s text has the ḥataf segol, and its list has nothing at this verse.",
         ),
+        issues=(440,),
     ),
     Page(
         "2-samuel-16v23",
@@ -155,6 +156,7 @@ PAGES = (
             )
             + ".",
         ),
+        issues=(441,),
     ),
     Page(
         "2-samuel-21v12",
@@ -387,6 +389,7 @@ PAGES = (
             *images("ezek17-crown-list"),
             "Dotan’s edition of the Leningrad Codex has a plain shewa.",
         ),
+        issues=(442,),
     ),
     Page(
         "amos-8v13",
@@ -412,5 +415,6 @@ PAGES = (
             " not fit. This is a calculation, not a report by somebody who saw the codex.",
         ),
         change=("The doc-note would say three, as chapter 4 does.",),
+        issues=(443,),
     ),
 )

@@ -291,6 +291,7 @@ PAGES = (
             "No source that was consulted says why the codex has the merkha.",
         ),
         uxlc=("2022.07.04/2022.04.07-4 (Deuteronomy 5:14 in UXLC’s numbering)",),
+        issues=(439,),
     ),
     Page(
         "deuteronomy-32v6",

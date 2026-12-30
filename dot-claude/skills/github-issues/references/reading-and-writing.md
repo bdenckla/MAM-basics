@@ -44,7 +44,9 @@ asked for ticks and linked each verse to its chapter on Wikisource: “if the qu
 doc-note, that page does not show the doc-notes (unless you open it to edit or switch to its "show
 doc-notes" version, neither of which shows the doc-notes nicely though it does show them). A better
 place to show doc-notes is "MAM with doc".” And: “So, when a doc-note is at issue, always give a
-"MwD" (MAM with doc) link and only give a "ws" link if editing is suggested.”
+"MwD" (MAM with doc) link and only give a "ws" link if editing is suggested.” That day he chose to
+have the rule hold outside issues too, in session 97's decision 97-2 A; the `verse-links` skill,
+“The link for a doc-note”, has it for every kind of text.
 
 1. **At the head of an item, or in a table's cell,** write `Psalms 73:1: [mwd](…)` or
    `Psalms 73:1: [mwd](…) [ws](…)`. The two forms are Ben's: the verse's name itself is no link.
@@ -59,6 +61,9 @@ place to show doc-notes is "MAM with doc".” And: “So, when a doc-note is at 
    doc, which shows its doc-notes, and ws is its chapter on Wikisource.”
 4. **If the doc-note has changed on Wikisource since MAM with doc was last published,** quote it in
    the item as it is now, since the link still shows the older one.
+5. **Where the Introduction's own text is at issue,** link to its section on Wikisource, even if the
+   issue asks only for a tick or an answer: the page there shows that text as it is now, with its
+   signs as typed. Ben chose this in session 97's decision 97-1 A, on 2026-12-29.
 
 ### An issue that asks for many changes
 

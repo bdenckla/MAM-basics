@@ -77,6 +77,17 @@ raise it there, and change nothing on the page.
 Ben, 2026-12-28, of such a line on a results page: "decision documents should inherit the same
 "smarts" as the translation (wouldn't this be taken directly from the translation?)"
 
+## A doc-note's link shows the doc-note
+
+Link a MAM doc-note, on either page and in the report, to MAM with doc, or to its English edition
+where the English is at issue. Link the chapter on Wikisource, whose page does not show the
+doc-notes, only where somebody is asked or invited to edit there by hand. The `verse-links` skill,
+“The link for a doc-note”, has the command that prints the links, and the rest of the rule.
+
+Ben, 2026-12-29, of an issue that linked each verse to its chapter on Wikisource: "A better place to
+show doc-notes is "MAM with doc"." That day he chose to have his rule for issues hold wherever a
+session links a doc-note, in session 97's decision 97-2 A.
+
 ## Canonical copy
 
 This skill is canonical at `MAM-basics/dot-claude/skills/decision-pages/` and is shared with

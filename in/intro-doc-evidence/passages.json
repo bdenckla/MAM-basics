@@ -15,7 +15,11 @@
     },
     {
      "heading": "The doc-note at Genesis 2:10",
-     "address": "https://bdenckla.github.io/MAM-basics/MAM-with-engdoc/A1-Genesis.html#c2v10",
+     "doc_note": [
+      "Genesis",
+      2,
+      10
+     ],
      "texts": [
       [
        "=ל,ה,ש2 ובדפוסים",
@@ -51,7 +55,11 @@
    "both": [
     {
      "heading": "The doc-note at Leviticus 3:17, the first three of its five doc-parts",
-     "address": "https://bdenckla.github.io/MAM-basics/MAM-with-engdoc/A3-Levit.html#c3v17",
+     "doc_note": [
+      "Levit",
+      3,
+      17
+     ],
      "texts": [
       [
        "=ל-מ,ש,ו; ראו רשימת ברויאר ב\"ספיקות שאין להם הכרע\", הערה 8 ובספר טעמי המקרא פרק ח (וכך ברויאר ומג״ה). המקום מטושטש בכתי״ל1; ברור שאין געיה במי״ם, אבל אולי יתכן שנשאר סימן קלוש של געיה בבי״ת.",
@@ -69,7 +77,11 @@
     },
     {
      "heading": "The doc-note at Leviticus 23:3 on the same atom, the third of its four doc-parts",
-     "address": "https://bdenckla.github.io/MAM-basics/MAM-with-engdoc/A3-Levit.html#c23v3",
+     "doc_note": [
+      "Levit",
+      23,
+      3
+     ],
      "texts": [
       [
        "ל1,ב,ש1=<bdi lang=\"hbo\">מוֹשְׁבֹתֵיכֶֽם</bdi> (אין געיה)",
@@ -81,7 +93,11 @@
    "changes": [
     {
      "heading": "The doc-note at Leviticus 3:17, third doc-part",
-     "address": "https://bdenckla.github.io/MAM-basics/MAM-with-engdoc/A3-Levit.html#c3v17",
+     "doc_note": [
+      "Levit",
+      3,
+      17
+     ],
      "now": [
       "ל1?,ב,ש1[ביד שניה]=<mark><bdi lang=\"hbo\">מוֹשְׁבֹֽתֵיכֶ֑ם</bdi></mark> (אין געיה)",
       "<abbr class=\"explained\" title=\"St. Petersburg, Firkovich B 17 (Torah)\"><bdi>ל1</bdi></abbr><abbr class=\"explained\" title=\"a sign of doubt: this is not certain\">?</abbr>, <abbr class=\"explained\" title=\"British Library Or. 4445 (Torah)\"><bdi>ב</bdi></abbr>, <abbr class=\"explained\" title=\"Sassoon 1053\"><bdi>ש1</bdi></abbr> [by a second hand] have <mark><bdi lang=\"hbo\">מוֹשְׁבֹֽתֵיכֶ֑ם</bdi></mark> (no <abbr class=\"explained\" title=\"gaʿya\"><bdi>געיה</bdi></abbr>)"
@@ -111,7 +127,11 @@
     },
     {
      "heading": "The doc-note at Numbers 1:10",
-     "address": "https://bdenckla.github.io/MAM-basics/MAM-with-engdoc/A4-Numbers.html#c1v10",
+     "doc_note": [
+      "Numbers",
+      1,
+      10
+     ],
      "texts": [
       [
        "=ל,ב,ש1,ק3 ומסורת טברנית וספרי התורה בכל העדות (<mark>\"פדהצור\" תיבה אחת</mark>); בכל כתבי־היד האלה אין מקף ואין שווא מתחת לאות ה״א, אך מכיוון שאין טעם עצמאי ב\"<bdi lang=\"hbo\">בֶּן־פְּדָה</bdi>\" יוצא שהיא נסכמת אל הסילוק ב\"<bdi lang=\"hbo\">צֽוּר</bdi>\". והשווה להלן בפרשת <bdi lang=\"hbo\">נשֹא</bdi> (ז,נד; ז,נט) ובהערות הנוסח שם.",
@@ -154,7 +174,11 @@
     },
     {
      "heading": "The doc-note at Numbers 10:19",
-     "address": "https://bdenckla.github.io/MAM-basics/MAM-with-engdoc/A4-Numbers.html#c10v19",
+     "doc_note": [
+      "Numbers",
+      10,
+      19
+     ],
      "texts": [
       [
        "=ל1,ב,ש1,ק3,ו ומסורת טברנית ומ״ש",
@@ -174,7 +198,11 @@
    "changes": [
     {
      "heading": "The doc-note at Numbers 10:19, second doc-part",
-     "address": "https://bdenckla.github.io/MAM-basics/MAM-with-engdoc/A4-Numbers.html#c10v19",
+     "doc_note": [
+      "Numbers",
+      10,
+      19
+     ],
      "now": [
       "<mark>ל=</mark><bdi lang=\"hbo\">צוּרִֽי</bdi> <bdi lang=\"hbo\">שַׁדָּֽי</bdi> (שתי תיבות)",
       "<mark><abbr class=\"explained\" title=\"Leningrad Codex\"><bdi>ל</bdi></abbr></mark> has <bdi lang=\"hbo\">צוּרִֽי שַׁדָּֽי</bdi> (two words)"
@@ -204,7 +232,11 @@
     },
     {
      "heading": "The doc-note at Numbers 22:5, the second and the fourth of its four doc-parts",
-     "address": "https://bdenckla.github.io/MAM-basics/MAM-with-engdoc/A4-Numbers.html#c22v5",
+     "doc_note": [
+      "Numbers",
+      22,
+      5
+     ],
      "texts": [
       [
        "<mark>א(ר)</mark>,ל,ב,ש[תיקון ביד שניה?],פטרבורג-EVR-II-B-8=<bdi lang=\"hbo\">בְּע֗וֹר</bdi> (כתיב מלא וי״ו) ומסורת מ״ג דפוס ונציה ומ״ש וספרי אשכנז וספרד.",
@@ -250,7 +282,11 @@
     },
     {
      "heading": "The doc-note at Deuteronomy 5:13, the first two of its three doc-parts",
-     "address": "https://bdenckla.github.io/MAM-basics/MAM-with-engdoc/A5-Deuter.html#c5v13",
+     "doc_note": [
+      "Deuter",
+      5,
+      13
+     ],
      "texts": [
       [
        "=א(צילום)?,ל1,ש,ש1,ק3,ו,ל3,פטרבורג-EVR-II-B-8 (טעם מונח בלבד לטעם התחתון והעליון כאחד) וכמו כן בדפוסים",
@@ -306,7 +342,11 @@
     },
     {
      "heading": "The doc-note at Deuteronomy 32:6, the second of its six doc-parts",
-     "address": "https://bdenckla.github.io/MAM-basics/MAM-with-engdoc/A5-Deuter.html#c32v6",
+     "doc_note": [
+      "Deuter",
+      32,
+      6
+     ],
      "texts": [
       [
        "ל=<mark><bdi lang=\"hbo\">הֲ־לַיְהוָה֙</bdi></mark> (חטף פתח באות ה״א, תיבות מוקפות, פתח באות למ״ד <mark>ושווא באות יו״ד</mark>)",
@@ -361,7 +401,11 @@
     },
     {
      "heading": "The doc-note at Joshua 14:7",
-     "address": "https://bdenckla.github.io/MAM-basics/MAM-with-engdoc/B1-Joshua.html#c14v7",
+     "doc_note": [
+      "Joshua",
+      14,
+      7
+     ],
      "texts": [
       [
        "=<mark>א?</mark>,ל <mark>(אין געיה)</mark>, וכך אצל ברויאר וכמו כן בדפוסים.",
@@ -445,7 +489,11 @@
     },
     {
      "heading": "The doc-note at 2 Samuel 16:23",
-     "address": "https://bdenckla.github.io/MAM-basics/MAM-with-engdoc/BB-2Samuel.html#c16v23",
+     "doc_note": [
+      "2Samuel",
+      16,
+      23
+     ],
      "texts": [
       [
        "<mark>יש רווח צר בלבד</mark> ואין ניקוד לתיבה \"<bdi lang=\"hbo\">אִ֖ישׁ</bdi>\" הנקראת ולא נכתבת.",
@@ -457,7 +505,11 @@
    "changes": [
     {
      "heading": "The doc-note at 2 Samuel 16:23",
-     "address": "https://bdenckla.github.io/MAM-basics/MAM-with-engdoc/BB-2Samuel.html#c16v23",
+     "doc_note": [
+      "2Samuel",
+      16,
+      23
+     ],
      "now": [
       "<mark>יש רווח</mark> צר בלבד ואין ניקוד לתיבה \"<bdi lang=\"hbo\">אִ֖ישׁ</bdi>\" הנקראת ולא נכתבת.",
       "<mark>There is only a narrow space, and there are no points</mark> for the word “<bdi lang=\"hbo\">אִ֖ישׁ</bdi>”, which is read and not written."
@@ -491,7 +543,11 @@
     },
     {
      "heading": "The doc-note at 2 Samuel 21:12, the first three of its five doc-parts",
-     "address": "https://bdenckla.github.io/MAM-basics/MAM-with-engdoc/BB-2Samuel.html#c21v12",
+     "doc_note": [
+      "2Samuel",
+      21,
+      12
+     ],
      "texts": [
       [
        "א-כתיב=<bdi lang=\"hbo\">תְּלָוֻ֥֯ם</bdi> <bdi lang=\"hbo\">שָׁםָּ֯</bdi> <bdi lang=\"hbo\">ה֙פְּלִשְׁתִּ֔ים</bdi>",
@@ -597,7 +653,11 @@
     },
     {
      "heading": "The doc-note at Isaiah 10:15, the second of its three doc-parts",
-     "address": "https://bdenckla.github.io/MAM-basics/MAM-with-engdoc/C1-Isaiah.html#c10v15",
+     "doc_note": [
+      "Isaiah",
+      10,
+      15
+     ],
      "texts": [
       [
        "א=<mark><bdi lang=\"hbo\">מְרִמָ֔יו</bdi></mark>? <mark>החלק התחתון נמחק ביו״ד הראשונה</mark> בכתי״א, ונראה שהמוחק ויתר על המחיקה באמצע, אבל לא השלים את החלק שאותו מחק.",
@@ -652,7 +712,11 @@
     },
     {
      "heading": "The doc-note at Isaiah 55:5",
-     "address": "https://bdenckla.github.io/MAM-basics/MAM-with-engdoc/C1-Isaiah.html#c55v5",
+     "doc_note": [
+      "Isaiah",
+      55,
+      5
+     ],
      "texts": [
       [
        "=ל,ק וכן בדפוסים",
@@ -688,7 +752,11 @@
     },
     {
      "heading": "The doc-note at Isaiah 59:19 on these two atoms",
-     "address": "https://bdenckla.github.io/MAM-basics/MAM-with-engdoc/C1-Isaiah.html#c59v19",
+     "doc_note": [
+      "Isaiah",
+      59,
+      19
+     ],
      "texts": [
       [
        "<mark>=ל,ש1,ק,ל-א,ק25,ב1,ש2 (מרכא וטפחא)</mark>; וכמו כן בתיג׳אן ובכתבי־היד הספרדים ובדפוסים (בגינצבורג אין הערה על גירסה אחרת), וכך בקורן וסימנים ומכון ממרא.",
@@ -738,7 +806,11 @@
     },
     {
      "heading": "The doc-note at Ezekiel 17:17",
-     "address": "https://bdenckla.github.io/MAM-basics/MAM-with-engdoc/C3-Ezekiel.html#c17v17",
+     "doc_note": [
+      "Ezekiel",
+      17,
+      17
+     ],
      "texts": [
       [
        "<mark>א</mark>=<bdi lang=\"hbo\">סֹלֲלָ֖ה</bdi> (חטף)",
@@ -780,7 +852,11 @@
     },
     {
      "heading": "The doc-note at Amos 8:13",
-     "address": "https://bdenckla.github.io/MAM-basics/MAM-with-engdoc/CC-Amos.html#c8v13",
+     "doc_note": [
+      "Amos",
+      8,
+      13
+     ],
      "texts": [
       [
        "מכאן ואילך חסרים <mark>ארבעה דפים</mark> בכתר ארם צובה. חסרים סוף נבואת עמוס (ח׳-ט׳), נבואת <bdi lang=\"hbo\">עֹבדיה</bdi> כולה (א׳), נבואת יונה כולה (א׳-ד׳), ותחילת נבואת מיכה (א׳-ה׳; עד מיכה ה,א אחרי התיבה \"<bdi lang=\"hbo\">מִקֶּ֖דֶם</bdi>\"). יסוד הנוסח בחלק החסר הוא כתי״ל.",
@@ -792,7 +868,11 @@
    "changes": [
     {
      "heading": "The doc-note at Amos 8:13",
-     "address": "https://bdenckla.github.io/MAM-basics/MAM-with-engdoc/CC-Amos.html#c8v13",
+     "doc_note": [
+      "Amos",
+      8,
+      13
+     ],
      "now": [
       "מכאן ואילך חסרים <mark>ארבעה דפים</mark> בכתר ארם צובה. […]",
       "From here on, <mark>four leaves</mark> are missing from the Aleppo Codex. […]"
@@ -808,7 +888,11 @@
    "both": [
     {
      "heading": "The doc-note at Psalm 17:14 on these two atoms, the third of its four doc-parts",
-     "address": "https://bdenckla.github.io/MAM-basics/MAM-with-engdoc/D1-Psalms.html#c17v14",
+     "doc_note": [
+      "Psalms",
+      17,
+      14
+     ],
      "texts": [
       [
        "ל=‹<mark><bdi lang=\"hbo\">מִֽמְתִ֥ים־יָדְךָ֨ ׀</bdi></mark>› (געיה ומרכא ומקף, ואין חטף) לפי <mark>המקליד (וכן הוא בקורן בהשמטת המקף)</mark>, או ‹<bdi lang=\"hbo\">מִֽמְתִֽים־יָדְךָ֨ ׀</bdi>› (שתיהן געיות) לפי דותן (וכך נראה יותר בכתי״ל).",
@@ -820,7 +904,11 @@
    "changes": [
     {
      "heading": "The doc-note at Psalm 17:14, third doc-part",
-     "address": "https://bdenckla.github.io/MAM-basics/MAM-with-engdoc/D1-Psalms.html#c17v14",
+     "doc_note": [
+      "Psalms",
+      17,
+      14
+     ],
      "now": [
       "ל=‹<mark><bdi lang=\"hbo\">מִֽמְתִ֥ים־יָדְךָ֨ ׀</bdi></mark>› (געיה ומרכא <mark>ומקף</mark>, ואין חטף) לפי המקליד (וכן הוא בקורן<mark> בהשמטת המקף</mark>), או ‹<bdi lang=\"hbo\">מִֽמְתִֽים־יָדְךָ֨ ׀</bdi>› (<mark>שתיהן געיות</mark>) לפי דותן (וכך נראה יותר בכתי״ל).",
       "<abbr class=\"explained\" title=\"Leningrad Codex\"><bdi>ל</bdi></abbr> has ‹<mark><bdi lang=\"hbo\" dir=\"rtl\">מִֽמְתִ֥ים־יָדְךָ֨&thinsp;׀</bdi></mark>› (with <abbr class=\"explained\" title=\"gaʿya\"><bdi>געיה</bdi></abbr><mark>, <abbr class=\"explained\" title=\"merkha\"><bdi>מרכא</bdi></abbr> and <abbr class=\"explained\" title=\"maqaf\"><bdi>מקף</bdi></abbr></mark>, and no <abbr class=\"explained\" title=\"ḥataf\"><bdi>חטף</bdi></abbr>) according to <abbr class=\"explained\" title=\"In MAM’s notes, המקליד (“the transcriber”) and הקלדה (“the transcription”), which we translate as “WLC”, mean the Westminster Leningrad Codex, the digital transcription of the Leningrad Codex from which MAM began.\">WLC</abbr> (and so it is in Koren<mark>, which omits the <abbr class=\"explained\" title=\"maqaf\"><bdi>מקף</bdi></abbr></mark>), or ‹<bdi lang=\"hbo\" dir=\"rtl\">מִֽמְתִֽים־יָדְךָ֨&thinsp;׀</bdi>› (both of them <abbr class=\"explained\" title=\"gaʿya\"><bdi>געיה</bdi></abbr><mark> marks</mark>) according to Dotan (and that seems more likely in <abbr class=\"explained\" title=\"Leningrad Codex\"><bdi>כתי״ל</bdi></abbr>)."
@@ -856,7 +944,11 @@
     },
     {
      "heading": "The doc-note at Psalm 18:2",
-     "address": "https://bdenckla.github.io/MAM-basics/MAM-with-engdoc/D1-Psalms.html#c18v2",
+     "doc_note": [
+      "Psalms",
+      18,
+      2
+     ],
      "texts": [
       [
        "מדובר על אחד מפעלי <bdi lang=\"hbo\">אֶפְעַל</bdi> שהרי ע׳ הפועל אות גרונית, ואם כן הקמץ אמור להיות קמץ רחב (ראו ויינברג, 3.2.3.2 בפסקת \"NOTE\" שבה יש רשימה של פעלים מהסוג הזה והתיבה הזאת ביניהם). אך המדקדקים הספרדים (ראו רד״ק, מאירי) מציינים מסורת שהקמץ חטוף, וגם במ״ש הביא מסורת זו למרות הסתייגות ע״פ כללי הדקדוק (\"קבלנו קריאתו בקמץ חטוף אשר לא כדת בהיות העי״ן גרונית\"). גם המילון של דוידזון מציין כאן קמץ קטן; והשוו תהלים פא,ח. בכתבי־היד (<mark>ל,ש1,ק13,גסטר1</mark>) אין געיה בתיבה זו והספק נשאר.",
@@ -924,7 +1016,11 @@
     },
     {
      "heading": "The doc-note at Psalm 18:7",
-     "address": "https://bdenckla.github.io/MAM-basics/MAM-with-engdoc/D1-Psalms.html#c18v7",
+     "doc_note": [
+      "Psalms",
+      18,
+      7
+     ],
      "texts": [
       [
        "ל,ל-א,גסטר1,שיטת-א=<mark><bdi lang=\"hbo\">אֶ֥קֲרָ֣א</bdi></mark> (<mark>מרכא כטעם משני</mark> ואחריה חטף), וראו ברויאר, טעמי המקרא, עמ׳ 277.",
@@ -961,7 +1057,11 @@
     },
     {
      "heading": "The doc-note at Psalm 27:13, the first two of its three doc-parts",
-     "address": "https://bdenckla.github.io/MAM-basics/MAM-with-engdoc/D1-Psalms.html#c27v13",
+     "doc_note": [
+      "Psalms",
+      27,
+      13
+     ],
      "texts": [
       [
        "=א ומסורת-א ‹נקוד מלמע׳ ולמטה› ודעה ראשונה במנחת שי (\"כן הוא בספרים מדוייקים וכן מצאתי במסורה כתב־יד: דין נקוד למעלה ולמטה ושארא כי אם לעיל\")",
@@ -977,7 +1077,11 @@
    "changes": [
     {
      "heading": "The doc-note at Psalm 27:13, second doc-part",
-     "address": "https://bdenckla.github.io/MAM-basics/MAM-with-engdoc/D1-Psalms.html#c27v13",
+     "doc_note": [
+      "Psalms",
+      27,
+      13
+     ],
      "now": [
       "<mark>לש1</mark>=<bdi lang=\"hbo\">לׅׄוּלֵׅ֗ׄאׅׄ</bdi> (שתי נקודות למעלה ולמטה בשלוש אותיות לל״א) בהתאם ל<mark>מ״ק-א</mark> ‹נקוד׳ מלעיל ומלרע ב׳[ר] מ׳[ן] אות ו וחד מן ה׳י׳ נקוד׳›, וכן בדותן ובהקלדת וסטמינסטר, וכן הוא בדפוסים ובקורן וסימנים",
       "<abbr class=\"explained\" title=\"Leningrad Codex\"><bdi>ל</bdi></abbr>, <abbr class=\"explained\" title=\"Sassoon 1053\"><bdi>ש1</bdi></abbr> have <bdi lang=\"hbo\">לׅׄוּלֵׅ֗ׄאׅׄ</bdi> (two dots, above and below, on the three letters <bdi>לל״א</bdi>), in keeping with <mark><abbr class=\"explained\" title=\"the masorah qetannah of the Aleppo Codex\"><bdi style=\"white-space: nowrap\">מ״ק-א</bdi></abbr></mark>, which has ‹<bdi>נקוד׳ מלעיל ומלרע ב׳[ר] מ׳[ן] אות ו וחד מן ה׳י׳ נקוד׳</bdi>› <span class=\"added\" dir=\"ltr\">[“dotted above and below, except for the letter <bdi>ו</bdi>, and one of 15 that are dotted”]</span>, and so in Dotan and in <abbr class=\"explained\" title=\"In MAM’s notes, המקליד (“the transcriber”) and הקלדה (“the transcription”), which we translate as “WLC”, mean the Westminster Leningrad Codex, the digital transcription of the Leningrad Codex from which MAM began.\">WLC</abbr>, and so it is in <span class=\"explained\" title=\"In MAM’s notes, דפוסים, which we usually translate as “the printed tradition”, means the customary text of a selection of widespread editions from the 19th and early 20th centuries, in the lineage of the second Venice Miqraot Gedolot. The notes cite that Venice edition, and Koren, apart.\">the printed tradition</span>, in Koren and in the Simanim Tanakh"
@@ -1017,7 +1121,11 @@
     },
     {
      "heading": "The doc-note at Psalm 31:12 on this atom",
-     "address": "https://bdenckla.github.io/MAM-basics/MAM-with-engdoc/D1-Psalms.html#c31v12",
+     "doc_note": [
+      "Psalms",
+      31,
+      12
+     ],
      "texts": [
       [
        "א=‹<mark><bdi lang=\"hbo\">וְלִ֥שֲׁכֵנַ֨י ׀</bdi></mark>› <mark>(חטף)</mark>",
@@ -1096,7 +1204,11 @@
     },
     {
      "heading": "The doc-note at Psalm 39:13",
-     "address": "https://bdenckla.github.io/MAM-basics/MAM-with-engdoc/D1-Psalms.html#c39v13",
+     "doc_note": [
+      "Psalms",
+      39,
+      13
+     ],
      "texts": [
       [
        "א=‹<bdi lang=\"hbo\">שִׁ֥מֳעָֽה</bdi> <bdi lang=\"hbo\">תְפִלָּתִ֨י׀</bdi>› (חטף קמץ באות מ״ם) או ‹<bdi lang=\"hbo\">שִׁ֥מֲעָֽה</bdi> <bdi lang=\"hbo\">תְפִלָּתִ֨י׀</bdi>› (חטף פתח); בצילום אפשר להבחין היטב בנקודת חטף מטושטשת. לפי ברויאר חטף קמץ ולפי מג״ה חטף פתח.",
@@ -1112,7 +1224,11 @@
    "changes": [
     {
      "heading": "The doc-note at Psalm 39:13, second doc-part",
-     "address": "https://bdenckla.github.io/MAM-basics/MAM-with-engdoc/D1-Psalms.html#c39v13",
+     "doc_note": [
+      "Psalms",
+      39,
+      13
+     ],
      "now": [
       "ל=‹<mark><bdi lang=\"hbo\">שִֽׁמְעָ֥ה־תְפִלָּתִ֨י׀</bdi></mark>› (מ״ם שוואה ומקף)",
       "<abbr class=\"explained\" title=\"Leningrad Codex\"><bdi>ל</bdi></abbr> has ‹<mark><bdi lang=\"hbo\">שִֽׁמְעָ֥ה־תְפִלָּתִ֨י׀</bdi></mark>› (with a <abbr class=\"explained\" title=\"shewa\"><bdi>שווא</bdi></abbr> under the <bdi>מ</bdi>, and with a <abbr class=\"explained\" title=\"maqaf\"><bdi>מקף</bdi></abbr>)"
@@ -1143,7 +1259,11 @@
     },
     {
      "heading": "The doc-note at Psalm 119:138",
-     "address": "https://bdenckla.github.io/MAM-basics/MAM-with-engdoc/D1-Psalms.html#c119v138",
+     "doc_note": [
+      "Psalms",
+      119,
+      138
+     ],
      "texts": [
       [
        "=ל,ש1 ובדפוסים (וכן הכריעו ברויאר ומג״ה)",
@@ -1200,7 +1320,11 @@
     },
     {
      "heading": "The doc-note at Ecclesiastes 1:17, the second of its three doc-parts",
-     "address": "https://bdenckla.github.io/MAM-basics/MAM-with-engdoc/E4-Ecclesiastes.html#c1v17",
+     "doc_note": [
+      "Ecclesiastes",
+      1,
+      17
+     ],
      "texts": [
       [
        "ל=<bdi lang=\"hbo\">הוֹלֵל֖וֹת</bdi> (כתיב מלא וי״ו ומלא וי״ו), וכן בדותן ובהקלדה. ברויאר ציין ל=<bdi lang=\"hbo\">הוֹלֵלֹ֖ת</bdi> (כמו ברוב כתבי־היד), אבל הוי״ו השנייה ברורה בכתי״ל. האזור מטושטש, וייתכן שלדעתו של ברויאר יש סימני מחיקה לוי״ו; אולם גם אם היה ניסיון כזה למחיקה הוא לא צלח.",

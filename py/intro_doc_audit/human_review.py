@@ -10,6 +10,7 @@ import mwparserfromhell
 
 from intro_doc_audit import audit, snapshot
 from mb_cmn import hebrew_verse_numerals as hvn
+from mb_cmn import site_links
 from mb_cmn.he_wikisource_url import he_page_url
 from mb_cmn.mam_bknas_and_std_bknas import he_bk39_name
 from mb_misc import doc_note_english, printed_tradition
@@ -658,6 +659,24 @@ def word_comparison_table(comparison, sources):
     )
 
 
+def link_paragraph(heading, links, published):
+    """A paragraph of links under a bold heading, or nothing where a case has none."""
+    if not links:
+        return ""
+    return (
+        f"<p><strong>{heading}</strong> "
+        + "; ".join(
+            '<a href="'
+            + escaped(note_href(link["url"], published))
+            + '">'
+            + prose(link["label"])
+            + "</a>"
+            for link in links
+        )
+        + ".</p>"
+    )
+
+
 def card(case, sources, published):
     for key in ("title", "issue", "decision", "panels"):
         if not case.get(key):
@@ -728,19 +747,11 @@ def card(case, sources, published):
     if case.get("issue_number"):
         number = case["issue_number"]
         issue = f'<p><a href="https://github.com/bdenckla/MAM-basics/issues/{number}">Tracked in #{number}</a></p>'
-    spin_offs = (
-        "<p><strong>Spin-off issues.</strong> "
-        + "; ".join(
-            '<a href="'
-            + escaped(note_href(item["url"], published))
-            + '">'
-            + prose(item["label"])
-            + "</a>"
-            for item in case.get("spin_off_issues", [])
-        )
-        + ".</p>"
-        if case.get("spin_off_issues")
-        else ""
+    evidence = link_paragraph(
+        "Evidence from outside MAM.", case.get("evidence_pages"), published
+    )
+    spin_offs = link_paragraph(
+        "Spin-off issues.", case.get("spin_off_issues"), published
     )
     return (
         f'<details class="case" id="{escaped(case["id"])}"><summary><h3>{prose(case["title"])}</h3></summary><article>'
@@ -756,6 +767,7 @@ def card(case, sources, published):
             case.get("prose_quotes", ()),
         )
         + "</p></div>"
+        + evidence
         + history_note
         + spin_offs
         + membership
@@ -772,15 +784,29 @@ def card(case, sources, published):
 
 # Ben asked on 2026-10-31 that this page be served from gh-pages as an orphan, a page no
 # other page links to, so that only its URL reaches it. The published copy differs from
-# review.html only in where its font and its links to this directory's notes resolve.
-PUBLISHED = audit.ROOT / "gh-pages/intro-doc-audit/index.html"
+# review.html only in where its font, its links to this directory's notes and its links to
+# other pages of the site resolve.
+PAGES = audit.ROOT / "gh-pages"
+PUBLISHED_PAGE = "intro-doc-audit/index.html"
+PUBLISHED = PAGES / PUBLISHED_PAGE
 NOTES_ON_GITHUB = (
     "https://github.com/bdenckla/MAM-basics/blob/main/doc/intro-doc-audit/"
 )
 
 
 def note_href(url, published):
-    """A link as this directory's records write it, resolved for one copy of the page."""
+    """A link as this directory's records write it, resolved for one copy of the page.
+
+    The records keep the full address of a page of the site. Each copy links that page
+    relatively, so the link works in a checkout too, before the site is deployed.
+    """
+    if url.startswith(site_links.SITE_URL):
+        below_root = site_links.site_href_from_url("index.html", url)
+        if not (PAGES / below_root.split("#")[0]).is_file():
+            raise ValueError(f"No such page in gh-pages: {url}")
+        if published:
+            return site_links.site_href(PUBLISHED_PAGE, below_root)
+        return "../../gh-pages/" + below_root
     if url.startswith("https://"):
         return url
     if "/" in url or not (audit.OUT / url).is_file():
@@ -878,7 +904,7 @@ def coverage_report(
         "readable_cases": len(cases),
         "sections": {
             key: sum(case["section"] == key for case in cases)
-            for key in ("discrepancies", "questions", "scope", "tracked")
+            for key in ("discrepancies", "questions", "scope", "agree", "tracked")
         },
         "prior_findings_questions_and_tracked": {
             "covered": len(expected),
@@ -934,6 +960,11 @@ def render_page(cases, reviewed, applied_note, sources, published):
             "These words have a different vowel function or a different named source. The examples show the distinction.",
         ),
         (
+            "agree",
+            "No contradiction",
+            "Evidence from outside both passages shows that they agree, or that one of them is only silent. This is Claude’s finding, not a decision of Ben’s.",
+        ),
+        (
             "tracked",
             "Already tracked",
             "Each of these cases has a GitHub issue, which some of them share.",
@@ -972,7 +1003,7 @@ def render_page(cases, reviewed, applied_note, sources, published):
         + ".case{background:white;border:1px solid #d7e0da;border-radius:8px;margin:18px 0;scroll-margin-top:85px}.case>summary{cursor:pointer;padding:20px 25px;list-style-position:outside;margin-left:20px}.case>summary h3{display:inline;margin:0}.case article{border:0;border-top:1px solid #d7e0da;border-radius:0;margin:0;padding-top:5px}bdi{unicode-bidi:isolate}.membership{overflow-x:auto;margin:24px 0}.membership table{width:100%;border-collapse:collapse}.membership caption{text-align:left;margin-bottom:12px}.membership th,.membership td{border:1px solid #d7e0da;padding:8px 12px;vertical-align:middle}.membership th{font:14px/1.5 system-ui,sans-serif;background:#f2f6f3}.membership .verse{white-space:nowrap;font:14px/1.5 system-ui,sans-serif}.annotation{font-size:14px}"
         + THEME_STYLE
         + ".reviewed{margin-top:42px;scroll-margin-top:85px}.reviewed>summary{cursor:pointer}.reviewed>summary h2{display:inline;margin:0}"
-        + '</style></head><body><main><h1>MAM Introduction and doc-note discrepancies</h1><p class="intro">The comparison and question precede the quoted evidence. Explanatory Hebrew prose is translated; Scripture is retained in Hebrew. In the translation of a doc-note, hovering over a term or a siglum in Hebrew shows its transliteration or its meaning.</p><div class="toolbar"><label for="size">Hebrew size <output id="value">30</output> px</label><input id="size" type="range" min="20" max="48" value="30" aria-label="Hebrew size"><nav><a href="#discrepancies">Discrepancies</a><a href="#questions">Questions</a><a href="#tracked">Tracked issues</a><a href="#reviewed">Reviewed</a></nav></div>'
+        + '</style></head><body><main><h1>MAM Introduction and doc-note discrepancies</h1><p class="intro">The comparison and question precede the quoted evidence. Explanatory Hebrew prose is translated; Scripture is retained in Hebrew. In the translation of a doc-note, hovering over a term or a siglum in Hebrew shows its transliteration or its meaning.</p><div class="toolbar"><label for="size">Hebrew size <output id="value">30</output> px</label><input id="size" type="range" min="20" max="48" value="30" aria-label="Hebrew size"><nav><a href="#discrepancies">Discrepancies</a><a href="#questions">Questions</a><a href="#agree">No contradiction</a><a href="#tracked">Tracked issues</a><a href="#reviewed">Reviewed</a></nav></div>'
         + "".join(sections)
         + "<footer><p>Ben’s approvals identify proposals for Avi’s review, or corrections that Ben’s bot made. The Reviewed cases that say “Tracked in” an issue have been submitted to Avi, and "
         + applied_note
@@ -1014,8 +1045,12 @@ def main(cases=None, output="review.html"):
         published_html = render_page(
             cases, reviewed, applied_note, Sources(), published=True
         )
-        if re.search(r'(?:href|src)="(?!https://|#)', published_html):
-            raise ValueError("The published copy must not keep a relative link")
+        for link in re.findall(r'(?:href|src)="(?!https://|#)([^"]*)"', published_html):
+            target = (PUBLISHED.parent / link.split("#")[0]).resolve()
+            if not (target.is_relative_to(PAGES.resolve()) and target.is_file()):
+                raise ValueError(
+                    f"The published copy links what the site does not have: {link}"
+                )
         PUBLISHED.parent.mkdir(exist_ok=True)
         PUBLISHED.write_text(published_html, encoding="utf-8", newline="\n")
         published_copy = PUBLISHED.relative_to(audit.ROOT).as_posix()
