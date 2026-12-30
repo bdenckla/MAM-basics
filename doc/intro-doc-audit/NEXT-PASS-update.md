@@ -689,3 +689,29 @@ What is still open after this entry:
    link theirs. The links work once the site has been deployed.
 3. Items 1 and 3 of the entry above: Avi’s answers in #397 and #411, and Numbers 10:8
    and Deuteronomy 1:33, which wait for a refresh.
+
+## 2026-12-30 — The pages are served, and the older issues link them
+
+On 2026-12-29 Ben was asked whether the site may be deployed with the pages of the entry
+above, and whether the older issues may then link them. On 2026-12-30 Ben answered “1A”,
+which is yes. The pages are now served at
+<https://bdenckla.github.io/MAM-basics/intro-doc-evidence/>, and the older issues link
+them:
+
+- a comment on each of #346, #410, #411, #412, #413, #414, #425 and #427;
+- in #46, the issue’s own text, which now also says what Wickes’s and Breuer’s lists have.
+
+So item 2 at the end of the entry above is done. Its items 1 and 3 are still open.
+
+Before the pages were served, three of them changed. Each had said that some of the
+manuscripts that MAM names had not been seen. On the evening of 2026-12-29 Claude saw all
+of these in photographs, and they agree with MAM’s doc-notes:
+
+- [Isaiah 59:19](review.html#ISA-59-19-MAQAF). None of the five manuscripts that chapter 5
+  names here has a maqaf between the two atoms.
+- [Psalm 18:2](review.html#PS-18-2-ATTRIBUTION). Each of the doc-note’s four manuscripts
+  has a qamats under the ḥet, and no meteg.
+- [Leviticus 3:17](review.html#LEV-3-17-METEG-LABEL). Firkovich B 17 is blurred here, as
+  the doc-note says. Its photograph does not settle whether a meteg stood under the bet.
+
+What the pages propose has not changed.
