@@ -189,6 +189,17 @@ zaqef qatan, both by HarfBuzz 15.0.0 and in Edge 159. A trial copy of the font c
 
 HarfBuzz and Edge then draw the circle between the two letters. Safari and Word were not tried. The
 trial changed nothing else, and no part of it is in the font's sources.
+Edge drew the word in all three ways:
+
+<div align="center">
+
+| Font and encoding | The word |
+|---|---|
+| Taamey D 1.24, the circle encoded after the vav, as in MAM | ![The word in Taamey D, with the second circle above the vav](masorah-circle-snips/ezekiel-40-24-taamey-d-circle-after-vav.png) |
+| Taamey D 1.24, the circle encoded as in the manual | ![The word in Taamey D, with the second circle on top of the zaqef qatan above the mem](masorah-circle-snips/ezekiel-40-24-taamey-d-circle-after-zwnj.png) |
+| The trial copy of the font, the circle encoded as in the manual | ![The word in the trial copy, with the second circle between the mem and the vav](masorah-circle-snips/ezekiel-40-24-trial-circle-after-zwnj.png) |
+
+</div>
 
 By his decision 92-8, of 2026-12-30, the font does not change for this now: #326 has the case too, so
 that one change to the font can settle all of them. Until then, the circle at Ezekiel 40:24 stays
