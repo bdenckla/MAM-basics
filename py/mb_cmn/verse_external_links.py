@@ -16,7 +16,8 @@ wikisource_url take no verse, and a reader finds the verse on the page.
 doc_note_links gives two more, for text about a verse's doc-notes, such as an item of
 a GitHub issue. Ben's rule of 2026-12-29 says when to give each: "when a doc-note is at
 issue, always give a "MwD" (MAM with doc) link and only give a "ws" link if editing is
-suggested."
+suggested." mam_with_engdoc_notes_url gives the verse in the English edition, for text about
+the English of its doc-notes.
 
 The two book tables at the bottom are the only data here that no other mb_cmn
 table supplies. Both were lifted on 2026-09-10 from the masoretica_name and
@@ -127,21 +128,31 @@ def mam_with_doc_notes_url(bk39id: str, chapter: int, verse: int) -> str:
     address made here is out of date once the verse's doc-notes move to the other page,
     which they do if they grow long or are cut short.
     """
+    return _doc_notes_url("MAM-with-doc", bk39id, chapter, verse)
+
+
+def mam_with_engdoc_notes_url(bk39id: str, chapter: int, verse: int) -> str:
+    """The same place in MAM-with-engdoc, the edition with the doc-notes in English."""
+    return _doc_notes_url("MAM-with-engdoc", bk39id, chapter, verse)
+
+
+def _doc_notes_url(edition: str, bk39id: str, chapter: int, verse: int) -> str:
     osdf = tbn.ordered_short_dash_full_39(bk39id)
-    attributes = _mam_with_doc_attributes(osdf)
-    if f'id="c{chapter}v{verse}"' not in attributes:
-        raise ValueError(f"MAM-with-doc has no {bk39id} {chapter}:{verse}")
-    first_note = f"{quote(osdf)}-big-doc.html#c{chapter}v{verse}doc1"
+    attributes = _ids_and_hrefs(edition, osdf)
+    place = f"c{chapter}v{verse}"
+    if f'id="{place}"' not in attributes:
+        raise ValueError(f"{edition} has no {bk39id} {chapter}:{verse}")
+    first_note = f"{quote(osdf)}-big-doc.html#{place}doc1"
     if f'href="{first_note}"' not in attributes:
-        return mam_with_doc_url(bk39id, chapter, verse)
+        return site_url(f"{edition}/{quote(osdf)}.html#{place}")
     heading = f"פרק {hvn.INT_TO_STR_DIC[chapter]} פסוק {hvn.INT_TO_STR_DIC[verse]}"
-    return site_url(f"MAM-with-doc/{first_note}:~:text={quote(heading)}")
+    return site_url(f"{edition}/{first_note}:~:text={quote(heading)}")
 
 
 @functools.cache
-def _mam_with_doc_attributes(osdf: str) -> frozenset[str]:
-    """Every id and href on a book's page of MAM-with-doc, as the page has them."""
-    page = paths.gh_pages_dir() / "MAM-with-doc" / f"{osdf}.html"
+def _ids_and_hrefs(edition: str, osdf: str) -> frozenset[str]:
+    """Every id and href on a book's page of MAM-with-doc or MAM-with-engdoc."""
+    page = paths.gh_pages_dir() / edition / f"{osdf}.html"
     return frozenset(
         re.findall(r'\b(?:id|href)="[^"]*"', page.read_text(encoding="utf-8"))
     )

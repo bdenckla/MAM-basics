@@ -1,7 +1,7 @@
 ---
 name: verse-links
 description: Build the links Ben asks for when he looks a verse or an atom up — mgketer.org and masoretica.org for the Aleppo Codex; tanach.us, masoretica.org and Sefaria's image of the Leningrad Codex page with the atom's estimated column and line; MAM-with-doc and MAM on Hebrew Wikisource; and the rarer mechon-mamre.org and Chabad CTR links — by running MAM-basics' py/main_verse_links.py, never by writing a URL by hand. Also load before showing Ben a verse or word in his scanned printed editions, the ones MAM-basics' scan-pages index covers.
-when_to_use: Load when Ben asks for any of those links, or for where an atom is in the Leningrad Codex — "the masoretica and mgketer links for 2 Chronicles 28:23", "a sefaria link and the atom estimate" — and before any message that names a verse for Ben to look up in a manuscript or an edition. Not needed for links a generated page already has, such as the mgketer diff cards'. Also load before citing a UXLC change, whose tanach.us change link Ben wants.
+when_to_use: Load when Ben asks for any of those links, or for where an atom is in the Leningrad Codex — "the masoretica and mgketer links for 2 Chronicles 28:23", "a sefaria link and the atom estimate" — and before any message that names a verse for Ben to look up in a manuscript or an edition. Not needed for links a generated page already has, such as the mgketer diff cards'. Also load before citing a UXLC change, whose tanach.us change link Ben wants, and before linking a MAM doc-note in anything you write, such as an issue, a page, a report, a document or an email.
 ---
 
 Ben, 2026-09-10: *"all the time I'm asking for one or more of the following: masoretica link,
@@ -40,10 +40,10 @@ a linked worktree uses its home clone's interpreter by absolute path with this s
    clone. Codex runs it the same way.
 5. **For text about a doc-note, add `--doc-note`.** The command then prints only the two forms that
    Ben chose for GitHub issues on 2026-12-29, `Psalms 73:1: [mwd](…)` and
-   `Psalms 73:1: [mwd](…) [ws](…)`. The `mwd` link opens where the verse and its doc-notes both
+   `Psalms 73:1: [mwd](…) [ws](…)`, and the verse in the English edition,
+   `Psalms 73:1: [mwd in English](…)`. The `mwd` links open where the verse and its doc-notes both
    show, which for long doc-notes is another page than the `MwD` link's, and the `ws` link opens
-   the chapter at the verse. The `github-issues` skill, in `references/reading-and-writing.md`,
-   “The link for a doc-note”, says when to give `ws`.
+   the chapter at the verse. “The link for a doc-note”, below, says when to give which.
 
 `--help` is the full statement, including the versification caveat below.
 
@@ -75,6 +75,28 @@ One markdown link per line, in this order:
 | `tica LC` | the verse at masoretica.org, in the Leningrad Codex |
 | `LC F<page>` | Sefaria's image of that Leningrad Codex page, with the estimator's column and line for the atom; a verse crossing a page break gets two such lines |
 | `CTR` | the chapter in Chabad's Complete Tanach with Rashi, **only where MAM-basics records Chabad's URL for it** — ten chapters on 2026-09-10: seven psalms, Proverbs 8, Exodus 20 and Deuteronomy 5. For any other chapter the line says so and gives Chabad's index of the CTR instead. |
+
+## The link for a doc-note
+
+Wherever you link a MAM doc-note, in an issue, a page, a report, a document or an email, link it to
+MAM with doc, which shows the verse with its doc-notes, or to its English edition, MAM-with-engdoc,
+where the English is at issue. Link the chapter on Wikisource, whose page does not show the
+doc-notes, only where somebody is asked or invited to edit there by hand.
+
+Ben gave this rule for GitHub issues on 2026-12-29: “when a doc-note is at issue, always give a
+"MwD" (MAM with doc) link and only give a "ws" link if editing is suggested.” That day he chose to
+have it hold wherever a session links a doc-note, in session 97's decision 97-2 A.
+
+1. **Copy the links from the output of `--doc-note`.** A script that writes many calls
+   `doc_note_links` and `mam_with_engdoc_notes_url`, in `py/mb_cmn/verse_external_links.py`.
+2. **Say once what the labels mean** in a text that uses `mwd` and `ws`. An email has no labels:
+   its links stand under English words, as the user-wide section “Emails written for Ben to send”
+   says.
+3. **Leave pages that are already published as they are.**
+
+For an issue, the `github-issues` skill has more, in `references/reading-and-writing.md`, “The link
+for a doc-note”: how to write an item, and what to link where the Introduction's own text is at
+issue.
 
 ## Presenting the links to Ben
 
@@ -234,7 +256,7 @@ All under the selected MAM-basics checkout. Change a link there, never in this s
 
 1. `py/main_verse_links.py` — the command.
 2. `py/mb_cmn/verse_external_links.py` — the mgketer, MwD, MAM-ws, tica and MM builders for all
-   39 books, and `doc_note_links`, which builds the `mwd` and `ws` links of `--doc-note`. It is
+   39 books, and those of `--doc-note`: `doc_note_links` and `mam_with_engdoc_notes_url`. It is
    the shared module `MAM-private/doc/PLAN-share-verse-link-builders.md` designs,
    written 2026-09-10 with this command as its only consumer; the plan's other stages are
    paused, so the mgketer diff cards still build their own copies of those links.

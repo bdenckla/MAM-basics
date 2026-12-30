@@ -18,17 +18,18 @@ With neither, the Leningrad Codex line gives the verse's first atom and its last
 With --near-aleppo, print only local and published links to the verse in the
 near-Aleppo example edition (NAEE). The local link uses this checkout.
 
-With --doc-note, print only the links for text about the verse's doc-notes, such as
-an item of a GitHub issue, in the two forms that Ben chose on 2026-12-29:
+With --doc-note, print only the links for text about the verse's doc-notes:
 
   Psalms 73:1: [mwd](...)
   Psalms 73:1: [mwd](...) [ws](...)
+  Psalms 73:1: [mwd in English](...)
 
-mwd is the verse in MAM-with-doc where its doc-notes show, which for long doc-notes is
-another page than MwD's.  ws is the verse on its chapter's page of MAM on Hebrew
-Wikisource, for a reader who is asked or invited to edit there by hand.  "The link for a
-doc-note", in dot-claude/skills/github-issues/references/reading-and-writing.md, has the
-rule.
+The first two are the forms that Ben chose for GitHub issues on 2026-12-29.  mwd is the
+verse in MAM-with-doc where its doc-notes show, which for long doc-notes is another page
+than MwD's.  ws is the verse on its chapter's page of MAM on Hebrew Wikisource, for a
+reader who is asked or invited to edit there by hand.  The third is mwd's place in the
+English edition, MAM-with-engdoc, for text about the English of a doc-note.  "The link for
+a doc-note", in dot-claude/skills/verse-links/SKILL.md, has the rule.
 
 Otherwise prints one markdown link per line, ready to paste into a reply:
 
@@ -126,12 +127,14 @@ def main() -> None:
     if args.doc_note:
         try:
             links = vel.doc_note_links(book, chapter, verse)
+            english = vel.mam_with_engdoc_notes_url(book, chapter, verse)
         except ValueError as no_such_verse:
             parser.error(str(no_such_verse))
         mwd, ws = (f"[{link.label}]({link.href})" for link in links)
         verse_name = named_verses.as_english(tbn.mk_bcvtmam(book, chapter, verse))
         print(f"{verse_name}: {mwd}")
         print(f"{verse_name}: {mwd} {ws}")
+        print(f"{verse_name}: [mwd in English]({english})")
         return
 
     lc_lines, lc_placed = _leningrad_lines(book, chapter, verse, args.word, args.atom)
