@@ -80,12 +80,15 @@ One markdown link per line, in this order:
 
 Wherever you link a MAM doc-note, in an issue, a page, a report, a document or an email, link it to
 MAM with doc, which shows the verse with its doc-notes, or to its English edition, MAM-with-engdoc,
-where the English is at issue. Link the chapter on Wikisource, whose page does not show the
-doc-notes, only where somebody is asked or invited to edit there by hand.
+where the English is at issue. On a decision page, always link it to the English edition. Link the
+chapter on Wikisource, whose page does not show the doc-notes, only where somebody is asked or
+invited to edit there by hand.
 
 Ben gave this rule for GitHub issues on 2026-12-29: “when a doc-note is at issue, always give a
 "MwD" (MAM with doc) link and only give a "ws" link if editing is suggested.” That day he chose to
-have it hold wherever a session links a doc-note, in session 97's decision 97-2 A.
+have it hold wherever a session links a doc-note, in session 97's decision 97-2 A. He chose the
+English edition for every decision page on 2026-12-30, in session 101's decision 101-9 A; the
+`decision-pages` skill, “A doc-note's link shows the doc-note”, has his words.
 
 1. **Copy the links from the output of `--doc-note`.** A script that writes many calls
    `doc_note_links` and `mam_with_engdoc_notes_url`, in `py/mb_cmn/verse_external_links.py`.
