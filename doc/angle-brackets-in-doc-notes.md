@@ -143,8 +143,9 @@ places in the manuscript. “The places”, below, has their numbers.
 The other three have no mark in the list, and MAM adds none: the ב of `ב מלות`, “2 words”, at Genesis 41:45 (no. 81),
 and the two of `א[חת]` and `וא[חת]`, “one”, which MAM completes at Numbers 10:35 (no. 255).
 
-At Genesis 43:12 the wiki takes the two apostrophes for the start of italics. On 2026-12-29 Hebrew Wikisource left
-them out, and had the rest of the verse's doc-note in italics. Whether to correct that is Ben's decision 96-1, in
+At Genesis 43:12 the wiki takes the two apostrophes for the start of italics. On 2026-12-29 the page of Hebrew
+Wikisource that shows the doc-notes left them out, and had the last doc-part and the rest of the verse itself in
+italics. The page without the doc-notes has no italics there. Whether to correct the marks is Ben's decision 96-1, in
 [PLAN-english-doc-notes.md](PLAN-english-doc-notes.md), “Stray apostrophes and wiki italics in MAM's Hebrew”.
 
 **Where MAM types the double mark.** The manuscript has it above the last letter, and the edition has it after that
