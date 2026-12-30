@@ -126,6 +126,7 @@ A table runs from a `{|` line to a `|}` line.
 | Write | For |
 |---|---|
 | `$dagesh` | a technical term: unpointed Hebrew, with its transliteration on hover |
+| `$tijan`, `$taj`, `$al_taj` | the name of the Yemenite codices, the name of one, and the Aleppo Codex's name in Arabic: unpointed Hebrew, with what it is on hover. By Ben's wish of 2026-12-30, these names in whole words are not translated |
 | no markup, as in `כתי"ל` and `ל has […]` | a siglum that is a letter or an abbreviation, typed as in the Hebrew. The page shows gershayim, כתי״ל |
 | no markup, as in `[כְּתוּבִ֗ים]` and `“בְּנוֹת צִיּוֹן”` | pointed Hebrew |
 | `{{h\|שהתקיף}}` | other unpointed Hebrew, or a phrase that has both pointed and unpointed words. It may have bold and `{{=}}` in it. A phrase whose words are all pointed raises, since it needs no markup |
@@ -204,7 +205,8 @@ A table runs from a `{|` line to a `|}` line.
   letter is רפה, with that word or with רפויה or רפות, as in `the first ת is $rafeh`. “Soft” does not stand
   for it.
 - **Sigla.** `py/mam_intro/sigla.py` has the table of them, and its docstring says how the text's sigla
-  are found. A siglum that is a whole word, such as דפוסים, is translated instead (decision 328-7).
+  are found. A siglum that is a whole word, such as דפוסים, is translated instead (decision 328-7), but
+  for `$tijan` and `$taj`.
 - **Words for the notation.** By Ben's decision 83-1 of 2026-12-28, the English has words where the
   Hebrew has only a sign between a siglum and a form. An equals sign, a slash or a bracket shows no
   direction, so without a word the order of the Hebrew beside it is challenging to follow. The signs ?,

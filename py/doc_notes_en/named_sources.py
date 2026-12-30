@@ -2,9 +2,10 @@
 
 By Ben's decision 328-7 (doc/english-translation-decisions.md), a siglum that is a letter or an
 abbreviation stays in Hebrew, but a source whose name is a whole word is translated.  This is the
-one table of those names.  checks.py asks that each name in a doc-part's Hebrew have its English in
-the doc-part's English, as many times.  A name with a siglum joined to it, such as שיטת-א, is here
-too, since its word is translated and its siglum stays.
+one table of those names.  It has the exception too, the name of the Yemenite codices, which stays
+in Hebrew.  checks.py asks that each name in a doc-part's Hebrew have its English in the doc-part's
+English, as many times.  A name with a siglum joined to it, such as שיטת-א, is here too, since its
+word is translated and its siglum stays.
 
 Each name is a pattern of the word without its prefixes, in the Hebrew after gershayim.true_in, and
 its English is a pattern of the words that may render it.
@@ -54,8 +55,9 @@ _NAMED_SOURCES = (
     NamedSource("מקראות גדולות הכתר", r"\bMikra’ot Gedolot Haketer\b"),
     NamedSource("כתר ירושלים", r"\bJerusalem Crown\b"),
     NamedSource("כתר שם טוב", r"\bKeter Shem Tov\b"),
-    NamedSource("תיג'?אן", r"\btījān\b"),
-    NamedSource("תאג'", r"\btāj\b"),
+    # Ben, 2026-12-30: the English leaves these in Hebrew.  In a book's title it transliterates.
+    NamedSource("תיג'?אן", r"\$tijan\b|\bMaḥberet ha-Tijan\b"),
+    NamedSource("תאג'", r"\$taj\b"),
     NamedSource("ליסבון", r"\bLisbon\b"),
     NamedSource("ונציה", r"\bVen(?:ice|etian)\b"),
     NamedSource("פריז", r"\bParis\b"),

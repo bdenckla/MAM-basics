@@ -4,7 +4,7 @@ import html
 import re
 
 from intro_doc_evidence import html_parts as H
-from mam_intro import sigla
+from mam_intro import sigla, terms as intro_terms
 
 # a pattern that a page's text has when it names a source -> the source
 SOURCES = (
@@ -117,7 +117,6 @@ SOURCES = (
         r"Mechon Mamre",
         "<b>Mechon Mamre</b>: an online edition of the Hebrew Bible, based on Breuer’s editions.",
     ),
-    (r"tījān", "<b>The tījān</b>: Yemenite manuscripts of the Bible."),
     (
         r"\bWLC\b",
         "<b>WLC</b>: the Westminster Leningrad Codex, a digital transcription of the Leningrad Codex from which MAM began.",
@@ -163,6 +162,8 @@ TERMS = {
     "תביר": "a disjunctive accent",
     "טפחא": "a disjunctive accent",
 }
+# the terms whose hover says by itself what they are
+_EXPLAINED = {intro_terms.HEBREW[key] for key in intro_terms.EXPLANATIONS}
 _MASORAHS = (
     ("masorah qetannah", "Masorah Parva (masorah qetannah)"),
     ("masorah sofit", "Masorah finalis (masorah sofit)"),
@@ -232,6 +233,8 @@ def signs(markup):
     for text, title in _hovered(markup):
         if text in TERMS:
             terms.add((title, text))
+        elif text in _EXPLAINED:
+            sources.add((title[0].upper() + title[1:], text))
         elif text[0].lower() + text[1:] == PRINTED:
             printed = title
         elif H.HEBREW.search(text):

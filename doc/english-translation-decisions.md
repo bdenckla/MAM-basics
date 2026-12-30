@@ -16,6 +16,8 @@ Ben, 2026-12-22:
 So this is the decision of record for both translations. The Hebrew names of accents, points and
 other marks, and the Masorah's other technical terms, appear in the English as unpointed Hebrew, and
 hovering over a term shows its transliteration. MAM-basics#258 asked the question for the doc-notes.
+The name of the Yemenite codices, תיג׳אן, has a hover that says what they are: see its own section
+below.
 
 **The precedent** is the BHQ Job review, as Ben remembered. Its prose writes דחי, טרחא, געיה, מקף and
 the names of vowels in unpointed Hebrew, as in "ב lacks געיה in μL" on
@@ -60,7 +62,8 @@ in Hebrew:
 
 - The letters and abbreviations, such as א, ל and מג״ה, stay in Hebrew with their hovers.
 - The whole words, such as דפוסים, קורן and ברויאר, become "the printed tradition", Koren and Breuer.
-  They are part of the note's sentence and take prefixes such as ב and ו.
+  They are part of the note's sentence and take prefixes such as ב and ו. Since 2026-12-30 one whole
+  word, the name of the Yemenite codices, stays in Hebrew, as the next section says.
 - For example, a note that says `=ל ובדפוסים` becomes "MAM has the same as ל and the printed tradition".
 
 So the instruction of 2026-11-18 stands, in the `hebrew-prose` skill's `references/terminology.md`,
@@ -79,6 +82,31 @@ That day, question 96-6 on a decision page asked how our two Hebrew editions sho
 quotations, and said that the English needs nothing like it: a siglum there stands out already, as Hebrew
 letters among English words, and shows its source's name on hover. Ben's answer, “96-6B”, was a monospaced
 font for MAM-with-doc and the near-Aleppo edition, so the bold left the English.
+
+## The name of the Yemenite codices stays in Hebrew, and its hover says what they are
+
+MAM calls the Yemenite codices of the Bible תיג׳אן, and one of them a תאג׳, the Arabic for a crown. Until
+2026-12-30 the English of both translations transliterated the two words, with a bar over each long vowel.
+Ben, that day:
+
+> I don't like the over-bars in tījān, i.e. I don't like the technical transliteration style. I would prefer to just leave it in Hebrew, possibly with a hover explanation of what it is (not just a transliteration, i.e. don't just hover-explain it as tījān  or tijan).
+
+So this name is an exception to the two sections above: it is a whole word that is not translated, and a term
+whose hover is more than a transliteration.
+
+1. **An English text writes it as a term:** `$tijan`, or `$taj` for one codex. `$al_taj` is אלתאג׳, the Aleppo
+   Codex's name in Arabic, which both translations have in a quotation.
+2. **Its hover says what it is,** and only then gives the word in plain Latin letters: “Yemenite manuscripts of the
+   Bible, known for their accuracy (tijan, Arabic for “crowns”)”. `EXPLANATIONS` in `py/mam_intro/terms.py` has the
+   hovers of the three.
+3. **It always has its geresh.** The introduction's Hebrew nearly always has the geresh in תיג׳אן, and the
+   doc-notes' Hebrew seldom does.
+4. **A book's title keeps a transliteration, without the bars:** *Maḥberet ha-Tijan*, and *Keter Torah, Taj*.
+5. **No transliteration of ours has a bar over a vowel.** Bars stay only in the title of an article, Weinberg's
+   “The Qamāṣ Qāṭān Structures”, and where the Hebrew itself has them, as in the Latin word cōdex.
+
+Both translations were brought to this the same day, and so were the pages that show a single doc-note. This
+site's copy of the introduction's English abstract, whose words are English Wikisource's, still has “Taj”.
 
 ## Words stand between a siglum and its Hebrew
 

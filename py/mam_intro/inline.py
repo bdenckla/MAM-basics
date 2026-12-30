@@ -474,7 +474,7 @@ class Renderer:
             raise InlineError(f"no term {key!r}")
         self.terms.add(key)
         return explanations.explained(
-            author.unpointed(terms.HEBREW[key]), terms.romanized(key)
+            author.unpointed(terms.HEBREW[key]), terms.hover(key)
         )
 
 
@@ -809,9 +809,12 @@ def _isolated(phrase):
     )
 
 
-# Names that have a term's word in them: the title of Maimonides' code has "mishneh", and
-# Unicode's name for the stress helper of a zarqa has "zarqa".
-_NAMES_WITH_TERMS_RE = re.compile("Mishneh Torah|Unicode ZARQA")
+# Names that have a term's word in them: the title of Maimonides' code has "mishneh", those of
+# two Yemenite books have "tijan" and "taj", and Unicode's name for the stress helper of a zarqa
+# has "zarqa".
+_NAMES_WITH_TERMS_RE = re.compile(
+    "Mishneh Torah|Maḥberet ha-Tijan|Keter Torah, Taj|Unicode ZARQA"
+)
 
 
 def _check_no_bare_term(text):

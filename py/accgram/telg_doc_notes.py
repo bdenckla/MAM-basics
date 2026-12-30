@@ -36,7 +36,7 @@ from accgram.almost_errors_html_shared import (
     verse_links,
 )
 from doc_notes_en import notes
-from mam_intro import gershayim, sigla, typed_marks
+from mam_intro import gershayim, sigla, terms, typed_marks
 from mb_cmn import paths
 from mb_cmn import provenance
 from mb_misc import doc_note_english
@@ -65,7 +65,8 @@ _REMARKS = {
     ),
 }
 
-# The key's three tables. The sigils' meanings are the hovers of mam_intro/sigla.py.
+# The key's three tables. The sigils' meanings are the hovers of mam_intro/sigla.py, and that of
+# $tijan, the one name in whole words that stays in Hebrew, is its hover in mam_intro/terms.py.
 _SIGLA_KEY = (
     "א",
     "א(ס)",
@@ -83,7 +84,6 @@ _SIGLA_KEY = (
 )
 _NAMES_KEY = (
     ("the method of {א}", "שיטת-א", "the general practice of the Aleppo Codex"),
-    ("the ''tījān''", "תיגאן", "the Yemenite manuscripts (the Tāj tradition)"),
     ("Dotan", "דותן", "Dotan’s editions and writings"),
     ("Breuer", "ברויאר", "Breuer’s editions and writings"),
     ("Koren", "קורן", "the Koren edition"),
@@ -196,6 +196,7 @@ def _key_section() -> tuple[object, ...]:
 
     rtl = {"dir": "rtl"}
     sigla_rows = [(unpointed(s), sigla.EXPANSIONS[s][1]) for s in _SIGLA_KEY]
+    sigla_rows.append((unpointed(terms.HEBREW["$tijan"]), terms.hover("$tijan")))
     names_rows = [
         (_english_name(english), _in_hebrew(hebrew), meaning)
         for english, hebrew, meaning in _NAMES_KEY

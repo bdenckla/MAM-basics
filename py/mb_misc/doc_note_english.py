@@ -4,12 +4,13 @@ Several of the site's pages show a single note, or a part of one, in English, an
 MAM-with-engdoc shows them all.  Ben's policy of 2026-12-22 for that English is in
 doc/english-translation-decisions.md: technical terms are in unpointed Hebrew with a
 transliteration on hover, and sigla stand as in the Hebrew with an English explanation on hover.
+The name of the Yemenite codices, $tijan, is a term too, whose hover says what they are.
 The terms and the sigla come from the tables of the English edition of MAM's introduction,
 mam_intro/terms.py and mam_intro/sigla.py, so that the notes and the introduction cannot disagree.
 
 THE TEXT.  An English text has these constructs, and raises on Hebrew outside them:
 
-* ``$merkha`` is a term of terms.HEBREW;
+* ``$merkha`` is a term of terms.HEBREW, and terms.hover gives its hover;
 * ``{ל}``, ``{ש1?}`` and ``{כתי"ל}`` are sigla that sigla.hovers explains.  The signs ? and !, which
   may follow a siglum, have hovers of their own.  ``{!}`` is a sign that follows something else,
   such as a source whose name is translated;
@@ -107,8 +108,8 @@ _TRANSCRIPTION_RE = re.compile(rf"\b({'|'.join(TRANSCRIPTIONS)})\b")
 # Each siglum that {any:...} may have, with the title of its book in Hebrew and in English.
 _ANY = "any:"
 _ANY_PRINTING = {"מ״ג": ("מקראות גדולות", "Mikra’ot Gedolot")}
-# A title that has a term's word in it.
-_TITLES_RE = re.compile("Mishneh Torah")
+# The titles that have a term's word in them.
+_TITLES_RE = re.compile("Mishneh Torah|Maḥberet ha-Tijan")
 # Letters that a word sets apart.  Inside this module a private-use character opens them, one for
 # each way, and another closes them, so that they do not divide the word.
 _WAYS = {
@@ -315,7 +316,7 @@ def _rendered(piece):
 def _term(key):
     if key not in terms.HEBREW:
         raise ValueError(f"no term {key!r} in mam_intro/terms.py")
-    return explained(author.unpointed(terms.HEBREW[key]), terms.romanized(key))
+    return explained(author.unpointed(terms.HEBREW[key]), terms.hover(key))
 
 
 def _siglum(text):

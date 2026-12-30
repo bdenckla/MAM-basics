@@ -51,7 +51,7 @@ _RUN = re.compile(
     f"\N{ZERO WIDTH JOINER}\N{COMBINING GRAPHEME JOINER}]|\N{NO-BREAK SPACE}(?=[{_MARKS}]))+"
     "(?:[ \N{NO-BREAK SPACE}\N{THIN SPACE}]\N{HEBREW PUNCTUATION PASEQ})?"
 )
-_TERMS = {terms.HEBREW[key]: terms.romanized(key) for key in terms.HEBREW} | {
+_TERMS = {terms.HEBREW[key]: terms.hover(key) for key in terms.HEBREW} | {
     "שוא": "shewa",
     "תחתון": "taḥton",
     "עליון": "ʿelyon",
@@ -230,7 +230,7 @@ def _raised(markup):
 
 
 def _term(match):
-    """An unpointed Hebrew word in a translation; a term has its transliteration on hover."""
+    """An unpointed Hebrew word in a translation; a term has its hover of mam_intro/terms.py."""
     word = match[1]
     if word in _TERMS:
         return (

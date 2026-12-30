@@ -443,11 +443,13 @@ class _Page:
         keys = sorted(self._render["en"].terms, key=terms.romanized)
         if not keys:
             return []
+        is_explained = any(key in terms.EXPLANATIONS for key in keys)
+        second = "Transliteration or meaning" if is_explained else "Transliteration"
         rows = [
-            mb_html.table_row_of_headers(["Term", "Transliteration"]),
+            mb_html.table_row_of_headers(["Term", second]),
             *(
                 mb_html.table_row_of_data(
-                    [author.unpointed(terms.HEBREW[key]), terms.romanized(key)],
+                    [author.unpointed(terms.HEBREW[key]), terms.hover(key)],
                     [{"dir": "rtl"}, None],
                 )
                 for key in keys

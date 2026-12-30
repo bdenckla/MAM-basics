@@ -5,6 +5,9 @@ name of an accent, a point or a mark, or another term of the Masorah's, appears 
 English as unpointed Hebrew, with its transliteration on hover.  An English text file writes
 each term as a placeholder, such as ``$dagesh``, and HEBREW gives the placeholder's Hebrew.
 
+Three of the terms are names of codices, and the hover of each says what it is.  EXPLANATIONS has
+these hovers.  Ben asked for them on 2026-12-30, as the same document says.
+
 THE TRANSLITERATION IS THE HOUSE'S, NOT THIS MODULE'S.  Where mb_author/author.py has the
 placeholder, its spelling is read from there, so that the edition cannot disagree with the
 site's other authored pages.  _ROMANIZED_HERE holds only the placeholders that author.py
@@ -18,6 +21,7 @@ from mb_author import author
 
 HEBREW = {
     "$ah": "אתנח הפוך",
+    "$al_taj": "אלתאג׳",
     "$atnax": "אתנח",
     "$azil_veate": "אזיל ואתי",
     "$azla": "אזלא",
@@ -93,12 +97,14 @@ HEBREW = {
     "$taam_elyon": "הטעם העליון",
     "$taam_taxton": "הטעם התחתון",
     "$taama_qadma": "טעמא קדמא",
+    "$taj": "תאג׳",
     "$tarxa": "טרחא",
     "$telisha": "תלישא",
     "$telisha_gedolah": "תלישא גדולה",
     "$telisha_qetannah": "תלישא קטנה",
     "$teres": "טרס",
     "$tevir": "תביר",
+    "$tijan": "תיג׳אן",
     "$tipexa": "טפחא",
     "$tiqqun_qorim": "תיקון קוראים",
     "$tiqqun_soferim": "תיקון סופרים",
@@ -125,6 +131,7 @@ HEBREW = {
 }
 
 _ROMANIZED_HERE = {
+    "$al_taj": "al-taj",
     "$azil_veate": "azil ve-ate",
     "$azla_legarmeh": "azla legarmeh",
     "$dagesh_qal": "dagesh qal",
@@ -155,8 +162,10 @@ _ROMANIZED_HERE = {
     "$taam_elyon": "ha-taʿam ha-ʿelyon",
     "$taam_taxton": "ha-taʿam ha-taḥton",
     "$taama_qadma": "taʿma qadma",
+    "$taj": "taj",
     "$telisha_qetannah": "telisha qetannah",
-    "$teres": "ṭeres",
+    "$teres": "teres",
+    "$tijan": "tijan",
     "$tiqqun_qorim": "tiqqun qorim",
     "$tiqqun_soferim": "tiqqun soferim",
     "$trei_taamei": "trei taʿamei",
@@ -169,9 +178,28 @@ _ROMANIZED_HERE = {
     "$zaqef_qatan": "zaqef qatan",
 }
 
+# The hover of each term that has more on it than a transliteration.  It says what the term is, and
+# then gives the word in plain Latin letters: Ben dislikes a bar over a long vowel.
+EXPLANATIONS = {
+    "$al_taj": "the Crown, that is, the Aleppo Codex (al-taj, in Arabic)",
+    "$taj": (
+        "a copy of the Bible or of a part of it, usually a Yemenite manuscript (taj, Arabic"
+        " for “crown”)"
+    ),
+    "$tijan": (
+        "Yemenite manuscripts of the Bible, known for their accuracy (tijan, Arabic for"
+        " “crowns”)"
+    ),
+}
+
+
+def hover(key):
+    """The text of a term's hover: what it is, for a term of EXPLANATIONS, or its transliteration."""
+    return EXPLANATIONS.get(key) or romanized(key)
+
 
 def romanized(key):
-    """A term's transliteration, the text of its hover."""
+    """A term's transliteration."""
     house = author.romanized_text(key)
     if key in _ROMANIZED_HERE:
         if house is not None:

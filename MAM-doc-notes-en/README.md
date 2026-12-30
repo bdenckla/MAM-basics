@@ -103,6 +103,7 @@ Some doc-parts are not here. The edition makes them itself, from trivial ketiv/q
 | Construct | What it is | Its hover |
 |---|---|---|
 | `$gaya` | a technical term, to show in unpointed Hebrew. An English noun takes a plural, as in `$gaya marks`; the term does not | its transliteration. `terms.json` has the Hebrew and the transliteration |
+| `$tijan`, `$taj`, `$al_taj` | the name of the Yemenite codices, the name of one, and the Aleppo Codex’s name in Arabic: terms that show in unpointed Hebrew too | what it is, in `terms.json` under `en` |
 | `{ל}`, `{ש1?}`, `{כתי״ל}` | a siglum with its signs | its English explanation, in `sigla.json` under the siglum without its signs. Each sign has a hover of its own |
 | `{any:מ״ג}` | the siglum of a book of many printings, where the doc-note means another printing than the siglum does by itself: `the Warsaw printing of {any:מ״ג}`. It shows without `any:` | the title of the book alone, in `sigla.json` under `any:מ״ג` |
 | `{!}`, `{?}` | a sign that does not follow a siglum: `WLC{!}` | what the sign says, in `signs.json` |
@@ -138,7 +139,7 @@ hovers:
 
 | File | Its items |
 |---|---|
-| [`terms.json`](tables/terms.json) | each term that the English uses, such as `$gaya`: `he`, its Hebrew, and `transliteration` |
+| [`terms.json`](tables/terms.json) | each term that the English uses, such as `$gaya`: `he`, its Hebrew, and `transliteration`. A term whose hover says what it is, such as `$tijan`, has that hover too, in `en` |
 | [`sigla.json`](tables/sigla.json) | each siglum that the English uses, as it is written there but without its signs, such as `א(ס)` or `any:מ״ג`: its explanation in Hebrew, `he`, and in English, `en` |
 | [`signs.json`](tables/signs.json) | the signs `?` and `!`: `en`, what each says |
 | [`phrases.json`](tables/phrases.json) | the phrases that have a hover, “the printed tradition”, “WLC” and “UXLC”: `en`, what each means |
@@ -218,7 +219,10 @@ gives the doc-part its English:
    `(בגעיה)` are `(with a $gaya)`, and `(אין געיה)` is `(no $gaya)`.
 4. **End as the Hebrew ends.** If it has no final period, the English has none.
 5. **Translate a source whose name is a whole word,** such as דפוסים, קורן and ברויאר, and keep a siglum
-   that is a letter or an abbreviation. `py/doc_notes_en/named_sources.py` has the names.
+   that is a letter or an abbreviation. `py/doc_notes_en/named_sources.py` has the names. The name of the
+   Yemenite codices stays in Hebrew, as the term `$tijan`, or `$taj` for one of them. Ben wished it so on
+   2026-12-30, as
+   [`doc/english-translation-decisions.md`](../doc/english-translation-decisions.md) says.
 6. **Shorten a reference to a verse where the Hebrew does,** and as much: "2 Kgs. 17:13" for `מל"ב יז,יג`,
    "Leviticus 10:6; 21:10" for `ויקרא י,ו; כא,י`.
 7. **Correct a mistake of substance,** such as a wrong verse, with `{{corrected|…}}` (decision 347-4), and
@@ -340,7 +344,7 @@ first place to look for a word that is not here.
 | `ויקרא י,ו (שמיני)` | Leviticus 10:6 (Shemini), the name of the weekly portion |
 | `=ל1,ב,ש`, `=א` | MAM has the same as {ל1}, {ב}, {ש}; MAM has the same as {א}. A bare list of sigla has no “and” |
 | `=ל1,ב ומסורת-ל וטברניות ורמ״ה` | MAM has the same as {ל1}, {ב}, the Masorah of {ל}, Tiberian Masoretic notes and {רמ״ה} |
-| `וכמו כן בתיגאן ובדפוסים` | , and likewise in the ''tījān'' and in the printed tradition |
+| `וכמו כן בתיגאן ובדפוסים` | , and likewise in the $tijan and in the printed tradition |
 | `קורן, ברויאר, סימנים, מכון ממרא` | Koren, Breuer, the Simanim Tanakh, Mechon Mamre |
 | `ל=פרשה סתומה`, `ל=אין פרשה` | {ל} has a $setumah $parashah, {ל} has no $parashah |
 | `(כתיב מלא יו״ד ומלא יו״ד)` | (full spelling, with a {h:י}, and full, with a {h:י}) |
@@ -388,8 +392,8 @@ order.
 | `מ״ג ורשה`, `מ״ג נטר` | the Warsaw printing of {any:מ״ג}, the Netter printing of {any:מ״ג} |
 | `ליסר`, `בער`, `לטריס`, `היידנהיים`, `גינצבורג` | Leeser, Baer, Letteris, Heidenheim, Ginsburg |
 | `חלק מהדפוסים` / `רוב הדפוסים` / `דפוסים רבים` / `יש דפוסים=` | part of the printed tradition / most of the printed tradition / much of the printed tradition / some of the printed tradition has |
-| `תיגאן בכתב־יד` / `תאג' חבשוש` / `תאג' דפוס ראשון` | the manuscript ''tījān'' / the Ḥabshush ''tāj'' / the first printed ''tāj''  |
-| `חלק הדקדוק` | the grammatical part (of the first printed ''tāj'') |
+| `תיגאן בכתב־יד` / `תאג' חבשוש` / `תאג' דפוס ראשון` | the manuscript $tijan / the Ḥabshush $taj / the first printed $taj |
+| `חלק הדקדוק` | the grammatical part (of the first printed $taj) |
 | `ספרי תימן`, `ספרי ספרד ואשכנז`, `ספרי התורה של כל העדות` | the Yemenite scrolls, the Sephardic and Ashkenazic scrolls, the Torah scrolls of all the communities |
 | `יש ספרים=` / `ס"א` / `בס"א כ"י` in Minḥat Shai’s words | some books have / another version / in one book, a manuscript |
 | `ב"א`, `ב"נ`, `בן־אשר`, `בן־נפתלי` | Ben Asher, Ben Naphtali |
@@ -520,7 +524,7 @@ The rows are from Phase 4, which made the wording of the books agree. Slashes di
 |---|---|
 | `תנ"ך קורן` / `תנ"ך קורן החדש` | the Koren Tanakh / the new Koren Tanakh |
 | `מקראות גדולות` | Mikra’ot Gedolot, not in italics |
-| `מ״ג דפוס ראשון` / `מ״ש דפוס ראשון` | the first edition of {any:מ״ג} / the first edition of {מ״ש}. But `תאג' דפוס ראשון` is the first printed ''tāj'' |
+| `מ״ג דפוס ראשון` / `מ״ש דפוס ראשון` | the first edition of {any:מ״ג} / the first edition of {מ״ש}. But `תאג' דפוס ראשון` is the first printed $taj |
 | `אהרן בן־אשר` | Aaron ben Asher |
 | `פרשת כי תשא` | the weekly portion Ki Tissa |
 | `תופעה` | a feature |

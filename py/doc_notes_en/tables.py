@@ -71,7 +71,10 @@ def _texts():
 
 
 def _term(key):
-    return {"he": terms.HEBREW[key], "transliteration": terms.romanized(key)}
+    names = {"he": terms.HEBREW[key], "transliteration": terms.romanized(key)}
+    if key in terms.EXPLANATIONS:
+        return {**names, "en": terms.EXPLANATIONS[key]}
+    return names
 
 
 def _siglum(siglum):

@@ -32,6 +32,8 @@ Ben asked for it to be deleted.
   doc-note: long ones are on a second page. A passage from the Introduction has its `address` in the site's edition.
   One passage is from neither: the *Masora Thesaurus*'s entry on the page on Ecclesiastes 1:17, which Ben copied from
   Accordance on 2026-12-30.
+  One word of one passage changed after that day: in the English of the doc-note on Isaiah 59:19, the name of the
+  Yemenite codices was put into Hebrew on 2026-12-30, as Ben wished for every page.
 - `printed-passages.json` has the Hebrew text and the English translation of each passage of a printed book, or of a
   margin, that an image shows, with the characters that each kind of passage may hold. The generator fails on any other
   character. In a text, `{^11}` is a raised number.
