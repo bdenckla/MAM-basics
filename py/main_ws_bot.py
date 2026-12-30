@@ -13,7 +13,8 @@ Subcommands:
     pages
                 Edit other pages of MAM via pywikibot, such as the books' index
                 pages, naming each by its exact title, and saving only over the
-                revision that its edits were cut from.
+                revision that its edits were cut from; or create a page that does
+                not exist, such as a new template's.
     miqra-mevoar
                 Create or update the base-chapter pages of Miqra Mevoar via
                 pywikibot, from the tracked JSON in in/miqra-mevoar/, selecting
@@ -163,7 +164,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     pages_parser = subparsers.add_parser(
         "pages",
-        help="Edit other pages of MAM, named by exact title, via pywikibot.",
+        help="Edit or create other pages of MAM, named by exact title, via pywikibot.",
     )
     pages_parser.add_argument("--edits", required=True)
     pages_parser.add_argument(
