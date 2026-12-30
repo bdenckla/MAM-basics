@@ -226,6 +226,68 @@ does not read this list.
 - **Approval:** none is needed. Ben approved the corrections on 2026-12-30, in decision 92-5.
 - **Added:** 2026-12-30, by Claude session 92, which ran the bot.
 
+### Two new templates in eight doc-notes: the claims, the grammar locks, the English and two of near-Aleppo's reviews
+
+- **Pages:** the accents pages of eight chapters: Genesis 41, Jeremiah 46, Hosea 6, Song of Songs 2 and 5, Esther 8
+  and 9, and Daniel 3. `in/mam-ws-revisions.json` records their revisions, and `in/mam-ws/` holds their texts.
+- **Waits for:** revisions 3111643 to 3111648 and 3111651 to 3111653, which Ben's bot saved on 2026-12-30.
+  `py/ws/ws_bot_edit_history.md` has them in two tables, with the revisions before them, under “2026-12-30 — A
+  template for the sigils in quotations from scholars' books, and a word at Daniel 3:5” and “2026-12-30 — A template
+  for a letter that a doc-note draws attention to”.
+- **What the revisions do:** in five doc-notes, each sigil in a quotation goes into the new template `מ:כינוי בציטוט`,
+  26 in all. In three, each letter that the doc-note draws attention to goes into the new template `מ:אות לתשומת לב`,
+  seven in all. At Daniel 3:5, `שתיקת מסורה` becomes `שתיקת המסורה`.
+- **Before the download:** the clone needs commit 34277ffc6 or a later one. Without it our programs do not know the
+  templates, and the download stops.
+- **Work:** the download stops in any case, once it has written the chapters, at “Expanded stack grammar violation in
+  parser stage”. Do steps 1 and 2 then, in commits of their own. After them `py/main_parse.py ws` passes, and the
+  refresh goes on.
+  1. Tell the pages on MAM-parsed-plus about both templates, as commit 127b8f2a3 did for `צבע גופן`, in the same four
+     files: `py/author_misc/mp_cmn_rows_other.py`, `py/author_misc/mp_body_shared.py`, `py/author_misc/mpplus_body.py`
+     and `py/verify_mp/verifiers_templates.py`. The claims are `mp.plus.templates.quoted-sigil.only-in-docnote-param2`
+     and `mp.plus.templates.attention-letter.only-in-docnote-param2`. The rows go after that of `צבע גופן`:
+     - `מ:כינוי בציטוט`: “The sigil of a manuscript or of a printed edition inside a quotation from a scholar’s book,
+       within the notes argument (param 2) of נוסח. Param 1 is the sigil.”
+     - `מ:אות לתשומת לב`: “A letter that the note draws attention to, within the notes argument (param 2) of נוסח.
+       Param 1 is the letter, with its points if it is pointed.”
+  2. Write the two grammar locks, as commits 68bbead28 and eb1c29137 did for `צבע גופן`. For each template, each lock
+     gains one edge and two ordering constraints, and it loses nothing:
+
+     ```powershell
+     ./.venv/Scripts/python.exe py/main_parse.py ws --write-parser-stage-grammar-lock
+     ```
+
+     ```powershell
+     ./.venv/Scripts/python.exe py/main_tmpl_survey.py --write-expanded-stack-grammar-lock
+     ```
+  3. The `mam-wikisource-refresh` skill, "Revise the doc-notes' English before the mega", finds the eight doc-parts,
+     since their Hebrew has changed.
+     - Hosea 6:11 gets `{attention:כְּ}שׁוּבִ֖י`, and Esther 9:2 gets `{attention:בִּ}פְנֵיהֶ֔ם`.
+       Esther 8:11 gets `{h:{attention:ב}פניהם}` once,
+       and `{h:{attention:ו}להרג}` and `{h:{attention:ל}פניהם}` twice each. Nothing else changes in the three.
+     - The English of the other five stays word for word. The entry of Song of Songs 2:7 loses its `why`. That of Song
+       of Songs 5:2 keeps only “check 3: ו is the letter here, not the siglum”, and that of Daniel 3:5 only “check 3:
+       each lone ו is the letter, not the siglum”. The check sees each sigil now.
+  4. The mega's step `near-aleppo-build` sets near-Aleppo's reviews `E1-Song of Songs 2:7 note 1 נוסח` and
+     `F1-Daniel 3:5 note 1 נוסח` back to pending, and stops. Both reviews show MAM's whole doc-note, and neither
+     depends on the change, so carry both across with the new clauses, as the skill's
+     `references/dependent-refresh.md` says under "Checks that a text change can trip". The item on brackets above has
+     Daniel 3:5 too.
+
+  On Ben's laptop, scratch scripts in `~/GitRepos/MAM-basics/.novc/three-small-things/` do this work. Each takes the
+  root of the clone to change: `claims_at_the_refresh_96.py` and then `claims_letter_at_the_refresh_96.py`, with
+  `--write`, for step 1, after which `mpplus_body.py` needs Black; and `english_at_the_refresh_96.py`, after the
+  command `sheet` for each of the six books, for step 3. It writes a draft for each book that the command `take`
+  reads.
+
+  In a rehearsal on a scratch copy of the data, on 2026-12-30, with the live pages of the eight chapters, all four
+  steps worked, and the build passed once both reviews were carried across. Both lists in `out/render-tags-unused/`
+  lose `mam-quoted-sigil` and `mam-letter-attention`, and `out/sigil-inventory.json` loses tokens such as `בק-מ` and
+  `לל12`, in which a prefix or another sigil had run together with a sigil.
+- **Approval:** none is needed. Ben approved the edits on 2026-12-30, in decisions 96-2, 96-7 and 96-8, and how our
+  editions show the templates in 96-6 and 96-8.
+- **Added:** 2026-12-30, by Claude session 96, which ran the bot.
+
 ### The audit of the Introduction: record two cases that #423 settled
 
 - **Pages:** במדבר י/טעמים and דברים א/טעמים, the accents pages of Numbers 10 and Deuteronomy 1, page

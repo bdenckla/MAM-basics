@@ -1,0 +1,122 @@
+{
+  "summary": "Put each sigil in a quotation from Yeivin or Breuer into the new template מ:כינוי בציטוט, which says what the letters are and is shown in italics",
+  "edit-kind": "explicit-replacement",
+  "edits": {
+    "Song of Songs": [
+      {
+        "ch": "ה",
+        "old": "ב''לש1'' בלבד",
+        "new": "ב{{מ:כינוי בציטוט|ל}}{{מ:כינוי בציטוט|ש1}} בלבד",
+        "comment": "Song of Songs 5:2, the note's doc-part that quotes Yeivin 5.11: each sigil goes into the template"
+      },
+      {
+        "ch": "ה",
+        "old": "(''ל'' שה\"ש ה,ב",
+        "new": "({{מ:כינוי בציטוט|ל}} שה\"ש ה,ב",
+        "comment": "Song of Songs 5:2, the note's doc-part that quotes Yeivin 5.11: each sigil goes into the template"
+      },
+      {
+        "ch": "ה",
+        "old": "ב\"ה: קְוֻּ; ''ש1''",
+        "new": "ב\"ה: קְוֻּ; {{מ:כינוי בציטוט|ש1}}",
+        "comment": "Song of Songs 5:2, the note's doc-part that quotes Yeivin 5.11: each sigil goes into the template"
+      },
+      {
+        "ch": "ה",
+        "old": "(''ל'' שם, יא",
+        "new": "({{מ:כינוי בציטוט|ל}} שם, יא",
+        "comment": "Song of Songs 5:2, the note's doc-part that quotes Yeivin 5.11: each sigil goes into the template"
+      },
+      {
+        "ch": "ה",
+        "old": "בו'; ''ש1''",
+        "new": "בו'; {{מ:כינוי בציטוט|ש1}}",
+        "comment": "Song of Songs 5:2, the note's doc-part that quotes Yeivin 5.11: each sigil goes into the template"
+      },
+      {
+        "ch": "ה",
+        "old": "המקורי ב''ל'' או",
+        "new": "המקורי ב{{מ:כינוי בציטוט|ל}} או",
+        "comment": "Song of Songs 5:2, the note's doc-part that quotes Yeivin 5.11: each sigil goes into the template"
+      },
+      {
+        "ch": "ה",
+        "old": "מנקד ''ל'' השמיט",
+        "new": "מנקד {{מ:כינוי בציטוט|ל}} השמיט",
+        "comment": "Song of Songs 5:2, the note's doc-part that quotes Yeivin 5.11: each sigil goes into the template"
+      },
+      {
+        "ch": "ב",
+        "old": "וכן ''ל''; ש1ל12 מרכא",
+        "new": "וכן {{מ:כינוי בציטוט|ל}}; {{מ:כינוי בציטוט|ש1}}{{מ:כינוי בציטוט|ל12}} מרכא",
+        "comment": "Song of Songs 2:7, the note's doc-part that quotes Yeivin 24.4: each sigil goes into the template"
+      },
+      {
+        "ch": "ב",
+        "old": "וכן לל12\"",
+        "new": "וכן {{מ:כינוי בציטוט|ל}}{{מ:כינוי בציטוט|ל12}}\"",
+        "comment": "Song of Songs 2:7, the note's doc-part that quotes Yeivin 24.4: each sigil goes into the template"
+      },
+      {
+        "ch": "ב",
+        "old": "\"לל13...",
+        "new": "\"{{מ:כינוי בציטוט|ל}}{{מ:כינוי בציטוט|ל13}}...",
+        "comment": "Song of Songs 2:7, the note's doc-part that quotes Yeivin 24.4: each sigil goes into the template"
+      }
+    ],
+    "Daniel": [
+      {
+        "ch": "ג",
+        "old": "ב{{מודגש|ק-מ,ד}} כולם",
+        "new": "ב{{מ:כינוי בציטוט|ק-מ}},{{מ:כינוי בציטוט|ד}} כולם",
+        "comment": "Daniel 3:5, the note's doc-part that quotes Breuer's note 17*: each sigil goes into the template"
+      },
+      {
+        "ch": "ג",
+        "old": "ב{{מודגש|ל}} הראשון",
+        "new": "ב{{מ:כינוי בציטוט|ל}} הראשון",
+        "comment": "Daniel 3:5, the note's doc-part that quotes Breuer's note 17*: each sigil goes into the template"
+      },
+      {
+        "ch": "ג",
+        "old": "ב-ש2 שני",
+        "new": "ב-{{מ:כינוי בציטוט|ש2}} שני",
+        "comment": "Daniel 3:5, the note's doc-part that quotes Breuer's note 17*: each sigil goes into the template"
+      },
+      {
+        "ch": "ג",
+        "old": "ב{{מודגש|ב1}} הראשון",
+        "new": "ב{{מ:כינוי בציטוט|ב1}} הראשון",
+        "comment": "Daniel 3:5, the note's doc-part that quotes Breuer's note 17*: each sigil goes into the template"
+      },
+      {
+        "ch": "ג",
+        "old": "כ{{מודגש|ק-מ,ד}}.\"",
+        "new": "כ{{מ:כינוי בציטוט|ק-מ}},{{מ:כינוי בציטוט|ד}}.\"",
+        "comment": "Daniel 3:5, the note's doc-part that quotes Breuer's note 17*: each sigil goes into the template"
+      }
+    ],
+    "Genesis": [
+      {
+        "ch": "מא",
+        "old": "רק ש כאן",
+        "new": "רק {{מ:כינוי בציטוט|ש}} כאן",
+        "comment": "Genesis 41:45, the note's doc-part that quotes Breuer's note 43: each sigil goes into the template"
+      }
+    ],
+    "Jeremiah": [
+      {
+        "ch": "מו",
+        "old": "בנוסח ק הקמץ",
+        "new": "בנוסח {{מ:כינוי בציטוט|ק}} הקמץ",
+        "comment": "Jeremiah 46:23, the note's doc-part that quotes Breuer: each sigil goes into the template"
+      },
+      {
+        "ch": "מו",
+        "old": "בנוסח א, ל;",
+        "new": "בנוסח {{מ:כינוי בציטוט|א}}, {{מ:כינוי בציטוט|ל}};",
+        "comment": "Jeremiah 46:23, the note's doc-part that quotes Breuer: each sigil goes into the template"
+      }
+    ]
+  }
+}

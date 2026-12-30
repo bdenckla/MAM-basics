@@ -1,0 +1,14 @@
+{
+  "summary": "Correct a word in a quotation from Breuer’s book, at Daniel 3:5",
+  "edit-kind": "explicit-replacement",
+  "edits": {
+    "Daniel": [
+      {
+        "ch": "ג",
+        "old": "שתיקת מסורה מורה",
+        "new": "שתיקת המסורה מורה",
+        "comment": "Daniel 3:5, the note's doc-part that quotes Breuer's note 17*: Breuer's book has the new word"
+      }
+    ]
+  }
+}

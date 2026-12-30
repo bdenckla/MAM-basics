@@ -363,13 +363,15 @@ On most of the books of the Bible, one classic commentary was written that becam
 '''In our edition we used templates in order to make possible local documentation, and automatic formatting for special features in the Bible.'''
 
 ===Templates for local documentation and notes===
-{{follows|id=documentation-templates|revision=3108190|date=2026-12-14}}
+{{follows|id=documentation-templates|revision=3111650|date=2026-12-30}}
 
 '''[[תבנית:נוסח]]''' = the main template for a note on the text. It is embedded in the editing pages, and does not appear in the text of the Bible itself. Notes of this kind record and document in full every detail, even the smallest, that could affect how the text is established in our edition (in the letters, in the points and in the accents). The notes on the text in this template are additions to the text of the Bible, made in the course of transcribing the Bible on the basis of the two main manuscripts that are the foundation of our edition (the Aleppo Codex and כתי"ל). Thousands of such notes on the text are embedded in the edition, all of them within [[תבנית:נוסח]]. These notes can be seen and read by clicking “{{h|הצג הערות נוסח}}” (“Show notes on the text”, in the top right corner of the chapter pages) or on [https://bdenckla.github.io/MAM-basics/MAM-with-doc/index.html this external site].
 
-There are two more technical templates that sometimes come within the notes on the text:
+There are four more technical templates that sometimes come within the notes on the text:
 #[[תבנית:מ:קישור בהערה]]: a link to an external site within a [[תבנית:נוסח|note on the text]].
 #[[תבנית:מ:קישור פנימי בהערה]]: an internal link to a page of Wikisource within a [[תבנית:נוסח|note on the text]].
+#[[תבנית:מ:כינוי בציטוט]]: the siglum of a manuscript or of a printed edition, in a quotation from a scholar within a [[תבנית:נוסח|note on the text]].
+#[[תבנית:מ:אות לתשומת לב]]: a letter to which attention is drawn within a [[תבנית:נוסח|note on the text]].
 
 '''[[תבנית:מ:הערה]]''': On rare occasions a note on the spelling appears within the main text (in the running text of the verses), in [[ויקיטקסט:מבוא למקרא על פי המסורה/פרק ג#מסורת הסופרים בתורה: הערות מיוחדות|the five books of the Torah]] or [[ויקיטקסט:מבוא למקרא על פי המסורה/פרק ד#מסורת הסופרים במגילת אסתר: הערות מיוחדות|in the scroll of Esther]]. For these notes we used [[תבנית:מ:הערה]].
 

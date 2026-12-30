@@ -2826,6 +2826,109 @@ infrastructure has changed enough to make them misleading examples:
 | Numbers 31 | [2987734 → 3111639](https://he.wikisource.org/w/index.php?title=%D7%91%D7%9E%D7%93%D7%91%D7%A8%20%D7%9C%D7%90%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111639&oldid=2987734) | 31:16, doc-part 2 | `“על”` | `"על"` |
 | Ezekiel 40 | [3111500 → 3111640](https://he.wikisource.org/w/index.php?title=%D7%99%D7%97%D7%96%D7%A7%D7%90%D7%9C%20%D7%9E%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111640&oldid=3111500) | 40:24, doc-note 2 | `(וְאֵ֣֯ילַמָּ֔יו֯)` | `(וְאֵ֣֯ילַמָּ֔ו֯)` |
 
+## 2026-12-30 — A template for the sigils in quotations from scholars' books, and a word at Daniel 3:5
+
+- **Purpose:** Say in the wikitext what certain letters are, not how they look. Yeivin's and Breuer's books set the
+  sigils of manuscripts and printed editions in a type of their own. In the five doc-notes of MAM that quote such a
+  passage, 9 of the 26 sigils imitated that with wiki italics, 6 with the template `מודגש`, bold, and 11 had nothing.
+  Now each is in a new template, as in `{{מ:כינוי בציטוט|ל}}`. Hebrew Wikisource shows it in italics, and every other
+  edition can show it in its own way. The bot also corrected one word of the quotation from Breuer at Daniel 3:5. The
+  table below has the pages, and the edit files have every edit.
+- **Checked first:**
+  1. **The doc-notes.** A session searched all of MAM's doc-notes for sigils inside quotations and compared the
+     quotations with photographs of the books. Song of Songs 2:7 and 5:2 quote Yeivin's book on the Aleppo Codex, and
+     Genesis 41:45 and Daniel 3:5 quote Breuer's book on the text of the Jerusalem Crown. Jeremiah 46:23 names no book
+     of Breuer's, and the session did not find its passage.
+  2. **The word at Daniel 3:5.** Breuer's book has `שתיקת המסורה מורה` on p. 330, where MAM had `שתיקת מסורה מורה`.
+  3. **Our programs.** Every program that keeps a closed list of templates learned the new one before the run, in
+     commit 6dce1805f.
+- **Authorization:** on 2026-12-30 Ben had the template's name and page, the line of the introduction, the edits and
+  the edit summaries before him on a decision page, https://claude.ai/artifact/DGRqKj6yKmyJNxm9GQFJPo. Decision 96-2
+  asked whether his bot may make the template and put the sigils into it, and 96-7 whether it may correct words that
+  differ from Breuer's book. He answered “96-2A 96-6B 96-7B”. A Claude Code session wrote the edit files and ran them
+  that morning. Nobody has asked Avi Kadish about either.
+- **The page named three words, and one was left:** the other two, at Genesis 41:45, had been corrected by the run of
+  2026-12-28 on the Torah and the Prophets, as its items 11 and 11b. The page had compared the older mirror. So the
+  edit summary that Ben had approved was cut down to Daniel 3:5.
+- **Safety rule:** each `old` occurs exactly once in its live page. The five chapters were downloaded into a scratch
+  copy of the repository before the runs. Each `--no-save` dry run listed exactly the pages of its edit file. Every
+  page of the dry and of the saving runs equalled the live one with its edits applied, code point for code point, and
+  the template's page equalled the text that Ben had approved. So did the live pages, downloaded again after the
+  saves. The rendered pages then showed all 26 sigils in italics. No other `main_ws_bot.py` process was running on the
+  machine.
+- **The chapters' mirror:** the chapters' runs had `--no-post-download`, since a refresh was not part of the task. So
+  `in/mam-ws/` and what is made from it keep the old wikitext until the next refresh, and
+  `doc/waiting-on-wikisource-refresh.md` says what that refresh then needs.
+- **The introduction's mirror:** its run refreshed it, and only the appendices changed. The “Drift list” was empty.
+- **The English edition of the introduction:** its list of technical templates follows the new revision and has the
+  new template too.
+- **One-shot:** confirmed 2026-12-30, after the saves: a `--no-save` re-run of the page's file was refused, since the
+  page exists, and one of each other file raised "Expected 1 occurrence".
+- **Edit level:** Creation of a page; and raw page text string replacement, page-targeted for the introduction and
+  chapter-targeted for the doc-notes.
+- **Runs:** the saves were from 9:34 AM to 9:37 AM New York time. The edit files are in `in/mam-ws-bot-edits/`:
+  `template-quoted-sigil-page.json`, `intro-appendices-quoted-sigil-template.json`, and
+  `doc-notes-quoted-sigil-template.json` and `doc-note-daniel-3-5-word-of-breuer.json`, each of these two with its
+  `.chapters.json` selector. The run artifacts are in the clone `GitRepos/MAM-basics`. Under
+  `.novc/mam-ws-bot-pages-runs/`, the saving run is `20261230-093440-673338-0500` and the dry run
+  `20261230-093354-687681-0500`. Under `.novc/mam-ws-bot-intro-runs/`, they are `20261230-093518-998463-0500` and
+  `20261230-093505-818319-0500`. Under `.novc/mam-ws-bot-real-runs/`, the saving runs are
+  `20261230-093601-425032-0500` for the sigils and `20261230-093720-053192-0500` for the word, and the dry runs
+  `20261230-093544-850502-0500` and `20261230-093702-055821-0500`.
+
+| Page | Revision | Where | What it has now |
+|---|---|---|---|
+| `תבנית:מ:כינוי בציטוט` | [created, 3111641](https://he.wikisource.org/w/index.php?title=%D7%AA%D7%91%D7%A0%D7%99%D7%AA%3A%D7%9E%3A%D7%9B%D7%99%D7%A0%D7%95%D7%99%20%D7%91%D7%A6%D7%99%D7%98%D7%95%D7%98&diff=3111641&oldid=prev) | the page of the template | it shows its one parameter in italics |
+| Appendices of the introduction | [3110681 → 3111642](https://he.wikisource.org/w/index.php?title=%D7%95%D7%99%D7%A7%D7%99%D7%98%D7%A7%D7%A1%D7%98%3A%D7%9E%D7%91%D7%95%D7%90%20%D7%9C%D7%9E%D7%A7%D7%A8%D7%90%20%D7%A2%D7%9C%20%D7%A4%D7%99%20%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94%2F%D7%A0%D7%A1%D7%A4%D7%97%D7%99%D7%9D&diff=3111642&oldid=3110681) | the list of technical templates | three more templates, not two, and a line for the new one |
+| Song of Songs 2 | [3108090 → 3111643](https://he.wikisource.org/w/index.php?title=%D7%A9%D7%99%D7%A8%20%D7%94%D7%A9%D7%99%D7%A8%D7%99%D7%9D%20%D7%91%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111643&oldid=3108090) | 2:7, the doc-part that quotes Yeivin | 7 sigils in the template: 1 was in italics, and 6 had nothing |
+| Song of Songs 5 | [2988380 → 3111644](https://he.wikisource.org/w/index.php?title=%D7%A9%D7%99%D7%A8%20%D7%94%D7%A9%D7%99%D7%A8%D7%99%D7%9D%20%D7%94%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111644&oldid=2988380) | 5:2, the doc-part that quotes Yeivin | 8 sigils in the template: all were in italics |
+| Daniel 3 | [3111532 → 3111645](https://he.wikisource.org/w/index.php?title=%D7%93%D7%A0%D7%99%D7%90%D7%9C%20%D7%92%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111645&oldid=3111532) | 3:5, the doc-part that quotes Breuer | 7 sigils in the template: 6 were in bold, and 1 had nothing |
+| Genesis 41 | [3111522 → 3111646](https://he.wikisource.org/w/index.php?title=%D7%91%D7%A8%D7%90%D7%A9%D7%99%D7%AA%20%D7%9E%D7%90%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111646&oldid=3111522) | 41:45, the doc-part that quotes Breuer | 1 sigil in the template, which had nothing |
+| Jeremiah 46 | [2988030 → 3111647](https://he.wikisource.org/w/index.php?title=%D7%99%D7%A8%D7%9E%D7%99%D7%94%D7%95%20%D7%9E%D7%95%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111647&oldid=2988030) | 46:23, the doc-part that quotes Breuer | 3 sigils in the template, which had nothing |
+| Daniel 3 | [3111645 → 3111648](https://he.wikisource.org/w/index.php?title=%D7%93%D7%A0%D7%99%D7%90%D7%9C%20%D7%92%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111648&oldid=3111645) | 3:5, the same doc-part | `שתיקת המסורה מורה`, where it had `שתיקת מסורה מורה` |
+
+## 2026-12-30 — A template for a letter that a doc-note draws attention to
+
+- **Purpose:** Say in the wikitext what certain letters are, not how they look, as in the entry on sigils above. Some
+  doc-notes draw attention to one letter of a word, and set it in bold with the template `מודגש`. Now seven such
+  letters, in the doc-notes on Hosea 6:11 and Esther 8:11 and 9:2, are in a new template, as in
+  `{{מ:אות לתשומת לב|ו}}להרג`. Hebrew Wikisource shows it in bold, so nothing looks different there, and every other
+  edition can show it in its own way. Our editions show it in a color. The table below has the pages, and the edit
+  files have every edit.
+- **Checked first:** a session sorted by eye all 19 uses of `מודגש` that MAM's doc-notes had in our mirror. Eleven were
+  such letters. Four stood around sigils at Daniel 3:5, which the entry above has. Four stand around whole words, at
+  Leviticus 25:10 and at Job 6:10, 7:5 and 41:26, and they keep their bold. Every program that keeps a closed list of
+  templates learned the new one before the run, in commit 34277ffc6.
+- **Left out:** the other four letters, which stand in quotations from *Meʾorot Natan*, at Genesis 4:23 and 13:16 and
+  Deuteronomy 23:2. Ben decided that their bold goes instead, with edits to those quotations that another session
+  prepared.
+- **Authorization:** Ben asked for the template on 2026-12-30: “please introduce a new template, called (in Hebrew)
+  something like "letter-attention" or "letter-emphasis" and implement it on wikisource as bold (for no change in
+  appearance there)”. He then had its name and page, the line of the introduction, the edits and the edit summaries
+  before him on the decision page of the entry above, as decision 96-8, and answered “96-8A”. Of the quotations from
+  *Meʾorot Natan* he wrote “actually I think we should remove the bold in the quotations from Meʾorot Natan because the
+  other changes I have there make it not needed”. A Claude Code session wrote the edit files and ran them that morning.
+  Nobody has asked Avi Kadish about the template.
+- **Safety rule:** as in the entry above. The rendered pages showed the seven letters in bold, as before.
+- **The chapters' mirror, the introduction's mirror and its English edition:** as in the entry above.
+- **One-shot:** confirmed 2026-12-30, after the saves, as in the entry above.
+- **Edit level:** as in the entry above.
+- **Runs:** the saves were from 10:04 AM to 10:06 AM New York time. The edit files are in `in/mam-ws-bot-edits/`:
+  `template-attention-letter-page.json`, `intro-appendices-attention-letter-template.json`, and
+  `doc-notes-attention-letter-template.json` with its `.chapters.json` selector. The run artifacts are in the clone
+  `GitRepos/MAM-basics`. Under `.novc/mam-ws-bot-pages-runs/`, the saving run is `20261230-100449-979616-0500` and the
+  dry run `20261230-100353-021488-0500`. Under `.novc/mam-ws-bot-intro-runs/`, they are `20261230-100504-259177-0500`
+  and `20261230-100356-241298-0500`. Under `.novc/mam-ws-bot-real-runs/`, they are `20261230-100530-578587-0500` and
+  `20261230-100400-355215-0500`.
+
+| Page | Revision | Where | What it has now |
+|---|---|---|---|
+| `תבנית:מ:אות לתשומת לב` | [created, 3111649](https://he.wikisource.org/w/index.php?title=%D7%AA%D7%91%D7%A0%D7%99%D7%AA%3A%D7%9E%3A%D7%90%D7%95%D7%AA%20%D7%9C%D7%AA%D7%A9%D7%95%D7%9E%D7%AA%20%D7%9C%D7%91&diff=3111649&oldid=prev) | the page of the template | it shows its one parameter in bold |
+| Appendices of the introduction | [3111642 → 3111650](https://he.wikisource.org/w/index.php?title=%D7%95%D7%99%D7%A7%D7%99%D7%98%D7%A7%D7%A1%D7%98%3A%D7%9E%D7%91%D7%95%D7%90%20%D7%9C%D7%9E%D7%A7%D7%A8%D7%90%20%D7%A2%D7%9C%20%D7%A4%D7%99%20%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94%2F%D7%A0%D7%A1%D7%A4%D7%97%D7%99%D7%9D&diff=3111650&oldid=3111642) | the list of technical templates | four more templates, not three, and a line for the new one |
+| Hosea 6 | [2988090 → 3111651](https://he.wikisource.org/w/index.php?title=%D7%94%D7%95%D7%A9%D7%A2%20%D7%95%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111651&oldid=2988090) | 6:11, the doc-part on the Aleppo Codex | `{{מ:אות לתשומת לב\|כְּ}}שׁוּבִ֖י` |
+| Esther 8 | [3008239 → 3111652](https://he.wikisource.org/w/index.php?title=%D7%90%D7%A1%D7%AA%D7%A8%20%D7%97%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111652&oldid=3008239) | 8:11, the doc-part on the Ashkenazic scrolls | `{{מ:אות לתשומת לב\|ב}}פניהם` once, `{{מ:אות לתשומת לב\|ו}}להרג` twice, `{{מ:אות לתשומת לב\|ל}}פניהם` twice |
+| Esther 9 | [3111531 → 3111653](https://he.wikisource.org/w/index.php?title=%D7%90%D7%A1%D7%AA%D7%A8%20%D7%98%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111653&oldid=3111531) | 9:2, the doc-part on the Venice printing | `{{מ:אות לתשומת לב\|בִּ}}פְנֵיהֶ֔ם` |
+
 ## How to look up the original code
 
 All old versions live in the predecessor repo, `bdenckla/trope`. No forest keeps a clone of it

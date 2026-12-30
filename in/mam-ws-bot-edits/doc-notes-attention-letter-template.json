@@ -1,0 +1,46 @@
+{
+  "summary": "Put each letter that the doc-note draws attention to into the new template מ:אות לתשומת לב, which says what the bold is for and is shown in bold too",
+  "edit-kind": "explicit-replacement",
+  "edits": {
+    "Hosea": [
+      {
+        "ch": "ו",
+        "old": "א?={{מודגש|כְּ}}שׁוּבִ֖י (אות כ\"ף",
+        "new": "א?={{מ:אות לתשומת לב|כְּ}}שׁוּבִ֖י (אות כ\"ף",
+        "comment": "Hosea 6:11, the note's doc-part on the Aleppo Codex: each letter that it draws attention to goes into the template"
+      }
+    ],
+    "Esther": [
+      {
+        "ch": "ח",
+        "old": "ו\"{{מודגש|ב}}פניהם\" (ט,ב)",
+        "new": "ו\"{{מ:אות לתשומת לב|ב}}פניהם\" (ט,ב)",
+        "comment": "Esther 8:11, the note's doc-part on the scrolls of Ashkenaz: each letter that it draws attention to goes into the template"
+      },
+      {
+        "ch": "ח",
+        "old": "יש לכתוב \"{{מודגש|ו}}להרג\" (עם",
+        "new": "יש לכתוב \"{{מ:אות לתשומת לב|ו}}להרג\" (עם",
+        "comment": "Esther 8:11, the note's doc-part on the scrolls of Ashkenaz: each letter that it draws attention to goes into the template"
+      },
+      {
+        "ch": "ח",
+        "old": "ו\"{{מודגש|ל}}פניהם\" (בלמ\"ד)",
+        "new": "ו\"{{מ:אות לתשומת לב|ל}}פניהם\" (בלמ\"ד)",
+        "comment": "Esther 8:11, the note's doc-part on the scrolls of Ashkenaz: each letter that it draws attention to goes into the template"
+      },
+      {
+        "ch": "ח",
+        "old": "הייתה \"{{מודגש|ו}}להרג\", \"{{מודגש|ל}}פניהם\" בהתאם",
+        "new": "הייתה \"{{מ:אות לתשומת לב|ו}}להרג\", \"{{מ:אות לתשומת לב|ל}}פניהם\" בהתאם",
+        "comment": "Esther 8:11, the note's doc-part on the scrolls of Ashkenaz: each letter that it draws attention to goes into the template"
+      },
+      {
+        "ch": "ט",
+        "old": "ונציה={{מודגש|בִּ}}פְנֵיהֶ֔ם (אות בי\"ת",
+        "new": "ונציה={{מ:אות לתשומת לב|בִּ}}פְנֵיהֶ֔ם (אות בי\"ת",
+        "comment": "Esther 9:2, the note's doc-part on the Venice Miqraʾot Gedolot: each letter that it draws attention to goes into the template"
+      }
+    ]
+  }
+}
