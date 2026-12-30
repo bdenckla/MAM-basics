@@ -289,6 +289,8 @@ _PASEQ = "מ:פסק"
 _FONT_COLOR = "צבע גופן"
 # The sigil of a quotation in a note, {{מ:כינוי בציטוט|<sigil>}}, is copied unchanged too.
 _QUOTED_SIGIL = "מ:כינוי בציטוט"
+# So is a letter that a note draws attention to, {{מ:אות לתשומת לב|<letter>}}.
+_ATTENTION_LETTER = "מ:אות לתשומת לב"
 _LETTER_TEMPLATES = ("מ:אות-ג", "מ:אות-ק", "מ:אות תלויה")
 _PARASHAH_LAYOUT = (
     "מ:אין פרשה בתחילת פרק",
@@ -322,6 +324,7 @@ _SOURCE_COPIES = (
     "מ:קישור פנימי בהערה",
     _FONT_COLOR,
     _QUOTED_SIGIL,
+    _ATTENTION_LETTER,
     "ש",
     _LEGARMEH,
 )
@@ -372,6 +375,7 @@ _SOURCE_REQUIRED_PARAMS = {
             "מ:רווח בתרי עשר בפסוק הראשון",
             "מ:רווח לספר בתהלים בפסוק הראשון",
             _QUOTED_SIGIL,
+            _ATTENTION_LETTER,
         ),
         ("1",),
     ),

@@ -46,6 +46,7 @@ SETTLED_KEYS = {
     "מודגש": ("1",),
     "צבע גופן": (),  # a note's colored text; parameter 1 names the color
     "מ:כינוי בציטוט": (),  # the sigil of a quotation in a note
+    "מ:אות לתשומת לב": (),  # a letter that a note draws attention to
     "מ:מקף אפור": (),
     "מ:פסק": (),
     "מ:לגרמיה-2": (),

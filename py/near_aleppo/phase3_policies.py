@@ -533,6 +533,8 @@ _BOLD = "מודגש"
 _FONT_COLOR = template_names.FONT_COLOR
 # A template in note bodies that _clauses reads as its parameter 1, the sigil of a quotation.
 _QUOTED_SIGIL = template_names.QUOTED_SIGIL
+# The same for a letter that a note draws attention to.
+_ATTENTION_LETTER = template_names.ATTENTION_LETTER
 
 # Where a stretch of text sits. A policy changes its targets in both kinds of
 # parameter and counts them apart; a target in a special-letter word raises.
@@ -2471,9 +2473,9 @@ def _clauses(body, verse):
     A _LEGARMEH template is read as HEBREW PUNCTUATION PASEQ, the character phase 2
     writes for it in the body text, and a phase-2 paseq as that character followed
     by its space. A link is read as its display text, bold and colored text as their
-    text, the sigil of a quotation as its letters, and a special-letter word as its
-    ordinary spelling. Any other template raises: no policy that reads note bodies has
-    been told how to read it.
+    text, the sigil of a quotation as its letters, a letter that the note draws
+    attention to as the letter, and a special-letter word as its ordinary spelling. Any
+    other template raises: no policy that reads note bodies has been told how to read it.
     """
     clauses = [""]
     for item in body if isinstance(body, list) else [body]:
@@ -2489,7 +2491,7 @@ def _clauses(body, verse):
             clauses[-1] += params["2"]
         elif item["tmpl_name"] == _INTERNAL_LINK:
             clauses[-1] += params["2"]
-        elif item["tmpl_name"] in (_BOLD, _QUOTED_SIGIL):
+        elif item["tmpl_name"] in (_BOLD, _QUOTED_SIGIL, _ATTENTION_LETTER):
             clauses[-1] += params["1"]
         elif item["tmpl_name"] == _FONT_COLOR:
             clauses[-1] += params["2"]

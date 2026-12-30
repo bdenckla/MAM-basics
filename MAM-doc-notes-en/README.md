@@ -82,6 +82,7 @@ These steps take you from there to an entry:
    | `מ:לגרמיה-2` | a thin space and a paseq |
    | `מ:פסק` | a no-break space, a double vertical line and a space |
    | `מ:אות-ג`, `מ:אות-ק` | `{big:…}`, `{small:…}`, with its first parameter |
+   | `מ:אות לתשומת לב` | `{attention:…}`, with its first parameter |
    | `צבע גופן` | `{gray:…}`, with its second parameter. The first is the color, always gray |
    | `מודגש` | `'''…'''`, with its first parameter |
    | `מ:כינוי בציטוט` | `{…}`, with its first parameter. It is a siglum inside a quotation from a scholar’s book, the only siglum that the Hebrew marks |
@@ -109,7 +110,7 @@ Some doc-parts are not here. The edition makes them itself, from trivial ketiv/q
 | a bare pointed word, or several | a quotation from the Bible or a manuscript | |
 | `{q:…}` | a quotation that has something else in it, such as a plus sign or brackets | |
 | `{{rtl\|{א}({h:ע,ק})}}` | one item that has sigla and other Hebrew in it, with only punctuation between them, so that it reads from right to left as one piece | |
-| `{big:X}`, `{small:X}`, `{gray:X}` | letters set apart within a word, as large, small or gray | |
+| `{big:X}`, `{small:X}`, `{gray:X}`, `{attention:X}` | letters set apart within a word, as large, small or gray, or as a letter that the doc-note draws attention to, which our editions show in a color of its own | |
 | `''…''`, `'''…'''` | italics, as for a book's title, and bold | |
 | `[label](https://…)` | a link | |
 | the printed tradition | the English of דפוסים, in plain words, with a small or a capital T | what it means, in `phrases.json` |

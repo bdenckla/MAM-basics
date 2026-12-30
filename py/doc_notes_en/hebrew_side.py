@@ -74,7 +74,7 @@ _POINTED_PROSE = frozenset(
 # Words with a point in each and nothing between them but spaces and a paseq, any of whose
 # letters may be in a construct that sets them apart.
 _LETTER_OR_MARK = (
-    f"(?:{{(?:big|small|gray):[^{{}}]+}}"
+    f"(?:{{(?:big|small|gray|attention):[^{{}}]+}}"
     f"|[א-ת{_POINTS}\N{HEBREW PUNCTUATION MAQAF}\N{COMBINING GRAPHEME JOINER}])"
 )
 _CHUNK_RE = re.compile(f"{_LETTER_OR_MARK}+\N{HEBREW PUNCTUATION SOF PASUQ}?")

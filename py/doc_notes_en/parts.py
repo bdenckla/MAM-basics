@@ -26,6 +26,7 @@ _SPACES = {
 _MARKUP = {
     "mam-letter-large": "{{big:{}}}",
     "mam-letter-small": "{{small:{}}}",
+    "mam-letter-attention": "{{attention:{}}}",
     "mam-font-color-gray": "{{gray:{}}}",
     "mam-bold": "'''{}'''",
     "mam-quoted-sigil": "{{{}}}",

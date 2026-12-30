@@ -52,6 +52,8 @@ _ARGUMENT_WITH_TEXT = {
     tmpln.FONT_COLOR: 2,
     # A sigil in a quotation.
     tmpln.QUOTED_SIGIL: 1,
+    # A letter that a note draws attention to.
+    tmpln.ATTENTION_LETTER: 1,
     # A link, whose text is its second argument.
     "מ:קישור בהערה": 2,
     "מ:קישור פנימי בהערה": 2,

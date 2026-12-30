@@ -54,6 +54,7 @@ PARSER_STAGE_TEMPLATE_ARG_COUNTS = {
     "ירח בן יומו-2": frozenset({1}),
     "כו״ק": frozenset({2, 3, 4}),
     "כתיב ולא קרי": frozenset({2, 3}),
+    "מ:אות לתשומת לב": frozenset({1}),
     "מ:אות מנוקדת": frozenset({1}),
     "מ:אות תלויה": frozenset({1}),
     "מ:אות-ג": frozenset({1}),

@@ -216,6 +216,7 @@ def _note_node_to_text(node, quoted_sigla=None):
         "מ:אות-ק",
         "מ:אות תלויה",
         template_names.SLH_WORD,
+        template_names.ATTENTION_LETTER,
     }:
         return _note_node_to_text(wtp.template_param_val(node, "1"), quoted_sigla)
     if name in {"מ:קישור בהערה", "מ:קישור פנימי בהערה"}:

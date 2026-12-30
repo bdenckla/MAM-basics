@@ -154,6 +154,7 @@ table.summary tr.total-row { font-weight: 600; cursor: default; }
 .letter-small { font-size: 75%; }
 .letter-hung { vertical-align: super; font-size: 85%; }
 .quoted-sigil { font-family: "Courier New", monospace; }
+.letter-attention { color: light-dark(#b117b1, #ef79ef); }
 @media (max-width: 700px) {
   .change-display { flex-direction: column; align-items: flex-start; }
 }

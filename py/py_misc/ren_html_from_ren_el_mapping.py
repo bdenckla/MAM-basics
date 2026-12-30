@@ -49,6 +49,8 @@ _HT_SPANS_FOR_MAM_WITH_DOC = [
     #
     # The sigil of a quotation in a doc-note: template_names.QUOTED_SIGIL.
     "mam-quoted-sigil",
+    # A letter that a doc-note draws attention to: template_names.ATTENTION_LETTER.
+    "mam-letter-attention",
 ]
 _HT_BRS_FOR_MAM_WITH_DOC = [
     "mam-br-before-good-ending",

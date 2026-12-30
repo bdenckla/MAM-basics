@@ -27,6 +27,7 @@ _NO_SCRIPTURE_PARAMS = (
     | mam_projection._SPACE_IF_NONFINAL
     | {
         "כתיב ולא קרי",
+        "מ:אות לתשומת לב",
         "מ:כינוי בציטוט",
         "מ:לגרמיה-2",
         "מ:מקף אפור",

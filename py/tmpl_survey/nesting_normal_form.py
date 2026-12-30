@@ -53,6 +53,7 @@ _END_DOCNOTE = frozenset(
         "מודגש",
         "צבע גופן",
         "מ:כינוי בציטוט",
+        "מ:אות לתשומת לב",
     }
 )
 RANK_GROUPS_FOR_PLUS_C: tuple[frozenset[str], ...] = (

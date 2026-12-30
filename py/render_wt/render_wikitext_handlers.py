@@ -114,6 +114,10 @@ def _handle_quoted_sigil(hctx, tmpl):
     return _handle_note_text_yyy("mam-quoted-sigil", hctx, tmpl)
 
 
+def _handle_attention_letter(hctx, tmpl):
+    return _handle_note_text_yyy("mam-letter-attention", hctx, tmpl)
+
+
 def _handle_font_color(hctx, tmpl):
     """Show צבע גופן's parameter 2 in the closed CSS color its parameter 1 names."""
     assert wtp.template_len(tmpl) == 3
@@ -690,6 +694,7 @@ _HANDLER_SPECS_FOR_MISC = {
     str: {_MASK_ECL: _handle_wikitext_str, _MASK_P: _handle_wikitext_str_in_doc_part},
     "מודגש": {_MASK_P: _handle_bold},
     tmpln.QUOTED_SIGIL: {_MASK_P: _handle_quoted_sigil},
+    tmpln.ATTENTION_LETTER: {_MASK_P: _handle_attention_letter},
     tmpln.FONT_COLOR: {_MASK_P: _handle_font_color},
     "מ:קישור בהערה": {_MASK_P: _handle_anchor_with_href_external},
     "מ:קישור פנימי בהערה": {_MASK_P: _handle_anchor_with_href_internal},

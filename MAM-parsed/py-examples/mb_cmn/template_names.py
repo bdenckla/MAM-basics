@@ -77,6 +77,11 @@ def font_color_css(params):
 # each of our editions in its own way (Ben's decisions 96-2 and 96-6, 2026-12-30).
 QUOTED_SIGIL = "מ:כינוי בציטוט"
 
+# A letter that one of MAM's documentation notes draws attention to: {{מ:אות לתשומת לב|ו}}.  Its name
+# says what the letter is there for and not how it looks: Hebrew Wikisource shows it in bold, and
+# each of our editions in its own way (Ben's decision 96-8, 2026-12-30).
+ATTENTION_LETTER = "מ:אות לתשומת לב"
+
 
 LATIN_SHORTS = {
     "כו״ק": "k1q1-kq",  # 1
@@ -173,6 +178,7 @@ CURRENT_PLUS_TMPL_NAMES = frozenset(
     {
         "כו״ק",
         "כתיב ולא קרי",
+        ATTENTION_LETTER,
         "מ:אות תלויה",
         "מ:אות-ג",
         SLH_WORD,
@@ -317,6 +323,7 @@ CURRENT_PLUS_PARAM_POLICY = {
     ),
     "מודגש": (frozenset({"1"}), frozenset({"1"})),
     QUOTED_SIGIL: (frozenset({"1"}), frozenset({"1"})),
+    ATTENTION_LETTER: (frozenset({"1"}), frozenset({"1"})),
     FONT_COLOR: (frozenset({"1", "2"}), frozenset({"1", "2"})),
     "נוסח": (frozenset({"1", "2"}), frozenset({"1", "2"})),
 }

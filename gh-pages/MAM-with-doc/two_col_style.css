@@ -39,6 +39,11 @@ span.mam-font-color-gray { color: gray; }
    that a browser slants runs into the one beside it. The font is named because "monospace" alone
    leaves Hebrew letters to a fallback font. */
 span.mam-quoted-sigil { font-family: "Courier New", monospace; }
+/* A letter that a note draws attention to: the template מ:אות לתשומת לב, which Hebrew
+   Wikisource shows in bold. Ben asked for a color in its place here (96-8, 2026-12-30), since
+   Taamey D has no bold face. It is the color that attention has on the pages of
+   MAM for Sefaria. */
+span.mam-letter-attention { color: light-dark(#b117b1, #ef79ef); }
 /* A sof pasuq that a FOI page adds for context: py/foi/foi_gray_marks.py. */
 span.foi-gray-sof-pasuq { color: gray; }
 span.mam-note-callout { color: light-dark(red, pink); }

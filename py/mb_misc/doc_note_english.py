@@ -20,8 +20,9 @@ THE TEXT.  An English text has these constructs, and raises on Hebrew outside th
   for a quotation that has something else in it, such as brackets;
 * ``{{rtl|{א}({h:ע,ק})}}`` is one item that has sigla and other Hebrew in it, with only punctuation
   between them.  It reads from right to left as one piece;
-* ``{big:X}``, ``{small:X}`` and ``{gray:X}`` set letters of a Hebrew word apart, within a bare word
-  or within ``{h:...}`` or ``{q:...}``;
+* ``{big:X}``, ``{small:X}``, ``{gray:X}`` and ``{attention:X}`` set letters of a Hebrew word apart,
+  within a bare word or within ``{h:...}`` or ``{q:...}``.  The last is for a letter that the note
+  draws attention to;
 * ``''...''`` is in italics, as the title of a book is, and ``'''...'''`` in bold;
 * ``[label](https://...)`` is a link.  The label may have terms and sigla in it, and the address has
   no parentheses;
@@ -110,13 +111,19 @@ _ANY_PRINTING = {"מ״ג": ("מקראות גדולות", "Mikra’ot Gedolot")}
 _TITLES_RE = re.compile("Mishneh Torah")
 # Letters that a word sets apart.  Inside this module a private-use character opens them, one for
 # each way, and another closes them, so that they do not divide the word.
-_WAYS = {"big": "\U0000e020", "small": "\U0000e021", "gray": "\U0000e022"}
+_WAYS = {
+    "big": "\U0000e020",
+    "small": "\U0000e021",
+    "gray": "\U0000e022",
+    "attention": "\U0000e024",
+}
 _CLOSER = "\U0000e023"
 # The classes that MAM-with-doc's stylesheet has for them.
 _CLASSES = {
     _WAYS["big"]: "mam-letter-large",
     _WAYS["small"]: "mam-letter-small",
     _WAYS["gray"]: "mam-font-color-gray",
+    _WAYS["attention"]: "mam-letter-attention",
 }
 _OPENERS = "".join(_WAYS.values())
 _SET_APART_RE = re.compile(rf"\{{({'|'.join(_WAYS)}):([^{{}}]+)\}}")

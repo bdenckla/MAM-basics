@@ -93,6 +93,7 @@ def join_arg1_strings(arg1, *, doc_part_break=""):
     if tmpl_name in {
         "מודגש",
         tmpln.QUOTED_SIGIL,
+        tmpln.ATTENTION_LETTER,
         "מ:אות-ג",
         "מ:אות-ק",
         "מ:אות תלויה",

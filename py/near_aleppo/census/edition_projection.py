@@ -73,6 +73,8 @@ _EDITION_KEYS = {
     "צבע גופן": (),
     # The sigil of a quotation in a note, which is note prose too.
     "מ:כינוי בציטוט": (),
+    # A letter that a note draws attention to, which is note prose too.
+    "מ:אות לתשומת לב": (),
     "ר0": (),
     "ר1": (),
     "ר2": (),
@@ -142,6 +144,7 @@ _EDITION_KEYSETS = {
     "מודגש": _keysets(("1",)),
     "צבע גופן": _keysets(("1", "2")),  # Isaiah 26:20's note, from 2026-12-14
     "מ:כינוי בציטוט": _keysets(("1",)),  # declared before its first use, 2026-12-30
+    "מ:אות לתשומת לב": _keysets(("1",)),  # declared before its first use, 2026-12-30
     "ר0": _keysets(()),
     "ר1": _keysets(()),
     "ר2": _keysets(()),
