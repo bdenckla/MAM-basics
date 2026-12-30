@@ -2361,8 +2361,7 @@ infrastructure has changed enough to make them misleading examples:
   every live page, downloaded again after the saves.
 - **No post-run download:** the runs had `--no-post-download`, since a refresh was not part of the task. So
   `in/mam-ws/` and what is made from it keep the slips until the next refresh.
-  `doc/PLAN-english-doc-notes.md`, “The next refresh from Hebrew Wikisource”, says what that refresh has to do
-  in the English.
+  `doc/waiting-on-wikisource-refresh.md` says what that refresh has to do in the English.
 - **Near-Aleppo:** `in/near-aleppo/doc-note-review.json` quotes a slip at 14 verses, for that refresh to carry
   along: Genesis 8:13 and 43:28, Exodus 21:11 and 34:7, Leviticus 26:35, Numbers 5:19, Deuteronomy 16:2, Joshua
   1:7 and 24:8, 1 Samuel 11:3 and 25:11, 2 Samuel 8:16 and 21:12, and Isaiah 27:5. The work on the near-Aleppo

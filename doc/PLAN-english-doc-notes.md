@@ -1,10 +1,11 @@
 # Plan: translate MAM's doc-notes into English
 
-State: live, with one doc-part left to translate, the first on Exodus 36:21. It waits for Avi to explain
-its siglum ט, which is question 1 of MAM-basics#424. “What is left”, below, says what to do with the answer,
-and the plan ends there. Written by Claude (Opus 5.6) and approved by Ben on 2026-12-22. Phases 1 and 2 were
-done on 2026-12-23, Phase 3 from that day to 2026-12-25, and Phase 4 on 2026-12-25. Every book has its page in
-MAM-with-engdoc, and the English is a data product, `MAM-doc-notes-en/`.
+State: executed 2026-12-30, the day on which Ben closed this plan, by decision 95-1, below. Nothing more goes into it.
+Every book has its page in MAM-with-engdoc, and the English is a data product, `MAM-doc-notes-en/`. One doc-part, the
+first on Exodus 36:21, has no English yet, because nobody has explained its siglum ט. Question 1 of MAM-basics#424
+asks Avi about it. “What was still open when the plan was closed”, below, says where that and four other things have
+gone. Written by Claude (Opus 5.6) and approved by Ben on 2026-12-22. Phases 1 and 2 were done on 2026-12-23, Phase 3
+from that day to 2026-12-25, and Phase 4 on 2026-12-25.
 
 Ben asked for this plan on 2026-12-22:
 
@@ -171,6 +172,22 @@ Two of the four are about the doc-notes:
 The same day a session put the words into 5,888 of the 7,145 entries that the data has. “Words for the notation”,
 in `MAM-doc-notes-en/README.md`, says what they are. Six sub-agents then proofread one example of each shape of
 wording against its Hebrew, and each finding was applied to all the entries that have the shape.
+
+## Decision of 2026-12-30
+
+On 2026-12-29 sessions put slips that they had found in MAM's Hebrew into this plan, for a later session to settle. A
+session's report told Ben so, and he answered that evening:
+
+> I'm not really comfortable to things being added to a plan that I'm not really aware is still ongoing. I.e. I have no reason to say "let's go back to the English translation plan and see what got added". Was this plan not already complete? I thought it was complete.
+
+The session then asked him whether to close the plan, on a page that is private to him,
+https://claude.ai/artifact/8ddjiXS1Eh4HAPFdxv7v1R. He answered soon after midnight, New York time, on 2026-12-30:
+
+> 95-1A
+
+| Number | Question | Answer | Choices not taken |
+|---|---|---|---|
+| 95-1 | Shall a session close the plan for translating the doc-notes? | **A.** Yes, now. The plan becomes a finished record, and what is still open in it goes elsewhere | B, only once the doc-part on Exodus 36:21 has its English |
 
 ## The work, measured
 
@@ -508,8 +525,8 @@ English later, from 2026-12-24 on. It is recorded below.
 | 3 | Deuteronomy, Joshua, Judges, 1 and 2 Samuel, 1 and 2 Kings | All finished, on 2026-12-23, but 2 Samuel and 2 Kings, which were finished on 2026-12-24 |
 | 2 | Leviticus, Numbers | Numbers is finished, on 2026-12-23. Leviticus was finished on 2026-12-24 |
 
-So 7,213 of the 7,214 doc-parts have English. The one that is left is at Exodus 36:21, and “What is left”,
-below, is about it.
+So 7,213 of the 7,214 doc-parts have English. The one that is left is at Exodus 36:21, and “What was still
+open when the plan was closed”, below, is about it.
 
 **The sigla that Avi explained.** On 2026-12-24 Avi answered the eleven questions of MAM-basics#416, and
 the twelve other doc-parts whose sigla nobody had explained then got their English:
@@ -686,24 +703,25 @@ One session began the phase, and a second one finished it from the first one's n
    `py/near_aleppo/doc_genesis_ketiv.py`, still said that nobody had decoded לו. It now says that לו is a
    slip for ל1.
 
-## What is left
+## What was still open when the plan was closed
 
-### The first doc-part on Exodus 36:21
+Five things were. Each has a place of its own, and none waits here:
 
-Nobody has explained its siglum ט, which it has twice. Question 1 of MAM-basics#424 asks Avi what it means.
-Until Avi answers, the data marks the doc-part as untranslated, and the edition shows its Hebrew. Whoever
-has the answer does this:
+1. **The first doc-part on Exodus 36:21** has no English, because nobody has explained its siglum ט. Question 1 of
+   MAM-basics#424 asks Avi what it means. `MAM-doc-notes-en/README.md`, “The doc-part on Exodus 36:21”, says what a
+   session does with the answer.
+2. **Two slips of the Hebrew,** at Genesis 49:30 and Ezekiel 40:24, are Ben's decision 92-5. “Slips of the Hebrew that
+   no issue has”, below, says what was found.
+3. **How Yeivin's sigla should look** in the doc-notes on Song of Songs 2:7 and 5:2 is Ben's decision 96-2. “Stray
+   apostrophes and wiki italics in MAM's Hebrew”, below, says what the question is.
+4. **The English of the doc-parts that have changed on Wikisource** since the last refresh is on
+   [waiting-on-wikisource-refresh.md](waiting-on-wikisource-refresh.md), the list that every refresh reads.
+5. **Codex's reviews** go on. `MAM-doc-notes-en/README.md`, “Codex's review”, says how Ben gets a prompt for one, and
+   its table takes each later review.
 
-1. Put the siglum into `py/mam_intro/sigla.py`, with both hovers, and into
-   [sigil-decoding.md](sigil-decoding.md), whose section “Sigla that are slips” ends by calling it
-   unexplained.
-2. Write the doc-part's English and put it into the data with `take`, as “How a book is worked” in
-   `MAM-doc-notes-en/README.md` says. The English takes the place of the mark. If the siglum is a slip, the
-   English has the right one in a `{{corrected|…}}`, as the slips of MAM-basics#416 did.
-3. Run the checks that “For the executor”, below, gives, and read the diff of Exodus's page. Exodus is then
-   off the list in `out/doc-notes-en-behind.json`.
-4. Push, and give Ben the prompt for Codex that “Codex's review”, below, describes.
-5. Record the end of the plan: `executed` and the date in its State line.
+The same README, “After a change to the English”, has the checks that a later change needs.
+
+## What was found after Phase 4
 
 ### What the doc-notes say about WLC
 
@@ -804,9 +822,6 @@ corrected the sentence on 2026-12-28: it now names WLC, up to version 4.12.
 
 ### Stray apostrophes and wiki italics in MAM's Hebrew
 
-One question is still open here, Ben's decision 96-2. It is on a page that is private to him,
-https://claude.ai/artifact/DGRqKj6yKmyJNxm9GQFJPo.
-
 **Decided and done on 2026-12-29:**
 
 1. **96-1 A: three wrong apostrophes.** Ben's bot typed the double mark at Genesis 43:12, `ונמסר עליו ג''`, as one
@@ -817,46 +832,12 @@ https://claude.ai/artifact/DGRqKj6yKmyJNxm9GQFJPo.
    Codex*. At 2:7 MAM has `וכן ל` and the book has `וכך ל` (p. 218). At 5:2 MAM has `מקומות` and `שהניקוד`, and the book
    has `דוגמות` and `הניקוד` (p. 65). They are items 52 to 54 of MAM-basics#430.
 
-**Open, 96-2: the sigla in the same two quotations.** The book has each siglum in a lighter type than the words beside
+**Decision 96-2: the sigla in the same two quotations.** The book has each siglum in a lighter type than the words beside
 it, in both passages. For that type MAM has the wiki's italics, as in `''ל''`: at every siglum at 5:2, but only at the
 first at 2:7. MAM-with-doc and the near-Aleppo edition show the apostrophes, since nothing in their programs reads wiki
-italics. The question is whether they should show every siglum in italics, every one plain, or each as MAM has it now.
-Our English has them plain. Ben answered on 2026-12-29:
-
-> Regarding 96-2, I'm not ready to decide. For example, why "At 2:7 the other sigla would stay plain, as in MAM"? Why do you recommend treating 5:2 differently than 2:7?
-
-The page had recommended copying MAM's difference, for no reason but that MAM has it. It now recommends italics at every
-siglum of both.
-
-Once Ben has decided, a session carries it out:
-
-1. The place for the change is `_html_for_doc_part` in `py/py_misc/mwd_utils.py`, before the geresh is put in. The data
-   keep the apostrophes, since a doc-part finds its English by its Hebrew. Only a pair of double apostrophes is italics.
-   The one at Genesis 43:12 has no partner, so it needs an exception until a refresh brings its correction.
-2. If every siglum is to be in italics, his bot also has to add them at 2:7, to `ש1ל12`, `לל12` and `לל13`. He approves
-   that edit with the decision.
-
-### The next refresh from Hebrew Wikisource
-
-The plan does not wait for this refresh. These doc-parts are known to have changed on Hebrew Wikisource since
-the last refresh, so the next one will leave them behind. The upkeep step of the `mam-wikisource-refresh`
-skill then revises their English:
-
-| Verses | What changed |
-|---|---|
-| Deuteronomy 14:21, 2 Kings 17:13, Lamentations 4:16, 2 Chronicles 35:9 | Ben's bot corrected a slip in each, and two in the one doc-part of 2 Kings 17:13. Where the English has a hover for a slip, the hover goes |
-| Genesis 40:1 and 46:19, Numbers 15:38 and 32:20, 2 Kings 20:11, Zephaniah 3:10, Daniel 3:24 | Ben's bot corrected a slip in each on 2026-12-27 (63-6), so their hovers go |
-| Genesis 43:28, Exodus 8:21, Leviticus 27:28 | Avi corrected the slips of MAM-basics#416, so their hovers go. At Leviticus 27:28 there are two such doc-parts, and both also name more manuscripts now |
-| Genesis 41:50, Exodus 20:3 and 21:35, Leviticus 16:21 | Avi edited them on 2026-12-25. The new Hebrew names the Heidenheim edition, the Letteris edition and `א-צילום`, which the shared tables have already |
-| The 64 verses in the tables of `py/ws/ws_bot_edit_history.md`, under “2026-12-28 — Slips in the doc-notes on the Torah and the Prophets” | Ben's bot corrected 66 slips of the Hebrew. That leaves the English word for word at all but two of the verses. At Genesis 41:33 the hover on the slip goes, and at 1 Kings 3:20 the quoted `{h:מערבי}` becomes `{h:מערבאי}`. The `why` goes at Exodus 34:7, Numbers 10:36, Deuteronomy 4:42 and Joshua 1:7, where the sigla now have their commas and gershayim. At Numbers 33:9 a siglum changes too, by Avi's edit for #423 |
-| Genesis 6:16 and 27:46, Leviticus 25:10, Deuteronomy 2:10, Joshua 21:22, 1 Samuel 14:49, 2 Samuel 7:22 | Avi corrected slips of MAM-basics#428 and #429 by hand on 2026-12-27, two of them at Joshua 21:22, and reworded some of these doc-parts. The `why` at Joshua 21:22 goes |
-| Leviticus 25:7 and 26:28; Numbers 7:60, 10:8 and 21:4; Deuteronomy 1:33, 2:20, 4:40, 9:3 and 28:49; Zechariah 4:11; Ecclesiastes 5:7; Daniel 4:23, 4:24 and 7:27; Nehemiah 13:13; 1 Chronicles 10:2 | Avi edited them by 2026-12-28 for MAM-basics#423, mostly their lists of sources. At Deuteronomy 9:3 the Hebrew no longer names דותן twice, so the hover on “WLC” goes |
-| Numbers 8:18 and 26:23, Ezekiel 40:26, Zechariah 12:11, Psalms 118:25, Daniel 3:25 | Ben's bot corrected a slip in each on 2026-12-29 (92-3). That leaves the English word for word |
-| Genesis 41:50, Exodus 21:35, Numbers 21:4 and Deuteronomy 2:10, which the rows above name too | The siglum א(ס) now stands inside the signs < and >, so the English says `{א(ס)} has …` there, and its `{{added\|{א(ס)}:}}` goes (90-5) |
-
-The near-Aleppo page on Genesis 43:28 has its own copy of that doc-note, and the mega stops there until the
-copy is brought up to date. That work is an item of
-[waiting-on-wikisource-refresh.md](waiting-on-wikisource-refresh.md), the list that every refresh reads.
+italics. Our English has the sigla plain. How they should look was still open when this plan was closed. A session was
+working that out with Ben, on a page that is private to him, https://claude.ai/artifact/DGRqKj6yKmyJNxm9GQFJPo. What
+comes of it is recorded with that work.
 
 ### Slips of the Hebrew that no issue has
 
@@ -877,8 +858,8 @@ have one:
    near-Aleppo has the yod too, because it follows this doc-part there, by a policy that
    `py/near_aleppo/phase3_policies.py` names.
 
-What to do about the two is Ben's decision 92-5, open since 2026-12-29, on a page that is private to him,
-https://claude.ai/artifact/VNb97PnJZxL1ZzuNE2NrU2.
+What to do about the two is Ben's decision 92-5. It was still open when this plan was closed, on a page that is private to
+him, https://claude.ai/artifact/VNb97PnJZxL1ZzuNE2NrU2. What comes of it is recorded with that work.
 
 The fourth doc-part on Song of Songs 5:2 has no such slip. It quotes Yeivin on a dot in the letter ו that stresses the
 letter's vocalic pronunciation, `מבטאה התנועי`, where the sense seems to need the consonantal one, `העיצורי`. But those
@@ -911,26 +892,13 @@ and claims nothing of its own about a manuscript.
 
 ## Codex's review
 
-Ben passes the English to Codex himself, as he did for the introduction. After a push that changes the
-English in substance, the session's final message gives him a prompt that he can paste. No session waits for
-the review. The prompt says:
+Ben passes the English to Codex himself, as he did for the introduction. `MAM-doc-notes-en/README.md`, “Codex's review”,
+says how he gets a prompt for a review, and what the prompt says. Until 2026-12-25 a session gave him only a line that
+began `Ready for Codex review:`. The last such lines said what was new but not what to do, and they offered all of
+Exodus, most of which Codex had read already.
 
-- what to do: compare each entry's English with the Hebrew beside it, and report findings without changing
-  anything;
-- the commit to review;
-- which entries are new to Codex, worked out against the commits that it has reviewed, and how many there
-  are, so that Codex can check its own list;
-- the verses of the entries that need the most care, where there are such entries, since the commits do not
-  mark them.
-
-Until 2026-12-25 a session gave Ben only a line that began `Ready for Codex review:`. The last such lines said
-what was new but not what to do, and they offered all of Exodus, most of which Codex had read already.
-
-Findings go to the session that has the batch, or to a fresh one, and a finding about a recurring pattern is
-applied everywhere with `fill`.
-
-Codex has reviewed the English eight times: three times on 2026-12-24, twice on 2026-12-26, twice on 2026-12-27 and
-once on 2026-12-29:
+Codex reviewed the English eight times before this plan was closed: three times on 2026-12-24, twice on 2026-12-26,
+twice on 2026-12-27 and once on 2026-12-29:
 
 | What Codex reviewed | At commit |
 |---|---|
@@ -1041,32 +1009,9 @@ Each session has a full clone, commits on `main` and pushes it normally. It inte
 4. Load the `hebrew-prose` skill with its `references/mam-basics.md`. For this translation, Ben's
    "word" for תיבה stands in place of the skill's rule to name the unit.
 
-**Checks.** Under [review-trial.md](review-trial.md), focused checks by day and the broad ones at
-night. From the clone's root:
-
-```powershell
-./.venv/Scripts/python.exe py/main_doc_notes_en.py check
-```
-
-```powershell
-./.venv/Scripts/python.exe py/main_mam_with_engdoc.py
-```
-
-```powershell
-./.venv/Scripts/python.exe py/main_test.py -q -k "doc_notes_en or transliterations or prose or mark_order or h_dot_below or tracked_filenames or product_scopes or mega_coverage or entry_point or site_links or site_index or mam_intro_edition"
-```
-
-Four more of the site's pages take the English of some doc-notes from the data, as
-[english-translation-decisions.md](english-translation-decisions.md), “The English of single doc-notes”, says. A
-change to one of those doc-notes also needs its page's generator. For the page on דחי with a stress helper that is
-`py/main_foi_features_of_interest.py --foi args-foi-dexi-stress-meteg`. For the other three it is `py/main_accgram.py`
-with `generate-html-telg-doc-notes`, `generate-html-ps17v14-mam-doc-notes` or `generate-html-almost-errors`. Last of
-all, `py/main_geresh_words.py` lists the words that have a geresh on the pages of the introduction and the doc-notes.
-
-A change to `render_book` or to the shared tables also needs `py/main_mam_with_doc.py`, the
-introduction's `py/main_authored.py gen-mam-intro` and the near-Aleppo edition run, with no change
-in their output that is not explained. Then Black on changed Python and `git diff --check`. The last
-commit of a push says what was skipped and why.
+**Checks.** Under [review-trial.md](review-trial.md), focused checks by day and the broad ones at night. The commands
+are in `MAM-doc-notes-en/README.md`, “After a change to the English”. Then Black on changed Python and
+`git diff --check`. The last commit of a push says what was skipped and why.
 
 **Expected to stay unchanged:** `gh-pages/MAM-with-doc/`, apart from that page on דחי, `MAM-parsed/`, every other
 product, and the introduction's pages, except where a new siglum gets its hover there.
