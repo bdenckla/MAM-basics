@@ -198,9 +198,9 @@
       "percentage": 100.0
     },
     "fully-regular.disjunctive-without-target-meteg": {
-      "numerator": 134,
+      "numerator": 135,
       "denominator": 3583,
-      "percentage": 3.739882779793469
+      "percentage": 3.7677923527770023
     },
     "fully-regular.conjunctive-with-target-meteg": {
       "numerator": 210,
@@ -208,34 +208,34 @@
       "percentage": 5.8610103265420035
     },
     "fully-regular.exceptions": {
-      "numerator": 344,
+      "numerator": 345,
       "denominator": 3583,
-      "percentage": 9.600893106335473
+      "percentage": 9.628802679319007
     },
     "fully-regular.disjunctive-without-target-meteg.other-meteg": {
       "numerator": 33,
-      "denominator": 134,
-      "percentage": 24.62686567164179
+      "denominator": 135,
+      "percentage": 24.444444444444443
     },
     "fully-regular.disjunctive-without-target-meteg.qadma-or-metigah": {
       "numerator": 6,
-      "denominator": 134,
-      "percentage": 4.477611940298507
+      "denominator": 135,
+      "percentage": 4.444444444444445
     },
     "fully-regular.disjunctive-without-target-meteg.merkha": {
       "numerator": 3,
-      "denominator": 134,
-      "percentage": 2.2388059701492535
+      "denominator": 135,
+      "percentage": 2.2222222222222223
     },
     "fully-regular.disjunctive-without-target-meteg.metigah": {
       "numerator": 6,
-      "denominator": 134,
-      "percentage": 4.477611940298507
+      "denominator": 135,
+      "percentage": 4.444444444444445
     },
     "fully-regular.disjunctive-without-target-meteg.merkha-with-azla-legarmeh": {
       "numerator": 2,
-      "denominator": 134,
-      "percentage": 1.492537313432836
+      "denominator": 135,
+      "percentage": 1.4814814814814814
     },
     "FR1.conjunctive-with-target-meteg": {
       "numerator": 80,
@@ -253,14 +253,14 @@
       "percentage": 5.081967213114754
     },
     "fully-regular.disjunctive-exception-rate": {
-      "numerator": 134,
+      "numerator": 135,
       "denominator": 2197,
-      "percentage": 6.099226217569413
+      "percentage": 6.144742831133364
     },
     "fully-regular.target-meteg-rate": {
-      "numerator": 2273,
+      "numerator": 2272,
       "denominator": 3583,
-      "percentage": 63.43845939157131
+      "percentage": 63.410549818587775
     },
     "AFR1.disjunctive-exception-rate": {
       "numerator": 20,

@@ -89,9 +89,10 @@ The counts retain the analysis's cantillation and qamats projection, with no
 extra filters invented to reproduce historical workbook figures.
 
 Ben approved correction of his added claims and their explanatory prose on
-2026-10-01, and the 11 fractions that the oleh veyored correction changed on
-2026-10-03. The prose pins in `py/yeivin_itm/claim_schema.py` fix the 20 reviewed
-fractions. `py/yeivin_itm/quoted_forms.py` lists the 13 forms that the two
+2026-10-01, the 11 fractions that the oleh veyored correction changed on
+2026-10-03, and on 2026-12-30 the nine that changed when MAM's text lost a gaʿya
+at Genesis 7:11. The prose pins in `py/yeivin_itm/claim_schema.py` fix the 20
+reviewed fractions. `py/yeivin_itm/quoted_forms.py` lists the 13 forms that the two
 survey-backed footnotes quote, each with the pattern and populations that the
 footnote's prose gives it, and the projection checks each against
 `out/accgram/meteg-before-stress.json`: one record at the verse has the form, with
