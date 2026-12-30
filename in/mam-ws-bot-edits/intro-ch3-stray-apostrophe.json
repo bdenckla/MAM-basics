@@ -1,0 +1,13 @@
+{
+  "summary": "Delete a stray apostrophe after \"ואתחנן\" in a footnote; see https://github.com/bdenckla/MAM-basics/issues/410",
+  "edit-kind": "explicit-replacement",
+  "pages": {
+    "ch3": [
+      {
+        "old": "\"ואתחנן\"', \"כי תבוא\"",
+        "new": "\"ואתחנן\", \"כי תבוא\"",
+        "comment": "line 1434 of revision 3111504: a footnote: the last row of “Typing slips” in issue 410 of MAM-basics"
+      }
+    ]
+  }
+}

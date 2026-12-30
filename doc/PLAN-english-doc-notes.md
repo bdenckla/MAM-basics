@@ -804,29 +804,37 @@ corrected the sentence on 2026-12-28: it now names WLC, up to version 4.12.
 
 ### Stray apostrophes and wiki italics in MAM's Hebrew
 
-Nothing is changed at these places yet. Each waits for Ben's answer to one of the decisions 96-1 to 96-3, which were open
-on 2026-12-29. The questions are on a page that is private to him, https://claude.ai/artifact/DGRqKj6yKmyJNxm9GQFJPo.
-Our English is right at each place:
+One question is still open here, Ben's decision 96-2. It is on a page that is private to him,
+https://claude.ai/artifact/DGRqKj6yKmyJNxm9GQFJPo.
 
-| Place | The Hebrew has | What Ben is asked | Decision |
-|---|---|---|---|
-| The doc-note on Jeremiah 31:34 | A stray apostrophe after the last of the pointed words that it quotes: `'" (ל"ב כ"ה)`. MAM-with-doc and the near-Aleppo edition show it as a geresh | May his bot delete it? | 96-1 |
-| Chapter 3 of the introduction, note 123 | A stray apostrophe: `"ואתחנן"'`. MAM-basics#410 has it already, as the last row of “Typing slips” | May his bot delete it? | 96-1 |
-| The doc-note on Genesis 43:12 | Two apostrophes for one double mark: `ונמסר עליו ג''`. The wiki takes them for the start of italics. [angle-brackets-in-doc-notes.md](angle-brackets-in-doc-notes.md), “The marks at single letters in the list”, has the evidence | May his bot type them as one double quote, or else delete one of them? | 96-1 |
-| The doc-notes on Song of Songs 2:7 and 5:2 | Yeivin's sigla in the wiki's italics, as in `''ל''`. MAM-with-doc and the near-Aleppo edition show the apostrophes, since nothing in their programs reads wiki italics | Should the two editions show italics, or plain letters? | 96-2 |
-| The same two doc-notes | Three words that are not those of Yeivin's *The Aleppo Codex*: `וכן ל` at 2:7, where the book has `וכך ל` (p. 218), and `מקומות` and `שהניקוד` at 5:2, where the book has `דוגמות` and `הניקוד` (p. 65) | May a comment on MAM-basics#430 tell Avi, as its items 52 to 54? | 96-3 |
+**Decided and done on 2026-12-29:**
 
-Once Ben has answered, a session carries the answers out:
+1. **96-1 A: three wrong apostrophes.** Ben's bot typed the double mark at Genesis 43:12, `ונמסר עליו ג''`, as one
+   double quote, and deleted a stray apostrophe at Jeremiah 31:34 and one in chapter 3 of the introduction.
+   `py/ws/ws_bot_edit_history.md` has them, under “2026-12-29 — Three wrong apostrophes”. The row on chapter 3 in
+   MAM-basics#410 says that the bot has made the change.
+2. **96-3 A: three words that are not Yeivin's.** The doc-notes on Song of Songs 2:7 and 5:2 quote Yeivin's *The Aleppo
+   Codex*. At 2:7 MAM has `וכן ל` and the book has `וכך ל` (p. 218). At 5:2 MAM has `מקומות` and `שהניקוד`, and the book
+   has `דוגמות` and `הניקוד` (p. 65). They are items 52 to 54 of MAM-basics#430.
 
-1. **96-1.** If his bot corrects chapter 3, the row in MAM-basics#410 has to say so. The verses that the bot corrects join
-   the table of “The next refresh from Hebrew Wikisource”, below. At Genesis 43:12, a double quote in the Hebrew means
-   `{h:ג}` in the English, where it has `{h:ג'}` now. [geresh-typed-as-apostrophe.md](geresh-typed-as-apostrophe.md)
-   names both verses, and needs a line on what was done.
-2. **96-2.** The place for the change is `_html_for_doc_part` in `py/py_misc/mwd_utils.py`, before the geresh is put in.
-   The data keep the apostrophes, since a doc-part finds its English by its Hebrew. Only a pair of double apostrophes is
-   italics. The one at Genesis 43:12 has no partner, so it needs an exception until a refresh brings its correction. In
-   Yeivin's book, the sigla are in a lighter type than the words beside them.
-3. **96-3.** The comment goes on MAM-basics#430, whose last item was no. 51 on 2026-12-29.
+**Open, 96-2: the sigla in the same two quotations.** The book has each siglum in a lighter type than the words beside
+it, in both passages. For that type MAM has the wiki's italics, as in `''ל''`: at every siglum at 5:2, but only at the
+first at 2:7. MAM-with-doc and the near-Aleppo edition show the apostrophes, since nothing in their programs reads wiki
+italics. The question is whether they should show every siglum in italics, every one plain, or each as MAM has it now.
+Our English has them plain. Ben answered on 2026-12-29:
+
+> Regarding 96-2, I'm not ready to decide. For example, why "At 2:7 the other sigla would stay plain, as in MAM"? Why do you recommend treating 5:2 differently than 2:7?
+
+The page had recommended copying MAM's difference, for no reason but that MAM has it. It now recommends italics at every
+siglum of both.
+
+Once Ben has decided, a session carries it out:
+
+1. The place for the change is `_html_for_doc_part` in `py/py_misc/mwd_utils.py`, before the geresh is put in. The data
+   keep the apostrophes, since a doc-part finds its English by its Hebrew. Only a pair of double apostrophes is italics.
+   The one at Genesis 43:12 has no partner, so it needs an exception until a refresh brings its correction.
+2. If every siglum is to be in italics, his bot also has to add them at 2:7, to `ש1ל12`, `לל12` and `לל13`. He approves
+   that edit with the decision.
 
 ### The next refresh from Hebrew Wikisource
 
@@ -845,6 +853,8 @@ skill then revises their English:
 | Leviticus 25:7 and 26:28; Numbers 7:60, 10:8 and 21:4; Deuteronomy 1:33, 2:20, 4:40, 9:3 and 28:49; Zechariah 4:11; Ecclesiastes 5:7; Daniel 4:23, 4:24 and 7:27; Nehemiah 13:13; 1 Chronicles 10:2 | Avi edited them by 2026-12-28 for MAM-basics#423, mostly their lists of sources. At Deuteronomy 9:3 the Hebrew no longer names דותן twice, so the hover on “WLC” goes |
 | Numbers 8:18 and 26:23, Ezekiel 40:26, Zechariah 12:11, Psalms 118:25, Daniel 3:25 | Ben's bot corrected a slip in each on 2026-12-29 (92-3). That leaves the English word for word |
 | Genesis 41:50, Exodus 21:35, Numbers 21:4 and Deuteronomy 2:10, which the rows above name too | The siglum א(ס) now stands inside the signs < and >, so the English says `{א(ס)} has …` there, and its `{{added\|{א(ס)}:}}` goes (90-5) |
+| Genesis 43:12 | Ben's bot typed the double mark after ג as one double quote on 2026-12-29 (96-1), so the English says `{h:ג}` there and no longer `{h:ג'}` |
+| Jeremiah 31:34 | Ben's bot deleted a stray apostrophe on 2026-12-29 (96-1). That leaves the English word for word. near-Aleppo's copy of this doc-note has to follow: [waiting-on-wikisource-refresh.md](waiting-on-wikisource-refresh.md) has the item |
 
 The near-Aleppo page on Genesis 43:28 has its own copy of that doc-note, and the mega stops there until the
 copy is brought up to date. That work is an item of

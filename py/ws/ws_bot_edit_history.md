@@ -2622,6 +2622,61 @@ infrastructure has changed enough to make them misleading examples:
 | Chapter 3 of the introduction | [3111258 → 3111504](https://he.wikisource.org/w/index.php?title=%D7%95%D7%99%D7%A7%D7%99%D7%98%D7%A7%D7%A1%D7%98%3A%D7%9E%D7%91%D7%95%D7%90%20%D7%9C%D7%9E%D7%A7%D7%A8%D7%90%20%D7%A2%D7%9C%20%D7%A4%D7%99%20%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94%2F%D7%A4%D7%A8%D7%A7%20%D7%92&diff=3111504&oldid=3111258) | a footnote that cites page 67 of Breuer | עמ’ 67 | עמ' 67 |
 | Chapter 3 of the introduction | [3111258 → 3111504](https://he.wikisource.org/w/index.php?title=%D7%95%D7%99%D7%A7%D7%99%D7%98%D7%A7%D7%A1%D7%98%3A%D7%9E%D7%91%D7%95%D7%90%20%D7%9C%D7%9E%D7%A7%D7%A8%D7%90%20%D7%A2%D7%9C%20%D7%A4%D7%99%20%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94%2F%D7%A4%D7%A8%D7%A7%20%D7%92&diff=3111504&oldid=3111258) | before the name of Israel Yeivin | פרופ’ ישראל | פרופ' ישראל |
 
+## 2026-12-29 — Three wrong apostrophes, at Genesis 43:12, at Jeremiah 31:34 and in chapter 3 of the introduction
+
+- **Purpose:** Correct two apostrophes that stood for one double mark, and two that stood for nothing. The table below
+  has them.
+- **Checked first:**
+  1. **Genesis 43:12.** The doc-note quotes *Meʾorot Natan*, Jacob Saphir's list of questions about the Aleppo Codex.
+     After the ג, which is a number there, the list's manuscript and Rafael Zer's edition of it both have a double mark
+     (`doc/angle-brackets-in-doc-notes.md`, “The marks at single letters in the list”). MAM had two apostrophes for
+     it, and the wiki takes those for the start of italics. So the page of Hebrew Wikisource that shows the doc-notes
+     had the end of the doc-note and the rest of the verse in italics. After the save it has neither in italics.
+  2. **Jeremiah 31:34, and chapter 3.** One apostrophe stood after the last of the pointed words that the doc-note
+     quotes, and the other after the name of the weekly portion ואתחנן, both before a closing quotation mark. Neither
+     abbreviates or quotes anything. A session had judged by eye every apostrophe of MAM's doc-notes and of its
+     introduction (`doc/geresh-typed-as-apostrophe.md`). The one in chapter 3 is the last row of “Typing slips” in
+     [MAM-basics issue 410](https://github.com/bdenckla/MAM-basics/issues/410).
+- **Authorization:** on 2026-12-29 Ben had the three places before him on a decision page,
+  https://claude.ai/artifact/DGRqKj6yKmyJNxm9GQFJPo, with the three edits and their edit summaries. Decision 96-1 asked
+  whether his bot may make them, and the page recommended it. He answered “96-1A”. By that answer the row in issue 410
+  now says that his bot has made the change. A Claude Code session wrote the edit files and ran them that evening.
+  Nobody has asked Avi Kadish about the corrections.
+- **Safety rule:** each `old` occurs exactly once in its live page. The two chapters and the introduction were
+  downloaded into a scratch copy of the repository just before the runs. Jeremiah 31 and the introduction equalled their
+  mirrors, and Genesis 43 was the bot's own revision of 2026-12-28. Each `--no-save` dry run listed exactly the one page
+  of its edit file. Every page equalled the live one with its correction applied, code point for code point, with one
+  changed line. So did every page of the saving runs, and every live page, downloaded again after the saves. No other
+  `main_ws_bot.py` process was running on the machine.
+- **The chapters' mirror:** their runs had `--no-post-download`, since a refresh was not part of the task. So
+  `in/mam-ws/` and what is made from it keep the two slips until the next refresh. `doc/PLAN-english-doc-notes.md`,
+  “The next refresh from Hebrew Wikisource”, says what the English then needs.
+- **The introduction's mirror:** its run refreshed it. All thirteen mirrored pages were rewritten, and only chapter 3
+  changed. The “Drift list” was empty.
+- **The English edition of the introduction:** the section of chapter 3 on the aliyah portions follows the new revision,
+  and its English stays, since it never had the mark.
+- **Near-Aleppo:** `py/near_aleppo/aleppo_availability.py` has the doc-note on Jeremiah 31:34 word for word, so the
+  near-Aleppo build stops at the next refresh until that copy is corrected too. `doc/waiting-on-wikisource-refresh.md`
+  has the item.
+- **Left as it is:** `doc/intro-doc-audit/`, a record pinned to its source commit, which quotes all three places as they
+  were.
+- **One-shot:** confirmed 2026-12-29, immediately after the saves: a `--no-save` re-run of each raised
+  "Expected 1 occurrence".
+- **Edit level:** Raw page text string replacement, chapter-targeted, and page-targeted for the introduction.
+- **Runs:** the saves were at 9:02 PM and 9:03 PM New York time. The edit files are in `in/mam-ws-bot-edits/`:
+  `note-genesis-43-12-double-mark.json` and `note-jeremiah-31-34-stray-apostrophe.json`, each with its `.chapters.json`
+  selector, and `intro-ch3-stray-apostrophe.json`. The run artifacts are in the clone `GitRepos/MAM-basics`. Under
+  `.novc/mam-ws-bot-real-runs/`, the saving runs are `20261229-210219-860185-0500` and `20261229-210236-684631-0500`,
+  and the dry runs `20261229-210101-893472-0500` and `20261229-210113-284617-0500`. Under
+  `.novc/mam-ws-bot-intro-runs/`, the saving run is `20261229-210300-561979-0500` and the dry run
+  `20261229-210125-382068-0500`. The one-shot re-runs raised before they wrote any.
+
+| Page | Revision | Where | It had | It has |
+|---|---|---|---|---|
+| Genesis 43 | [3111211 → 3111507](https://he.wikisource.org/w/index.php?title=%D7%91%D7%A8%D7%90%D7%A9%D7%99%D7%AA%20%D7%9E%D7%92%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111507&oldid=3111211) | 43:12, doc-part 1 | `ונמסר עליו ג''` | `ונמסר עליו ג"` |
+| Jeremiah 31 | [3092656 → 3111508](https://he.wikisource.org/w/index.php?title=%D7%99%D7%A8%D7%9E%D7%99%D7%94%D7%95%20%D7%9C%D7%90%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111508&oldid=3092656) | 31:34, the only doc-part | `'" (ל"ב כ"ה)` | `" (ל"ב כ"ה)` |
+| Chapter 3 of the introduction | [3111504 → 3111509](https://he.wikisource.org/w/index.php?title=%D7%95%D7%99%D7%A7%D7%99%D7%98%D7%A7%D7%A1%D7%98%3A%D7%9E%D7%91%D7%95%D7%90%20%D7%9C%D7%9E%D7%A7%D7%A8%D7%90%20%D7%A2%D7%9C%20%D7%A4%D7%99%20%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94%2F%D7%A4%D7%A8%D7%A7%20%D7%92&diff=3111509&oldid=3111504) | a footnote on the aliyah portions | `"ואתחנן"'` | `"ואתחנן"` |
+
 ## How to look up the original code
 
 All old versions live in the predecessor repo, `bdenckla/trope`. No forest keeps a clone of it

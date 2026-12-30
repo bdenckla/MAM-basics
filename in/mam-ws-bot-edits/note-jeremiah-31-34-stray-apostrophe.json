@@ -1,0 +1,14 @@
+{
+  "summary": "Jeremiah 31:34: delete a stray apostrophe at the end of the quotation in the doc-note",
+  "edit-kind": "explicit-replacement",
+  "edits": {
+    "Jeremiah": [
+      {
+        "ch": "לא",
+        "old": "'\" (ל\"ב כ\"ה)",
+        "new": "\" (ל\"ב כ\"ה)",
+        "comment": "Jeremiah 31:34: the doc-note's one doc-part"
+      }
+    ]
+  }
+}

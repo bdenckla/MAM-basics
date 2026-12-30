@@ -143,10 +143,10 @@ places in the manuscript. “The places”, below, has their numbers.
 The other three have no mark in the list, and MAM adds none: the ב of `ב מלות`, “2 words”, at Genesis 41:45 (no. 81),
 and the two of `א[חת]` and `וא[חת]`, “one”, which MAM completes at Numbers 10:35 (no. 255).
 
-At Genesis 43:12 the wiki takes the two apostrophes for the start of italics. On 2026-12-29 the page of Hebrew
-Wikisource that shows the doc-notes left them out, and had the last doc-part and the rest of the verse itself in
-italics. The page without the doc-notes has no italics there. Whether to correct the marks is Ben's decision 96-1, in
-[PLAN-english-doc-notes.md](PLAN-english-doc-notes.md), “Stray apostrophes and wiki italics in MAM's Hebrew”.
+At Genesis 43:12 the wiki took the two apostrophes for the start of italics. The page of Hebrew Wikisource that shows
+the doc-notes left them out, and had the last doc-part and the rest of the verse itself in italics. On 2026-12-29 Ben's
+bot typed them as one double quote, `ג"`, by his decision 96-1 (`py/ws/ws_bot_edit_history.md`, “2026-12-29 — Three
+wrong apostrophes”).
 
 **Where MAM types the double mark.** The manuscript has it above the last letter, and the edition has it after that
 letter. MAM types it before the last letter, and has that letter in bold, at Genesis 4:23 (`וה"א`), Genesis 13:16
@@ -220,9 +220,10 @@ or words, and two enclose a note in a margin. MAM's change log has “use ‹›
 1. **Zer's edition of the list:** R. I. Zer, “Meorot Nathan by Rabbi Yaʿaqov Sapir”, *Lĕšonénu* 50, nos. 3–4
    (1986), 151–213, in Hebrew. Pages 151–153, the rows of all 124 quotations, and all 543 entries for their
    single letters were consulted in page images from https://www.hebrewbooks.org/33644, which MAM's Introduction
-   links as a “second copy”. JSTOR has a much sharper scan, https://www.jstor.org/stable/24359260, and nos. 411,
-   415, 477 and 478 were checked again in it. MAM-private's `doc/reference-sources.md`, section 4, says where a
-   session opens that scan. The Internet Archive's page on the manuscript names the issue, and
+   links as a “second copy”. JSTOR has a much sharper scan, https://www.jstor.org/stable/24359260. All 543 entries
+   were gone through again in it, and it has the same 66 single letters with the same marks. MAM-private's
+   `doc/reference-sources.md`, section 4, says where a session opens that scan. The Internet Archive's page on the
+   manuscript names the issue, and
    [Hebrew Wiktionary's list of the journal's issues](https://he.wiktionary.org/wiki/%D7%AA%D7%91%D7%A0%D7%99%D7%AA:%D7%9C%D7%A9%D7%95%D7%A0%D7%A0%D7%95/%D7%A8%D7%A9%D7%99%D7%9E%D7%94_%D7%9E%D7%9C%D7%90%D7%94)
    dates it to Nisan–Tammuz 5746 and gives it pp. 137–260.
 2. **The manuscript of the list:** https://archive.org/details/meorot-natan-yaaqov-saphir-1855-images. Each of its
