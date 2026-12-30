@@ -703,8 +703,31 @@ what is new to Codex is each entry whose Hebrew or English has changed since the
 | 2026-12-27 | The 24 entries that changed after `80107e3d`. Also the 45 doc-parts that the plan's “What the doc-notes say about WLC” calls right, ten of them among the 24 | `e697be46` |
 | 2026-12-27 | The two entries that changed after `e697be46`. Also all 30 entries whose range ends at a named version of WLC, those two among them | `4150bb73` |
 | 2026-12-29 | The 5,888 entries, in all 24 files, that decisions 83-2 and 83-4 changed at `b8950ee6` | `c3fbed30` |
+| 2026-12-29 | The 255 entries, in all 24 files, that changed after `c3fbed30` | `a196dab6` |
 
-What came of these eight is in [`doc/PLAN-english-doc-notes.md`](../doc/PLAN-english-doc-notes.md), “Codex's
-review”. The eighth also has [a results page](https://claude.ai/artifact/D5kTHpQm1XgBv1Y5fXkKZr), private to Ben. It
-shows the 17 corrections that followed, and has the prompt for the next review, of the 255 entries that had changed
-by `0784b6289`. For a later review, add its row here, and say below the table what came of it.
+For a later review, add its row here, and say below what came of it.
+
+What came of the first eight is in [`doc/PLAN-english-doc-notes.md`](../doc/PLAN-english-doc-notes.md), “Codex's
+review”. The eighth also has [a results page](https://claude.ai/artifact/D5kTHpQm1XgBv1Y5fXkKZr), private to
+Ben, which shows the 17 corrections that followed.
+
+**The ninth review**, of 255 entries, had one finding, and the English there stays as it is. The fifth doc-part
+on Song of Songs 5:2 says that WLC “added a qubuts here without remarking on it, as it did [remark] below, in
+verse 11”. Codex would have it say that WLC added a qubuts in verse 11 as well, and remarked on that one. But
+WLC has no qubuts in verse 11 in any of its six versions from 4.12 to 4.22, and neither has UXLC. What WLC has
+there is a note: note 1 in 4.12 and 4.14, which says that WLC keeps the form that BHS has, and note U from 4.16
+on. The third doc-part on verse 11 says the same from the other side: WLC did not remark on it “above, in verse
+2”.
+
+A session checked the rest of that review on 2026-12-30. Codex had the right entries, each with all of its
+Hebrew and with its English before and after, but it went through all of them in under four minutes. So the
+session compared all 255 with their Hebrew itself, and three sub-agents compared 207 of them again. The
+sub-agents found these four to correct. Each had its fault before the changes that Codex reviewed:
+
+1. **Numbers 7:60,** the second doc-part. The English said that the atnaḥ is “not under the letter” yod “as
+   Dotan remarked”, which could mean that Dotan agrees. MAM rejects Dotan's remark that the atnaḥ is there.
+2. **Deuteronomy 25:19,** the fourth. The Hebrew has a wrong title for Breuer's article in *Megadim* 10, and
+   the English had followed it. It now has the right one, in a `{{corrected|…}}`.
+3. **Ecclesiastes 6:10,** the second. The English left a parenthesis open, as the Hebrew does. At the other 21
+   doc-parts where a round bracket of the Hebrew has no partner, the English has pairs.
+4. **Exodus 17:16,** the third. `חדא מלה` lacked its settled English.
