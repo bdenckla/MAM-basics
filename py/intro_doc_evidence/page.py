@@ -28,9 +28,7 @@ class Page:
     brief: str  # the answer in the index's table
     wrong: tuple  # above the forms and the passages
     answer: tuple
-    issues: (
-        tuple
-    ) = ()  # those that ask the question, not those that only name the verse
+    issues: tuple  # the numbers of those that ask the question, not of those that only name the verse
     forms: (
         tuple
     ) = ()  # (label, name in passages.json) of each atom in question, MAM's own first

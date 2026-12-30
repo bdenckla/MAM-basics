@@ -43,7 +43,10 @@ app lacks the tool, and then name the missing tool to Ben.
   instruction quoted, the rest marked as reconstruction, the checkout, the required commit and the
   integration owner. The new session owns its own commits and pushes, because this session stops
   hearing about its turns once it is detached. Put bulky evidence in a gitignored folder with a
-  `README.md` and give the folder's absolute path.
+  `README.md` and give the folder's absolute path. Do no research for the new session. Give it
+  Ben's words and say where existing material is, and let it find out the rest. A question of
+  Ben's about its subject is for it to answer. Ben, 2026-12-29, of a session that began such
+  research itself: “don't do that here.”
 - **Permission mode:** the new session starts at or below this session's mode, in the order plan,
   default, acceptEdits, auto, bypassPermissions. Pass `permission_mode: "plan"` for planning or
   research that Ben has not told it to execute. If this session is in plan mode and the new

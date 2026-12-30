@@ -41,6 +41,8 @@ answers, and the two sets of judgments agree on every one.
 
 **The false positive** is at Jeremiah 31:34, where MAM has an apostrophe that stands for nothing after the last of some
 pointed words. The rule has no exception for it, because MAM puts a geresh after a pointed letter in four other places.
+Ben's bot deleted that apostrophe on Wikisource on 2026-12-29, by his decision 96-1, so the next refresh takes the false
+positive away.
 
 ## Simpler rules do worse
 
@@ -90,7 +92,7 @@ footnote or a doc-part is judged as a whole.
 - **Two apostrophes in a row** stay as they are typed, since nearly all are the wiki's signs for italics and bold. One
   pair is neither: at Genesis 43:12, MAM has ג'' in an answer that it quotes from *Meʾorot Natan*, which has one double
   mark there ([angle-brackets-in-doc-notes.md](angle-brackets-in-doc-notes.md), “The marks at single letters in the
-  list”).
+  list”). Ben's bot typed it as one double quote on Wikisource on 2026-12-29, by the same decision 96-1.
 
 ## What the pages have now
 

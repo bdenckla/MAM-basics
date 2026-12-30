@@ -941,7 +941,8 @@ _STEPS = [
         main_authored.gen_intro_doc_evidence,
         "runs py/main_authored.py gen-intro-doc-evidence, which writes"
         " gh-pages/intro-doc-evidence/ from in/intro-doc-evidence/; must come after"
-        " mam-with-engdoc, mam-intro and near-aleppo-html, whose pages it links",
+        " mam-with-doc, mam-with-engdoc, mam-intro and near-aleppo-html, whose pages it"
+        " links",
     ),
     # Added 2026-10-28, when Taamey D's sources, build and pages moved here from hbofonts
     # (Phase 2 of MAM-private's doc/PLAN-evacuate-hbofonts-into-MAM-basics.md).  It reads

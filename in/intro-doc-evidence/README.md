@@ -25,7 +25,9 @@ pages. The pages do not link the audit's page, because Ben asked on 2026-10-31 t
   under `forms`, the atoms that a page sets one above the other; and under `pieces`, what a page quotes further down. All
   of it is frozen as it was on the day that `quoted_on` gives, since it is what the question is about. It was lifted by
   script from the site's English edition of the Introduction, from `MAM-doc-notes-en/` and from MAM's text, never
-  retyped.
+  retyped. The heading of a passage from a doc-note links MAM with doc, by Ben's decision of 2026-12-29 on every such
+  link. So the file has the doc-note's verse, under `doc_note`, and the generator finds the page that shows the
+  doc-note: long ones are on a second page. A passage from the Introduction has its `address` in the site's edition.
 - `printed-passages.json` has the Hebrew text and the English translation of each passage of a printed book, or of a
   margin, that an image shows, with the characters that each kind of passage may hold. The generator fails on any other
   character. In a text, `{^11}` is a raised number.

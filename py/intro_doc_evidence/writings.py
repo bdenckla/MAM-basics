@@ -102,6 +102,7 @@ PAGES = (
             "The doc-note would quote WLC and Koren without the maqaf, and give the maqaf to Dotan’s edition.",
         ),
         uxlc=("2026.10.19/2026.08.05-49",),
+        issues=(444,),
     ),
     Page(
         "psalm-18v2",
@@ -139,6 +140,7 @@ PAGES = (
             "Of the doc-note’s four manuscripts, only the Leningrad Codex was checked in a photograph, and Sassoon 1053 in"
             " Breuer’s list. Cairo 13 and Or. 9879 were not checked.",
         ),
+        issues=(445,),
     ),
     Page(
         "psalm-18v7",
@@ -189,6 +191,7 @@ PAGES = (
             " mean the printed volume, which was not at hand?",
         ),
         uxlc=("2026.10.19/2026.08.05-50",),
+        issues=(446,),
     ),
     Page(
         "psalm-27v13",
@@ -442,6 +445,7 @@ PAGES = (
             " doc-note at 5:7 does not. Should it?",
             _daniel,
         ),
+        issues=(447,),
     ),
     Page(
         "legarmeh-before-revia",

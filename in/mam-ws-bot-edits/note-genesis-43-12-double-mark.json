@@ -1,0 +1,14 @@
+{
+  "summary": "Genesis 43:12: in the quotation from Meʾorot Natan, type the mark after ג as one double mark, not as two apostrophes, which the wiki takes for the start of italics",
+  "edit-kind": "explicit-replacement",
+  "edits": {
+    "Genesis": [
+      {
+        "ch": "מג",
+        "old": "ונמסר עליו ג''>",
+        "new": "ונמסר עליו ג\">",
+        "comment": "Genesis 43:12: doc-part 1 of the doc-note"
+      }
+    ]
+  }
+}

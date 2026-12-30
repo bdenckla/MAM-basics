@@ -135,7 +135,8 @@ def check(folder, sheets):
             elif address.fragment:
                 if target not in others:
                     others[target] = set(_ids(target))
-                if unquote(address.fragment) not in others[target]:
+                # what follows :~: are words for the browser to go to
+                if unquote(address.fragment).split(":~:")[0] not in others[target]:
                     errors.append(f"{name}: a link to no place: {href}")
         shown |= {Path(src).name for src in page.images}
     there = {path.name for path in (Path(folder) / "img").iterdir()}
