@@ -342,7 +342,7 @@ _MAQAF_READINGS = {
         _MAQAF_UNDOUBTED,
     ),
     ('FC-Chronicles דה"א', "10", "2"): (
-        "א,ל,ש2?",
+        "א,ל",
         _MAQAF_ADDED_INSIDE_ATOM,
         _MAQAF_UNDOUBTED,
     ),
