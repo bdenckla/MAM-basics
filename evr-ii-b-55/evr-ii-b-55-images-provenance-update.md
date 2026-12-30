@@ -42,3 +42,24 @@ update." now reads "Five of them were renamed on 2026-09-28, and the post-stress
 provenance update records their current paths; the sixth,
 `st-petersburg-evr-ii-b-55-Ps60v10-HFRV33Y.png`, kept its name, which the finished base
 `doc/post-stress-meteg-image-provenance.md` records." (finding 4.9).
+
+## The "different zip" of the base, 2026-12-29
+
+Recorded by Claude on 2026-12-29, New York time. Ben had sent the link to Avi's pCloud directory
+that evening, and a Claude session listed the names, sizes and hashes of the directory's files,
+without downloading any. The listing corrects three passages of the base, which stays as it
+stands:
+
+1. "A different zip in that directory has the images absent from this zip" and "Avi used two zip
+   files to separate Prophets from Writings": the directory has the images in folders, one for the
+   Writings and one for the Prophets, and pCloud makes a zip of a folder when somebody downloads
+   it. This zip is the folder for the Writings: the folder's 530 files add up to 2,599,272,011
+   bytes, the figure that the base gives for the zip. None of the 24 zips that the directory does
+   hold is of this manuscript, by their names.
+2. "The other zip's filename and exact location have not been recorded": MAM-private's
+   `doc/reference-sources.md` now has the ids of the folders, and the link, which is private.
+3. "Ben reports that Avi's other zip has those images" and "Ben reports that Avi's other zip has
+   the images": the folder for the Prophets has images 005–495, and so does a third folder, which
+   has the whole manuscript in 1,021 images. In both, each of the 495 file ids in
+   [`evr-ii-b-55-nli-fl-ids.json`](evr-ii-b-55-nli-fl-ids.json) stands in the name of the image
+   with the same number.

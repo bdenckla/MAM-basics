@@ -26,7 +26,8 @@ Five contributors are named below, and each keeps its name throughout:
    volume 2's images and added the NLI session's findings to this directory.
 
 Throughout this README, **the download** means `public-archivedwl-808.zip` and its extracted
-directory. It does not include Avi's other zip.
+directory. It holds about half of the codex's images. Avi's pCloud directory, from which Ben
+downloaded it, holds them all.
 
 ## Data
 
@@ -34,16 +35,13 @@ directory. It does not include Avi's other zip.
   and grows page by page. The consumer guide below describes it.
 - [`evr-ii-b-55-nli-fl-ids.json`](evr-ii-b-55-nli-fl-ids.json) gives the NLI's file id of each of
   volume 2's images 1–495, most of which the download lacks. "Reaching images 005–495"
-  describes both Avi's other zip and the online fallback.
+  says where the images themselves are.
 - [`evr-ii-b-55-images-provenance.md`](evr-ii-b-55-images-provenance.md) records where the
   images read so far came from, and what the NLI's record and image service showed.
-- No image is tracked here. The images are the NLI's. The particular pCloud zip that Ben found
-  holds about half of the codex's images, and the provenance record describes it. Ben reports on
-  2026-09-28 that another zip in Avi's pCloud directory holds the rest. Avi used two zip files to
-  separate Prophets from Writings; this manuscript spans both divisions and fits that organization
-  awkwardly. The crops made while reading are scratch files and are not kept. Ben's own crops of
-  the last chanted words of six verses, taken from these images, are published with the post-silluq
-  case pages, and
+- No image is tracked here. The images are the NLI's. The provenance record describes the download,
+  and "Reaching images 005–495" says where the other images are. The crops made while reading are
+  scratch files and are not kept. Ben's own crops of the last chanted words of six verses, taken from
+  these images, are published with the post-silluq case pages, and
   [`../doc/meteg-after-silluq-snips/README.md`](../doc/meteg-after-silluq-snips/README.md)
   documents them.
 
@@ -345,9 +343,9 @@ verses from these images.
 4. **Crop at full resolution.** The images read so far are 6,048 to 6,384 pixels wide and 7,056 to
    7,824 pixels tall, and the Read tool shrinks a whole page to about 1,700 pixels wide. So crop
    each edge with Pillow into scratch files, a half or a third of a line at a time, and read the
-   crops. For images that the download lacks, locate the other zip in Avi's pCloud directory.
-   The NLI viewer remains a fallback and the source used for the two Prophets readings already
-   recorded here, as "Reaching images 005–495" describes.
+   crops. The images that the download lacks are in Avi's pCloud directory, where a session can
+   look at them in the browser. The NLI viewer remains a fallback and the source used for the two
+   Prophets readings already recorded here. "Reaching images 005–495" describes both.
 5. **Don't list the download's folder.** Take the images' exact names from the zip's central
    directory, which the provenance record describes. The download sits under OneDrive, where a
    listing or search can pull cloud-only files down to disk.
@@ -383,15 +381,22 @@ verses from these images.
 
 ## Reaching images 005–495
 
-The examined zip, `public-archivedwl-808.zip`, lacks volume 2's images 005–495. They presumably
-hold the Prophets and whatever of Chronicles comes before 2 Chronicles 11. Ben reports on
-2026-09-28 that a different zip in Avi's pCloud directory has the rest of the images; Ben does not
-intend to locate it now. Avi used two zip files because he wanted his folders to separate Prophets
-from Writings, and this manuscript lands awkwardly in that scheme because it spans both divisions.
-The other zip, rather than the NLI site, is the expected source when these images are next needed.
+The download lacks volume 2's images 005–495. They presumably hold the Prophets and whatever of
+Chronicles comes before 2 Chronicles 11.
+
+**Avi's pCloud directory has them all.** A Claude session listed the directory on 2026-12-29, when
+Ben had sent the link. It holds the images of this manuscript in three folders: one with the
+Writings, one with the Prophets, and one with the whole manuscript, volume 1's 32 images and
+volume 2's 989. In the last two, each of the 495 file ids in `evr-ii-b-55-nli-fl-ids.json` stands in
+the name of the image with the same number.
+
+The download is the folder with the Writings, and there is no other zip to look for: pCloud makes a
+zip of a folder when somebody downloads it. A session can look at an image there in the browser, much
+enlarged, without downloading anything. MAM-private's `doc/reference-sources.md` has the link, which
+is private, and the folders' ids, and says how to open an image.
 
 The NLI procedure below remains the historical record of how the NLI session found two Prophets
-passages and a fallback if the other zip is unavailable. Every estimate here is marked as one.
+passages and a fallback if Avi's directory is unavailable. Every estimate here is marked as one.
 
 ### How to view an image
 
@@ -500,12 +505,10 @@ image-list session matched the findings sub-agent's quoted words to MAM's atoms 
 
 ### Obtaining the other images
 
-No NLI download is needed to fill the gap in the download. Ben reports that the other zip in
-Avi's pCloud directory has the rest of the images, but its filename and location within that
-directory have not been recorded and the zip has not been examined. MAM-private's
-`doc/reference-sources.md` keeps what we know of the directory, its link included when we have it.
-There is no need to locate the zip until the images are wanted. The provenance record gives the
-measured facts about the download in detail.
+No NLI download is needed to fill the gap in the download, since Avi's pCloud directory has the other
+images, as "Reaching images 005–495" says. If a reader needs them as files, to crop them at full
+resolution, Ben can download the folder with the Prophets, as he did the one with the Writings. The
+provenance record gives the measured facts about the download in detail.
 
 For completeness, the NLI access facts found in 2026 remain:
 
@@ -519,7 +522,7 @@ For completeness, the NLI access facts found in 2026 remain:
   and the rights link in `info.json` point to the NLI's "copying prohibited" pages.
 
 The rights statements matter only if someone later chooses to obtain images from the NLI rather
-than locate Avi's other zip.
+than from Avi's pCloud directory.
 
 ### Segmentation of the verses the catalog lists before 2 Chronicles 11
 
