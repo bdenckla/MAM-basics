@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "inventory_sha256": "e6cf1dae19c0fbfb7b949883d4c5e7c200351f54af9c86623b04a09c9117c8a7",
+  "inventory_sha256": "9535b2199df73948638324ad415244ba710c8ff6b68d5dd0ad69b1207c33059d",
   "notes": [
     {
       "id": "A1-Genesis 1:1 note 1 נוסח",
@@ -41977,7 +41977,7 @@
           "סוג": "כתיב חסר יו\"ד בסיומת של קמץ ואחריו וי\"ו"
         }
       },
-      "near_target": "וְאֵ֣ילַמָּ֔יו",
+      "near_target": "וְאֵ֣ילַמָּ֔ו",
       "original_body": "(הערת קרי מפורשת); בכתר יש שני עיגולי מסורה על תיבה זו (וְאֵ֣֯ילַמָּ֔יו֯), מ\"ק-א=<ד' מל>. והשוו להלן פסוק כ\"ו.",
       "clauses": [
         "(הערת קרי מפורשת); בכתר יש שני עיגולי מסורה על תיבה זו (וְאֵ֣֯ילַמָּ֔יו֯), מ\"ק-א=<ד' מל>. והשוו להלן פסוק כ\"ו."
@@ -41994,11 +41994,11 @@
       },
       "candidate_clause": null,
       "proposal_reason": "No unique plain clause quoting the complete target; retain the source note.",
-      "evidence_sha256": "bafcc6953171c42daf430c98598c8d62e90855301fb0a9220aa491b31f551e26",
+      "evidence_sha256": "df78651bd4c6c28e3130d37cc1cd3e5672b4bf84d5cd5b30bd5e7b400fe416a4",
       "review": {
         "status": "reviewed",
         "presentation": "framed-mam",
-        "reason": "No unique plain clause quoting the complete target; retain the source note. Individual clause review confirms that explicit MAM context preserves the source's claims and qualifications without a new interpretation.",
+        "reason": "No unique plain clause quoting the complete target; retain the source note. The word that the note gives the codex in parentheses has a yod before its final vav by a slip, as the qere has; Ben's bot corrected the note on Hebrew Wikisource on 2026-12-30, and near-Aleppo has the word without that yod, as the codex has it on page 184 verso. Explicit MAM context preserves the rest of the note without a new interpretation.",
         "proposed_parts": {
           "near_clause": null,
           "mam_clauses": [
@@ -42011,7 +42011,7 @@
           {
             "index": 0,
             "disposition": "mam-context",
-            "reason": "Keep this source clause verbatim with its original MAM subject, explanations, alternatives and cross-references. No unique plain clause quoting the complete target; retain the source note. Individual clause review confirms that explicit MAM context preserves the source's claims and qualifications without a new interpretation."
+            "reason": "Keep this source clause verbatim with its original MAM subject, explanations, alternatives and cross-references. The word in its parentheses keeps the slip's yod until MAM's corrected note reaches MAM-parsed-plus."
           }
         ]
       }

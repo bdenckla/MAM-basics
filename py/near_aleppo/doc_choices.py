@@ -740,13 +740,6 @@ _CHOICES = (
     Choice(
         "2026-09-24",
         _EDITORIAL,
-        "The spelling at Ezekiel 40:24's second ketiv/qere site",
-        "Near-Aleppo has the spelling the note gives the codex, with a yod before the final vav, which is MAM's parameter `3`, the pointed qere.",
-        ("MAM's yod-less parameter `1`",),
-    ),
-    Choice(
-        "2026-09-24",
-        _EDITORIAL,
         "Zephaniah 2:9, where the note gives the codex no form",
         "Near-Aleppo has MAM's ketiv pointed by the transplant of the qere's pointing, the tie between two matchings broken toward the one that leaves no mark unplaced.",
         (
@@ -902,6 +895,13 @@ _CHOICES = (
             "The complete original note after MAM's labelled form, no clause recast",
             "A recast that leaves out the plus form too",
         ),
+    ),
+    Choice(
+        "2026-12-30",
+        _BEN,
+        "The spelling at Ezekiel 40:24's second ketiv/qere site",
+        "Near-Aleppo has MAM's pointed ketiv, parameter `1`, with no yod before the final vav, as the codex has the word on page 184 verso. Until 2026-12-30, MAM's note gave the codex's word with that yod by a slip, and near-Aleppo had the yod too.",
+        ("MAM's pointed qere, parameter `3`, which has the yod",),
     ),
 )
 

@@ -480,13 +480,9 @@ _SPELLING_NOTE_SITES = (
 def _ketiv_qere(numbers):
     form = "ketiv/qere apparatus: template replaced by the codex form its note quotes"
     ketiv = "ketiv/qere apparatus: template replaced by its pointed ketiv"
-    qere = (
-        "ketiv/qere apparatus: template replaced by its pointed qere, the spelling "
-        "its note's prose gives the codex"
-    )
     transplant = "ketiv/qere apparatus: template replaced by MAM's ketiv pointed by the transplant"
     kept = "ketiv/qere apparatus: template kept where the codex form is doubt-marked"
-    numbers.require_sites(_P3S, (form, ketiv, qere, transplant), _SPELLING_NOTE_SITES)
+    numbers.require_sites(_P3S, (form, ketiv, transplant), _SPELLING_NOTE_SITES)
     return [
         _heading(KETIV_QERE),
         mb_html.para(
@@ -512,10 +508,7 @@ def _ketiv_qere(numbers):
                 numbers.snap(_P3, ketiv),
                 " (",
                 _sites(numbers, _P3S, ketiv),
-                "); MAM's pointed qere, the spelling that the note's prose gives the "
-                "codex, at ",
-                _sites(numbers, _P3S, qere),
-                "; or MAM's ketiv, each of whose letters has the marks that the same "
+                "); or MAM's ketiv, each of whose letters has the marks that the same "
                 "letter has in the qere, at ",
                 numbers.snap(_P3, transplant),
                 " (",
