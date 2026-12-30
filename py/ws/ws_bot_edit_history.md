@@ -2777,6 +2777,55 @@ infrastructure has changed enough to make them misleading examples:
 | Psalms 80 | [3099195 → 3111536](https://he.wikisource.org/w/index.php?title=%D7%AA%D7%94%D7%9C%D7%99%D7%9D%20%D7%A4%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111536&oldid=3099195) | 80:16, doc-part 2 | `א,ל,ש1,ת=` | `א,ל,ש1,ק-מ=` |
 | Chapter 4 of the introduction | [3111259 → 3111537](https://he.wikisource.org/w/index.php?title=%D7%95%D7%99%D7%A7%D7%99%D7%98%D7%A7%D7%A1%D7%98%3A%D7%9E%D7%91%D7%95%D7%90%20%D7%9C%D7%9E%D7%A7%D7%A8%D7%90%20%D7%A2%D7%9C%20%D7%A4%D7%99%20%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94%2F%D7%A4%D7%A8%D7%A7%20%D7%93&diff=3111537&oldid=3111259) | the footnote on Baer's archive | `(כ"י מוסקבה 1550)` | `(כ"י מוסקבה 1500)` |
 
+## 2026-12-30 — Small slips in the doc-notes on Genesis 49:30, Numbers 31:16 and Ezekiel 40:24, one in each
+
+- **Purpose:** Correct three slips that came up while a session studied MAM's two sorts of quotation marks
+  (`doc/quotation-marks-in-doc-notes.md`). The table below has them.
+- **Checked first:**
+  1. **Genesis 49:30.** The second doc-part quotes the printed tradition and Koren, where the word אשר is joined by
+     maqaf. The quotation had a merkha there too, as MAM's own words have. Koren has only the maqaf, on page 78 of its
+     Torah. No other printed edition was looked at. The record named above argues that the merkha can hardly be right in
+     them either: the doc-part gives each word one mark, and none of the chanted words in MAM's prose verses has two
+     merkha accents.
+  2. **Numbers 31:16.** The double quotes around על were curly, and the wrong way round for Hebrew. MAM's double quotes
+     are the straight ones of the keyboard. This was item 19 of
+     [MAM-basics issue 433](https://github.com/bdenckla/MAM-basics/issues/433).
+  3. **Ezekiel 40:24.** The second doc-note gives the last ketiv/qere word as the Aleppo Codex has it, with two Masorah
+     circles. It had a yod before the last letter, as the qere has. A session looked at page 184 verso of the codex,
+     which has no yod there.
+- **Authorization:** on 2026-12-30 Ben had the three before him on a decision page,
+  https://claude.ai/artifact/VNb97PnJZxL1ZzuNE2NrU2, with the two doc-notes on Genesis and Ezekiel whole, in Hebrew and
+  in English. Decision 92-5 asked what should happen with the slips, and the page recommended that his bot correct all
+  three at once. He answered “92-5A”. The page did not have the edit summary, and nobody has asked Avi Kadish about the
+  corrections. A Claude Code session wrote the edit file and ran it that morning.
+- **Safety rule:** each `old` occurs exactly once in its live page. The three chapters were downloaded into a scratch
+  copy of the repository just before the run. Genesis 49 and Numbers 31 equalled the mirror, and Ezekiel 40 had only
+  the bot's own correction of 2026-12-29 besides. The `--no-save` dry run listed exactly the three pages of the
+  selector. Every page equalled the live one with its correction applied, code point for code point, with one changed
+  line. So did every page of the saving run, and every live page, downloaded again after the saves. Only this session
+  had the turn to save to Wikisource at that time.
+- **The chapters' mirror:** the run had `--no-post-download`, since a refresh was not part of the task. So `in/mam-ws/`
+  and what is made from it keep the three slips until the next refresh. `doc/waiting-on-wikisource-refresh.md` says what
+  the English and near-Aleppo's reviews then need.
+- **Near-Aleppo:** its text of Ezekiel 40:24 followed the doc-note, so it had the yod too. By the same decision it lost
+  the yod on 2026-12-30, without waiting for the refresh, in the commit “near-Aleppo: the last ketiv/qere word of
+  Ezekiel 40:24 loses a yod that a slip gave it”.
+- **Left as it is:** `doc/intro-doc-audit/`, a record pinned to its source commit, which quotes these doc-parts as they
+  were.
+- **One-shot:** confirmed 2026-12-30, immediately after the saves: a `--no-save` re-run raised "Expected 1 occurrence".
+- **Edit level:** Raw page text string replacement, chapter-targeted.
+- **Runs:** the saves were at 9:33 AM New York time. The edit file is
+  `in/mam-ws-bot-edits/doc-note-slips-genesis-49-numbers-31-ezekiel-40.json`, with its `.chapters.json` selector. The
+  run artifacts are in the clone `GitRepos2/MAM-basics`, under `.novc/mam-ws-bot-real-runs/`: the saving run is
+  `20261230-093315-070941-0500` and the dry run `20261230-093255-400538-0500`. The one-shot re-run raised before it
+  wrote any.
+
+| Page | Revision | Where | It had | It has |
+|---|---|---|---|---|
+| Genesis 49 | [3007972 → 3111638](https://he.wikisource.org/w/index.php?title=%D7%91%D7%A8%D7%90%D7%A9%D7%99%D7%AA%20%D7%9E%D7%98%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111638&oldid=3007972) | 49:30, doc-part 2 | `דפוסים וקורן=<אֲשֶׁ֥ר־` | `דפוסים וקורן=<אֲשֶׁר־` |
+| Numbers 31 | [2987734 → 3111639](https://he.wikisource.org/w/index.php?title=%D7%91%D7%9E%D7%93%D7%91%D7%A8%20%D7%9C%D7%90%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111639&oldid=2987734) | 31:16, doc-part 2 | `“על”` | `"על"` |
+| Ezekiel 40 | [3111500 → 3111640](https://he.wikisource.org/w/index.php?title=%D7%99%D7%97%D7%96%D7%A7%D7%90%D7%9C%20%D7%9E%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111640&oldid=3111500) | 40:24, doc-note 2 | `(וְאֵ֣֯ילַמָּ֔יו֯)` | `(וְאֵ֣֯ילַמָּ֔ו֯)` |
+
 ## How to look up the original code
 
 All old versions live in the predecessor repo, `bdenckla/trope`. No forest keeps a clone of it

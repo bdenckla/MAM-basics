@@ -199,6 +199,33 @@ does not read this list.
 - **Approval:** none is needed. Ben approved the edit on 2026-12-30, in decision 99-2.
 - **Added:** 2026-12-30, by Claude session 99, which ran the bot.
 
+### Small slips at Genesis 49:30, Numbers 31:16 and Ezekiel 40:24: the English, and near-Aleppo's reviews
+
+- **Pages:** בראשית מט/טעמים, במדבר לא/טעמים and יחזקאל מ/טעמים, the accents pages of Genesis 49, Numbers 31 and
+  Ezekiel 40, page ids 236133, 236530 and 237934. `in/mam-ws-revisions.json` records their revisions, and
+  `in/mam-ws/` holds their texts.
+- **Waits for:** revisions 3111638, 3111639 and 3111640, which Ben's bot saved on 2026-12-30. The mirror holds
+  revisions 3007972, 2987734 and 3008026.
+- **What the revisions do:** at Genesis 49:30, the phrase that the second doc-part quotes from the printed tradition
+  and Koren loses the merkha of its first word. At Numbers 31:16, the double quotes around על in the second doc-part
+  become straight. At Ezekiel 40:24, the word in parentheses in the second doc-note loses the yod before its last
+  letter. The revision of Ezekiel 40 also has the bot's correction of 2026-12-29 at 40:26, which the item on the
+  English of the other doc-parts has above.
+- **Work:**
+  1. The `mam-wikisource-refresh` skill, "Revise the doc-notes' English before the mega", finds the three doc-parts,
+     since their Hebrew has changed. In the English of Genesis 49:30 and Ezekiel 40:24, the quoted Hebrew changes as
+     it does in the doc-note, and nothing else does. The English of Numbers 31:16 stays word for word.
+  2. The mega's step `near-aleppo-build` sets near-Aleppo's reviews `C3-Ezekiel 40:24 note 2 נוסח` and
+     `C3-Ezekiel 40:26 note 1 נוסח` back to pending, and stops. Neither review depends on the change, so carry both
+     across, as the skill's `references/dependent-refresh.md` says under "Checks that a text change can trip". In the
+     clause of 40:24, delete the last sentence of the reason, which says that the doc-note still has the yod.
+     near-Aleppo's own word has had none since 2026-12-30.
+
+  In a rehearsal on a scratch copy of the data, on 2026-12-30, the build passed once the two were carried across. In
+  near-Aleppo's data only these three doc-notes and the one at Ezekiel 40:26 changed.
+- **Approval:** none is needed. Ben approved the corrections on 2026-12-30, in decision 92-5.
+- **Added:** 2026-12-30, by Claude session 92, which ran the bot.
+
 ### The audit of the Introduction: record two cases that #423 settled
 
 - **Pages:** במדבר י/טעמים and דברים א/טעמים, the accents pages of Numbers 10 and Deuteronomy 1, page
