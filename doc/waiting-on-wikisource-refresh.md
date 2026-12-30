@@ -18,32 +18,6 @@ does not read this list.
 
 ## Items
 
-### The near-Aleppo page on Genesis 43:28: bring its copy of MAM's doc-note up to date
-
-- **Page:** בראשית מג/טעמים, the accents page of Genesis 43, page id 236109.
-  `in/mam-ws-revisions.json` records its revision under Genesis, chapter מג, and
-  `in/mam-ws/A1-Genesis.json` holds its text.
-- **Waits for:** revision 3111211, which Ben's bot saved on 2026-12-28. The mirror holds revision
-  3079388.
-- **What the revision does:** together with revision 3110544 before it, it corrects two slips in the
-  second doc-part of the doc-note at Genesis 43:28. Revision 3110544, by Avi Kadish, corrects a siglum,
-  where `ל,לו,ק3` becomes `ל,ל1,ק3`. `doc/sigil-decoding.md`, "Sigla that are slips", has Avi's word
-  on it. The bot's revision corrects a word, where `ביח באות` becomes `ביחד באות`. It is item 14 of #428.
-- **Work:** do it before the mega, which stops at its step `near-aleppo-html` until this is done.
-  `py/near_aleppo/doc_genesis_ketiv.py` has a copy of the doc-note, `NOTE_BODY`, and raises "Recheck
-  the Genesis 43:28 decision against its exact sources" when MAM's doc-note is not the same.
-  1. Compare the refreshed doc-note with the copy. If these two corrections are the only differences,
-     make them in `NOTE_BODY` too. In the summary below it, write `for {ל}, {ל1} and {ק3}:`, without the
-     addition on the slip, which the source has as `{{added|…}}`.
-  2. Run `./.venv/Scripts/python.exe py/main_near_aleppo.py --html`. Only that sentence of
-     `gh-pages/near-aleppo/ketiv-qere-genesis-43-28.html` should change, as a rehearsal on a scratch
-     copy of the data showed on 2026-12-25. The page does not show the bot's word.
-- **Approval:** none is needed if these two corrections are the only differences. Ben approved the bot's
-  word for this copy too on 2026-12-28, in decision 76-1. The page's pointed ketiv is an editorial
-  decision inferred from this doc-note, so any other difference goes to Ben first.
-- **Added:** 2026-12-25, by Claude session 62, which found the check while it compared the page's
-  English with `MAM-doc-notes-en/`. Brought up to date on 2026-12-28, after the bot's correction.
-
 ### near-Aleppo's copy of MAM's doc-note on Jeremiah 31:34: delete a stray apostrophe
 
 - **Page:** ירמיהו לא/טעמים, the accents page of Jeremiah 31, page id 237690.

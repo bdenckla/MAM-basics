@@ -27,8 +27,8 @@ NOTE_BODY = [
         "tmpl_name": "ש",
     },
     (
-        'ל,לו,ק3=וַיִּֽשְׁתַּחֲוֻּֽ (כתיב חסר וי"ו, וניקוד של קובוץ ונקודת שורוק '
-        'ביח באות וי"ו האחרונה); ולכן ל,ל1,ק3=וַיִּֽשְׁתַּחֲוּֽוּ קרי (נקודה '
+        'ל,ל1,ק3=וַיִּֽשְׁתַּחֲוֻּֽ (כתיב חסר וי"ו, וניקוד של קובוץ ונקודת שורוק '
+        'ביחד באות וי"ו האחרונה); ולכן ל,ל1,ק3=וַיִּֽשְׁתַּחֲוּֽוּ קרי (נקודה '
         'בוי"ו עיצורית).'
     ),
     {
@@ -92,8 +92,7 @@ def section():
         he_display(MAM_QERE),
         mb_html.para(
             doc_note_english.translation(
-                "MAM reports a different pointed $ketiv for {ל}, for {ל1} {{added|the note’s {h:לו}"
-                " is a slip for it}} and for {ק3}:"
+                "MAM reports a different pointed $ketiv for {ל}, {ל1} and {ק3}:"
                 " the same final {h:ו} has both a $qubuts and a $shuruq dot. Its quoted"
                 " form is:",
                 hebrew,
