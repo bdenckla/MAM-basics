@@ -23,7 +23,7 @@
         {"cv": "2:8", "he": "=ש1,ק-מ ומסורת-ל וטברנית ובדפוסים (כתיב חסר וי״ו ומלא וי״ו)", "en": "MAM has the same as {ש1}, {ק-מ}, the Masorah of {ל}, a Tiberian Masoretic note and the printed tradition (defective spelling, without a {h:ו}, and full, with a {h:ו})"},
         {"cv": "2:8", "he": "ל!=וְתַעֲנוּגֹ֛ת (כתיב מלא וי״ו וחסר וי״ו)", "en": "{ל!} has וְתַעֲנוּגֹ֛ת (full spelling, with a {h:ו}, and defective, without a {h:ו})"},
         {"cv": "2:8", "he": "קורן, ברויאר, סימנים, מכון ממרא", "en": "Koren, Breuer, the Simanim Tanakh, Mechon Mamre"},
-        {"cv": "2:13", "he": "=ל,פטרבורג-EVR-II-B-34 ובדפוסים (אין חטף)", "en": "MAM has the same as {ל}, St. Petersburg EVR II B 34 and the printed tradition (no $xataf)"},
+        {"cv": "2:13", "he": "=ל,פטרבורג-EVR-II-B-34 ובדפוסים (אין חטף)", "en": "MAM has the same as {ל}, EVR II B 34 and the printed tradition (no $xataf)"},
         {"cv": "2:13", "he": "ש1,ק13,ש2=כִּֽיתֲר֥וֹן (חטף), כשיטת-א וכך במג״ה; לגבי ניקוד האות כ״ף בחיריק ולא בשווא, ראו ייבין, כתר, ה.1 (עמ' 60) וייבין, מסורה, 392.", "en": "{ש1}, {ק13}, {ש2} have כִּֽיתֲר֥וֹן (with a $xataf), in keeping with the method of {א}, and so in {מג״ה}; on the pointing of the letter {h:כ} with a $xiriq and not with a $shewa, see Yeivin, ''The Aleppo Codex'', 5.1 (p. 60), and Yeivin, ''The Biblical Masorah'', 392."},
         {"cv": "2:15", "he": "=ש1,ק-מ ומסורות-א,ל וטברניות ובדפוסים (כתיב חסר וי״ו)", "en": "MAM has the same as {ש1}, {ק-מ}, the Masorah of {א} and of {ל}, Tiberian Masoretic notes and the printed tradition (defective spelling, without a {h:ו})"},
         {"cv": "2:15", "he": "ל!=יוֹתֵ֑ר (כתיב מלא וי״ו)", "en": "{ל!} has יוֹתֵ֑ר (full spelling, with a {h:ו})"},

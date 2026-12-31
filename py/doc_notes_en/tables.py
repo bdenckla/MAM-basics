@@ -64,7 +64,7 @@ def _texts():
         "signs": _hovers(doc_note_english.SIGNS),
         "phrases": {
             _PHRASE: _phrase(_PHRASE),
-            **_hovers(doc_note_english.TRANSCRIPTIONS),
+            **_hovers(doc_note_english.NAMES),
         },
     }
     return {f"{name}.json": _text(name, items[name]) for name in items}

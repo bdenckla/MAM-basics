@@ -38,8 +38,8 @@ THE TEXT.  An English text has these constructs, and raises on Hebrew outside th
   files.
 
 A term's transliteration in the text raises too, so that no term is left unconverted.
-"the printed tradition" gets the hover of printed_tradition.py, and "WLC" and "UXLC", the English
-of המקליד and הקלדה, get those of TRANSCRIPTIONS.
+"the printed tradition" gets the hover of printed_tradition.py.  "WLC" and "UXLC", the English of
+המקליד and הקלדה, and "EVR", which begins a shelf mark of St. Petersburg, get those of NAMES.
 
 THE NOTATION OF THE NOTES.  In the Hebrew an equals sign says what a source has, and in the English
 words say it, by Ben's decision 83-2 of 2026-12-28: "{ל} has ...".  A note that opens with an equals
@@ -90,9 +90,10 @@ SIGNS = {
     "?": "a sign of doubt: this is not certain",
     "!": "a sign of surprise: this is unexpected",
 }
-# The names of the digital transcription of the Leningrad Codex, each with its hover.  Ben's
-# decision of 2026-12-26 on them is in doc/english-translation-decisions.md.
-TRANSCRIPTIONS = {
+# The names in plain letters that have a hover: those of the digital transcription of the Leningrad
+# Codex, and EVR, which begins a shelf mark of St. Petersburg.  Ben's decisions on them, of
+# 2026-12-26 and 2026-12-30, are in doc/english-translation-decisions.md.
+NAMES = {
     "WLC": (
         "In MAM’s notes, המקליד (“the transcriber”) and הקלדה (“the transcription”), which we"
         " translate as “WLC”, mean the Westminster Leningrad Codex, the digital transcription of"
@@ -103,8 +104,12 @@ TRANSCRIPTIONS = {
         " translate here as “UXLC”, mean the Unicode/XML Leningrad Codex, the edition at tanach.us"
         " that began from WLC 4.20 and has been corrected since."
     ),
+    "EVR": (
+        "EVR begins a shelf mark of the National Library of Russia, in St. Petersburg. MAM’s notes"
+        " usually name the city too: פטרבורג."
+    ),
 }
-_TRANSCRIPTION_RE = re.compile(rf"\b({'|'.join(TRANSCRIPTIONS)})\b")
+_NAME_RE = re.compile(rf"\b({'|'.join(NAMES)})\b")
 # Each siglum that {any:...} may have, with the title of its book in Hebrew and in English.
 _ANY = "any:"
 _ANY_PRINTING = {"מ״ג": ("מקראות גדולות", "Mikra’ot Gedolot")}
@@ -372,13 +377,13 @@ def _plain(text):
 
 
 def _explained_names(text):
-    """Text with no Hebrew in it, with the hovers of the printed tradition, WLC and UXLC."""
+    """Text with no Hebrew in it, with the hovers of the printed tradition and of NAMES."""
     if match := _HEBREW_RE.search(text):
         raise ValueError(f"Hebrew in no construct: {match[0]!r} in {text!r}")
     out = []
-    for index, piece in enumerate(_TRANSCRIPTION_RE.split(text)):
+    for index, piece in enumerate(_NAME_RE.split(text)):
         if index % 2:
-            out.append(explained(piece, TRANSCRIPTIONS[piece]))
+            out.append(explained(piece, NAMES[piece]))
         else:
             out.extend(printed_tradition.explain(piece))
     return out

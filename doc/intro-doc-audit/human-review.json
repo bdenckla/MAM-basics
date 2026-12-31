@@ -330,13 +330,13 @@
         "label": "Original complete MAM doc-note, Deuteronomy 6:21 — Hebrew and full English translation",
         "note": "Deuter 6:21/2/0",
         "quote": "=ל,ל1,ש,ש1,ק3[אחרי תיקון],ו,ל3,ל9,פטרבורג-EVR-II-B-8[טקסט בין השורות] ומסורת-ל וטברניות ורמ\"ה (כתיב חסר וי\"ו)\nל!=וַיּוֹצִיאֵ֧נוּ (כתיב מלא וי\"ו)\nברויאר ציין ספק לגבי הכתיב בכתי\"ש ובכתי\"ל. אבל מעיון בכתבי־היד בהגדלה רואים באופן ברור: כתי\"ש=חסר וי\"ו, כתי\"ל=מלא וי\"ו.\nקורן, ברויאר, סימנים, מכון ממרא",
-        "translation": "MAM has the same as {ל}, {ל1}, {ש}, {ש1}, {ק3} [after correction], {ו}, {ל3}, {ל9}, St. Petersburg EVR II B 8 [the text between the lines], the masorah of {ל}, Tiberian masorah notes and {רמ״ה} (defective spelling, without a {h:ו}).\n\n{ל!} has וַיּוֹצִיאֵ֧נוּ (full spelling, with a {h:ו}).\n\nBreuer noted a doubt about the spelling in {כתי״ש} and in {כתי״ל}. But an examination of the manuscripts, enlarged, shows clearly: {כתי״ש} has the defective spelling, without a {h:ו}; {כתי״ל} has the full spelling, with a {h:ו}.\n\nKoren, Breuer, the Simanim Tanakh, Mechon Mamre.",
+        "translation": "MAM has the same as {ל}, {ל1}, {ש}, {ש1}, {ק3} [after correction], {ו}, {ל3}, {ל9}, EVR II B 8 [the text between the lines], the masorah of {ל}, Tiberian masorah notes and {רמ״ה} (defective spelling, without a {h:ו}).\n\n{ל!} has וַיּוֹצִיאֵ֧נוּ (full spelling, with a {h:ו}).\n\nBreuer noted a doubt about the spelling in {כתי״ש} and in {כתי״ל}. But an examination of the manuscripts, enlarged, shows clearly: {כתי״ש} has the defective spelling, without a {h:ו}; {כתי״ל} has the full spelling, with a {h:ו}.\n\nKoren, Breuer, the Simanim Tanakh, Mechon Mamre.",
         "entire_note": true,
         "full_width": true,
         "translation_clauses": [
           {
             "source": "=ל,ל1,ש,ש1,ק3[אחרי תיקון],ו,ל3,ל9,פטרבורג-EVR-II-B-8[טקסט בין השורות] ומסורת-ל וטברניות ורמ\"ה (כתיב חסר וי\"ו)",
-            "translation": "MAM has the same as {ל}, {ל1}, {ש}, {ש1}, {ק3} [after correction], {ו}, {ל3}, {ל9}, St. Petersburg EVR II B 8 [the text between the lines], the masorah of {ל}, Tiberian masorah notes and {רמ״ה} (defective spelling, without a {h:ו})."
+            "translation": "MAM has the same as {ל}, {ל1}, {ש}, {ש1}, {ק3} [after correction], {ו}, {ל3}, {ל9}, EVR II B 8 [the text between the lines], the masorah of {ל}, Tiberian masorah notes and {רמ״ה} (defective spelling, without a {h:ו})."
           },
           {
             "source": "ל!=וַיּוֹצִיאֵ֧נוּ (כתיב מלא וי\"ו)",

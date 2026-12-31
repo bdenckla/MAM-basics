@@ -279,6 +279,12 @@ corrections into MAM's text in this repository.
 
 One siglum is still unexplained: `ט`, twice at Exodus 36:21, which #424 asks about.
 
+Two shelf marks at Leviticus 26:43 may be slips too, and question 3 of #424 asks about both:
+`EVR-I-B-85`, perhaps for the `EVR-I-Bibl.-85` of Numbers 33:52, and `EVR-I-B-59`, perhaps for
+`EVR-II-B-59`, which is ל9. Yeivin's *Introduction to the Tiberian Masorah* supports this. Its
+Firkowitsch I.85 is a Torah (section 48), and its Firkowitsch I.59 has only part of the Latter
+Prophets (section 50), so I.59 cannot be a manuscript that has Leviticus.
+
 ### Qualifiers Attached To Sigla
 
 Sigla and abbreviations are the vocabulary of a נוסח note and the operators above are its
