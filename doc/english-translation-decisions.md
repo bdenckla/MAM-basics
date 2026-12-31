@@ -283,8 +283,9 @@ So in both translations נקרא ולא נכתב and [קרי ולא כתיב] ar
 which is נכתב ולא נקרא, is “[officially] written but not read aloud”. Chapter 2's “the כתיב, which is not read” is said
 of every ketiv, and stays.
 
-Everything was brought to this the same day: six doc-notes; 13 places of the introduction, 11 of them in chapter 5; the
-single doc-notes in `doc/intro-doc-audit/human-review.json` and in
+Everything was brought to this the same day: six doc-notes, and a seventh, at 2 Samuel 8:3, whose שאינה נכתבת is
+“which is not [officially] written”; 13 places of the introduction, 11 of them in chapter 5; the single doc-notes in
+`doc/intro-doc-audit/human-review.json` and in
 `in/near-aleppo/qere-without-ketiv-mam-notes-en.json`; the English of what the evidence page on 2 Samuel 16:23 quotes;
 and the site's own prose. The Hebrew stays as it is. The definitions themselves are in the `hebrew-prose` skill's
 `references/terminology.md`, “Ketiv and qere”.
@@ -628,7 +629,9 @@ them. Each was compared with it once, the last of them on 2026-12-25, and agrees
 On 2026-12-28 the third and the fourth were brought to the words of decision 83-2, above. The first and the
 second had words there already. On 2026-12-29 six additions were marked as such, by decision 87-3:
 five in the fourth's panels, and one in the second, on Genesis 43:28. The first and the third had none. On
-2026-12-31 decision 111-1 added “[officially]” at four places of the first and at one of the fourth.
+2026-12-31 decision 111-1 added “[officially]” at four places of the first and at two of the fourth. The
+fourth's panel on 2 Samuel 8:3 had the Masoretic note that it quotes in English, “is קרי and not written”.
+By decision 91-1 the note is in Hebrew there now, as in the data.
 
 Two choices in them were session 341's. Ben approved the first on 2026-12-22, as decision 347-2 of the
 doc-notes' plan, and changed it on 2026-12-28, with decision 83-2. He has not ruled on the second:

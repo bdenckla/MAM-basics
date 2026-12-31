@@ -38,13 +38,13 @@
         "label": "Doc-note, 2 Samuel 8:3 — Aleppo qere",
         "note": "2Samuel 8:3/2/0",
         "quote": "א-קרי=\"בנהר פרת\" (שתי התיבות), אמנם חסרים המקף לתיבה \"בנהר\", והרווח והניקוד לתיבה \"פְּרָֽת\" שאינה נכתבת.",
-        "translation": "{א-קרי} has “{h:בנהר פרת}” (both words); however, the $maqaf for the word “{h:בנהר}” is missing, as are the space and the pointing for the word “פְּרָֽת”, which is not written."
+        "translation": "{א-קרי} has “{h:בנהר פרת}” (both words); however, the $maqaf for the word “{h:בנהר}” is missing, as are the space and the pointing for the word “פְּרָֽת”, which is not {{added|officially}} written."
       },
       {
         "label": "Doc-note, 2 Samuel 8:3 — other sources",
         "note": "2Samuel 8:3/2/0",
         "quote": "ל-קרי,ק-קרי,ש1-קרי,או\"א(97)=\"פְּרָֽת קרי ולא כתב\", וכך גם בתיגאן ובכתבי־יד ספרדים ובדפוסים;",
-        "translation": "{ל-קרי}, the $qere of {ק}, the $qere of {ש1} and ''Okhlah we-Okhlah'' (97) have “פְּרָֽת is $qere and not written”, and so too in the $tijan, in Sephardic manuscripts and in the printed tradition."
+        "translation": "{ל-קרי}, the $qere of {ק}, the $qere of {ש1} and ''Okhlah we-Okhlah'' (97) have “{q:פְּרָֽת קרי ולא כתב}”, and so too in the $tijan, in Sephardic manuscripts and in the printed tradition."
       },
       {
         "label": "MAM qere, 2 Samuel 8:3",
