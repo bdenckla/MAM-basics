@@ -642,9 +642,11 @@ and "ketiv pointing" may stay, and so may a quotation or a translation of MAM's 
 the heading "The points in the ketiv" in the Introduction's English.
 
 **A word that has only a qere is "read aloud but not written", and a word that has only a ketiv is
-"written but not read aloud".** Both phrases have "aloud", by Ben's words of the same day. So has the
-English of MAM's own words: נקרא ולא נכתב is "read aloud and not written". Code comments and dated
-records from before that day may lack it.
+"written but not read aloud".** Both phrases have "aloud", by Ben's words of the same day. The
+English of MAM's own words has the same phrases: נקרא ולא נכתב is "read aloud but not written", not
+"and not written", since a vav is "and" or "but" by its context. Ben, the same day: *"Can't vav mean
+both "and" and "but", depending on context?"* Code comments and dated records from before that day
+may lack "aloud".
 
 ## Unpointed Hebrew
 

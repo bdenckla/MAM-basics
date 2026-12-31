@@ -232,7 +232,7 @@ Deuteronomy 5:13, keep the city in a doc-note's English that they quote as it wa
 ## Quoted notes on a qere without a ketiv, or the reverse, have no explanation
 
 Where a doc-note quotes a Masoretic note, the English as a rule puts a translation after it, in square brackets
-and quotation marks. A note that says that a word is read aloud and not written, or written and not read aloud, has
+and quotation marks. A note that says that a word is read aloud but not written, or written but not read aloud, has
 none. Ben began with the one at 2 Samuel 8:3 on 2026-12-29, pasting the opening of the English doc-part:
 
 > spawn a session removing the explanation "is read and not written" in ל-קרי, ק-קרי, ש1-קרי, או״א(97) have “פְּרָֽת קרי ולא כתב” [“is read and not written”]
@@ -246,28 +246,35 @@ they should lose it too. Ben chose option A:
 So none of the seven places has an explanation now, and no such note that is translated later gets one. Two things
 stay, as the page with the question said:
 
-1. **The translation of MAM's own words.** “Read aloud and not written” translates נקרא ולא נכתב in the doc-notes, and
-   “[read aloud and not written]” translates [קרי ולא כתיב] in the two items of chapter 5. Until 2026-12-31 neither had
-   “aloud”: see the next section.
+1. **The translation of MAM's own words.** “Read aloud but not written” translates נקרא ולא נכתב in the doc-notes, and
+   “[read aloud but not written]” translates [קרי ולא כתיב] in the two items of chapter 5. Until 2026-12-31 both were
+   “read and not written”: see the next section.
 2. **The translation of other quoted notes,** such as “no other is defective” at Jeremiah 49:8, and
    “the קרי is עבדך” at Ezra 4:11, where a word is written in one way and read in another.
 
-## “Read aloud and not written”, “written and not read aloud”
+## “Read aloud but not written”, “written but not read aloud”
 
 Question 111-1, of 2026-12-31, asked which places should follow Ben's definitions of ketiv and qere. Its page proposed
 to leave the English of two phrases as it was, for a word that has only a qere or only a ketiv. Ben changed them:
 
 > add "aloud" to “Read but not written” and “written but not read”, yielding “Read aloud but not written” and “written but not read aloud”
 
-So in both translations נקרא ולא נכתב and [קרי ולא כתיב] are “read aloud and not written”, and נכתב ולא נקרא is “written
-and not read aloud”. “And” stays, for the ו of ולא. That is also how Ben explained “read” on 2026-12-29, in the section
-above. Chapter 2's “the כתיב, which is not read” is said of every ketiv, and stays.
+“Aloud” is also how Ben explained “read” on 2026-12-29, in the section above. The two translations had “and” in these
+phrases, and the session first left it there, as the English of the ו of ולא. Ben asked, the same day:
 
-Everything was brought to this at once: six doc-notes; 12 places of the introduction, one in chapter 2 and 11 in chapter
-5; the single doc-notes in `in/near-aleppo/qere-without-ketiv-mam-notes-en.json` and in
-`doc/intro-doc-audit/human-review.json`; and the English of what the evidence page on 2 Samuel 16:23 quotes. The site's
-own prose has the two phrases with “but” and “aloud”. The Hebrew stays as it is. The definitions themselves are in the
-`hebrew-prose` skill's `references/terminology.md`, “Ketiv and qere”.
+> Can't vav mean both "and" and "but", depending on context?
+
+It can, and here the context asks for “but”: one would expect a word that is read aloud to be written, and a word that
+is written to be read aloud. So in both translations נקרא ולא נכתב and [קרי ולא כתיב] are “read aloud but not written”,
+and נכתב ולא נקרא is “written but not read aloud”. Likewise נקרא ולא מיתרגם, which chapter 3 quotes from the Mishnah, is
+“read but not translated”. Where ולא sets what is so against what is not so, “and not” stays, as in
+`with a $xiriq and not with a $shewa`. Chapter 2's “the כתיב, which is not read” is said of every ketiv, and stays.
+
+Everything was brought to this the same day: six doc-notes; 13 places of the introduction, 11 of them in chapter 5; the
+single doc-notes in `doc/intro-doc-audit/human-review.json` and in
+`in/near-aleppo/qere-without-ketiv-mam-notes-en.json`, which had “but” already; and the English of what the evidence
+page on 2 Samuel 16:23 quotes. The site's own prose has the two phrases in the same words. The Hebrew stays as it is.
+The definitions themselves are in the `hebrew-prose` skill's `references/terminology.md`, “Ketiv and qere”.
 
 ## “aka” joins two names of one sign
 
