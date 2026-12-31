@@ -1,0 +1,13 @@
+{
+  "summary": "Chapter 5, Psalms 57:9: the second possibility for the Aleppo Codex is דחי ומרכא again, as until 15 December, not טרחא ומרכא; see https://github.com/bdenckla/MAM-basics/issues/397, as Dovi agreed",
+  "edit-kind": "explicit-replacement",
+  "pages": {
+    "ch5": [
+      {
+        "old": "נז,ט]] (א?=ע֭וּרָֽה* או ע֖וּרָ֥ה): דחי וגעיה*  (סימון מקום הטעם לדחי), או טרחא ומרכא?",
+        "new": "נז,ט]] (א?=ע֭וּרָֽה* או ע֭וּרָ֥ה): דחי וגעיה* או דחי ומרכא? (סימון מקום הטעם לדחי)",
+        "comment": "line 583 of revision 3111779: Psalms 57:9, in the list of unusual points and accents of the Aleppo Codex; the same words as at 108:3, line 603"
+      }
+    ]
+  }
+}

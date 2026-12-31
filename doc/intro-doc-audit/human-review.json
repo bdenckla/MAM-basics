@@ -1917,7 +1917,7 @@
     ],
     "section": "discrepancies",
     "title": "Psalm 57:9: deḥi or tarxa in the Aleppo alternative",
-    "issue": "Open again since 2026-12-28. The Introduction’s second possible Aleppo pointing had deḥi and merkha; the note’s alternative has tarxa and merkha.",
+    "issue": "Fixed on Wikisource, in revisions 3111946 and 3111948. The Introduction’s second possible Aleppo pointing had deḥi and merkha; the note’s alternative had tarxa and merkha.",
     "context": "",
     "panels": [
       {
@@ -1933,8 +1933,8 @@
         "note": "Psalms 57:9/2/0"
       }
     ],
-    "explanation": "Both passages prefer deḥi with meteg, and both leave the second possibility uncertain. On 2026-12-15 the Introduction’s was changed to agree with the note, and that change seems to have gone the wrong way. The note cites the Jerusalem Crown and Mechon Mamre for tarxa and merkha, but both have deḥi and merkha (the Jerusalem Crown on page 603). Chapter 2’s note 110 says so too, of Breuer’s last editions. Yeivin lists this atom among nine in the Aleppo Codex that have deḥi and a stroke in the stressed syllable (section 44.1, page 301).",
-    "decision": "On 2026-12-28 Ben approved asking Avi first whether the second possibility should be deḥi and merkha again, here and in the doc-notes on this verse and on Psalm 108:3. Until Avi answers in #397, nothing changes. Whether the stroke under the resh is a meteg or a merkha stays uncertain in both passages, and that is no inconsistency. Ben said of such doubts: “To me, these uncertainties will remain indefinitely.”",
+    "explanation": "Both passages prefer deḥi with meteg, and both leave the second possibility uncertain. On 2026-12-15 the Introduction’s was changed to agree with the note, and that change went the wrong way. The note cited the Jerusalem Crown and Mechon Mamre for tarxa and merkha, but both have deḥi and merkha (the Jerusalem Crown on page 603). Chapter 2’s note 110 says so too, of Breuer’s last editions. Yeivin lists this atom among nine in the Aleppo Codex that have deḥi and a stroke in the stressed syllable (section 44.1, page 301).",
+    "decision": "On 2026-12-31 Avi agreed, in #397, that the second possibility should be deḥi and merkha again, in the Introduction and in the doc-notes on this verse and on Psalm 108:3. At Ben’s request his bot made the three changes that day. Whether the stroke under the resh is a meteg or a merkha stays uncertain in both passages, and that is no inconsistency. Ben said of such doubts: “To me, these uncertainties will remain indefinitely.” The passages below are as they stood at the audit snapshot.",
     "reading_forms": [
       {
         "label": "Shared preferred pointing",
@@ -1956,7 +1956,7 @@
       }
     ],
     "revision_history": {
-      "summary": "The November 2024 Introduction and the March 2025 doc-note both give deḥi and merkha as the uncertain Aleppo alternative. On 9 November 2025 the doc-note named tarxa, expanded its reference to Breuer on the two conjunctives before revia, and encoded tarxa with the Unicode character HEBREW ACCENT TIPEHA. The same series of edits made Leningrad explicitly uncertain for both possibilities. The October 2026 Introduction revision still gives the alternative attested in November 2024. The Introduction’s intent and the codices’ pointing remain unverified. On 15 December 2026 the Introduction’s alternative was changed to tarxa and merkha too.",
+      "summary": "The November 2024 Introduction and the March 2025 doc-note both give deḥi and merkha as the uncertain Aleppo alternative. On 9 November 2025 the doc-note named tarxa, expanded its reference to Breuer on the two conjunctives before revia, and encoded tarxa with the Unicode character HEBREW ACCENT TIPEHA. The same series of edits made Leningrad explicitly uncertain for both possibilities. The October 2026 Introduction revision still gives the alternative attested in November 2024. The Introduction’s intent and the codices’ pointing remain unverified. On 15 December 2026 the Introduction’s alternative was changed to tarxa and merkha too. On 31 December 2026, after Avi had agreed, both passages got deḥi and merkha again.",
       "links": [
         {
           "label": "Chapter change 2708095",
@@ -1993,6 +1993,14 @@
         {
           "label": "The evidence, and the question to Avi",
           "url": "https://github.com/bdenckla/MAM-basics/issues/397#issuecomment-8163685168"
+        },
+        {
+          "label": "Deḥi and merkha again in the Introduction, by Ben’s bot",
+          "url": "https://he.wikisource.org/w/index.php?diff=3111946&oldid=3111779"
+        },
+        {
+          "label": "Deḥi and merkha again in the doc-note, by Ben’s bot",
+          "url": "https://he.wikisource.org/w/index.php?diff=3111948&oldid=2988209"
         }
       ]
     },
@@ -2006,7 +2014,7 @@
     ],
     "section": "tracked",
     "title": "Psalm 108:3: deḥi or tarxa in the Aleppo alternative",
-    "issue": "Asked in #397, together with Psalm 57:9. The Introduction’s second possible Aleppo pointing has deḥi and merkha; the note’s alternative has tarxa and merkha.",
+    "issue": "Fixed on Wikisource, in revision 3111949. The Introduction’s second possible Aleppo pointing has deḥi and merkha; the note’s alternative had tarxa and merkha.",
     "context": "",
     "panels": [
       {
@@ -2022,8 +2030,8 @@
         "note": "Psalms 108:3/2/0"
       }
     ],
-    "explanation": "Both passages prefer deḥi with meteg. Here the note seems to be the mistaken one. It cites the Jerusalem Crown and Mechon Mamre for tarxa and merkha, but both have deḥi and merkha (the Jerusalem Crown on page 638). Yeivin lists this atom beside the one at 57:9 (section 44.1, page 301).",
-    "decision": "On 2026-12-28 Ben approved asking Avi first, about both verses. #414, which had listed this place, now asks to change nothing here until #397 is settled.",
+    "explanation": "Both passages prefer deḥi with meteg. Here the note was the mistaken one. It cited the Jerusalem Crown and Mechon Mamre for tarxa and merkha, but both have deḥi and merkha (the Jerusalem Crown on page 638). Yeivin lists this atom beside the one at 57:9 (section 44.1, page 301).",
+    "decision": "On 2026-12-31 Avi agreed, in #397, that the note’s second possibility should be deḥi and merkha again, as in the Introduction. At Ben’s request his bot made the change that day, together with the two at Psalm 57:9. The passages below are as they stood at the audit snapshot.",
     "reading_forms": [
       {
         "label": "Shared preferred pointing",
@@ -2045,7 +2053,7 @@
       }
     ],
     "revision_history": {
-      "summary": "The note initially has deḥi plus merkha as its uncertain alternative. On 9 November 2025 the actual parent-to-child change replaces that alternative by tarxa plus merkha and expressly describes two conjunctives before revia; the preferred deḥi-plus-meteg reading remains. Introduction snapshots before that change and the October 2026 snapshot afterward retain the former deḥi-plus-merkha alternative. So the difference dates from that change of the note.",
+      "summary": "The note initially has deḥi plus merkha as its uncertain alternative. On 9 November 2025 the actual parent-to-child change replaces that alternative by tarxa plus merkha and expressly describes two conjunctives before revia; the preferred deḥi-plus-meteg reading remains. Introduction snapshots before that change and the October 2026 snapshot afterward retain the former deḥi-plus-merkha alternative. So the difference dates from that change of the note. On 31 December 2026, after Avi had agreed, the note got deḥi plus merkha again.",
       "links": [
         {
           "label": "Chapter change 2708102",
@@ -2058,6 +2066,10 @@
         {
           "label": "The evidence, and the question to Avi",
           "url": "https://github.com/bdenckla/MAM-basics/issues/397#issuecomment-8163685168"
+        },
+        {
+          "label": "Deḥi and merkha again in the doc-note, by Ben’s bot",
+          "url": "https://he.wikisource.org/w/index.php?diff=3111949&oldid=2988260"
         }
       ]
     },

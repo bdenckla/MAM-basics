@@ -2408,7 +2408,7 @@
       "source_thread_id": "01a27a42-6f94-7c42-a0b5-6d2aa0d999cb",
       "quotation": "go ahead and create that github issue and do whatever associated bookkeeping, if any, needs to be done"
     },
-    "status": "wording-correction-approved-by-Ben; submitted-in-issue-397; applied-in-revision-3108576; reopened-in-issue-397",
+    "status": "wording-correction-approved-by-Ben; submitted-in-issue-397; applied-in-revision-3108576; reopened-in-issue-397; undone-in-revision-3111946",
     "source_base_commit": "89cb865729b0876f1fd32a8a3579eaec80b4fc0c",
     "introduction_revision": 3087740,
     "chapter_revision": {
@@ -2496,8 +2496,8 @@
       "mirror_commit": "d2e177afda8bc624c06a94d7ba0e119994a7ba4a",
       "mirror_path": "in/mam-ws-intro/ch5.mediawiki",
       "mirror_revision_id": 3108576,
-      "label": "Applied Introduction quotation",
-      "explanation": "Avi named tarxa and merkha and moved the parenthetical in revision 3108545. After Avi accepted Ben’s offer, Ben’s bot changed the accent on ayin in revision 3108576. The uncertain alternative now agrees with the doc-note.",
+      "label": "Applied Introduction quotation, until 2026-12-31",
+      "explanation": "Avi named tarxa and merkha and moved the parenthetical in revision 3108545. After Avi accepted Ben’s offer, Ben’s bot changed the accent on ayin in revision 3108576. So the uncertain alternative agreed with the doc-note. Revision 3111946 undid both changes on 2026-12-31: the item is again as it was at the audit snapshot.",
       "recorded": {
         "date": "2026-12-15",
         "authority": {
@@ -2527,6 +2527,47 @@
       "read_back": "identical, 3219 code points",
       "reasoning": "The doc-note cites the Jerusalem Crown and Mechon Mamre for tarxa and merkha, and this record relied on it. Both have deḥi and merkha, here and at Psalm 108:3, and so the correction of 2026-12-15 seems to have gone the wrong way.",
       "scope": "Avi is asked in #397 whether the alternative should be deḥi and merkha again in chapter 5, and in the doc-notes on Psalm 57:9 and 108:3. Nothing changes until Avi answers."
+    },
+    "settled": {
+      "date": "2026-12-31",
+      "approval": {
+        "by": "Avi Kadish (skadish1 on GitHub)",
+        "url": "https://github.com/bdenckla/MAM-basics/issues/397#issuecomment-8163685168",
+        "ticked_at": [
+          "2026-12-31T18:58:12Z",
+          "2026-12-31T18:58:35Z"
+        ],
+        "form": "Avi ticked both boxes of the comment, and changed nothing else in it."
+      },
+      "authority": {
+        "person": "Ben",
+        "date": "2026-12-31",
+        "source_agent": "Claude Code",
+        "source_thread_id": "75f81f48-357f-4807-a695-f605c257b5ce",
+        "quotation": "I believe Avi recently checked two boxes in https://github.com/bdenckla/MAM-basics/issues/397#issuecomment-8163685168. If you agree, please take the appropriate actions based on those checks (approvals)."
+      },
+      "revisions": [
+        {
+          "page": "ויקיטקסט:מבוא למקרא על פי המסורה/פרק ה",
+          "revision_id": 3111946,
+          "parent_revision_id": 3111779,
+          "diff_url": "https://he.wikisource.org/w/index.php?diff=3111946&oldid=3111779"
+        },
+        {
+          "page": "תהלים נז/טעמים",
+          "revision_id": 3111948,
+          "parent_revision_id": 2988209,
+          "diff_url": "https://he.wikisource.org/w/index.php?diff=3111948&oldid=2988209"
+        },
+        {
+          "page": "תהלים קח/טעמים",
+          "revision_id": 3111949,
+          "parent_revision_id": 2988260,
+          "diff_url": "https://he.wikisource.org/w/index.php?diff=3111949&oldid=2988260"
+        }
+      ],
+      "reasoning": "The Jerusalem Crown and Mechon Mamre, which both doc-notes cite for the alternative, have deḥi and merkha at both verses.",
+      "scope": "The alternative is deḥi and merkha again in chapter 5’s item on Psalm 57:9 and in the doc-notes on Psalm 57:9 and 108:3. Those doc-notes no longer cite Breuer’s section 11.43, which is about tarxa and merkha. The preferred pointing and the doubts stay. Ben’s bot made the changes."
     }
   },
   {

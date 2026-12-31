@@ -1,0 +1,20 @@
+{
+  "summary": "Psalms 57:9 and 108:3: in the doc-notes, the second possibility is דחי ומרכא again, as until November 2025, not טרחא ומרכא, and the reference to Breuer on טרחא ומרכא goes; see https://github.com/bdenckla/MAM-basics/issues/397, as Dovi agreed",
+  "edit-kind": "explicit-replacement",
+  "edits": {
+    "Psalms": [
+      {
+        "ch": "נז",
+        "old": "א?,ל?=ע֖וּרָ֥ה (טרחא ומרכא?); וראו ברויאר, טעמי המקרא, יא.43 עמ' 285 על טרחא ומרכא כשני המשרתים הסמוכים לרביע. וכך נדפס",
+        "new": "א?,ל?=ע֭וּרָ֥ה (דחי ומרכא?). וכך נדפס",
+        "comment": "Psalms 57:9: doc-part 2 of the doc-note"
+      },
+      {
+        "ch": "קח",
+        "old": "א?=ע֖וּרָ֥ה (טרחא ומרכא?); וראו ברויאר, טעמי המקרא, יא.43 עמ' 285 על טרחא ומרכא כשני המשרתים הסמוכים לרביע. וכך נדפס",
+        "new": "א?=ע֭וּרָ֥ה (דחי ומרכא?). וכך נדפס",
+        "comment": "Psalms 108:3: doc-part 2 of the doc-note"
+      }
+    ]
+  }
+}

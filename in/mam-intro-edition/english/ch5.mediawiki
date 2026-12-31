@@ -577,7 +577,7 @@ C. The points in the $ketiv:
 #{{v|2 Chronicles 34:22|2 Chr. 34:22}} (א-כתיב has בֶּן־תׇּוקְהַ֗ת): there is no $qere note
 
 ===The book of Psalms (except the section missing from the Aleppo Codex)===
-{{follows|id=psalms|revision=3108576|date=2026-12-15}}
+{{follows|id=psalms|revision=3111946|date=2026-12-31}}
 
 '''A section missing from the Aleppo Codex:''' {{#lst:ch4|חלק חסר בתהלים}} For information on the missing section of the book of Psalms, see '''[[ויקיטקסט:מבוא למקרא על פי המסורה/פרק ד#ספר תהלים (הקטע החסר בכתר ארם צובה)|here]]'''.
 
@@ -597,7 +597,7 @@ A. {{#lst:ch5|כותרת לרשימה עיקרית לניקוד וטעמים}}
 #{{v|Psalms 56:5|56:5}} (א! has דְּבָר֥֫וֹ): the “$oleh” is marked on the ר instead of the ב
 #{{v|Psalms 56:12|56:12}} (א has לֹּ֣א): with a $dagesh in the ל
 #{{v|Psalms 57:5|57:5}} (א! has וּלְשׁוֹנָ֗ם): lacks $geresh
-#{{v|Psalms 57:9|57:9}} (א? has ע֭וּרָֽה* or ע֖וּרָ֥ה): with $dexi and $gaya* (marking the place of the accent for $dexi), or with $tarxa and $merkha?
+#{{v|Psalms 57:9|57:9}} (א? has ע֭וּרָֽה* or ע֭וּרָ֥ה): with $dexi and $gaya*, or with $dexi and $merkha? (marking the place of the accent for $dexi)
 #{{v|Psalms 60:14|60:14}} (א* has בֵּאלֹהִ֥ים): without $dexi<ref>And not as Breuer’s doubt would have it.</ref>
 #{{v|Psalms 64:8|64:8}} (א! has אֱ֫לֹהִ֥ים): the “$oleh” is marked on the א instead of the ל
 #{{v|Psalms 69:29|69:29}} (א? has יִ֭מָּחֽוּ* or יִ֭מָּח֥וּ): with $dexi and $gaya*, or with $dexi and $merkha? (marking the place of the accent for $dexi)

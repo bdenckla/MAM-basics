@@ -865,3 +865,30 @@ not have Micah 5:4 and Ruth 2:13, and #448 asks about its items on Daniel 7:24 a
 have it.
 
 This audit has no case on the question, and so no card.
+
+## 2026-12-31 — Psalm 57:9 and Psalm 108:3 are settled: deḥi and merkha again
+
+On 2026-12-31 Avi ticked both boxes of the
+[comment on #397](https://github.com/bdenckla/MAM-basics/issues/397#issuecomment-8163685168)
+that the entry of 2026-12-28 tells of. So the second possibility for the Aleppo Codex, at
+[Psalm 57:9](review.html#PS-57-9-ALTERNATIVE) and at
+[Psalm 108:3](review.html#PS-108-3-ALTERNATIVE), is deḥi and merkha again, not tarxa and
+merkha. The correction of 2026-12-15 had gone the wrong way. Ben asked that the approved
+changes be made, and his bot made them that day:
+
+- chapter 5’s item on 57:9, in
+  [revision 3111946](https://he.wikisource.org/w/index.php?diff=3111946&oldid=3111779), has
+  the words that it had until 2026-12-15;
+- the doc-note on 57:9, in
+  [revision 3111948](https://he.wikisource.org/w/index.php?diff=3111948&oldid=2988209), and
+  the one on 108:3, in
+  [revision 3111949](https://he.wikisource.org/w/index.php?diff=3111949&oldid=2988260), name
+  and encode deḥi there, as until 9 November 2025. Both lose their reference to Breuer’s
+  section 11.43, which is about tarxa and merkha as the two conjunctives before revia.
+
+Whether the stroke under the resh is a meteg or a merkha stays uncertain, in the
+Introduction and in the doc-notes. Chapter 5’s item on 108:3 needed no change.
+
+That settles #397. So of the two answers of Avi’s that the entry of 2026-12-28 left open,
+only the one in #411 is left. The twenty-four questions of 2026-12-29 are open too, each in
+its issue.

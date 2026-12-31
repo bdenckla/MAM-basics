@@ -3247,6 +3247,64 @@ At Numbers 10:35 it is followed by: `בשני מקומות הסוגריים המ
 | Chapter 4 of the introduction | the same | the footnote at Ezra 10:44 | `בכתי"ל יש כאן ניסיון לבצע תיקון, אולי ע"י יד מאוחרת.` | `בכתי"ל יש כאן ניסיון לבצע תיקון בכיוון הקרי, אולי ע"י יד מאוחרת.` |
 | Ezra 2 | [2988426 → 3111935](https://he.wikisource.org/w/index.php?title=%D7%A2%D7%96%D7%A8%D7%90%20%D7%91%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111935&oldid=2988426) | 2:42, the doc-note on the name, doc-part 1 | `=ק-מ,ב1 ומסורת-ל וטברניות ובדפוסים` | `=ל?,ק-מ,ב1 ומסורת-ל וטברניות ובדפוסים` |
 
+## 2026-12-31 — Psalms 57:9 and 108:3: the second possibility for the Aleppo Codex is deḥi and merkha again, in chapter 5 of the introduction and in two doc-notes
+
+- **Purpose:** Correct the second of the two possibilities that MAM gives for an atom of the Aleppo Codex, at Psalms 57:9
+  and at its parallel, 108:3. The first possibility, which MAM has, is a deḥi and a meteg. The second was a deḥi and a
+  merkha everywhere until 9 November 2025. From then on the two doc-notes had a tarḥa and a merkha there, and from
+  2026-12-15 so did the introduction's item on 57:9, to agree with them. (Avi Kadish and the bot made that change
+  together. The bot's part, revision 3108576, has no entry here, but `doc/intro-doc-audit/adjudications.json` records it.)
+  Now all of them have a deḥi and a merkha again. The doc-notes also lose their reference to section 11.43 of Breuer's
+  *Cantillation of Scripture*, which is about a tarḥa and a merkha as the two conjunctives before a revia. The table below
+  has the texts.
+- **Checked first:** the comment on issue 397 that asked about this gives the evidence, and a session looked at it again
+  before the edits.
+  1. The doc-notes cite the Jerusalem Crown and Mechon Mamre for the second possibility. Both have a deḥi and a merkha, at
+     57:9 and at 108:3. In the Jerusalem Crown these are on pages 603 and 638.
+  2. Yeivin, in *Keter Aram Tzova* (section 44.1, page 301), lists both atoms among nine in the Aleppo Codex that have a
+     deḥi and a stroke in the stressed syllable.
+  3. Whether the stroke under the ר is a meteg or a merkha stays in doubt, in the introduction and in the doc-notes.
+- **Authorization:** Avi ticked both boxes of
+  [that comment](https://github.com/bdenckla/MAM-basics/issues/397#issuecomment-8163685168) at 1:58 PM New York time on
+  2026-12-31. The first box asks whether the second possibility should be `דחי ומרכא` again. The second asks whether Ben's
+  bot may change it in chapter 5 at 57:9 and in the doc-notes on 57:9 and 108:3, and says that the reference to Breuer
+  would then go. By GitHub's record of the comment's edits, the account `skadish1` made both ticks and changed nothing
+  else. That day Ben wrote “I believe Avi recently checked two boxes in”, with the comment's address, and “If you agree,
+  please take the appropriate actions based on those checks (approvals).” A Claude Code session wrote the edit files and
+  ran them that afternoon. It took the new texts from the old ones: chapter 5's item has the words that it had until
+  2026-12-15, which its item on 108:3 has too, and the doc-notes have their words of before 9 November 2025 for the second
+  possibility. Ben had not seen the edit summaries.
+- **Safety rule:** each `old` occurs exactly once in its live page. The `--no-save` dry runs, about a minute before the
+  saves, listed exactly the pages of their edit files. All three pages equalled the mirrors' with the edits applied, code
+  point for code point, with one changed line each, so nobody had changed the live pages since the mirrors were made. So
+  did the pages of the saving runs, and the live pages, read again after the saves. No other `main_ws_bot.py` process was
+  running on the machine.
+- **The introduction's mirror:** its run refreshed it. All thirteen mirrored pages were rewritten, and only chapter 5
+  changed, by one line. The “Drift list” was empty.
+- **The English edition of the introduction:** its section on the Psalms follows the new revision. The item on 57:9 has
+  the English of the one on 108:3, as the two have the same Hebrew.
+- **The chapters' mirror:** the doc-notes' run had `--no-post-download`, since a refresh was not part of the task. So
+  `in/mam-ws/` and what is made from it have the old doc-notes until the next refresh.
+  `doc/waiting-on-wikisource-refresh.md` has the English of the new ones.
+- **Left as it is:** the doc-note on Psalms 73:1, which cites the same section of Breuer's book for a tarḥa that MAM has;
+  and what quotes the old texts as a record, in `doc/intro-doc-audit/`.
+- **One-shot:** confirmed 2026-12-31, immediately after the saves: a `--no-save` re-run of each raised
+  "Expected 1 occurrence".
+- **Edit level:** Raw page text string replacement, chapter-targeted, and page-targeted for the introduction.
+- **Runs:** the introduction's save was at 4:35 PM and the doc-notes' at 4:36 PM, New York time. The edit files are in
+  `in/mam-ws-bot-edits/`: `intro-ch5-psalm-57-9-dexi.json`, and `note-psalms-57-9-and-108-3-dexi.json` with its
+  `.chapters.json` selector. The run artifacts are in the clone `GitRepos2/MAM-basics`. Under
+  `.novc/mam-ws-bot-intro-runs/`, the saving run is `20261231-163524-724650-0500` and the dry run
+  `20261231-163445-025885-0500`. Under `.novc/mam-ws-bot-real-runs/`, the saving run is `20261231-163557-080088-0500`, the
+  dry run `20261231-163500-899863-0500`, and an `--identity-run` that read the live pages again
+  `20261231-163630-631560-0500`. The one-shot re-runs raised before they wrote any.
+
+| Page | Revision | Where | It had | It has |
+|---|---|---|---|---|
+| Chapter 5 of the introduction | [3111779 → 3111946](https://he.wikisource.org/w/index.php?title=%D7%95%D7%99%D7%A7%D7%99%D7%98%D7%A7%D7%A1%D7%98%3A%D7%9E%D7%91%D7%95%D7%90%20%D7%9C%D7%9E%D7%A7%D7%A8%D7%90%20%D7%A2%D7%9C%20%D7%A4%D7%99%20%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94%2F%D7%A4%D7%A8%D7%A7%20%D7%94&diff=3111946&oldid=3111779) | the item on Psalms 57:9 | `(א?=ע֭וּרָֽה* או ע֖וּרָ֥ה): דחי וגעיה*  (סימון מקום הטעם לדחי), או טרחא ומרכא?` | `(א?=ע֭וּרָֽה* או ע֭וּרָ֥ה): דחי וגעיה* או דחי ומרכא? (סימון מקום הטעם לדחי)` |
+| Psalms 57 | [2988209 → 3111948](https://he.wikisource.org/w/index.php?title=%D7%AA%D7%94%D7%9C%D7%99%D7%9D%20%D7%A0%D7%96%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111948&oldid=2988209) | 57:9, doc-part 2, at its start | `א?,ל?=ע֖וּרָ֥ה (טרחא ומרכא?); וראו ברויאר, טעמי המקרא, יא.43 עמ' 285 על טרחא ומרכא כשני המשרתים הסמוכים לרביע. וכך נדפס` | `א?,ל?=ע֭וּרָ֥ה (דחי ומרכא?). וכך נדפס` |
+| Psalms 108 | [2988260 → 3111949](https://he.wikisource.org/w/index.php?title=%D7%AA%D7%94%D7%9C%D7%99%D7%9D%20%D7%A7%D7%97%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111949&oldid=2988260) | 108:3, doc-part 2, at its start | `א?=ע֖וּרָ֥ה (טרחא ומרכא?); וראו ברויאר, טעמי המקרא, יא.43 עמ' 285 על טרחא ומרכא כשני המשרתים הסמוכים לרביע. וכך נדפס` | `א?=ע֭וּרָ֥ה (דחי ומרכא?). וכך נדפס` |
+
 ## How to look up the original code
 
 All old versions live in the predecessor repo, `bdenckla/trope`. No forest keeps a clone of it

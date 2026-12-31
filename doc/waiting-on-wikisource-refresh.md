@@ -168,3 +168,28 @@ does not read this list.
 - **Approval:** none is needed. Ben approved the edit on 2026-12-31, in decision 109-7, with the whole doc-note before him,
   in Hebrew and in English.
 - **Added:** 2026-12-31, by Claude session 109, which ran the bot.
+
+### Psalms 57:9 and 108:3, where the second possibility for the Aleppo Codex is deḥi and merkha again: the English, and two of near-Aleppo's reviews
+
+- **Pages:** תהלים נז/טעמים and תהלים קח/טעמים, the accents pages of Psalms 57 and 108, page ids 238474 and 238678.
+  `in/mam-ws-revisions.json` records their revisions, and `in/mam-ws/` holds their texts.
+- **Waits for:** revisions 3111948 and 3111949, which Ben's bot saved on 2026-12-31, one for each of these chapters, in
+  this order. The mirror held revisions 2988209 and 2988260 when the bot ran, which are the ones just before them.
+- **What the revisions do:** in the second doc-part of each doc-note, the second possibility for the Aleppo Codex is a
+  deḥi and a merkha, where it was a tarḥa and a merkha, and a reference to Breuer's book is gone.
+  `py/ws/ws_bot_edit_history.md`, “2026-12-31 — Psalms 57:9 and 108:3”, has a table of what each had and has.
+- **Work:**
+  1. The `mam-wikisource-refresh` skill, "Revise the doc-notes' English before the mega", finds the two doc-parts, since
+     their Hebrew has changed. Give them this English, with `@1` for the pointed word, as in the sheet. Neither needs a
+     `why`:
+     - Psalms 57:9: `{א?}, {ל?} have @1 (with $dexi and $merkha?). And so it is printed in Breuer’s Jerusalem Crown, and likewise in Mechon Mamre.`
+     - Psalms 108:3: `{א?} has @1 (with $dexi and $merkha?). And so it is printed in Breuer’s Jerusalem Crown, and likewise in Mechon Mamre.`
+  2. The mega's step `near-aleppo-build` sets near-Aleppo's reviews `D1-Psalms 57:9 note 1 נוסח` and
+     `D1-Psalms 108:3 note 1 נוסח` back to pending, and stops. Neither review depends on the change, so carry both across
+     with the new clauses, as the skill's `references/dependent-refresh.md` says under "Checks that a text change can trip".
+
+  In a rehearsal on a scratch copy of the data, on 2026-12-31, with these two chapters alone as they are live, both steps
+  worked. The check of the English passed, and so did near-Aleppo's build. In near-Aleppo's data only these two doc-notes
+  changed.
+- **Approval:** none is needed. Avi approved the change on 2026-12-31, in #397, and Ben had his bot make it that day.
+- **Added:** 2026-12-31, by Claude session 114, which ran the bot.
