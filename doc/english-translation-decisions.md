@@ -417,6 +417,11 @@ So the policy is:
 3. **A new word is judged when it comes.** `out/geresh-words.json` lists the words that have a geresh
    on these pages, and the quotations whose closing mark could pass for one. So the diff of a refresh
    from Wikisource shows what the rule did with text that is new to it.
+4. **After a word's last letter, a mark is gershayim too at three kinds of places,** since 2026-12-30.
+   MAM's quotations from *Meʾorot Natan* have it there, as in `בק" [בקו"ף]` at Numbers 22:17, “under the
+   qof” ([angle-brackets-in-doc-notes.md](angle-brackets-in-doc-notes.md), “What Ben decided”).
+   `py/mam_intro/gershayim.py` names the three. It goes by what stands around the mark. So where our
+   English quotes such a word by itself, the English has the true mark typed, as in `{h:הפ״}`.
 
 ## Quotations have single guillemets
 

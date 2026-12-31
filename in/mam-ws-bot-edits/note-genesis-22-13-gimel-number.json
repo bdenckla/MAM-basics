@@ -1,0 +1,14 @@
+{
+  "summary": "Genesis 22:13: in the quotation from Meʾorot Natan, say in square brackets that ג is the number 3, and explain after the quotation why it makes sense, though Zer’s article has it in parentheses",
+  "edit-kind": "explicit-replacement",
+  "edits": {
+    "Genesis": [
+      {
+        "ch": "כב",
+        "old": "שניהם ג נפתחין? כן והסמך בדגש>",
+        "new": "שניהם ג [=3] נפתחין? כן והסמך בדגש>. האות גימ\"ל כתובה בכתב־היד של מאורות נתן, ואצל רפאל זר היא מופיעה בסוגריים עגולים, כנראה כדי לסמן גימ\"ל זו כאות מיותרת; אבל לדעתנו היא מובנת כמספר הפתחים בשתי התיבות (אחד ב\"נאחז\" ושניים ב\"בסבך\").",
+        "comment": "Genesis 22:13: the doc-part that quotes Meʾorot Natan"
+      }
+    ]
+  }
+}

@@ -442,7 +442,7 @@ order.
 | `כמעט ואין געיה` / `דגש מיותר` | almost no $gaya / a superfluous $dagesh |
 | `(בשתי נקודות לזקף קטן)` / `(בנקודה אחת לרביע)` | (with two dots, for $zaqef_qatan) / (with one dot, for $revia) |
 | `ונמסר עליו ג'`, `ומסר עליו` (also misspelled `ונמסר על`) | and the Masoretic note on it is {h:ג'} {{added\|“3”}} |
-| `וה"א` / `ב"ז` / `ב"א ונמסר ג"`, with the single letters in bold, in a quotation of ''Meʾorot Natan'' | and the {h:א} / under the {h:ז} / with an {h:א}, and the Masoretic note is {h:ג} {{added\|“3”}}. The double quote is the quoted text's own mark at a single letter, not a quotation mark, and the English leaves it out |
+| `והא" [והאל"ף]` / `בז" [בזי"ן]` / `בא" [באל"ף] ונמסר ג"` / `ג [=3] נפתחין`, in a quotation of ''Meʾorot Natan'' | and the {h:א} / under the {h:ז} / with an {h:א}, and the Masoretic note is {h:ג} {{added\|“3”}} / with three $patax marks. The brackets are MAM's own, and say what the single letter stands for. The English says so itself, and leaves out the brackets and the quoted text's own double mark |
 | `לית`, `ל'`, `חס'`, `מל'`, `דגש'` in a quoted Masoretic note | kept in `{h:…}`, with a translation in `{{added\|…}}`: “there is no other”, “no other is defective”, “4 are full” |
 | `חדא מלה` / `תרתין מלין` | {h:חדא מלה} {{added\|“one word”}} / {h:תרתין מלין} {{added\|“two words”}} |
 | `כמ״ש` | as in {מ״ש} |

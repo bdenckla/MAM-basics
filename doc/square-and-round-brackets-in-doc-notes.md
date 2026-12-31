@@ -74,6 +74,14 @@ Three findings go with it:
    For example, `ימנית`, “on the right”, has round brackets at Deuteronomy 1:33, in a sentence, and square ones
    at Exodus 15:23, where it stands inside round ones.
 
+On 2026-12-30 another session compared MAM's quotations from *Meʾorot Natan* with the edition that they come from.
+They have 11 of the 26 square pairs inside a quotation. Eight of these are MAM's own. The other three, two at
+Numbers 10:35 and one at 22:17, are the edition's, around what it corrects or adds. The record on the angle
+brackets has more, under “What the edition's parentheses and square brackets mean”. The 15 pairs in other
+quotations were not looked at for this. That evening Ben's bot changed eight of the quotations from *Meʾorot
+Natan*. So on Wikisource those at Genesis 4:23, 13:16, 22:13 and 43:26 and Deuteronomy 23:2 have gained a square
+pair, and the one at Numbers 10:35 has lost its two round pairs. The counts here are from before that.
+
 ## The 26 pairs that broke the pattern
 
 By the rule, the bot changed these 15 pairs from round to square. The table has them as they were:

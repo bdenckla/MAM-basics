@@ -1,0 +1,14 @@
+{
+  "summary": "Deuteronomy 23:2: in the quotation from Meʾorot Natan, type the gershayim after the א, not before it, then give the whole word in square brackets, with the letter’s name written out, and remove the bold, which is then not needed",
+  "edit-kind": "explicit-replacement",
+  "edits": {
+    "Deuter": [
+      {
+        "ch": "כג",
+        "old": "לא כן אלא ב\"{{מודגש|א}} ונמסר {{מודגש|ג}}\"; א(ר)=",
+        "new": "לא כן אלא בא\" [באל\"ף] ונמסר ג\"; א(ר)=",
+        "comment": "Deuteronomy 23:2: the doc-part that quotes Meʾorot Natan"
+      }
+    ]
+  }
+}

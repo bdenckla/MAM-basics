@@ -1,0 +1,14 @@
+{
+  "summary": "Genesis 13:16: in the quotation from Meʾorot Natan, type the gershayim after the ז, not before it, then give the whole word in square brackets, with the letter’s name written out, and remove the bold, which is then not needed",
+  "edit-kind": "explicit-replacement",
+  "edits": {
+    "Genesis": [
+      {
+        "ch": "יג",
+        "old": "כן ואין מתג ב\"{{מודגש|ז}}>",
+        "new": "כן ואין מתג בז\" [בזי\"ן]>",
+        "comment": "Genesis 13:16: the doc-part that quotes Meʾorot Natan"
+      }
+    ]
+  }
+}

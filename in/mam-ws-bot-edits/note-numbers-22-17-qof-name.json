@@ -1,0 +1,14 @@
+{
+  "summary": "Numbers 22:17: in the quotation from Meʾorot Natan, after the ק give the whole word in square brackets, with the letter’s name written out, not only the end of the name",
+  "edit-kind": "explicit-replacement",
+  "edits": {
+    "Numbers": [
+      {
+        "ch": "כב",
+        "old": "לא כן אלא במקף ומתג בק\"[ף]>",
+        "new": "לא כן אלא במקף ומתג בק\" [בקו\"ף]>",
+        "comment": "Numbers 22:17: the doc-part that quotes Meʾorot Natan"
+      }
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "summary": "Deuteronomy 2:10: in the quotation from Meʾorot Natan, after the כ give the letter’s whole name in square brackets, as in the other quotations from Meʾorot Natan, not only its end",
+  "edit-kind": "explicit-replacement",
+  "edits": {
+    "Deuter": [
+      {
+        "ch": "ב",
+        "old": "לא כן אלא כ\"[ף] קמץ וכן כולם",
+        "new": "לא כן אלא כ\" [כ\"ף] קמץ וכן כולם",
+        "comment": "Deuteronomy 2:10: the doc-part that quotes Meʾorot Natan"
+      }
+    ]
+  }
+}

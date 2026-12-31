@@ -3032,6 +3032,71 @@ before and after it.
 | Lamentations 4 | [3110651 → 3111768](https://he.wikisource.org/w/index.php?title=%D7%90%D7%99%D7%9B%D7%94%20%D7%93%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111768&oldid=3110651) | 4:3, doc-part 2 | `בכתבי־היד ספרדים` | `בכתבי־היד הספרדים` |
 | Daniel 5 | [2988417 → 3111769](https://he.wikisource.org/w/index.php?title=%D7%93%D7%A0%D7%99%D7%90%D7%9C%20%D7%94%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111769&oldid=2988417) | 5:10, doc-part 2 | `גלגל המסורה קרובה` | `גלגל המסורה קרוב` |
 
+## 2026-12-30 — The single letters and the corrections in eight quotations from *Meʾorot Natan*
+
+- **Purpose:** Make eight of the doc-notes that quote *Meʾorot Natan*, Jacob Saphir's list of questions and answers
+  about the Aleppo Codex, easier to understand. The table below has them.
+  1. **Six letters that stand for themselves get one look.** The gershayim stands after the letter, as in Rafael Zer's
+     edition of the list, and the whole word follows in square brackets, with the letter's name written out. The bold,
+     which three of the six had, is gone, and so is that of the number ג at Deuteronomy 23:2.
+  2. **At Genesis 22:13,** `[=3]` says that the ג is a number. An explanation follows the quotation, since the edition
+     has the ג in parentheses.
+  3. **At Numbers 10:35,** the quotation keeps only the two corrected words, in square brackets. What the manuscript has
+     in their places follows the quotation.
+- **Checked first:** a session consulted the edition and the manuscript at each of these places.
+  `doc/angle-brackets-in-doc-notes.md`, “How MAM types them” and “What the edition's parentheses and square brackets
+  mean”, has what they have. In MAM's chapters, all 2,027 names of three or more letters that have a gershayim have it
+  before the last letter, as in `קו"ף`.
+- **Authorization:** on 2026-12-30 Ben decided how each of the eight is to look, in decisions 101-1 and 101-4 to 101-7.
+  The same document, “What Ben decided”, has them. He then had the eight edits before him on a decision page,
+  https://claude.ai/artifact/Qp5mVRUtWFc4sVSea59fXV, each doc-part whole, in Hebrew and in English, with the edits and
+  their edit summaries. Decision 101-8 asked whether his bot may save them, and the page recommended it. He answered
+  “yes.” A Claude Code session wrote the edit files and ran them that evening. Nobody has asked Avi Kadish about the
+  edits.
+- **Safety rule:** each `old` occurs exactly once in its live page. The eight chapters were downloaded into a scratch
+  copy of the repository just before the runs. Each `--no-save` dry run listed exactly the one page of its edit file.
+  Every page equalled the live one with its edit applied, code point for code point, with one changed line. So did every
+  page of the saving runs, and every live page, downloaded again after the saves. No other `main_ws_bot.py` process was
+  running on the machine.
+- **The chapters' mirror:** the runs had `--no-post-download`. Another session was working on a refresh then, whose
+  download had ended nearly two hours before. So `in/mam-ws/` and what is made from it keep the old text until the
+  refresh after that one. `doc/waiting-on-wikisource-refresh.md` says what the English then needs.
+- **Gershayim on our pages:** they turned a typed double quote into gershayim only before the last letter of a word. The
+  rule, in `py/mam_intro/gershayim.py`, now knows these places too, as in `בק" [בקו"ף]` and `<הפ">`.
+- **Near-Aleppo:** it has no review of these eight doc-notes.
+- **Left as it is:** what quotes the old text as a record, in `doc/intro-doc-audit/` and
+  `gh-pages/sheva-dagesh-editions/`.
+- **One-shot:** confirmed 2026-12-30, immediately after the saves: a `--no-save` re-run of each raised
+  "Expected 1 occurrence".
+- **Edit level:** Raw page text string replacement, chapter-targeted.
+- **Runs:** the saves were from 6:33 PM to 6:35 PM New York time. The edit files are in `in/mam-ws-bot-edits/`, each with
+  its `.chapters.json` selector: `note-genesis-4-23-alef-name.json`, `note-genesis-13-16-zayin-name.json`,
+  `note-genesis-22-13-gimel-number.json`, `note-genesis-43-26-alef-name.json`, `note-numbers-10-35-corrections.json`,
+  `note-numbers-22-17-qof-name.json`, `note-deuteronomy-2-10-kaf-name.json` and `note-deuteronomy-23-2-alef-name.json`.
+  The run artifacts are in the clone `GitRepos2/MAM-basics`, under `.novc/mam-ws-bot-real-runs/`. In the same order, the
+  saving runs are `20261230-183301-106452-0500`, `20261230-183318-320970-0500`, `20261230-183335-705544-0500`,
+  `20261230-183351-794244-0500`, `20261230-183407-362599-0500`, `20261230-183422-714570-0500`,
+  `20261230-183438-154842-0500` and `20261230-183455-564788-0500`, and the dry runs `20261230-183148-920628-0500`,
+  `20261230-183156-064395-0500`, `20261230-183202-626507-0500`, `20261230-183211-489872-0500`,
+  `20261230-183219-514497-0500`, `20261230-183226-562165-0500`, `20261230-183234-586023-0500` and
+  `20261230-183242-724935-0500`. The one-shot re-runs raised before they wrote any.
+
+| Page | Revision | Where | It had | It has |
+|---|---|---|---|---|
+| Genesis 4 | [2990855 → 3111770](https://he.wikisource.org/w/index.php?title=%D7%91%D7%A8%D7%90%D7%A9%D7%99%D7%AA%20%D7%93%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111770&oldid=2990855) | 4:23, the quotation | `וה"{{מודגש\|א}} בשוא לבד` | `והא" [והאל"ף] בשוא לבד` |
+| Genesis 13 | [3106034 → 3111771](https://he.wikisource.org/w/index.php?title=%D7%91%D7%A8%D7%90%D7%A9%D7%99%D7%AA%20%D7%99%D7%92%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111771&oldid=3106034) | 13:16, the quotation | `ואין מתג ב"{{מודגש\|ז}}` | `ואין מתג בז" [בזי"ן]` |
+| Genesis 22 | [3111207 → 3111772](https://he.wikisource.org/w/index.php?title=%D7%91%D7%A8%D7%90%D7%A9%D7%99%D7%AA%20%D7%9B%D7%91%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111772&oldid=3111207) | 22:13, the quotation | `שניהם ג נפתחין` | `שניהם ג [=3] נפתחין` |
+| Genesis 43 | [3111507 → 3111773](https://he.wikisource.org/w/index.php?title=%D7%91%D7%A8%D7%90%D7%A9%D7%99%D7%AA%20%D7%9E%D7%92%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111773&oldid=3111507) | 43:26, the quotation | `א דגושה` | `א [אל"ף] דגושה` |
+| Numbers 10 | [3111227 → 3111774](https://he.wikisource.org/w/index.php?title=%D7%91%D7%9E%D7%93%D7%91%D7%A8%20%D7%99%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111774&oldid=3111227) | 10:35, the quotation | `א[חת] (הפ") [לפ"=לפניה]` | `א[חת] [לפניה]` |
+| Numbers 10 | the same | 10:35, the quotation | `(כתמונת) [תמונתן]` | `[תמונתן]` |
+| Numbers 22 | [3111231 → 3111775](https://he.wikisource.org/w/index.php?title=%D7%91%D7%9E%D7%93%D7%91%D7%A8%20%D7%9B%D7%91%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111775&oldid=3111231) | 22:17, the second quotation | `ומתג בק"[ף]` | `ומתג בק" [בקו"ף]` |
+| Deuteronomy 2 | [3111171 → 3111776](https://he.wikisource.org/w/index.php?title=%D7%93%D7%91%D7%A8%D7%99%D7%9D%20%D7%91%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111776&oldid=3111171) | 2:10, the quotation | `אלא כ"[ף] קמץ` | `אלא כ" [כ"ף] קמץ` |
+| Deuteronomy 23 | [2990916 → 3111777](https://he.wikisource.org/w/index.php?title=%D7%93%D7%91%D7%A8%D7%99%D7%9D%20%D7%9B%D7%92%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111777&oldid=2990916) | 23:2, the quotation | `אלא ב"{{מודגש\|א}} ונמסר {{מודגש\|ג}}"` | `אלא בא" [באל"ף] ונמסר ג"` |
+
+At Genesis 22:13 the quotation is followed by: `האות גימ"ל כתובה בכתב־היד של מאורות נתן, ואצל רפאל זר היא מופיעה בסוגריים עגולים, כנראה כדי לסמן גימ"ל זו כאות מיותרת; אבל לדעתנו היא מובנת כמספר הפתחים בשתי התיבות (אחד ב"נאחז" ושניים ב"בסבך").`
+
+At Numbers 10:35 it is followed by: `בשני מקומות הסוגריים המרובעים מציינים תיקון ולא תוספת: בכתב־היד של מאורות נתן כתוב <הפ"> במקום [לפניה], וכן <כתמונת> במקום [תמונתן], כנראה בטעות. התיקונים הם של רפאל זר, אלא שהראשון שם הוא <לפ">, ולדעתנו זהו קיצור של "לפניה".`
+
 ## How to look up the original code
 
 All old versions live in the predecessor repo, `bdenckla/trope`. No forest keeps a clone of it

@@ -1,0 +1,14 @@
+{
+  "summary": "Numbers 10:35: in the quotation from Meʾorot Natan, keep only the corrected words לפניה and תמונתן, in square brackets, and explain after the quotation what the manuscript has there",
+  "edit-kind": "explicit-replacement",
+  "edits": {
+    "Numbers": [
+      {
+        "ch": "י",
+        "old": "עמידתן? א[חת] (הפ\") [לפ\"=לפניה] וא[חת] אחריה; (כתמונת) [תמונתן] וגודלן? כשאר אותיות הספר; ונו\"ן של \"בנסע\" ושל \"מתאננים\"? כהלכתן –:>",
+        "new": "עמידתן? א[חת] [לפניה] וא[חת] אחריה; [תמונתן] וגודלן? כשאר אותיות הספר; ונו\"ן של \"בנסע\" ושל \"מתאננים\"? כהלכתן –:>. בשני מקומות הסוגריים המרובעים מציינים תיקון ולא תוספת: בכתב־היד של מאורות נתן כתוב <הפ\"> במקום [לפניה], וכן <כתמונת> במקום [תמונתן], כנראה בטעות. התיקונים הם של רפאל זר, אלא שהראשון שם הוא <לפ\">, ולדעתנו זהו קיצור של \"לפניה\".",
+        "comment": "Numbers 10:35: the doc-part that quotes Meʾorot Natan"
+      }
+    ]
+  }
+}

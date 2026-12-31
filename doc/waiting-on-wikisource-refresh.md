@@ -84,3 +84,47 @@ does not read this list.
   changed.
 - **Approval:** none is needed. Ben approved the corrections on 2026-12-30, in decision 106-2.
 - **Added:** 2026-12-30, by Claude session 106, which ran the bot.
+
+### Single letters and corrections in eight quotations from *Meʾorot Natan*: the English
+
+- **Pages:** the accents pages of Genesis 4, 13, 22 and 43, Numbers 10 and 22, and Deuteronomy 2 and 23, page ids
+  235918, 235954, 236021, 236109, 236446, 236494, 236559 and 236643. `in/mam-ws-revisions.json` records their revisions,
+  and `in/mam-ws/` holds their texts.
+- **Waits for:** revisions 3111770 to 3111777, which Ben's bot saved on 2026-12-30, one for each of these chapters, in
+  this order. They came nearly two hours after the download of that day's refresh, which brought the revision just
+  before each of them.
+- **What the revisions do:** each changes one doc-part, which quotes *Meʾorot Natan*. `py/ws/ws_bot_edit_history.md`,
+  “2026-12-30 — The single letters and the corrections in eight quotations from *Meʾorot Natan*”, has a table of what
+  each had and has. At Genesis 22:13 and Numbers 10:35 an explanation now follows the quotation.
+- **Work:**
+  1. The `mam-wikisource-refresh` skill, "Revise the doc-notes' English before the mega", finds the eight doc-parts,
+     since their Hebrew has changed. The English of six stays word for word: Genesis 4:23, 13:16 and 43:26, Numbers
+     22:17, and Deuteronomy 2:10 and 23:2. That of the other two changes:
+     - Genesis 22:13: add to the end, right after `and the {h:ס} with a $dagesh>`, this:
+       `. The letter {h:ג} is written in the manuscript of ''Meʾorot Natan'', and it is in parentheses in Rafael Zer’s
+       edition, apparently to mark that {h:ג} as a superfluous letter; but in our opinion it makes sense as the number
+       of $patax marks in the two words (one in {h:נאחז} and two in {h:בסבך}).`
+     - Numbers 10:35: `({h:הפ״}) [{h:לפ"}, that is, before it]` becomes `[before it]`, and
+       `(like the shape of) [their shape]` becomes `[their shape]`. Add to the end, right after `As is the rule –:>`,
+       this: `. In two places the square brackets mark a correction and not an addition: the manuscript of ''Meʾorot
+       Natan'' has <{h:הפ״}> in place of [before it], and also <{h:כתמונת}>, “like the shape of”, in place of [their
+       shape], apparently by mistake. The corrections are Rafael Zer’s, except that the first there is <{h:לפ״}>, and in
+       our opinion that is short for {h:לפניה}, “before it”.`
+  2. The check of the English asks for a `why` at each of the eight. The one at Numbers 10:35 stays. Give the others
+     these, which at Genesis 43:26, Numbers 22:17 and Deuteronomy 2:10 take the place of one that names the old words:
+     - Genesis 4:23: `check 3: the brackets of והא״ [והאל״ף] give the name of the letter, “and the א”`
+     - Genesis 13:16: `check 3: the brackets of בז״ [בזי״ן] give the name of the letter, “under the ז”`
+     - Genesis 22:13: `check 3: the brackets of ג [=3] say that the letter is a number, “three”`
+     - Genesis 43:26: `check 3: the א of א [אל״ף] דגושה is the letter, whose name the brackets give, and not a siglum,
+       and במ״ק-ב has the siglum מ״ק-ב after a prefix`
+     - Numbers 22:17: `check 3: the brackets of בק״ [בקו״ף] give the name of the letter, “under the ק”`
+     - Deuteronomy 2:10: `check 3: the brackets of כ״ [כ״ף] give the name of the letter, “the כ”`
+     - Deuteronomy 23:2: `check 3: the brackets of בא״ [באל״ף] give the name of the letter, “with an א”`
+
+  In a rehearsal on a scratch copy of the refreshed data, on 2026-12-30, with these eight chapters alone as they are
+  live, the check of the English passed, and so did near-Aleppo's steps, with no review to carry across. Two diffs there
+  may surprise: the count of the template `מודגש` in `in/near-aleppo/census/template_inventory.txt` went from 8 to 4,
+  and the doc-notes of Deuteronomy 23:2 moved from `A5-Deuter.html` to `A5-Deuter-big-doc.html` in all three editions.
+- **Approval:** none is needed. Ben approved the edits on 2026-12-30, in decision 101-8, with each of the eight
+  doc-parts whole before him, in Hebrew and in English.
+- **Added:** 2026-12-30, by Claude session 101, which ran the bot.
