@@ -74,7 +74,7 @@ On the strength of these few spellings, it seems that the text of the letters in
 '''Conclusion:''' No definite testimony to the text of the letters in the Torah according to the Masorah is to be found in any of the manuscripts close to the Aleppo Codex, and it is not right to base the spelling of an edition of the Bible on any such manuscript.<ref>By Breuer’s count (''The Aleppo Codex'', p. 86), the most accurate manuscript for the text of the letters in the Torah is כתי"ש1 (which differs from the spelling of the Masorah in 20 places), then כתי"ש (25 places), and then [https://archive.org/details/BL_Or4445_Torah/page/n63/mode/2up כתי"ב] (65 places) and כתי"ל (about 120 places). On כתי"ל, see the following list for greater accuracy and detail.</ref> But by '''combining''' the Masoretic notes with the eclectic text that emerges from the majority of the Eastern manuscripts, or alternatively by following the Yemenite text, one can reach an accurate text of the letters in the Torah. The spelling in our edition is therefore based on the Yemenite text, with [[#מסורת הסופרים בתורה: הערות מיוחדות|notes added on rare occasions]] in places where this text differs from the other Torah scrolls, or from the text that was in the Aleppo Codex according to testimonies.
 
 ===The unusual letters in the Torah in כתי"ל===
-{{follows|id=unusual-letters|revision=3108344|date=2026-12-14}}
+{{follows|id=unusual-letters|revision=3111933|date=2026-12-31}}
 
 '''How accurate כתי"ל is:''' As said, our edition is based on the Westminster transcription of כתי"ל. In its letters, כתי"ל is accurate enough to be counted as one important testimony among the others, but its degree of accuracy is below that of the other manuscripts close to the Aleppo Codex. Yeivin’s assessment is: “The text of the letters sometimes differs from ''א'' in full and defective spelling. The Masorah of ''ל''... occasionally contradicts the main text.”<ref>Yeivin, 56.2, p. 358.</ref> And Breuer finds that it deviates from the text of the Masorah “in nearly 120 places in the Torah”.<ref>Breuer, p. 86. A more exact figure is given [[#סיכום התוצאות|below]].</ref> So in our edition, as said, the text of the letters in the Torah is to be corrected according to the Yemenite scrolls, and is not to stay as it is in כתי"ל (the manuscript on which the transcription is based).
 
@@ -99,7 +99,7 @@ On the strength of these few spellings, it seems that the text of the letters in
 #Vayyiggash {{v|Genesis 46:12|(46:12)}}: [חֶצְרֹ֥ן]*, but ל has [חֶצְר֥וֹן]
 #Vayyiggash {{v|Genesis 46:13|(46:13)}}: [וְשִׁמְרֹֽן]*, but ל has [וְשִׁמְרֽוֹן]
 #Vayyiggash {{v|Genesis 46:14|(46:14)}}: [זְבֻל֑וּן]*, but ל has [זְבוּלֻ֑ן]!
-#Vayyiggash {{v|Genesis 47:24|(47:24)}}: [חֲמִישִׁ֖ית]*, but ל? has [חֲמִישִׁ֖ת]?!
+#Vayyiggash {{v|Genesis 47:24|(47:24)}}: ל? has [חֲמִישִׁ֖ית]* or [חֲמִישִׁ֖ת]?!
 #Vayḥi {{v|Genesis 49:13|(49:13)}}: [אֳנִיֹּ֔ת]*, but ל has [אֳנִיּ֔וֹת]!
 
 '''The book of Exodus''' (a total of 26 words with an unusual spelling, one of them only doubtful):
@@ -124,7 +124,7 @@ On the strength of these few spellings, it seems that the text of the letters in
 #Ki Tissa {{v|Exodus 34:24|(34:24)}}: [גְּבֻלֶ֑ךָ]*, but ל has [גְּבוּלֶ֑ךָ]!
 #Vayyaqhel {{v|Exodus 36:13|(36:13)}}: [הַיְרִיעֹ֜ת]*, but ל has [הַיְרִעֹ֜ת]
 #Vayyaqhel {{v|Exodus 36:19|(36:19)}}: [אֵילִ֖ם]*, but ל has [אֵלִ֖ים]!
-#Vayyaqhel {{v|Exodus 36:21|(36:21)}}: [אַמֹּ֖ת]*, but ל? has [אַמּ֖וֹת]?!
+#Vayyaqhel {{v|Exodus 36:21|(36:21)}}: ל? has [אַמֹּ֖ת]* or [אַמּ֖וֹת]?!
 #Vayyaqhel {{v|Exodus 37:3|(37:3)}} [3]: [טַבָּעֹ֔ת]*, but ל has [טַבָּע֔וֹת]
 #Vayyaqhel {{v|Exodus 38:10|(38:10)}}: [הָעַמּוּדִ֛ים]*, but ל has [הָעַמֻּדִ֛ים]! (as in מ"ק-ל [!], against מ"ג-ל and the majority of the manuscripts)
 #Pequdei {{v|Exodus 39:13|(39:13)}}: [מִשְׁבְּצֹ֥ת]*, but ל has [מִשְׁבְּצ֥וֹת]!

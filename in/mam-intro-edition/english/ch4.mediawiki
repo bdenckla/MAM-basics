@@ -95,7 +95,7 @@ In addition, the manuscripts are less accurate in the Prophets and Writings than
 For this reason our edition has many notes on the text, wherever there is any doubt about the spelling in כתי"ל. In the great majority of places, a clear and unambiguous decision can be made according to the majority of the Masoretic notes and the majority of the manuscripts, as in the Torah. But there are a few places where the decision is not entirely clear. On these, see [[#ספקות והכרעות קשות בקביעת נוסח האותיות והתיבות|below]].
 
 ===The unusual letters in the Prophets and Writings in כתי"ל===
-{{follows|id=unusual-letters|revision=3111907|date=2026-12-31}}
+{{follows|id=unusual-letters|revision=3111934|date=2026-12-31}}
 {{under construction}}
 
 '''The spelling in כתי"ל:''' this section gives the words in כתי"ל whose spelling is worth noting. The first item in each line of the list is the spelling that agrees with the Masorah and appears in our edition, and it is followed by an asterisk (*). The second item is another spelling, which was rejected in our edition—usually the spelling of כתי"ל—and it is followed by an exclamation mark (!) where the spelling in כתי"ל contradicts the Masoretic notes in כתי"ל itself.
@@ -259,7 +259,7 @@ This list includes all the places where the spelling in כתי"ל differs from o
 #{{v|Daniel 11:36|11:36}}: [כִרְצֹנ֜וֹ]*, but ל has [כִרְצוֹנ֜וֹ]!
 
 '''Ezra (missing entirely):'''
-#{{v|Ezra 2:42}}: [טַלְמֹ֣ן]*, but ל has [טַלְמ֣וֹן]?!
+#{{v|Ezra 2:42}}: ל? has [טַלְמֹ֣ן]* or [טַלְמ֣וֹן]?!
 #{{v|Ezra 2:50}}: [מְעוּנִ֖ים]*, but ל has [מְעיּנִ֖ים as the $ketiv and מְעוּנִ֖ים as the $qere]
 #{{v|Ezra 4:13}}: [וְשׁוּרַיָּ֖א]*, but ל has [וְשׁוּרַיָּ֖ה]
 #{{v|Ezra 5:3}}: [אֲתָ֨ה]*, but ל has [אֲתָ֨א]!
@@ -273,7 +273,7 @@ This list includes all the places where the spelling in כתי"ל differs from o
 #{{v|Ezra 7:27}}: [אֲבֹתֵ֑ינוּ]*, but ל has [אֲבוֹתֵ֑ינוּ]!
 #{{v|Ezra 9:1}}: [כְּ֠תֹעֲבֹֽתֵיהֶ֠ם]*, but ל has [כְּ֠תוֹעֲבֹֽתֵיהֶם]
 #{{v|Ezra 10:35}}: [כְּלֽוּהיּ as the $ketiv and כְּלֽוּהוּ as the $qere]*, but ל has [כְּלֻֽהיּ as the $ketiv and כְּלֽוּהוּ as the $qere]
-#{{v|Ezra 10:44}}: [נָשְׂא֖יּ as the $ketiv and נָשְׂא֖וּ as the $qere]*, but ל? has [נָשְׂא֖וּ]<ref>In כתי"ל there is an attempt at a correction here, perhaps by a later hand.</ref>
+#{{v|Ezra 10:44}}: ל? has [נָשְׂא֖יּ as the $ketiv and נָשְׂא֖וּ as the $qere]* or [נָשְׂא֖וּ]<ref>In כתי"ל there is an attempt at a correction towards the $qere here, perhaps by a later hand.</ref>
 #{{v|Nehemiah 5:14}}: [אוֹתִ֗י]*, but ל has [אֹתִ֗י]!
 #{{v|Nehemiah 6:11}}: [יָבֹ֥א]*, but ל has [יָב֥וֹא]!
 #{{v|Nehemiah 7:4}}: [וּגְדֹלָ֔ה]*, but ל has [וּגְדוֹלָ֔ה]!

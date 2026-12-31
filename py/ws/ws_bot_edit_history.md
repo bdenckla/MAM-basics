@@ -3192,6 +3192,61 @@ At Numbers 10:35 it is followed by: `בשני מקומות הסוגריים המ
 | Ecclesiastes 1 | the same | 1:17, doc-part 2 | `(כתיב מלא וי"ו ומלא וי"ו)` | `(כתיב מלא וי"ו ומלא וי"ו?)` |
 | Ecclesiastes 1 | the same | 1:17, doc-part 2, after Breuer's spelling | `, אבל הוי"ו השנייה ברורה בכתי"ל. האזור מטושטש, וייתכן שלדעתו של ברויאר יש סימני מחיקה לוי"ו; אולם גם אם היה ניסיון כזה למחיקה הוא לא צלח.` | `. האזור מטושטש, וייתכן שהרגל הימנית של התי"ו נמחקה כדי לתקן לכתיב חסר, כך שהוי"ו משמשת כרגל הימנית של התי"ו.` |
 
+## 2026-12-31 — Four more places where the Leningrad Codex may have either of two spellings, in chapters 3 and 4 of the introduction and in one doc-note
+
+- **Purpose:** Say at Genesis 47:24, Exodus 36:21, Ezra 2:42 and Ezra 10:44 that the Leningrad Codex may have either of two
+  spellings, of which one is MAM's. The introduction's lists of the codex's spellings had a question mark there only at
+  the other spelling. Now both spellings have one, at each ל, as at 2 Kings 17:31, Nehemiah 10:13 and Ecclesiastes 1:17.
+  The doc-note at Ezra 2:42 had the codex's sign only at the other spelling, and now has it at MAM's too, with a question
+  mark. The footnote at Ezra 10:44 also says now what the correction in the codex was towards: the qere. The table below
+  has the texts, with their marks in MAM's order. The edit files have the marks in the pages' own order.
+- **Checked first:** a session looked at the four words in Sefaria's photographs of the codex. At each place the codex may
+  have MAM's spelling. At Ezra 10:44, which Ben had asked about, only the word's last letter is in doubt, and it can only
+  be a ו or a י, so the doubt is between the two spellings alone. `doc/intro-doc-audit/NEXT-PASS-update.md`, in its entry
+  of 2026-12-31 on Ecclesiastes 1:17, says what the photographs show and where in the codex each word is.
+- **Authorization:** on 2026-12-31 Ben wrote “let's normalize the single-question-mark form at Ezra 10:44 to the
+  two-question-mark form if we are confident that the ambiguity is between these two forms”, and asked to see the word. He
+  then had it before him on a decision page, https://claude.ai/artifact/TTXZkprRNcphSgSUgt9bsk, with the photographs of
+  all four words. The page had the four items as they were and as proposed, and the footnote and the doc-note as proposed,
+  with their new words marked, all in Hebrew and in English. Decision 109-6 asked about Ezra 10:44 and its footnote, and
+  109-7 about the three other items and the doc-note at Ezra 2:42. The session's report named the edits and asked whether
+  Ben's bot may make them all. He answered “follow your recommendations”. A Claude Code session wrote the edit files and
+  ran them that afternoon. The page did not have the edit summaries. Nobody has asked Avi about the edits.
+- **Safety rule:** each `old` occurs exactly once in its live page. The `--no-save` dry runs, about a minute before the
+  saves, listed exactly the pages of their edit files. All three pages equalled the mirrors' with the edits applied, code
+  point for code point, so nobody had changed the live pages since the mirrors were made. So did the pages of the saving
+  runs, and the live pages, read again after the saves. No other `main_ws_bot.py` process was running on the machine.
+- **The introduction's mirror:** its run refreshed it. All thirteen mirrored pages were rewritten, and only chapters 3 and
+  4 changed, by two lines each. The “Drift list” names six sections of chapter 3 of the English draft on Wikisource, which
+  the section map ties to the one Hebrew section that changed. That draft has the item on Genesis 47:24, in its old form,
+  and none on Exodus 36:21. By `doc/PLAN-english-intro.md` it is only a reference, so it stays as it is.
+- **The English edition of the introduction:** its sections on the unusual letters, in both chapters, follow the new
+  revisions.
+- **The chapter's mirror:** the doc-note's run had `--no-post-download`, since a refresh was not part of the task. So
+  `in/mam-ws/` and what is made from it have the old doc-note until the next refresh.
+  `doc/waiting-on-wikisource-refresh.md` has the English of the new one.
+- **Left as it is:** what quotes the old texts as a record, in `doc/intro-doc-audit/` and `in/intro-doc-evidence/`. The
+  evidence page on Ecclesiastes 1:17, which shows chapter 4's old item on Ezra 2:42, says now that the item has changed.
+- **One-shot:** confirmed 2026-12-31, immediately after the saves: a `--no-save` re-run of each raised
+  "Expected 1 occurrence".
+- **Edit level:** Raw page text string replacement, chapter-targeted, and page-targeted for the introduction.
+- **Runs:** the introduction's saves were at 4:07 PM and the doc-note's at 4:08 PM, New York time. The edit files are in
+  `in/mam-ws-bot-edits/`: `intro-four-spellings-in-doubt.json`, and `note-ezra-2-42-two-spellings.json` with its
+  `.chapters.json` selector. The run artifacts are in the clone `GitRepos2/MAM-basics`. Under
+  `.novc/mam-ws-bot-intro-runs/`, the saving run is `20261231-160721-945721-0500` and the dry run
+  `20261231-160654-519181-0500`. Under `.novc/mam-ws-bot-real-runs/`, the saving run is `20261231-160800-606190-0500`, the
+  dry run `20261231-160700-528129-0500`, and an `--identity-run` that read the live page again
+  `20261231-160814-977034-0500`. The one-shot re-runs raised before they wrote any.
+
+| Page | Revision | Where | It had | It has |
+|---|---|---|---|---|
+| Chapter 3 of the introduction | [3111778 → 3111933](https://he.wikisource.org/w/index.php?title=%D7%95%D7%99%D7%A7%D7%99%D7%98%D7%A7%D7%A1%D7%98%3A%D7%9E%D7%91%D7%95%D7%90%20%D7%9C%D7%9E%D7%A7%D7%A8%D7%90%20%D7%A2%D7%9C%20%D7%A4%D7%99%20%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94%2F%D7%A4%D7%A8%D7%A7%20%D7%92&diff=3111933&oldid=3111778) | the item on Genesis 47:24 | `[חֲמִישִׁ֖ית]* / ל?=[חֲמִישִׁ֖ת]?!` | `ל?=[חֲמִישִׁ֖ית]* / ל?=[חֲמִישִׁ֖ת]?!` |
+| Chapter 3 of the introduction | the same | the item on Exodus 36:21 | `[אַמֹּ֖ת]* / ל?=[אַמּ֖וֹת]?!` | `ל?=[אַמֹּ֖ת]* / ל?=[אַמּ֖וֹת]?!` |
+| Chapter 4 of the introduction | [3111907 → 3111934](https://he.wikisource.org/w/index.php?title=%D7%95%D7%99%D7%A7%D7%99%D7%98%D7%A7%D7%A1%D7%98%3A%D7%9E%D7%91%D7%95%D7%90%20%D7%9C%D7%9E%D7%A7%D7%A8%D7%90%20%D7%A2%D7%9C%20%D7%A4%D7%99%20%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94%2F%D7%A4%D7%A8%D7%A7%20%D7%93&diff=3111934&oldid=3111907) | the item on Ezra 2:42 | `[טַלְמֹ֣ן]* / ל=[טַלְמ֣וֹן]?!` | `ל?=[טַלְמֹ֣ן]* / ל?=[טַלְמ֣וֹן]?!` |
+| Chapter 4 of the introduction | the same | the item on Ezra 10:44 | `[נָשְׂא֖יּ כתיב, נָשְׂא֖וּ קרי]* / ל?=[נָשְׂא֖וּ]` | `ל?=[נָשְׂא֖יּ כתיב, נָשְׂא֖וּ קרי]* / ל?=[נָשְׂא֖וּ]` |
+| Chapter 4 of the introduction | the same | the footnote at Ezra 10:44 | `בכתי"ל יש כאן ניסיון לבצע תיקון, אולי ע"י יד מאוחרת.` | `בכתי"ל יש כאן ניסיון לבצע תיקון בכיוון הקרי, אולי ע"י יד מאוחרת.` |
+| Ezra 2 | [2988426 → 3111935](https://he.wikisource.org/w/index.php?title=%D7%A2%D7%96%D7%A8%D7%90%20%D7%91%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111935&oldid=2988426) | 2:42, the doc-note on the name, doc-part 1 | `=ק-מ,ב1 ומסורת-ל וטברניות ובדפוסים` | `=ל?,ק-מ,ב1 ומסורת-ל וטברניות ובדפוסים` |
+
 ## How to look up the original code
 
 All old versions live in the predecessor repo, `bdenckla/trope`. No forest keeps a clone of it

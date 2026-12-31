@@ -1,0 +1,14 @@
+{
+  "summary": "Ezra 2:42: in the doc-note, it is in doubt which of the two spellings the Leningrad Codex has, so its ל, with a question mark, stands at the first spelling too",
+  "edit-kind": "explicit-replacement",
+  "edits": {
+    "Ezra": [
+      {
+        "ch": "ב",
+        "old": "2==ק-מ,ב1 ומסורת-ל וטברניות ובדפוסים{{ש}}ל?!=",
+        "new": "2==ל?,ק-מ,ב1 ומסורת-ל וטברניות ובדפוסים{{ש}}ל?!=",
+        "comment": "Ezra 2:42: the first doc-part names the codex too, with a question mark"
+      }
+    ]
+  }
+}

@@ -151,3 +151,20 @@ does not read this list.
 - **Approval:** none is needed. Ben approved the edit on 2026-12-31, in decision 109-5, with the whole doc-note before him,
   in Hebrew and in English.
 - **Added:** 2026-12-31, by Claude session 109, which ran the bot.
+
+### Ezra 2:42, where the Leningrad Codex may have either of two spellings: the English
+
+- **Page:** עזרא ב/טעמים, the accents page of Ezra 2, page id 239338. `in/mam-ws-revisions.json` records its revision, and
+  `in/mam-ws/` holds its text.
+- **Waits for:** revision 3111935, which Ben's bot saved on 2026-12-31. The mirror held revision 2988426 when the bot
+  ran, which is the one just before it.
+- **What the revision does:** the first doc-part of the doc-note on the name at 2:42 now has the Leningrad Codex's sign too,
+  with a question mark, since the codex may have MAM's spelling. Nothing else on the page has changed.
+  `py/ws/ws_bot_edit_history.md`, “2026-12-31 — Four more places”, has a table of what it had and has.
+- **Work:** the `mam-wikisource-refresh` skill, "Revise the doc-notes' English before the mega", finds that doc-part, since
+  its Hebrew has changed. Give it this English, which needs no `why`:
+  `MAM has the same as {ל?}, {ק-מ}, {ב1}, the Masorah of {ל}, Tiberian Masoretic notes and the printed tradition`. That is
+  the old English with `{ל?}, ` added. Near-Aleppo has no review of this doc-note.
+- **Approval:** none is needed. Ben approved the edit on 2026-12-31, in decision 109-7, with the whole doc-note before him,
+  in Hebrew and in English.
+- **Added:** 2026-12-31, by Claude session 109, which ran the bot.

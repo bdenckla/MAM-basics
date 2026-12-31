@@ -615,15 +615,17 @@ PAGES = (
             *images("sam2-leningrad"),
             "The second is Ezra 2:42, where the smear looks the most like the one at Ec 1:17. UXLC’s"
             f" {H.uxlc_change('2024.04.01/2023.09.13-1')} says that the ink of the [[ו]] may have been erased or may have"
-            " flaked off, and keeps the [[ו]]. MAM’s doc-note and chapter 4 both have a question mark there, for doubt, beside"
-            " the exclamation mark:",
+            " flaked off, and keeps the [[ו]]. When the question on Ec 1:17 was settled, MAM’s doc-note and chapter 4 both had"
+            " a question mark there, for doubt, beside the exclamation mark:",
             *images("ezra2-leningrad"),
             _ezra,
             "The exclamation mark stands there because the codex’s Masorah contradicts the spelling with a [[ו]].",
-            "Chapter 4’s lists already had the form that the item on Ec 1:17 now has. At two other places, too, they leave open"
-            " which of two spellings the codex has, and both spellings have a question mark at the codex’s sign. (Note 8 says"
+            "Chapter 4’s lists already had the form that the item on Ec 1:17 now has. At two other places, too, they left open"
+            " which of two spellings the codex has, and both spellings had a question mark at the codex’s sign. (Note 8 says"
             " of the first place that the letter in question cannot be identified in the codex.)",
             _two_question_marks,
+            "Later on 2026-12-31 four more items got this form: Ezra 2:42 and 10:44 in chapter 4, and Genesis 47:24 and Exodus"
+            " 36:21 in chapter 3.",
             "Chapter 4’s"
             f" {link(f'{INTRO}ch4.html#unusual-points-and-accents', 'key for unusual points and accents')} also says that a"
             " question mark stands, among other cases, where the codex is blurred or was corrected. And the Jerusalem Crown’s"

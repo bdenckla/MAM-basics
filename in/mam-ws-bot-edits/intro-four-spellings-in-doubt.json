@@ -1,0 +1,30 @@
+{
+  "summary": "Genesis 47:24, Exodus 36:21, Ezra 2:42 and Ezra 10:44: it is in doubt which of the two spellings the Leningrad Codex has, so each of the two gets a question mark after ל; at Ezra 10:44 the footnote also says what the correction was towards",
+  "edit-kind": "explicit-replacement",
+  "pages": {
+    "ch3": [
+      {
+        "old": "(מז,כד)]]: [חֲמִישִׁ֖ית]* / ל?=[חֲמִישִׁ֖ת]?!",
+        "new": "(מז,כד)]]: ל?=[חֲמִישִׁ֖ית]* / ל?=[חֲמִישִׁ֖ת]?!",
+        "comment": "line 98 of revision 3111778: Genesis 47:24, in the list of the Leningrad Codex's spellings"
+      },
+      {
+        "old": "(לו,כא)]]: [אַמֹּ֖ת]* / ל?=[אַמּ֖וֹת]?!",
+        "new": "(לו,כא)]]: ל?=[אַמֹּ֖ת]* / ל?=[אַמּ֖וֹת]?!",
+        "comment": "line 123 of revision 3111778: Exodus 36:21, in the same list"
+      }
+    ],
+    "ch4": [
+      {
+        "old": "עזרא ב,מב]]: [טַלְמֹ֣ן]* / ל=[טַלְמ֣וֹן]?!",
+        "new": "עזרא ב,מב]]: ל?=[טַלְמֹ֣ן]* / ל?=[טַלְמ֣וֹן]?!",
+        "comment": "line 258 of revision 3111907: Ezra 2:42, in the list of unusual letters"
+      },
+      {
+        "old": "עזרא י,מד]] [נָשְׂא֖יּ כתיב, נָשְׂא֖וּ קרי]* / ל?=[נָשְׂא֖וּ]{{הערה|בכתי\"ל יש כאן ניסיון לבצע תיקון, אולי ע\"י יד מאוחרת.}}",
+        "new": "עזרא י,מד]] ל?=[נָשְׂא֖יּ כתיב, נָשְׂא֖וּ קרי]* / ל?=[נָשְׂא֖וּ]{{הערה|בכתי\"ל יש כאן ניסיון לבצע תיקון בכיוון הקרי, אולי ע\"י יד מאוחרת.}}",
+        "comment": "line 272 of revision 3111907: Ezra 10:44, in the same list, and what the correction was towards, in its footnote"
+      }
+    ]
+  }
+}

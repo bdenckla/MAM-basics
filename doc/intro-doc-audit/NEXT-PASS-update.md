@@ -796,28 +796,40 @@ change, and through the doc-notes at the places that it found:
    179 items. All its 91 exclamation marks followed the spelling, and 90 are left. Of its six
    question marks five stood at the siglum. The sixth, at Ezra 2:42, follows the spelling, as
    `?!`. The list’s key does not mention question marks.
-4. **One spelling in doubt.** In the two lists of the codex’s spellings, four items have a
+4. **One spelling in doubt.** In the two lists of the codex’s spellings, four items had a
    question mark only at the spelling that MAM does not adopt: Genesis 47:24 and Exodus 36:21
    in chapter 3, and Ezra 2:42 and Ezra 10:44 in chapter 4.
 
-Two things are open from this, both for Ben to decide. A session looked at each word that day
-in Sefaria’s photograph of the codex’s page:
+Ben decided about these four items later that day, after a session had looked at each word in
+Sefaria’s photograph of the codex’s page:
 
-- **Ezra 10:44** (page F454A, column 2, line 12). Ben wants a question mark at both spellings
-  there too, if the doubt is between those two alone, and he is to see the photograph first.
-  The doubt is between those two alone: only the word’s last letter is in doubt, and it can
-  only be a ו or a י. As it stands, it is as long as this scribe’s ו. But the codex’s own note
+- **Ezra 10:44** (page F454A, column 2, line 12). Ben wanted a question mark at both spellings
+  there too, if the doubt was between those two alone, and to see the photograph first. The
+  doubt is between those two alone: only the word’s last letter is in doubt, and it can only
+  be a ו or a י. As it stands, it is as long as this scribe’s ו. But the codex’s own note
   beside it gives נשאו as the qere, so the ketiv had other letters. And by BHQ, which the
   doc-note cites, a later hand lengthened the י into a ו.
 - **Genesis 47:24** (page F029B, column 3, line 15), **Exodus 36:21** (page F053B, column 3,
   line 14) **and Ezra 2:42** (page F448A, column 3, line 18). At each of them the codex may
-  have MAM’s spelling, and the item does not say so. At Genesis 47:24 the second י may have
+  have MAM’s spelling, and the item did not say so. At Genesis 47:24 the second י may have
   run into the right leg of the ת, and at Exodus 36:21 the ו was joined to the ת, it seems to
   correct the spelling. The doc-notes say so, and have the codex’s siglum with a question mark
   for both spellings. At Ezra 2:42 only the top of the ו is left, and a gray smear lies where
-  its stroke was. The doc-note calls that an unsuccessful attempt to erase the ו, and has the
+  its stroke was. The doc-note calls that an unsuccessful attempt to erase the ו, and had the
   codex’s siglum only at the spelling with the ו. This audit had compared the spellings at the
   three places, which agree, and not the question marks.
+
+Ben saw the photographs of all four, with the proposed texts, and answered “follow your
+recommendations”. His bot then made these changes:
+
+- All four items have a question mark at the codex’s siglum for both spellings, in
+  [revision 3111933](https://he.wikisource.org/w/index.php?diff=3111933&oldid=3111778)
+  of chapter 3 and
+  [revision 3111934](https://he.wikisource.org/w/index.php?diff=3111934&oldid=3111907)
+  of chapter 4. So no item of the two lists puts only one of two spellings in doubt any more.
+- Chapter 4’s footnote at Ezra 10:44 says what the correction was towards: the qere.
+- The doc-note at Ezra 2:42 has the codex’s siglum with a question mark at MAM’s spelling too,
+  in [revision 3111935](https://he.wikisource.org/w/index.php?diff=3111935&oldid=2988426).
 
 ## 2026-12-31 — Twenty doc-notes without an exclamation mark have a page, and a closed issue
 
