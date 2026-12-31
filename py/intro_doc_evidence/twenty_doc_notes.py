@@ -91,7 +91,7 @@ NOTES = {
     ),
     "Ruth 2:13": (
         UNLISTED,
-        (("Nowhere else, and defective, without a [[ו]]", "ל׳ חס׳ ו׳"),),
+        (("Nowhere else defective, without a [[ו]]", "ל׳ חס׳ ו׳"),),
         "",
         309,
         "It does not contradict it: see below.",
@@ -145,7 +145,7 @@ NOTES = {
     ),
     "Daniel 7:24": (
         UNMARKED,
-        (("Nowhere else, and defective", "ל׳ חס׳"),),
+        (("Nowhere else defective", "ל׳ חס׳"),),
         "",
         338,
         "The codex’s spelling is full.",

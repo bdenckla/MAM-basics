@@ -151,7 +151,10 @@ settled the question, and the page was rewritten to say so.
   places in *The Biblical Text in the Jerusalem Crown Edition*. A second agent transcribed these entries without seeing
   the first text, and the two agreed on every note, place and page. The generator checks the notes against the characters
   that `printed-passages.json` declares for the book's entries. Its counts, of the doc-notes and of the exclamation marks
-  in the Introduction's lists, were made by script on 2026-12-31, after that day's change at Ecclesiastes 1:17.
+  in the Introduction's lists, were made by script on 2026-12-31, after that day's change at Ecclesiastes 1:17. Later that
+  day a question from Ben about #448 led to a correction in the English of two notes. At Ruth 2:13 and Daniel 7:24 the note
+  has no vav before `חס׳`, and so says only “nowhere else defective”.
+  [`doc/masoretic-note-nowhere-else.md`](../../doc/masoretic-note-nowhere-else.md) has the sources.
 - **What the pages say of WLC and UXLC** comes from the data files in `in/wlc412/` to `in/wlc422/` and `in/UXLC-39/`, and
   from UXLC's change records in `in/UXLC-misc/all_changes.json`.
 - **The pages' statements** were checked against the sources by agents that had not written them, once in a first draft and
