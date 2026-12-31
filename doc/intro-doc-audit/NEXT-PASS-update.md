@@ -818,3 +818,38 @@ in Sefaria’s photograph of the codex’s page:
   its stroke was. The doc-note calls that an unsuccessful attempt to erase the ו, and has the
   codex’s siglum only at the spelling with the ו. This audit had compared the spellings at the
   three places, which agree, and not the question marks.
+
+## 2026-12-31 — Twenty doc-notes without an exclamation mark have a page, and a closed issue
+
+The entry of 2026-12-30 on the doc-note at Daniel 5:7 counts twenty doc-notes that have no
+exclamation mark at the Leningrad Codex’s spelling, though they name the codex’s own
+Masorah for MAM’s. The question whether they should have one was dropped that evening, and
+no issue had it. On 2026-12-31 Ben asked where it was tracked. Then he wrote that he
+thought he had dropped it “because the doc-notes are not wrong per se, unless we insist
+that the doc-notes always contain the "bang" information in the chapter four
+tables/lists”, and asked:
+
+> Please write this all up as a thin github issue pointing to a github-pages evidence
+> page and then close the issue as not planned.
+
+So the question has
+[a page of its own](../../gh-pages/intro-doc-evidence/doc-notes-without-exclamation-mark.html)
+and an issue, #449, which is closed as not planned. The doc-notes stay as they are, and
+nothing has been changed in MAM. The page shows each doc-note, what the Introduction has
+on the same word, and the codex’s Masoretic note, by Breuer’s *The Biblical Text in the
+Jerusalem Crown Edition*. The twenty are:
+
+- in the Torah: Genesis 46:14, Leviticus 19:4, and Numbers 9:7 and 13:32;
+- in the Prophets: Jeremiah 31:17, Micah 2:7 and 5:4, and Zechariah 1:17, 5:8 and 8:21;
+- in the Writings: Ruth 2:13, Lamentations 4:13, 4:15 and 5:19, Esther 9:22, Daniel 5:7,
+  5:19 and 7:24, and Nehemiah 7:61 and 11:26.
+
+Since the change at Ecclesiastes 1:17, the Introduction’s lists of spellings, in chapters 3
+and 4, have an exclamation mark at 183 spellings of the codex. At 166 of them the doc-note
+has one too. At the other 17 it has none: at 16 of the twenty, and at Exodus 28:28, which is
+in #410. At four of the twenty the Introduction has no exclamation mark either: its lists do
+not have Micah 5:4 and Ruth 2:13, and #448 asks about its items on Daniel 7:24 and Nehemiah
+11:26. The Introduction gives no rule that a doc-note must have the mark wherever its lists
+have it.
+
+This audit has no case on the question, and so no card.

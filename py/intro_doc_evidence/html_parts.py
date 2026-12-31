@@ -133,12 +133,17 @@ def place(passage):
     return passage["address"]
 
 
-def both(slug):
-    """The passages that disagree, each under a heading that links to it."""
+def passages(slug, name):
+    """The passages that passages.json has for a page under a name, each under a heading that links to it."""
     rows = []
-    for passage in data.quoted(slug)["both"]:
+    for passage in data.quoted(slug)[name]:
         rows += [link(place(passage), passage["heading"]), *passage["texts"]]
     return claims(*rows)
+
+
+def both(slug):
+    """The passages that disagree."""
+    return passages(slug, "both")
 
 
 def changes(slug):

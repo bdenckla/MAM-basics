@@ -17,7 +17,7 @@ _BLOCKS = {
     "summary",
 }  # none of them opens with Hebrew
 # words of Hebrew prose that have one point, in the Introduction and in a book; they keep the font of the prose
-_IN_PROSE = {"בהעלֹתך", "עֹבדיה", "שׂמאלית"}
+_IN_PROSE = {"בהעלֹתך", "עֹבדיה", "קדֹשים", "שׂמאלית"}
 # a Latin abbreviation such as p.m., unless a word follows it.  Where text runs from right to left its last period
 # goes to its left, as Ben saw on 2026-12-30: "it reads .p.m (dot-p-dot-m) not p.m."
 _ABBREVIATION = re.compile(r"\b(?:[A-Za-z]\.){2,}(?!\s*\w)")

@@ -2,7 +2,7 @@
 
 State: live
 
-`gh-pages/intro-doc-evidence/` has a page for each of 25 questions, and an index of them. Each question is about a
+`gh-pages/intro-doc-evidence/` has a page for each of 26 questions, and an index of them. Each question is about a
 place where MAM's Introduction and MAM's documentation notes do not agree, or where one of them seems wrong. Ben,
 2026-12-29, of 23 decisions that a Claude session had put to him: "Rather than resolving all (or any) of these decisions
 here, I suggest that each one of them be made a GitHub Pages-served web page of its own, pointed to from the relevant
@@ -10,32 +10,41 @@ github issue (they are all already mentioned in a github issue right? If not, gi
 own thin github issue). Assume that the small amount of copyrighted material involved (e.g. Da'at Miqra crops and Unicode
 transcriptions) is within fair use."
 
-One question is settled, the one on Ecclesiastes 1:17: Ben decided it on 2026-12-31, and his bot changed MAM that day. On
-21 pages Claude proposes a change, and three leave a question open. Nothing has been changed in MAM because of these 24.
+Two questions are settled. The one on Ecclesiastes 1:17 Ben decided on 2026-12-31, and his bot changed MAM that day. The
+one on twenty doc-notes without an exclamation mark he decided that day too, and nothing was changed in MAM. On 21 pages
+Claude proposes a change, and three leave a question open. Nothing has been changed in MAM because of these 24.
 A page's last sections name the issue, or the issues, where its question is followed. The site's own index does not list
 the pages. The questions come from the audit in [`doc/intro-doc-audit/`](../../doc/intro-doc-audit/README.md), whose
 cards link the pages. The pages do not link the audit's page, because Ben asked on 2026-10-31 that no other page do so.
 They have no paragraph on what MAM, its Introduction and its doc-notes are. Each page, and the index, had one until
 2026-12-30, when Ben asked for it to be deleted.
 
+The question on the twenty doc-notes is whether they should have an exclamation mark at the Leningrad Codex's spelling. It
+came up at the doc-note at Daniel 5:7, in the work on the page on Ecclesiastes 1:17, which asked it at its end until
+2026-12-30. That evening Ben agreed to drop it. On 2026-12-31 he asked where it was tracked, and then: "Please write this
+all up as a thin github issue pointing to a github-pages evidence page and then close the issue as not planned." The issue
+is #449. The question has no card in the audit, whose log has an entry on it.
+
 ## Which file holds what
 
-- The pages' words are in three modules of [`py/intro_doc_evidence/`](../../py/intro_doc_evidence/): `torah.py`,
-  `prophets.py` and `writings.py`, one `Page` for each question. `page.py` there says what a `Page` holds, `notes.py`
-  names the sources and explains the signs, and `build.py` has the frame and the index. The definitions of ketiv and
-  qere in `notes.py` are Ben's, of 2026-12-31, nearly in his words, and what a page says of a ketiv or a qere must agree
-  with them.
+- The pages' words are in four modules of [`py/intro_doc_evidence/`](../../py/intro_doc_evidence/): `torah.py`,
+  `prophets.py`, `writings.py` and `twenty_doc_notes.py`, one `Page` for each question. `page.py` there says what a
+  `Page` holds, `notes.py` names the sources and explains the signs, and `build.py` has the frame and the index. The
+  definitions of ketiv and qere in `notes.py` are Ben's, of 2026-12-31, nearly in his words, and what a page says of a
+  ketiv or a qere must agree with them.
 - `passages.json` has what the pages quote from the Introduction and the doc-notes, in Hebrew and English: under `both`,
   the passages that do not agree; under `changes`, each passage that a proposed change touches, as it is and as proposed;
-  under `forms`, the atoms that a page sets one above the other; and under `pieces`, what a page quotes further down. All
-  of it is frozen as it was on the day that `quoted_on` gives, since it is what the question is about. It was lifted by
-  script from the site's English edition of the Introduction, from `MAM-doc-notes-en/` and from MAM's text, never
-  retyped. The heading of a passage from a doc-note links MAM with doc, by Ben's decision of 2026-12-29 on every such
-  link. So the file has the doc-note's verse, under `doc_note`, and the generator finds the page that shows the
-  doc-note: long ones are on a second page. A passage from the Introduction has its `address` in the site's edition.
-  On the page of a settled question `made` takes the place of `changes`. It has each passage that was changed, before the
-  change and after it, and it is lifted by script too. A doc-note's passage has no `doc_note` there, and its heading no
-  link, since MAM with doc has a doc-note's new words only after a refresh from Wikisource.
+  under `forms`, the atoms that a page sets one above the other; under `pieces`, what a page quotes further down; and
+  under `places`, the twenty doc-notes of the page on them, with the Introduction's items on the same words. All of it is
+  frozen as it was on the day that `quoted_on` gives, since it is what the question is about. The page on the twenty
+  doc-notes has a `quoted_on` of its own. All of it was lifted by script from the site's English edition of the
+  Introduction, from `MAM-doc-notes-en/` and from MAM's text, never retyped. The heading of a passage from a doc-note
+  links MAM with doc, by Ben's decision of 2026-12-29 on every such link. So the file has the doc-note's verse, under
+  `doc_note`, and the generator finds the page that shows the doc-note: long ones are on a second page. A passage from the
+  Introduction has its `address` in the site's edition.
+  On the page of a settled question `made` takes the place of `changes`, if MAM was changed. It has each passage that was
+  changed, before the change and after it, and it is lifted by script too. A doc-note's passage has no `doc_note` there,
+  and its heading no link, since MAM with doc has a doc-note's new words only after a refresh from Wikisource.
   One passage is from neither: the *Masora Thesaurus*'s entry on the page on Ecclesiastes 1:17, which Ben copied from
   Accordance on 2026-12-30. In Accordance the dot above a letter of a Masoretic note is Unicode UPPER DOT; here it is
   COMBINING DOT ABOVE, as in `printed-passages.json`.
@@ -81,6 +90,8 @@ page's module; the quoted passage stays as it is.
 1. On its page, say what was decided, by whom and when, and what was changed. The `Page` gets the day under `settled` and
    the words under `decision`, and loses its `change`. `build.py` then rewords the box at the top, puts the decision and
    the changed passages first, and counts the question as settled in the index. The page on Ecclesiastes 1:17 is the model.
+   Where nothing was changed in MAM, `passages.json` has no `made` for the page, and the box and the index say so. The page
+   on the twenty doc-notes is the model for that, and the index's words on it stand in `build.py`.
 2. The passages stay as they were on the day that `quoted_on` gives. In `passages.json`, `made` takes the place of
    `changes`. What the page says of a passage that was changed goes into the past tense.
 3. Say so in the issue that links the page, and on the case's card in the audit.
@@ -112,14 +123,15 @@ the page looked for a contradicting Masoretic note only beside the place itself,
 the codex. He also asked for images that show the margins on both sides and the whole chanted word. In the evening he
 looked for the noun in the *Masora Thesaurus*, and found no entry for either of its two forms. Before midnight he found
 none for the spelling with one vav either, which MAM has at Ecclesiastes 1:17. He also agreed to drop a related question
-that the page had asked: whether the doc-note at Daniel 5:7, and eleven others, lack an exclamation mark. On 2026-12-31
-the page took in three details that only a comment on its issue, #447, had: from which words on the doc-note would need
-other words if a question mark came, the day on which Ben looked in Accordance, and a link to chapter 4's list of
-spellings on Hebrew Wikisource. The page had proposed one question mark, at the spelling with two vav letters. Ben asked
-that morning whether both spellings should have one, and how chapter 4 writes that elsewhere. A survey of its lists found
-two items that have it, at 2 Kings 17:31 and Nehemiah 10:13, which the page had overlooked. The survey is in the audit's
-[`NEXT-PASS-update.md`](../../doc/intro-doc-audit/NEXT-PASS-update.md), in the last entry of that day. Ben then settled the
-question, and the page was rewritten to say so.
+that the page had asked: whether the doc-note at Daniel 5:7, and eleven others, lack an exclamation mark. That question
+has a page of its own now, as is said above. On 2026-12-31 the page on Ecclesiastes 1:17 took in three details that only a
+comment on its issue, #447, had: from which words on the doc-note would need other words if a question mark came, the day
+on which Ben looked in Accordance, and a link to chapter 4's list of spellings on Hebrew Wikisource. That page had proposed
+one question mark, at the spelling with two vav letters. Ben asked that morning whether both spellings should have one,
+and how chapter 4 writes that elsewhere. A survey of its lists found two items that have it, at 2 Kings 17:31 and
+Nehemiah 10:13, which the page had overlooked. The survey is in the audit's
+[`NEXT-PASS-update.md`](../../doc/intro-doc-audit/NEXT-PASS-update.md), in that day's entry on Ecclesiastes 1:17. Ben then
+settled the question, and the page was rewritten to say so.
 
 - **Printed books.** One agent transcribed and translated the passages. A second agent transcribed the same images without
   seeing the first text. Every difference between the two was settled on enlarged images. Ten images have no
@@ -135,6 +147,11 @@ question, and the page was rewritten to say so.
   2026-12-29, and one of those agents described them too. MAM-private has a record of them.
 - **What the page on Ecclesiastes 1:17 says of BHQ and the *Masora Thesaurus*** comes from Ben, who looked them up in
   Accordance. Claude has seen neither.
+- **The page on the twenty doc-notes** shows no image. Its Masoretic notes are those of Breuer's entries on the twenty
+  places in *The Biblical Text in the Jerusalem Crown Edition*. A second agent transcribed these entries without seeing
+  the first text, and the two agreed on every note, place and page. The generator checks the notes against the characters
+  that `printed-passages.json` declares for the book's entries. Its counts, of the doc-notes and of the exclamation marks
+  in the Introduction's lists, were made by script on 2026-12-31, after that day's change at Ecclesiastes 1:17.
 - **What the pages say of WLC and UXLC** comes from the data files in `in/wlc412/` to `in/wlc422/` and `in/UXLC-39/`, and
   from UXLC's change records in `in/UXLC-misc/all_changes.json`.
 - **The pages' statements** were checked against the sources by agents that had not written them, once in a first draft and

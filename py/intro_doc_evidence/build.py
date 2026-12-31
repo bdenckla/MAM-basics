@@ -4,26 +4,35 @@
 
 Each page is about a place where MAM's Introduction and MAM's doc-notes do not agree, or where one of them
 seems wrong.  It quotes both, shows the evidence, and says what Claude proposes, or what was decided once its
-question was settled.  The questions come from the audit of doc/intro-doc-audit/.  Ben, 2026-12-29: "I suggest that each one of them be made a GitHub Pages-served
-web page of its own, pointed to from the relevant github issue".  No page here links to the audit's page, since
-Ben asked on 2026-10-31 that no other page do so.
+question was settled.  The questions come from the audit of doc/intro-doc-audit/, or came up in the work on them.
+Ben, 2026-12-29: "I suggest that each one of them be made a GitHub Pages-served web page of its own, pointed to
+from the relevant github issue".  No page here links to the audit's page, since Ben asked on 2026-10-31 that no
+other page do so.
 
-torah.py, prophets.py and writings.py have the pages' words.  in/intro-doc-evidence/ has what the pages quote:
-the passages, frozen as they were on one day, the transcriptions of the printed books, and the images' captions.
-The images themselves are tracked only in gh-pages/intro-doc-evidence/img/.
+torah.py, prophets.py, writings.py and twenty_doc_notes.py have the pages' words.  in/intro-doc-evidence/ has what
+the pages quote: the passages, frozen as they were on one day, the transcriptions of the printed books, and the
+images' captions.  The images themselves are tracked only in gh-pages/intro-doc-evidence/img/.
 """
 
 import re
 from pathlib import Path
 
-from intro_doc_evidence import data, lint, notes, prophets, torah, writings
+from intro_doc_evidence import (
+    data,
+    lint,
+    notes,
+    prophets,
+    torah,
+    twenty_doc_notes,
+    writings,
+)
 from intro_doc_evidence import html_parts as H
 from intro_doc_evidence.page import Image, issue
 from mb_cmn import paths, provenance, site_links
 from near_aleppo import link_presentation
 
 SITE = paths.gh_pages_dir()
-PAGES = (*torah.PAGES, *prophets.PAGES, *writings.PAGES)
+PAGES = (*torah.PAGES, *prophets.PAGES, *writings.PAGES, twenty_doc_notes.PAGE)
 WRITTEN = "2026-12-29"
 # the audit's 28 cases: these have no page, and one of the others has two
 NO_CONTRADICTION = (
@@ -89,7 +98,7 @@ def _listed(items):
 def caveat(page):
     """Who wrote the page, and when."""
     revised = f" and revised it on {page.revised}" if page.revised else ""
-    return f"{CAVEAT}wrote it on {WRITTEN}{revised}"
+    return f"{CAVEAT}wrote it on {page.written or WRITTEN}{revised}"
 
 
 def where_followed(page):
@@ -114,24 +123,33 @@ def page_body(page):
     both = H.both(page.slug)
     passages = both + (H.changes(page.slug) if page.change else "")
     assert bool(page.forms) == bool(quoted.get("forms")), page.slug
-    assert bool(page.settled) == bool(page.decision) == ("made" in quoted), page.slug
+    made = "made" in quoted  # whether MAM was changed once the question was settled
+    assert bool(page.settled) == bool(page.decision), page.slug
+    assert page.settled or not made, page.slug
     wrong = [section(page.wrong)]
     if page.forms:
         wrong.append(H.in_question(page.slug, page.forms))
-    if page.settled:
+    if made:
         # the key to the signs stands under the first table, which is that of the changes
         wrong += [both, notes.key(both, "", [])]
-        assert not page.change and not page.left and "changes" not in quoted, page.slug
-        state = f"{caveat(page)}. The question was settled on {page.settled}, and MAM has been changed."
-        parts = [
-            ("What was decided", _decided(page, both)),
-            ("What did not agree", "\n".join(wrong)),
-            ("Claude’s answer", section(page.answer)),
-        ]
+        parts = [("What did not agree", "\n".join(wrong))]
     else:
         wrong += [both, notes.key(both, passages, list(page.key))]
         parts = [("What does not agree", "\n".join(wrong))]
-    if page.change:
+    if page.settled:
+        assert not page.change and not page.left and "changes" not in quoted, page.slug
+        since = "MAM has been changed" if made else "nothing has been changed in MAM"
+        state = (
+            f"{caveat(page)}. The question was settled on {page.settled}, and {since}."
+        )
+        decision = _decided(page, both) if made else section(page.decision)
+        answer = "Claude’s answer" if made else "What the sources say"
+        parts = [
+            ("What was decided", decision),
+            *parts,
+            (answer, section(page.answer)),
+        ]
+    elif page.change:
         assert not page.left and quoted["changes"], page.slug
         state = f"{caveat(page)}, and proposes a change. Nobody has decided on it, and nothing has been changed in MAM."
         change = (
@@ -145,7 +163,7 @@ def page_body(page):
             ("Claude’s answer", section(page.answer)),
             ("The proposed change", change),
         ]
-    elif not page.settled:
+    else:
         assert page.left and "changes" not in quoted, page.slug
         state = (
             f"{caveat(page)}. The question is open: nothing has been changed in MAM."
@@ -185,8 +203,8 @@ def page_body(page):
                 bool(images),
                 'class="arrow' in body,
                 any(map(data.transcription, images)),
-                data.quoted_on(),
-                bool(page.settled),
+                data.quoted_on(page.slug),
+                made,
             ),
         )
     )
@@ -198,6 +216,9 @@ def page_body(page):
 def index_body():
     proposals = [page for page in PAGES if page.change]
     settled = [page for page in PAGES if page.settled]
+    changed = [page for page in settled if "made" in data.quoted(page.slug)]
+    unchanged = twenty_doc_notes.PAGE
+    assert [page for page in settled if page not in changed] == [unchanged]
     left = len(PAGES) - len(proposals) - len(settled)
     rows = []
     for page in PAGES:
@@ -213,26 +234,27 @@ def index_body():
         revised += f" It revised the {noun} on {_listed(places)} on {day}."
     others = CASES - len(NO_CONTRADICTION)
     assert (
-        len(PAGES) == others + 2
-    )  # one case has two pages, and Psalm 17:14 is none of the 28
+        len(PAGES) == others + 3
+    )  # one case has two pages, and Psalm 17:14 and the twenty doc-notes are none of the 28
     about = (
         "<p>An AI-made comparison of the Introduction with the doc-notes found cases where the two might not agree. For"
         f" {CASES} of them Claude, an AI model, looked for evidence outside MAM: in photographs of manuscripts, in"
         " printed books, and in digital transcriptions and their change records. In"
         f" {NUMBERS[len(NO_CONTRADICTION)]} of the {CASES} nothing needs to change, since the two do not contradict each other:"
         f" {_listed(NO_CONTRADICTION)}. The other {others} are here, and one of them has two pages, at Numbers 1:10 and at"
-        f" Numbers 10:19. The question at Psalm 17:14 came up on the way. That makes {len(PAGES)} pages.</p>",
+        " Numbers 10:19. Two more questions came up on the way: the one at Psalm 17:14, and the one on twenty doc-notes"
+        f" without an exclamation mark. That makes {len(PAGES)} pages.</p>",
         "<p>At five of these places the Introduction and a doc-note do not contradict each other, and something else is"
         " wrong: at Leviticus 3:17 the doc-note contradicts itself, at 2 Samuel 16:23 it leaves something out, at Psalm 17:14"
         " it disagrees with the source that it quotes, and at 2 Samuel 6:5 and in chapter 2’s footnote 53 the Introduction"
         " disagrees with MAM’s text.</p>",
-        f"<p>{NUMBERS[len(settled)].capitalize()} of the {len(PAGES)} questions"
-        f" {'is' if len(settled) == 1 else 'are'} settled, and MAM has been changed: {_listed([page.place for page in settled])}."
-        f" On {len(proposals)} pages Claude proposes a change, and shows the passage as it is and as proposed. The other"
+        f"<p>{NUMBERS[len(settled)].capitalize()} of the {len(PAGES)} questions are settled. MAM has been changed at"
+        f" {_listed([page.place for page in changed])}, and the twenty doc-notes without an exclamation mark stay as they"
+        f" are. On {len(proposals)} pages Claude proposes a change, and shows the passage as it is and as proposed. The other"
         f" {NUMBERS[left]} leave a question open. Nobody has decided on any of these {len(proposals) + left}, and nothing"
         " has been changed in MAM because of them.</p>",
         '<p class="ai-caveat"><em>AI-generated pages, not yet reviewed by a human.</em> Claude, an AI model, wrote them'
-        f" on {WRITTEN}.{revised}</p>",
+        f" on {WRITTEN}, and the one on the twenty doc-notes on {unchanged.written}.{revised}</p>",
     )
     return "\n".join(
         (
