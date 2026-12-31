@@ -186,6 +186,16 @@ The manuscript and the edition have the same marks at all of these places. The b
 MAM's own, and so was the bold, which MAM's quotations from the list now have nowhere. The numbers at Genesis 41:33,
 43:12 and 43:26, Exodus 28:15 and Deuteronomy 23:2 are counts in a Masoretic note.
 
+Ben asked whether other words than `ונמסר`, `ונמסר עליו` and `ונמסר על` introduce such a note. In the 124 quotations
+one does: `ומסר עליו`, in the same sense, at Genesis 41:45 and 41:50. A single letter follows these words at five of
+their eight places, and it is a number at all five. But a Masoretic note of one letter is not always a number. A ל can be
+the number 30, but it is also short for `לית`, “there is no other”. The list has that note once, at Genesis 11:29, with
+`לית` written out. Besides the list's notes, MAM's doc-notes have six that are only one letter. Four are numbers: 2 at
+Joshua 3:4, 3 at 2 Samuel 19:20 and at Job 18:15, and 7 at Psalms 27:13. At 2 Samuel 19:20 and Psalms 27:13 MAM adds
+`[נקודות]`, “dots”, to the letter. The other two are a ל for “there is no other”, at Isaiah 44:17 and Zephaniah 2:9, and
+MAM gives both as notes of the Aleppo Codex. In none of the six does the letter mean itself. In a longer note it can: at
+Deuteronomy 32:6 MAM quotes `ה' רב'`, “a large he”.
+
 At Genesis 22:13 the edition has the number in parentheses, so it takes the number for an error. Its note on the question
 (p. 185) cites *Minḥat Shai* for two pataḥ marks, which may be why. But the number fits, since the two chanted words that
 the question quotes have three pataḥ marks, one in `נאחז` and two in `בסבך`. MAM has the number, as the manuscript does,
@@ -230,9 +240,9 @@ should be ABOVE the letter (the alef), not before it.” Four things bore on it,
    `לא כן אלא ב"א ונמסר ג"`, at Deuteronomy 23:2, looked like a pair of quotation marks. Our English took them for one
    until 2026-12-29, when a session corrected it. And `וה"א`, at Genesis 4:23, looked like “and he”, since the name of
    the letter ה has an alef. MAM's doc-notes have `וה"א` in that sense three times, once on Psalms 53:6 and twice on
-   Daniel 7:23, and the list spells the name with an alef at all seven places where it has it. Apart from the bold, only
-   the sense showed that the word at Genesis 4:23 was “and the alef”: the answer gives the letter only a shewa, and that
-   is what the alef of MAM's word has.
+   Daniel 7:23, and the list spells the name with an alef at all seven places where it has it (nos. 33, 137, 219, 271,
+   288, 372 and 405). Apart from the bold, only the sense showed that the word at Genesis 4:23 was “and the alef”: the
+   answer gives the letter only a shewa, and that is what the alef of MAM's word has.
 4. **The strokes of the manuscript stand on the side where MAM had the mark.** With the letter's left edge at 0% and its
    right edge at 100%, the middle of the two strokes is at 91%, 105% and 118% where MAM had the mark before the letter
    (nos. 14, 26 and 372), and at −16% and −23% where MAM had it after (nos. 284 and 322). So Avi may have followed the
@@ -257,6 +267,10 @@ came in with each:
 | Deuteronomy 23 | 26 November, revision 2893494 | at 23:2, `א(ס)=` before the quotation, three sigla among the sources, and bold for the א or the ג |
 | Deuteronomy 23 | 26 November, revision 2893500 | at 23:2, bold for the other letter |
 | Deuteronomy 23 | 26 November, revision 2893501 | at 23:2, Cassuto's notes on the same word |
+
+The edits belong to a larger job. Between MAM-parsed's commits `b5e8f942c6` and `4a1f97c534`, which item 2 above names,
+36 verses of Genesis 1–28 gained a quotation from the list, and 17 more there had theirs changed. In Deuteronomy, 26:8,
+27:8 and 28:13 gained one, and 23:2 had its quotation changed. No other verse of the Torah gained or changed one then.
 
 Moving a mark leaves the size as it was, so the sizes do not show which edit of 26 November moved the one at Deuteronomy
 23:2. It was probably one of the two that put the letters in bold. Why Avi moved it is not recorded. Two reasons are
@@ -455,13 +469,16 @@ or words, and two enclose a note in a margin. MAM's change log has “use ‹›
    of 5774, and `in/mam-ws-intro/ch4.mediawiki` for Kimchi's journey.
 6. **The page histories on Hebrew Wikisource** of Genesis 4, Genesis 13 and Deuteronomy 23. Ben copied them on
    2026-12-30, since Wikisource's robots.txt bars an agent from them.
+7. **What a letter in a Masoretic note means:** the list of Masoretic terms in Yeivin's *Introduction to the Tiberian
+   Masorah*, §132, which has both senses of ל. All of MAM's doc-notes, as refreshed on 2026-12-30, were searched for
+   notes that are only one letter.
 
 Zer's and Ofer's articles are under copyright, so link to them and do not copy them.
 
-**Not consulted:** the Aleppo Codex itself. So what this record says of the codex is what the list, Zer and Ofer
-say of it. MAM's Introduction also links a first copy of *Meʾorot Natan* and Ofer's article on Kimchi's notes, both
-on daat.ac.il, which answered with a check for bots. It links the manuscript on nli.org.il, which refused the
-request. The Internet Archive's page gives that same address as the source of its images.
+**Not consulted:** the Aleppo Codex itself. So what this record says of the codex is what the list, Zer, Ofer and MAM's
+doc-notes say of it. MAM's Introduction also links a first copy of *Meʾorot Natan* and Ofer's article on Kimchi's
+notes, both on daat.ac.il, which answered with a check for bots. It links the manuscript on nli.org.il, which refused
+the request. The Internet Archive's page gives that same address as the source of its images.
 
 ## The places
 
