@@ -731,3 +731,16 @@ of the list of manuscripts that agree with MAM’s text, which has the meteg:
 
 So item 3 at the end of the entry of 2026-12-28 is done. Still open are the twenty-five
 questions of 2026-12-29, each in its issue, and Avi’s answers in #397 and #411.
+
+## 2026-12-30 — The question about the doc-note at Daniel 5:7 is dropped
+
+The page on [Ecclesiastes 1:17](review.html#SPELLING-SOURCE-ECCLESIASTES) had a related
+question at its end: whether the doc-note at Daniel 5:7 lacks an exclamation mark. On
+2026-12-30 Ben asked why a spelling that has one in chapter 4 should have one in its
+doc-note too, and that evening he agreed to drop the question. Only MAM’s practice speaks
+for it. Of the 194 doc-notes that name the Leningrad Codex’s own Masorah for MAM’s spelling
+and against the codex’s, 174 have an exclamation mark at the codex’s spelling, and 20 do
+not. But no key of the Introduction asks for one, and nothing that the 20 say is wrong. So
+four of the pages have a related question now, and not five.
+
+The page’s own question is still open, in #447.

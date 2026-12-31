@@ -147,46 +147,6 @@ def _with_a_question_mark():
     return H.claims("Chapter 4’s item on Ec 1:17 with a question mark", piece)
 
 
-def _eleven_more():
-    """The other doc-notes that lack an exclamation mark that chapter 4 has."""
-    places = (
-        ("Jeremiah", 31, 17),
-        ("Micah", 2, 7),
-        ("Zechariah", 1, 17),
-        ("Zechariah", 5, 8),
-        ("Zechariah", 8, 21),
-        ("Lamentations", 4, 13),
-        ("Lamentations", 4, 15),
-        ("Lamentations", 5, 19),
-        ("Esther", 9, 22),
-        ("Daniel", 5, 19),
-        ("Nehemiah", 7, 61),
-    )
-    links = [
-        H.link(H.place({"doc_note": place}), f"{place[0]} {place[1]}:{place[2]}")
-        for place in places
-    ]
-    return (
-        "<p>Eleven more doc-notes are like the one at Daniel 5:7. They name the codex’s Masorah for MAM’s spelling, and"
-        " have no exclamation mark at the codex’s spelling, though chapter 4 has one there. They are at"
-        f" {', '.join(links[:-1])} and {links[-1]}.</p>"
-    )
-
-
-def _daniel():
-    """Chapter 4's items on Daniel 5:7 and 5:29, and the doc-notes' parts on the same atom."""
-    pieces = data.quoted("ecclesiastes-1v17")["pieces"]
-    return H.claims(
-        "The Introduction, chapter 4, the list of spellings in Daniel",
-        pieces["chapter-4-5v7"],
-        pieces["chapter-4-5v29"],
-        "The doc-note at Daniel 5:7, the doc-part on the Leningrad Codex’s ketiv",
-        pieces["doc-note-5v7"],
-        "The doc-note at Daniel 5:29, the doc-part on the Leningrad Codex’s ketiv",
-        pieces["doc-note-5v29"],
-    )
-
-
 def _wickes_and_breuer():
     """The footnote's four wrong verses, and what the two source lists and MAM's text have."""
     return H.table(
@@ -705,19 +665,10 @@ PAGES = (
         ),
         unchecked=(
             "Claude has not read the whole Masorah of the codex. That it has no note on [[הוללות]] is known only from the Masora"
-            " Thesaurus, which has not been searched for the spelling [[הוללת]] yet.",
+            " Thesaurus.",
             "Claude has not seen BHQ or the Masora Thesaurus. What this page says of them comes from Ben Denckla, who publishes"
             " this site and looked them up in Accordance.",
             "Only MAM’s editor can say what the exclamation mark was meant for.",
-        ),
-        related=(
-            "A related question: exclamation marks that are missing",
-            "At Daniel 5:7 it is the other way round. The ketiv of the Leningrad Codex is the same there and at Daniel 5:29, and"
-            " at both verses the doc-note says, in the doc-part before the one quoted here, that the codex’s Masorah has"
-            " another ketiv. Chapter 4 has the exclamation mark at both verses, and the doc-note at 5:29 has it too. The"
-            " doc-note at 5:7 does not. Should it?",
-            _daniel,
-            _eleven_more,
         ),
         signs=(
             (
