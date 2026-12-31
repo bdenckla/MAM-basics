@@ -800,12 +800,21 @@ change, and through the doc-notes at the places that it found:
    question mark only at the spelling that MAM does not adopt: Genesis 47:24 and Exodus 36:21
    in chapter 3, and Ezra 2:42 and Ezra 10:44 in chapter 4.
 
-Two things are open from this, both for Ben to decide:
+Two things are open from this, both for Ben to decide. A session looked at each word that day
+in Sefaria’s photograph of the codex’s page:
 
-- **Ezra 10:44.** He wants a question mark at both spellings there too, if the doubt is
-  between those two alone. He is to see a photograph of the word first.
-- **Genesis 47:24 and Exodus 36:21.** The doc-notes there have the codex’s siglum with a
-  question mark for both spellings. By them, at Genesis 47:24 the second י may have run into
-  the ת after it, and at Exodus 36:21 a ו seems to have been joined to the ת after it, to
-  correct the spelling. So the codex may have MAM’s spelling, and the items do not say so.
-  This audit had compared the spellings there, which agree, and not the question marks.
+- **Ezra 10:44** (page F454A, column 2, line 12). Ben wants a question mark at both spellings
+  there too, if the doubt is between those two alone, and he is to see the photograph first.
+  The doubt is between those two alone: only the word’s last letter is in doubt, and it can
+  only be a ו or a י. As it stands, it is as long as this scribe’s ו. But the codex’s own note
+  beside it gives נשאו as the qere, so the ketiv had other letters. And by BHQ, which the
+  doc-note cites, a later hand lengthened the י into a ו.
+- **Genesis 47:24** (page F029B, column 3, line 15), **Exodus 36:21** (page F053B, column 3,
+  line 14) **and Ezra 2:42** (page F448A, column 3, line 18). At each of them the codex may
+  have MAM’s spelling, and the item does not say so. At Genesis 47:24 the second י may have
+  run into the right leg of the ת, and at Exodus 36:21 the ו was joined to the ת, it seems to
+  correct the spelling. The doc-notes say so, and have the codex’s siglum with a question mark
+  for both spellings. At Ezra 2:42 only the top of the ו is left, and a gray smear lies where
+  its stroke was. The doc-note calls that an unsuccessful attempt to erase the ו, and has the
+  codex’s siglum only at the spelling with the ו. This audit had compared the spellings at the
+  three places, which agree, and not the question marks.
