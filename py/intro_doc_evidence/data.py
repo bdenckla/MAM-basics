@@ -78,7 +78,12 @@ def check():
     Raise too if one that has more than words of the Bible has no translation.  Ben, 2026-12-30: "only translate
     Bible words in the rare case in which their meaning is at issue".  A word with neither a point nor an accent is
     taken to be the book's own.
+
+    Raise as well unless each image has either the height of its letters or a width of its own.
     """
+    for name, entry in load("images.json")["images"].items():
+        if ("letters" in entry) == ("rem" in entry):
+            raise ValueError(f"{name}: an image has one of letters and rem")
     for name, entry in load("printed-passages.json")["passages"].items():
         if unknown := set(entry) - _KEYS:
             raise ValueError(f"{name}: unknown keys: {sorted(unknown)}")

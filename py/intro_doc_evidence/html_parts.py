@@ -19,6 +19,7 @@ from py_html.wlc_utils_html import el_to_str_no_wbr
 FOLDER = "intro-doc-evidence"  # below the deploy root
 MAQAF = "\N{HEBREW PUNCTUATION MAQAF}"
 WHOLE_LINES = 36  # rem; an image of a book that is wider keeps its width on a narrow screen, and scrolls
+CLOSE_UP_LETTERS = 5  # rem; how tall the letters stand in a close-up of a manuscript
 # titles of books, each before a shorter title that it starts with
 TITLES = (
     "The Aleppo Codex of the Bible: A Study of Its Vocalization and Accentuation",
@@ -317,6 +318,17 @@ def transcribed(name):
     return hebrew, english
 
 
+def _width(image):
+    """The width at which an image is shown, in rem.
+
+    For a close-up of a manuscript images.json has the height of the letters in the image's own pixels, and the
+    image is shown so wide that they stand CLOSE_UP_LETTERS tall.  Every other image has a width of its own there.
+    """
+    if "letters" in image:
+        return round(CLOSE_UP_LETTERS * image["size"][0] / image["letters"], 1)
+    return image["rem"]
+
+
 def figure(name):
     """One image: its source, what to look at, the image, and below it its text and any translation.
 
@@ -337,12 +349,13 @@ def figure(name):
         f'<span class="arrow {side}" style="left:{at}%" aria-hidden="true"></span>'
         for side, at in pointers
     )
+    width = _width(image)
     shown = (
-        f'<div class="shown{sides}" style="width:min(100%,{image["rem"]}rem)"><a href="img/{name}.jpg">'
+        f'<div class="shown{sides}" style="width:min(100%,{width}rem)"><a href="img/{name}.jpg">'
         f'<img src="img/{name}.jpg" alt="{alt}" width="{wide}" height="{high}" loading="lazy"></a>{arrows}</div>'
     )
     passage = transcribed(name)
-    if not photograph and image["rem"] > WHOLE_LINES:
+    if not photograph and width > WHOLE_LINES:
         # what has a transcription is Hebrew, so its lines start at the right
         shown = f'<div class="lines"{' dir="rtl"' if passage else ""}>{shown}</div>'
     return (

@@ -65,8 +65,16 @@ is #449. The question has no card in the audit, whose log has an entry on it.
   - `goes_on`, where the source's text goes on after the passage. The page adds "[…]";
   - `left_to_right`, where the line runs from left to right in its book, as in the appendix of an English edition;
   - `remark`, a remark on the transcription, which the page does not show.
-- `images.json` has each image's caption and size, the width at which it is shown, where the arrows beside it stand, and
-  the address of the photograph that a crop comes from.
+- `images.json` has each image's caption and size, where the arrows beside it stand, and the address of the photograph
+  that a crop comes from. It also settles how wide the page shows the image, in one of two ways:
+  - `letters`, for a close-up of a manuscript, which shows a word or a few words: the height of a letter such as `ה`, in the
+    image's own pixels. The page shows the image so wide that its letters stand 5 rem tall, as `CLOSE_UP_LETTERS` in
+    `html_parts.py` says, so the letters of all the close-ups are about equally large. The rule dates from 2026-12-31. Ben
+    then asked for the manuscript images on the page on Psalm 18:7 to be "about half their size", and for the same to be
+    done on other recent pages with images "similarly zoomed in, i.e. only containing a single chanted word or so";
+  - `rem`, the width itself, for every other image: a whole line of a manuscript, with its margins or without, a crop of a
+    printed book, or a Masoretic note. The letters of a note are about half as tall as those of the Bible's text beside it,
+    and stand about 2.7 rem tall.
 - The images are tracked only as published, in `gh-pages/intro-doc-evidence/img/`. MAM-private records which scan or
   photograph, and which part of it, each one was cut from. It also has the evidence on the five cases of the audit in
   which the Introduction and the doc-notes do not contradict each other.

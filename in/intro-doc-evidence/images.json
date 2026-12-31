@@ -186,7 +186,7 @@
     121
    ],
    "alt": "Leningrad Codex, page F002A, column 3, line 1, Genesis 2:10",
-   "rem": 31.0,
+   "letters": 49,
    "photograph": "leningrad-F002A"
   },
   "gen2-photo-wide": {
@@ -207,7 +207,7 @@
     115
    ],
    "alt": "Leningrad Codex, page F002A, column 3, line 3, Genesis 2:10",
-   "rem": 34.0,
+   "letters": 49,
    "photograph": "leningrad-F002A"
   },
   "gen2-golinets-specks": {
@@ -263,7 +263,7 @@
     115
    ],
    "alt": "Leningrad Codex, page F428A, column 2, line 11, the end of Ecclesiastes 7:29",
-   "rem": 35.9,
+   "letters": 54,
    "photograph": "leningrad-F428A"
   },
   "eccl9v15-leningrad": {
@@ -274,7 +274,7 @@
     120
    ],
    "alt": "Leningrad Codex, page F429A, column 1, line 15, the end of Ecclesiastes 9:15",
-   "rem": 49.3,
+   "letters": 55,
    "photograph": "leningrad-F429A"
   },
   "lam1-leningrad": {
@@ -285,7 +285,7 @@
     124
    ],
    "alt": "Leningrad Codex, page F430A, column 1, line 4, an atom of Lamentations 1:1",
-   "rem": 49.3,
+   "letters": 55,
    "photograph": "leningrad-F430A"
   },
   "gen2-bhl": {
@@ -314,7 +314,7 @@
     295,
     130
    ],
-   "rem": 52,
+   "letters": 55,
    "pointers": [
     [
      "above",
@@ -349,7 +349,7 @@
     350,
     130
    ],
-   "rem": 52,
+   "letters": 54,
    "pointers": [
     [
      "above",
@@ -428,7 +428,7 @@
     264,
     134
    ],
-   "rem": 52,
+   "letters": 48,
    "pointers": [
     [
      "below",
@@ -444,7 +444,7 @@
     166,
     116
    ],
-   "rem": 35.3,
+   "letters": 48,
    "pointers": [
     [
      "below",
@@ -460,7 +460,7 @@
     140,
     94
    ],
-   "rem": 29.8,
+   "letters": 48,
    "pointers": [
     [
      "below",
@@ -477,7 +477,7 @@
     238
    ],
    "alt": "Or. 4445, image n179 at archive.org, column 3, line 5, Leviticus 3:17",
-   "rem": 52,
+   "letters": 91,
    "pointers": [
     [
      "below",
@@ -494,7 +494,7 @@
     311
    ],
    "alt": "Or. 4445, image n179 at archive.org, column 3, line 3, the end of Leviticus 3:16",
-   "rem": 34,
+   "letters": 91,
    "pointers": [
     [
      "below",
@@ -511,7 +511,7 @@
     280
    ],
    "alt": "Sassoon 1053, image n91 at archive.org, column 1, line 7, Leviticus 3:17",
-   "rem": 52,
+   "letters": 88,
    "pointers": [
     [
      "below",
@@ -528,7 +528,7 @@
     185
    ],
    "alt": "Sassoon 1053, image n91 at archive.org, column 1, line 8, the end of Leviticus 3:17",
-   "rem": 52,
+   "letters": 88,
    "pointers": [
     [
      "below",
@@ -545,7 +545,7 @@
     116
    ],
    "alt": "Leningrad Codex, page F057B, column 3, line 26, Leviticus 3:17",
-   "rem": 52,
+   "letters": 53,
    "pointers": [
     [
      "below",
@@ -571,7 +571,7 @@
     128
    ],
    "alt": "Leningrad Codex, page F102B, column 1, line 18, Deuteronomy 5:13",
-   "rem": 42.3,
+   "letters": 53,
    "pointers": [
     [
      "below",
@@ -588,7 +588,7 @@
     128
    ],
    "alt": "Leningrad Codex, page F102B, column 1, line 11, Deuteronomy 5:10",
-   "rem": 34.0,
+   "letters": 53,
    "pointers": [
     [
      "below",
@@ -662,7 +662,7 @@
     360,
     142
    ],
-   "rem": 52,
+   "letters": 49,
    "pointers": [
     [
      "below",
@@ -678,7 +678,7 @@
     310,
     110
    ],
-   "rem": 52,
+   "letters": 49,
    "pointers": [
     [
      "below",
@@ -761,7 +761,7 @@
     240,
     120
    ],
-   "rem": 51.0,
+   "letters": 54,
    "pointers": [
     [
      "below",
@@ -804,7 +804,7 @@
     363,
     148
    ],
-   "rem": 52,
+   "letters": 55,
    "pointers": [
     [
      "below",
@@ -821,7 +821,7 @@
     124
    ],
    "alt": "Aleppo Codex, page 58v, column 2, line 4, 2 Samuel 6:6",
-   "rem": 52,
+   "letters": 55,
    "pointers": [
     [
      "below",
@@ -837,7 +837,7 @@
     296,
     112
    ],
-   "rem": 52,
+   "letters": 53,
    "pointers": [
     [
      "below",
@@ -918,7 +918,7 @@
     287,
     194
    ],
-   "rem": 52,
+   "letters": 56,
    "pointers": [
     [
      "below",
@@ -934,7 +934,7 @@
     449,
     133
    ],
-   "rem": 52,
+   "letters": 56,
    "pointers": [
     [
      "below",
@@ -954,7 +954,7 @@
     255,
     152
    ],
-   "rem": 52,
+   "letters": 49,
    "pointers": [
     [
      "below",
@@ -979,7 +979,7 @@
     347,
     119
    ],
-   "rem": 52,
+   "letters": 52,
    "pointers": [
     [
      "above",
@@ -1011,7 +1011,7 @@
     630,
     210
    ],
-   "rem": 52,
+   "letters": 90,
    "pointers": [
     [
      "above",
@@ -1027,7 +1027,7 @@
     405,
     160
    ],
-   "rem": 34,
+   "letters": 90,
    "pointers": [
     [
      "above",
@@ -1078,7 +1078,7 @@
     150
    ],
    "alt": "Leningrad Codex, page F370B, column 1, line 11, Psalm 27:13",
-   "rem": 34,
+   "letters": 46,
    "photograph": "leningrad-F370B"
   },
   "ps27-leningrad-note": {
@@ -1099,7 +1099,7 @@
     147
    ],
    "alt": "Aleppo Codex, page 244v, column 1, line 2, Psalm 27:13",
-   "rem": 34,
+   "letters": 45,
    "photograph": "aleppo-244v"
   },
   "ps27-aleppo-note": {
@@ -1109,7 +1109,7 @@
     258,
     186
    ],
-   "rem": 52,
+   "rem": 27,
    "photograph": "aleppo-244v"
   },
   "ps27-sassoon": {
@@ -1120,7 +1120,7 @@
     321
    ],
    "alt": "Sassoon 1053, the page numbered 640, Psalm 27:13",
-   "rem": 34,
+   "letters": 95,
    "photograph": "sassoon1053-n647"
   },
   "ps27-breuer-entry": {
@@ -1157,7 +1157,7 @@
     341,
     178
    ],
-   "rem": 52,
+   "letters": 52,
    "pointers": [
     [
      "below",
@@ -1173,7 +1173,7 @@
     410,
     145
    ],
-   "rem": 52,
+   "letters": 55,
    "pointers": [
     [
      "below",
@@ -1243,7 +1243,7 @@
     276,
     132
    ],
-   "rem": 52,
+   "letters": 47,
    "pointers": [
     [
      "below",
@@ -1260,7 +1260,7 @@
     245
    ],
    "alt": "Sassoon 1053, image n643 at archive.org, column 2, line 25, Psalm 18:2",
-   "rem": 52,
+   "letters": 100,
    "pointers": [
     [
      "below",
@@ -1277,7 +1277,7 @@
     233
    ],
    "alt": "Or. 9879, image n9 at archive.org, line 10, Psalm 18:2",
-   "rem": 52,
+   "letters": 91,
    "pointers": [
     [
      "below",
@@ -1321,7 +1321,7 @@
     118
    ],
    "alt": "Leningrad Codex, page F368A, column 2, line 27, Psalm 18:7",
-   "rem": 46.1,
+   "letters": 47,
    "pointers": [
     [
      "below",
@@ -1337,7 +1337,7 @@
     157,
     109
    ],
-   "rem": 33.4,
+   "letters": 47,
    "pointers": [
     [
      "below",
@@ -1403,7 +1403,7 @@
     150
    ],
    "alt": "Aleppo Codex, page 245r, column 1, line 9, Psalm 31:12",
-   "rem": 48.4,
+   "letters": 49,
    "pointers": [
     [
      "below",
@@ -1420,7 +1420,7 @@
     122
    ],
    "alt": "Aleppo Codex, page 245r, column 1, line 8, Psalm 31:12",
-   "rem": 35.9,
+   "letters": 49,
    "pointers": [
     [
      "below",
@@ -1472,7 +1472,7 @@
     389,
     136
    ],
-   "rem": 52,
+   "letters": 49,
    "pointers": [
     [
      "below",
@@ -1493,7 +1493,7 @@
     106
    ],
    "alt": "Leningrad Codex, page F373A, column 2, line 14, Psalm 39:13",
-   "rem": 36.8,
+   "letters": 49,
    "pointers": [
     [
      "below",
@@ -1537,7 +1537,7 @@
     136
    ],
    "alt": "Leningrad Codex, page F377A, the left margin: two atoms in the Masorah on Psalm 59:6",
-   "rem": 34,
+   "rem": 20,
    "photograph": "leningrad-F377A"
   },
   "ps39-leningrad-masorah-compare": {
@@ -1548,7 +1548,7 @@
     180
    ],
    "alt": "Leningrad Codex, page F377A, the left margin: three atoms in the Masorah on Psalm 59:6",
-   "rem": 26,
+   "rem": 16,
    "photograph": "leningrad-F377A"
   },
   "ps39-yeivin-masorah": {
@@ -1577,7 +1577,7 @@
     132
    ],
    "alt": "Aleppo Codex, page 265v, column 1, line 19 including two blank lines (line 17 if only non-blank lines are counted), Psalm 119:138",
-   "rem": 52,
+   "letters": 56,
    "pointers": [
     [
      "above",
@@ -1612,7 +1612,7 @@
     118
    ],
    "alt": "Leningrad Codex, page F392A, column 2, line 24 including three blank lines (line 21 if only non-blank lines are counted), Psalm 119:138",
-   "rem": 52,
+   "letters": 52,
    "pointers": [
     [
      "below",
@@ -1677,7 +1677,7 @@
     286,
     160
    ],
-   "rem": 52,
+   "letters": 54,
    "pointers": [
     [
      "below",
@@ -1693,7 +1693,7 @@
     286,
     160
    ],
-   "rem": 52,
+   "letters": 54,
    "pointers": [
     [
      "below",
@@ -1709,7 +1709,7 @@
     1184,
     661
    ],
-   "rem": 52,
+   "letters": 223,
    "pointers": [
     [
      "below",
@@ -1725,7 +1725,7 @@
     700,
     455
    ],
-   "rem": 34.8,
+   "letters": 185,
    "pointers": [
     [
      "below",
@@ -1741,7 +1741,7 @@
     1260,
     357
    ],
-   "rem": 52,
+   "letters": 170,
    "pointers": [
     [
      "below",
@@ -1775,7 +1775,7 @@
     625,
     435
    ],
-   "rem": 31.1,
+   "letters": 170,
    "pointers": [
     [
      "below",
@@ -1791,7 +1791,7 @@
     1210,
     524
    ],
-   "rem": 52,
+   "letters": 195,
    "pointers": [
     [
      "below",
