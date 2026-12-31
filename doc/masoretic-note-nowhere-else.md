@@ -44,8 +44,8 @@ with crops of the books.
   Leningrad Codex. Each says ראוי היה למסור, “the note should have been”, and gives the other kind: page 338,
   note 51 (Daniel 7:24); page 309, note 8 (Ruth 2:13); page 320, note 22 (Ecclesiastes 11:9). The table below
   has the wordings.
-- **Levita**, *Massoreth ha-Massoreth*, in Ginsburg's edition and translation (London, 1867). Without a vav,
-  לית מלא is “there is no parallel case of plene”
+- **Levita**, *Massoreth ha-Massoreth*, in Ginsburg's edition and translation (London, 1867). Without
+  a vav, לית מלא is “there is no parallel case of plene”
   ([page 150](https://archive.org/details/cu31924029276306/page/150/mode/1up?view=theater), on קודש in Daniel 11).
   With one, לית ומלא is “it has no parallel, and it is plene”
   ([page 152](https://archive.org/details/cu31924029276306/page/152/mode/1up?view=theater), on יורדה in
@@ -56,9 +56,10 @@ with crops of the books.
 
 ## The notes in the Leningrad Codex, and how often their words occur
 
-Claude looked at the first three notes in photographs on 2026-12-31:
-[page F444A](https://manuscripts.sefaria.org/leningrad-color/BIB_LENCDX_F444A.jpg), column 2, and
-[page F461B](https://manuscripts.sefaria.org/leningrad-color/BIB_LENCDX_F461B.jpg), column 1. The other two are
+Claude looked at the first four notes in photographs on 2026-12-31:
+[page F444A](https://manuscripts.sefaria.org/leningrad-color/BIB_LENCDX_F444A.jpg), column 2;
+[page F461B](https://manuscripts.sefaria.org/leningrad-color/BIB_LENCDX_F461B.jpg), column 1; and
+[page F425B](https://manuscripts.sefaria.org/leningrad-color/BIB_LENCDX_F425B.jpg), column 2. The other two are
 known here only from BTJC.
 
 | Verse | The codex's note | The word | In MAM | In UXLC | Does the note fit the word? |
@@ -66,6 +67,7 @@ known here only from BTJC.
 | Daniel 7:24 | ל̇ חס̇, right margin, line 21 | אחריהן, אחריהון | only here, defective | only here, full | no; BTJC: ל וחס׳ |
 | Daniel 7:24 | ל̇ חס̇, left margin, line 20 | most likely יקמון, יקומון | 7 times, defective only here | the same | yes |
 | Nehemiah 11:26 | ל̇ וחס̇, right margin, line 8 | ובמלדה, ובמולדה | only here, defective | only here, full | yes |
+| Ecclesiastes 2:8 | ל̇ וחס̇, right margin | וסגלת | only here, defective | the same | yes |
 | Ruth 2:13 | ל׳ חס׳ ו׳ | שפחתיך | only here, defective | the same | no; BTJC: ל׳ וחס׳ ו׳ |
 | Ecclesiastes 11:9 | ל׳ ומל׳ | בחורותיך, בחורתיך | full here, defective at 12:1 | the same, but without the yod here | no; BTJC: ל׳ מל׳ |
 
@@ -82,9 +84,15 @@ what #448 is about.
 - **Without a vav:** “nowhere else defective”, or, where a reader needs more, “nowhere else [is the spelling of
   this word] defective”. Both are Ben's. #448 got the first at Daniel 7:24 on 2026-12-31, and so did the evidence page
   `gh-pages/intro-doc-evidence/doc-notes-without-exclamation-mark.html`, at Daniel 7:24 and Ruth 2:13.
-- **With a vav:** the evidence pages have “nowhere else, and defective” (Nehemiah 11:26 and Ecclesiastes 2:8) and
-  “nowhere else, and full” (Ecclesiastes 11:9). That is right in meaning, but it is the wording that had thrown
-  Ben. He is asked how such a note should be worded, as decision 112-1.
+- **With a vav:** “nowhere else [does this word occur], and [it is] defective”, or “full”. Ben chose this wording on
+  2026-12-31, as decision 112-1. #448 has it at Nehemiah 11:26. Two evidence pages have it too: the one just named,
+  at Nehemiah 11:26, and `gh-pages/intro-doc-evidence/ecclesiastes-1v17.html`, for the notes at Ecclesiastes 2:8 and
+  11:9. They had “nowhere else, and defective” and “nowhere else, and full”, which is right in meaning, but is the
+  wording that had thrown Ben.
 - **The English doc-notes** have words of their own, and tell the two kinds apart at all 11 verses where they
   translate one: “no other is defective”, as at Jeremiah 49:8, and “there is no other, and it is defective”, as at
   Isaiah 56:10. The table of settled English in `MAM-doc-notes-en/README.md` has both.
+
+The rule is in the skill `hebrew-prose` since the same day, by Ben's decision 112-2. It is in
+`dot-claude/skills/hebrew-prose/references/terminology.md`, under “A Masoretic note's ל̇ חס̇ says one thing, and
+its ל̇ וחס̇ says two”.

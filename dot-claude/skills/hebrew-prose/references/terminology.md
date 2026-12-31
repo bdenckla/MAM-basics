@@ -877,6 +877,24 @@ instead, and note this as a policy"*. He had already chosen that character for s
 Taamey D has no anchor for this dot, and so does not place it above its letter; MAM-basics#372 asks
 for one. Until it has one, a letter with the dot keeps the font of the text around it.
 
+## A Masoretic note's ל̇ חס̇ says one thing, and its ל̇ וחס̇ says two
+
+Without a vav, ל̇ חס̇ says that a word's spelling is defective nowhere else. The word itself does
+occur elsewhere, if the note is exact. Translate it "nowhere else defective", or where a reader needs
+more, "nowhere else [is the spelling of this word] defective". Both are Ben's, of 2026-12-31. An
+issue had "nowhere else, and defective", and he wrote: *"what really throws me is the "and defective"
+after the comma, as if it were a separate comment on this word"*.
+
+With a vav, ל̇ וחס̇ does say two things: the word occurs nowhere else, with any spelling, and here it
+is defective. Translate it "nowhere else [does this word occur], and [it is] defective", by Ben's
+decision of the same day. The same goes for ל̇ מל̇ and ל̇ ומל̇, with "full".
+
+Translate the note that stands there, even where a count of the word shows that the other would have
+fitted better, and say so beside it: some manuscripts do not keep the two apart. The English of MAM's
+doc-notes has words of its own for the same distinction, "no other is defective" and "there is no
+other, and it is defective", and keeps them. MAM-basics' `doc/masoretic-note-nowhere-else.md` has the
+sources.
+
 ## Sheva, shewa, and `MUDGASH`
 
 - **Use `sheva` only when the text stays close to a Unicode code point.** A short lowercase name

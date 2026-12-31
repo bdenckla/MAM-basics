@@ -159,7 +159,7 @@ NOTES = {
     ),
     "Nehemiah 11:26": (
         UNMARKED,
-        (("Nowhere else, and defective", "ל׳ וחס׳"),),
+        (("Nowhere else [does this word occur], and [it is] defective", "ל׳ וחס׳"),),
         "",
         355,
         "The codex’s spelling is full.",

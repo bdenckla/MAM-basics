@@ -110,6 +110,9 @@ the repository-specific reference before writing. Load only the references neede
 - **A transcription of a Masoretic note:** the dot above its letters is Unicode COMBINING DOT
   ABOVE, never Unicode UPPER DOT; read `references/terminology.md`, “The dot of a Masoretic note is
   Unicode COMBINING DOT ABOVE”.
+- **An English translation of a Masoretic note that has ל̇ with חס̇ or מל̇:** a vav between them makes
+  two statements of one; read `references/terminology.md`, “A Masoretic note's ל̇ חס̇ says one thing,
+  and its ל̇ וחס̇ says two”.
 - **A claim about which word a Masoretic note is about, or whether a codex's Masorah contradicts one of
   its spellings:** read `references/sources-and-corpora.md`, “Which word a Masoretic note is about”.
 - **The parts of a MAM documentation note that the `ש` template separates:** call them doc-parts

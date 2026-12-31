@@ -656,8 +656,10 @@ PAGES = (
             _notes_in_ecclesiastes,
             "“Full” means with the vowel letter, and “defective” without it. BTJC gives each note in the words of the first"
             " source that it names, which is the codex itself only at 2:15 and 11:9. At 11:9 BTJC quotes a second note of the"
-            " codex, “nowhere else, and full”, which does stand beside that place. BTJC has it among the evidence for MAM’s"
-            " spelling. But it need not contradict the codex’s, which is full too, with a [[ו]] after the [[ר]].",
+            " codex, [[ל׳\N{NO-BREAK SPACE}ומל׳]], “nowhere else [does this word occur], and [it is] full”, which does stand"
+            " beside that place. The word occurs at 12:1 too, so BTJC says in a footnote that the note should have been"
+            " [[ל׳\N{NO-BREAK SPACE}מל׳]], “nowhere else full”. BTJC has the note among the evidence for MAM’s spelling. But"
+            " the note need not contradict the codex’s spelling, which is full too, with a [[ו]] after the [[ר]].",
             "The other four spellings, at 2:26, 8:2, 12:5 and 12:6, have no exclamation mark in chapter 4, and BTJC quotes no"
             " note of the codex that contradicts them. (The doc-note at 8:2, unlike chapter 4, has an exclamation mark.) So of the"
             " six exclamation marks that chapter 4’s list had, only the one at 1:17 has no such note in BTJC.",
