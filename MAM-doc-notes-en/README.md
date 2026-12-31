@@ -345,8 +345,8 @@ first place to look for a word that is not here.
 | `ראו`, `השוו`, `לעיל`, `להלן` | see, compare, above, below |
 | `תיבה`, `אות` | word, letter. It is “chanted word” only where “word” would point at the wrong one, as at Ecclesiastes 2:1 and 4:8 |
 | `[אחרי תיקון]`, `[לפני תיקון]` | [after correction], [before correction] |
-| `נקרא ולא נכתב`, `נכתב ולא נקרא` | read aloud but not written, written but not read aloud (Ben's decision 111-1) |
-| `קרי ולא כתב`, `כתב' ולא קרי'`, `אלי קרי` and the like, in a quoted Masoretic note on a word that is read aloud but not written, or written but not read aloud | kept in `{h:…}`, with no translation after it (Ben's decision 91-1) |
+| `נקרא ולא נכתב`, `נכתב ולא נקרא` | read aloud but not {{added\|officially}} written, {{added\|officially}} written but not read aloud (Ben's decision 111-1) |
+| `קרי ולא כתב`, `כתב' ולא קרי'`, `אלי קרי` and the like, in a quoted Masoretic note on a word that is read aloud but not officially written, or officially written but not read aloud | kept in `{h:…}`, with no translation after it (Ben's decision 91-1) |
 | `יש רווח ניכר ובו עיגול מסורה להערה` | there is a clear space, and in it a Masorah circle for the note |
 | `חסרים ניקוד וטעמים` | there are no points and accents |
 | `ויקרא י,ו (שמיני)` | Leviticus 10:6 (Shemini), the name of the weekly portion |
@@ -696,7 +696,7 @@ review for a while.” Until he asks for one, no session gives him a prompt, how
 a script can check. Of the other seven, the four that the ninth review led to, at the end of this section, need the
 most care: nobody but the session that corrected them has checked their new words. Decision 108-1 has since taken
 “St. Petersburg” out of 75 entries, and decision 111-1 has made “read and not written” into “read aloud but not
-written” in six, which a script can check too.
+[officially] written” in six, which a script can check too.
 
 Ben passes the English to Codex himself. After a push that changes the English in substance, the session gives him
 a prompt that he can paste, in its report or on the page that the report links. No session waits for the review.

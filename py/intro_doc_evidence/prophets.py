@@ -116,8 +116,8 @@ PAGES = (
         "2-samuel-16v23",
         "2 Samuel 16:23",
         "should the doc-note say that it is about the Aleppo Codex?",
-        "The doc-note says that there is only a narrow space for [[איש]], which is read aloud but not written, and does not say in"
-        " which manuscript. The Introduction (chapter 5) says it of the Aleppo Codex.",
+        "The doc-note says that there is only a narrow space for [[איש]], which is read aloud but not officially written, and does"
+        " not say in which manuscript. The Introduction (chapter 5) says it of the Aleppo Codex.",
         "Yes. In the Aleppo Codex the space is empty. Other sources have two marks in it.",
         wrong=(
             "Here [[איש]] is a qere without a ketiv: it should be read aloud, though the official letter-text does not have"

@@ -384,11 +384,11 @@ B. The points in the $ketiv:
 #{{v|1 Samuel 19:23|1 Sam. 19:23}} (א-כתיב has בְּנָויֹ֥ת)
 #{{v|1 Samuel 27:8|1 Sam. 27:8}} (א-כתיב has וְהַגִּרִ֖זְי)
 #{{v|2 Samuel 5:2|2 Sam. 5:2}} (א-כתיב has הָיִ֛יתָהַ֯ מּ֯וֹצִ֥יא)
-#{{v|2 Samuel 8:3|2 Sam. 8:3}} (א-כתיב has בִּֽנְהַר־֯ ): lacks the $maqaf after the word “{{h|בנהר}}”, and the space and the points for the word “פְּרָֽת”, which is read aloud but not written.
+#{{v|2 Samuel 8:3|2 Sam. 8:3}} (א-כתיב has בִּֽנְהַר־֯ ): lacks the $maqaf after the word “{{h|בנהר}}”, and the space and the points for the word “פְּרָֽת”, which is read aloud but not {{added|officially}} written.
 #{{v|2 Samuel 12:24|2 Sam. 12:24}} (א-כתיב has וַיִקְרָ֤א [and א-קרי has וַתִּקְרָ֤א]): lacks $dagesh to match the ת of the $qere
-#{{v|2 Samuel 16:23|2 Sam. 16:23}} (א-כתיב has יִשְׁאַל־֯ ): there is only a narrow space, and there are no points, for the word “אִ֖ישׁ”, which is read aloud but not written
+#{{v|2 Samuel 16:23|2 Sam. 16:23}} (א-כתיב has יִשְׁאַל־֯ ): there is only a narrow space, and there are no points, for the word “אִ֖ישׁ”, which is read aloud but not {{added|officially}} written
 #{{v|2 Samuel 18:12|2 Sam. 18:12}} (א-כתיב has וְלֻ֨א [and א-קרי has וְל֨וּ])
-#{{v|2 Samuel 18:20|2 Sam. 18:20}} (א-כתיב has כִּֽי־עַל־֯ ): there is no space for the word “כֵּ֥ן”, which is read aloud but not written, but its points and accent were written between the words, below
+#{{v|2 Samuel 18:20|2 Sam. 18:20}} (א-כתיב has כִּֽי־עַל־֯ ): there is no space for the word “כֵּ֥ן”, which is read aloud but not {{added|officially}} written, but its points and accent were written between the words, below
 #{{v|2 Samuel 19:7|2 Sam. 19:7}} (א-כתיב has לֻ֣א [and א-קרי has ל֣וּ])
 #{{v|2 Samuel 20:14|2 Sam. 20:14}} (א-כתיב has וַיִּקָּ֣ל֔הֲוּ)
 #{{v|2 Samuel 21:12|2 Sam. 21:12}} (א-כתיב has תְּלָוֻ֥ם)
@@ -433,12 +433,12 @@ B. The points in the $ketiv:
 #{{v|2 Kings 4:3|2 Kgs. 4:3}} (א-כתיב has שְׁכֵנָ֑כִי [and א-קרי has שְׁכֵנָ֑יִךְ]): no $shewa to match the $qere
 #{{v|2 Kings 4:7|2 Kgs. 4:7}} (א-כתיב has נִשְׁיֵ֑כי [and א-קרי has נִשְׁיֵ֑ךְ]): no $shewa to match the $qere
 #{{v|2 Kings 4:7|2 Kgs. 4:7}} (א-כתיב has {{rtl|«אֻ»בָנַ֔יִכי}} [and א-קרי has וּבָנַ֔יִךְ]): the dots of the $qubuts come even before the ב, to its lower right, and there is no $shewa to match the $qere
-#{{v|2 Kings 5:18|2 Kgs. 5:18}} (א-כתיב has יִסְלַח־נא יְהוָ֥ה): the word “{{h|נא}}” is written but not read aloud, and “יִסְלַח־” is joined by $maqaf, when read aloud, to the Tetragrammaton
+#{{v|2 Kings 5:18|2 Kgs. 5:18}} (א-כתיב has יִסְלַח־נא יְהוָ֥ה): the word “{{h|נא}}” is {{added|officially}} written but not read aloud, and “יִסְלַח־” is joined by $maqaf, when read aloud, to the Tetragrammaton
 #{{v|2 Kings 10:27|2 Kgs. 10:27}} (א-כתיב has לְמֹחָרא֖וֹת)
 #{{v|2 Kings 11:2|2 Kgs. 11:2}} (א-כתיב has הַמֻּ֣מָותִ֔תים)
 #{{v|2 Kings 14:7|2 Kgs. 14:7}} (א-כתיב has המֶלַח֙ [and א-קרי has מֶלַח֙]): lacks the $pashta that marks the stress, contrary to the practice of the Aleppo Codex
 #{{v|2 Kings 18:27|2 Kgs. 18:27}} (א-כתיב has חֹרָיהָ֗ם [and א-קרי has צוֹאָתָ֗ם]): compare Isaiah 36:12
-#{{v|2 Kings 18:27|2 Kgs. 18:27}} (א-כתיב has <ֵשֵ֥נַיְ͏ֵהֶ֖ם> [and א-קרי has מֵימֵ֥י רַגְלֵיהֶ֖ם]): the two dots of the first $tsere of what is “read aloud but not written” are crowded into the narrow space between the words; and compare {{v|Isaiah 36:12}}.
+#{{v|2 Kings 18:27|2 Kgs. 18:27}} (א-כתיב has <ֵשֵ֥נַיְ͏ֵהֶ֖ם> [and א-קרי has מֵימֵ֥י רַגְלֵיהֶ֖ם]): the two dots of the first $tsere of what is “read aloud but not {{added|officially}} written” are crowded into the narrow space between the words; and compare {{v|Isaiah 36:12}}.
 #{{v|2 Kings 21:12|2 Kgs. 21:12}} (א-כתיב has שֹׁ֣מְעָ֔יו)
 
 ===The book of Isaiah===
@@ -468,10 +468,10 @@ C. The points in the $ketiv:
 #{{v|Jeremiah 15:4|15:4}} (א-כתיב has לְזַוָעֲ֔ה)
 #{{v|Jeremiah 24:9|24:9}} (א-כתיב has לְזַוָ֣עֲה)
 #{{v|Jeremiah 34:17|34:17}} (א-כתיב has לְזַוָ֔עֲה)
-#{{v|Jeremiah 31:37|31:37}} (א-כתיב has {{rtl|יָמִ֥ים [֯] נְאֻם־יְהוָ֑ה}}): lacks points in the space meant for “בָּאִ֖ים” (read aloud but not written)
+#{{v|Jeremiah 31:37|31:37}} (א-כתיב has {{rtl|יָמִ֥ים [֯] נְאֻם־יְהוָ֑ה}}): lacks points in the space meant for “בָּאִ֖ים” (read aloud but not {{added|officially}} written)
 #{{v|Jeremiah 31:38|31:38}} (א! has קָ֤וְה): the $ketiv is pointed with $shewa, although the $qere is “קָ֤ו”
 #{{v|Jeremiah 50:15|50:15}} (א-כתיב has אָשְׁויֹתֶ֔יהָ)
-#{{v|Jeremiah 50:29|50:29}} (א-כתיב has {{rtl|אַל־יְהִי־[֯] פְּלֵיטָ֔ה}}): lacks points in the space meant for “לָהּ֙” (read aloud but not written)
+#{{v|Jeremiah 50:29|50:29}} (א-כתיב has {{rtl|אַל־יְהִי־[֯] פְּלֵיטָ֔ה}}): lacks points in the space meant for “לָהּ֙” (read aloud but not {{added|officially}} written)
 
 ===The book of Ezekiel===
 {{follows|id=ezekiel|revision=3108576|date=2026-12-15}}
@@ -692,8 +692,8 @@ B. The points in the $ketiv:
 '''The [[מגילת רות/טעמים|scroll of Ruth]] is extant in full in the Aleppo Codex.'''
 
 The points in the $ketiv:
-#{{v|Ruth 3:5}} (א-קרי has {{h|אלי}} [read aloud but not written]): there is a clear space, and in it a Masorah circle for the note “{{h|אלי קרי}}”, but there are no points and accents for the word that is read aloud but not written.
-#{{v|Ruth 3:17}} (א-קרי has {{h|אלי}} [read aloud but not written]): there is a clear space, and in it a Masorah circle for the note “{{h|אלי קרי ולא כתב}}”, but there are no points and accents for the word that is read aloud but not written.
+#{{v|Ruth 3:5}} (א-קרי has {{h|אלי}} [read aloud but not {{added|officially}} written]): there is a clear space, and in it a Masorah circle for the note “{{h|אלי קרי}}”, but there are no points and accents for the word that is read aloud but not {{added|officially}} written.
+#{{v|Ruth 3:17}} (א-קרי has {{h|אלי}} [read aloud but not {{added|officially}} written]): there is a clear space, and in it a Masorah circle for the note “{{h|אלי קרי ולא כתב}}”, but there are no points and accents for the word that is read aloud but not {{added|officially}} written.
 
 ===The scroll of the Song of Songs up to “בְּנוֹת צִיּוֹן” (3:11)===
 {{follows|id=song-of-songs|revision=3108576|date=2026-12-15}}

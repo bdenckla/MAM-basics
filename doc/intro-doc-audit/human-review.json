@@ -5025,7 +5025,7 @@
     ],
     "section": "tracked",
     "title": "2 Samuel 16:23 — does the unnamed gap note describe Aleppo?",
-    "issue": "Open in #441. The doc-note says that there is only a narrow space for איש, which is read aloud but not written, and does not say in which manuscript. The Introduction (chapter 5) says it of the Aleppo Codex.",
+    "issue": "Open in #441. The doc-note says that there is only a narrow space for איש, which is read aloud but not officially written, and does not say in which manuscript. The Introduction (chapter 5) says it of the Aleppo Codex.",
     "panels": [
       {
         "label": "Introduction, chapter 5 — Aleppo ketiv and qere velo ketiv",
@@ -5037,7 +5037,7 @@
         "label": "Local note — the gap for the qere velo ketiv",
         "note": "2Samuel 16:23/2/0",
         "quote": "יש רווח צר בלבד ואין ניקוד לתיבה \"אִ֖ישׁ\" הנקראת ולא נכתבת.",
-        "translation": "There is only a narrow space, and no pointing, for the word “אִ֖ישׁ”, which is read aloud but not written."
+        "translation": "There is only a narrow space, and no pointing, for the word “אִ֖ישׁ”, which is read aloud but not {{added|officially}} written."
       }
     ],
     "explanation": "Should the doc-note say that it is about the Aleppo Codex? Claude’s answer, from evidence outside MAM: Yes. In the Aleppo Codex the space is empty. Other sources have two marks in it.",

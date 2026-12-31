@@ -641,12 +641,18 @@ Points are shown against the ketiv's letters; they are not the ketiv's. The name
 and "ketiv pointing" may stay, and so may a quotation or a translation of MAM's own words, such as
 the heading "The points in the ketiv" in the Introduction's English.
 
-**A word that has only a qere is "read aloud but not written", and a word that has only a ketiv is
-"written but not read aloud".** Both phrases have "aloud", by Ben's words of the same day. The
-English of MAM's own words has the same phrases: נקרא ולא נכתב is "read aloud but not written", not
-"and not written", since a vav is "and" or "but" by its context. Ben, the same day: *"Can't vav mean
-both "and" and "but", depending on context?"* Code comments and dated records from before that day
-may lack "aloud".
+**A word that has only a qere is "read aloud but not officially written", and a word that has only a
+ketiv is "officially written but not read aloud".** Ben calls these "short-form definitions". He
+added "aloud" and "officially" to them on 2026-12-31. What is officially written is, in his words of
+2026-12-29, "written in unpointed scrolls or in the body-text (as opposed to the margins) of pointed
+codexes".
+
+The English of MAM's own words has the same phrases, with "[officially]" in gray square brackets,
+since the Hebrew has no such word: נקרא ולא נכתב is "read aloud but not [officially] written". Its
+vav is "but" there, not "and". A vav is either, by its context, as Ben pointed out: *"Can't vav mean
+both "and" and "but", depending on context?"* MAM-basics' `doc/english-translation-decisions.md` has
+the whole policy. Code comments and dated records from before that day may lack "aloud" and
+"officially".
 
 ## Unpointed Hebrew
 

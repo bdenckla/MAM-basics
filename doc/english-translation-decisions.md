@@ -232,8 +232,9 @@ Deuteronomy 5:13, keep the city in a doc-note's English that they quote as it wa
 ## Quoted notes on a qere without a ketiv, or the reverse, have no explanation
 
 Where a doc-note quotes a Masoretic note, the English as a rule puts a translation after it, in square brackets
-and quotation marks. A note that says that a word is read aloud but not written, or written but not read aloud, has
-none. Ben began with the one at 2 Samuel 8:3 on 2026-12-29, pasting the opening of the English doc-part:
+and quotation marks. A note that says that a word is read aloud but not officially written, or officially written but
+not read aloud, has none. Ben began with the one at 2 Samuel 8:3 on 2026-12-29, pasting the opening of the English
+doc-part:
 
 > spawn a session removing the explanation "is read and not written" in ל-קרי, ק-קרי, ש1-קרי, או״א(97) have “פְּרָֽת קרי ולא כתב” [“is read and not written”]
 
@@ -246,35 +247,47 @@ they should lose it too. Ben chose option A:
 So none of the seven places has an explanation now, and no such note that is translated later gets one. Two things
 stay, as the page with the question said:
 
-1. **The translation of MAM's own words.** “Read aloud but not written” translates נקרא ולא נכתב in the doc-notes, and
-   “[read aloud but not written]” translates [קרי ולא כתיב] in the two items of chapter 5. Until 2026-12-31 both were
-   “read and not written”: see the next section.
+1. **The translation of MAM's own words.** “Read aloud but not [officially] written” translates נקרא ולא נכתב in
+   the doc-notes, and “[read aloud but not [officially] written]” translates [קרי ולא כתיב] in the two items of chapter
+   5. Until 2026-12-31 both were “read and not written”: see the next section.
 2. **The translation of other quoted notes,** such as “no other is defective” at Jeremiah 49:8, and
    “the קרי is עבדך” at Ezra 4:11, where a word is written in one way and read in another.
 
-## “Read aloud but not written”, “written but not read aloud”
+## “Read aloud but not officially written”, “officially written but not read aloud”
 
 Question 111-1, of 2026-12-31, asked which places should follow Ben's definitions of ketiv and qere. Its page proposed
-to leave the English of two phrases as it was, for a word that has only a qere or only a ketiv. Ben changed them:
+to leave the English of two phrases as it was, for a word that has only a qere or only a ketiv. Ben changed them in
+three messages of that day:
 
 > add "aloud" to “Read but not written” and “written but not read”, yielding “Read aloud but not written” and “written but not read aloud”
 
-“Aloud” is also how Ben explained “read” on 2026-12-29, in the section above. The two translations had “and” in these
-phrases, and the session first left it there, as the English of the ו of ולא. Ben asked, the same day:
-
 > Can't vav mean both "and" and "but", depending on context?
 
-It can, and here the context asks for “but”: one would expect a word that is read aloud to be written, and a word that
-is written to be read aloud. So in both translations נקרא ולא נכתב and [קרי ולא כתיב] are “read aloud but not written”,
-and נכתב ולא נקרא is “written but not read aloud”. Likewise נקרא ולא מיתרגם, which chapter 3 quotes from the Mishnah, is
-“read but not translated”. Where ולא sets what is so against what is not so, “and not” stays, as in
-`with a $xiriq and not with a $shewa`. Chapter 2's “the כתיב, which is not read” is said of every ketiv, and stays.
+> in addition to the "and" vs "but" question, I feel that it would be useful to insert "officially" in these two short-form definitions, i.e. "read aloud but not written" becomes "read aloud but not officially written" and "written but not read aloud" becomes "officially written but not read alound"
+
+So the policy is:
+
+1. **“Aloud”** is part of what נקרא and קרי mean here, as Ben explained on 2026-12-29, in the section above. A
+   translation has it without brackets.
+2. **“But”.** Both translations had “and” in these phrases, as the English of the ו of ולא. A ו is “and” or “but” by its
+   context, and here the context asks for “but”: one would expect a word that is read aloud to be written, and a word
+   that is written to be read aloud. Likewise נקרא ולא מיתרגם, which chapter 3 quotes from the Mishnah, is “read but not
+   translated”. Where ולא sets what is so against what is not so, “and not” stays, as in
+   `with a $xiriq and not with a $shewa`.
+3. **“Officially”** says what “written” means here. Ben's words of 2026-12-29, in the section above, are “written in
+   unpointed scrolls or in the body-text (as opposed to the margins) of pointed codexes”. The Hebrew has no word for it,
+   so a translation has it as `{{added|officially}}`, in gray square brackets, by decisions 87-3 and 87-4. The site's
+   own prose has it without brackets.
+
+So in both translations נקרא ולא נכתב and [קרי ולא כתיב] are “read aloud but not [officially] written”, and the reverse,
+which is נכתב ולא נקרא, is “[officially] written but not read aloud”. Chapter 2's “the כתיב, which is not read” is said
+of every ketiv, and stays.
 
 Everything was brought to this the same day: six doc-notes; 13 places of the introduction, 11 of them in chapter 5; the
 single doc-notes in `doc/intro-doc-audit/human-review.json` and in
-`in/near-aleppo/qere-without-ketiv-mam-notes-en.json`, which had “but” already; and the English of what the evidence
-page on 2 Samuel 16:23 quotes. The site's own prose has the two phrases in the same words. The Hebrew stays as it is.
-The definitions themselves are in the `hebrew-prose` skill's `references/terminology.md`, “Ketiv and qere”.
+`in/near-aleppo/qere-without-ketiv-mam-notes-en.json`; the English of what the evidence page on 2 Samuel 16:23 quotes;
+and the site's own prose. The Hebrew stays as it is. The definitions themselves are in the `hebrew-prose` skill's
+`references/terminology.md`, “Ketiv and qere”.
 
 ## “aka” joins two names of one sign
 
@@ -614,7 +627,8 @@ them. Each was compared with it once, the last of them on 2026-12-25, and agrees
 
 On 2026-12-28 the third and the fourth were brought to the words of decision 83-2, above. The first and the
 second had words there already. On 2026-12-29 six additions were marked as such, by decision 87-3:
-five in the fourth's panels, and one in the second, on Genesis 43:28. The first and the third have none.
+five in the fourth's panels, and one in the second, on Genesis 43:28. The first and the third had none. On
+2026-12-31 decision 111-1 added “[officially]” at four places of the first and at one of the fourth.
 
 Two choices in them were session 341's. Ben approved the first on 2026-12-22, as decision 347-2 of the
 doc-notes' plan, and changed it on 2026-12-28, with decision 83-2. He has not ruled on the second:

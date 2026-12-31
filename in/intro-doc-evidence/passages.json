@@ -483,7 +483,7 @@
      "texts": [
       [
        "<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%A9%D7%9E%D7%95%D7%90%D7%9C_%D7%91_%D7%98%D7%96/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%98%D7%96_%D7%9B%D7%92\">שמ״ב טז,כג</a> (<abbr class=\"explained\" title=\"הכתיב בכתר ארם צובה\"><span class=\"unbroken\"><mark>א-כתיב</mark></span></abbr>=<bdi lang=\"hbo\">יִשְׁאַל־֯</bdi> ): יש רווח צר בלבד ואין ניקוד לתיבה \"<bdi lang=\"hbo\">אִ֖ישׁ</bdi>\" הנקראת ולא נכתבת",
-       "<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%A9%D7%9E%D7%95%D7%90%D7%9C_%D7%91_%D7%98%D7%96/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%98%D7%96_%D7%9B%D7%92\">2 Sam. 16:23</a> (<abbr class=\"explained\" title=\"the ketiv of the Aleppo Codex\"><bdi><span class=\"unbroken\"><mark>א-כתיב</mark></span></bdi></abbr> has <bdi lang=\"hbo\">יִשְׁאַל־֯</bdi> ): there is only a narrow space, and there are no points, for the word “<bdi lang=\"hbo\">אִ֖ישׁ</bdi>”, which is read aloud but not written"
+       "<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%A9%D7%9E%D7%95%D7%90%D7%9C_%D7%91_%D7%98%D7%96/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%98%D7%96_%D7%9B%D7%92\">2 Sam. 16:23</a> (<abbr class=\"explained\" title=\"the ketiv of the Aleppo Codex\"><bdi><span class=\"unbroken\"><mark>א-כתיב</mark></span></bdi></abbr> has <bdi lang=\"hbo\">יִשְׁאַל־֯</bdi> ): there is only a narrow space, and there are no points, for the word “<bdi lang=\"hbo\">אִ֖ישׁ</bdi>”, which is read aloud but not <span class=\"added\" dir=\"ltr\">[officially]</span> written"
       ]
      ]
     },
@@ -497,7 +497,7 @@
      "texts": [
       [
        "<mark>יש רווח צר בלבד</mark> ואין ניקוד לתיבה \"<bdi lang=\"hbo\">אִ֖ישׁ</bdi>\" הנקראת ולא נכתבת.",
-       "<mark>There is only a narrow space</mark>, and there are no points for the word “<bdi lang=\"hbo\">אִ֖ישׁ</bdi>”, which is read aloud but not written."
+       "<mark>There is only a narrow space</mark>, and there are no points for the word “<bdi lang=\"hbo\">אִ֖ישׁ</bdi>”, which is read aloud but not <span class=\"added\" dir=\"ltr\">[officially]</span> written."
       ]
      ]
     }
@@ -512,11 +512,11 @@
      ],
      "now": [
       "<mark>יש רווח</mark> צר בלבד ואין ניקוד לתיבה \"<bdi lang=\"hbo\">אִ֖ישׁ</bdi>\" הנקראת ולא נכתבת.",
-      "<mark>There is only a narrow space, and there are no points</mark> for the word “<bdi lang=\"hbo\">אִ֖ישׁ</bdi>”, which is read aloud but not written."
+      "<mark>There is only a narrow space, and there are no points</mark> for the word “<bdi lang=\"hbo\">אִ֖ישׁ</bdi>”, which is read aloud but not <span class=\"added\" dir=\"ltr\">[officially]</span> written."
      ],
      "proposed": [
       "<mark><abbr class=\"explained\" title=\"כתר ארם צובה\">א</abbr>=יש רווח</mark> צר בלבד ואין ניקוד לתיבה \"<bdi lang=\"hbo\">אִ֖ישׁ</bdi>\" הנקראת ולא נכתבת.",
-      "<mark><abbr class=\"explained\" title=\"Aleppo Codex\"><bdi>א</bdi></abbr> has only a narrow space, and no points</mark> for the word “<bdi lang=\"hbo\">אִ֖ישׁ</bdi>”, which is read aloud but not written."
+      "<mark><abbr class=\"explained\" title=\"Aleppo Codex\"><bdi>א</bdi></abbr> has only a narrow space, and no points</mark> for the word “<bdi lang=\"hbo\">אִ֖ישׁ</bdi>”, which is read aloud but not <span class=\"added\" dir=\"ltr\">[officially]</span> written."
      ]
     }
    ],

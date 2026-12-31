@@ -98,7 +98,7 @@ _EXPLANATIONS_BY_LABEL = {
         )
     ),
     "x-velo-y-k-velo-q": (
-        "that the word is written but not read aloud (ketiv velo qere)"
+        "that the word is officially written but not read aloud (ketiv velo qere)"
     ),
     "x-velo-y-q-velo-k": " ".join(
         (

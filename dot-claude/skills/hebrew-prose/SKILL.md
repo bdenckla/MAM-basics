@@ -97,8 +97,8 @@ the repository-specific reference before writing. Load only the references neede
     his definitions, in `references/terminology.md`, “Ketiv and qere”. "What is written" and
     "what is read" are names for the two, not definitions. Points shown against a ketiv's
     letters belong to the qere: never say that they are the ketiv's. A word that has only a qere
-    is "read aloud but not written", and a word that has only a ketiv is "written but not read
-    aloud": both phrases have "aloud".
+    is "read aloud but not officially written", and a word that has only a ketiv is "officially
+    written but not read aloud".
 
 ## Load only the references the task needs
 

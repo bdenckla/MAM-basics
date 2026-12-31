@@ -274,7 +274,7 @@ def _pending(numbers):
                     numbers.snap(_P2, "כתיב ולא קרי"),
                     " sites, near-Aleppo's text is MAM's unpointed ketiv in round "
                     "brackets, where the codex has the unpointed letters alone. Where "
-                    "MAM has a qere that is not written, the template ",
+                    "MAM has a qere that is not officially written, the template ",
                     he_name("קרי ולא כתיב"),
                     ", at ",
                     numbers.snap(_P2, "קרי ולא כתיב"),

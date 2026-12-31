@@ -658,12 +658,13 @@ def _ketiv_qere(s):
             rows,
         ),
         mc.p(
-            "A $ketiv_velo_qere, a $ketiv that is written but not read aloud, is a span of class ",
+            "A $ketiv_velo_qere, a $ketiv that is officially written but not read aloud, is a"
+            " span of class ",
             mc.code("mam-kq-k"),
             " with no pair around it, at ",
             mc.refs([ref for ref, _ in velo["ketiv"]]),
-            ". A $qere_velo_ketiv, a $qere that is read aloud but not written, is likewise a span"
-            " of class ",
+            ". A $qere_velo_ketiv, a $qere that is read aloud but not officially written, is"
+            " likewise a span of class ",
             mc.code("mam-kq-q"),
             ", at ",
             mc.refs([ref for ref, _ in velo["qere"]]),

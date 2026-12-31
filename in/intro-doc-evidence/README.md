@@ -38,7 +38,7 @@ Ben asked for it to be deleted.
   it is chapter 4's item as it would be with a question mark.
   Two wordings changed after that day, both in the English and both as Ben wished for every page. In the doc-note on
   Isaiah 59:19 the name of the Yemenite codices was put into Hebrew on 2026-12-30. In the passages on 2 Samuel 16:23
-  “read and not written” became “read aloud but not written” on 2026-12-31, by his decision 111-1.
+  “read and not written” became “read aloud but not [officially] written” on 2026-12-31, by his decision 111-1.
 - `printed-passages.json` has the text of each passage of a printed book, or of a Masoretic note, that an image shows,
   with the characters that each kind of passage may hold. The generator fails on any other character. An entry has:
   - `region`, the kind of passage;

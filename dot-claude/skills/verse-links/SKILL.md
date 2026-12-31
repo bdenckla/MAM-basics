@@ -228,10 +228,10 @@ level"*.
      ketiv/qere template (`TRIVIAL_QERE` in `py/mb_cmn/template_names.py`), and at about one
      ordinary ketiv/qere in twenty, mostly where the qere adds a letter at the word's end,
      Koren's text has the ketiv's letters with the qere's points and the margin has nothing
-     (Genesis 49:11, page 77; Genesis 27:29, page 39). A word read aloud but not written leaves
-     a space in the text that holds only the qere's accent, with its pointed qere in the margin
-     (Ruth 3:5 and 3:17, page 160). A word written but not read aloud stands unpointed in the
-     text, with nothing in the margin (Ruth 3:12).
+     (Genesis 49:11, page 77; Genesis 27:29, page 39). A word read aloud but not officially
+     written leaves a space in the text that holds only the qere's accent, with its pointed qere
+     in the margin (Ruth 3:5 and 3:17, page 160). A word officially written but not read aloud
+     stands unpointed in the text, with nothing in the margin (Ruth 3:12).
    - **A Koren word box frames the text, never the margin.** At a ketiv/qere, a box that
      MAM-basics' word locator draws (`py/sd_editions/word_locator.py`) frames the accented
      ketiv, so a look at a box alone misses the pointed qere.
