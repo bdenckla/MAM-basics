@@ -9,7 +9,8 @@
    out.  In place of the notation's equals sign the English has words, so it shows none, and a
    doc-part that opens with an equals sign opens with "MAM has ".
 4. Each source that the Hebrew names in a whole word has its English name in the English
-   (named_sources.py).
+   (named_sources.py).  A shelf mark of St. Petersburg stands there without its city, so the
+   English does not name that city.
 5. The references to verses agree, each abbreviated as the Hebrew abbreviates it.
 6. The same Hebrew has the same English everywhere.
 7. The files are in their canonical form (data.py), in the order of verses, with the Hebrew in MAM's
@@ -77,7 +78,7 @@ def problems_of(entry):
         return [f"a why that names no check of 3 to 6: {entry['why']!r}"]
     by_check = {
         3: _missing_or_added(hebrew, english) + _equals_signs(entry["en"]),
-        4: _unnamed_sources(hebrew, english),
+        4: _unnamed_sources(hebrew, english) + _named_city(english),
         5: _references(hebrew, english),
     }
     exempt = _exempt_from(entry)
@@ -155,6 +156,12 @@ def _unnamed_sources(hebrew, english):
             hebrew_side.plain(hebrew), english
         )
     ]
+
+
+def _named_city(english):
+    """The problem of an English that names St. Petersburg, as the Hebrew does in a shelf mark."""
+    count = english.count("Petersburg")
+    return [f"the English names St. Petersburg {count} time(s)"] if count else []
 
 
 def _references(hebrew, english):

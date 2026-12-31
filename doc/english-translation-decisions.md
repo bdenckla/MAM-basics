@@ -188,6 +188,47 @@ definition. Elsewhere the introduction needs no change, since its Hebrew says ה
 Westminster transcription”, which names the edition. Its chapter 3 quotes a doc-note's הערת המקליד and
 translates the two words literally, to explain them.
 
+## A shelf mark of St. Petersburg stands without its city
+
+MAM names some manuscripts of the National Library of Russia by the city and a shelf mark, as in
+`פטרבורג-EVR-II-C-1`, and so did the English of both translations. Ben, 2026-12-30:
+
+> Please start a session that will investigate the feasibility of dropping, in the English translation, "St. Petersburg" from manuscript identifiers like "St. Petersburg EVR II C 1", leaving only "EVR II C 1". Perhaps at some point in the future the Hebrew equivalent could be dropped, but I don't want to "go there" now. For one thing I'm a little afraid of BiDi issues since this would change the string from starting with a Hebrew letter (פ) to starting with a Latin one (E).
+
+The session tried it in a copy of the repository, and asked question 108-1 on a decision page: should our
+English leave out the city, and where? Ben's whole answer that evening was “108-1A”, the option that the
+session recommended. So the policy is:
+
+1. **The text has the shelf mark alone,** “EVR II C 1”, in the doc-notes and in the introduction's chapters.
+2. **The city stays where a name is explained:** in the hovers and the tables of sigla, as in “St. Petersburg
+   EVR II B 10 (Torah)” for ל3, and in the introduction's list of manuscripts, as in “Ms. Saint Petersburg, EVR
+   II B 8”.
+3. **In a doc-note, “EVR” has a hover,** which names the library and the city, and says that MAM's notes
+   usually name the city too.
+4. **A manuscript of another city keeps its city,** as in “Cairo 13”, since only a number would be left without
+   it.
+
+The choices not taken: B, the same with no hover; C, no city anywhere, not even in the tables of sigla and the
+list of manuscripts; and D, the city everywhere, as it was.
+
+What the session found, counted at `3fad8ec7d`:
+
+- The city stood 98 times in the doc-notes, in 75 doc-parts, before 15 different shelf marks, and twice in
+  chapter 3 of the introduction. At one of the 98, Deuteronomy 16:2, the Hebrew has no city, and the English had
+  added it.
+- Without the city, each shelf mark still names one manuscript. Nothing else in either translation has EVR in its
+  name, apart from that library's Leningrad Codex.
+- Six of the 15 are not in the introduction's list of manuscripts, so without the hover neither translation
+  would say where they are: EVR I B 59, EVR I B 85, EVR II B 26, EVR II B 81, EVR II B 93 and EVR II B 115.
+- BHQ on Job, Golinets (2013) and Yeivin's *Introduction to the Tiberian Masorah* name the city where they
+  explain a manuscript's name, and not at each mention.
+
+[The results page](https://claude.ai/artifact/8ZuFqvVKEdkeND5es5QRzG), private to Ben, has the rest.
+
+Both translations were brought to this at once, and so was the one single doc-note that had the city, in
+`doc/intro-doc-audit/human-review.json`. Two pages of `gh-pages/intro-doc-evidence/`, on Numbers 22:5 and
+Deuteronomy 5:13, keep the city in a doc-note's English that they quote as it was. The Hebrew stays as it is.
+
 ## Quoted notes on a qere without a ketiv, or the reverse, have no explanation
 
 Where a doc-note quotes a Masoretic note, the English as a rule puts a translation after it, in square brackets

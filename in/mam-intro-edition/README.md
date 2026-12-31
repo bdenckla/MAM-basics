@@ -207,6 +207,10 @@ A table runs from a `{|` line to a `|}` line.
 - **Sigla.** `py/mam_intro/sigla.py` has the table of them, and its docstring says how the text's sigla
   are found. A siglum that is a whole word, such as דפוסים, is translated instead (decision 328-7), but
   for `$tijan` and `$taj`.
+- **Shelf marks of St. Petersburg.** By Ben's decision 108-1 of 2026-12-30, a chapter's text leaves out the
+  city before a shelf mark that begins with EVR: `EVR II B 10`, for `סנקט פטרבורג-EVR-II-B-10`. The city
+  stays where a manuscript is explained: in `sigla.py`, and in the appendices' list of manuscripts, as in
+  `Ms. Saint Petersburg, EVR II B 8`.
 - **Words for the notation.** By Ben's decision 83-1 of 2026-12-28, the English has words where the
   Hebrew has only a sign between a siglum and a form. An equals sign, a slash or a bracket shows no
   direction, so without a word the order of the Hebrew beside it is challenging to follow. The signs ?,

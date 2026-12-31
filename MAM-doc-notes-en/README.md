@@ -116,6 +116,7 @@ Some doc-parts are not here. The edition makes them itself, from trivial ketiv/q
 | `[label](https://…)` | a link | |
 | the printed tradition | the English of דפוסים, in plain words, with a small or a capital T | what it means, in `phrases.json` |
 | WLC, UXLC | the English of המקליד and הקלדה, in plain letters | what it means, in `phrases.json` |
+| EVR | the beginning of a shelf mark of St. Petersburg, such as EVR II B 8, in plain letters | what it means, in `phrases.json` |
 | `{{added\|text}}` | what only the English has, such as the translation of a quoted Masoretic note. Show it in square brackets; the site's pages have it in gray too. Any other square bracket is one of the Hebrew's | |
 | `{{corrected\|text\|Hebrew\|note}}` | the correction of a mistake in the Hebrew: the right English, the words of the Hebrew that it corrects, and what the Hebrew has | the note. If the text has hovers of its own, they go into this one, before the note, and end in one period: `zaqef qatan. The Hebrew has …` |
 
@@ -142,7 +143,7 @@ hovers:
 | [`terms.json`](tables/terms.json) | each term that the English uses, such as `$gaya`: `he`, its Hebrew, and `transliteration`. A term whose hover says what it is, such as `$tijan`, has that hover too, in `en` |
 | [`sigla.json`](tables/sigla.json) | each siglum that the English uses, as it is written there but without its signs, such as `א(ס)` or `any:מ״ג`: its explanation in Hebrew, `he`, and in English, `en` |
 | [`signs.json`](tables/signs.json) | the signs `?` and `!`: `en`, what each says |
-| [`phrases.json`](tables/phrases.json) | the phrases that have a hover, “the printed tradition”, “WLC” and “UXLC”: `en`, what each means |
+| [`phrases.json`](tables/phrases.json) | the phrases that have a hover, “the printed tradition”, “WLC”, “UXLC” and “EVR”: `en`, what each means |
 
 A table has `provenance`, `schema`, and its items in an object under the name of the file. The tables have a
 folder of their own because each JSON file beside this README has the name of a file of `MAM-parsed/plus/`.
@@ -299,6 +300,13 @@ transcriber”, and `הקלדה`, “the transcription”. The English names it 
    list leaves out a change of a note alone, and has nothing on Zephaniah or Daniel. For those, look in morphhb's
    first files on GitHub, commit `c299c30a` of openscriptures/morphhb, which are from before 4.12.
 
+### A shelf mark of St. Petersburg
+
+Before a shelf mark that begins with EVR the Hebrew names the city, as in `פטרבורג-EVR-II-C-1`. The English
+has the shelf mark alone, “EVR II C 1” (Ben's decision 108-1), and the hover of “EVR” has the library and the
+city. A check reports an English that names the city. A manuscript of another city keeps its city, as in
+“Cairo 13” and “Vatican 448”, since only a number would be left without it.
+
 ## Settled English
 
 Use these, and add to them what recurs. The introduction's English, in `in/mam-intro-edition/english/`, is the
@@ -384,7 +392,7 @@ order.
 | `שוא לבד`, `בשוא לבד` | only a $shewa, with only a $shewa |
 | `א(צילום ויקס)` | a siglum with its parentheses, if sigla.py has it; otherwise {א} (Wickes’s photograph) |
 | `שש נקודות` / `חמש נקודות` | six dots / five dots (two $tsere; a $tsere and a $segol): translate the number only |
-| `פטרבורג-EVR-II-B-8(1ב)` | St. Petersburg EVR II B 8 (1b). `(8ב)` is (8b), `(12א)` is (12a) |
+| `פטרבורג-EVR-II-B-8(1ב)` | EVR II B 8 (1b), [without the city](#a-shelf-mark-of-st-petersburg). `(8ב)` is (8b), `(12א)` is (12a) |
 | `ותיקן-448` / `פריז 25` / `תנ"ך ליסבון` | Vatican 448 / Paris 25 / the Lisbon Bible |
 | `היללי` / `ש2 (כתר שם טוב)` | Codex Hilleli / {ש2} (Keter Shem Tov) |
 | `בכתבי־יד ספרדים (נוספים) כגון` | in (other) Sephardic manuscripts such as |
@@ -686,7 +694,8 @@ these files, a commit message, an issue or a page.
 review for a while.” Until he asks for one, no session gives him a prompt, however much the English changes. At
 `f96fdcdb`, 173 entries were new to Codex. In 166 of them only the name of the Yemenite codices had changed, which
 a script can check. Of the other seven, the four that the ninth review led to, at the end of this section, need the
-most care: nobody but the session that corrected them has checked their new words.
+most care: nobody but the session that corrected them has checked their new words. Decision 108-1 has since taken
+“St. Petersburg” out of 75 entries, which a script can check too.
 
 Ben passes the English to Codex himself. After a push that changes the English in substance, the session gives him
 a prompt that he can paste, in its report or on the page that the report links. No session waits for the review.

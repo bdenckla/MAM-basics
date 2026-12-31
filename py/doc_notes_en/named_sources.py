@@ -26,7 +26,9 @@ class NamedSource:
     not_after: str = ""
 
 
-# The manuscripts that the notes name by a city and a shelf mark, with the note's own spellings.
+# The manuscripts that the notes name by the city of St. Petersburg and a shelf mark, with the notes'
+# own spellings of the city.  The English has the shelf mark alone, by Ben's decision 108-1
+# (doc/english-translation-decisions.md).
 _SHELF_MARK = r"(?:פטרבורג|פרטבורג|פטרגבורג)-?EVR-(?P<collection>[IVX]+)-(?P<shelf>[A-Z][a-z]*\.?)-(?P<number>\d+)"
 SHELF_MARK_RE = re.compile(_SHELF_MARK)
 _NAMED_SOURCES = (
@@ -80,9 +82,9 @@ _NAMES = [(_hebrew_re(x), re.compile(x.english), x.hebrew) for x in _NAMED_SOURC
 
 
 def shelf_mark_in_english(match):
-    """The English name of a St. Petersburg manuscript that SHELF_MARK_RE found."""
+    """The English name of a St. Petersburg manuscript that SHELF_MARK_RE found: its shelf mark."""
     marks = (match["collection"], match["shelf"], match["number"])
-    return f"St. Petersburg EVR {' '.join(marks)}"
+    return f"EVR {' '.join(marks)}"
 
 
 def missing(hebrew, english):
