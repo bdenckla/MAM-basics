@@ -5,7 +5,8 @@ import re
 from intro_doc_evidence import data
 from intro_doc_evidence import html_parts as H
 from intro_doc_evidence.page import Page, images, issue, link
-from mb_cmn import site_links
+from mb_cmn import paths, site_links
+from mb_cmn.he_wikisource_url import he_page_url
 
 INTRO = f"{site_links.SITE_URL}mam-intro/"  # the site's edition of the Introduction
 
@@ -145,6 +146,18 @@ def _question_mark_alone():
 def _with_a_question_mark():
     piece = data.quoted("ecclesiastes-1v17")["pieces"]["with-a-question-mark"]
     return H.claims("Chapter 4’s item on Ec 1:17 with a question mark", piece)
+
+
+def _deleted_from_the_list():
+    """What would change, with a link to chapter 4's list on Hebrew Wikisource, whose heading the mirror must have."""
+    heading = 'האותיות החריגות בנביאים וכתובים בכתי"ל'
+    mirror = paths.repo_root() / "in" / "mam-ws-intro" / "ch4.mediawiki"
+    assert f"==={heading}===" in mirror.read_text(encoding="utf-8").splitlines()
+    address = he_page_url(
+        "ויקיטקסט:מבוא_למקרא_על_פי_המסורה/פרק_ד", heading.replace(" ", "_")
+    )
+    there = link(address, "chapter 4’s list of spellings on Hebrew Wikisource")
+    return f"<p>The exclamation mark would be deleted from {there}.</p>"
 
 
 def _wickes_and_breuer():
@@ -563,7 +576,7 @@ PAGES = (
                 " that support MAM’s spelling. The only exception is Ec 1:17.",
             ),
         ),
-        change=("The exclamation mark would be deleted.",),
+        change=(_deleted_from_the_list,),
         second=(
             "Should a question mark take the exclamation mark’s place?",
             "Claude thinks so, since the codex may have only one [[ו]] here. The doc-note says that the second [[ו]] is clear"
@@ -609,8 +622,9 @@ PAGES = (
             "Chapter 4’s"
             f" {link(f'{INTRO}ch4.html#unusual-points-and-accents', 'key for unusual points and accents')} also says that a"
             " question mark stands, among other cases, where the codex is blurred or was corrected. And the Jerusalem Crown’s"
-            " list, which is shown further down, has a question mark at Ec 1:17. If chapter 4 had one there, the end of the"
-            " doc-note and footnote 9 of the Introduction’s chapter 4 would need other words too.",
+            " list, which is shown further down, has a question mark at Ec 1:17. If chapter 4 had one there, two other"
+            " passages would need other words too: the end of the doc-note, from “but the second [[ו]] is clear” on, and"
+            " footnote 9 of the Introduction’s chapter 4, which takes the one [[ו]] in Breuer’s lists to be a mistake.",
             "Dotan’s edition, WLC, UXLC and BHS have two vav letters here and mention no doubt about them. BHQ has two as well."
             " Only the codex itself, or a better photograph, could settle it.",
         ),
@@ -667,7 +681,7 @@ PAGES = (
             "Claude has not read the whole Masorah of the codex. That it has no note on [[הוללות]] is known only from the Masora"
             " Thesaurus.",
             "Claude has not seen BHQ or the Masora Thesaurus. What this page says of them comes from Ben Denckla, who publishes"
-            " this site and looked them up in Accordance.",
+            " this site and looked them up in Accordance on 2026-12-30.",
             "Only MAM’s editor can say what the exclamation mark was meant for.",
         ),
         signs=(
@@ -686,7 +700,7 @@ PAGES = (
             ),
         ),
         issues=(447,),
-        revised="2026-12-30",
+        revised="2026-12-31",
     ),
     Page(
         "legarmeh-before-revia",

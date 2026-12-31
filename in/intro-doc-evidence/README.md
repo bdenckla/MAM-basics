@@ -66,8 +66,9 @@ From the MAM-basics root:
 
 The generator checks the pages that it has written: the marks' order, the isolation and font of the Hebrew, every
 relative link and its place, and that each image is shown. If the Introduction's edition or MAM with doc no longer has a
-place that a page links, it fails. Then correct the address in `passages.json` or in the page's module; the quoted passage
-stays as it is.
+place that a page links, it fails. So it does if the Introduction's mirror, `in/mam-ws-intro/`, no longer has the heading
+that the page on Ecclesiastes 1:17 links on Hebrew Wikisource. Then correct the address in `passages.json` or in the
+page's module; the quoted passage stays as it is.
 
 ## When a question is settled
 
@@ -103,7 +104,10 @@ the page looked for a contradicting Masoretic note only beside the place itself,
 the codex. He also asked for images that show the margins on both sides and the whole chanted word. In the evening he
 looked for the noun in the *Masora Thesaurus*, and found no entry for either of its two forms. Before midnight he found
 none for the spelling with one vav either, which MAM has at Ecclesiastes 1:17. He also agreed to drop a related question
-that the page had asked: whether the doc-note at Daniel 5:7, and eleven others, lack an exclamation mark.
+that the page had asked: whether the doc-note at Daniel 5:7, and eleven others, lack an exclamation mark. On 2026-12-31
+the page took in three details that only a comment on its issue, #447, had: from which words on the doc-note would need
+other words if a question mark came, the day on which Ben looked in Accordance, and a link to chapter 4's list of
+spellings on Hebrew Wikisource.
 
 - **Printed books.** One agent transcribed and translated the passages. A second agent transcribed the same images without
   seeing the first text. Every difference between the two was settled on enlarged images. Ten images have no
