@@ -1,0 +1,30 @@
+{
+  "summary": "Correct the links to the Leningrad Codex’s lists of the sedarim, which opened the scan’s first image",
+  "edit-kind": "explicit-replacement",
+  "pages": {
+    "ch3": [
+      {
+        "old": "[https://archive.org/details/Leningrad_Codex/page/n243/mode/1up ",
+        "new": "[https://archive.org/details/Leningrad_Codex/Leningrad/page/n243/mode/1up ",
+        "comment": "line 1407 of revision 3111509: the list of the sedarim of the Torah, in the section on the division of the Torah into sedarim"
+      }
+    ],
+    "ch5": [
+      {
+        "old": "[https://archive.org/details/Leningrad_Codex/page/n243/mode/1up ",
+        "new": "[https://archive.org/details/Leningrad_Codex/Leningrad/page/n243/mode/1up ",
+        "comment": "line 831 of revision 3110680: the list of the Torah, in the section on the division into sedarim in the Prophets and Writings"
+      },
+      {
+        "old": "[https://archive.org/details/Leningrad_Codex/page/n655/mode/1up ",
+        "new": "[https://archive.org/details/Leningrad_Codex/Leningrad/page/n655/mode/1up ",
+        "comment": "the same line: the list of the Prophets"
+      },
+      {
+        "old": "[https://archive.org/details/Leningrad_Codex/page/n930/mode/1up ",
+        "new": "[https://archive.org/details/Leningrad_Codex/Leningrad/page/n930/mode/1up ",
+        "comment": "the same line: the list of the Writings"
+      }
+    ]
+  }
+}

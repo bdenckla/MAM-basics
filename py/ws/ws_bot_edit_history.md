@@ -3097,6 +3097,43 @@ At Genesis 22:13 the quotation is followed by: `האות גימ"ל כתובה ב
 
 At Numbers 10:35 it is followed by: `בשני מקומות הסוגריים המרובעים מציינים תיקון ולא תוספת: בכתב־היד של מאורות נתן כתוב <הפ"> במקום [לפניה], וכן <כתמונת> במקום [תמונתן], כנראה בטעות. התיקונים הם של רפאל זר, אלא שהראשון שם הוא <לפ">, ולדעתנו זהו קיצור של "לפניה".`
 
+## 2026-12-30 — Four links in chapters 3 and 5 of the introduction, to the Leningrad Codex's lists of the sedarim
+
+- **Purpose:** Make four links open what they name. The introduction links the Leningrad Codex's lists of the sedarim, in
+  the Internet Archive's scan of the facsimile of 1998: that of the Torah in chapters 3 and 5, and those of the Prophets
+  and the Writings in chapter 5. All four opened the scan's first image. With `/Leningrad` added to its address, each
+  opens its list. The table below has them.
+- **Checked first:** a session opened all four old addresses and all four new ones in a browser on 2026-12-30.
+- **Authorization:** that day Ben was asked how the four links should be corrected, and chose his bot: “105-3C”. He then had
+  the four edits and their edit summary before him on a decision page, https://claude.ai/artifact/LM5quywZuM1NKyyNMGWHgw.
+  Decision 105-8 asked whether his bot may make them, and the page recommended it. He answered “follow all your
+  recommendations in the decision document except for 105-6”. A Claude Code session wrote the edit file and ran it that
+  night. Nobody has asked Avi Kadish about the links.
+- **Safety rule:** each `old` occurs exactly once in its live page. The `--no-save` dry run, less than a minute before the
+  saves, listed exactly the two pages of the edit file. Both pages equalled the mirror's with the edits applied, code
+  point for code point, with one changed line each, so nobody had changed the live pages since the mirror was made. So
+  did both pages of the saving run, and both live pages, downloaded again after the saves. No other `main_ws_bot.py`
+  process was running on the machine.
+- **The introduction's mirror:** the run refreshed it. All thirteen mirrored pages were rewritten, and only chapters 3 and
+  5 changed, by one line each. The “Drift list” was empty.
+- **The English edition of the introduction:** its two sections on the sedarim follow the new revisions, and have the new
+  addresses too.
+- **Left as it is:** what quotes the old addresses as a record, in `doc/intro-doc-audit/`; and two links to the scan as a
+  whole, which name no list, in the index of the Leningrad Codex and in the appendices on English Wikisource.
+- **One-shot:** confirmed 2026-12-30, immediately after the saves: a `--no-save` re-run raised "Expected 1 occurrence".
+- **Edit level:** Raw page text string replacement, page-targeted.
+- **Runs:** both saves were at 11:47 PM New York time. The edit file is
+  `in/mam-ws-bot-edits/intro-sedarim-lists-links.json`. The run artifacts are in the clone `GitRepos2/MAM-basics`, under
+  `.novc/mam-ws-bot-intro-runs/`: the saving run is `20261230-234710-315243-0500`, and the dry run
+  `20261230-234627-314560-0500`. The one-shot re-run raised before it wrote any.
+
+| Page | Revision | Where | The link's words | Its address had | It has |
+|---|---|---|---|---|---|
+| Chapter 3 | [3111509 → 3111778](https://he.wikisource.org/w/index.php?title=%D7%95%D7%99%D7%A7%D7%99%D7%98%D7%A7%D7%A1%D7%98%3A%D7%9E%D7%91%D7%95%D7%90%20%D7%9C%D7%9E%D7%A7%D7%A8%D7%90%20%D7%A2%D7%9C%20%D7%A4%D7%99%20%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94%2F%D7%A4%D7%A8%D7%A7%20%D7%92&diff=3111778&oldid=3111509) | the division of the Torah into sedarim | `רשימת הסדרים בכתי"ל` | `Leningrad_Codex/page/n243/` | `Leningrad_Codex/Leningrad/page/n243/` |
+| Chapter 5 | [3110680 → 3111779](https://he.wikisource.org/w/index.php?title=%D7%95%D7%99%D7%A7%D7%99%D7%98%D7%A7%D7%A1%D7%98%3A%D7%9E%D7%91%D7%95%D7%90%20%D7%9C%D7%9E%D7%A7%D7%A8%D7%90%20%D7%A2%D7%9C%20%D7%A4%D7%99%20%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94%2F%D7%A4%D7%A8%D7%A7%20%D7%94&diff=3111779&oldid=3110680) | the division into sedarim in the Prophets and Writings | `תורה` | `Leningrad_Codex/page/n243/` | `Leningrad_Codex/Leningrad/page/n243/` |
+| Chapter 5 | the same | the division into sedarim in the Prophets and Writings | `נביאים` | `Leningrad_Codex/page/n655/` | `Leningrad_Codex/Leningrad/page/n655/` |
+| Chapter 5 | the same | the division into sedarim in the Prophets and Writings | `כתובים` | `Leningrad_Codex/page/n930/` | `Leningrad_Codex/Leningrad/page/n930/` |
+
 ## How to look up the original code
 
 All old versions live in the predecessor repo, `bdenckla/trope`. No forest keeps a clone of it
