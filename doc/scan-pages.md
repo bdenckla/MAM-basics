@@ -2437,6 +2437,7 @@ locator matched in the text column: nobody has looked at what either has at a ke
 Session 295c added, on 2026-12-18, for Ben's 295-3 A (section 1): the Simanim Tanakh's notice now
 says what its text has at the five ketiv/qere that step 6 looked at (section 11, step 6, item 3),
 and that nobody has looked at its other ketiv/qere. The Simanim Tiqqun's notice is unchanged.
+Since 2026-12-31 Koren's notice says "A word read aloud but not written", by Ben's decision 111-1.
 
 **The column rule of 5.3 stays as it is.**
 

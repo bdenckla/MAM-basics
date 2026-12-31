@@ -615,6 +615,37 @@ transcriber", and הקלדה, "the transcription". The English names it instead:
 MAM-basics' `doc/english-translation-decisions.md`, “WLC and UXLC for המקליד and הקלדה”, has the
 whole policy and Ben's words.
 
+## Ketiv and qere
+
+Ben's definitions, 2026-12-31, with the change that he made to the second one the same day:
+
+> For a given word,
+>
+> The ketiv is the official letter-text for that word. If those letters are pointed, those points
+> belong to the qere, even though they are shown against the ketiv letters.
+>
+> The qere is the phonetic notation (letters and points) for how that word should, in practice, be
+> read aloud (including chanting). The points of the qere may be shown against the ketiv letters
+> and/or against the qere letters.
+
+The second one had "read or chanted aloud" until he read it on a page: *"Otherwise it is not clear
+whether "aloud" applies only to chanting, or applies to both reading and chanting (it applies to
+both)."*
+
+Use these words wherever a page, a hover, a table or a document defines or explains either word,
+and shorten them only where the place is too small for all of them. A definition that stands by
+itself has "a given word" for "that word". "What is written" and "what is read" are names that the
+two often have in English, not definitions.
+
+Points are shown against the ketiv's letters; they are not the ketiv's. The names "pointed ketiv"
+and "ketiv pointing" may stay, and so may a quotation or a translation of MAM's own words, such as
+the heading "The points in the ketiv" in the Introduction's English.
+
+**A word that has only a qere is "read aloud but not written", and a word that has only a ketiv is
+"written but not read aloud".** Both phrases have "aloud", by Ben's words of the same day. So has the
+English of MAM's own words: נקרא ולא נכתב is "read aloud and not written". Code comments and dated
+records from before that day may lack it.
+
 ## Unpointed Hebrew
 
 Use **unpointed ketiv** or **letter-only ketiv** in every register. Use **unpointed** or

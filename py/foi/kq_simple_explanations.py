@@ -50,7 +50,7 @@ OVERALL_EXPLANATION = (
 _EXPLANATIONS_BY_LABEL = {
     "k1q1": " ".join(
         (
-            "a standard ketiv/qere case: one written form and one read-aloud form,",
+            "a standard ketiv/qere case: one ketiv word and one qere word,",
             "shown in the usual ketiv-then-qere order",
         )
     ),

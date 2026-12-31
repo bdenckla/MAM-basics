@@ -49,8 +49,8 @@ consumer joining Phonetic MAM to MAM must allow for these differences:
 5. **Rafe.** Phonetic MAM's book files have none of MAM's rafe, U+05BF, which
    `MAM-simple/` has.
 6. **Ketiv and qere.** Where MAM has a ketiv and a qere, `MAM-simple/`'s `kq`,
-   Phonetic MAM has only the qere. It has none of the 8 ketiv forms that MAM writes
-   but does not read, `MAM-simple/`'s `kq-k-velo-q`.
+   Phonetic MAM has only the qere. It has none of the 8 ketiv forms that are written
+   but not read aloud, `MAM-simple/`'s `kq-k-velo-q`.
 7. **Inverted nun marks.** Phonetic MAM has none of MAM's 9 inverted nun marks,
    `MAM-simple/`'s `spi-invnun`, though it keeps MAM's parashah breaks and
    narrow-sense paseq marks as rows of their own.

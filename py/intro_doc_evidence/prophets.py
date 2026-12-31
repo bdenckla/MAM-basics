@@ -116,7 +116,7 @@ PAGES = (
         "2-samuel-16v23",
         "2 Samuel 16:23",
         "should the doc-note say that it is about the Aleppo Codex?",
-        "The doc-note says that there is only a narrow space for [[איש]], which is read but not written, and does not say in"
+        "The doc-note says that there is only a narrow space for [[איש]], which is read aloud but not written, and does not say in"
         " which manuscript. The Introduction (chapter 5) says it of the Aleppo Codex.",
         "Yes. In the Aleppo Codex the space is empty. Other sources have two marks in it.",
         wrong=(
@@ -169,7 +169,7 @@ PAGES = (
         " Introduction would change too.",
         wrong=(
             "For three atoms of this verse the ketiv, the official letter-text, is [[תלום שם הפלשתים]]. The qere, the phonetic"
-            " notation for how they should be read or chanted aloud, has the letters [[תלאום שמה פלשתים]], which manuscripts"
+            " notation for how they should be read aloud (including chanting), has the letters [[תלאום שמה פלשתים]], which manuscripts"
             " have in notes in the margin. The Introduction’s chapter 5 has two items on the verse, one on the first atom and"
             " one on the other two, and says that the Aleppo Codex has one qere note for these two. The doc-note says that one"
             " note serves all three. Two footnotes of the Introduction’s chapter 2 and an item of its appendices count the"
@@ -178,7 +178,7 @@ PAGES = (
         forms=(
             ("MAM’s ketiv, the official letter-text", "ketiv"),
             (
-                "MAM’s qere, the phonetic notation for reading or chanting aloud",
+                "MAM’s qere, the phonetic notation for reading aloud (including chanting)",
                 "qere",
             ),
         ),
