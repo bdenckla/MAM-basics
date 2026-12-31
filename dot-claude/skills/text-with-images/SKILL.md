@@ -21,6 +21,12 @@ what to look at, and give what words do better: sources, definitions, numbers an
    it: that shows a reconstruction, not the source.
 2. **Crop to the point**, with an even margin: only what the sentence is about, such as
    the lines in question from one column, and nothing the reader must learn to ignore.
+   A crop of a manuscript takes in the whole chanted word, even where only one of its
+   letters is in question. An image that shows that no Masoretic note stands beside a word
+   takes in the margins on both sides, and its caption says which words the notes in them
+   belong to. The caption also explains whatever else in the crop a reader would wonder
+   about, such as letters that have run together, or ink that shows through from the other
+   side of the leaf.
 3. **Put each image right after the sentence that points at it**, and let that sentence
    say what to look at. Do not describe again in words what the image shows.
 4. **Stack what is compared**, one image above another at one width, each under a short

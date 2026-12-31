@@ -230,6 +230,10 @@ A throwaway scratch script has one requirement: it does its requested job and no
 ignore source-style preferences, but it still uses explicit UTF-8 handling when non-ASCII text
 flows.
 
+A scratch script gets a name that no file has yet, and it creates its output files so that an
+existing file stops it, as Python's mode `"x"` does. Run a script only once you have written or read
+it in the same session, and never in the same batch of tool calls as the write that is to create it.
+
 ## Web requests obey robots.txt
 
 Before an agent's first request of its own to a website in a task, it reads the site's

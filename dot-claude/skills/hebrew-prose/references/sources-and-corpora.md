@@ -59,6 +59,14 @@ open sites hold. This reference says how to use the sources.
   glyph level. Printed editions transcribed by hand off a page (SimTiq, Koren) are primary
   observation and DO carry weight.
 
+## Which word a Masoretic note is about
+
+A Masoretic note's place beside a line does not say which word it is about. It can be any word of
+the line, and for a note between two columns it can be a word of either (Yeivin, ITM §111–112).
+Before you say which word a note is about, look for the circle above the word, compare BHS, and
+check in UXLC which word of the line the note's count can fit. A note that counts a spelling can
+contradict a codex at a place where no note stands, so look for such a note in the whole codex.
+
 ## Yeivin, *Introduction to the Tiberian Masorah* (ITM)
 
 Two homes, and they are not the same:

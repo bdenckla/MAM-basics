@@ -45,6 +45,14 @@ before it their present text: "258-6: A but please do it in a fresh session"
 > Git Bash can quietly give a wrong answer where PowerShell uses the Windows setting directly:
 > `TZ=America/New_York date` prints UTC because Git Bash does not recognize that zone name.
 
+The body's paragraph on a scratch script's name, its output files and when to run it is from decision
+105-5 of 2026-12-30, whose option A Ben chose: "follow all your recommendations in the decision document
+except for 105-6". At about 15:48, New York time, that day a Claude session had written a new scratch
+script and run it in one batch of tool calls. An older scratch script already had the name, so the write
+failed and the older script ran. That script's first argument is its output file, and the session had
+passed its own transcript there. The transcript was overwritten with an empty file, and what the chat
+had held before that time was lost.
+
 ## Delegate bounded work when it helps
 
 > Ben, 2026-12-07: "The new default autocompact thresholds of 400k make our two session-management

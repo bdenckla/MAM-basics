@@ -827,7 +827,8 @@ A Masoretic note has a dot above a letter that is a numeral or an abbreviation, 
 else", and כת̇, "written". Transcribe that dot with Unicode COMBINING DOT ABOVE, which the SBL Hebrew
 manual calls the masorah or number dot (page 15; MAM-private's `sbl-hebrew-manual/` has a copy).
 Unicode UPPER DOT is only for the extraordinary points of the Bible's text, as at Psalm 27:13 (page 14
-of the manual).
+of the manual). Where a digital source, such as the *Masora Thesaurus* in Accordance, has Unicode UPPER
+DOT in a Masoretic note, change it too, and say so where the source is recorded (Ben, 2026-12-30).
 
 Ben, 2026-12-30, of a page that had transcribed the dots of a note in BHS's margin: *"are you using
 extraordinary dot above to transcribe the above-dot in BHS? If so, please use COMBINING DOT ABOVE
