@@ -294,12 +294,12 @@ def named(text):
     return f"<ul>\n{items}</ul>" if items else ""
 
 
-def about(text, has_images, has_arrows, has_transcription, quoted_on, settled):
+def about(text, has_images, has_arrows, has_transcription, quoted_on, changed):
     """How the texts and the images on the page were made."""
     since = (
         " Those that were changed stand under “What was decided” in their new words too, and some of the English of those"
         " words is Ben Denckla’s."
-        if settled
+        if changed
         else ""
     )
     out = [

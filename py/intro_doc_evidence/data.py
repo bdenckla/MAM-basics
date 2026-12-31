@@ -28,8 +28,9 @@ def quoted(slug):
     return load("passages.json")["pages"][slug]
 
 
-def quoted_on():
-    return load("passages.json")["quoted_on"]
+def quoted_on(slug):
+    """The day on which a page's passages were as the page quotes them."""
+    return quoted(slug).get("quoted_on") or load("passages.json")["quoted_on"]
 
 
 def image(name):

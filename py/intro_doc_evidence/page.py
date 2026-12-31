@@ -1,8 +1,8 @@
 """What one page of gh-pages/intro-doc-evidence/ holds, and the small pieces that its prose is written with.
 
-torah.py, prophets.py and writings.py hold the pages.  In their strings, [[x]] is unpointed Hebrew, which
-keeps the font of the text around it.  Pointed Hebrew never stands there: build.py takes it from the data
-under in/intro-doc-evidence/.
+torah.py, prophets.py, writings.py and twenty_doc_notes.py hold the pages.  In their strings, [[x]] is unpointed
+Hebrew, which keeps the font of the text around it.  Pointed Hebrew never stands there: build.py takes it from the
+data under in/intro-doc-evidence/.
 """
 
 from dataclasses import dataclass
@@ -52,9 +52,10 @@ class Page:
     signs: (
         tuple
     ) = ()  # (sign, what it means) where the table of signs lacks it, or would say something else
+    written: str = ""  # the day it was written, if not the day of build.WRITTEN
     revised: str = ""  # the day of its last revision, if it had one
     settled: str = ""  # the day on which its question was settled, if it was
-    decision: tuple = ()  # what was decided, above the passages that were changed
+    decision: tuple = ()  # what was decided, above the passages changed, if any were
 
 
 def images(*names):
