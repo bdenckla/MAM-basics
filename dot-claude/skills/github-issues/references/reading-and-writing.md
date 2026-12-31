@@ -284,7 +284,10 @@ them merely because an issue links them; inspect only within the authorized task
    #278: *"It seems way more appropriate
    (and procedurally easier) to add a comment!"* He asked that that edit not be undone, so
    MAM-basics #278's body keeps its "Related: the mega speedup plan" section. A correction to an
-   open issue edits the body instead (section 4).
+   open issue edits the body instead (section 4). **If an issue only points to a page or a plan, an
+   addition goes on that page or into that plan, and the issue stays thin** (Ben, 2026-12-31, of a
+   long comment on MAM-basics #447). Correct the summary in an open issue's body where the addition
+   changes it, and comment, if at all, in a line or two with a link to what is new.
 2. **Open the comment with a line saying an agent wrote it**, such as *"Written by a Claude session
    on 2026-09-14, at Ben's request."* Item 5 of `references/state-changes.md`, section
    `Closing, reopening, relabelling and reassigning`, says why.
