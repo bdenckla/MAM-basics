@@ -199,8 +199,9 @@ A table runs from a `{|` line to a `|}` line.
   are names, “or” may stay. It also stays between two names of a manuscript, a transcription or a song,
   where its meaning is usually clear.
 - **Quoted notes on a qere without a ketiv, or the reverse.** By Ben's decision 91-1 of 2026-12-29, a quoted
-  Masoretic note such as “קרי ולא כתב” has no translation after it. “[read and not written]” translates MAM's
-  own words, and stays.
+  Masoretic note such as “קרי ולא כתב” has no translation after it. “[read aloud and not written]” translates
+  MAM's own words, and stays. It has “aloud”, as “written and not read aloud” does, by his decision 111-1 of
+  2026-12-31.
 - **The term רפה.** By Ben's decision 87-2 of 2026-12-29, the English has the term where the Hebrew says that a
   letter is רפה, with that word or with רפויה or רפות, as in `the first ת is $rafeh`. “Soft” does not stand
   for it.

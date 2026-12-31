@@ -145,8 +145,9 @@ TERMS = {
     # the qere, so no page may call them the ketiv's.
     "כתיב": "the official letter-text for a given word. If those letters are pointed, those points belong to the qere,"
     " even though they are shown against the ketiv letters.",
-    "קרי": "the phonetic notation (letters and points) for how a given word should, in practice, be read or chanted"
-    " aloud. The points of the qere may be shown against the ketiv letters and/or against the qere letters.",
+    "קרי": "the phonetic notation (letters and points) for how a given word should, in practice, be read aloud"
+    " (including chanting). The points of the qere may be shown against the ketiv letters and/or against the qere"
+    " letters.",
     "לגרמיה": "a disjunctive accent, which has a stroke after its atom",
     "מונח": "a conjunctive accent",
     "מקף": "the hyphen that joins atoms into one chanted word",

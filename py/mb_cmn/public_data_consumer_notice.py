@@ -33,7 +33,8 @@ WORD_INDEX_DOCUMENTATION = (
 # 293's words of 2026-12-17, in section 5.6 of the word index's plan in doc/scan-pages.md,
 # for Ben's answer to session 289's decision 289-6: "the hi-res indexing needs to be clear,
 # if it has only indexed the Koren body text, that what it has indexed, in k/q cases, is
-# the accented ketiv, not the pointed qere".
+# the accented ketiv, not the pointed qere".  "Aloud" was added on 2026-12-31, by Ben's
+# decision 111-1.
 KOREN_KETIV_QERE_RULE = (
     "At a slot whose kq is true, Koren's box frames the text, never the margin. Koren's text "
     "there has the accented ketiv, the ketiv's letters with their accents and no vowel "
@@ -42,8 +43,8 @@ KOREN_KETIV_QERE_RULE = (
     "beside it in the verse's order, a third on a row just above or below. At some "
     "ketiv/qere, including every one in MAM's mater-lectionis template, Koren's text has "
     "the ketiv's letters with the qere's points, and the margin has nothing. A word read "
-    "but not written has no slot: Koren's text has a space for it, holding only the "
-    "qere's accent, and its pointed qere stands in the margin."
+    "aloud but not written has no slot: Koren's text has a space for it, holding only "
+    "the qere's accent, and its pointed qere stands in the margin."
 )
 
 

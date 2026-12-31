@@ -268,7 +268,7 @@ def _pending(numbers):
             [
                 [
                     "The one-sided ketiv/qere templates. Where MAM has a ketiv that is "
-                    "not read, the template ",
+                    "not read aloud, the template ",
                     he_name("כתיב ולא קרי"),
                     ", at ",
                     numbers.snap(_P2, "כתיב ולא קרי"),
@@ -364,7 +364,7 @@ def _manual_task(numbers):
                 _MAQAF_SILENCE,
                 "” stands at ",
                 verse_refs(maqaf_others),
-                ", at a maqaf after a ketiv that is not read.",
+                ", at a maqaf after a ketiv that is not read aloud.",
             ]
         ),
         mb_html.para(

@@ -1,6 +1,6 @@
 ---
 name: hebrew-prose
-description: Ben's house rules for writing, editing, or reviewing any prose about Hebrew accentuation or cantillation, including rendered pages, docstrings, comments, commit messages, issue text, and chat. Use whenever text discusses accents, cantillation, maqaf, meteg, paseq or legarmeh, strands, the Decalogues' two cantillations, or the prose and poetic systems. Also use for terminology for unpointed Biblical Hebrew, for manuscript-versus-transcription prose beyond accentuation, for any prose that names a manuscript page or folio, such as "page F159A", for any transcription of a Masoretic note, whose dots are COMBINING DOT ABOVE, and for any prose that names the parts of a MAM documentation note, which are doc-parts or clauses, never lines, and for any English rendering of a MAM documentation note, whose דפוסים is "the printed tradition". Also use for the layout of any page or document, on any subject, that puts introductory material before a big table.
+description: Ben's house rules for writing, editing, or reviewing any prose about Hebrew accentuation or cantillation, including rendered pages, docstrings, comments, commit messages, issue text, and chat. Use whenever text discusses accents, cantillation, maqaf, meteg, paseq or legarmeh, strands, the Decalogues' two cantillations, or the prose and poetic systems. Also use for terminology for unpointed Biblical Hebrew, for any prose that defines or explains ketiv or qere, for manuscript-versus-transcription prose beyond accentuation, for any prose that names a manuscript page or folio, such as "page F159A", for any transcription of a Masoretic note, whose dots are COMBINING DOT ABOVE, and for any prose that names the parts of a MAM documentation note, which are doc-parts or clauses, never lines, and for any English rendering of a MAM documentation note, whose דפוסים is "the printed tradition". Also use for the layout of any page or document, on any subject, that puts introductory material before a big table.
 ---
 
 # Hebrew accentuation prose
@@ -93,6 +93,12 @@ the repository-specific reference before writing. Load only the references neede
     "consonantal". Hebrew letters can represent vowel sounds even without points. Use
     "consonantal" for a consonant sound or function. See `references/terminology.md`,
     “Unpointed Hebrew”, for quotation practice.
+12. **Define ketiv and qere in Ben's words.** Where a text defines or explains either word, use
+    his definitions, in `references/terminology.md`, “Ketiv and qere”. "What is written" and
+    "what is read" are names for the two, not definitions. Points shown against a ketiv's
+    letters belong to the qere: never say that they are the ketiv's. A word that has only a qere
+    is "read aloud but not written", and a word that has only a ketiv is "written but not read
+    aloud": both phrases have "aloud".
 
 ## Load only the references the task needs
 
