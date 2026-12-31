@@ -29,11 +29,6 @@ def _at_81v8():
     return H.claims("The Introduction, chapter 5, the item on Psalm 81:8", piece)
 
 
-def _footnote_9():
-    piece = data.quoted("ecclesiastes-1v17")["pieces"]["chapter-4-footnote-9"]
-    return H.claims("The Introduction, chapter 4, footnote 9", piece)
-
-
 def _thesaurus():
     """The Masora Thesaurus's entry on the word that the note beside Ecclesiastes 1:17 belongs to."""
     piece = data.quoted("ecclesiastes-1v17")["pieces"]["masora-thesaurus"]
@@ -122,42 +117,42 @@ def _ezra():
     return H.claims(
         H.link(address, "The doc-note at Ezra 2:42, the second of its three doc-parts"),
         pieces["doc-note-ezra-2v42"],
-        _spellings_in_ezra(),
+        _spellings("the list of spellings in Ezra"),
         pieces["chapter-4-ezra-2v42"],
     )
 
 
-def _spellings_in_ezra():
-    words = "The Introduction, chapter 4, the list of spellings in Ezra"
-    return H.link(f"{INTRO}ch4.html#unusual-letters", words)
+def _spellings(words):
+    address = f"{INTRO}ch4.html#unusual-letters"
+    return H.link(address, f"The Introduction, chapter 4, {words}")
 
 
-def _question_mark_alone():
-    """Chapter 4's item on Ezra 10:44, where the codex may have been corrected, and its footnote."""
+def _two_question_marks():
+    """Chapter 4's items that had a question mark at each of two spellings before the one on Ecclesiastes 1:17 did."""
     pieces = data.quoted("ecclesiastes-1v17")["pieces"]
     return H.claims(
-        _spellings_in_ezra(),
-        pieces["chapter-4-ezra-10v44"],
-        H.link(f"{INTRO}ch4.html#fn-en-11", "Footnote 11 of that chapter"),
-        pieces["chapter-4-footnote-11"],
+        _spellings("the lists of spellings in Kings and in Nehemiah"),
+        pieces["chapter-4-2-kings-17v31"],
+        pieces["chapter-4-nehemiah-10v13"],
     )
 
 
-def _with_a_question_mark():
-    piece = data.quoted("ecclesiastes-1v17")["pieces"]["with-a-question-mark"]
-    return H.claims("Chapter 4’s item on Ec 1:17 with a question mark", piece)
-
-
-def _deleted_from_the_list():
-    """What would change, with a link to chapter 4's list on Hebrew Wikisource, whose heading the mirror must have."""
+def _changed_on_wikisource():
+    """Where the changes were made, with a link to chapter 4's list there, whose heading the mirror must have."""
     heading = 'האותיות החריגות בנביאים וכתובים בכתי"ל'
     mirror = paths.repo_root() / "in" / "mam-ws-intro" / "ch4.mediawiki"
     assert f"==={heading}===" in mirror.read_text(encoding="utf-8").splitlines()
     address = he_page_url(
         "ויקיטקסט:מבוא_למקרא_על_פי_המסורה/פרק_ד", heading.replace(" ", "_")
     )
-    there = link(address, "chapter 4’s list of spellings on Hebrew Wikisource")
-    return f"<p>The exclamation mark would be deleted from {there}.</p>"
+    there = link(address, "chapter 4’s list of spellings")
+    edits = "https://he.wikisource.org/w/index.php?diff="
+    chapter = link(f"{edits}3111907&amp;oldid=3111537", "One edit")
+    doc_note = link(f"{edits}3111908&amp;oldid=3108478", "another")
+    return (
+        f"<p>His bot made the changes on Hebrew Wikisource that day. {chapter} changed the item in {there}, and its"
+        f" footnote, and {doc_note} changed the doc-note. What changed is highlighted:</p>"
+    )
 
 
 def _wickes_and_breuer():
@@ -500,37 +495,49 @@ PAGES = (
         "ecclesiastes-1v17",
         "Ecclesiastes 1:17",
         "should the exclamation mark in the Introduction’s chapter 4 be deleted?",
-        "The Introduction (chapter 4) has an exclamation mark at the Leningrad Codex’s spelling of [[הוללות]], which by its key"
-        " means that the spelling contradicts the codex’s own Masoretic notes. The doc-note mentions no such note.",
-        "Yes. By the Masora Thesaurus, the codex has no Masoretic note on this word, so none contradicts the spelling. A"
-        " question mark may belong in the exclamation mark’s place, since the codex may have been corrected.",
+        "The Introduction (chapter 4) had an exclamation mark at the Leningrad Codex’s spelling of [[הוללות]], which by its key"
+        " means that the spelling contradicts the codex’s own Masoretic notes. The doc-note mentioned no such note.",
+        "Yes, and it was, on 2026-12-31. By the Masora Thesaurus, the codex has no Masoretic note on this word, so none"
+        " contradicts the spelling. Since the codex may have been corrected, both spellings now have a question mark.",
+        settled="2026-12-31",
+        decision=(
+            "Ben Denckla, who publishes this site, settled this on 2026-12-31:",
+            H.numbered(
+                "The exclamation mark is deleted. By chapter 4’s key it means that the Leningrad Codex’s own Masoretic notes"
+                " contradict its spelling, and no such note is known.",
+                "Chapter 4 and the doc-note no longer take it as certain that the codex has two vav letters. It may have"
+                " been corrected to the spelling with one [[ו]], which MAM’s text has. So each of the two spellings has a"
+                " question mark, at [[ל]], the codex’s sign.",
+            ),
+            _changed_on_wikisource,
+        ),
         wrong=(
-            "Regarding [[הוללות]] in Ec 1:17, both MAM’s Introduction and its doc-note say that the Leningrad Codex spells it"
-            " this way, namely with two vav letters. The Introduction’s chapter 4 adds an exclamation mark. By that chapter’s"
-            " key, an exclamation mark at a spelling means that the spelling contradicts the codex’s own Masoretic notes. The"
-            " doc-note mentions no such note.",
+            "This section has the passages as they were before the change. Both MAM’s Introduction and its doc-note said that"
+            " the Leningrad Codex spells [[הוללות]] in Ec 1:17 this way, namely with two vav letters. The Introduction’s"
+            " chapter 4 added an exclamation mark. By that chapter’s key, an exclamation mark at a spelling means that the"
+            " spelling contradicts the codex’s own Masoretic notes. The doc-note mentioned no such note.",
         ),
         forms=(
             ("MAM’s text, with one [[ו]]", "mam"),
             (
-                "The Leningrad Codex by the Introduction and by the doc-note, with two",
+                "The Leningrad Codex by the Introduction and by the doc-note as they were, with two",
                 "two",
             ),
         ),
         key=(
-            "Chapter 4’s key, which is quoted here, says what an exclamation mark means in that chapter’s lists of spellings."
-            " In its lists of points and accents, and in a doc-note, it means an error, or something unusual, in the"
-            " manuscript.",
-            "The words [note 9] stand for footnote 9 of the Introduction’s chapter 4, which is quoted further down.",
+            "Chapter 4’s key, which is quoted further down, says what an exclamation mark means in that chapter’s lists of"
+            " spellings. In its lists of points and accents, and in a doc-note, it means an error, or something unusual, in"
+            " the manuscript.",
+            "The words [note 9] stand for the footnote that follows the item here.",
         ),
         answer=(
-            "By chapter 4’s key, the exclamation mark has no ground: it means that a Masoretic note of the codex contradicts"
-            " this spelling, and by the Masora Thesaurus the codex has no note on [[הוללות]] at all. Such a note could stand"
+            "By chapter 4’s key, the exclamation mark had no ground: it means that a Masoretic note of the codex contradicts"
+            " the spelling, and by the Masora Thesaurus the codex has no note on [[הוללות]] at all. Such a note could stand"
             " beside Ec 1:17 or anywhere else in the codex, so this section looks at both.",
             "<b>Beside Ec 1:17.</b> One note stands in the margin beside the line that begins with [[הוללות]]: [[ל כת]],"
             " “nowhere else so written”. If it were about [[הוללות]], it would contradict the two vav letters: the codex has two at the noun’s four other places"
-            " as well, so only a spelling with one could stand nowhere else. The exclamation mark may come from understanding"
-            " the note in that way.",
+            " as well, so only a spelling with one could stand nowhere else. The exclamation mark may have come from"
+            " understanding the note in that way.",
             "But the note almost certainly belongs to the next word, [[ושכלות]], whose noun has a [[ש]] only here. At its six"
             " other places, all in Ecclesiastes too, the noun has a [[ס]]. In Biblia Hebraica Stuttgartensia (BHS), an edition"
             " of the codex, the circle that ties the note to its word stands above [[ושכלות]], and none stands above"
@@ -553,12 +560,12 @@ PAGES = (
             "Ec 2:15 is not one of them. But there too the codex has the word with its [[ו]]. So the note contradicts that"
             " spelling, though it does not stand beside it:",
             *images("eccl2v15-leningrad"),
-            "Chapter 4’s list of spellings in Ecclesiastes has four more exclamation marks besides those at 1:17 and 2:15. At three of the four,"
-            " too, the note that contradicts the codex’s spelling stands at another place, by Breuer’s The Biblical Text in the"
+            "Chapter 4’s list of spellings in Ecclesiastes has four more exclamation marks besides the one at 2:15. At three of"
+            " the four, too, the note that contradicts the codex’s spelling stands at another place, by Breuer’s The Biblical Text in the"
             " Jerusalem Crown Edition (BTJC). A table further down shows where each note stands.",
             "The noun [[הוללות]] occurs at five places, all in Ecclesiastes: 1:17, 2:12, 7:25, 9:3 and 10:13. The codex has two"
-            " vav letters at the last four, and by the Introduction at 1:17 as well. So a note that calls the noun, for example,"
-            " “four times full” or “once defective” would contradict the codex, wherever it stood. But the Masora Thesaurus,"
+            " vav letters at the last four, and the Introduction gave it two at 1:17 as well. So a note that calls the noun, for"
+            " example, “four times full” or “once defective” would contradict that, wherever it stood. But the Masora Thesaurus,"
             " which arranges the codex’s notes by the words that they are about, has no entry for [[הוללות]] or for"
             " [[והוללות]], the two forms that the noun has at these places. Claude also looked for such a note in four ways,"
             " and found none:",
@@ -571,19 +578,18 @@ PAGES = (
                 " this noun at any of the five places.",
                 "In BTJC, which quotes the notes that can decide between two spellings, wherever in the manuscripts they stand."
                 " It quotes none at Ec 1:17, and [[הוללות]] is not in its index.",
-                "In MAM’s doc-notes. Chapter 4’s lists of spellings in the Prophets and the Writings have an exclamation"
+                "In MAM’s doc-notes. Chapter 4’s lists of spellings in the Prophets and the Writings had an exclamation"
                 " mark at 91 spellings of the codex. At 90 of them the doc-note names the codex’s Masorah among the sources"
-                " that support MAM’s spelling. The only exception is Ec 1:17.",
+                " that support MAM’s spelling. The only exception was Ec 1:17.",
             ),
         ),
-        change=(_deleted_from_the_list,),
         second=(
-            "Should a question mark take the exclamation mark’s place?",
-            "Claude thinks so, since the codex may have only one [[ו]] here. The doc-note says that the second [[ו]] is clear"
-            " in the codex, and that an attempt to erase it, if there was one, did not succeed. The photograph supports"
-            " another account: what was erased is not the [[ו]] but the right leg of"
-            " the [[ת]] after it. Without that leg, the leg of the [[ו]] is the right leg of one wide [[ת]], and the spelling"
-            " is [[הוללת]], with one [[ו]], as in MAM’s text. By this account the correction succeeded.",
+            "Why both spellings have a question mark",
+            "The codex may have only one [[ו]] here. The doc-note said that the second [[ו]] is clear in the codex, and that an"
+            " attempt to erase it, if there was one, did not succeed. The photograph supports another account: what was"
+            " erased is not the [[ו]] but the right leg of the [[ת]] after it. Without that leg, the [[ו]] serves as the right"
+            " leg of one wide [[ת]], and the spelling is [[הוללת]], with one [[ו]], as in MAM’s text. By this account the"
+            " correction succeeded.",
             *images("eccl1-leningrad", "eccl1-leningrad-gray", "eccl1-leningrad-1998"),
             "That the [[ת]] once had a leg there is very likely: right above the smear, the top of the [[ת]] turns down in"
             " black. That somebody erased the leg is less sure: ink has flaked off all over this line, and a stain, though a"
@@ -613,27 +619,23 @@ PAGES = (
             " the exclamation mark:",
             *images("ezra2-leningrad"),
             _ezra,
-            "So chapter 4 already has a way to say that a spelling of the codex is in doubt. At Ezra 2:42 it has the"
-            " exclamation mark too, because the codex’s Masorah contradicts the spelling with a [[ו]] there. At Ezra 10:44,"
-            " where the codex may have been corrected, it has a question mark alone:",
-            _question_mark_alone,
-            "At Ec 1:17 that would be:",
-            _with_a_question_mark,
+            "The exclamation mark stands there because the codex’s Masorah contradicts the spelling with a [[ו]].",
+            "Chapter 4’s lists already had the form that the item on Ec 1:17 now has. At two other places, too, they leave open"
+            " which of two spellings the codex has, and both spellings have a question mark at the codex’s sign. (Note 8 says"
+            " of the first place that the letter in question cannot be identified in the codex.)",
+            _two_question_marks,
             "Chapter 4’s"
             f" {link(f'{INTRO}ch4.html#unusual-points-and-accents', 'key for unusual points and accents')} also says that a"
             " question mark stands, among other cases, where the codex is blurred or was corrected. And the Jerusalem Crown’s"
-            " list, which is shown further down, has a question mark at Ec 1:17. If chapter 4 had one there, two other"
-            " passages would need other words too: the end of the doc-note, from “but the second [[ו]] is clear” on, and"
-            " footnote 9 of the Introduction’s chapter 4, which takes the one [[ו]] in Breuer’s lists to be a mistake.",
+            " list, which is shown further down, has a question mark at Ec 1:17.",
             "Dotan’s edition, WLC, UXLC and BHS have two vav letters here and mention no doubt about them. BHQ has two as well."
-            " Only the codex itself, or a better photograph, could settle it.",
+            " Only the codex itself, or a better photograph, could show which spelling it has.",
         ),
         more=(
             "MAM’s doc-note, and footnote 9 of the Introduction’s chapter 4, name Breuer, but not which of his books. Breuer’s"
             " list in Da’at Miqra and the later BTJC (2003) give the codex one [[ו]] here. The Jerusalem Crown’s list (2000),"
-            " which Yosef Ofer edited by Breuer’s method, gives it two, with a question mark. The footnote takes Breuer’s one"
+            " which Yosef Ofer edited by Breuer’s method, gives it two, with a question mark. The footnote took Breuer’s one"
             " [[ו]] to be a mistake. If the codex was corrected, Breuer may be right.",
-            _footnote_9,
             *images(
                 "eccl1-breuer",
                 "eccl1-breuer-note9",
@@ -657,8 +659,8 @@ PAGES = (
             " codex, “nowhere else, and full”, which does stand beside that place. BTJC has it among the evidence for MAM’s"
             " spelling. But it need not contradict the codex’s, which is full too, with a [[ו]] after the [[ר]].",
             "The other four spellings, at 2:26, 8:2, 12:5 and 12:6, have no exclamation mark in chapter 4, and BTJC quotes no"
-            " note of the codex that contradicts them. (The doc-note at 8:2, unlike chapter 4, has an exclamation mark.) So of the six"
-            " exclamation marks in chapter 4’s list only the one at 1:17 has no such note in BTJC.",
+            " note of the codex that contradicts them. (The doc-note at 8:2, unlike chapter 4, has an exclamation mark.) So of the"
+            " six exclamation marks that chapter 4’s list had, only the one at 1:17 has no such note in BTJC.",
             "The noun’s four other places have no entry in BTJC. This is where their entries would stand. The images show only"
             " the start of each entry, its verse and its word. The pale letters show through from the other side of the leaf:",
             *images(
@@ -680,8 +682,8 @@ PAGES = (
         unchecked=(
             "Claude has not read the whole Masorah of the codex. That it has no note on [[הוללות]] is known only from the Masora"
             " Thesaurus.",
-            "Claude has not seen BHQ or the Masora Thesaurus. What this page says of them comes from Ben Denckla, who publishes"
-            " this site and looked them up in Accordance on 2026-12-30.",
+            "Claude has not seen BHQ or the Masora Thesaurus. What this page says of them comes from Ben Denckla, who looked"
+            " them up in Accordance on 2026-12-30.",
             "Only MAM’s editor can say what the exclamation mark was meant for.",
         ),
         signs=(

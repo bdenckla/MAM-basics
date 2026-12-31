@@ -1333,17 +1333,51 @@
      ]
     }
    ],
-   "changes": [
+   "made": [
     {
      "heading": "The Introduction, chapter 4, the list of spellings in Ecclesiastes",
      "address": "https://bdenckla.github.io/MAM-basics/mam-intro/ch4.html#unusual-letters",
-     "now": [
+     "before": [
       "<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%A7%D7%94%D7%9C%D7%AA_%D7%90/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%90_%D7%99%D7%96\">א,יז</a>: [<bdi lang=\"hbo\">הוֹלֵלֹ֖ת</bdi>]* / <abbr class=\"explained\" title=\"כתב־יד לנינגרד\">ל</abbr>=[<bdi lang=\"hbo\">הוֹלֵל֖וֹת</bdi>]<mark>!</mark> <sup>[note 9]</sup> / דפוסים=[<bdi lang=\"hbo\">הֹֽלֵל֖וֹת</bdi>]",
       "<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%A7%D7%94%D7%9C%D7%AA_%D7%90/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%90_%D7%99%D7%96\">1:17</a>: [<bdi lang=\"hbo\">הוֹלֵלֹ֖ת</bdi>]*, but <abbr class=\"explained\" title=\"Leningrad Codex\"><bdi>ל</bdi></abbr> has [<bdi lang=\"hbo\">הוֹלֵל֖וֹת</bdi>]<mark>!</mark> <sup>[note 9]</sup>, and <span class=\"explained\" title=\"In MAM’s notes, דפוסים, which we usually translate as “the printed tradition”, means the customary text of a selection of widespread editions from the 19th and early 20th centuries, in the lineage of the second Venice Miqraot Gedolot. The notes cite that Venice edition, and Koren, apart.\">the printed tradition</span> has [<bdi lang=\"hbo\">הֹֽלֵל֖וֹת</bdi>]"
      ],
-     "proposed": [
-      "<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%A7%D7%94%D7%9C%D7%AA_%D7%90/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%90_%D7%99%D7%96\">א,יז</a>: [<bdi lang=\"hbo\">הוֹלֵלֹ֖ת</bdi>]* / <abbr class=\"explained\" title=\"כתב־יד לנינגרד\">ל</abbr>=[<bdi lang=\"hbo\">הוֹלֵל֖וֹת</bdi>] <sup>[note 9]</sup> / דפוסים=[<bdi lang=\"hbo\">הֹֽלֵל֖וֹת</bdi>]",
-      "<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%A7%D7%94%D7%9C%D7%AA_%D7%90/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%90_%D7%99%D7%96\">1:17</a>: [<bdi lang=\"hbo\">הוֹלֵלֹ֖ת</bdi>]*, but <abbr class=\"explained\" title=\"Leningrad Codex\"><bdi>ל</bdi></abbr> has [<bdi lang=\"hbo\">הוֹלֵל֖וֹת</bdi>] <sup>[note 9]</sup>, and <span class=\"explained\" title=\"In MAM’s notes, דפוסים, which we usually translate as “the printed tradition”, means the customary text of a selection of widespread editions from the 19th and early 20th centuries, in the lineage of the second Venice Miqraot Gedolot. The notes cite that Venice edition, and Koren, apart.\">the printed tradition</span> has [<bdi lang=\"hbo\">הֹֽלֵל֖וֹת</bdi>]"
+     "after": [
+      "<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%A7%D7%94%D7%9C%D7%AA_%D7%90/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%90_%D7%99%D7%96\">א,יז</a>: <mark><abbr class=\"explained\" title=\"כתב־יד לנינגרד\">ל</abbr>?=</mark>[<bdi lang=\"hbo\">הוֹלֵלֹ֖ת</bdi>]* / <abbr class=\"explained\" title=\"כתב־יד לנינגרד\">ל</abbr><mark>?</mark>=[<bdi lang=\"hbo\">הוֹלֵל֖וֹת</bdi>] <sup>[note 9]</sup> / דפוסים=[<bdi lang=\"hbo\">הֹֽלֵל֖וֹת</bdi>]",
+      "<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%A7%D7%94%D7%9C%D7%AA_%D7%90/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%90_%D7%99%D7%96\">1:17</a>: <mark><abbr class=\"explained\" title=\"Leningrad Codex\"><bdi>ל</bdi></abbr>? has</mark> [<bdi lang=\"hbo\">הוֹלֵלֹ֖ת</bdi>]* <mark>or</mark> [<bdi lang=\"hbo\">הוֹלֵל֖וֹת</bdi>] <sup>[note 9]</sup>, and <span class=\"explained\" title=\"In MAM’s notes, דפוסים, which we usually translate as “the printed tradition”, means the customary text of a selection of widespread editions from the 19th and early 20th centuries, in the lineage of the second Venice Miqraot Gedolot. The notes cite that Venice edition, and Koren, apart.\">the printed tradition</span> has [<bdi lang=\"hbo\">הֹֽלֵל֖וֹת</bdi>]"
+     ]
+    },
+    {
+     "heading": "The Introduction, chapter 4, footnote 9",
+     "address": "https://bdenckla.github.io/MAM-basics/mam-intro/ch4.html#fn-en-9",
+     "before": [
+      "נוסח <abbr class=\"explained\" title=\"כתב־יד לנינגרד\">כתי״ל</abbr> לתיבה הובא ברשימות ברויאר כזהה לרוב כתבי־היד, <mark>כנראה בטעות</mark>. וראו בתיעוד הנוסח על תיבה זו.",
+      "The spelling of <abbr class=\"explained\" title=\"Leningrad Codex\"><bdi>כתי״ל</bdi></abbr> for this word is given in Breuer’s lists as the same as that of most of the manuscripts, <mark>apparently by mistake</mark>. See the documentation of the text on this word."
+     ],
+     "after": [
+      "נוסח <abbr class=\"explained\" title=\"כתב־יד לנינגרד\">כתי״ל</abbr> לתיבה הובא ברשימות ברויאר כזהה לרוב כתבי־היד. <mark>ייתכן שיש ב<abbr class=\"explained\" title=\"כתב־יד לנינגרד\">כתי״ל</abbr> ניסיון לבצע תיקון בכיוון הכתיב המוסכם הזה</mark>, וראו בתיעוד הנוסח על תיבה זו.",
+      "The spelling of <abbr class=\"explained\" title=\"Leningrad Codex\"><bdi>כתי״ל</bdi></abbr> for this word is given in Breuer’s lists as the same as that of most of the manuscripts. <mark>There may be an attempt at a correction towards this consensus spelling in <abbr class=\"explained\" title=\"Leningrad Codex\"><bdi>כתי״ל</bdi></abbr>.</mark> See the documentation of the text on this word."
+     ]
+    },
+    {
+     "heading": "The doc-note at Ecclesiastes 1:17, the first of its three doc-parts",
+     "before": [
+      "=א(ק),ש1,ק-מ (כתיב מלא וי״ו וחסר וי״ו)",
+      "MAM has the same as <abbr class=\"explained\" title=\"the Aleppo Codex according to Yehoshua Kimchi’s notes\"><bdi>א(ק)</bdi></abbr>, <abbr class=\"explained\" title=\"Sassoon 1053\"><bdi>ש1</bdi></abbr>, <abbr class=\"explained\" title=\"Cambridge Add. 1753 (Writings)\"><bdi style=\"white-space: nowrap\">ק-מ</bdi></abbr> (full spelling, with a <bdi>ו</bdi>, and defective, without a <bdi>ו</bdi>)"
+     ],
+     "after": [
+      "=א(ק),<mark>ל?</mark>,ש1,ק-מ (כתיב מלא וי״ו וחסר וי״ו)",
+      "MAM has the same as <abbr class=\"explained\" title=\"the Aleppo Codex according to Yehoshua Kimchi’s notes\"><bdi>א(ק)</bdi></abbr>, <mark><abbr class=\"explained\" title=\"Leningrad Codex\"><bdi>ל</bdi></abbr><abbr class=\"explained\" title=\"a sign of doubt: this is not certain\">?</abbr></mark>, <abbr class=\"explained\" title=\"Sassoon 1053\"><bdi>ש1</bdi></abbr>, <abbr class=\"explained\" title=\"Cambridge Add. 1753 (Writings)\"><bdi style=\"white-space: nowrap\">ק-מ</bdi></abbr> (full spelling, with a <bdi>ו</bdi>, and defective, without a <bdi>ו</bdi>)"
+     ]
+    },
+    {
+     "heading": "The doc-note at Ecclesiastes 1:17, the second of its three doc-parts",
+     "before": [
+      "ל=<bdi lang=\"hbo\">הוֹלֵל֖וֹת</bdi> (כתיב מלא וי״ו ומלא וי״ו), וכן בדותן ובהקלדה. ברויאר ציין ל=<bdi lang=\"hbo\">הוֹלֵלֹ֖ת</bdi> (כמו ברוב כתבי־היד), <mark>אבל הוי״ו השנייה ברורה בכתי״ל</mark>. האזור מטושטש, וייתכן <mark>שלדעתו של ברויאר יש סימני מחיקה לוי״ו; אולם גם אם היה ניסיון כזה למחיקה הוא לא צלח</mark>.",
+      "<abbr class=\"explained\" title=\"Leningrad Codex\"><bdi>ל</bdi></abbr> has <bdi lang=\"hbo\">הוֹלֵל֖וֹת</bdi> (full spelling, with a <bdi>ו</bdi>, and full, with a <bdi>ו</bdi>), and so in Dotan and in <abbr class=\"explained\" title=\"In MAM’s notes, המקליד (“the transcriber”) and הקלדה (“the transcription”), which we translate as “WLC”, mean the Westminster Leningrad Codex, the digital transcription of the Leningrad Codex from which MAM began.\">WLC</abbr>. Breuer noted that <abbr class=\"explained\" title=\"Leningrad Codex\"><bdi>ל</bdi></abbr> has <bdi lang=\"hbo\">הוֹלֵלֹ֖ת</bdi> (as in most of the manuscripts), <mark>but the second <bdi>ו</bdi> is clear in <abbr class=\"explained\" title=\"Leningrad Codex\"><bdi>כתי״ל</bdi></abbr></mark>. The area is blurred, and it is possible that <mark>in Breuer’s opinion there are signs of an erasure of the <bdi>ו</bdi>; but even if there was such an attempt at erasure, it did not succeed</mark>."
+     ],
+     "after": [
+      "ל<mark>?</mark>=<bdi lang=\"hbo\">הוֹלֵל֖וֹת</bdi> (כתיב מלא וי״ו ומלא וי״ו<mark>?</mark>), וכן בדותן ובהקלדה. ברויאר ציין ל=<bdi lang=\"hbo\">הוֹלֵלֹ֖ת</bdi> (כמו ברוב כתבי־היד). האזור מטושטש, וייתכן <mark>שהרגל הימנית של התי״ו נמחקה כדי לתקן לכתיב חסר, כך שהוי״ו משמשת כרגל הימנית של התי״ו</mark>.",
+      "<abbr class=\"explained\" title=\"Leningrad Codex\"><bdi>ל</bdi></abbr><mark><abbr class=\"explained\" title=\"a sign of doubt: this is not certain\">?</abbr></mark> has <bdi lang=\"hbo\">הוֹלֵל֖וֹת</bdi> (full spelling, with a <bdi>ו</bdi>, and full, with a <bdi>ו</bdi><mark>?</mark>), and so in Dotan and in <abbr class=\"explained\" title=\"In MAM’s notes, המקליד (“the transcriber”) and הקלדה (“the transcription”), which we translate as “WLC”, mean the Westminster Leningrad Codex, the digital transcription of the Leningrad Codex from which MAM began.\">WLC</abbr>. Breuer noted that <abbr class=\"explained\" title=\"Leningrad Codex\"><bdi>ל</bdi></abbr> has <bdi lang=\"hbo\">הוֹלֵלֹ֖ת</bdi> (as in most of the manuscripts). The area is blurred, and it is possible that <mark>the right leg of the <bdi>ת</bdi> was erased to correct the word to defective spelling, so that the <bdi>ו</bdi> serves as the right leg of the <bdi>ת</bdi></mark>."
      ]
     }
    ],
@@ -1352,10 +1386,6 @@
     "two": "<bdi lang=\"hbo\">הוֹלֵל֖וֹת</bdi>"
    },
    "pieces": {
-    "chapter-4-footnote-9": [
-     "נוסח <abbr class=\"explained\" title=\"כתב־יד לנינגרד\">כתי״ל</abbr> לתיבה הובא ברשימות ברויאר כזהה לרוב כתבי־היד, כנראה בטעות. וראו בתיעוד הנוסח על תיבה זו.",
-     "The spelling of <abbr class=\"explained\" title=\"Leningrad Codex\"><bdi>כתי״ל</bdi></abbr> for this word is given in Breuer’s lists as the same as that of most of the manuscripts, apparently by mistake. See the documentation of the text on this word."
-    ],
     "doc-note-exodus-36v21": [
      "ל?!=<bdi lang=\"hbo\">אַמּ֖וֹת</bdi> (כתיב מלא וי״ו?); נראה שהכתיב המקורי היה מלא, והמסרן ניסה לתקן לכתיב חסר לפי הערת המסורה על ידי חיבור של האות וי״ו לאות תי״ו למעלה, אך לא סיים למחוק את הרגל הימנית המקורית של התי״ו (שעכשיו נראית כמו רגל אמצעית).",
      "<abbr class=\"explained\" title=\"Leningrad Codex\"><bdi>ל</bdi></abbr><abbr class=\"explained\" title=\"a sign of doubt: this is not certain\">?</abbr><abbr class=\"explained\" title=\"a sign of surprise: this is unexpected\">!</abbr> has <bdi lang=\"hbo\">אַמּ֖וֹת</bdi> (full spelling, with a <bdi>ו</bdi>?); it seems that the original spelling was full, and that the Masorete tried to correct it to defective spelling, according to the Masoretic note, by joining the letter <bdi>ו</bdi> to the letter <bdi>ת</bdi> at the top, but did not finish erasing the original right leg of the <bdi>ת</bdi> (which now looks like a middle leg)."
@@ -1372,17 +1402,13 @@
      "<bdi lang=\"hbo\">וְשִׂכְלוּת</bdi><br><bdi>ל̇</bdi> <bdi>כת̇</bdi><sup>1</sup><br>1. כלומר, <bdi>ל̇</bdi> כתיב בשין שׂמאלית. ד למקום־העיגון: \"<bdi>ל̇</bdi> כתי׳ סי׳ן בסי׳\".",
      "<bdi lang=\"hbo\">וְשִׂכְלוּת</bdi><br>Nowhere else so written.<sup>1</sup><br>1. That is, nowhere else written with a left-dotted shin [a sin]. The Second Rabbinic Bible, at the place of anchoring [this word]: “nowhere else written [with] a sin in the book [Ecclesiastes]”."
     ],
-    "chapter-4-ezra-10v44": [
-     "<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%A2%D7%96%D7%A8%D7%90_%D7%99/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%99_%D7%9E%D7%93\">עזרא י,מד</a> [<bdi lang=\"hbo\">נָשְׂא֖יּ</bdi> כתיב, <bdi lang=\"hbo\">נָשְׂא֖וּ</bdi> קרי]* / <abbr class=\"explained\" title=\"כתב־יד לנינגרד\">ל</abbr>?=[<bdi lang=\"hbo\">נָשְׂא֖וּ</bdi>] <sup>[note 11]</sup>",
-     "<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%A2%D7%96%D7%A8%D7%90_%D7%99/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%99_%D7%9E%D7%93\">Ezra 10:44</a>: [<bdi lang=\"hbo\">נָשְׂא֖יּ</bdi> as the <abbr class=\"explained\" title=\"ketiv\"><bdi>כתיב</bdi></abbr> and <bdi lang=\"hbo\">נָשְׂא֖וּ</bdi> as the <abbr class=\"explained\" title=\"qere\"><bdi>קרי</bdi></abbr>]*, but <abbr class=\"explained\" title=\"Leningrad Codex\"><bdi>ל</bdi></abbr>? has [<bdi lang=\"hbo\">נָשְׂא֖וּ</bdi>] <sup>[note 11]</sup>"
+    "chapter-4-2-kings-17v31": [
+     "<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%9E%D7%9C%D7%9B%D7%99%D7%9D_%D7%91_%D7%99%D7%96/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%99%D7%96_%D7%9C%D7%90\">מל״ב יז,לא:</a> <abbr class=\"explained\" title=\"כתב־יד לנינגרד\">ל</abbr><mark>?</mark>=[<bdi lang=\"hbo\">נִבְחַ֖<span class=\"large-letter\">ז</span></bdi>]* <sup>[note 8]</sup> / <abbr class=\"explained\" title=\"כתב־יד לנינגרד\">ל</abbr><mark>?</mark>=[<bdi lang=\"hbo\">נִבְחַ֖ן</bdi>]",
+     "<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%9E%D7%9C%D7%9B%D7%99%D7%9D_%D7%91_%D7%99%D7%96/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%99%D7%96_%D7%9C%D7%90\">2 Kgs. 17:31</a>: <abbr class=\"explained\" title=\"Leningrad Codex\"><bdi>ל</bdi></abbr><mark>?</mark> has [<bdi lang=\"hbo\">נִבְחַ֖<span class=\"large-letter\">ז</span></bdi>]* <sup>[note 8]</sup> or [<bdi lang=\"hbo\">נִבְחַ֖ן</bdi>]"
     ],
-    "chapter-4-footnote-11": [
-     "ב<abbr class=\"explained\" title=\"כתב־יד לנינגרד\">כתי״ל</abbr> יש כאן ניסיון לבצע תיקון, אולי ע״י יד מאוחרת.",
-     "In <abbr class=\"explained\" title=\"Leningrad Codex\"><bdi>כתי״ל</bdi></abbr> there is an attempt at a correction here, perhaps by a later hand."
-    ],
-    "with-a-question-mark": [
-     "<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%A7%D7%94%D7%9C%D7%AA_%D7%90/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%90_%D7%99%D7%96\">א,יז</a>: [<bdi lang=\"hbo\">הוֹלֵלֹ֖ת</bdi>]* / <abbr class=\"explained\" title=\"כתב־יד לנינגרד\">ל</abbr><mark>?</mark>=[<bdi lang=\"hbo\">הוֹלֵל֖וֹת</bdi>] <sup>[note 9]</sup> / דפוסים=[<bdi lang=\"hbo\">הֹֽלֵל֖וֹת</bdi>]",
-     "<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%A7%D7%94%D7%9C%D7%AA_%D7%90/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%90_%D7%99%D7%96\">1:17</a>: [<bdi lang=\"hbo\">הוֹלֵלֹ֖ת</bdi>]*, but <abbr class=\"explained\" title=\"Leningrad Codex\"><bdi>ל</bdi></abbr><mark>?</mark> has [<bdi lang=\"hbo\">הוֹלֵל֖וֹת</bdi>] <sup>[note 9]</sup>, and <span class=\"explained\" title=\"In MAM’s notes, דפוסים, which we usually translate as “the printed tradition”, means the customary text of a selection of widespread editions from the 19th and early 20th centuries, in the lineage of the second Venice Miqraot Gedolot. The notes cite that Venice edition, and Koren, apart.\">the printed tradition</span> has [<bdi lang=\"hbo\">הֹֽלֵל֖וֹת</bdi>]"
+    "chapter-4-nehemiah-10v13": [
+     "<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%A0%D7%97%D7%9E%D7%99%D7%94_%D7%99/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%99_%D7%99%D7%92\">נחמיה י,יג</a> <abbr class=\"explained\" title=\"כתב־יד לנינגרד\">ל</abbr><mark>?</mark>=[<bdi lang=\"hbo\">שְׁ<span class=\"marked-letter\">בַ</span>נְיָֽה</bdi>]* / <abbr class=\"explained\" title=\"כתב־יד לנינגרד\">ל</abbr><mark>?</mark>=[<bdi lang=\"hbo\">שְׁ<span class=\"marked-letter\">כַ</span>נְיָֽה</bdi>]",
+     "<a class=\"verse\" href=\"https://he.wikisource.org/wiki/%D7%A0%D7%97%D7%9E%D7%99%D7%94_%D7%99/%D7%98%D7%A2%D7%9E%D7%99%D7%9D#%D7%99_%D7%99%D7%92\">Nehemiah 10:13</a>: <abbr class=\"explained\" title=\"Leningrad Codex\"><bdi>ל</bdi></abbr><mark>?</mark> has [<bdi lang=\"hbo\">שְׁ<span class=\"marked-letter\">בַ</span>נְיָֽה</bdi>]* or [<bdi lang=\"hbo\">שְׁ<span class=\"marked-letter\">כַ</span>נְיָֽה</bdi>]"
     ]
    }
   },

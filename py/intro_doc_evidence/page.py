@@ -53,6 +53,8 @@ class Page:
         tuple
     ) = ()  # (sign, what it means) where the table of signs lacks it, or would say something else
     revised: str = ""  # the day of its last revision, if it had one
+    settled: str = ""  # the day on which its question was settled, if it was
+    decision: tuple = ()  # what was decided, above the passages that were changed
 
 
 def images(*names):

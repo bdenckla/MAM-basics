@@ -763,3 +763,49 @@ spellings there, which agree. It has no case about the exclamation marks.
   its exclamation mark by mistake.
 
 Nothing has been changed in MAM.
+
+## 2026-12-31 — Ecclesiastes 1:17 is settled, and how the lists put a spelling in doubt
+
+On 2026-12-31 Ben settled the question about
+[Ecclesiastes 1:17](review.html#SPELLING-SOURCE-ECCLESIASTES), which #447 followed. The
+exclamation mark at the Leningrad Codex’s spelling is deleted, since by the *Masora
+Thesaurus* the codex has no Masoretic note on the word. Both spellings have a question mark
+now, since the codex may have either: its second ו may serve as the right leg of the ת after
+it. Ben’s bot changed the item and its footnote that day, in
+[revision 3111907](https://he.wikisource.org/w/index.php?diff=3111907&oldid=3111537), and the
+doc-note to fit, in
+[revision 3111908](https://he.wikisource.org/w/index.php?diff=3111908&oldid=3108478).
+[The question’s page](../../gh-pages/intro-doc-evidence/ecclesiastes-1v17.html) has the
+evidence, the decision and the changed passages. Still open are the other twenty-four
+questions of 2026-12-29, each in its issue, and Avi’s answers in #397 and #411.
+
+Ben had asked how the lists usually say that a codex may have either of two spellings. So a
+script went through every list of the Introduction, as `in/mam-ws-intro/` had it before that
+change, and through the doc-notes at the places that it found:
+
+1. **Both spellings in doubt.** Two items of chapter 4’s list of the Leningrad Codex’s
+   spellings have `ל?=[…]* / ל?=[…]`: 2 Kings 17:31 and Nehemiah 10:13. Ecclesiastes 1:17
+   now has this form too. In chapter 5 the item on Song of Songs 2:7, which is about an
+   accent, has `א?` on both sides of the slash. In chapter 3’s list of joined words, Numbers
+   1:10 and 10:19 have `[…]*=ל? / ל=[…]?`, and #410 asks whether their question marks should
+   go.
+2. **Points and accents.** In the lists of chapters 3 to 5, 27 items leave a codex in doubt
+   between two or three possibilities, as `ל?=… או …`. All 27 have the question mark at the
+   siglum.
+3. **Exclamation marks and question marks do not stand alike.** That list of chapter 4 has
+   179 items. All its 91 exclamation marks followed the spelling, and 90 are left. Of its six
+   question marks five stood at the siglum. The sixth, at Ezra 2:42, follows the spelling, as
+   `?!`. The list’s key does not mention question marks.
+4. **One spelling in doubt.** In the two lists of the codex’s spellings, four items have a
+   question mark only at the spelling that MAM does not adopt: Genesis 47:24 and Exodus 36:21
+   in chapter 3, and Ezra 2:42 and Ezra 10:44 in chapter 4.
+
+Two things are open from this, both for Ben to decide:
+
+- **Ezra 10:44.** He wants a question mark at both spellings there too, if the doubt is
+  between those two alone. He is to see a photograph of the word first.
+- **Genesis 47:24 and Exodus 36:21.** The doc-notes there have the codex’s siglum with a
+  question mark for both spellings. By them, at Genesis 47:24 the second י may have run into
+  the ת after it, and at Exodus 36:21 a ו seems to have been joined to the ת after it, to
+  correct the spelling. So the codex may have MAM’s spelling, and the items do not say so.
+  This audit had compared the spellings there, which agree, and not the question marks.

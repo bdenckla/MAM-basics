@@ -154,6 +154,21 @@ def changes(slug):
     return claims(*rows)
 
 
+def made(slug):
+    """Every passage that was changed once the question was settled, as it was and as it has been since.
+
+    The heading of a doc-note's passage has no link: MAM with doc shows its new words only after a refresh.
+    """
+    rows = []
+    for change in data.quoted(slug)["made"]:
+        heading = change["heading"]
+        if "address" in change:
+            heading = link(change["address"], heading)
+        rows += [f"{heading}, before the change", change["before"]]
+        rows += ["After the change", change["after"]]
+    return claims(*rows)
+
+
 def forms(*rows):
     """Pointed forms one above the other, each beside a label."""
     cells = "".join(

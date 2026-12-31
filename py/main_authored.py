@@ -44,7 +44,7 @@ Subcommands:
                 of Edson de Faria Francisco's article on 26 quirks of the
                 Leningrad Codex (py/author_misc/textual_variants_review_index.py).
     gen-intro-doc-evidence
-                Write gh-pages/intro-doc-evidence/, the open questions about places
+                Write gh-pages/intro-doc-evidence/, the questions about places
                 where MAM's Introduction and its doc-notes do not agree: a page for
                 each question, with its evidence, the index of them and their
                 style.css, from in/intro-doc-evidence/
@@ -461,7 +461,7 @@ def build_parser():
     sub.add_parser(
         "gen-intro-doc-evidence",
         help=(
-            "Generate gh-pages/intro-doc-evidence/, a page for each open question about a"
+            "Generate gh-pages/intro-doc-evidence/, a page for each question about a"
             " place where MAM's Introduction and its doc-notes do not agree, with their"
             " index, from in/intro-doc-evidence/."
         ),

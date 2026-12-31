@@ -10,12 +10,13 @@ github issue (they are all already mentioned in a github issue right? If not, gi
 own thin github issue). Assume that the small amount of copyrighted material involved (e.g. Da'at Miqra crops and Unicode
 transcriptions) is within fair use."
 
-So nothing has been changed in MAM. On 22 pages Claude proposes a change, and three leave a question open. A page's last
-sections name the issue, or the issues, where its question is followed. The site's own index does not list the pages. The
-questions come from the audit in [`doc/intro-doc-audit/`](../../doc/intro-doc-audit/README.md), whose cards link the
-pages. The pages do not link the audit's page, because Ben asked on 2026-10-31 that no other page do so. They have no
-paragraph on what MAM, its Introduction and its doc-notes are. Each page, and the index, had one until 2026-12-30, when
-Ben asked for it to be deleted.
+One question is settled, the one on Ecclesiastes 1:17: Ben decided it on 2026-12-31, and his bot changed MAM that day. On
+21 pages Claude proposes a change, and three leave a question open. Nothing has been changed in MAM because of these 24.
+A page's last sections name the issue, or the issues, where its question is followed. The site's own index does not list
+the pages. The questions come from the audit in [`doc/intro-doc-audit/`](../../doc/intro-doc-audit/README.md), whose
+cards link the pages. The pages do not link the audit's page, because Ben asked on 2026-10-31 that no other page do so.
+They have no paragraph on what MAM, its Introduction and its doc-notes are. Each page, and the index, had one until
+2026-12-30, when Ben asked for it to be deleted.
 
 ## Which file holds what
 
@@ -32,10 +33,12 @@ Ben asked for it to be deleted.
   retyped. The heading of a passage from a doc-note links MAM with doc, by Ben's decision of 2026-12-29 on every such
   link. So the file has the doc-note's verse, under `doc_note`, and the generator finds the page that shows the
   doc-note: long ones are on a second page. A passage from the Introduction has its `address` in the site's edition.
+  On the page of a settled question `made` takes the place of `changes`. It has each passage that was changed, before the
+  change and after it, and it is lifted by script too. A doc-note's passage has no `doc_note` there, and its heading no
+  link, since MAM with doc has a doc-note's new words only after a refresh from Wikisource.
   One passage is from neither: the *Masora Thesaurus*'s entry on the page on Ecclesiastes 1:17, which Ben copied from
   Accordance on 2026-12-30. In Accordance the dot above a letter of a Masoretic note is Unicode UPPER DOT; here it is
-  COMBINING DOT ABOVE, as in `printed-passages.json`. The piece `with-a-question-mark` on the same page is no quotation:
-  it is chapter 4's item as it would be with a question mark.
+  COMBINING DOT ABOVE, as in `printed-passages.json`.
   Two wordings changed after that day, both in the English and both as Ben wished for every page. In the doc-note on
   Isaiah 59:19 the name of the Yemenite codices was put into Hebrew on 2026-12-30. In the passages on 2 Samuel 16:23
   “read and not written” became “read aloud but not [officially] written” on 2026-12-31, by his decision 111-1.
@@ -75,9 +78,11 @@ page's module; the quoted passage stays as it is.
 
 ## When a question is settled
 
-1. On its page, say what was decided, by whom and when, and what was changed. The box at the top, which `build.py` puts on
-   every page, must then no longer say that nobody has decided, or that nothing has been changed in MAM.
-2. The passages stay as they were on the day that `quoted_on` gives.
+1. On its page, say what was decided, by whom and when, and what was changed. The `Page` gets the day under `settled` and
+   the words under `decision`, and loses its `change`. `build.py` then rewords the box at the top, puts the decision and
+   the changed passages first, and counts the question as settled in the index. The page on Ecclesiastes 1:17 is the model.
+2. The passages stay as they were on the day that `quoted_on` gives. In `passages.json`, `made` takes the place of
+   `changes`. What the page says of a passage that was changed goes into the past tense.
 3. Say so in the issue that links the page, and on the case's card in the audit.
 
 ## What must follow when one of the changes is made
@@ -110,7 +115,11 @@ none for the spelling with one vav either, which MAM has at Ecclesiastes 1:17. H
 that the page had asked: whether the doc-note at Daniel 5:7, and eleven others, lack an exclamation mark. On 2026-12-31
 the page took in three details that only a comment on its issue, #447, had: from which words on the doc-note would need
 other words if a question mark came, the day on which Ben looked in Accordance, and a link to chapter 4's list of
-spellings on Hebrew Wikisource.
+spellings on Hebrew Wikisource. The page had proposed one question mark, at the spelling with two vav letters. Ben asked
+that morning whether both spellings should have one, and how chapter 4 writes that elsewhere. A survey of its lists found
+two items that have it, at 2 Kings 17:31 and Nehemiah 10:13, which the page had overlooked. The survey is in the audit's
+[`NEXT-PASS-update.md`](../../doc/intro-doc-audit/NEXT-PASS-update.md), in the last entry of that day. Ben then settled the
+question, and the page was rewritten to say so.
 
 - **Printed books.** One agent transcribed and translated the passages. A second agent transcribed the same images without
   seeing the first text. Every difference between the two was settled on enlarged images. Ten images have no

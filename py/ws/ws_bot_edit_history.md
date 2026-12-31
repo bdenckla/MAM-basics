@@ -3134,6 +3134,64 @@ At Numbers 10:35 it is followed by: `בשני מקומות הסוגריים המ
 | Chapter 5 | the same | the division into sedarim in the Prophets and Writings | `נביאים` | `Leningrad_Codex/page/n655/` | `Leningrad_Codex/Leningrad/page/n655/` |
 | Chapter 5 | the same | the division into sedarim in the Prophets and Writings | `כתובים` | `Leningrad_Codex/page/n930/` | `Leningrad_Codex/Leningrad/page/n930/` |
 
+## 2026-12-31 — Ecclesiastes 1:17: which spelling the Leningrad Codex has is in doubt, in chapter 4 of the introduction and in the doc-note
+
+- **Purpose:** Say in both places that the Leningrad Codex may have either of two spellings at Ecclesiastes 1:17, with one
+  ו or with two. Chapter 4's list of unusual spellings gave the codex the two ו letters, with an exclamation mark, which
+  by the list's key means that a Masoretic note of the codex contradicts the spelling. No such note is known. The table
+  below has the texts.
+- **Checked first:** the page [Ecclesiastes 1:17](https://bdenckla.github.io/MAM-basics/intro-doc-evidence/ecclesiastes-1v17.html)
+  has the evidence, with images.
+  1. By the *Masora Thesaurus* the codex has no Masoretic note on this word.
+  2. In the photograph a smear stands where the right leg of the ת would be, right after the second ו. So somebody may have
+     erased that leg, to correct the word to the spelling with one ו.
+  3. Chapter 4's list already had two items with a codex in doubt between two spellings, 2 Kings 17:31 and Nehemiah 10:13.
+     Both have the form that this item now has too: a question mark at each ל.
+- **Authorization:** on 2026-12-31 Ben wrote “I am ready to commit to removing the exclamation mark, based on your
+  extensive and excellent research. I am also ready to commit to adding at least one question mark.” He then had the item,
+  its footnote and the doc-note before him on a decision page, https://claude.ai/artifact/TTXZkprRNcphSgSUgt9bsk, as they
+  were and as proposed, in Hebrew and in English. Decision 109-4 asked which form the item should get, and 109-5 whether the
+  footnote and the doc-note should change along with it. He answered “Follow your recommendations except:”, and gave two
+  passages other words. In the doc-note: “the ו serves as the right leg of the tav”. In the footnote: “There may be an
+  attempt at a correction towards this consensus spelling in כתי״ל”. He added: “I'm suggesting changes to the Hebrew that
+  would cause the English translation to be (or be close to) what I have supplied.” A Claude Code session put the two
+  passages into Hebrew, wrote the edit files and ran them that morning. An agent that did not know Ben's English
+  translated the two back, and its English agreed with his. The page did not have the edit summaries. It said that one
+  judgement which the doc-note loses, that the second ו is clear in the codex, is Avi Kadish's own. Nobody has asked Avi
+  about the edits.
+- **Safety rule:** each `old` occurs exactly once in its live page. The `--no-save` dry runs, about a minute before the
+  saves, each listed exactly the one page of its edit file. Both pages equalled the mirrors' with the edits applied, code
+  point for code point, with one changed line each, so nobody had changed the live pages since the mirrors were made. So
+  did both pages of the saving runs, and both live pages, read again after the saves. No other `main_ws_bot.py` process was
+  running on the machine.
+- **The introduction's mirror:** its run refreshed it. All thirteen mirrored pages were rewritten, and only chapter 4
+  changed. The “Drift list” was empty.
+- **The English edition of the introduction:** its section on the unusual letters follows the new revision. The footnote's
+  new sentence has Ben's English.
+- **The chapter's mirror:** its run had `--no-post-download`, since a refresh was not part of the task. So `in/mam-ws/` and
+  what is made from it have the old doc-note until the next refresh. `doc/waiting-on-wikisource-refresh.md` has the
+  English of the new one.
+- **Left as it is:** what quotes the old texts as a record, in `doc/intro-doc-audit/` and `in/intro-doc-evidence/`.
+- **One-shot:** confirmed 2026-12-31, immediately after the saves: a `--no-save` re-run of each raised
+  "Expected 1 occurrence".
+- **Edit level:** Raw page text string replacement, chapter-targeted, and page-targeted for the introduction.
+- **Runs:** both saves were at 11:43 AM New York time. The edit files are in `in/mam-ws-bot-edits/`:
+  `intro-ch4-ecclesiastes-1-17-two-spellings.json`, and `note-ecclesiastes-1-17-two-spellings.json` with its
+  `.chapters.json` selector. The run artifacts are in the clone `GitRepos2/MAM-basics`. Under
+  `.novc/mam-ws-bot-intro-runs/`, the saving run is `20261231-114254-211504-0500` and the dry run
+  `20261231-114212-749105-0500`. Under `.novc/mam-ws-bot-real-runs/`, the saving run is `20261231-114326-247878-0500`, the
+  dry run `20261231-114226-844239-0500`, and an `--identity-run` that read the live page again
+  `20261231-114420-342766-0500`. The one-shot re-runs raised before they wrote any.
+
+| Page | Revision | Where | It had | It has |
+|---|---|---|---|---|
+| Chapter 4 of the introduction | [3111537 → 3111907](https://he.wikisource.org/w/index.php?title=%D7%95%D7%99%D7%A7%D7%99%D7%98%D7%A7%D7%A1%D7%98%3A%D7%9E%D7%91%D7%95%D7%90%20%D7%9C%D7%9E%D7%A7%D7%A8%D7%90%20%D7%A2%D7%9C%20%D7%A4%D7%99%20%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94%2F%D7%A4%D7%A8%D7%A7%20%D7%93&diff=3111907&oldid=3111537) | the item in the list of unusual letters | `[הוֹלֵלֹ֖ת]* / ל=[הוֹלֵל֖וֹת]!` | `ל?=[הוֹלֵלֹ֖ת]* / ל?=[הוֹלֵל֖וֹת]` |
+| Chapter 4 of the introduction | the same | the item's footnote | `כזהה לרוב כתבי־היד, כנראה בטעות. וראו בתיעוד` | `כזהה לרוב כתבי־היד. ייתכן שיש בכתי"ל ניסיון לבצע תיקון בכיוון הכתיב המוסכם הזה, וראו בתיעוד` |
+| Ecclesiastes 1 | [3108478 → 3111908](https://he.wikisource.org/w/index.php?title=%D7%A7%D7%94%D7%9C%D7%AA%20%D7%90%2F%D7%98%D7%A2%D7%9E%D7%99%D7%9D&diff=3111908&oldid=3108478) | 1:17, doc-part 1 | `=א(ק),ש1,ק-מ` | `=א(ק),ל?,ש1,ק-מ` |
+| Ecclesiastes 1 | the same | 1:17, doc-part 2, at its start | `ל=` | `ל?=` |
+| Ecclesiastes 1 | the same | 1:17, doc-part 2 | `(כתיב מלא וי"ו ומלא וי"ו)` | `(כתיב מלא וי"ו ומלא וי"ו?)` |
+| Ecclesiastes 1 | the same | 1:17, doc-part 2, after Breuer's spelling | `, אבל הוי"ו השנייה ברורה בכתי"ל. האזור מטושטש, וייתכן שלדעתו של ברויאר יש סימני מחיקה לוי"ו; אולם גם אם היה ניסיון כזה למחיקה הוא לא צלח.` | `. האזור מטושטש, וייתכן שהרגל הימנית של התי"ו נמחקה כדי לתקן לכתיב חסר, כך שהוי"ו משמשת כרגל הימנית של התי"ו.` |
+
 ## How to look up the original code
 
 All old versions live in the predecessor repo, `bdenckla/trope`. No forest keeps a clone of it

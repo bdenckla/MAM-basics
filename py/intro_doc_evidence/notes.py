@@ -294,11 +294,17 @@ def named(text):
     return f"<ul>\n{items}</ul>" if items else ""
 
 
-def about(text, has_images, has_arrows, has_transcription, quoted_on):
+def about(text, has_images, has_arrows, has_transcription, quoted_on, settled):
     """How the texts and the images on the page were made."""
+    since = (
+        " Those that were changed stand under “What was decided” in their new words too, and some of the English of those"
+        " words is Ben Denckla’s."
+        if settled
+        else ""
+    )
     out = [
         f"The passages of the Introduction and of the doc-notes are as they were on {quoted_on}. Their Hebrew is MAM’s."
-        " Their English is Claude’s translation, which awaits human review.",
+        f" Their English is Claude’s translation, which awaits human review.{since}",
     ]
     if "געיה" in text and re.search("gaya|meteg", text):
         out.append(

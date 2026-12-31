@@ -1,10 +1,10 @@
-"""Write gh-pages/intro-doc-evidence/: an index, and one page for each open question.
+"""Write gh-pages/intro-doc-evidence/: an index, and one page for each question.
 
     main_authored.py gen-intro-doc-evidence
 
 Each page is about a place where MAM's Introduction and MAM's doc-notes do not agree, or where one of them
-seems wrong.  It quotes both, shows the evidence, and says what Claude proposes.  The questions come from the
-audit of doc/intro-doc-audit/.  Ben, 2026-12-29: "I suggest that each one of them be made a GitHub Pages-served
+seems wrong.  It quotes both, shows the evidence, and says what Claude proposes, or what was decided once its
+question was settled.  The questions come from the audit of doc/intro-doc-audit/.  Ben, 2026-12-29: "I suggest that each one of them be made a GitHub Pages-served
 web page of its own, pointed to from the relevant github issue".  No page here links to the audit's page, since
 Ben asked on 2026-10-31 that no other page do so.
 
@@ -101,16 +101,36 @@ def where_followed(page):
     return "<ul>\n" + "".join(f"<li>{item}</li>\n" for item in out) + "</ul>"
 
 
+def _decided(page, both):
+    """What was decided on a settled question, and the passages that were changed, with the key to all passages."""
+    made = H.made(page.slug)
+    return "\n".join(
+        (section(page.decision), made, notes.key("", both + made, list(page.key)))
+    )
+
+
 def page_body(page):
     quoted = data.quoted(page.slug)
     both = H.both(page.slug)
     passages = both + (H.changes(page.slug) if page.change else "")
     assert bool(page.forms) == bool(quoted.get("forms")), page.slug
+    assert bool(page.settled) == bool(page.decision) == ("made" in quoted), page.slug
     wrong = [section(page.wrong)]
     if page.forms:
         wrong.append(H.in_question(page.slug, page.forms))
-    wrong += [both, notes.key(both, passages, list(page.key))]
-    parts = [("What does not agree", "\n".join(wrong))]
+    if page.settled:
+        # the key to the signs stands under the first table, which is that of the changes
+        wrong += [both, notes.key(both, "", [])]
+        assert not page.change and not page.left and "changes" not in quoted, page.slug
+        state = f"{caveat(page)}. The question was settled on {page.settled}, and MAM has been changed."
+        parts = [
+            ("What was decided", _decided(page, both)),
+            ("What did not agree", "\n".join(wrong)),
+            ("Claude’s answer", section(page.answer)),
+        ]
+    else:
+        wrong += [both, notes.key(both, passages, list(page.key))]
+        parts = [("What does not agree", "\n".join(wrong))]
     if page.change:
         assert not page.left and quoted["changes"], page.slug
         state = f"{caveat(page)}, and proposes a change. Nobody has decided on it, and nothing has been changed in MAM."
@@ -125,7 +145,7 @@ def page_body(page):
             ("Claude’s answer", section(page.answer)),
             ("The proposed change", change),
         ]
-    else:
+    elif not page.settled:
         assert page.left and "changes" not in quoted, page.slug
         state = (
             f"{caveat(page)}. The question is open: nothing has been changed in MAM."
@@ -142,7 +162,8 @@ def page_body(page):
     ]
     if page.related:
         parts.append((page.related[0], section(page.related[1:])))
-    parts.append(("Where this question is followed", where_followed(page)))
+    followed = "was" if page.settled else "is"
+    parts.append((f"Where this question {followed} followed", where_followed(page)))
     body = "\n".join(
         f"<h2>{H.rich(heading)}</h2>\n{text}" for heading, text in parts if text
     )
@@ -165,6 +186,7 @@ def page_body(page):
                 'class="arrow' in body,
                 any(map(data.transcription, images)),
                 data.quoted_on(),
+                bool(page.settled),
             ),
         )
     )
@@ -175,6 +197,8 @@ def page_body(page):
 
 def index_body():
     proposals = [page for page in PAGES if page.change]
+    settled = [page for page in PAGES if page.settled]
+    left = len(PAGES) - len(proposals) - len(settled)
     rows = []
     for page in PAGES:
         place = H.link(f"{page.slug}.html", page.place)
@@ -202,9 +226,11 @@ def index_body():
         " wrong: at Leviticus 3:17 the doc-note contradicts itself, at 2 Samuel 16:23 it leaves something out, at Psalm 17:14"
         " it disagrees with the source that it quotes, and at 2 Samuel 6:5 and in chapter 2’s footnote 53 the Introduction"
         " disagrees with MAM’s text.</p>",
-        f"<p>On {len(proposals)} pages Claude proposes a change, and shows the passage as it is and as proposed. The other"
-        f" {NUMBERS[len(PAGES) - len(proposals)]} leave a question open. Nobody has decided on any of them, and nothing"
-        " has been changed in MAM.</p>",
+        f"<p>{NUMBERS[len(settled)].capitalize()} of the {len(PAGES)} questions"
+        f" {'is' if len(settled) == 1 else 'are'} settled, and MAM has been changed: {_listed([page.place for page in settled])}."
+        f" On {len(proposals)} pages Claude proposes a change, and shows the passage as it is and as proposed. The other"
+        f" {NUMBERS[left]} leave a question open. Nobody has decided on any of these {len(proposals) + left}, and nothing"
+        " has been changed in MAM because of them.</p>",
         '<p class="ai-caveat"><em>AI-generated pages, not yet reviewed by a human.</em> Claude, an AI model, wrote them'
         f" on {WRITTEN}.{revised}</p>",
     )

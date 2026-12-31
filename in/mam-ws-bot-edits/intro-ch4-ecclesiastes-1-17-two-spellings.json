@@ -1,0 +1,13 @@
+{
+  "summary": "Chapter 4, Ecclesiastes 1:17: it is in doubt which of the two spellings the Leningrad Codex has, so each gets a question mark after ל, the exclamation mark is removed, and the footnote says why; see https://github.com/bdenckla/MAM-basics/issues/447",
+  "edit-kind": "explicit-replacement",
+  "pages": {
+    "ch4": [
+      {
+        "old": "א,יז]]: [הוֹלֵלֹ֖ת]* / ל=[הוֹלֵל֖וֹת]!{{הערה|נוסח כתי\"ל לתיבה הובא ברשימות ברויאר כזהה לרוב כתבי־היד, כנראה בטעות. וראו בתיעוד הנוסח על תיבה זו.}}",
+        "new": "א,יז]]: ל?=[הוֹלֵלֹ֖ת]* / ל?=[הוֹלֵל֖וֹת]{{הערה|נוסח כתי\"ל לתיבה הובא ברשימות ברויאר כזהה לרוב כתבי־היד. ייתכן שיש בכתי\"ל ניסיון לבצע תיקון בכיוון הכתיב המוסכם הזה, וראו בתיעוד הנוסח על תיבה זו.}}",
+        "comment": "line 136 of revision 3111537: Ecclesiastes 1:17 in the list of unusual letters, with its footnote: two question marks at the siglum, as at 2 Kings 17:31 and Nehemiah 10:13"
+      }
+    ]
+  }
+}
