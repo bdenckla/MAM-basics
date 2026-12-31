@@ -95,7 +95,7 @@ In addition, the manuscripts are less accurate in the Prophets and Writings than
 For this reason our edition has many notes on the text, wherever there is any doubt about the spelling in כתי"ל. In the great majority of places, a clear and unambiguous decision can be made according to the majority of the Masoretic notes and the majority of the manuscripts, as in the Torah. But there are a few places where the decision is not entirely clear. On these, see [[#ספקות והכרעות קשות בקביעת נוסח האותיות והתיבות|below]].
 
 ===The unusual letters in the Prophets and Writings in כתי"ל===
-{{follows|id=unusual-letters|revision=3110734|date=2026-12-26}}
+{{follows|id=unusual-letters|revision=3111907|date=2026-12-31}}
 {{under construction}}
 
 '''The spelling in כתי"ל:''' this section gives the words in כתי"ל whose spelling is worth noting. The first item in each line of the list is the spelling that agrees with the Masorah and appears in our edition, and it is followed by an asterisk (*). The second item is another spelling, which was rejected in our edition—usually the spelling of כתי"ל—and it is followed by an exclamation mark (!) where the spelling in כתי"ל contradicts the Masoretic notes in כתי"ל itself.
@@ -137,7 +137,7 @@ This list includes all the places where the spelling in כתי"ל differs from o
 #<span style="background-color: orange">{{v|Song of Songs 8:13|8:13}}: [הַשְׁמִיעִֽנִי]*, but ל has [הַשְׁמִיעִֽינִי]</span> ([[#ספקות והכרעות קשות בקביעת נוסח האותיות והתיבות|see the list of doubts]])
 
 '''Ecclesiastes (missing entirely):'''
-#{{v|Ecclesiastes 1:17|1:17}}: [הוֹלֵלֹ֖ת]*, but ל has [הוֹלֵל֖וֹת]!<ref>The spelling of כתי"ל for this word is given in Breuer’s lists as the same as that of most of the manuscripts, apparently by mistake. See the documentation of the text on this word.</ref>, and the printed tradition has [הֹֽלֵל֖וֹת]
+#{{v|Ecclesiastes 1:17|1:17}}: ל? has [הוֹלֵלֹ֖ת]* or [הוֹלֵל֖וֹת]<ref>The spelling of כתי"ל for this word is given in Breuer’s lists as the same as that of most of the manuscripts. There may be an attempt at a correction towards this consensus spelling in כתי"ל. See the documentation of the text on this word.</ref>, and the printed tradition has [הֹֽלֵל֖וֹת]
 #{{v|Ecclesiastes 2:8|2:8}}: [וְתַעֲנֻג֛וֹת]*, but ל has [וְתַעֲנוּגֹ֛ת]!
 #{{v|Ecclesiastes 2:15|2:15}}: [יֹתֵ֑ר]*, but ל has [יוֹתֵ֑ר]!
 #{{v|Ecclesiastes 2:26|2:26}}: [לֶאֱסֹ֣ף]*, but ל has [לֶאֱס֣וֹף]

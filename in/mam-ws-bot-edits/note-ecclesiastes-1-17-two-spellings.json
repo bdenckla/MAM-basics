@@ -1,0 +1,26 @@
+{
+  "summary": "Ecclesiastes 1:17: in the doc-note, it is in doubt which of the two spellings the Leningrad Codex has, so each gets a question mark after ל, and the doc-note says how the codex may have been corrected; see https://github.com/bdenckla/MAM-basics/issues/447",
+  "edit-kind": "explicit-replacement",
+  "edits": {
+    "Ecclesiastes": [
+      {
+        "ch": "א",
+        "old": "2==א(ק),ש1,ק-מ (כתיב מלא וי\"ו וחסר וי\"ו){{ש}}ל=",
+        "new": "2==א(ק),ל?,ש1,ק-מ (כתיב מלא וי\"ו וחסר וי\"ו){{ש}}ל?=",
+        "comment": "Ecclesiastes 1:17: the first doc-part names the codex too, with a question mark, and in the second its siglum gets one"
+      },
+      {
+        "ch": "א",
+        "old": " (כתיב מלא וי\"ו ומלא וי\"ו), וכן בדותן ובהקלדה.",
+        "new": " (כתיב מלא וי\"ו ומלא וי\"ו?), וכן בדותן ובהקלדה.",
+        "comment": "Ecclesiastes 1:17: the second doc-part: a question mark in the description of the spelling"
+      },
+      {
+        "ch": "א",
+        "old": ", אבל הוי\"ו השנייה ברורה בכתי\"ל. האזור מטושטש, וייתכן שלדעתו של ברויאר יש סימני מחיקה לוי\"ו; אולם גם אם היה ניסיון כזה למחיקה הוא לא צלח.",
+        "new": ". האזור מטושטש, וייתכן שהרגל הימנית של התי\"ו נמחקה כדי לתקן לכתיב חסר, כך שהוי\"ו משמשת כרגל הימנית של התי\"ו.",
+        "comment": "Ecclesiastes 1:17: the second doc-part: how a correction could have been made"
+      }
+    ]
+  }
+}

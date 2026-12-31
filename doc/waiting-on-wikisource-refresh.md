@@ -128,3 +128,26 @@ does not read this list.
 - **Approval:** none is needed. Ben approved the edits on 2026-12-30, in decision 101-8, with each of the eight
   doc-parts whole before him, in Hebrew and in English.
 - **Added:** 2026-12-30, by Claude session 101, which ran the bot.
+
+### Ecclesiastes 1:17, where the Leningrad Codex may have either of two spellings: the English
+
+- **Page:** קהלת א/טעמים, the accents page of Ecclesiastes 1, page id 239195. `in/mam-ws-revisions.json` records its
+  revision, and `in/mam-ws/` holds its text.
+- **Waits for:** revision 3111908, which Ben's bot saved on 2026-12-31. The mirror held revision 3108478 when the bot ran,
+  which is the one just before it.
+- **What the revision does:** the doc-note at 1:17 now has a question mark at the Leningrad Codex's sign for both spellings,
+  and says how the codex may have been corrected. `py/ws/ws_bot_edit_history.md`, “2026-12-31 — Ecclesiastes 1:17”, has a
+  table of what it had and has.
+- **Work:** the `mam-wikisource-refresh` skill, "Revise the doc-notes' English before the mega", finds the first two
+  doc-parts of the doc-note, since their Hebrew has changed. Give them this English, with `@1` and `@2` for the pointed
+  words, as in the sheet. Neither needs a `why`:
+  - the first: `MAM has the same as {א(ק)}, {ל?}, {ש1}, {ק-מ} (full spelling, with a {h:ו}, and defective, without a {h:ו})`
+  - the second: `{ל?} has @1 (full spelling, with a {h:ו}, and full, with a {h:ו}?), and so in Dotan and in WLC. Breuer
+    noted that {ל} has @2 (as in most of the manuscripts). The area is blurred, and it is possible that the right leg of the
+    {h:ת} was erased to correct the word to defective spelling, so that the {h:ו} serves as the right leg of the {h:ת}.`
+
+  The words from “the {h:ו} serves” on are Ben's own. In a rehearsal on a scratch copy of the data, on 2026-12-31, with this
+  chapter alone as it is live, the check of the English passed. Near-Aleppo has no review of this doc-note.
+- **Approval:** none is needed. Ben approved the edit on 2026-12-31, in decision 109-5, with the whole doc-note before him,
+  in Hebrew and in English.
+- **Added:** 2026-12-31, by Claude session 109, which ran the bot.
