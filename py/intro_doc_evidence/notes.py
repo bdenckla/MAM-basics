@@ -141,8 +141,12 @@ TERMS = {
     "חטף": "a shewa with the points of a short vowel beside it",
     "חטף פתח": "a shewa with a pataḥ beside it",
     "חטף קמץ": "a shewa with a qamats beside it",
-    "כתיב": "what is written in the text",
-    "קרי": "what is read instead",
+    # The next two are Ben's definitions, of 2026-12-31, nearly in his words.  The points of a pointed ketiv belong to
+    # the qere, so no page may call them the ketiv's.
+    "כתיב": "the official letter-text for a given word. If those letters are pointed, those points belong to the qere,"
+    " even though they are shown against the ketiv letters.",
+    "קרי": "the phonetic notation (letters and points) for how a given word should, in practice, be read or chanted"
+    " aloud. The points of the qere may be shown against the ketiv letters and/or against the qere letters.",
     "לגרמיה": "a disjunctive accent, which has a stroke after its atom",
     "מונח": "a conjunctive accent",
     "מקף": "the hyphen that joins atoms into one chanted word",

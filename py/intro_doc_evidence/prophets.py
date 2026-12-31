@@ -120,10 +120,10 @@ PAGES = (
         " which manuscript. The Introduction (chapter 5) says it of the Aleppo Codex.",
         "Yes. In the Aleppo Codex the space is empty. Other sources have two marks in it.",
         wrong=(
-            "Here [[איש]] is a qere without a ketiv: it is read, though it is not written. The doc-note says that there is"
-            " “only a narrow space” for it, without points. It does not say in which manuscript. The Introduction’s chapter 5"
-            " says the same of the Aleppo Codex. So the two do not contradict each other, but the doc-note leaves something"
-            " out.",
+            "Here [[איש]] is a qere without a ketiv: it should be read aloud, though the official letter-text does not have"
+            " it. The doc-note says that there is “only a narrow space” for it, without points. It does not say in which"
+            " manuscript. The Introduction’s chapter 5 says the same of the Aleppo Codex. So the two do not contradict each"
+            " other, but the doc-note leaves something out.",
         ),
         forms=(
             ("MAM’s text, with the qere in brackets", "mam"),
@@ -157,6 +157,7 @@ PAGES = (
             + ".",
         ),
         issues=(441,),
+        revised="2026-12-31",
     ),
     Page(
         "2-samuel-21v12",
@@ -167,14 +168,19 @@ PAGES = (
         "Yes. The Aleppo Codex has a single note, with one [[ק]], for the three atoms. Three counts elsewhere in the"
         " Introduction would change too.",
         wrong=(
-            "The text has [[תלום שם הפלשתים]], and a qere, a note on what is read instead, gives [[תלאום שמה פלשתים]]. The"
-            " Introduction’s chapter 5 has two items on the verse, one on the first atom and one on the other two, and says"
-            " that the Aleppo Codex has one qere note for these two. The doc-note says that one note serves all three. Two"
-            " footnotes of the Introduction’s chapter 2 and an item of its appendices count the verse in chapter 5’s way.",
+            "For three atoms of this verse the ketiv, the official letter-text, is [[תלום שם הפלשתים]]. The qere, the phonetic"
+            " notation for how they should be read or chanted aloud, has the letters [[תלאום שמה פלשתים]], which manuscripts"
+            " have in notes in the margin. The Introduction’s chapter 5 has two items on the verse, one on the first atom and"
+            " one on the other two, and says that the Aleppo Codex has one qere note for these two. The doc-note says that one"
+            " note serves all three. Two footnotes of the Introduction’s chapter 2 and an item of its appendices count the"
+            " verse in chapter 5’s way.",
         ),
         forms=(
-            ("MAM’s ketiv, what is written", "ketiv"),
-            ("MAM’s qere, what is read", "qere"),
+            ("MAM’s ketiv, the official letter-text", "ketiv"),
+            (
+                "MAM’s qere, the phonetic notation for reading or chanting aloud",
+                "qere",
+            ),
         ),
         answer=(
             "The doc-note is right. In the codex’s margin [[תלאום]], [[שמה]] and [[פלשתים]] stand one under another, with a"
@@ -202,12 +208,13 @@ PAGES = (
             *images("sam21-photo"),
             "On page 77 of The Aleppo Codex of the Bible, Yeivin quotes only the last two atoms with their [[ק]], because"
             " that section is about places where the ketiv and the qere divide the atoms differently.",
-            "Breuer’s list in Da’at Miqra gives only the points of the ketiv. So does the Jerusalem Crown’s list, which leaves"
-            " out qere notes by rule.",
+            "Breuer’s list in Da’at Miqra has only the letters of the ketiv, with points shown against them. So does the"
+            " Jerusalem Crown’s list, which leaves out qere notes by rule.",
             "By the doc-note’s fourth doc-part the Leningrad Codex has two notes, [[תלאום שמה]] and [[פלשתים]]. Dotan’s edition"
             " sets the qere on two lines, divided at the same place.",
         ),
         issues=(414, 413, 412),
+        revised="2026-12-31",
     ),
     Page(
         "isaiah-10v15",

@@ -182,11 +182,11 @@ def index_body():
             f'<span class="unbroken">{issue(number)}</span>' for number in page.issues
         )
         rows.append((f"{place}: {page.question}", page.gist, page.brief, issues))
-    revised = "".join(
-        f" It revised the page on {page.place} on {page.revised}."
-        for page in PAGES
-        if page.revised
-    )
+    revised = ""
+    for day in sorted({page.revised for page in PAGES if page.revised}):
+        places = [page.place for page in PAGES if page.revised == day]
+        noun = "page" if len(places) == 1 else "pages"
+        revised += f" It revised the {noun} on {_listed(places)} on {day}."
     others = CASES - len(NO_CONTRADICTION)
     assert (
         len(PAGES) == others + 2

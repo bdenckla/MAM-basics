@@ -21,7 +21,9 @@ Ben asked for it to be deleted.
 
 - The pages' words are in three modules of [`py/intro_doc_evidence/`](../../py/intro_doc_evidence/): `torah.py`,
   `prophets.py` and `writings.py`, one `Page` for each question. `page.py` there says what a `Page` holds, `notes.py`
-  names the sources and explains the signs, and `build.py` has the frame and the index.
+  names the sources and explains the signs, and `build.py` has the frame and the index. The definitions of ketiv and
+  qere in `notes.py` are Ben's, of 2026-12-31, nearly in his words, and what a page says of a ketiv or a qere must agree
+  with them.
 - `passages.json` has what the pages quote from the Introduction and the doc-notes, in Hebrew and English: under `both`,
   the passages that do not agree; under `changes`, each passage that a proposed change touches, as it is and as proposed;
   under `forms`, the atoms that a page sets one above the other; and under `pieces`, what a page quotes further down. All
