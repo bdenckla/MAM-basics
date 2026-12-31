@@ -1005,7 +1005,7 @@ def render_page(cases, reviewed, applied_note, sources, published):
         + ".reviewed{margin-top:42px;scroll-margin-top:85px}.reviewed>summary{cursor:pointer}.reviewed>summary h2{display:inline;margin:0}"
         + '</style></head><body><main><h1>MAM Introduction and doc-note discrepancies</h1><p class="intro">The comparison and question precede the quoted evidence. Explanatory Hebrew prose is translated; Scripture is retained in Hebrew. In the translation of a doc-note, hovering over a term or a siglum in Hebrew shows its transliteration or its meaning.</p><div class="toolbar"><label for="size">Hebrew size <output id="value">30</output> px</label><input id="size" type="range" min="20" max="48" value="30" aria-label="Hebrew size"><nav><a href="#discrepancies">Discrepancies</a><a href="#questions">Questions</a><a href="#agree">No contradiction</a><a href="#tracked">Tracked issues</a><a href="#reviewed">Reviewed</a></nav></div>'
         + "".join(sections)
-        + "<footer><p>Ben’s approvals identify proposals for Avi’s review, or corrections that Ben’s bot made. The Reviewed cases that say “Tracked in” an issue have been submitted to Avi, and "
+        + "<footer><p>Ben’s approvals identify proposals for Avi’s review, or corrections that Ben’s bot made. A Reviewed case that says “Tracked in” an issue was submitted to Avi there, or was a question for Ben, and "
         + applied_note
         + '</p><a href="'
         + escaped(note_href("METHODS.md", published))

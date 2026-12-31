@@ -3648,5 +3648,87 @@
     "scope": "Records the doubt only. No evidence was gathered, and no Wikisource page, source cache, dataset or edition changed.",
     "submission_status": "not-submitted",
     "application_status": "unapplied"
+  },
+  {
+    "id": "SPELLING-SOURCE-ECCLESIASTES-BEN-20261231",
+    "case": "SPELLING-SOURCE-ECCLESIASTES",
+    "authority": {
+      "person": "Ben",
+      "date": "2026-12-31",
+      "source_agent": "Claude Code",
+      "source_thread_id": "79de45ba-f3d4-4762-b3ef-87f2fe6d8ec2",
+      "question": "Which form should chapter 4’s item on Ecclesiastes 1:17 get? Should footnote 9 and the doc-note change along with the item?",
+      "recommendation": "Two question marks, as at 2 Kings 17:31 and Nehemiah 10:13. And change both the footnote and the doc-note.",
+      "quotation": "Follow your recommendations except:\n\n1. Instead of \"the leg of the ו serves in its place\", I'd prefer \"the ו serves as the right leg of the tav\" (this reflects two changes: (1) I rejection the notion of the \"leg\" of a letter like vav, i.e. I rejection the notion of a one-legged letter and (2) I find the referent of \"its\" unclear in \"its place\")\n\n2. Instead of \"There may be an attempt at a correction in כתי״ל\", I'd prefer \"There may be an attempt at a correction towards this consensus spelling in כתי״ל\".\n\n(In case it is not clear, I'm not just suggesting changes to the English. I'm suggesting changes to the Hebrew that would cause the English translation to be (or be close to) what I have supplied.)"
+    },
+    "status": "introduction-correction-approved-by-Ben; applied-in-revision-3111907",
+    "source_base_commit": "89cb865729b0876f1fd32a8a3579eaec80b4fc0c",
+    "introduction_revision": 3087756,
+    "chapter_revision": {
+      "resolved_title": "קהלת א/טעמים",
+      "page_id": 239195,
+      "requested_title": "קהלת_א/טעמים",
+      "revision_id": 2988393,
+      "sha256": "36c9e4cfbfa7a04955bcc5782f18b488008febc241d41d56c4199c6ed17854e2"
+    },
+    "current": {
+      "claim": "ch4:L138",
+      "quote": "[הוֹלֵלֹ֖ת]* / ל=[הוֹלֵל֖וֹת]!"
+    },
+    "changes": [
+      {
+        "before": "[הוֹלֵלֹ֖ת]* / ל=",
+        "after": "ל?=[הוֹלֵלֹ֖ת]* / ל?=",
+        "purpose": "Put a question mark at both spellings, since the Leningrad Codex may have either."
+      },
+      {
+        "before": "!",
+        "after": "",
+        "purpose": "Delete the exclamation mark, since no Masoretic note of the codex is known to contradict the spelling."
+      }
+    ],
+    "proposed_quotation": "ל?=[הוֹלֵלֹ֖ת]* / ל?=[הוֹלֵל֖וֹת]",
+    "current_label": "Introduction wording at the audit snapshot",
+    "current_explanation": "The exclamation mark says that the Leningrad Codex’s own Masoretic notes contradict its spelling.",
+    "proposed_explanation": "Both spellings have the codex’s siglum with a question mark: the codex may have either.",
+    "research_note": "NEXT-PASS-update.md",
+    "research_label": "Ben’s decision and source evidence",
+    "reasoning": "By the Masora Thesaurus, Aron Dotan and Nurit Reich’s collection of the codex’s Masoretic notes, none is about this word. In the photograph a gray smear stands where the right leg of the ת would be. If that leg was erased, the second ו serves as the right leg of the ת, and the codex has MAM’s spelling.",
+    "scope": "Approval covers the item, its footnote and the doc-note. This record compares the item, without its footnote, with the mirror. The footnote changed in the same revision, and the doc-note in revision 3111908. Ben’s bot made the changes, so no proposal was submitted to Avi.",
+    "submission_status": "not-submitted",
+    "application_status": "applied",
+    "proposed_label": "Ben’s approved wording",
+    "application": {
+      "revision_id": 3111907,
+      "parent_revision_id": 3111537,
+      "diff_url": "https://he.wikisource.org/w/index.php?diff=3111907&oldid=3111537",
+      "report": {
+        "by": "BDencklaBot",
+        "url": "https://he.wikisource.org/w/index.php?diff=3111907&oldid=3111537",
+        "created_at": "2026-12-31T16:43:03Z"
+      },
+      "applied_changes": [
+        0,
+        1
+      ],
+      "quote": "ל?=[הוֹלֵלֹ֖ת]* / ל?=[הוֹלֵל֖וֹת]",
+      "mirror_commit": "d5db734f6e6b0dc12a127a4a5a99b898340fe1c1",
+      "mirror_path": "in/mam-ws-intro/ch4.mediawiki",
+      "mirror_revision_id": 3111907,
+      "label": "Applied Introduction wording, as MAM-basics mirrors it",
+      "explanation": "Ben’s bot put a question mark at both spellings and deleted the exclamation mark.",
+      "recorded": {
+        "date": "2026-12-31",
+        "authority": {
+          "person": "Ben",
+          "date": "2026-12-31",
+          "source_agent": "Claude Code",
+          "source_thread_id": "79de45ba-f3d4-4762-b3ef-87f2fe6d8ec2",
+          "question": "Which form should chapter 4’s item on Ecclesiastes 1:17 get? Should footnote 9 and the doc-note change along with the item?",
+          "recommendation": "Two question marks, as at 2 Kings 17:31 and Nehemiah 10:13. And change both the footnote and the doc-note.",
+          "quotation": "Follow your recommendations except:\n\n1. Instead of \"the leg of the ו serves in its place\", I'd prefer \"the ו serves as the right leg of the tav\" (this reflects two changes: (1) I rejection the notion of the \"leg\" of a letter like vav, i.e. I rejection the notion of a one-legged letter and (2) I find the referent of \"its\" unclear in \"its place\")\n\n2. Instead of \"There may be an attempt at a correction in כתי״ל\", I'd prefer \"There may be an attempt at a correction towards this consensus spelling in כתי״ל\".\n\n(In case it is not clear, I'm not just suggesting changes to the English. I'm suggesting changes to the Hebrew that would cause the English translation to be (or be close to) what I have supplied.)"
+        }
+      }
+    }
   }
 ]

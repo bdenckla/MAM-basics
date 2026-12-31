@@ -6334,7 +6334,7 @@
     ],
     "section": "tracked",
     "title": "Ecclesiastes 1:17: what supports the exclamation mark on Leningrad's spelling?",
-    "issue": "Open in #447. The Introduction (chapter 4) has an exclamation mark at the Leningrad Codex’s spelling of הוללות, which by its key means that the spelling contradicts the codex’s own Masoretic notes. The doc-note mentions no such note.",
+    "issue": "Fixed in Wikisource revision 3111907. The Introduction (chapter 4) had an exclamation mark at the Leningrad Codex’s spelling of הוללות, which by its key means that the spelling contradicts the codex’s own Masoretic notes. The doc-note mentioned no such note.",
     "panels": [
       {
         "label": "Introduction, chapter 4: meaning of the exclamation mark",
@@ -6359,8 +6359,8 @@
         "translation": "{ל} has הוֹלֵל֖וֹת (full spelling, with a {h:ו}, and defective spelling, without a {h:ו}), and so in Dotan and in WLC."
       }
     ],
-    "explanation": "Should the exclamation mark in the Introduction’s chapter 4 be deleted? Claude’s answer, from evidence outside MAM: Yes. By Aron Dotan and Nurit Reich’s collection of the codex’s Masoretic notes, none is about this word, so none contradicts the spelling. A question mark may belong in the exclamation mark’s place, since the codex may have been corrected.",
-    "decision": "Ben has not decided this. On 2026-12-29 he suggested that each such question have a web page of its own, to which its issue points. Nothing has changed in MAM.",
+    "explanation": "By Aron Dotan and Nurit Reich’s collection of the codex’s Masoretic notes, none is about this word, so none contradicts the spelling. And it is not certain that the codex has this spelling. It may have been corrected to MAM’s, with one ו: then the second ו serves as the right leg of the ת after it.",
+    "decision": "On 2026-12-31 Ben decided to delete the exclamation mark and to give both spellings a question mark, since the codex may have either. His bot made the change that day, and changed the item’s footnote and the doc-note to fit. The passages below are as they stood at the audit snapshot.",
     "reading_forms": [
       {
         "label": "Selected spelling",
@@ -6376,7 +6376,7 @@
       }
     ],
     "revision_history": {
-      "summary": "The canonical note has discussed the same Leningrad spelling and its disagreement with Breuer since 2016. The March 2023 Introduction already has the exclamation mark and its special Masorah-conflict definition, but no retained canonical note identifies the conflicting Leningrad Masorah annotation. The support question remains unresolved. Separately, its Leningrad quotation has two written vav letters but the label describes a mixed full/defective spelling; that label was added on 23 March 2023. Two independent readers and the audit owner confirmed this literal label defect without a manuscript judgment.",
+      "summary": "The canonical note has discussed the same Leningrad spelling and its disagreement with Breuer since 2016. The March 2023 Introduction already has the exclamation mark and its special Masorah-conflict definition, but no retained canonical note identifies the conflicting Leningrad Masorah annotation. Ben settled the support question on 31 December 2026. Separately, its Leningrad quotation has two written vav letters but the label describes a mixed full/defective spelling; that label was added on 23 March 2023. Two independent readers and the audit owner confirmed this literal label defect without a manuscript judgment.",
       "links": [
         {
           "label": "First canonical MAM note, January 2016",
@@ -6389,10 +6389,19 @@
         {
           "label": "Supplemental note-label wording added, March 2023",
           "url": "https://he.wikisource.org/w/index.php?diff=2714101&oldid=1379884"
+        },
+        {
+          "label": "A question mark at both spellings, by Ben’s bot",
+          "url": "https://he.wikisource.org/w/index.php?diff=3111907&oldid=3111537"
+        },
+        {
+          "label": "The doc-note’s change, by Ben’s bot",
+          "url": "https://he.wikisource.org/w/index.php?diff=3111908&oldid=3108478"
         }
       ]
     },
     "issue_number": 447,
+    "adjudication": "SPELLING-SOURCE-ECCLESIASTES-BEN-20261231",
     "evidence_pages": [
       {
         "label": "Ecclesiastes 1:17",
@@ -6416,7 +6425,7 @@
       }
     ],
     "explanation": "Revision 2714101 added the same spelling description used for the word in MAM. The repeated wording may have been copied into the Leningrad clause without the intended edit.",
-    "decision": "The Introduction’s separate question about Leningrad’s Masorah remains open.",
+    "decision": "The Introduction’s separate question about Leningrad’s Masorah was settled on 2026-12-31, and the doc-note changed again that day, to fit the answer.",
     "revision_history": {
       "summary": "The saved Wikisource correction was verified in issue 394, and MAM-basics now mirrors it.",
       "links": [
