@@ -744,3 +744,22 @@ not. But no key of the Introduction asks for one, and nothing that the 20 say is
 four of the pages have a related question now, and not five.
 
 The page’s own question is still open, in #447.
+
+## 2026-12-31 — Three more exclamation marks in question have an issue of their own
+
+The work on Ecclesiastes 1:17 came upon three more places of chapter 4’s lists of spellings
+where an exclamation mark is in question: Daniel 7:24, Nehemiah 11:26 and Ecclesiastes 8:2.
+Late on 2026-12-30 Ben agreed that they get an issue of their own, which is #448. So #447,
+on Ecclesiastes 1:17 alone, does not wait for them.
+
+At all three, the doc-note names the Leningrad Codex’s own Masorah for MAM’s spelling, and
+chapter 4 has no exclamation mark at the codex’s spelling. This audit compared the
+spellings there, which agree. It has no case about the exclamation marks.
+
+- At Daniel 7:24 and Nehemiah 11:26 the codex has a note beside the word that contradicts
+  its spelling. So chapter 4 seems to lack an exclamation mark.
+- At Ecclesiastes 8:2 no such note was found. The codex’s note on the word gives its
+  spelling to the Westerners, and MAM’s to the Easterners. So the doc-note seems to have
+  its exclamation mark by mistake.
+
+Nothing has been changed in MAM.
