@@ -101,6 +101,30 @@ Also on disk: `~/OneDrive/Documents/Tanakh/Introduction to the Tiberian Masorah 
 FineReader export.docx`, with excerpts under `~/OneDrive/Documents/Tanakh/misc/Yeivin-ITM-misc/`,
 and the Hebrew Ofer edition `Yeivin_המסורה למקרא_Ofer-edition_2003.pdf`.
 
+## Telling a merkha from a gaʿya in the Aleppo and Leningrad Codices
+
+- **Yeivin's 1968 book says how he does it, and the angle is not enough.** The scan of Israel
+  Yeivin, *כתר ארם־צובה: ניקודו וטעמיו* (Jerusalem: Magnes, 1968), is
+  `C:/Users/BenDe/OneDrive/Documents/ScansOfBooks/Yeivin_Keter-5729.pdf`. He says that the
+  stroke's angle often does not settle it in either codex (§11.2, page 90). In the 21 books, he
+  says, it is almost always clear which mark is meant. For the poetic accents he turns to related
+  manuscripts that keep the two marks apart, to corrections in a codex and to early treatises
+  (§41.4, pages 282 to 284).
+- **The Leningrad Codex often draws a secondary merkha like a gaʿya, Yeivin says** (§48.11,
+  page 329, and §56.3, page 358). Of a merkha in one word with a tevir, his *Introduction to the
+  Tiberian Masorah* says that the two marks became confused, and that "already in L gaʿya occurs
+  in most of the cases where merka is expected" (§254, page 203).
+- **Dotan's edition, BHL, says how it does it.** In the 21 books it goes by position (foreword,
+  page xv). In the poetic accents, outside the main stressed syllable, it prints a merkha only
+  where the stroke clearly leans left, and a gaʿya otherwise, unless a maqaf or a revia mugrash
+  settles the mark (page xvii). Where neither does, its gaʿya there says only that the stroke
+  does not clearly lean left.
+- **Breuer's lists in Da'at Miqra, Psalms, and the Jerusalem Crown's lists tell the two marks
+  apart in the Leningrad Codex without saying how.**
+- **Name the judge when citing such a gaʿya.** Where Yeivin, Breuer or the Jerusalem Crown's
+  lists give the Leningrad Codex a gaʿya where a merkha is expected, write that the author judges
+  the stroke to be a gaʿya, not that the codex has one.
+
 ## Khan, *The Tiberian Pronunciation Tradition of Biblical Hebrew*
 
 - **Search the local mirror before the Internet.** When Ben says to look in Khan, start at
